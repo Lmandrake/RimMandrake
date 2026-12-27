@@ -41,7 +41,6 @@ EVENTS = "infrastructure/state/ledger/events"
 SUBJECTS = os.path.join(HERE, "truestore_subjects.json")
 LEDGER_SINCE = "2026-12-27T05:00:00Z"       # what the ledger recorded before this moment was brought in by hand
 LINE_ID = "RIMMANDRAKE_PLACE_HIS_NEW_WORDS_IN_THE_TRUESTORE"
-NAMED = 25      # of the owed words, how many the one log line names; `owed` prints all
 LISTED_FROM = 25      # a subject with this many texts begins with the list of them, so that a worker reads the ones it needs
 PACIFIC = ZoneInfo("America/Los_Angeles")
 # a text that a program wrote into his window: these heads are never typed by him
@@ -135,9 +134,8 @@ def card_words(store=None):
     return out
 
 
-def _grams(text, n=5):
-    w = re.findall(r"[a-z0-9']+", text.lower().replace("\u2019", "'").replace("\u2018", "'"))
-    return {tuple(w[i:i + n]) for i in range(max(1, len(w) - n + 1))} if w else set()
+def _normalized_words(text):
+    return " ".join(re.findall(r"[^\W_]+(?:'[^\W_]+)*", text.casefold().replace("’", "'").replace("‘", "'")))
 
 
 def ledger_words(root, known):
@@ -146,9 +144,7 @@ def ledger_words(root, known):
     files = sorted(glob.glob(os.path.join(root, EVENTS, "*.jsonl")))
     if not files:
         raise CouldNotLook("no ledger stands in %s" % os.path.join(root, EVENTS))
-    have, whole = set(), " | ".join(" ".join(re.findall(r"[a-z0-9']+", r["words"].lower().replace("\u2019", "'"))) for r in known)
-    for row in known:
-        have |= _grams(row["words"])
+    have = {" " + _normalized_words(row["words"]) + " " for row in known}
     out, lines = {}, {}
     for path in files:
         try:
@@ -168,8 +164,8 @@ def ledger_words(root, known):
                         if not isinstance(words, str) or not words.strip():
                             continue
                         his = re.split(r"\s*(?:\u2192|->)\s*", words, maxsplit=1)[-1] if field == "byCard" else words
-                        grams = _grams(his)
-                        if len(grams & have) >= 0.6 * len(grams) or " ".join(re.findall(r"[a-z0-9']+", his.lower())) in whole:
+                        normalized = _normalized_words(his)
+                        if normalized and any(" " + normalized + " " in source for source in have):
                             continue
                         key = "ledger:%s:%s:%s" % (os.path.basename(path)[:-6], e.get("tsn") or e["ts"], field)
                         out[key] = {"id": key, "at": e["ts"], "kind": "ledger", "words": words}
@@ -182,7 +178,7 @@ def owed(root=REPO, store=None):
     """-> (his words that have no place, the oldest first; the open lines of work that place them)."""
     said, cards = said_words(root), card_words(store)
     homes = {r["id"] for r in placed(root)} | {r["id"] for r in not_game(root)}
-    known = list(said.values()) + list(cards.values()) + placed(root)
+    known = list(said.values()) + list(cards.values())
     ledger, lines = ledger_words(root, known)
     rows = [r for source in (said, cards, ledger) for r in source.values() if r["id"] not in homes]
     return sorted(rows, key=lambda r: (r["at"], r["id"])), lines
@@ -463,8 +459,7 @@ def daily(root, now, store=None, opener=open_line):
             cause = opener(root, now)
             how = "A line of work was opened for them." if not cause else "NO LINE OF WORK WAS OPENED (%s): start one worker by hand." % cause
         out.append("HIS WORDS WITH NO PLACE IN THE TRUESTORE: %d: %s. %s See them whole: python3 src/RimMandrake/Utils/"
-                   "truestore_words.py owed." % (len(rows), "; ".join(_tell(r) for r in rows[:NAMED]) + (
-                       "; and %d more" % (len(rows) - NAMED) if len(rows) > NAMED else ""), how))
+                   "truestore_words.py owed." % (len(rows), "; ".join(_tell(r) for r in rows), how))
     if faults:
         out.append("HIS WORDS IN THE TRUESTORE ARE RED: %s." % "; ".join(faults[:10]))
     return out, {"owed": [r["id"] for r in rows], "faults": len(faults)}, 0

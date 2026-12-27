@@ -269,12 +269,14 @@ def t_picked_descriptions_stay_whole_on_the_events(tmp):
 def t_a_card_that_fits_is_stamped_whole(tmp):
     q = [dict(BIG[1], question="q-small")]
     hook_card(tmp, q, {"q-small": "One fault"})
+    with open(env(tmp)["RM_CARDS_STORE"], encoding="utf-8") as fh:
+        captured = [json.loads(line) for line in fh][-1]
+    expected_options = q[0]["options"]
     iid = "RIMMANDRAKE_PROBE_SMALL_CARD_STAYS_WHOLE_FIXTURE"
     rc, out, err = run(tmp, "file", iid, "--for", "BUILD", "--title", "t", "--by-card")
     ev = last_for(tmp, iid) or {}
-    cq = ((ev.get("card") or {}).get("questions") or [{}])[0]
-    check(rc == 0 and cq.get("question") == "q-small" and cq.get("answer") == "One fault"
-          and "whole text" not in json.dumps(ev), "card fit: a card that fits one line is stamped whole, nothing cut")
+    check(rc == 0 and captured["questions"][0].get("options") == expected_options
+          and ev.get("card") == captured, "card fit: a card that fits one line is stamped whole, nothing cut")
 
 
 def main():
@@ -299,7 +301,7 @@ def main():
               "ledger: the event holds the question and the picked option's whole description")
         check(set(q.get("others") or []) == {"Reword bar, draw it bigger (Recommended)", "Pass it as is, list as polish"},
               "ledger: the event names the other options' labels")
-        check(len([o for o in q.get("options") or [] if o.get("label") and o.get("description")]) >= 2,
+        check(q.get("options") == FURNACE["options"],
               "ledger: the event keeps every option in its order with its text (an answer such as '(2) is true' needs it)")
 
         p = subprocess.run([sys.executable, RULINGS, "--events", os.path.join(tmp, "events"), "--grep", "bigger art", "--last", "0"],

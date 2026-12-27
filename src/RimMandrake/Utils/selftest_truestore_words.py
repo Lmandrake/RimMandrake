@@ -145,6 +145,11 @@ def t_a_message_with_no_place_is_told():
     lines, reading, rc = TW.daily(root, NOW, store, opener=lambda *a: "")
     chk(rc == 0 and len(lines) == 1 and all(i in lines[0] for i in (OLD, NEW, "toolu_1#2")) and len(reading["owed"]) == 4,
         "the daily check names each one in one line")
+    many = ["S20261228T080000Z-%04x" % n for n in range(22)]
+    crowded, crowded_store = tree(*(said(key, "New message %s." % key) for key in many))
+    lines, _, rc = TW.daily(crowded, NOW, crowded_store, opener=lambda *a: "")
+    chk(rc == 0 and len(lines) == 1 and all(key in lines[0] for key in [OLD, NEW, "toolu_1#1", "toolu_1#2"] + many),
+        "the daily log names all 26 owed entries in one line")
     place_all(root, store)
     chk(run(root, store, "owed")[0] == 0 and TW.daily(root, NOW, store, opener=lambda *a: 1 / 0)[0] == [], "placed: nothing is owed, no line")
     write(root, TW.SAID, text(root, TW.SAID) + said("S20261228T080000Z-dddd", "Restart the seat."))
@@ -160,7 +165,11 @@ def t_words_that_only_the_ledger_holds_are_told():
     root, store = tree(events=ev("The Hutts pay in salt, and never in water.", tsn=1)
                        + ev("They sing → On the hull of the ship.", field="byCard", tsn=2)
                        + ev("the Jawa eat at night, always", tsn=3) + ev("An old word of September.", ts="2026-09-01T00:00:00Z", tsn=4))
+    write(root, TW.SAID, text(root, TW.SAID) + said("S20261227T080000Z-cccc", "The Jawa eat at noon every day"))
+    write(root, TW.EVENTS + "/OWNER.jsonl", text(root, TW.EVENTS + "/OWNER.jsonl")
+          + ev("The Jawa eat at noon every day except Friday", tsn=5))
     ids = [r["id"] for r in TW.owed(root, store)[0]]
+    chk("ledger:OWNER:5:ownerSaid" in ids, "a ledger-only exception to a typed message is owed")
     chk("ledger:OWNER:1:ownerSaid" in ids, "words that no message and no card hold are owed: %r" % ids)
     chk(not any(":%d:" % n in i for i in ids for n in (2, 3, 4)), "a repeated answer, a repeated message and an old event are not")
 
