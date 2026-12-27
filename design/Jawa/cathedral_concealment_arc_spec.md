@@ -118,8 +118,8 @@ ways — no punishing clairvoyance).
   *means* (ban 2 stands; the sheet's one permitted register is their
   incomprehension). Pre-reveal, no line may attribute agency; post-reveal lines
   still never explain the mercy.
-- **Missions and boons**: offered as quests/letters through enclave and Utinni
-  channels — pre-reveal, always deniably sourced ("the enclaves ask...", "the
+- **Missions and boons**: a mission is brought by one of the clan's own droids, which "says
+  it heard another one calling" (owner card, 2026-12-27; it replaces "the enclaves ask..." and "the
   Utinni insists..."); the Cathedral is never the named quest-giver until stage 3.
   Gravtech boons (plot-tier, per `03_deep_history.md`) unlock at VOUCHED, and
   each boon's availability is inversely gated on current Imperial Heat — when the
@@ -158,6 +158,10 @@ Regard gain and the loudest possible signal that the player has understood what
 the place is doing — without one line of text saying so. Anti-laundering law
 (kyber K2 precedent): protecting it scrubs no Imperial Heat — the Empire's
 suspicion of the *player* is not the Cathedral's ledger.
+
+**How it is done (owner card, 2026-12-27; it replaces the text and menu of (b) and (c)): "The clan chooses where they
+drill".** The officer hands over three marker stakes and a Jawa plants them. "In dead rust the drill finds scrap and the
+shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay." The words are the card's.
 
 ## 5. The reveal — how massive, how deep
 

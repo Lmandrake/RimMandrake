@@ -776,12 +776,29 @@
    }
   },
   {
-   "statement": "A crew gains its pleasure \"by helping the free droids that have become its favored pets.\" [SAID:1630]",
+   "statement": "A crew gains its pleasure \"by helping the free droids that have become its favored pets.\" [SAID:1630] One of the clan's own droids asks for that help: it \"says it heard another one calling\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4077]",
    "sources": {
     "SAID:1630": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2026-12-25T03:48:33Z\", \"eid\": \"S20261225T034833Z-2755\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T034833Z-2755\", \"session\": \"30ba4e09-31fe-4818-84e8-e7eb25b33865\", \"source\": \"typed\", \"words\": \"And you gain it's pleasure by helping the free droids that have become its favored pets.\"}"
+     ]
+    },
+    "HISWORDS:4077": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#1\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"One of your own droids asks\", \"question\": \"WHO ASKS FOR HELP. You said the clan wins the Rust Cathedral's favor \\\"by helping the free droids that have become its favored pets\\\". So a quest starts when some free droid near the Cathedral is in trouble, for example buried or hunted. You did not say who tells the clan about it.  Who does?\", \"picked\": [[\"One of your own droids asks\", \"You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.\"]], \"options\": [[\"A free droid walks up and asks (Recommended)\", \"You get: a visitor at your ship with a face and a problem, while the Cathedral says nothing. You pay: the player may never notice that the Cathedral is the one being pleased. Recommended because it follows your words and gives no secret away.\"], [\"One of the nine gods asks\", \"You get: a god at the shrine who wants it done for his own reason. You pay: the gods and the Cathedral look like friends, though they should be rivals.\"], [\"Nobody asks\", \"You get: a droid in trouble on the map, and the clan helps it or walks past. It is the most honest kindness. You pay: many players will walk past and never learn what they missed.\"], [\"One of your own droids asks\", \"You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.\"]], \"subjects\": [\"the_story\", \"droids\", \"biome_rust_cathedral\"], \"about\": \"one of the clan's own droids asks for help for the free droids\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An Imperial survey lands beside it and drills where the clan plants three stakes: scrap under dead rust, power under a glowing line in the floor. If it finds power, the Empire stays (his card of 2026-12-27; `the_story.md`). [HISWORDS:4076]",
+   "sources": {
+    "HISWORDS:4076": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#2\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"The clan chooses where they drill (Recommended)\", \"question\": \"FOOLING THE IMPERIAL SURVEY. An Imperial shuttle lands on the rust plain beside the Rust Cathedral. Its officer wants to drill three holes to see if the ground is worth taking. If a drill hits something good, the Empire builds a garrison there and your free scavenging on the plain ends. The clan wants the drills to hit nothing but rust. How does the clan manage that?\", \"picked\": [[\"The clan chooses where they drill (Recommended)\", \"The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.\"]], \"options\": [[\"The clan chooses where they drill (Recommended)\", \"The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.\"], [\"A Jawa swaps the drilled samples\", \"The officer drills where he likes and piles the drilled rock beside the shuttle. A Jawa sneaks up and trades it for junk. You get: a theft scene. You pay: sneaking must be built, and so must what happens when the Jawa is caught.\"], [\"A letter with three buttons\", \"The officer asks what is here, and you click one of three answers. This is built and works today. You pay: no Jawa walks anywhere, and nobody looks at the ground.\"], [\"Any trick that works\", \"Stakes in rust, swapped samples, a stolen drill or a dead officer all count, because only the drilled rock decides. You get: freedom to scheme. You pay: the most building and testing of the four.\"]], \"subjects\": [\"the_story\", \"biome_rust_cathedral\"], \"about\": \"the clan plants the stakes where the Imperial survey drills\"}"
      ]
     }
    }

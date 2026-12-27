@@ -1,6 +1,6 @@
 # The Jawa clan: its people, its society, its faith
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The thefts and the story are in `the_story.md`, the ship in `the_ship.md`, the nine gods and the Narrator in `nine_gods.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The thefts and the story are in `the_story.md`, the ship in `the_ship.md`, the nine gods and the Narrator in `nine_gods.md`. Other pages: `INDEX.md`.
 
 ## The people
 
@@ -48,6 +48,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - It has no throne speech and no anima tree rite. [LEDGER:4260]
 
 A droid is stock with a soul: the clan deals in droids, and each find gets a number and a price. A droid becomes one of the house when a Jawa who three times saw it do something nobody ordered gives it a name, or when the player sets Keep. It can still be sold, and that makes a scene. (His cards of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`.)
+- The clan never calls its trade in droids slavery: a wipe is "washing", and a droid is stock. Only free droids and farmers use the hard word (his card of 2026-12-27; `droids.md`). [HISWORDS:4071]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 

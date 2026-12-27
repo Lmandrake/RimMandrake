@@ -41,23 +41,28 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - **The droid theft.** Nobody on the planet mass-produces droids. The Geonosians hold the factory knowledge unused in their databases, and the free droids want it badly. The clan most likely steals it from the Hive; barter is possible and unlikely. It is Griz's arc, and it feels like a violation: the clan takes what it cannot give back. [QWORDS:53-58] [QWORDS:59-60] [CARDS:273]
 - The Enclaves hold the production line and the player gets its fruits. The line never stands in the clan's own colony. Selling the pattern cores instead stays possible. [QWORDS:61-62]
 - The last battle of the droid theft is fought where the production line stands, not at the clan's home (his card of 2026-12-23: "Where the line stands"). [QANSWERS:6] [QQ:9]
+- In that battle a Jawa puts three metal cores into their holders by hand. Each core brings the next wave of the Empire, and "the Empire brings more soldiers for each hour you wait", which "must be shown clearly on the screen". With the third core the line starts, and the first new droid walks out (his card of 2026-12-27: "A core, but waiting costs you"; the words are the card's). [HISWORDS:4078]
 - **The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]
 - When the moisture farmers ask how the clan got its kyber, its answer is "Believed, until found out" (his card of 2026-12-23). [QANSWERS:7] [QQ:10]
+- Three farmers who secretly resist the Empire collect a gift of crystals "In the long shadow of a great rock", since this world has no night. A ship set down in the shadow is hidden, "but the farmers stand in danger; land in the sun and the patrol comes to you" (his card of 2026-12-27; the words are the card's). [HISWORDS:4079]
 - **The eggs.** The Wildsteam pay a bounty to destroy Webwork eggs. It is the legal outlet, and it pays less than the smugglers do: virtue pays less. [QWORDS:89-91]
 - An egg of the Webwork spider hatches in one place only: as a staged event of the Hutt quest, in which the clan can leave an egg with a debtor. What hatches is young: deadly to a sleeper, beatable by someone armed, so the plan can fail. (His cards of 2026-09-24, for this line and the next.) [EGGS:306-310] [EGGS:317-319]
 - An egg that nobody finds costs no goodwill at all with the victim's people. The black market for eggs is the Hutt Cartel's, and the Wildsteam do not see what is sold there. [EGGS:303-305] [EGGS:311-316]
+- In the same Hutt quest the clan can pay the man's debt, and then the debt is the clan's: "now he owes you". He is "a man you can press for silver over time, ask for a favor, or let go" (his card of 2026-12-27; the words are the card's). [HISWORDS:4080]
 - **The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]
 - The clan calls the worm first, and after that it hunts (his card of 2026-12-23: "Call it, then it hunts"). It hunts by sound. [QANSWERS:8] [QQ:11]
 - PROPOSED (the design): a groundcaller calls the worm, and only where the ground is deep sand. The wind stops, the animals run, the ground shakes three times, and the worm comes up under the groundcaller with wreckage thrown out around it. The worm dives, comes up once more at the loudest place, and leaves; the pause between is the time to snatch salvage. After that first call, noise on deep sand brings it, always after two warnings. The worm is no animal: nobody tames, breeds, sells or kills it. [WORM:7-8] [WORM:28-45] [WORM:49-60]
+- In all seven campaign quests (the Cathedral, the Long Hunger, the Waste Run, the droid theft, the Kyber trade, the man's debt and the eggs) a choice is made by hand and not with a button: "Carry and set down, in all seven". A Jawa picks an object up, walks it to a spot and sets it down, and that spot decides what happens. He can also turn back halfway (his card of 2026-12-27; the words are the card's). [HISWORDS:4075]
+- PROPOSED (an agent's guess): the farmers' question about the kyber stays the one choice that is made in words. [HISWORDS:4075] [QQ:10]
 - **The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]
 
 ## The Cathedral, the Spire and the War Lab
 
 - The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key; it wants the key so that nobody else can open the lab. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69] [LAB:88]
 - The Cathedral's trust has four steps: wary, tolerated, vouched, revealed. No gauge ever shows it. The way down under the plates is a real place that the party walks. [QWORDS:38-40]
-- An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the clan can do nothing, give the surveyors the same boring answers that the Cathedral has always given, or point them at the truth (his card of 2026-09-12). [CONCEAL:153-162] [CONCEAL:287-288]
+- An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the survey is ruled in by his card of 2026-09-12. How the clan does it: "The clan chooses where they drill". The officer hands over three marker stakes, and a Jawa plants them. "In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay." No letter with answers decides it (his card of 2026-12-27; the words are the card's). [CONCEAL:153-162] [CONCEAL:287-288] [HISWORDS:4076]
 - Until the reveal, no text says or hints that the Cathedral is a person, so no request is ever named as the Cathedral's. [CONCEAL:21-24]
-- PROPOSED (the arc's design): the droid enclaves bring its requests, and nobody says who asked them. The same design let the ship ask too; who aboard may speak of a request waits for the restart of the ship's design. [CONCEAL:57] [CONCEAL:121-123]
+- Who asks the clan to help the free droids near the Cathedral: "One of your own droids asks". It "says it heard another one calling", and that ties the clan's droids to the free ones. "A clan with no droids needs another way in", and that way is not ruled (his card of 2026-12-27; the words are the card's). It replaces the older design, in which the enclaves or the ship brought the requests. [HISWORDS:4077]
 - The Helix pass among the old machines as friends through their false genetic make-up. The Cathedral can override that when it chooses to reveal itself, and it can grant the same pass to the player's Jawa. [QWORDS:30-32]
 - The Spire is the Tall Tower of the Forge. The next section has it whole. [GANSWERS:5]
 - The War Lab lies under the Chill. The Assailant landed there in secret, and its scouts infected other regions at once. The Rakata built the lab over the landing and dug a great crater round it to study and contain it. A breach froze the whole place in stasis, and the propane sea filled in over it. [CARDS:255]
@@ -119,11 +124,11 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 ## Quests
 
-- The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:119-122]
-- The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:127-129]
-- A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:137-140]
-- Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:134-135]
-- A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:141-142]
+- The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:125-128]
+- The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:133-135]
+- A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:143-146]
+- Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:140-141]
+- A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:147-148]
 
 ## Keys
 

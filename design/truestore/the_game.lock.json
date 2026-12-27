@@ -273,6 +273,17 @@
    }
   },
   {
+   "statement": "A choice in a campaign quest is a deed too: a Jawa carries a thing to a spot and sets it down, \"in all seven\" quests (his card of 2026-12-27; `the_story.md`). [HISWORDS:4075]",
+   "sources": {
+    "HISWORDS:4075": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#1\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"Carry and set down, in all seven (Recommended)\", \"question\": \"HOW A QUEST CHOICE IS MADE. Today a quest shows a letter on the screen with two or three buttons, and you click one. The plan for the campaign's seven quests has no buttons: you order a Jawa to pick up an object, walk it to a spot on the map and set it down, and that spot decides what happens. Example: a colonist carries a spider egg into a debtor's store shed and sets it down there, or carries silver to his table instead.  Which way should the seven quests work?\", \"picked\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"]], \"options\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"], [\"Carry and set down, in the three biggest\", \"You get: the best three scenes for less building work. You pay: four quests keep letters with buttons, so a player must learn two ways to choose.\"], [\"Carry and set down, plus a letter that explains\", \"You get: a letter that names the object and the possible spots, so nobody misses that there is a choice. It has no buttons. You pay: the player no longer finds the spots alone.\"], [\"Letters with buttons, as now\", \"You get: quests that are quick to play and quick to build. You pay: all seven feel like every other quest in the game.\"]], \"subjects\": [\"the_story\", \"the_game\"], \"about\": \"all seven campaign quests are decided by a thing carried and set down\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A dangerous mechanic is on by default on every map where its conditions hold. Each mechanic has a plain on/off switch in Mod Settings, with no biome in it. (2026-11-21) [HISWORDS:2824]",
    "sources": {
     "HISWORDS:2824": {

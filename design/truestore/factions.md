@@ -48,6 +48,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - They keep slaves for good, and always pay ransom for their own. [FACTIONS:53-55]
 - "Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold." These live in the Rot. (2026-12-24) [HISWORDS:3772]
 - The Hutts press debts and favours on everyone, hard. The clan's debt for the ship is for sale. [FWORDS:57-58] [QWORDS:16-17]
+- Another man's debt is for sale too: a clan that pays it to the Hutts holds it, and "now he owes you" (his card of 2026-12-27; `the_story.md`, "The eggs"). [HISWORDS:4080]
 - The creed of the Hutts: "A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property." And: "The one thing they hate most: someone who owes them nothing or holds nothing over them." (2026-12-25) [HISWORDS:3867]
 - The Kiln was once the most powerful Hutt settlement on the planet. It crossed the wrong syndicate, and a great thermal detonator in a cargo took out the whole area, to this day. [FWORDS:91-93]
 - Slave pits in Hutt lands buy any slave, any beast knocked out, and prisoners, as fodder for the arenas. [XWORDS:33] [XWORDS:36]
@@ -77,6 +78,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## The Free Droid Enclaves
 
 - Battle droids who woke and decided that they belong to themselves. All are escaped droids. They repair each other and cannot build more. [FACTIONS:89-90] [FWORDS:181-183]
+- A town of theirs keeps about a thousand switched-off droid heads on its walls. A few are lit, and "the lit ones have names and voices". They share three working bodies and take turns, and they long to learn how bodies are made (his card of 2026-12-27: "Both: the wall, and a few you know"; the words are the card's). [HISWORDS:4072]
+- They and the moisture farmers say aloud that the trade in droids is slavery. The clan never says it (his card of 2026-12-27; `droids.md`). [HISWORDS:4071]
 - One group lives in the Rust Cathedral: fouling it, worshipping it, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]
 - The other fled into the cold dark of the night side. They make fuel and sell it to the Junkers through long pipes that they must keep running, and it feels to them like having a master again. [FWORDS:151-154]
 - A restraining bolt is slavery to them: every bolt the clan uses, on any droid, costs their goodwill. Wiping a memory is worse to them than killing. [FWORDS:146-147] [FACTIONS:92-93]

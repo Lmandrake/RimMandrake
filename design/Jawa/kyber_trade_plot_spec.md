@@ -130,7 +130,8 @@ The small plot, owner-shaped end to end:
    rendezvous point a caravan must reach with the kyber within a time window.
    Deep-desert register; site template from the existing curated-ruin/site lane
    (`smuggler's cache` is already in the vetted-template library,
-   `desert_world_design.md`). Standard site-quest risk (ambush roll rides the
+   `desert_world_design.md`). **Where it is (owner card, 2026-12-27): "In the long shadow of a great rock".** A ship set
+   down in the shadow is hidden and the farmers stand in danger; a ship in the sun draws the patrol to itself. Standard site-quest risk (ambush roll rides the
    normal system; if anyone authored it, Blackstar or Imperial patrol — they are
    the ones sniffing heat).
 3. **The handoff.** At the site, the kyber leaves with the smugglers **offworld** —

@@ -78,6 +78,11 @@ Service-Record slot; reset only by wipe).
   2026-09-06, ruling 4]. Faction ethics of deformatting: embraced by Junkers,
   Helix, Empire; lobotomy-in-illness (unethical, sometimes necessary) to most
   factions; murder to the Free Droid Enclaves and the Homestead.
+- **What a droid needs is replaced** [owner 2026-12-27, by card]: "Power, and
+  being useful". The needs in the list of tiers above (a sapient's recreation,
+  company and comfort) no longer hold: a droid left idle or given the wrong job
+  goes sour. The clan calls a wipe "washing" and never says slavery; free droids
+  and farmers do. The first droid is "The old scrapyard droid from Andor".
 - **Brains are import-only** [owner 2026-09-06, ruling 6, the standing
   anti-exponential rule]: personality matrices, processors and databanks come
   from off-world makers and can be salvaged from wrecked droids. The Jawa can

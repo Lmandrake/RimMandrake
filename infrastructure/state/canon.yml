@@ -2444,3 +2444,25 @@ arms_rulings_2026_12_27:
   engine_pulse_and_the_clan: 'Picked, 1:21 AM PST: "Ship safe, droids and camp not": what is inside the hull is spared. It replaces "yours too unless shielded" (2026-12-24).'
   archon_warns_the_planet: 'Picked, 1:21 AM PST: "When the first survivor is seen", when the bomb fell after the star drive was taken; at once if no bomb falls.'
   mind_core_motive: 'Picked, 1:21 AM PST: "To see what still works": the founders tested the old ship with a core, to sell working parts.'
+sarlacc_droids_quests_rulings_2026_12_27:
+  src: >
+    Owner, question cards of 2026-12-27, 1:52 to 2:11 AM PST. He picked an option on each and typed no words of his own, so the words in quotation marks
+    are the card's. Whole, with what follows: ANSWERS.md in /home/mandrake/hansolo/concepts/Bestiary, Droidworks and CampaignQuests, each in its last section.
+  sarlacc_and_the_landing_ship: 'Picked: "Yes, and it reaches for the ship": "An arm strikes the hull before it gives up." A shock, and a dent to repair.'
+  shelter_in_a_fed_sarlacc: 'Picked: "Yes, until it gets hungry": the crew counts the days since its meal, or loses people.'
+  offerings_in_a_sarlacc: 'Picked: "Yes, and the owners notice": "Carry one out, and somebody comes for it, or it brings bad luck."'
+  krayt_land: 'Picked: "A den, a round, buried kills, a call". The animal does not change.'
+  first_droid: 'Picked: "The old scrapyard droid from Andor" (B2EMO''s kind), loyal from the first minute. It replaces "a labour droid nobody wants" (2026-12-22).'
+  droid_needs: >
+    Picked: "Power, and being useful": "Left idle or given the wrong job, it goes sour." It replaces company and room as needs (2026-12-22) and
+    every need of a person for a sapient droid (2026-09-06, ruling 4).
+  the_word_slavery: 'Picked: "Never the clan, only others": for the clan a wipe is "washing" and a droid is stock; free droids and farmers say the hard word.'
+  wall_of_heads: 'Picked: "Both: the wall, and a few you know": about a thousand heads, a few lit with names and voices, three bodies in turns.'
+  droid_tone: 'Picked: "Funny, and deeply sad about twice".'
+  old_books_and_games: 'Picked: "Ideas and manners, no names": what came before 2014 lends our droids no name.'
+  quest_choices: 'Picked: "Carry and set down, in all seven" campaign quests.'
+  imperial_survey: 'Picked: "The clan chooses where they drill": three stakes; rust sends them away, a glowing line makes them pay and stay.'
+  who_asks_for_the_free_droids: 'Picked: "One of your own droids asks". It replaces the enclaves and the ship as the ones who ask.'
+  battle_at_the_droid_factory: 'Picked: "A core, but waiting costs you": each core brings a wave, and each hour of waiting adds soldiers, shown on the screen.'
+  secret_meeting: 'Picked: "In the long shadow of a great rock".'
+  a_paid_debt: 'Picked: "The debt: now he owes you": press him for silver over time, ask a favor, or let him go.'

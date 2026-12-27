@@ -110,11 +110,17 @@
 - **Vault dungeons with the owner** (`VAULT_DUNGEON_CONCEPT_1`) — open design
   item.
 - Gravity wells: **the Sarlacc** (its lairs are built now: owner card
-  2026-12-23, "Lairs") and the **They! giant-ant nests** (deep
+  2026-12-23, "Lairs"; it strikes the hull of a ship that lands, shelters a crew
+  that fed it until it gets hungry, and its offerings have owners: owner cards
+  2026-12-27) and the **They! giant-ant nests** (deep
   desert hazard colonies — ⚠️ their faction must be ticked at world creation
   or the ants need a new world).
 
 ## Quests
+
+- **How a choice is made** [owner 2026-12-27, by card]: "Carry and set down, in
+  all seven" campaign quests. The spot where a Jawa sets a thing down decides,
+  and no button on a letter does.
 
 - **"The Claim"** — the v1 quest: something fell; Jawa law says it belongs to
   whoever plants a claim-marker first; someone else is already walking. Wreck,

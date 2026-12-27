@@ -1,6 +1,6 @@
 # The game: what the player plays
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Other pages: `INDEX.md`.
 
 ## The premise
 
@@ -28,6 +28,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Seven questions test every mod, system and reward: is it a parallel ladder; does it remove a limit or impose a dependency; does it scale without end; does it weaken crew composition; does it bypass fuel, space, risk, time, mood or scarcity; can it be reduced to one authored exception; does it make the ship more or less necessary. [CAMPAIGN:43-46]
 - A large library of cosmetic and flavour content is welcome. Only what raises the ceiling of capability gets scrutiny. [CAMPAIGN:47-49]
 - A mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof, food), not by the biome it is in. [PRINCIPLES:14]
+- A choice in a campaign quest is a deed too: a Jawa carries a thing to a spot and sets it down, "in all seven" quests (his card of 2026-12-27; `the_story.md`). [HISWORDS:4075]
 - A dangerous mechanic is on by default on every map where its conditions hold. Each mechanic has a plain on/off switch in Mod Settings, with no biome in it. (2026-11-21) [HISWORDS:2824]
 - A visible effect with no meaning in play is removed. An effect that suggests harm matches a real harm that the player can read. [PRINCIPLES:34] [PRINCIPLES:54]
 - Do not design creatures and plants mainly as warnings: "Too much focus on constant advanced warning... Players arent that into it." (2026-09-29) [HISWORDS:1354]

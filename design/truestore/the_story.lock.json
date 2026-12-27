@@ -36,6 +36,12 @@
     "design/Jawa/reconciled_lore/06_the_ship.md",
     "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
    ]
+  },
+  {
+   "at": "2026-12-27T10:35:03Z",
+   "changed": [
+    "design/Jawa/cathedral_concealment_arc_spec.md"
+   ]
   }
  ],
  "statements": [
@@ -462,6 +468,17 @@
    }
   },
   {
+   "statement": "In that battle a Jawa puts three metal cores into their holders by hand. Each core brings the next wave of the Empire, and \"the Empire brings more soldiers for each hour you wait\", which \"must be shown clearly on the screen\". With the third core the line starts, and the first new droid walks out (his card of 2026-12-27: \"A core, but waiting costs you\"; the words are the card's). [HISWORDS:4078]",
+   "sources": {
+    "HISWORDS:4078": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#2\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"A core, but waiting costs you\", \"question\": \"THE BATTLE AT THE DROID FACTORY. The last battle of the droid story is fought inside an old foundry. Its machine line needs three metal cores, each put into its own holder. The Empire attacks in waves while this happens. When the third core is in, the line starts and the first new droid walks out. What makes the next wave come?\", \"picked\": [[\"A core, but waiting costs you\", \"You get: the first option, except that the Empire brings more soldiers for each hour you wait. You pay: one more rule, which must be shown clearly on the screen.\"]], \"options\": [[\"A Jawa putting in the next core (Recommended)\", \"You get: control. Put the cores in fast for a short, hard battle, or slowly for a long one with time to patch wounds. You pay: a patient player can drag it out. Recommended because a Jawa's hand should start that line.\"], [\"A clock of half a day\", \"You get: steady pressure. The furnaces light one after another whether you are ready or not. You pay: the player only holds the walls and waits.\"], [\"A core, but waiting costs you\", \"You get: the first option, except that the Empire brings more soldiers for each hour you wait. You pay: one more rule, which must be shown clearly on the screen.\"]], \"subjects\": [\"the_story\"], \"about\": \"each core at the droid factory brings a wave, and waiting adds soldiers\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]",
    "sources": {
     "QWORDS:44-48": {
@@ -489,6 +506,17 @@
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE FARMERS' QUESTION | believed until found out, tone only, or as now | he picked \"Believed, until found out\" | `DIGEST_Kyber.md` stage 5a; bar 10 |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three farmers who secretly resist the Empire collect a gift of crystals \"In the long shadow of a great rock\", since this world has no night. A ship set down in the shadow is hidden, \"but the farmers stand in danger; land in the sun and the patrol comes to you\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4079]",
+   "sources": {
+    "HISWORDS:4079": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#3\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"In the long shadow of a great rock (Recommended)\", \"question\": \"A SECRET MEETING WITH NO NIGHT. Three farmers who secretly resist the Empire want to collect a gift of crystals from the clan. Imperial patrols must not see it. On the day side of this planet the sun never sets. Where do you meet?\", \"picked\": [[\"In the long shadow of a great rock (Recommended)\", \"You get: a real choice when you land. Set the ship in the shadow and you are hidden, but the farmers stand in danger; land in the sun and the patrol comes to you. You pay: a special map to build. Recommended because only this world has such shadows.\"]], \"options\": [[\"In the long shadow of a great rock (Recommended)\", \"You get: a real choice when you land. Set the ship in the shadow and you are hidden, but the farmers stand in danger; land in the sun and the patrol comes to you. You pay: a special map to build. Recommended because only this world has such shadows.\"], [\"Inside a dust storm\", \"You get: figures stepping out of blowing sand. You pay: you must wait for the right weather, perhaps for days.\"], [\"On the night side\", \"You get: true darkness. You pay: a long, cold flight, and the meeting looks like any other night map.\"], [\"In the open, at a busy market\", \"You get: a handover under the Empire's nose, hidden among ordinary trade. You pay: a crowded town map, and soldiers who must react if it goes wrong.\"]], \"subjects\": [\"the_story\"], \"about\": \"the farmers meet the clan in the long shadow of a great rock\"}"
      ]
     }
    }
@@ -549,6 +577,17 @@
       "   one black-market kind can stock it, leak-checked at build against every live TraderKindDef.",
       "6. **Total deniability CONFIRMED.** An undiscovered egg assassination costs zero goodwill with",
       "   the target's faction; only your own ideoligion ever knows."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the same Hutt quest the clan can pay the man's debt, and then the debt is the clan's: \"now he owes you\". He is \"a man you can press for silver over time, ask for a favor, or let go\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4080]",
+   "sources": {
+    "HISWORDS:4080": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#4\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"The debt: now he owes you (Recommended)\", \"question\": \"PAYING A MAN'S DEBT. A Hutt crime lord hires the clan to collect from a man who owes him. You can attack the man, warn him, harm him in secret, or pay the Hutt yourself. You ruled that with the Hutts \\\"The debt is for sale\\\". If the clan pays, what does it get?\", \"picked\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"]], \"options\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"], [\"Only his thanks\", \"You get: a clean, good deed. You pay: silver for almost nothing, so few players will choose it twice.\"], [\"The man himself joins\", \"You get: a new colonist who works off what he owes, then stays or leaves. You pay: it looks a lot like owning him, and your Jawa clan gets a stranger aboard.\"]], \"subjects\": [\"the_story\", \"factions\"], \"about\": \"a clan that pays a man's debt to the Hutts holds that debt\"}"
      ]
     }
    }
@@ -636,6 +675,34 @@
    }
   },
   {
+   "statement": "In all seven campaign quests (the Cathedral, the Long Hunger, the Waste Run, the droid theft, the Kyber trade, the man's debt and the eggs) a choice is made by hand and not with a button: \"Carry and set down, in all seven\". A Jawa picks an object up, walks it to a spot and sets it down, and that spot decides what happens. He can also turn back halfway (his card of 2026-12-27; the words are the card's). [HISWORDS:4075]",
+   "sources": {
+    "HISWORDS:4075": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#1\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"Carry and set down, in all seven (Recommended)\", \"question\": \"HOW A QUEST CHOICE IS MADE. Today a quest shows a letter on the screen with two or three buttons, and you click one. The plan for the campaign's seven quests has no buttons: you order a Jawa to pick up an object, walk it to a spot on the map and set it down, and that spot decides what happens. Example: a colonist carries a spider egg into a debtor's store shed and sets it down there, or carries silver to his table instead.  Which way should the seven quests work?\", \"picked\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"]], \"options\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"], [\"Carry and set down, in the three biggest\", \"You get: the best three scenes for less building work. You pay: four quests keep letters with buttons, so a player must learn two ways to choose.\"], [\"Carry and set down, plus a letter that explains\", \"You get: a letter that names the object and the possible spots, so nobody misses that there is a choice. It has no buttons. You pay: the player no longer finds the spots alone.\"], [\"Letters with buttons, as now\", \"You get: quests that are quick to play and quick to build. You pay: all seven feel like every other quest in the game.\"]], \"subjects\": [\"the_story\", \"the_game\"], \"about\": \"all seven campaign quests are decided by a thing carried and set down\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's guess): the farmers' question about the kyber stays the one choice that is made in words. [HISWORDS:4075] [QQ:10]",
+   "sources": {
+    "HISWORDS:4075": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#1\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"Carry and set down, in all seven (Recommended)\", \"question\": \"HOW A QUEST CHOICE IS MADE. Today a quest shows a letter on the screen with two or three buttons, and you click one. The plan for the campaign's seven quests has no buttons: you order a Jawa to pick up an object, walk it to a spot on the map and set it down, and that spot decides what happens. Example: a colonist carries a spider egg into a debtor's store shed and sets it down there, or carries silver to his table instead.  Which way should the seven quests work?\", \"picked\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"]], \"options\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"], [\"Carry and set down, in the three biggest\", \"You get: the best three scenes for less building work. You pay: four quests keep letters with buttons, so a player must learn two ways to choose.\"], [\"Carry and set down, plus a letter that explains\", \"You get: a letter that names the object and the possible spots, so nobody misses that there is a choice. It has no buttons. You pay: the player no longer finds the spots alone.\"], [\"Letters with buttons, as now\", \"You get: quests that are quick to play and quick to build. You pay: all seven feel like every other quest in the game.\"]], \"subjects\": [\"the_story\", \"the_game\"], \"about\": \"all seven campaign quests are decided by a thing carried and set down\"}"
+     ]
+    },
+    "QQ:10": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
+     "text": [
+      "| THE FARMERS' QUESTION | believed until found out, tone only, or as now | he picked \"Believed, until found out\" | `DIGEST_Kyber.md` stage 5a; bar 10 |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]",
    "sources": {
     "ARCS:58-62": {
@@ -694,7 +761,7 @@
    }
   },
   {
-   "statement": "An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the clan can do nothing, give the surveyors the same boring answers that the Cathedral has always given, or point them at the truth (his card of 2026-09-12). [CONCEAL:153-162] [CONCEAL:287-288]",
+   "statement": "An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the survey is ruled in by his card of 2026-09-12. How the clan does it: \"The clan chooses where they drill\". The officer hands over three marker stakes, and a Jawa plants them. \"In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay.\" No letter with answers decides it (his card of 2026-12-27; the words are the card's). [CONCEAL:153-162] [CONCEAL:287-288] [HISWORDS:4076]",
    "sources": {
     "CONCEAL:153-162": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
@@ -708,14 +775,20 @@
       "(kyber K2 precedent): protecting it scrubs no Imperial Heat — the Empire's",
       "suspicion of the *player* is not the Cathedral's ledger.",
       "",
-      "## 5. The reveal — how massive, how deep"
+      "**How it is done (owner card, 2026-12-27; it replaces the text and menu of (b) and (c)): \"The clan chooses where they"
      ]
     },
     "CONCEAL:287-288": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
-      "  the arc's build.",
-      "- **A4 — RULED (2026-09-12): IN.** The survey-misdirection quest beat is built —"
+      "  outcome.** Full Imperial discovery is buildable and ends the relationship in",
+      "  the §GM catastrophe register (\"a losing battle\"). ⇒ SUPERSEDES this spec's"
+     ]
+    },
+    "HISWORDS:4076": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#2\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"The clan chooses where they drill (Recommended)\", \"question\": \"FOOLING THE IMPERIAL SURVEY. An Imperial shuttle lands on the rust plain beside the Rust Cathedral. Its officer wants to drill three holes to see if the ground is worth taking. If a drill hits something good, the Empire builds a garrison there and your free scavenging on the plain ends. The clan wants the drills to hit nothing but rust. How does the clan manage that?\", \"picked\": [[\"The clan chooses where they drill (Recommended)\", \"The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.\"]], \"options\": [[\"The clan chooses where they drill (Recommended)\", \"The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.\"], [\"A Jawa swaps the drilled samples\", \"The officer drills where he likes and piles the drilled rock beside the shuttle. A Jawa sneaks up and trades it for junk. You get: a theft scene. You pay: sneaking must be built, and so must what happens when the Jawa is caught.\"], [\"A letter with three buttons\", \"The officer asks what is here, and you click one of three answers. This is built and works today. You pay: no Jawa walks anywhere, and nobody looks at the ground.\"], [\"Any trick that works\", \"Stakes in rust, swapped samples, a stolen drill or a dead officer all count, because only the drilled rock decides. You get: freedom to scheme. You pay: the most building and testing of the four.\"]], \"subjects\": [\"the_story\", \"biome_rust_cathedral\"], \"about\": \"the clan plants the stakes where the Imperial survey drills\"}"
      ]
     }
    }
@@ -735,20 +808,12 @@
    }
   },
   {
-   "statement": "PROPOSED (the arc's design): the droid enclaves bring its requests, and nobody says who asked them. The same design let the ship ask too; who aboard may speak of a request waits for the restart of the ship's design. [CONCEAL:57] [CONCEAL:121-123]",
+   "statement": "Who asks the clan to help the free droids near the Cathedral: \"One of your own droids asks\". It \"says it heard another one calling\", and that ties the clan's droids to the free ones. \"A clan with no droids needs another way in\", and that way is not ruled (his card of 2026-12-27; the words are the card's). It replaces the older design, in which the enclaves or the ship brought the requests. [HISWORDS:4077]",
    "sources": {
-    "CONCEAL:57": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+    "HISWORDS:4077": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "| 1 | **TOLERATED** | The Utinni's vouching has been accepted on probation. Manners are being graded. First mission offers (against the Assailant register, per `03_deep_history.md`) arrive through droid/enclave channels — never attributed to the Cathedral. | sustained good conduct on Cathedral ground + Regard floor |"
-     ]
-    },
-    "CONCEAL:121-123": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
-     "text": [
-      "- **Missions and boons**: offered as quests/letters through enclave and Utinni",
-      "  channels — pre-reveal, always deniably sourced (\"the enclaves ask...\", \"the",
-      "  Utinni insists...\"); the Cathedral is never the named quest-giver until stage 3."
+      "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#1\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"One of your own droids asks\", \"question\": \"WHO ASKS FOR HELP. You said the clan wins the Rust Cathedral's favor \\\"by helping the free droids that have become its favored pets\\\". So a quest starts when some free droid near the Cathedral is in trouble, for example buried or hunted. You did not say who tells the clan about it.  Who does?\", \"picked\": [[\"One of your own droids asks\", \"You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.\"]], \"options\": [[\"A free droid walks up and asks (Recommended)\", \"You get: a visitor at your ship with a face and a problem, while the Cathedral says nothing. You pay: the player may never notice that the Cathedral is the one being pleased. Recommended because it follows your words and gives no secret away.\"], [\"One of the nine gods asks\", \"You get: a god at the shrine who wants it done for his own reason. You pay: the gods and the Cathedral look like friends, though they should be rivals.\"], [\"Nobody asks\", \"You get: a droid in trouble on the map, and the clan helps it or walks past. It is the most honest kindness. You pay: many players will walk past and never learn what they missed.\"], [\"One of your own droids asks\", \"You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.\"]], \"subjects\": [\"the_story\", \"droids\", \"biome_rust_cathedral\"], \"about\": \"one of the clan's own droids asks for help for the free droids\"}"
      ]
     }
    }
@@ -1511,9 +1576,9 @@
    }
   },
   {
-   "statement": "The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:119-122]",
+   "statement": "The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:125-128]",
    "sources": {
-    "ARCS:119-122": {
+    "ARCS:125-128": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "- **\"The Claim\"** — the v1 quest: something fell; Jawa law says it belongs to",
@@ -1525,9 +1590,9 @@
    }
   },
   {
-   "statement": "The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:127-129]",
+   "statement": "The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:133-135]",
    "sources": {
-    "ARCS:127-129": {
+    "ARCS:133-135": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "  - **The reward rule:** the haul holds exactly one item of a category the",
@@ -1538,9 +1603,9 @@
    }
   },
   {
-   "statement": "A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:137-140]",
+   "statement": "A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:143-146]",
    "sources": {
-    "ARCS:137-140": {
+    "ARCS:143-146": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "  - **The salvage rumour**: a scrap of plate with coordinates scratched on it;",
@@ -1552,9 +1617,9 @@
    }
   },
   {
-   "statement": "Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:134-135]",
+   "statement": "Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:140-141]",
    "sources": {
-    "ARCS:134-135": {
+    "ARCS:140-141": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "  - **Every quest we author can be offered to a clan aboard the ship**",
@@ -1564,9 +1629,9 @@
    }
   },
   {
-   "statement": "A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:141-142]",
+   "statement": "A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:147-148]",
    "sources": {
-    "ARCS:141-142": {
+    "ARCS:147-148": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "- **Strangers are situations** — vanilla joiner events stay ON; the clan",

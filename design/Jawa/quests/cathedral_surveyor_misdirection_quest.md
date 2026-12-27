@@ -1,5 +1,9 @@
 # Quest spec — the surveyor misdirection ("Boring Answers")
 
+> **The answers by letter are replaced (owner card, 2026-12-27): "The clan chooses where they drill".** The officer hands
+> over three marker stakes, a Jawa plants them, and what lies under each stake decides. The design that follows:
+> HanSolo `concepts/CampaignQuests/DEEP_PASS.md` section 1. What this page says of the motive and the knowledge gate stands.
+
 **Item lineage:** the survey-misdirection beat of `CATHEDRAL_PLAYER_CONCEALMENT_ARC_1`
 (`design/Jawa/cathedral_concealment_arc_spec.md` §4), **RULED IN by CARD A4,
 2026-09-12** — "the one place the player actively practices concealment rather

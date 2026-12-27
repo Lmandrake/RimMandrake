@@ -15,6 +15,8 @@ The cases stand in rank: those that change what a player sees come first. Each r
 | 7 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
 | 8 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
 | 9 | The name of the Director of the Helix | which name and which person leads the Helix | picked by the run that recorded his cards, 2026-12-27 |
+| 10 | Does a crew that shelters in a sarlacc come out changed | whether a night in the shelter costs a Jawa something for life | picked by the run that recorded his cards, 2026-12-27 |
+| 11 | Does HK-47's rifle keep its name | the name on one trophy | picked by the run that recorded his cards, 2026-12-27 |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -51,6 +53,20 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - His card of 2026-12-27 settled the species only: "An Arkanian" (`design/truestore/his_words/words.jsonl`, toolu_017ex7hhpcELqVnjQMdyWCp6#1).
 - **Pick** (picked by the run that recorded his cards, 2026-12-27). The leader of the faction is Ko Saiyan, now an Arkanian: it is the older name, and the game's own leader carries it. Ynnu Sorne-Ehr stays in the cast under another title, such as the head of one house.
 - **The question for him.** Is the Director Ko Saiyan, or is the old Arkanian woman Ynnu Sorne-Ehr the Director?
+
+## Does a crew that shelters in a sarlacc come out changed
+
+- **One side.** His words of 2026-09-02: "Returning from "that place" leaves you permanently changed." (`design/truestore/his_words/words.jsonl`, concept:Bestiary/WORDS:30.w1).
+- **The other side.** His card of 2026-12-27: the crew may shelter in a fed sarlacc "until it gets hungry". On the same card he passed over the option "Yes, and it changes the sleepers" (`design/truestore/his_words/words.jsonl`, toolu_01C3CSbBcH2mhm5SJ4NZQPtN#2).
+- **Pick** (picked by the run that recorded his cards, 2026-12-27). Who shelters and leaves in time comes out as before. Whoever the sarlacc took, or whoever was still below when it grew hungry and lived, is changed for good.
+- **The question for him.** Does a quiet night inside a fed sarlacc change a Jawa for life, or only being taken by it?
+
+## Does HK-47's rifle keep its name
+
+- **One side.** His card of 2026-12-27, 2:03 AM PST: the books and games from before 2014 lend "Ideas and manners, no names" (`design/truestore/his_words/words.jsonl`, toolu_01D8SVGs8gBPow7MEkaTSEbZ#2). HK-47 is a name out of such a game.
+- **The other side.** His card of 12:32 AM PST the same night made the named guns trophies, and the card of 2:03 AM named "HK-47's rifle, which you just made a trophy" in an option that he passed over.
+- **Pick** (picked by the run that recorded his cards, 2026-12-27). The card of 2:03 AM speaks of droids. The rifle keeps its name as a trophy, and no droid is called HK-47.
+- **The question for him.** May a trophy on the wall carry a famous old name, or do the names from the old games go from things too?
 
 ## Do the ship's guns spoil the drive inside the Rot's giant
 

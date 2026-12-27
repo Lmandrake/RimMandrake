@@ -452,6 +452,63 @@
    }
   },
   {
+   "statement": "When the ship lands near a sarlacc, it rises and reaches for the ship: \"the ship is the biggest meal it ever felt. An arm strikes the hull before it gives up.\" The crew has a shock and a dent to repair (his card of 2026-12-27; the words are the card's). [HISWORDS:4065]",
+   "sources": {
+    "HISWORDS:4065": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01C3CSbBcH2mhm5SJ4NZQPtN#1\", \"at\": \"2026-12-27T09:52:31Z\", \"kind\": \"card\", \"words\": \"Yes, and it reaches for the ship\", \"question\": \"THE SARLACC AND YOUR SHIP. You asked for \\\"wildly animated sarlacc emergence\\\". The sarlacc is a buried giant with only its mouth in the sand, and a landing ship is the loudest noise in the desert.  Does it rise when the ship lands near it?\", \"picked\": [[\"Yes, and it reaches for the ship\", \"Why: the ship is the biggest meal it ever felt. An arm strikes the hull before it gives up. Gives: a shock and a dent to repair. Costs: some players will feel punished for landing.\"]], \"options\": [[\"Yes, one time (Recommended)\", \"Why: a thing this fine should be seen. It comes up with all its arms, tastes the air and sinks, and nobody is hurt. Costs: no surprise left when you find it on foot. Recommended because everybody sees the best moment, and it is a fair warning.\"], [\"Yes, and it reaches for the ship\", \"Why: the ship is the biggest meal it ever felt. An arm strikes the hull before it gives up. Gives: a shock and a dent to repair. Costs: some players will feel punished for landing.\"], [\"No, you find it by walking\", \"Why: the first movement is the one that takes somebody. Gives: real terror. Costs: many players will never see it rise.\"]], \"subjects\": [\"creatures\", \"the_ship\"], \"about\": \"a sarlacc rises when the ship lands, and an arm strikes the hull\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crew may shelter inside a sarlacc that it has fed, \"until it gets hungry\": \"The crew must count the days since its meal, and leave in time\", or it loses people (his card of 2026-12-27; the words are the card's). [HISWORDS:4066]",
+   "sources": {
+    "HISWORDS:4066": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01C3CSbBcH2mhm5SJ4NZQPtN#2\", \"at\": \"2026-12-27T09:52:31Z\", \"kind\": \"card\", \"words\": \"Yes, until it gets hungry\", \"question\": \"SLEEPING IN A SARLACC. A young one that has just eaten lies still. Inside it is dry and cool, and nothing attacks. May the crew take shelter there?\", \"picked\": [[\"Yes, until it gets hungry\", \"Why: shelter should be a gamble. The crew must count the days since its meal, and leave in time. Gives: dread and a use at once. Costs: players will lose people to a wrong count.\"]], \"options\": [[\"Yes, and it changes the sleepers (Recommended)\", \"Why: a monster becomes a strange neighbor worth feeding. Those who sleep there never panic again, and can never run again. Costs: it may start to feel too friendly. Recommended because both the gift and the price last a lifetime.\"], [\"Yes, with no change\", \"Why: a hiding place in a storm or a raid. Gives: something useful, easy to build. Costs: soon it is ordinary.\"], [\"Yes, until it gets hungry\", \"Why: shelter should be a gamble. The crew must count the days since its meal, and leave in time. Gives: dread and a use at once. Costs: players will lose people to a wrong count.\"], [\"No, always a place of dread\", \"Why: the beast stays a horror. Gives: nothing to build. Costs: a great story is not told.\"]], \"subjects\": [\"creatures\"], \"about\": \"a fed sarlacc shelters the crew until it gets hungry\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's guess): a crew that shelters and leaves in time is not changed for good. The words of 2026-09-02 speak of those whom the sarlacc took, and on 2026-12-27 he passed over the option that shelter \"changes the sleepers\". [YWORDS:30-31] [HISWORDS:4066]",
+   "sources": {
+    "YWORDS:30-31": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - Someone climbs out: \"This must simply be true. Returning from \"that place\" leaves you permanently changed. Come up",
+      "    with many such explanations as to how, all disturbing and interesting.\""
+     ]
+    },
+    "HISWORDS:4066": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01C3CSbBcH2mhm5SJ4NZQPtN#2\", \"at\": \"2026-12-27T09:52:31Z\", \"kind\": \"card\", \"words\": \"Yes, until it gets hungry\", \"question\": \"SLEEPING IN A SARLACC. A young one that has just eaten lies still. Inside it is dry and cool, and nothing attacks. May the crew take shelter there?\", \"picked\": [[\"Yes, until it gets hungry\", \"Why: shelter should be a gamble. The crew must count the days since its meal, and leave in time. Gives: dread and a use at once. Costs: players will lose people to a wrong count.\"]], \"options\": [[\"Yes, and it changes the sleepers (Recommended)\", \"Why: a monster becomes a strange neighbor worth feeding. Those who sleep there never panic again, and can never run again. Costs: it may start to feel too friendly. Recommended because both the gift and the price last a lifetime.\"], [\"Yes, with no change\", \"Why: a hiding place in a storm or a raid. Gives: something useful, easy to build. Costs: soon it is ordinary.\"], [\"Yes, until it gets hungry\", \"Why: shelter should be a gamble. The crew must count the days since its meal, and leave in time. Gives: dread and a use at once. Costs: players will lose people to a wrong count.\"], [\"No, always a place of dread\", \"Why: the beast stays a horror. Gives: nothing to build. Costs: a great story is not told.\"]], \"subjects\": [\"creatures\"], \"about\": \"a fed sarlacc shelters the crew until it gets hungry\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What people threw into a sarlacc can be dug out, \"and the owners notice\": \"some things were thrown in for a reason. Carry one out, and somebody comes for it, or it brings bad luck\" (his card of 2026-12-27; the words are the card's). Throwing a thing in stays \"A rite of offering and forgetting.\" [HISWORDS:4067] [HISWORDS:572]",
+   "sources": {
+    "HISWORDS:4067": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01C3CSbBcH2mhm5SJ4NZQPtN#3\", \"at\": \"2026-12-27T09:52:31Z\", \"kind\": \"card\", \"words\": \"Yes, and the owners notice\", \"question\": \"WHAT OTHERS THREW IN. You said of throwing things into a sarlacc: \\\"A rite of offering and forgetting. I like it for that.\\\" May the crew dig up what other people wanted forgotten?\", \"picked\": [[\"Yes, and the owners notice\", \"Why: some things were thrown in for a reason. Carry one out, and somebody comes for it, or it brings bad luck. Gives: small quests with a sting. Costs: more building work than the lines alone.\"]], \"options\": [[\"Yes, each with a line of story (Recommended)\", \"Why: Jawa live on what others throw away. A blade somebody wanted gone, a sealed box. Costs: \\\"forgetting\\\" is no longer for ever, and somebody must write the lines. Recommended because another person's secret is the best find of all.\"], [\"Yes, and the owners notice\", \"Why: some things were thrown in for a reason. Carry one out, and somebody comes for it, or it brings bad luck. Gives: small quests with a sting. Costs: more building work than the lines alone.\"], [\"Only silver and old valuables\", \"Why: it rewards the danger in the simplest way. Costs: it tells the player nothing.\"], [\"No, thrown in is gone\", \"Why: your sentence stands whole. Costs: the deepest room is emptier.\"]], \"subjects\": [\"creatures\"], \"about\": \"offerings may be dug out of a sarlacc, and some have an owner or bring bad luck\"}"
+     ]
+    },
+    "HISWORDS:572": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Bestiary/WORDS:25.0\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Seems more like a religious ceremony. A rite of offering and forgetting. I like it for that.\", \"subjects\": [\"creatures\", \"nine_gods\"], \"about\": \"throwing evidence to the sarlacc is a rite of offering\", \"context\": \"His note on the idea of throwing evidence into the sarlacc.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The inside of a living sarlacc has at least three rooms, from top to bottom: the press, the gallery, the reservoir. In the reservoir living people wait on the shore, and there is a pearl, the size of a fist. [BESTIARYANSWERS:5] [BELOW:9-18]",
    "sources": {
     "BESTIARYANSWERS:5": {
@@ -587,6 +644,17 @@
       "        <li>questDescription->The Deep Desert tribes and a Jawa salvage crew have the same story: a greater krayt dragon lairs in the stone to the [denCompass] of your land, and everyone who took the water road past it has paid something.\\n\\n[asker_nameDef] of [faction_name] asks you to clear the den. It will not come out for nothing: bait it with a bantha or an eopie, call it with a drumming thumper, and put charges in the tunnels before you go in. When it is dead the den is yours, a cool dry cave with a drip in the dark, and the tribes will have their road back.\\n\\nYou have [timeLimit_duration] to do it.</li>",
       "      </rulesStrings>",
       "    </questDescriptionRules>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The krayt dragon has a land of its own: \"A den, a round, buried kills, a call\". Other beasts keep out of its round, old kill mounds can be dug up, and a recorded call \"drives raiders away and sometimes brings a real dragon\". The buried kills are this game's own and not from the films. The animal does not change (his card of 2026-12-27; the words are the card's). [HISWORDS:4068]",
+   "sources": {
+    "HISWORDS:4068": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01C3CSbBcH2mhm5SJ4NZQPtN#4\", \"at\": \"2026-12-27T09:52:31Z\", \"kind\": \"card\", \"words\": \"A den, a round, buried kills, a call (Recommended)\", \"question\": \"THE DRAGON'S LAND. The krayt dragon itself does not change: \\\"Keep the giant Krayt dragon just as it is\\\". Should the land around its den become special?\", \"picked\": [[\"A den, a round, buried kills, a call (Recommended)\", \"Why: a deadly neighbor becomes useful. Other beasts keep out, old kill mounds can be dug up, and a recorded call drives raiders away and sometimes brings a real dragon. Costs: the most work, and the buried kills are not from the films. Recommended because recording that call is just what a Jawa would do.\"]], \"options\": [[\"A den, a round, buried kills, a call (Recommended)\", \"Why: a deadly neighbor becomes useful. Other beasts keep out, old kill mounds can be dug up, and a recorded call drives raiders away and sometimes brings a real dragon. Costs: the most work, and the buried kills are not from the films. Recommended because recording that call is just what a Jawa would do.\"], [\"Only the recorded call\", \"Why: it comes straight from the first film. Gives: the best part for little work. Costs: the land round the den stays ordinary.\"], [\"The call, and a dragon in a dead sarlacc\", \"Why: both come from Star Wars, and the second is a terrible surprise for a crew that climbs into an empty pit. Costs: the den itself is still plain.\"], [\"Nothing new\", \"Why: it has its den, and it is loved as it is. Gives: no work and no risk to it. Costs: the only thing to do with it is fight or flee.\"]], \"subjects\": [\"creatures\"], \"about\": \"the krayt dragon has a den, a round, buried kills and a call\"}"
      ]
     }
    }

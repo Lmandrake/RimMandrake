@@ -1,6 +1,6 @@
 # Droids
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Who fields droids is in `factions.md`; the theft of the knowledge to build them is in `the_story.md`; ion weapons are in `technology_and_arms.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Who fields droids is in `factions.md`; the theft of the knowledge to build them is in `the_story.md`; ion weapons are in `technology_and_arms.md`. Other pages: `INDEX.md`.
 
 ## What a droid is
 
@@ -29,11 +29,16 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## Minds
 
 - Four grades of mind. A blank droid waits and needs nothing. A mindless droid does low work and needs nothing. A programmable droid has complex skills and a mood, and no need of joy, beauty or comfort. A sapient droid has a full inner life. [DROIDS:72-77] [DWORDS:31]
-- A sapient droid has morale and breakdowns, rare skills, quirks good and bad, friendships (also with droids that are not sapient), and it rebels if it gets too little maintenance and recreation. [DWORDS:49]
+- What a droid needs: "Power, and being useful". "A droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has." So no droid needs joy, comfort, beauty, company or a room. This replaces the older answers that gave a sapient droid every need of a person (his card of 2026-12-27; the words are the card's). [HISWORDS:4070]
+- PROPOSED (an agent's guess): the need to be useful belongs to droids that have a mind; a blank or mindless one needs only power. [HISWORDS:4070] [DROIDS:72-77]
+- A sapient droid has morale and breakdowns, rare skills, quirks good and bad, friendships (also with droids that are not sapient), and it rebels if it is mistreated. His words of 2026-08-29 named too little maintenance and recreation as the mistreatment; since the card of 2026-12-27 what sours a droid is idleness or the wrong job. [DWORDS:49] [HISWORDS:4070]
 - Brains are never made on this world. Personality matrices, processors and databanks are imported from the great makers or salvaged from wrecks. Hacking them is close to impossible. A damaged brain is still used, quirks and all, because it is rare. [DWORDS:33]
 - A wipe makes the droid the player's. It clears relations and social ties. What it does to skills and quirks is under the later answers at the end of this page. [DWORDS:58]
 - A wipe is severe: seven bad days in which the droid bumps into walls, relearns its body and forgets what it was doing. Often it leaves a hardware quirk for good, and quirks only pile up. [DWORDS:34]
 - Some factions embrace wiping (the Junkers, the Helix, the Empire). Most hold it wrong and sometimes needed, like a lobotomy. The free droids and the moisture farmers hold it to be murder. [DWORDS:59]
+- The clan never calls any of it slavery: "for the Jawa a wipe is "washing" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone" (his card of 2026-12-27; the words are the card's). [HISWORDS:4071]
+- How funny they are: "Funny, and deeply sad about twice", the films' own mix. "Droids squabble, get lost and faint, and once one stays by a dead Jawa's bed" (his card of 2026-12-27; the words are the card's). [HISWORDS:4073]
+- The Star Wars books and games from before 2014 lend our droids "Ideas and manners, no names": a droid may call people "meatbags", and none bears a famous old name (his card of 2026-12-27; the words are the card's). [HISWORDS:4074]
 - A wild droid works for itself. Some look for a master and join at once; others flee or resist. [DWORDS:48]
 
 ## The found droid
@@ -42,9 +47,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A found droid's story may be its last order, a locked memory, an owner who wants it back, or only its manners. An owner comes when the droid remembers him and got a signal out. Only manners are left when its memory is so damaged that it needs a wipe. [DWORDS:18]
 - A droid can be as rich as a colonist and richer: real skills, leanings and perks that can be had no other way, hooks into odd turns of plot, deep knowledge of trade with one faction or of one technology. [DWORDS:18]
 - Most finds are parts. Many droids are dead, and about one in four can wake. Six written legends lie hidden among the wrecks; they come after the first version (his card of 2026-12-22). [DWORDS:21] [HISWORDS:3516]
-- The first droid of the game is a labour droid that nobody wants. [DWORDS:23]
+- The first droid of the game is "The old scrapyard droid from Andor", of B2EMO's kind: "low and wide, tows wreckage and must charge often. It is made for scavengers", and "it is loyal from the first minute". It replaces "a labour droid nobody wants", his pick of 2026-12-22 (his card of 2026-12-27; the words are the card's). [HISWORDS:4069]
 - A droid that only beeps is understood once a translator earns the words. [DWORDS:22]
-- A crew does not keep thirty droids, because machines eat machines and droids need company and a little room of their own; without it they go odd faster. [DWORDS:20]
+- A crew does not keep thirty droids, because machines eat machines: parts wear out, and good ones come only from other droids. His second reason of 2026-12-22, company and a little room of their own, ended as a need on 2026-12-27. [DWORDS:20] [HISWORDS:4070]
+- PROPOSED (an agent's guess): the second reason is now work. Thirty droids do not all find something useful to do. [HISWORDS:4070]
 - A Jawa who has seen a droid do something that nobody ordered three times names it, and then it is of the house; the player can also set Keep. It may still be sold, with a scene, ten bad days for its Jawa and less trust from the others. About one sold droid in five is heard of again, for good or bad. (his cards of 2026-12-24) [HISWORDS:3758]
 - The clan deals in droids, and they are stock with a soul: each find gets a number and a price, and the clan sells it, works it or strips it. The pain is to sell one that you know. (his card of 2026-12-24) [HISWORDS:3754]
 - A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. Battle droids and protocol droids take orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]
@@ -55,7 +61,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - There are repair benches, benches that build modules, and harnesses for reassembly. There is no automatic factory and no repair kit. [DWORDS:70-71]
 - The first place for droid work is a spot on the ground: "Instead of a "work cloth" it should just be a "droid spot" that can be configured to work on droids in primitive conditions." Much better versions, such as repair bays, desks and benches, come later. (2026-12-24) [HISWORDS:3734]
 - Droids recharge; they do not eat. A fighting droid charges about once a day, and a protocol droid can go a month. Charging shows as sparks and small lightning, and a charging room as a soft pulsing glow. [DWORDS:64-66]
-- Droids want maintenance: oil baths and cleaning. Sapient droids also want company and recreation. [DWORDS:67]
+- Droids get maintenance: oil baths and cleaning. Company and recreation are no longer needs of a sapient droid (his card of 2026-12-27). [DWORDS:67] [HISWORDS:4070]
 - People bring their broken droids to the clan's shop for repair. [DWORDS:101]
 - The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:97]
 - Modules are loot. The clan can make them only at a grossly lower grade. [DWORDS:35]
@@ -66,13 +72,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## Capture and the bolt
 
 - A droid is captured by hand and up close with a data spike. A spike is used up, and is made for one faction's droids by destroying a damaged head of that faction. [DWORDS:60]
-- No precise electronic attack exists: droids are hardened against signals from outside. [DROIDS:88-90]
+- No precise electronic attack exists: droids are hardened against signals from outside. [DROIDS:93-95]
 - The restraining bolt is a great matter. It ends rebellion, stops the droid's social life, takes away the gains of its experience, and depresses those near it. [DWORDS:57]
 - A bolt does not give a colonist's control: a bolted droid has no Work tab, no draft and no right-click orders. A Jawa who carries the caller and stands within about 25 cells can only tell it to halt, to come, or to go to a post and work or guard there. [DROIDWORKSANSWERS:16-18] [DROIDWORKSANSWERS:47] [DROIDWORKSANSWERS:51]
 - Left alone, a bolted droid does its own built-in job, hauling and cleaning, nearest first and a little slowly, with no judgment and no gifts. A simple droid gains little from a bolt. [DROIDWORKSANSWERS:48]
 - A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]
 - Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:102]
-- Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:101]
+- Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 

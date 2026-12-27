@@ -220,6 +220,10 @@ paid by the player.
 
 ### 2.5 Beat 5 — "First Light" (the climax)
 
+> **The two days on a clock are replaced (owner card, 2026-12-27): "A core, but waiting costs you".** A Jawa puts each of three
+> cores into its holder by hand; each core brings the next wave, the Empire "brings more soldiers for each hour you wait", and
+> the screen shows that clearly. With the third core the first new droid walks out.
+
 - **Fiction.** The line's first run lights the sky. The Empire, which enslaved Geonosians to build
   the Death Star, *notices*. This is the Alliance arc's *"until the Empire catches wind"* moment,
   happening early and on a small scale.

@@ -30,6 +30,9 @@ Verdicts and the owner's notes, verbatim (frozen source: `design/Jawa/worldbuild
 | landmark-site | v1 | Nope. There should be many Sarlacc's, but they should be semi-permanent when they're really huge. But there are smaller, more mobile ones... |
 | ~~compile-digestion~~ | ⛔ **CUT** (was dream) | This is actually Star Wars lore, but it's bizarre and unsettling. I don't like it. But yes, within it, there are dungeons and trapped living things. But not like this. |
 | evidence-feeding | v2→**v1** | Seems more like a religious ceremony. A rite of offering and forgetting. I like it for that. |
+| what was thrown in (card, 2026-12-27; the card's words) | v1 | "Yes, and the owners notice": "Carry one out, and somebody comes for it, or it brings bad luck." |
+| the ship lands (card, 2026-12-27; the card's words) | v1 | "Yes, and it reaches for the ship": "An arm strikes the hull before it gives up." |
+| shelter in a fed one (card, 2026-12-27; the card's words) | v1 | "Yes, until it gets hungry": "The crew must count the days since its meal, and leave in time." |
 | tremor-disturbance | v1 | ABSOLUTELY. It must work like this, or else no one would go to the map. You can definitely sneak up on the Sarlacc. |
 | anomaly-draws | v2→**v1** | I like it! Might also re-occur for the Assailtant dungeon near the end and their massive bioweapon stuff. |
 | escape-quest | dream→**v1** | This must simply be true. Returning from "that place" leaves you permanently changed. Come up with many such explanations as to how, all disturbing and interesting. |

@@ -545,6 +545,17 @@
    }
   },
   {
+   "statement": "The clan never calls its trade in droids slavery: a wipe is \"washing\", and a droid is stock. Only free droids and farmers use the hard word (his card of 2026-12-27; `droids.md`). [HISWORDS:4071]",
+   "sources": {
+    "HISWORDS:4071": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#3\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Never the clan, only others (Recommended)\", \"question\": \"THE WORD \\\"SLAVE\\\". [revision: your answer of Dec 23 settled what a visiting free droid does; this asks what your own clan says] In the first film the restraining bolt that forces a droid to obey, the sale of droids and the wiping of memories are daily life, and nobody remarks on them. Does the clan ever call it slavery?\", \"picked\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"]], \"options\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"], [\"Some of your own Jawa begin to\", \"Why: whoever has mended one droid for years starts to argue. Gives: a conscience at home, and quarrels aboard. Costs: the game tells you a little what to think.\"], [\"Nobody ever says it\", \"Why: just as in the film. Gives: the quietest and most uneasy version. Costs: the free droids need another way to say what they fled from.\"]], \"subjects\": [\"droids\", \"jawa_clan\", \"voice_of_the_texts\"], \"about\": \"the clan never calls it slavery; free droids and farmers do\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The glowing lights of a Jawa are gems worn before the eyes, which the sun hurts. They behave as goggles do: they never blink, slide, narrow or widen. [FACESANSWERS:16-17]",
    "sources": {
     "FACESANSWERS:16-17": {

@@ -1,110 +1,132 @@
 # His own words: The Rust Cathedral: the place and the mind in it
 
-99 messages and card answers of the user, letter for letter, the newest first. `../biome_rust_cathedral.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+101 messages and card answers of the user, letter for letter, the newest first. `../biome_rust_cathedral.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 109: 2026-12-27: Archon warns the planet when the first survivor is seen
-- line 119: 2026-12-27: a refused Archon still speaks one message in the battle for the ship
-- line 129: 2026-12-27: Archon may use the ship's old guns for one fight, when it asks
-- line 139: 2026-12-26: Archon turns its forces on the loosed enemy, warns the planet, the Empire fights too; Archon never trusts the Utinni again
-- line 149: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
-- line 159: 2026-12-26: a crew that refuses Archon goes free, and the offer stands
-- line 169: 2026-12-26: the bomb is Archon's own self-destruct device, a huge offer of trust
-- line 179: 2026-12-26: Ishko warns that the bolts are spies: the Hum hears through them
-- line 189: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
-- line 203: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
-- line 211: 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
-- line 217: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
-- line 225: 2026-12-24: you win Archon's pleasure by helping the free droids, its favoured pets
-- line 233: 2026-12-24: the descent is a setting where Archon shows its true power
-- line 241: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
-- line 251: 2026-12-24: the Rust Cathedral walk ends: great job, huge progress
-- line 257: 2026-12-24: paint with color; do not change material to get color
-- line 263: 2026-12-24: was the ship's landing place meant as a huge crater
-- line 269: 2026-12-24: thin rust powder should pile up, in varying depth
-- line 275: 2026-12-24: the ship husk reads as a blob; show the failed survivors
-- line 283: 2026-12-24: Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs
-- line 289: 2026-12-24: Rust Cathedral: rusted brown steel is nice; droid offerings should be rusted Star Wars tech, not ancient
-- line 295: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology (REPLACED)
-- line 305: 2026-12-24: prying up the Cathedral's deck plating would anger the hum
-- line 311: 2026-12-24: the ancient corroded wall metal is called Ancient Orichalc
-- line 319: 2026-12-24: Rust Cathedral: warm dead power cells; Bronze Wall needs a better name
-- line 325: 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
-- line 333: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
-- line 339: 2026-12-23: the tower's mining report is only an ancient record
-- line 347: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
-- line 357: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
-- line 367: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war (REPLACED)
-- line 379: 2026-12-23: failing droids go to a sacred place within the Rust Cathedral
-- line 389: 2026-12-23: Rust Cathedral needs more content than one landing can show
-- line 397: 2026-12-23: Rust Cathedral redesign approved: a map generator, and make it denser
-- line 409: 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
-- line 419: 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
-- line 429: 2026-12-23: Rust Cathedral walk: more buildings and plazas, far more ancient rust
-- line 435: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
-- line 441: 2026-12-22: Rust Cathedral: the two repair rites go
-- line 451: 2026-12-22: Rust Cathedral: no hum reader trait or book, no bolt trinkets
-- line 463: 2026-11-10: shortcuts anger the Hum and open guardian chambers; living bolts gather
-- line 471: 2026-11-10: damage to sacred things needs a costly, concrete repayment, no ritual
-- line 479: 2026-11-10: sacred damage asks a costly repayment before access returns
-- line 487: 2026-10-22: the Rust Cathedral roaches are cut
-- line 493: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
-- line 501: 2026-10-20: the Rust Cathedral: maze of unknown minds, salvage paradise with temper
-- line 509: 2026-10-19: the Archonexus ruin is dropped because the Rust Cathedral is that at grand scale
-- line 517: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 523: 2026-10-10: the Rust Cathedral wants revenge on the last Assailants
-- line 531: 2026-10-10: only the War Lab's Assailants can still reinfect the planet
-- line 539: 2026-10-10: the Cathedral's trust opens the Spire that holds the codes
-- line 545: 2026-10-08: a watcher like a camera stalk that turns, watches and pulls away
-- line 551: 2026-10-08: it is called Watcher, only here, and is very shy
-- line 559: 2026-10-05: The living bolt is a tiny button that flits on walls
-- line 567: 2026-10-04: One vozzik moves to the Rust Cathedral
-- line 575: 2026-10-02: the Worn Bit is a major pain to repair, then rewards
-- line 581: 2026-10-02: Mending Weld, and a rite of repairing a free droid (REPLACED)
-- line 589: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
-- line 595: 2026-10-02: a massive peaceful mining droid that escaped the abandoned mines
-- line 601: 2026-09-13: the mechanoids go all out hostile, plus all the rest
-- line 609: 2026-09-12: the mind is Archon; Rust Cathedral is only a placename
-- line 615: 2026-09-12: she feels the Rakatan transponder on frequencies no longer used
-- line 623: 2026-09-12: a scene that first told only aliveness and scale (REPLACED)
-- line 633: 2026-09-12: the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it
-- line 639: 2026-09-12: the Cathedral cannot grant the command codes; the dark spire holds them
-- line 645: 2026-09-12: the Cathedral falls to the Empire; Hutts sell a sad escape
-- line 651: 2026-09-11: the crystal minds remember a hunger that was, without time
-- line 659: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
-- line 667: 2026-09-10: little gear-like creatures dance in the Rust Cathedral
-- line 673: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
-- line 681: 2026-09-10: the Cathedral has power but slowly declines, so it waits
-- line 689: 2026-09-10: the Cathedral reshaped itself with its mechanoids to keep cool
-- line 697: 2026-09-10: the Cathedral hides its heat in the waters of the Scald
-- line 705: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
-- line 711: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
-- line 721: 2026-09-04: the Rust Cathedral refuses the woken Rakata as mongrel offspring
-- line 729: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
-- line 735: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
-- line 741: 2026-09-01: only the Rust Cathedral grants the strongest gravity technology
-- line 747: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
-- line 755: 2026-08-30: free droids of the Cathedral and the nightside, fuel for Junkers (REPLACED)
-- line 765: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
-- line 773: 2026-08-15: only the hardship of standing there limits the Cathedral's reward
-- line 781: 2026-08-15: asteroid metal fed vast factories, now ground to a rusty halt
-- line 787: 2026-08-15: the whole map is built of metal and is the reward
-- line 793: date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
-- line 801: date not recorded: Living bolts dance in strange patterns for no reason
-- line 809: date not recorded: it has nearly nothing to do and lacks its full mind
-- line 817: date not recorded: the bolts stay on the ship almost like outer hull pets
-- line 825: date not recorded: the borehulk is a massive but peaceful mining droid
-- line 831: date not recorded: the maze screams of meaningful complexity and intention
-- line 839: date not recorded: the living bolt looks like a part one picks up and moves away
-- line 847: date not recorded: the ordinary roach might work at the Rust Cathedral
-- line 855: date not recorded: the mecha-rat lives in the Rust Cathedral and mechanoid dungeons
-- line 863: date not recorded: restoring its true children may cost the droids its love
-- line 871: date not recorded: droids, mechanoids and the new crystal minds are three things
-- line 879: date not recorded: the Junkers do not know that the Cathedral is alive
-- line 887: date not recorded: the Cathedral is a circuit-board maze that screams of intention
+- line 111: 2026-12-27: one of the clan's own droids asks for help for the free droids
+- line 121: 2026-12-27: the clan plants the stakes where the Imperial survey drills
+- line 131: 2026-12-27: Archon warns the planet when the first survivor is seen
+- line 141: 2026-12-27: a refused Archon still speaks one message in the battle for the ship
+- line 151: 2026-12-27: Archon may use the ship's old guns for one fight, when it asks
+- line 161: 2026-12-26: Archon turns its forces on the loosed enemy, warns the planet, the Empire fights too; Archon never trusts the Utinni again
+- line 171: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
+- line 181: 2026-12-26: a crew that refuses Archon goes free, and the offer stands
+- line 191: 2026-12-26: the bomb is Archon's own self-destruct device, a huge offer of trust
+- line 201: 2026-12-26: Ishko warns that the bolts are spies: the Hum hears through them
+- line 211: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
+- line 225: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 233: 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
+- line 239: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+- line 247: 2026-12-24: you win Archon's pleasure by helping the free droids, its favoured pets
+- line 255: 2026-12-24: the descent is a setting where Archon shows its true power
+- line 263: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
+- line 273: 2026-12-24: the Rust Cathedral walk ends: great job, huge progress
+- line 279: 2026-12-24: paint with color; do not change material to get color
+- line 285: 2026-12-24: was the ship's landing place meant as a huge crater
+- line 291: 2026-12-24: thin rust powder should pile up, in varying depth
+- line 297: 2026-12-24: the ship husk reads as a blob; show the failed survivors
+- line 305: 2026-12-24: Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs
+- line 311: 2026-12-24: Rust Cathedral: rusted brown steel is nice; droid offerings should be rusted Star Wars tech, not ancient
+- line 317: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology (REPLACED)
+- line 327: 2026-12-24: prying up the Cathedral's deck plating would anger the hum
+- line 333: 2026-12-24: the ancient corroded wall metal is called Ancient Orichalc
+- line 341: 2026-12-24: Rust Cathedral: warm dead power cells; Bronze Wall needs a better name
+- line 347: 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
+- line 355: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
+- line 361: 2026-12-23: the tower's mining report is only an ancient record
+- line 369: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
+- line 379: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
+- line 389: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war (REPLACED)
+- line 401: 2026-12-23: failing droids go to a sacred place within the Rust Cathedral
+- line 411: 2026-12-23: Rust Cathedral needs more content than one landing can show
+- line 419: 2026-12-23: Rust Cathedral redesign approved: a map generator, and make it denser
+- line 431: 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
+- line 441: 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
+- line 451: 2026-12-23: Rust Cathedral walk: more buildings and plazas, far more ancient rust
+- line 457: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
+- line 463: 2026-12-22: Rust Cathedral: the two repair rites go
+- line 473: 2026-12-22: Rust Cathedral: no hum reader trait or book, no bolt trinkets
+- line 485: 2026-11-10: shortcuts anger the Hum and open guardian chambers; living bolts gather
+- line 493: 2026-11-10: damage to sacred things needs a costly, concrete repayment, no ritual
+- line 501: 2026-11-10: sacred damage asks a costly repayment before access returns
+- line 509: 2026-10-22: the Rust Cathedral roaches are cut
+- line 515: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
+- line 523: 2026-10-20: the Rust Cathedral: maze of unknown minds, salvage paradise with temper
+- line 531: 2026-10-19: the Archonexus ruin is dropped because the Rust Cathedral is that at grand scale
+- line 539: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 545: 2026-10-10: the Rust Cathedral wants revenge on the last Assailants
+- line 553: 2026-10-10: only the War Lab's Assailants can still reinfect the planet
+- line 561: 2026-10-10: the Cathedral's trust opens the Spire that holds the codes
+- line 567: 2026-10-08: a watcher like a camera stalk that turns, watches and pulls away
+- line 573: 2026-10-08: it is called Watcher, only here, and is very shy
+- line 581: 2026-10-05: The living bolt is a tiny button that flits on walls
+- line 589: 2026-10-04: One vozzik moves to the Rust Cathedral
+- line 597: 2026-10-02: the Worn Bit is a major pain to repair, then rewards
+- line 603: 2026-10-02: Mending Weld, and a rite of repairing a free droid (REPLACED)
+- line 611: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+- line 617: 2026-10-02: a massive peaceful mining droid that escaped the abandoned mines
+- line 623: 2026-09-13: the mechanoids go all out hostile, plus all the rest
+- line 631: 2026-09-12: the mind is Archon; Rust Cathedral is only a placename
+- line 637: 2026-09-12: she feels the Rakatan transponder on frequencies no longer used
+- line 645: 2026-09-12: a scene that first told only aliveness and scale (REPLACED)
+- line 655: 2026-09-12: the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it
+- line 661: 2026-09-12: the Cathedral cannot grant the command codes; the dark spire holds them
+- line 667: 2026-09-12: the Cathedral falls to the Empire; Hutts sell a sad escape
+- line 673: 2026-09-11: the crystal minds remember a hunger that was, without time
+- line 681: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
+- line 689: 2026-09-10: little gear-like creatures dance in the Rust Cathedral
+- line 695: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
+- line 703: 2026-09-10: the Cathedral has power but slowly declines, so it waits
+- line 711: 2026-09-10: the Cathedral reshaped itself with its mechanoids to keep cool
+- line 719: 2026-09-10: the Cathedral hides its heat in the waters of the Scald
+- line 727: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+- line 733: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
+- line 743: 2026-09-04: the Rust Cathedral refuses the woken Rakata as mongrel offspring
+- line 751: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
+- line 757: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
+- line 763: 2026-09-01: only the Rust Cathedral grants the strongest gravity technology
+- line 769: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
+- line 777: 2026-08-30: free droids of the Cathedral and the nightside, fuel for Junkers (REPLACED)
+- line 787: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
+- line 795: 2026-08-15: only the hardship of standing there limits the Cathedral's reward
+- line 803: 2026-08-15: asteroid metal fed vast factories, now ground to a rusty halt
+- line 809: 2026-08-15: the whole map is built of metal and is the reward
+- line 815: date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
+- line 823: date not recorded: Living bolts dance in strange patterns for no reason
+- line 831: date not recorded: it has nearly nothing to do and lacks its full mind
+- line 839: date not recorded: the bolts stay on the ship almost like outer hull pets
+- line 847: date not recorded: the borehulk is a massive but peaceful mining droid
+- line 853: date not recorded: the maze screams of meaningful complexity and intention
+- line 861: date not recorded: the living bolt looks like a part one picks up and moves away
+- line 869: date not recorded: the ordinary roach might work at the Rust Cathedral
+- line 877: date not recorded: the mecha-rat lives in the Rust Cathedral and mechanoid dungeons
+- line 885: date not recorded: restoring its true children may cost the droids its love
+- line 893: date not recorded: droids, mechanoids and the new crystal minds are three things
+- line 901: date not recorded: the Junkers do not know that the Cathedral is alive
+- line 909: date not recorded: the Cathedral is a circuit-board maze that screams of intention
+
+### 2026-12-27: one of the clan's own droids asks for help for the free droids
+
+Asked: WHO ASKS FOR HELP. You said the clan wins the Rust Cathedral's favor "by helping the free droids that have become its favored pets". So a quest starts when some free droid near the Cathedral is in trouble, for example buried or hunted. You did not say who tells the clan about it. Who does?
+
+> He picked: One of your own droids asks
+
+The option "One of your own droids asks" said: You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.
+
+a card answer, 2026-12-27, 2:11 AM PST, `toolu_012q4SG4bELQLG8rmRS26uN1#1`; also in `the_story.md`, `droids.md`
+
+### 2026-12-27: the clan plants the stakes where the Imperial survey drills
+
+Asked: FOOLING THE IMPERIAL SURVEY. An Imperial shuttle lands on the rust plain beside the Rust Cathedral. Its officer wants to drill three holes to see if the ground is worth taking. If a drill hits something good, the Empire builds a garrison there and your free scavenging on the plain ends. The clan wants the drills to hit nothing but rust. How does the clan manage that?
+
+> He picked: The clan chooses where they drill
+
+The option "The clan chooses where they drill" said: The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.
+
+a card answer, 2026-12-27, 2:05 AM PST, `toolu_01Cc75uQG3KzSK9uZn1NLKY8#2`; also in `the_story.md`
 
 ### 2026-12-27: Archon warns the planet when the first survivor is seen
 

@@ -256,12 +256,51 @@
    }
   },
   {
-   "statement": "A sapient droid has morale and breakdowns, rare skills, quirks good and bad, friendships (also with droids that are not sapient), and it rebels if it gets too little maintenance and recreation. [DWORDS:49]",
+   "statement": "What a droid needs: \"Power, and being useful\". \"A droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has.\" So no droid needs joy, comfort, beauty, company or a room. This replaces the older answers that gave a sapient droid every need of a person (his card of 2026-12-27; the words are the card's). [HISWORDS:4070]",
+   "sources": {
+    "HISWORDS:4070": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#2\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Power, and being useful\", \"question\": \"WHAT A DROID NEEDS. As built, a droid has every need of a person. After three days in a bare camp one of them was bored, hot, uncomfortable and miserable. What should a droid need to be content?\", \"picked\": [[\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"]], \"options\": [[\"Power; thinkers also need company (Recommended)\", \"Why: droids are then truly different from people. Simple ones need only power; those that think also want company and a small place of their own. Costs: they are cheap to keep, so a clan may prefer them to Jawa. Recommended because it is strange in the right way.\"], [\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"], [\"All that a person needs\", \"Why: you must care for them, and they feel alive. Costs: a droid that wants a soft chair is odd.\"], [\"Only power\", \"Why: pure machines, and the simplest rule. Costs: the free droids of your story lose their point.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid needs power and to be useful, and nothing of a person's\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's guess): the need to be useful belongs to droids that have a mind; a blank or mindless one needs only power. [HISWORDS:4070] [DROIDS:72-77]",
+   "sources": {
+    "HISWORDS:4070": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#2\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Power, and being useful\", \"question\": \"WHAT A DROID NEEDS. As built, a droid has every need of a person. After three days in a bare camp one of them was bored, hot, uncomfortable and miserable. What should a droid need to be content?\", \"picked\": [[\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"]], \"options\": [[\"Power; thinkers also need company (Recommended)\", \"Why: droids are then truly different from people. Simple ones need only power; those that think also want company and a small place of their own. Costs: they are cheap to keep, so a clan may prefer them to Jawa. Recommended because it is strange in the right way.\"], [\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"], [\"All that a person needs\", \"Why: you must care for them, and they feel alive. Costs: a droid that wants a soft chair is odd.\"], [\"Only power\", \"Why: pure machines, and the simplest rule. Costs: the free droids of your story lose their point.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid needs power and to be useful, and nothing of a person's\"}"
+     ]
+    },
+    "DROIDS:72-77": {
+     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "text": [
+      "- Tiers: **blank** (deformatted standby, no needs) / **mindless** (a REDUCED",
+      "  state, not a default: low-level work only, no needs) / **programmable**",
+      "  (complex skills — machines, repair, plants, self-defense; Mood but not",
+      "  Joy/Beauty/Comfort) / **sapient** (full inner life: morale, breaks, savants,",
+      "  bonds — also with non-sapient droids — and rebellion if denied maintenance and",
+      "  recreation; deformatting a sapient is killing someone) [needs by tier: owner"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A sapient droid has morale and breakdowns, rare skills, quirks good and bad, friendships (also with droids that are not sapient), and it rebels if it is mistreated. His words of 2026-08-29 named too little maintenance and recreation as the mistreatment; since the card of 2026-12-27 what sours a droid is idleness or the wrong job. [DWORDS:49] [HISWORDS:4070]",
    "sources": {
     "DWORDS:49": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- On thinking droids: \"Sapient brings the entire roster of possibilities including mental breaks and morale, but also exceptional skill functions, savants, idiosyncracies (good and bad), friendships & bonding (even with other droids who are not sapient), and rebellion if mistreated (not given enough maintenance/recreation time).\""
+     ]
+    },
+    "HISWORDS:4070": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#2\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Power, and being useful\", \"question\": \"WHAT A DROID NEEDS. As built, a droid has every need of a person. After three days in a bare camp one of them was bored, hot, uncomfortable and miserable. What should a droid need to be content?\", \"picked\": [[\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"]], \"options\": [[\"Power; thinkers also need company (Recommended)\", \"Why: droids are then truly different from people. Simple ones need only power; those that think also want company and a small place of their own. Costs: they are cheap to keep, so a clan may prefer them to Jawa. Recommended because it is strange in the right way.\"], [\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"], [\"All that a person needs\", \"Why: you must care for them, and they feel alive. Costs: a droid that wants a soft chair is odd.\"], [\"Only power\", \"Why: pure machines, and the simplest rule. Costs: the free droids of your story lose their point.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid needs power and to be useful, and nothing of a person's\"}"
      ]
     }
    }
@@ -306,6 +345,39 @@
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- Who thinks a wipe is murder: \"SOME factions embrace deformatting (junkers, geneticists, empire). Most consider it unethical but not murder equivalent and necessary in some cases similar to lobotomization in human illness. A few consider it fully murder (neutral droid factions, moisture farmers)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan never calls any of it slavery: \"for the Jawa a wipe is \"washing\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4071]",
+   "sources": {
+    "HISWORDS:4071": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#3\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Never the clan, only others (Recommended)\", \"question\": \"THE WORD \\\"SLAVE\\\". [revision: your answer of Dec 23 settled what a visiting free droid does; this asks what your own clan says] In the first film the restraining bolt that forces a droid to obey, the sale of droids and the wiping of memories are daily life, and nobody remarks on them. Does the clan ever call it slavery?\", \"picked\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"]], \"options\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"], [\"Some of your own Jawa begin to\", \"Why: whoever has mended one droid for years starts to argue. Gives: a conscience at home, and quarrels aboard. Costs: the game tells you a little what to think.\"], [\"Nobody ever says it\", \"Why: just as in the film. Gives: the quietest and most uneasy version. Costs: the free droids need another way to say what they fled from.\"]], \"subjects\": [\"droids\", \"jawa_clan\", \"voice_of_the_texts\"], \"about\": \"the clan never calls it slavery; free droids and farmers do\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How funny they are: \"Funny, and deeply sad about twice\", the films' own mix. \"Droids squabble, get lost and faint, and once one stays by a dead Jawa's bed\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4073]",
+   "sources": {
+    "HISWORDS:4073": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01D8SVGs8gBPow7MEkaTSEbZ#1\", \"at\": \"2026-12-27T10:03:05Z\", \"kind\": \"card\", \"words\": \"Funny, and deeply sad about twice (Recommended)\", \"question\": \"THE TONE OF THE DROIDS. In the films nearly every droid is comic, and the few sad moments hit hard. The tone decides how their deeds and lines are written.  How funny are the droids?\", \"picked\": [[\"Funny, and deeply sad about twice (Recommended)\", \"Why: that is the films' own mix. Droids squabble, get lost and faint, and once one stays by a dead Jawa's bed. Costs: some days your colony is a comedy. Recommended because the sad moments need the laughter around them.\"]], \"options\": [[\"Funny, and deeply sad about twice (Recommended)\", \"Why: that is the films' own mix. Droids squabble, get lost and faint, and once one stays by a dead Jawa's bed. Costs: some days your colony is a comedy. Recommended because the sad moments need the laughter around them.\"], [\"Mostly serious, with dry wit\", \"Why: strange, dignified and a little sad, as in Andor, where your first droid comes from. It suits a hard desert. Costs: the sad moments have little to stand out against.\"], [\"Funny all the time\", \"Why: light, and loved by everybody. Costs: the bolt, the memory wipe and the wall of heads then feel wrong.\"]], \"subjects\": [\"droids\", \"voice_of_the_texts\"], \"about\": \"droids are funny, and deeply sad about twice\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Star Wars books and games from before 2014 lend our droids \"Ideas and manners, no names\": a droid may call people \"meatbags\", and none bears a famous old name (his card of 2026-12-27; the words are the card's). [HISWORDS:4074]",
+   "sources": {
+    "HISWORDS:4074": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01D8SVGs8gBPow7MEkaTSEbZ#2\", \"at\": \"2026-12-27T10:03:05Z\", \"kind\": \"card\", \"words\": \"Ideas and manners, no names (Recommended)\", \"question\": \"THE OLD STAR WARS BOOKS AND GAMES. Stories from before 2014 no longer count as official, but they hold wonderful droids: a killer who calls people \\\"meatbags\\\", an old worker with a sharp little droid hidden in his chest. May our droids borrow from them?\", \"picked\": [[\"Ideas and manners, no names (Recommended)\", \"Why: the richest source, with surprises even for fans of the films. Costs: nobody meets a famous old name. Recommended because it gives the wit without the baggage.\"]], \"options\": [[\"Ideas and manners, no names (Recommended)\", \"Why: the richest source, with surprises even for fans of the films. Costs: nobody meets a famous old name. Recommended because it gives the wit without the baggage.\"], [\"Yes, with their names\", \"Why: fans of the old games will cheer. It also fits HK-47's rifle, which you just made a trophy. Costs: it ties your world to stories that no longer count.\"], [\"Only the films and series\", \"Why: everybody recognizes everything. Costs: the best odd ideas are lost.\"]], \"subjects\": [\"droids\"], \"about\": \"old books and games lend droids ideas and manners, never names\"}"
      ]
     }
    }
@@ -382,12 +454,12 @@
    }
   },
   {
-   "statement": "The first droid of the game is a labour droid that nobody wants. [DWORDS:23]",
+   "statement": "The first droid of the game is \"The old scrapyard droid from Andor\", of B2EMO's kind: \"low and wide, tows wreckage and must charge often. It is made for scavengers\", and \"it is loyal from the first minute\". It replaces \"a labour droid nobody wants\", his pick of 2026-12-22 (his card of 2026-12-27; the words are the card's). [HISWORDS:4069]",
    "sources": {
-    "DWORDS:23": {
-     "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
+    "HISWORDS:4069": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "  - The first one, picked: \"A labour droid nobody wants\"."
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#1\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"The old scrapyard droid from Andor\", \"question\": \"THE FIRST DROID. In your words, the clan's first droid is \\\"a labour droid nobody wants\\\", and you asked for a real Star Wars model.  Which one is it?\", \"picked\": [[\"The old scrapyard droid from Andor\", \"Why: B2EMO's kind is low and wide, tows wreckage and must charge often. It is made for scavengers. Costs: it is loyal from the first minute, so nothing has to be earned.\"]], \"options\": [[\"The ASP-7, a plain street worker (Recommended)\", \"Why: tall, thin and faceless, from the streets of Mos Eisley, so love for it must be earned. Costs: almost nobody will say \\\"I know that one!\\\" Recommended because it is a true labor droid, and truly nobody wants it.\"], [\"The red R5 with the bad motor\", \"Why: the one the Jawa could not sell in the first film, the most famous unwanted droid of all. Costs: it is a small mechanic and no laborer, and everybody loves it at once.\"], [\"The old scrapyard droid from Andor\", \"Why: B2EMO's kind is low and wide, tows wreckage and must charge often. It is made for scavengers. Costs: it is loyal from the first minute, so nothing has to be earned.\"], [\"A different one each game\", \"Why: the clan drags home whatever the scrap heap gives. Gives: a new friend every time. Costs: no single droid that every player remembers.\"]], \"subjects\": [\"droids\"], \"about\": \"the first droid is the old scrapyard droid of B2EMO's kind, loyal at once\"}"
      ]
     }
    }
@@ -404,12 +476,29 @@
    }
   },
   {
-   "statement": "A crew does not keep thirty droids, because machines eat machines and droids need company and a little room of their own; without it they go odd faster. [DWORDS:20]",
+   "statement": "A crew does not keep thirty droids, because machines eat machines: parts wear out, and good ones come only from other droids. His second reason of 2026-12-22, company and a little room of their own, ended as a need on 2026-12-27. [DWORDS:20] [HISWORDS:4070]",
    "sources": {
     "DWORDS:20": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "  - Why not thirty droids: \"1+3 (and 3 has a bit of \"room\" as well, they go odd faster without their own space even though they don't need much)\" (1 machines eat machines; 3 company)"
+     ]
+    },
+    "HISWORDS:4070": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#2\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Power, and being useful\", \"question\": \"WHAT A DROID NEEDS. As built, a droid has every need of a person. After three days in a bare camp one of them was bored, hot, uncomfortable and miserable. What should a droid need to be content?\", \"picked\": [[\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"]], \"options\": [[\"Power; thinkers also need company (Recommended)\", \"Why: droids are then truly different from people. Simple ones need only power; those that think also want company and a small place of their own. Costs: they are cheap to keep, so a clan may prefer them to Jawa. Recommended because it is strange in the right way.\"], [\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"], [\"All that a person needs\", \"Why: you must care for them, and they feel alive. Costs: a droid that wants a soft chair is odd.\"], [\"Only power\", \"Why: pure machines, and the simplest rule. Costs: the free droids of your story lose their point.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid needs power and to be useful, and nothing of a person's\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's guess): the second reason is now work. Thirty droids do not all find something useful to do. [HISWORDS:4070]",
+   "sources": {
+    "HISWORDS:4070": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#2\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Power, and being useful\", \"question\": \"WHAT A DROID NEEDS. As built, a droid has every need of a person. After three days in a bare camp one of them was bored, hot, uncomfortable and miserable. What should a droid need to be content?\", \"picked\": [[\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"]], \"options\": [[\"Power; thinkers also need company (Recommended)\", \"Why: droids are then truly different from people. Simple ones need only power; those that think also want company and a small place of their own. Costs: they are cheap to keep, so a clan may prefer them to Jawa. Recommended because it is strange in the right way.\"], [\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"], [\"All that a person needs\", \"Why: you must care for them, and they feel alive. Costs: a droid that wants a soft chair is odd.\"], [\"Only power\", \"Why: pure machines, and the simplest rule. Costs: the free droids of your story lose their point.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid needs power and to be useful, and nothing of a person's\"}"
      ]
     }
    }
@@ -507,12 +596,18 @@
    }
   },
   {
-   "statement": "Droids want maintenance: oil baths and cleaning. Sapient droids also want company and recreation. [DWORDS:67]",
+   "statement": "Droids get maintenance: oil baths and cleaning. Company and recreation are no longer needs of a sapient droid (his card of 2026-12-27). [DWORDS:67] [HISWORDS:4070]",
    "sources": {
     "DWORDS:67": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- Sheet: \"Maintenance was clearly a thing (oil baths, cleaning similar to hot spring), power (didn't seem a really big regular deal, not as much as food, but it happened), but then it seemed like socialization/recreation was needed for the sapient ones to some degree.\""
+     ]
+    },
+    "HISWORDS:4070": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#2\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Power, and being useful\", \"question\": \"WHAT A DROID NEEDS. As built, a droid has every need of a person. After three days in a bare camp one of them was bored, hot, uncomfortable and miserable. What should a droid need to be content?\", \"picked\": [[\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"]], \"options\": [[\"Power; thinkers also need company (Recommended)\", \"Why: droids are then truly different from people. Simple ones need only power; those that think also want company and a small place of their own. Costs: they are cheap to keep, so a clan may prefer them to Jawa. Recommended because it is strange in the right way.\"], [\"Power, and being useful\", \"Why: a droid wants to work. Left idle or given the wrong job, it goes sour. Gives: a need no person has. Costs: a new rule to build and to explain.\"], [\"All that a person needs\", \"Why: you must care for them, and they feel alive. Costs: a droid that wants a soft chair is odd.\"], [\"Only power\", \"Why: pure machines, and the simplest rule. Costs: the free droids of your story lose their point.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid needs power and to be useful, and nothing of a person's\"}"
      ]
     }
    }
@@ -607,9 +702,9 @@
    }
   },
   {
-   "statement": "No precise electronic attack exists: droids are hardened against signals from outside. [DROIDS:88-90]",
+   "statement": "No precise electronic attack exists: droids are hardened against signals from outside. [DROIDS:93-95]",
    "sources": {
-    "DROIDS:88-90": {
+    "DROIDS:93-95": {
      "file": "design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "  faction. No precision electronic warfare in Star Wars: droids are hardened",
@@ -689,9 +784,9 @@
    }
   },
   {
-   "statement": "Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:101]",
+   "statement": "Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]",
    "sources": {
-    "DROIDS:101": {
+    "DROIDS:106": {
      "file": "design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "Immune: poison, frostbite, heat below ~300 °C. Extremely vulnerable: ion/stun."

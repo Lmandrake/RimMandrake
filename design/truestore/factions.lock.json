@@ -638,6 +638,17 @@
    }
   },
   {
+   "statement": "Another man's debt is for sale too: a clan that pays it to the Hutts holds it, and \"now he owes you\" (his card of 2026-12-27; `the_story.md`, \"The eggs\"). [HISWORDS:4080]",
+   "sources": {
+    "HISWORDS:4080": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#4\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"The debt: now he owes you (Recommended)\", \"question\": \"PAYING A MAN'S DEBT. A Hutt crime lord hires the clan to collect from a man who owes him. You can attack the man, warn him, harm him in secret, or pay the Hutt yourself. You ruled that with the Hutts \\\"The debt is for sale\\\". If the clan pays, what does it get?\", \"picked\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"]], \"options\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"], [\"Only his thanks\", \"You get: a clean, good deed. You pay: silver for almost nothing, so few players will choose it twice.\"], [\"The man himself joins\", \"You get: a new colonist who works off what he owes, then stays or leaves. You pay: it looks a lot like owning him, and your Jawa clan gets a stranger aboard.\"]], \"subjects\": [\"the_story\", \"factions\"], \"about\": \"a clan that pays a man's debt to the Hutts holds that debt\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The creed of the Hutts: \"A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property.\" And: \"The one thing they hate most: someone who owes them nothing or holds nothing over them.\" (2026-12-25) [HISWORDS:3867]",
    "sources": {
     "HISWORDS:3867": {
@@ -916,6 +927,28 @@
       "- 2026-09-26: \"NOBODY currently mass produces droids on this planet. And I'm now ruling a cool change. The Genosians know HOW",
       "  To mass produce (the factory tech) and the droids NEED it (don't currently have it, are just repairing each other) but want",
       "  it badly. They are all escaped droids. But the Genosians don't currently have the resources or capacity to use that tech"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A town of theirs keeps about a thousand switched-off droid heads on its walls. A few are lit, and \"the lit ones have names and voices\". They share three working bodies and take turns, and they long to learn how bodies are made (his card of 2026-12-27: \"Both: the wall, and a few you know\"; the words are the card's). [HISWORDS:4072]",
+   "sources": {
+    "HISWORDS:4072": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#4\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Both: the wall, and a few you know\", \"question\": \"THE WALL OF HEADS. In the plan, a town of free droids keeps about a thousand switched-off droid heads on its walls. A few are lit. They share three working bodies and take turns, and they long to learn how bodies are made. Does this stay?\", \"picked\": [[\"Both: the wall, and a few you know\", \"Why: the wall gives the shock, and the lit ones have names and voices. Gives: grief with faces. Costs: the most writing.\"]], \"options\": [[\"Yes, a thousand heads (Recommended)\", \"Why: one look explains why they want the droid factory so badly, and a clan can help by bringing home a head or a body. Costs: it is dark and sad. Recommended because it is the strongest reason in the whole droid story.\"], [\"A small shelf, about twenty\", \"Why: the same story at a size where a player can know each one by name. Costs: it shocks less.\"], [\"Both: the wall, and a few you know\", \"Why: the wall gives the shock, and the lit ones have names and voices. Gives: grief with faces. Costs: the most writing.\"], [\"No\", \"Why: the free droids stay lighter. Gives: less gloom. Costs: their great wish must be told in words.\"]], \"subjects\": [\"factions\", \"droids\"], \"about\": \"the free droids' wall of a thousand heads, a few lit with names and voices\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They and the moisture farmers say aloud that the trade in droids is slavery. The clan never says it (his card of 2026-12-27; `droids.md`). [HISWORDS:4071]",
+   "sources": {
+    "HISWORDS:4071": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#3\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Never the clan, only others (Recommended)\", \"question\": \"THE WORD \\\"SLAVE\\\". [revision: your answer of Dec 23 settled what a visiting free droid does; this asks what your own clan says] In the first film the restraining bolt that forces a droid to obey, the sale of droids and the wiping of memories are daily life, and nobody remarks on them. Does the clan ever call it slavery?\", \"picked\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"]], \"options\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"], [\"Some of your own Jawa begin to\", \"Why: whoever has mended one droid for years starts to argue. Gives: a conscience at home, and quarrels aboard. Costs: the game tells you a little what to think.\"], [\"Nobody ever says it\", \"Why: just as in the film. Gives: the quietest and most uneasy version. Costs: the free droids need another way to say what they fled from.\"]], \"subjects\": [\"droids\", \"jawa_clan\", \"voice_of_the_texts\"], \"about\": \"the clan never calls it slavery; free droids and farmers do\"}"
      ]
     }
    }
