@@ -1,0 +1,1 @@
+A regex that takes the text between quotation marks out of a page cuts a quotation that has inner quotes or that wraps over a line, and the cut piece reads as a whole sentence. Compare each extracted quotation with its source line, and extract wrapped quotations from the joined paragraph, before you store it as somebody's words.
