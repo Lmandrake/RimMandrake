@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """job_watch.py: sees waste after a job has started, repairs two simple cases, and wakes the Conductor for the rest.
-A long wait of a run that holds a game wakes the Conductor only when game days pass in it or when it hangs; else it is a quiet row.
+A long wait of a run that holds a game wakes the Conductor only when it plays more game days than a review needs or when it hangs; else it is a quiet row.
 
 Page: design/specs/2026-12-25-job-watcher/boundary.md. Tests: selftest_job_watch.py. No model call.
 The user's cards of 2026-12-25: "Watcher first, then the router"; "Fix simple things, tell me the rest".
@@ -59,6 +59,8 @@ BLIND_S = 1800
 FILED_S = 1200           # danger: a ticket filed for a start by hand counts as one that a program could have started
 # budget: danger=a wait that is only slow wakes the Conductor; ends no work: a silent step of a live test took up to 18 min (2026-12-26), and its game's count moved
 HANG_S = 900
+PLAY_DAYS = 3.5          # danger: a run plays on past what its test needs, and nobody sees it below long_wait.py's refusal at 10 days. The brief of a review orders 2 to 3 days; half a day stages them
+SPEED = 600              # game ticks a second; the fastest measured play is 520 (2026-12-27). A clock that runs faster was loaded; a slower load adds 3 days at most in one look
 TICK_S = 300             # danger: a command that its own limit ends before the next look is told; this is the timer's step
 SCRATCH = re.compile(r"tmp[._]?\w{6,12}")      # mktemp's and tempfile's names: rb.sh makes one at each call, so a loop that hangs would look alive
 SHELL_AGE_S = 120        # danger: another command's sleep is ended; a call's shell starts seconds after the call
@@ -132,15 +134,28 @@ def waited(s, now):
         return long_wait().waited(d, now)
 
 
-def facts(s, counts=None, log_of=None):
-    """What stands on disk of the wait of run `s`: {tally: {game: [from, to, ticks, time written] or None}, files: {path: [size, time]},
+def clock_of(port, calls):
+    """-> [tick, time] of the newest bridge call that read this game's clock, or None. scene_telemetry.py writes one record for each
+    process that calls a game, so a script that plays by the game's speed and steps nothing leaves its trace here."""
+    with contextlib.suppress(OSError):                            # no call was ever recorded for this game
+        folder = os.path.join(calls, "port_%d" % port)
+        for name in sorted((n for n in os.listdir(folder) if n.endswith(".json")), reverse=True)[:5]:      # one that a call without a clock wrote is passed over
+            with contextlib.suppress(OSError, ValueError, KeyError, TypeError), open(os.path.join(folder, name), encoding="utf-8") as fh:
+                d = json.load(fh)
+                return [int(d["ticks"]["last"]), float(d["ended"])]
+    return None
+
+
+def facts(s, counts=None, log_of=None, calls=None):
+    """What stands on disk of the wait of run `s`: {tally: {game: [from, to, ticks, time written] or None}, clock: {game: clock_of()}, files: {path: [size, time]},
     output: were the command's output and each game's log found}. tally is long_wait.py's own count of the steps of a game."""
     import game_instance as GI
     import game_paths as GP
     import rmpaths
-    counts = counts or rmpaths.rm_str("scratch", "long_wait")
+    counts, calls = counts or rmpaths.rm_str("scratch", "long_wait"), calls or rmpaths.rm_str("scratch", "scene_telemetry")
     log_of = log_of or (lambda g: GP.PLAYER_LOG if g == GI.DEFAULT else GP.player_log_in(GI.data_dir(g)))
     tally, files, found = {}, {}, bool(s["games"])
+    clock = {g: c for g in s["games"] for c in [clock_of(GI.port(g), calls)] if c}
     for g in s["games"]:
         p = os.path.join(counts, "%d.json" % GI.port(g))
         try:
@@ -165,7 +180,7 @@ def facts(s, counts=None, log_of=None):
                     writes = int(re.search(r"flags:\s*(\d+)", fh.read()).group(1), 8) & (os.O_WRONLY | os.O_RDWR)
                 if writes and os.path.isfile(fd) and not SCRATCH.fullmatch(os.path.basename(os.readlink(fd))):
                     seen = stat_of(os.readlink(fd), files) or seen
-    return {"tally": tally, "files": files, "output": found and seen}
+    return {"tally": tally, "clock": clock, "files": files, "output": found and seen}
 
 
 def stat_of(path, files):
@@ -180,7 +195,7 @@ def stat_of(path, files):
 
 def follow(s, now, mem, read=facts):
     """What each open command of run `s` did since the watcher first saw it. `mem` holds it between the looks.
-    -> {call: {ticks: the longest stretch of game time in it, None when no step was counted; silent: seconds with no sign of work,
+    -> {call: {ticks: the longest stretch of game time in it, None when no step was counted and no clock read; silent: seconds with no sign of work,
     None when that could not be read; why: a look that failed}}."""
     calls = {"%s %s" % (s["run"], c[0]): c for c in open_calls(s["path"], now)}
     for k in [k for k in mem if k.startswith(s["run"] + " ") and k not in calls]:
@@ -205,8 +220,17 @@ def follow(s, now, mem, read=facts):
                 was.update(start=start, base=0)
             was.update(ticks=ticks, longest=max(was["longest"], ticks - was["base"]))
             moved.append(wrote)
+        for g, (tick, at) in f.get("clock", {}).items():
+            was = m.setdefault("clock", {}).get(g)
+            if at < began:
+                continue
+            if was and tick != was["tick"]:              # the game moves, and a script of the run still asks it: a dead script or a frozen game does neither
+                moved.append(at)
+            if not was or not 0 <= tick - was["tick"] <= SPEED * (at - was["at"]):       # another save or a new map
+                was = m["clock"][g] = {"start": tick, "longest": was["longest"] if was else 0}
+            was.update(tick=tick, at=at, longest=max(was["longest"], tick - was["start"]))
         m["sign"], m["files"] = min(now, max([m["sign"]] + moved)), f["files"]
-        out[cid] = {"ticks": max((g["longest"] for g in m["games"].values()), default=None),
+        out[cid] = {"ticks": max((g["longest"] for g in {**m.get("clock", {}), **m["games"]}.values()), default=None),      # a counted step goes before the clock
                     "silent": now - m["sign"] if f["output"] else None, "why": None}
     return out
 
@@ -246,14 +270,14 @@ def wait_case(s, now, w, did, cid, began, limit, where):
     c = {"run": s["run"], "since": now, "act": "TOLD"}
     ticks, silent = did.get("ticks"), did.get("silent")
     days = None if ticks is None else ticks / long_wait().DAY
-    if days is not None and days > 1:
+    if days is not None and days > PLAY_DAYS:
         return dict(c, kind="GAME DAYS", key="GAME DAYS " + session, text="%s holds a game and let %.1f game days pass in one "
-                    "stretch of one command, %s. If a short measurement gives the result, tell it to project" % (s["run"], days, where))
+                    "stretch of one command, %s. A review plays two or three days; tell it to project the rest from what it has measured" % (s["run"], days, where))
     if silent is not None and silent >= HANG_S and not (limit and now < began + limit <= now + TICK_S):
         return dict(c, kind="WAIT HANGS", key="WAIT HANGS %s %s" % (s["run"], cid), text="%s holds a game, and its command shows no sign "
-                    "of work: its output, the game's log and the count of game steps have not changed for %d min, and the run has not "
+                    "of work: its output, the game's log, the count of game steps and the game's clock have not changed for %d min, and the run has not "
                     "acted, %s" % (s["run"], silent // 60, where))
-    said = "its game time could not be read (no step was counted since the command began)" if days is None else "%.1f game days in its longest stretch" % days
+    said = "its game time could not be read (no step was counted and no call read the clock since the command began)" if days is None else "%.1f game days in its longest stretch" % days
     said += ", its output could not be read" if silent is None else ", last sign of work %d min ago" % (silent // 60)
     said += " (%s)" % did["why"] if did.get("why") else ""
     return dict(c, kind="WAIT", act="NOTED", key="WAIT " + session, note=said, text="%s holds a game and waited %d of its last 60 min on its own "

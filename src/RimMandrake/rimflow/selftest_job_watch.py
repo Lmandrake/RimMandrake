@@ -187,8 +187,8 @@ def watch_a_wait(self, row, ended=True):
     mem, out = {}, []
     path = transcript(self.d, [(row["began"], row["ended"] if ended else None, row["cmd"], row["limit_s"])])
     s = {"run": row["run"], "kind": "HanSolo", "path": path, "holds": True, "games": ["j"], "folder": None, "roots": set()}
-    for t, frm, to, ticks, wrote, sign in row["looks"]:
-        facts = {"tally": {"j": [frm, to, ticks, wrote]}, "files": {"out": [sign % 1000, sign]}, "output": True}
+    for t, frm, to, ticks, wrote, sign, *clock in row["looks"]:
+        facts = {"tally": {"j": [frm, to, ticks, wrote]}, "clock": {"j": clock} if clock else {}, "files": {"out": [sign % 1000, sign]}, "output": True}
         out += [(t, c) for c in W.wait_cases(s, t, {}, W.follow(s, t, mem, lambda s: facts))]
     return out
 
@@ -199,17 +199,37 @@ def recorded(run):
 
 
 def t_the_five_waits_of_december_26_replay(self):
-    for run, calls in (("IgnitionReview003", ["GAME DAYS"]), ("Ignition", []), ("SharedBiomeEngineReview002", []),
-                       ("ExpertOffersReview007", []), ("SmallThings", [])):
-        row = recorded(run)
-        got = watch_a_wait(self, row)
-        self.assertEqual([c["kind"] for _, c in got if c["act"] == "TOLD"], calls, run)
-        self.assertTrue(got, run + ": each wait is in the quiet record or told")
-        self.assertEqual({c["kind"] for _, c in got if c["act"] != "TOLD"} - {"WAIT"}, set(), run)
-        if calls:
-            t, c = next(x for x in got if x[1]["act"] == "TOLD")
-            self.assertEqual(t, row["told"], "at the look that told it then")
-            self.assertIn("1.7 game days", c["text"])
+    """None of them calls: the longest, IgnitionReview003, played the two days that the brief of a review orders."""
+    for run in ("IgnitionReview003", "Ignition", "SharedBiomeEngineReview002", "ExpertOffersReview007", "SmallThings"):
+        got = watch_a_wait(self, recorded(run))
+        self.assertEqual({(c["kind"], c["act"]) for _, c in got}, {("WAIT", "NOTED")}, run)
+    t, c = next(x for x in watch_a_wait(self, recorded("IgnitionReview003")) if "1.7 game days" in x[1]["text"])
+    self.assertEqual(t, recorded("IgnitionReview003")["told"], "it was told at this look then")
+
+
+def t_the_ordered_days_of_play_wake_nobody(self):
+    """Six runs were told on 2026-12-26 and 27 for 1.2 to 2.4 days; the longest plays among them were the three days of the brief."""
+    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
+    s = self.run_of([(NOW - 3000, None, "python3 -u tools/meals3.py", 9000)])
+    for ticks, kind in ((180502, "WAIT"), (3.5 * LW.DAY, "WAIT"), (3.6 * LW.DAY, "GAME DAYS")):      # 180,502: quiet3, 2026-12-26
+        c, = W.wait_cases(s, NOW, {}, {"c0": {"ticks": ticks, "silent": 0, "why": None}})
+        self.assertEqual(c["kind"], kind, ticks)
+    self.assertIn("3.6 game days", c["text"])
+
+
+def t_a_game_that_plays_by_its_speed_is_alive(self):
+    """2026-12-27 5:40 AM: week5.py played two days by set_time_speed. It counted no step, printed at its end, and the log was full."""
+    row = recorded("FirstLanding")
+    got = watch_a_wait(self, row)
+    self.assertEqual({(c["kind"], c["act"]) for _, c in got}, {("WAIT", "NOTED")})
+    self.assertIn("1.1 game days", got[-1][1]["text"], "the days that its clock ran are counted too")
+    last = row["looks"][-1]
+    frozen = [[last[0] + 300 * i] + last[1:7] + [last[7] + 300 * i] for i in range(1, 5)]
+    dead = [[last[0] + 300 * i] + last[1:] for i in range(1, 5)]
+    for more, why in ((frozen, "calls are answered, but the clock stands: frozen, or a loop that asks a paused game"),
+                      (dead, "the script is dead: no call reads the clock any more, though the game may run on")):
+        told = [(t, c["kind"]) for t, c in watch_a_wait(self, dict(row, looks=row["looks"] + more), ended=False) if c["act"] == "TOLD"]
+        self.assertEqual(told[0], (last[0] + 900, "WAIT HANGS"), why)
 
 
 def t_a_wait_that_hangs_is_told_once(self):
@@ -265,6 +285,17 @@ def t_only_the_days_of_this_command_count(self):
     self.assertEqual(days((300000, 300000), (340000, 340000)), 40000, "a stretch that stood at the first look counts from there")
     self.assertEqual(days((300000, 300000), (70000, 70000)), 70000, "a stretch that began after it counts whole")
     self.assertEqual(days((9000, 9000), (59000, 50000), (5000, 5000), (59000, 51000)), 51000, "short scenes are not added up")
+
+    def clock(*reads, tally=None):
+        mem = {}
+        for i, (tick, at) in enumerate(reads):
+            seen = W.follow(s, NOW, mem, lambda s: {"tally": {"j": tally}, "clock": {"j": [tick, NOW - 2700 + at]}, "files": {}, "output": True})
+        return seen["c0"]["ticks"]
+    self.assertEqual(clock((900000, 0), (930000, 300), (960000, 600)), 60000, "a clock that no step moved: from its first reading")
+    self.assertEqual(clock((900, 0), (30900, 300), (5000000, 600), (5000600, 900)), 30000, "a load of a later save is no time that passed")
+    self.assertEqual(clock((900, 0), (30900, 300), (700, 600), (20700, 900)), 30000, "a new map begins a new stretch")
+    self.assertEqual(clock((900, 0), (90900, 300), tally=[0, 9000, 9000, NOW - 1]), 0, "counted steps are read before the clock")
+    self.assertIsNone(clock((900, -900)), "the clock was read before this command began")
     mem = {}
     W.follow(s, NOW, mem, lambda s: {"tally": {}, "files": {}, "output": False})
     self.assertEqual(len(mem), 1)
@@ -293,7 +324,15 @@ def t_the_signs_of_a_live_command_are_read(self):
         with open(p, "w") as fh:
             fh.write(text)
     s = {"roots": {root.pid}, "games": ["j", "k"]}
-    f = W.facts(s, counts=count, log_of=lambda letter: log if letter == "j" else os.path.join(self.d, "none"))
+    calls = os.path.join(count, "port_%d" % GI.port("j"))
+    os.makedirs(calls)
+    for name, text in (("20261227T130001_1_000001.json", '{"ticks": {"last": 500}, "ended": 11.0}'), ("20261227T130002_1_000001.json", '{"ticks": {"last": 900}, "ended": 12.5}'),
+                       ("20261227T130003_1_000001.json", '{"ticks": {"last": null}, "ended": 13.0}'), ("20261227T130004_1_000001.json", '{"tic'),
+                       ("20261227T130005_1_000001.json.tmp", '{"ticks": {"last": 7}, "ended": 14.0}')):
+        with open(os.path.join(calls, name), "w") as fh:
+            fh.write(text)
+    f = W.facts(s, counts=count, log_of=lambda letter: log if letter == "j" else os.path.join(self.d, "none"), calls=count)
+    self.assertEqual(f["clock"], {"j": [900, 12.5]}, "the newest call that read the game's clock; game k has no call")
     self.assertEqual((f["tally"]["j"][:3], f["tally"]["k"]), ([1, 601, 600], None))
     self.assertEqual(f["files"][log][0], 1)
     self.assertIn(os.path.join(self.d, "child.log"), f["files"])
@@ -781,6 +820,8 @@ def main():
               t_the_same_sleep_again_is_told_not_ended,
               t_a_wait_on_a_held_game_is_named_once,
               t_the_five_waits_of_december_26_replay,
+              t_the_ordered_days_of_play_wake_nobody,
+              t_a_game_that_plays_by_its_speed_is_alive,
               t_a_wait_that_hangs_is_told_once,
               t_an_unread_wait_is_never_called,
               t_only_the_days_of_this_command_count,

@@ -225,7 +225,7 @@
 ]
 ],
 "art_last_drawing": 1798147020,
- "_waits_doc": "The five WAIT lines of 2026-12-26 that the Conductor read, from the runs' transcripts. A look is [time, from, to, ticks, time of the last counted step, time of the last sign in the command's output or the game's log]; from, to and ticks are the count of ~/hansolo/harness/long_wait.py. No history of that count is kept, so `how` says where each row's numbers come from.",
+ "_waits_doc": "The five WAIT lines of 2026-12-26 that the Conductor read, and the WAIT HANGS line of 2026-12-27 that was wrong, from the runs' transcripts. A look is [time, from, to, ticks, time of the last counted step, time of the last sign in the command's output or the game's log]; from, to and ticks are the count of ~/hansolo/harness/long_wait.py. Two more numbers in a look are the game's clock and the time of the call of the run that read it. No history of that count is kept, so `how` says where each row's numbers come from.",
  "waits": [
   {"run": "IgnitionReview003-20261226T175704Z",
    "calls": "GAME DAYS",
@@ -294,6 +294,19 @@
    "how": "its transcript: the command wrote nothing and stepped nothing (the game stood paused); its own limit of 900 s gave it back to the run, which stopped it at 16:29:47",
    "looks": [[1798330781, 78423, 78673, 78172, 1798330470, 1798330475],
     [1798331081, 78423, 78673, 78172, 1798330470, 1798330475],
-    [1798331381, 78423, 78673, 78172, 1798330470, 1798330475]]}
+    [1798331381, 78423, 78673, 78172, 1798330470, 1798330475]]},
+  {"run": "FirstLanding-20261220T003459Z",
+   "calls": null,
+   "told": 1798378824,
+   "waited_min": 40,
+   "began": 1798377796,
+   "ended": 1798378951,
+   "limit_s": 3000,
+   "cmd": "L=$HANSOLO_RUN_WORK/scratch/play_g.log; timeout 1500 bash -c \"until grep -q 'PLAY DONE\\|Traceback' $L; do sleep 15; done\"; sed -n '/week5.py/,$p' $L | grep -v \"ticks, .* a second\" | cut -c1-600; date",
+   "how": "worked out: week5.py played by rimworld/set_time_speed from 5:22 to 5:42 AM PST and counted no step; the clock is the sum of its own lines (7085 ticks, 101 a second, ...) at the times of its speed calls in bridge_calls.jsonl; its output and the game's log stood still; waited_min and limit_s are set, not read",
+   "looks": [[1798377924, 0, 600, 600, 1798300000, 1798376520, 32501, 1798377922],
+    [1798378224, 0, 600, 600, 1798300000, 1798376520, 56239, 1798378222],
+    [1798378524, 0, 600, 600, 1798300000, 1798376520, 77469, 1798378522],
+    [1798378824, 0, 600, 600, 1798300000, 1798376520, 96500, 1798378822]]}
  ]
 }
