@@ -1,11 +1,11 @@
 # The Rust Cathedral: the place and the mind in it
 
-What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
 
 ## The place
 
 - The user's line for it: "A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper." [DESIGN:41-42]
-- Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:137-140]
+- Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]
 - It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]
 - It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]
 - Its main form is standing buildings with open plazas between them: strange housing made for machines, with ancient ruined machines inside. Mazes may stay as one mystery among others. [WALK:7] [WALK:10-11]
@@ -17,7 +17,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - One landing never shows one of every idea. The place holds enough that a crew must land many times to see it all. [THIRD:3-5]
 - A cut through a divider as a shortcut angers the Hum and can open trapped chambers with guardians. [WORDS:13-14]
 - Damage to what is sacred must be repaid, at a real cost, before easy access returns. No rite is needed for it. [WORDS:15-16]
-- It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:143-148]
+- It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:152-157]
 - PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]
 
 ## Its metal: orichalc
@@ -27,7 +27,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - DELEGATED (answered to him as a yes unless he objects): smartsteel is orichalc. "Dead smartsteel" is now ancient orichalc scrap, and "live-pattern metal" is living orichalc. [SAID:1475] [RCWALK:9]
 - Orichalc acts and heals only inside the field of special emitters. The sentence in the older notes that living orichalc "still mends itself" is void where no emitter stands. [WARWORDS:82]
 - The older lore: the metal was smart metal, which assembled itself through flowing micromachines, "the technology long defunct"; the city lost it and went on "assembling itself the slow way", with its machines as hands. [SHEET:193-194] [SHEET:259-260]
-- OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal is "not dead". [SHEET:193-194] [LIVE:55]
+- OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal, unlike the scrap of the city, is not dead metal. [SHEET:193-194] [LIVE:55]
 - A bar of orichalc from a wreck elsewhere would not anger the hum: "its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit." So no such bar is built. [WARWORDS:82]
 
 ## Its machines
@@ -40,19 +40,22 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 
 ## The mind
 
-- The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:150-151] [HISTORY:201-203]
-- It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:203-206]
-- It is a free agent now. It refuses even the woken Rakata: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [HISTORY:151-154]
-- It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:154-158]
-- It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:162-163] [HISTORY:177-183]
-- Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:183-188]
-- It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:160-163] [HISTORY:188-190]
-- It never told anyone the secret of the urns. [HISTORY:158-160]
-- It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:164-171]
-- Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]
+- The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:159-160] [HISTORY:210-212]
+- It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]
+- It is a free agent now. It refuses even the woken Rakata: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [HISTORY:160-163]
+- It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:163-167]
+- It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:171-172] [HISTORY:186-192]
+- Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:192-197]
+- It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:169-172] [HISTORY:197-199]
+- It never told anyone the secret of the urns. [HISTORY:167-169]
+- It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:173-180]
+- Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:223-226]
 - The descent is "a plot point not a true dungeon. A setting." The descent leads to a special control building, where Archon shows some of its true power, surrounds the crew with mechanoids under its control, and tells them things like the true nature of the Spire (the tall tower on the Forge) and the history of the war. That changes for good how the clan stands with the Helix and the ancients (his words of 2026-12-24). [SAID:1628]
+- In that hall Archon does more than reveal: it presses the crew "to Destroy the War Lab", and a crew that agrees gets the access codes of the Spire (his words of 2026-12-26). The road from there is in `the_road_to_the_war_lab.md`. [LAB:34]
+- Before that meeting it speaks once aboard the ship, to the ship and not to the crew: an invitation, which the Narrator explains (his words of 2026-12-26). [VOICE:5]
+- The bolts of the Cathedral listen. Ishko warns the crew that "the Hum" hears through them; he names a place and not a mind (his pick of 2026-12-26). [VOICE:6]
 - A crew gains its pleasure "by helping the free droids that have become its favored pets." [SAID:1630]
-- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1934-1950]
+- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1937-1953]
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
 
 ## What a crew takes away
@@ -74,6 +77,8 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
+| VOICE | `/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md` |
 | DESIGN | `design/concepts/RustCathedral/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |

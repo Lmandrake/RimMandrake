@@ -24,7 +24,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RUT_SpireCommandConsole</defName>
     <label>the command console</label>
-    <description>An isolated system, still drawing power from somewhere that was never supposed to still be running. It was never connected to anything outside this room — not the Cathedral, not the network the Helix built over it, nothing. Whoever built this wanted exactly one thing to always be true: that only a hand physically in this room could ever touch what it holds.\n\nThe datafiles here are the Overdrive's own paperwork — what the Helix are doing to the Contagion, filed, initialed, and overridden — and beneath all of it, older by an age, the codes. It asks for no name and keeps no record of who reads it. It does not care who holds them.</description>
+    <description>An isolated system, still drawing power from somewhere that was never supposed to still be running. It was never connected to anything outside this room — not the Cathedral, not the network the Helix built over it, nothing. Whoever built this wanted exactly one thing to always be true: that only a hand physically in this room could ever touch what it holds.\n\nThe datafiles here are the Overdrive's own paperwork — what the Helix are doing to the Contagion, filed, initialed, and overridden — and beneath all of it, older by an age, the key to a laboratory under the ice of the far side. The mind that ran this war was given it, and no other mind ever was.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Things/Building/Ship/ShipComputerCore</texPath>

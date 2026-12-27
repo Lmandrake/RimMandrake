@@ -255,6 +255,11 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
     player never fires one, and a planet-wide, unmissable presentation — the
     ending is guaranteed to happen and guaranteed to be seen. Build: rides
     `ANCIENT_WAR_LAB_1`.
+- ⭐ **AMENDMENT 2026-12-26 (the user, by card).** Archon sends the crew to scout the bottom of the Chill and only then
+  speaks of its bomb: *"a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all
+  that ice (and destroying the beautiful ecosystem beneath it, tragically)."* *"There were also other ways of igniting the
+  Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too."* The key to
+  the door is held by the military mind in the Spire. The whole road: `design/truestore/the_road_to_the_war_lab.md`.
 - ⭐ **AMENDMENT 2026-10-10 (story sitting, owner; adds detail).**
   - **Blowing the lake early** (card 8, typed): *"Blowing up the lake early (harder
     than you think, but possible) will reveal the War Lab even if it cannot be opened

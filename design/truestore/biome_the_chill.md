@@ -1,6 +1,6 @@
 # The Chill, the sea of fuel
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`. The War Lab under it is in `deep_history.md` and `the_story.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`. The War Lab under it is in `deep_history.md` and `the_story.md`; every way to open the Chill, and the crater, are in `the_road_to_the_war_lab.md`.
 
 ## The place
 
@@ -10,6 +10,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The garden is beautiful so that the player truly feels the choice, later, to blow it up or not in order to reach the ancient war lab. [DESIGN:71-72]
 - Wonder comes before extraction. [DESIGN:75-77]
 - The crater with its war lab is part of the Chill. [OFF:95]
+- Archon asks the crew to scout the bottom of the Chill before it speaks of its bomb. The bomb leaves "a huge crater where the Chill used to rest" and destroys "the beautiful ecosystem beneath it, tragically" (his words of 2026-12-26). [LAB:34]
 - Its life is hydrocarbon life: nothing of ours can eat it. [RULES:103]
 - On its shore the pump has a listener: the loud pumping stirs a creature of the lake, "seen moving around the lake as a submerged V-shaped wake trailing around, just to add suspense". [TERMINALBIOMESANSWERS:8] [DESIGN:339-342]
 - The creature of the lake comes "Not guaranteed, but often", and only while a pump runs loud. "Stop pumping and withdraw": its approach can be seen in time for the crew to get clear, while the pipe and the gear left out stay at risk. [DESIGN:377-378] [DESIGN:285-287] [DESIGN:446]
@@ -35,6 +36,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | DESIGN | `design/concepts/TerminalBiomes/TheChill_design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |

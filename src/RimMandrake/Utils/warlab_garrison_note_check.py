@@ -12,7 +12,7 @@ VERDICT = ROOT / "infrastructure/state/delegated/2026-11-01/warlab_garrison_earl
 SECTIONS = ["## 2. The heat rise", "## 4. The garrison", "## 5. The codes", "## 6. Where it meets other rulings",
             "## 7. Mod Settings", "## Judgment"]
 PHRASES = ["**Who.**", "**Where.**", "**Persistence.**", "RaiseFloor", "AdjustVisibility", "CodesUsable",
-           "labFate", "Route6Live", "WARLAB_ROUTE6_ASK_DOES_LAKE_LIGHT_FUSE", "LordJob_DefendPoint(",
+           "labFate", "Route6Live", "No: heat and garrison only", "LordJob_DefendPoint(",
            "addFleeToil: false", "**Food and rest.**", "PursuitFaction"]
 ROUTES = ROOT / "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md"
 ARC = ROOT / "design/Jawa/worldbuilding/dungeons_arc_spec.md"
@@ -21,7 +21,7 @@ BLIND_ROUTE = "Round 3 is the blind check"
 # alive in the gate table, and a garrison under a lord that walks out on its own.
 GONE = {NOTE: ["Route 6 clock", "Days until the Empire", "LordJob_DefendBase` on the camp", "delayBeforeAssault",
                "Dive means `Open`", "two `Turret_Autocannon`"],
-        ROUTES: ["warlab_garrison_early_blast", "ordnance clock"],
+        ROUTES: ["ordnance clock"],  # it cites the note since his card of 2026-11-02 (a lake blast is no fuse)
         ARC: ["Route 6 clock"]}
 EXISTING = ["WarLabCraterMutation", "GameComponent_WarLabCrater", "CompIgniteCraterOnDestroy", "EmpireSearch",
             "GameComponent_ColonyVisibility", "GameComponent_EmpireSearch", "MapComponent_EmpireSearch",

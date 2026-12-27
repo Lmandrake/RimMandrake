@@ -185,6 +185,10 @@ first.
   reserves — which stays §GM unless CARD A2 opens more. The reveal shows
   SCALE and ALIVENESS; purpose stays in the dark it prefers.
   (⚠️ Opened in part by his words of 2026-12-24: the Spire's true nature and the history of the war are told; the cards below say it whole.)
+  (⚠️ Opened further by his words of 2026-12-26: *"the point is not just to reveal, but to press them to Destroy the War
+  Lab."* Archon makes an offer in its hall, and a crew that agrees gets the access codes of the Spire. Its first word comes
+  earlier, once, aboard the ship and to the ship: *"An invitation has come, one ancient being to another, and has already
+  been accepted"*, which the Narrator tells. The road from there: `design/truestore/the_road_to_the_war_lab.md`.)
 - **Scoped to the player**: the world does not learn. No faction text, trader
   chatter, or codex-visible artifact changes; the letter register afterward
   stays §P. The gate says *late-game lore*, not *public knowledge*.

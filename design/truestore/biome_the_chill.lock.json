@@ -75,6 +75,17 @@
    }
   },
   {
+   "statement": "Archon asks the crew to scout the bottom of the Chill before it speaks of its bomb. The bomb leaves \"a huge crater where the Chill used to rest\" and destroys \"the beautiful ecosystem beneath it, tragically\" (his words of 2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its life is hydrocarbon life: nothing of ours can eat it. [RULES:103]",
    "sources": {
     "RULES:103": {

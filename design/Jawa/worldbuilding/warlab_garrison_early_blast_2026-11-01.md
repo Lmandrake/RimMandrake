@@ -252,7 +252,7 @@ The whole gate order is written once, in `dungeons_arc_spec.md` §2.3 (`ASSAILAN
   it. `early` is then false, so no garrison is posted and only the heat applies.
 - **Sekkulaath.** This rises in the same event, and its reach is its own region. Nothing here
   touches it.
-- **Specimen Casket** (`dungeons_arc_spec.md` §2.10). Its heat goes through
+- **Specimen Casket** (`dungeons_arc_spec.md` §2.10; since 2026-12-26 the ship refuses it, so it never comes aboard). Its heat goes through
   `EmpireSearch.AdjustVisibility`, which is this same meter.
 - **The Empire defeated.** If the Empire is defeated at the blast, no garrison is posted and
   the state stays `None`. A defeated Empire bombs nothing: `Route6Live` is false.

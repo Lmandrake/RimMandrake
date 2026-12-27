@@ -35,7 +35,7 @@
    }
   },
   {
-   "statement": "The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1985-1994]",
+   "statement": "The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1988-1997]",
    "sources": {
     "OWNER:13403": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -49,7 +49,7 @@
       "{\"at\": \"2026-12-24T00:36:23Z\", \"eid\": \"S20261224T003623Z-a1e4\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T003623Z-a1e4\", \"session\": \"878e7c19-73dd-438a-b088-f8c03b4f4749\", \"source\": \"typed\", \"words\": \"I had originally envisioned more buildings standing with open plazas between them, strange machine-oriented housing with ancient ruined machines within, etc. It's fascinating you made giant mazes. You're very literal. They can stay in the sense that any mystery is appropriate in this place. I was hoping the art would be MUCH more rusted and ancient, like millenia-old metal, rather than mostly pretty modern-looking. It should have a similar ancient corroded bronze nature as the Utinni ship itself (same culture / technology). (continuing walk)\"}"
      ]
     },
-    "CANON:1985-1994": {
+    "CANON:1988-1997": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The Rakata were the victims, absolutely...",
@@ -100,9 +100,9 @@
    }
   },
   {
-   "statement": "Its old masters called it the Cradle, \"Kolyska in their long dead tongue\". The Narrator knows that name. [CANON:1832-1841]",
+   "statement": "Its old masters called it the Cradle, \"Kolyska in their long dead tongue\". The Narrator knows that name. [CANON:1835-1844]",
    "sources": {
-    "CANON:1832-1841": {
+    "CANON:1835-1844": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    verbatim: \"There IS a hidden, non-egoic narrator present (the original",
@@ -210,9 +210,9 @@
    }
   },
   {
-   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:57-61] [CANON:107]",
+   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:61-65] [CANON:107]",
    "sources": {
-    "RESTO:57-61": {
+    "RESTO:61-65": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
      "text": [
       "From `mockups/ship_outline.txt`, the footprint of the ship as built (92 by 86 cells):",
@@ -231,9 +231,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:60-61]",
+   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:64-65]",
    "sources": {
-    "RESTO:60-61": {
+    "RESTO:64-65": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
      "text": [
       "- The court inside the ring is 2,527 cells of open ground. The spoke and the hub cut it into three bays: north",
@@ -258,9 +258,9 @@
    }
   },
   {
-   "statement": "\"There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity\". No self stands above the nine. [CANON:1954-1960]",
+   "statement": "\"There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity\". No self stands above the nine. [CANON:1957-1963]",
    "sources": {
-    "CANON:1954-1960": {
+    "CANON:1957-1963": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
@@ -275,9 +275,9 @@
    }
   },
   {
-   "statement": "The Narrator is \"what is left of the original ship-mind\": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1832-1837]",
+   "statement": "The Narrator is \"what is left of the original ship-mind\": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]",
    "sources": {
-    "CANON:1832-1837": {
+    "CANON:1835-1840": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    verbatim: \"There IS a hidden, non-egoic narrator present (the original",
@@ -307,9 +307,9 @@
    }
   },
   {
-   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2198-2203]",
+   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2201-2206]",
    "sources": {
-    "CANON:2198-2203": {
+    "CANON:2201-2206": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, addendum: the Cathedral tolerates the player Jawa",
@@ -500,9 +500,9 @@
    }
   },
   {
-   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2130-2132]",
+   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2133-2135]",
    "sources": {
-    "CANON:2130-2132": {
+    "CANON:2133-2135": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
@@ -609,9 +609,9 @@
    }
   },
   {
-   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2135-2137] [ANSWERS:11]",
+   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2138-2140] [ANSWERS:11]",
    "sources": {
-    "CANON:2135-2137": {
+    "CANON:2138-2140": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
@@ -628,9 +628,9 @@
    }
   },
   {
-   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2138-2139]",
+   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2141-2142]",
    "sources": {
-    "CANON:2138-2139": {
+    "CANON:2141-2142": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
@@ -699,7 +699,18 @@
    }
   },
   {
-   "statement": "The road to the emitters runs from the burned libraries over the art on the urns to what the ship remembers, and the ship itself builds them. `the_urns_and_the_ships_memory.md` tells it whole. [ANSWERS:3-10]",
+   "statement": "His newer words of the evening of 2026-12-26 say where an emitter comes from: \"The emitters become one of the Wrecked Machines to study and reclaim.\" So the clan finds emitters wrecked in ancient ruins and restores them; the ship does not build them. At first the field is small and mends only \"ancient inert tech like hull walls and floor plates\"; technology makes it wider and adds kinds of ancient machines. [ANSWERS:17]",
+   "sources": {
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The road of the urns and of what the ship remembers is told whole in `the_urns_and_the_ships_memory.md`. [ANSWERS:3-10]",
    "sources": {
     "ANSWERS:3-10": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -774,7 +785,7 @@
    }
   },
   {
-   "statement": "OPEN, his to design: at which stage of the urn ladder the ship remembers the emitters, what an emitter looks like, how far its field reaches, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
+   "statement": "OPEN, his to design: what an emitter looks like, how far its field reaches at each step, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
    "sources": {
     "ANSWERS:3-6": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -788,9 +799,9 @@
    }
   },
   {
-   "statement": "The ship is \"a temple remembering when it was whole\". The crew learn the ancient story from the ship as events unfold. [CANON:1954-1960]",
+   "statement": "The ship is \"a temple remembering when it was whole\". The crew learn the ancient story from the ship as events unfold. [CANON:1957-1963]",
    "sources": {
-    "CANON:1954-1960": {
+    "CANON:1957-1963": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
@@ -805,9 +816,9 @@
    }
   },
   {
-   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2108-2119]",
+   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2111-2122]",
    "sources": {
-    "CANON:2108-2119": {
+    "CANON:2111-2122": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",

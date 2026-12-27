@@ -5,26 +5,26 @@ What is true now, on 2026-12-26. The page was begun again after his words of 202
 ## What the ship is
 
 - The Utinni is a factory ship and a wreck. The clan restores it by "finding the wrecked machine factory pieces to restore the factory ship utinni". [OWNER:13403]
-- The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1985-1994]
+- The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1988-1997]
 - Perhaps the clan also adds "some extra ancient guns and shields and other systems that may not have originally been there". [OWNER:13403]
 - The pieces are "Not held by random settlements. More like ancient ruins." [OWNER:13403]
 - The clan stole it as "an ancient vessel rusting" in a Hutt scrap yard. [OWNER:13246]
-- Its old masters called it the Cradle, "Kolyska in their long dead tongue". The Narrator knows that name. [CANON:1832-1841]
+- Its old masters called it the Cradle, "Kolyska in their long dead tongue". The Narrator knows that name. [CANON:1835-1844]
 - To the Rakatans it is one of their colonizer ships. A woken war child, once he can be spoken with, asks "why are you flying around one of our ancient colonizer ships?" The original makers would say: "Thieves who have stolen our vessel, surrender as slaves or be destroyed." [SAID:1636]
 - The woken war children come back at last to take the Utinni "as a vestige of their former power in this new world", with the Helix as temporary allies. It is a four-way conflict, and it comes after the Rust Cathedral has learned to talk through the Utinni. `deep_history.md`, "The Reclamation", has the whole. [SAID:1638] [SAID:1640] [SAID:1642]
 - OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were "The SHIP was terraforming". His words of 2026-12-24 are "factory ship" (8:06 PM) and "ancient colonizer ships" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]
 - BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]
 - PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]
-- BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:57-61] [CANON:107]
-- PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:60-61]
+- BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:61-65] [CANON:107]
+- PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:64-65]
 
 ## The mind
 
 - The founders imprinted a Jawa mind on "a truly ancient persona core" and installed it aboard. [SWORDS:48-52]
-- "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1954-1960]
-- The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1832-1837]
+- "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1957-1963]
+- The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]
 - The ship can "feel" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]
-- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2198-2203]
+- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2201-2206]
 - PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]
 - PROPOSED: a talk with the ship is a talk with whoever answered; ask twice and another god may answer. "The Cradle-Mind" is the crew's name for the thing in the walls. [SHIP:35-41]
 - PROPOSED: each god wants to grow into the ship as his own body: one hull, nine claimants. [SHIP:44-45]
@@ -46,7 +46,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 
 ## The factory, its pieces and their repair
 
-- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2130-2132]
+- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2133-2135]
 - To repair broken machinery "to its glory" is "MUCH easier than building from scratch, and about all the Jawa can do". [OWNER:10289]
 - A machine is found, brought to a safe place, studied, and then repaired in steps: wrecked, kludged, refurbished. Original is never reached again. [OWNER:10296]
 - Refurbishment needs Ancient Components, "a truly scarce and valuable resource", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:82]
@@ -54,8 +54,8 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Wrecked machine versions of ancient factories can be taken from the Rust Cathedral and put on the ship, as rare valuables, at the risk of angering the Hum. [SAID:1277]
 - The ship "only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair." The words of 2026-12-24 add systems that were perhaps not there at first. The ship mends those of the makers and leaves modern ones to the crew. Whether it wants them is open. [OWNER:140] [OWNER:13403] [ANSWERS:12-13]
 - The factory ship can perhaps forge some of the great metals itself. [OWNER:252]
-- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2135-2137] [ANSWERS:11]
-- PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2138-2139]
+- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2138-2140] [ANSWERS:11]
+- PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2141-2142]
 - OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]
 
 ## Its metal and the emitters (his words of 2026-12-25 and 2026-12-26)
@@ -63,17 +63,18 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - "The Utinni ship is made of similar metal" to the builders' dead war machines on the Warscar. The metal is orichalc, the ancient bronze-gold metal of the Rakata; severely corroded, it is "Ancient Orichalc". [WARWORDS:82] [SAID:1467] [SAID:1927]
 - The metal acts and heals only inside the field of special emitters: "I had intended the metal to require special field emitters that caused its smart behavior and healing". With no emitter, nothing made of it mends. [WARWORDS:82]
 - Asked when the ship begins to heal itself, he answered: "The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal." ("The is" are the urns.) So nothing aboard heals before the emitters. [ANSWERS:3-6]
-- The road to the emitters runs from the burned libraries over the art on the urns to what the ship remembers, and the ship itself builds them. `the_urns_and_the_ships_memory.md` tells it whole. [ANSWERS:3-10]
+- His newer words of the evening of 2026-12-26 say where an emitter comes from: "The emitters become one of the Wrecked Machines to study and reclaim." So the clan finds emitters wrecked in ancient ruins and restores them; the ship does not build them. At first the field is small and mends only "ancient inert tech like hull walls and floor plates"; technology makes it wider and adds kinds of ancient machines. [ANSWERS:17]
+- The road of the urns and of what the ship remembers is told whole in `the_urns_and_the_ships_memory.md`. [ANSWERS:3-10]
 - The emitters are "part of the tech upgrades the Utinni could "remember" in its lore to help auto-heal wrecked machines and its own hull over time". [WARWORDS:82]
 - The ship's own repair is a thing of the late game: "this self-repair capability comes late, it's not an early part of the experience." [ARCHO:267-268]
 - The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: "It can heal rakatan tech only not modern stuff." Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13]
 - BUILT: the one rule "am I inside an emitter's field" stands in shared code (Creature Behaviors), and it answers no, because no emitter is built. The pattern hull of the Rust Cathedral mod asks it, so that hull does not heal. The copy in the mod's running build still heals until that build takes the change. [FIELD:8-10] [HULL:7-10]
-- OPEN, his to design: at which stage of the urn ladder the ship remembers the emitters, what an emitter looks like, how far its field reaches, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]
+- OPEN, his to design: what an emitter looks like, how far its field reaches at each step, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]
 
 ## What the ship remembers
 
-- The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1954-1960]
-- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2108-2119]
+- The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1957-1963]
+- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2111-2122]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
 - OPEN, his to design: what the ship or the Narrator remembers when a factory piece comes home. [OWNER:13403]
 - PROPOSED (a written default that was not put to him): a memory, when it returns, is a page in a book with torn edges and no count, and no sealed part of the hull opens with it. [SWORDS:149-151]

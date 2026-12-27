@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/03_deep_history.md"
    ]
+  },
+  {
+   "at": "2026-12-27T03:13:32Z",
+   "changed": [
+    "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Items/RM_LivePatternMetal.xml"
+   ]
   }
  ],
  "statements": [
@@ -22,7 +28,7 @@
    }
   },
   {
-   "statement": "Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:137-140]",
+   "statement": "Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]",
    "sources": {
     "DESIGN:46-47": {
      "file": "design/concepts/RustCathedral/design.md",
@@ -31,7 +37,7 @@
       "> complexes, which have now ground to a rusty halt.\"* (owner, 2026-08-15)"
      ]
     },
-    "HISTORY:137-140": {
+    "HISTORY:146-149": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The one mega-structure patch (`AB_MechanoidIntrusion`, 236 tiles by the",
@@ -200,9 +206,9 @@
    }
   },
   {
-   "statement": "It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:143-148]",
+   "statement": "It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:152-157]",
    "sources": {
-    "HISTORY:143-148": {
+    "HISTORY:152-157": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "terrain exists in the stack) + Arsenal garrisons at their densest + **sacrilege**",
@@ -312,7 +318,7 @@
    }
   },
   {
-   "statement": "OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal is \"not dead\". [SHEET:193-194] [LIVE:55]",
+   "statement": "OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal, unlike the scrap of the city, is not dead metal. [SHEET:193-194] [LIVE:55]",
    "sources": {
     "SHEET:193-194": {
      "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
@@ -324,7 +330,7 @@
     "LIVE:55": {
      "file": "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Items/RM_LivePatternMetal.xml",
      "text": [
-      "    <description>An ingot from deep under the deck, bronze and gold, with a faint glow in the lines that run across it. This metal is not dead like the rest. One ingot set into each section of a ship's hull, with ancient orichalc scrap around it, makes pattern hull, whose dents slowly close. Drilling for it sours the hum, and before long very large machines are moving.</description>"
+      "    <description>An ingot from deep under the deck, bronze and gold, and the lines that run across it are faintly glowing. The scrap that lies about the city is dead metal. This is not. Set into a section of a ship's hull, one ingot to each, with ancient orichalc scrap packed around it, it makes pattern hull. There is more of it down there. Every bite of the drill sours the hum, and before long very large machines are moving.</description>"
      ]
     }
    }
@@ -416,16 +422,16 @@
    }
   },
   {
-   "statement": "The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:150-151] [HISTORY:201-203]",
+   "statement": "The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:159-160] [HISTORY:210-212]",
    "sources": {
-    "HISTORY:150-151": {
+    "HISTORY:159-160": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**And the Cathedral is a MIND** [owner 2026-09-04]: a machine, made by",
       "Rakatans, with no time for any other race, period — a **free agent now**,"
      ]
     },
-    "HISTORY:201-203": {
+    "HISTORY:210-212": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**Its name is Archon** (owner, 2026-09-12; the sheet's §1): the name that the",
@@ -436,9 +442,9 @@
    }
   },
   {
-   "statement": "It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:203-206]",
+   "statement": "It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]",
    "sources": {
-    "HISTORY:203-206": {
+    "HISTORY:212-215": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Archon; everyone alive says the Rust Cathedral, a name that it dislikes. It was",
@@ -450,9 +456,9 @@
    }
   },
   {
-   "statement": "It is a free agent now. It refuses even the woken Rakata: \"I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me.\" [HISTORY:151-154]",
+   "statement": "It is a free agent now. It refuses even the woken Rakata: \"I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me.\" [HISTORY:160-163]",
    "sources": {
-    "HISTORY:151-154": {
+    "HISTORY:160-163": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Rakatans, with no time for any other race, period — a **free agent now**,",
@@ -464,9 +470,9 @@
    }
   },
   {
-   "statement": "It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:154-158]",
+   "statement": "It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:163-167]",
    "sources": {
-    "HISTORY:154-158": {
+    "HISTORY:163-167": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "broke me.\"* It favors the Droids — in them it sees simple echoes of itself",
@@ -479,16 +485,16 @@
    }
   },
   {
-   "statement": "It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:162-163] [HISTORY:177-183]",
+   "statement": "It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:171-172] [HISTORY:186-192]",
    "sources": {
-    "HISTORY:162-163": {
+    "HISTORY:171-172": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "despises the Empire too, but is in no position to oust them — it wants to",
       "survive, so **it slumbers**, deliberately dormant, to draw no attention."
      ]
     },
-    "HISTORY:177-183": {
+    "HISTORY:186-192": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "why it slumbers, in full.** The Cathedral is a finite resource looking out",
@@ -503,9 +509,9 @@
    }
   },
   {
-   "statement": "Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:183-188]",
+   "statement": "Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:192-197]",
    "sources": {
-    "HISTORY:183-188": {
+    "HISTORY:192-197": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "salvage. **Two coolant systems:** the visible canals are the original loop for",
@@ -519,9 +525,9 @@
    }
   },
   {
-   "statement": "It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:160-163] [HISTORY:188-190]",
+   "statement": "It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:169-172] [HISTORY:197-199]",
    "sources": {
-    "HISTORY:160-163": {
+    "HISTORY:169-172": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "what it was built not to do. It **hates the Helix** from the moment they",
@@ -530,7 +536,7 @@
       "survive, so **it slumbers**, deliberately dormant, to draw no attention."
      ]
     },
-    "HISTORY:188-190": {
+    "HISTORY:197-199": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "concealment. What it waits FOR is the Assailants — emergent hatred, real",
@@ -541,9 +547,9 @@
    }
   },
   {
-   "statement": "It never told anyone the secret of the urns. [HISTORY:158-160]",
+   "statement": "It never told anyone the secret of the urns. [HISTORY:167-169]",
    "sources": {
-    "HISTORY:158-160": {
+    "HISTORY:167-169": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "silence — see `04_factions.md` for the Geonosians it will not answer.) It",
@@ -554,9 +560,9 @@
    }
   },
   {
-   "statement": "It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:164-171]",
+   "statement": "It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:173-180]",
    "sources": {
-    "HISTORY:164-171": {
+    "HISTORY:173-180": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The player Jawa are tolerated **only because the Utinni vouches for them**",
@@ -572,9 +578,9 @@
    }
   },
   {
-   "statement": "Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]",
+   "statement": "Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:223-226]",
    "sources": {
-    "HISTORY:214-217": {
+    "HISTORY:223-226": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The ship's receivers still hear the old Rakatan frequencies: on them the mind",
@@ -597,6 +603,39 @@
    }
   },
   {
+   "statement": "In that hall Archon does more than reveal: it presses the crew \"to Destroy the War Lab\", and a crew that agrees gets the access codes of the Spire (his words of 2026-12-26). The road from there is in `the_road_to_the_war_lab.md`. [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Before that meeting it speaks once aboard the ship, to the ship and not to the crew: an invitation, which the Narrator explains (his words of 2026-12-26). [VOICE:5]",
+   "sources": {
+    "VOICE:5": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked if Archon speaks aboard the ship before the crew has met it. Picked: once before, as an invitation, to the ship and not to the crew. His words: \"(1) and then the Narrator decodes what has just happened for the player, amused, third person as always. Something like (not a quote) Shocked, the little hooded ones realize that they are not the only presence on their own vessel. An invitation has come, one ancient being to another, and has already been accepted. And while they are yet in control of the vessel's trajectory, will they really ignore what must now come to pass?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bolts of the Cathedral listen. Ishko warns the crew that \"the Hum\" hears through them; he names a place and not a mind (his pick of 2026-12-26). [VOICE:6]",
+   "sources": {
+    "VOICE:6": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked which god tells the crew that the bolts are spies. Picked: Ishko, and he says that \"the Hum\" hears through them. (He names a place that listens, and not a mind.)"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A crew gains its pleasure \"by helping the free droids that have become its favored pets.\" [SAID:1630]",
    "sources": {
     "SAID:1630": {
@@ -608,9 +647,9 @@
    }
   },
   {
-   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1934-1950]",
+   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1937-1953]",
    "sources": {
-    "CANON:1934-1950": {
+    "CANON:1937-1953": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-11, verbatim: \"The cathedral voice should be bizarre.",

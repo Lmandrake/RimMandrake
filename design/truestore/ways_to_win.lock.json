@@ -252,7 +252,7 @@
    }
   },
   {
-   "statement": "The gods: Ohm with Sh'kaar, and Ozzik's pride in the machine. [GODS:236-237] [GODS:925]",
+   "statement": "The gods: Ohm with Sh'kaar, and Ozzik's pride in the machine. [GODS:236-237] [GODS:932]",
    "sources": {
     "GODS:236-237": {
      "file": "design/Jawa/divine_satiation_engine.md",
@@ -261,7 +261,7 @@
       ">   AND Ohm together (the tech face)."
      ]
     },
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -315,7 +315,7 @@
    }
   },
   {
-   "statement": "The gods: Mob'Unloo with Ozzik, whose pride has a face for statecraft too. The Jawa fear that face as much as the other. [GODS:238-243] [GODS:925]",
+   "statement": "The gods: Mob'Unloo with Ozzik, whose pride has a face for statecraft too. The Jawa fear that face as much as the other. [GODS:238-243] [GODS:932]",
    "sources": {
     "GODS:238-243": {
      "file": "design/Jawa/divine_satiation_engine.md",
@@ -328,7 +328,7 @@
       ">   Sh'kaar/Zizzik exposure cost."
      ]
     },
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -337,7 +337,7 @@
    }
   },
   {
-   "statement": "What the clan does: it goes down into the War Lab, against the wish of the Rust Cathedral, and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_story.md`, \"The Cathedral, the Spire and the War Lab\". [OWNER:410]",
+   "statement": "What the clan does: it goes down into the War Lab and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_road_to_the_war_lab.md`. [OWNER:410]",
    "sources": {
     "OWNER:410": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -348,7 +348,24 @@
    }
   },
   {
-   "statement": "What it costs: the Cathedral's strike on the lab, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]",
+   "statement": "Archon now sends the crew in itself, to destroy the lab (his words of 2026-12-26). In his words of 2026-10-12 to go in was to defy it. Whether to take the drive still defies it is OPEN. [LAB:34] [OWNER:410]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: the strike on the lab from outside, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]",
    "sources": {
     "OWNER:410": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -421,9 +438,9 @@
    }
   },
   {
-   "statement": "What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion \"the Hutts might still be able to get the players offworld... for the right price\". [CONCEAL:207-212]",
+   "statement": "What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion \"the Hutts might still be able to get the players offworld... for the right price\". [CONCEAL:211-216]",
    "sources": {
-    "CONCEAL:207-212": {
+    "CONCEAL:211-216": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
@@ -437,9 +454,9 @@
    }
   },
   {
-   "statement": "What it costs: the price of the Hutts, and the Cathedral. \"Something ancient and wondrous is gone forever, and the ship mourns.\" [CONCEAL:211-212]",
+   "statement": "What it costs: the price of the Hutts, and the Cathedral. \"Something ancient and wondrous is gone forever, and the ship mourns.\" [CONCEAL:215-216]",
    "sources": {
-    "CONCEAL:211-212": {
+    "CONCEAL:215-216": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  offworld... for the right price. But it won't feel very good. Something",
@@ -449,9 +466,9 @@
    }
   },
   {
-   "statement": "How it ends: it is a real ending, a win that \"won't feel very good\". [CONCEAL:207-211] [CONCEAL:215]",
+   "statement": "How it ends: it is a real ending, a win that \"won't feel very good\". [CONCEAL:211-215] [CONCEAL:219]",
    "sources": {
-    "CONCEAL:207-211": {
+    "CONCEAL:211-215": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
@@ -461,7 +478,7 @@
       "  offworld... for the right price. But it won't feel very good. Something"
      ]
     },
-    "CONCEAL:215": {
+    "CONCEAL:219": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  posture, a **priced Hutt extraction window** that is a real campaign ending,"
@@ -470,9 +487,9 @@
    }
   },
   {
-   "statement": "What the clan does: it lets no god's voice conquer the ship, and keeps the argument of the nine honest. Every god has led at least once, all four clocks were lived through in full, Zizzik was woken on purpose, and no challenge was left unanswered. [GODS:925]",
+   "statement": "What the clan does: it lets no god's voice conquer the ship, and keeps the argument of the nine honest. Every god has led at least once, all four clocks were lived through in full, Zizzik was woken on purpose, and no challenge was left unanswered. [GODS:932]",
    "sources": {
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -481,9 +498,9 @@
    }
   },
   {
-   "statement": "What it costs: mastery of all nine. To avoid them does not earn it. [GODS:925]",
+   "statement": "What it costs: mastery of all nine. To avoid them does not earn it. [GODS:932]",
    "sources": {
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -492,9 +509,9 @@
    }
   },
   {
-   "statement": "How it ends: a ship of many minds at peace with staying many. It is \"the most Jawa ending of all\". What the player sees then is not ruled. [GODS:925] [ARCS:43-45]",
+   "statement": "How it ends: a ship of many minds at peace with staying many. It is \"the most Jawa ending of all\". What the player sees then is not ruled. [GODS:932] [ARCS:43-45]",
    "sources": {
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -511,9 +528,9 @@
    }
   },
   {
-   "statement": "What the clan does: it stays small, hidden, fed and mended, and always ready to flee. It is the road of Ishko, Ta'Baa, Oomo and Rekko, and it is no road of ambition. [GODS:925]",
+   "statement": "What the clan does: it stays small, hidden, fed and mended, and always ready to flee. It is the road of Ishko, Ta'Baa, Oomo and Rekko, and it is no road of ambition. [GODS:932]",
    "sources": {
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -522,15 +539,15 @@
    }
   },
   {
-   "statement": "How it ends is not written. Ishko's hope is to wait in the dark until the business of the Empire blows over and then to leave unnoticed; Ta'Baa's is another planet. [GODS:764] [GODS:824]",
+   "statement": "How it ends is not written. Ishko's hope is to wait in the dark until the business of the Empire blows over and then to leave unnoticed; Ta'Baa's is another planet. [GODS:771] [GODS:831]",
    "sources": {
-    "GODS:764": {
+    "GODS:771": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **eternal hidden lurker** — stay in the dark-obscured terrain *forever*, growing in power and quietly defending, waiting for \"this business with the Jedi and Sith and Empire\" to blow over so it may one day leave on its own unnoticed terms. Not pure stasis: sortie for the occasional resource raid, then fly back into the terrifying darkness — move rarely, invisibly, and always *return to the dark*. Over time, terraform the dark itself into a home. _(Flavor tail, not a mechanical branch of this campaign: eventually a new dark-adapted Jawa subspecies split from the rest — a nod toward a possible follow-on genetic-modification campaign.)_"
      ]
     },
-    "GODS:824": {
+    "GODS:831": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **ultimate thief in the night** — the fastest engines, grab what's valuable and flee so quickly no one even knows what happened. Aspire to the asteroids as a still-more-hidden terrain to strike from; inspire the Empire to fight the other factions into mutual ruin, then strike unsuspected. The ultimate dream: **flee to another planet entirely — the ultimate horizon.**"
@@ -602,7 +619,7 @@
    }
   },
   {
-   "statement": "His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:207-211]",
+   "statement": "His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:211-215]",
    "sources": {
     "GWORDS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
@@ -616,7 +633,7 @@
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
      ]
     },
-    "CONCEAL:207-211": {
+    "CONCEAL:211-215": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
@@ -642,7 +659,7 @@
    }
   },
   {
-   "statement": "His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:925]",
+   "statement": "His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:932]",
    "sources": {
     "REVIEW:33": {
      "file": "design/Jawa/salvation_engine_review.md",
@@ -650,7 +667,7 @@
       "| F19 Tenth position | **Add the balance-keeper ending.** |"
      ]
     },
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -659,9 +676,9 @@
    }
   },
   {
-   "statement": "An approved design, with no ending written: humble survival. [GODS:925]",
+   "statement": "An approved design, with no ending written: humble survival. [GODS:932]",
    "sources": {
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."

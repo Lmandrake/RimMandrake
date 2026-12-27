@@ -284,6 +284,14 @@ children," the droids.**
   reason to go in is an ancient Rakatan hyperdrive inside, the one that fits
   the Utinni and is what it needs to leave the planet. Open parts: §2.9.
 
+- **Archon presses the crew to destroy the lab — RULED 2026-12-26** (the user, by card): in its hall Archon offers the
+  crew the destruction of the War Lab. If the crew agrees, it gives *"the access codes to allow them to enter the
+  Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab
+  itself."* Then it asks the crew to scout the bottom of the Chill, and only after that speaks of the bomb that leaves *"a huge
+  crater where the Chill used to rest"*. So Archon now sends the crew in. What still counts as defying it (the drive, a
+  lab left standing) and whether the strike from outside stays are open, and are with the user as question cards. The
+  whole road: `design/truestore/the_road_to_the_war_lab.md`.
+
 Register: the Rust Cathedral SPEAKS (has a voice, treats the droids as its
 children); FDE nightside refugees are the last waypoint before the site.
 Quest-chain authoring for this arc rides `rimworld-quests` and is
@@ -421,6 +429,12 @@ the branch that loses it (§2.6). A pick takes the load off the drive for good: 
 what stasis remains to the reactor, and under Hold them and Take a specimen to the seated core. So
 lifting the drive after a pick starts nothing and fails no further cell.
 
+> **REPLACED 2026-12-26: the ship refuses a sample.** The user, on a card, asked if a player may carry a frozen sample out:
+> *"Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the
+> creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned
+> as the traitors helping it escape."* So the pick below stays as a thing to try, and it pays nothing: no casket comes
+> aboard, none is studied, and no tool comes from it. A node is cleared by assault. The paragraph below is the older design.
+
 **The Specimen Casket.** One sealed casket item, carried as cargo. While held it raises Empire heat
 through the existing machinery (`warlab_garrison_early_blast_2026-11-01.md` §2: no second meter); this
 is the fear of card 1, *"the empire might get ahold of it"*. Studied once, it unlocks one tool that
@@ -500,7 +514,7 @@ Imperial attempt, below, and only if the crew loses it:
 | Burn the cells | **the Shattered Lab**, cold and safe; the originals are dead, and only *"the sad shattered remains"* stay as set-dressing | the threat is over for good |
 | Hold them | **the Held Lab**, sealed, the originals alive, on the core's own feed | no spread. One telegraphed Imperial attempt on the site comes later, whatever the crew does; stopped, it never recurs, and if it succeeds while an original lives the failure below begins. The price of keeping the records. Killing the last original makes it the Shattered Lab, records and core burnt, and the attempt still comes |
 | Loose the experiments | **the Feeding Lab**, the originals dead, the experiments loose in it; a permanent danger site. If no experiment survived, it is the Shattered Lab instead | they do not replicate and do not leave; the site stays hostile for good |
-| Take a specimen | as the Held Lab | as the Held Lab, plus the casket in the hold |
+| Take a specimen | as the Held Lab | as the Held Lab; the ship refuses the casket (2026-12-26), so none is in the hold |
 | Leave them | **the Emptied Lab**, a ruin; the originals dead, the records wrecked in the fight | the threat is over for good |
 
 **What a failure leaves (ruled; the detail delegated).** His ruling: *"failure = reinfection spreads
@@ -519,7 +533,7 @@ from the lake across the world over seasons, game continues harder."*
 - Its palette is the Black Hive and VFEI2 rows of §2.5 only. Anomaly content stays inside the lab
   (canon.yml `anomaly_content`), and the lake's biome stays free of resident Assailant fauna (hard
   ban #8): a node is a site, never ambient wildlife.
-- **It can be pushed back.** A node cleared by assault or by the casket tool
+- **It can be pushed back.** A node cleared by assault (the casket tool is gone since 2026-12-26)
   stays cleared until the list runs out, and its site reopens scarred. After the third node, the list stops advancing for good only when every node is
   cleared and every specimen left in the lab is dead. Both stay possible all game. While either
   remains, a new node opens each season. When the list runs out, the next node retakes the site

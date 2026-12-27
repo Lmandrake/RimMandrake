@@ -102,7 +102,9 @@
   the Forge's Tall Tower: one building [owner 2026-12-24]. No guards stand in
   it, the clock is the danger, and the ship's mast is won there [owner
   2026-12-24]; the
-  Cathedral's trust grants ENTRY to the Spire, never the codes [owner
+  Cathedral's trust grants ENTRY to the Spire, never the codes of the War Lab,
+  which a second, military mind in the Spire holds [owner 2026-12-26;
+  `design/truestore/the_road_to_the_war_lab.md`] [owner
   2026-10-10, cards 6–7; canon.yml `rust_cathedral.spire_entry_src`]. Design:
   `worldbuilding/ashfall_research_base.md` §6.
 - **Vault dungeons with the owner** (`VAULT_DUNGEON_CONCEPT_1`) — open design

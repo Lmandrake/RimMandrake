@@ -1643,7 +1643,10 @@ assailant_reveal_arc:
     hook for going in is the ancient Rakatan hyperdrive in the lab, which
     fits the Utinni and lets it leave the planet. Open parts (the cost of
     defiance, where the choice falls, what leaving means for an open-ended
-    v1): dungeons_arc_spec.md §2.9.
+    v1): dungeons_arc_spec.md §2.9. Owner, 2026-12-26, typed on a card: Archon
+    itself sends the crew in to destroy the lab, and its bomb leaves "a huge
+    crater where the Chill used to rest". What still defies it is open:
+    design/truestore/the_road_to_the_war_lab.md
   breakout_ruled: true
   breakout_src: >
     Owner, 2026-10-12, by question card (ledger,
@@ -2248,6 +2251,12 @@ rust_cathedral:
     the Scald's dark tower (SCALD_DARK_TOWER_1). Owner, 2026-12-24, typed on
     a card: "The tower in the forge is the same as the spire. Same thing. Fix
     the lore." — the Spire IS the Forge's Tall Tower.
+    Owner, 2026-12-26, typed on a card: Archon presses the crew to destroy the
+    War Lab "and if they agree, give them the access codes to allow them to
+    enter the Spire... where they must confront the military-mind that remains
+    there with the access key needed for the War Lab itself." The codes of the
+    Spire come from Archon; the key of the War Lab never does.
+    The whole road: design/truestore/the_road_to_the_war_lab.md
 trade_moot_urns:
   ruled: true
   src: >

@@ -1,11 +1,18 @@
 {
  "page": "the_urns_and_the_ships_memory.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-27T03:16:17Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md"
+   ]
+  }
+ ],
  "statements": [
   {
-   "statement": "The enemy, the Assailant, beat armies, and it beat records too. It was built to read: it infested every store of data, used the makers' own pass-words, and spoke in the voices of the dead. Every library was a weapon in its hand. [HIST:63-65] [DESIGN:44-47]",
+   "statement": "The enemy, the Assailant, beat armies, and it beat records too. It was built to read: it infested every store of data, used the makers' own pass-words, and spoke in the voices of the dead. Every library was a weapon in its hand. [HIST:72-74] [DESIGN:44-47]",
    "sources": {
-    "HIST:63-65": {
+    "HIST:72-74": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The Assailant defeated armies, and it defeated *records* too — it was built to",
@@ -25,9 +32,9 @@
    }
   },
   {
-   "statement": "So the makers, the Rakata, burned their own libraries. Their rule from then on is called the Doctrine of the Unwritten: nothing stored, nothing listed, nothing that a machine can read. [HIST:65-66] [DESIGN:47-49]",
+   "statement": "So the makers, the Rakata, burned their own libraries. Their rule from then on is called the Doctrine of the Unwritten: nothing stored, nothing listed, nothing that a machine can read. [HIST:74-75] [DESIGN:47-49]",
    "sources": {
-    "HIST:65-66": {
+    "HIST:74-75": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "dead. So the Rakata burned their own libraries and adopted the **Doctrine of",
@@ -45,9 +52,9 @@
    }
   },
   {
-   "statement": "Knowledge lived on in two places: in minds, and in art. Art was the one thing that the weapon could not read. The weapon could take a store of data apart in seconds, and \"stare at a glazed urn forever\" (words of the design). [HIST:67-68] [DESIGN:52-56]",
+   "statement": "Knowledge lived on in two places: in minds, and in art. Art was the one thing that the weapon could not read. The weapon could take a store of data apart in seconds, and \"stare at a glazed urn forever\" (words of the design). [HIST:76-77] [DESIGN:52-56]",
    "sources": {
-    "HIST:67-68": {
+    "HIST:76-77": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Knowledge lived in two places only — in minds, and in **art**, the one thing",
@@ -67,9 +74,9 @@
    }
   },
   {
-   "statement": "All of this is what the losing side says of itself, painted on clay. No label, tooltip or talk in the game states as plain fact what the Assailant could do. The urns say it. [HIST:76-81]",
+   "statement": "All of this is what the losing side says of itself, painted on clay. No label, tooltip or talk in the game states as plain fact what the Assailant could do. The urns say it. [HIST:85-90]",
    "sources": {
-    "HIST:76-81": {
+    "HIST:85-90": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "⚠️ **Register guard, extended**: everything above about the Assailant's",
@@ -83,9 +90,9 @@
    }
   },
   {
-   "statement": "Everything that mattered went into the art: rites, family lines, ways in, and the places of the vaults. Every decorated thing is a sentence, and only a person who knows the culture can read it. [HIST:68-71] [DESIGN:56-59]",
+   "statement": "Everything that mattered went into the art: rites, family lines, ways in, and the places of the vaults. Every decorated thing is a sentence, and only a person who knows the culture can read it. [HIST:77-80] [DESIGN:56-59]",
    "sources": {
-    "HIST:68-71": {
+    "HIST:77-80": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "the weapon provably could not parse. Everything that mattered — liturgy,",
@@ -106,9 +113,9 @@
    }
   },
   {
-   "statement": "The knowledge was spread over ten thousand urns on purpose, so that no one mind and no one object was worth taking. The world itself is the library, and it is read back one piece at a time. [HIST:71-74] [DESIGN:66-68]",
+   "statement": "The knowledge was spread over ten thousand urns on purpose, so that no one mind and no one object was worth taking. The world itself is the library, and it is read back one piece at a time. [HIST:80-83] [DESIGN:66-68]",
    "sources": {
-    "HIST:71-74": {
+    "HIST:80-83": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "sentence, distributed across ten thousand urns on purpose so that no single",
@@ -128,9 +135,9 @@
    }
   },
   {
-   "statement": "The makers' children were not taught it. A child was the likeliest skin for the enemy to wear, so each fortress taught its children one fragment and no more. A maker who wakes from a casket today can fight, grieve and leave; it cannot say where the vaults are. What the ancients knew as a whole people is found only on the urns. [HIST:102-107] [DESIGN:61-66]",
+   "statement": "The makers' children were not taught it. A child was the likeliest skin for the enemy to wear, so each fortress taught its children one fragment and no more. A maker who wakes from a casket today can fight, grieve and leave; it cannot say where the vaults are. What the ancients knew as a whole people is found only on the urns. [HIST:111-116] [DESIGN:61-66]",
    "sources": {
-    "HIST:102-107": {
+    "HIST:111-116": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "over. **And they were deliberately never taught the full canon** [owner",
@@ -190,7 +197,7 @@
    }
   },
   {
-   "statement": "Because the detail repeats at every size, a broken shard still holds a part of the whole. [DESIGN:245-250] [CANON:2086-2089]",
+   "statement": "Because the detail repeats at every size, a broken shard still holds a part of the whole. [DESIGN:245-250] [CANON:2089-2092]",
    "sources": {
     "DESIGN:245-250": {
      "file": "design/Jawa/antiquities_design.md",
@@ -203,7 +210,7 @@
       "  readable fraction of the whole."
      ]
     },
-    "CANON:2086-2089": {
+    "CANON:2089-2092": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    game: the Empire hunts urns to destroy them (thinking them a morale",
@@ -228,9 +235,9 @@
    }
   },
   {
-   "statement": "The same urn is read twice. \"Sympathetic Urn interpretation is the easy one, the naive one... but as the players grow more nuanced, they begin to see the inherent hostility in the deeper, more fractal layers.\" (2026-09-04) [CANON:2093-2095]",
+   "statement": "The same urn is read twice. \"Sympathetic Urn interpretation is the easy one, the naive one... but as the players grow more nuanced, they begin to see the inherent hostility in the deeper, more fractal layers.\" (2026-09-04) [CANON:2096-2098]",
    "sources": {
-    "CANON:2093-2095": {
+    "CANON:2096-2098": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    \"Sympathetic Urn interpretation is the easy one, the naive one... but as",
@@ -241,9 +248,9 @@
    }
   },
   {
-   "statement": "His example: \"The stars we lost\" is first a lament. Later the same map is found to hold \"the casualties inflicted and resources spent subduing the population\". [CANON:2095-2097]",
+   "statement": "His example: \"The stars we lost\" is first a lament. Later the same map is found to hold \"the casualties inflicted and resources spent subduing the population\". [CANON:2098-2100]",
    "sources": {
-    "CANON:2095-2097": {
+    "CANON:2098-2100": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    in the deeper, more fractal layers. 'The stars we lost' are found to",
@@ -254,9 +261,9 @@
    }
   },
   {
-   "statement": "The makers have the reader's sympathy through the first two stages, language and religion. The sympathy turns at the third stage, culture. A few urns may sound cruel earlier, as a warning. The flesh dungeon, the place in the story where the crew meets the enemy's flesh, stays the strongest shock of all. [HIST:83-89]",
+   "statement": "The makers have the reader's sympathy through the first two stages, language and religion. The sympathy turns at the third stage, culture. A few urns may sound cruel earlier, as a warning. The flesh dungeon, the place in the story where the crew meets the enemy's flesh, stays the strongest shock of all. [HIST:92-98]",
    "sources": {
-    "HIST:83-89": {
+    "HIST:92-98": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**The reversal now arrives through re-reading** [owner 2026-09-04]: the urn",
@@ -271,9 +278,9 @@
    }
   },
   {
-   "statement": "A better reader opens pieces again that were already read. The stage of the reader hides the dark layer and never the piece itself. [CANON:2097-2103]",
+   "statement": "A better reader opens pieces again that were already read. The stage of the reader hides the dark layer and never the piece itself. [CANON:2100-2106]",
    "sources": {
-    "CANON:2097-2103": {
+    "CANON:2100-2106": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    population' encoded in that same map.\" => the SAME urns re-read darker:",
@@ -288,7 +295,7 @@
    }
   },
   {
-   "statement": "The clan reads an urn at the Urn Reading Station. The station turns the piece slowly in a cradle while light crawls over the glaze. The station belongs at the heart of the shrine in the ship, and it is the centrepiece of the whole campaign. [DESIGN:194-203] [CANON:2075-2077]",
+   "statement": "The clan reads an urn at the Urn Reading Station. The station turns the piece slowly in a cradle while light crawls over the glaze. The station belongs at the heart of the shrine in the ship, and it is the centrepiece of the whole campaign. [DESIGN:194-203] [CANON:2078-2080]",
    "sources": {
     "DESIGN:194-203": {
      "file": "design/Jawa/antiquities_design.md",
@@ -305,7 +312,7 @@
       "campaign.) The Scrap Shrine hosts it; the station is the instrument."
      ]
     },
-    "CANON:2075-2077": {
+    "CANON:2078-2080": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    revealed-not-bought gate IS Antiquities progress). Reading happens at",
@@ -332,7 +339,7 @@
    }
   },
   {
-   "statement": "No study in a laboratory replaces a piece: the world holds this knowledge, and only read pieces move it forward. [DESIGN:100-105] [CANON:2071-2073]",
+   "statement": "No study in a laboratory replaces a piece: the world holds this knowledge, and only read pieces move it forward. [DESIGN:100-105] [CANON:2074-2076]",
    "sources": {
     "DESIGN:100-105": {
      "file": "design/Jawa/antiquities_design.md",
@@ -345,7 +352,7 @@
       "techprints that the planet holds instead of a faction."
      ]
     },
-    "CANON:2071-2073": {
+    "CANON:2074-2076": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    is a page; a 16th tree \"Antiquities\" advances ONLY by reading physical",
@@ -430,9 +437,9 @@
    }
   },
   {
-   "statement": "An unread piece that is sold is lost to the ship, and the count of the lost stays. The gods rage and speak as if all hope is gone; yet a raid on the town that holds the sold urns brings them back, at the cost of a war. [CANON:2077-2083] [DESIGN:398-408]",
+   "statement": "An unread piece that is sold is lost to the ship, and the count of the lost stays. The gods rage and speak as if all hope is gone; yet a raid on the town that holds the sold urns brings them back, at the cost of a war. [CANON:2080-2086] [DESIGN:398-408]",
    "sources": {
-    "CANON:2077-2083": {
+    "CANON:2080-2086": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    object). Selling an unread piece writes a permanent LOST ledger entry;",
@@ -463,7 +470,7 @@
    }
   },
   {
-   "statement": "The Helix, the faction of gene-cults, buys every piece it can and learns nothing from them: it repeats the Assailant's error, with silver. Late in the game the Empire hunts urns to destroy them, because it takes them for a charm. [DESIGN:92-96] [CANON:2085-2087]",
+   "statement": "The Helix, the faction of gene-cults, buys every piece it can and learns nothing from them: it repeats the Assailant's error, with silver. Late in the game the Empire hunts urns to destroy them, because it takes them for a charm. [DESIGN:92-96] [CANON:2088-2090]",
    "sources": {
     "DESIGN:92-96": {
      "file": "design/Jawa/antiquities_design.md",
@@ -475,7 +482,7 @@
       "the Assailant's error, repeated politely, with silver."
      ]
     },
-    "CANON:2085-2087": {
+    "CANON:2088-2090": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    the Testament, tone RULED ambivalent - gratitude without warmth. Late",
@@ -623,9 +630,9 @@
    }
   },
   {
-   "statement": "The ship is \"a temple remembering when it was whole but now there are nine dwelling within it speaking and there is no unified voice remaining.\" (2026-08-29) [CANON:1956-1959]",
+   "statement": "The ship is \"a temple remembering when it was whole but now there are nine dwelling within it speaking and there is no unified voice remaining.\" (2026-08-29) [CANON:1959-1962]",
    "sources": {
-    "CANON:1956-1959": {
+    "CANON:1959-1962": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    unfold. And the ship will only remember when it was once whole and one as",
@@ -637,9 +644,9 @@
    }
   },
   {
-   "statement": "Its store of knowledge was hurt twice. Age wore it away; then the crude, damaged persona core with a Jawa mind, which the clan's founders put aboard, was laid over what was left. What remains is a huge heap of fragments and noise. [CANON:2108-2111] [SHIP:82-86]",
+   "statement": "Its store of knowledge was hurt twice. Age wore it away; then the crude, damaged persona core with a Jawa mind, which the clan's founders put aboard, was laid over what was left. What remains is a huge heap of fragments and noise. [CANON:2111-2114] [SHIP:82-86]",
    "sources": {
-    "CANON:2108-2111": {
+    "CANON:2111-2114": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
@@ -673,9 +680,9 @@
    }
   },
   {
-   "statement": "An urn is no copy of a lost page. The urn gives the ship a pattern to lay its own fragments against, and a small part grows together again: \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold.\" (2026-09-04) [CANON:2111-2114]",
+   "statement": "An urn is no copy of a lost page. The urn gives the ship a pattern to lay its own fragments against, and a small part grows together again: \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold.\" (2026-09-04) [CANON:2114-2117]",
    "sources": {
-    "CANON:2111-2114": {
+    "CANON:2114-2117": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    archive of fragments and incomprehensible garbage. Each urn offers",
@@ -687,16 +694,16 @@
    }
   },
   {
-   "statement": "The ship forgets in two ways. **Sealed rooms**: a hurt shut them, and they open when the ship recognises something, such as a chained beast, or one of the enemy's creatures carried aboard out of a frozen place. **Worn archives**: age ate them, and they come back only by rebuilding, urn by urn. (His comment of 2026-09-04, written down near word for word.) [CANON:2107-2108] [CANON:2125-2127] [SHIP:96-100]",
+   "statement": "The ship forgets in two ways. **Sealed rooms**: a hurt shut them, and they open when the ship recognises something, such as a chained beast, or one of the enemy's creatures carried aboard out of a frozen place. **Worn archives**: age ate them, and they come back only by rebuilding, urn by urn. (His comment of 2026-09-04, written down near word for word.) [CANON:2110-2111] [CANON:2128-2130] [SHIP:96-100]",
    "sources": {
-    "CANON:2107-2108": {
+    "CANON:2110-2111": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  ship_archive_src: >",
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge"
      ]
     },
-    "CANON:2125-2127": {
+    "CANON:2128-2130": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    function/manufacturing/repair. Two kinds of forgetting, one sentence:",
@@ -717,7 +724,7 @@
    }
   },
   {
-   "statement": "When something returns, nobody explains it. The Narrator, the voice that tells the campaign (`nine_gods.md`), gives it as a change that the gods feel. The user's model for such a line: \"As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw.\" The model ends: \"To remember one thing is to remember others too, or at least recognize their absence.\" [KNOWING:16-27] [CANON:2121-2124]",
+   "statement": "When something returns, nobody explains it. The Narrator, the voice that tells the campaign (`nine_gods.md`), gives it as a change that the gods feel. The user's model for such a line: \"As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw.\" The model ends: \"To remember one thing is to remember others too, or at least recognize their absence.\" [KNOWING:16-27] [CANON:2124-2127]",
    "sources": {
     "KNOWING:16-27": {
      "file": "design/Jawa/narrator_corpus/the_knowing.md",
@@ -736,7 +743,7 @@
       "> remember others too, or at least recognize their absence.\"*"
      ]
     },
-    "CANON:2121-2124": {
+    "CANON:2124-2127": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    integration yields per-god reactions (free to be pleased or displeased",
@@ -748,9 +755,9 @@
    }
   },
   {
-   "statement": "A returned memory can never overwrite the nine gods. The urns do not hold the workings of the ship or of any machine that runs; only the makers' knowledge of their own people and powers returns. [CANON:2114-2116] [DESIGN:83-87]",
+   "statement": "A returned memory can never overwrite the nine gods. The urns do not hold the workings of the ship or of any machine that runs; only the makers' knowledge of their own people and powers returns. [CANON:2117-2119] [DESIGN:83-87]",
    "sources": {
-    "CANON:2114-2116": {
+    "CANON:2117-2119": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never",
@@ -771,9 +778,9 @@
    }
   },
   {
-   "statement": "The rites allow it. Without the rite, the ship gives nothing to the rebuilding, and the gods cannot take in what came. With it, the gods change themselves until they are in tune with what returned. [CANON:2119-2121] [DESIGN:114-119]",
+   "statement": "The rites allow it. Without the rite, the ship gives nothing to the rebuilding, and the gods cannot take in what came. With it, the gods change themselves until they are in tune with what returned. [CANON:2122-2124] [DESIGN:114-119]",
    "sources": {
-    "CANON:2119-2121": {
+    "CANON:2122-2124": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration",
@@ -795,7 +802,7 @@
    }
   },
   {
-   "statement": "Each god likes or dislikes what a piece says, and every one of them is glad that the ship is more whole. The sum is always a gain. [DESIGN:130-136] [CANON:2121-2122]",
+   "statement": "Each god likes or dislikes what a piece says, and every one of them is glad that the ship is more whole. The sum is always a gain. [DESIGN:130-136] [CANON:2124-2125]",
    "sources": {
     "DESIGN:130-136": {
      "file": "design/Jawa/antiquities_design.md",
@@ -809,7 +816,7 @@
       "register + imagery domain map naturally onto god temperaments)."
      ]
     },
-    "CANON:2121-2122": {
+    "CANON:2124-2125": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    integration yields per-god reactions (free to be pleased or displeased",
@@ -819,9 +826,9 @@
    }
   },
   {
-   "statement": "A returned memory is never a finished lesson: \"not a simple Primer... but an incomplete record that must be restored through trial, error, and testing.\" Jawa hands and minds must still prove it. (2026-09-04) [CANON:2116-2119] [DESIGN:86-90]",
+   "statement": "A returned memory is never a finished lesson: \"not a simple Primer... but an incomplete record that must be restored through trial, error, and testing.\" Jawa hands and minds must still prove it. (2026-09-04) [CANON:2119-2122] [DESIGN:86-90]",
    "sources": {
-    "CANON:2116-2119": {
+    "CANON:2119-2122": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    (only the racial/faction database regenerates); and the record returns",
@@ -843,9 +850,9 @@
    }
   },
   {
-   "statement": "**May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:63-68] [HIST:76-79] [CANON:2116-2119]",
+   "statement": "**May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:72-77] [HIST:85-88] [CANON:2119-2122]",
    "sources": {
-    "HIST:63-68": {
+    "HIST:72-77": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The Assailant defeated armies, and it defeated *records* too — it was built to",
@@ -856,7 +863,7 @@
       "the weapon provably could not parse. Everything that mattered — liturgy,"
      ]
     },
-    "HIST:76-79": {
+    "HIST:85-88": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "⚠️ **Register guard, extended**: everything above about the Assailant's",
@@ -865,7 +872,7 @@
       "capabilities as narrator-fact; the urns say it, and urns are grief-stricken"
      ]
     },
-    "CANON:2116-2119": {
+    "CANON:2119-2122": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    (only the racial/faction database regenerates); and the record returns",
@@ -877,9 +884,9 @@
    }
   },
   {
-   "statement": "What the ship learns only repairs what it had: \"the tech learned from the ship only REPAIR factory modules, not build new ones (can't scale beyond ship... just restore it).\" (2026-09-04) [CANON:2130-2132]",
+   "statement": "What the ship learns only repairs what it had: \"the tech learned from the ship only REPAIR factory modules, not build new ones (can't scale beyond ship... just restore it).\" (2026-09-04) [CANON:2133-2135]",
    "sources": {
-    "CANON:2130-2132": {
+    "CANON:2133-2135": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
@@ -890,9 +897,9 @@
    }
   },
   {
-   "statement": "**The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: \"they lock what they unlock. Author it fully.\" The order written down with that ruling (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2135-2139]",
+   "statement": "**The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: \"they lock what they unlock. Author it fully.\" The order written down with that ruling (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2138-2142]",
    "sources": {
-    "CANON:2135-2139": {
+    "CANON:2138-2142": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
@@ -922,7 +929,7 @@
    }
   },
   {
-   "statement": "Now and then a read piece also gives a lesson for a part of the ship: an engine, a weapon, a repair. Such a lesson is rare: \"a gift, not a faucet\" (words of the design). [DESIGN:149-155] [CANON:2124-2125]",
+   "statement": "Now and then a read piece also gives a lesson for a part of the ship: an engine, a weapon, a repair. Such a lesson is rare: \"a gift, not a faucet\" (words of the design). [DESIGN:149-155] [CANON:2127-2128]",
    "sources": {
     "DESIGN:149-155": {
      "file": "design/Jawa/antiquities_design.md",
@@ -936,7 +943,7 @@
       "\"a gift, not a faucet.\""
      ]
     },
-    "CANON:2124-2125": {
+    "CANON:2127-2128": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    explains in systems language. Occasional techprints radiate to ship",
@@ -960,8 +967,25 @@
    }
   },
   {
-   "statement": "So the steps are: the clan finds urns; the reader shows what the pictures say; each piece read into the ship rebuilds a little of its memory; the ship remembers how emitters were made; the ship builds them; an emitter fills the metal in its field with energy; that metal heals. Nothing aboard heals before the emitters. [ANSWERS:6-10]",
+   "statement": "His newer words of the evening of 2026-12-26 say where an emitter comes from: \"The emitters become one of the Wrecked Machines to study and reclaim.\" So the clan finds emitters wrecked in ancient ruins and restores them; the ship does not build them. At first the field is small and mends only \"ancient inert tech like hull walls and floor plates\"; technology makes it wider and adds kinds of ancient machines. [ANSWERS:17]",
    "sources": {
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So the steps are: the clan finds a wrecked emitter in an ancient ruin, studies it and restores it; it fills the metal in its field with energy; that metal heals. What the urns give back to the ship makes the field wider and adds kinds of machines. Nothing aboard heals before the first emitter. [ANSWERS:17] [ANSWERS:6-10]",
+   "sources": {
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
+    },
     "ANSWERS:6-10": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
@@ -999,9 +1023,9 @@
    }
   },
   {
-   "statement": "OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2116-2119]",
+   "statement": "OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2119-2122]",
    "sources": {
-    "CANON:2116-2119": {
+    "CANON:2119-2122": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    (only the racial/faction database regenerates); and the record returns",
@@ -1013,28 +1037,35 @@
    }
   },
   {
-   "statement": "OPEN: at which stage the ship remembers the emitters. He said only \"late\". PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: at the end of CARTOGRAPHY, the fourth of five. [ARCHO:267-268] [EMIT:8-9]",
+   "statement": "OPEN: how many emitters a hull needs and what widens the field. PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: four steps, with the numbers as placeholders. [ANSWERS:17] [EMIT:33-42]",
    "sources": {
-    "ARCHO:267-268": {
-     "file": "infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md",
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
-      "Verbatim: *\"yes, the ship's floor can get to refurbished in late game. But this",
-      "self-repair capability comes late, it's not an early part of the experience.\"*"
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
      ]
     },
-    "EMIT:8-9": {
+    "EMIT:33-42": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md",
      "text": [
-      "## When: at the end of CARTOGRAPHY, the fourth of five stages",
-      "The mod Antiquities has five stages, read in a fixed order. Urns to read, added up: LANGUAGE 4, RELIGION 11, CULTURE 21, **CARTOGRAPHY 33**, VOICE 48."
+      "| Emitters for the whole stolen hull (3,275 cells) | 41: nobody tries | 17 | 7 | 3 |",
+      "| What it mends | old hull walls and floor plates, and nothing else | also old doors, bulkheads, pipes and conduits: things with no moving part | also the machines of the factory, slowly, from kludged to refurbished | also the great ancient parts, and the guns and shields of the makers |",
+      "| What opens it | the first emitter studied and kludged | reading more of the urns, and an emitter refurbished | more urns, more study | late, and the last |",
+      "",
+      "- The first step is small on purpose: \"just to get the player used to it\". One emitter in one room, one wall that closes by itself.",
+      "- When two fields lie over the same plate, it is counted by one of them only. So more emitters mean more hull, never faster healing.",
+      "- A thing larger than one cell heals when its middle is inside the field and one emitter still has room for all its cells.",
+      "- All eight numbers in the first two rows are tuning values with a slider in Mod Settings.",
+      "",
+      "## What it never does"
      ]
     }
    }
   },
   {
-   "statement": "OPEN: which stage or which urn wakes which of the eight works. The order is ruled; no ruling links a work to a stage. [CANON:2135-2139]",
+   "statement": "OPEN: which stage or which urn wakes which of the eight works. The order is ruled; no ruling links a work to a stage. [CANON:2138-2142]",
    "sources": {
-    "CANON:2135-2139": {
+    "CANON:2138-2142": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",

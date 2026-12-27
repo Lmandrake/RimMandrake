@@ -26,19 +26,20 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - What it costs: it is the dark road. The clan makes droids its servants and takes brains from others. A droid brain is never made, only fought for or won. [PATHS:39] [PATHS:52]
 - Later rulings changed two facts. The knowledge of making droids lies unused with the Geonosian Hive, and the clan most likely steals it there; and the Empire has three seats on the surface, where the ruling of August counted one. [QWORDS:53-60] [FWORDS:73]
 - How it ends: by force and alone, through the hole that the clan made. [PATHS:52] [PATHS:60]
-- The gods: Ohm with Sh'kaar, and Ozzik's pride in the machine. [GODS:236-237] [GODS:925]
+- The gods: Ohm with Sh'kaar, and Ozzik's pride in the machine. [GODS:236-237] [GODS:932]
 
 ## The grand coalition: lead the planet, and leave
 
 - What the clan does: it becomes the firm ally of the Deepwater Compact, the Homestead farmers and the Free Droids. The allies give it quests to win back droid brains or to free enslaved droids. Then it leads a revolt of the planet that drives the Empire off the surface. [PATHS:56]
 - What it costs: the droids aboard are equals of the clan, not servants, against all that the clan's trade rests on. [PATHS:56] [PATHS:38]
 - How it ends: lesser ships of the allies screen the flight. A hidden Imperial ship collides with the blockade, and the two hulls stick together. The crews fight aboard to settle who remains and who leaves. [PATHS:56] [PATHS:58]
-- The gods: Mob'Unloo with Ozzik, whose pride has a face for statecraft too. The Jawa fear that face as much as the other. [GODS:238-243] [GODS:925]
+- The gods: Mob'Unloo with Ozzik, whose pride has a face for statecraft too. The Jawa fear that face as much as the other. [GODS:238-243] [GODS:932]
 
 ## The builders' drive from the War Lab
 
-- What the clan does: it goes down into the War Lab, against the wish of the Rust Cathedral, and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_story.md`, "The Cathedral, the Spire and the War Lab". [OWNER:410]
-- What it costs: the Cathedral's strike on the lab, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]
+- What the clan does: it goes down into the War Lab and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_road_to_the_war_lab.md`. [OWNER:410]
+- Archon now sends the crew in itself, to destroy the lab (his words of 2026-12-26). In his words of 2026-10-12 to go in was to defy it. Whether to take the drive still defies it is OPEN. [LAB:34] [OWNER:410]
+- What it costs: the strike on the lab from outside, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]
 - How it ends: the ship can "finally leave the planet". What the player sees then is not ruled. [OWNER:410]
 
 ## The gate
@@ -49,20 +50,20 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## The Hutts' passage after the Cathedral falls
 
-- What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion "the Hutts might still be able to get the players offworld... for the right price". [CONCEAL:207-212]
-- What it costs: the price of the Hutts, and the Cathedral. "Something ancient and wondrous is gone forever, and the ship mourns." [CONCEAL:211-212]
-- How it ends: it is a real ending, a win that "won't feel very good". [CONCEAL:207-211] [CONCEAL:215]
+- What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion "the Hutts might still be able to get the players offworld... for the right price". [CONCEAL:211-216]
+- What it costs: the price of the Hutts, and the Cathedral. "Something ancient and wondrous is gone forever, and the ship mourns." [CONCEAL:215-216]
+- How it ends: it is a real ending, a win that "won't feel very good". [CONCEAL:211-215] [CONCEAL:219]
 
 ## No god wins the hull
 
-- What the clan does: it lets no god's voice conquer the ship, and keeps the argument of the nine honest. Every god has led at least once, all four clocks were lived through in full, Zizzik was woken on purpose, and no challenge was left unanswered. [GODS:925]
-- What it costs: mastery of all nine. To avoid them does not earn it. [GODS:925]
-- How it ends: a ship of many minds at peace with staying many. It is "the most Jawa ending of all". What the player sees then is not ruled. [GODS:925] [ARCS:43-45]
+- What the clan does: it lets no god's voice conquer the ship, and keeps the argument of the nine honest. Every god has led at least once, all four clocks were lived through in full, Zizzik was woken on purpose, and no challenge was left unanswered. [GODS:932]
+- What it costs: mastery of all nine. To avoid them does not earn it. [GODS:932]
+- How it ends: a ship of many minds at peace with staying many. It is "the most Jawa ending of all". What the player sees then is not ruled. [GODS:932] [ARCS:43-45]
 
 ## Humble survival
 
-- What the clan does: it stays small, hidden, fed and mended, and always ready to flee. It is the road of Ishko, Ta'Baa, Oomo and Rekko, and it is no road of ambition. [GODS:925]
-- How it ends is not written. Ishko's hope is to wait in the dark until the business of the Empire blows over and then to leave unnoticed; Ta'Baa's is another planet. [GODS:764] [GODS:824]
+- What the clan does: it stays small, hidden, fed and mended, and always ready to flee. It is the road of Ishko, Ta'Baa, Oomo and Rekko, and it is no road of ambition. [GODS:932]
+- How it ends is not written. Ishko's hope is to wait in the dark until the business of the Empire blows over and then to leave unnoticed; Ta'Baa's is another planet. [GODS:771] [GODS:831]
 
 ## What every ambitious way shares
 
@@ -77,16 +78,17 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## How his word stands on each way
 
-- His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:207-211]
+- His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:211-215]
 - His ruling of 2026-08-06, written down by an agent, few words quoted: the Hutt ledger, the droid army, the grand coalition. The record was lost from the lore pages on 2026-08-26 and was found again on 2026-12-24. [PATHS:5-7]
-- His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:925]
-- An approved design, with no ending written: humble survival. [GODS:925]
+- His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:932]
+- An approved design, with no ending written: humble survival. [GODS:932]
 - PROPOSED: the steps of the gate road, its three flights and its hall. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-7]
 
 ## Keys
 
 | key | file |
 |---|---|
+| LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | PATHS | `design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |

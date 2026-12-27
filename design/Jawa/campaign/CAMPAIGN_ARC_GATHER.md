@@ -52,6 +52,8 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 > "The war lab is a two-key dungeon: the lake's ending opens the ground; the Spire's codes open the door." — `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` §8 amendment
 > 2026-10-10: Cathedral trust grants ENTRY to the Spire, where the codes are taken: *"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab"* (card 7, typed). After an early blast, an Imperial garrison outside the lab must be beaten first (card 8; `WARLAB_GARRISON_DESIGN_EARLY_BLAST`). — `design/Jawa/story_sitting_cards_2026-10-10.md` RULINGS round 2
 
+> 2026-12-26 (by card): Archon gives a crew that agrees to destroy the lab the access codes of the Spire; a military mind in the Spire holds the key to the War Lab; the crew scouts the bottom of the Chill; then Archon speaks of the bomb that leaves a huge crater where the Chill was. This replaces the cold access of card 10 (G21, G62) and the surgical bomb of 2026-09-27. — `design/truestore/the_road_to_the_war_lab.md`
+
 **G11 — the dungeons arc (Assailant complex + six vaults) and its learning chain.** `RULED (2026-08-30 + 2026-09-01 cards; strike target and Spire order 2026-10-10)`
 > "earn droid trust → earn Cathedral trust → Cathedral reveals 'Where the infection started... and remains to this day' … → the Cathedral wants the Cradle as its pyrrhic surgical strike against the Assailant → releasing that knowledge to the Hutts requires a deal protecting the Cathedral's 'beautiful young children,' the droids." — `design/Jawa/worldbuilding/dungeons_arc_spec.md` §2.6 (canon.yml `assailant_reveal_arc`)
 > 2026-10-10: the strike target is the war lab, the frozen original Assailants (card 11, by question card); the Cathedral's motive: *"The rust cathedral wants to complete its revenge: destroy them once and for all."* (card 1, typed). 2026-10-12 (owner, ledger): strike OR dive, never both — *"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni."* — `dungeons_arc_spec.md` §2.6, open parts §2.9. — `design/Jawa/story_sitting_cards_2026-10-10.md` RULINGS rounds 1, 3
@@ -211,7 +213,7 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 
 **G62 — reveal moments: trigger/place/tone.** `RULED in part (2026-10-10)`
 - What the war lab holds (fact + tone): RULED 2026-10-10 (G22).
-- The Spire's codes seizure as a MOMENT: RULED 2026-10-10 — "cold access", a machine that does not care who holds it (card 10).
+- The Spire's codes seizure as a MOMENT: RULED 2026-10-10 — "cold access", a machine that does not care who holds it (card 10). Replaced 2026-12-26: the crew must confront the military mind that holds the key (G10).
 - How the player learns the crater event opened something: RULED 2026-10-10 (G59, card 9).
 - The Narrator's lore-reveal channel exists (canon.yml `narrator` — "free to reference history the player has not yet learned"), but which spine beats get narrator reveals is unstated beyond card 9: `GAP`.
 

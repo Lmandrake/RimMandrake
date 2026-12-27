@@ -8,6 +8,13 @@ plugs into: `CHILL_FIRE_BAN_1`, `CHILL_WORLD_CRATER_1`, `CHILL_GARDEN_DEFENSE_1`
 The biome is **the Chill** (owner, 2026-09-27); defNames below are proposals in the
 tier grammar and rename with `CHILL_RENAME_FULL_1` like everything else.
 
+> **REPLACED IN PART 2026-12-26.** The user, on a card: *"Archon was to provide a bomb that would make a huge crater
+> where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the
+> beautiful ecosystem beneath it, tragically)."* So Archon's bomb is not surgical. It leaves the crater and it kills the
+> garden, as the sarlacc's core does. It comes only after the crew has scouted the bottom of the Chill. The same bomb can
+> wipe out a settlement. Whether Archon holds the bomb or only tells where it lies is open. The key to the lab's door is
+> held by the military mind in the Spire. The whole road, with every word and its date: `design/truestore/the_road_to_the_war_lab.md`.
+
 ## The commission
 
 The owner's route map, typed 2026-09-27, is LAW and is quoted here once:
@@ -27,7 +34,7 @@ The owner's route map, typed 2026-09-27, is LAW and is quoted here once:
 Card rulings layered on it, same sitting (recorded on the item; restated here so this
 spec stands alone): **three blast tiers** — sarlacc guts take the whole lake
 (world-scale crater, `CHILL_WORLD_CRATER_1` owns the world-map build); the archotech
-bomb is surgical, one clean wound; the oxygen bomb is a zone-scale burn leaving a
+bomb is surgical, one clean wound (replaced 2026-12-26: a huge crater); the oxygen bomb is a zone-scale burn leaving a
 dead glass scar with the lake surviving. **Price and provider match brutality.**
 **The drill routes leave a small wound**: Iliss-tier arc harassment at the work site,
 a thin permanent scar, no Tarnn wake — and the drill occasionally cuts a buried
@@ -129,7 +136,13 @@ with its shielding holding, and the Spire's codes are still the second key. The 
 mouth delivers it: *this is the only route you cannot take back, and the only one
 that kills the garden without ever waking it.*
 
-## Route 2 — the Lucent Charge (Rust Cathedral; surgical)
+## Route 2 — the bomb of Archon (Rust Cathedral; the whole lake)
+
+**His words of 2026-12-26 replace the effect that this section was written for.** The bomb makes *"a huge crater where
+the Chill used to rest"* and destroys the garden. Archon presses the crew to destroy the War Lab, asks it to scout the
+bottom of the Chill, and only then speaks of the bomb. What follows is the older design of the agents (the name Lucent
+Charge, the circle, the vigil). Build nothing on its clean wound. The first string below, that what is
+contained must be ended, agrees with his words.
 
 **The payload.** An archotech device the size of a coffin and the temperature of
 the lake, produced from some reserve the Cathedral has never admitted having.
@@ -340,7 +353,7 @@ leave you owing or owning relationships.
 | route | provider | money price | the real price |
 |---|---|---|---|
 | 1 · Throat casks | Junkers | insultingly low — you are hauling their trash | the lake, the garden, the biome, the planet's fuel tank, and a wound visible from orbit, forever |
-| 2 · Lucent Charge | Rust Cathedral | none — not for sale | obligation to a hiding god: the specimens die, the Helix are locked out, and the favor can be withdrawn |
+| 2 · Archon's bomb | Rust Cathedral | none — not for sale | the lake and the garden (his words of 2026-12-26), and the promise to destroy the War Lab; older design: the Helix are locked out, and the favor can be withdrawn |
 | 3 · Long Gasp | Ascendant Helix | obscene, and paid in full | complicity: a retrieval share of the Assailant archive walks out in Helix hands, and the Cathedral's hatred follows you |
 | 4 · the Chewer | Junkers | heavy, up front | weeks of labor, breakdowns, Iliss arcs, a thin scar — and nothing owed after |
 | 5 · the Stillbore | Deepwater | moderate, on schedule | clean hands required, and a permanent Deepwater claim on the floor's water ice |
@@ -359,7 +372,8 @@ first, then Tarnn, both overcomable by ruling. What each route meets:
   and should be legible in the fiction: the apocalyptic route is also the only
   one the garden never gets to answer, which is part of what makes choosing it
   feel the way the owner wants it to feel. No fight, no warning, no witness.
-- **Route 2 (archotech): preempted locally, then a vigil.** The wound is faster
+- **Route 2 (archotech): nothing, as Route 1.** (2026-12-26: the bomb takes the whole lake, so no colony is left to
+  stand a vigil.) The older design: The wound is faster
   than any wake — one instant, one circle. No Tarnn fight occurs *if the player
   takes only the wound*: the charge is surgical in the defense sense too. In the
   days after, the Tarnn colonies muster at the scar's rim and stand — scenery
@@ -406,7 +420,7 @@ items named.)
    planet's one fuel tank, the stonewater ice, the AuroraGlass gardens — and it
    gains the only route-aftermath everyone on the planet reacts to, because
    everyone on the planet noticed.
-2. **The surgical wound** (Route 2). One clean circle of absence at the entrance
+2. **The surgical wound** (Route 2; void since 2026-12-26: Archon's bomb leaves state 1, the crater). One clean circle of absence at the entrance
    hill, edges fused smooth — archotech leaves no rubble. The garden otherwise
    intact; the Tarnn vigil ringing the scar; the lake and its shore unchanged, and
    no other faction ever learns how the ground opened unless the player tells
@@ -487,7 +501,7 @@ the campaign was played.
 player can bore the patient way down, stand in the garden at the door, and
 *still* choose to buy a bomb; the choice the floor was built to pose stays live
 until a blast tier actually fires. Any blast forecloses the other blasts
-(there is nothing left to blast surgically after a crater, and no lake left to
+(there is nothing left to blast after a crater, and no lake left to
 save after the guts). And over all of it hangs Route 6: the choice stays the
 player's only for as long as the secret does — the Empire learning of the place
 takes the decision out of everyone's hands at once. The two-key rule shapes

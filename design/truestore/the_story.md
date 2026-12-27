@@ -1,6 +1,6 @@
 # The story, from the theft on
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The old history behind the story is in `deep_history.md`; the ship's mind is in `the_ship.md`; the gods are in `nine_gods.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The old history behind the story is in `deep_history.md`; the ship's mind is in `the_ship.md`; the gods are in `nine_gods.md`. Other pages: `INDEX.md`.
 
 ## The two thefts
 
@@ -27,7 +27,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 ## The arcs
 
 - **The nine in the ship.** Feeding a god grows a tenant of the ship. The endgame is which god's programme wins the hull, and keeping all nine small is the most Jawa ending. [ARCS:43-45]
-- **The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1985-1994]
+- **The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1988-1997]
 - **Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. The stages, and what each gives, are in `the_urns_and_the_ships_memory.md`. [ARCS:15-16] [CARDS:272] [ARCS:11-13]
 - Urns that the clan sold stay at a settlement of the buyer and can be raided back at great cost. At the step of voice the clan can call out woken ancients, who stand down and leave. [ARCS:18-22]
 - The Empire hunts urns and destroys what it cannot read. One vault is found already raided, with its shards partly readable. [ARCS:24-27]
@@ -50,9 +50,9 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 ## The Cathedral, the Spire and the War Lab
 
-- The order is fixed: the trust of the Rust Cathedral lets the clan enter the Spire; the Spire holds the codes; the codes open the War Lab. The Cathedral grants entry and never the codes. [CARDS:257]
+- The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab. Archon never held that key. [CARDS:257] [LAB:34]
 - The Cathedral's trust has four steps: wary, tolerated, vouched, revealed. No gauge ever shows it. The way down under the plates is a real place that the party walks. [QWORDS:38-40]
-- An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the clan can do nothing, give the surveyors the same boring answers that the Cathedral has always given, or point them at the truth (his card of 2026-09-12). [CONCEAL:153-162] [CONCEAL:283-284]
+- An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the clan can do nothing, give the surveyors the same boring answers that the Cathedral has always given, or point them at the truth (his card of 2026-09-12). [CONCEAL:153-162] [CONCEAL:287-288]
 - Until the reveal, no text says or hints that the Cathedral is a person, so no request is ever named as the Cathedral's. [CONCEAL:21-24]
 - PROPOSED (the arc's design): the droid enclaves bring its requests, and nobody says who asked them. The same design let the ship ask too; who aboard may speak of a request waits for the restart of the ship's design. [CONCEAL:57] [CONCEAL:121-123]
 - The Helix pass among the old machines as friends through their false genetic make-up. The Cathedral can override that when it chooses to reveal itself, and it can grant the same pass to the player's Jawa. [QWORDS:30-32]
@@ -60,19 +60,19 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - The War Lab lies under the Chill. The Assailant landed there in secret, and its scouts infected other regions at once. The Rakata built the lab over the landing and dug a great crater round it to study and contain it. A breach froze the whole place in stasis, and the propane sea filled in over it. [CARDS:255]
 - Inside are two terrible forces frozen in mid-fight: horrible Rakatan experiments, and hideous mutations the other way. [CARDS:247]
 - Time and the Rust Cathedral have worn down the Assailants everywhere else. Those in the lab are still fully armed and could infect the whole planet again. The Cathedral wants them destroyed, and there is the fear that the Empire could take them for a weapon. [CARDS:246]
-- The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of the ways off the planet (`ways_to_win.md`). [ARCS:82-85] [OWNER:410]
+- The lab can be destroyed by the ship's strike from outside or by a crew that goes in. The strike and the descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of the ways off the planet (`ways_to_win.md`). Whether to take it still defies Archon is open since 2026-12-26. [ARCS:82-85] [OWNER:410] [LAB:34]
 - The Rakatans frozen in the lab are "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." What a crew may do with one that wakes is open: "We need to do design about this." [OWNER:13405]
 - In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]
 - Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]
 - The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]
-- The cask holds some of "the terribly reactive guts of the dead sarlacc used for trash disposal by the Junkers". [ROUTES:16-18]
+- The cask holds some of "the terribly reactive guts of the dead sarlacc used for trash disposal by the Junkers". [ROUTES:23-25]
 - PROPOSED (quoted as his in the quest's own file; not found in the record of his words): no fire burns down at the lake by itself. [QWORDS:76-78]
 - When the lake opens, the ship feels it on the old Rakatan band and reacts, the Narrator says it, and a feature appears on the map. The scene shows the whole planet reacting, region by region, and then the crater. [CARDS:262] [CARDS:249]
 - In that event the great creature under the Fever Wood, the sekkulaath, rises in rage. It harms Wildsteam sites and closes some places of the world. It shows that the whole world is now upset and more dangerous, and it is only the shadow of the Assailants' return. [CARDS:281]
 - If the Empire fully discovers the Cathedral, the Cathedral fights and slowly falls, the planet becomes a war zone again, and the Hutts may still get the clan off the world for the right price. Something ancient is gone for ever, and the ship mourns. [QWORDS:35-37]
-- There are several ways into the War Lab, by the course the player's plot took (his route map of 2026-09-27). Violent ones: the reactive guts of the dead sarlacc, carried there, blow the lake into a crater of world scale; an archotech bomb from the mind of the Rust Cathedral blasts in; the Helix have a compressed oxygen bomb, "the inverse of a fuel air bomb". Peaceful ones, for a player who tries harder: a drill of the Junkers that makes an approach shaft in one tile, or a like answer from the Deepwater. [ROUTES:15-25]
-- "Nothing the player does bypasses the door, but the Empire fallback does." Every route of the player opens only the ground, and the codes of the Spire open the door. [ROUTES:547-548]
-- If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:541-544]
+- Several ways open the Chill: Archon's bomb and the core of the dead Sarlacc, which leave a huge crater; the Helix's oxygen bomb; a drilled shaft that spares the garden; and the Empire. `the_road_to_the_war_lab.md` has each, and the other use of Archon's bomb. [LAB:34] [ROUTES:22-32]
+- "Nothing the player does bypasses the door, but the Empire fallback does." Every route of the player opens only the ground, and the key from the Spire opens the door. [ROUTES:561-562]
+- If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:555-558]
 
 ## The tower: the Spire, which is the Tall Tower
 
@@ -80,11 +80,11 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - It stands on the Forge, "in the mountains, visible from the huge sea/lake of the Scald". On the painted world the Forge lies beside the Scald: the lowest tile of the mountain touches the water. The tower's own tile is not chosen. [GANSWERS:5] [CARDS:256] [MAP:7102] [MAP:15203]
 - It is "a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains". [ASHFALL:131-134]
 - It was the command centre of the builders' machine on the surface. [ARCS:96-97]
-- The trust of the Rust Cathedral lets the clan enter. [CARDS:257]
+- The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. [CARDS:257] [LAB:34]
 - A mind of its own can run the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]
 - The Helix study the Contagion in it, try to make the slime hardier, and call the programme the Overdrive. [ARCS:91-95]
 - It has no guards. The clock is the danger. [OWNER:13386]
-- The command codes of the War Lab lie in it, on an isolated system that the Cathedral never held. Taking them is cold: a machine that does not care who holds them. [ARCS:96-98] [CARDS:263]
+- The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew "must confront the military-mind that remains there with the access key" (his words of 2026-12-26, in place of the older machine that does not care who holds them). [ARCS:96-98] [LAB:34]
 - The great magnetic engine is won here, and the engine is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
 - The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
 - So two of the ways off the planet part at this tower: the codes lead to the War Lab and its drive, and the mast leads to the gate. [CARDS:257] [OWNER:410] [GANSWERS:5]
@@ -113,16 +113,17 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 ## Quests
 
-- The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:117-120]
-- The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:125-127]
-- A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:135-138]
-- Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:132-133]
-- A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:139-140]
+- The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:119-122]
+- The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:127-129]
+- A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:137-140]
+- Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:134-135]
+- A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:141-142]
 
 ## Keys
 
 | key | file |
 |---|---|
+| LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |

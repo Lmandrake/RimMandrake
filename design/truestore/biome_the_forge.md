@@ -43,12 +43,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - That part is also the mast of the ship's broken tip: "They are the same." With it raised, the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
 - "Every use lets the empire know exactly where you are": this is the price of each use of the engine's powers. [GANSWERS:7]
 - The part is distinctly odd for a ship: something made for a factory the size of a planet, oversized in the extreme. Fitting it is a real change to the ship, with strong religious meaning for each of the Nine. [SAID:1363]
-- Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower. [SAID:1359]
+- Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower: a military mind, which holds the key of the War Lab and which the crew must confront (his words of 2026-12-26; `the_road_to_the_war_lab.md`). [SAID:1359] [LAB:34]
 
 ## Keys
 
 | key | file |
 |---|---|
+| LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | DESIGN | `design/concepts/TheForge/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |

@@ -169,6 +169,12 @@ How it braids with standing canon:
     Spire's isolated system, as above.
   - **Taking the codes is "cold access"**: a machine that does not care who
     holds it (card 10, decision taken by question card).
+  - **REPLACED IN PART 2026-12-26** (the user, by card): Archon gives the crew *"the access codes to allow them to enter
+    the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab
+    itself."* So two things have one old name. The access codes open the Spire, and Archon gives them to a crew that
+    agrees to destroy the War Lab. The key opens the War Lab, Archon never held it, and a second mind in the Spire holds it. A
+    mind that must be confronted takes the place of the machine that does not care. How it is confronted is
+    open. The whole road: `design/truestore/the_road_to_the_war_lab.md`.
   - **The lake can end before the codes are held** (card 8, typed): *"Blowing
     up the lake early (harder than you think, but possible) will reveal the War
     Lab even if it cannot be opened yet. Then the Empire's heat will
@@ -207,8 +213,9 @@ inside the Spire, not a second place.
   the last reading: leaving the Cathedral forgets nothing, and only the map that set the
   reading can lower it (a fresh Cathedral map starts at WARY and has not been told).
   A Mod Setting removes the gate.
-- **The codes** are taken from the isolated room, and nothing else hands them out. The
-  cold access is in the text of the console and the item: no challenge, no record.
+- **The codes** (the key to the War Lab) are taken from the isolated room, and nothing else hands them out. The
+  military mind that holds the key (his words of 2026-12-26) is not built; the texts of the console and the item
+  no longer say that nobody notices.
 - **Open:** the ocular warped Assailants are still only the breach trail (the strain
   question has not been put to the owner); the stage's live source is the GM blackboard,
   shadow-mode until `CATHEDRAL_REGARD_BLACKBOARD_1` goes live; the site and landmark are

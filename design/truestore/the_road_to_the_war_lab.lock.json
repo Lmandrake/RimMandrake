@@ -1,0 +1,1049 @@
+{
+ "page": "the_road_to_the_war_lab.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "First word. Archon speaks once aboard the ship before the crew has met it. It speaks to the ship and not to the crew: \"An invitation has come, one ancient being to another, and has already been accepted.\" The Narrator, amused, tells the player what has just happened (2026-12-26). [VOICE:5]",
+   "sources": {
+    "VOICE:5": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked if Archon speaks aboard the ship before the crew has met it. Picked: once before, as an invitation, to the ship and not to the crew. His words: \"(1) and then the Narrator decodes what has just happened for the player, amused, third person as always. Something like (not a quote) Shocked, the little hooded ones realize that they are not the only presence on their own vessel. An invitation has come, one ancient being to another, and has already been accepted. And while they are yet in control of the vessel's trajectory, will they really ignore what must now come to pass?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hall. Under the Rust Cathedral is \"a special control building where archon could reveal some of its true power, intimidate the player..., surround them with mechanoids under its control, and tell them things like the spire true nature, the history of the war\". It is a plot point and a setting, not a dungeon (2026-12-24). [SAID:1628]",
+   "sources": {
+    "SAID:1628": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T03:47:37Z\", \"eid\": \"S20261225T034737Z-84e3\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T034737Z-84e3\", \"session\": \"30ba4e09-31fe-4818-84e8-e7eb25b33865\", \"source\": \"typed\", \"words\": \"The descent sounds like it was supposed to be revealing a special control building where archon could reveal some of its true power, intimidate the player with its true power, surround them with mechanoids under its control, and tell them things like the spire true nature, the history of the war, and fundamentally change their relationship with the helix and the ancients. It's a plot point not a true dungeon. A setting.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The offer. \"The point is not just to reveal, but to press them to Destroy the War Lab.\" Archon offers to let the crew do it (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Why Archon wants it. The originals frozen in the lab are fully armed and could infect the whole planet again: \"The rust cathedral wants to complete its revenge: destroy them once and for all.\" There is also the fear that the Empire could take them for a weapon (2026-10-10). [CARDS:246]",
+   "sources": {
+    "CARDS:246": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 1 (lab prize), typed:** *\"The assailants have effectively been neutralized by time and the slow efforts of the rust cathedral over millennia already. The Rakatan lost the war, but the rust cathedral ensured the assailants also lost over time too. Except the original assailants left in the war lab. They remain fully armed and capable of reinfecting the entire planet just like before and starting it all over again. The rust cathedral wants to complete its revenge: destroy them once and for all. Only the sad shattered remains of the assailants will survive as homages to patient hatred. Then there is the fear that the empire might get ahold of it and use it against civilian populations like they did with the Death Star.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The codes. If the crew agrees, Archon gives it \"the access codes to allow them to enter the Spire\" (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trust comes first: \"Earning the Cathedral's trust allows you to enter the Spire\" (2026-10-10). [CARDS:257]",
+   "sources": {
+    "CARDS:257": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 7 (Spire vs Cathedral order), typed:** *\"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab\"* ⇒ hard order: Cathedral trust → Spire entry → codes → War Lab. (The Cathedral still does not GRANT the codes; it grants entry to the Spire.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Spire and the military mind. In the tower the crew \"must confront the military-mind that remains there with the access key needed for the War Lab itself\" (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The key was never Archon's to give. \"The rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower\" (2026-12-24). [SAID:1359]",
+   "sources": {
+    "SAID:1359": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T06:14:49Z\", \"eid\": \"S20261224T061449Z-0dae\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T061449Z-0dae\", \"session\": \"59af3ec1-1b90-4122-84b0-837075674160\", \"source\": \"typed\", \"words\": \"The lore does state that archon can't grant the opening codes to the war lab because the rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower. If it truly is forging a next part for archon, it would be such a monumental task to install it it wouldn't even really matter anymore. That alone might be why archon doesn't care. As you say. Futility. Grief. And it wouldn't even matter anymore. Like finally receiving that new kidney you need long after all hospitals are gone.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The scouting. Archon asks the crew \"to scout the bottom of the Chill first before revealing the bomb\" (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the crew finds there is a garden of unspeakable beauty. It is beautiful \"so that the player really feels the choice later to blow it up or not to get to the ancient war lab\" (2026-09-27). [ROUTES:47-49]",
+   "sources": {
+    "ROUTES:47-49": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "Why the floor is beautiful at all, owner typed: the whole garden aesthetic exists",
+      "*\"so that the player really feels the choice later to blow it up or not to get to",
+      "the ancient war lab.\"* This spec is that choice, itemized."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bomb. It makes \"a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically)\" (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Everybody notices. The scene shows the planet reacting, region by region, and then the crater (2026-10-10). The ship feels the lake open on the old Rakatan band, the Narrator says it, and the map changes (2026-10-10). [CARDS:249] [CARDS:262]",
+   "sources": {
+    "CARDS:249": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 4 (crater cut-scene):** option B, the planet reacting (every region notices, then cut to the crater). Decision taken by question card."
+     ]
+    },
+    "CARDS:262": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 9 (learning the lake opened), typed:** *\"1+2+map change\"* ⇒ all three: the Utinni feels it on the Rakatan band and the ship reacts, the narrator says it, AND a map feature appears."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great creature under the Fever Wood, the sekkulaath, rises in rage in the same event (2026-10-10). [CARDS:281]",
+   "sources": {
+    "CARDS:281": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 19 re-asked from `design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md`** (the creature is the sekkulaath / dianoga; the whole-animal rising was the open reserve), **typed:** *\"(1) appears rageful and dangerous, harms local Wildsteam sites, makes certain world sites no longer accessible. Shows \"the whole world is now upset and more dangerous\" and this is merely the shadow of the Assailants re-arrival.\"* ⇒ the whole sekkulaath rises in the crater event; it damages Wildsteam sites and closes some world sites; it reads as the shadow of the Assailants' return. Story docs call it the sekkulaath, not \"the Tenant\" (name collision with the ship's nine tenants)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew that blows the lake before it holds the key sees the War Lab and cannot open it. The Empire's heat rises sharply, and a small Imperial force camps outside the lab and must be beaten first (2026-10-10). [CARDS:258]",
+   "sources": {
+    "CARDS:258": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 8 (lake ends before the codes), typed:** *\"Blowing up the lake early (harder than you think, but possible) will reveal the War Lab even if it cannot be opened yet. Then the Empire's heat will significantly increase,and a small Imperial force will garrison outside the War Lab that must be defeated to enter and use the codes.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The door. \"Nothing the player does bypasses the door, but the Empire fallback does\" (2026-09-27). The crater opens the ground, and the key opens the door. [ROUTES:561-562]",
+   "sources": {
+    "ROUTES:561-562": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "   verbatim: *\"Nothing the player does bypasses the door, but the Empire",
+      "   fallback does.\"* Two-key rule intact on all five player routes; Route 6 is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Inside, \"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail\" (2026-10-10). [CARDS:248]",
+   "sources": {
+    "CARDS:248": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "By the crew, sent by Archon: the codes open the Spire, the key won there opens the lab, and the bomb uncovers it (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "By the ship from outside: the lab is the target of the ship's great strike (2026-10-10, by card). The strike ends the lab outright, with no breakout (2026-11-02, by card), and everything in it is lost, the old drive too (2026-10-12). [CARDS:264] [OWNER:4950] [OWNER:410]",
+   "sources": {
+    "CARDS:264": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 11 (the Cradle's strike target):** the war lab — the frozen original Assailants. Decision taken by question card. Owed: reconcile the Cradle strike with the player's own lab dive (the strike destroys what the player might enter)."
+     ]
+    },
+    "OWNER:4950": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"WARLAB_STRIKE_DECIDE_JUDGES_SPLIT_TWO_ONE\",\"text\":\"Owner ruled: the Cradle strike ends the lab outright, no breakout; 'breakout always starts' applies to the dive.\",\"byCard\":\"Does the Cradle strike skip the breakout? → Strike ends it, no breakout\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-03T01:12:12Z\",\"tsn\":1793668332368561630}"
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The strike can be called until the crew wakes the lab by seating its power core (2026-11-02, by card). [OWNER:4964]",
+   "sources": {
+    "OWNER:4964": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"close\",\"id\":\"WARLAB_DIVE_DECIDE_JUDGES_STUCK_AT_THREE\",\"sha\":\"d0a518574a\",\"reason\":\"ruling landed\",\"noCode\":\"owner ruling landed in dungeons_arc_spec.md + canon.yml at d0a518574a11\",\"byCard\":\"Up to what point can the player still call the Cradle strike? → At the wake, gate 4\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-03T01:38:06Z\",\"tsn\":1793669886982655811}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What fails: if the breakout is not contained, the infection spreads from the lake across the world over seasons, and the game goes on, harder (2026-10-12, by card). [OWNER:411]",
+   "sources": {
+    "OWNER:411": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"WARLAB_SPECIMENS_DESIGN_BREAKOUT_CHOICE\",\"text\":\"Ruled 2026-10-12: breakout always starts, the specimen choice sets how bad; failure = reinfection spreads from the lake across the world over seasons, game continues harder.\",\"byCard\":\"Specimen choice vs breakout → Breakout always starts; choice sets how bad; If containment fails → Reinfection spreads\",\"ts\":\"2026-10-12T15:26:50Z\",\"tsn\":1791818810697091967}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether the strike from outside stays beside the way in, now that Archon sends the crew in. [LAB:34] [CARDS:264]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "CARDS:264": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 11 (the Cradle's strike target):** the war lab — the frozen original Assailants. Decision taken by question card. Owed: reconcile the Cradle strike with the player's own lab dive (the strike destroys what the player might enter)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether to take the old drive is still to defy Archon. The drive is the reason to go in: \"the Hyperdrive needed for the Utinni to finally leave the planet\" (2026-10-12). [LAB:34] [OWNER:410]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (the shape was kept by him on 2026-11-02, the numbers are provisional): inside, one choice at the console sets how bad the breakout is: burn the cells, hold them, loose the frozen experiments on them, take a sample, or leave them. [DUNGEONS:374] [DUNGEONS:415-425]",
+   "sources": {
+    "DUNGEONS:374": {
+     "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
+     "text": [
+      "### 2.10 The specimens: the choice, the breakout, recover or fail — DELEGATED 2026-11-01, SHAPE KEPT BY HIM 2026-11-02, STRIKE CUTOFF OWNER-RULED 2026-11-02, JUDGE-KEPT 2026-11-02 (ROUND 6), NUMBERS PROVISIONAL"
+     ]
+    },
+    "DUNGEONS:415-425": {
+     "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
+     "text": [
+      "**The choices.** One pick, made once at the console. Each sets how bad the",
+      "breakout is, never whether it comes. The price of the milder picks is what the lab would otherwise",
+      "have given.",
+      "",
+      "| choice | what is done | cells that fail | seal window | what it costs or pays |",
+      "|---|---|---|---|---|",
+      "| **Burn the cells** | the lab's own purge fires through the tanks | 1 of 4 | 5 days | mildest. Burns the archive, the study records and the frozen experiments with them, and burns out the seated core |",
+      "| **Hold them** | the core is cross-fed to the stasis to take the drive's load | 2 of 4 | 4 days | keeps the records. The originals stay alive under seal for good |",
+      "| **Loose the experiments** | the frozen Rakatan experiments are thawed at the specimens | 2 of 4, plus experiments | 3 days | a third side on the map: the experiments hunt specimens and crew alike. Keeps the records. This is the tyrants' own answer, chosen knowingly |",
+      "| **Take a specimen** | one tank is drawn into a sealed casket, the other three fail | 3 of 4 | 3 days | pays the Specimen Casket (below). Worst of the deliberate picks |",
+      "| **Leave them** | no pick; the default of triggers 2 and 3 | 4 of 4 | 2 days | the worst breakout, and the only one that came from not deciding |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A frozen sample does not leave. The crew \"Can try, but the ship would actually refuse it at a distance\", and the Narrator says that the vessel itself rebels against it and shuns the traitors who help it escape (2026-12-26). [LAB:35]",
+   "sources": {
+    "LAB:35": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a player may carry a frozen sample out of the War Lab (about 6:08 PM PST): \"(1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Archon's bomb takes the whole lake and kills the garden (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The core of the dead Sarlacc: \"taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too\" (2026-12-26). It is a massive explosion with the lake that leaves a world-scale crater (2026-09-27). [LAB:34] [ROUTES:22-25]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "ROUTES:22-25": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "> \"There are several ways already established depending on the plot trajectory",
+      "> of the player. Some of the terribly reactive guts of the dead sarlacc used",
+      "> for trash disposal by the Junkers can be carried there to trigger a massive",
+      "> explosion with the lake, turing it into a world-scale crater. An archotech"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The guts are \"constantly emitting terrible radiation\". They are dangerous even in a sealed chamber, the ship fails again and again while they are aboard, and it \"Feels like it's slowly causing armaggeddon just having it nearby\" (2026-10-09). [QWORDS:67-70]",
+   "sources": {
+    "QWORDS:67-70": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "",
+      "- 2026-10-09, typed (X/`design/concepts/Wastes/design.md`; in the head of `ThroatCask.cs`): \"constantly emitting",
+      "  terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while",
+      "  it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix have a compressed oxygen bomb, \"the inverse of a fuel air bomb\" (2026-09-27). It burns one zone, leaves a dead scar for good, and the lake lives (by card, the same day). The share of the Helix includes living samples (by card, the same day). [ROUTES:26-28] [ROUTES:34-38] [ROUTES:429-433] [ROUTES:565-567]",
+   "sources": {
+    "ROUTES:26-28": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "> bomb can be provided by the rust cathedral intelligence to blast into the",
+      "> place. The Helix faction should have another option, perhaps a compressed",
+      "> oxygen bomb (air fuel bomb, the inverse of a fuel air bomb). But there"
+     ]
+    },
+    "ROUTES:34-38": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "Card rulings layered on it, same sitting (recorded on the item; restated here so this",
+      "spec stands alone): **three blast tiers** — sarlacc guts take the whole lake",
+      "(world-scale crater, `CHILL_WORLD_CRATER_1` owns the world-map build); the archotech",
+      "bomb is surgical, one clean wound (replaced 2026-12-26: a huge crater); the oxygen bomb is a zone-scale burn leaving a",
+      "dead glass scar with the lake surviving. **Price and provider match brutality.**"
+     ]
+    },
+    "ROUTES:429-433": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "3. **The glass scar** (Route 3). A zone-scale pane of refrozen melt — sterile,",
+      "   flat, faintly beautiful in the wrong way, a dead mirror inside the living",
+      "   black one. Nothing regrows on it, ever — RULED: bomb scars are sterile",
+      "   forever, the garden never reclaims them (decision taken by question card",
+      "   2026-09-27); the wildPlants of the burn zone are gone as terrain truth,"
+     ]
+    },
+    "ROUTES:565-567": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "   card 2026-09-27 (yes, living included). The Long Gasp's contract may name",
+      "   viable specimens, and the departure of a live Assailant in Helix hands is a",
+      "   deliberate late-game loose thread."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"But there should be more peaceful ways too if the player tries harder\": a shaft drilled by the Junkers, or a like answer from the Deepwater (2026-09-27). A shaft leaves a small scar and never wakes the garden's great defenders (by card, the same day). [ROUTES:28-32] [ROUTES:39-41]",
+   "sources": {
+    "ROUTES:28-32": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "> oxygen bomb (air fuel bomb, the inverse of a fuel air bomb). But there",
+      "> should be more peaceful ways too if the player tries harder. Maybe the",
+      "> Junkers would have a drill-based solution that could be installed to make an",
+      "> approach shaft in one of the tiles, or similar solution from the Deepwater",
+      "> faction.\""
+     ]
+    },
+    "ROUTES:39-41": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "**The drill routes leave a small wound**: Iliss-tier arc harassment at the work site,",
+      "a thin permanent scar, no Tarnn wake — and the drill occasionally cuts a buried",
+      "AuroraGlass vein. And the governing physics, owner-typed and total"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire opens it, if it finds the place: \"they bomb their way into it and then get overrun, exposing the War Lab for player entrance without action\" (2026-09-27). The crew may then enter by the breach with no key (2026-12-01, by card). [ROUTES:555-559] [OWNER:11048]",
+   "sources": {
+    "ROUTES:555-559": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "1. **The fallback survives, as Route 6.** Owner typed, verbatim: *\"If the",
+      "   Empire finds out about the place, they bomb their way into it and then get",
+      "   overrun, exposing the War Lab for player entrance without action. Most",
+      "   violent and escalates the Empire maximally against the player too.\"* The",
+      "   Empire-fallback route section above is that ruling, specced."
+     ]
+    },
+    "OWNER:11048": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_CARD_HIM_ON_EACH_OLD_RULING_CONTRADICTION_THEN_CODEX\",\"text\":\"HIS ANSWERS by card, about 11:58 AM PST 2026-12-01: OR-02 A, OR-11 B, OR-09 B, OR-13 A.\",\"byCard\":\"War Lab door → Empire breach lets them in; Pale tree → No Force in version one; Repair droid → Yes, body only, brain imported; Salvage → Ancient is Rakatan, imports also salvage\",\"card\":{\"answered\":\"2026-12-01T19:57:36Z\",\"session\":\"ff7611bb-42e1-4523-874a-ce0faa16f054\",\"key\":\"toolu_01GN6QAjxhJmuzP7dGpBVgME\",\"questions\":[{\"question\":\"Tue Dec 1, 11:55 AM PST. Four of the six lore contradictions left; each has two written rulings that disagree, so each choice is one or the other. First, the War Lab door (the antipode war lab under the propane lake). On Sep 27 you said: \\\"Nothing the player does bypasses the door, but the Empire fallback does.\\\" The current lore page says the Spire's command codes are the only way in. (Hard to read? Type STE, Binding or Both for a rewrite.) Can the crew enter the War Lab without the codes when the Empire breaks in first?\",\"header\":\"War Lab door\",\"answer\":\"Empire breach lets them in (Recommended)\",\"picked\":[{\"label\":\"Empire breach lets them in (Recommended)\",\"description\":\"Why: it keeps your Sep 27 words and your Nov 2 answer about scouting after the door opens. Buys a second route for a crew that never won the codes. Costs: the codes stop being the only key, so one lore entry is rewritten.\"}],\"his_words\":\"\",\"others\":[\"Codes are the only way in\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-01T19:59:23Z\",\"tsn\":1796155163701897365}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Blowing the lake is not what brings the Empire to do that: it brings heat and the garrison only (2026-11-02, by card). [OWNER:4949]",
+   "sources": {
+    "OWNER:4949": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"WARLAB_ROUTE6_ASK_DOES_LAKE_LIGHT_FUSE\",\"text\":\"Owner ruled: blowing the lake brings heat and garrison only; Route 6 is not lit (no third fuse, no clock).\",\"byCard\":\"Does blowing the lake light Route 6? → No: heat and garrison only\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-03T01:12:09Z\",\"tsn\":1793668329708385434}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the player never opens it, \"there may be automated ways for it to occur too. Either way, no one will miss it\" (2026-09-12). [LAKES:249-252]",
+   "sources": {
+    "LAKES:249-252": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "text": [
+      "  - **The trigger.** \"There will be multiple ways for the player to cause it. And",
+      "    if they fail to do so, there may be automated ways for it to occur too.",
+      "    Either way, no one will miss it. We will effectively have a 'cut scene.'",
+      "    It's big enough that everyone on the planet will notice in some way.\" ⇒"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no oxygen at the bottom of the Chill, so nothing burns there by accident; every violent way brings what it needs (2026-09-27). [CHILL:68-69] [ROUTES:41-45]",
+   "sources": {
+    "CHILL:68-69": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "from inside, *\"the most fireproof place on the planet\"*. *\"So there's no oxygen down in the sea floor so it's not",
+      "explosive.\"* (owner, typed, 2026-09-27.)"
+     ]
+    },
+    "ROUTES:41-45": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "AuroraGlass vein. And the governing physics, owner-typed and total",
+      "(`CHILL_FIRE_BAN_1`): there is no oxygen at the bottom of the Chill, so **fire is",
+      "impossible below** — which means every violent route works by *bringing* the",
+      "oxidizer or the archotech exotica, and **destruction can never happen by accident.**",
+      "The choice is always deliberate, always carried down by hand, always paid for first."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A power core dropped in the lake is an older form of the same thought: the waste run may ignite the lake with a bleeding reactor core (the old page of the Wastes, by 2026-09-07). [OLDWASTES:81-86]",
+   "sources": {
+    "OLDWASTES:81-86": {
+     "file": "design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "  4. **The volatiles** — the nightside holds `AB_PropaneLakes` (2,531 tiles, MEASURED). A",
+      "     bleeding reactor core dropped into cryogenic propane ignites — and a sustained melt",
+      "     could be **how the players breach `ANCIENT_WAR_LAB_1`, the sealed research station",
+      "     holding live, trapped, studied Assailants** (owner-reconciled 2026-09-07: this is",
+      "     the same site as the propane-lakes war lab, `the_propane_lakes.md` §8 — not a",
+      "     second station). The dark tower at the Scald (`SCALD_DARK_TOWER_1`) is a different"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the names Lucent Charge, Long Gasp, Chewer and Stillbore; the prices; what each way wakes; what each people asks in return. They are design of the agents, and none is his word. [ROUTES:101-300]",
+   "sources": {
+    "ROUTES:101-300": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "gone that an unholy glow rises from it and the ground trembles — not alive, not",
+      "undead, just ages of the worst casks *mingling, changing, reacting* into something",
+      "the wasteland sheet already calls potentially explosive and potentially able to",
+      "poison a sizeable part of the world (`wasteland.md`, the Glowing Throat). The guts",
+      "of that dead sarlacc are the one substance on the planet terrible enough to",
+      "detonate a fuel sea: a self-mingled hoard of oxidizers, radiologics and worse,",
+      "compiled by decades of the Junkers throwing away everything nobody should ever",
+      "have made. It brings its own oxygen the way it brings its own everything.",
+      "Proposed defs: **RUT_ThroatCask** (the sealed unit, hauled in numbers), and the",
+      "delivery is just cargo — no device, no elegance. You do not aim this. You deliver",
+      "it and leave.",
+      "",
+      "**Acquisition.** The Junkers are hostile on sight, bribable, no caravans — a loot",
+      "source, not a market — so this is not a quest and nobody shakes hands. It is a",
+      "transaction at the toll gates, in the Junker register: the player pays, in fuel",
+      "and scrap, for the privilege of *hauling the Junkers' worst garbage away for",
+      "them.* To the Junkers this is the funniest deal ever struck — some offworlder",
+      "paying good fuel to take the casks even they will not touch, the ones the Throat",
+      "crews winch up on dares and lose fingers to. The monetary price is almost",
+      "insultingly low; that is the ruling working as intended, because price matches",
+      "brutality and the price of this route was never money. Hauling the casks across",
+      "the world is its own campaign: they are heavy, they leak dose, no other faction",
+      "will let the convoy near a settlement, and every jolt is a dice roll the fiction",
+      "takes seriously even if the mechanics stay gentle.",
+      "",
+      "**Trigger.** The casks go down the hatch and onto the floor — anywhere on the",
+      "floor; a world-scale detonation does not need placement precision, which is why",
+      "this is the one violent route that never has to walk the garden to the door. Set",
+      "the reaction (a deliberate, multi-step arming — never a bump, never a fire spread,",
+      "per the no-accidents law) and get the ship out. What follows is",
+      "`CHILL_WORLD_CRATER_1`'s build: the guts detonate WITH the lake — the reacting",
+      "mass supplies what the sea never had, and the sea supplies everything else — and",
+      "the Chill's world tiles swap in-save to the crater biome. Everyone on the planet",
+      "notices. Even this does not break the door: the lab lies ripped open to the sky",
+      "with its shielding holding, and the Spire's codes are still the second key. The fiction owes the player one clean sentence beforehand, in whatever",
+      "mouth delivers it: *this is the only route you cannot take back, and the only one",
+      "that kills the garden without ever waking it.*",
+      "",
+      "## Route 2 — the bomb of Archon (Rust Cathedral; the whole lake)",
+      "",
+      "**His words of 2026-12-26 replace the effect that this section was written for.** The bomb makes *\"a huge crater where",
+      "the Chill used to rest\"* and destroys the garden. Archon presses the crew to destroy the War Lab, asks it to scout the",
+      "bottom of the Chill, and only then speaks of the bomb. What follows is the older design of the agents (the name Lucent",
+      "Charge, the circle, the vigil). Build nothing on its clean wound. The first string below, that what is",
+      "contained must be ended, agrees with his words.",
+      "",
+      "**The payload.** An archotech device the size of a coffin and the temperature of",
+      "the lake, produced from some reserve the Cathedral has never admitted having.",
+      "Proposed def: **RUT_LucentCharge**. It does not explode in any chemistry the",
+      "colony can parse — no oxidizer, no fuel, nothing the fire ban even has an opinion",
+      "about; Rakatan exotica, the same lineage as the shielding it is tuned to stop",
+      "short of. One clean wound, exactly at the door, exactly as deep as the accretion",
+      "and not one molecule deeper — the shielding stands, the door stays shut, and the",
+      "Spire's codes are still owed: the garden loses a circle the width of the entrance",
+      "hill's crown and nothing else. The lake never knows it happened.",
+      "",
+      "**What the intelligence wants.** The Cathedral is a slumbering Rakatan mind that",
+      "survives by looking dull, hates the Helix from the moment they side with the",
+      "Assailants, and tolerates the player's clan only because the Utinni vouches for",
+      "them — every boon it grants is a risk it takes by being seen to act",
+      "(`03_deep_history.md`). It does not sell the charge and it does not name a price,",
+      "because a price could be met and this is not that kind of arrangement. It grants",
+      "the charge as a *favor*, delivered through the Enclave congregation's hands so no",
+      "organic ever watches the Cathedral move — and the strings are these, stated",
+      "plainly by its droid intermediaries and non-negotiable:",
+      "",
+      "1. **The specimens die.** The lab holds live Assailants under containment — the",
+      "   study subjects, still trapped, still being studied by nobody (frozen sheet §8).",
+      "   The Cathedral's charge opens the ground on the condition that what is contained",
+      "   below is *ended*, not harvested. The clan's standing mission against the",
+      "   Assailant is what proves the Utinni's value; this is that mission's oldest",
+      "   theater.",
+      "2. **The Helix never touch it.** If the player has dealt with the Helix over the",
+      "   lab — or deals with them after — the favor is withdrawn, retroactively if it",
+      "   must be: the Cathedral's hatred of the Helix transfers in full to whoever",
+      "   opens the Assailants' larder to them. This is the one route that closes",
+      "   another (see Quest shape).",
+      "",
+      "What the intelligence wants, in one line: **the war it was built for, finished",
+      "quietly, by hands that cannot be traced to it.** The surgical bomb is surgical",
+      "because the Cathedral is hiding; a crater visible from orbit is precisely the",
+      "attention it has spent ten thousand years avoiding, and its intermediaries say so",
+      "with something close to distaste for Route 1.",
+      "",
+      "## Route 3 — the Long Gasp (Ascendant Helix; zone burn)",
+      "",
+      "**The payload.** The owner's device, in his words: a compressed oxygen bomb — *\"air",
+      "fuel bomb, the inverse of a fuel air bomb.\"* Everywhere else in the galaxy you",
+      "disperse fuel into air and light it; at the bottom of the Chill the entire world",
+      "is fuel and the bomb's whole job is to *bring the air*. Proposed def:",
+      "**RUT_GaspCharge**, though the Helix retrieval teams call it the Long Gasp with",
+      "their usual clinical wit: cryo-compressed oxidizer in a shaped release vessel,",
+      "which on triggering exhales a zone-scale breath into the fuel and lights it. The",
+      "burn is bounded by its own oxygen budget — physics as containment, the fire ban",
+      "working *for* the design: the flame front dies the instant the brought air is",
+      "spent, so the lake survives by arithmetic, not by luck. What the burn zone leaves",
+      "is a **dead glass scar** — floor life flash-burned and the melt refrozen into a",
+      "sterile pane where nothing will grow again.",
+      "",
+      "**Acquisition.** The Helix do not raid; they retrieve — and they have wanted into",
+      "this lab since before the player's clan existed, because the living residue of",
+      "the Assailants' craft is the only surviving specimen of it and the lab is the",
+      "original archive (`04_factions.md` §9, the Overdrive). They cannot walk the floor",
+      "themselves: no Helix gravship, no hatch, no way down — the player's ship is the",
+      "first key anyone has had in centuries, and the Helix know it before the player",
+      "does. So the offer arrives unbidden, immaculate, and expensive in the only",
+      "direction that matters: the charge is sold at obscene-wealth prices (they can",
+      "afford to charge; the player can be made to afford to pay), **plus a retrieval",
+      "share** — Helix specialists ride down after the burn, wait politely on the",
+      "player's key at the door, and take their pick of the containment archive when",
+      "it opens. Not everything; a share — **and the share includes the living**",
+      "(decision taken by question card 2026-09-27). The contract names it in the flat",
+      "language of inventory: *viable specimens*. A live Assailant, crated and quiet",
+      "under Helix escort, leaves the lab, leaves the floor, and leaves the campaign's",
+      "sight — the Overdrive handed the one thing ten thousand years of containment",
+      "existed to withhold. This is the route's real price and the spec says so",
+      "plainly: it is a **late-game loose thread, deliberately left hanging** —",
+      "something alive is out there in Helix hands, and the story is not required to",
+      "let the player forget it. Their contracts are precise, honored to the letter,",
+      "and drafted by people who have been buying unread antiquities at a premium for",
+      "years.",
+      "",
+      "**Trigger and placement.** Unlike Route 1, the Gasp must be *placed* — the zone",
+      "has to cover the entrance hill, so the carry crosses the garden to the door with",
+      "the device on a sledge, under Iliss harassment the whole way (placement is",
+      "directed offense; see Defense response). Then the ship stands off and the floor",
+      "breathes in, once, for the first and last time.",
+      "",
+      "## Route 4 — the Chewer (Junker drill shaft; peaceful, loud)",
+      "",
+      "**The fiction.** A salvaged deep-mining rig out of the Junker yards, sold as-is,",
+      "no warranty, delivered in pieces by a waste caravan that overcharges for the",
+      "detour and leaves before the crates are open. Proposed def: **RUT_BoreRig**; the",
+      "Junkers who welded it call it a chewer, because that is what it does — it chews.",
+      "Installed on one of the Chill's tiles (the owner's own siting: *\"an approach",
+      "shaft in one of the tiles\"*), it grinds a shaft down through crust and bedrock,",
+      "skirting the liquid entirely, toward the lab's approach galleries. Weeks of work:",
+      "the rig runs loud, breaks down in Junker fashion (components, colonist labor,",
+      "coarse improvisation), and every meter is bought with somebody's shift in the",
+      "worst cold on the planet.",
+      "",
+      "**The cost shape** — and this is where 4 and 5 divide: the Chewer is **paid in",
+      "full, up front, and then it is yours** — a big one-time price in fuel, scrap and",
+      "components through the same toll-gate channel as Route 1, and afterward nobody",
+      "owes anybody anything, because the Junkers do not do favors, do not do stakes,",
+      "and do not come back. Everything after the sale is the player's problem: the",
+      "breakdowns, the shift roster, the arcs. It is the route for a colony rich in",
+      "material and labor and unwilling to owe a living soul.",
+      "",
+      "**The wound and the finds.** Ruled: the drilling agitates — **Iliss-tier arc",
+      "harassment at the work site** for the duration, arcs walking up the shaft through",
+      "the conductive frost, stinging and eerie and survivable; **no Tarnn wake**; and",
+      "the finished shaft leaves a **thin permanent scar** on the floor map, a single",
+      "hairline through the garden's margin. And ruled: the drill occasionally cuts a",
+      "**buried AuroraGlass vein** — the planet's prettiest treasure, paid out in small",
+      "honest lots to the route that tried harder (the same substance the eldspar",
+      "hearts carry; the veins are where ancient gardens were buried, which the",
+      "description should let a careful reader work out and mourn a little).",
+      "",
+      "## Route 5 — the Stillbore (Deepwater caisson; peaceful, patient)",
+      "",
+      "**The fiction.** The Deepwater Compact are the planet's deep-pressure engineers —",
+      "the people who hold the aquifers and know what liquid under cold and weight",
+      "actually does. Their solution is not a drill but a **caisson**: a sealed",
+      "descending pressure-bore, proposed def **RUT_PressureCaisson**, sunk by a",
+      "contracted Deepwater crew with the unhurried competence of a people whose",
+      "doctrine is the Balance and whose wardens dehydrate off-water and know it. Same",
+      "destination as Route 4, same wound class — the shaft is quieter in fiction but",
+      "the ruling does not distinguish: Iliss-tier harassment at the site, thin",
+      "permanent scar, no Tarnn wake, and the same occasional AuroraGlass vein. What",
+      "differs is everything around the hole.",
+      "",
+      "**The cost shape.** Modest payments on schedule rather than a fortune up front —",
+      "Deepwater sells to everyone and their contracts are prompt, capped and",
+      "unsentimental — but the Compact does not sell *out* of the arrangement at the",
+      "end. Two strings, both very Deepwater:",
+      "",
+      "1. **Clean hands to sign.** The Compact's one absolute is that interrupting",
+      "   ANYONE's water costs their goodwill; a player whose record shows cut supply",
+      "   lines or poisoned wells is not offered the contract at any price. The patient",
+      "   route is gated on having played patiently.",
+      "2. **A stake in the floor.** The lake floor holds the only water on it — the",
+      "   stonewater brakes, whose skeletons are ice because ice is the local granite",
+      "   (flora pass §6). Deepwater's surveyors noticed before the player did. The",
+      "   contract grants the Compact **standing survey and claim rights on the Chill's",
+      "   stonewater fields**, metered through their own instruments on the caisson: a",
+      "   permanent, polite, entirely legal Deepwater presence at the bottom of the",
+      "   world. The favor owed is not a debt to discharge; it is a neighbor acquired.",
+      "",
+      "**4 versus 5, in one breath:** the Junker route is *buy the machine, own the",
+      "problem, owe nothing* — front-loaded cost, ongoing breakdowns, no strings. The",
+      "Deepwater route is *hire the professionals, spread the cost, gain a permanent",
+      "partner with a claim* — gated on clean hands, smoother in the doing, and never",
+      "entirely yours afterward. Same hole; opposite relationships to it. And both",
+      "shafts end where every player route ends: at the door, which still answers only",
+      "to the Spire's codes.",
+      "",
+      "## Route 6 — the Empire fallback (unchosen; most violent)",
+      "",
+      "The route nobody buys, nobody places and nobody arms — the one that happens *to*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game\" (2026-12-26). [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The nearest older idea is the waste run: \"Drop it on the Empire\", an act of war dressed as sanitation (the old page of the Wastes, by 2026-09-07). It poisons and declares war; it wipes out no settlement. [OLDWASTES:76-77]",
+   "sources": {
+    "OLDWASTES:76-77": {
+     "file": "design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "  1. **Drop it on the Empire** — an act of war dressed as sanitation. Does the planet",
+      "     really want to declare WAR on the Empire?"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: how the crew opens the Chill after it has spent the bomb on a settlement. [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: what changes in the world, and who turns against the crew. His word is only \"severely\". [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT: the waste run can be dropped on the Empire. No bomb of Archon and no settlement wiped out exists in the game. [KERNEL:67]",
+   "sources": {
+    "KERNEL:67": {
+     "file": "src/RimUtinni/WasteRun/Source/WasteRunKernel.cs",
+     "text": [
+      "                case WasteDestination.DropOnEmpire: return \"Drop it on the Empire\";"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: \"We had not decided if it has the bomb to give, or instead describes where to obtain the bomb.\" [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: how the military mind is confronted. [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: what happens when the crew refuses the offer. [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab: \"We need to do design about this.\" [OWNER:13405]",
+   "sources": {
+    "OWNER:13405": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"byCard\":\"Woken maker → We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the file that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?\",\"header\":\"Woken maker\",\"answer\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"picked\":[],\"his_words\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"others\":[\"Nothing: the cold retakes them (Recommended)\",\"One can be kept alive\"]}]},\"ts\":\"2026-12-25T04:17:54Z\",\"tsn\":1798172274228234529}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether the Helix may still leave with a living sample. His card of 2026-09-27 let them; on 2026-12-26 the crew's own ship refuses one. [ROUTES:565-567] [LAB:35]",
+   "sources": {
+    "ROUTES:565-567": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "   card 2026-09-27 (yes, living included). The Long Gasp's contract may name",
+      "   viable specimens, and the departure of a live Assailant in Helix hands is a",
+      "   deliberate late-game loose thread."
+     ]
+    },
+    "LAB:35": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a player may carry a frozen sample out of the War Lab (about 6:08 PM PST): \"(1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether every gentle way stays in the game beside the bomb, and who tells the crew that the bomb kills the garden. [LAB:34] [ROUTES:28-32]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "ROUTES:28-32": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "> oxygen bomb (air fuel bomb, the inverse of a fuel air bomb). But there",
+      "> should be more peaceful ways too if the player tries harder. Maybe the",
+      "> Junkers would have a drill-based solution that could be installed to make an",
+      "> approach shaft in one of the tiles, or similar solution from the Deepwater",
+      "> faction.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (a design page of the evening of 2026-12-26, not read by him): drafts of Archon's lines in the hall and after the scouting, the Narrator's line when the lake opens, one single bomb, a crater on the world map where a settlement stood, and the fear of every other people. The page is `/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md`. [DESTROY:1-7] [DESTROY:70-97]",
+   "sources": {
+    "DESTROY:1-7": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
+     "text": [
+      "# Destroy the War Lab: what Archon asks, and every way it can be done",
+      "",
+      "Written on the evening of Dec 26 2026 from the user's typed card answer of that evening and from the old records that he",
+      "asked to have gathered. His answer stands whole in `ANSWERS.md`. The road with every older word, its record and its date is the Truestore page `design/truestore/the_road_to_the_war_lab.md` of RimMandrake. The newest of his words win over every",
+      "older page. Each line says whose it is. **HIS** is his own word, with the record. **AN AGENT'S** is an agent's sentence that he has",
+      "not corrected. **OPEN** is not decided.",
+      ""
+     ]
+    },
+    "DESTROY:70-97": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
+     "text": [
+      "  thread. By his words of Dec 26 one loose original dooms the world, and the crew's own ship refuses it. OPEN: may the Helix still",
+      "  leave with a living one? Until he says so, their contract names dead matter and records only.",
+      "",
+      "## The bomb is a thing in the world, and it can be used on anybody",
+      "",
+      "HIS, Dec 26 2026: \"The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world,",
+      "severely altering the course of the game.\"",
+      "",
+      "- The bomb is one object. There is one. A crew that spends it on a settlement does not have it for the Chill, and must open the lake in",
+      "  another way.",
+      "- A settlement that is bombed is gone for good: a crater on the world map where it stood, never settled again. If it was the seat",
+      "  of a people, that people's story ends there, and every quest that needs them.",
+      "- The rest is a proposal. The Empire learns at once what the clan has. Every other people is afraid, and fear is not respect: they pay,",
+      "  and they stop talking. Archon asked for one thing, and says so. The gods split: Sh'kaar is delighted, Ishko cannot be found, Mob'Unloo",
+      "  has nothing to write in the book. The Narrator does not joke for some days.",
+      "- OPEN: what it does in the game to wipe out each of the great peoples.",
+      "",
+      "## Drafts, for him to change",
+      "",
+      "**Archon, in the hall** (its manner: bursts, half awake): *\"There is a place. I did not make it. I was not told of it. I found",
+      "out where, and it was late, it was so late. They are still IN there. Go and end it. I cannot reach. I have hands everywhere, and not",
+      "there.\"*",
+      "",
+      "**Archon, when the crew comes back from the bottom of the Chill:** *\"You saw it. You saw what grew there. ... Yes. That is above it. That is",
+      "all above it. I am sorry. I had hoped that you would say it was ugly.\"*",
+      "",
+      "**The Narrator, when the lake opens:** *\"The garden at the bottom of the Chill took longer to grow than there have been Jawa to look at it.",
+      "It took one breath to end. Under it, exactly where the old voice said, there is a door.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same page): what defies Archon is to keep, to sell or to carry out what is in the lab; it does not name the drive. [DESTROY:32]",
+   "sources": {
+    "DESTROY:32": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
+     "text": [
+      "| Going in to the lab \"defies the Cathedral\" (Oct 12) | Going in **to destroy it** is what Archon asks for. What defies Archon is to keep what is in there, to sell it or to carry it out |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bomb's size. 2026-09-27, by card: Archon's bomb is surgical, one clean wound. 2026-12-26: \"a huge crater where the Chill used to rest\". The newer holds. [ROUTES:34-38] [LAB:34]",
+   "sources": {
+    "ROUTES:34-38": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "Card rulings layered on it, same sitting (recorded on the item; restated here so this",
+      "spec stands alone): **three blast tiers** — sarlacc guts take the whole lake",
+      "(world-scale crater, `CHILL_WORLD_CRATER_1` owns the world-map build); the archotech",
+      "bomb is surgical, one clean wound (replaced 2026-12-26: a huge crater); the oxygen bomb is a zone-scale burn leaving a",
+      "dead glass scar with the lake surviving. **Price and provider match brutality.**"
+     ]
+    },
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Codes and key. 2026-09-12: \"The command codes CANNOT be granted by the cathedral.\" 2026-12-26: Archon gives \"the access codes\" of the Spire. Both hold, for two doors: Archon opens the Spire, and never the War Lab. What the older words call the command codes is the key. [CANON:2238-2240] [LAB:34]",
+   "sources": {
+    "CANON:2238-2240": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    The command codes CANNOT be granted by the cathedral. They are on an",
+      "    isolated system within the command center (dark spire) and were never",
+      "    ceeded to the cathedral.\" The pass is a relationship instrument"
+     ]
+    },
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Who holds the key. 2026-10-10, by card: a machine that does not care who holds it. 2026-12-26: a military mind that must be confronted. The newer holds. [CARDS:263] [LAB:34]",
+   "sources": {
+    "CARDS:263": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 10 (taking the Spire's codes):** \"Cold access\" — a machine that does not care who holds it. Decision taken by question card."
+     ]
+    },
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tower's danger. 2026-12-24, by card: \"No guards, the clock is the danger\". 2026-12-26: a mind to confront. Both can hold, because a mind is no guard; how they join is open. [OWNER:13386] [LAB:34]",
+   "sources": {
+    "OWNER:13386": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+     ]
+    },
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Strike or go in. 2026-10-12: the strike with Archon's full trust, or going in to defy it. 2026-12-26: Archon itself sends the crew in to destroy the lab. The newer holds; what now defies Archon is open. [OWNER:410] [LAB:34]",
+   "sources": {
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    },
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ice or fuel. 2026-10-10: the propane filled in over the lab. 2026-12-26: \"sealed under all that ice\". Both hold: the lake is fuel, and its bed is ice. [CARDS:255] [LAB:34] [CHILL:66-67]",
+   "sources": {
+    "CARDS:255": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 5 (where the Assailant first struck), typed:** *\"It's the same location. It landed, secretly, and unfortunately immediately sent out some scouts that infected other regions. The Rakata thought they came and contained it immediately, built the war lab over it, and eventually excavated a huge site around the impact crater in their efforts to study, control, and contain it. But before that could ever succeed or fail it became clear the original scouts were replicating all over the planet and the war was on. Eventually containment breach in the War Lab triggered emergency statis systems that froze them there, and they waited out armageddon in suspended animation. Eventually the Chill propane liquid body filled in over the War Lab and forgot their story from the world... until now.\"* ⇒ the flesh complex and the war lab are ONE impact site (the excavated crater around the lab); the Umbra placement of the flesh complex in `dungeons_arc_spec.md` §2.1 now contradicts this and is owed a correction."
+     ]
+    },
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "CHILL:66-67": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "The chemistry is upside down, and the flora pass put it in one line: *\"Water here is a mineral, not a solvent.\"*",
+      "Ice is the bedrock. Wax is flesh. Fuel is the water. And because there is no oxygen below, the sea of fuel is,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The settlement, the scouting before the bomb is named, the question of who has the bomb, and the military mind with the key: no older record of his words, no design page, no closed item and no saved talk holds them. The first written record is his answer of that day. The talks before November 2026 are not saved, so they could hold more. [LAB:34]",
+   "sources": {
+    "LAB:34": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    }
+   }
+  }
+ ]
+}
