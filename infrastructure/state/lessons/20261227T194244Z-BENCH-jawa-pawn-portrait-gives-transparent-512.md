@@ -1,0 +1,1 @@
+jawa/pawn_portrait gives a transparent 512 px picture of a dressed person, 2 cells wide; three pawns in parallel made 84 pictures in about 80 s. Remove body tattoos first with jawa/set_pawn_style NoTattoo_Body, or they show through open clothes.
