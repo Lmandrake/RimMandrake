@@ -19,18 +19,18 @@ Read this list, then each text that concerns your job, at its line.
 - line 129: 2026-10-22: webs do not creep; spiders make them
 - line 135: 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
 - line 141: 2026-10-22: the Webwork is the only source of thrixweave; rare traders resell it dearly
-- line 147: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs
-- line 153: 2026-10-22: the creeping web front of the Webwork is deleted
-- line 159: 2026-10-20: the Webwork: terrible quiet, treasure, it eats all and comes
-- line 167: 2026-10-12: a jungle with thick cables of web and big shade patches
-- line 173: 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
-- line 181: 2026-10-02: the traction lance can come from two places
-- line 189: 2026-09-23: black-market spider eggs, and quests to kill with an egg
-- line 197: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
-- line 203: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
-- line 211: 2026-09-11: cutting border web may spawn an emergent Shokk
-- line 219: 2026-09-11: no lamp has the effect of this planet's terrible sun
-- line 227: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+- line 147: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs (REPLACED)
+- line 155: 2026-10-22: the creeping web front of the Webwork is deleted
+- line 161: 2026-10-20: the Webwork: terrible quiet, treasure, it eats all and comes
+- line 169: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 175: 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
+- line 183: 2026-10-02: the traction lance can come from two places
+- line 191: 2026-09-23: black-market spider eggs, and quests to kill with an egg
+- line 199: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
+- line 205: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
+- line 213: 2026-09-11: cutting border web may spawn an emergent Shokk
+- line 221: 2026-09-11: no lamp has the effect of this planet's terrible sun
+- line 229: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
 
 ### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
 
@@ -145,6 +145,8 @@ as the ledger recorded it, on the ticket WEB_SIEGE_DESIGN_SPIDERS_BRING_SHADE, 2
 as the ledger recorded it, on the ticket THRIXWEAVE_RESELL_BUILD_DEARLY_SOLD, 2026-10-22, 9:50 AM PST, `ledger:OWNER:1792687846112055454:byCard`; also in `trade_fuel_and_water.md`
 
 ### 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs
+
+**REPLACED (that the spiders go into neighbouring biomes; the siege of a home in the Webwork stays)** by his words of 2026-12-22, 7:07 AM PST, "Webwork: no noon rite, silk gutters, or its spiders on other maps".
 
 > Make a webwork event into neighboring biomes where spiders come in and start spinning webs as a map attack. Their version of a raid. Siege
 

@@ -34,115 +34,115 @@ Read this list, then each text that concerns your job, at its line.
 - line 343: 2026-12-22: a wind model for the whole planet, with variability and storms
 - line 353: 2026-12-22: call them Windstorms or Haboobs; study where the planet breeds them
 - line 363: 2026-12-22: Windswept owns all wind; Ignition is fire, flame and smoke
-- line 373: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
-- line 385: 2026-12-21: a buried wreck is uncovered before you build over it
-- line 395: 2026-12-21: sand buries raid loot, weapons and clothing too
-- line 405: 2026-12-21: drifting sand buries your own colonists' bodies too, with a letter
-- line 415: 2026-12-21: ash and snow leave a wall's sheltered side clear, like sand
-- line 425: 2026-12-21: snow on a desert pins the sand and becomes the drifting powder
-- line 435: 2026-12-21: blowing grains show only when sand really moves
-- line 445: 2026-12-21: sand is always walkable but slow; double thick walls hold more sand
-- line 453: 2026-12-21: the partly buried cactus looks great, but the dunes are still shallow
-- line 461: 2026-12-21: loves the shifting ripples, but they run diagonal to north wind
-- line 467: 2026-12-21: dune lighting follows the solar angle, not the time (REPLACED)
-- line 475: 2026-12-21: rain falls upside down in the game under test
-- line 481: 2026-12-21: fences and walls catch sand a while; paving stops a source
-- line 489: 2026-12-21: sand piles in a one-way slope against walls, doors and mountains
-- line 495: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
-- line 501: 2026-12-21: asks if sand terrain is a perpetual source of blown sand
-- line 509: 2026-12-21: deep dunes partly cover trees and objects; no mound on bare ground
-- line 517: 2026-12-21: ripples in many directions that track the wind, or gently drift
-- line 525: 2026-12-21: asks if the wind really turned when the ripples switched
-- line 533: 2026-12-21: dunes at speed: steady ripples and slow shading
-- line 543: 2026-12-21: blowing grains show the wind; Moving Dunes sets it, Ignition fits
-- line 553: 2026-12-21: a buried item shows as a mound of the local powder
-- line 563: 2026-12-21: the powder that covers the most ground is the one that drifts
-- line 573: 2026-12-21: dune ripples flip direction, wind is unreadable, one powder per map
-- line 579: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
-- line 587: 2026-12-20: shimmering hot air and cinders are loved; wind shows beside the weather
-- line 593: 2026-12-19: the pace of the dunes is tunable and slow
-- line 601: 2026-12-19: sand, ash and snow all drift
-- line 609: 2026-12-19: moving dunes work with snow, sand and ash
-- line 615: 2026-12-19: dunes move wherever the powder is
-- line 623: 2026-12-19: fences, clearing, plants and plows hold back the drift
-- line 631: 2026-12-19: deep drift buries wild items, bodies and wrecks
-- line 639: 2026-12-19: the dunes show grid lines and blur, but the patterns read well
-- line 645: 2026-12-15: hanging wires sag and move; violent wind blows things around
-- line 651: 2026-12-05: Ignition 0.2.0 holds the handoffs, the ash storm and hot walls
-- line 661: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
-- line 667: 2026-12-03: the wind is dynamic, and so must the mod be
-- line 675: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
-- line 685: 2026-12-01: embers are always there; more wind means more embers and farther travel, no threshold
-- line 695: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
-- line 703: 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods
-- line 711: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
-- line 719: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
-- line 727: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
-- line 735: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
-- line 743: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
-- line 751: 2026-11-26: black rain fills a moat exactly as any heavy rain does
-- line 759: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
-- line 765: 2026-11-20: wires swing great in the wind, ground cords stay still
-- line 771: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
-- line 777: 2026-11-17: smoke weather in the Pyrelands waits for the next version
-- line 787: 2026-11-17: harvesting black rain into moats and tanks waits for next version
-- line 797: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
-- line 805: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
-- line 813: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
-- line 823: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
-- line 831: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
-- line 839: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
-- line 851: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
-- line 857: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
-- line 863: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
-- line 869: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
-- line 877: 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
-- line 883: 2026-10-19: weather sensing technology and weather on the planet map are deferred
-- line 889: 2026-10-19: maps dense with trees will be mostly shade
-- line 897: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
-- line 905: 2026-10-19: the storms and aurora of the weather suite must be on
-- line 911: 2026-10-19: the weather instrument mast is deleted, and its higher tiers are cut for good
-- line 917: 2026-10-18: the Sump has no precipitation at all
-- line 923: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
-- line 929: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
-- line 935: 2026-10-16: blowing snow melts like water; it does not snow fuel
-- line 941: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 947: 2026-10-16: rain counts for a few hours, shown by puddles
-- line 955: 2026-10-16: the Twilight Sea is a sea floor without rain
-- line 961: 2026-10-15: fulgurite and lightning breaker: everywhere with sand or drop it
-- line 967: 2026-10-12: a jungle with thick cables of web and big shade patches
-- line 973: 2026-10-03: Dust drifts in live play and in ruins
-- line 979: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
-- line 987: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 995: 2026-09-26: weather on the sea floor is only changing light and great shadows
-- line 1003: 2026-09-26: salt crystals fall like snow on the sea floor
-- line 1011: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
-- line 1017: 2026-09-24: make our own red fog without a Star Wars label
-- line 1023: 2026-09-24: poison rain is built into the mod but not used in the campaign
-- line 1031: 2026-09-24: boiling rain falls in the Contagion
-- line 1039: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
-- line 1045: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
-- line 1051: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
-- line 1057: 2026-09-08: real moving dunes of any particle type on a map
-- line 1063: 2026-09-08: piled-up deposits could grow into moving dunes
-- line 1069: 2026-09-02: it poisons wildlife for free meat; hiding indoors helps
-- line 1077: 2026-09-02: it adds battery power and makes droids eccentric faster
-- line 1085: 2026-09-02: he loves the violent weather
-- line 1093: 2026-09-02: The standing storm front stays; its turbulence is real
-- line 1101: 2026-09-02: The nightside aurora at greatest brightness and colour
-- line 1109: 2026-09-02: ash blows in vortices around structures, mountains and vehicles
-- line 1117: 2026-09-02: what the light shield of the ship keeps out
-- line 1123: 2026-09-01: animated steam rises from the river
-- line 1129: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 1135: 2026-08-19: no rain in the first version, except perhaps on high mountains
-- line 1141: 2026-08-16: no rain but in high mountains, and there violent and bizarre
-- line 1147: 2026-08-15: boiling rain and boiling surface water are worth keeping
-- line 1155: date not recorded: Rung 6 of the wind is the Haboob
-- line 1163: date not recorded: deep sand pools are walkable but very slow, their own terrain
-- line 1169: date not recorded: the heat of the sun is no new kind of heat
-- line 1177: date not recorded: weather forecasting: two tiers, a warning and the main map
-- line 1185: date not recorded: moving dunes in any color, anywhere, with particle mass
-- line 1193: date not recorded: the drift of the Blue Desert must go deep
+- line 373: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match (REPLACED)
+- line 387: 2026-12-21: a buried wreck is uncovered before you build over it
+- line 397: 2026-12-21: sand buries raid loot, weapons and clothing too
+- line 407: 2026-12-21: drifting sand buries your own colonists' bodies too, with a letter
+- line 417: 2026-12-21: ash and snow leave a wall's sheltered side clear, like sand
+- line 427: 2026-12-21: snow on a desert pins the sand and becomes the drifting powder
+- line 437: 2026-12-21: blowing grains show only when sand really moves
+- line 447: 2026-12-21: sand is always walkable but slow; double thick walls hold more sand
+- line 455: 2026-12-21: the partly buried cactus looks great, but the dunes are still shallow
+- line 463: 2026-12-21: loves the shifting ripples, but they run diagonal to north wind
+- line 469: 2026-12-21: dune lighting follows the solar angle, not the time (REPLACED)
+- line 477: 2026-12-21: rain falls upside down in the game under test
+- line 483: 2026-12-21: fences and walls catch sand a while; paving stops a source
+- line 491: 2026-12-21: sand piles in a one-way slope against walls, doors and mountains
+- line 497: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+- line 503: 2026-12-21: asks if sand terrain is a perpetual source of blown sand
+- line 511: 2026-12-21: deep dunes partly cover trees and objects; no mound on bare ground
+- line 519: 2026-12-21: ripples in many directions that track the wind, or gently drift
+- line 527: 2026-12-21: asks if the wind really turned when the ripples switched
+- line 535: 2026-12-21: dunes at speed: steady ripples and slow shading
+- line 545: 2026-12-21: blowing grains show the wind; Moving Dunes sets it, Ignition fits
+- line 555: 2026-12-21: a buried item shows as a mound of the local powder
+- line 565: 2026-12-21: the powder that covers the most ground is the one that drifts
+- line 575: 2026-12-21: dune ripples flip direction, wind is unreadable, one powder per map
+- line 581: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
+- line 589: 2026-12-20: shimmering hot air and cinders are loved; wind shows beside the weather
+- line 595: 2026-12-19: the pace of the dunes is tunable and slow
+- line 603: 2026-12-19: sand, ash and snow all drift
+- line 611: 2026-12-19: moving dunes work with snow, sand and ash
+- line 617: 2026-12-19: dunes move wherever the powder is
+- line 625: 2026-12-19: fences, clearing, plants and plows hold back the drift
+- line 633: 2026-12-19: deep drift buries wild items, bodies and wrecks
+- line 641: 2026-12-19: the dunes show grid lines and blur, but the patterns read well
+- line 647: 2026-12-15: hanging wires sag and move; violent wind blows things around (REPLACED)
+- line 655: 2026-12-05: Ignition 0.2.0 holds the handoffs, the ash storm and hot walls
+- line 665: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
+- line 671: 2026-12-03: the wind is dynamic, and so must the mod be
+- line 679: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+- line 689: 2026-12-01: embers are always there; more wind means more embers and farther travel, no threshold
+- line 699: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
+- line 707: 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods (REPLACED)
+- line 717: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind (REPLACED)
+- line 727: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+- line 735: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+- line 743: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
+- line 751: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
+- line 759: 2026-11-26: black rain fills a moat exactly as any heavy rain does
+- line 767: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
+- line 773: 2026-11-20: wires swing great in the wind, ground cords stay still
+- line 779: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
+- line 785: 2026-11-17: smoke weather in the Pyrelands waits for the next version
+- line 795: 2026-11-17: harvesting black rain into moats and tanks waits for next version (REPLACED)
+- line 807: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
+- line 815: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
+- line 823: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 833: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
+- line 841: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
+- line 849: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
+- line 861: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+- line 867: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+- line 873: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
+- line 879: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
+- line 887: 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
+- line 893: 2026-10-19: weather sensing technology and weather on the planet map are deferred (REPLACED)
+- line 901: 2026-10-19: maps dense with trees will be mostly shade
+- line 909: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
+- line 917: 2026-10-19: the storms and aurora of the weather suite must be on
+- line 923: 2026-10-19: the weather instrument mast is deleted, and its higher tiers are cut for good
+- line 929: 2026-10-18: the Sump has no precipitation at all
+- line 935: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 941: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
+- line 947: 2026-10-16: blowing snow melts like water; it does not snow fuel
+- line 953: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 959: 2026-10-16: rain counts for a few hours, shown by puddles
+- line 967: 2026-10-16: the Twilight Sea is a sea floor without rain
+- line 973: 2026-10-15: fulgurite and lightning breaker: everywhere with sand or drop it
+- line 979: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 985: 2026-10-03: Dust drifts in live play and in ruins
+- line 991: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
+- line 999: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 1007: 2026-09-26: weather on the sea floor is only changing light and great shadows
+- line 1015: 2026-09-26: salt crystals fall like snow on the sea floor
+- line 1023: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+- line 1029: 2026-09-24: make our own red fog without a Star Wars label
+- line 1035: 2026-09-24: poison rain is built into the mod but not used in the campaign
+- line 1043: 2026-09-24: boiling rain falls in the Contagion
+- line 1051: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
+- line 1057: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
+- line 1063: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
+- line 1069: 2026-09-08: real moving dunes of any particle type on a map
+- line 1075: 2026-09-08: piled-up deposits could grow into moving dunes
+- line 1081: 2026-09-02: it poisons wildlife for free meat; hiding indoors helps
+- line 1089: 2026-09-02: it adds battery power and makes droids eccentric faster
+- line 1097: 2026-09-02: he loves the violent weather
+- line 1105: 2026-09-02: The standing storm front stays; its turbulence is real
+- line 1113: 2026-09-02: The nightside aurora at greatest brightness and colour
+- line 1121: 2026-09-02: ash blows in vortices around structures, mountains and vehicles
+- line 1129: 2026-09-02: what the light shield of the ship keeps out
+- line 1135: 2026-09-01: animated steam rises from the river
+- line 1141: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 1147: 2026-08-19: no rain in the first version, except perhaps on high mountains (REPLACED)
+- line 1155: 2026-08-16: no rain but in high mountains, and there violent and bizarre (REPLACED)
+- line 1163: 2026-08-15: boiling rain and boiling surface water are worth keeping
+- line 1171: date not recorded: Rung 6 of the wind is the Haboob
+- line 1179: date not recorded: deep sand pools are walkable but very slow, their own terrain
+- line 1185: date not recorded: the heat of the sun is no new kind of heat
+- line 1193: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
+- line 1203: date not recorded: moving dunes in any color, anywhere, with particle mass
+- line 1211: date not recorded: the drift of the Blue Desert must go deep
 
 ### 2026-12-26: the wind always blows north; shifting it did nothing
 
@@ -371,6 +371,8 @@ The options that he saw: (1) High Winds owns all wind [Why: one mod decides the 
 a card answer, 2026-12-22, 10:34 AM PST, `toolu_01M4RKk6rNimZDkdsWp3EP9J#1`; also in `fire_smoke_and_ash.md`
 
 ### 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+
+**REPLACED (the name High Winds; the mod is called Windswept)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
 
 About: He gave his notes from the walk of the Moving Dunes review map.
 
@@ -644,6 +646,8 @@ typed, 2026-12-19, 9:24 AM PST, `S20261219T172413Z-80a6`; also in `art_and_look.
 
 ### 2026-12-15: hanging wires sag and move; violent wind blows things around
 
+**REPLACED (that the violent wind is part of the Ignition mod; Windswept owns all wind)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
+
 > Yes, that new phone pic of the fallen wire is very promising. I would need to see it from all four looks NSEW to know if it now looks good, but I suspect so. I'd also like to re-see the moving wires hanging, to ensure they have some sag and differentiation as well as motion. It would be even better to see them in no wind and high wind conditions. That is part of the Ignition mod too: violent wind higher than regular values in the game that actually blow things around. I'm not sure that was ever properly specified, but it should be. Question card me on the judges, I need more context.
 
 typed, 2026-12-15, 8:18 AM PST, `S20261215T161854Z-17cb`; also in `cords_pipes_and_hoses.md`, `fire_smoke_and_ash.md`
@@ -702,6 +706,8 @@ typed, 2026-12-01, 9:49 PM PST, `typed:c16a128a:791`; also in `fire_smoke_and_as
 
 ### 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods
 
+**REPLACED (that the wind goes into Ignition; Windswept owns all wind now, and Ignition keeps fire, flame and smoke)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
+
 About: He was speaking of the design of Ignition, the fire and smoke mod.
 
 > We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example.
@@ -709,6 +715,8 @@ About: He was speaking of the design of Ignition, the fire and smoke mod.
 typed, 2026-12-01, 8:41 PM PST, `typed:5dcf5082:1334`; also in `fire_smoke_and_ash.md`
 
 ### 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+
+**REPLACED (that the wind is made in the fire and air mod; Windswept owns all wind)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
 
 > The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere.
 
@@ -785,6 +793,8 @@ The option "Next version" said: Why: it is outside the locked bars and 4 of its 
 a card answer, 2026-11-17, 6:35 AM PST, `toolu_015nSAv3SqVQ18CCu6cHhxFK#4`; also in `biome_pyrelands.md`, `fire_smoke_and_ash.md`
 
 ### 2026-11-17: harvesting black rain into moats and tanks waits for next version
+
+**REPLACED (that the filling of a moat by black rain is work for the next version of the Pyrelands; it is the work of FlowWorks, where black rain counts as any heavy rain)** by his words of 2026-11-26, 11:52 AM PST, "black rain fills a moat exactly as any heavy rain does".
 
 Asked: You said black rain is 'a rare chance to fill your moat against the fire and fill your water tanks'. None of it is built: tanks fill only through pipes today, a rain adds almost nothing to a pond, and a dug moat may not count as water at all. It needs a design pass, a change to FlowWorks' water code, a setting, a test and a live look. Should Pyrelands 0.1.0 wait for it?
 
@@ -881,6 +891,8 @@ as the ledger recorded it, on the ticket SCRUB_WIND_BUILD_LEAN_ON_PURPOSE, 2026-
 as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026-10-19, 9:14 PM PST, `ledger:OWNER:1792469660589024766:ownerSaid`; also in `biome_auroral_umbra.md`
 
 ### 2026-10-19: weather sensing technology and weather on the planet map are deferred
+
+**REPLACED (that weather sensing only waits; the instrument mast is deleted and the higher tiers are cut for good)** by his words of 2026-10-19, 5:12 AM PST, "the weather instrument mast is deleted, and its higher tiers are cut for good".
 
 > I would like to defer the concept of weather sensing technology, planetary map observation of weather systems, and that entire line of inquiry, technology, and development. Downscope this. Please assess what we already have in the game and give me question cards on what to descope at this time.
 
@@ -1134,11 +1146,15 @@ as the ledger recorded it, on the ticket DUST_STORMS_DESTRUCTIVE_1, 2026-08-31, 
 
 ### 2026-08-19: no rain in the first version, except perhaps on high mountains
 
+**REPLACED (that rain is banned everywhere but on high mountains; it rains rarely, in select biomes, each in its own way)** by his words of 2026-09-18, 11:35 AM PST, "it rains only rarely, in select biomes, where there is an excuse".
+
 > Ban rainfall: v1 (but might still happen on highly mountainous terrain!)
 
 as a design page recorded it, 2026-08-19, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:441.w1`; also in `the_world.md`
 
 ### 2026-08-16: no rain but in high mountains, and there violent and bizarre
+
+**REPLACED (that rain is banned everywhere but on high mountains; it rains rarely, in select biomes, each in its own way)** by his words of 2026-09-18, 11:35 AM PST, "it rains only rarely, in select biomes, where there is an excuse".
 
 > banning rainfall on any biome except those that occur in high mountain areas where instead it is torrential, boiling, red, or otherwise violent and bizarre, otherwise we have to add mutators everywhere to enact this (v1 approach).
 
@@ -1175,6 +1191,8 @@ About: He was speaking of shade and heat in the Long Shade.
 as a design page recorded it, date not recorded, `doc:design/concepts/LongShade/rewrite_choices.md:213.1`; also in `biome_long_shade.md`
 
 ### date not recorded: weather forecasting: two tiers, a warning and the main map
+
+**REPLACED (the tier that shows weather on the main map; it is cut for good, with all the higher tiers, and the instrument mast is deleted)** by his words of 2026-10-19, 5:12 AM PST, "the weather instrument mast is deleted, and its higher tiers are cut for good".
 
 About: The ladder of weather instruments.
 

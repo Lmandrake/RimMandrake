@@ -54,51 +54,51 @@ Read this list, then each text that concerns your job, at its line.
 - line 451: 2026-11-10: defend an inhabited foothold; recover from neglect; rescue ends on firm ground
 - line 457: 2026-11-10: neglect in the Greentide costs work first, then forces evacuation
 - line 465: 2026-11-10: a rescue from mud needs an escape for victim and helper
-- line 473: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
-- line 479: 2026-10-20: Greentide: abundance with teeth, everything grows and everything sinks
-- line 485: 2026-10-12: the yearning fruit keeps its name
-- line 491: 2026-10-08: the Gristle gets a new name and a realistic look
-- line 497: 2026-10-08: the sytheclaw does not belong in the Greentide
-- line 505: 2026-10-08: the blower is a special room cooler, not a heater
-- line 513: 2026-10-02: one is built outside the ship and taken; another elsewhere
-- line 521: 2026-09-25: the jungle's danger stays flat while the player improves
-- line 529: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
-- line 535: 2026-09-23: the Illisk is a fast shoal of toothy fish, nearly unkillable
-- line 541: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
-- line 547: 2026-09-23: two greatbole options are settings, both off in Utinni
-- line 555: 2026-09-23: pilgrims go from tree to tree to learn their songs
-- line 563: 2026-09-23: the greatbole grubs are nasty to deal with
-- line 571: 2026-09-23: sealant closes some areas; the rest of the tree lives
-- line 579: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
-- line 587: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
-- line 593: 2026-09-22: tiny wasps boil out of hives and their stings add up
-- line 599: 2026-09-22: trees that hum at different pitches as you walk through the grove
-- line 605: 2026-09-22: the jungle is choked with foliage and extremely hard to cross
-- line 611: 2026-09-22: some animals are hostile plants that move
-- line 617: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
-- line 623: 2026-09-22: ten or more wild jungle trees with bizarre names, plus the giant
-- line 629: 2026-09-22: plants so tall and broad that a colonist cannot see past
-- line 637: 2026-09-22: one stench tool repels all the biome's animals, wasps too
-- line 645: 2026-09-22: The gallowroot wakes when its neighbours wake
-- line 653: 2026-09-22: The gallowroot gives itself away by a leaf twitch
-- line 661: 2026-09-22: the Frenzy can be given to someone on purpose
-- line 669: 2026-09-22: the frenzy kills untreated, but heals in coma after rapid work
-- line 677: 2026-09-22: grenades of stench, of jungle seeds, and toxins for darts and water
-- line 685: 2026-09-22: the plants are really huge, with bold sizes
-- line 693: 2026-09-22: most plants are useful, many are dangerous
-- line 701: 2026-09-22: Star Wars trees may inspire our own trees
-- line 709: 2026-09-22: Greentide trees take fire damage but do not catch fire
-- line 717: 2026-09-21: a dry plant in the Greentide can burst
-- line 725: 2026-09-21: plants of the wet biomes always grow ten times faster
-- line 733: 2026-09-21: jungle growth is alien and almost frightening, just not explosive
-- line 741: 2026-09-21: overgrown plants burst with fruit, die and sow sprouts, endless churn
-- line 749: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
-- line 755: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod
-- line 763: 2026-09-10: the small butterflies move to the jungle
-- line 771: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
-- line 777: 2026-09-06: he really likes how the Greentide turned out
-- line 785: 2026-09-06: the Greentide is no oasis but an open free-for-all
-- line 791: date not recorded: You see the Greentide map and decide to go around
+- line 473: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name (REPLACED)
+- line 481: 2026-10-20: Greentide: abundance with teeth, everything grows and everything sinks
+- line 487: 2026-10-12: the yearning fruit keeps its name
+- line 493: 2026-10-08: the Gristle gets a new name and a realistic look
+- line 499: 2026-10-08: the sytheclaw does not belong in the Greentide
+- line 507: 2026-10-08: the blower is a special room cooler, not a heater
+- line 515: 2026-10-02: one is built outside the ship and taken; another elsewhere (REPLACED)
+- line 525: 2026-09-25: the jungle's danger stays flat while the player improves
+- line 533: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 539: 2026-09-23: the Illisk is a fast shoal of toothy fish, nearly unkillable
+- line 545: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+- line 551: 2026-09-23: two greatbole options are settings, both off in Utinni
+- line 559: 2026-09-23: pilgrims go from tree to tree to learn their songs
+- line 567: 2026-09-23: the greatbole grubs are nasty to deal with
+- line 575: 2026-09-23: sealant closes some areas; the rest of the tree lives
+- line 583: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
+- line 591: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
+- line 597: 2026-09-22: tiny wasps boil out of hives and their stings add up
+- line 603: 2026-09-22: trees that hum at different pitches as you walk through the grove
+- line 609: 2026-09-22: the jungle is choked with foliage and extremely hard to cross
+- line 615: 2026-09-22: some animals are hostile plants that move
+- line 621: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
+- line 627: 2026-09-22: ten or more wild jungle trees with bizarre names, plus the giant
+- line 633: 2026-09-22: plants so tall and broad that a colonist cannot see past
+- line 641: 2026-09-22: one stench tool repels all the biome's animals, wasps too
+- line 649: 2026-09-22: The gallowroot wakes when its neighbours wake
+- line 657: 2026-09-22: The gallowroot gives itself away by a leaf twitch
+- line 665: 2026-09-22: the Frenzy can be given to someone on purpose
+- line 673: 2026-09-22: the frenzy kills untreated, but heals in coma after rapid work
+- line 681: 2026-09-22: grenades of stench, of jungle seeds, and toxins for darts and water
+- line 689: 2026-09-22: the plants are really huge, with bold sizes
+- line 697: 2026-09-22: most plants are useful, many are dangerous
+- line 705: 2026-09-22: Star Wars trees may inspire our own trees
+- line 713: 2026-09-22: Greentide trees take fire damage but do not catch fire
+- line 721: 2026-09-21: a dry plant in the Greentide can burst
+- line 729: 2026-09-21: plants of the wet biomes always grow ten times faster
+- line 737: 2026-09-21: jungle growth is alien and almost frightening, just not explosive
+- line 745: 2026-09-21: overgrown plants burst with fruit, die and sow sprouts, endless churn
+- line 753: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
+- line 759: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod (REPLACED)
+- line 769: 2026-09-10: the small butterflies move to the jungle
+- line 777: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
+- line 783: 2026-09-06: he really likes how the Greentide turned out
+- line 791: 2026-09-06: the Greentide is no oasis but an open free-for-all
+- line 797: date not recorded: You see the Greentide map and decide to go around
 
 ### 2026-12-26: roots slowly close every dark room on bare soil
 
@@ -472,6 +472,8 @@ as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Gre
 
 ### 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
 
+**REPLACED** by his words of 2026-12-22, 7:50 AM PST, "Greentide: no giant ant raids".
+
 > Biome card 8 → move Greentide ants into the free Greentide mod, own name
 
 as the ledger recorded it, on the ticket GREENTIDE_ANTS_MIGRATE_NO_ANT_LEFT_BEHIND, 2026-10-22, 6:17 PM PST, `ledger:OWNER:1792718266081921164:byCard`; also in `creatures.md`
@@ -511,6 +513,8 @@ About: He was speaking of the blower of the Greentide.
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:476.1`; also in `homes_and_furniture.md`
 
 ### 2026-10-02: one is built outside the ship and taken; another elsewhere
+
+**REPLACED (the first of the two: the room that is built outside and given to the jungle)** by his words of 2026-12-22, 7:50 AM PST, "Greentide: the two rites go".
 
 About: Said of ideas for the Greentide, it seems rites or shrines for a god; the ideas are not recorded here.
 
@@ -753,6 +757,8 @@ as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbui
 as the ledger recorded it, on the ticket MOD_OPTIONS_RETROFIT_1, 2026-09-11, 7:49 PM PST, `ledger:events:2026-09-12T02:49:56Z@7564:ownerSaid`; also in `the_game.md`, `biomes_overview.md`
 
 ### 2026-09-11: a really cool mechanic; the Greentide becomes its own mod
+
+**REPLACED (that the Greentide becomes a mod of its own; all biomes ship as one mod, Baroque Biomes)** by his words of 2026-12-22, 11:13 PM PST, "all biomes ship as one mod, called Baroque Biomes".
 
 About: He was speaking of a mechanic of the Greentide; the page does not name it.
 

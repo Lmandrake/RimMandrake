@@ -10,6 +10,8 @@ typed, 2026-12-26, 12:26 AM PST, `S20261226T082617Z-fd8c`; also in `the_ship.md`
 
 ### 2026-12-26: the ship remembers healing through the urns, then builds emitters
 
+**REPLACED ("Then the ship builds the emitters": the emitters are now Wrecked Machines that the clan finds, studies and reclaims; the ship builds none. That the ship must first remember how to heal still holds.)** by his words of 2026-12-26, 6:31 PM PST, "emitters are wrecked machines to restore; what heals, how far, and never modern things".
+
 Asked: The Utinni is the clan's ship, a wreck the clan brings back to life. You have said three things about how it heals: it is "a little self-repairing of its own" from its first flights; its healing "comes late"; and its gold-bronze metal, orichalc, heals only near special devices called emitters, which the ship must first remember how to make. In the build today, restored hull heals everywhere with no emitter. When does the ship begin to heal itself?
 
 The options that he saw: (1) A trace early, true healing late; (2) Nothing heals until the emitters; (3) Restored hull always heals

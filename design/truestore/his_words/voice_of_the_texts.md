@@ -63,56 +63,56 @@ Read this list, then each text that concerns your job, at its line.
 - line 513: 2026-09-24: all slimes have long single names like ahhhz or zoh
 - line 519: 2026-09-24: the Narrator may announce each biome with hints at landing
 - line 525: 2026-09-21: one thing of the scrub is named Yanker
-- line 533: 2026-09-20: beasts outside canon get new names in Star Wars style
-- line 539: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
-- line 545: 2026-09-18: new names in the style of Star Wars, no nova
-- line 553: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
-- line 559: 2026-09-12: name sites as scientists and Star Wars races would
-- line 567: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
-- line 573: 2026-09-11: list all places where text belongs and rename to our lore
-- line 579: 2026-09-11: prefer ages past, do not keep quoting thousands of years
-- line 585: 2026-09-11: the gods watch events that others dominate, but do not speak
-- line 593: 2026-09-11: a legend takes the voice of whoever tells it
-- line 601: 2026-09-11: legends speak like a traveler
-- line 609: 2026-09-11: the mindstone head needs big, thick, rich lore
-- line 617: 2026-09-11: Forgotten Sentinels is the official name; variants mean the same
-- line 625: 2026-09-11: game facts are direct and factual, with no atmosphere
-- line 631: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa
-- line 637: 2026-09-11: the vault texts are good for now and may change
-- line 645: 2026-09-07: no superlatives; do not crown things for the planet
-- line 651: 2026-09-06: terrain descriptions that change as the lore is revealed
-- line 657: 2026-09-04: ancient lore returning mends the gods' broken Knowing
-- line 665: 2026-09-02: town talk is written first, enriched by a language model
-- line 673: 2026-09-01: all the drafted texts about people are approved
-- line 679: 2026-08-31: a language model makes the gods really come alive
-- line 685: 2026-08-30: the Narrator calls the Jawa the short ones
-- line 693: 2026-08-30: the hidden Narrator is what is left of the ship-mind
-- line 701: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
-- line 707: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
-- line 715: 2026-08-29: the roster of traits and backstories stands as it is
-- line 723: 2026-08-23: funny, lore-true Star Wars names for pets
-- line 729: 2026-08-22: Star Wars-style animal names in place of Latin dinosaur names
-- line 737: 2026-08-22: nine faiths get a full paragraph each
-- line 745: 2026-08-22: the species is called Human again
-- line 753: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
-- line 761: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
-- line 767: 2026-08-19: two texts of one faction's belief are exceptional and agree
-- line 775: 2026-08-14: belief rules are decoration; the text is what matters
-- line 783: 2026-08-12: Jawa English is short and clipped, with few articles
-- line 789: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
-- line 795: 2026-08-11: terrible Jawaese insults, in character
-- line 801: 2026-08-11: the races look pretty good, with more Jawaese wanted
-- line 807: 2026-08-11: the Jawas are described, not really talking
-- line 815: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
-- line 821: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 827: 2026-08-11: Jawaese dominates in the speech of the Jawas
-- line 833: 2026-08-08: he loves all eight ideas for rites and visible conditions
-- line 841: 2026-08-08: the ship-voice speaks of the health conditions of the colony
-- line 849: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
-- line 855: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
-- line 863: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 871: date not recorded: people are theatrically interesting, like the traditional Star Wars films
-- line 879: date not recorded: all the people are documented deeply
+- line 533: 2026-09-20: beasts outside canon get new names in Star Wars style (REPLACED)
+- line 541: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
+- line 547: 2026-09-18: new names in the style of Star Wars, no nova
+- line 555: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
+- line 561: 2026-09-12: name sites as scientists and Star Wars races would
+- line 569: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
+- line 575: 2026-09-11: list all places where text belongs and rename to our lore
+- line 581: 2026-09-11: prefer ages past, do not keep quoting thousands of years
+- line 587: 2026-09-11: the gods watch events that others dominate, but do not speak
+- line 595: 2026-09-11: a legend takes the voice of whoever tells it
+- line 603: 2026-09-11: legends speak like a traveler
+- line 611: 2026-09-11: the mindstone head needs big, thick, rich lore
+- line 619: 2026-09-11: Forgotten Sentinels is the official name; variants mean the same
+- line 627: 2026-09-11: game facts are direct and factual, with no atmosphere
+- line 633: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa (REPLACED)
+- line 641: 2026-09-11: the vault texts are good for now and may change
+- line 649: 2026-09-07: no superlatives; do not crown things for the planet
+- line 655: 2026-09-06: terrain descriptions that change as the lore is revealed
+- line 661: 2026-09-04: ancient lore returning mends the gods' broken Knowing
+- line 669: 2026-09-02: town talk is written first, enriched by a language model
+- line 677: 2026-09-01: all the drafted texts about people are approved
+- line 683: 2026-08-31: a language model makes the gods really come alive
+- line 689: 2026-08-30: the Narrator calls the Jawa the short ones
+- line 697: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
+- line 707: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
+- line 713: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
+- line 721: 2026-08-29: the roster of traits and backstories stands as it is
+- line 729: 2026-08-23: funny, lore-true Star Wars names for pets
+- line 735: 2026-08-22: Star Wars-style animal names in place of Latin dinosaur names
+- line 743: 2026-08-22: nine faiths get a full paragraph each
+- line 751: 2026-08-22: the species is called Human again
+- line 759: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
+- line 767: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
+- line 773: 2026-08-19: two texts of one faction's belief are exceptional and agree
+- line 781: 2026-08-14: belief rules are decoration; the text is what matters
+- line 789: 2026-08-12: Jawa English is short and clipped, with few articles
+- line 795: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
+- line 801: 2026-08-11: terrible Jawaese insults, in character
+- line 807: 2026-08-11: the races look pretty good, with more Jawaese wanted
+- line 813: 2026-08-11: the Jawas are described, not really talking
+- line 821: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
+- line 827: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 833: 2026-08-11: Jawaese dominates in the speech of the Jawas
+- line 839: 2026-08-08: he loves all eight ideas for rites and visible conditions
+- line 847: 2026-08-08: the ship-voice speaks of the health conditions of the colony
+- line 855: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+- line 861: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
+- line 869: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 877: date not recorded: people are theatrically interesting, like the traditional Star Wars films
+- line 885: date not recorded: all the people are documented deeply
 
 ### 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
 
@@ -532,6 +532,8 @@ as the ledger recorded it, on the ticket ARIDSHRUBLAND_SHIPPING_NAMES_1, 2026-09
 
 ### 2026-09-20: beasts outside canon get new names in Star Wars style
 
+**REPLACED (for the beasts of the Contagion: they get gross names of one or two words that describe them, and no Star Wars names)** by his words of 2026-09-27, 10:30 PM PST, "Contagion things have gross names, not Star Wars; flapping skin flyers".
+
 > Any non canon beasts need renaming as well into pseudo Star Wars equivalents.
 
 as the ledger recorded it, on the ticket NONCANON_BEAST_RENAME_1, 2026-09-20, 9:02 AM PST, `ledger:events:2026-09-20T16:02:35Z@10196:ownerSaid`; also in `creatures.md`
@@ -630,6 +632,8 @@ as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:ShipStory/WORDS:
 
 ### 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa
 
+**REPLACED (that the Narrator is heard as a real voice from the speakers only; first his lines are written in a band of his own on the screen, and the spoken voice comes later)** by his words of 2026-12-23, 1:55 PM PST, "the Narrator gets a band of his own, spoken aloud later".
+
 > The narrator is a real voice from the ship speakers and comms only: 'As the gods looked onward, the strange little creatures ventured forth into the lair of an ancient evil. Could they possibly understand the evil before them?' The narrator is the place for your prosaic comments, not simple description. The narrator is Not a Jawa. Imagine him to be a somewhat mournful but bemused butler ghost narrating the odd little aliens that have moved into his home.
 
 as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:ShipStory/WORDS:25.w1`; also in `nine_gods.md`
@@ -691,6 +695,8 @@ About: He was speaking of the humour of the Narrator.
 as a design page recorded it, 2026-08-30, 1:00 PM PST, `concept:ShipStory/WORDS:23.w1`; also in `nine_gods.md`
 
 ### 2026-08-30: the hidden Narrator is what is left of the ship-mind
+
+**REPLACED ("when the gods speak it will be in the second person" and the Narrator speaking "to" the crew: the Narrator speaks of itself and of everything else in the third person)** by his words of 2026-12-23, 12:07 PM PST, "the ship speaks as the Narrator: third person, melancholy, remembering".
 
 About: His card of 2026-12-23 ended the second person that he speaks of here.
 

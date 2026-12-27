@@ -8,7 +8,7 @@ Read this list, then each text that concerns your job, at its line.
 
 - line 40: 2026-12-23: Wastes: the cinderwire storm may come anywhere
 - line 50: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
-- line 60: 2026-12-22: Wastes: rites go, visitors go, the beast stays
+- line 60: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
 - line 68: 2026-12-22: Wastes: no glow halo that comes with counter clicks
 - line 78: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
 - line 84: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
@@ -57,13 +57,13 @@ The option "Yes, and you can dig them up" said: Why: one rule for everything. Bu
 
 a card answer, 2026-12-23, 11:13 AM PST, `toolu_013hiJk7cN8LWT1NmSJ5tvRE#3`; also in `weather_and_moving_sand.md`
 
-### 2026-12-22: Wastes: rites go, visitors go, the beast stays
+### 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
 
-About: It closes the round of question cards on what to switch off in each biome; the question itself is not recorded.
+About: He changed two of his card answers on what to switch off: the rites of the Wastes, and on the Abyss the signs of the unseen visitors and the junk sorter beast.
 
 > remove waste rites, drop visitors keep beast
 
-typed, 2026-12-22, 8:20 AM PST, `S20261222T162040Z-9741`; also in `nine_gods.md`
+typed, 2026-12-22, 8:20 AM PST, `S20261222T162040Z-9741`; also in `biome_abyss.md`, `nine_gods.md`, `creatures.md`
 
 ### 2026-12-22: Wastes: no glow halo that comes with counter clicks
 

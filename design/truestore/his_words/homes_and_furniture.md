@@ -1,56 +1,55 @@
 # His own words: homes and furniture
 
-85 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+83 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 95: 2026-12-26: tall people stay unhappy in a home built for Jawa
-- line 105: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
-- line 111: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
-- line 121: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
-- line 131: 2026-12-25: all Jawas sleep in one Heap, without family borders
-- line 141: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
-- line 147: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
-- line 153: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
-- line 159: 2026-12-25: storage as sorted piles that show what is in them
-- line 165: 2026-12-25: where does the six to a cabin quote come from?
-- line 173: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
-- line 179: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
-- line 189: 2026-12-25: secret rooms that only Jawas reach through a duct
-- line 197: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
-- line 205: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
-- line 213: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
-- line 221: 2026-12-25: ducts pass air and heat but divide rooms like an open door
-- line 227: 2026-12-24: small passages are shortcuts, never the only way into a room
-- line 237: 2026-12-24: passage tiles need every combination of sides that connect
-- line 245: 2026-12-24: one tile can hold two passages that do not meet
-- line 253: 2026-12-24: small Jawa passages that lead to different places would be amazing
-- line 259: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
-- line 269: 2026-12-24: crawling follows the giants' rule, with a mood hit and bad dodge
-- line 279: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
-- line 289: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
-- line 299: 2026-12-24: a duct is a short cut, never the only way
-- line 307: 2026-12-24: small passages are shortcuts, never the only way in
-- line 317: 2026-12-24: a droid spot replaces the work cloth; better benches come later
-- line 323: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
-- line 333: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
-- line 343: 2026-12-22: thinking people animate the buildings we add to a map
-- line 351: 2026-12-22: hot tub works well; dying and dead fish are nice touches
-- line 357: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
-- line 363: 2026-12-21: the shared work spots mod is nailed and done
-- line 371: 2026-12-16: shared work spots must not slow the game
-- line 379: 2026-12-16: everything with a work spot may share it
-- line 387: 2026-12-16: an occupied shared spot makes both benches unavailable
-- line 395: 2026-12-16: yes to work spots that benches share
-- line 403: 2026-12-15: the two shades are one object with one purpose
-- line 411: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
-- line 421: 2026-11-27: two workers may both stand in a shared work spot
-- line 431: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
-- line 443: 2026-11-26: he still likes utility creatures and the shared work spot
-- line 449: 2026-11-23: a gun locker must not show its guns; what shows goes flying
-- line 457: 2026-11-14: shared interaction spots go into the small tweaks mod
+- line 93: 2026-12-26: tall people stay unhappy in a home built for Jawa
+- line 103: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
+- line 109: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+- line 119: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
+- line 129: 2026-12-25: all Jawas sleep in one Heap, without family borders
+- line 139: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
+- line 145: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
+- line 151: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
+- line 157: 2026-12-25: storage as sorted piles that show what is in them
+- line 163: 2026-12-25: where does the six to a cabin quote come from?
+- line 171: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
+- line 177: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
+- line 187: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
+- line 195: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
+- line 203: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
+- line 211: 2026-12-25: ducts pass air and heat but divide rooms like an open door
+- line 217: 2026-12-24: small passages are shortcuts, never the only way into a room (REPLACED)
+- line 229: 2026-12-24: passage tiles need every combination of sides that connect
+- line 237: 2026-12-24: one tile can hold two passages that do not meet
+- line 245: 2026-12-24: small Jawa passages that lead to different places would be amazing
+- line 251: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
+- line 261: 2026-12-24: crawling follows the giants' rule, with a mood hit and bad dodge
+- line 271: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+- line 281: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+- line 291: 2026-12-24: a duct is a short cut, never the only way (REPLACED)
+- line 301: 2026-12-24: small passages are shortcuts, never the only way in (REPLACED)
+- line 313: 2026-12-24: a droid spot replaces the work cloth; better benches come later
+- line 319: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
+- line 329: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
+- line 339: 2026-12-22: thinking people animate the buildings we add to a map
+- line 347: 2026-12-22: hot tub works well; dying and dead fish are nice touches
+- line 353: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+- line 359: 2026-12-21: the shared work spots mod is nailed and done
+- line 367: 2026-12-16: shared work spots must not slow the game
+- line 375: 2026-12-16: everything with a work spot may share it
+- line 383: 2026-12-16: an occupied shared spot makes both benches unavailable
+- line 391: 2026-12-16: yes to work spots that benches share
+- line 399: 2026-12-15: the two shades are one object with one purpose
+- line 407: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
+- line 417: 2026-11-27: two workers may both stand in a shared work spot (REPLACED)
+- line 429: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
+- line 441: 2026-11-26: he still likes utility creatures and the shared work spot
+- line 447: 2026-11-23: a gun locker must not show its guns; what shows goes flying
+- line 455: 2026-11-14: shared interaction spots go into the small tweaks mod (REPLACED)
 - line 467: 2026-11-14: two pieces of furniture should be able to overlap interaction spots
 - line 473: 2026-11-14: a floor laid in a pit keeps its name and survives water
 - line 479: 2026-11-12: a shelf is open, period; blasts blow items off it
@@ -66,31 +65,30 @@ Read this list, then each text that concerns your job, at its line.
 - line 551: 2026-10-03: Welded plates mark a plain repair
 - line 557: 2026-10-03: Blaster scars that remain on a wall after repair
 - line 565: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
-- line 571: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor
-- line 577: 2026-09-29: floatstone is light, strong pumice like spun glass
-- line 585: 2026-09-26: luminous vines that the players can lay around
-- line 593: 2026-09-26: picked underwater plants stay alive and serve as living decoration
-- line 599: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
-- line 607: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
-- line 615: 2026-09-25: Deepfire things show at night like normal lights
-- line 623: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
-- line 631: 2026-09-23: the dianoga tank is a high-prize item with many uses
-- line 639: 2026-09-20: the explosive growth sows itself and ignores the player's zones
-- line 647: 2026-09-05: the rooms are pretty horrible, accept none and try much harder
-- line 655: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
-- line 663: 2026-09-02: drop the electric torches
-- line 669: 2026-09-02: take in the tiny electric torches mod, then retire it
-- line 675: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 683: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 691: 2026-08-21: the tribal furniture stays
-- line 699: 2026-08-08: eggs from a frog-thing in a jar are exotic food
-- line 705: 2026-08-08: the brain in a jar: take the item and remake it
-- line 713: date not recorded: Fixed hoists come with sites; players do not build them
-- line 719: date not recorded: barrels stay in the game, very scavenger
-- line 725: date not recorded: buildings can be shifted a little with a button
-- line 733: date not recorded: the ship knows where things are, the Jawa rarely do
-- line 741: date not recorded: no rebuilding until a target quality is reached
-- line 749: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+- line 571: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
+- line 579: 2026-09-29: floatstone is light, strong pumice like spun glass
+- line 587: 2026-09-26: luminous vines that the players can lay around
+- line 595: 2026-09-26: picked underwater plants stay alive and serve as living decoration
+- line 601: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
+- line 609: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
+- line 617: 2026-09-25: Deepfire things show at night like normal lights
+- line 625: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
+- line 633: 2026-09-23: the dianoga tank is a high-prize item with many uses
+- line 641: 2026-09-05: the rooms are pretty horrible, accept none and try much harder
+- line 649: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
+- line 657: 2026-09-02: drop the electric torches
+- line 663: 2026-09-02: take in the tiny electric torches mod, then retire it (REPLACED)
+- line 671: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 679: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 687: 2026-08-21: the tribal furniture stays
+- line 695: 2026-08-08: eggs from a frog-thing in a jar are exotic food
+- line 701: 2026-08-08: the brain in a jar: take the item and remake it
+- line 709: date not recorded: Fixed hoists come with sites; players do not build them
+- line 715: date not recorded: barrels stay in the game, very scavenger
+- line 721: date not recorded: buildings can be shifted a little with a button
+- line 729: date not recorded: the ship knows where things are, the Jawa rarely do
+- line 737: date not recorded: no rebuilding until a target quality is reached
+- line 745: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
 
 ### 2026-12-26: tall people stay unhappy in a home built for Jawa
 
@@ -186,14 +184,6 @@ typed, 2026-12-25, 12:35 PM PST, `S20261225T203515Z-b631`; also in `jawa_clan.md
 
 typed, 2026-12-25, 12:33 PM PST, `S20261225T203341Z-3224`; also in `jawa_clan.md`
 
-### 2026-12-25: secret rooms that only Jawas reach through a duct
-
-About: The question put to him on secret rooms reached only by a duct; he answered yes.
-
-> Would you want those?
-
-as a design page recorded it, 2026-12-25, 12:00 PM PST, `concept:SmallThings/ANSWERS:33.0`; also in `jawa_clan.md`
-
 ### 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
 
 About: He was answering the plan for half-tile Jawa furniture: with a bunk on each side of one tile there is still room to walk between them, but slower.
@@ -225,6 +215,8 @@ typed, 2026-12-25, 8:58 AM PST, `S20261225T165842Z-5f2d`; also in `jawa_clan.md`
 typed, 2026-12-25, 8:55 AM PST, `S20261225T165504Z-c631`; also in `jawa_clan.md`
 
 ### 2026-12-24: small passages are shortcuts, never the only way into a room
+
+**REPLACED (that a small passage may never be the only way into a room)** by his words of 2026-12-25, 8:58 AM PST, "secret Jawa-only rooms reached only by a duct, if pathing works".
 
 Asked: Small Jawa passages: these run through walls, in the 14 tile shapes you saw tonight. As designed, a small body goes in one mouth and comes out at the mouth nearest its goal. The game's own pathfinding cannot see passages, so nobody goes by themselves to a room that only a passage reaches. The first version gets built the same way under either answer. May a small passage be the only way into a room?
 
@@ -298,6 +290,8 @@ a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#1`; also
 
 ### 2026-12-24: a duct is a short cut, never the only way
 
+**REPLACED (that a duct is never the only way; secret rooms that only Jawas reach through a duct are wanted)** by his words of 2026-12-25, 8:58 AM PST, "secret Jawa-only rooms reached only by a duct, if pathing works".
+
 About: His first answer on ducts; he later said yes to secret rooms that only a duct reaches.
 
 > a duct is a short cut, never the only way
@@ -305,6 +299,8 @@ About: His first answer on ducts; he later said yes to secret rooms that only a 
 as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:SmallThings/ANSWERS:31.0`
 
 ### 2026-12-24: small passages are shortcuts, never the only way in
+
+**REPLACED (that a small passage may never be the only way into a room)** by his words of 2026-12-25, 8:58 AM PST, "secret Jawa-only rooms reached only by a duct, if pathing works".
 
 About: His pick on small passages that only small people can use.
 
@@ -420,6 +416,8 @@ a card answer, 2026-11-30, 5:09 PM PST, `toolu_01BUQCQP1mLDtymkRf8kTk4f#4`; also
 
 ### 2026-11-27: two workers may both stand in a shared work spot
 
+**REPLACED** by his words of 2026-12-16, 12:00 PM PST, "an occupied shared spot makes both benches unavailable".
+
 Asked: Shared work spots: one small patch lets two benches face the same standing spot, with an on/off setting. One point is open. When two workers want the shared spot at the same time, what should happen?
 
 > He picked: Both stand in it
@@ -455,6 +453,8 @@ as the ledger recorded it, on the ticket UTILITY_CREATURES_DESIGN_DIG_THIS_PIT_B
 as the ledger recorded it, on the ticket RIMMANDRAKE_SETTLE_GUN_LOCKER_DRAWS_ITS_GUNS_BUT_KEEPS_THEM, 2026-11-23, 12:35 PM PST, `ledger:OWNER:1795466128899661715:ownerSaid`; also in `technology_and_arms.md`
 
 ### 2026-11-14: shared interaction spots go into the small tweaks mod
+
+**REPLACED (that shared work spots go into the small tweaks mod; they are a mod of their own, SharedWorkSpots)** by his words of 2026-12-16, 12:00 PM PST, "yes to work spots that benches share".
 
 Asked: Third: let two pieces of furniture share or overlap their interaction spots (the cell a pawn stands on to use a bench), so benches can be packed tighter. You presumed it lives in some other RimMandrake mod. The vanilla rule that blocks it was read from decompiled source only, not confirmed with the code-lookup tool, which was unavailable. Build effort guess: small. Where does shared interaction spots belong?
 
@@ -570,6 +570,8 @@ as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state
 
 ### 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor
 
+**REPLACED** by his words of 2026-12-22, 7:54 AM PST, "Chill: no food vats, happy drug or aurora power".
+
 > Two items. A cryoponics growing objects for these plants that's fully enclosed. And a normal growing bed that can only be placed on the floor of the Chill.
 
 as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/CHILL_CRYOPONICS_GROWER_1.md:3.w1`; also in `biome_the_chill.md`
@@ -636,14 +638,6 @@ About: He was speaking of the tank that holds a living dianoga.
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:484.1`; also in `creatures.md`
 
-### 2026-09-20: the explosive growth sows itself and ignores the player's zones
-
-About: The ticket is the explosive growth of water-soaked plants.
-
-> Yes - it sows, and it ignores your zones
-
-as the ledger recorded it, on the ticket EXPLOSIVE_PLANT_GROWTH_1, 2026-09-20, 1:21 AM PST, `ledger:events:2026-09-20T08:21:45Z@10051:ownerSaid`; also in `biomes_overview.md`
-
 ### 2026-09-05: the rooms are pretty horrible, accept none and try much harder
 
 About: He was looking at the templates of buildings that are put on the maps.
@@ -667,6 +661,8 @@ as a design page recorded it, 2026-09-05, 1:00 PM PST, `doc:design/Jawa/worldbui
 as the ledger recorded it, on the ticket ELECTRIC_TORCHES_INGEST_RETIRE_1, 2026-09-02, 4:29 PM PST, `ledger:events:2026-09-02T23:29:22Z@3996:ownerSaid`
 
 ### 2026-09-02: take in the tiny electric torches mod, then retire it
+
+**REPLACED** by his words of 2026-09-02, 4:29 PM PST, "drop the electric torches".
 
 > Maybe we should just ingest the electric torches. It's tiny. Then retire it.
 

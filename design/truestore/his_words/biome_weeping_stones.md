@@ -1,41 +1,42 @@
 # His own words: The Weeping Stones
 
-30 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+31 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 40: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
-- line 50: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
-- line 64: 2026-12-22: Weeping Stones: eels do not escape the fish pen
-- line 74: 2026-11-20: the Weeping Stones' signature is the truce at the water
-- line 84: 2026-11-10: use the existing animal tools, no new screens
-- line 92: 2026-11-10: the sheltering crab must leave a usable exit and water
-- line 100: 2026-11-10: the walking oasis spares only buildings and built floors
-- line 108: 2026-11-10: pen animals are cared for automatically and harvested only on orders
-- line 114: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
-- line 120: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
-- line 128: 2026-10-07: whether the net hits depends on how fast they are
-- line 136: 2026-10-02: the second idea is cool and must be done
-- line 144: 2026-10-02: none of these ideas, close misses
-- line 152: 2026-10-02: capture it for the Hutts, or keep it free with farmers
-- line 160: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
-- line 168: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
-- line 176: 2026-09-24: ancient machines that slowly make oases near shaded rocks
-- line 182: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 188: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
-- line 196: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
-- line 204: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
-- line 212: 2026-09-24: animals punish anyone who fights near the water
-- line 218: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 226: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 234: date not recorded: the loomu sits in water and sings out what it hears
-- line 242: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 250: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 258: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 266: date not recorded: the vhakk: low water lurker, flounder crossed with badger
-- line 274: date not recorded: at the water the truce holds completely, even for the Jawa
+- line 41: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 51: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 65: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 75: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 81: 2026-11-20: the Weeping Stones' signature is the truce at the water
+- line 91: 2026-11-10: use the existing animal tools, no new screens
+- line 99: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 107: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 115: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 121: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
+- line 127: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 135: 2026-10-07: whether the net hits depends on how fast they are
+- line 143: 2026-10-02: the second idea is cool and must be done
+- line 151: 2026-10-02: none of these ideas, close misses
+- line 159: 2026-10-02: capture it for the Hutts, or keep it free with farmers
+- line 167: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
+- line 177: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 185: 2026-09-24: ancient machines that slowly make oases near shaded rocks
+- line 191: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 197: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
+- line 205: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 213: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
+- line 221: 2026-09-24: animals punish anyone who fights near the water
+- line 227: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 235: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 243: date not recorded: the loomu sits in water and sings out what it hears
+- line 251: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 259: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 267: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 275: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 283: date not recorded: at the water the truce holds completely, even for the Jawa
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 
@@ -70,6 +71,12 @@ Asked: THE WEEPING STONES (20 of 23): pools under tall wet rocks where enemies k
 The option "Eels that escape" said: Fan eels crawl out over the wet stone and you pick them up. Built. Off: eels stay in the water. Lost: a silly chase.
 
 a card answer, 2026-12-22, 8:05 AM PST, `toolu_018Ekd7pe4Nz9swmf2KJytzt#1`; also in `creatures.md`
+
+### 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+
+> Which is each biome's one 0.1.0 signature → Slime: Contact film; Sump: Tar burden; Warscar: The mark; Weeping Stones: Truce at the water
+
+as the ledger recorded it, 2026-11-20, 5:54 AM PST, `ledger:OWNER:1795182897774510770:byCard`; also in `biomes_overview.md`, `biome_gelatinous_slime.md`, `biome_the_sump.md`, `biome_warscar.md`
 
 ### 2026-11-20: the Weeping Stones' signature is the truce at the water
 
@@ -158,6 +165,8 @@ About: Said of the first of some ideas for the Weeping Stones, a creature; its n
 as the ledger recorded it, on the ticket WEEPINGSTONES_SCORING_SITTING_1, 2026-10-02, 1:13 PM PST, `ledger:OWNER:1790972004219944071:ownerSaid`; also in `creatures.md`, `factions.md`
 
 ### 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
+
+**REPLACED (the rite of the Refused Toll; the two water rites are off)** by his words of 2026-12-22, 8:05 AM PST, "Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine".
 
 About: The rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones.
 

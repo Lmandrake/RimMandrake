@@ -55,8 +55,8 @@ Read this list, then each text that concerns your job, at its line.
 - line 419: date not recorded: draw fulgurites from real ones, not as a simple tube
 - line 427: date not recorded: yes, with a beam attack that comes from reflections
 - line 435: date not recorded: deep sand pools are walkable but very slow, their own terrain
-- line 441: date not recorded: he likes the religious implication of a ritual here
-- line 449: date not recorded: watchers lurk just under the Fine Sand of the deep desert
+- line 441: date not recorded: he likes the religious implication of a ritual here (REPLACED)
+- line 451: date not recorded: watchers lurk just under the Fine Sand of the deep desert
 
 ### 2026-12-25: the new soorrak flight pictures look great
 
@@ -439,6 +439,8 @@ as a design page recorded it, date not recorded, `doc:design/concepts/Stillsand/
 as a design page recorded it, date not recorded, `doc:design/concepts/Stillsand/rewrite_choices.md:476.1`; also in `weather_and_moving_sand.md`
 
 ### date not recorded: he likes the religious implication of a ritual here
+
+**REPLACED (the rite of the Return; the three rites of the Stillsand are off)** by his words of 2026-12-22, 7:57 AM PST, "Stillsand: the three rites go".
 
 About: He was speaking of the Return, where believers pour water into the sand of the Stillsand.
 

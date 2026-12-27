@@ -40,33 +40,33 @@ Read this list, then each text that concerns your job, at its line.
 - line 337: 2026-10-16: venomvine stands in heavy islands at about 15 percent
 - line 343: 2026-10-16: Venomvine is integral: abundant, tall, dangerous, with many variants
 - line 349: 2026-10-15: the vaporator people trade first and can be angered
-- line 355: 2026-10-15: only fire and ritual beliefs offer the calling pyre
-- line 361: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies
-- line 367: 2026-10-15: scavengers, and new vapor farming people
-- line 375: 2026-10-15: ruins plus living camps in the Leaning Scrub
-- line 381: 2026-10-15: the ripple hides with a faint shimmer
-- line 389: 2026-10-15: a plain vaporator that leaves no scar
-- line 395: 2026-10-15: the calling pyre is a ritual with all three beliefs
-- line 401: 2026-10-11: The skorra is cut from one place, not from the game
-- line 409: 2026-10-08: the shared plant picture goes; venomvine gets its own
-- line 417: 2026-10-05: the scrap-nest bird needs flying frames
-- line 425: 2026-10-04: the truffle mole moves to the biome with the Fuzz
-- line 433: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
-- line 441: 2026-09-30: he likes the kinds of venom vine, maybe even more
-- line 447: 2026-09-29: too much focus on constant advance warning; players do not want it
-- line 455: 2026-09-29: the colour palette of each biome needs more variety
-- line 461: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
-- line 467: 2026-09-28: herds that gather at a launching ship are not needed
-- line 475: 2026-09-28: many inhabited places in the Leaning Scrub, ruins to living folk
-- line 481: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
-- line 487: 2026-09-28: no downwind lee around the ship
-- line 493: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
-- line 499: 2026-09-21: scrub covers only small things, but venomvine is man-height or more
-- line 505: 2026-09-21: one thing of the scrub is named Yanker
-- line 513: date not recorded: scrub bushes big as a man, low fuzz everywhere else
-- line 521: date not recorded: dustflutters are tiny and come in great numbers
-- line 529: date not recorded: all art is made again as our own
-- line 537: date not recorded: animals like to scratch themselves on the sweetline tree
+- line 355: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
+- line 363: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
+- line 371: 2026-10-15: scavengers, and new vapor farming people
+- line 379: 2026-10-15: ruins plus living camps in the Leaning Scrub
+- line 385: 2026-10-15: the ripple hides with a faint shimmer
+- line 393: 2026-10-15: a plain vaporator that leaves no scar
+- line 399: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
+- line 407: 2026-10-11: The skorra is cut from one place, not from the game
+- line 415: 2026-10-08: the shared plant picture goes; venomvine gets its own
+- line 423: 2026-10-05: the scrap-nest bird needs flying frames
+- line 431: 2026-10-04: the truffle mole moves to the biome with the Fuzz
+- line 439: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
+- line 447: 2026-09-30: he likes the kinds of venom vine, maybe even more
+- line 453: 2026-09-29: too much focus on constant advance warning; players do not want it
+- line 461: 2026-09-29: the colour palette of each biome needs more variety
+- line 467: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
+- line 473: 2026-09-28: herds that gather at a launching ship are not needed
+- line 481: 2026-09-28: many inhabited places in the Leaning Scrub, ruins to living folk
+- line 487: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
+- line 493: 2026-09-28: no downwind lee around the ship
+- line 499: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
+- line 505: 2026-09-21: scrub covers only small things, but venomvine is man-height or more
+- line 511: 2026-09-21: one thing of the scrub is named Yanker
+- line 519: date not recorded: scrub bushes big as a man, low fuzz everywhere else
+- line 527: date not recorded: dustflutters are tiny and come in great numbers
+- line 535: date not recorded: all art is made again as our own
+- line 543: date not recorded: animals like to scratch themselves on the sweetline tree
 
 ### 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
 
@@ -354,11 +354,15 @@ as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 202
 
 ### 2026-10-15: only fire and ritual beliefs offer the calling pyre
 
+**REPLACED (the Calling-pyre; it is switched off, with its beliefs)** by his words of 2026-12-22, 8:13 AM PST, "Leaning Scrub: no two rites, no pilgrims at the rubbing tree".
+
 > Which belief systems offer the calling-pyre precept (asked again) → Only fire- and ritual-themed ones
 
 as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 6:33 PM PST, `ledger:OWNER:1792114383981291823:byCard`; also in `nine_gods.md`
 
 ### 2026-10-15: every belief offers the calling pyre, only in Scrub colonies
+
+**REPLACED** by his words of 2026-10-15, 6:33 PM PST, "only fire and ritual beliefs offer the calling pyre".
 
 > Which belief systems offer the calling-pyre precept → Every one, but only in Scrub colonies
 
@@ -393,6 +397,8 @@ as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 202
 as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:45 PM PST, `ledger:OWNER:1792111546358402235:byCard`; also in `trade_fuel_and_water.md`
 
 ### 2026-10-15: the calling pyre is a ritual with all three beliefs
+
+**REPLACED (the Calling-pyre; it is switched off, with its beliefs)** by his words of 2026-12-22, 8:13 AM PST, "Leaning Scrub: no two rites, no pilgrims at the rubbing tree".
 
 > Calling-pyre size → Ritual plus all three beliefs
 

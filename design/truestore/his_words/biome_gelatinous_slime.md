@@ -1,40 +1,41 @@
 # His own words: The Gelatinous Slime
 
-29 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+30 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 39: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
-- line 47: 2026-12-22: the nine slime animals are approved
-- line 55: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
-- line 65: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
-- line 75: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
-- line 87: 2026-11-22: the Slime's draw is both the raw slime cure and pit
-- line 95: 2026-11-20: the Slime's signature is the contact film, not the gene journey
-- line 105: 2026-11-10: a thrown slime chunk makes its victims struggle at once
-- line 115: 2026-11-10: a person grown back learns the truth, grieves and moves on
-- line 125: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
-- line 133: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
-- line 139: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
-- line 147: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 155: 2026-10-17: people drink slime under the same rules as eating rotten food
-- line 163: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
-- line 169: 2026-10-16: natural slime is also slippery
-- line 175: 2026-10-02: Pomp's rite of joining water spreads one wound over several
-- line 181: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
-- line 187: 2026-10-02: raise someone from the last time they touched the slime
-- line 193: 2026-09-24: Yes to visitors standing on a slime map from the start
-- line 201: 2026-09-24: the slime biome has no patched donor things; we remake them
-- line 209: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
-- line 215: 2026-09-20: A creature that gets larger as it eats
-- line 223: 2026-09-20: a titanic green slime that swallows pawns whole
-- line 229: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
-- line 235: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
-- line 243: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 251: date not recorded: a titanic green slime that swallows pawns whole and grows
-- line 257: date not recorded: a thrown piece of slime is a terrible bomb
+- line 40: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 48: 2026-12-22: the nine slime animals are approved
+- line 56: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
+- line 66: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
+- line 76: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 88: 2026-11-22: the Slime's draw is both the raw slime cure and pit
+- line 96: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 102: 2026-11-20: the Slime's signature is the contact film, not the gene journey
+- line 112: 2026-11-10: a thrown slime chunk makes its victims struggle at once
+- line 122: 2026-11-10: a person grown back learns the truth, grieves and moves on
+- line 132: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
+- line 140: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
+- line 146: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
+- line 154: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 162: 2026-10-17: people drink slime under the same rules as eating rotten food
+- line 170: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
+- line 176: 2026-10-16: natural slime is also slippery
+- line 182: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
+- line 190: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 196: 2026-10-02: raise someone from the last time they touched the slime
+- line 202: 2026-09-24: Yes to visitors standing on a slime map from the start
+- line 210: 2026-09-24: the slime biome has no patched donor things; we remake them
+- line 218: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 224: 2026-09-20: A creature that gets larger as it eats
+- line 232: 2026-09-20: a titanic green slime that swallows pawns whole
+- line 238: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
+- line 244: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
+- line 252: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 260: date not recorded: a titanic green slime that swallows pawns whole and grows
+- line 266: date not recorded: a thrown piece of slime is a terrible bomb
 
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 
@@ -91,6 +92,12 @@ Asked: The Gelatinous Slime is a living plain that slowly absorbs whoever touche
 > Both. We can afford both.
 
 a card answer, 2026-11-22, 2:24 AM PST, `toolu_01PR8nLCn5np5qzhnweZtmjH#4`
+
+### 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+
+> Which is each biome's one 0.1.0 signature → Slime: Contact film; Sump: Tar burden; Warscar: The mark; Weeping Stones: Truce at the water
+
+as the ledger recorded it, 2026-11-20, 5:54 AM PST, `ledger:OWNER:1795182897774510770:byCard`; also in `biomes_overview.md`, `biome_the_sump.md`, `biome_warscar.md`, `biome_weeping_stones.md`
 
 ### 2026-11-20: the Slime's signature is the contact film, not the gene journey
 
@@ -173,6 +180,8 @@ as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT,
 as the ledger recorded it, on the ticket SLIME_CROSSING_BUILD_SLIPPERY_SLOPE, 2026-10-16, 6:08 AM PST, `ledger:OWNER:1792156099751111322:ownerSaid`; also in `digging_water_and_pits.md`
 
 ### 2026-10-02: Pomp's rite of joining water spreads one wound over several
+
+**REPLACED (the rite with the joining water of the Slime; all slime rites are off)** by his words of 2026-12-22, 7:34 AM PST, "Slime: all rites go, no slime-cooks at the edge".
 
 > Pomp's rite. The joining water. The uncomfortable truth that we are all connected not so unlike the slime. Separate for now. Everyone briefly joins hands holding some slime. Can reduce permanent hediffs on one person to weak hediffs on several instead.
 

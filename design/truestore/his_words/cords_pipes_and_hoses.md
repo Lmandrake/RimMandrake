@@ -7,258 +7,258 @@
 Read this list, then each text that concerns your job, at its line.
 
 - line 263: 2026-12-24: droids join the grid with GimmeSomeSlack cables
-- line 269: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology
-- line 277: 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
-- line 285: 2026-12-23: buy by item, shopkeeper or comms; droids and pipes help
-- line 295: 2026-12-22: one switch on each tank: stock from bottles, yes or no
-- line 305: 2026-12-22: tank and pump controls confuse; rethink them simple and intuitive
-- line 311: 2026-12-22: pipe network monitor looks awesome; make it show real contents and pressure
-- line 319: 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
-- line 327: 2026-12-15: the scrapper lamp needs its cord at one fitting height
-- line 335: 2026-12-15: scrapper battery charge bar far too small, fixed with the vanilla redraw
-- line 341: 2026-12-15: power lines drawn much thinner, the futuristic ones thinner yet
-- line 347: 2026-12-15: the fallen pole wires look good in all four looks
-- line 353: 2026-12-15: hanging wires sag and move; violent wind blows things around
-- line 359: 2026-12-15: the shock floor looks awesome
-- line 367: 2026-12-15: broken power lines hang down toward the lost connection
-- line 375: 2026-12-15: no power line is drawn to a wall lamp
-- line 381: 2026-12-15: a light and a power hole drawn overlapping is ugly
-- line 389: 2026-12-15: power lines now read thick and taut, which is wrong
-- line 395: 2026-12-15: the beautiful sway of the power lines has become stuttery
-- line 401: 2026-12-15: fallen power lines hang down, curve onto the ground, and are thinner
-- line 407: 2026-12-15: wires between power poles overlap almost wholly and hardly move
-- line 415: 2026-12-14: the battery's charge indicator does not line up with its picture
-- line 421: 2026-12-14: a cord goes under the lamp's base, not into its middle
-- line 427: 2026-12-13: cable ends, switch and lamp plug look wrong; judge your own pictures
-- line 433: 2026-12-12: the feed pipe must reach the reel's centre beneath it
-- line 441: 2026-12-12: the feed pipe goes under the hose reel toward its centre
-- line 451: 2026-12-12: a collar where pipe goes underground; pipes in pits drawn lower
-- line 461: 2026-12-12: a buried pipe enters the pit wall through a rough hole
-- line 471: 2026-12-12: pipe monitor is a control panel with animated screens, four distinct styles
-- line 481: 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
-- line 493: 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
-- line 507: 2026-12-05: safe retract, wire jobs, shock floor, zap effects and live liquids together
-- line 517: 2026-12-04: the top of the power pole still shows bad stubs for wires
-- line 523: 2026-12-04: power pole bases look like real mountings, not a truncated pole
-- line 529: 2026-12-04: the bandages on the scrapper cables are now very rare
-- line 535: 2026-12-04: power pole cables no longer connect properly
-- line 541: 2026-12-04: the new battery art is beautiful, the vanilla battery indicator is horrible
-- line 547: 2026-12-04: free sparking ends must have the same art as their cable
-- line 553: 2026-12-04: a cord must leave in line with the cord stump in the art
-- line 559: 2026-12-04: modern look: the cable's wall plug is good, the plug on the wall is missing
-- line 565: 2026-12-04: the holes where cables go into walls are gone; a defect
-- line 571: 2026-12-04: scrapper cables lost their bandage wrappings and now read industrial
-- line 577: 2026-12-01: the faint pale line between linked poles is normal RimWorld
-- line 585: 2026-12-01: angled cords into pumps pass; a lone pole must still unlink its broken wires
-- line 593: 2026-12-01: Unlink and Link work on a severed pole; the pump cable still wrong
-- line 601: 2026-12-01: stations 43, 45 and 46 pass and the walk is done
-- line 609: 2026-12-01: cords pass the gravship tests; links broken by landing need repair
-- line 615: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
-- line 627: 2026-12-01: he asks how one repairs a broken power line
-- line 635: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper
-- line 641: 2026-11-30: a pipe follows the dug floor and climbs the pit wall
-- line 651: 2026-11-30: tanks are set to one liquid; networks do the right thing
-- line 659: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
-- line 667: 2026-11-30: his picks for tar body and firehose; pipe runs beneath the reel
-- line 673: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
-- line 681: 2026-11-29: a device that needs both cords and pipes needs one general solution
-- line 689: 2026-11-29: power cables enter pumps from the diagonals, never through a pipe connector
-- line 695: 2026-11-28: the new tanks are good; several hoses share one port, the later ones behind
-- line 705: 2026-11-25: pipe style can be changed with all the options the cords have
-- line 713: 2026-11-24: battery reskin looks great; cords curve naturally and enter the rock wall
-- line 719: 2026-11-24: an unlit switch lamp that vanishes at far zoom is no defect
-- line 727: 2026-11-24: wall lamps must point out of the wall; cables enter holes
-- line 733: 2026-11-24: a wire from the ship to the ground snaps at take-off
-- line 739: 2026-11-23: one gravship should carry every test, and break a ground wire
-- line 747: 2026-11-23: both looks of the cord at the wall plug's stub are acceptable
-- line 755: 2026-11-23: the cord must join the wall plug's stub, not its side
-- line 761: 2026-11-23: a cord may cross itself rather than look nonphysical
-- line 769: 2026-11-23: a cord must leave the wall plug straight, in line with it
-- line 775: 2026-11-22: Gimme Some Slack passes in full and looks great
-- line 781: 2026-11-22: the style button reaches this item, all connected or whole map
-- line 791: 2026-11-22: style change: this item, all connected or all on map
-- line 797: 2026-11-22: ground cables must not kink sharply where nothing forces them to bend
-- line 805: 2026-11-22: the switch's red and green light is twice too large in radius
-- line 811: 2026-11-22: FlowWorks and Gimme Some Slack each restyle only their own line
-- line 817: 2026-11-22: modern pipes and sprinklers look plastic and futuristic; add worn, patched realism
-- line 823: 2026-11-22: change style must change everything along the connected length
-- line 831: 2026-11-20: switch light: green means power flows, red means it is cut
-- line 841: 2026-11-20: power switch light: green or red when powered, dark when not
-- line 847: 2026-11-20: the battery gets a look for each style, as the lamp has
-- line 853: 2026-11-20: the change style menu needs a proper icon for each look
-- line 859: 2026-11-20: no power pole can be built under a roof; keep that behaviour
-- line 865: 2026-11-20: power poles draw in front when south of something, like Huge Things
-- line 871: 2026-11-20: the power pole buttons miss a lot of art
-- line 877: 2026-11-20: a switched-off switch must show its cables connected without power, not broken
-- line 883: 2026-11-20: extend the cable a little into the black hole; no printed stub
-- line 889: 2026-11-20: the wall lamp still lacks its different looks
-- line 897: 2026-11-20: wires swing great in the wind, ground cords stay still
-- line 903: 2026-11-20: no bad kink or bend anywhere, great
-- line 911: 2026-11-20: Gimme Some Slack looks excellent and is quite playable now
-- line 919: 2026-11-20: a style change must spread to everything along that line
-- line 927: 2026-11-16: the live cord end is awesome as built; sharp kicks are physical
-- line 935: 2026-11-16: the proposed cord looks like a real unstretchy cord
-- line 943: 2026-11-16: option a2 for the live cord end, and c where it fails
-- line 951: 2026-11-16: some junction boxes change style, others do not
-- line 959: 2026-11-16: junction box has no button to change the wiring style
-- line 967: 2026-11-16: the swaying wires are too stiff and not a great effect
-- line 973: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
-- line 981: 2026-11-16: the wire angle rule is a big deal and needs protecting checks
-- line 987: 2026-11-16: power switches need the same place and angle match as junction boxes
-- line 993: 2026-11-16: rock acts like wall: no sparking from a conduit that ends inside
-- line 999: 2026-11-16: sparking ends inside walls are simply not shown
-- line 1005: 2026-11-16: no wires go to the wrong place in this scene
-- line 1013: 2026-11-16: connectors without stubs in their art may join at position only
-- line 1021: 2026-11-16: a live wire end grafted without the slope makes a nonphysical pinch
-- line 1027: 2026-11-16: the position and slope rule is hard wired into the mod
-- line 1033: 2026-11-16: wires join stubs at the place and at the matching angle
-- line 1039: 2026-11-16: a second, slowly flailing wire out of the wall is a bug
-- line 1045: 2026-11-16: no sparking end beside a wall plug; junction box stubs must match
-- line 1051: 2026-11-14: every feature has a switch, but save housekeeping is always on
-- line 1061: 2026-11-14: short cords of 2 or 3 tiles must droop more
-- line 1071: 2026-11-13: the cables now lie correctly below the items
-- line 1077: 2026-11-13: cords under 3 cells need not look different from each other
-- line 1087: 2026-11-13: the no sharp turn rule for cords goes back into the design
-- line 1097: 2026-11-12: connectors and wires show above items in a pit, but belong beneath
-- line 1103: 2026-11-09: three closeups of cords and plugs look fantastic, approved
-- line 1111: 2026-11-09: The hose meets the plug in position and slope
-- line 1119: 2026-11-09: a wire matches position and slope where the plug ends
-- line 1125: 2026-11-09: the plug must fully cover the three prongs of the outlet
-- line 1131: 2026-11-08: a cord slides under a lamp to the middle of its base
-- line 1141: 2026-11-08: a cord into raw rock goes into a hole, no outlet
-- line 1151: 2026-11-08: things near a conduit connect; our wires draw when powered
-- line 1159: 2026-11-08: power poles: industrial and scrapper styles avoid sharp bends better
-- line 1165: 2026-11-08: no pre-built wires on power strips; plugs drawn over, gentle exits
-- line 1171: 2026-11-07: cords prefer slow curving loops, avoid tight turns, and braid at random
-- line 1177: 2026-11-07: sparks now follow the moving broken wires, as wanted
-- line 1183: 2026-11-07: tall grass hides the cord
-- line 1189: 2026-11-07: the spark follows the writhing end of a cut cable; no three cables to one node
-- line 1195: 2026-11-06: every sparking end shocks; settings: none, only downed lines, or all
-- line 1201: 2026-11-06: every wrecked machine draws in pipes and conduit like the repaired ones
-- line 1207: 2026-11-05: the workshop floor is the first scene to judge Gimme Some Slack
-- line 1213: 2026-11-05: power strip for the modern look, junctions for the industrial look
-- line 1219: 2026-11-05: cords show true connections; a sparking line shocks all but its repairer
-- line 1225: 2026-11-03: all four hose pictures accepted, though connected hoses may look different
-- line 1233: 2026-11-01: wires show connectivity but need not follow the conduits or be kept
-- line 1239: 2026-11-01: messy sprawling cables, power strips at junctions, four art styles
-- line 1245: 2026-11-01: both poles and floor cords; save continuity matters little
-- line 1253: 2026-10-26: wrong looks: reversed ladders, pipe gaps, kinked hoses, half-full pits
-- line 1261: 2026-10-26: Fix the pipe caps, the new pipe art looks good
-- line 1267: 2026-10-24: The hose reel needs a firehose wrapped on it, not a blue hose
-- line 1273: 2026-10-24: Weirs in four looks, soda bottle, orange bucket, bridges like modern bridges (REPLACED)
-- line 1283: 2026-10-24: Show the sprinkler as seen from above, like the pump
-- line 1289: 2026-10-24: The new blue pipes are liked
-- line 1295: 2026-10-24: The new pipe joins look much better
-- line 1301: 2026-10-24: Modern pipes must not be firehouse red
-- line 1309: 2026-10-24: Shorten the straight lead-out of a short hose
-- line 1317: 2026-10-24: Make the sprinkler shorter, squatter and wider so it fits any pipe
-- line 1323: 2026-10-24: Pipe joins, corners, caps and tank collar look horrible
-- line 1329: 2026-10-24: the thickness of pipes and hoses looks good
-- line 1335: 2026-10-24: a hose too short for a smooth curve gets a shorter lead-out
-- line 1341: 2026-10-23: hoses of the map must not show on the world map
-- line 1347: 2026-10-23: the scavenger-style pipe needs higher resolution art
-- line 1353: 2026-10-23: a sprinkler on a curved pipe must sit on the pipe
-- line 1359: 2026-10-23: south-facing hose joins must not show the pipe's opening
-- line 1365: 2026-10-23: the scavenger-style pipes still look horrible and badly aligned
-- line 1371: 2026-10-23: hose pieces join by place, slope and curvature
-- line 1377: 2026-10-23: the free end of the hose looks horrible
-- line 1383: 2026-10-23: hose pieces must join in place, slope and curvature
-- line 1389: 2026-10-23: the anchors are redrawn as upright bollards
-- line 1395: 2026-10-23: a power plug must not go into a pipe slot; it slides under diagonally
-- line 1401: 2026-10-23: pump connectors must match the thinner pipes and hoses
-- line 1407: 2026-10-23: a pipe's style is chosen for the entire run only
-- line 1413: 2026-10-23: the Modern style is what you see in the real world now, not red enamel
-- line 1419: 2026-10-23: the hose coupler must not lie beneath the reel's open pipe
-- line 1425: 2026-10-23: two hoses joined end to end must meet in angle and curve
-- line 1431: 2026-10-23: a hose between reels must use the obvious open port
-- line 1437: 2026-10-23: couplers must look like the art they join, not plain and generic
-- line 1443: 2026-10-23: do not draw pipes so that one looks into their opening; keep the right perspective
-- line 1449: 2026-10-23: hoses stay above ground
-- line 1455: 2026-10-23: couplers go under the tank or pump, so nobody sees how they end
-- line 1461: 2026-10-22: the modern hose reel is a swinging pedestal reel
-- line 1467: 2026-10-22: hoses could pass under tanks to connect, but first fix the connectors; never under walls
-- line 1473: 2026-10-22: he begins to think hoses should go under things like pipes
-- line 1479: 2026-10-22: hoses must not run under batteries and walls
-- line 1485: 2026-10-22: hoses, reels and connectors have obvious faults where they join
-- line 1491: 2026-10-22: modern tanks and reels look like real shop products, not things in primary colours
-- line 1497: 2026-10-22: for the modern hose reel, look at fire hose reels
-- line 1505: 2026-10-22: the new pipe art is accepted, with bolder end caps
-- line 1511: 2026-10-22: the pipe joint fittings are accepted, with down-spigot saddles
-- line 1517: 2026-10-22: pipes get real three- and four-way fittings, one coupling per joint, matched end caps
-- line 1523: 2026-10-22: an empty Scrapper hose stands out by a darker shadow first
-- line 1529: 2026-10-22: pipe joints get drawn fittings, and a riser where a pipe meets a tank
-- line 1535: 2026-10-22: the player turns the reel to choose where the hose leaves
-- line 1541: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
-- line 1547: 2026-10-22: hoses twice as thick, now too thin to see; solid pipes thinner
-- line 1553: 2026-10-21: hoses must join tanks and reels at their attachment points
-- line 1559: 2026-10-21: pipes are far too thick; make them half, and hoses much thinner
-- line 1565: 2026-10-21: a collapsed pole is not a solid barrier
-- line 1573: 2026-10-21: a live cord lands on top of a fallen pole's wreckage, still walkable
-- line 1579: 2026-10-21: pipe poles have their own switch in the FlowWorks settings
-- line 1585: 2026-10-20: a pipe is 30 cm wide, a hose half that, a cord like the wire
-- line 1591: 2026-10-20: slow levelling through a pipe is off while the pump runs
-- line 1599: 2026-10-20: a hose joins a pump at one of four sides; a solid pipe only needs to be adjacent
-- line 1607: 2026-10-20: rigid conduit crosses by poles; a flexible power cord lies on bridge decks
-- line 1613: 2026-10-20: a pipe between two bodies of water levels them slowly
-- line 1619: 2026-10-20: the pump has one port per side for a pipe or a hose
-- line 1625: 2026-10-20: two connected bodies of water slowly level out by gravity
-- line 1631: 2026-10-20: pipes cross pits and bridges only on supports with saggy hose
-- line 1637: 2026-10-20: think out how pipes and conduit work across pits
-- line 1643: 2026-10-20: pipes and hoses need a better defined width
-- line 1649: 2026-10-18: hose and pipe diameters must be sensible beside each other
-- line 1655: 2026-10-18: the pump looks ridiculous; make it squarish with clear joins from any side
-- line 1661: 2026-10-18: pipes are drawn as if they run into the centre of the building
-- line 1667: 2026-10-18: a pit holds people when they cannot jump out; limitless water has no sloped floor; hose spills wet the ground
-- line 1675: 2026-10-17: hoses should go around a reel on bare ground, not through it
-- line 1681: 2026-10-17: a drill or tap fills the canal it stands in; on the surface it needs a pipe or hose
-- line 1689: 2026-10-16: the pump must be heftier and the hose a bit thinner
-- line 1695: 2026-10-16: a second loose cable is wrongly drawn at the pump
-- line 1701: 2026-10-15: Gimme Some Slack all looks great
-- line 1707: 2026-10-15: the hose reel gets a plain sleeve in all four looks
-- line 1713: 2026-10-15: Gimme Some Slack has only cables, no hoses
-- line 1719: 2026-10-15: the reel's hose connection is seen straight from the side
-- line 1725: 2026-10-15: lamps keep their own look
-- line 1733: 2026-10-15: mending a cut power line is a job for a colonist
-- line 1739: 2026-10-12: cords with no way around dive under a wall or pond
-- line 1745: 2026-10-11: the clamp must look clamped down onto the wire
-- line 1753: 2026-10-11: power theft costs 2 goodwill a day, noticed within 12 cells
-- line 1759: 2026-10-11: a pouring pump drains a tank faster than gravity
-- line 1767: 2026-10-11: one hose takes in, another lets out, the pump does the rest
-- line 1773: 2026-10-11: a pump moves lake water to a separate canal, no tank needed
-- line 1779: 2026-10-11: colonists must clean up what a hose spills
-- line 1787: 2026-10-11: a rigid universal pipe for any liquid, and a flexible hose
-- line 1793: 2026-10-11: tanks, pipes, hoses and wires go in the normal build menus
-- line 1799: 2026-10-11: a tank feeds a hose screwed into it without a pump
-- line 1805: 2026-10-10: caught power theft slowly drains goodwill
-- line 1813: 2026-10-10: hoses belong to FlowWorks, Gimme Some Slack is only about electricity
-- line 1819: 2026-10-08: a fallen wire knocks people out and back, death is rare
-- line 1827: 2026-10-06: cords dive through walls, rock and water; only water art is missing
-- line 1835: 2026-10-04: the cable mod is called Gimme Some Slack
-- line 1841: 2026-10-04: Hoses connect to standard pipes, tanks and the like
-- line 1849: 2026-10-04: choose the art style of poles, reels, hoses and cables when building
-- line 1855: 2026-10-04: looks of modern, brown and futuristic cables, connectors and poles
-- line 1861: 2026-10-04: no power strips in the Star Wars cables; ten faults seen
-- line 1867: 2026-10-04: cable piles look plugged together and flow as one
-- line 1873: 2026-10-04: Jawa use the grungy Star Wars look for cables and poles
-- line 1879: 2026-10-04: power poles follow the cable style: cybertek, modern, Star Wars
-- line 1885: 2026-10-02: brown sack cloth style like the Jawa robes
-- line 1893: 2026-10-02: powerlines sway in the wind
-- line 1899: 2026-10-02: he absolutely loves it
-- line 1907: 2026-10-02: he finds it great
-- line 1915: 2026-10-02: hung wires and quick flexible pipe to steal liquids
-- line 1921: 2026-10-02: flexible piping may be part of the messy conduit mod
-- line 1929: 2026-10-02: a broken cord end sparks if live, is dead if not
-- line 1937: 2026-10-02: hoses that look like fire hoses
-- line 1945: 2026-10-02: Jawa cables: smooth, black, less shine, never white
-- line 1953: 2026-10-02: cords wander much farther, round or piled against blocked places
-- line 1961: 2026-10-02: the cords need not lie over the conduit itself
-- line 1969: 2026-10-02: wires as decoration that bend, sway in wind and loop round trunks
-- line 1975: 2026-10-02: messy conduit: loose, snakey, ropey wires all over the floor
-- line 1981: 2026-10-02: cords hang loose, never taut
-- line 1989: 2026-10-02: several art styles for wires: cybertek, modern, Star Wars
-- line 1995: 2026-09-17: universal tanks from many metals with many connectors along the bottom
-- line 2001: 2026-09-16: one fluid mod holds containers, tubing, pumps, canals, sources and sinks
-- line 2007: date not recorded: everything is a too-long extension cord
+- line 269: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology (REPLACED)
+- line 279: 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
+- line 287: 2026-12-23: buy by item, shopkeeper or comms; droids and pipes help
+- line 297: 2026-12-22: one switch on each tank: stock from bottles, yes or no
+- line 307: 2026-12-22: tank and pump controls confuse; rethink them simple and intuitive
+- line 313: 2026-12-22: pipe network monitor looks awesome; make it show real contents and pressure
+- line 321: 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
+- line 329: 2026-12-15: the scrapper lamp needs its cord at one fitting height
+- line 337: 2026-12-15: scrapper battery charge bar far too small, fixed with the vanilla redraw
+- line 343: 2026-12-15: power lines drawn much thinner, the futuristic ones thinner yet
+- line 349: 2026-12-15: the fallen pole wires look good in all four looks
+- line 355: 2026-12-15: hanging wires sag and move; violent wind blows things around (REPLACED)
+- line 363: 2026-12-15: the shock floor looks awesome
+- line 371: 2026-12-15: broken power lines hang down toward the lost connection
+- line 379: 2026-12-15: no power line is drawn to a wall lamp
+- line 385: 2026-12-15: a light and a power hole drawn overlapping is ugly
+- line 393: 2026-12-15: power lines now read thick and taut, which is wrong
+- line 399: 2026-12-15: the beautiful sway of the power lines has become stuttery
+- line 405: 2026-12-15: fallen power lines hang down, curve onto the ground, and are thinner
+- line 411: 2026-12-15: wires between power poles overlap almost wholly and hardly move
+- line 419: 2026-12-14: the battery's charge indicator does not line up with its picture
+- line 425: 2026-12-14: a cord goes under the lamp's base, not into its middle
+- line 431: 2026-12-13: cable ends, switch and lamp plug look wrong; judge your own pictures
+- line 437: 2026-12-12: the feed pipe must reach the reel's centre beneath it
+- line 445: 2026-12-12: the feed pipe goes under the hose reel toward its centre
+- line 455: 2026-12-12: a collar where pipe goes underground; pipes in pits drawn lower
+- line 465: 2026-12-12: a buried pipe enters the pit wall through a rough hole
+- line 475: 2026-12-12: pipe monitor is a control panel with animated screens, four distinct styles
+- line 485: 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
+- line 497: 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
+- line 511: 2026-12-05: safe retract, wire jobs, shock floor, zap effects and live liquids together
+- line 521: 2026-12-04: the top of the power pole still shows bad stubs for wires
+- line 527: 2026-12-04: power pole bases look like real mountings, not a truncated pole
+- line 533: 2026-12-04: the bandages on the scrapper cables are now very rare
+- line 539: 2026-12-04: power pole cables no longer connect properly
+- line 545: 2026-12-04: the new battery art is beautiful, the vanilla battery indicator is horrible
+- line 551: 2026-12-04: free sparking ends must have the same art as their cable
+- line 557: 2026-12-04: a cord must leave in line with the cord stump in the art
+- line 563: 2026-12-04: modern look: the cable's wall plug is good, the plug on the wall is missing
+- line 569: 2026-12-04: the holes where cables go into walls are gone; a defect
+- line 575: 2026-12-04: scrapper cables lost their bandage wrappings and now read industrial
+- line 581: 2026-12-01: the faint pale line between linked poles is normal RimWorld
+- line 589: 2026-12-01: angled cords into pumps pass; a lone pole must still unlink its broken wires
+- line 597: 2026-12-01: Unlink and Link work on a severed pole; the pump cable still wrong
+- line 605: 2026-12-01: stations 43, 45 and 46 pass and the walk is done
+- line 613: 2026-12-01: cords pass the gravship tests; links broken by landing need repair
+- line 619: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
+- line 631: 2026-12-01: he asks how one repairs a broken power line
+- line 639: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper (REPLACED)
+- line 647: 2026-11-30: a pipe follows the dug floor and climbs the pit wall
+- line 657: 2026-11-30: tanks are set to one liquid; networks do the right thing
+- line 665: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+- line 673: 2026-11-30: his picks for tar body and firehose; pipe runs beneath the reel
+- line 679: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
+- line 687: 2026-11-29: a device that needs both cords and pipes needs one general solution
+- line 695: 2026-11-29: power cables enter pumps from the diagonals, never through a pipe connector
+- line 701: 2026-11-28: the new tanks are good; several hoses share one port, the later ones behind
+- line 711: 2026-11-25: pipe style can be changed with all the options the cords have
+- line 719: 2026-11-24: battery reskin looks great; cords curve naturally and enter the rock wall
+- line 725: 2026-11-24: an unlit switch lamp that vanishes at far zoom is no defect
+- line 733: 2026-11-24: wall lamps must point out of the wall; cables enter holes
+- line 739: 2026-11-24: a wire from the ship to the ground snaps at take-off
+- line 745: 2026-11-23: one gravship should carry every test, and break a ground wire
+- line 753: 2026-11-23: both looks of the cord at the wall plug's stub are acceptable
+- line 761: 2026-11-23: the cord must join the wall plug's stub, not its side
+- line 767: 2026-11-23: a cord may cross itself rather than look nonphysical
+- line 775: 2026-11-23: a cord must leave the wall plug straight, in line with it
+- line 781: 2026-11-22: Gimme Some Slack passes in full and looks great
+- line 787: 2026-11-22: the style button reaches this item, all connected or whole map
+- line 797: 2026-11-22: style change: this item, all connected or all on map
+- line 803: 2026-11-22: ground cables must not kink sharply where nothing forces them to bend
+- line 811: 2026-11-22: the switch's red and green light is twice too large in radius
+- line 817: 2026-11-22: FlowWorks and Gimme Some Slack each restyle only their own line
+- line 823: 2026-11-22: modern pipes and sprinklers look plastic and futuristic; add worn, patched realism
+- line 829: 2026-11-22: change style must change everything along the connected length
+- line 837: 2026-11-20: switch light: green means power flows, red means it is cut
+- line 847: 2026-11-20: power switch light: green or red when powered, dark when not
+- line 853: 2026-11-20: the battery gets a look for each style, as the lamp has
+- line 859: 2026-11-20: the change style menu needs a proper icon for each look
+- line 865: 2026-11-20: no power pole can be built under a roof; keep that behaviour
+- line 871: 2026-11-20: power poles draw in front when south of something, like Huge Things
+- line 877: 2026-11-20: the power pole buttons miss a lot of art
+- line 883: 2026-11-20: a switched-off switch must show its cables connected without power, not broken
+- line 889: 2026-11-20: extend the cable a little into the black hole; no printed stub
+- line 895: 2026-11-20: Gimme Some Slack looks excellent and is quite playable now
+- line 903: 2026-11-20: the wall lamp still lacks its different looks
+- line 911: 2026-11-20: wires swing great in the wind, ground cords stay still
+- line 917: 2026-11-20: no bad kink or bend anywhere, great
+- line 925: 2026-11-20: a style change must spread to everything along that line
+- line 933: 2026-11-16: the live cord end is awesome as built; sharp kicks are physical
+- line 941: 2026-11-16: the proposed cord looks like a real unstretchy cord
+- line 949: 2026-11-16: option a2 for the live cord end, and c where it fails
+- line 957: 2026-11-16: some junction boxes change style, others do not
+- line 965: 2026-11-16: junction box has no button to change the wiring style
+- line 973: 2026-11-16: the swaying wires are too stiff and not a great effect
+- line 979: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
+- line 987: 2026-11-16: the wire angle rule is a big deal and needs protecting checks
+- line 993: 2026-11-16: power switches need the same place and angle match as junction boxes
+- line 999: 2026-11-16: rock acts like wall: no sparking from a conduit that ends inside
+- line 1005: 2026-11-16: sparking ends inside walls are simply not shown
+- line 1011: 2026-11-16: no wires go to the wrong place in this scene
+- line 1019: 2026-11-16: connectors without stubs in their art may join at position only
+- line 1027: 2026-11-16: a live wire end grafted without the slope makes a nonphysical pinch
+- line 1033: 2026-11-16: the position and slope rule is hard wired into the mod
+- line 1039: 2026-11-16: wires join stubs at the place and at the matching angle
+- line 1045: 2026-11-16: a second, slowly flailing wire out of the wall is a bug
+- line 1051: 2026-11-16: no sparking end beside a wall plug; junction box stubs must match
+- line 1057: 2026-11-14: every feature has a switch, but save housekeeping is always on
+- line 1067: 2026-11-14: short cords of 2 or 3 tiles must droop more
+- line 1077: 2026-11-13: the cables now lie correctly below the items
+- line 1083: 2026-11-13: cords under 3 cells need not look different from each other
+- line 1093: 2026-11-13: the no sharp turn rule for cords goes back into the design
+- line 1103: 2026-11-12: connectors and wires show above items in a pit, but belong beneath
+- line 1109: 2026-11-09: three closeups of cords and plugs look fantastic, approved
+- line 1117: 2026-11-09: the cord meets the plug in position and slope
+- line 1125: 2026-11-09: a wire matches position and slope where the plug ends
+- line 1131: 2026-11-09: the plug must fully cover the three prongs of the outlet
+- line 1137: 2026-11-08: a cord slides under a lamp to the middle of its base
+- line 1147: 2026-11-08: a cord into raw rock goes into a hole, no outlet
+- line 1157: 2026-11-08: things near a conduit connect; our wires draw when powered
+- line 1165: 2026-11-08: power poles: industrial and scrapper styles avoid sharp bends better
+- line 1171: 2026-11-08: no pre-built wires on power strips; plugs drawn over, gentle exits
+- line 1177: 2026-11-07: cords prefer slow curving loops, avoid tight turns, and braid at random
+- line 1183: 2026-11-07: sparks now follow the moving broken wires, as wanted
+- line 1189: 2026-11-07: tall grass hides the cord
+- line 1195: 2026-11-07: the spark follows the writhing end of a cut cable; no three cables to one node
+- line 1201: 2026-11-06: every sparking end shocks; settings: none, only downed lines, or all
+- line 1207: 2026-11-06: every wrecked machine draws in pipes and conduit like the repaired ones
+- line 1213: 2026-11-05: the workshop floor is the first scene to judge Gimme Some Slack
+- line 1219: 2026-11-05: power strip for the modern look, junctions for the industrial look
+- line 1225: 2026-11-05: cords show true connections; a sparking line shocks all but its repairer
+- line 1231: 2026-11-03: all four hose pictures accepted, though connected hoses may look different
+- line 1239: 2026-11-01: wires show connectivity but need not follow the conduits or be kept
+- line 1245: 2026-11-01: messy sprawling cables, power strips at junctions, four art styles
+- line 1251: 2026-11-01: both poles and floor cords; save continuity matters little
+- line 1259: 2026-10-26: wrong looks: reversed ladders, pipe gaps, kinked hoses, half-full pits
+- line 1267: 2026-10-26: Fix the pipe caps, the new pipe art looks good
+- line 1273: 2026-10-24: The hose reel needs a firehose wrapped on it, not a blue hose
+- line 1279: 2026-10-24: Weirs in four looks, soda bottle, orange bucket, bridges like modern bridges (REPLACED)
+- line 1289: 2026-10-24: Show the sprinkler as seen from above, like the pump
+- line 1295: 2026-10-24: The new blue pipes are liked
+- line 1301: 2026-10-24: The new pipe joins look much better
+- line 1307: 2026-10-24: Modern pipes must not be firehouse red
+- line 1315: 2026-10-24: Shorten the straight lead-out of a short hose
+- line 1323: 2026-10-24: Make the sprinkler shorter, squatter and wider so it fits any pipe
+- line 1329: 2026-10-24: Pipe joins, corners, caps and tank collar look horrible
+- line 1335: 2026-10-24: the thickness of pipes and hoses looks good
+- line 1341: 2026-10-24: a hose too short for a smooth curve gets a shorter lead-out
+- line 1347: 2026-10-23: hoses of the map must not show on the world map
+- line 1353: 2026-10-23: the scavenger-style pipe needs higher resolution art
+- line 1359: 2026-10-23: a sprinkler on a curved pipe must sit on the pipe
+- line 1365: 2026-10-23: south-facing hose joins must not show the pipe's opening
+- line 1371: 2026-10-23: the scavenger-style pipes still look horrible and badly aligned
+- line 1377: 2026-10-23: hose pieces join by place, slope and curvature
+- line 1383: 2026-10-23: the free end of the hose looks horrible
+- line 1389: 2026-10-23: hose pieces must join in place, slope and curvature
+- line 1395: 2026-10-23: the anchors are redrawn as upright bollards
+- line 1401: 2026-10-23: a power plug must not go into a pipe slot; it slides under diagonally
+- line 1407: 2026-10-23: pump connectors must match the thinner pipes and hoses
+- line 1413: 2026-10-23: a pipe's style is chosen for the entire run only (REPLACED)
+- line 1421: 2026-10-23: the Modern style is what you see in the real world now, not red enamel
+- line 1427: 2026-10-23: the hose coupler must not lie beneath the reel's open pipe
+- line 1433: 2026-10-23: two hoses joined end to end must meet in angle and curve
+- line 1439: 2026-10-23: a hose between reels must use the obvious open port
+- line 1445: 2026-10-23: couplers must look like the art they join, not plain and generic
+- line 1451: 2026-10-23: do not draw pipes so that one looks into their opening; keep the right perspective
+- line 1457: 2026-10-23: hoses stay above ground
+- line 1463: 2026-10-23: couplers go under the tank or pump, so nobody sees how they end
+- line 1469: 2026-10-22: the modern hose reel is a swinging pedestal reel
+- line 1475: 2026-10-22: hoses could pass under tanks to connect, but first fix the connectors; never under walls
+- line 1481: 2026-10-22: he begins to think hoses should go under things like pipes (REPLACED)
+- line 1489: 2026-10-22: hoses must not run under batteries and walls
+- line 1495: 2026-10-22: hoses, reels and connectors have obvious faults where they join
+- line 1501: 2026-10-22: modern tanks and reels look like real shop products, not things in primary colours
+- line 1507: 2026-10-22: for the modern hose reel, look at fire hose reels
+- line 1515: 2026-10-22: the new pipe art is accepted, with bolder end caps
+- line 1521: 2026-10-22: the pipe joint fittings are accepted, with down-spigot saddles
+- line 1527: 2026-10-22: pipes get real three- and four-way fittings, one coupling per joint, matched end caps
+- line 1533: 2026-10-22: an empty Scrapper hose stands out by a darker shadow first
+- line 1539: 2026-10-22: pipe joints get drawn fittings, and a riser where a pipe meets a tank
+- line 1545: 2026-10-22: the player turns the reel to choose where the hose leaves
+- line 1551: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
+- line 1557: 2026-10-22: hoses twice as thick, now too thin to see; solid pipes thinner
+- line 1563: 2026-10-21: hoses must join tanks and reels at their attachment points
+- line 1569: 2026-10-21: pipes are far too thick; make them half, and hoses much thinner
+- line 1575: 2026-10-21: a collapsed pole is not a solid barrier
+- line 1583: 2026-10-21: a live cord lands on top of a fallen pole's wreckage, still walkable
+- line 1589: 2026-10-21: pipe poles have their own switch in the FlowWorks settings
+- line 1595: 2026-10-20: a pipe is 30 cm wide, a hose half that, a cord like the wire
+- line 1601: 2026-10-20: slow levelling through a pipe is off while the pump runs
+- line 1609: 2026-10-20: a hose joins a pump at one of four sides; a solid pipe only needs to be adjacent
+- line 1617: 2026-10-20: rigid conduit crosses by poles; a flexible power cord lies on bridge decks
+- line 1623: 2026-10-20: a pipe between two bodies of water levels them slowly
+- line 1629: 2026-10-20: the pump has one port per side for a pipe or a hose (REPLACED)
+- line 1637: 2026-10-20: two connected bodies of water slowly level out by gravity
+- line 1643: 2026-10-20: pipes cross pits and bridges only on supports with saggy hose (REPLACED)
+- line 1651: 2026-10-20: think out how pipes and conduit work across pits
+- line 1657: 2026-10-20: pipes and hoses need a better defined width
+- line 1663: 2026-10-18: hose and pipe diameters must be sensible beside each other
+- line 1669: 2026-10-18: the pump looks ridiculous; make it squarish with clear joins from any side
+- line 1675: 2026-10-18: pipes are drawn as if they run into the centre of the building
+- line 1681: 2026-10-18: a pit holds people when they cannot jump out; limitless water has no sloped floor; hose spills wet the ground
+- line 1689: 2026-10-17: hoses should go around a reel on bare ground, not through it
+- line 1695: 2026-10-17: a drill or tap fills the canal it stands in; on the surface it needs a pipe or hose
+- line 1703: 2026-10-16: the pump must be heftier and the hose a bit thinner
+- line 1709: 2026-10-16: a second loose cable is wrongly drawn at the pump
+- line 1715: 2026-10-15: Gimme Some Slack all looks great
+- line 1721: 2026-10-15: the hose reel gets a plain sleeve in all four looks
+- line 1727: 2026-10-15: Gimme Some Slack has only cables, no hoses
+- line 1733: 2026-10-15: the reel's hose connection is seen straight from the side
+- line 1739: 2026-10-15: lamps keep their own look
+- line 1747: 2026-10-15: mending a cut power line is a job for a colonist
+- line 1753: 2026-10-12: cords with no way around dive under a wall or pond
+- line 1759: 2026-10-11: the clamp must look clamped down onto the wire
+- line 1767: 2026-10-11: power theft costs 2 goodwill a day, noticed within 12 cells
+- line 1773: 2026-10-11: a pouring pump drains a tank faster than gravity
+- line 1781: 2026-10-11: one hose takes in, another lets out, the pump does the rest
+- line 1787: 2026-10-11: a pump moves lake water to a separate canal, no tank needed
+- line 1793: 2026-10-11: colonists must clean up what a hose spills
+- line 1801: 2026-10-11: a rigid universal pipe for any liquid, and a flexible hose
+- line 1807: 2026-10-11: tanks, pipes, hoses and wires go in the normal build menus
+- line 1813: 2026-10-11: a tank feeds a hose screwed into it without a pump
+- line 1819: 2026-10-10: caught power theft slowly drains goodwill
+- line 1827: 2026-10-10: hoses belong to FlowWorks, Gimme Some Slack is only about electricity
+- line 1833: 2026-10-08: a fallen wire knocks people out and back, death is rare
+- line 1841: 2026-10-06: cords dive through walls, rock and water; only water art is missing
+- line 1849: 2026-10-04: the cable mod is called Gimme Some Slack
+- line 1855: 2026-10-04: Hoses connect to standard pipes, tanks and the like
+- line 1863: 2026-10-04: choose the art style of poles, reels, hoses and cables when building (REPLACED)
+- line 1871: 2026-10-04: looks of modern, brown and futuristic cables, connectors and poles
+- line 1877: 2026-10-04: no power strips in the Star Wars cables; ten faults seen
+- line 1883: 2026-10-04: cable piles look plugged together and flow as one
+- line 1889: 2026-10-04: Jawa use the grungy Star Wars look for cables and poles
+- line 1895: 2026-10-04: power poles follow the cable style: cybertek, modern, Star Wars
+- line 1901: 2026-10-02: brown sack cloth style like the Jawa robes
+- line 1909: 2026-10-02: powerlines sway in the wind
+- line 1915: 2026-10-02: he absolutely loves it
+- line 1923: 2026-10-02: he finds it great
+- line 1931: 2026-10-02: hung wires and quick flexible pipe to steal liquids (REPLACED)
+- line 1939: 2026-10-02: flexible piping may be part of the messy conduit mod (REPLACED)
+- line 1949: 2026-10-02: a broken cord end sparks if live, is dead if not
+- line 1957: 2026-10-02: hoses that look like fire hoses
+- line 1965: 2026-10-02: Jawa cables: smooth, black, less shine, never white
+- line 1973: 2026-10-02: cords wander much farther, round or piled against blocked places
+- line 1981: 2026-10-02: the cords need not lie over the conduit itself
+- line 1989: 2026-10-02: wires as decoration that bend, sway in wind and loop round trunks (REPLACED)
+- line 1997: 2026-10-02: messy conduit: loose, snakey, ropey wires all over the floor
+- line 2003: 2026-10-02: cords hang loose, never taut
+- line 2011: 2026-10-02: several art styles for wires: cybertek, modern, Star Wars
+- line 2017: 2026-09-17: universal tanks from many metals with many connectors along the bottom
+- line 2023: 2026-09-16: one fluid mod holds containers, tubing, pumps, canals, sources and sinks
+- line 2029: date not recorded: everything is a too-long extension cord
 
 ### 2026-12-24: droids join the grid with GimmeSomeSlack cables
 
@@ -267,6 +267,8 @@ Read this list, then each text that concerns your job, at its line.
 typed, 2026-12-24, 11:28 AM PST, `S20261224T192846Z-327e`; also in `droids.md`
 
 ### 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology
+
+**REPLACED (that it is open whether to repaint the base game's ancient things or to shut them off; they are shut off and our own places take their stead)** by his words of 2026-12-24, 3:28 PM PST, "shut off the base game's ancient things and make our own places".
 
 > This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve.
 
@@ -351,6 +353,8 @@ typed, 2026-12-15, 9:44 AM PST, `S20261215T174457Z-6b42`; also in `art_and_look.
 typed, 2026-12-15, 9:35 AM PST, `S20261215T173516Z-1a41`; also in `art_and_look.md`
 
 ### 2026-12-15: hanging wires sag and move; violent wind blows things around
+
+**REPLACED (that the violent wind is part of the Ignition mod; Windswept owns all wind)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
 
 > Yes, that new phone pic of the fallen wire is very promising. I would need to see it from all four looks NSEW to know if it now looks good, but I suspect so. I'd also like to re-see the moving wires hanging, to ensure they have some sag and differentiation as well as motion. It would be even better to see them in no wind and high wind conditions. That is part of the Ignition mod too: violent wind higher than regular values in the game that actually blow things around. I'm not sure that was ever properly specified, but it should be. Question card me on the judges, I need more context.
 
@@ -634,6 +638,8 @@ typed, 2026-12-01, 8:09 AM PST, `typed:d30db942:287`
 
 ### 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper
 
+**REPLACED (that the wind belongs in Ignition; Windswept owns all wind)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
+
 > Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back. For Pyrelands, most of what the next wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now. Similar for Explosive Knockback needs Ignition too. I pick C Graphite & copper for Wrecked Machines smelter. Let's talk to get the definition of the next FlowWorks going for after GSS smaller version increment work.
 
 typed, 2026-11-30, 9:52 PM PST, `typed:34240ace:947`; also in `technology_and_arms.md`, `fire_smoke_and_ash.md`, `biome_pyrelands.md`
@@ -886,6 +892,14 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_SEAT_SLACK_CORDS_IN_OFF_SWI
 
 as the ledger recorded it, on the ticket RIMMANDRAKE_SORT_SLACK_WALK_INTO_PATCH_AND_NEXT_VERSION, 2026-11-20, 3:43 PM PST, `ledger:OWNER:1795218190022714700:ownerSaid`; also in `art_and_look.md`
 
+### 2026-11-20: Gimme Some Slack looks excellent and is quite playable now
+
+About: His verdict at the end of his walk of Gimme Some Slack 0.1.0.
+
+> Otherwise, this mod looks EXCELLENT. I know I gave some comments to change things, but overall it's superb and quite playable now.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_STAGE_SLACK_WALK_FULL_LIST_BEFORE_HE_SITS, 2026-11-20, 3:30 PM PST, `ledger:OWNER:1795217435873952971:ownerSaid`
+
 ### 2026-11-20: the wall lamp still lacks its different looks
 
 About: He was speaking of the looks that a player can choose for a lamp.
@@ -907,14 +921,6 @@ About: He was walking the cords of Gimme Some Slack.
 > I haven't found a single bad kink or bend anywhere, this is great!
 
 as a design page recorded it, 2026-11-20, 12:00 PM PST, `doc:design/RimMandrake/rescue_delivery_record_2026-11-26.md:52.w1`
-
-### 2026-11-20: Gimme Some Slack looks excellent and is quite playable now
-
-About: He had just walked the review map of the mod Gimme Some Slack.
-
-> Resume use of stevedesktop now. Fix your probe.
-
-as the ledger recorded it, on the ticket RIMMANDRAKE_BUILD_STEVE_REGISTER_PROBE_SEES_UPPER_HALF_LOSS, 2026-11-20, 11:48 AM PST, `ledger:OWNER:1795204136367141352:ownerSaid`
 
 ### 2026-11-20: a style change must spread to everything along that line
 
@@ -1108,9 +1114,9 @@ About: He was looking at three closeup pictures for Gimme Some Slack, the cords 
 
 as the ledger recorded it, on the ticket GSS_FINISH_RALPH_LOOP_WAITS_GAME_TURN, 2026-11-09, 2:22 PM PST, `ledger:OWNER:1794262948713994766:ownerSaid`; also in `art_and_look.md`
 
-### 2026-11-09: The hose meets the plug in position and slope
+### 2026-11-09: the cord meets the plug in position and slope
 
-About: How a drawn hose or cord joins its adapter plug.
+About: How a drawn cord of Gimme Some Slack joins its adapter plug.
 
 > Match position AND slope ... where your adapter plug ENDS
 
@@ -1406,6 +1412,8 @@ as the ledger recorded it, on the ticket PUMP_PORTS_REDRAW_SIZED_FOR_FAT_PIPES, 
 
 ### 2026-10-23: a pipe's style is chosen for the entire run only
 
+**REPLACED** by his words of 2026-11-25, 7:22 PM PST, "pipe style can be changed with all the options the cords have".
+
 > Pipes should ONLY have the "choose style for the entire run" option, not per pipe. That's too fidgetty.
 
 as the ledger recorded it, on the ticket PIPE_STYLE_PRUNE_WHOLE_RUN_ONLY, 2026-10-23, 6:48 AM PST, `ledger:OWNER:1792763310388711169:ownerSaid`
@@ -1471,6 +1479,8 @@ as the ledger recorded it, on the ticket MODERN_TANK_REDRAW_NOT_JUST_RED_PAINT, 
 as the ledger recorded it, on the ticket HOSE_ROUTE_FIX_TUNNELS_UNDER_WALLS, 2026-10-22, 7:11 PM PST, `ledger:OWNER:1792721509768699163:ownerSaid`
 
 ### 2026-10-22: he begins to think hoses should go under things like pipes
+
+**REPLACED** by his words of 2026-10-23, 3:41 AM PST, "hoses stay above ground".
 
 > Do we need to give up on this and just have hoses go under like pipes? I'm beginning to think so.
 
@@ -1618,6 +1628,8 @@ as the ledger recorded it, on the ticket PIPE_LEVELLING_BUILD_WATER_FINDS_ITS_LE
 
 ### 2026-10-20: the pump has one port per side for a pipe or a hose
 
+**REPLACED (that a solid pipe needs one of the pump's ports; only a hose joins at one of the four sides, a solid pipe only has to be adjacent)** by his words of 2026-10-20, 8:32 PM PST, "a hose joins a pump at one of four sides; a solid pipe only needs to be adjacent".
+
 > FlowWorks bars → One port per side, either kind
 
 as the ledger recorded it, on the ticket FLOWWORKS_PUMP_PORTS_REBUILD_ONE_PER_SIDE, 2026-10-20, 6:21 PM PST, `ledger:OWNER:1792545717339815093:byCard`; also in `digging_water_and_pits.md`
@@ -1629,6 +1641,8 @@ as the ledger recorded it, on the ticket FLOWWORKS_PUMP_PORTS_REBUILD_ONE_PER_SI
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/flowworks_pipes_across_pits_design_2026-10-20.md:267.1`; also in `digging_water_and_pits.md`
 
 ### 2026-10-20: pipes cross pits and bridges only on supports with saggy hose
+
+**REPLACED (that a pipe cannot be built in a pit without supports and that digging a pit destroys it; the pipe now follows the dug floor (decks still refuse it and the pipe poles stay))** by his words of 2026-11-30, 5:09 PM PST, "a pipe follows the dug floor and climbs the pit wall".
 
 > Pipes get a version of the power pole: supports that provide a somewhat saggy hose between them. Same mechanics, just much thicker and less flexible. Same art variation. Otherwise conduit does not cross bridges or moats or pits without this. Can't build there. Digging a pit destroys them.
 
@@ -1848,6 +1862,8 @@ as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/validation_wa
 
 ### 2026-10-04: choose the art style of poles, reels, hoses and cables when building
 
+**REPLACED (that one connected run is always a single art style; the style button now also reaches this item alone)** by his words of 2026-11-22, 5:18 PM PST, "the style button reaches this item, all connected or whole map".
+
 > I'm starting to feel that the configuration setting approach for artstyle is getting in the way. I think we should just build different art renderings of these buildings as options when you build them. A single build menu should allow the player to select between these four art styles for the poles, hose reels, hoses, and cables somehow. We need to think carefully how the user would select the art style for a particular conduit run. Obviously a single connected run of conduit no matter how large would be a single art style. Please do a design pass now on how we can get this done.
 
 as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimMandrake/messyconduit_style_per_build_design.md:7.w1`; also in `art_and_look.md`, `the_game.md`
@@ -1914,11 +1930,15 @@ as the ledger recorded it, on the ticket MESSY_CONDUIT_MOD_1, 2026-10-02, 1:23 P
 
 ### 2026-10-02: hung wires and quick flexible pipe to steal liquids
 
+**REPLACED (that the flexible piping may be part of the cable mod; hoses belong to FlowWorks)** by his words of 2026-10-10, 2:39 PM PST, "hoses belong to FlowWorks, Gimme Some Slack is only about electricity".
+
 > At the same time, evaluate the subscribed but inactive mod Power Poles Extended. Perhaps it wouldn't be much more to add suspended wires of similar graphic that allow players to string out power over larger distances? Perhaps to their theft-based pumping equipment? BTW, we're likely going to repurpose all this to make what looks like "flexible piping" that can quickly be installed and de-installed to steal someone's liquids into tanks on the ship. So maybe that's actually part of this mod too? Your advice welcome.
 
 as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/RimMandrake/power_poles_and_flexible_pipe_assessment_2026-10-02.md:7.q122`; also in `trade_fuel_and_water.md`, `the_ship.md`
 
 ### 2026-10-02: flexible piping may be part of the messy conduit mod
+
+**REPLACED** by his words of 2026-10-10, 2:39 PM PST, "hoses belong to FlowWorks, Gimme Some Slack is only about electricity".
 
 About: He was speaking of flexible piping.
 
@@ -1967,6 +1987,8 @@ About: He was speaking of the drawn cords of the messy conduit.
 as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/RimMandrake/messy_conduit_design_2026-10-02.md:522.w1`
 
 ### 2026-10-02: wires as decoration that bend, sway in wind and loop round trunks
+
+**REPLACED (that the wires drawn over conduits sway in the wind; only the wires of power poles sway)** by his words of 2026-11-16, 6:48 AM PST, "only power pole wires sway in the wind, never conduit wiring".
 
 > I had wondered if we could actually have little drawn wires decoratively put over otherwise-invisible-conduits as usual. So the visible wires would only be aesthetic. In theory then the drawer could be very smart and have them bend around corners and do other multi-cell-physics things to look even more realistic, depending on how difficult that is. Swaying in the wind would be amazing, or looping around tree trunks or poles. Things like that. Assess that as even realistic or possible, given that art can be anything. We certainly wouldn't want annoying clipping issues.
 

@@ -1,51 +1,50 @@
 # His own words: sound
 
-40 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+39 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 50: 2026-12-23: the Narrator's voice is dry, exact and old
-- line 60: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
-- line 70: 2026-12-23: Watchers warn with a soft sound from the danger's side
-- line 80: 2026-12-19: original sound samples may be used as they are or remixed
-- line 90: 2026-12-18: the Tribes look and sound like canon Tusken
-- line 98: 2026-12-17: use the master sound archive on Archmagi freely
-- line 104: 2026-12-01: the new R2-D2 sound re-creations are off the charts amazing
-- line 110: 2026-12-01: try new sounds like R2D2's, in various states of agitation and mood
-- line 116: 2026-12-01: the droid sound sheets are excellent; strip out the background noise
-- line 124: 2026-12-01: first make sounds like real Star Wars droids, emotions much later
-- line 130: 2026-11-25: a large library of realistic Star Wars inspired sounds for every droid model
-- line 136: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
-- line 146: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
-- line 154: 2026-11-09: droid voices draw on canon Star Wars sounds and our synthesis
-- line 164: 2026-11-09: Star Wars sounds are the goal, droid voices come first
-- line 170: 2026-11-09: rich ambient sound for many biomes
-- line 176: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
-- line 182: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
-- line 188: 2026-10-03: base game sounds for now, sound work comes later
-- line 194: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
-- line 202: 2026-09-29: the sound of heat follows the camera
-- line 208: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
-- line 214: 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
-- line 222: 2026-09-24: psychic storms become disturbances in the Force
-- line 228: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
-- line 236: 2026-09-22: trees that hum at different pitches as you walk through the grove
-- line 242: 2026-09-22: the hum of the trees may be attached to the camera
-- line 250: 2026-09-22: different trees hum at slightly different frequencies
-- line 258: 2026-09-18: the ship sounds like huge ancient bronze that breathes and booms
-- line 266: 2026-09-16: the mod of the lights also carries background sounds
-- line 274: 2026-09-01: take over all the sounds of the creatures
-- line 280: 2026-08-31: sonic weapons stay few now and grow later
-- line 286: 2026-08-11: the ion blaster's sound and look are not impressive
-- line 294: 2026-08-06: the Star Wars Themed Sounds are fully accepted
-- line 300: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 308: date not recorded: the loomu sits in water and sings out what it hears
-- line 316: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
-- line 322: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
-- line 330: date not recorded: screams in combat should be shocking to hear
-- line 338: date not recorded: each bird of the Fever Wood makes its own noise
+- line 49: 2026-12-23: the Narrator's voice is dry, exact and old
+- line 59: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+- line 69: 2026-12-23: Watchers warn with a soft sound from the danger's side
+- line 79: 2026-12-19: original sound samples may be used as they are or remixed
+- line 89: 2026-12-18: the Tribes look and sound like canon Tusken
+- line 97: 2026-12-17: use the master sound archive on Archmagi freely
+- line 103: 2026-12-01: the new R2-D2 sound re-creations are off the charts amazing
+- line 109: 2026-12-01: try new sounds like R2D2's, in various states of agitation and mood
+- line 115: 2026-12-01: the droid sound sheets are excellent; strip out the background noise
+- line 123: 2026-12-01: first make sounds like real Star Wars droids, emotions much later
+- line 129: 2026-11-25: a large library of realistic Star Wars inspired sounds for every droid model
+- line 135: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 145: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
+- line 153: 2026-11-09: droid voices draw on canon Star Wars sounds and our synthesis
+- line 163: 2026-11-09: Star Wars sounds are the goal, droid voices come first
+- line 169: 2026-11-09: rich ambient sound for many biomes
+- line 175: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
+- line 181: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
+- line 187: 2026-10-03: base game sounds for now, sound work comes later (REPLACED)
+- line 195: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
+- line 203: 2026-09-29: the sound of heat follows the camera
+- line 209: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
+- line 215: 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
+- line 223: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+- line 231: 2026-09-22: trees that hum at different pitches as you walk through the grove
+- line 237: 2026-09-22: the hum of the trees may be attached to the camera
+- line 245: 2026-09-22: different trees hum at slightly different frequencies
+- line 253: 2026-09-18: the ship sounds like huge ancient bronze that breathes and booms
+- line 261: 2026-09-16: the mod of the lights also carries background sounds
+- line 269: 2026-09-01: take over all the sounds of the creatures
+- line 275: 2026-08-31: sonic weapons stay few now and grow later
+- line 281: 2026-08-11: the ion blaster's sound and look are not impressive
+- line 289: 2026-08-06: the Star Wars Themed Sounds are fully accepted
+- line 295: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 303: date not recorded: the loomu sits in water and sings out what it hears
+- line 311: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+- line 317: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
+- line 325: date not recorded: screams in combat should be shocking to hear
+- line 333: date not recorded: each bird of the Fever Wood makes its own noise
 
 ### 2026-12-23: the Narrator's voice is dry, exact and old
 
@@ -187,6 +186,8 @@ as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/RimMandrake/w
 
 ### 2026-10-03: base game sounds for now, sound work comes later
 
+**REPLACED (that the sound work has not started and base game sounds are enough for now; the sound work goes on, with the droid voices first)** by his words of 2026-11-09, 12:00 PM PST, "Star Wars sounds are the goal, droid voices come first".
+
 > Just use vanilla for now, don't even bother retuning. We haven't really started all the sound work yet, and that's ok.
 
 as the ledger recorded it, on the ticket SOUND_SOURCING_ROUTE_1, 2026-10-03, 8:06 AM PST, `ledger:OWNER:1791039981426194997:ownerSaid`
@@ -218,12 +219,6 @@ About: He was speaking of the floor of the Twilight Sea.
 > the shadow of the whale-analog leads to eerie booming sounds and little light... animals freak out... and then it starts raining detritus, parasites, barnacle analogs with glowing bits in them like gems. and the whole ecosystem goes into overdrive and starts eating them at great speed.
 
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:307.1`; also in `biome_twilight_sea.md`, `creatures.md`
-
-### 2026-09-24: psychic storms become disturbances in the Force
-
-> Make a ticket in the background to convert the psychic assault storms event that frequent rimworld sound be converted to disturbances in the force in rim star wars.
-
-as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/FORCE_DISTURBANCE_REFLAVOR_1.md:3.w1`; also in `technology_and_arms.md`
 
 ### 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
 

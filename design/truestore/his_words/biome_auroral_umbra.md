@@ -64,6 +64,8 @@ as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/Jawa/worldbui
 
 ### 2026-08-30: yes to the frozen flesh dungeon of the Assailants
 
+**REPLACED (the place, the frozen complex deep in the Umbra; it lies beneath the propane lake)** by his words of 2026-09-07, 9:12 PM PST, "the War Lab lies beneath the propane lake on the night side".
+
 About: Said of the plan for a frozen complex deep in the Umbra, which opens only by a thaw.
 
 > All of this! :)

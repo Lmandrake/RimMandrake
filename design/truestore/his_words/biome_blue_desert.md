@@ -112,6 +112,8 @@ as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/s
 
 ### 2026-10-04: The false vapaad moves to the Propane Lakes
 
+**REPLACED (that the creature of picture B lives in the Propane Lakes; that it is not a vaapad stays)** by his words of 2026-10-06, 6:24 AM PST, "the ulkhoss is dropped".
+
 About: Picture B in the vapaad row of the Blue Desert sheet.
 
 > Option B is a FANTASTIC creature to move to the Propane Lakes biome, but it's simply not a vapaad (canon creature)... keep Option B in the Propane Lakes.

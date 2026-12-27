@@ -11,38 +11,38 @@ Read this list, then each text that concerns your job, at its line.
 - line 67: 2026-12-22: Miasma: the rite that recalls old machines goes
 - line 77: 2026-12-22: Miasma: the five strange traits go
 - line 87: 2026-12-22: Miasma: no power from rotting food
-- line 97: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
-- line 111: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 121: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
-- line 129: 2026-11-10: extra power comes when chance allows, from waste at hand
-- line 137: 2026-11-10: abundance forces choices between competing worthwhile opportunities
-- line 145: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
-- line 153: 2026-10-16: the salt line of the Miasma stays a water source
-- line 159: 2026-10-16: the braskeen is awesome
-- line 165: 2026-10-16: more pictures like E, the others are too symmetric
-- line 173: 2026-10-08: the silk moth is ours and is named Liliana
-- line 181: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
-- line 189: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
-- line 195: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
-- line 201: 2026-09-23: the game is not long enough to watch a leviathan grow
-- line 209: 2026-09-23: the rainbow blooms are very beautiful and hopeful
-- line 217: 2026-09-23: Miasma plants are strangely beautiful but a little sick
-- line 225: 2026-09-21: plants of the wet biomes always grow ten times faster
-- line 233: 2026-09-18: the island seat is a prison colony for violent offenders
-- line 241: 2026-09-12: hunting young in open water is not remembered
-- line 249: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
-- line 257: 2026-09-10: keep the giant ambush frog, with new name and alien art
-- line 265: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 273: date not recorded: an expensive oil that restores beauty, a glaze and a balm
-- line 281: date not recorded: a huge whale with alligator skin that stares, then snaps
-- line 289: date not recorded: another gain of similar theme replaces the tide sense
-- line 297: date not recorded: the tide sense is useless for most of the game and goes
-- line 305: date not recorded: plants inspired by real meat-eating plants are added
-- line 313: date not recorded: the young love you but live only in water
-- line 321: date not recorded: the young often tame themselves when no one harms them
-- line 329: date not recorded: the giant sometimes comes with stranded young
-- line 337: date not recorded: a not-so-gentle giant is befriended through its stuck young
-- line 345: date not recorded: out of muck and stink, rebirth, maybe
+- line 97: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies (REPLACED)
+- line 113: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 123: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
+- line 131: 2026-11-10: extra power comes when chance allows, from waste at hand
+- line 139: 2026-11-10: abundance forces choices between competing worthwhile opportunities
+- line 147: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
+- line 155: 2026-10-16: the salt line of the Miasma stays a water source
+- line 161: 2026-10-16: the braskeen is awesome
+- line 167: 2026-10-16: more pictures like E, the others are too symmetric
+- line 175: 2026-10-08: the silk moth is ours and is named Liliana
+- line 183: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+- line 191: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
+- line 197: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+- line 203: 2026-09-23: the game is not long enough to watch a leviathan grow
+- line 211: 2026-09-23: the rainbow blooms are very beautiful and hopeful
+- line 219: 2026-09-23: Miasma plants are strangely beautiful but a little sick
+- line 227: 2026-09-21: plants of the wet biomes always grow ten times faster
+- line 235: 2026-09-18: the island seat is a prison colony for violent offenders
+- line 243: 2026-09-12: hunting young in open water is not remembered
+- line 251: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
+- line 259: 2026-09-10: keep the giant ambush frog, with new name and alien art
+- line 267: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 275: date not recorded: an expensive oil that restores beauty, a glaze and a balm
+- line 283: date not recorded: a huge whale with alligator skin that stares, then snaps
+- line 291: date not recorded: another gain of similar theme replaces the tide sense
+- line 299: date not recorded: the tide sense is useless for most of the game and goes
+- line 307: date not recorded: plants inspired by real meat-eating plants are added
+- line 315: date not recorded: the young love you but live only in water
+- line 323: date not recorded: the young often tame themselves when no one harms them
+- line 331: date not recorded: the giant sometimes comes with stranded young
+- line 339: date not recorded: a not-so-gentle giant is befriended through its stuck young
+- line 347: date not recorded: out of muck and stink, rebirth, maybe
 
 ### 2026-12-22: Miasma: the sea surges on every map, inland too
 
@@ -95,6 +95,8 @@ The option "Power from rotting food" said: The decay cell makes power from rot. 
 a card answer, 2026-12-22, 6:46 AM PST, `toolu_01BsVi57JS3XXcBkVWxh7KG3#2`
 
 ### 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
+
+**REPLACED (that an unharmed baby cannot grow tame; he called that a mistake: it can tame itself if it is not mistreated)** by his words of 2026-12-22, 11:31 AM PST, "several stranded reefback calves; carried to the water, they turn friendly".
 
 Asked: THE MIASMA (4 of 23): the sea walks in, leaves junk and a crying baby sea monster, and goes home. The surge, the junk, the baby, its mother and the haze all stay. Which extras around the baby and its mother do you want switched OFF?
 

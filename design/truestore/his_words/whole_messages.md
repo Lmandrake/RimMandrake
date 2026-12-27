@@ -64,6 +64,8 @@ typed, 2026-12-24, 10:52 AM PST, `S20261224T185255Z-c005`
 
 ### 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology
 
+**REPLACED (that it is open whether to repaint the base game's ancient things or to shut them off; they are shut off and our own places take their stead)** by his words of 2026-12-24, 3:28 PM PST, "shut off the base game's ancient things and make our own places".
+
 > [Image #9] This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve. I should say this now, even though it's about the Ship rather than this place: The Ship is WILLFUL and will deeply care when you "add things to it." Adding old Rakatan tech is seen as wonderful and helpful, restoring its "wounds." The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own). (continuing walk)
 
 typed, 2026-12-24, 10:24 AM PST, `S20261224T182438Z-b428`
@@ -111,6 +113,8 @@ typed, 2026-12-23, 4:45 PM PST, `S20261224T004511Z-bec1`
 typed, 2026-12-22, 10:04 PM PST, `S20261223T060427Z-b837`
 
 ### 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+
+**REPLACED (the name High Winds; the mod is called Windswept)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
 
 About: He gave his notes from the walk of the Moving Dunes review map.
 
@@ -219,6 +223,8 @@ typed, 2026-12-01, 11:34 AM PST, `typed:ff7611bb:453`
 typed, 2026-12-01, 8:25 AM PST, `typed:d30db942:323`
 
 ### 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+
+**REPLACED (that the wind is made in the fire and air mod; Windswept owns all wind)** by his words of 2026-12-22, 10:34 AM PST, "Windswept owns all wind; Ignition is fire, flame and smoke".
 
 > For the fountain, the frozen one looks silly... A frozen fountain looks more like this please. [Image #1] Now, I note that there is generally good viscosity/mass relationships. Chemfuel should be less viscous than water and lighter too. Tar looks great, including when it's burning. Though we need to improve how the fire actually looks. Even moreso for the chemfuel. Though I DO love how the flickering adds together at the top of the fountain currently. In all of them, the little trickle of water pouring out the bottom looks dorky, it should be a V shape of tapering water coming out and down. I wonder how they will also look at different water supply levels. It would be hilarious to have a massive fountain shooting up from a huge pump... and we likely want to set a "maximum head" you can choose so your fountain doesn't go ballistic in powerful colony networks. The top of the tar was truncated oddly, I don't know if that matters or not. The water gusting to one side looks somewhat ok, but there are discontinuities and the top jet vapor seems to simply go away upon the return down. Again not sure if that is just illustrative or an actual bug to fix, your call there. The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere. Nice job, keep improving and going!
 
@@ -409,6 +415,8 @@ typed, 2026-08-11, 4:28 PM PST, `typed:windows:1786490888164`
 typed, 2026-08-11, 2:34 PM PST, `typed:windows:1786484040185`
 
 ### 2026-08-11: the ship gives Jawas production; droids are repaired, never built
+
+**REPLACED (that the Jawa cannot build any droid from scratch: they can build the body of the basic repair droid, with an imported brain)** by his words of 2026-12-01, 11:57 AM PST, "Jawas can build the basic repair droid's body; the brain is imported".
 
 > Agreed on a few rare tools act as keys to gates (likely repairing major ship functions). Jawa should also be able to make makeshift weapons themselves at the get-go as well, as well as some melee. Everything else the ship will enable them to start producing given time... that's why this is such an unusual moment for them. They're not used to having production capability, just resale. Yes, record these concepts. For the droid factory, I'm wondering if there are any droid PARTS that they can start to manufacture that we want to leave in to the factory, but we can't make new droids wholesale? That might allow us to still be repairing droids, fixing things, and honoring the "neutral droids gave us tech to better tend our droids" as a quest reward while still not being able to build them from scratch. Remember we also decided each needs a droid brain that's supposed to be heavily reliant on (rare) loot, battle scavenging, or quest rewards. And now in battle droids tend to blow up, making it even rarer for a brain to survive. I will keep RimAtomics offline as a resource, not an installed mod. I wonder how we could efficiently pair down the droid #? How about we flag that as a to-do item for when we have RimBridge working, so you can use debug actions to spawn them all in a nice grid for me to evaluate without manually clicking through them painfully as I do now.
 

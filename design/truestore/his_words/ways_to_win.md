@@ -12,7 +12,7 @@ The option "The scan comes just before the drop" said: Why: both stay true, and 
 
 a card answer, 2026-12-26, 8:03 PM PST, `toolu_01KeZ6nHVRZjj7L8gCzHSauq#1`; also in `the_road_to_the_war_lab.md`
 
-### 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
+### 2026-12-26: the bomb destroys the War Lab completely, as Archon wishes; the ship's own scans show the star drive
 
 Asked: In October you picked that the ship's great weapon can strike the War Lab from outside. The lab is lost with everything in it, and nobody has to enter. Does that stay as an ending?
 

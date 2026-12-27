@@ -21,38 +21,38 @@ Read this list, then each text that concerns your job, at its line.
 - line 167: 2026-10-07: the Gorrameth is cut from the Fever Wood
 - line 175: 2026-10-02: none of the ideas for the Fever Wood
 - line 183: 2026-09-25: dianoga are just that hard to take, not special
-- line 191: 2026-09-23: buildable lures of chained prey draw one enemy or both
-- line 199: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
-- line 205: 2026-09-23: many kinds of tentacles, all of one great elder being
-- line 213: 2026-09-23: three kinds of sap-suckers, each with a different defense
-- line 221: 2026-09-23: creatures that drink sugary sap and defend themselves
-- line 229: 2026-09-23: the trees hold each other up and cannot fall
-- line 237: 2026-09-23: no Star Wars thing put in only because it might fit
-- line 245: 2026-09-23: it is tough, so it is imprisoned and not farmed
-- line 253: 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
-- line 259: 2026-09-23: train it outside the tank; it may flee, settle or attack
-- line 267: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
-- line 273: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
-- line 281: 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
-- line 289: 2026-09-23: first a complete roster of our own, then Star Wars additions
-- line 297: 2026-09-23: the radioactive charge can be made from uranium
-- line 305: 2026-09-23: poison or radioactive matter in the water suppresses it for days
-- line 313: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
-- line 319: 2026-09-23: too big for the screen; it can be driven off, never killed
-- line 327: 2026-09-23: the beast under the pools is too big for the screen
-- line 335: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
-- line 343: 2026-09-22: the hives are dungeons with gross insect symbiosis inside
-- line 351: 2026-09-21: plants of the wet biomes always grow ten times faster
-- line 359: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
-- line 365: 2026-09-10: the small butterflies move to the jungle
-- line 373: 2026-09-07: the Fever Wood horror emerges only for the plot
-- line 381: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
-- line 389: date not recorded: The porter tentacle is more slender and delicate than others
-- line 397: date not recorded: Some birds of the Fever Wood steal items
-- line 405: date not recorded: A rare tentacle comes up and places an item
-- line 413: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
-- line 421: date not recorded: each bird of the Fever Wood makes its own noise
-- line 429: date not recorded: a nearby companion has a fair chance to save the grabbed
+- line 191: 2026-09-23: buildable lures of chained prey draw one enemy or both (REPLACED)
+- line 201: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
+- line 207: 2026-09-23: many kinds of tentacles, all of one great elder being
+- line 215: 2026-09-23: three kinds of sap-suckers, each with a different defense
+- line 223: 2026-09-23: creatures that drink sugary sap and defend themselves
+- line 231: 2026-09-23: the trees hold each other up and cannot fall
+- line 239: 2026-09-23: no Star Wars thing put in only because it might fit
+- line 247: 2026-09-23: it is tough, so it is imprisoned and not farmed
+- line 255: 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
+- line 261: 2026-09-23: train it outside the tank; it may flee, settle or attack
+- line 269: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+- line 275: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+- line 283: 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
+- line 291: 2026-09-23: first a complete roster of our own, then Star Wars additions
+- line 299: 2026-09-23: the radioactive charge can be made from uranium
+- line 307: 2026-09-23: poison or radioactive matter in the water suppresses it for days
+- line 315: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
+- line 321: 2026-09-23: too big for the screen; it can be driven off, never killed
+- line 329: 2026-09-23: the beast under the pools is too big for the screen
+- line 337: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
+- line 345: 2026-09-22: the hives are dungeons with gross insect symbiosis inside
+- line 353: 2026-09-21: plants of the wet biomes always grow ten times faster
+- line 361: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
+- line 367: 2026-09-10: the small butterflies move to the jungle
+- line 375: 2026-09-07: the Fever Wood horror emerges only for the plot
+- line 383: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
+- line 391: date not recorded: The porter tentacle is more slender and delicate than others
+- line 399: date not recorded: Some birds of the Fever Wood steal items
+- line 407: date not recorded: A rare tentacle comes up and places an item
+- line 415: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
+- line 423: date not recorded: each bird of the Fever Wood makes its own noise
+- line 431: date not recorded: a nearby companion has a fair chance to save the grabbed
 
 ### 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
 
@@ -189,6 +189,8 @@ About: The ticket is the imprisoned dianoga of the Fever Wood.
 as the ledger recorded it, on the ticket FEVERWOOD_DIANOGA_PRISON_1, 2026-09-25, 8:46 PM PST, `ledger:OWNER:2026-09-26T03:46:29Z@67:ownerSaid`; also in `creatures.md`
 
 ### 2026-09-23: buildable lures of chained prey draw one enemy or both
+
+**REPLACED** by his words of 2026-12-22, 6:34 AM PST, "Fever Wood: the whole ant hive and all ant parts go".
 
 About: He was speaking of the two raiding enemies of the Fever Wood.
 

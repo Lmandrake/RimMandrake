@@ -55,19 +55,19 @@ Read this list, then each text that concerns your job, at its line.
 - line 412: 2026-09-11: diving gets its interaction and its first content now
 - line 418: 2026-09-10: the Cathedral hides its heat in the waters of the Scald
 - line 426: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
-- line 432: 2026-09-07: the dark tower in the volcanic lake near the Scald
-- line 438: 2026-09-07: look like ocean, yet let you land underwater
-- line 446: 2026-09-07: rivers flow as the lore says; the map only adapts
-- line 454: 2026-09-07: the Scald lies high; the map draws it low by necessity
-- line 460: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 466: 2026-08-25: the Scald is a crater ocean and stays a circle
-- line 472: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
-- line 478: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
-- line 484: 2026-08-15: boiling rain and boiling surface water are worth keeping
-- line 492: date not recorded: the Scald's steam kills the unprotected in under two days
-- line 500: date not recorded: leggy guardians like wild brittlestars believe they defend the Walker
-- line 508: date not recorded: the boiling Scald is not the biome of the other seas
-- line 516: date not recorded: the Spire is a thin black needle above the Scald
+- line 432: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
+- line 442: 2026-09-07: look like ocean, yet let you land underwater
+- line 450: 2026-09-07: rivers flow as the lore says; the map only adapts
+- line 458: 2026-09-07: the Scald lies high; the map draws it low by necessity
+- line 464: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 470: 2026-08-25: the Scald is a crater ocean and stays a circle
+- line 476: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
+- line 482: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
+- line 488: 2026-08-15: boiling rain and boiling surface water are worth keeping
+- line 496: date not recorded: the Scald's steam kills the unprotected in under two days
+- line 504: date not recorded: leggy guardians like wild brittlestars believe they defend the Walker
+- line 512: date not recorded: the boiling Scald is not the biome of the other seas
+- line 520: date not recorded: the Spire is a thin black needle above the Scald
 
 ### 2026-12-23: the Scald shore: the steam sets the clock and the pools are the prize
 
@@ -265,7 +265,7 @@ as the ledger recorded it, on the ticket LACQUER_PRESS_REWIRE_BILL_PLUS_RIGHT_CL
 
 ### 2026-10-10: one building in the mountains, visible from the Scald's great lake
 
-About: From his notes on the Spire and the War Lab, it seems these two are meant.
+About: He was asked whether the Spire and the dark tower of the Scald are one building.
 
 > They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald
 
@@ -430,6 +430,10 @@ as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbui
 as the ledger recorded it, on the ticket RUST_CATHEDRAL_SCALD_HISTORY_1, 2026-09-10, 9:22 AM PST, `ledger:events:2026-09-10T16:22:51Z@6961:ownerSaid`; also in `biome_rust_cathedral.md`, `deep_history.md`
 
 ### 2026-09-07: the dark tower in the volcanic lake near the Scald
+
+**REPLACED (that the dark tower rises from the volcanic lake; it stands in the mountains, visible from the lake)** by his words of 2026-10-10, 1:00 PM PST, "one building in the mountains, visible from the Scald's great lake".
+
+**REPLACED (that the tower has fierce defenses; it has no guards)** by his words of 2026-12-26, 7:34 PM PST, "the military mind in the Spire judges the crew while the fire climbs".
 
 > the nearby lab concept has been reborn as the dark tower that rises from the volcanic lake near the Scald. That was the ground-based high command of the Rakatan and has control systems for the Rust Cathedral in it as well as fierce defenses... as well as ocular warped assailants that have pressed their way inside. A different dungeon with similar theme.
 

@@ -74,9 +74,9 @@ Read this list, then each text that concerns your job, at its line.
 - line 601: 2026-09-06: raid this biome for its contents, merge it with its neighbours
 - line 609: 2026-09-06: an energy-rich fungus may give chemfuel if it is harvested
 - line 617: 2026-09-02: spores are not magical, just particles
-- line 623: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
-- line 629: 2026-08-22: the fungus drinks from the air; no rivers on the terminator
-- line 637: date not recorded: the solvent pit grows full of slime, then is cleaned
+- line 623: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes (REPLACED)
+- line 631: 2026-08-22: the fungus drinks from the air; no rivers on the terminator
+- line 639: date not recorded: the solvent pit grows full of slime, then is cleaned
 
 ### 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
 
@@ -621,6 +621,8 @@ as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/concepts/TheR
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:TheRot/WORDS:22.0`; also in `the_ship.md`
 
 ### 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
+
+**REPLACED (that the Horror Wastes are a belt of land on the night side)** by his words of 2026-12-01, 10:52 AM PST, "the Horror Wastes belt is gone; its two outposts stay".
 
 > as we go from hot to cold over the terminator, we pass through the mycoid layer, then pass into the horror wastes
 
