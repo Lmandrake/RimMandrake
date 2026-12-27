@@ -620,6 +620,27 @@ def t_the_switch_stops_every_act(self):
     self.assertIn("off by", read(self.d, "ok.json"))
 
 
+def t_the_real_readers_ask_the_switch(self):
+    """`off` and `away` of real_fx, against a switch store that holds only the stops named here."""
+    stopped = []
+    ctl = types.ModuleType("control")
+    ctl.blocked = lambda spec: "stopped" if spec in stopped else None
+
+    def runner(a, *r, **k):
+        return subprocess.CompletedProcess(a, 0, "inactive\n", "")
+    for sub in ("pending", "active"):
+        os.makedirs(os.path.join(self.d, "artpipe", sub))
+    open(os.path.join(self.d, "artpipe", "throughput.jsonl"), "w").close()
+    with unittest.mock.patch.dict(sys.modules, {"control": ctl}), unittest.mock.patch.object(W, "DATA", self.d):
+        fx = W.real_fx(runner, act=False)
+        self.assertFalse(fx["off"]())
+        self.assertFalse(fx["away"]()["covered"])
+        stopped.append({"family": "job_watch"})
+        self.assertTrue(fx["off"](), "./pipe off family:job_watch")
+        stopped[:] = [{"unit": "rm-art-away.service"}]
+        self.assertTrue(fx["away"]()["covered"], "a ./pipe stop of Guardian's drawing service")
+
+
 def t_monolith_is_never_reached(self):
     argv, seen_machines = [], []
     old_sq = sys.modules.get("shared_queue")
@@ -749,6 +770,7 @@ def main():
               t_a_blind_look_is_said,
               t_a_dead_daemon_is_started_once,
               t_the_switch_stops_every_act,
+              t_the_real_readers_ask_the_switch,
               t_monolith_is_never_reached,
               t_a_person_reads_the_record,
               t_a_repeated_sleep_marks_the_end_wrong,

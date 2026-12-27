@@ -44,6 +44,8 @@ def t_record_takes_the_clock_time():
     line = json.loads(open(p).read().splitlines()[0])
     check(line["t"] == 1796436000.0 and line["at"].endswith(" PST"),
           "record: the time is the command's clock, in Pacific (%s)" % line.get("at"))
+    check(line["at"] == "2026-12-04 6:00 PM PST",   # 2026-12-05 02:00 UTC
+          "record: the date and the hour are the Pacific ones (%s)" % line.get("at"))
     check(line["decision"] == "restart now" and line["reason"] == "quiet moment"
           and line["not_read"] == "the Ignition log" and line["next"] == "read it",
           "record: all four parts are kept (%s)" % rec)
