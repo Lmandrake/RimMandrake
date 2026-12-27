@@ -3084,9 +3084,9 @@ def _kept_idle(tree):
         return False
 
 
-def _drop_extra_kept(root, keep_none=False):
+def _drop_extra_kept(root, keep_none=False, idle_only=False):
     """Remove each kept tree under `root` that this machine's settings do not keep: a slot tree past kept_n(), the
-    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV), and a tree that nothing used for a week (_kept_idle); keep_none: every check tree there. A held tree stays (its flock is tried, never waited
+    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV), and a tree that nothing used for a week (_kept_idle; idle_only: these alone); keep_none: every check tree there. A held tree stays (its flock is tried, never waited
     for). A publish that ran without the machine's settings makes such a tree, and a kept tree stays for good, so on
     SteveDesktop's 80 GB disk the owner's one check tree (card of 2026-11-29) became two again on 2026-11-30."""
     keep = {CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())}
@@ -3100,7 +3100,7 @@ def _drop_extra_kept(root, keep_none=False):
             (n.startswith(CHECKTREE_PREFIX + "kept-") and n not in keep) or \
             (n == TEXT_LANE and text_in_slot()) or (is_text_lane_name(n) and n not in keep_text)
         p = os.path.join(root, n)
-        extra = extra or (n.startswith(CHECKTREE_PREFIX) and _kept_idle(p))
+        extra = (extra and not idle_only) or (n.startswith(CHECKTREE_PREFIX) and _kept_idle(p))
         if not extra or n.endswith(".lock") or not os.path.isdir(p):
             continue
         try:
@@ -3149,7 +3149,7 @@ def _take_lane(top, gitdir, lane):
     except OSError as e:
         return None, None, "the %s trees' folder could not be made: %s" % (lane, e)
     if root != gitdir:
-        _drop_extra_kept(root)
+        _drop_extra_kept(root, idle_only=True)       # a lane tree that the settings call extra may be in use between two lanes
     me = os.path.realpath(top)
     names = sorted((text_lane_name(i, lane) for i in range(text_n() if lane == TEXT_LANE else 1)),
                    key=lambda n: _kept_top_of(os.path.join(root, n)) != me)

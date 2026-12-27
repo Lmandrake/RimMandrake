@@ -800,14 +800,14 @@ def t_a_tree_left_in_the_default_root_is_removed():
 def t_a_kept_tree_that_no_lane_uses_is_removed():
     """Guardian ran the tip check until 2026-12-15; its 7.1 GB tree stood until ~/rmbig read 0 MB free on 2026-12-27."""
     root = Path(BASE, "machine-idle-kept")
-    saved = os.environ.get(KN_ENV)
-    os.environ[KN_ENV] = "1"
+    saved = {k: os.environ.get(k) for k in (KN_ENV, P.TEXT_IN_SLOT_ENV)}
+    os.environ.update({KN_ENV: "1", P.TEXT_IN_SLOT_ENV: "1"})      # Guardian's settings: a lane must not take the text tree away
 
     def tree(name, days):
         d = root / (P.CHECKTREE_PREFIX + name)
         (d / ".git").mkdir(parents=True)
         os.utime(d / ".git", (time.time() - days * 86400,) * 2)
-    for name, days in (("tip", 12), ("refresh", 6), ("kept-0", 0), ("recovery", 12)):
+    for name, days in (("tip", 12), ("refresh", 6), ("text", 1), ("kept-0", 0), ("recovery", 12)):
         tree(name, days)
     (root / (P.CHECKTREE_PREFIX + "half")).mkdir()          # being made: no .git yet, so its last use is not known
     (root / "other").mkdir()
@@ -821,10 +821,11 @@ def t_a_kept_tree_that_no_lane_uses_is_removed():
     finally:
         P.kept_root = was
         os.close(held)
-        os.environ.pop(KN_ENV) if saved is None else os.environ.__setitem__(KN_ENV, saved)
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
     have = sorted(n for n in os.listdir(root) if not n.endswith(".lock"))
-    check(have == sorted(["other"] + [P.CHECKTREE_PREFIX + n for n in ("refresh", "kept-0", "recovery", "half")]),
-          "a-kept-tree-that-no-lane-uses-is-removed: 12 days unused goes; 6 days, held, half made or not ours stays (%s)" % have)
+    check(have == sorted(["other"] + [P.CHECKTREE_PREFIX + n for n in ("refresh", "text", "kept-0", "recovery", "half")]),
+          "a-kept-tree-that-no-lane-uses-is-removed: 12 days unused goes; one in use, held, half made or not ours stays (%s)" % have)
 
 
 def t_a_clone_keeps_no_kept_tree_of_its_own():
