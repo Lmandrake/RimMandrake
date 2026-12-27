@@ -375,6 +375,11 @@ def t_maturation_page_15min_cadence_and_promises():
        LL.parse(v_line)["max_age_s"] >= 2700 and LL.parse(m_line)["max_age_s"] >= 2700 and LL.parse(h_line)["max_age_s"] == 3600,
        {"view": v_line, "md": m_line, "hour": h_line})
 
+    long_line = DM.moved(
+        "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md max_age=6h")
+    ok("deadman_check.moved preserves the maturation-page 6h promise",
+       LL.parse(long_line)["max_age_s"] == 21600, long_line)
+
 
 def t_stopped_count_makes_a_full_pass_every_ten_minutes():
     """a_stopped_count_makes_a_full_pass_at_most_every_ten_minutes: with the count of mods at once at 0 nothing can
