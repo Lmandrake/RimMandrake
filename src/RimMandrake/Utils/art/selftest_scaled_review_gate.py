@@ -9,6 +9,9 @@ import os
 import subprocess
 import sys
 import tempfile
+from functools import partial
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -96,6 +99,32 @@ def with_items(ctx, items):
 def failing(ctx, req):
     cs = G.run_gate(ctx if req == "15" else dict(ctx, skip_fresh=True))   # req 15 re-reads the whole art ledger: 15 s a call
     return [c for c in cs if c.req == req and not c.ok]
+
+
+def working_review_url(ctx, items):
+    class ReviewHandler(SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/?t=abc":
+                self.path = "/" + ctx["html_path"].name
+            super().do_GET()
+
+        def log_message(self, format, *args):
+            pass
+
+    ctx["html_path"].write_text(ctx["html"])
+    log = ctx["sheet_dir"] / f"{ctx['sheet_id']}.serve.log"
+    handler = partial(ReviewHandler, directory=ctx["sheet_dir"])
+    with HTTPServer(("127.0.0.1", 0), handler) as server:
+        log.write_text(f"http://localhost:{server.server_port}/?t=abc\n")
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            result = G.check_urls(ctx, items)
+            check(result.ok, f"req 10 passes: the served review link answers 200 ({result.problems})")
+        finally:
+            server.shutdown()
+            thread.join()
+            log.unlink()
 
 
 def main():
@@ -274,6 +303,7 @@ def main():
         check(not G.check_urls(ctx, items_).ok, "req 10 FAILS: the served link does not answer 200")
         (ctx["sheet_dir"] / f"{ctx['sheet_id']}.serve.log").unlink()
         check("UNMEASURED" in G.check_urls(ctx, items_).problems[0], "req 10 FAILS UNMEASURED: no serve log to read the link from")
+        working_review_url(ctx, items_)
         # req 11
         check(failing(dict(ctx, html=ctx["html"].replace("purge", "xx")), "11"), "req 11 FAILS: no purge control on the page")
         # a crashing check is a FAIL, never a pass

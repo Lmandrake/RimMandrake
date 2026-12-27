@@ -85,6 +85,7 @@ _sha = _h.sha256(b"not-really-a-png").hexdigest()
 check(sc["faces"] == {"south": _sha} and _put == [_sha], "stand-in bytes stored and keyed by sha")
 check(sc["kind"] == "donor" and sc["winner"] and not sc["ours"] and sc["label"].startswith("IN GAME"),
       "stand-in is the IN GAME donor column")
+check(not A.purgeable_col(sc), "the IN GAME stand-in cannot be purged")
 # a row whose IN GAME picture is a stand-in prefills the render named for it; a plain row keeps "what the game shows"
 _ren = {"letter": "A", "kind": "artpipe", "bound": True, "faces": {"south": "r"}}
 _std = dict(sc, letter="B")

@@ -32,7 +32,8 @@ def main():
         check(m is not None, f"{f.stem}: ITEMS block found")
         items = json.loads(m.group(1)) if m else []
         total_rows += len(items)
-        n = sum(1 for i in items if (i.get("scale") or {}).get("img"))
+        pictures = [(i.get("scale") or {}).get("img") for i in items]
+        n = sum(1 for picture in pictures if picture and (f.parent / picture).is_file())
         check(n > 0 or not items, f"{f.stem}: {n} of {len(items)} rows carry a scale panel picture")
     check(total_rows > 0, f"sanity probe: the built sheets carry {total_rows} rows in all")
     rgb, src = A.measure_ground("RM_LeaningScrub")
