@@ -1420,6 +1420,39 @@ def page_arguments(name, text_=None):
 
 
 # ------------------------------------------------------------------------------------------------- accept, explore
+_NAMED = {}     # file -> (its time and size, the module names it imports): one process asks for the same files many times
+
+
+def _imported_names(f):
+    """The module names that the source file F imports or loads by path, parsed once while its time and size stand."""
+    st = os.stat(f)
+    key = (st.st_mtime_ns, st.st_size)
+    if f in _NAMED and _NAMED[f][0] == key:
+        return _NAMED[f][1]
+    with _file(f, encoding="utf-8") as fh:
+        tree = ast.parse(fh.read(), f)
+    mods = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            mods.update(a.name for a in n.names)
+        elif isinstance(n, ast.ImportFrom):
+            mods.add(n.module or "")
+            mods.update((n.module + "." if n.module else "") + a.name for a in n.names)
+        elif isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+            fn = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
+            if fn in ("import_module", "__import__", "run_path", "spec_from_file_location"):
+                mods.add(n.args[0].value.replace("\\", "/").rsplit("/", 1)[-1].replace(".py", ""))
+            if fn == "spec_from_file_location":
+                # The location (`HERE / "x.py"`): its first argument is only the module's name, and a module read by
+                # its path alone went unread (WreckedMachines' validation.py, 2026-12-11).
+                for a in n.args[1:]:
+                    for c in ast.walk(a):
+                        if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value.endswith(".py"):
+                            mods.add(c.value.replace("\\", "/").rsplit("/", 1)[-1][:-3])
+    _NAMED[f] = (key, sorted(x for x in mods if x))
+    return _NAMED[f][1]
+
+
 def scene_imports(path, repo):
     """Return the repo files read by the import walk and any older layers they import."""
     out, seen, unreadable, todo = [], set(), [], [os.path.abspath(path)]
@@ -1430,30 +1463,11 @@ def scene_imports(path, repo):
             continue
         seen.add(f)
         try:
-            with _file(f, encoding="utf-8") as fh:
-                tree = ast.parse(fh.read(), f)
+            mods = _imported_names(f)
         except (OSError, UnicodeError, SyntaxError) as exc:
             unreadable.append(str(exc))
             continue
-        mods = set()
-        for n in ast.walk(tree):
-            if isinstance(n, ast.Import):
-                mods.update(a.name for a in n.names)
-            elif isinstance(n, ast.ImportFrom):
-                mods.add(n.module or "")
-                mods.update((n.module + "." if n.module else "") + a.name for a in n.names)
-            elif isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
-                fn = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
-                if fn in ("import_module", "__import__", "run_path", "spec_from_file_location"):
-                    mods.add(n.args[0].value.replace("\\", "/").rsplit("/", 1)[-1].replace(".py", ""))
-                if fn == "spec_from_file_location":
-                    # The location (`HERE / "x.py"`): its first argument is only the module's name, and a module read by
-                    # its path alone went unread (WreckedMachines' validation.py, 2026-12-11).
-                    for a in n.args[1:]:
-                        for c in ast.walk(a):
-                            if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value.endswith(".py"):
-                                mods.add(c.value.replace("\\", "/").rsplit("/", 1)[-1][:-3])
-        for m in sorted(x for x in mods if x):
+        for m in mods:
             parts = m.split(".")
             if parts[0] in ("scene", "scene_cond", "scene_core"):
                 continue

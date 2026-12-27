@@ -1078,6 +1078,26 @@ class RangeTests(unittest.TestCase):
             read = scene.scene_imports(str(mod / 'adapter.py'), root)[0]
             self.assertIn(os.path.abspath(str(mod / 'chains.py')), [os.path.abspath(p) for p in read])
 
+    def test_each_source_file_is_parsed_once_in_a_process(self):
+        """`range_live.py check Ignition` walked the imports of 13 scenes twice and parsed the same 120 files 3,018 times:
+        27 s a check, at every beat of two timers (2026-12-27). An edited file is parsed again."""
+        import ast, scene
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as root:
+            mod = Path(root, 'src', 'Mod')
+            mod.mkdir(parents=True)
+            for name, text in (('shared', 'X = 1\n'), ('one', 'import shared\n'), ('two', 'import shared\n'), ('late', '')):
+                (mod / (name + '.py')).write_text(text)
+            names = lambda got: sorted(Path(p).stem for p in got[0])
+            with patch.object(scene.ast, 'parse', wraps=ast.parse) as parse:
+                self.assertEqual(names(scene.scene_imports(str(mod / 'one.py'), root)), ['one', 'shared'])
+                self.assertEqual(names(scene.scene_imports(str(mod / 'two.py'), root)), ['shared', 'two'])
+                self.assertEqual(parse.call_count, 3)
+                (mod / 'shared.py').write_text('import late\n')
+                self.assertEqual(names(scene.scene_imports(str(mod / 'one.py'), root)), ['late', 'one', 'shared'])
+                (mod / 'shared.py').write_text('import (\n')
+                self.assertEqual(len(scene.scene_imports(str(mod / 'one.py'), root)[2]), 1)
+
     def test_need_reader_releases_only_its_own_bay(self):
         import range_live, json
         from datetime import datetime, timedelta, timezone
