@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BASE = Path(tempfile.mkdtemp(prefix="biome-export-", dir=os.path.expanduser("~/.cache")))
+BASE = Path(tempfile.mkdtemp(prefix="biome-export-"))
 ENV = dict(os.environ, HOME=str(BASE / "home"), RM_CLONE=str(BASE / "clone"), GIT_CONFIG_GLOBAL="/dev/null",
            GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 FILES = ["src/RimMandrake/Cauldron/a.txt", "src/Directory.Build.props", "src/Directory.Build.targets",
@@ -53,8 +53,13 @@ try:
     run("git", "init", "-q", "--bare", "-b", "main", str(BASE / "origin.git"))
     run("git", "clone", "-q", str(BASE / "origin.git"), str(BASE / "seed"))
     run("git", "clone", "-q", str(BASE / "origin.git"), str(BASE / "clone"))
+    # A symlink lets the exports live on another volume. The previous export must still survive cleanup.
+    export_store = BASE / "export-store"
+    export_store.mkdir()
+    tools.parent.mkdir()
+    tools.symlink_to(export_store, target_is_directory=True)
     other = tools / "cuisine-0123456789-v1"
-    other.mkdir(parents=True)
+    other.mkdir()
     kept = tools / "biomes-0000000000-v2"
     kept.mkdir()
     (kept / "KEEP").write_text("keep this\n")

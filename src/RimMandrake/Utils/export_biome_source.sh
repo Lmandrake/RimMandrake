@@ -9,6 +9,7 @@ set -euo pipefail
 clone=${RM_CLONE:-$HOME/rm/bench}
 root=$HOME/hansolo_tools
 mkdir -p "$root"
+root=$(readlink -f "$root")
 git -C "$clone" fetch -q origin
 sha=$(git -C "$clone" rev-parse --short=10 origin/main)
 # The export's shape is part of its name, so a wider path list never reuses a narrower export.
