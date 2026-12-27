@@ -525,6 +525,18 @@ def main() -> int:
         sc.shape(sl, True)
         check(not (sl / "sub/pic.png").exists() and (sl / "sub/b.txt").exists() and sc.is_slim(sl),
               "shape --slim leaves the media out again")
+        # media of the named folders alone: each of about ten runs a day wrote the whole 6 GB for a few pictures (2026-12-27)
+        rc, out = quiet(sc.main, ["shape", str(sl), "--media", "sub/deep"])
+        check(rc == 0 and (sl / "sub/deep/snd.wav").exists() and not (sl / "sub/pic.png").exists() and sc.is_slim(sl),
+              "shape --media brings back the media of the named folder alone, and the clone still reads as slim (%s)" % out.strip())
+        rc, out = quiet(sc.main, ["shape", str(sl), "--media", "./sub/pic.png"])
+        check(rc == 0 and (sl / "sub/pic.png").exists() and (sl / "sub/deep/snd.wav").exists() and (sl / "sub/b.txt").exists(),
+              "shape --media adds a named file and keeps what was brought before")
+        rc, out = quiet(sc.main, ["shape", str(sl), "--media", "sub/no_such"])
+        check(rc == 1 and not (sl / "sub/no_such").exists(), "shape --media refuses a path that git does not list")
+        check(not sh("git", "-C", str(sl), "status", "--porcelain"), "shape --media: git status reads clean")
+        sc.shape(sl, True)
+        check(not (sl / "sub/pic.png").exists() and sc.is_slim(sl), "shape --slim takes the named media away again")
         check(not sc.is_slim(BASE / "scratch" / SEAT / "full") and not sc.is_slim(BASE / "scratch" / SEAT / "plain"),
               "a full clone and a cone-sparse clone do not read as slim")
         commit_to_seed(work, "c/d.txt", "three\n")       # store must pick this up on the next clone

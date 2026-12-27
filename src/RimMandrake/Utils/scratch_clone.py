@@ -64,6 +64,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import shutil
 import stat
 import subprocess
@@ -337,12 +338,13 @@ SLIM_PATTERNS = ("/*",) + tuple("!*." + e for e in SLIM_MEDIA)
 
 
 def is_slim(dest) -> bool:
-    """True when `dest` is a clone that `shape` made slim (its sparse-checkout file is SLIM_PATTERNS)."""
+    """True when `dest` is a clone that `shape` made slim (its sparse-checkout file starts with SLIM_PATTERNS; the media that
+    `add_media` brought back follow)."""
     try:
-        got = (Path(dest) / ".git" / "info" / "sparse-checkout").read_text().split()
+        got = (Path(dest) / ".git" / "info" / "sparse-checkout").read_text().split("\n")
     except OSError:
         return False
-    return got == list(SLIM_PATTERNS) and git("config", "--bool", "core.sparseCheckout", cwd=dest, check=False) == "true"
+    return got[:len(SLIM_PATTERNS)] == list(SLIM_PATTERNS) and git("config", "--bool", "core.sparseCheckout", cwd=dest, check=False) == "true"
 
 
 def shape(dest, slim: bool) -> str:
@@ -353,6 +355,26 @@ def shape(dest, slim: bool) -> str:
         return "slim (no %s)" % ", ".join(SLIM_MEDIA[:4] + ("...",))
     git("sparse-checkout", "disable", cwd=dest)
     return "full"
+
+
+def add_media(dest, paths: list[str]) -> str:
+    """Bring back into a slim clone the media under `paths` (folders or files, from the clone's root) and nothing else. The
+    whole tree's media are 6 GB, and a run needs those of one mod: ten runs a day wrote all of them (2026-12-27).
+    -> one line that says what came. Raises when git lists nothing at a path."""
+    dest, rows, files = Path(dest), [], 0
+    if not is_slim(dest):
+        return "not slim: every file it holds is there"
+    for p in paths:
+        p = os.path.normpath(os.path.join(os.path.abspath(dest), p))
+        p = os.path.relpath(p, os.path.abspath(dest))
+        listed = git("--literal-pathspecs", "ls-files", "-z", "--", p, cwd=dest).split("\0") if p != "." else []
+        if not any(listed):
+            raise RuntimeError("git lists no file at %s (name a folder or a file of the repo)" % p)
+        files += sum(1 for x in listed if x.lower().endswith(tuple("." + e for e in SLIM_MEDIA)))
+        name = "/" + re.sub(r"([\\*?\[\]])", r"\\\1", p)
+        rows.append(name if listed == [p, ""] or listed == [p] else name + "/**")
+    git("sparse-checkout", "add", *rows, cwd=dest)
+    return "slim, with the %d media file(s) of %s" % (files, ", ".join(paths))
 
 
 def cone_for(checkout: bool, sparse: list[str], no_checkout: bool, slim: bool = False) -> tuple[str, list[str]]:
@@ -2103,7 +2125,8 @@ def main(argv=None) -> int:
     sh.add_argument("path")
     k = sh.add_mutually_exclusive_group(required=True)
     k.add_argument("--slim", action="store_true")
-    k.add_argument("--full", action="store_true")
+    k.add_argument("--full", action="store_true", help="every file: writes 6 GB of media; --media brings what one job needs")
+    k.add_argument("--media", nargs="+", metavar="PATH", help="stay slim, with the media of these folders or files")
     for n in ("init", "refresh", "sample", "baseline", "report", "pool"):
         sub.add_parser(n)
     sub.add_parser("repack-store", help="roll the store's small packs and loose objects into geometric packs (sample does it hourly)")
@@ -2128,7 +2151,7 @@ def main(argv=None) -> int:
         return clone(a.purpose, a.name, a.checkout, a.sparse, a.fetch, a.dissociate, a.no_checkout, a.slim)
     if a.cmd == "shape":
         try:
-            print("%s: %s" % (a.path, shape(a.path, a.slim)))
+            print("%s: %s" % (a.path, add_media(a.path, a.media) if a.media else shape(a.path, a.slim)))
         except (subprocess.SubprocessError, RuntimeError, OSError) as e:
             print("scratch_clone shape: FAILED: %s" % e, file=sys.stderr)
             return 1

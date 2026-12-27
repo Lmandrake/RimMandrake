@@ -2631,8 +2631,8 @@ def brief_message(brief, item, seat, clone, max_s=None, env=None, machine_text="
 
 
 SLIM_LINE = """- This clone is slim: it holds every file but media (%s). git still lists them; the disk holds none. When your
-  work reads one, run `python3 src/RimMandrake/Utils/scratch_clone.py shape . --full` (about 20 s, 3.3 GB). A missing
-  media file here is no finding. ./publish checks a full checkout either way.
+  work reads one, run `python3 src/RimMandrake/Utils/scratch_clone.py shape . --media <folder>...`: it brings those
+  folders' media alone. `shape . --full` writes all 6 GB: only for work on every mod. A missing media file here is no finding. ./publish checks a full checkout either way.
 """
 
 
