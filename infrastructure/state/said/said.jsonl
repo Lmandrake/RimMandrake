@@ -2106,3 +2106,4 @@
 {"at": "2026-12-27T04:34:51Z", "eid": "S20261227T043451Z-b6a4", "ev": "said", "host": "Archmagi", "key": "S20261227T043451Z-b6a4", "session": "f5bc9a06-8fcc-430f-8a1d-95fd57c613be", "source": "typed", "words": "Please record my words in our sessions into the Truestore."}
 {"at": "2026-12-27T04:35:27Z", "by": "BENCH", "eid": "S20261227T043451Z-b6a4-b-da7b2d", "ev": "bind", "key": "S20261227T043451Z-b6a4", "to": ["item:RIMMANDRAKE_RECORD_THE_USER_S_OWN_WORDS_OF_ALL_SESSIONS"]}
 {"at": "2026-12-27T04:44:11Z", "eid": "S20261227T044411Z-596a", "ev": "said", "host": "Archmagi", "key": "S20261227T044411Z-596a", "session": "f5bc9a06-8fcc-430f-8a1d-95fd57c613be", "source": "typed", "words": "Afk"}
+{"at": "2026-12-27T04:47:38Z", "by": "BENCH", "eid": "S20261227T044411Z-596a-n", "ev": "noted", "key": "S20261227T044411Z-596a", "why": "presence: he left the keyboard"}
