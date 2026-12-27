@@ -272,7 +272,10 @@ check("switch(c) control: a remote on the same login before and after reads", fi
 rhome, rbin = ROOT / "remote_home", ROOT / "remote_bin"
 (rhome / ".claude").mkdir(parents=True), rbin.mkdir()
 (rbin / "claude").write_text('#!/bin/sh\n[ "$1" = auth ] && { cat "$HOME/auth.json"; exit 0; }\n'
-                             'echo "${CLAUDE_CONFIG_DIR:-unset}|${CLAUDE_SECURESTORAGE_CONFIG_DIR:-unset}|$PWD" '
+                             'empty=no\n'
+                             'if [ -d "${CLAUDE_CONFIG_DIR:-}" ] && '
+                             'entries=$(ls -A -- "$CLAUDE_CONFIG_DIR") && [ -z "$entries" ]; then empty=yes; fi\n'
+                             'echo "${CLAUDE_CONFIG_DIR:-unset}|${CLAUDE_SECURESTORAGE_CONFIG_DIR:-unset}|$PWD|$empty" '
                              '> "$HOME/usage_env"\ncat "$HOME/use.json"\n')
 (rbin / "claude").chmod(0o755)
 (rhome / "auth.json").write_text(json.dumps({"loggedIn": True, "email": "a@x.test"}))
@@ -286,15 +289,16 @@ def remote_usage_env(token_left_s):
     (rhome / ".claude" / ".credentials.json").write_text(
         json.dumps({"claudeAiOauth": {"expiresAt": int((time.time() + token_left_s) * 1000)}}))
     fig, why = real_probe_remote("r1", "a@x.test", NOW)
-    cfg, store, cwd = (rhome / "usage_env").read_text().strip().split("|")
-    return fig, why, cfg, store, cwd
+    cfg, store, cwd, empty = (rhome / "usage_env").read_text().strip().split("|")
+    return fig, why, cfg, store, cwd, empty
 
 
-fig, why, cfg, store, cwd = remote_usage_env(3600)
-check("slow /usage: a fresh token is read from an empty config folder", fig is not None and cfg == cwd, (why, cfg, cwd))
+fig, why, cfg, store, cwd, empty = remote_usage_env(3600)
+check("slow /usage: a fresh token is read from an empty config folder", fig is not None and cfg == cwd
+      and empty == "yes", (why, cfg, cwd, empty))
 check("slow /usage: the credential is the machine's own, not a copy", store == str(rhome / ".claude"), store)
 check("slow /usage: the empty folder is removed after the reading", not Path(cwd).exists(), cwd)
-fig, why, cfg, store, cwd = remote_usage_env(60)
+fig, why, cfg, store, cwd, _ = remote_usage_env(60)
 check("slow /usage control: a token near its refresh is read in the machine's own config",
       fig is not None and (cfg, store) == ("unset", "unset"), (why, cfg, store))
 
