@@ -1,8 +1,9 @@
 """joins.py: every join of the pipe in one plumbing scene. python3 joins.py [today|new] out.png"""
-import sys, math
+import os, sys, math
 from scene import *
 import pipe3d as p3
-sys.path.insert(0, p3.MOD + "/Tools")
+sys.path[:0] = [p3.MOD + "/Tools", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Hose")]
+import hose_game as hg
 import fw_scenes_pipejoins as pj, fw_compositor as fc
 MODE, OUT = sys.argv[1], sys.argv[2]; NEW = MODE == "new"
 C, Rw, N = 14, 9, 4
@@ -44,17 +45,11 @@ RZ = 2.0; SEAT = RZ - .40           # the reel's centre row; the middle of its b
 b.straight(11, 1.5, 11.5, 1.5); flow(pj.s_bend(11.5, 1.5, 12.15, SEAT) + [("L", 12.15, SEAT, 12.9, SEAT)])
 def under(x, z, w=.16):                     # the shade of a base plate on the pipe that goes in beneath it, its edge at x
     q = np.zeros((PX // 2, round(w * PX), 4), np.float32); yy = np.abs((np.arange(PX // 2) + .5) / PX - .25); q[..., 3] = 235 * np.linspace(0, 1, q.shape[1])[None] ** 1.6 * np.clip((.075 - yy) / .02, 0, 1)[:, None]; b.put(q, x - w, z + .25)
-def hose(pts, w=.17):                       # a laid hose: the shipped strand along a smooth path
-    t = np.asarray(Image.open(T + "RimMandrake/FlowWorks/Hose/Strand_Plump.png").convert("RGBA")).astype(np.float32); P0 = np.array(pts, float); u = np.linspace(0, 1, 700)[:, None]
-    P2 = (1 - u) ** 3 * P0[0] + 3 * u * (1 - u) ** 2 * P0[1] + 3 * u * u * (1 - u) * P0[2] + u ** 3 * P0[3]; s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P2, axis=0).T))]); Tn = np.gradient(P2, axis=0); Tn /= np.linalg.norm(Tn, axis=1, keepdims=True)
-    x0, x1, z0, z1 = [round(v * PX) / PX for v in (P2[:, 0].min() - .2, P2[:, 0].max() + .2, P2[:, 1].min() - .2, P2[:, 1].max() + .2)]; X = np.arange(x0, x1, 1 / PX) + .5 / PX; Z_ = np.arange(z1, z0, -1 / PX) - .5 / PX
-    o = np.zeros((len(Z_), len(X), 4), np.float32); 
-    for r, z in enumerate(Z_):
-        d = (X[:, None] - P2[None, :, 0]) ** 2 + (z - P2[None, :, 1]) ** 2; m = d.argmin(1); v = (X - P2[m, 0]) * -Tn[m, 1] + (z - P2[m, 1]) * Tn[m, 0]; ok = (np.abs(v) < w / 2) & (m > 0) & (m < 699)
-        o[r, ok] = t[np.clip(((.5 - v[ok] / w) * 64).astype(int), 0, 63), ((s[m[ok]] / (w * 4)) % 1 * 255).astype(int)]
-    o[..., 3] = np.asarray(Image.fromarray(o[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(.6))); sh = np.zeros_like(o); sh[..., 3] = np.asarray(Image.fromarray(o[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))).astype(np.float32) * .5
-    b.put(sh, x0 + .03, z1 - .04); b.put(o, x0, z1)
-hose([(11.60, RZ - .226), (10.9, RZ - .226), (10.9, 2.9), (11.9, 2.95)]); art("RimMandrake/FlowWorks/Hose/Coupling_Brass", 11.81, RZ - .226, .5); art("RimMandrake/FlowWorks/Hose/Nozzle", 12.10, 2.95, .5)
+# the laid hose, its sleeves and its two fittings: drawn by Hose/hose_game.py at the widths of the mod's own HoseMath.cs
+TIP = (13 - .974, RZ - .227); NOZ = (12.35, 2.86)       # the mouth of Reel_Deployed (ReelIntakeGeometry.cs), and the nozzle's end
+hs = hg.Scene(b.a, PX, Rw - 1, mod=p3.MOD, art=os.path.join(hg.HERE, "pieces") if NEW else None)
+hs.hose("Scrapper", np.concatenate([hg.bezier([(TIP[0] - .5, TIP[1]), (9.75, TIP[1]), (9.75, NOZ[1]), (NOZ[0] - .3, NOZ[1])])]), True)
+b.a = hs.a
 def ground(d, x, z): into_ground(b, d, x, z, NEW)
 ground("W", 2, 3); ground("E", 4, 3); ground("S", 10, 7); ground("N", 10, 3)
 art("RimMandrake/FlowWorks/Tank/" + LOOK + "/RM_LiquidTank", 4, 5, 2)
@@ -66,5 +61,6 @@ if NEW:   # the pipe's round end over the pump's south cap, inside its bolted ri
 b.straight(13, 5.5, 13.1, 5.5); art("RimMandrake/FlowWorks/Machinery/RM_Outlet", 13.5, 5.5, 1)
 off = .103 if NEW else 0; b.straight(9, 1.5, 9.1, 1.5); b.straight(9.9, 1.5, 10, 1.5); art("Things/Building/FlowWorks/Machinery/RM_PipeAdapter_Chemfuel", 9.5, 1.5 + off, 1)
 if NEW: flange(9, 1.5, 0); flange(10, 1.5, 180)
-under(12.37, SEAT); art("RimMandrake/FlowWorks/Hose/Reel_Deployed", 13, RZ, 2.15)
+under(12.37, SEAT); hs.a = b.a; hs.reel("Scrapper", "Reel_Deployed", 13, RZ)
+hs.fitting("Scrapper", "Coupling_Bare", (TIP[0] + .07, TIP[1]), (1, 0), True); hs.fitting("Scrapper", "Nozzle_Bare", NOZ, (1, 0), True); b.a = hs.a
 b.image().save(OUT)
