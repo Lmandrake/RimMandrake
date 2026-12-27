@@ -213,7 +213,7 @@ def t_an_idle_hansolo_clone_expires():
     text = (OC.UNIT_DIR / "stevedesktop/rm-scratch-reap.service.d/90-stevedesktop.conf").read_text()
     env = dict(e.split("=", 1) for e in OC.effective(text)["Environment"])
     roots, mirrors = env["SCRATCH_REAP_ROOTS"].split(":"), env["SCRATCH_REAP_MIRRORS"].split(":")
-    check("%h/rmbig/runs/hansolo_idle_clones" in roots and "%h/hansolo" in mirrors and mirrors[0] == "%h/rm/runner"
+    check("%h/rmbig/runs/hansolo_idle_clones" in roots and mirrors[-1] == "%h/hansolo" and mirrors[0] == "%h/rm/runner"
           and "%h/rmbig/cdr_old" in env.get("SCRATCH_REAP_CLONES", "").split(":"),
           "an-idle-hansolo-clone-expires: proved against HanSolo's own main, with RimMandrake's mirror still first "
           "(51 GB stood on ~/rmbig when it read 0 MB free, 2026-12-27)", env)
