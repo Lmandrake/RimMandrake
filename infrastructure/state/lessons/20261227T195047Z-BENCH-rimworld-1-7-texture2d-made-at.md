@@ -1,0 +1,1 @@
+In RimWorld 1.7 a Texture2D made at run time did not repeat along u although wrapMode was Repeat: a band drawn with u over 1 came out as flat stripes. Fold each square's UV into 0..1 yourself. (pit edge trial, 2026-12-27)
