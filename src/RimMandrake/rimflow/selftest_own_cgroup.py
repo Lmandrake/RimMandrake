@@ -289,7 +289,7 @@ def t_check_children_use_it():
     try:
         v = LE.run("cmd:echo probe", TMP)
         ok("check-children-use-it: a cmd: check runs through run, and its exit is read as before",
-           seen == [["bash", "-c", "echo probe"]] and v == ("fails", "said"), (seen, v))
+           seen == [["bash", "-c", LE.own_ssh() + "echo probe"]] and v == ("fails", "said"), (seen, v))
         del seen[:]
         r = LD.time_script("a/b_accept.py", 60)
         ok("check-children-use-it: an adoption script that the tick times runs through run",
