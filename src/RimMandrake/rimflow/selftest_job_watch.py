@@ -258,7 +258,7 @@ def t_a_quiet_wait_wakes_nobody(self):
 def t_the_signs_of_a_live_command_are_read(self):
     """The real reader, on a real shell: the file that the command writes, the game's log and the count of its steps."""
     import game_instance as GI
-    root = self.stage("sleep 60 > %s/child.log; echo x" % self.d)
+    root = self.stage("sleep 60 > %s/child.log 2> %s/tmp.BVSwy0IoI2; echo x" % (self.d, self.d))
     log, count = os.path.join(self.d, "Player.log"), os.path.join(self.d, "count")
     os.makedirs(count)
     for p, text in ((log, "x"), (os.path.join(count, "%d.json" % GI.port("j")), '{"from": 1, "to": 601, "ticks": 600}')):
@@ -270,6 +270,7 @@ def t_the_signs_of_a_live_command_are_read(self):
     self.assertEqual(f["files"][log][0], 1)
     self.assertIn(os.path.join(self.d, "child.log"), f["files"])
     self.assertIn(os.path.join(self.d, "out"), f["files"])
+    self.assertNotIn(os.path.join(self.d, "tmp.BVSwy0IoI2"), f["files"], "rb.sh makes a new mktemp file at each call: a loop of them that hangs is no sign of work")
     self.assertFalse(f["output"], "the log of one held game could not be read, so silence proves nothing")
     self.assertTrue(W.facts(dict(s, games=["j"]), counts=count, log_of=lambda letter: log)["output"])
     self.assertFalse(W.facts(dict(s, games=["j"], roots={1 << 30}), counts=count, log_of=lambda letter: log)["output"], "no shell of the run was found")

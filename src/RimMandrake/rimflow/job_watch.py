@@ -60,6 +60,7 @@ FILED_S = 1200           # danger: a ticket filed for a start by hand counts as 
 # budget: danger=a wait that is only slow wakes the Conductor; ends no work: a silent step of a live test took up to 18 min (2026-12-26), and its game's count moved
 HANG_S = 900
 TICK_S = 300             # danger: a command that its own limit ends before the next look is told; this is the timer's step
+SCRATCH = re.compile(r"tmp[._]?\w{6,12}")      # mktemp's and tempfile's names: rb.sh makes one at each call, so a loop that hangs would look alive
 SHELL_AGE_S = 120        # danger: another command's sleep is ended; a call's shell starts seconds after the call
 SSH_S = 300              # danger: a hung ssh holds each later tick; longest measured look 1.3 s (2026-12-25)
 
@@ -154,7 +155,7 @@ def facts(s, counts=None, log_of=None):
             with contextlib.suppress(OSError, AttributeError, ValueError):      # the process ended
                 with open(fd.replace("/fd/", "/fdinfo/")) as fh:
                     writes = int(re.search(r"flags:\s*(\d+)", fh.read()).group(1), 8) & (os.O_WRONLY | os.O_RDWR)
-                if writes and os.path.isfile(fd):
+                if writes and os.path.isfile(fd) and not SCRATCH.fullmatch(os.path.basename(os.readlink(fd))):
                     seen = stat_of(os.readlink(fd), files) or seen
     return {"tally": tally, "files": files, "output": found and seen}
 

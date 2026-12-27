@@ -62,7 +62,7 @@ and queue records. Only the end of a sleep and the start of a service need a liv
   18 minutes). A run that ends its own command has acted, and there is no case.
 - **a_quiet_wait_wakes_nobody.** A wait that was quiet first is still told when it turns into one of the two bad kinds.
 - **the_signs_of_a_live_command_are_read.** The output is each file that a command of the run holds open for writing, a script in the
-  background included.
+  background included. A `mktemp` file is left out: `rb.sh` makes a new one at each call, so a loop of calls that hangs would look alive.
 - **an_empty_art_queue_names_its_stopped_feeder.** The line says since when, and when the feeder comes back.
 - **a_dead_art_daemon_starts_again.** Never while `./pipe` or a recorded hold stops it.
 - **a_dead_away_service_starts_again.** On Guardian, over ssh, never under a `./pipe` stop. A Guardian that does not answer hides
