@@ -1,0 +1,11 @@
+{
+  "_doc": "The orders that still open a menu on bare ground and whose source belongs to a HanSolo builder. Read by ground_click_check.py: a row is a debt, printed at each run. Delete a row with the change that pays it (the check is red until then). Each builder has the letter in its run's inbox/ (2026-12-27).",
+  "owed": [
+    {"file": "EnvironmentalHazards/Source/RM_ExpeditionRoute.cs", "class": "RM_FloatMenuOptionProvider_ExpeditionRoute", "builder": "SharedBiomeEngine", "offered": "Expedition: cross hazards to this cell and return"},
+    {"file": "FlowWorks/Source/RM_TossFlame.cs", "class": "FloatMenuOptionProvider_TossFlame", "builder": "FlowWorks", "offered": "Toss a flame here"},
+    {"file": "FlowWorks/Source/Hose/Jobs/FloatMenuOptionProvider_Hose.cs", "class": "FloatMenuOptionProvider_Hose", "builder": "FlowWorks", "offered": "Pick up hose end"},
+    {"file": "FlowWorks/Source/Superdeep/RM_WallClimb.cs", "class": "FloatMenuOptionProvider_RM_ClimbOverWall", "builder": "FlowWorks", "offered": "Climb over (wall)"},
+    {"file": "Ignition/Source/Game/FireOrders.cs", "class": "FloatMenuOptionProvider_RM_FireOrders", "builder": "Ignition", "offered": "Light fire here / Throw a burning rag here / Wet the ground here"},
+    {"file": "Ignition/Source/Game/Jobs.cs", "class": "FloatMenuOptionProvider_RM_SweepAsh", "builder": "Ignition", "offered": "Sweep the ash here"}
+  ]
+}

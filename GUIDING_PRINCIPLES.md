@@ -69,6 +69,20 @@
 - **Review when** two mechanics conflict on one map, or when a map becomes slow or unreadable.
 - **Root line:** `CLAUDE.md` §Read these first.
 
+## 6. A right click on ground moves the pawn
+
+- **The sentence.** Let a right click on ground where a pawn can walk move the pawn at once. Add no line to the menu of that click, for a drafted pawn or an undrafted one. Give each order for a place a button on the pawn's action bar: the player presses the button, then clicks the square.
+  - The game moves a drafted pawn at once only when "Go here" is the one line of the menu. One line more from a mod of ours, usable or greyed, opens the menu.
+  - The game itself has no move order for an undrafted pawn (read in the 1.7 source, `FloatMenuOptionProvider_DraftedMove`). Its right click on bare ground opens no menu.
+  - A right click on a thing or a person may offer what a pawn does to that thing or person.
+- **Honours it.** FlowWorks gives a colonist the button "Toss a flame" (`RM_Patch_Pawn_TossFlameGizmo` in `src/RimMandrake/FlowWorks/Source/RM_TossFlame.cs`): press it, then click the square.
+- **Breaks it.** Ignition's fire orders (`src/RimMandrake/Ignition/Source/Game/FireOrders.cs`) put "Light fire here", "Throw a burning rag here" and "Wet the ground here" into the menu of each square.
+- **Scope.** Every mod. A case that is right on purpose carries `// GROUND_CLICK_WHY: <reason>` on its method.
+- **How it is checked.** The checker reads the C# of every mod at `./publish`. In the separate HanSolo repo (`~/hansolo`), `harness/run_tools/one_click_check.py` runs the same checker on a builder's mod at the end of each session.
+- Enforced by: `src/RimMandrake/Utils/ground_click_check.py`. The orders that a builder still has to move are in `src/RimMandrake/Utils/ground_click_owed.json`.
+- **Review when** the game's own right-click menu changes, or when an order for a place cannot be a button.
+- **Root line:** `CLAUDE.md` §Read these first.
+
 ## Proposed, not ruled
 
 - Nothing is proposed now.
