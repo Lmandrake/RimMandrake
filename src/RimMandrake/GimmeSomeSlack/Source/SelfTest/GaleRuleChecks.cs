@@ -120,6 +120,12 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             C(body.Contains("AerialLineKind.Power"), "binding: only power wires break, never a pipe on poles");
             C(body.Contains("CompAerialAnchor.Cut(") && !body.Contains("SetDesignated"), "binding: a snap is the mod's own cut (fallen live halves), and no colonist is sent out by it");
             C(body.Contains("GaleRule.LetterDue(") && body.Contains("ReceiveLetter"), "binding: one letter a gale");
+            // one letter a gale holds over a load: the snap's tick is written on the span, saved, and read back as the last snap
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            C(anchor.Contains("Scribe_Values.Look(ref galeTick, \"galeTick\", -1);"), "binding: a span's gale tick is saved");
+            C(body.Contains("la.galeTick = now;") && body.Contains("lb.galeTick = now;"), "binding: a snap writes its tick on both ends of the span");
+            C(body.Contains("lastGaleSnap = Math.Max(lastGaleSnap, l.galeTick);") && body.Contains("int before = lastGaleSnap;") &&
+              body.Contains("GaleRule.LetterDue(gale.Since, before, now)"), "binding: the last snap is read back from the spans after a load and is what the letter rule is given");
         }
     }
 }

@@ -62,6 +62,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public double Lean { get; private set; }
         /// <summary>This frame's gust strength at mid-span, 0..1 (state read).</summary>
         public double GustNow { get; private set; }
+        /// <summary>This frame's gust strength at node <paramref name="k"/> (state read; node 0 and the last stand at the two masts).</summary>
+        public double GustAt(int k) => gust[k];
 
         private readonly double normalZ, step;
         private readonly double[] sag, omega, phase, depth, beat;
@@ -105,7 +107,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             int turn = Strands > 0 ? (int)(AerialMath.U(seed, 21) * Strands) : 0;
             for (int si = 0; si < Strands; si++)
             {
-                int seat = (si * 2 + turn) % Strands;
+                // two wires have one seat each, and the shallower takes the faster one: a deeper wire swings slower, so its sag and
+                // its seat pull the periods apart and can never cancel
+                int seat = Strands == 2 ? (sag[si] < sag[1 - si] || (sag[si] == sag[1 - si] && si == 1) ? 1 : 0) : (si * 2 + turn) % Strands;
                 double spread = Strands == 1 ? 0.5 : (seat + 0.25 + 0.5 * AerialMath.U(seed, 30 + si)) / Strands;
                 omega[si] = AerialMath.SwayOmega(sag[si]) * (1 - Detune + 2 * Detune * spread);
                 phase[si] = 2 * Math.PI * (AerialMath.U(seed, 3) + (si + 0.35 * AerialMath.U(seed, 40 + si)) / Math.Max(1, Strands));

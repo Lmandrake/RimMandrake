@@ -37,6 +37,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Shadow();
             Sway();
             SwayLooks();
+            SwayLooksDiffer();
             Links();
             Spanning();
             Removal();
@@ -344,6 +345,29 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 bool s0 = m1.Pose(look, 3.3, 0.9, 0.9, 0.0); m1.At(1, 0.5, out double sl, out double sr);
                 C(!z0 && !s0 && zl == 0 && zr == 0 && sl == 0 && sr == 0 && m1.Lean == 0, look + ": no wind or strength 0, no sway");
             }
+        }
+
+        /// <summary>"How the wires swing" changes what is drawn: one span, one clock, one wind, posed by each look.</summary>
+        private static void SwayLooksDiffer()
+        {
+            var looks = (WireSwayLook[])Enum.GetValues(typeof(WireSwayLook));
+            SpanMotion m = MotionOf(10, 0, 1);
+            var most = new double[looks.Length, looks.Length];
+            var pose = new List<double>[looks.Length];
+            for (int f = 0; f < 600; f++)
+            {
+                for (int l = 0; l < looks.Length; l++)
+                {
+                    m.Pose(looks[l], f / 30.0, 2.2, 2.2, 1.0);
+                    pose[l] = m.Off.Concat(m.Rise).SelectMany(v => v).ToList();
+                }
+                for (int i = 0; i < looks.Length; i++)
+                    for (int j = i + 1; j < looks.Length; j++)
+                        most[i, j] = Math.Max(most[i, j], pose[i].Zip(pose[j], (p, q) => Math.Abs(p - q)).Max());
+            }
+            for (int i = 0; i < looks.Length; i++)
+                for (int j = i + 1; j < looks.Length; j++)
+                    C(most[i, j] > 0.05, looks[i] + " and " + looks[j] + " draw a storm span differently (by up to " + most[i, j].ToString("0.000") + " cell)");
         }
 
         // ------------------------------------------------------------------ link rules
@@ -1630,6 +1654,12 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
             string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
             string jobPath = Path.Combine(dir, "WireOrderJob.cs");
+            // a second click on a wire that already waits for a colonist leaves it up: the pure rule decides every physically-up span
+            string unlinkBody = Regex.Match(anchor, @"public static bool Unlink\([\s\S]*?\n        \}").Value;
+            C(AerialMath.OrderUnlink(SpanState.Unlinking, true) == (false, SpanState.Unlinking) &&
+              unlinkBody.Contains("AerialMath.OrderUnlink(la.state, true)") && !unlinkBody.Contains("la.state == SpanState.Up") &&
+              Regex.IsMatch(unlinkBody, @"if \(!remove && next != null\)\s*\{\s*if \(la\.state == next\.Value\) return false;"),
+              "wire jobs binding: unlinking a span that already waits for a colonist leaves it linked, never takes it down at once");
             C(anchor.Contains("AerialMath.SpanCarriesPower(l.state)"), "wire jobs binding: LivePartners uses AerialMath.SpanCarriesPower (Planned never conducts)");
             C(anchor.Contains("SpanState.Planned") && anchor.Contains("SpanState.Unlinking") && anchor.Contains("CancelWireOrder") && anchor.Contains("CompletePlannedLink"),
               "wire jobs binding: CompAerialAnchor implements Planned, Unlinking, CompletePlannedLink and CancelWireOrder");

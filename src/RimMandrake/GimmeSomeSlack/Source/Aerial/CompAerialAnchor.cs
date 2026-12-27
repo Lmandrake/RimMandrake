@@ -553,11 +553,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (!instant && ShockRule.WireWorkUsesJob(AerialSettings.wireWorkIsJob))
             {
                 SpanLink la = a.LinkTo(b), lb = b.LinkTo(a);
-                if (la != null && lb != null && la.state == SpanState.Up)
+                if (la != null && lb != null)
                 {
                     (bool remove, SpanState? next) = AerialMath.OrderUnlink(la.state, true);
                     if (!remove && next != null)
                     {
+                        if (la.state == next.Value) return false;   // already ordered: it stays up until the colonist takes it down
                         la.state = lb.state = next.Value;
                         la.changedTick = lb.changedTick = Find.TickManager.TicksGame;
                         WireOrders.SyncDesignation(a);

@@ -39,12 +39,12 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             public P2 A, B, Dir; public double Width; public int Seed;
             public List<AerialMath.SpanStrand> Ends; public List<List<P2>> Curves; public List<double> Sags = new List<double>();
             public SpanMotion Motion;
-            public Span(string look, P2 a, P2 b, int seed)
+            public Span(string look, P2 a, P2 b, int seed, int max = 3)
             {
                 A = a; B = b; Seed = seed; Width = LookDump.WidthOf(look);
                 double len = P2.Dist(a, b); Dir = new P2((b.X - a.X) / len, (b.Z - a.Z) / len);
                 List<P2> ins = LookDump.Seated(look, "RM_AerialMast");
-                Ends = AerialMath.SpanStrands(a, ins, b, ins, seed, 3, Width);
+                Ends = AerialMath.SpanStrands(a, ins, b, ins, seed, max, Width);
                 Curves = AerialMath.SpanStrandCurves(Ends, a, b, 0.06, false, 0, 0);
                 foreach (AerialMath.SpanStrand e in Ends) Sags.Add(0.06 * e.SagMul * P2.Dist(e.A, e.B));
                 Motion = new SpanMotion(Ends, Curves, Sags, a, b, Width, seed);
@@ -152,6 +152,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         {
             check = chk;
             EachWireByItself();
+            TwoWiresNeverShareAPeriod();
+            GustsAgreeAtTheMast();
             GrowsWithTheWind();
             NeverJumps();
             GustsRunAlongTheLine();
@@ -192,6 +194,42 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     double q = s.Motion.OmegaOf(i) / s.Motion.OmegaOf(i + 1);
                     C(Math.Abs(q - 1) > 0.01 && Math.Abs(q - 1) < 0.35, $"periods: wire {i} and {i + 1} swing at {F(q)} of each other's pace (near one, never one)");
                 }
+        }
+
+        // ------------------------------------------------------------------ a span of two wires: each its own period, whatever the seed
+        private static void TwoWiresNeverShareAPeriod()
+        {
+            foreach (string look in Looks)
+            {
+                double nearest = 9; int at = -1, read = 0;
+                for (int seed = 0; seed < 4000; seed++)
+                {
+                    var s = new Span(look, new P2(120.5, 140.5), new P2(120.5, 131.5), seed, 2);
+                    if (s.Ends.Count != 2) continue;
+                    read++;
+                    double apart = Math.Abs(s.Motion.OmegaOf(0) / s.Motion.OmegaOf(1) - 1);
+                    if (apart < nearest) { nearest = apart; at = seed; }
+                }
+                C(read == 4000 && nearest >= 0.01, $"periods, two wires, {look}: over {read} seeds the nearest two periods stand {F(nearest)} apart at seed {at} (at least 0.01)");
+            }
+        }
+
+        // ------------------------------------------------------------------ one gust, unbroken across a mast
+        private static void GustsAgreeAtTheMast()
+        {
+            foreach (var (name, dx, dz) in new[] { ("east", 1.0, 0.0), ("north", 0.0, 1.0), ("north-east", 0.7071, 0.7071), ("south-east", 0.7071, -0.7071) })
+            {
+                var a = new Span("Industrial", new P2(100, 100), new P2(100 + 10 * dx, 100 + 10 * dz), 5);
+                var b = new Span("Industrial", new P2(100 + 10 * dx, 100 + 10 * dz), new P2(100 + 23 * dx, 100 + 23 * dz), 6);
+                double worst = 0, within = 0;
+                for (int f = 0; f < 900; f++)
+                {
+                    a.Motion.Pose(WireSwayLook.Gust, 700 + f / 30.0, Storm, Storm, 1); b.Motion.Pose(WireSwayLook.Gust, 700 + f / 30.0, Storm, Storm, 1);
+                    worst = Math.Max(worst, Math.Abs(a.Motion.GustAt(a.Motion.Nodes - 1) - b.Motion.GustAt(0)));
+                    within = Math.Max(within, Math.Abs(a.Motion.GustAt(0) - a.Motion.GustAt(a.Motion.Nodes - 1)));
+                }
+                C(worst < 1e-9 && within > 0.2, $"gusts {name}: at the shared mast the two spans read the same gust (worst difference {F(worst)}), and it differs between a span's two masts (by {F(within)})");
+            }
         }
 
         // ------------------------------------------------------------------ the wind is felt all the way up
