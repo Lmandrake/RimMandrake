@@ -210,9 +210,9 @@
    }
   },
   {
-   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:61-65] [CANON:107]",
+   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:107]",
    "sources": {
-    "RESTO:61-65": {
+    "RESTO:62-66": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
      "text": [
       "From `mockups/ship_outline.txt`, the footprint of the ship as built (92 by 86 cells):",
@@ -231,9 +231,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:64-65]",
+   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:65-66]",
    "sources": {
-    "RESTO:64-65": {
+    "RESTO:65-66": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
      "text": [
       "- The court inside the ring is 2,527 cells of open ground. The spoke and the hub cut it into three bays: north",
@@ -662,13 +662,89 @@
    }
   },
   {
-   "statement": "OPEN, his to design: which great parts there are beyond the mast, the drive, an old shield and a great gun. A design talk is owed; fourteen ideas for it are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_TALK.md`. [ANSWERS:19-20]",
+   "statement": "Three modern great parts are kept: a tractor beam from a Star Destroyer, a planetary ion cannon and a carbon freezing chamber. The tractor beam works on the ground: \"Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely.\" The ion cannon \"causes the crash as indicated and immediately raises Imperial heat to max.\" The chamber \"was always intended to include in Cold Storage mod.\" A droid foundry \"should not be included for the player.\" (Card of the evening of 2026-12-26) [ANSWERS:27]",
    "sources": {
-    "ANSWERS:19-20": {
+    "ANSWERS:27": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
-      "5. **Do the Crucible and the shroud join the great parts?** \"I cannot accept either of the two proposed, but I am open to having a big design brainstorm with you on what might be possible. There should be two kinds. Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored.\"",
-      "   **What follows.** The furnace named Crucible and the hiding device named shroud are out of every page. There are two kinds of great part: **big modern things taken from the peoples of today**, and **big ancient things earned and restored**. What they are waits for a design talk with him; `/mnt/d/ClaudeWork/rimmandrake/cards/answers_2026-12-26/great_parts_talk.md` is the page for that talk. Until then only his own great parts stand: the mast, the drive, an old shield, a great gun, all four ancient."
+      "8. **Modern great parts, second round ((1) tractor beam from a Star Destroyer, (2) planetary ion cannon, (3) carbon freezing chamber, (4) droid foundry).** He kept the first three and refused the fourth: \"(1) should actually be more useful against ground targets. Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely. (2) causes the crash as indicated and immediately raises Imperial heat to max. (3) was always intended to include in Cold Storage mod. (4) should not be included for the player.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Refused as modern great parts: walker legs, a Hutt party deck, the Junkers' magnet crane and a second sandcrawler: \"I cannot accept any of these items.\" A great part must give the player something new: \"The player can just make such a gambling party place if they wish without the barge top\", and the second sandcrawler \"actually adds very little for the player\". (The same evening) [ANSWERS:26]",
+   "sources": {
+    "ANSWERS:26": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "7. **Modern great parts, first round (walker legs, Hutt party deck, the Junkers' magnet crane, a second sandcrawler).** \"I applaud your extreme creativity and want you to continue. I cannot accept any of these items. The player can just make such a gambling party place if they wish without the barge top. The legs are not themselves enough to work and are extremely odd in the flavor of baba yaga and would not actually conceal the ship. The sand crawler is super cool but actually adds very little for the player. Keep going.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An ancient great part is installed on the ship and works in the makers' manner: he asks for \"what could be installed ON the ship and do something with its power more coherently akin to what the ancients do\", and refuses ideas that \"move ancient planet tech to do something\" (the Great Mirror, the Breath, the Mason, the Shepherd). (The same evening) [ANSWERS:28]",
+   "sources": {
+    "ANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "9. **Ancient great parts, first round (Great Mirror, Breath, Mason, Shepherd).** He took none: \"Again, exceptional creativity. But I would like you instead to focus on what could be installed ON the ship and do something with its power more coherently akin to what the ancients do. All of these ideas seem to move ancient planet tech to do something. [I would also like there to be at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each people has a Great Thing: \"at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements\". (The same evening) [ANSWERS:28]",
+   "sources": {
+    "ANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "9. **Ancient great parts, first round (Great Mirror, Breath, Mason, Shepherd).** He took none: \"Again, exceptional creativity. But I would like you instead to focus on what could be installed ON the ship and do something with its power more coherently akin to what the ancients do. All of these ideas seem to move ancient planet tech to do something. [I would also like there to be at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Stasis Room is a kept ancient great part: \"a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing.\" The Table and the Twin Doors of that round were not kept. (The same evening) [ANSWERS:29]",
+   "sources": {
+    "ANSWERS:29": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "10. **Ancient great parts, second round (Table, Slow Room, Twin Doors).** He kept the Slow Room, now the Stasis Room, and not the other two: \"We had already intended to make a Stasis-based ancient food storage device. I like this better, though. This is a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A great part comes aboard in one of two ways: \"Depends on the part, but (1) for many (it must be prepared in a place capable of doing this), while others can be disassembled and reassembled into still-huge parts and carried by haulder droids\". (1) is: the ship lands around it. (The same evening) [ANSWERS:31]",
+   "sources": {
+    "ANSWERS:31": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "12. **How does a great part come aboard?** \"Depends on the part, but (1) for many (it must be prepared in a place capable of doing this), while others can be disassembled and reassembled into still-huge parts and carried by haulder droids\" ((1) was: the ship lands around it.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (his pick of a card option on the evening of 2026-12-26, with no words of his own): three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. [ANSWERS:30]",
+   "sources": {
+    "ANSWERS:30": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "11. **Can one ship carry every great part?** He picked the option, with no words of his own: three fit, and more make the ship bigger (new deck outside the ring, and then fewer places large enough to land)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN, his to design: which further great parts there are. Proposals for his talk, 21 modern and 7 ancient, are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; that paper replaces `GREAT_PARTS_TALK.md`. [ANSWERS:32]",
+   "sources": {
+    "ANSWERS:32": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "   **What follows.** The paper for the design talk is now `GREAT_THINGS.md` in this folder; it replaces `GREAT_PARTS_TALK.md`. What is kept and what is refused, with his reasons and his measure, is one list: `GREAT_PARTS_KEPT_AND_REFUSED.md`."
      ]
     }
    }
