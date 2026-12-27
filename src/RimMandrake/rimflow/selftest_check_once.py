@@ -343,6 +343,17 @@ def t_a_slow_check_with_no_named_reads_is_kept_while_the_code_stands():
         git("commit", "-q", "-m", "a ledger line")
         co.run_many([t], root, store=store)
         chk(n() == 3, "slow: a commit outside src and design leaves the result kept (%d runs)" % n())
+        os.makedirs(os.path.join(root, "src", "local"))
+        local = os.path.join(root, "src", "local", "check.sh")
+        with open(local, "w") as f:
+            f.write("exit 1\n")
+        local_check = "cmd:bash src/local/check.sh"
+        first = co.run_many([local_check], root, store=store)[0][local_check][0]
+        with open(local, "w") as f:
+            f.write("exit 0 # edited in place\n")
+        second = co.run_many([local_check], root, store=store)[0][local_check][0]
+        chk((first, second) == ("fails", "holds"),
+            "slow: editing a file in an untracked directory runs the check again (%s %s)" % (first, second))
         co.SLOW_S = 60.0
         for f in os.listdir(store):
             os.remove(os.path.join(store, f))

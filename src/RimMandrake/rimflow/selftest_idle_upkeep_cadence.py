@@ -404,17 +404,30 @@ def t_stopped_count_makes_a_full_pass_every_ten_minutes():
     rd2 = step(NOW + 60)
     ok("stopped count: a landing and a live unit of other work buy no full pass", len(gather_calls) == 1
        and rd2.get("skipped_gather") is True and rd2["at"] == NOW + 60, (len(gather_calls), rd2.get("skipped_gather")))
-    step(NOW + MD.STOPPED_FULL_EVERY_S + 1)
-    ok("stopped count: a full pass comes after STOPPED_FULL_EVERY_S", len(gather_calls) == 2, len(gather_calls))
+    before_due = step(NOW + 599)
+    ok("stopped count: no full pass just before ten minutes",
+       len(gather_calls) == 1 and before_due.get("skipped_gather") is True, len(gather_calls))
+    due = step(NOW + 600)
+    ok("stopped count: a full pass comes at ten minutes",
+       len(gather_calls) == 2 and not due.get("skipped_gather"), len(gather_calls))
     ok("stopped count: no pass asks for a page build; the page timer builds it", not page_calls, page_calls)
     CTL.switch("mod:Alpha", True, "an act on the store")
-    step(NOW + MD.STOPPED_FULL_EVERY_S + 61)
+    step(NOW + 660)
     ok("stopped count: an act on the control store buys a full pass at once", len(gather_calls) == 3, len(gather_calls))
+    PP.pause(None, "brief stopped-count pause", "BENCH", until=NOW + 810, now=NOW + 720)
+    step(NOW + 720)
+    active = step(NOW + 780)
+    ok("stopped count: an unchanged active pause allows a skipped pass",
+       len(gather_calls) == 4 and active.get("skipped_gather") is True, len(gather_calls))
+    expired = step(NOW + 840)
+    ok("stopped count: a due pause buys a full pass before the next periodic pass",
+       len(gather_calls) == 5 and not expired.get("skipped_gather"), len(gather_calls))
+
     fx["mods_at_once"] = 1
     CTL.switch("mod:Alpha", False, "lifted")
-    step(NOW + MD.STOPPED_FULL_EVERY_S + 121)
-    step(NOW + MD.STOPPED_FULL_EVERY_S + 181)
-    ok("a count over 0 keeps the pass of every tick", len(gather_calls) == 5, len(gather_calls))
+    step(NOW + 900)
+    step(NOW + 960)
+    ok("a count over 0 keeps the pass of every tick", len(gather_calls) == 7, len(gather_calls))
 
 
 def _ledger_digest():

@@ -268,7 +268,8 @@ def code_sig(root):
         if not dirs:
             return None
         rows = [git("ls-tree", "HEAD", "--", *dirs)]
-        for part in git("status", "--porcelain=v1", "-z", "--no-renames", "--", *dirs).split(b"\0"):
+        status = git("status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", "--", *dirs)
+        for part in status.split(b"\0"):
             if part:
                 rows.append(part + json.dumps(sig(os.path.join(root, os.fsdecode(part[3:])))).encode())
         return hashlib.sha1(b"\0".join(rows)).hexdigest()
