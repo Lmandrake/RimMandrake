@@ -1,0 +1,3 @@
+To carry painted sprite pieces to a clean, striped or glossy material, take the colour, outline and lengthwise lines from the shipped tile and only the wear from the painter. The painter's stripe is always a pixel or two wider or beside the shipped one, so a judge sees a seam at each join. Divide the paint by its own neighbourhood, then by its median at each place across the pipe, and damp it beside sharp lines (PitPipes build_pieces.wear). A line on a bent tube follows the distance from the centre line on the screen, not the 3D surface normal: the normal makes a hook at the elbow (pipe3d.stroke).
+item: RIMMANDRAKE_DRAW_PIT_PIPES_FOR_THE_OTHER_THREE_LOOKS
+home: skills/generating-rimworld-sprites/SKILL.md
