@@ -83,6 +83,17 @@
 - **Review when** the game's own right-click menu changes, or when an order for a place cannot be a button.
 - **Root line:** `CLAUDE.md` §Read these first.
 
+## 7. Numbers in the world are the player's choice
+
+- **The sentence.** The mod paints no number or measuring label into the game world unless the player turns it on, and the player can turn it off again; the interface (a readout, a click text, a window) may show numbers freely.
+- **Honours it.** The depth marks of a pit (FlowWorks, planned): the player orders the marks, the painted number is a second choice that is off by default, and the readout under the mouse always tells the depth.
+- **Breaks it.** A pit wall that shows its depth as a painted number in every dug hole and dried lake.
+- **Scope.** Every texture, overlay and drawn text that stands in the map, in any mod.
+- Enforcement: none, a number inside a picture needs an eye.
+- **How it is checked.** The art and cosmetic judge (`design/RimMandrake/art_judge_brief.md`) looks for it.
+- **Review when** a player asks why a number stands in the world.
+- **Root line:** `CLAUDE.md` §Read these first.
+
 ## Proposed, not ruled
 
 - Nothing is proposed now.
