@@ -1,7 +1,13 @@
 """north.py CUE DEPTH GROUND out.png, or north.py sheet out.png (approved beside both): a study, copper only. A pipe that runs north to south through a pit, with small cues that it goes down.
 CUE: plain (the approved pieces), shadow (its shade slides away as it drops), bends (a lit shoulder, a dark wall run, a foot bend that shows),
 both. The game pieces do not come from here."""
+import os
 import sys
+
+if __name__ == "__main__":
+    # The study compares its cues against the approved copper pieces.
+    os.environ["PITPIPES_LOOK"] = "Scrapper"
+
 from scene import *
 def smooth(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 def slide(b, x, z, n):

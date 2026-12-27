@@ -61,7 +61,12 @@ class PitPipesTests(unittest.TestCase):
             for look, run in runs.items():
                 _, said = run.communicate()
                 self.assertEqual((run.returncode, said), (0, ""), look)
-                for built in sorted(Path(tmp, look).iterdir()):
+                built_files = sorted(path for path in Path(tmp, look).iterdir()
+                                     if path.is_file() and path.suffix in {".png", ".json"})
+                kept_names = {path.name for path in LOOKS[look].iterdir()
+                              if path.is_file() and path.suffix in {".png", ".json"}}
+                self.assertEqual({path.name for path in built_files}, kept_names, look)
+                for built in built_files:
                     kept = LOOKS[look] / built.name
                     if built.suffix == ".json":
                         self.assertEqual(json.loads(built.read_text()), json.loads(kept.read_text()), look)
@@ -102,6 +107,17 @@ class PitPipesTests(unittest.TestCase):
                              env={**os.environ, "PITPIPES_LOOK": "Brass"})
         self.assertNotEqual(run.returncode, 0)
         self.assertIn("Brass", run.stderr)
+
+    def test_north_cli_uses_copper_even_with_a_different_look_selected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copper = Path(tmp) / "copper.png"
+            modern = Path(tmp) / "modern-env.png"
+            for args in (("plain", 4, "Soil"), ("sheet",)):
+                with self.subTest(args=args):
+                    self.run_script("north.py", *args, copper, PITPIPES_LOOK="Scrapper")
+                    self.run_script("north.py", *args, modern, PITPIPES_LOOK="Modern")
+                    with Image.open(copper) as expected, Image.open(modern) as actual:
+                        self.assertEqual(actual.tobytes(), expected.tobytes())
 
     def test_today_scene_needs_no_new_pieces(self):
         with tempfile.TemporaryDirectory() as tmp:
