@@ -51,6 +51,26 @@ class OneHose(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "PlumpExtra"):
                 hg.rules(d)
 
+    def test_width_reads_both_operands_with_csharp_suffixes(self):
+        source = Path(hg.MOD, "Source/Hose/HoseMath.cs").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "Source/Hose/HoseMath.cs")
+            path.parent.mkdir(parents=True)
+            declaration = "FlatVisible = "
+            before, found, after = source.partition(declaration)
+            self.assertTrue(found)
+            path.write_text(before + found + "0.18f / 2f," + after.split(",", 1)[1], encoding="utf-8")
+            self.assertAlmostEqual(hg.visible(False, d), .09)
+
+    def test_strand_command_creates_its_output_directory(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d, "fresh-output")
+            script = str(HERE / "wound.py")
+            with mock.patch.object(sys, "argv", [script, str(out), "--strand"]):
+                runpy.run_path(script, run_name="__main__")
+            with Image.open(out / "Strand_Flat.png") as image:
+                self.assertEqual(image.size, (256, 64))
+
     def test_only_the_drum_of_a_reel_picture_changes(self):
         x0, y0, x1, y1 = wound.WIN
         for look in hg.LOOKS:
@@ -62,6 +82,7 @@ class OneHose(unittest.TestCase):
                         new = hg.load(os.path.join(HERE, "pieces", "" if look == "Scrapper" else "Styles/" + look, name + ".png"))
                         self.assertEqual(new.shape, (256, 256, 4))
                         diff = np.abs(np.where(old[..., 3:] > 0, old, 0) - np.where(new[..., 3:] > 0, new, 0)).max(2) > 0
+                        self.assertTrue(diff[y0:y1, x0:x1].any(), "candidate drum matches the shipped drum")
                         diff[y0:y1, x0:x1] = False
                         self.assertFalse(diff.any())
                         box = [Image.fromarray((a[..., 3] > 128).astype(np.uint8)).getbbox() for a in (old, new)]

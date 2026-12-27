@@ -301,6 +301,7 @@ if __name__ == "__main__":
     ap.add_argument("--strand", action="store_true", help="write only Strand_Flat.png, the Scrapper hose drawn empty")
     o = ap.parse_args()
     if o.strand:
+        os.makedirs(o.out, exist_ok=True)
         empty_strand(o.out)
     else:
         main(o.out, (o.look,) if o.look else hg.LOOKS)

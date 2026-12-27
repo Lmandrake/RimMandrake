@@ -28,11 +28,15 @@ def rules(mod=None):
     with open(os.path.join(mod or MOD, "Source/Hose/HoseMath.cs"), encoding="utf-8") as src:
         text = src.read()
     out = {}
+    number = r"([0-9]+(?:\.[0-9]*)?|\.[0-9]+)[fFdD]?"
     for name in ("FlatVisible", "PlumpExtra", "FlatBand", "PlumpBand", "ShadowWidthEmpty", "ShadowWidthFull", "ShadowAlphaEmpty",
                  "ShadowAlphaFull", "WrapK", "WrapLength", "JoinerWrapIn", "JoinerMesh", "JoinerFace", "PieceBand", "CouplingMax"):
-        m = re.search(r"\b%s = ([0-9.]+)(?: / ([0-9.]+))?" % name, text)
-        if not m:
+        initializer = re.search(rf"\b{name}\s*=\s*([^,;]+)[,;]", text)
+        if not initializer:
             raise ValueError("HoseMath.cs of %s holds no constant %s" % (mod or MOD, name))
+        m = re.fullmatch(rf"{number}(?:\s*/\s*{number})?", initializer[1].strip())
+        if not m or (m[2] is not None and float(m[2]) == 0):
+            raise ValueError("HoseMath.cs of %s has an unsupported initializer for %s" % (mod or MOD, name))
         out[name] = float(m[1]) / float(m[2] or 1)
     return out
 
