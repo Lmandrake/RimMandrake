@@ -52,7 +52,8 @@ LIVE_ALWAYS = ("CLAUDE.md", "PURPOSE.md", ".claude/agents/*.md", "src/RimMandrak
                "infrastructure/state/facts/tool_traps.md", "design/specs/2026-11-13-maturation-pipeline.md")
 MARKABLE = ("skills/*", "design/*", "infrastructure/state/lessons/*", "infrastructure/state/facts/*")
 TEXT_SKIP = (INDEX, "design/RimMandrake/retired_loops_2026-11-13.md", "design/INDEX.md",
-             "design/Jawa/*", "design/concepts/*", "design/RimStarWars/*", "design/RimUtinni/*")
+             "design/Jawa/*", "design/concepts/*", "design/RimStarWars/*", "design/RimUtinni/*",
+             "design/truestore/his_words/*")      # the user's words, letter for letter: a "foundry" there is his, of the game
 
 
 def text_scope(p):
