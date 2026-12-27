@@ -219,6 +219,7 @@ def fit(slug, v, out, g=None):
             if bm is not None: q = cover(q, t, bm)
             if facing == "north" and look.get("hollow") and body in ("Fat", "Hulk"): q = hollow(q)
             im, mask = finish(q, look, facing, usual)
+            if bm is not None and not look.get("own_cut"): im, mask = rim((im, mask), bm)
             f = Path(out) / f"{r['path']}{'_' + body if body else ''}_{facing}.png"
             f.parent.mkdir(parents=True, exist_ok=True)
             im.save(f, optimize=True)
@@ -229,6 +230,30 @@ def fit(slug, v, out, g=None):
         if any(x for _, x in masks): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
         elif m.exists(): m.unlink()
     return said
+
+
+def rim(pics, body):
+    """pics: a finished picture and its mask. Where a narrow strip of skin is left between the cloth and the outside of the body, the cloth runs on over it.
+    A neckline, an open front, the belly under a short jacket and a garment that is only straps keep their skin."""
+    a = np.asarray(pics[0].convert("RGBA").resize((S, S), Image.LANCZOS)); g = a[..., 3] > 128
+    if (g & body).sum() < .55 * body.sum(): return pics
+    bare = body & ~g; y, x = np.mgrid[-5:6, -5:6]; wide = N.binary_opening(bare, x * x + y * y <= 25)
+    rows = np.where(body.any(1))[0]; down = (np.arange(S)[:, None] - rows[0]) / (rows[-1] - rows[0])
+    lab, n = N.label(N.binary_opening(bare & ~wide & (N.distance_transform_edt(~g) < 12) & (down > .25)), np.ones((3, 3)))
+    if not n: return pics
+    belly = lab[N.binary_dilation(wide, iterations=2) & (down > .7)]
+    thin = np.isin(lab, np.setdiff1d(lab[N.binary_dilation(~body, iterations=2)], np.append(belly, 0)))
+    gap = N.binary_dilation(thin, iterations=2) & N.binary_dilation(body) & ~g
+    iy, ix = N.distance_transform_edt(~N.binary_erosion(g, iterations=5), return_indices=True)[1]
+    soft = np.clip(N.gaussian_filter(gap.astype(np.float32), 1.) * 1.6, 0, 1)[..., None]
+    out = []
+    for i, p in enumerate(pics):
+        if p is None: out.append(None); continue
+        b = np.asarray(p.convert("RGBA").resize((S, S), Image.LANCZOS)).astype(np.float32); q = b[iy, ix]
+        if i == 0: q = pre(q); c = unpre(np.maximum(pre(b) * (1 - soft) + q * soft, 0))
+        else: c = b * (1 - soft) + q * soft
+        out.append(Image.fromarray(np.clip(c, 0, 255).astype(np.uint8), "RGBA").convert(p.mode))
+    return out
 
 
 SLIM = "OnPaintedBodies"                    # the clothes once more for the painted people of the mod Faces: slimmer bodies, eyes higher in the head
@@ -281,11 +306,13 @@ def lift(front, top):
 def painted_people(slug, out, g=None):
     """The fitted pictures of a look once more: a garment row by row as much narrower as the torso is, a hat higher."""
     look = LOOKS[slug]; r = (g or garments())[look["name"]]; n = 0
-    def put(f, sy, sx):
-        for file in (f, f.with_name(f.stem + "m.png")):
-            if not file.exists(): continue
+    def put(f, sy, sx, body=None):
+        files = [file for file in (f, f.with_name(f.stem + "m.png")) if file.exists()]
+        pics = [remap(Image.open(file), sy, sx) for file in files]
+        if body is not None: pics = rim(pics, body)
+        for file, p in zip(files, pics):
             o = Path(out) / SLIM / file.relative_to(out); o.parent.mkdir(parents=True, exist_ok=True)
-            remap(Image.open(file), sy, sx).save(o, optimize=True); nonlocal n; n += 1
+            p.save(o, optimize=True); nonlocal n; n += 1
     x = np.broadcast_to(np.arange(S)[None], (S, S)); y = np.broadcast_to(np.arange(S)[:, None], (S, S))
     if "" in r["pictures"] and (r.get("head") or r["kind"] == "style"):
         ims = {v: Image.open(f) for v in VIEWS if (f := Path(out) / f"{r['path']}_{v}.png").exists()}
@@ -314,7 +341,7 @@ def painted_people(slug, out, g=None):
             k = half(b) / half(a); c0, c1 = a.mean(1), b.mean(1)
             for q in (k, c1, c0): q[:sh] = q[sh]; q[n1 - 18:] = q[n1 - 18]        # a round end is no waist
             k = N.gaussian_filter1d(np.clip(k, .5, 1.06), 14, mode="nearest"); c0, c1 = (N.gaussian_filter1d(q, 14, mode="nearest") for q in (c0, c1))
-            put(f, np.broadcast_to(row[:, None], (S, S)), c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None])
+            put(f, np.broadcast_to(row[:, None], (S, S)), c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None], None if look.get("own_cut") else to)
     return n
 
 

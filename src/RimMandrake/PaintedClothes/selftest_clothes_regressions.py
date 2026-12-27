@@ -95,6 +95,24 @@ class ClothesRegressions(unittest.TestCase):
         self.assertEqual((result.size, width), (image.size, 0))
         self.assertEqual(result.tobytes(), image.tobytes())
 
+    def test_rim_covers_thin_skin_and_leaves_open_fronts(self):
+        import numpy as np
+        import fit
+        body = np.zeros((512, 512), bool)
+        body[100:400, 150:360] = True
+        coat = Image.new("RGBA", (512, 512))
+        draw = ImageDraw.Draw(coat)
+        draw.rectangle((150, 100, 353, 399), fill=(200, 200, 200, 255))      # a strip of skin 6 wide at the right
+        draw.rectangle((230, 100, 270, 399), fill=(0, 0, 0, 0))              # an open front
+        done, mask = fit.rim((coat, None), body)
+        alpha = np.asarray(done)[..., 3]
+        self.assertIsNone(mask)
+        self.assertGreater(alpha[250, 356], 200)
+        self.assertEqual(alpha[250, 250], 0)
+        jacket = Image.new("RGBA", (512, 512))
+        ImageDraw.Draw(jacket).rectangle((150, 100, 359, 330), fill=(200, 200, 200, 255))      # the belly under it stays bare
+        self.assertEqual(np.asarray(fit.rim((jacket, None), body)[0])[370, 250, 3], 0)
+
     def test_plain_kids_pass_dresses_children(self):
         calls = []
         def sc(cls, method, args):
