@@ -68,6 +68,15 @@ def t_borrowers_keep_no_copy_of_the_store():
     (BASE / "pool").mkdir()
     seat = BASE / "seats" / "runner"
     mine = full_copy_borrowing(work, seat, store_objects)
+    # Kept check trees can borrow packed objects that no ref of the seat reaches.
+    orphan = subprocess.run(["git", "-C", str(seat), "hash-object", "-w", "--stdin"],
+                            input="only the seat holds this blob", capture_output=True, text=True,
+                            check=True).stdout.strip()
+    subprocess.run(["git", "-C", str(seat), "pack-objects", "-q", ".git/objects/pack/pack"],
+                   input=orphan + "\n", capture_output=True, text=True, check=True)
+    g("-C", str(seat), "prune-packed")
+    assert not (sc.objects_dir(seat) / orphan[:2] / orphan[2:]).exists(), orphan
+    g("-C", str(seat), "cat-file", "-e", orphan)
     pooled = BASE / "pool" / "SOME_ITEM.det"
     pmine = full_copy_borrowing(work, pooled, store_objects)
     mid = BASE / "seats" / "mid.git"                                   # the mirror's shape: bare, borrows the store
@@ -81,6 +90,8 @@ def t_borrowers_keep_no_copy_of_the_store():
     rec = sc.dedupe()
     after = {p: objects_mb(p) for p in (seat, pooled, chained, alone)}
     done = {d["repo"] for d in rec["done"]}
+    check(subprocess.run(["git", "-C", str(seat), "cat-file", "-e", orphan]).returncode == 0,
+          "borrowers-keep-no-copy-of-the-store: dedupe keeps a packed unreachable object that only the seat holds")
     check(str(seat) in done and str(pooled) in done and str(chained) in done
           and all(after[p] < before[p] / 4 for p in (seat, pooled, chained)),
           "borrowers-keep-no-copy-of-the-store: a seat clone, a pool clone and a clone that borrows the store through "
