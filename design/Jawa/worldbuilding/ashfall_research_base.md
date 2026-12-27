@@ -7,6 +7,8 @@ and the program **the Overdrive** — their in-faction term for the site and wha
 do to it (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28), amendment 2026-09-10). The campaign and everyone
 else say the Ashfall Research Base._
 
+> **REPLACED IN PART 2026-12-26, 11:56 PM PST** (the user, typed on a card): *"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players."* So the base is on the Forge, outside the tower. Every line below that puts the Helix, their galleries or their datafiles inside the Spire is out. What their base on the Forge looks like has no design yet.
+>
 > 🔶 **DESIGN DOC, not final creative lock-in.** Same discipline as
 > `dungeons_arc_spec.md`: what is RULED is cited; what this pass drafts is marked;
 > every remaining creative call is HELD FOR OWNER. Exact map authoring, dialogue
@@ -21,7 +23,7 @@ shadow), `dungeons_arc_spec.md` (authoring route and dungeon doctrine).
 
 ## 1. What it is
 
-The Ascendant Helix's live study of the weapon at open throttle — rooms inside the Spire, on the
+The Ascendant Helix's live study of the weapon at open throttle — outside the Spire (2026-12-26), on the
 Forge's side of the Contagion's mountains, upslope of the observation posts at the valley
 mouths (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §8). Not a lab improvised in a panic like the war lab
 under the propane lake: this one is deliberate, funded, polite, and meticulously
@@ -70,7 +72,7 @@ How it braids with standing canon:
 
 ## 3. Where
 
-- The base is inside the Spire, and the Spire is the Forge's Tall Tower (section 6). So the base stands on the
+- The base is outside the Spire, near it (2026-12-26). The Spire is the Forge's Tall Tower (section 6). So the base stands on the
   Forge, in the mountains above the Scald, where the Forge, the Scald and the Contagion's high mountain sites lie side
   by side. The weather outside is the Forge's, not the Contagion's.
 - The tile is not chosen. The landmark is placed live via the bridge and must read back from the live world, which is a
@@ -184,15 +186,15 @@ How it braids with standing canon:
   - The dark tower's built dungeon and this Base's are one building: section 7.
 
 Still owed: the dungeon sitting (datafile text, cast, set-pieces) and the live
-verify (landmark reads back; dungeon placed and screenshotted).
+verify (landmark reads back; dungeon placed and screenshotted). Since 2026-12-26 also: the design of the Helix's base on the Forge.
 
 ## 7. One building: what was built (`SPIRE_DUNGEONS_MERGE_DARK_TOWER`)
 
 Two closed items built two dungeons for this one building; they are one now. One
 site `RUT_SpireSite`, one template `RUT_Spire_HighCommand` (generator
 `src/RimUtinni/StructureInjectionsRUT/Source/Spire/gen_spire_layout.py`, audit beside
-it), one landmark `RUT_AshfallSpire`. "The Ashfall Research Base" is the Helix's study
-inside the Spire, not a second place.
+it), one landmark `RUT_AshfallSpire`. As built, "The Ashfall Research Base" is the Helix's study
+inside the Spire. Since 2026-12-26 that is wrong: no Helix and no garrison machine stands in the tower, and the Helix come in after the crew.
 
 - **Which layout survived:** the dark tower's two-ward 121-cell grammar, the only one
   ruled LARGE. Its moat is gone: the building stands in the mountains and is seen from

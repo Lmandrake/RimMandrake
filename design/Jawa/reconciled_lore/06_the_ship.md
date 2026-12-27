@@ -160,6 +160,6 @@ the launch-refusal list: `worldbuilding/gravship_flight_invariants.md`.
 
 The Jawa CLANS stole the **sandcrawlers** from the collapsed silicax oxalate
 mining holdings — the founding wealth of the Jawa as a people. Much later, the
-PLAYER'S clan stole **the ship** from a Hutt vehicle salvage yard. Different
+PLAYER'S clan took **the ship** from a Hutt vehicle salvage yard; they came to strip it, and it woke by itself [owner 2026-12-26]. Different
 theft, different place, different generation. The gravship does not come from
 the mine.

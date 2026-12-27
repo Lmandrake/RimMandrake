@@ -48,7 +48,7 @@ the Unpaid is the one palace with no well; the 8 lesser holdings hold no water
 and sell a service (a toll, a market, kennels, a waystation, a station, a vault, the casino,
 the spicehouse) — so Hutt rank reads from the map [owner
 2026-08-24]. They also own and the only non-Imperial orbital
-node — the door off-world. The Jawa stole the Utinni from their salvage yard:
+node — the door off-world. The Jawa took the Utinni from their salvage yard (they came to strip it, and it woke by itself [owner 2026-12-26]; to the Hutts it is stolen):
 strongly negative, recoverable — they want the ship back and they want paying.
 A Hutt never appears in a raid group. **Permanent slavers** (the Jawa are slave
 *traders* — the moral separation, both ways [owner 2026-08-19]). Always pays
@@ -156,7 +156,7 @@ engineered to resist exactly that. Containment response is a standing pawn
 group. Escaped Assets are hunted alive. **The Overdrive** [owner 2026-09-06,
 `OCULAR_OVERDRIVE_SITE_1`]: their in-faction name for the Contagion and their
 program at the **Ashfall Research Base**
-(`worldbuilding/ashfall_research_base.md`) — actively modifying the weapon to
+(`worldbuilding/ashfall_research_base.md`; on the Forge, outside the Spire that they try to enter [owner 2026-12-26]) — actively modifying the weapon to
 make it more robust and productive, at the risk of unleashing it planet-wide;
 the base's datafiles are where the forged-adoption reveal lives, and the siding
 with the Assailants that earns the Rust Cathedral's hatred (canon.yml

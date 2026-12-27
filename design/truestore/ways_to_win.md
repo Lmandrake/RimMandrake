@@ -39,12 +39,16 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 - What the clan does: it goes down into the War Lab and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_road_to_the_war_lab.md`. [OWNER:410]
 - Archon's wish is that the crew destroys the lab with its bomb, and the drive with it. The ship itself finds the drive just before the drop, so a crew that goes for it keeps the bomb and opens the ice in another way (his words and cards of 2026-12-26). [LAB:70] [LAB:72]
+- After the drive the crew should drop the bomb on the lab: "They should do PRECISELY that. And it will seem like it ends the enemy and all is well". Then "it will slowly be revealed that something has survived and escaped" (2026-12-26). [LAB:89]
 - What it costs: the clean end of the lab, and the world. To take the drive "starts the walking cycle for the enemy causing the release on the world but allowing the players to leave" ("walking" is read as waking; 2026-12-26). [LAB:69]
+- It costs the friendship of Archon too: "Archon never trusts the Utinni again and tells them so." Archon and the Empire both fight the enemy, "and that helps make an exit possible for the players" (2026-12-26). [LAB:90]
+- The drive is no quick way off: "The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away" (2026-12-26). [LAB:89]
 - How it ends: the ship can "finally leave the planet". What the player sees then is not ruled. [OWNER:410]
 
 ## The gate
 
 - What the clan does: it raises the ship's mast, the ship calls, and the clan flies through vacuum to an ancient gate in an asteroid. `the_story.md`, "The gate", has the whole of it. [GWORDS:5]
+- Who has this way: only a clan that Archon trusts and that agrees to destroy the War Lab. The mast lies in the Spire, and the Spire has one door (his card of 2026-12-26). The offer stays open. [GANSWERS:20]
 - What it costs: each use of the engine's four powers tells the Empire exactly where the clan is. The clan gives itself to an outsider, and the gods are terrified. [GANSWERS:7] [GWORDS:5]
 - How it ends: an ending screen, and the game is over. Nobody plays on. Nobody knows where the gate leads. [GANSWERS:9] [GWORDS:5]
 
@@ -73,7 +77,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 ## Great events that are no way to win
 
 - The Reclamation, the destruction of the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]
-- A crew that destroys the War Lab with Archon's bomb has no star drive: they "blow it up cleanly and stay trapped", or leave by the gate, "the strange portal in the asteroids" (2026-12-26). [LAB:69]
+- A crew that destroys the War Lab with Archon's bomb has no star drive: they "blow it up cleanly and stay trapped", or leave by the gate, "the strange portal in the asteroids". The bomb may also be planted by hand inside the lab, with a race out that "isn't guaranteed" (2026-12-26). [LAB:69] [LAB:91]
 - OPEN: whether "stay trapped" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]
 - To help the Rebellion wins nothing here: "they lost, that's it". [QWORDS:45-46]
 - The sister ship doubles the clan's ship. It carries no drive that leaves the planet (`the_ship.md`, "The sister ship"). [SISTER:7-8]

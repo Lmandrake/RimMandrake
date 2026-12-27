@@ -18,6 +18,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/01_campaign.md"
    ]
+  },
+  {
+   "at": "2026-12-27T08:08:43Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/01_campaign.md"
+   ]
   }
  ],
  "statements": [
@@ -36,13 +42,19 @@
    }
   },
   {
-   "statement": "The game opens in the theft itself. The alarm already sounds, and the founders have a few hours to take fuel from nearby husks, fix wiring and launch. [CAMPAIGN:17-19] [OWNER:13246]",
+   "statement": "The game opens with the alarm already ringing. The founders came only to strip the vessel, and \"the ship woke by itself\" (his card of 2026-12-26). They have a few hours to take fuel from nearby husks, fix wiring and launch. [HISWORDS:4036] [CAMPAIGN:17-19] [OWNER:13246]",
    "sources": {
+    "HISWORDS:4036": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
+     ]
+    },
     "CAMPAIGN:17-19": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "on its flank and the machine has never once answered to it. The campaign opens",
-      "in the theft itself [owner 2026-12-20]: the alarm already sounds, and the",
+      "with the alarm ringing [owner 2026-12-20]; the clan came only to strip the ship, and \"the ship woke by itself\" [owner 2026-12-26, by card]. The",
       "founders have a few hours to take fuel from nearby husks, fix wiring and launch."
      ]
     },

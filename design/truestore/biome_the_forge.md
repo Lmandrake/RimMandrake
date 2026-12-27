@@ -1,6 +1,6 @@
 # The Forge
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -46,8 +46,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The air of the Forge stays the full 15 C hotter than the tile's own heat (2026-12-22). [HISWORDS:3480]
 - A ring of dead red creep lies at the foot of the mountain. Nothing in it lives or spreads. [CARDC:3]
 - The Tall Tower of the Forge is the Spire: one building with two names. Who may enter, what stands in it and what is won there is in `the_story.md`, "The tower". [GANSWERS:5]
-- The tower has no guards. The clock is the danger. [OWNER:13386]
+- The tower has no guards, and no old guard machine. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]
+- The Helix are on the Forge, outside the tower: "already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." (2026-12-26) [LAB:95] [HISWORDS:4041]
+- OPEN: what the camp of the Helix on the Forge looks like, how it lives through the turns of the mountain, and what a crew can do there. No design has it. [LAB:95]
+- The tower has one door. A clan that refuses Archon, or that the Rust Cathedral does not trust, does not win the engine (his card of 2026-12-26). [GANSWERS:20]
 - The part won from the tower is a magnetic engine with three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389]
+- What a pulse leaves, on this map or at a far base: "Droids stop, grids burn out". Droids and small machines fall still, whole, and can be carried home; power lines and big machines are ruined (his card of 2026-12-26). [GANSWERS:22] [HISWORDS:4043]
+- The engine rests four days between two pulses, and it never wears out. Over a long game "The Empire learns once": after it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns (his card of 2026-12-26). [GANSWERS:23] [HISWORDS:4044]
 - That part is also the mast of the ship's broken tip: "They are the same." With it raised, the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
 - "Every use lets the empire know exactly where you are": this is the price of each use of the engine's powers. [GANSWERS:7]
 - The part is distinctly odd for a ship: something made for a factory the size of a planet, oversized in the extreme. Fitting it is a real change to the ship, with strong religious meaning for each of the Nine. [SAID:1363]

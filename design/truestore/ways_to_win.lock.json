@@ -365,12 +365,45 @@
    }
   },
   {
+   "statement": "After the drive the crew should drop the bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well\". Then \"it will slowly be revealed that something has survived and escaped\" (2026-12-26). [LAB:89]",
+   "sources": {
+    "LAB:89": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "What it costs: the clean end of the lab, and the world. To take the drive \"starts the walking cycle for the enemy causing the release on the world but allowing the players to leave\" (\"walking\" is read as waking; 2026-12-26). [LAB:69]",
    "sources": {
     "LAB:69": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It costs the friendship of Archon too: \"Archon never trusts the Utinni again and tells them so.\" Archon and the Empire both fight the enemy, \"and that helps make an exit possible for the players\" (2026-12-26). [LAB:90]",
+   "sources": {
+    "LAB:90": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what Archon does to a crew that goes into the lab for the star drive: \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The drive is no quick way off: \"The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away\" (2026-12-26). [LAB:89]",
+   "sources": {
+    "LAB:89": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\""
      ]
     }
    }
@@ -393,6 +426,17 @@
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
      "text": [
       "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Who has this way: only a clan that Archon trusts and that agrees to destroy the War Lab. The mast lies in the Spire, and the Spire has one door (his card of 2026-12-26). The offer stays open. [GANSWERS:20]",
+   "sources": {
+    "GANSWERS:20": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE ENGINE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
      ]
     }
    }
@@ -589,12 +633,18 @@
    }
   },
   {
-   "statement": "A crew that destroys the War Lab with Archon's bomb has no star drive: they \"blow it up cleanly and stay trapped\", or leave by the gate, \"the strange portal in the asteroids\" (2026-12-26). [LAB:69]",
+   "statement": "A crew that destroys the War Lab with Archon's bomb has no star drive: they \"blow it up cleanly and stay trapped\", or leave by the gate, \"the strange portal in the asteroids\". The bomb may also be planted by hand inside the lab, with a race out that \"isn't guaranteed\" (2026-12-26). [LAB:69] [LAB:91]",
    "sources": {
     "LAB:69": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    },
+    "LAB:91": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a crew inside the lab, that leaves the star drive alone, can still destroy the enemy from the inside: \"Yes, the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.\""
      ]
     }
    }

@@ -2,7 +2,7 @@
 
 ## The campaign's designed player arcs
 
-1. **Get it off the ground** — the opening goal: steal the ship and launch it
+1. **Get it off the ground** — the opening goal: launch the ship, which woke by itself while the clan came to strip it [owner 2026-12-26],
    within hours [owner 2026-12-20]. The second launch, after repair, is the
    player's own choice [owner 2026-10-10].
 2. **The Rakata reversal** — sympathy via the sleeper backstories, revelation
@@ -36,7 +36,7 @@
    (a count; owner 2026-10-10, card 13), independent of the crater event.
    In the battle itself (owner 2026-12-26) the two allies break: the Helix demand Archon's secrets, Archon exposes their "theft of blood", and the Helix threaten to turn to the Assailant weapon: their true
    heart (*"If you will not share your wisdom and power, then I will learn
-   from what destroyed you"* — the Rakata's outrage radiating). The Rakatans open fire on them, and that gives the ship its chance to escape. The clan takes a side by whom it shoots at, or flees. AFTER it, one scene: the
+   from what destroyed you"* — the Rakata's outrage radiating). The Rakatans open fire on them, and that gives the ship its chance to escape. One wave of disgust strikes everybody on the map, once. If the clan protected the Helix, they leave with living war children as captives [owner 2026-12-26, by card]. The clan takes a side by whom it shoots at, or flees. AFTER it, one scene: the
    Rakatans refused by the Rust Cathedral (*"I am bound to an Empire that no
    longer reigns, not their mongrel offspring who managed to lose the war
    that broke me"*).
@@ -80,7 +80,7 @@
   over it and the crater they excavated around it [owner 2026-10-10, story
   sitting card 5]. The original Assailants wait there, fully armed, frozen
   mid-combat with the Rakatan experiments, and the Rust Cathedral wants the
-  Cradle to strike them. Since 2026-12-26 Archon gives the crew its own bomb, which destroys the lab completely, and to take the drive wakes the enemy and lets it out into the world, but lets the crew leave (`design/truestore/the_road_to_the_war_lab.md`). The strike and the player's dive are either/or; the
+  Cradle to strike them. Since 2026-12-26 Archon gives the crew its own bomb, which destroys the lab completely, and to take the drive wakes the enemy and lets it out into the world, but lets the crew leave; a bomb after that only seems to end the enemy (`design/truestore/the_road_to_the_war_lab.md`). The strike and the player's dive are either/or; the
   reason to go in is an ancient Rakatan hyperdrive that fits the Utinni [owner
   2026-10-12] (canon.yml `assailant_reveal_arc` `site_src`,
   `strike_target_src`, `strike_or_dive_src`, `breakout_src`).
@@ -89,7 +89,7 @@
   Enclaves (~10 sacred structures, −15 each, hostility hysteresis;
   `03_deep_history.md`).
 - **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named
-  2026-09-06) — the Helix's live study of the Contagion, inside the Spire; its datafiles carry the Helix–Assailant reveal (the forged
+  2026-09-06) — the Helix's live study of the Contagion, on the Forge **outside** the Spire (owner 2026-12-26: "The Helix is not already in the Spire"; before that date it stood inside); its datafiles carry the Helix–Assailant reveal (the forged
   adoption into the Rakatan line to control the Cathedral's old technology, and
   the active attempt to make the Contagion more robust — at planet-scale risk).
   The Helix call it the Overdrive; the locals call the landmark The Spire.
@@ -99,8 +99,8 @@
   crater event reveals it. If the Empire breaks in first, the crew can enter
   through the breach without the codes. The Spire IS the
   Scald's dark tower, in the mountains, visible from the Scald's lake, and IS
-  the Forge's Tall Tower: one building [owner 2026-12-24]. No guards stand in
-  it, the clock is the danger, and the ship's mast is won there [owner
+  the Forge's Tall Tower: one building [owner 2026-12-24]. No guards and no old machines stand in
+  it, the clock is the danger, the Helix come in after the crew [owner 2026-12-26], there is one door, and the ship's mast is won there [owner
   2026-12-24]; the
   Cathedral's trust grants ENTRY to the Spire, never the codes of the War Lab,
   which a second, military mind in the Spire holds [owner 2026-12-26;

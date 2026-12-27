@@ -2,22 +2,20 @@
 
 Each case gives both sides with their sources, and the pick that the Truestore pages use until the user rules. A pick is never the user's ruling. When he rules, the case leaves this file and the page states the ruling.
 
-The cases stand in rank: those that change what a player sees come first. The Conductor took three picks as delegated decisions on 2026-12-23. The comb of 2026-12-24 added four cases with its own picks, and the run that recorded his words on 2026-12-26 added five, each with its question for him. The user may overrule every pick. The cases marked "card" are put to him as question cards in `TRUESTORE_CARDS.md`.
+The cases stand in rank: those that change what a player sees come first. Each row names who took its pick. The cases of the runs that recorded his words and his cards carry a question for him. The user may overrule every pick. The question cards of `TRUESTORE_CARDS.md` all have answers; no case here is put to him as a card yet, except where its row says so.
 
 | rank | case | what a player sees | state |
 |---|---|---|---|
-| 1 | Is a droid's skill in a module or in a hand | what droid loot is and what a wipe leaves | picked by the comb, 2026-12-24; card |
-| 2 | Was the first launch meant | the first lines of the story | picked by the Conductor, 2026-12-23; card |
-| 3 | Do the ship's guns spoil the drive inside the Rot's giant | whether the greatest prize of the Rot survives the easy way | picked by the run that recorded his words, 2026-12-26 |
-| 4 | Does a haboob drop its sand behind a wall | whether a wall keeps a yard clear | picked by the run that recorded his words, 2026-12-26 |
-| 5 | Do old guard machines stand in the tower of the Forge | the climb, and the way out with the rescued Helix | picked by the run that recorded his words, 2026-12-26 |
-| 6 | Do the war machines of the Rakata have legs | the look of the Warscar and of the opened walls | picked by the run that recorded his words, 2026-12-26 |
-| 7 | Does a crew that puts out the tribes' fire break the truce | a fight or a peace in the Pyrelands | picked by the run that recorded his words, 2026-12-26 |
-| 8 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
-| 9 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
-| 10 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
-| 11 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
-| 12 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
+| 1 | Do the ship's guns spoil the drive inside the Rot's giant | whether the greatest prize of the Rot survives the easy way | picked by the run that recorded his words, 2026-12-26 |
+| 2 | Does a pulse of the magnetic engine also strike the clan's own ship | whether each pulse darkens the clan's own rooms | picked by the run that recorded his cards, 2026-12-27 |
+| 3 | Does a haboob drop its sand behind a wall | whether a wall keeps a yard clear | picked by the run that recorded his words, 2026-12-26 |
+| 4 | Do the war machines of the Rakata have legs | the look of the Warscar and of the opened walls | picked by the run that recorded his words, 2026-12-26 |
+| 5 | Does a crew that puts out the tribes' fire break the truce | a fight or a peace in the Pyrelands | picked by the run that recorded his words, 2026-12-26 |
+| 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
+| 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
+| 8 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
+| 9 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
+| 10 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -27,19 +25,6 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** His card of 2026-12-20 picked "17011, firm camp ground" for the landing (`infrastructure/state/ledger/events/OWNER.jsonl`, the note of 2026-12-20 12:35 AM PST). Tile 17011 is in the Stillsand. In the same card he wrote that the Jawa "were supposed to immediately launch the ship to steal it, thus selecting any other tile at will", and an hour later that the ship is an "ancient vessel rusting in a Hutt scrap yard".
 - **Why they conflict.** If the game opens in the Hutt yard and the player then picks any tile, no tile is the fixed first landing; yet he also picked 17011 as the landing.
 - **Pick** (picked by the Conductor, 2026-12-23). The opening map is the Hutt scrap yard, and Zeddo's Yard on tile 17007 is that yard. The player's first landing is the player's choice, inside the 40 tiles that the first flight reaches (his card of 2026-12-22, `infrastructure/state/ledger/events/OWNER.jsonl`, line 13341). Tile 17011 with firm ground is where the tested save stands and is no part of the fiction. The pages say only that the game opens in the yard and that the player chooses the landing.
-
-## Was the first launch meant
-
-- **One side.** His card of 2026-10-10 (`design/Jawa/story_sitting_cards_2026-10-10.md`, card 14): "It was supposed to be a quiet heist... NEVER was it supposed to power up and fly everyone away, attract Hutt rage and Imperial curiosity/suspicion. It's a disaster, with the silver lining of absolute wonder and awe".
-- **The other side.** His card of 2026-12-20: "They were supposed to immediately launch the ship to steal it... There's supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch."
-- **Pick** (picked by the Conductor, 2026-12-23). Both hold, of different things. What the player does is ruled by the later card: the launch comes in the first hours, and an alarm forces it. What the Jawa feel is the earlier card: shock, exposure, wonder. The pages state the launch in the first hours as fact, and give the feeling of that launch from the card of 2026-10-10. Whether the clan planned to fly the ship before it broke in is left unsaid.
-
-## Is a droid's skill in a module or in a hand
-
-- **One side.** His words of 2026-11-28: "Droids receive skills and abilities through modules and augmentation via their limbs and actuators" (`/home/mandrake/hansolo/concepts/Droidworks/WORDS.md`, line 86). His card of 2026-12-23, 5:56 PM PST: "Many skills will be embodied in installed chips and plugins. Those remain" after a wipe (`/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md`, line 5).
-- **The other side.** His card of the same day, 7:57 PM PST: hands only, no skill chips, "because then there can be hands, actuators, and elaborate manipulators that explain WHY they have such high skill, not just a skill chip + a primitive hand" (`/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md`, line 3).
-- **Why they conflict.** The later card ends the skill chip. It does not say what a "module" now is, and `droids.md` still says that modules are loot and that benches build modules.
-- **Pick** (picked by the comb, 2026-12-24). The later card rules. A module is a physical part: a hand, an actuator, a manipulator, a sensor. Chips hold mind only. A wipe leaves the skill of the fitted parts, since they are no part of the mind.
 
 ## How many Free Droid enclaves
 
@@ -81,12 +66,12 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **Pick** (picked by the run that recorded his words, 2026-12-26). The later words rule for a haboob: it drops sand and loose things in the lee and at every bend of the wind. In ordinary wind the sheltered side stays clear, for sand and for ash.
 - **The question for him.** Does a wall stop protecting the yard behind it only in a haboob, or in every storm?
 
-## Do old guard machines stand in the tower of the Forge
+## Does a pulse of the magnetic engine also strike the clan's own ship
 
-- **One side.** His card of 2026-12-24, 12:37 AM PST: "No guards, the clock is the danger" in the tower (`design/truestore/his_words/words.jsonl`, toolu_011iYBx27dmNnQFccrw6KzEZ#3).
-- **The other side.** His card of the same day, 3:41 PM PST: the lacquered cloak gets the rescued Helix past the old guard machines of the Spire, which see the forgery and shoot (`design/truestore/his_words/words.jsonl`, toolu_01JfcCL97VPgY6tSvSLRAtHN#3). The Spire is the same tower.
-- **Pick** (picked by the run that recorded his words, 2026-12-26). Both hold, of different things. Nothing fights the crew on the climb. The machines at the way out look only for the forged blood of the Helix, and they fire only at one of them.
-- **The question for him.** Do the old machines shoot at the rescued Helix alone, or at the crew too?
+- **One side.** His card of 2026-12-24, 1:37 AM PST. The question described the pulse as "kill everything electrical on the map, yours too unless shielded", and he picked all the powers (`design/truestore/his_words/words.jsonl`, toolu_01Re267yzZqerw5rLbHbjMgW#2).
+- **The other side.** His card of 2026-12-26, 11:56 PM PST, on what else holds the engine back. One option was "It also hits your own ship": the clan's own lights and droids go dark too, unless it prepares. He passed it over and picked "The Empire learns once" (`design/truestore/his_words/words.jsonl`, toolu_01EFJxgnbRNB8CPu3FLyCnJ1#4).
+- **Pick** (picked by the run that recorded his cards, 2026-12-27). The earlier card stands: the pulse strikes everything on the map that is not shielded, the clan's own things too. The later card asked which one thing more should hold the engine back, and it did not say that this rule ends.
+- **The question for him.** Do the clan's own lights and droids go dark at each pulse, unless they stand in a shielded room?
 
 ## Do the war machines of the Rakata have legs
 
@@ -135,7 +120,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - The pages held the Forge's Tall Tower and the Spire as two towers. His words of 2026-12-24: "The tower in the forge is the same as the spire. Same thing. Fix the lore." `the_story.md`, "The tower", states the one tower, and the lore files now say so.
 - `the_story.md` and `the_game.md` called the gate the other way out and the one authored ending. His words of 2026-12-24: "And this is only one way off thenplaaanet. There are many others". `ways_to_win.md` lists the ways.
 - `the_story.md` said that the road of the Hutt ledger always fails. The source says that Ozzik "always seeks to enslave, always fails" (`design/Jawa/divine_satiation_engine.md`, line 246): the god fails, not the road. The statement is gone.
-- `design/Jawa/worldbuilding/ashfall_research_base.md` put the Helix's base on a peak of the Contagion. The base is inside the Spire, and the Spire stands on the Forge (the same words). Its section 3 now says so.
+- `design/Jawa/worldbuilding/ashfall_research_base.md` put the Helix's base on a peak of the Contagion. The base went to the Spire on the Forge (the same words). His words of 2026-12-26 then took it out of the tower: the Helix are "already on the Forge studying the machines and  trying to enter the Spire". Its section 3 now says so.
 - `design/Jawa/cathedral_concealment_arc_spec.md` let the descent show only that the Cathedral is alive and vast (his card of 2026-09-12 on what the reveal discloses). His words of 2026-12-24 have Archon tell the crew there of the Spire's true nature and the history of the war. The spec and `biome_rust_cathedral.md` now say so.
 - `the_ship.md` and four lore files said that the ship was an "initiator" that made this world habitable, that its first purpose still runs, and that every ruin is its own people's work. No words of his say it. His words of 2026-12-24, 8:06 PM PST: "This is part of the false history you keep making!" His older word of 2026-09-11, "The SHIP was terraforming", stands against "factory ship" of 2026-12-24; the newest words win, and what the ship did in its first life is open. `audit_2026-12-24_ship_history.md` has every claim.
 - `biome_warscar.md`, the Warscar plan (`/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md`, section 5) and the texts of three things of the Rust Cathedral mod said that the builders' metal still mends itself. His card of 2026-12-25, 7:09 PM PST: "I had intended the metal to require special field emitters that caused its smart behavior and healing". `the_ship.md`, "Its metal and the emitters", has the rule.
@@ -150,3 +135,9 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - "How fast the burnt grass grows back" was an open case: "fully grow within 1 day" (2026-09-14) stood against "within about a week". His cards settle it: "Yes, wet means fast" (2026-11-08: two to three days after a black rain, slow on dry ash) and "Reword both" (2026-11-17: burnt ground is green again within about a week). `biome_pyrelands.md` states both.
 - "How many live aboard" was an open case (3 to 8, or a cap of 5 to 7). His card of 2026-12-24, 2:40 PM PST, settles it: "No limit", a clan that grows as far as the ship can feed it (HanSolo `concepts/Droidworks/ANSWERS.md`). The start has six.
 - `biome_rust_cathedral.md` and `design/Jawa/reconciled_lore/03_deep_history.md` said that the Cathedral's mind grieves for the war that was lost (his card of 2026-12-23). His words of 2026-12-26: "All it feels now is utter hatred of the ancient enemy". Both now say so.
+- "Was the first launch meant" was an open case: a quiet heist (his card of 2026-10-10) stood against "supposed to immediately launch the ship to steal it" (his card of 2026-12-20). His card of 2026-12-26, 10:40 PM PST, settles it: "No, the ship woke by itself". The clan came to strip it. `the_story.md` and `the_game.md` state it. The alarm, the few hours and the launch by the player stay.
+- "Do old guard machines stand in the tower of the Forge" was an open case. His answer of 2026-12-26, 11:56 PM PST, was put against that very option, and he did not take it, so "No guards" (his card of 2026-12-24) stands for machines too. `the_story.md`, "The tower", states it.
+- `the_story.md`, `factions.md`, `biome_contagion.md`, `ways_to_win.md` of HanSolo and five lore files had the Helix live and study inside the Spire. His words of 2026-12-26: "I was in error. The Helix is not already in the Spire." They are on the Forge and come in after the players. The pages now say so. Who the first Helix is that a crew can bring out of the tower (his cards of 2026-12-24) is open since then.
+- `deep_history.md` held three points of the Reclamation as open. His cards of 2026-12-26, 10:40 PM PST, settle them: living captives only if the clan protected the Helix; the wave strikes everybody once; a Jawa that surrenders to a maker is gone for ever. A design page of HanSolo had such a Jawa escape; it now says for ever.
+- `the_road_to_the_war_lab.md` held as PROPOSED that a bomb after the star drive comes too late and that the crew sees it at once. His words of 2026-12-26, 10:35 PM PST: "it will seem like it ends the enemy and all is well... but it will slowly be revealed that something has survived and escaped". The page now says so.
+- "Is a droid's skill in a module or in a hand" was an open case: "modules and augmentation" (2026-11-28) and skills in "installed chips and plugins" (2026-12-23, 5:56 PM PST) stood against hands only (the same evening, 7:57 PM PST). His card of 2026-12-27, 12:08 AM PST, settles it: "A physical part". Hands, arms, tools and sensors carry all skill, and chips hold only the mind. `droids.md` states it.

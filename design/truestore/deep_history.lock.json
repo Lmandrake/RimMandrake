@@ -37,6 +37,13 @@
     "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
     "infrastructure/state/canon.yml"
    ]
+  },
+  {
+   "at": "2026-12-27T08:08:42Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+    "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
+   ]
   }
  ],
  "statements": [
@@ -761,7 +768,7 @@
    }
   },
   {
-   "statement": "The makers, in the War Lab, are the first generation and far more hostile: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" To them the clan are thieves of their vessel: \"surrender as slaves or be destroyed.\" What a crew may do with one, beside fighting it, is open, his to design. [OWNER:13405] [HIST:244-245]",
+   "statement": "The makers, in the War Lab, are the first generation and far more hostile: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" To them the clan are thieves of their vessel: \"surrender as slaves or be destroyed.\" What a crew may do with one, beside fighting it or giving up a Jawa, is open, his to design. [OWNER:13405] [HIST:244-245]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -774,6 +781,23 @@
      "text": [
       "> flying around one of our ancient colonizer ships?\" But the original rakatan makers would be far",
       "> more hostile. \"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Jawa can surrender to a maker, \"and it is for ever\": that Jawa is gone from the clan. It is a way to buy the others time by giving one up (his card of 2026-12-26). [RECL:39] [HISWORDS:4035]",
+   "sources": {
+    "RECL:39": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **Can a Jawa surrender to a maker?** Picked: \"Yes, and it is for ever\". The card said: a Jawa that surrenders is gone from the clan; it is a way to buy the others time by giving one up. He passed over \"by dropping its weapon\", where the Jawa could escape, and \"only a threat\"."
+     ]
+    },
+    "HISWORDS:4035": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#3\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"Yes, and it is for ever\", \"question\": \"SURRENDER TO A MAKER. The makers are the first Rakata, ridiculously strong, and they say: \\\"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\\\" Can a Jawa really surrender?\", \"picked\": [[\"Yes, and it is for ever\", \"Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.\"]], \"options\": [[\"Yes, by dropping its weapon (Recommended)\", \"Why: it gives a weak crew something to do besides die. An unarmed Jawa is taken: you lose control of it, and it follows and carries for the maker. It can escape, or lead the maker under the ship's guns. Costs: new behaviour to build. Recommended because the player can see the rule: weapon or no weapon.\"], [\"No, it is only a threat\", \"Why: arrogance is all talk, and the makers mean to kill. Gives: no work, and a clear fight-or-flee. Costs: the line promises a choice that is not there.\"], [\"Yes, and it is for ever\", \"Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.\"]], \"subjects\": [\"deep_history\", \"jawa_clan\", \"the_story\"], \"about\": \"a Jawa can surrender to a maker, and it is for ever\"}"
      ]
     }
    }
@@ -1027,7 +1051,7 @@
    }
   },
   {
-   "statement": "If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:2012-2016]",
+   "statement": "If the clan survives, the ancients are neutral for good. They are dominated, not friendly. The one exception are the prisoners of the Helix, below. [CANON:2012-2016]",
    "sources": {
     "CANON:2012-2016": {
      "file": "infrastructure/state/canon.yml",
@@ -1049,7 +1073,7 @@
      "text": [
       "   In the battle itself (owner 2026-12-26) the two allies break: the Helix demand Archon's secrets, Archon exposes their \"theft of blood\", and the Helix threaten to turn to the Assailant weapon: their true",
       "   heart (*\"If you will not share your wisdom and power, then I will learn",
-      "   from what destroyed you\"* — the Rakata's outrage radiating). The Rakatans open fire on them, and that gives the ship its chance to escape. The clan takes a side by whom it shoots at, or flees. AFTER it, one scene: the",
+      "   from what destroyed you\"* — the Rakata's outrage radiating). The Rakatans open fire on them, and that gives the ship its chance to escape. One wave of disgust strikes everybody on the map, once. If the clan protected the Helix, they leave with living war children as captives [owner 2026-12-26, by card]. The clan takes a side by whom it shoots at, or flees. AFTER it, one scene: the",
       "   Rakatans refused by the Rust Cathedral (*\"I am bound to an Empire that no",
       "   longer reigns, not their mongrel offspring who managed to lose the war",
       "   that broke me\"*)."
@@ -1089,12 +1113,35 @@
    }
   },
   {
-   "statement": "OPEN: whether the Helix may carry living war children away, whether the disgust of the Rakata is felt by everybody on the map, and whether a Jawa can surrender to a maker. [RECL:29]",
+   "statement": "The retreating Helix may take living war children as captives only \"if the clan protected them\": when the clan shot at the war children alone. The prisoners are for their experiments and for a later story of the Helix (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]",
    "sources": {
-    "RECL:29": {
+    "RECL:37": {
      "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
      "text": [
-      "- Captives, the wave of disgust, and surrender to a maker (`QUESTIONS_DEEP.md`)."
+      "- **May the retreating Helix take living war children with them?** Picked: \"Yes, if the clan protected them\". The card said: only when the clan shot at the war children alone, and so covered the Helix as they went. The prisoners are for their experiments and for a later Helix story."
+     ]
+    },
+    "HISWORDS:4033": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#1\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"Yes, if the clan protected them (Recommended)\", \"question\": \"LIVING PRISONERS. In the great battle, two armies come for your ship: the war children (the frozen soldiers of the ancient Rakata) and the Helix (the people who inject themselves with ancient blood). They turn on each other. Suppose the clan shoots only at the war children, so the Helix can retreat safely. You ruled that the ancients stay neutral for good after the battle.  May the retreating Helix drag living war children away as captives?\", \"picked\": [[\"Yes, if the clan protected them (Recommended)\", \"Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.\"]], \"options\": [[\"Yes, if the clan protected them (Recommended)\", \"Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.\"], [\"No, only the dead\", \"Why: your ruling stays whole. The Helix carry off bodies, and every living war child walks away free. Gives: a clean end to the battle. Costs: siding with the Helix has no ugly result to see.\"], [\"Yes, in every battle\", \"Why: the Helix are thieves of blood whatever the clan does. Gives: the same later story for every player. Costs: the player's choice changes nothing here.\"], [\"Yes, and the clan can free them\", \"Why: the dark price becomes a new job. The clan can stop the carriers at the map edge, or raid the Helix later. Gives: a way to earn the ancients' thanks. Costs: the most work, one extra quest.\"]], \"subjects\": [\"deep_history\", \"factions\", \"the_story\"], \"about\": \"the retreating Helix take living war children as captives, if the clan protected the Helix\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The disgust of the Rakatans \"strikes everybody, once\". One wave crosses the map, every colonist, enemy and animal feels it, and each colonist has a bad mood for a day. The war children never do it again (his card of 2026-12-26). [RECL:38] [HISWORDS:4034]",
+   "sources": {
+    "RECL:38": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **Does the disgust of the Rakatans hit everybody on the map?** Picked: \"It strikes everybody, once\". The card said: one wave crosses the whole map; every colonist, enemy and animal feels it; each colonist has a bad mood for a day; the war children never do it again."
+     ]
+    },
+    "HISWORDS:4034": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#2\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"It strikes everybody, once (Recommended)\", \"question\": \"THE WAVE OF DISGUST. For the moment when the Rakata refuse the Helix, you wrote: \\\"and the outrage and disgust from the Rakata radiated powerfully.\\\" The Narrator can simply say this, or it can happen to everybody on the map. Which is it?\", \"picked\": [[\"It strikes everybody, once (Recommended)\", \"Why: the player feels your words instead of reading them. One wave crosses the map; every colonist, enemy and animal feels it, and each colonist is in a bad mood for a day. Costs: a small effect to build, and some players lose a colonist to a mental break. Recommended because once keeps it special.\"]], \"options\": [[\"It strikes everybody, once (Recommended)\", \"Why: the player feels your words instead of reading them. One wave crosses the map; every colonist, enemy and animal feels it, and each colonist is in a bad mood for a day. Costs: a small effect to build, and some players lose a colonist to a mental break. Recommended because once keeps it special.\"], [\"The Narrator only tells it\", \"Why: the battle is busy enough. Gives: one strong line and nothing to build. Costs: the player may miss it in the shooting.\"], [\"It is a weapon of theirs\", \"Why: it makes the war children unlike any other enemy. They can do it in every fight, also in a ruin. Gives: a new kind of danger. Costs: it needs balancing, and it is less special in the great battle.\"]], \"subjects\": [\"deep_history\", \"the_story\"], \"about\": \"the Rakata's wave of disgust strikes everybody on the map, once\"}"
      ]
     }
    }
@@ -1110,6 +1157,17 @@
       "    through the utinni so its sentinels are not needed physically there to",
       "    participate.\" So the four sides are the clan, the war children, the Helix",
       "    and the Rust Cathedral, and the Cathedral takes part by voice."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the crew had refused that voice, \"It speaks anyway, from outside\": Archon forces one message through the bolts on the hull, so the two allies break in every game. The refusal changes the tone and not the outcome (his card of 2026-12-27). [HISWORDS:4047]",
+   "sources": {
+    "HISWORDS:4047": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#3\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"It speaks anyway, from outside (Recommended)\", \"question\": \"THE REFUSED VOICE. In the great battle for your ship, Archon takes part only by voice, through the ship, and sends no machines. A crew may have thrown that voice out earlier. You have since said that Archon's truth about the Helix is what makes the two armies turn on each other, and that this saves the ship. If the crew refused the voice, what happens in the battle?\", \"picked\": [[\"It speaks anyway, from outside (Recommended)\", \"Why: the battle needs that truth. Archon forces one message through the bolts on the hull, for its own reasons, and says so coldly. Gives: the break always happens. Costs: the refusal changes the tone and not the outcome. Recommended because no crew loses your best scene.\"]], \"options\": [[\"It speaks anyway, from outside (Recommended)\", \"Why: the battle needs that truth. Archon forces one message through the bolts on the hull, for its own reasons, and says so coldly. Gives: the break always happens. Costs: the refusal changes the tone and not the outcome. Recommended because no crew loses your best scene.\"], [\"It stays silent, and nothing breaks\", \"Why: a refusal should hurt. The two armies stay allies, and the crew must flee or fight both. Gives: a lasting price for a no. Costs: that player never sees the break, and may lose the ship.\"], [\"It asks once more, during the battle\", \"Why: the worst moment is the best time to ask. Let it in now and it speaks, or refuse again and stand alone. Gives: a sharp choice under fire. Costs: one more scene to build.\"], [\"The voice cannot be refused at all\", \"Why: every player gets the full battle. Gives: the least work. Costs: it takes a choice away from the player.\"]], \"subjects\": [\"deep_history\", \"the_ship\", \"biome_rust_cathedral\"], \"about\": \"a refused Archon still speaks one message in the battle for the ship\"}"
      ]
     }
    }

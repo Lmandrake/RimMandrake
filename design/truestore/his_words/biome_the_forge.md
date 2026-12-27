@@ -1,55 +1,99 @@
 # His own words: The Forge
 
-44 messages and card answers of the user, letter for letter, the newest first. `../biome_the_forge.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+48 messages and card answers of the user, letter for letter, the newest first. `../biome_the_forge.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 54: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
-- line 60: 2026-12-24: the Forge tower is the Spire; many ways off the planet
-- line 70: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal
-- line 80: 2026-12-24: the Forge's tower has no guards; the clock is the danger
-- line 90: 2026-12-24: the tower's prize is a hideously powerful magnetic field
-- line 100: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
-- line 108: 2026-12-23: the tower's part could be installed on the Utinni
-- line 116: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
-- line 122: 2026-12-23: the tower's mining report is only an ancient record
-- line 130: 2026-12-23: fit the Forge and its tower into the major plot dungeons
-- line 136: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
-- line 146: 2026-12-23: Forge: a ring of dead red creep at the foot
-- line 156: 2026-12-22: Forge: bring cooling or die, the full extra heat stays
-- line 166: 2026-12-22: Forge: one silent kind of machine wades in the lava
-- line 176: 2026-12-22: Forge: the two rites go
-- line 186: 2026-12-22: Forge: no stone garden study before floatstone, no cooling fungus
-- line 198: 2026-12-22: Forge: giant neither shoves walls nor wears trails; sky hunter hunts anywhere
-- line 212: 2026-12-01: helixien is found only at Junker and wreck sites
-- line 222: 2026-11-10: old works shape journeys; warnings allow retreat; walls stop steam
-- line 228: 2026-11-10: walls stop steam; roofs alone hardly help
-- line 236: 2026-11-10: retreat in order before the crust melts; late rescues stay risky
-- line 244: 2026-10-20: the Forge: the gods' forge is now ruins that unmake you
-- line 252: 2026-10-20: the Forge needs a truly alien, impressive creature
-- line 260: 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
-- line 268: 2026-10-16: death on shrinking is the price of the swell
-- line 276: 2026-10-16: only attacks make the Dhoggur swell, not rain or fire
-- line 282: 2026-10-16: the angry picture must be very scary
-- line 290: 2026-10-16: a placid Dhoggur swells threefold and spews fire when angered
-- line 296: 2026-10-16: it swells only when hurt, to triple size, once a day
-- line 304: 2026-10-16: a bizarre creature snuffles and digs at fresh volcanic minerals
-- line 312: 2026-10-16: the Dhoggur joins the Forge, the Jobbosh is not alien enough
-- line 318: 2026-10-15: the Fleet Flier must be much more alien, less a bird
-- line 324: 2026-10-09: the Forge makes the mineral, asteroids may have it or another
-- line 332: 2026-10-09: acid air wears ships, people and raiders; right materials protect
-- line 340: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
-- line 348: 2026-09-29: vent power stays just an option, as already in game
-- line 354: 2026-09-29: floatstone is light, strong pumice like spun glass
-- line 362: 2026-09-29: the rock crust cracks, glows and melts back into lava
-- line 370: 2026-09-24: make our own red fog without a Star Wars label
-- line 376: 2026-09-12: one large deep floor in each foundry tower in version 1 (REPLACED)
-- line 386: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
-- line 392: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 398: 2026-09-02: landing the ship on lava is the worst case
-- line 404: 2026-08-23: the volcano does not need wood
+- line 58: 2026-12-27: inside the Spire the Helix race the crew to the military mind
+- line 68: 2026-12-26: the engine's pulse stops droids and small machines whole; power lines and big machines burn out
+- line 78: 2026-12-26: one door to the Spire: no engine for a clan that refuses Archon or is not trusted
+- line 88: 2026-12-26: the Helix are on the Forge, not yet in the Spire, and enter it after the players
+- line 98: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
+- line 104: 2026-12-24: the Forge tower is the Spire; many ways off the planet
+- line 114: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal
+- line 124: 2026-12-24: the Forge's tower has no guards; the clock is the danger
+- line 134: 2026-12-24: the tower's prize is a hideously powerful magnetic field
+- line 144: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
+- line 152: 2026-12-23: the tower's part could be installed on the Utinni
+- line 160: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
+- line 166: 2026-12-23: the tower's mining report is only an ancient record
+- line 174: 2026-12-23: fit the Forge and its tower into the major plot dungeons
+- line 180: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
+- line 190: 2026-12-23: Forge: a ring of dead red creep at the foot
+- line 200: 2026-12-22: Forge: bring cooling or die, the full extra heat stays
+- line 210: 2026-12-22: Forge: one silent kind of machine wades in the lava
+- line 220: 2026-12-22: Forge: the two rites go
+- line 230: 2026-12-22: Forge: no stone garden study before floatstone, no cooling fungus
+- line 242: 2026-12-22: Forge: giant neither shoves walls nor wears trails; sky hunter hunts anywhere
+- line 256: 2026-12-01: helixien is found only at Junker and wreck sites
+- line 266: 2026-11-10: old works shape journeys; warnings allow retreat; walls stop steam
+- line 272: 2026-11-10: walls stop steam; roofs alone hardly help
+- line 280: 2026-11-10: retreat in order before the crust melts; late rescues stay risky
+- line 288: 2026-10-20: the Forge: the gods' forge is now ruins that unmake you
+- line 296: 2026-10-20: the Forge needs a truly alien, impressive creature
+- line 304: 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
+- line 312: 2026-10-16: death on shrinking is the price of the swell
+- line 320: 2026-10-16: only attacks make the Dhoggur swell, not rain or fire
+- line 326: 2026-10-16: the angry picture must be very scary
+- line 334: 2026-10-16: a placid Dhoggur swells threefold and spews fire when angered
+- line 340: 2026-10-16: it swells only when hurt, to triple size, once a day
+- line 348: 2026-10-16: a bizarre creature snuffles and digs at fresh volcanic minerals
+- line 356: 2026-10-16: the Dhoggur joins the Forge, the Jobbosh is not alien enough
+- line 362: 2026-10-15: the Fleet Flier must be much more alien, less a bird
+- line 368: 2026-10-09: the Forge makes the mineral, asteroids may have it or another
+- line 376: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 384: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
+- line 392: 2026-09-29: vent power stays just an option, as already in game
+- line 398: 2026-09-29: floatstone is light, strong pumice like spun glass
+- line 406: 2026-09-29: the rock crust cracks, glows and melts back into lava
+- line 414: 2026-09-24: make our own red fog without a Star Wars label
+- line 420: 2026-09-12: one large deep floor in each foundry tower in version 1 (REPLACED)
+- line 430: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
+- line 436: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 442: 2026-09-02: landing the ship on lava is the worst case
+- line 448: 2026-08-23: the volcano does not need wood
+
+### 2026-12-27: inside the Spire the Helix race the crew to the military mind
+
+Asked: THE HELIX FOLLOW YOU IN. [revision: your answer of Dec 26, 11:56 PM is new, and it opens this one] The Helix now wait outside on the burning mountain and come into the Spire after the players. The crew is already climbing against the fire and must win the War Lab's key from the old military mind. What do the Helix do once they are inside?
+
+> He picked: They race for the military mind
+
+The option "They race for the military mind" said: Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.
+
+a card answer, 2026-12-27, 12:08 AM PST, `toolu_01HUto8YBuHeddcs46TY1f5n#1`; also in `the_story.md`, `the_road_to_the_war_lab.md`, `factions.md`
+
+### 2026-12-26: the engine's pulse stops droids and small machines whole; power lines and big machines burn out
+
+Asked: THE ENGINE'S PULSE. The magnetic engine can send out a pulse against enemy machines, on this map or at a far base. You said that it can "blow out enemy electrical grids". What does the pulse leave behind?
+
+> He picked: Droids stop, grids burn out
+
+The option "Droids stop, grids burn out" said: Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.
+
+a card answer, 2026-12-26, 11:56 PM PST, `toolu_01EFJxgnbRNB8CPu3FLyCnJ1#3`; also in `technology_and_arms.md`, `the_ship.md`, `droids.md`
+
+### 2026-12-26: one door to the Spire: no engine for a clan that refuses Archon or is not trusted
+
+Asked: A SECOND DOOR. The tower opens for a crew that agrees to Archon's request. Inside are two prizes: the key of the War Lab, and the magnetic engine, a great part for the ship that can also open the portal in the asteroids. Can a clan that refuses Archon, or that the Rust Cathedral does not trust, still win the engine?
+
+> He picked: No, one door
+
+The option "No, one door" said: Why: trust should be worth something. Every crew stands there with both prizes in front of it. Gives: one simple rule. Costs: a clan that Archon shuns loses the engine and the portal ending. Recommended because Archon's offer stays open anyway: "You will come back."
+
+a card answer, 2026-12-26, 11:56 PM PST, `toolu_01EFJxgnbRNB8CPu3FLyCnJ1#2`; also in `the_story.md`, `the_road_to_the_war_lab.md`, `ways_to_win.md`
+
+### 2026-12-26: the Helix are on the Forge, not yet in the Spire, and enter it after the players
+
+Asked: INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked "No guards, the clock is the danger". You also placed the Helix there, studying the red slime of the ancient enemy. What else in the tower is dangerous?
+
+The options that he saw: (1) The clock, and the Helix; (2) Old guard machines as well; (3) Only the clock
+
+> I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.
+
+a card answer, 2026-12-26, 11:56 PM PST, `toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1`; also in `the_story.md`, `factions.md`, `the_road_to_the_war_lab.md`
 
 ### 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
 

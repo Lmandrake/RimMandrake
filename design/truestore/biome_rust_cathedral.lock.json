@@ -709,6 +709,29 @@
    }
   },
   {
+   "statement": "To a crew that takes the star drive out of the War Lab, and so lets the enemy out, Archon does no harm. It turns its forces on the enemy and warns the whole planet, \"But Archon never trusts the Utinni again and tells them so\" (2026-12-26). [LAB:90]",
+   "sources": {
+    "LAB:90": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what Archon does to a crew that goes into the lab for the star drive: \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Aboard the ship Archon stays a guest. It may use the ship's old guns \"For one fight, when it asks\", and a crew can refuse its voice; in the battle for the ship it then speaks once all the same (his cards of 2026-12-27; `the_ship.md`). [VOICE:62-63]",
+   "sources": {
+    "VOICE:62-63": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- **May the crew lend Archon the ship's old guns and doors?** Picked: \"For one fight, when it asks\". The card said: the crew sees what an ancient mind does with them, and then gets them back; Archon stays a guest.",
+      "- **If the crew refused the voice, what happens in the battle for the ship?** Picked: \"It speaks anyway, from outside\". The card said: the battle needs that truth; Archon forces one message through the bolts on the hull, for its own reasons, and says so coldly; so the break always happens; the refusal changes the tone and not the outcome."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Archon saw itself as the Rakatan Empire and not as its slave. It obeys no maker who wakes, codes or no codes. It is \"disdainfully neutral\" about the lives of the Rakata, and all that it feels now is \"utter hatred of the ancient enemy\" (2026-12-26). [LAB:80]",
    "sources": {
     "LAB:80": {

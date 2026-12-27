@@ -1,6 +1,46 @@
 # His own words: The ways to win, and the ways off the planet
 
-17 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+21 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-26: one door to the Spire: no engine for a clan that refuses Archon or is not trusted
+
+Asked: A SECOND DOOR. The tower opens for a crew that agrees to Archon's request. Inside are two prizes: the key of the War Lab, and the magnetic engine, a great part for the ship that can also open the portal in the asteroids. Can a clan that refuses Archon, or that the Rust Cathedral does not trust, still win the engine?
+
+> He picked: No, one door
+
+The option "No, one door" said: Why: trust should be worth something. Every crew stands there with both prizes in front of it. Gives: one simple rule. Costs: a clan that Archon shuns loses the engine and the portal ending. Recommended because Archon's offer stays open anyway: "You will come back."
+
+a card answer, 2026-12-26, 11:56 PM PST, `toolu_01EFJxgnbRNB8CPu3FLyCnJ1#2`; also in `the_story.md`, `biome_the_forge.md`, `the_road_to_the_war_lab.md`
+
+### 2026-12-26: the bomb may be planted inside the lab; the race out is very tight and not guaranteed
+
+Asked: ENDING IT BY HAND. A crew gets inside the lab with the key, sees the frozen enemy, and leaves the star drive alone, so nothing wakes. Can it still destroy the enemy from the inside, without the bomb?
+
+The options that he saw: (1) Yes, at the price of a hard fight; (2) Only some of them; (3) No, touching any wakes them all; (4) Yes, but someone must stay behind
+
+> Yes, the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.
+
+a card answer, 2026-12-26, 10:35 PM PST, `toolu_016mCUk3CKwM38mJaTMpoDMU#4`; also in `the_road_to_the_war_lab.md`
+
+### 2026-12-26: Archon turns its forces on the loosed enemy, warns the planet, the Empire fights too; Archon never trusts the Utinni again
+
+Asked: ARCHON BETRAYED. A crew holds the bomb and Archon's trust, then goes into the lab for the star drive instead. The enemy that Archon hates above everything gets loose. What does Archon do to them?
+
+The options that he saw: (1) Speaks once, then never again; (2) It hunts them; (3) It turns all its force on the enemy; (4) It demands they make it right
+
+> Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.
+
+a card answer, 2026-12-26, 10:35 PM PST, `toolu_016mCUk3CKwM38mJaTMpoDMU#3`; also in `the_road_to_the_war_lab.md`, `biome_rust_cathedral.md`, `factions.md`
+
+### 2026-12-26: take the star drive, then bomb the lab: it seems to end the enemy, and slowly it shows that something escaped
+
+Asked: DRIVE FIRST, THEN BOMB. You ruled that lifting the star drive wakes the enemy and lets it loose on the world, while the crew can leave. Many players will try to have both: go in, take the drive, fly up, then drop Archon's bomb on the lab. What happens?
+
+The options that he saw: (1) Too late, some are already out; (2) It works if they are very fast; (3) The bomb cannot be used any more; (4) It makes things worse
+
+> They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped
+
+a card answer, 2026-12-26, 10:35 PM PST, `toolu_016mCUk3CKwM38mJaTMpoDMU#2`; also in `the_road_to_the_war_lab.md`, `the_story.md`, `deep_history.md`
 
 ### 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
 

@@ -98,7 +98,7 @@
    }
   },
   {
-   "statement": "Droids get skills and abilities from modules and from their limbs and actuators working together. A droid never gets a row in the Work tab: its body decides. Its card lists what it seeks, accepts and avoids; the parts fitted to it and the company it works beside change that (his card of 2026-12-24). [DWORDS:86] [HISWORDS:3781]",
+   "statement": "Droids get skills and abilities from their parts: limbs, actuators, tools and sensors working together. A droid never gets a row in the Work tab: its body decides. Its card lists what it seeks, accepts and avoids; the parts fitted to it and the company it works beside change that (his card of 2026-12-24). [DWORDS:86] [HISWORDS:3781]",
    "sources": {
     "DWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
@@ -110,6 +110,17 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0189ToVfSJVrRCPXr1betBEP#3\", \"at\": \"2026-12-25T00:14:44Z\", \"kind\": \"card\", \"words\": \"Never; its body decides (Recommended)\", \"subjects\": [\"droids\"], \"about\": \"a droid never gets a Work tab row; its body decides\", \"question\": \"DROIDS WITHOUT A BOLT, part 3 of 3: the Work tab is the grid where you set each colonist's job priorities. Does a droid that trusts you ever get a row there?\", \"picked\": [[\"Never; its body decides (Recommended)\", \"Why: droids stay a different kind of worker all game. Its card lists what it seeks, accepts and avoids. You change that by fitting parts (a drill arm makes it seek mining) or by whom it works beside. Cost: no fine control of its day. My pick: it fits what you said you wanted.\"]], \"options\": [[\"Never; its body decides (Recommended)\", \"Why: droids stay a different kind of worker all game. Its card lists what it seeks, accepts and avoids. You change that by fitting parts (a drill arm makes it seek mining) or by whom it works beside. Cost: no fine control of its day. My pick: it fits what you said you wanted.\"], [\"Yes, once it trusts you\", \"Why: a big reward, and easy to run many droids late in the game. Cost: the difference disappears just when you have earned it; late on, every droid is a colonist made of metal.\"], [\"One wish only\", \"Why: a middle way. You may ask a trusted droid to favour one kind of work, and it leans that way while still choosing for itself. Cost: one more setting on each droid, and a small step toward the grid.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A module is \"A physical part\": a hand, an arm, a tool or a sensor. So the player can see on the droid what it is good at, and there is no small, light skill loot (his card of 2026-12-27). [HISWORDS:4048]",
+   "sources": {
+    "HISWORDS:4048": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#4\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"A physical part (Recommended)\", \"question\": \"DROID MODULES. In November you said that droids get skills through modules and through their limbs. On December 23 you said that skills in chips survive a memory wipe; two hours later you chose hands only and no skill chips, so that a fine hand explains why a droid is skilled. What is a droid module now?\", \"picked\": [[\"A physical part (Recommended)\", \"Why: it follows your later answer. Hands, arms, tools and sensors carry all skill, and chips hold only the mind. A wipe never touches a fitted part's skill. Costs: no small, light skill loot. Recommended because you can see on the droid what it is good at.\"]], \"options\": [[\"A physical part (Recommended)\", \"Why: it follows your later answer. Hands, arms, tools and sensors carry all skill, and chips hold only the mind. A wipe never touches a fitted part's skill. Costs: no small, light skill loot. Recommended because you can see on the droid what it is good at.\"], [\"Parts, and a few rare chips\", \"Why: treasure hunters like small treasures. Fine parts carry most skill, and some rare chips exist too. Gives: special loot. Costs: two rules, and a clumsy hand can hide a master's skill.\"], [\"There are no modules\", \"Why: one word less to learn. Only hands and limbs carry skill, and the word leaves the game. Gives: the simplest rule. Costs: older texts and loot lists must change.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid module is a physical part; chips hold the mind only\"}"
      ]
     }
    }
@@ -745,13 +756,19 @@
    }
   },
   {
-   "statement": "Skill lives in physical parts: hands, actuators and elaborate manipulators, whose build explains why the droid is so skilled. There are no skill chips. Chips hold mind only. [CARDC:3-4]",
+   "statement": "Skill lives in physical parts: hands, actuators and elaborate manipulators, whose build explains why the droid is so skilled. There are no skill chips. Chips hold mind only. So a wipe never touches the skill of a fitted part. [CARDC:3-4] [HISWORDS:4048]",
    "sources": {
     "CARDC:3-4": {
      "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md",
      "text": [
       "1. Chips and hands: \"(3) because then there can be hands, actuators, and elaborate manipulators that explain WHY they have such high skill, not just a skill chip + a primitive hand\"",
       "   So: hands only, no skill chips. Skill lives in physical parts (hands, actuators, elaborate manipulators), whose build explains the skill. Chips are mind-only (personality, quirks). This also changes the droid-wipe page: its skill chip proposal goes."
+     ]
+    },
+    "HISWORDS:4048": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#4\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"A physical part (Recommended)\", \"question\": \"DROID MODULES. In November you said that droids get skills through modules and through their limbs. On December 23 you said that skills in chips survive a memory wipe; two hours later you chose hands only and no skill chips, so that a fine hand explains why a droid is skilled. What is a droid module now?\", \"picked\": [[\"A physical part (Recommended)\", \"Why: it follows your later answer. Hands, arms, tools and sensors carry all skill, and chips hold only the mind. A wipe never touches a fitted part's skill. Costs: no small, light skill loot. Recommended because you can see on the droid what it is good at.\"]], \"options\": [[\"A physical part (Recommended)\", \"Why: it follows your later answer. Hands, arms, tools and sensors carry all skill, and chips hold only the mind. A wipe never touches a fitted part's skill. Costs: no small, light skill loot. Recommended because you can see on the droid what it is good at.\"], [\"Parts, and a few rare chips\", \"Why: treasure hunters like small treasures. Fine parts carry most skill, and some rare chips exist too. Gives: special loot. Costs: two rules, and a clumsy hand can hide a master's skill.\"], [\"There are no modules\", \"Why: one word less to learn. Only hands and limbs carry skill, and the word leaves the game. Gives: the simplest rule. Costs: older texts and loot lists must change.\"]], \"subjects\": [\"droids\"], \"about\": \"a droid module is a physical part; chips hold the mind only\"}"
      ]
     }
    }

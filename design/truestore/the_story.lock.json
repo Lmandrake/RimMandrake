@@ -28,6 +28,14 @@
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
     "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
    ]
+  },
+  {
+   "at": "2026-12-27T08:08:47Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
+    "design/Jawa/reconciled_lore/06_the_ship.md",
+    "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
+   ]
   }
  ],
  "statements": [
@@ -44,13 +52,13 @@
    }
   },
   {
-   "statement": "Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:162-165]",
+   "statement": "Much later the player's clan flies the ship out of a Hutt salvage yard. To the Hutts that is another theft, and it is in another place, in another generation; the two are never one. [SHIP:162-165]",
    "sources": {
     "SHIP:162-165": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "mining holdings — the founding wealth of the Jawa as a people. Much later, the",
-      "PLAYER'S clan stole **the ship** from a Hutt vehicle salvage yard. Different",
+      "PLAYER'S clan took **the ship** from a Hutt vehicle salvage yard; they came to strip it, and it woke by itself [owner 2026-12-26]. Different",
       "theft, different place, different generation. The gravship does not come from",
       "the mine."
      ]
@@ -73,6 +81,17 @@
    }
   },
   {
+   "statement": "The clan did not mean to fly the ship away: \"No, the ship woke by itself\". They came to strip it, it powered up, and the alarm rings (his card of 2026-12-26). [HISWORDS:4036]",
+   "sources": {
+    "HISWORDS:4036": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The alarm sounds from the first moment. The founders have a few hours to take fuel from nearby ship husks, fix some wiring and launch before they are caught. If they stay, the alarm forces the launch. [OWNER:13244] [OWNER:13246]",
    "sources": {
     "OWNER:13244": {
@@ -85,6 +104,38 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The player presses the launch, so the story must say why the clan does it: the card named this as the cost of the answer. PROPOSED: the ship is the only way out of the yard that is left. [HISWORDS:4036]",
+   "sources": {
+    "HISWORDS:4036": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: why the clan carried a mind of its own aboard and installed it, when it came only to strip the ship. PROPOSED until he answers: to see if any system still answered. [SWORDS:48-52] [HISWORDS:4036]",
+   "sources": {
+    "SWORDS:48-52": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
+     "text": [
+      "- 2026-08-22 (`Scenario_Utinni.xml`), the opening scene: \"the Jawa have just snuck aboard the ancient vessel with a",
+      "  carefully imprinted Jawa mind upon a truly ancient persona core, installed it... and suddenly the ship is powering",
+      "  up engines and systems thought long since dead and loudly announcing its pre-flight sequence. All of this in a Hutt",
+      "  junkyard, and the squeals of angry Gamorreans can already be heard running to investigate. Time to get out of",
+      "  here!\""
+     ]
+    },
+    "HISWORDS:4036": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
      ]
     }
    }
@@ -298,7 +349,7 @@
    }
   },
   {
-   "statement": "**The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. The two allies turn on each other in the battle, and that gives the ship its chance to escape; the clan takes a side by whom it shoots at, or flees (2026-12-26). If the clan survives, the ancients become neutral for good. `deep_history.md`, \"The Reclamation\", has the whole. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269] [RECL:6-7]",
+   "statement": "**The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. The two allies turn on each other in the battle, and that gives the ship its chance to escape; the clan takes a side by whom it shoots at, or flees (2026-12-26). If the clan survives, the ancients become neutral for good, except those whom the Helix carry off as prisoners when the clan protected the Helix. `deep_history.md`, \"The Reclamation\", has the whole. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269] [RECL:6-7] [RECL:37]",
    "sources": {
     "ARCS:31-36": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -322,6 +373,12 @@
      "text": [
       "- **How does the player choose a side in the last battle?** (He passed over one Jawa who walks across the field, a letter with buttons, and \"only by whom you shoot\".) \"The players are Jawa. They should do no such brave walk across a battlefield. It's more like who they start shooting at. They can also simply flee and ally with none.\"",
       "- **Why does the alliance of the war children and the Helix break, before the player's eyes?** (He passed over the changed bodies, the quarrel over loot, and cold betrayal.) \"The Rakatan do not consider the Helix equal partners. The Helix want access to the ship, the Rakatan simply \"own\" it already and are willing to tolerate the Helix's continued cooperation. The Helix demand that Archon reveal the secrets of access to the ancient technology and its remaining ruins, and in response Archon exposes that they have willingly injected themselves with a false genetic legacy that is a theft of blood, not a true relationship. The Rakatan are so disgusted by this they vow the Helix will never be given access to Rakatan tech. In return, the Helixians speak that if the Rakatan do not reveal their information, they would be forced to instead adjust their alliance with the lessons of the Assailant weapon... they think they are being clever by showing that they have a choice of side. But the Rakatan are so nauseated and filled with vile rage at the thought the Helix would even CONSIDER such an alliance or willing use of their twisted genetic methods that they open fire on the Helixians, and the two sides begin fighting. It is this that saves the ship and gives it a chance to escape properly. The ship & Archon are essentially \"on the same side\" during this interaction, with Archon only \"present\" through its comm relays of the shifting bolts on the hull surface.\""
+     ]
+    },
+    "RECL:37": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **May the retreating Helix take living war children with them?** Picked: \"Yes, if the clan protected them\". The card said: only when the clan shot at the war children alone, and so covered the Helix as they went. The prisoners are for their experiments and for a later Helix story."
      ]
     }
    }
@@ -604,7 +661,7 @@
    }
   },
   {
-   "statement": "The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69]",
+   "statement": "The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key; it wants the key so that nobody else can open the lab. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69] [LAB:88]",
    "sources": {
     "CARDS:257": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -623,6 +680,12 @@
      "text": [
       "- Asked what it means to confront the military mind in the Spire. Picked: it judges them while the fire climbs. No guards. A truth, a lie or a claim of rank can each win.",
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    },
+    "LAB:88": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked why Archon wants the key of the War Lab, when its bomb destroys the lab with no door. Picked: \"So nobody else can open it\". The card said: while the lab stands, the Empire or the Helix could take the key and let the enemy out. After a clean bombing the key is only a keepsake."
      ]
     }
    }
@@ -782,7 +845,19 @@
    }
   },
   {
-   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" They can be killed, but are \"ridiculously strong\". What else a crew may do with one that wakes is open: \"We need to do design about this.\" [OWNER:13405] [RECL:8]",
+   "statement": "A bomb dropped after the drive is taken \"will seem like it ends the enemy and all is well\", and then \"it will slowly be revealed that something has survived and escaped\". Archon and the Empire both fight the enemy; Archon tells the clan that it will never trust them again (2026-12-26). [LAB:89-90]",
+   "sources": {
+    "LAB:89-90": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\"",
+      "- Asked what Archon does to a crew that goes into the lab for the star drive: \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" They can be killed, but are \"ridiculously strong\". A Jawa can surrender to one, \"and it is for ever\": that Jawa is gone from the clan, and the others have time to get away (his card of 2026-12-26). What else a crew may do with one that wakes is open: \"We need to do design about this.\" [OWNER:13405] [RECL:8] [RECL:39]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -795,11 +870,17 @@
      "text": [
       "- **What can stop a maker in a fight?** (He passed over an ion hit that opens its armour, only heavy weapons, and nothing that the crew carries.) \"They are not meant to be invulnerable, but they are ridiculously strong. The Empire is still a powerful enemy in the game without much moral ambiguity. The Assailant is the demonic evil that is all-consuming and unrepentently hideous. The Rakatans are somewhere between the two, seen also as self-limiting with their arrogance and xenophobia and all-consuming hatred of the Assailant actions against them.\""
      ]
+    },
+    "RECL:39": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **Can a Jawa surrender to a maker?** Picked: \"Yes, and it is for ever\". The card said: a Jawa that surrenders is gone from the clan; it is a way to buy the others time by giving one up. He passed over \"by dropping its weapon\", where the Jawa could escape, and \"only a threat\"."
+     ]
     }
    }
   },
   {
-   "statement": "In the lab the player decides what to do with the specimens. Then a breakout begins. His older words then give a chance to recover or to fail; since 2026-12-26 a crew that takes the drive causes \"the release on the world\". [CARDS:248] [LAB:69]",
+   "statement": "In the lab the player decides what to do with the specimens. Then a breakout begins. His older words then give a chance to recover or to fail; since 2026-12-26 a crew that takes the drive causes \"the release on the world\", and a crew that leaves the drive can plant the bomb by hand and race out. [CARDS:248] [LAB:69] [LAB:91]",
    "sources": {
     "CARDS:248": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -811,6 +892,12 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    },
+    "LAB:91": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a crew inside the lab, that leaves the star drive alone, can still destroy the enemy from the inside: \"Yes, the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.\""
      ]
     }
    }
@@ -972,7 +1059,7 @@
    }
   },
   {
-   "statement": "There is one tower, and it has two names: \"The tower in the forge is the same as the spire. Same thing.\" The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald and the Ashfall Research Base are this building too. [GANSWERS:5] [ASHFALL:131-141] [LEGENDS:75-76]",
+   "statement": "There is one tower, and it has two names: \"The tower in the forge is the same as the spire. Same thing.\" The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald is this building too. The Ashfall Research Base of the Helix is not inside it: they are on the Forge, outside (2026-12-26). [GANSWERS:5] [LEGENDS:75-76] [LAB:95]",
    "sources": {
     "GANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
@@ -980,27 +1067,17 @@
       "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
     },
-    "ASHFALL:131-141": {
-     "file": "design/Jawa/worldbuilding/ashfall_research_base.md",
-     "text": [
-      "- **The landmark — RULED, the owner verbatim:** \"The Spire, a mysterious",
-      "  thin black needle of a building with a disc landing near the top, visible",
-      "  only occasionally due to the atmospheric turbulence over the Scald's",
-      "  mountains. That's the local name for it.\" ⇒ Display name: **The Spire**",
-      "  (the local name). Art/placement register: thin black needle, disc landing",
-      "  pad near the top, intermittently visible through the Scald's mountain",
-      "  turbulence. 🔑 **The Spire IS the Scald's dark tower** (`SCALD_DARK_TOWER_1`),",
-      "  owner 2026-10-10 (story sitting card 6, typed): *\"They are the same building.",
-      "  It's in the mountains, visible from the huge sea/lake of the Scald\"*. 🔑 **It is also the",
-      "  Forge's Tall Tower**, owner 2026-12-24: *\"The tower in the forge is the same as the spire. Same",
-      "  thing. Fix the lore.\"* What is true of the one tower: `design/truestore/the_story.md`, \"The tower\"."
-     ]
-    },
     "LEGENDS:75-76": {
      "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "*(An ancient miner's testimonial — a data entry preserved in the tall tower's",
       "computer, not a living voice; see §Scoping.)*"
+     ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
      ]
     }
    }
@@ -1035,9 +1112,9 @@
    }
   },
   {
-   "statement": "It is \"a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains\". [ASHFALL:131-134]",
+   "statement": "It is \"a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains\". [ASHFALL:133-136]",
    "sources": {
-    "ASHFALL:131-134": {
+    "ASHFALL:133-136": {
      "file": "design/Jawa/worldbuilding/ashfall_research_base.md",
      "text": [
       "- **The landmark — RULED, the owner verbatim:** \"The Spire, a mysterious",
@@ -1061,7 +1138,7 @@
    }
   },
   {
-   "statement": "The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. [CARDS:257] [LAB:34]",
+   "statement": "The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. There is no second door: a clan that refuses, or is not trusted, wins neither the key nor the engine, and the offer stays open (his card of 2026-12-26). [CARDS:257] [LAB:34] [LAB:96]",
    "sources": {
     "CARDS:257": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -1073,6 +1150,12 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "LAB:96": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a clan that refuses Archon, or that the Rust Cathedral does not trust, can still win the magnetic engine. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending; Archon's offer stays open anyway."
      ]
     }
    }
@@ -1089,38 +1172,79 @@
    }
   },
   {
-   "statement": "The Helix study the Contagion in it, try to make the slime hardier, and call the programme the Overdrive. [ARCS:91-95]",
+   "statement": "The Helix are not in it. \"They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) Inside, \"They race for the military mind\", which judges them too if they reach it first (his card of 2026-12-27). [LAB:95] [LAB:108] [HISWORDS:4041]",
    "sources": {
-    "ARCS:91-95": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named",
-      "  2026-09-06) — the Helix's live study of the Contagion, inside the Spire; its datafiles carry the Helix–Assailant reveal (the forged",
-      "  adoption into the Rakatan line to control the Cathedral's old technology, and",
-      "  the active attempt to make the Contagion more robust — at planet-scale risk).",
-      "  The Helix call it the Overdrive; the locals call the landmark The Spire."
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    },
+    "LAB:108": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what the Helix do once they are inside, after the crew. Picked: \"They race for the military mind\". The card said: they want the same key; if they reach the mind first, it judges them too; it is a contest of words with a rival in the room, the hardest scene to build and to make clear. He passed over \"They close the way out\", \"They offer a bargain\" and \"The tower kills most of them\"."
+     ]
+    },
+    "HISWORDS:4041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
      ]
     }
    }
   },
   {
-   "statement": "It has no guards. The clock is the danger. [OWNER:13386]",
+   "statement": "PROPOSED: the programme of the Helix to make the slime of the Contagion hardier, the Overdrive, goes on in their camp on the Forge. The older pages put it inside the tower. [ARCS:91-95] [LAB:95]",
+   "sources": {
+    "ARCS:91-95": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "- **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named",
+      "  2026-09-06) — the Helix's live study of the Contagion, on the Forge **outside** the Spire (owner 2026-12-26: \"The Helix is not already in the Spire\"; before that date it stood inside); its datafiles carry the Helix–Assailant reveal (the forged",
+      "  adoption into the Rakatan line to control the Cathedral's old technology, and",
+      "  the active attempt to make the Contagion more robust — at planet-scale risk).",
+      "  The Helix call it the Overdrive; the locals call the landmark The Spire."
+     ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It has no guards, and no old guard machine stands there. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]",
    "sources": {
     "OWNER:13386": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
      ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
     }
    }
   },
   {
-   "statement": "The crew can take one of the first Helix, who sleep on the sealed bottom floor of the tower, out alive (his cards of 2026-12-24). The Jawa do not keep a guest for long, so it ends with where the crew brings that Helix, and there are several ends: \"All of these options are possible.\" The lacquered cloak from the Warscar hides the Helix on the way out. [HISWORDS:3773]",
+   "statement": "OPEN: who the first Helix is that the crew can take out of the tower alive. His cards of 2026-12-24 allow it and name several ends: \"All of these options are possible.\" The lacquered cloak from the Warscar was to hide that Helix on the way out. Those cards told him that the Helix lived in the tower; since 2026-12-26 they do not. PROPOSED until he answers: nobody is built there. [HISWORDS:3773] [LAB:104]",
    "sources": {
     "HISWORDS:3773": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#2\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"All of these options are possible.\", \"subjects\": [\"the_story\", \"factions\"], \"about\": \"the rescued first Helix: buyers, a refuge or the Helix, all possible\", \"question\": \"A crew can save one of the first Helix from the Spire. The Helix sect claims descent from the old builders; this person is living proof that the claim is forged. You ruled the Jawa won't keep a guest for long, so the rescue ends with where you bring them. Which endings should exist?\", \"options\": [[\"Several buyers, you choose (Recommended)\", \"Why: very Jawa, a person as the most valuable salvage of all. Back to the Helix for a fortune in silence; to the Hutts to blackmail the Helix; or to the farmers, who only offer a bed. Costs: three short endings to build. My pick: who you sell to says who you are.\"], [\"One safe refuge\", \"Why: a rescue should feel like one. You carry them to the hidden people of the Rot, or to the farmers' village on the green. Buys: one warm ending, less to build. Costs: no temptation, so there is no real choice.\"], [\"Back to the Helix only\", \"Why: the Helix retrieve what they own, and they come for this one. Buys: one tense handover, for a price or by force. Costs: the proof of the forgery never gets out into the world.\"]]}"
+     ]
+    },
+    "LAB:104": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- **Open:** who is the \"first Helix\" who comes out of the tower alive (his cards of Dec 24), when no Helix has ever been in the tower? Those cards told him that the Helix live there."
      ]
     }
    }
@@ -1180,7 +1304,7 @@
    }
   },
   {
-   "statement": "So two of the ways off the planet part at this tower: the codes lead to the War Lab and its drive, and the mast leads to the gate. [CARDS:257] [OWNER:410] [GANSWERS:5]",
+   "statement": "So two of the ways off the planet part at this tower: the key leads to the War Lab and its drive, and the mast leads to the gate. Both are closed to a clan that refuses Archon. [CARDS:257] [OWNER:410] [GANSWERS:5] [GANSWERS:20]",
    "sources": {
     "CARDS:257": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -1199,6 +1323,12 @@
      "text": [
       "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
+    },
+    "GANSWERS:20": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE ENGINE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
+     ]
     }
    }
   },
@@ -1212,9 +1342,9 @@
       "",
       "> **Changed by his words of the evening of 2026-12-26** (`ANSWERS.md`, `DESTROY_THE_WARLAB.md`): Archon gives the crew access codes to the Spire when they agree to destroy the War Lab; the key of the War Lab is held by the **military mind** that remains in the Spire, and the crew must confront it; a casket with an original is **refused by the ship at a distance**. The military mind **judges** the crew while the fire climbs (a truth, a lie or a claim of rank can each win). Archon's bomb **destroys the lab completely**; whoever takes the star drive lets the enemy out. Those pages beat this one.",
       "",
-      "> **VOID, his words of 2026-12-24, 8:06 PM PST (`ANSWERS.md`):** War Lab builders whom the cold simply takes again (they are first-generation Rakatans: \"Hostile. Powerful. Hateful.\"). Read `../ShipRestoration/START.md` for what the ship is.",
-      "",
-      "Written 2026-12-24. His words of that day, 5:35 PM PST: \"The tower in the forge is the same as the spire. Same thing. Fix the lore.\""
+      "> **Changed again by his words of 11:56 PM of the same evening** (`ANSWERS.md`): **no Helix is in the Spire.** They are \"already on the Forge studying the machines and  trying to enter the Spire ... they do come in after the players.\" Every",
+      "> line below that puts their study, their staff or their rooms inside the tower is out. No old machine guards it. There is **one door**: a clan that refuses Archon wins neither the key nor the engine.",
+      ""
      ]
     }
    }

@@ -12,7 +12,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A droid's behaviour has three sources, each strong and easy to see: what it was born as, what is installed on it (parts bring attitudes, the more so when damaged), and what it has lived through. [DWORDS:47]
 - Each family of droids has its own character, for example: "Battle should be eager to engage, over-prepare, and train. Impatient and short-tempered." (2026-09-26) [HISWORDS:1234]
 - A surviving arm of a spider bot, fitted to a cargo hauler, changes the hauler's abilities and a little of its character. [DWORDS:51]
-- Droids get skills and abilities from modules and from their limbs and actuators working together. A droid never gets a row in the Work tab: its body decides. Its card lists what it seeks, accepts and avoids; the parts fitted to it and the company it works beside change that (his card of 2026-12-24). [DWORDS:86] [HISWORDS:3781]
+- Droids get skills and abilities from their parts: limbs, actuators, tools and sensors working together. A droid never gets a row in the Work tab: its body decides. Its card lists what it seeks, accepts and avoids; the parts fitted to it and the company it works beside change that (his card of 2026-12-24). [DWORDS:86] [HISWORDS:3781]
+- A module is "A physical part": a hand, an arm, a tool or a sensor. So the player can see on the droid what it is good at, and there is no small, light skill loot (his card of 2026-12-27). [HISWORDS:4048]
 - A droid needs no water. That is the Jawa's advantage in a dry world. [WORLD:89]
 - Mechanoids of the Forgotten Arsenal are another technology and share no parts with droids. [DWORDS:69]
 
@@ -79,7 +80,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - There is no careful wipe: "It's kinda brutal." A wipe costs dearly, in morals and in lost skill, and must earn something real. [CARDB:7] [CARDA:2]
 - A wipe clears the bitterness of a bolt, and the bitterness leaves an imprint that no wipe takes out: mistrust, anxiety or rebelliousness. [CARDB:9]
 - The clan starts by holding a wipe grave but allowed. A droid that was never sapient keeps only echoes of skills and habits after a wipe. [CARDB:11]
-- Skill lives in physical parts: hands, actuators and elaborate manipulators, whose build explains why the droid is so skilled. There are no skill chips. Chips hold mind only. [CARDC:3-4]
+- Skill lives in physical parts: hands, actuators and elaborate manipulators, whose build explains why the droid is so skilled. There are no skill chips. Chips hold mind only. So a wipe never touches the skill of a fitted part. [CARDC:3-4] [HISWORDS:4048]
 - A hand's skill grows with use. A newly fitted hand gives a quarter of its skill at once and all of it after five days. [CARDC:5]
 - A strong frame can carry more arms and more legs. No droid has more than one head. [CARDC:6-7]
 - The ghost of an old mind fades in a new body. Rarely, a part carries the deep residue of its old mind, and names whose. [CARDC:8]

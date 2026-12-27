@@ -1,109 +1,164 @@
 # His own words: Deep history: the Rakata, the Assailant, and what still runs
 
-98 messages and card answers of the user, letter for letter, the newest first. `../deep_history.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+103 messages and card answers of the user, letter for letter, the newest first. `../deep_history.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 108: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
-- line 118: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
-- line 128: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
-- line 138: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
-- line 148: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
-- line 156: 2026-12-25: harvest the strange Rakatan technology of the canon
-- line 162: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
-- line 174: 2026-12-25: every Warscar wall carries a tally that shows its number
-- line 184: 2026-12-25: a canon source on the Rakatan invaders for the lore database
-- line 190: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
-- line 196: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
-- line 206: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
-- line 216: 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
-- line 226: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
-- line 232: 2026-12-24: the flesh creatures are war children who entered stasis too slowly
-- line 238: 2026-12-24: Anomaly's flesh beasts become weakened versions of the Assailant in ancient dangers
-- line 244: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
-- line 250: 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
-- line 258: 2026-12-24: woken war children return to take the Utinni; the Helix help
-- line 264: 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
-- line 270: 2026-12-24: not endorsed: machines in the Forsaken vaults that sunlight blinds
-- line 280: 2026-12-24: the War Lab's sleepers are first generation Rakatans: hostile, powerful, hateful
-- line 290: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
-- line 300: 2026-12-24: the descent is a setting where Archon shows its true power
-- line 308: 2026-12-24: where the gate leads has no true answer, written nowhere
-- line 318: 2026-12-24: the healed ship's doors stay shut against the woken old builders
-- line 328: 2026-12-24: Stop the ship as a she; start again from the lore
-- line 336: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
-- line 342: 2026-12-23: the tower's mining report is only an ancient record
-- line 350: 2026-12-23: gather all the old lore into the new canon
-- line 358: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
-- line 368: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
-- line 378: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war (REPLACED)
-- line 390: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
-- line 396: 2026-12-22: many dead droids, few wake, plus six legends
-- line 406: 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
-- line 412: 2026-12-01: the Rot grew from the ancient weapon; players may infer, never told
-- line 422: 2026-12-01: ancient ruins are Rakatan, but imported droid parts are salvage too
-- line 432: 2026-10-19: learn from the derelict temple, biolab and archonexus before they go
-- line 440: 2026-10-10: the war lab was built over the impact crater, then excavated
-- line 448: 2026-10-10: only the War Lab's Assailants can still reinfect the planet
-- line 456: 2026-10-10: the War Lab stands over the Assailants' impact site
-- line 464: 2026-10-10: two terrible forces frozen in combat inside the lab
-- line 472: 2026-10-09: rare materials come by trade and salvage; repair is the game
-- line 480: 2026-10-06: kinetic blast weapons may be ancient Rakatan thump guns
-- line 488: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
-- line 494: 2026-10-01: Forsaken and Forgotten are his names, kept for the Rakatan
-- line 500: 2026-10-01: the name Forsaken came from a donor mod, not here (REPLACED)
-- line 510: 2026-09-28: the canyon walls of the Cracked Lands are full of dead
-- line 518: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
-- line 526: 2026-09-15: ancient relics installed on the ship raise its mood
-- line 532: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
-- line 538: 2026-09-12: the mind is Archon; Rust Cathedral is only a placename
-- line 544: 2026-09-12: she feels the Rakatan transponder on frequencies no longer used
-- line 552: 2026-09-11: prefer ages past, do not keep quoting thousands of years
-- line 558: 2026-09-11: the ship was terraforming, the race moved toward terramanufacturing
-- line 566: 2026-09-11: Forgotten Sentinels is the official name; variants mean the same
-- line 574: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
-- line 582: 2026-09-11: the Kindled are a new concept, never yet made
-- line 590: 2026-09-11: the kyber mines are very old, with few later expeditions
-- line 598: 2026-09-11: the vault texts are good for now and may change
-- line 606: 2026-09-10: the Forgotten Sentinels defend, never raid and never explain
-- line 614: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
-- line 622: 2026-09-10: the Cathedral reshaped itself with its mechanoids to keep cool
-- line 630: 2026-09-10: the Forgotten Sentinels defend, never raid, pursue or explain
-- line 638: 2026-09-10: the ancients look like Rakata so the standard behaviour serves us (REPLACED)
-- line 648: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
-- line 656: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
-- line 662: 2026-09-10: one big fleshy boom creature with explosive sacks in the Assailant dungeon
-- line 668: 2026-09-07: the War Lab lies beneath the propane lake on the night side
-- line 674: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
-- line 684: 2026-09-04: the Rust Cathedral refuses the woken Rakata as mongrel offspring
-- line 692: 2026-09-04: the Ascendant Helix learns from what destroyed the Rakata
-- line 700: 2026-09-04: the highest technology belongs to the Rakata themselves
-- line 708: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
-- line 714: 2026-09-01: how the frozen dungeon thaws, and what its core is
-- line 722: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
-- line 728: 2026-08-30: a huge frozen complex that players thaw with an old core
-- line 734: 2026-08-30: the vault maps are large and impressive
-- line 742: 2026-08-30: yes to the frozen flesh dungeon of the Assailants (REPLACED)
-- line 752: 2026-08-29: the Rakata were victims, and tyrants themselves
-- line 758: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
-- line 764: 2026-08-29: dungeons in the old vaults
-- line 772: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
-- line 780: 2026-08-29: backstories and forced traits for the Rakata
-- line 786: 2026-08-29: only canon peoples arrive, and ancient sleepers are Rakata
-- line 794: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
-- line 800: 2026-08-23: ancient sleepers and slaves as Rakata
-- line 808: 2026-08-20: go all out in version 1 on Ancients that look Rakatan
-- line 816: 2026-08-20: the mechanoids are the Forgotten Arsenal of the Rakata
-- line 822: 2026-08-20: the ancient builders were terraformers and mega builders
-- line 828: 2026-08-15: asteroid metal fed vast factories, now ground to a rusty halt
-- line 834: 2026-08-13: ancient dangers are wanted, perhaps under the name Secret Compound
-- line 840: date not recorded: ancient dangers are plentiful, but all already opened and destroyed
-- line 848: date not recorded: Rakatan batteries lose capacity over millennia, yet still work
-- line 856: date not recorded: the weapon still slowly operates on the frozen darkside
-- line 864: date not recorded: the Rakata were megastructure-building tyrants until something ate them alive
-- line 872: date not recorded: woken Rakata are brutal and claim the ship as theirs
+- line 113: 2026-12-27: a refused Archon still speaks one message in the battle for the ship
+- line 123: 2026-12-26: a Jawa can surrender to a maker, and it is for ever
+- line 133: 2026-12-26: the Rakata's wave of disgust strikes everybody on the map, once
+- line 143: 2026-12-26: the retreating Helix take living war children as captives, if the clan protected the Helix
+- line 153: 2026-12-26: take the star drive, then bomb the lab: it seems to end the enemy, and slowly it shows that something escaped
+- line 163: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
+- line 173: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
+- line 183: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
+- line 193: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
+- line 203: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 211: 2026-12-25: harvest the strange Rakatan technology of the canon
+- line 217: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+- line 229: 2026-12-25: every Warscar wall carries a tally that shows its number
+- line 239: 2026-12-25: a canon source on the Rakatan invaders for the lore database
+- line 245: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
+- line 251: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
+- line 261: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
+- line 271: 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
+- line 281: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
+- line 287: 2026-12-24: the flesh creatures are war children who entered stasis too slowly
+- line 293: 2026-12-24: Anomaly's flesh beasts become weakened versions of the Assailant in ancient dangers
+- line 299: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+- line 305: 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
+- line 313: 2026-12-24: woken war children return to take the Utinni; the Helix help
+- line 319: 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
+- line 325: 2026-12-24: not endorsed: machines in the Forsaken vaults that sunlight blinds
+- line 335: 2026-12-24: the War Lab's sleepers are first generation Rakatans: hostile, powerful, hateful
+- line 345: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 355: 2026-12-24: the descent is a setting where Archon shows its true power
+- line 363: 2026-12-24: where the gate leads has no true answer, written nowhere
+- line 373: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 383: 2026-12-24: Stop the ship as a she; start again from the lore
+- line 391: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
+- line 397: 2026-12-23: the tower's mining report is only an ancient record
+- line 405: 2026-12-23: gather all the old lore into the new canon
+- line 413: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
+- line 423: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
+- line 433: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war (REPLACED)
+- line 445: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
+- line 451: 2026-12-22: many dead droids, few wake, plus six legends
+- line 461: 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
+- line 467: 2026-12-01: the Rot grew from the ancient weapon; players may infer, never told
+- line 477: 2026-12-01: ancient ruins are Rakatan, but imported droid parts are salvage too
+- line 487: 2026-10-19: learn from the derelict temple, biolab and archonexus before they go
+- line 495: 2026-10-10: the war lab was built over the impact crater, then excavated
+- line 503: 2026-10-10: only the War Lab's Assailants can still reinfect the planet
+- line 511: 2026-10-10: the War Lab stands over the Assailants' impact site
+- line 519: 2026-10-10: two terrible forces frozen in combat inside the lab
+- line 527: 2026-10-09: rare materials come by trade and salvage; repair is the game
+- line 535: 2026-10-06: kinetic blast weapons may be ancient Rakatan thump guns
+- line 543: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 549: 2026-10-01: Forsaken and Forgotten are his names, kept for the Rakatan
+- line 555: 2026-10-01: the name Forsaken came from a donor mod, not here (REPLACED)
+- line 565: 2026-09-28: the canyon walls of the Cracked Lands are full of dead
+- line 573: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
+- line 581: 2026-09-15: ancient relics installed on the ship raise its mood
+- line 587: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+- line 593: 2026-09-12: the mind is Archon; Rust Cathedral is only a placename
+- line 599: 2026-09-12: she feels the Rakatan transponder on frequencies no longer used
+- line 607: 2026-09-11: prefer ages past, do not keep quoting thousands of years
+- line 613: 2026-09-11: the ship was terraforming, the race moved toward terramanufacturing
+- line 621: 2026-09-11: Forgotten Sentinels is the official name; variants mean the same
+- line 629: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
+- line 637: 2026-09-11: the Kindled are a new concept, never yet made
+- line 645: 2026-09-11: the kyber mines are very old, with few later expeditions
+- line 653: 2026-09-11: the vault texts are good for now and may change
+- line 661: 2026-09-10: the Forgotten Sentinels defend, never raid and never explain
+- line 669: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
+- line 677: 2026-09-10: the Cathedral reshaped itself with its mechanoids to keep cool
+- line 685: 2026-09-10: the Forgotten Sentinels defend, never raid, pursue or explain
+- line 693: 2026-09-10: the ancients look like Rakata so the standard behaviour serves us (REPLACED)
+- line 703: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
+- line 711: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+- line 717: 2026-09-10: one big fleshy boom creature with explosive sacks in the Assailant dungeon
+- line 723: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 729: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
+- line 739: 2026-09-04: the Rust Cathedral refuses the woken Rakata as mongrel offspring
+- line 747: 2026-09-04: the Ascendant Helix learns from what destroyed the Rakata
+- line 755: 2026-09-04: the highest technology belongs to the Rakata themselves
+- line 763: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
+- line 769: 2026-09-01: how the frozen dungeon thaws, and what its core is
+- line 777: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
+- line 783: 2026-08-30: a huge frozen complex that players thaw with an old core
+- line 789: 2026-08-30: the vault maps are large and impressive
+- line 797: 2026-08-30: yes to the frozen flesh dungeon of the Assailants (REPLACED)
+- line 807: 2026-08-29: the Rakata were victims, and tyrants themselves
+- line 813: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+- line 819: 2026-08-29: dungeons in the old vaults
+- line 827: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
+- line 835: 2026-08-29: backstories and forced traits for the Rakata
+- line 841: 2026-08-29: only canon peoples arrive, and ancient sleepers are Rakata
+- line 849: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
+- line 855: 2026-08-23: ancient sleepers and slaves as Rakata
+- line 863: 2026-08-20: go all out in version 1 on Ancients that look Rakatan
+- line 871: 2026-08-20: the mechanoids are the Forgotten Arsenal of the Rakata
+- line 877: 2026-08-20: the ancient builders were terraformers and mega builders
+- line 883: 2026-08-15: asteroid metal fed vast factories, now ground to a rusty halt
+- line 889: 2026-08-13: ancient dangers are wanted, perhaps under the name Secret Compound
+- line 895: date not recorded: ancient dangers are plentiful, but all already opened and destroyed
+- line 903: date not recorded: Rakatan batteries lose capacity over millennia, yet still work
+- line 911: date not recorded: the weapon still slowly operates on the frozen darkside
+- line 919: date not recorded: the Rakata were megastructure-building tyrants until something ate them alive
+- line 927: date not recorded: woken Rakata are brutal and claim the ship as theirs
+
+### 2026-12-27: a refused Archon still speaks one message in the battle for the ship
+
+Asked: THE REFUSED VOICE. In the great battle for your ship, Archon takes part only by voice, through the ship, and sends no machines. A crew may have thrown that voice out earlier. You have since said that Archon's truth about the Helix is what makes the two armies turn on each other, and that this saves the ship. If the crew refused the voice, what happens in the battle?
+
+> He picked: It speaks anyway, from outside
+
+The option "It speaks anyway, from outside" said: Why: the battle needs that truth. Archon forces one message through the bolts on the hull, for its own reasons, and says so coldly. Gives: the break always happens. Costs: the refusal changes the tone and not the outcome. Recommended because no crew loses your best scene.
+
+a card answer, 2026-12-27, 12:08 AM PST, `toolu_01HUto8YBuHeddcs46TY1f5n#3`; also in `the_ship.md`, `biome_rust_cathedral.md`
+
+### 2026-12-26: a Jawa can surrender to a maker, and it is for ever
+
+Asked: SURRENDER TO A MAKER. The makers are the first Rakata, ridiculously strong, and they say: "Thieves who have stolen our vessel, surrender as slaves or be destroyed." Can a Jawa really surrender?
+
+> He picked: Yes, and it is for ever
+
+The option "Yes, and it is for ever" said: Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.
+
+a card answer, 2026-12-26, 10:40 PM PST, `toolu_01M49qrL2zM5gFBvreNyQxJk#3`; also in `jawa_clan.md`, `the_story.md`
+
+### 2026-12-26: the Rakata's wave of disgust strikes everybody on the map, once
+
+Asked: THE WAVE OF DISGUST. For the moment when the Rakata refuse the Helix, you wrote: "and the outrage and disgust from the Rakata radiated powerfully." The Narrator can simply say this, or it can happen to everybody on the map. Which is it?
+
+> He picked: It strikes everybody, once
+
+The option "It strikes everybody, once" said: Why: the player feels your words instead of reading them. One wave crosses the map; every colonist, enemy and animal feels it, and each colonist is in a bad mood for a day. Costs: a small effect to build, and some players lose a colonist to a mental break. Recommended because once keeps it special.
+
+a card answer, 2026-12-26, 10:40 PM PST, `toolu_01M49qrL2zM5gFBvreNyQxJk#2`; also in `the_story.md`
+
+### 2026-12-26: the retreating Helix take living war children as captives, if the clan protected the Helix
+
+Asked: LIVING PRISONERS. In the great battle, two armies come for your ship: the war children (the frozen soldiers of the ancient Rakata) and the Helix (the people who inject themselves with ancient blood). They turn on each other. Suppose the clan shoots only at the war children, so the Helix can retreat safely. You ruled that the ancients stay neutral for good after the battle. May the retreating Helix drag living war children away as captives?
+
+> He picked: Yes, if the clan protected them
+
+The option "Yes, if the clan protected them" said: Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.
+
+a card answer, 2026-12-26, 10:40 PM PST, `toolu_01M49qrL2zM5gFBvreNyQxJk#1`; also in `factions.md`, `the_story.md`
+
+### 2026-12-26: take the star drive, then bomb the lab: it seems to end the enemy, and slowly it shows that something escaped
+
+Asked: DRIVE FIRST, THEN BOMB. You ruled that lifting the star drive wakes the enemy and lets it loose on the world, while the crew can leave. Many players will try to have both: go in, take the drive, fly up, then drop Archon's bomb on the lab. What happens?
+
+The options that he saw: (1) Too late, some are already out; (2) It works if they are very fast; (3) The bomb cannot be used any more; (4) It makes things worse
+
+> They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped
+
+a card answer, 2026-12-26, 10:35 PM PST, `toolu_016mCUk3CKwM38mJaTMpoDMU#2`; also in `the_road_to_the_war_lab.md`, `ways_to_win.md`, `the_story.md`
 
 ### 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
 

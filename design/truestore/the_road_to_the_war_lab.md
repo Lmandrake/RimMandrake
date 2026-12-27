@@ -1,6 +1,6 @@
 # The road to the War Lab: Archon's offer, the Spire, the key, the bomb and the crater
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. The page keeps three kinds of statement apart. A line with no mark at its head is the user's own word or his pick on a card, with its date. A line that starts OPEN is not decided. A line that starts PROPOSED or DELEGATED was made by agents. A line that starts BUILT says what the game does now. Where two of his words differ, the newest holds, and "Where his older words differ" gives both. Other pages: `INDEX.md`. The tower itself is in `the_story.md`; what a crew meets inside the lab is there too; the floor of the Chill is in `biome_the_chill.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. The page keeps three kinds of statement apart. A line with no mark at its head is the user's own word or his pick on a card, with its date. A line that starts OPEN is not decided. A line that starts PROPOSED or DELEGATED was made by agents. A line that starts BUILT says what the game does now. Where two of his words differ, the newest holds, and "Where his older words differ" gives both. Other pages: `INDEX.md`. The tower itself is in `the_story.md`; what a crew meets inside the lab is there too; the floor of the Chill is in `biome_the_chill.md`.
 
 ## The road in order
 
@@ -12,8 +12,12 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The enemy is its only reason. "All it feels now is utter hatred of the ancient enemy, and THAT is worth doing anything to finally destroy." It neither fears nor hates the makers who sleep there (2026-12-26). [LAB:80]
 - The codes. If the crew agrees, Archon gives it "the access codes to allow them to enter the Spire" (2026-12-26). [LAB:34]
 - The trust comes first: "Earning the Cathedral's trust allows you to enter the Spire" (2026-10-10). [CARDS:257]
+- One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic engine that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]
 - The Spire and the military mind. In the tower the crew "must confront the military-mind that remains there with the access key needed for the War Lab itself" (2026-12-26). [LAB:34]
-- How it is confronted: it judges them while the fire climbs. There are no guards. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68]
+- The Helix are not in the Spire. "They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." (2026-12-26) [LAB:95] [HISWORDS:4041]
+- How it is confronted: it judges them while the fire climbs. There are no guards, and no old guard machine either. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68] [LAB:95]
+- The Helix inside: "They race for the military mind". They want the same key, and if they reach the mind first, it judges them too. It is a contest of words with a rival in the room (2026-12-27, by card). [LAB:108] [HISWORDS:4045]
+- Why Archon wants the key: "So nobody else can open it". While the lab stands, the Empire or the Helix could take the key and let the enemy out. After a clean bombing the key is a keepsake (2026-12-26, by card). [LAB:88] [HISWORDS:4029]
 - The key was never Archon's to give. "The rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower" (2026-12-23). [SAID:1359] [HISWORDS:3681]
 - The scouting. Archon asks the crew "to scout the bottom of the Chill first before revealing the bomb" (2026-12-26). [LAB:34]
 - What the crew finds there is a garden of unspeakable beauty. It is beautiful "so that the player really feels the choice later to blow it up or not to get to the ancient war lab" (2026-09-27). [ROUTES:47-49]
@@ -33,15 +37,18 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 He named them in one answer: "Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids." ("Walking" is read as waking.)
 
 - The lab is blown up cleanly. "The bomb should destroy the place completely and is the wish of archon." The star drive is lost with it, and the crew stays, or leaves by the portal (2026-12-26). [LAB:69] [LAB:70] [LAB:72]
-- The star drive is taken. The enemy wakes and is loose on the world, and the crew can leave the planet. The drive is "the Hyperdrive needed for the Utinni to finally leave the planet" (2026-10-12 and 2026-12-26). [LAB:69] [OWNER:410]
+- The star drive is taken. The enemy wakes and is loose on the world, and the crew can leave the planet, but not at once: "The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away". The drive is "the Hyperdrive needed for the Utinni to finally leave the planet" (2026-10-12 and 2026-12-26). [LAB:69] [LAB:89] [OWNER:410]
+- The bomb after the drive. A crew that has the drive and then drops the bomb on the lab "should do PRECISELY that. And it will seem like it ends the enemy and all is well". Then "it will slowly be revealed that something has survived and escaped" (2026-12-26). [LAB:89] [HISWORDS:4030]
+- What Archon does to a crew that takes the drive: it "Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so." (2026-12-26) [LAB:90] [HISWORDS:4031]
+- The clean end by hand. A crew inside the lab that leaves the drive alone can plant the bomb there: "the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed." (2026-12-26) [LAB:91] [HISWORDS:4032]
 - The portal in the asteroids is the gate of `the_story.md`. It needs the ship's mast, which is won in the Spire, and no star drive (2026-12-24 and 2026-12-26). [LAB:69] [GWORDS:5]
 - To go in for the drive, the crew keeps the bomb, opens the ice with the Sarlacc's core or by a gentle way, and opens the door with the key (2026-12-26, by card). [LAB:72] [LAB:73]
-- PROPOSED: inside, the seals and the five choices at the console decide how many of the enemy get out and how long the crew has, and no longer whether, once the drive is lifted. His card of 2026-10-12 said that the choice "sets how bad". [DESTROY:115-116] [OWNER:411]
+- PROPOSED: inside, the seals and the five choices at the console decide how many of the enemy get out and how long the crew has, and no longer whether, once the drive is lifted. His card of 2026-10-12 said that the choice "sets how bad". [DESTROY:151-152] [OWNER:411]
 - What the release does: the infection spreads from the lake across the world over seasons, and the game goes on, harder (2026-10-12, by card, said of a breakout that is not contained). [OWNER:411]
 - DELEGATED (the shape was kept by him on 2026-11-02, the numbers are provisional): inside, one choice at the console sets how bad the breakout is: burn the cells, hold them, loose the frozen experiments on them, take a sample, or leave them. [DUNGEONS:374] [DUNGEONS:415-425]
-- OPEN: whether a crew may take the drive first and drop the bomb on the lab after that. PROPOSED until he answers: it may, and it comes too late. [LAB:69] [DESTROY:173]
+- OPEN: when Archon warns the planet, if the bomb after the drive has made it seem that all is well. His two answers of 2026-12-26 pull apart here. PROPOSED until he answers: at once if no bomb falls, and otherwise when the first survivor shows. [LAB:89-90] [DESTROY:148-149]
 - OPEN: whether the strike of the ship's own great weapon stays (2026-10-10, by card; its rules of 2026-10-12 and 2026-11-02). Asked, he answered with the bomb and did not name the weapon. PROPOSED until he answers: the bomb takes its place and no strike is built. [LAB:70] [CARDS:264] [OWNER:4950]
-- OPEN: whether "stay trapped" also closes the other ways off the planet in `ways_to_win.md`. PROPOSED until he answers: it does not. [LAB:69] [DESTROY:175]
+- OPEN: whether "stay trapped" also closes the other ways off the planet in `ways_to_win.md`. PROPOSED until he answers: it does not. [LAB:69] [DESTROY:221]
 - A frozen sample does not leave. The crew "Can try, but the ship would actually refuse it at a distance", and the Narrator says that the vessel itself rebels against it and shuns the traitors who help it escape (2026-12-26). [LAB:35]
 
 ## Every way to open the Chill
@@ -65,17 +72,17 @@ He named them in one answer: "Going for the star drive also starts the walking c
 - The nearest older idea is the waste run: "Drop it on the Empire", an act of war dressed as sanitation (the old page of the Wastes, by 2026-09-07). It poisons and declares war; it wipes out no settlement. [OLDWASTES:76-77]
 - There is one bomb only. A crew that spends it on a settlement opens the Chill in another way, such as the Sarlacc's core. Archon gives no second one and does not forgive (2026-12-26, by card). [LAB:66]
 - The world answers in three ways, and "All three of these are true": it depends on who was struck; everybody is afraid of the crew, with no raids for a time, any price paid, and no visitors or traders; and everybody turns on the crew, and the Empire hunts openly (2026-12-26). [LAB:67]
-- PROPOSED: the three come one after another: on the day by who was struck, then a season of fear, then all turn. [DESTROY:133-134]
+- PROPOSED: the three come one after another: on the day by who was struck, then a season of fear, then all turn. [DESTROY:172-173]
 - BUILT: the waste run can be dropped on the Empire. No bomb of Archon and no settlement wiped out exists in the game. [KERNEL:67]
 
 ## What he left open
 
-- OPEN: why Archon wants the key, when its bomb destroys the lab with no need of a door. [LAB:34] [LAB:70]
-- OPEN: what Archon does to a crew that goes for the drive against its wish. [LAB:69] [LAB:70]
+- OPEN: who the first Helix is that a crew can bring out of the Spire alive (his cards of 2026-12-24). Those cards told him that the Helix lived in the tower, and on 2026-12-26 he said that they do not. PROPOSED until he answers: nobody is built there. [LAB:104] [HISWORDS:3771] [HISWORDS:4041]
+- OPEN: what happens if the military mind gives the key to the Helix. PROPOSED until he answers: they take it to their camp on the Forge, the crew must win it back there, and no road is closed for good. [LAB:108-109] [DESTROY:222-223]
 - OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab, beside fighting it: "We need to do design about this." Settled on 2026-12-26: such a one is "ridiculously strong" and not invulnerable, and Archon neither obeys nor hates them. [OWNER:13405] [LAB:80-81]
 - OPEN: whether the Helix may still leave with a living sample. His card of 2026-09-27 let them; on 2026-12-26 the crew's own ship refuses one. [ROUTES:565-567] [LAB:35]
 
-Ten question cards on this road were put to him on 2026-12-26. He answered all but the one on the Helix.
+Every question card on this road that was put to him on 2026-12-26 has an answer, except the one on the Helix and a living sample.
 
 ## What agents have drafted for this road
 
@@ -87,9 +94,10 @@ Ten question cards on this road were put to him on 2026-12-26. He answered all b
 - What the bomb does to the lab. 2026-12-26, about 6:42 PM: it reveals the entrance to the War Lab. Later the same evening: "The bomb should destroy the place completely". The later holds; the Sarlacc's core and the gentle ways uncover the entrance. [LAB:34] [LAB:70] [LAB:72]
 - Codes and key. 2026-09-12: "The command codes CANNOT be granted by the cathedral." 2026-12-26: Archon gives "the access codes" of the Spire. Both hold, for two doors: Archon opens the Spire, and never the War Lab. What the older words call the command codes is the key. [CANON:2250-2252] [LAB:34]
 - Who holds the key. 2026-10-10, by card: a machine that does not care who holds it. 2026-12-26: a military mind that must be confronted. The newer holds. [CARDS:263] [LAB:34]
-- The tower's danger. 2026-12-24, by card: "No guards, the clock is the danger". 2026-12-26: a mind to confront. Both hold: the mind is no guard, and it judges them while the fire climbs (2026-12-26, by card). [OWNER:13386] [LAB:68]
+- The tower's danger. 2026-12-24, by card: "No guards, the clock is the danger". 2026-12-26: a mind to confront, and Helix who come in after the crew. All hold: the mind is no guard, and it judges them while the fire climbs. [OWNER:13386] [LAB:68] [LAB:95]
+- The Helix in the tower. The older pages, and the cards of 2026-12-24 that he answered, put the study of the Helix inside the Spire. 2026-12-26: "I was in error. The Helix is not already in the Spire." The newer holds. [HISWORDS:3771] [LAB:95]
 - Strike or go in. 2026-10-12: the strike with Archon's full trust, or going in to defy it. 2026-12-26: Archon's wish is that its bomb destroys the lab from outside, and to go in is to go for the drive and let the enemy out. The newer holds. [OWNER:410] [LAB:69] [LAB:70]
-- Recover or fail. 2026-10-10: after the breakout "a chance to recover or fail". 2026-12-26: to take the drive causes "the release on the world". The newer holds for a crew that takes the drive. Whether a crew that leaves the drive can still end the enemy by hand is OPEN. [CARDS:248] [LAB:69]
+- Recover or fail. 2026-10-10: after the breakout "a chance to recover or fail". 2026-12-26: to take the drive causes "the release on the world", and no bomb afterwards undoes it. A crew that leaves the drive alone can still win cleanly, with the bomb planted by hand. The newer holds. [CARDS:248] [LAB:69] [LAB:89] [LAB:91]
 - Ice or fuel. 2026-10-10: the propane filled in over the lab. 2026-12-26: "sealed under all that ice". Both hold: the lake is fuel, and its bed is ice. [CARDS:255] [LAB:34] [CHILL:66-67]
 
 ## Found nowhere before 2026-12-26

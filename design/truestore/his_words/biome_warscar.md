@@ -22,39 +22,39 @@ Read this list, then each text that concerns your job, at its line.
 - line 179: 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
 - line 189: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
 - line 195: 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
-- line 205: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
-- line 215: 2026-12-24: enrich the bleak Warscar, perhaps by question cards
-- line 221: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
-- line 235: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
-- line 245: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war (REPLACED)
-- line 257: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
-- line 267: 2026-12-23: electric ticks stay tiny, and the swarm sparks and crackles
-- line 277: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
-- line 283: 2026-12-23: Warscar: mint green may stay in the pools, nothing green grows
-- line 293: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
-- line 303: 2026-12-22: Warscar: the crew is safe below the sealed hatch
-- line 313: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
-- line 327: 2026-12-22: Warscar: no reading of the old wall panels
-- line 337: 2026-12-22: Warscar: no war dust sweeping, pool liquids or poison-proof wall panels
-- line 351: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 357: 2026-11-20: the Warscar's signature is the mark, the lasting curse on a person
-- line 367: 2026-11-10: radiation seeps in, but fabulous technology too; etchant must be reviewed
-- line 375: 2026-11-10: a Warscar ambush may begin without a warning message
-- line 383: 2026-11-10: the Warscar's curse: real cost, unsettling finds, broken confidence
-- line 391: 2026-11-10: in the Warscar lone travel risks an ambush; companions and clues protect
-- line 397: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 403: 2026-10-16: wonderfully grotesque; it joins the Warscar with a new name
-- line 411: 2026-10-04: The other vozzik goes into the Warscar
-- line 419: 2026-09-30: he likes powerful tech such as the aerosol shield
-- line 427: 2026-09-30: powerful tech is welcome, normalised in other ways than scope
-- line 435: 2026-09-30: the droids that ran away and died slowly left strange things inside
-- line 443: 2026-09-10: the Forgotten Sentinels defend, never raid and never explain
-- line 451: date not recorded: permanent mood hit and nightmares; leaving ends nightmares, never the mark
-- line 459: date not recorded: ancient dangers are plentiful, but all already opened and destroyed
-- line 467: date not recorded: working shield generators of the Warscar are salvage
-- line 475: date not recorded: invisible hunters are wanted in the Warscar
-- line 483: date not recorded: the plated grazer cares about nothing until the madness comes
-- line 491: date not recorded: the pools' colour is acid and reaction, not life
+- line 205: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines (REPLACED)
+- line 217: 2026-12-24: enrich the bleak Warscar, perhaps by question cards
+- line 223: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+- line 237: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
+- line 247: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war (REPLACED)
+- line 259: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
+- line 269: 2026-12-23: electric ticks stay tiny, and the swarm sparks and crackles
+- line 279: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
+- line 285: 2026-12-23: Warscar: mint green may stay in the pools, nothing green grows
+- line 295: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
+- line 305: 2026-12-22: Warscar: the crew is safe below the sealed hatch
+- line 315: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
+- line 329: 2026-12-22: Warscar: no reading of the old wall panels
+- line 339: 2026-12-22: Warscar: no war dust sweeping, pool liquids or poison-proof wall panels
+- line 353: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 359: 2026-11-20: the Warscar's signature is the mark, the lasting curse on a person
+- line 369: 2026-11-10: radiation seeps in, but fabulous technology too; etchant must be reviewed
+- line 377: 2026-11-10: a Warscar ambush may begin without a warning message
+- line 385: 2026-11-10: the Warscar's curse: real cost, unsettling finds, broken confidence
+- line 393: 2026-11-10: in the Warscar lone travel risks an ambush; companions and clues protect
+- line 399: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 405: 2026-10-16: wonderfully grotesque; it joins the Warscar with a new name
+- line 413: 2026-10-04: The other vozzik goes into the Warscar
+- line 421: 2026-09-30: he likes powerful tech such as the aerosol shield
+- line 429: 2026-09-30: powerful tech is welcome, normalised in other ways than scope
+- line 437: 2026-09-30: the droids that ran away and died slowly left strange things inside
+- line 445: 2026-09-10: the Forgotten Sentinels defend, never raid and never explain
+- line 453: date not recorded: permanent mood hit and nightmares; leaving ends nightmares, never the mark
+- line 461: date not recorded: ancient dangers are plentiful, but all already opened and destroyed
+- line 469: date not recorded: working shield generators of the Warscar are salvage
+- line 477: date not recorded: invisible hunters are wanted in the Warscar
+- line 485: date not recorded: the plated grazer cares about nothing until the madness comes
+- line 493: date not recorded: the pools' colour is acid and reaction, not life
 
 ### 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
 
@@ -203,6 +203,8 @@ typed, 2026-12-25, 8:26 AM PST, `S20261225T162653Z-bcc8`; also in `deep_history.
 typed, 2026-12-24, 9:24 PM PST, `S20261225T052424Z-efec`; also in `deep_history.md`
 
 ### 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
+
+**REPLACED (that machines and the Helix stand in the Spire)** by his words of 2026-12-26, 11:56 PM PST, "the Helix are on the Forge, not yet in the Spire, and enter it after the players".
 
 Asked: The old guard machines in the Spire see the forgery in the light and shoot. You want the thing that hides the rescued Helix to exist in the world already. Your game has a lacquered cloak: film scraped from a Warscar beast that bends light and hides a wearer who stands still. What should get them past the machines?
 

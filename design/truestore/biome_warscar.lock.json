@@ -24,6 +24,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/03_deep_history.md"
    ]
+  },
+  {
+   "at": "2026-12-27T08:08:43Z",
+   "changed": [
+    "design/truestore/his_words/words.jsonl"
+   ]
   }
  ],
  "statements": [
@@ -352,12 +358,18 @@
    }
   },
   {
-   "statement": "The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still, and it gets the rescued Helix past the machines of the Spire (2026-12-24). [HISWORDS:3774]",
+   "statement": "The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still (2026-12-24). It was also to hide a rescued Helix from old machines of the Spire; since 2026-12-26 no machine and no Helix stands in the Spire, so that use is open. [HISWORDS:3774] [HISWORDS:4041]",
    "sources": {
     "HISWORDS:3774": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#3\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"The lacquered cloak (Recommended)\", \"subjects\": [\"the_story\", \"technology_and_arms\", \"biome_warscar\"], \"about\": \"the lacquered cloak hides the rescued Helix from the Spire's machines\", \"question\": \"The old guard machines in the Spire see the forgery in the light and shoot. You want the thing that hides the rescued Helix to exist in the world already. Your game has a lacquered cloak: film scraped from a Warscar beast that bends light and hides a wearer who stands still. What should get them past the machines?\", \"picked\": [[\"The lacquered cloak (Recommended)\", \"Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.\"]], \"options\": [[\"The lacquered cloak (Recommended)\", \"Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.\"], [\"Dark brought from the Abyss\", \"Why: the machines need light, so carry real darkness. Buys: the most poetic answer, and it ties two far lands together. Costs: I found no carried dark in the Abyss design, so it needs inventing, and it could break other places.\"], [\"Any of several ways\", \"Why: reward whatever the crew already owns: the cloak, smoke, a power cut or covering the windows. Buys: it feels clever every time. Costs: the most to build and test, and no single way is special.\"]]}"
+      "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#3\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"The lacquered cloak (Recommended)\", \"subjects\": [\"the_story\", \"technology_and_arms\", \"biome_warscar\"], \"about\": \"the lacquered cloak hides the rescued Helix from the Spire's machines\", \"question\": \"The old guard machines in the Spire see the forgery in the light and shoot. You want the thing that hides the rescued Helix to exist in the world already. Your game has a lacquered cloak: film scraped from a Warscar beast that bends light and hides a wearer who stands still. What should get them past the machines?\", \"picked\": [[\"The lacquered cloak (Recommended)\", \"Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.\"]], \"options\": [[\"The lacquered cloak (Recommended)\", \"Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.\"], [\"Dark brought from the Abyss\", \"Why: the machines need light, so carry real darkness. Buys: the most poetic answer, and it ties two far lands together. Costs: I found no carried dark in the Abyss design, so it needs inventing, and it could break other places.\"], [\"Any of several ways\", \"Why: reward whatever the crew already owns: the cloak, smoke, a power cut or covering the windows. Buys: it feels clever every time. Costs: the most to build and test, and no single way is special.\"]], \"replaced_by\": [{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"part\": \"that machines and the Helix stand in the Spire\"}]}"
+     ]
+    },
+    "HISWORDS:4041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
      ]
     }
    }

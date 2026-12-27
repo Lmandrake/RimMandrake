@@ -1,23 +1,25 @@
-# The story, from the theft on
+# The story, from the first launch on
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The old history behind the story is in `deep_history.md`; the ship's mind is in `the_ship.md`; the gods are in `nine_gods.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or OPEN. The old history behind the story is in `deep_history.md`; the ship's mind is in `the_ship.md`; the gods are in `nine_gods.md`. Other pages: `INDEX.md`.
 
 ## The two thefts
 
 - Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:161-162]
-- Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:162-165]
+- Much later the player's clan flies the ship out of a Hutt salvage yard. To the Hutts that is another theft, and it is in another place, in another generation; the two are never one. [SHIP:162-165]
 
 ## The opening
 
 - The founders have crept aboard the ancient vessel with a Jawa mind imprinted on a truly ancient persona core, and have installed it. At once the ship powers up engines and systems thought long dead and loudly announces its pre-flight sequence, in a Hutt junkyard, with angry Gamorreans already running to look. [SWORDS:48-52]
+- The clan did not mean to fly the ship away: "No, the ship woke by itself". They came to strip it, it powered up, and the alarm rings (his card of 2026-12-26). [HISWORDS:4036]
 - The alarm sounds from the first moment. The founders have a few hours to take fuel from nearby ship husks, fix some wiring and launch before they are caught. If they stay, the alarm forces the launch. [OWNER:13244] [OWNER:13246]
+- The player presses the launch, so the story must say why the clan does it: the card named this as the cost of the answer. PROPOSED: the ship is the only way out of the yard that is left. [HISWORDS:4036]
+- OPEN: why the clan carried a mind of its own aboard and installed it, when it came only to strip the ship. PROPOSED until he answers: to see if any system still answered. [SWORDS:48-52] [HISWORDS:4036]
 - The first lift-off feels like shock and exposure. The clan wanted a quiet heist; it got Hutt rage, Imperial suspicion, and wonder at something so old and majestic working again. Then the Narrator speaks, and it grows stranger. [CARDS:270]
 - The theft earns the wrath of the Hutts, who owned the ship, and the notice of the Empire, which did not. [CARDS:270]
 - The yard is not gone after the launch. It holds more than the clan can carry, and the clan can come back to raid it, which angers the Hutts again. [OWNER:13341]
 - The Hutt town beside the yard, Zeddo's Toll, lets the clan in all the same, for two reasons: the clan owes the lord the price of the ship, and everyone's coin is good at the gate (his cards of 2026-12-22). [HISWORDS:3518]
 - The second launch comes after real repair, by the player's own choice, likely after a probe comes looking. It feels weighty and a little exciting: the clan knows that it is now on the run. [CARDS:271]
 
-Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "Was the first launch meant"): the launch in the first hours is what the player does, and the shock is what the Jawa feel. Whether the clan planned to fly the ship before it broke in is left unsaid.
 
 ## The shape of the story
 
@@ -33,7 +35,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - Urns that the clan sold stay at a settlement of the buyer and can be raided back at great cost. At the step of voice the clan can call out woken ancients, who stand down and leave. [ARCS:18-22]
 - The Empire hunts urns and destroys what it cannot read. One vault is found already raided, with its shards partly readable. [ARCS:24-27]
 - **The Geonosian alliance.** The Hive will trade a strong protected base for ship and urn technology. It begins to work, and then the Empire learns of it and destroys their settlements. [ARCS:27-29]
-- **The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. The two allies turn on each other in the battle, and that gives the ship its chance to escape; the clan takes a side by whom it shoots at, or flees (2026-12-26). If the clan survives, the ancients become neutral for good. `deep_history.md`, "The Reclamation", has the whole. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269] [RECL:6-7]
+- **The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. The two allies turn on each other in the battle, and that gives the ship its chance to escape; the clan takes a side by whom it shoots at, or flees (2026-12-26). If the clan survives, the ancients become neutral for good, except those whom the Helix carry off as prisoners when the clan protected the Helix. `deep_history.md`, "The Reclamation", has the whole. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269] [RECL:6-7] [RECL:37]
 - **The succession.** Nekko Vok, the Captain, grows old toward the clan's own harsh covenant. The crisis is a reckoning: the clan must decide what it is. [ARCS:46-47] [CARDS:277]
 - **The love-gate.** A slave becomes kin by romance: Wim's past and Yeku's future. [ARCS:48-49]
 - **The droid theft.** Nobody on the planet mass-produces droids. The Geonosians hold the factory knowledge unused in their databases, and the free droids want it badly. The clan most likely steals it from the Hive; barter is possible and unlikely. It is Griz's arc, and it feels like a violation: the clan takes what it cannot give back. [QWORDS:53-58] [QWORDS:59-60] [CARDS:273]
@@ -51,7 +53,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 ## The Cathedral, the Spire and the War Lab
 
-- The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69]
+- The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key; it wants the key so that nobody else can open the lab. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69] [LAB:88]
 - The Cathedral's trust has four steps: wary, tolerated, vouched, revealed. No gauge ever shows it. The way down under the plates is a real place that the party walks. [QWORDS:38-40]
 - An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the clan can do nothing, give the surveyors the same boring answers that the Cathedral has always given, or point them at the truth (his card of 2026-09-12). [CONCEAL:153-162] [CONCEAL:287-288]
 - Until the reveal, no text says or hints that the Cathedral is a person, so no request is ever named as the Cathedral's. [CONCEAL:21-24]
@@ -62,8 +64,9 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - Inside are two terrible forces frozen in mid-fight: horrible Rakatan experiments, and hideous mutations the other way. [CARDS:247]
 - Time and the Rust Cathedral have worn down the Assailants everywhere else. Those in the lab are still fully armed and could infect the whole planet again. The Cathedral wants them destroyed, and there is the fear that the Empire could take them for a weapon. [CARDS:246]
 - Archon's bomb destroys the lab completely, from outside, and that is Archon's wish. The reason to go in instead is an ancient Rakatan hyperdrive that fits the Utinni; the ship itself finds it, just before the bomb would fall. To take it wakes the enemy and lets it out into the world, and lets the crew leave the planet (`ways_to_win.md`). [LAB:69-70] [LAB:72] [OWNER:410]
-- The Rakatans frozen in the lab are "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." They can be killed, but are "ridiculously strong". What else a crew may do with one that wakes is open: "We need to do design about this." [OWNER:13405] [RECL:8]
-- In the lab the player decides what to do with the specimens. Then a breakout begins. His older words then give a chance to recover or to fail; since 2026-12-26 a crew that takes the drive causes "the release on the world". [CARDS:248] [LAB:69]
+- A bomb dropped after the drive is taken "will seem like it ends the enemy and all is well", and then "it will slowly be revealed that something has survived and escaped". Archon and the Empire both fight the enemy; Archon tells the clan that it will never trust them again (2026-12-26). [LAB:89-90]
+- The Rakatans frozen in the lab are "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." They can be killed, but are "ridiculously strong". A Jawa can surrender to one, "and it is for ever": that Jawa is gone from the clan, and the others have time to get away (his card of 2026-12-26). What else a crew may do with one that wakes is open: "We need to do design about this." [OWNER:13405] [RECL:8] [RECL:39]
+- In the lab the player decides what to do with the specimens. Then a breakout begins. His older words then give a chance to recover or to fail; since 2026-12-26 a crew that takes the drive causes "the release on the world", and a crew that leaves the drive can plant the bomb by hand and race out. [CARDS:248] [LAB:69] [LAB:91]
 - Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]
 - The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]
 - The cask holds some of "the terribly reactive guts of the dead sarlacc used for trash disposal by the Junkers". [ROUTES:23-25]
@@ -77,19 +80,20 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 ## The tower: the Spire, which is the Tall Tower
 
-- There is one tower, and it has two names: "The tower in the forge is the same as the spire. Same thing." The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald and the Ashfall Research Base are this building too. [GANSWERS:5] [ASHFALL:131-141] [LEGENDS:75-76]
+- There is one tower, and it has two names: "The tower in the forge is the same as the spire. Same thing." The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald is this building too. The Ashfall Research Base of the Helix is not inside it: they are on the Forge, outside (2026-12-26). [GANSWERS:5] [LEGENDS:75-76] [LAB:95]
 - It stands on the Forge, "in the mountains, visible from the huge sea/lake of the Scald". On the painted world the Forge lies beside the Scald: the lowest tile of the mountain touches the water. The tower's own tile is not chosen. [GANSWERS:5] [CARDS:256] [MAP:7102] [MAP:15203]
-- It is "a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains". [ASHFALL:131-134]
+- It is "a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains". [ASHFALL:133-136]
 - It was the command centre of the builders' machine on the surface. [ARCS:96-97]
-- The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. [CARDS:257] [LAB:34]
+- The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. There is no second door: a clan that refuses, or is not trusted, wins neither the key nor the engine, and the offer stays open (his card of 2026-12-26). [CARDS:257] [LAB:34] [LAB:96]
 - A mind of its own can run the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]
-- The Helix study the Contagion in it, try to make the slime hardier, and call the programme the Overdrive. [ARCS:91-95]
-- It has no guards. The clock is the danger. [OWNER:13386]
-- The crew can take one of the first Helix, who sleep on the sealed bottom floor of the tower, out alive (his cards of 2026-12-24). The Jawa do not keep a guest for long, so it ends with where the crew brings that Helix, and there are several ends: "All of these options are possible." The lacquered cloak from the Warscar hides the Helix on the way out. [HISWORDS:3773]
+- The Helix are not in it. "They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." (2026-12-26) Inside, "They race for the military mind", which judges them too if they reach it first (his card of 2026-12-27). [LAB:95] [LAB:108] [HISWORDS:4041]
+- PROPOSED: the programme of the Helix to make the slime of the Contagion hardier, the Overdrive, goes on in their camp on the Forge. The older pages put it inside the tower. [ARCS:91-95] [LAB:95]
+- It has no guards, and no old guard machine stands there. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]
+- OPEN: who the first Helix is that the crew can take out of the tower alive. His cards of 2026-12-24 allow it and name several ends: "All of these options are possible." The lacquered cloak from the Warscar was to hide that Helix on the way out. Those cards told him that the Helix lived in the tower; since 2026-12-26 they do not. PROPOSED until he answers: nobody is built there. [HISWORDS:3773] [LAB:104]
 - The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew "must confront the military-mind that remains there with the access key" (his words of 2026-12-26, in place of the older machine that does not care who holds them). It judges them, and a truth, a lie or a claim of rank can each win. [ARCS:96-98] [LAB:34] [LAB:68]
 - The great magnetic engine is won here, and the engine is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
 - The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
-- So two of the ways off the planet part at this tower: the codes lead to the War Lab and its drive, and the mast leads to the gate. [CARDS:257] [OWNER:410] [GANSWERS:5]
+- So two of the ways off the planet part at this tower: the key leads to the War Lab and its drive, and the mast leads to the gate. Both are closed to a clan that refuses Archon. [CARDS:257] [OWNER:410] [GANSWERS:5] [GANSWERS:20]
 - PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-7]
 
 ## The gate: one of the ways off the planet (his answers of 2026-12-24)

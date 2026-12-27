@@ -36,7 +36,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: sweeping war dust and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor); glower shield panels; the wall panels in the old tongue and their transcriptions; the Deserter's Welcome, Open Boast and Vindication Walk rites; pilgrim camps and journals; special habits for each woken deserter (their written lives stay). [OFF:76]
 - Stays: the reaction pools in four phases, as scenery and danger; repair of an old-line turret; the aerosol screen, which a crew can build; the deserter that walks in; visiting vozzik; the scar roach; the rimclaw; the lacquered cloak; the stench of the bileworm. [OFF:77] [OFF:79]
-- The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still, and it gets the rescued Helix past the machines of the Spire (2026-12-24). [HISWORDS:3774]
+- The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still (2026-12-24). It was also to hide a rescued Helix from old machines of the Spire; since 2026-12-26 no machine and no Helix stands in the Spire, so that use is open. [HISWORDS:3774] [HISWORDS:4041]
 
 ## His answers of 2026-12-25
 

@@ -15,7 +15,7 @@ its ancient core. The ship is a factory ship of Rakatan technology, a wreck
 (his words, 2026-12-24); its old name is **Kolyska**, "Cradle". The clan restores
 it with the wrecked pieces of its machine factory; the clan paints **The Utinni**
 on its flank and the machine has never once answered to it. The campaign opens
-in the theft itself [owner 2026-12-20]: the alarm already sounds, and the
+with the alarm ringing [owner 2026-12-20]; the clan came only to strip the ship, and "the ship woke by itself" [owner 2026-12-26, by card]. The
 founders have a few hours to take fuel from nearby husks, fix wiring and launch.
 From then on the ship is home, the Hutts are furious and the Empire watches
 from orbit. **Keeping it flying is the campaign.**
@@ -78,7 +78,7 @@ permanent colony lives aboard; planetary camps are disposable. Small crew
 - **The ikee** (`AA_Eyeling` reskinned): the clan's walking eye, bonded to
   Yeku, findable in the wild. *The Utinni is named for the find, the ikee for
   the looking.*
-- **The first flight is the opening theft, within hours** [owner 2026-12-20]:
+- **The first flight comes within hours** [owner 2026-12-20], and the clan did not plan it: "No, the ship woke by itself" [owner 2026-12-26]:
   the alarm sounds, the founders take fuel from ship husks, fix wiring, launch.
   The second launch comes after repair, by the player's choice [owner 2026-10-10].
 - **Strangers stay enabled** — a wanderer is not a free colonist, it is a

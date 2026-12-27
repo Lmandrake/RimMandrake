@@ -9,7 +9,7 @@ four lab end states, the refusal of a sample (the ship refuses it at a distance,
 2026-12-26, `design/truestore/the_road_to_the_war_lab.md`; no Specimen Casket comes aboard), reinfection nodes as world sites from one
 authored list, the threat floor, and a Mod Settings spread-pace knob.
 
-**Changed by his cards of 2026-12-26:** to lift the drive causes "the release on the world", so in every run in which the drive is lifted at least one original gets out, and the seals decide how many (the second half is an agent's reading). Page for a builder: `/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md`, end two.
+**Changed by his cards of 2026-12-26:** to lift the drive causes "the release on the world", so in every run in which the drive is lifted at least one original gets out, and the seals decide how many (the second half is an agent's reading). A bomb dropped after the drive only seems to end the enemy: "it will slowly be revealed that something has survived and escaped". Archon and the Empire then fight the enemy. A crew that leaves the drive can plant the bomb by hand and race out. Page for a builder: `/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md`, end two.
 
 Depends on the gate order (`dungeons_arc_spec.md` §2.3) and the one painting (node tiles).
 The node palette stays the Black Hive and VFEI2 rows: no Anomaly content outside the lab.

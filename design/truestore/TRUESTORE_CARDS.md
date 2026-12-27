@@ -19,6 +19,8 @@ In September you said that the Jawa never bring their massive ship into a settle
 
 ## 2. What is a droid "module" now?
 
+**ANSWERED by his card of 2026-12-27, 12:08 AM PST: A, "A physical part".** Do not ask it again.
+
 In November you said that droids get skills through modules and through their limbs and actuators. On December 23, at 5:56 PM, you said that skills in installed chips survive a wipe. Two hours later you chose hands only and no skill chips, so that a hand or a manipulator explains why the droid is skilled.
 
 - **A. A module is a physical part.** Hands, actuators, manipulators and sensors carry all skill. Chips hold only the mind. A wipe never touches the skill of a fitted part.
@@ -44,6 +46,8 @@ One old page says a small crew of about 3 to 8. Another, with your date of Augus
 **Why you decide this better:** the size of the crew changes the whole feel of the game, and the cap was set before the ship could double with its sister ship. You may want a different number now.
 
 ## 4. Did the clan mean to fly the ship away?
+
+**ANSWERED by his card of 2026-12-26, 10:40 PM PST: A, "No, the ship woke by itself".** They came to strip it, and the player still launches. Do not ask it again.
 
 In October you said that it was meant to be a quiet heist, and that the ship was never supposed to power up and fly everyone away: a disaster with a silver lining of wonder. On December 20 you said that the Jawa were supposed to launch the ship at once to steal it, with an alarm that forces the launch.
 

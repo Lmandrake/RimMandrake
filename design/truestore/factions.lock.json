@@ -24,6 +24,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/04_factions.md"
    ]
+  },
+  {
+   "at": "2026-12-27T08:08:43Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/04_factions.md"
+   ]
   }
  ],
  "statements": [
@@ -533,22 +539,39 @@
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "2026-08-24]. They also own and the only non-Imperial orbital",
-      "node — the door off-world. The Jawa stole the Utinni from their salvage yard:",
+      "node — the door off-world. The Jawa took the Utinni from their salvage yard (they came to strip it, and it woke by itself [owner 2026-12-26]; to the Hutts it is stolen):",
       "strongly negative, recoverable — they want the ship back and they want paying."
      ]
     }
    }
   },
   {
-   "statement": "The clan stole the ship from their yard. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54]",
+   "statement": "The clan took the ship from their yard, where it had come only to strip it (`the_story.md`, \"The opening\"). To the Hutts it is stolen. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54] [HISWORDS:4036]",
    "sources": {
     "FACTIONS:51-54": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
-      "node — the door off-world. The Jawa stole the Utinni from their salvage yard:",
+      "node — the door off-world. The Jawa took the Utinni from their salvage yard (they came to strip it, and it woke by itself [owner 2026-12-26]; to the Hutts it is stolen):",
       "strongly negative, recoverable — they want the ship back and they want paying.",
       "A Hutt never appears in a raid group. **Permanent slavers** (the Jawa are slave",
       "*traders* — the moral separation, both ways [owner 2026-08-19]). Always pays"
+     ]
+    },
+    "HISWORDS:4036": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The carbon freezing chamber that the clan can take for its ship was a Hutt's. He keeps frozen enemies on the wall and will want it back (his card of 2026-12-26). [HISWORDS:4040]",
+   "sources": {
+    "HISWORDS:4040": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NwoZJF8V7b5Jk1sNeX8ftB#4\", \"at\": \"2026-12-27T07:06:11Z\", \"kind\": \"card\", \"words\": \"A Hutt's (Recommended)\", \"question\": \"THE CARBON FREEZING CHAMBER. You kept it as a modern great part: it freezes a living person into a slab. Every other modern part is taken from a people. Whose was this one?\", \"picked\": [[\"A Hutt's (Recommended)\", \"Why: a Hutt keeps frozen enemies on the wall, and will want this back. Gives: a theft with a grudge behind it, and trophies to find. Costs: the Hutts then have three great things. Recommended because everybody knows that picture.\"]], \"options\": [[\"A Hutt's (Recommended)\", \"Why: a Hutt keeps frozen enemies on the wall, and will want this back. Gives: a theft with a grudge behind it, and trophies to find. Costs: the Hutts then have three great things. Recommended because everybody knows that picture.\"], [\"The Empire's gas works\", \"Why: it was built to freeze gas for transport before anybody froze a person. Gives: a tie to the story of the gas embargo. Costs: the Empire already has the most great parts.\"], [\"The clan builds it itself\", \"Why: it always belonged to your cold storage plans. Gives: every clan can have one. Costs: by your own rule, a thing the player can simply build is not a great part.\"], [\"A bounty hunter's\", \"Why: hunters freeze their catch alive for the reward. Gives: one dangerous person to rob or bargain with. Costs: a new character to write, and no people behind it.\"]], \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"the carbon freezing chamber was a Hutt's\"}"
      ]
     }
    }
@@ -1185,7 +1208,24 @@
    }
   },
   {
-   "statement": "At the Ashfall Research Base, which is inside the Spire, they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]",
+   "statement": "They are on the Forge, \"studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players\" (2026-12-26). Inside they race the crew to the military mind, because they want the key of the War Lab too (his card of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045]",
+   "sources": {
+    "HISWORDS:4041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
+     ]
+    },
+    "HISWORDS:4045": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#1\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"They race for the military mind\", \"question\": \"THE HELIX FOLLOW YOU IN. [revision: your answer of Dec 26, 11:56 PM is new, and it opens this one] The Helix now wait outside on the burning mountain and come into the Spire after the players. The crew is already climbing against the fire and must win the War Lab's key from the old military mind.  What do the Helix do once they are inside?\", \"picked\": [[\"They race for the military mind\", \"Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.\"]], \"options\": [[\"They close the way out (Recommended)\", \"Why: the crew opened the door for them, and now has them at its back. They follow floor by floor, seize whoever falls, and hold the exit. Gives: fire below, thieves behind. Costs: a real fight on the way out, on top of the clock. Recommended because it makes your new order of events matter.\"], [\"They race for the military mind\", \"Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.\"], [\"They offer a bargain\", \"Why: they are clever before they are cruel. Share what you find, and they help you through the fire. Gives: a choice, and a betrayal later. Costs: less danger in the moment.\"], [\"The tower kills most of them\", \"Why: they do not understand the clock. The crew sees what the fire does, and may save the last ones or leave them. Gives: horror, and a chance for mercy. Costs: the Helix look like fools.\"]], \"subjects\": [\"the_story\", \"the_road_to_the_war_lab\", \"factions\", \"biome_the_forge\"], \"about\": \"inside the Spire the Helix race the crew to the military mind\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: at that base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. The older pages put it inside the Spire. [FACTIONS:156-161]",
    "sources": {
     "FACTIONS:156-161": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
@@ -1193,9 +1233,26 @@
       "group. Escaped Assets are hunted alive. **The Overdrive** [owner 2026-09-06,",
       "`OCULAR_OVERDRIVE_SITE_1`]: their in-faction name for the Contagion and their",
       "program at the **Ashfall Research Base**",
-      "(`worldbuilding/ashfall_research_base.md`) — actively modifying the weapon to",
+      "(`worldbuilding/ashfall_research_base.md`; on the Forge, outside the Spire that they try to enter [owner 2026-12-26]) — actively modifying the weapon to",
       "make it more robust and productive, at the risk of unleashing it planet-wide;",
       "the base's datafiles are where the forged-adoption reveal lives, and the siding"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the clan protected them in the battle for the ship, they leave it with living war children, for their experiments (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]",
+   "sources": {
+    "RECL:37": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **May the retreating Helix take living war children with them?** Picked: \"Yes, if the clan protected them\". The card said: only when the clan shot at the war children alone, and so covered the Helix as they went. The prisoners are for their experiments and for a later Helix story."
+     ]
+    },
+    "HISWORDS:4033": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#1\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"Yes, if the clan protected them (Recommended)\", \"question\": \"LIVING PRISONERS. In the great battle, two armies come for your ship: the war children (the frozen soldiers of the ancient Rakata) and the Helix (the people who inject themselves with ancient blood). They turn on each other. Suppose the clan shoots only at the war children, so the Helix can retreat safely. You ruled that the ancients stay neutral for good after the battle.  May the retreating Helix drag living war children away as captives?\", \"picked\": [[\"Yes, if the clan protected them (Recommended)\", \"Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.\"]], \"options\": [[\"Yes, if the clan protected them (Recommended)\", \"Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.\"], [\"No, only the dead\", \"Why: your ruling stays whole. The Helix carry off bodies, and every living war child walks away free. Gives: a clean end to the battle. Costs: siding with the Helix has no ugly result to see.\"], [\"Yes, in every battle\", \"Why: the Helix are thieves of blood whatever the clan does. Gives: the same later story for every player. Costs: the player's choice changes nothing here.\"], [\"Yes, and the clan can free them\", \"Why: the dark price becomes a new job. The clan can stop the carriers at the map edge, or raid the Helix later. Gives: a way to earn the ancients' thanks. Costs: the most work, one extra quest.\"]], \"subjects\": [\"deep_history\", \"factions\", \"the_story\"], \"about\": \"the retreating Helix take living war children as captives, if the clan protected the Helix\"}"
      ]
     }
    }

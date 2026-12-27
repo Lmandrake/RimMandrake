@@ -353,6 +353,17 @@
    }
   },
   {
+   "statement": "The pulse of the magnetic engine does the same to droids and small machines on a whole map, or at a far base, and it ruins power lines and big machines (his card of 2026-12-26; `biome_the_forge.md`). [GANSWERS:22]",
+   "sources": {
+    "GANSWERS:22": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "8. WHAT DOES THE ENGINE'S PULSE LEAVE BEHIND, on this map or at a far base. Picked: \"Droids stop, grids burn out\". The card said: small machines and droids fall still and can be carried home; power lines and big machines are ruined."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Fixed ion emplacements are the Empire's weapons against ships. Ion that a person can carry is the Jawa's invention and their mark: crude copies of a ship-killer, turned to stealing droids and stunning people. [ARMS:43-46]",
    "sources": {
     "ARMS:43-46": {
@@ -951,6 +962,17 @@
    }
   },
   {
+   "statement": "\"Cubes never run empty\". The only choice is where each cube sits, a hull healer or a wonder, and the crew moves it by hand (card of 2026-12-26). [SHIPANSWERS:46]",
+   "sources": {
+    "SHIPANSWERS:46": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "17. **Can an empty Power Cube be filled again?** Picked: \"Cubes never run empty\". The card said: the choice is only where each cube sits, a healer or a wonder, and it is moved by hand; there is no counting of charge; once a clan has many cubes, there is no price left."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The big settlement guns that peoples could give the ship wait for the work on arms: \"Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech\". (Card of 2026-12-26) [SHIPANSWERS:39]",
    "sources": {
     "SHIPANSWERS:39": {
@@ -1128,19 +1150,19 @@
    }
   },
   {
-   "statement": "OPEN: how the clan gets the chamber. The design of 2026-08-06 lets the clan build it by hand; as a great part it is taken from others. [CARBON:158-159] [SHIPANSWERS:27]",
+   "statement": "The chamber was \"A Hutt's\": the clan takes it from him, and he wants it back. He passed over a chamber that the clan builds itself, which the design of 2026-08-06 has (card of 2026-12-26). [SHIPANSWERS:49] [CARBON:158-159]",
    "sources": {
+    "SHIPANSWERS:49": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "20. **Whose was the carbon freezing chamber?** Picked: \"A Hutt's\". The card said: a Hutt keeps frozen enemies on the wall and will want this back."
+     ]
+    },
     "CARBON:158-159": {
      "file": "design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "## Station: **Class 3 Carbon Freezing Chamber** (`SWC_CarboniteChamber`)",
       "- Diegetic name is now fixed: **\"Class 3 Carbon Freezing Chamber.\"**"
-     ]
-    },
-    "SHIPANSWERS:27": {
-     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
-     "text": [
-      "8. **Modern great parts, second round ((1) tractor beam from a Star Destroyer, (2) planetary ion cannon, (3) carbon freezing chamber, (4) droid foundry).** He kept the first three and refused the fourth: \"(1) should actually be more useful against ground targets. Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely. (2) causes the crash as indicated and immediately raises Imperial heat to max. (3) was always intended to include in Cold Storage mod. (4) should not be included for the player.\""
      ]
     }
    }

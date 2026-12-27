@@ -248,4 +248,4 @@ Waking the war generation opens a claim-conflict over the ship itself.
   self-centered and callous. They respect no modern race. They are pragmatic: they try to
   leave and strike out on their own. The question about the ship comes only when they can be spoken with.
 - **The first generation** (the makers, in the War Lab): *"Hostile. Powerful. Hateful."* Pride whole.
-  They call the clan thieves and demand surrender into slavery, or destruction.
+  They call the clan thieves and demand surrender into slavery, or destruction. A Jawa can surrender, "and it is for ever": he is gone from the clan, and the others gain time [owner 2026-12-26, by card].

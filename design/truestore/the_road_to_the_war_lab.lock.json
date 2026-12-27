@@ -8,6 +8,18 @@
     "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
     "design/Jawa/worldbuilding/dungeons_arc_spec.md"
    ]
+  },
+  {
+   "at": "2026-12-27T08:08:42Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md"
+   ]
+  },
+  {
+   "at": "2026-12-27T08:10:27Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md"
+   ]
   }
  ],
  "statements": [
@@ -100,6 +112,23 @@
    }
   },
   {
+   "statement": "One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic engine that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]",
+   "sources": {
+    "LAB:96": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a clan that refuses Archon, or that the Rust Cathedral does not trust, can still win the magnetic engine. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending; Archon's offer stays open anyway."
+     ]
+    },
+    "HISWORDS:4042": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#2\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"No, one door (Recommended)\", \"question\": \"A SECOND DOOR. The tower opens for a crew that agrees to Archon's request. Inside are two prizes: the key of the War Lab, and the magnetic engine, a great part for the ship that can also open the portal in the asteroids. Can a clan that refuses Archon, or that the Rust Cathedral does not trust, still win the engine?\", \"picked\": [[\"No, one door (Recommended)\", \"Why: trust should be worth something. Every crew stands there with both prizes in front of it. Gives: one simple rule. Costs: a clan that Archon shuns loses the engine and the portal ending. Recommended because Archon's offer stays open anyway: \\\"You will come back.\\\"\"]], \"options\": [[\"No, one door (Recommended)\", \"Why: trust should be worth something. Every crew stands there with both prizes in front of it. Gives: one simple rule. Costs: a clan that Archon shuns loses the engine and the portal ending. Recommended because Archon's offer stays open anyway: \\\"You will come back.\\\"\"], [\"Yes, a second door at the foot\", \"Why: outcasts need a road too. The mountain's clock opens a low door for a short time, and it leads only to the engine. Gives: a bold early theft, and a portal ending for everybody. Costs: an exception to your rule, and a second way in to build.\"], [\"Yes, but only by force\", \"Why: Jawa have cutting torches. A clan can cut its way in, and Archon knows at once and never forgives. Gives: a choice with a lasting price. Costs: the tower looks less untouchable.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"ways_to_win\"], \"about\": \"one door to the Spire: no engine for a clan that refuses Archon or is not trusted\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Spire and the military mind. In the tower the crew \"must confront the military-mind that remains there with the access key needed for the War Lab itself\" (2026-12-26). [LAB:34]",
    "sources": {
     "LAB:34": {
@@ -111,12 +140,69 @@
    }
   },
   {
-   "statement": "How it is confronted: it judges them while the fire climbs. There are no guards. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68]",
+   "statement": "The Helix are not in the Spire. \"They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) [LAB:95] [HISWORDS:4041]",
+   "sources": {
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    },
+    "HISWORDS:4041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it is confronted: it judges them while the fire climbs. There are no guards, and no old guard machine either. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68] [LAB:95]",
    "sources": {
     "LAB:68": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked what it means to confront the military mind in the Spire. Picked: it judges them while the fire climbs. No guards. A truth, a lie or a claim of rank can each win."
+     ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix inside: \"They race for the military mind\". They want the same key, and if they reach the mind first, it judges them too. It is a contest of words with a rival in the room (2026-12-27, by card). [LAB:108] [HISWORDS:4045]",
+   "sources": {
+    "LAB:108": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what the Helix do once they are inside, after the crew. Picked: \"They race for the military mind\". The card said: they want the same key; if they reach the mind first, it judges them too; it is a contest of words with a rival in the room, the hardest scene to build and to make clear. He passed over \"They close the way out\", \"They offer a bargain\" and \"The tower kills most of them\"."
+     ]
+    },
+    "HISWORDS:4045": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#1\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"They race for the military mind\", \"question\": \"THE HELIX FOLLOW YOU IN. [revision: your answer of Dec 26, 11:56 PM is new, and it opens this one] The Helix now wait outside on the burning mountain and come into the Spire after the players. The crew is already climbing against the fire and must win the War Lab's key from the old military mind.  What do the Helix do once they are inside?\", \"picked\": [[\"They race for the military mind\", \"Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.\"]], \"options\": [[\"They close the way out (Recommended)\", \"Why: the crew opened the door for them, and now has them at its back. They follow floor by floor, seize whoever falls, and hold the exit. Gives: fire below, thieves behind. Costs: a real fight on the way out, on top of the clock. Recommended because it makes your new order of events matter.\"], [\"They race for the military mind\", \"Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.\"], [\"They offer a bargain\", \"Why: they are clever before they are cruel. Share what you find, and they help you through the fire. Gives: a choice, and a betrayal later. Costs: less danger in the moment.\"], [\"The tower kills most of them\", \"Why: they do not understand the clock. The crew sees what the fire does, and may save the last ones or leave them. Gives: horror, and a chance for mercy. Costs: the Helix look like fools.\"]], \"subjects\": [\"the_story\", \"the_road_to_the_war_lab\", \"factions\", \"biome_the_forge\"], \"about\": \"inside the Spire the Helix race the crew to the military mind\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Why Archon wants the key: \"So nobody else can open it\". While the lab stands, the Empire or the Helix could take the key and let the enemy out. After a clean bombing the key is a keepsake (2026-12-26, by card). [LAB:88] [HISWORDS:4029]",
+   "sources": {
+    "LAB:88": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked why Archon wants the key of the War Lab, when its bomb destroys the lab with no door. Picked: \"So nobody else can open it\". The card said: while the lab stands, the Empire or the Helix could take the key and let the enemy out. After a clean bombing the key is only a keepsake."
+     ]
+    },
+    "HISWORDS:4029": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_016mCUk3CKwM38mJaTMpoDMU#1\", \"at\": \"2026-12-27T06:35:39Z\", \"kind\": \"card\", \"words\": \"So nobody else can open it (Recommended)\", \"question\": \"THE KEY. [revision: your answer of Dec 26, 8:03 PM settled when the ship finds the star drive; it left open why Archon wants the key] The War Lab is the frozen prison of the ancient enemy, under the ice lake called the Chill. Archon, the machine mind, sends the crew up the Spire to win the lab's key. But its bomb destroys the lab completely, so a crew that drops the bomb never needs a door.  Why does Archon want that key?\", \"picked\": [[\"So nobody else can open it (Recommended)\", \"Why: it fits a mind that hates only the enemy. While the lab stands, the Empire or the Helix could take the key and let the enemy out. Gives: a plain reason, and no lie to explain later. Costs: after a clean bombing the key is only a keepsake. Recommended because it needs no new story.\"]], \"options\": [[\"So nobody else can open it (Recommended)\", \"Why: it fits a mind that hates only the enemy. While the lab stands, the Empire or the Helix could take the key and let the enemy out. Gives: a plain reason, and no lie to explain later. Costs: after a clean bombing the key is only a keepsake. Recommended because it needs no new story.\"], [\"The key arms the bomb\", \"Why: the Spire climb then matters for every ending. The bomb is keyed to the old war codes and stays dead without them. Gives: one road that everybody walks. Costs: a crew cannot bomb a settlement either until it has won the Spire.\"], [\"It is a test of the crew\", \"Why: Archon is giving away its own death and wants proof first. If the military mind judges them worthy, they may hold the bomb. Gives: weight to that trial. Costs: Archon looks less certain, and the key itself does nothing for it.\"], [\"It hides the true reason\", \"Why: the player gets to catch it out. Archon knows the star drive is there and wants the key out of their reach. Gives: a betrayal at the scan. Costs: it stains the great offer of trust you described, and needs more scenes.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"the_story\"], \"about\": \"Archon wants the War Lab's key so that nobody else can open the lab\"}"
      ]
     }
    }
@@ -321,7 +407,7 @@
    }
   },
   {
-   "statement": "The star drive is taken. The enemy wakes and is loose on the world, and the crew can leave the planet. The drive is \"the Hyperdrive needed for the Utinni to finally leave the planet\" (2026-10-12 and 2026-12-26). [LAB:69] [OWNER:410]",
+   "statement": "The star drive is taken. The enemy wakes and is loose on the world, and the crew can leave the planet, but not at once: \"The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away\". The drive is \"the Hyperdrive needed for the Utinni to finally leave the planet\" (2026-10-12 and 2026-12-26). [LAB:69] [LAB:89] [OWNER:410]",
    "sources": {
     "LAB:69": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
@@ -329,10 +415,67 @@
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
      ]
     },
+    "LAB:89": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\""
+     ]
+    },
     "OWNER:410": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bomb after the drive. A crew that has the drive and then drops the bomb on the lab \"should do PRECISELY that. And it will seem like it ends the enemy and all is well\". Then \"it will slowly be revealed that something has survived and escaped\" (2026-12-26). [LAB:89] [HISWORDS:4030]",
+   "sources": {
+    "LAB:89": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\""
+     ]
+    },
+    "HISWORDS:4030": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_016mCUk3CKwM38mJaTMpoDMU#2\", \"at\": \"2026-12-27T06:35:39Z\", \"kind\": \"card\", \"words\": \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\", \"question\": \"DRIVE FIRST, THEN BOMB. You ruled that lifting the star drive wakes the enemy and lets it loose on the world, while the crew can leave. Many players will try to have both: go in, take the drive, fly up, then drop Archon's bomb on the lab. What happens?\", \"options\": [[\"Too late, some are already out (Recommended)\", \"Why: the choice stays cruel and nobody is told no. The bomb kills all that is still inside, so fewer roam the world, but the enemy is loose. Gives: a reward for trying. Costs: the world must handle a small and a large outbreak. Recommended because it keeps your three endings apart.\"], [\"It works if they are very fast\", \"Why: a daring crew earns the best ending. If the bomb falls before the first one gets out, the world is saved and they keep the drive. Gives: a famous heist. Costs: it breaks your rule that the drive always frees the enemy, and players will aim only for this.\"], [\"The bomb cannot be used any more\", \"Why: a clean either-or. Archon takes back its trust, and the bomb goes dead once the drive moves. Gives: the simplest build. Costs: players feel a hand stopping them.\"], [\"It makes things worse\", \"Why: greed gets punished. The blast throws the woken ones across the planet. Gives: a dreadful surprise. Costs: it feels unfair unless somebody warns them first.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"ways_to_win\", \"the_story\", \"deep_history\"], \"about\": \"take the star drive, then bomb the lab: it seems to end the enemy, and slowly it shows that something escaped\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What Archon does to a crew that takes the drive: it \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\" (2026-12-26) [LAB:90] [HISWORDS:4031]",
+   "sources": {
+    "LAB:90": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what Archon does to a crew that goes into the lab for the star drive: \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\""
+     ]
+    },
+    "HISWORDS:4031": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_016mCUk3CKwM38mJaTMpoDMU#3\", \"at\": \"2026-12-27T06:35:39Z\", \"kind\": \"card\", \"words\": \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\", \"question\": \"ARCHON BETRAYED. A crew holds the bomb and Archon's trust, then goes into the lab for the star drive instead. The enemy that Archon hates above everything gets loose. What does Archon do to them?\", \"options\": [[\"Speaks once, then never again (Recommended)\", \"Why: contempt suits a mind that finds almost everything not relevant. Its gifts stop and its halls stay shut. Gives: a cold, memorable moment that is cheap to build. Costs: no danger from it. Recommended because the loose enemy is already the punishment.\"], [\"It hunts them\", \"Why: utter hatred should have teeth. Its machines come for the ship until the crew leaves the planet. Gives: a frantic last chapter. Costs: a second great enemy at the same moment as the first, and a lot of balancing.\"], [\"It turns all its force on the enemy\", \"Why: it hates the enemy more than it blames the crew. Its machines march out and fight the loose ones. Gives: a huge war the player can watch or join. Costs: the most work, and it softens what the crew has done.\"], [\"It demands they make it right\", \"Why: the crew still holds the bomb. Archon orders them to drop it on the lab and hunt down what got out. Gives: a way back to its trust. Costs: a new long quest near the end of the game.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"ways_to_win\", \"biome_rust_cathedral\", \"factions\"], \"about\": \"Archon turns its forces on the loosed enemy, warns the planet, the Empire fights too; Archon never trusts the Utinni again\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clean end by hand. A crew inside the lab that leaves the drive alone can plant the bomb there: \"the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.\" (2026-12-26) [LAB:91] [HISWORDS:4032]",
+   "sources": {
+    "LAB:91": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a crew inside the lab, that leaves the star drive alone, can still destroy the enemy from the inside: \"Yes, the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.\""
+     ]
+    },
+    "HISWORDS:4032": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_016mCUk3CKwM38mJaTMpoDMU#4\", \"at\": \"2026-12-27T06:35:39Z\", \"kind\": \"card\", \"words\": \"Yes, the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.\", \"question\": \"ENDING IT BY HAND. A crew gets inside the lab with the key, sees the frozen enemy, and leaves the star drive alone, so nothing wakes. Can it still destroy the enemy from the inside, without the bomb?\", \"options\": [[\"Yes, at the price of a hard fight (Recommended)\", \"Why: a crew that spent the bomb on a settlement still has a way to end the enemy. Gives: a brave ending that can spare the garden above. Costs: a big battle to build, and you must accept a clean end without the bomb. Recommended because it rescues a crew that wasted the bomb.\"], [\"Only some of them\", \"Why: the bomb stays the one complete answer. A crew can kill part of them in their cells, so a later outbreak is smaller. Gives: a useful raid without a new ending. Costs: players may feel the job was left half done.\"], [\"No, touching any wakes them all\", \"Why: the lab stays a place of pure dread. Gives: the clearest rule, with only your three endings. Costs: a crew that goes in and refuses the drive has nothing to do but look and leave.\"], [\"Yes, but someone must stay behind\", \"Why: the end costs a life. One Jawa stays to hold the lab's own burning until all is ash. Gives: the saddest and strongest ending. Costs: many players will send the one they like least.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"ways_to_win\"], \"about\": \"the bomb may be planted inside the lab; the race out is very tight and not guaranteed\"}"
      ]
     }
    }
@@ -372,9 +515,9 @@
    }
   },
   {
-   "statement": "PROPOSED: inside, the seals and the five choices at the console decide how many of the enemy get out and how long the crew has, and no longer whether, once the drive is lifted. His card of 2026-10-12 said that the choice \"sets how bad\". [DESTROY:115-116] [OWNER:411]",
+   "statement": "PROPOSED: inside, the seals and the five choices at the console decide how many of the enemy get out and how long the crew has, and no longer whether, once the drive is lifted. His card of 2026-10-12 said that the choice \"sets how bad\". [DESTROY:151-152] [OWNER:411]",
    "sources": {
-    "DESTROY:115-116": {
+    "DESTROY:151-152": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
      "text": [
       "- GUESS: the bulkheads, the seals and the five choices at the console stay, and they now decide **how many** get out and how long the crew has. They no",
@@ -428,18 +571,20 @@
    }
   },
   {
-   "statement": "OPEN: whether a crew may take the drive first and drop the bomb on the lab after that. PROPOSED until he answers: it may, and it comes too late. [LAB:69] [DESTROY:173]",
+   "statement": "OPEN: when Archon warns the planet, if the bomb after the drive has made it seem that all is well. His two answers of 2026-12-26 pull apart here. PROPOSED until he answers: at once if no bomb falls, and otherwise when the first survivor shows. [LAB:89-90] [DESTROY:148-149]",
    "sources": {
-    "LAB:69": {
+    "LAB:89-90": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\"",
+      "- Asked what Archon does to a crew that goes into the lab for the star drive: \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\""
      ]
     },
-    "DESTROY:173": {
+    "DESTROY:148-149": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
      "text": [
-      "2. **May a crew take the drive first and then drop the bomb on the lab?** Every player will try it. GUESS: it may, and it is too late: the enemy is already out, and the bomb ends only what stayed."
+      "- GUESS, how Archon's warning and the quiet fit together. The bomb falls soon after the drive is lifted: then Archon warns the planet when the first survivor shows, and not",
+      "  before; until then all seems well. With no bomb, the originals come out in plain sight and Archon warns at once. OPEN, see the end."
      ]
     }
    }
@@ -468,7 +613,7 @@
    }
   },
   {
-   "statement": "OPEN: whether \"stay trapped\" also closes the other ways off the planet in `ways_to_win.md`. PROPOSED until he answers: it does not. [LAB:69] [DESTROY:175]",
+   "statement": "OPEN: whether \"stay trapped\" also closes the other ways off the planet in `ways_to_win.md`. PROPOSED until he answers: it does not. [LAB:69] [DESTROY:221]",
    "sources": {
     "LAB:69": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
@@ -476,7 +621,7 @@
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
      ]
     },
-    "DESTROY:175": {
+    "DESTROY:221": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
      "text": [
       "4. **Does \"stay trapped\" also close the Hutts' passage, the droid army and the coalition?** GUESS: no."
@@ -961,9 +1106,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the three come one after another: on the day by who was struck, then a season of fear, then all turn. [DESTROY:133-134]",
+   "statement": "PROPOSED: the three come one after another: on the day by who was struck, then a season of fear, then all turn. [DESTROY:172-173]",
    "sources": {
-    "DESTROY:133-134": {
+    "DESTROY:172-173": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
      "text": [
       "- GUESS, how three answers fit in one world: they come one after another. On the day, each people answers by who was struck. Then a season of fear. When the fear",
@@ -984,35 +1129,43 @@
    }
   },
   {
-   "statement": "OPEN: why Archon wants the key, when its bomb destroys the lab with no need of a door. [LAB:34] [LAB:70]",
+   "statement": "OPEN: who the first Helix is that a crew can bring out of the Spire alive (his cards of 2026-12-24). Those cards told him that the Helix lived in the tower, and on 2026-12-26 he said that they do not. PROPOSED until he answers: nobody is built there. [LAB:104] [HISWORDS:3771] [HISWORDS:4041]",
    "sources": {
-    "LAB:34": {
+    "LAB:104": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+      "- **Open:** who is the \"first Helix\" who comes out of the tower alive (his cards of Dec 24), when no Helix has ever been in the tower? Those cards told him that the Helix live there."
      ]
     },
-    "LAB:70": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+    "HISWORDS:3771": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- Asked if the strike of the ship's great weapon on the War Lab stays as an ending: \"You are right. The bomb should destroy the place completely and is the wish of archon. It only after they also learn the star drive is there from scans in the utinni itself.\""
+      "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#4\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Yes you should be able to take them out but I don’t know this plan yet nor the parasol etc. I approve that you’re getting into the lore so deeply though. The Jawa won’t want a long term guest living with them though so it would need to resolve in where you bring them. And the cloak to bring them out should not be something so simple. More like a real cloak or the dark from the abyss or something. Or sensor reflective material. Something already in the world not some one use trinket.\", \"subjects\": [\"the_story\", \"factions\", \"technology_and_arms\"], \"about\": \"a first Helix can leave the Spire, not stay; no trinket cloak\", \"question\": \"The Spire is a dark tower where the Helix breed the red slime. The Helix forged themselves a descent from the old builders. On its sealed bottom floor sit seven of the first Helix to take that forged blood. When your crew brings light down there, the old guard machines see the forgery and kill them, unless you prevent it. May one of the seven come home with you alive?\", \"options\": [[\"Yes, as a guest who knows little (Recommended)\", \"Why: a crew that saves them should have something living to show for it. The oldest proof of the forgery eats at your table, and the Helix want that person back or silenced. Costs: a scarce black parasol to get them out, and trouble with the Helix. My pick: a guest is a story that keeps going.\"], [\"No, they stay in the dark\", \"Why: they are part of the tomb. You can still save them from the machines, but they won't leave. Buys: less to build and a mournful ending. Costs: the rescue has no lasting result.\"]]}"
+     ]
+    },
+    "HISWORDS:4041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
      ]
     }
    }
   },
   {
-   "statement": "OPEN: what Archon does to a crew that goes for the drive against its wish. [LAB:69] [LAB:70]",
+   "statement": "OPEN: what happens if the military mind gives the key to the Helix. PROPOSED until he answers: they take it to their camp on the Forge, the crew must win it back there, and no road is closed for good. [LAB:108-109] [DESTROY:222-223]",
    "sources": {
-    "LAB:69": {
+    "LAB:108-109": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+      "- Asked what the Helix do once they are inside, after the crew. Picked: \"They race for the military mind\". The card said: they want the same key; if they reach the mind first, it judges them too; it is a contest of words with a rival in the room, the hardest scene to build and to make clear. He passed over \"They close the way out\", \"They offer a bargain\" and \"The tower kills most of them\".",
+      "- What follows (an agent's reading): the Helix are rivals in the argument and no trap at the crew's back. Open: what happens if the mind gives the key to them. GUESS until he answers: the key then leaves the tower with the Helix, and the crew must win it back from their camp on the Forge; no road is closed for good."
      ]
     },
-    "LAB:70": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+    "DESTROY:222-223": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
      "text": [
-      "- Asked if the strike of the ship's great weapon on the War Lab stays as an ending: \"You are right. The bomb should destroy the place completely and is the wish of archon. It only after they also learn the star drive is there from scans in the utinni itself.\""
+      "5. **What if the Helix win the argument, and the mind gives the key to them?** He picked the race (Dec 27) and not its other outcome. GUESS: the key goes to their camp on the Forge, and the",
+      "   crew must win it back there; no road is closed for good."
      ]
     }
    }
@@ -1062,7 +1215,7 @@
      "text": [
       "# From Archon's hall to the three ends: the road to the War Lab, for a builder",
       "",
-      "Written on the evening of Dec 26 2026 from the user's card answers of that evening. His answers stand whole in `ANSWERS.md`. Every older word,",
+      "Written on the evening of Dec 26 2026 from the user's card answers of that evening, and corrected that night after his answers of 10:35 and 11:56 PM. His answers stand whole in `ANSWERS.md`. Every older word,",
       "with its record and its date, is on the Truestore page `design/truestore/the_road_to_the_war_lab.md` of RimMandrake. The newest of",
       "his words win over every older page. **Where another page of this folder differs, this page holds.**"
      ]
@@ -1150,7 +1303,7 @@
    }
   },
   {
-   "statement": "The tower's danger. 2026-12-24, by card: \"No guards, the clock is the danger\". 2026-12-26: a mind to confront. Both hold: the mind is no guard, and it judges them while the fire climbs (2026-12-26, by card). [OWNER:13386] [LAB:68]",
+   "statement": "The tower's danger. 2026-12-24, by card: \"No guards, the clock is the danger\". 2026-12-26: a mind to confront, and Helix who come in after the crew. All hold: the mind is no guard, and it judges them while the fire climbs. [OWNER:13386] [LAB:68] [LAB:95]",
    "sources": {
     "OWNER:13386": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -1162,6 +1315,29 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked what it means to confront the military mind in the Spire. Picked: it judges them while the fire climbs. No guards. A truth, a lie or a claim of rank can each win."
+     ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix in the tower. The older pages, and the cards of 2026-12-24 that he answered, put the study of the Helix inside the Spire. 2026-12-26: \"I was in error. The Helix is not already in the Spire.\" The newer holds. [HISWORDS:3771] [LAB:95]",
+   "sources": {
+    "HISWORDS:3771": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#4\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Yes you should be able to take them out but I don’t know this plan yet nor the parasol etc. I approve that you’re getting into the lore so deeply though. The Jawa won’t want a long term guest living with them though so it would need to resolve in where you bring them. And the cloak to bring them out should not be something so simple. More like a real cloak or the dark from the abyss or something. Or sensor reflective material. Something already in the world not some one use trinket.\", \"subjects\": [\"the_story\", \"factions\", \"technology_and_arms\"], \"about\": \"a first Helix can leave the Spire, not stay; no trinket cloak\", \"question\": \"The Spire is a dark tower where the Helix breed the red slime. The Helix forged themselves a descent from the old builders. On its sealed bottom floor sit seven of the first Helix to take that forged blood. When your crew brings light down there, the old guard machines see the forgery and kill them, unless you prevent it. May one of the seven come home with you alive?\", \"options\": [[\"Yes, as a guest who knows little (Recommended)\", \"Why: a crew that saves them should have something living to show for it. The oldest proof of the forgery eats at your table, and the Helix want that person back or silenced. Costs: a scarce black parasol to get them out, and trouble with the Helix. My pick: a guest is a story that keeps going.\"], [\"No, they stay in the dark\", \"Why: they are part of the tomb. You can still save them from the machines, but they won't leave. Buys: less to build and a mournful ending. Costs: the rescue has no lasting result.\"]]}"
+     ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
      ]
     }
    }
@@ -1190,7 +1366,7 @@
    }
   },
   {
-   "statement": "Recover or fail. 2026-10-10: after the breakout \"a chance to recover or fail\". 2026-12-26: to take the drive causes \"the release on the world\". The newer holds for a crew that takes the drive. Whether a crew that leaves the drive can still end the enemy by hand is OPEN. [CARDS:248] [LAB:69]",
+   "statement": "Recover or fail. 2026-10-10: after the breakout \"a chance to recover or fail\". 2026-12-26: to take the drive causes \"the release on the world\", and no bomb afterwards undoes it. A crew that leaves the drive alone can still win cleanly, with the bomb planted by hand. The newer holds. [CARDS:248] [LAB:69] [LAB:89] [LAB:91]",
    "sources": {
     "CARDS:248": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -1202,6 +1378,18 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    },
+    "LAB:89": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\""
+     ]
+    },
+    "LAB:91": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a crew inside the lab, that leaves the star drive alone, can still destroy the enemy from the inside: \"Yes, the bomb may be planted and then the Jawa race out of the place hoping to escape before the bomb goes off... but the bomb was meant to be launched, not made into a timer, so it's very tight indeed and isn't guaranteed.\""
      ]
     }
    }

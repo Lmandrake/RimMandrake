@@ -2064,7 +2064,7 @@ rakata:
     and the Rust Cathedral, and the Cathedral takes part by voice.
   reclamation_sides_ruled: true
   reclamation_sides_src: >
-    Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked how the player chooses a side in that battle: "The players are Jawa. They should do no such brave walk across a battlefield. It's more like who they start shooting at. They can also simply flee and ally with none."
+    Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked how the player chooses a side in that battle: "The players are Jawa. They should do no such brave walk across a battlefield. It's more like who they start shooting at. They can also simply flee and ally with none." By card, 2026-12-26, 10:40 PM PST: the retreating Helix take living war children captive only if the clan protected them ("Yes, if the clan protected them"); the disgust of the Rakatans "strikes everybody, once"; a Jawa can surrender to a maker, "and it is for ever".
   reclamation_break_ruled: true
   reclamation_break_src: >
     Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked why the alliance breaks: "The Rakatan do not consider the Helix equal partners. The Helix want access to the ship, the Rakatan simply "own" it already and are willing to tolerate the Helix's continued cooperation. The Helix demand that Archon reveal the secrets of access to the ancient technology and its remaining ruins, and in response Archon exposes that they have willingly injected themselves with a false genetic legacy that is a theft of blood, not a true relationship. The Rakatan are so disgusted by this they vow the Helix will never be given access to Rakatan tech. In return, the Helixians speak that if the Rakatan do not reveal their information, they would be forced to instead adjust their alliance with the lessons of the Assailant weapon... they think they are being clever by showing that they have a choice of side. But the Rakatan are so nauseated and filled with vile rage at the thought the Helix would even CONSIDER such an alliance or willing use of their twisted genetic methods that they open fire on the Helixians, and the two sides begin fighting. It is this that saves the ship and gives it a chance to escape properly. The ship & Archon are essentially "on the same side" during this interaction, with Archon only "present" through its comm relays of the shifting bolts on the hull surface."
@@ -2268,7 +2268,7 @@ rust_cathedral:
     enter the Spire... where they must confront the military-mind that remains
     there with the access key needed for the War Lab itself." By card, later that evening: the mind judges them while the fire climbs; a truth, a lie or a claim of rank can each win. The codes of the
     Spire come from Archon; the key of the War Lab never does.
-    The whole road: design/truestore/the_road_to_the_war_lab.md
+    By card, 2026-12-26, 11:56 PM PST: "No, one door": a clan that refuses Archon, or is not trusted, wins neither the key nor the magnetic engine. Typed on the same card, on the Helix: "I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." The whole road: design/truestore/the_road_to_the_war_lab.md
 trade_moot_urns:
   ruled: true
   src: >

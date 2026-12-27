@@ -392,12 +392,57 @@
    }
   },
   {
-   "statement": "The tower has no guards. The clock is the danger. [OWNER:13386]",
+   "statement": "The tower has no guards, and no old guard machine. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]",
    "sources": {
     "OWNER:13386": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+     ]
+    },
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix are on the Forge, outside the tower: \"already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) [LAB:95] [HISWORDS:4041]",
+   "sources": {
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    },
+    "HISWORDS:4041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: what the camp of the Helix on the Forge looks like, how it lives through the turns of the mountain, and what a crew can do there. No design has it. [LAB:95]",
+   "sources": {
+    "LAB:95": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tower has one door. A clan that refuses Archon, or that the Rust Cathedral does not trust, does not win the engine (his card of 2026-12-26). [GANSWERS:20]",
+   "sources": {
+    "GANSWERS:20": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE ENGINE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
      ]
     }
    }
@@ -409,6 +454,40 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Magnetism → All three, plus pulling up buried metal\",\"event\":\"note\",\"text\":\"card question 2 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your magnetic idea has been worked into three powers] The part won from the Forge's Tall Tower becomes a magnetic engine. PULSE: kill everything electrical on the map, yours too unless shielded. REACH: burn out one enemy settlement's power from far away before a raid. TWIST: drag and throw loose metal, wrecks and anyone in metal armour, while Jawas in cloth walk through. Which powers should it have?\",\"header\":\"Magnetism\",\"answer\":\"All three, plus pulling up buried metal\",\"picked\":[{\"label\":\"All three, plus pulling up buried metal\",\"description\":\"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"}],\"his_words\":\"\",\"others\":[\"All three, slow and costly (Recommended)\",\"Pulse and Twist only\",\"All three, fired freely\"]}]},\"ts\":\"2026-12-24T09:38:22Z\",\"tsn\":1798105102063705876}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What a pulse leaves, on this map or at a far base: \"Droids stop, grids burn out\". Droids and small machines fall still, whole, and can be carried home; power lines and big machines are ruined (his card of 2026-12-26). [GANSWERS:22] [HISWORDS:4043]",
+   "sources": {
+    "GANSWERS:22": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "8. WHAT DOES THE ENGINE'S PULSE LEAVE BEHIND, on this map or at a far base. Picked: \"Droids stop, grids burn out\". The card said: small machines and droids fall still and can be carried home; power lines and big machines are ruined."
+     ]
+    },
+    "HISWORDS:4043": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#3\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"Droids stop, grids burn out (Recommended)\", \"question\": \"THE ENGINE'S PULSE. The magnetic engine can send out a pulse against enemy machines, on this map or at a far base. You said that it can \\\"blow out enemy electrical grids\\\". What does the pulse leave behind?\", \"picked\": [[\"Droids stop, grids burn out (Recommended)\", \"Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.\"]], \"options\": [[\"Droids stop, grids burn out (Recommended)\", \"Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.\"], [\"Everything stops, nothing breaks\", \"Why: it is a scavenger's dream. All machines stand still until somebody repairs them. Gives: the most loot. Costs: an enemy base can run again within days, and nothing is blown out.\"], [\"Everything burns out\", \"Why: raw power. Gives: the hardest blow, the closest to your words. Costs: only scrap is left to take.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\", \"biome_the_forge\", \"droids\"], \"about\": \"the engine's pulse stops droids and small machines whole; power lines and big machines burn out\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The engine rests four days between two pulses, and it never wears out. Over a long game \"The Empire learns once\": after it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns (his card of 2026-12-26). [GANSWERS:23] [HISWORDS:4044]",
+   "sources": {
+    "GANSWERS:23": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "9. WHAT ELSE HOLDS THE ENGINE BACK OVER A LONG GAME, beside the four days of rest. Picked: \"The Empire learns once\". The card said: after the Empire loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. He passed over \"Nothing, ever\", \"It wears out and must go back\" and \"It also hits your own ship\"."
+     ]
+    },
+    "HISWORDS:4044": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#4\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"The Empire learns once (Recommended)\", \"question\": \"OVER A LONG GAME. The engine must rest four days between two pulses. Does anything else hold it back?\", \"picked\": [[\"The Empire learns once (Recommended)\", \"Why: your main enemy should not be stupid. After it loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. Gives: a power that lasts, with one new problem. Costs: a small step toward an arms race. Recommended because one clever answer is enough.\"]], \"options\": [[\"The Empire learns once (Recommended)\", \"Why: your main enemy should not be stupid. After it loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. Gives: a power that lasts, with one new problem. Costs: a small step toward an arms race. Recommended because one clever answer is enough.\"], [\"Nothing, ever\", \"Why: a great prize should stay great. Gives: the simplest rule. Costs: late in the game it wins too easily.\"], [\"It wears out and must go back\", \"Why: each pulse should count. After many uses it returns to the mountain to be made whole. Gives: a reason to see the tower again. Costs: some players will save it and never use it.\"], [\"It also hits your own ship\", \"Why: great power should be frightening to use. Your own lights and droids go dark too, unless you prepare. Gives: real tension at each pulse. Costs: it can annoy, and a careless click can ruin a day.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\", \"factions\"], \"about\": \"over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out\"}"
      ]
     }
    }

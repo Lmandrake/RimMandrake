@@ -100,12 +100,18 @@
    }
   },
   {
-   "statement": "The clan stole it as \"an ancient vessel rusting\" in a Hutt scrap yard. [OWNER:13246]",
+   "statement": "The clan found it as \"an ancient vessel rusting\" in a Hutt scrap yard. They came to strip it: \"No, the ship woke by itself\". The Hutts call it stolen. (Card of 2026-12-26) [OWNER:13246] [HISWORDS:4036]",
    "sources": {
     "OWNER:13246": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    },
+    "HISWORDS:4036": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
      ]
     }
    }
@@ -811,12 +817,45 @@
    }
   },
   {
-   "statement": "DELEGATED (his pick of a card option on the evening of 2026-12-26, with no words of his own): three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. [ANSWERS:30]",
+   "statement": "Three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. (His pick of a card option, the evening of 2026-12-26) [HISWORDS:4015]",
    "sources": {
-    "ANSWERS:30": {
-     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+    "HISWORDS:4015": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "11. **Can one ship carry every great part?** He picked the option, with no words of his own: three fit, and more make the ship bigger (new deck outside the ring, and then fewer places large enough to land)."
+      "{\"id\": \"toolu_01GZYV1jCqgTJchkbXWisN4U#2\", \"at\": \"2026-12-27T04:13:17Z\", \"kind\": \"card\", \"words\": \"The Slow Room, \\\"We had already intended to make a Stasis-based ancient food storage device. I like this better, though. This is a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing.\\\"\", \"subjects\": [\"the_ship\", \"trade_fuel_and_water\"], \"about\": \"the Slow Room: a closed room where no time moves for anything\", \"question\": \"Three more of the ancient kind. Which of these are worth keeping?\", \"picked\": [[\"The Slow Room\", \"Why: time stops in one room, so the dying wait for a doctor. Costs: nobody works there, and carbon freezing, which you just placed in Cold Storage, already does something close to it.\"]], \"options\": [[\"The Table (Recommended)\", \"Why: a living-metal model of the planet. Each reading shows one lost ruin and what it was, which feeds your ruin treasure hunt. Costs: other tables may still stand, and on them your ship is a moving light.\"], [\"The Slow Room\", \"Why: time stops in one room, so the dying wait for a doctor. Costs: nobody works there, and carbon freezing, which you just placed in Cold Storage, already does something close to it.\"], [\"The Twin Doors\", \"Why: two doors that are one. Leave one behind and walk between the ship and that place, however far. Costs: anything else can walk through too, and it stands close to your asteroid portal.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Every great part counts\" toward the three, ancient and modern alike, a plain big gun too. So every ship ends up different, and most players never see most of the parts in one game. (Card of 2026-12-26) [HISWORDS:4038]",
+   "sources": {
+    "HISWORDS:4038": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NwoZJF8V7b5Jk1sNeX8ftB#2\", \"at\": \"2026-12-27T07:06:11Z\", \"kind\": \"card\", \"words\": \"Every great part counts\", \"question\": \"ROOM ABOARD. You said three great parts fit, and more make the ship bigger. An ancient part goes back into a seat the ship always had. A modern part, such as the Star Destroyer's tractor beam, needs new room. Which ones count toward the three?\", \"picked\": [[\"Every great part counts\", \"Why: every ship ends up different. Gives: the hardest choices, and a reason to play again. Costs: most players never see most of the parts in one game.\"]], \"options\": [[\"Only modern parts count (Recommended)\", \"Why: an old seat is not new room. Gives: hard choices among the peoples' parts, while Power Cubes limit the ancient ones. Costs: it narrows your three to modern parts, and a late ship can carry a great many wonders. Recommended because each kind then has its own limit.\"], [\"Every great part counts\", \"Why: every ship ends up different. Gives: the hardest choices, and a reason to play again. Costs: most players never see most of the parts in one game.\"], [\"Plain guns are free, the rest count\", \"Why: a gun turret on the rim is not a deck. Gives: big guns never push out the strange parts. Costs: one more rule to learn.\"]], \"subjects\": [\"the_ship\"], \"about\": \"every great part counts toward the three, ancient and modern\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Sinking is a kept great part: \"Yes, in sand only\". The ship pushes the sand aside and settles to its rim, and the Empire's probes see only dunes, so it hides the ship. It cannot launch until it has dug itself out. (Card of 2026-12-26) [HISWORDS:4039]",
+   "sources": {
+    "HISWORDS:4039": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NwoZJF8V7b5Jk1sNeX8ftB#3\", \"at\": \"2026-12-27T07:06:11Z\", \"kind\": \"card\", \"words\": \"Yes, in sand only (Recommended)\", \"question\": \"THE SHIP SINKS INTO THE SAND. An idea you have not seen on a card yet: the great ship pushes the sand aside and settles down to its rim, so Imperial probes see only dunes. Earlier you turned down a hiding device called the shroud. Does this one join?\", \"picked\": [[\"Yes, in sand only (Recommended)\", \"Why: it hides by a slow, physical act and not by a magic screen, and it is what the god of hiding would love. Gives: a grand sight. Costs: a real way to dodge the Empire, no launch until the ship has dug itself out, and a big piece of building work. Recommended because it is so very Jawa.\"]], \"options\": [[\"Yes, in sand only (Recommended)\", \"Why: it hides by a slow, physical act and not by a magic screen, and it is what the god of hiding would love. Gives: a grand sight. Costs: a real way to dodge the Empire, no launch until the ship has dug itself out, and a big piece of building work. Recommended because it is so very Jawa.\"], [\"Yes, but it does not hide\", \"Why: shade and shelter from storms only. Gives: no clash with your no to the shroud. Costs: half of its point is gone, for nearly the same work.\"], [\"No\", \"Why: it is the shroud again in other clothes, and the Empire should always be able to find you. Gives: constant pressure and no work. Costs: the clan has no way to lie low.\"]], \"subjects\": [\"the_ship\"], \"about\": \"the ship can sink into the sand to its rim and hide, in sand only\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The carbon freezing chamber was \"A Hutt's\". A Hutt keeps frozen enemies on the wall and will want it back. (Card of 2026-12-26) [HISWORDS:4040]",
+   "sources": {
+    "HISWORDS:4040": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NwoZJF8V7b5Jk1sNeX8ftB#4\", \"at\": \"2026-12-27T07:06:11Z\", \"kind\": \"card\", \"words\": \"A Hutt's (Recommended)\", \"question\": \"THE CARBON FREEZING CHAMBER. You kept it as a modern great part: it freezes a living person into a slab. Every other modern part is taken from a people. Whose was this one?\", \"picked\": [[\"A Hutt's (Recommended)\", \"Why: a Hutt keeps frozen enemies on the wall, and will want this back. Gives: a theft with a grudge behind it, and trophies to find. Costs: the Hutts then have three great things. Recommended because everybody knows that picture.\"]], \"options\": [[\"A Hutt's (Recommended)\", \"Why: a Hutt keeps frozen enemies on the wall, and will want this back. Gives: a theft with a grudge behind it, and trophies to find. Costs: the Hutts then have three great things. Recommended because everybody knows that picture.\"], [\"The Empire's gas works\", \"Why: it was built to freeze gas for transport before anybody froze a person. Gives: a tie to the story of the gas embargo. Costs: the Empire already has the most great parts.\"], [\"The clan builds it itself\", \"Why: it always belonged to your cold storage plans. Gives: every clan can have one. Costs: by your own rule, a thing the player can simply build is not a great part.\"], [\"A bounty hunter's\", \"Why: hunters freeze their catch alive for the reward. Gives: one dangerous person to rob or bargain with. Costs: a new character to write, and no people behind it.\"]], \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"the carbon freezing chamber was a Hutt's\"}"
      ]
     }
    }
@@ -1001,6 +1040,17 @@
    }
   },
   {
+   "statement": "\"Cubes never run empty\". The only choice is where each cube sits, a hull healer or a wonder, and the crew moves it by hand. Nobody counts charge. (Card of 2026-12-26) [HISWORDS:4037]",
+   "sources": {
+    "HISWORDS:4037": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NwoZJF8V7b5Jk1sNeX8ftB#1\", \"at\": \"2026-12-27T07:06:11Z\", \"kind\": \"card\", \"words\": \"Cubes never run empty\", \"question\": \"POWER CUBES. You ruled that the ship's ancient wonders run on Power Cubes, small bronze blocks full of old energy, and that the hull healers use the same ones. So the player counts cubes and chooses what gets them.  Can an empty cube be filled again?\", \"picked\": [[\"Cubes never run empty\", \"Why: the choice is only where each cube sits, a healer or a wonder. You move it by hand. Gives: no counting of charge, and easy to grasp. Costs: once a clan has many cubes, there is no price left.\"]], \"options\": [[\"Yes, but only at rare old places (Recommended)\", \"Why: it gives the clan a reason to keep travelling. A few living ruins still hold a source that fills a cube, slowly and with trouble. Gives: a loop of spending, then a trip. Costs: such places must be built and guarded. Recommended because the clan never hits a dead end, and cubes stay precious.\"], [\"Yes, slowly, aboard the ship\", \"Why: the ship is alive and looks after its own. A resting cube regains a little each day. Gives: the kindest and simplest rule. Costs: waiting becomes the answer, and the choice of what to feed loses its sting.\"], [\"Never: an empty cube is dead\", \"Why: nobody can make these any more. Each use of a wonder is a real loss. Gives: the hardest choices. Costs: many players will hoard cubes and never use the best things.\"], [\"Cubes never run empty\", \"Why: the choice is only where each cube sits, a healer or a wonder. You move it by hand. Gives: no counting of charge, and easy to grasp. Costs: once a clan has many cubes, there is no price left.\"]], \"subjects\": [\"the_ship\", \"technology_and_arms\"], \"about\": \"Power Cubes never run empty\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED: the Power Cube is the Rakata energy cube of our list of Rakatan technology, a small bronze block with yellow lamps whose energy only Rakatan technology can draw. [RTECH:39-45]",
    "sources": {
     "RTECH:39-45": {
@@ -1136,6 +1186,28 @@
    }
   },
   {
+   "statement": "What its pulse leaves, on this map or at a far base: \"Droids stop, grids burn out\". Droids and small machines fall still, whole, and can be carried home; power lines and big machines are ruined. (Card of 2026-12-26) [HISWORDS:4043]",
+   "sources": {
+    "HISWORDS:4043": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#3\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"Droids stop, grids burn out (Recommended)\", \"question\": \"THE ENGINE'S PULSE. The magnetic engine can send out a pulse against enemy machines, on this map or at a far base. You said that it can \\\"blow out enemy electrical grids\\\". What does the pulse leave behind?\", \"picked\": [[\"Droids stop, grids burn out (Recommended)\", \"Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.\"]], \"options\": [[\"Droids stop, grids burn out (Recommended)\", \"Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.\"], [\"Everything stops, nothing breaks\", \"Why: it is a scavenger's dream. All machines stand still until somebody repairs them. Gives: the most loot. Costs: an enemy base can run again within days, and nothing is blown out.\"], [\"Everything burns out\", \"Why: raw power. Gives: the hardest blow, the closest to your words. Costs: only scrap is left to take.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\", \"biome_the_forge\", \"droids\"], \"about\": \"the engine's pulse stops droids and small machines whole; power lines and big machines burn out\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What holds the engine back over a long game, beside its four days of rest: \"The Empire learns once\". After it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns, and the engine does not wear out. (Card of 2026-12-26) [HISWORDS:4044]",
+   "sources": {
+    "HISWORDS:4044": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#4\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"The Empire learns once (Recommended)\", \"question\": \"OVER A LONG GAME. The engine must rest four days between two pulses. Does anything else hold it back?\", \"picked\": [[\"The Empire learns once (Recommended)\", \"Why: your main enemy should not be stupid. After it loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. Gives: a power that lasts, with one new problem. Costs: a small step toward an arms race. Recommended because one clever answer is enough.\"]], \"options\": [[\"The Empire learns once (Recommended)\", \"Why: your main enemy should not be stupid. After it loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. Gives: a power that lasts, with one new problem. Costs: a small step toward an arms race. Recommended because one clever answer is enough.\"], [\"Nothing, ever\", \"Why: a great prize should stay great. Gives: the simplest rule. Costs: late in the game it wins too easily.\"], [\"It wears out and must go back\", \"Why: each pulse should count. After many uses it returns to the mountain to be made whole. Gives: a reason to see the tower again. Costs: some players will save it and never use it.\"], [\"It also hits your own ship\", \"Why: great power should be frightening to use. Your own lights and droids go dark too, unless you prepare. Gives: real tension at each pulse. Costs: it can annoy, and a careless click can ruin a day.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\", \"factions\"], \"about\": \"over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]",
    "sources": {
     "XWORDS:67-68": {
@@ -1199,6 +1271,28 @@
      "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
      "text": [
       "- Asked if Archon speaks aboard the ship before the crew has met it. Picked: once before, as an invitation, to the ship and not to the crew. His words: \"(1) and then the Narrator decodes what has just happened for the player, amused, third person as always. Something like (not a quote) Shocked, the little hooded ones realize that they are not the only presence on their own vessel. An invitation has come, one ancient being to another, and has already been accepted. And while they are yet in control of the vessel's trajectory, will they really ignore what must now come to pass?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Archon may move the ship's old guns and doors only \"For one fight, when it asks\". The crew agrees each time, and has them back when the fight ends: Archon stays a guest. (Card of 2026-12-27) [HISWORDS:4046]",
+   "sources": {
+    "HISWORDS:4046": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#2\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"For one fight, when it asks (Recommended)\", \"question\": \"THE SHIP'S GUNS. Later in the story Archon can speak everywhere aboard your ship, and could also move its old guns and doors. May the crew lend it the guns?\", \"picked\": [[\"For one fight, when it asks (Recommended)\", \"Why: the crew sees what an ancient mind does with them, then gets them back. Gives: a great scene and a new choice each time. Costs: a risk without a lasting price. Recommended because Archon stays a guest.\"]], \"options\": [[\"For one fight, when it asks (Recommended)\", \"Why: the crew sees what an ancient mind does with them, then gets them back. Gives: a great scene and a new choice each time. Costs: a risk without a lasting price. Recommended because Archon stays a guest.\"], [\"Never\", \"Why: the ship belongs to the crew alone. Archon can warn and point, no more. Gives: a clear border and no work. Costs: a great scene is not used.\"], [\"For as long as the crew likes\", \"Why: a mighty gunner is worth a price. Gives: real power. Costs: Archon is almost a second owner, and the nine gods aboard hate it.\"]], \"subjects\": [\"the_ship\", \"the_road_to_the_war_lab\", \"biome_rust_cathedral\"], \"about\": \"Archon may use the ship's old guns for one fight, when it asks\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew can refuse Archon's voice. In the battle for the ship \"It speaks anyway, from outside\": it forces one message through the bolts on the hull, for its own reasons, and says so coldly. (Card of 2026-12-27) [HISWORDS:4047]",
+   "sources": {
+    "HISWORDS:4047": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#3\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"It speaks anyway, from outside (Recommended)\", \"question\": \"THE REFUSED VOICE. In the great battle for your ship, Archon takes part only by voice, through the ship, and sends no machines. A crew may have thrown that voice out earlier. You have since said that Archon's truth about the Helix is what makes the two armies turn on each other, and that this saves the ship. If the crew refused the voice, what happens in the battle?\", \"picked\": [[\"It speaks anyway, from outside (Recommended)\", \"Why: the battle needs that truth. Archon forces one message through the bolts on the hull, for its own reasons, and says so coldly. Gives: the break always happens. Costs: the refusal changes the tone and not the outcome. Recommended because no crew loses your best scene.\"]], \"options\": [[\"It speaks anyway, from outside (Recommended)\", \"Why: the battle needs that truth. Archon forces one message through the bolts on the hull, for its own reasons, and says so coldly. Gives: the break always happens. Costs: the refusal changes the tone and not the outcome. Recommended because no crew loses your best scene.\"], [\"It stays silent, and nothing breaks\", \"Why: a refusal should hurt. The two armies stay allies, and the crew must flee or fight both. Gives: a lasting price for a no. Costs: that player never sees the break, and may lose the ship.\"], [\"It asks once more, during the battle\", \"Why: the worst moment is the best time to ask. Let it in now and it speaks, or refuse again and stand alone. Gives: a sharp choice under fire. Costs: one more scene to build.\"], [\"The voice cannot be refused at all\", \"Why: every player gets the full battle. Gives: the least work. Costs: it takes a choice away from the player.\"]], \"subjects\": [\"deep_history\", \"the_ship\", \"biome_rust_cathedral\"], \"about\": \"a refused Archon still speaks one message in the battle for the ship\"}"
      ]
     }
    }

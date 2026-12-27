@@ -239,9 +239,10 @@ The mod is on hold until the design pass with the user, so this is a note for th
   stack has a design that he approved: `design/Jawa/carbonite_trophy_mod.md`. No part of that chamber is built.
 - **What it lets the player do that he cannot do today:** keep a living enemy as a slab with no power and no upkeep, for
   years, and carry, show or sell it. The press and the stasis chambers of this page do none of that.
-- **Open, and his.** The approved design lets the clan build the chamber by hand. As a great part it is taken from others:
-  "Big modern stuff taken from modern Star Wars races". GUESS until he answers: there is one great chamber, taken and never
-  built; the press stays a thing to build.
+- **Whose it was** (his card, 2026-12-26, 11:06 PM PST): *"A Hutt's"*. A Hutt keeps frozen enemies on the wall and will want it back. He passed
+  over "The clan builds it itself". So there is one great chamber, taken and never built, with a grudge behind it and trophies to find; the
+  press stays a thing to build.
+- GUESS: one of the palaces of the greater Hutts holds it, and the Hutt sends for it for as long as the clan has it.
 - **The Stasis Room**, kept the same evening, is an ancient great part: a room in which, with its door shut, *"no time moves. At
   all. For anything."* He said of it, beside the stasis food store: *"We had already intended to make a Stasis-based ancient
   food storage device. I like this better, though."* He did not say that the small casket and vault of §4.2 go. They stay as

@@ -39,7 +39,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 ## What he switched off, and what stays
 
 - Off since 2026-12-22: bodyprints; Contagion mulch, mulched soil and seed-fist fertilizer (dead flesh leaves only a stain); tapping red water from a sloshbelly and cleaning it by sun; the Kept Mistake, the Sunning and the Unfinished Laid Down rites. [OFF:82]
-- Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. The Ashfall Research Base (an idea) stands inside the Spire on the Forge, not here (2026-12-24). [OFF:83-84] [HISWORDS:3793]
+- Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. The Ashfall Research Base (an idea) stands on the Forge, outside the Spire, and not here (2026-12-26). [OFF:83-84] [HISWORDS:4041]
 
 ## His later answers (2026-12-22 to 2026-12-26, and older rulings found by the comb of 2026-12-24)
 
