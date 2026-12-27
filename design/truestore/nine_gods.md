@@ -1,6 +1,6 @@
 # The nine gods and the Narrator
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
 
 ## What the nine are
 
@@ -14,6 +14,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## Each god
 
 - **Ishko the Unmaskable**: hiding, ambush, patience, stillness. A pair of glowing orange eyes in the dark. Death unseen is the deepest hiding. He is pleased by cover, the shot from a distance, the closed door and the covered body. He wants the ship to lurk hidden in the dark for ever, raiding rarely and always returning. [GODS:767] [GODS:769] [GODS:771]
+- It is Ishko who warns the crew that the living bolts aboard are spies: "the Hum hears through them". He names the place and no mind. (Card of the evening of 2026-12-26) [CVOICE:6]
 - **Ohm the All-Current**: the living machine, the spark that wakes a dead engine. He is lonely for his lost hands, the droids. He is pleased by droids brought online, research, and bold handling of machines, and displeased by timid hands. He wants a restored droid crew, and a new power of droids and Jawa together. [GODS:779] [GODS:781] [GODS:783]
 - **Oomo the Unspilled**: all the waters of the body, the family and its increase. A droplet that never falls. He is pleased by lovemaking, eggs, good food and care of the sick; he judges by whether the household grew. He wants the ship to be a safe breeding sanctuary on a watered tile, its chambers full of eggs. [GODS:791] [GODS:793] [GODS:795]
 - **Mob'Unloo the Ever-Owed**: trade, haggling, debt, and every bond as a contract. Two unblinking eyes above an endless tally. A thing is right if it profited and wrong if it cost. He wants the greatest trading fortress ever known, a sandcrawler in the sky, where enemies are sold and not fought. [GODS:803] [GODS:807]
@@ -64,13 +65,16 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - He is impartial about the Jawa: amused or perplexed by them when they prosper, frustrated when the colony does badly or is badly run. Of the ship and the strange gods on its decks he is philosophical, wistful and existential; of the planet's past and its ruins, mournful; of the other factions, unamused to disdainful, for each lacks something. He is "like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through." (His words of 2026-12-24, 9:59 PM PST.) Finished lines for each of these five moods, approved by him, are on the Narrator's voice page. [SAID:1694] [VNARR:34]
 - He speaks of everything in the third person, himself too. He never says "I" or "you". [SWORDS:37-38] [SWORDS:42]
 - He speaks of the gods in full colour and seems closer to them than to the creatures in the vessel. [SWORDS:35-36]
+- When an old piece comes aboard, he gives "A feeling, a habit, the facts of what this is, and warnings of how it might go wrong." (Card of the evening of 2026-12-26) [VNARR:96-104] [RESTO:21]
+- When something else has spoken aboard, he "decodes what has just happened for the player, amused, third person as always". The first case is the one word of Archon to the ship (`the_ship.md`, "What marks the ship"). (The same evening) [CVOICE:5]
+- When a crew tries to carry a frozen sample out of the War Lab, the ship refuses it at a distance and he speaks: "the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape." His sentence gives the meaning; the final speech is a draft for him. (The same evening) [WARLAB:35]
 - He sometimes mentions lore that the player does not know yet, as one who is inside the world and beyond it at once. [SWORDS:18-22]
 - He is a real voice from the ship's speakers and comms, and he is where the commentary goes. Letters come from him, and they will be spoken aloud later, so each is written for the ear. [SAID:1694] [SWORDS:25-27] [SWORDS:33-34]
 - When the game itself states a fact to the player, it is direct and plain, with no atmosphere. [SWORDS:30-32]
 - He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
 - His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:145-147]
 - PROPOSED (halted, the same): the ship is his body. Old builder parts heal it, and then he remembers more. He wishes for the old core back, and the game shows only the wish. [WILL:8] [WILL:12-13]
-- PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:116-118]
+- PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:131-133]
 - As the ship nears the gate he seems to grow more confident, which makes even the player doubt that road, only after it is too late (`the_story.md`, "The gate"). [GWORDS:5]
 - He varies what he calls the Jawa: "strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time." [NAMES:3-4]
 - His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:77-78]
@@ -95,4 +99,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | LINES | `design/RimMandrake/nine_voices_v1_lines.md` |
 | VGODS | `/home/mandrake/hansolo/concepts/GameText/voices/gods.md` |
 | VNARR | `/home/mandrake/hansolo/concepts/GameText/voices/narrator.md` |
+| RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
+| CVOICE | `/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md` |
+| WARLAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | SHRINE | `/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md` |

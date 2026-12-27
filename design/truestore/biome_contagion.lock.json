@@ -410,7 +410,7 @@
    }
   },
   {
-   "statement": "The First Lids, five sealed vessels in the open, are out of the plan. Nothing takes their place until he says what does. [ANSWERS:27-30]",
+   "statement": "The First Lids, five sealed vessels in the open, are out of the plan, and nothing takes their place: \"Two sights are enough.\" The two are the Shut Eye and the Rim. (Card of the evening of 2026-12-26) [ANSWERS:27-30] [ANSWERS:34-37]",
    "sources": {
     "ANSWERS:27-30": {
      "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
@@ -419,6 +419,37 @@
       "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\"",
       "- **Date:** Dec 26 2026 (saved 3:26 PM PST).",
       "- **What follows.** The First Lids are out of the plan, with their pictures. Nothing takes their place until he says what does. No jar, vessel or vault that holds or held the original stands on any map of this place."
+     ]
+    },
+    "ANSWERS:34-37": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **He took none of the options. The answer is: nothing. Two sights are enough, and the maps themselves come first.**",
+      "- **His words:** \"Two sights are enough. you also know this is a biome map generator right, not a single place dungeon? It has to be able to produce many different interesting maps to explore on command.\"",
+      "- **Date:** Dec 26 2026 (evening, on a card).",
+      "- **What follows.** The Shut Eye and the Rim are the only places here that stand once in the world. This answer closes the line \"Nothing takes their place until he says what does\" above. The built generator was read against these words: it makes one valley with its parts moved, so the variety is thin. `VARIETY.md` says what is missing and is the next work of this mod, before either sight."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The biome is a generator of maps, and not one place: \"It has to be able to produce many different interesting maps to explore on command.\" [ANSWERS:35]",
+   "sources": {
+    "ANSWERS:35": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **His words:** \"Two sights are enough. you also know this is a biome map generator right, not a single place dungeon? It has to be able to produce many different interesting maps to explore on command.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT, and too thin for those words: every landing is one open valley with one chain of pools, one great pool, the falls and one ring of rattling plants. What must be added first is in `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md`. [ANSWERS:37]",
+   "sources": {
+    "ANSWERS:37": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **What follows.** The Shut Eye and the Rim are the only places here that stand once in the world. This answer closes the line \"Nothing takes their place until he says what does\" above. The built generator was read against these words: it makes one valley with its parts moved, so the variety is thin. `VARIETY.md` says what is missing and is the next work of this mod, before either sight."
      ]
     }
    }

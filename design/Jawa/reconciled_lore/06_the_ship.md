@@ -99,11 +99,16 @@ enemy in from the frozen place, and it remembers the war-containment
 practice below its own decks); eroded archives open by RECONSTRUCTION —
 urns, one piece at a time.
 
-**Nothing aboard heals before the emitters** [owner 2026-12-26]: "The ship must
-remember how to do this... Then the ship builds the emitters that fill the smart
-metal with energy to let it heal." The knowledge lies in the art on the urns: each
-urn read into the ship rebuilds a little of its memory, until it remembers how the
-emitters were made and builds them. This comes late in the campaign. An emitter
+**Nothing aboard heals before the emitters** [owner 2026-12-26, evening]: "The
+emitters become one of the Wrecked Machines to study and reclaim. You need one per
+(x) number of cells to induce healing in. Initially is a small radius just to get
+the player used to it, and it only works on ancient inert tech like hull walls and
+floor plates." With better technology the radius grows, and the kinds of ancient
+machine that it mends. So the clan finds them in ruins; the ship builds none (this
+replaces "Then the ship builds the emitters" of that morning). What the ship must
+remember, through the art on the urns, is what such a machine was for. Until an
+emitter stands, a hole gets a make-shift patch; old hull taken from ruins is "a
+major treasure type". An emitter
 mends Rakatan things only, found guns and shields of the makers too: "It can heal
 rakatan tech only not modern stuff." Modern things are mended by hand. The rule and
 its sources: `design/truestore/the_ship.md`, "Its metal and the emitters".

@@ -45,7 +45,9 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The look of the valley is settled: he said yes to the maps on dark volcanic ground, on which a crew reads the land from the ship. Red means wet, grey means shade, black means bare. [ANSWERS:8-9]
 - Shallow water hides nobody from the Burn. Only deep water covers a body, and it changes whoever swallows it and drowns them in time. People run for a roof, a tree or a rock. [ANSWERS:15-16]
 - A thirsty crew that came unprepared is infected on the second day. That stays. [ANSWERS:21-22]
-- The First Lids, five sealed vessels in the open, are out of the plan. Nothing takes their place until he says what does. [ANSWERS:27-30]
+- The First Lids, five sealed vessels in the open, are out of the plan, and nothing takes their place: "Two sights are enough." The two are the Shut Eye and the Rim. (Card of the evening of 2026-12-26) [ANSWERS:27-30] [ANSWERS:34-37]
+- The biome is a generator of maps, and not one place: "It has to be able to produce many different interesting maps to explore on command." [ANSWERS:35]
+- BUILT, and too thin for those words: every landing is one open valley with one chain of pools, one great pool, the falls and one ring of rattling plants. What must be added first is in `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md`. [ANSWERS:37]
 
 ## Keys
 

@@ -656,7 +656,7 @@
    }
   },
   {
-   "statement": "Refurbishing needs Ancient Components, \"a truly scarce and valuable resource\", and the technology for it, which comes from the ship. Ancient Components are \"Only found in ruins or via plot\". At first only refurbishing by hand is possible; later, when the ship has remembered and built the emitters, its own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38] [SHIPANSWERS:3-6]",
+   "statement": "Refurbishing needs Ancient Components, \"a truly scarce and valuable resource\", and the technology for it, which comes from the ship. Ancient Components are \"Only found in ruins or via plot\". At first only refurbishing by hand is possible; later, when emitters have been found, studied and reclaimed, the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38] [SHIPANSWERS:17]",
    "sources": {
     "SACRED:31-32": {
      "file": "design/concepts/SacredRepair/design.md",
@@ -672,13 +672,10 @@
       "  > \"Only found in ruins or via plot\""
      ]
     },
-    "SHIPANSWERS:3-6": {
+    "SHIPANSWERS:17": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
-      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
-      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
-      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
-      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25)."
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
      ]
     }
    }
@@ -813,8 +810,14 @@
    }
   },
   {
-   "statement": "The emitters are technology that the Utinni must first remember. The makers hid it in the art on their urns; each urn that is read into the ship rebuilds a little of its memory, and \"Then the ship builds the emitters that fill the smart metal with energy to let it heal.\" Nobody else has them in any word of his, and none is built (`the_ship.md`, \"Its metal and the emitters\"). [SHIPANSWERS:3-10] [WARWORDS:82]",
+   "statement": "\"The emitters become one of the Wrecked Machines to study and reclaim.\" They are found in ancient ruins, one is needed for every so many cells, and the first has a small radius; with better technology the radius and the kinds of machine grow. They are technology that the Utinni must \"remember\", through the art on the urns. None is built in the game yet (`the_ship.md`, \"Its metal and the emitters\"). (Card of the evening of 2026-12-26; it replaces \"the ship builds the emitters\" of that morning.) [SHIPANSWERS:17] [SHIPANSWERS:3-10] [WARWORDS:82]",
    "sources": {
+    "SHIPANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
+    },
     "SHIPANSWERS:3-10": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
@@ -837,13 +840,19 @@
    }
   },
   {
-   "statement": "An emitter mends Rakatan things only, found guns and shields of the makers too: \"It can heal rakatan tech only not modern stuff.\" Everything modern is repaired by hand. [SHIPANSWERS:12-13]",
+   "statement": "An emitter mends Rakatan things only, found guns and shields of the makers too: \"It can heal rakatan tech only not modern stuff.\" It \"Never works on \"modern\" technology or base elements like stone or wooden walls.\" Everything modern is repaired by hand. [SHIPANSWERS:12-13] [SHIPANSWERS:17]",
    "sources": {
     "SHIPANSWERS:12-13": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
       "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
       "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
+     ]
+    },
+    "SHIPANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
      ]
     }
    }

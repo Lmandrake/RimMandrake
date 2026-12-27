@@ -163,6 +163,17 @@
    }
   },
   {
+   "statement": "It is Ishko who warns the crew that the living bolts aboard are spies: \"the Hum hears through them\". He names the place and no mind. (Card of the evening of 2026-12-26) [CVOICE:6]",
+   "sources": {
+    "CVOICE:6": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked which god tells the crew that the bolts are spies. Picked: Ishko, and he says that \"the Hum\" hears through them. (He names a place that listens, and not a mind.)"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**Ohm the All-Current**: the living machine, the spark that wakes a dead engine. He is lonely for his lost hands, the droids. He is pleased by droids brought online, research, and bold handling of machines, and displeased by timid hands. He wants a restored droid crew, and a new power of droids and Jawa together. [GODS:779] [GODS:781] [GODS:783]",
    "sources": {
     "GODS:779": {
@@ -861,6 +872,53 @@
    }
   },
   {
+   "statement": "When an old piece comes aboard, he gives \"A feeling, a habit, the facts of what this is, and warnings of how it might go wrong.\" (Card of the evening of 2026-12-26) [VNARR:96-104] [RESTO:21]",
+   "sources": {
+    "VNARR:96-104": {
+     "file": "/home/mandrake/hansolo/concepts/GameText/voices/narrator.md",
+     "text": [
+      "**When an old piece comes aboard, or an old thing is found,** his piece has four parts (the user, by card, the evening of Dec 26 2026: \"A",
+      "feeling, a habit, the facts of what this is, and warnings of how it might go wrong.\"):",
+      "",
+      "1. **a feeling**, which shows in what he picks out and is never named;",
+      "2. **a habit**, his own or the thing's, from the old days (\"One used to hear it through the floor before one heard the bell\");",
+      "3. **the facts:** what the thing is and what it does for the crew;",
+      "4. **a warning:** how it might go wrong, told as a fact and never as an order.",
+      "",
+      "It never tells an event of the ship's past that he has not written. Three examples: `../../ShipRestoration/DEEP_PASS.md`."
+     ]
+    },
+    "RESTO:21": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "6. **What does the Narrator say when an old piece comes aboard?** \"A feeling, a habit, the facts of what this is, and warnings of how it might go wrong.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When something else has spoken aboard, he \"decodes what has just happened for the player, amused, third person as always\". The first case is the one word of Archon to the ship (`the_ship.md`, \"What marks the ship\"). (The same evening) [CVOICE:5]",
+   "sources": {
+    "CVOICE:5": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked if Archon speaks aboard the ship before the crew has met it. Picked: once before, as an invitation, to the ship and not to the crew. His words: \"(1) and then the Narrator decodes what has just happened for the player, amused, third person as always. Something like (not a quote) Shocked, the little hooded ones realize that they are not the only presence on their own vessel. An invitation has come, one ancient being to another, and has already been accepted. And while they are yet in control of the vessel's trajectory, will they really ignore what must now come to pass?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When a crew tries to carry a frozen sample out of the War Lab, the ship refuses it at a distance and he speaks: \"the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.\" His sentence gives the meaning; the final speech is a draft for him. (The same evening) [WARLAB:35]",
+   "sources": {
+    "WARLAB:35": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if a player may carry a frozen sample out of the War Lab (about 6:08 PM PST): \"(1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "He sometimes mentions lore that the player does not know yet, as one who is inside the world and beyond it at once. [SWORDS:18-22]",
    "sources": {
     "SWORDS:18-22": {
@@ -958,9 +1016,9 @@
    }
   },
   {
-   "statement": "PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:116-118]",
+   "statement": "PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:131-133]",
    "sources": {
-    "SHIP:116-118": {
+    "SHIP:131-133": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "a revelation, not a retcon. The ghosts aboard are the core's holographic",
