@@ -141,12 +141,18 @@ def t_a_role_alarm_on_a_closed_ticket_still_reaches_the_conductor():
     real, path = H.shadow_write, jpath("closed_role")
     H.shadow_write = lambda raw, **k: real(raw, path=path, state_of=lambda _: "done", **k)
     try:
-        said = {k: DISP._shadow_escalation({"kind": k, "ticket": "T_ROLE_NOTES"}, "down", T0)["to"]
-                for k in ("role:Operations:stop_failed", "role:Operations:not_running", "helper_lost:abc")}
+        kinds = ("role:Operations:stop_failed", "role:Operations:not_running",
+                 "role:Conductor:not_running", "helper_lost:abc")
+        records = {k: DISP._shadow_escalation({"kind": k, "ticket": "T_ROLE_NOTES"}, "down", T0) for k in kinds}
     finally:
         H.shadow_write = real
+    said = {k: record["to"] for k, record in records.items()}
     assert said == {"role:Operations:stop_failed": "Conductor", "role:Operations:not_running": "Conductor",
-                    "helper_lost:abc": "nobody"}, said
+                    "role:Conductor:not_running": "Conductor", "helper_lost:abc": "nobody"}, said
+    subjects = {k: records[k]["about"] for k in kinds[:-1]}
+    assert subjects == {"role:Operations:stop_failed": "role:Operations",
+                        "role:Operations:not_running": "role:Operations",
+                        "role:Conductor:not_running": "role:Conductor"}, subjects
 
 
 def t_a_repeat_on_a_closed_ticket_leaves_the_receiver_inbox():
