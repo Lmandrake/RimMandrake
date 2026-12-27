@@ -51,6 +51,9 @@ class Scratch:
         env = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
                                                                  "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")}
         env.update(RIMFLOW_LEDGER=self.ledger, RIMFLOW_ITEMS=self.items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat)
+        # The filing gate is not under test: a state folder of its own and a program's filing, so the verdict is the same
+        # by hand (real state: the gate reads a window) and at the door (RM_DISPATCHER_STATE set: it refused the fixture).
+        env.update(RM_DISPATCHER_STATE=os.path.join(self.root, "state"), RM_FILING_PROGRAM="selftest_ledger_clock_times")
         if unit:
             env["RM_ROLE_UNIT"] = unit
         r = subprocess.run([sys.executable, CLI, *args], cwd=REPO, env=env, capture_output=True, text=True,
