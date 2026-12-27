@@ -67,12 +67,15 @@ def t_launch_blind_when_session_unreadable(w):
     for mode in ("fail", "no_marker", "bad_line"):
         w.clear()
         r_chk = w.gi("session-check", "b", FAKE_PS_SESSION=mode)
-        r_ln = w.gi("launch", "b", FAKE_PS_SESSION=mode)
-        starts = w.log_lines("START")
-        check(r_chk.returncode == G.EX_BLIND and "BLIND:" in r_chk.stderr
-              and r_ln.returncode == G.EX_BLIND and "BLIND:" in r_ln.stderr and not starts,
-              "launch-blind-when-session-unreadable (%s): chk_rc=%s launch_rc=%s starts=%d err=%r"
-              % (mode, r_chk.returncode, r_ln.returncode, len(starts), r_ln.stderr.strip()[-180:]))
+        check(r_chk.returncode == G.EX_BLIND and "BLIND:" in r_chk.stderr,
+              "session-check is blind (%s): rc=%s err=%r" % (mode, r_chk.returncode, r_chk.stderr.strip()[-180:]))
+        for game in ("a", "b"):
+            w.clear()
+            r_ln = w.gi("launch", game, FAKE_PS_SESSION=mode)
+            starts = w.log_lines("START")
+            check(r_ln.returncode == G.EX_BLIND and "BLIND:" in r_ln.stderr and not starts,
+                  "launch-blind-when-session-unreadable (%s, game %s): rc=%s starts=%d err=%r"
+                  % (mode, game, r_ln.returncode, len(starts), r_ln.stderr.strip()[-180:]))
 
 
 def t_rw_game_up_refuses_session_zero_and_elevated(w):

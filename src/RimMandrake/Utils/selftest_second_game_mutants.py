@@ -212,7 +212,8 @@ def main():
                 with open(path, "w", encoding="utf-8", newline="") as f:
                     f.write(clean)
             own = [ln for ln in out.splitlines() if ln.startswith("FAIL ") and "selftest_" not in ln[:24]]
-            if rc != 0 and own:
+            traceback = "Traceback (most recent call last):" in err.splitlines()
+            if rc != 0 and own and not traceback:
                 print("caught       %-34s %5.0fs %s" % (name, time.time() - t0, own[0][5:115]))
             elif rc != 0:
                 print("CRASHED      %-34s %5.0fs %s" % (name, time.time() - t0, (err or out)[-200:].replace("\n", " | ")))

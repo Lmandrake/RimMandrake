@@ -112,6 +112,9 @@ def fresh_process():
         check(got[0][0] == "blind", "a log older than the process (its pid used again) names no owner (got %s)" % got)
         got = reads(["79192||s1|\n"])
         check(got[0][0] == "blind", "a process with no creation time takes no owner from a log (got %s)" % got)
+    with logs(("instances/h/Logs/Player.log", 79192, C_MS + 467, H_CMD)):
+        got = reads(["79192|%d|s1|\n" % (C_MS + 468)])
+        check(got[0][0] == "blind", "a log one millisecond older in the same second names no owner (got %s)" % got)
     with logs(("instances/h/Logs/Player.log", 79193, C_MS + 468, H_CMD)):
         got = reads([row, "999|%d|s1|\n" % C_MS])
         check([g[0] for g in got] == ["blind", "blind"],
