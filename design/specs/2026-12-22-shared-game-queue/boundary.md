@@ -1,4 +1,4 @@
-# BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.0
+# BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.1
 
 Ordered by the owner, card 2026-12-22 8:38 PM PST: "Build a shared queue" ("Move the stuck runs, Build a shared queue, Move
 now, build after"). What he saw: about 15 Guardian runs queued for Guardian's 3 games while both Archmagi games sat FREE.
@@ -59,6 +59,9 @@ on the link.
   never stands ahead of it (the queue check of `game_lock.claim` is read before the keep).
 - `walk_port.py`'s version map (Steve1 1.7.5041 with ArchBig; Steve2, Steve3 1.7.5028 with ArchSmall) for "a game like
   the one it waits for".
+- `account_watch.py` (`readings`, `pick`, `no_room_text`) on the target machine, and `run_model.py` on the source: the account
+  that the moved run goes on with, by the rule of every other start.
+- `list_effect.conductor_need` in Archmagi's RimMandrake clone: the one line in the Conductor's log.
 - `game_lock.machine_closed_text` (`machine_closed.py`): a closed target takes no move.
 - HanSolo `fleet.py` (`MACHINES`, `call`, `HANSOLO_FLEET_SSH`), `label.py`, `stop_run.sh`, `start_run.sh`,
   `sync_runs.py --once`: stop, commit, copy and start are the harness's own verbs.
@@ -108,7 +111,23 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
   take is refused, the moved run's take passes.
 - **the-moved-run-stands-first-in-the-target-queue.** Its kept place is older than every live ticket there.
 - **move-stops-the-source-loop-and-hands-the-run-over.** STOP written; source loop.json names the target, state moved;
-  the source tmux session is gone.
+  the source tmux session is gone. The hand-over is written after the run was seen alive on the target.
+- **the-source-stop-file-never-enters-the-commit-that-reaches-the-target.** The commit that the stop makes holds no STOP, and
+  names a killed loop `stopped`: a copy that says `running` wins every merge.
+- **the-target-account-is-chosen-before-the-source-stops.** An account that is signed in on the target, above its leave line
+  and with room for the run's model, is in the moved run's run.env and in its note.
+- **a-target-with-no-account-that-can-run-it-takes-no-move.** Refused with each account's reason before anything is kept or
+  stopped. Accounts that could not be read are COULD NOT LOOK, and nothing moves.
+- **the-arrived-run-reads-as-the-newest-copy.** The target's loop.json has a number in `at`, later than the source's, so the
+  next sync keeps the target's GAMES.md, run.env and tools/.game, and `run_model.py` finds the run's model.
+- **a-move-ends-with-the-run-alive-on-the-target.** The run's tmux session and its loop's process live there; an exit code
+  alone is no start.
+- **a-start-that-fails-on-the-target-brings-the-run-back.** The run is alive on the source, the kept game and the place are
+  dropped, the target's folder is a copy with STOP, and no note there says that the run moved.
+- **a-run-that-runs-nowhere-rings-the-conductor-once.** One NEEDS CONDUCTOR line with the run, both causes and the command. A
+  run that came back and runs rings nobody: the output of the move says so.
+- **a-run-whose-start-cannot-be-read-is-never-started-twice.** Nobody could see whether the target runs it: the source is not
+  started, one NEEDS CONDUCTOR line says where to look, and the move ends with COULD NOT LOOK.
 - **the-run-folder-arrives-whole-on-the-target.** Same files (rsync); GAMES.md names the target machine's games;
   tools/.game is the target game; settings name a snapshot that exists there; STOP removed; an inbox note says what
   moved and why.
@@ -118,6 +137,19 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
   (2026-12-26, 7:25 PM PST). SIGKILL or a machine that goes down still cuts it: start the source again with `start_run.sh`.
 - **tick-moves-at-most-one-run-per-call.**
 - **a-closed-target-machine-takes-no-move.**
+
+## The fault of 2026-12-26 (SharedBiomeEngineReview003, repaired the same night)
+
+The run was moved from Archmagi to Guardian and no session ran for 50 minutes. Measured from the sync's journal and commits:
+- `shared_queue.py` wrote loop.json's `at` as text. `sync_runs.py` `run_belongs_to` read it as a number, failed, and passed the
+  target's copy over. Guardian's merge 075497eb42 (9:02 PM PST) then settled GAMES.md, run.env, tools/.game and loop.json as
+  "the version of archmagi, where the run runs or ran last". Now `at` is a number, and the sync reads both forms
+  (`selftest_sync.py` `test_a_run_that_arrived_and_never_started_keeps_its_new_machine_files`).
+- The move did not look at the account; the failed start had no way back and rang nobody.
+
+Live reading (2026-12-26 10:03 PM PST, real ssh, throwaway roots and locks, `start_run.sh` itself with a stand-in claude):
+SqLiveA moved from Guardian to ArchSmall in 9 s, account lukas, `RUNS on archmagi`; SqLiveB, whose start on Archmagi was made to
+refuse, came back in 11 s, `RUNS on stevedesktop`, ArchBig FREE and kept for nobody.
 
 ## Status (2026-12-23 07:45Z): built
 

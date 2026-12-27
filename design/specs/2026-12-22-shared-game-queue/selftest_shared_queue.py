@@ -90,26 +90,45 @@ def t_a_closed_target_machine_takes_no_move():
     _passed("t_a_closed_target_machine_takes_no_move")
 
 
+def t_the_source_stop_file_never_enters_the_commit_that_reaches_the_target():
+    _passed("t_the_source_stop_file_never_enters_the_commit_that_reaches_the_target")
+
+
+def t_the_target_account_is_chosen_before_the_source_stops():
+    _passed("t_the_target_account_is_chosen_before_the_source_stops")
+
+
+def t_a_target_with_no_account_that_can_run_it_takes_no_move():
+    _passed("t_a_target_with_no_account_that_can_run_it_takes_no_move")
+
+
+def t_the_arrived_run_reads_as_the_newest_copy():
+    _passed("t_the_arrived_run_reads_as_the_newest_copy")
+
+
+def t_a_move_ends_with_the_run_alive_on_the_target():
+    _passed("t_a_move_ends_with_the_run_alive_on_the_target")
+
+
+def t_a_start_that_fails_on_the_target_brings_the_run_back():
+    _passed("t_a_start_that_fails_on_the_target_brings_the_run_back")
+
+
+def t_a_run_that_runs_nowhere_rings_the_conductor_once():
+    _passed("t_a_run_that_runs_nowhere_rings_the_conductor_once")
+
+
+def t_a_run_whose_start_cannot_be_read_is_never_started_twice():
+    _passed("t_a_run_whose_start_cannot_be_read_is_never_started_twice")
+
+
 def main():
     if not os.path.isfile(TESTS) or not os.path.isdir("/proc/self"):
         print("COULD NOT LOOK: %s needs a HanSolo clone with %s and Linux /proc (run it on Archmagi or Guardian)"
               % (os.path.basename(__file__), TESTS))
         return 2
     bad = 0
-    for t in (t_look_reads_both_machines_own_queues,
-              t_a_machine_that_cannot_be_reached_reads_could_not_look_and_moves_nothing,
-              t_a_starved_run_is_a_hansolo_waiter_past_one_full_wait,
-              t_a_free_game_with_a_waiter_of_its_own_machine_is_not_offered,
-              t_a_run_that_holds_a_game_is_never_moved,
-              t_move_without_apply_writes_nothing,
-              t_move_keeps_the_target_game_for_the_moved_run,
-              t_the_moved_run_stands_first_in_the_target_queue,
-              t_move_stops_the_source_loop_and_hands_the_run_over,
-              t_the_run_folder_arrives_whole_on_the_target,
-              t_a_move_that_fails_before_the_copy_leaves_the_source_as_it_was,
-              t_a_move_cut_from_outside_ends_with_the_run_on_the_target,
-              t_tick_moves_at_most_one_run_per_call,
-              t_a_closed_target_machine_takes_no_move):
+    for t in [f for n, f in list(globals().items()) if n.startswith("t_") and callable(f)]:
         try:
             t()
             print("PASS", t.__name__)
