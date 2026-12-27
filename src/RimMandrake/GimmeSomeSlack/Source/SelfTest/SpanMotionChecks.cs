@@ -289,16 +289,21 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             // the wind dialled from a breath to a gale and turned about, as Ignition hands it out every 15 ticks, on a clock ten hours old
             Span line = HisLine("Industrial")[0];
             var w = new AerialMath.SpanWind();
-            double time = 36000, last = double.NaN, jump = 0;
+            double time = 36000, jump = 0;
+            var previous = new P2[line.Ends.Count];
             for (int f = 0; f < 60 * 40; f++)
             {
                 int tick = f - f % 15;
                 double vx = tick < 600 ? 1.5 : tick < 1500 ? 18 : -18;
                 AerialMath.FollowIgnitionWind(ref w, vx, 0, false, 1 / 60.0);
                 line.Motion.Pose(WireSwayLook.Gust, time += 1 / 60.0, Math.Sqrt(w.Vx * w.Vx + w.Vz * w.Vz), line.Cross(w.Vx, w.Vz), 1);
-                line.Motion.At(0, 0.5, out double off, out _);
-                if (!double.IsNaN(last)) jump = Math.Max(jump, Math.Abs(off - last));
-                last = off;
+                for (int si = 0; si < previous.Length; si++)
+                {
+                    line.Motion.At(si, 0.5, out double off, out double rise);
+                    var point = new P2(-line.Dir.Z * off, line.Dir.X * off + rise);
+                    if (f > 0) jump = Math.Max(jump, P2.Dist(previous[si], point));
+                    previous[si] = point;
+                }
             }
             C(jump < StepMost, $"step: as the wind is dialled from a breath to a gale and turned about, the largest move between two frames reads {F(jump)} cells (limit {F(StepMost)})");
             C(Math.Abs(w.Vx + 4.5) < 0.05, $"the wind reaches the wires: a gale of 18 dialled in Ignition reads {F(Math.Abs(w.Vx))} on the wires' scale (4.5)");
