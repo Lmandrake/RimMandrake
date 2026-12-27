@@ -1,53 +1,54 @@
 # His own words: Geysers and vents: where the ground breathes, and why
 
-42 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+43 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 52: 2026-12-24: geyser and vent facts go in the single-source canon pages
-- line 58: 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
-- line 64: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
-- line 74: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
-- line 84: 2026-12-22: Cauldron: no flowers that show a vent's mood
-- line 94: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
-- line 100: 2026-12-01: helixien is found only at Junker and wreck sites
-- line 110: 2026-11-30: the geyser bubbles look good in the live game and pass
-- line 116: 2026-11-30: geyser bubble picture A looks good, try that one
-- line 122: 2026-11-30: the bubbles from a sunk geyser now look much better
-- line 128: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
-- line 136: 2026-11-22: geysers no longer have the white ring
-- line 142: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
-- line 150: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
-- line 158: 2026-11-20: the white squares around geysers may be a map overlay
-- line 164: 2026-11-20: the pale area around steam geysers is ugly
-- line 170: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
-- line 176: 2026-11-14: a geyser pit filled with water should read Hot Tub
-- line 184: 2026-11-14: bubbles of a geyser under pit water look better
-- line 192: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
-- line 200: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
-- line 206: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
-- line 212: 2026-11-13: a geyser heats pit water only when it lies beneath that water
-- line 218: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
-- line 226: 2026-11-12: an unwelcome dark square around the geyser in a pit
-- line 232: 2026-11-12: a soak at the geyser gives the small hot spring mood
-- line 242: 2026-11-12: a generator in a dry pit caps the sunken geyser
-- line 252: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
-- line 262: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
-- line 268: 2026-10-22: the deadlife vents are dropped
-- line 274: 2026-10-15: vent gas is a new gas type that burns
-- line 280: 2026-10-15: the Cauldron falters about an hour before it blooms
-- line 288: 2026-10-15: drifting gas clouds plus the gas system of the base game
-- line 296: 2026-09-29: vent power stays just an option, as already in game
-- line 302: 2026-09-24: Green gas geysers stand near the terminator, by the Sump
-- line 310: 2026-09-12: the poison forest has toxic gases and green gas
-- line 316: 2026-09-12: helixien gas is of the Junkers, in poison forest and Rot
-- line 324: 2026-09-07: the poison forest vents by chemistry, not by heat
-- line 332: 2026-09-07: geysers thin out away from dayside mountains, none on the terminator
-- line 338: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
-- line 344: 2026-08-12: a boring new map becomes amazing and fascinating to explore
-- line 352: 2026-08-10: the Helixian geyser is a find, not an infinite source
+- line 53: 2026-12-24: geyser and vent facts go in the single-source canon pages
+- line 59: 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
+- line 65: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+- line 75: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+- line 85: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 95: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+- line 101: 2026-12-01: helixien is found only at Junker and wreck sites
+- line 111: 2026-11-30: the geyser bubbles look good in the live game and pass
+- line 117: 2026-11-30: geyser bubble picture A looks good, try that one
+- line 123: 2026-11-30: the bubbles from a sunk geyser now look much better
+- line 129: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
+- line 137: 2026-11-22: geysers no longer have the white ring
+- line 143: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
+- line 151: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+- line 159: 2026-11-20: the white squares around geysers may be a map overlay
+- line 165: 2026-11-20: the pale area around steam geysers is ugly
+- line 171: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
+- line 177: 2026-11-14: a geyser pit filled with water should read Hot Tub
+- line 185: 2026-11-14: bubbles of a geyser under pit water look better
+- line 193: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
+- line 201: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
+- line 207: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
+- line 213: 2026-11-13: a geyser heats pit water only when it lies beneath that water
+- line 219: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
+- line 227: 2026-11-12: an unwelcome dark square around the geyser in a pit
+- line 233: 2026-11-12: a soak at the geyser gives the small hot spring mood
+- line 243: 2026-11-12: a generator in a dry pit caps the sunken geyser
+- line 253: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
+- line 263: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
+- line 269: 2026-10-22: the deadlife vents are dropped
+- line 275: 2026-10-15: vent gas is a new gas type that burns
+- line 281: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 289: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 297: 2026-09-29: vent power stays just an option, as already in game
+- line 303: 2026-09-26: salt chimneys shoot out murky white super-brine
+- line 311: 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+- line 319: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+- line 327: 2026-09-12: the poison forest has toxic gases and green gas
+- line 333: 2026-09-07: the poison forest vents by chemistry, not by heat
+- line 341: 2026-09-07: geysers thin out away from dayside mountains, none on the terminator
+- line 347: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
+- line 353: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 361: 2026-08-10: the Helixian geyser is a find, not an infinite source
 
 ### 2026-12-24: geyser and vent facts go in the single-source canon pages
 
@@ -299,6 +300,14 @@ as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 202
 
 as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:TheForge/WORDS:26.w1`; also in `biome_the_forge.md`
 
+### 2026-09-26: salt chimneys shoot out murky white super-brine
+
+About: He was speaking of the floor of the Grey Sea.
+
+> shooting up from the sea floor, shooting out murky white super-brine
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:53.w2`; also in `biome_grey_sea.md`
+
 ### 2026-09-24: Green gas geysers stand near the terminator, by the Sump
 
 About: Where the green gas geysers stand.
@@ -307,19 +316,19 @@ About: Where the green gas geysers stand.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:18.1`; also in `biome_the_sump.md`
 
+### 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+
+About: He was speaking of helixien gas vents.
+
+> Nope. They are junker related and happen in the poison forest and rot.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md:201.w1`; also in `factions.md`, `biome_cauldron.md`, `biome_the_rot.md`, `trade_fuel_and_water.md`
+
 ### 2026-09-12: the poison forest has toxic gases and green gas
 
 > Poison forest has toxic gases and green gas.
 
 as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md:199.1`
-
-### 2026-09-12: helixien gas is of the Junkers, in poison forest and Rot
-
-About: He was speaking of helixien gas.
-
-> They are junker related and happen in the poison forest and rot.
-
-as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/reconciled_lore/01_campaign.md:100.w1`; also in `trade_fuel_and_water.md`, `biome_cauldron.md`, `biome_the_rot.md`, `factions.md`
 
 ### 2026-09-07: the poison forest vents by chemistry, not by heat
 

@@ -144,7 +144,7 @@ Asked: LeaningScrub is recorded. Next, LongShade. Your sentence for it: 'Shade i
 
 > We need a deeper design discussion here. This mechanic should be true everywhere in the biomes. It’s just about what happens if you get too hot. Colonists don’t necessarily have to predict that. They aren’t evolved beings from that biome. They just seek shade when they start to overheat in every biome and this biome has particular heat and shade availability that makes that driving and important. It’s the beasts that should act specially since they’re evolved to do so, if feasible in the game engine of course.
 
-a card answer, 2026-11-10, 12:14 PM PST, `toolu_01NbKhQaViQC9ZC5fMCYZCSk#1`; also in `biomes_overview.md`, `the_world.md`, `creatures.md`
+a card answer, 2026-11-10, 12:14 PM PST, `toolu_01NbKhQaViQC9ZC5fMCYZCSk#1`; also in `biomes_overview.md`, `the_world.md`, `creatures.md`, `the_game.md`
 
 ### 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
 

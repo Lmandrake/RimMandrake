@@ -1,59 +1,63 @@
 # His own words: The Lantern Deeps
 
-48 messages and card answers of the user, letter for letter, the newest first. `../biome_lantern_deeps.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+52 messages and card answers of the user, letter for letter, the newest first. `../biome_lantern_deeps.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 58: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
-- line 66: 2026-12-23: Lantern Deeps: a mind may lend an earned, safe light
-- line 76: 2026-12-23: Lantern Deeps: the treasure is the living crystal itself
-- line 86: 2026-12-23: Lantern Deeps: keep the dead miners' wearable lamp
-- line 96: 2026-12-23: The Lantern Deeps are absurdly cold
-- line 104: 2026-12-23: Lantern Deeps: the drinker drains blood; a friend can save you
-- line 114: 2026-12-22: Lantern Deeps: a carried light calls the hunter too
-- line 124: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
-- line 136: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
-- line 148: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
-- line 160: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
-- line 172: 2026-12-04: the picture with the eyes removed is the pick
-- line 180: 2026-12-04: the brilliant cut is awesome
-- line 188: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
-- line 194: 2026-12-01: the living crystals are sentient minerals, not biological life
-- line 204: 2026-11-10: crystals defend themselves with remote droid bodies; peace by greeting and curiosity
-- line 212: 2026-11-10: the crystals defend themselves with remote-controlled droid bodies
-- line 220: 2026-10-20: the Lantern Deeps: wondrous crystal cavern of haunted technology and riches
-- line 228: 2026-10-03: The fungal art impresses, but the ground is barren grey
-- line 236: 2026-10-01: all seven become hydrocarbon life; yolk is now galuush
-- line 244: 2026-10-01: a living mining suit with a skeleton inside, to befriend
-- line 250: 2026-09-19: the moss beetle larva is pale blue hydrocarbon life
-- line 258: 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
-- line 264: 2026-09-18: the verdicts on the Lantern Deeps animals are accepted
-- line 272: 2026-09-18: new plant art of the Lantern Deeps is accepted
-- line 280: 2026-09-18: the new names of the Lantern Deeps plants are approved
-- line 288: 2026-09-18: the Deeps share no mushroom with the Rot; twitching puffer is theirs
-- line 294: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
-- line 300: 2026-09-18: living things of the Lantern Deeps lean purple, the crystals stay blue
-- line 306: 2026-09-18: all reviewed art of the Lantern Deeps is approved
-- line 312: 2026-09-18: Deeps entrances: a setting in the mod, fixed for the Utinni scenario
-- line 320: 2026-09-18: the dulcis mushroom stays with the Rot
-- line 328: 2026-09-18: fossils come over from the caverns mod because he likes them
-- line 334: 2026-09-18: the grabber is a pale yellow blob with one crushing pincer arm
-- line 340: 2026-09-18: new names in the style of Star Wars, no nova
-- line 348: 2026-09-18: something is suppressed, as the original caverns mod did
-- line 356: 2026-09-02: our light makes us blazing beacons in the Deeps
-- line 362: 2026-09-02: the sarlacc's roots reach the caverns
-- line 370: 2026-08-30: the glow is mineral, geological, not alive
-- line 378: date not recorded: crystal animals are a bit hokey, rather crystals as creatures
-- line 386: date not recorded: the drinker stores body fluids and dies of warm iron blood
-- line 392: date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
-- line 398: date not recorded: two kinds of entrance are probably enough for now
-- line 406: date not recorded: weird cryotubes on the night side lead into the deep
-- line 414: date not recorded: the caverns do not regenerate between visits
-- line 422: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
-- line 428: date not recorded: nobody mines the crystals but a rare Junker
-- line 436: date not recorded: the crystals remember the Cathedral's hunger and limit it
+- line 62: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
+- line 70: 2026-12-23: Lantern Deeps: a mind may lend an earned, safe light
+- line 80: 2026-12-23: Lantern Deeps: the treasure is the living crystal itself
+- line 90: 2026-12-23: Lantern Deeps: keep the dead miners' wearable lamp
+- line 100: 2026-12-23: The Lantern Deeps are absurdly cold
+- line 108: 2026-12-23: Lantern Deeps: the drinker drains blood; a friend can save you
+- line 118: 2026-12-22: Lantern Deeps: a carried light calls the hunter too
+- line 128: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
+- line 140: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
+- line 152: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
+- line 164: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 176: 2026-12-04: the picture with the eyes removed is the pick
+- line 184: 2026-12-04: the brilliant cut is awesome
+- line 192: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
+- line 198: 2026-12-01: the living crystals are sentient minerals, not biological life
+- line 208: 2026-11-10: crystals defend themselves with remote droid bodies; peace by greeting and curiosity
+- line 216: 2026-11-10: the crystals defend themselves with remote-controlled droid bodies
+- line 224: 2026-10-20: the Lantern Deeps: wondrous crystal cavern of haunted technology and riches
+- line 232: 2026-10-03: The fungal art impresses, but the ground is barren grey
+- line 240: 2026-10-01: all seven become hydrocarbon life; yolk is now galuush
+- line 248: 2026-10-01: a living mining suit with a skeleton inside, to befriend
+- line 254: 2026-09-19: the moss beetle larva is pale blue hydrocarbon life
+- line 262: 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
+- line 268: 2026-09-18: the verdicts on the Lantern Deeps animals are accepted
+- line 276: 2026-09-18: new plant art of the Lantern Deeps is accepted
+- line 284: 2026-09-18: the new names of the Lantern Deeps plants are approved
+- line 292: 2026-09-18: the Deeps share no mushroom with the Rot; twitching puffer is theirs
+- line 298: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
+- line 304: 2026-09-18: living things of the Lantern Deeps lean purple, the crystals stay blue
+- line 310: 2026-09-18: all reviewed art of the Lantern Deeps is approved
+- line 316: 2026-09-18: Deeps entrances: a setting in the mod, fixed for the Utinni scenario
+- line 324: 2026-09-18: the dulcis mushroom stays with the Rot
+- line 332: 2026-09-18: fossils come over from the caverns mod because he likes them
+- line 338: 2026-09-18: the grabber is a pale yellow blob with one crushing pincer arm
+- line 344: 2026-09-18: new names in the style of Star Wars, no nova
+- line 352: 2026-09-18: something is suppressed, as the original caverns mod did
+- line 360: 2026-09-11: a legend takes the voice of whoever tells it
+- line 368: 2026-09-11: legends speak like a traveler
+- line 376: 2026-09-11: the mindstone head needs big, thick, rich lore
+- line 384: 2026-09-11: the crystal minds remember a hunger that was, without time
+- line 392: 2026-09-11: the Kindled are a new concept, never yet made
+- line 400: 2026-09-02: our light makes us blazing beacons in the Deeps
+- line 406: 2026-09-02: the sarlacc's roots reach the caverns
+- line 414: 2026-08-30: the glow is mineral, geological, not alive
+- line 422: date not recorded: crystal animals are a bit hokey, rather crystals as creatures
+- line 430: date not recorded: the drinker stores body fluids and dies of warm iron blood
+- line 436: date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
+- line 442: date not recorded: two kinds of entrance are probably enough for now
+- line 450: date not recorded: weird cryotubes on the night side lead into the deep
+- line 458: date not recorded: the caverns do not regenerate between visits
+- line 466: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+- line 472: date not recorded: only a rare Junker with a death wish mines the Deeps
 
 ### 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
 
@@ -353,6 +357,46 @@ About: The ticket is our version of the caverns biome; it is not recorded what h
 
 as the ledger recorded it, on the ticket CAVERNS_PARITY_BUILD_1, 2026-09-18, 12:33 PM PST, `ledger:events:2026-09-18T19:33:56Z@9376:ownerSaid`
 
+### 2026-09-11: a legend takes the voice of whoever tells it
+
+About: He was speaking of the legends of the mindstone.
+
+> We would want it into whoever's voice is speaking later
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/mindstone_arc_legends.md:3.w2`; also in `voice_of_the_texts.md`
+
+### 2026-09-11: legends speak like a traveler
+
+About: He was speaking of the tone of the legends of the mindstone.
+
+> speak like a traveler, not like Claude
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/mindstone_arc_legends.md:3.w1`; also in `voice_of_the_texts.md`
+
+### 2026-09-11: the mindstone head needs big, thick, rich lore
+
+About: He was speaking of the droid head made from the mindstone, and of its legends.
+
+> (1) but with big, thick lore to explain it richly. Making my own legends entries.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md:264.w1`; also in `droids.md`, `voice_of_the_texts.md`
+
+### 2026-09-11: the crystal minds remember a hunger that was, without time
+
+About: He was speaking of the crystal minds of the Lantern Deeps and their fear of the Rust Cathedral.
+
+> the crystal entities have little concept of time, so their memory is of the voracious hunger that WAS when it was operating and growing. The crystals are one of the most limited resources the Cathedral needs to build more of its sentinel (and self). Very rare and difficult to get access to.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md:234.w1`; also in `biome_rust_cathedral.md`
+
+### 2026-09-11: the Kindled are a new concept, never yet made
+
+About: He was speaking of the Kindled, droids with a mind made from the mindstone.
+
+> They are a totally new concept that has not yet been made.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md:131.w1`; also in `droids.md`, `deep_history.md`
+
 ### 2026-09-02: our light makes us blazing beacons in the Deeps
 
 > Light is what we bring because we need it, but in such great abundance compared to the local creatures we are like blazing beacons begging to be messed with.
@@ -425,18 +469,10 @@ as a design page recorded it, date not recorded, `doc:design/concepts/LanternDee
 
 as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:361.1`; also in `digging_water_and_pits.md`, `sound.md`
 
-### date not recorded: nobody mines the crystals but a rare Junker
+### date not recorded: only a rare Junker with a death wish mines the Deeps
 
-About: Said of the crystals of the Lantern Deeps.
+About: He was speaking of who mines in the Lantern Deeps today.
 
-> maybe a very rare Junker with a death wish
+> except maybe a very rare Junker with a death wish
 
-as a design page recorded it, date not recorded, `concept:StoneBelow/WORDS:24.0`; also in `factions.md`
-
-### date not recorded: the crystals remember the Cathedral's hunger and limit it
-
-About: Said of the crystals and the Rust Cathedral.
-
-> the crystal entities have little concept of time, so their memory is of the voracious hunger that WAS when it was operating and growing. The crystals are one of the most limited resources the Cathedral needs to build more of its sentinel (and self).
-
-as a design page recorded it, date not recorded, `concept:StoneBelow/WORDS:22.0`; also in `biome_rust_cathedral.md`
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/design.md:52.w1`; also in `factions.md`

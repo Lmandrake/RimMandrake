@@ -13,29 +13,29 @@ Read this list, then each text that concerns your job, at its line.
 - line 78: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
 - line 84: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
 - line 92: 2026-11-10: a waste contract's liability ends at its stated term
-- line 98: 2026-11-10: the Wastes' landscape shows safer from worse exposure, roughly but reliably
-- line 104: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
-- line 110: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
-- line 116: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 122: 2026-10-16: three more realistic versions, twice as large
-- line 130: 2026-10-16: very realistic, in vivid odd glowing colors
-- line 138: 2026-10-12: four working names of the Wastes stay
-- line 146: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
-- line 154: 2026-10-10: the name Isi Isi
-- line 162: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 170: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
-- line 176: 2026-10-09: the kroffa was never a Star Wars creature
-- line 184: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 192: 2026-09-30: four ideas for the Wastes are refused
-- line 200: 2026-09-30: the Middenshell can make something 20 wide
-- line 208: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
-- line 216: 2026-09-29: the Gripper steals and always carries something
-- line 222: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
-- line 230: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
-- line 236: 2026-09-28: ugly warty animals tough enough to live on waste
-- line 242: 2026-09-28: the warcasket is a primitive tank around a person
-- line 250: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
-- line 258: date not recorded: a creature with a shell of waste, twenty cells wide
+- line 98: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
+- line 104: 2026-11-10: the look of the land roughly tells safer ground from worse
+- line 112: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
+- line 118: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 124: 2026-10-16: three more realistic versions, twice as large
+- line 132: 2026-10-16: very realistic, in vivid odd glowing colors
+- line 140: 2026-10-12: four working names of the Wastes stay
+- line 148: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 156: 2026-10-10: the name Isi Isi
+- line 164: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 172: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
+- line 178: 2026-10-09: the kroffa was never a Star Wars creature
+- line 186: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 194: 2026-09-30: four ideas for the Wastes are refused
+- line 202: 2026-09-30: the Middenshell can make something 20 wide
+- line 210: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
+- line 218: 2026-09-29: the Gripper steals and always carries something
+- line 224: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+- line 232: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
+- line 238: 2026-09-28: ugly warty animals tough enough to live on waste
+- line 244: 2026-09-28: the warcasket is a primitive tank around a person
+- line 252: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+- line 260: date not recorded: a creature with a shell of waste, twenty cells wide
 
 ### 2026-12-23: Wastes: the cinderwire storm may come anywhere
 
@@ -95,17 +95,19 @@ as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Was
 
 as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:383.1`; also in `trade_fuel_and_water.md`
 
-### 2026-11-10: the Wastes' landscape shows safer from worse exposure, roughly but reliably
-
-> Reliable rough comparison: landscape observation distinguishes safer from worse exposure...
-
-as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:233.1`
-
 ### 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
 
 > Keeping a habitable refuge leads...
 
 as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:232.1`
+
+### 2026-11-10: the look of the land roughly tells safer ground from worse
+
+About: He was answering a card on how well a crew can judge the contaminated ground of the Wastes.
+
+> Reliable rough comparison: landscape observation distinguishes safer from worse exposure, with closer inspection refining route and duration choices.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/design.md:185.w1`
 
 ### 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
 

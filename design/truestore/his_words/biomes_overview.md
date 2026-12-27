@@ -1,226 +1,237 @@
 # His own words: Biomes: what is true of all of them
 
-215 messages and card answers of the user, letter for letter, the newest first. `../biomes_overview.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+226 messages and card answers of the user, letter for letter, the newest first. `../biomes_overview.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 225: 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
-- line 237: 2026-12-25: biomes use FlowWorks for real depth; craters can be real holes now
-- line 243: 2026-12-25: each biome's texts get the voice rewrite; present ones are painful
-- line 249: 2026-12-25: likely every biome except Pyrelands needs a deep realistic ecosystem pass
-- line 255: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
-- line 261: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
-- line 267: 2026-12-24: many biomes are weak in design; inspire them with strong mod content
-- line 275: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
-- line 285: 2026-12-23: Rust Cathedral redesign approved: a map generator, and make it denser
-- line 293: 2026-12-23: four sea shores have own rules; boiling pools belong to Scald's
-- line 299: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 309: 2026-12-22: all biomes ship as one mod, called Baroque Biomes
-- line 319: 2026-12-22: Watchers: charm that warns, unsettling in grim biomes, trust in hard ones
-- line 329: 2026-12-22: large plants and animals sort so overlaps draw in proper order
-- line 335: 2026-12-22: no biome merged or retired; switch off the smaller stranger elements
-- line 341: 2026-12-21: judge each biome by originality, fun and a reason to go
-- line 347: 2026-12-21: what counts is what each biome element adds to the experience
-- line 353: 2026-12-21: stranger biome specials and tech links may no longer be wanted
-- line 359: 2026-12-19: biome rituals, specials and unique tech wait for a full design pass
-- line 365: 2026-12-05: plants spawn only in their own biomes, but players can plant them elsewhere; Jawa don't farm
-- line 371: 2026-12-05: scorch fruit forms only in the Pyrelands
-- line 377: 2026-12-01: the Horror Wastes belt is gone; its two outposts stay
-- line 387: 2026-12-01: freak plant growth needs both water and light, absolutely everywhere
-- line 397: 2026-11-28: shade takes warmth and light, so crops grow slower and solar panels weaken
-- line 407: 2026-11-27: tree shade touches all the biomes and is worth designing now
-- line 413: 2026-11-26: a mechanic lives everywhere, though it is critical to one biome
-- line 421: 2026-11-26: creatures dash across hot ground from one shade patch to the next
-- line 429: 2026-11-26: Direct Sun is essential to the setting and required by the biomes; stand-alone still open
-- line 435: 2026-11-24: Pyrelands walk: fire barely catches, grass dies all at once, scorchfruit and beasts good
-- line 441: 2026-11-23: getting rid of the Alpha Biomes mod would be a fantastic achievement
-- line 449: 2026-11-21: vanilla crops need water nearby wherever the ground is dry and hot
-- line 459: 2026-11-21: our mechanics act by the same conditions in other mods' biomes
-- line 469: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
-- line 485: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
-- line 495: 2026-11-21: a mechanic reads physical conditions, never which biome it is in
-- line 505: 2026-11-19: crew hurt by the sun walk to shade alone
-- line 515: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
-- line 525: 2026-11-19: a biome's first version has one signature that a stop surely sees
-- line 535: 2026-11-19: each cover slows the Empire's search one step, and covers add up
-- line 545: 2026-11-19: yes to the 83 answered biome questions
-- line 553: 2026-11-19: the held biome mods are not dropped; the work returns to them
-- line 563: 2026-11-19: the sea biomes plan stands approved without the selling light row
-- line 573: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
-- line 581: 2026-11-18: every biome must be uniquely worth visiting for something
-- line 589: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
-- line 597: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 605: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome
-- line 615: 2026-11-18: the assumed stay lengths are the outer edge for each biome
-- line 623: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 629: 2026-11-18: the biome rewrite keeps look, feel and artistic integrity besides precision
-- line 637: 2026-11-17: the split into 0.1.0 and 0.2.0 is now the plan
-- line 645: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
-- line 651: 2026-11-16: rituals and small custom biome details move to next version or retire
-- line 657: 2026-11-16: extras ruled out of the first version are switched off until later
-- line 667: 2026-11-16: a first biome version holds land, life and one signature mechanic
-- line 677: 2026-11-16: a lot of frivolous content in the biomes must be retired
-- line 683: 2026-11-14: all four rules for giant fungi, solid stem to sealed doorway
-- line 693: 2026-11-11: a huge fungus grown over the door must be cut down
-- line 701: 2026-11-11: huge plants and titans are two promises, not one
-- line 711: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
-- line 719: 2026-11-09: rich ambient sound for many biomes
-- line 725: 2026-11-06: the 25 twin biomes are deleted
-- line 731: 2026-11-04: canals wet ground two squares away; explosive plants drain it
-- line 737: 2026-11-04: water spilt from a canal wets the ground and feeds plant growth
-- line 743: 2026-11-01: The mushrooms swell gently
-- line 749: 2026-11-01: Natives of every Baroque Biome drink their own water
-- line 755: 2026-10-28: Mountain bands for minerals: hard rule per tile, soft band
-- line 761: 2026-10-28: Some biomes are left without minerals
-- line 769: 2026-10-28: Each mineral has a home biome and a minor second one
-- line 775: 2026-10-28: Rocky biomes have about ten steel deposits per map
-- line 781: 2026-10-28: Minerals of each biome counted as deposits per map
-- line 787: 2026-10-28: Minerals sparse and unique, so that certain biomes must be visited
-- line 793: 2026-10-25: Only our own biome names everywhere, always
-- line 801: 2026-10-25: The Horror Wastes biome is gone, the raiding horrors go on
-- line 807: 2026-10-24: World map: clean background, icons of each region's land and life, big mountains
-- line 813: 2026-10-23: rituals of the Nine built on biome content wait for version two
-- line 819: 2026-10-23: the master switch of explosive growth stops everything, the bands too
-- line 825: 2026-10-22: many rites and special items of the biomes are somewhat fluff
-- line 831: 2026-10-21: giants pass through nearly every biome, sea giants only in seas, calves welcome
-- line 839: 2026-10-19: each biome names its own stones; basalt for volcanic biomes
-- line 845: 2026-10-19: massive day-side trees cast massive shade at a fixed angle
-- line 853: 2026-10-19: maps dense with trees will be mostly shade
-- line 861: 2026-10-19: Sun and Shade is a piece inside Baroque Biomes
-- line 869: 2026-10-19: tree crowns cast full shade, shown by overlay, for anything 1.5 cells or larger
-- line 875: 2026-10-19: with a good tree shade model, direct sun works the same everywhere on the day side
-- line 881: 2026-10-19: thirteen plants and the lunger fry get newly drawn art
-- line 887: 2026-10-19: animals of other mods that we have not made are cut from the biomes
-- line 893: 2026-10-18: these large plants are not trees and give no wood
-- line 901: 2026-10-18: trees show the trunk up close and the canopy far out
-- line 907: 2026-10-18: four tree size tiers from small to titanic; zoomed out, show the forest canopy
-- line 913: 2026-10-18: most trees are not yet very large, as the setting prefers
-- line 921: 2026-10-18: five big plants are trees; the Tamma sweetcap is a fungus without tree rules
-- line 927: 2026-10-17: Pyrelands grass bursts into growth like other grass
-- line 933: 2026-10-17: Pale Tree, Skulltop and Kneeling Ollim are immortal; Sweetline lives 480 days
-- line 939: 2026-10-17: trees that die by water burst; natural deaths fall over; the Greatbole heals instead
-- line 945: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
-- line 951: 2026-10-17: lake depth varies by biome, deeper in mountains, with an uneven floor
-- line 959: 2026-10-17: wood comes only from tree-sized plants, never from grass
-- line 967: 2026-10-16: five classes of plant density, new biomes first
-- line 973: 2026-10-16: outside our biomes plants grow as in the base game
-- line 979: 2026-10-16: a plant off home keeps the rules of its type
-- line 985: 2026-10-16: ash counts as fresh for 3 days, again with a seedling
-- line 993: 2026-10-16: the violent end is a burst only
-- line 1001: 2026-10-16: jackpot and last swing for wild plants, not for crops
-- line 1009: 2026-10-16: water counts within 2 cells of a source
-- line 1017: 2026-10-16: a dry base game crop ages slowly, at a tenth
-- line 1023: 2026-10-16: of the crops, only our native plants fruit by themselves
-- line 1031: 2026-10-16: rain counts for a few hours, shown by puddles
-- line 1039: 2026-10-16: every fruiting plant uses up its water
-- line 1045: 2026-10-16: where it is always lit, plants never rest
-- line 1051: 2026-10-16: after fruit the plant dies and its seedlings replace it
-- line 1059: 2026-10-16: everything about plants needs new balance anyway
-- line 1067: 2026-10-16: what explosive growth meant: ten times faster once water comes
-- line 1073: 2026-10-16: he has serious concerns about explosive growth
-- line 1079: 2026-10-16: seven new Baroque plants stand behind the seven Star Wars plants
-- line 1085: 2026-10-16: south is drawn before north in all Baroque Biomes
-- line 1091: 2026-10-16: nearly all plants belong to Baroque Biomes, few Star Wars ones
-- line 1097: 2026-10-16: fourfold plant growth is on for everyone
-- line 1103: 2026-10-16: a big mushroom further south is drawn in front
-- line 1109: 2026-10-16: an option brings fast and explosive growth to other biomes
-- line 1115: 2026-10-16: dry plants barely grow, then grow explosively when water is present
-- line 1121: 2026-10-15: explosive plant growth is for Baroque Biomes plants, others by option
-- line 1127: 2026-10-15: cross-biome controls get the label unsupported, not tested
-- line 1135: 2026-10-15: no guarantee that our mechanics work in other biomes
-- line 1143: 2026-10-14: small ground cover plants lie lower in all biomes
-- line 1149: 2026-10-12: a jungle with thick cables of web and big shade patches
-- line 1155: 2026-10-11: no random Anima tree; in Utinni rare, unique, placed on purpose
-- line 1161: 2026-10-09: Own landforms on the world map, own map makers per biome
-- line 1169: 2026-10-09: the sarlacc turns light desert into extreme desert by drinking it
-- line 1177: 2026-10-08: a watcher lives in all biomes
-- line 1185: 2026-10-07: giant plants: solid trunk to walk round, open canopy above
-- line 1193: 2026-10-03: each biome has its own carefully chosen minerals
-- line 1199: 2026-10-01: each biome gets something unique, not a repeated pattern
-- line 1205: 2026-10-01: biomes teach rites, not only technology
-- line 1211: 2026-10-01: in the biomes you discover new rites, not just tech
-- line 1217: 2026-09-30: creatures that sit, watch, poke out and jerk away
-- line 1223: 2026-09-30: the belly sounder does something in every biome
-- line 1229: 2026-09-29: the Deep Desert and the volcanic lands also roast you
-- line 1237: 2026-09-29: sun and shade follow geometry alone, no heat per biome
-- line 1243: 2026-09-29: the colour palette of each biome needs more variety
-- line 1249: 2026-09-27: one biomes mod in which players choose, like AlphaBiomes
-- line 1255: 2026-09-25: Stillfluid, a universal preservative, from the toxic Thornwillow of the Poison Forest
-- line 1261: 2026-09-24: each biome uniquely adds something to the ship
-- line 1267: 2026-09-24: each fishing water holds at least seven varied catches that make sense
-- line 1275: 2026-09-24: the Narrator may announce each biome with hints at landing
-- line 1281: 2026-09-23: first a complete roster of our own, then Star Wars additions
-- line 1289: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
-- line 1297: 2026-09-22: stop the evictions now, there should be no rules here
-- line 1305: 2026-09-22: arid biome approved, the art must meet modern standards
-- line 1313: 2026-09-22: it goes into any arid biome where it is needed
-- line 1321: 2026-09-22: The gallowroot wakes when its neighbours wake
-- line 1329: 2026-09-22: The gallowroot gives itself away by a leaf twitch
-- line 1337: 2026-09-22: such an animal gets one dry home, not several
-- line 1345: 2026-09-21: each sea fish swims the floor and can be caught ashore
-- line 1353: 2026-09-21: there are plenty of creatures left to fill the rosters
-- line 1359: 2026-09-21: the churn of explosive growth looks strange, alien, almost frightening
-- line 1367: 2026-09-20: giant creatures such as Krayt dragons in the extreme desert
-- line 1373: 2026-09-20: half of the animals are small
-- line 1381: 2026-09-20: the explosive growth sows itself and ignores the player's zones
-- line 1389: 2026-09-18: keep the cavern biome mods until our own versions exist
-- line 1397: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
-- line 1403: 2026-09-17: the Rot's warm mat makes the night side bearable without heating power
-- line 1411: 2026-09-14: every ecosystem has many more small critters than large ones
-- line 1417: 2026-09-12: we make our own versions of those biomes
-- line 1425: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
-- line 1431: 2026-09-10: plant art needs its own guidance so that the ecosystem stays coherent
-- line 1437: 2026-09-10: the former horror animals leave the normal biome lists
-- line 1445: 2026-09-10: base game insects and Black Hive stay infestation factions
-- line 1451: 2026-09-10: a plethora of different fish for each biome
-- line 1457: 2026-09-10: a plethora of different fish and sea creatures for each biome
-- line 1463: 2026-09-09: we make our own version of every biome on the planet
-- line 1469: 2026-09-07: look like ocean, yet let you land underwater
-- line 1477: 2026-09-07: Cypre Jungle still stands on the map, all should be renamed
-- line 1485: 2026-09-07: all of our biomes allow roads
-- line 1491: 2026-09-07: some fliers visit multiple biomes
-- line 1497: 2026-09-06: a mod for many kinds of liquid, also on the world map
-- line 1503: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
-- line 1509: 2026-09-06: sand fishing in pools of deep sand nobody can walk over
-- line 1515: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
-- line 1523: 2026-09-06: four liquid biomes: boiling ocean, two brine seas, a propane lake
-- line 1529: 2026-09-06: raid this biome for its contents, merge it with its neighbours
-- line 1537: 2026-09-06: Fish must be thought about in every fitting biome
-- line 1543: 2026-09-06: be inspired by the alpha biome mods and broaden them
-- line 1549: 2026-09-05: we make our own tree graphics at the scales we want
-- line 1555: 2026-09-05: clean up the outliers by switching desert with deep desert
-- line 1563: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
-- line 1569: 2026-09-05: no new biome for the Fall Line; inject wrecks and people
-- line 1577: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 1585: 2026-09-02: some food making works better in the right biome or latitude
-- line 1593: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
-- line 1599: 2026-09-01: only the chosen animals live in each biome
-- line 1607: 2026-08-31: ship shields against the elements open some maps late
-- line 1613: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 1619: 2026-08-23: no rocky crags where it is still above freezing
-- line 1627: 2026-08-23: each biome gets its own plants, with little sharing
-- line 1633: 2026-08-23: varied deserts, scrub at the sea, no straight ice edge
-- line 1641: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
-- line 1647: 2026-08-23: raspberries stay under another name, and three trees go
-- line 1653: 2026-08-23: each biome gets its own plants
-- line 1661: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
-- line 1667: 2026-08-23: only the plants that affect volcanoes are cut
-- line 1673: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
-- line 1679: 2026-08-23: the volcano does not need wood
-- line 1685: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest
-- line 1691: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons
-- line 1697: 2026-08-22: all animals placed in biomes, with new temperatures, names and pictures
-- line 1703: 2026-08-22: jungle belongs on a desert world only beside steaming rivers
-- line 1711: 2026-08-19: less grassland, more desert and more extreme desert
-- line 1719: 2026-08-16: no rain but in high mountains, and there violent and bizarre
-- line 1725: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 1731: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
-- line 1739: 2026-08-07: special trees must make sense per biome, not print resources
-- line 1747: date not recorded: The gallowroot waits, rooted and still
-- line 1755: date not recorded: weird cryotubes on the night side lead into the deep
-- line 1763: date not recorded: biomes teach rites as well as technology
+- line 236: 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
+- line 248: 2026-12-25: biomes use FlowWorks for real depth; craters can be real holes now
+- line 254: 2026-12-25: each biome's texts get the voice rewrite; present ones are painful
+- line 260: 2026-12-25: likely every biome except Pyrelands needs a deep realistic ecosystem pass
+- line 266: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
+- line 272: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
+- line 278: 2026-12-24: many biomes are weak in design; inspire them with strong mod content
+- line 286: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
+- line 296: 2026-12-23: Rust Cathedral redesign approved: a map generator, and make it denser
+- line 304: 2026-12-23: four sea shores have own rules; boiling pools belong to Scald's
+- line 310: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 320: 2026-12-22: all biomes ship as one mod, called Baroque Biomes
+- line 330: 2026-12-22: Watchers: charm that warns, unsettling in grim biomes, trust in hard ones
+- line 340: 2026-12-22: large plants and animals sort so overlaps draw in proper order
+- line 346: 2026-12-22: no biome merged or retired; switch off the smaller stranger elements
+- line 352: 2026-12-21: judge each biome by originality, fun and a reason to go
+- line 358: 2026-12-21: what counts is what each biome element adds to the experience
+- line 364: 2026-12-21: stranger biome specials and tech links may no longer be wanted
+- line 370: 2026-12-19: biome rituals, specials and unique tech wait for a full design pass
+- line 376: 2026-12-05: plants spawn only in their own biomes, but players can plant them elsewhere; Jawa don't farm
+- line 382: 2026-12-05: scorch fruit forms only in the Pyrelands
+- line 388: 2026-12-01: the Horror Wastes belt is gone; its two outposts stay
+- line 398: 2026-12-01: freak plant growth needs both water and light, absolutely everywhere
+- line 408: 2026-11-28: shade takes warmth and light, so crops grow slower and solar panels weaken
+- line 418: 2026-11-27: tree shade touches all the biomes and is worth designing now
+- line 424: 2026-11-26: a mechanic lives everywhere, though it is critical to one biome
+- line 432: 2026-11-26: creatures dash across hot ground from one shade patch to the next
+- line 440: 2026-11-26: Direct Sun is essential to the setting and required by the biomes; stand-alone still open
+- line 446: 2026-11-24: Pyrelands walk: fire barely catches, grass dies all at once, scorchfruit and beasts good
+- line 452: 2026-11-23: getting rid of the Alpha Biomes mod would be a fantastic achievement
+- line 460: 2026-11-21: vanilla crops need water nearby wherever the ground is dry and hot
+- line 470: 2026-11-21: our mechanics act by the same conditions in other mods' biomes
+- line 480: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
+- line 496: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
+- line 506: 2026-11-21: a mechanic reads physical conditions, never which biome it is in
+- line 516: 2026-11-19: crew hurt by the sun walk to shade alone
+- line 526: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
+- line 536: 2026-11-19: a biome's first version has one signature that a stop surely sees
+- line 546: 2026-11-19: each cover slows the Empire's search one step, and covers add up
+- line 556: 2026-11-19: yes to the 83 answered biome questions
+- line 564: 2026-11-19: the held biome mods are not dropped; the work returns to them
+- line 574: 2026-11-19: the sea biomes plan stands approved without the selling light row
+- line 584: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
+- line 592: 2026-11-18: every biome must be uniquely worth visiting for something
+- line 600: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
+- line 608: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 616: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome
+- line 626: 2026-11-18: the assumed stay lengths are the outer edge for each biome
+- line 634: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 640: 2026-11-18: the biome rewrite keeps look, feel and artistic integrity besides precision
+- line 648: 2026-11-18: each biome is asked how it helps to resist the Empire
+- line 656: 2026-11-18: what one biome features works everywhere, like wind on fire
+- line 664: 2026-11-17: the split into 0.1.0 and 0.2.0 is now the plan
+- line 672: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
+- line 678: 2026-11-16: rituals and small custom biome details move to next version or retire
+- line 684: 2026-11-16: extras ruled out of the first version are switched off until later
+- line 694: 2026-11-16: a first biome version holds land, life and one signature mechanic
+- line 704: 2026-11-16: a lot of frivolous content in the biomes must be retired
+- line 710: 2026-11-14: all four rules for giant fungi, solid stem to sealed doorway
+- line 720: 2026-11-11: a huge fungus grown over the door must be cut down
+- line 728: 2026-11-11: huge plants and titans are two promises, not one
+- line 738: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 746: 2026-11-09: rich ambient sound for many biomes
+- line 752: 2026-11-06: the 25 twin biomes are deleted
+- line 758: 2026-11-04: canals wet ground two squares away; explosive plants drain it
+- line 764: 2026-11-04: water spilt from a canal wets the ground and feeds plant growth
+- line 770: 2026-11-01: The mushrooms swell gently
+- line 776: 2026-11-01: Natives of every Baroque Biome drink their own water
+- line 782: 2026-10-28: Mountain bands for minerals: hard rule per tile, soft band
+- line 788: 2026-10-28: Some biomes are left without minerals
+- line 796: 2026-10-28: Each mineral has a home biome and a minor second one
+- line 802: 2026-10-28: Rocky biomes have about ten steel deposits per map
+- line 808: 2026-10-28: Minerals of each biome counted as deposits per map
+- line 814: 2026-10-28: Minerals sparse and unique, so that certain biomes must be visited
+- line 820: 2026-10-25: Only our own biome names everywhere, always
+- line 828: 2026-10-25: The Horror Wastes biome is gone, the raiding horrors go on
+- line 834: 2026-10-24: World map: clean background, icons of each region's land and life, big mountains
+- line 840: 2026-10-23: rituals of the Nine built on biome content wait for version two
+- line 846: 2026-10-23: the master switch of explosive growth stops everything, the bands too
+- line 852: 2026-10-22: many rites and special items of the biomes are somewhat fluff
+- line 858: 2026-10-21: giants pass through nearly every biome, sea giants only in seas, calves welcome
+- line 866: 2026-10-19: each biome names its own stones; basalt for volcanic biomes
+- line 872: 2026-10-19: massive day-side trees cast massive shade at a fixed angle
+- line 880: 2026-10-19: maps dense with trees will be mostly shade
+- line 888: 2026-10-19: Sun and Shade is a piece inside Baroque Biomes
+- line 896: 2026-10-19: tree crowns cast full shade, shown by overlay, for anything 1.5 cells or larger
+- line 902: 2026-10-19: with a good tree shade model, direct sun works the same everywhere on the day side
+- line 908: 2026-10-19: thirteen plants and the lunger fry get newly drawn art
+- line 914: 2026-10-19: animals of other mods that we have not made are cut from the biomes
+- line 920: 2026-10-18: these large plants are not trees and give no wood
+- line 928: 2026-10-18: trees show the trunk up close and the canopy far out
+- line 934: 2026-10-18: four tree size tiers from small to titanic; zoomed out, show the forest canopy
+- line 940: 2026-10-18: most trees are not yet very large, as the setting prefers
+- line 948: 2026-10-18: five big plants are trees; the Tamma sweetcap is a fungus without tree rules
+- line 954: 2026-10-17: Pyrelands grass bursts into growth like other grass
+- line 960: 2026-10-17: Pale Tree, Skulltop and Kneeling Ollim are immortal; Sweetline lives 480 days
+- line 966: 2026-10-17: trees that die by water burst; natural deaths fall over; the Greatbole heals instead
+- line 972: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
+- line 978: 2026-10-17: lake depth varies by biome, deeper in mountains, with an uneven floor
+- line 986: 2026-10-17: wood comes only from tree-sized plants, never from grass
+- line 994: 2026-10-16: five classes of plant density, new biomes first
+- line 1000: 2026-10-16: outside our biomes plants grow as in the base game
+- line 1006: 2026-10-16: a plant off home keeps the rules of its type
+- line 1012: 2026-10-16: ash counts as fresh for 3 days, again with a seedling
+- line 1020: 2026-10-16: the violent end is a burst only
+- line 1028: 2026-10-16: jackpot and last swing for wild plants, not for crops
+- line 1036: 2026-10-16: water counts within 2 cells of a source
+- line 1044: 2026-10-16: a dry base game crop ages slowly, at a tenth
+- line 1050: 2026-10-16: of the crops, only our native plants fruit by themselves
+- line 1058: 2026-10-16: rain counts for a few hours, shown by puddles
+- line 1066: 2026-10-16: every fruiting plant uses up its water
+- line 1072: 2026-10-16: where it is always lit, plants never rest
+- line 1078: 2026-10-16: after fruit the plant dies and its seedlings replace it
+- line 1086: 2026-10-16: how many plants and how fast they grow are separate matters
+- line 1092: 2026-10-16: wet ground, mud and dry ground by water need clear meanings
+- line 1100: 2026-10-16: rain, poured water or nearby water: what waters a plant
+- line 1108: 2026-10-16: everything about plants needs new balance anyway
+- line 1116: 2026-10-16: what explosive growth meant: ten times faster once water comes
+- line 1122: 2026-10-16: he has serious concerns about explosive growth
+- line 1128: 2026-10-16: seven new Baroque plants stand behind the seven Star Wars plants
+- line 1134: 2026-10-16: south is drawn before north in all Baroque Biomes
+- line 1140: 2026-10-16: nearly all plants belong to Baroque Biomes, few Star Wars ones
+- line 1146: 2026-10-16: fourfold plant growth is on for everyone
+- line 1152: 2026-10-16: a big mushroom further south is drawn in front
+- line 1158: 2026-10-16: an option brings fast and explosive growth to other biomes
+- line 1164: 2026-10-16: dry plants barely grow, then grow explosively when water is present
+- line 1170: 2026-10-15: explosive plant growth is for Baroque Biomes plants, others by option
+- line 1176: 2026-10-15: no guarantee that our mechanics work in other biomes
+- line 1184: 2026-10-14: small ground cover plants lie lower in all biomes
+- line 1190: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 1196: 2026-10-11: no random Anima tree; in Utinni rare, unique, placed on purpose
+- line 1202: 2026-10-10: transitions between the baroque biomes may have to go
+- line 1208: 2026-10-09: Own landforms on the world map, own map makers per biome
+- line 1216: 2026-10-09: the sarlacc turns light desert into extreme desert by drinking it
+- line 1224: 2026-10-08: a watcher lives in all biomes
+- line 1232: 2026-10-07: giant plants: solid trunk to walk round, open canopy above
+- line 1240: 2026-10-03: each biome has its own carefully chosen minerals
+- line 1246: 2026-10-01: each biome gets something unique, not a repeated pattern
+- line 1252: 2026-10-01: biomes teach rites, not only technology
+- line 1258: 2026-10-01: in the biomes you discover new rites, not just tech
+- line 1264: 2026-09-30: creatures that sit, watch, poke out and jerk away
+- line 1270: 2026-09-30: the belly sounder does something in every biome
+- line 1276: 2026-09-29: the Deep Desert and the volcanic lands also roast you
+- line 1284: 2026-09-29: sun and shade follow geometry alone, no heat per biome
+- line 1290: 2026-09-29: the colour palette of each biome needs more variety
+- line 1296: 2026-09-27: one biomes mod in which players choose, like AlphaBiomes
+- line 1302: 2026-09-25: Stillfluid, a universal preservative, from the toxic Thornwillow of the Poison Forest
+- line 1308: 2026-09-24: each biome uniquely adds something to the ship
+- line 1314: 2026-09-24: each fishing water holds at least seven varied catches that make sense
+- line 1322: 2026-09-24: the Narrator may announce each biome with hints at landing
+- line 1328: 2026-09-23: first a complete roster of our own, then Star Wars additions
+- line 1336: 2026-09-23: biomes stand free of Star Wars; deeper layers add it
+- line 1344: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
+- line 1352: 2026-09-22: stop the evictions now, there should be no rules here
+- line 1360: 2026-09-22: arid biome approved, the art must meet modern standards
+- line 1368: 2026-09-22: it goes into any arid biome where it is needed
+- line 1376: 2026-09-22: The gallowroot wakes when its neighbours wake
+- line 1384: 2026-09-22: The gallowroot gives itself away by a leaf twitch
+- line 1392: 2026-09-22: such an animal gets one dry home, not several
+- line 1400: 2026-09-21: each sea fish swims the floor and can be caught ashore
+- line 1408: 2026-09-21: there are plenty of creatures left to fill the rosters
+- line 1414: 2026-09-21: growth as a weapon is very hard, but supported
+- line 1422: 2026-09-21: jungle growth is alien and almost frightening, just not explosive
+- line 1430: 2026-09-21: overgrown plants burst with fruit, die and sow sprouts, endless churn
+- line 1438: 2026-09-20: giant creatures such as Krayt dragons in the extreme desert
+- line 1444: 2026-09-20: each biome is its own mod; Star Wars creatures come separately
+- line 1450: 2026-09-20: half of the animals are small
+- line 1458: 2026-09-20: the explosive growth sows itself and ignores the player's zones
+- line 1466: 2026-09-18: keep the cavern biome mods until our own versions exist
+- line 1474: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
+- line 1480: 2026-09-17: the Rot's warm mat makes the night side bearable without heating power
+- line 1488: 2026-09-14: every ecosystem has many more small critters than large ones
+- line 1494: 2026-09-12: we make our own versions of those biomes
+- line 1502: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
+- line 1508: 2026-09-10: plant art needs its own guidance so that the ecosystem stays coherent
+- line 1514: 2026-09-10: the former horror animals leave the normal biome lists
+- line 1522: 2026-09-10: base game insects and Black Hive stay infestation factions
+- line 1528: 2026-09-10: a plethora of different fish for each biome
+- line 1534: 2026-09-10: a plethora of different fish and sea creatures for each biome
+- line 1540: 2026-09-09: we make our own version of every biome on the planet
+- line 1546: 2026-09-07: look like ocean, yet let you land underwater
+- line 1554: 2026-09-07: Cypre Jungle still stands on the map, all should be renamed
+- line 1562: 2026-09-07: all of our biomes allow roads
+- line 1568: 2026-09-07: some fliers visit multiple biomes
+- line 1574: 2026-09-06: a mod for many kinds of liquid, also on the world map
+- line 1580: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
+- line 1586: 2026-09-06: sand fishing in pools of deep sand nobody can walk over
+- line 1592: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
+- line 1600: 2026-09-06: four liquid biomes: boiling ocean, two brine seas, a propane lake
+- line 1606: 2026-09-06: raid this biome for its contents, merge it with its neighbours
+- line 1614: 2026-09-06: Fish must be thought about in every fitting biome
+- line 1620: 2026-09-06: be inspired by the alpha biome mods and broaden them
+- line 1626: 2026-09-05: we make our own tree graphics at the scales we want
+- line 1632: 2026-09-05: clean up the outliers by switching desert with deep desert
+- line 1640: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
+- line 1646: 2026-09-05: no new biome for the Fall Line; inject wrecks and people
+- line 1654: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 1662: 2026-09-02: some food making works better in the right biome or latitude
+- line 1670: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
+- line 1676: 2026-09-01: only the chosen animals live in each biome
+- line 1684: 2026-08-31: ship shields against the elements open some maps late
+- line 1690: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 1696: 2026-08-23: no rocky crags where it is still above freezing
+- line 1704: 2026-08-23: each biome gets its own plants, with little sharing
+- line 1710: 2026-08-23: varied deserts, scrub at the sea, no straight ice edge
+- line 1718: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
+- line 1724: 2026-08-23: raspberries stay under another name, and three trees go
+- line 1730: 2026-08-23: each biome gets its own plants
+- line 1738: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
+- line 1744: 2026-08-23: only the plants that affect volcanoes are cut
+- line 1750: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
+- line 1756: 2026-08-23: the volcano does not need wood
+- line 1762: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest
+- line 1768: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons
+- line 1774: 2026-08-22: all animals placed in biomes, with new temperatures, names and pictures
+- line 1780: 2026-08-22: jungle belongs on a desert world only beside steaming rivers
+- line 1788: 2026-08-19: less grassland, more desert and more extreme desert
+- line 1796: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
+- line 1802: 2026-08-16: no rain but in high mountains, and there violent and bizarre
+- line 1808: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 1814: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
+- line 1822: 2026-08-07: special trees must make sense per biome, not print resources
+- line 1830: date not recorded: The gallowroot waits, rooted and still
+- line 1838: date not recorded: weird cryotubes on the night side lead into the deep
+- line 1846: date not recorded: biomes teach rites as well as technology
+- line 1852: date not recorded: a plant that hatches an eye creature when damaged
 
 ### 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
 
@@ -634,6 +645,22 @@ Asked: The biome pass will rewrite every biome's design through the Utinni lens 
 
 a card answer, 2026-11-18, 2:20 PM PST, `toolu_01H2xThKfiotSe2HRrvWDoQh#1`
 
+### 2026-11-18: each biome is asked how it helps to resist the Empire
+
+About: It is one of his questions for every biome.
+
+> Is there anything here that helps them stay longer and hide/resist the Empire?
+
+as a design page recorded it, 2026-11-18, 12:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:143.w1`; also in `the_story.md`, `factions.md`
+
+### 2026-11-18: what one biome features works everywhere, like wind on fire
+
+About: He was speaking of the mechanics that the biomes share.
+
+> there IS a lot of shared machinery, and a lot of machinery one builds will actually be active everywhere (just featured and vital in one by design, while more incidental in others... like wind effect on fire for example).
+
+as a design page recorded it, 2026-11-18, 12:00 PM PST, `doc:design/RimMandrake/biome_shared_machinery_2026-11-18.md:16.w1`; also in `the_game.md`, `fire_smoke_and_ash.md`
+
 ### 2026-11-17: the split into 0.1.0 and 0.2.0 is now the plan
 
 About: He was speaking of the file that sorts a biome's content into versions; which biomes it covers is not recorded.
@@ -706,7 +733,7 @@ Asked: HugeThings is the last mod left from last night's designer questions (you
 
 The option "Two promises" said: Why: giant plants and titans are really two different experiences. Split the promise in two and give each its own demonstration. Each half stays honest; the mod loses one simple idea joining them.
 
-a card answer, 2026-11-11, 12:21 AM PST, `toolu_01LUufHPbrUoRLk6njTjaHqJ#1`; also in `art_and_look.md`, `creatures.md`
+a card answer, 2026-11-11, 12:21 AM PST, `toolu_01LUufHPbrUoRLk6njTjaHqJ#1`; also in `creatures.md`
 
 ### 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
 
@@ -714,7 +741,7 @@ Asked: LeaningScrub is recorded. Next, LongShade. Your sentence for it: 'Shade i
 
 > We need a deeper design discussion here. This mechanic should be true everywhere in the biomes. It’s just about what happens if you get too hot. Colonists don’t necessarily have to predict that. They aren’t evolved beings from that biome. They just seek shade when they start to overheat in every biome and this biome has particular heat and shade availability that makes that driving and important. It’s the beasts that should act specially since they’re evolved to do so, if feasible in the game engine of course.
 
-a card answer, 2026-11-10, 12:14 PM PST, `toolu_01NbKhQaViQC9ZC5fMCYZCSk#1`; also in `biome_long_shade.md`, `the_world.md`, `creatures.md`
+a card answer, 2026-11-10, 12:14 PM PST, `toolu_01NbKhQaViQC9ZC5fMCYZCSk#1`; also in `biome_long_shade.md`, `the_world.md`, `creatures.md`, `the_game.md`
 
 ### 2026-11-09: rich ambient sound for many biomes
 
@@ -1056,6 +1083,28 @@ About: Said of the explosive growth of plants.
 
 as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS, 2026-10-16, 8:28 PM PST, `ledger:OWNER:1792207698487621446:byCard`
 
+### 2026-10-16: how many plants and how fast they grow are separate matters
+
+> There was also interaction/confusion between 'why aren't there any plants on the map' vs 'how fast do plants grow' since those numbers were linked previously but should not be. Each biome and its plants will likely need some tuning here, but hopefully not uniquely for each one.
+
+as a design page recorded it, 2026-10-16, 1:00 PM PST, `doc:design/RimMandrake/explosive_growth_consensus_2026-10-16.md:438.w1`
+
+### 2026-10-16: wet ground, mud and dry ground by water need clear meanings
+
+About: He was speaking of the plants that grow explosively when they get water.
+
+> And a LOT of thought needs to be considered for what constitutes wet ground vs. mud vs. dry ground next to water, etc.
+
+as a design page recorded it, 2026-10-16, 1:00 PM PST, `doc:design/RimMandrake/explosive_growth_consensus_2026-10-16.md:320.w1`
+
+### 2026-10-16: rain, poured water or nearby water: what waters a plant
+
+About: He was asking what counts as watering for the plants that grow explosively.
+
+> Rain vs. players dumping water on them vs. adjacency to permanent water.
+
+as a design page recorded it, 2026-10-16, 1:00 PM PST, `doc:design/RimMandrake/explosive_growth_consensus_2026-10-16.md:197.w1`; also in `trade_fuel_and_water.md`
+
 ### 2026-10-16: everything about plants needs new balance anyway
 
 About: Said of the growth and yields of plants across the planet.
@@ -1124,14 +1173,6 @@ as the ledger recorded it, on the ticket PLANT_GROWTH_MERGE_NEVER_MEANT_APART, 2
 
 as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_MERGE_COMES_HOME, 2026-10-15, 9:07 PM PST, `ledger:OWNER:1792123662200896853:ownerSaid`; also in `the_game.md`
 
-### 2026-10-15: cross-biome controls get the label unsupported, not tested
-
-About: His card on the settings that let a biome's mechanics work outside our own biomes.
-
-> Unsupported: may work outside our biomes, not tested
-
-as a design page recorded it, 2026-10-15, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/cleanse/definition.md:83.1`; also in `the_game.md`
-
 ### 2026-10-15: no guarantee that our mechanics work in other biomes
 
 About: Settings that let a biome's mechanics run outside our own biomes.
@@ -1157,6 +1198,12 @@ as the ledger recorded it, on the ticket WEBWORK_TERRAIN_WEATHER_PASS_1, 2026-10
 > Anima tree is blocked on ALL biomes as a random occurrence. In Utinni, it should be a rare/unique entity that's placed quite intentionally (TBD).
 
 as the ledger recorded it, on the ticket ANIMA_TREE_FIX_TAKES_THE_SIDE_DOOR, 2026-10-11, 11:44 PM PST, `ledger:OWNER:1791787488575148395:ownerSaid`
+
+### 2026-10-10: transitions between the baroque biomes may have to go
+
+> Also need to look at transitions. With our baroque biomes they may no longer make sense and actually need to go.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/biome_transitions_judgment_2026-11-01.md:3.w1`; also in `the_world.md`
 
 ### 2026-10-09: Own landforms on the world map, own map makers per biome
 
@@ -1286,6 +1333,14 @@ About: He was speaking of the plants of the Fever Wood.
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:451.1`; also in `biome_fever_wood.md`
 
+### 2026-09-23: biomes stand free of Star Wars; deeper layers add it
+
+About: He was speaking of the biome mods.
+
+> All bio mods will eventually be at the top level and not be Star Wars or OT specific. Then patches will be applied at the deeper levels.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/RimMandrake/biome_mod_architecture.md:678.w1`; also in `the_game.md`
+
 ### 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
 
 About: He was speaking of the death of a great tree of the Wildsteam's harvest.
@@ -1356,19 +1411,41 @@ as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:infrastructure/state
 
 as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:485.1`; also in `creatures.md`
 
-### 2026-09-21: the churn of explosive growth looks strange, alien, almost frightening
+### 2026-09-21: growth as a weapon is very hard, but supported
 
-About: He was speaking of plants that split, die and sow sprouts again and again.
+About: He was speaking of players who trigger explosive plant growth as a weapon.
 
-> strange and alien and almost frightening
+> Support (2) but this would be VERY hard to weaponize and trigger properly. Support players who try.
 
-as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:116.1`; also in `art_and_look.md`
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:203.w1`; also in `the_game.md`
+
+### 2026-09-21: jungle growth is alien and almost frightening, just not explosive
+
+About: He was speaking of plant growth in the wet jungles.
+
+> Churn, fruit glut, let it be strange and alien and almost frightening. Just not explosive in the wet jungles.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:170.w1`; also in `biome_greentide.md`, `art_and_look.md`
+
+### 2026-09-21: overgrown plants burst with fruit, die and sow sprouts, endless churn
+
+About: He was speaking of plants that grow explosively in the wet biomes.
+
+> add sprouts next to it that keep going to keep the churn. And the fruit. So I guess this is a reversing back to the fruit burst at the top, plus the plant dies and makes babies too. Endless churn. That's good.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:103.w1`; also in `biome_greentide.md`
 
 ### 2026-09-20: giant creatures such as Krayt dragons in the extreme desert
 
 > I feel like there were giant creatures in the extreme desert. Like Krayt dragons etc. … I'm worried a mod retirement or something stripped animals again.
 
 as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/BIOME_ROSTER_DEAD_SPECIES_REFS_1.md:5.w1`; also in `creatures.md`
+
+### 2026-09-20: each biome is its own mod; Star Wars creatures come separately
+
+> please make sure that each of our actively converted biomes is its own mod at the RimMandrake level. Lanterndeep, two deserts, pyrelands, the rot, etc. only Star Wars creatures become patches applies from the utinni scenario layer.
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/RimMandrake/biome_mod_architecture.md:12.w1`; also in `the_game.md`
 
 ### 2026-09-20: half of the animals are small
 
@@ -1544,7 +1621,7 @@ as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state
 
 > let's make a ticket to look at all the alpha biome mods not just to leverage their capabilities but be inspired by them and broaden them. Do they have a public git we can examine?
 
-as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/ALPHA_FAMILY_SOURCE_REVIEW_1.md:3.w1`; also in `the_game.md`
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/ALPHA_FAMILY_SOURCE_REVIEW_1.md:3.w1`; also in `the_game.md`, `creatures.md`
 
 ### 2026-09-05: we make our own tree graphics at the scales we want
 
@@ -1584,9 +1661,9 @@ as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:56
 
 ### 2026-09-02: some food making works better in the right biome or latitude
 
-About: He was speaking of drinks and land; his words go on: in different biomes or latitudes. The others should slowly tick along still, but some supercharge in the right conditions and really crank out or produce higher quality output. that's gold.
+About: He was speaking of drinks and land.
 
-> LOVE the idea that some of the cuisine manufacturing "works better
+> LOVE the idea that some of the cuisine manufacturing "works better" in different biomes or latitudes. The others should slowly tick along still, but some "supercharge" in the right conditions and really crank out or produce higher quality output. that's gold.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:48.w1`; also in `trade_fuel_and_water.md`
 
@@ -1716,6 +1793,12 @@ About: He was speaking of the map of the planet.
 
 as a design page recorded it, 2026-08-19, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:352.w1`; also in `the_world.md`
 
+### 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
+
+> some rivers really should be emitted out of the Scald… it was supposed to be a major source of water and the dominant region of terrestrial-type foliage along its rivers. The meridian stuff was supposed to be more mycoid-type and poison forest.
+
+as a design page recorded it, 2026-08-18, 1:00 PM PST, `doc:design/Jawa/worldbuilding/the_one_map.md:192.w1`; also in `biome_the_scald.md`, `the_world.md`
+
 ### 2026-08-16: no rain but in high mountains, and there violent and bizarre
 
 > banning rainfall on any biome except those that occur in high mountain areas where instead it is torrential, boiling, red, or otherwise violent and bizarre, otherwise we have to add mutators everywhere to enact this (v1 approach).
@@ -1765,3 +1848,11 @@ as a design page recorded it, date not recorded, `doc:design/concepts/LanternDee
 > Biomes teach rites as well as tech
 
 as a design page recorded it, date not recorded, `doc:design/concepts/Abyss/rewrite_choices.md:405.1`; also in `nine_gods.md`
+
+### date not recorded: a plant that hatches an eye creature when damaged
+
+About: He wrote it as a note on a plant.
+
+> hatches ocular creature when damaged
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/flora_commission_template.md:200.w1`; also in `creatures.md`

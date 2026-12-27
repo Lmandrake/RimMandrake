@@ -1,6 +1,6 @@
 # His own words: The Cracked Lands
 
-18 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+19 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-23: Cracked Lands: the flood mostly hurts, few die
 
@@ -103,6 +103,14 @@ About: Said in the round of names for the Cracked Lands.
 > Shorten to Bloomcrop.
 
 as the ledger recorded it, on the ticket CRACKEDLANDS_SHIPPING_NAMES_1, 2026-10-12, 8:31 AM PST, `ledger:OWNER:1791819097094372011:ownerSaid`
+
+### 2026-09-28: the canyon walls of the Cracked Lands are full of dead
+
+About: He was speaking of fossils in the walls of the Cracked Lands.
+
+> the canyon walls are FULL of the dead.
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/concepts/CrackedLands/design.md:263.w1`; also in `deep_history.md`
 
 ### 2026-09-11: flooded canyons with the chime become a standalone biome mod
 

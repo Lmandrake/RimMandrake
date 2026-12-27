@@ -1,38 +1,44 @@
 # His own words: The Grey Sea
 
-27 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+33 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 37: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
-- line 45: 2026-12-23: Grey shore: salt domes are both a warning and a prize
-- line 55: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 65: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 75: 2026-11-22: the underwater river comes to the Twilight first, other seas later
-- line 85: 2026-11-20: rivers under every ocean, and each sea gets its own special
-- line 93: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 101: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 109: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
-- line 115: 2026-10-18: the brine crown's retraction is a picture only
-- line 121: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
-- line 127: 2026-10-08: the Grey Sea gets its own watcher that hides in place
-- line 135: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 141: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 147: 2026-09-26: the shore mutator respects the specifics of the grey sea
-- line 153: 2026-09-26: the floor is a wonderland of odd pillars and formations
-- line 161: 2026-09-26: a beautifully useless artifact gains its meaning much later
-- line 169: 2026-09-26: salt crystals fall like snow on the sea floor
-- line 177: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
-- line 185: 2026-09-26: brine pool creatures squirt protein that crystallises at once
-- line 193: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
-- line 201: 2026-09-26: there should be fish in the Grey Sea
-- line 209: 2026-09-07: look like ocean, yet let you land underwater
-- line 217: 2026-09-07: the floor of the Grey Sea is a great place to gather
-- line 225: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
-- line 231: date not recorded: the boiling Scald is not the biome of the other seas
-- line 239: date not recorded: the pools of the Grey Deep are the center of weirdness
+- line 43: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
+- line 51: 2026-12-23: Grey shore: salt domes are both a warning and a prize
+- line 61: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 71: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 81: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 91: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 99: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 107: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 115: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
+- line 121: 2026-10-18: the brine crown's retraction is a picture only
+- line 127: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
+- line 133: 2026-10-08: the Grey Sea gets its own watcher that hides in place
+- line 141: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 147: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 153: 2026-09-26: the shore mutator respects the specifics of the grey sea
+- line 159: 2026-09-26: the floor is a wonderland of odd pillars and formations
+- line 167: 2026-09-26: salt chimneys shoot out murky white super-brine
+- line 175: 2026-09-26: salt domes like mushrooms and strange shapes on the sea floor
+- line 183: 2026-09-26: crusty whiteness lines every Grey Sea shore
+- line 189: 2026-09-26: the Glass Veil Kelp is a hanging chain of salt prisms
+- line 197: 2026-09-26: sphere plants on spines, like a huge microscopic creature
+- line 205: 2026-09-26: a beautifully useless artifact gains its meaning much later
+- line 213: 2026-09-26: salt crystals fall like snow on the sea floor
+- line 221: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+- line 229: 2026-09-26: brine pool creatures squirt protein that crystallises at once
+- line 237: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
+- line 245: 2026-09-26: there should be fish in the Grey Sea
+- line 253: 2026-09-10: yellow mussels grow around the brine pool
+- line 261: 2026-09-07: look like ocean, yet let you land underwater
+- line 269: 2026-09-07: the floor of the Grey Sea is a great place to gather
+- line 277: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+- line 283: date not recorded: the boiling Scald is not the biome of the other seas
+- line 291: date not recorded: the pools of the Grey Deep are the center of weirdness
 
 ### 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
 
@@ -158,6 +164,44 @@ About: He was speaking of the floor of the Grey Sea.
 
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:54.1`; also in `art_and_look.md`
 
+### 2026-09-26: salt chimneys shoot out murky white super-brine
+
+About: He was speaking of the floor of the Grey Sea.
+
+> shooting up from the sea floor, shooting out murky white super-brine
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:53.w2`; also in `geysers_and_vents.md`
+
+### 2026-09-26: salt domes like mushrooms and strange shapes on the sea floor
+
+About: He was speaking of the floor of the Grey Sea.
+
+> salt-domes a little like mushrooms growing, strange shapes everywhere
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:53.w1`; also in `art_and_look.md`
+
+### 2026-09-26: crusty whiteness lines every Grey Sea shore
+
+> the crusty whiteness that should be on every Grey Sea shoreline
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:349.w1`; also in `art_and_look.md`
+
+### 2026-09-26: the Glass Veil Kelp is a hanging chain of salt prisms
+
+About: He was speaking of the Glass Veil Kelp on the floor of the Grey Sea.
+
+> a hanging chain of salt prisms
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:141.w2`; also in `art_and_look.md`
+
+### 2026-09-26: sphere plants on spines, like a huge microscopic creature
+
+About: He was speaking of the sphere plants on the floor of the Grey Sea.
+
+> like a huge version of a microscopic creature
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:141.w1`; also in `art_and_look.md`
+
 ### 2026-09-26: a beautifully useless artifact gains its meaning much later
 
 About: He was speaking of one of the treasures of the Elder on the floor of the Grey Sea.
@@ -205,6 +249,14 @@ About: The ticket is the floor of the Grey Sea.
 > There should be fish
 
 as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-09-26, 10:20 AM PST, `ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid`
+
+### 2026-09-10: yellow mussels grow around the brine pool
+
+About: He was describing a picture of the edge of a brine pool on the sea floor.
+
+> underwater yellow mussels growing around brine pool
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md:680.w1`; also in `creatures.md`
 
 ### 2026-09-07: look like ocean, yet let you land underwater
 

@@ -1,52 +1,53 @@
 # His own words: The Abyss
 
-41 messages and card answers of the user, letter for letter, the newest first. `../biome_abyss.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+42 messages and card answers of the user, letter for letter, the newest first. `../biome_abyss.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 51: 2026-12-24: the Abyss map starts black far away and dim near the ship
-- line 61: 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
-- line 71: 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
-- line 85: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
-- line 97: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
-- line 109: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 119: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
-- line 127: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
-- line 133: 2026-11-10: wonder draws you out, searches interrupt work, danger grows more frequent
-- line 139: 2026-11-10: danger grows more frequent the longer you stay
-- line 147: 2026-11-10: wonder draws the crew out of shelter and leaves them exposed
-- line 155: 2026-11-10: work is safe between searches, exposed work is dangerous during one
-- line 163: 2026-11-10: wonder in the Abyss draws you out, then leaves you exposed
-- line 171: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
-- line 177: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
-- line 185: 2026-10-20: the Abyss: the dark protects you and hides terrors
-- line 193: 2026-10-17: the Abyss is the Crags he meant
-- line 201: 2026-10-01: The visitors of the Abyss are whispered to be Sith, not Rakatans
-- line 209: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
-- line 217: 2026-10-01: the name Drokattak for a beast
-- line 225: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
-- line 233: 2026-10-01: no eclipses here; a dark rite is found in the deep
-- line 239: 2026-10-01: rites that can only be done in absolute darkness
-- line 247: 2026-10-01: a great bone on the ship lets the beast egg bond
-- line 255: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
-- line 263: 2026-10-01: the name Forsaken came from a donor mod, not here
-- line 271: 2026-10-01: the crashed ship below repairs yours while dragons sleep
-- line 279: 2026-10-01: the free version gets a creature of our own
-- line 287: 2026-10-01: two Abyss beasts get new art and names, no donor
-- line 295: 2026-09-30: This biome is to be called the Abyss everywhere
-- line 303: 2026-09-30: probe droids still come to the Abyss and must be avoided
-- line 311: 2026-09-20: the gamma family gets our own def and our own art
-- line 319: 2026-09-01: the Forsaken Crags are the dark biomes of the night
-- line 325: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
-- line 331: 2026-08-13: the ship hides under water or in the permanently dark terrain
-- line 339: 2026-08-13: the pitch black biome could pretend to be the ocean floor
-- line 347: 2026-08-13: hiding the ship from pursuit is a big deal
-- line 353: date not recorded: Pitch black hide with four glowing yellow eyes
-- line 361: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
-- line 367: date not recorded: the pursuit in the Abyss drops to walking pace and short knives
-- line 375: date not recorded: weird fish live in the Abyss pools
+- line 52: 2026-12-24: the Abyss map starts black far away and dim near the ship
+- line 62: 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
+- line 72: 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
+- line 86: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+- line 98: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
+- line 110: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 120: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
+- line 128: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
+- line 134: 2026-11-10: wonder draws you out, searches interrupt work, danger grows more frequent
+- line 140: 2026-11-10: danger grows more frequent the longer you stay
+- line 148: 2026-11-10: wonder draws the crew out of shelter and leaves them exposed
+- line 156: 2026-11-10: work is safe between searches, exposed work is dangerous during one
+- line 164: 2026-11-10: wonder in the Abyss draws you out, then leaves you exposed
+- line 172: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
+- line 178: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
+- line 186: 2026-10-20: the Abyss: the dark protects you and hides terrors
+- line 194: 2026-10-17: the taozin becomes a huge predator and a small edible grub
+- line 202: 2026-10-17: the Abyss is the Crags he meant
+- line 210: 2026-10-01: The visitors of the Abyss are whispered to be Sith, not Rakatans
+- line 218: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
+- line 226: 2026-10-01: the name Drokattak for a beast
+- line 234: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
+- line 242: 2026-10-01: no eclipses here; a dark rite is found in the deep
+- line 248: 2026-10-01: rites that can only be done in absolute darkness
+- line 256: 2026-10-01: a great bone on the ship lets the beast egg bond
+- line 264: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
+- line 272: 2026-10-01: the name Forsaken came from a donor mod, not here
+- line 280: 2026-10-01: the crashed ship below repairs yours while dragons sleep
+- line 288: 2026-10-01: the free version gets a creature of our own
+- line 296: 2026-10-01: two Abyss beasts get new art and names, no donor
+- line 304: 2026-09-30: This biome is to be called the Abyss everywhere
+- line 312: 2026-09-30: probe droids still come to the Abyss and must be avoided
+- line 320: 2026-09-20: the gamma family gets our own def and our own art
+- line 328: 2026-09-01: the Forsaken Crags are the dark biomes of the night
+- line 334: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
+- line 340: 2026-08-13: the ship hides under water or in the permanently dark terrain
+- line 348: 2026-08-13: the pitch black biome could pretend to be the ocean floor
+- line 356: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 362: date not recorded: Pitch black hide with four glowing yellow eyes
+- line 370: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+- line 376: date not recorded: the pursuit in the Abyss drops to walking pace and short knives
+- line 384: date not recorded: weird fish live in the Abyss pools
 
 ### 2026-12-24: the Abyss map starts black far away and dim near the ship
 
@@ -189,6 +190,14 @@ About: The experience line of the Abyss, typed by him.
 > The dark is a palpable tide that protects you yet conceals terrors close by. Wonders emerge just as often for moments of transcendent beauty, only to twist into nightmares just as swiftly. You fear staying here too long will find the source of the nightmares themselves.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:67.1`
+
+### 2026-10-17: the taozin becomes a huge predator and a small edible grub
+
+About: He was speaking of the taozin.
+
+> This needs to be redone into two creatures. The first is a huge, deadly predator (see canon image of a very small man beside a worm at least ten times his height). This should be a major predator placed in the Crags Biome we have. The second creature is the Taozin Grub, a much smaller creature as large as an arm that is a major component of Star Wars Cuisine mod and can be found only in Taozin nests. See canon as to why they are sought after. They too should be findable as treasure in the Crags. Please make two such creatures now and regenerate their art accordingly, removing the existing art as unacceptable. Regenerate the Canon image requirements based on this input.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/taozin_split_proposal_2026-10-17.md:3.w1`; also in `creatures.md`, `trade_fuel_and_water.md`, `art_and_look.md`
 
 ### 2026-10-17: the Abyss is the Crags he meant
 

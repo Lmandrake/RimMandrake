@@ -1,239 +1,251 @@
 # His own words: The game: what the player plays
 
-228 messages and card answers of the user, letter for letter, the newest first. `../the_game.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+240 messages and card answers of the user, letter for letter, the newest first. `../the_game.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 238: 2026-12-26: which walks matter most: the mods closest to finish, then the first scene, the biomes last
-- line 250: 2026-12-26: an expert's offer has a button to silence it
-- line 258: 2026-12-26: a person mentions a switched-off talent once, then keeps silent
-- line 268: 2026-12-25: the expert offers icon must be generic, no man in a hat
-- line 274: 2026-12-25: experts offer from skill, materials and need, independent of their orders
-- line 284: 2026-12-25: an expert may be wrong but never lies
-- line 292: 2026-12-25: the doctor's character decides whose organ he offers for a transplant
-- line 302: 2026-12-25: an expert's lifelong wish always turns out a masterpiece
-- line 312: 2026-12-25: an expert can be wrong but never lies on purpose
-- line 322: 2026-12-25: the concepts for the expert offers are great
-- line 328: 2026-12-24: the experts mod is exciting: offers, opinions, personality, exciting materials, rare events
-- line 334: 2026-12-24: whether a refused expert minds depends on who he is
-- line 344: 2026-12-24: a doctor with Medicine 12 notices an illness early
-- line 354: 2026-12-24: only a cruel expert ever offers the cruel thing that pays
-- line 364: 2026-12-24: a cured guest gives a gift or a price, as you choose
-- line 374: 2026-12-24: experts in medicine, droids, crafting and recipes suggest, or act if allowed
-- line 380: 2026-12-24: a new mod concept: experts of every craft make offers
-- line 386: 2026-12-24: settings decide what doctors and droid fixers do unasked; mending always
-- line 396: 2026-12-24: doctors too offer what their skill could cure, even for guests
-- line 406: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
-- line 416: 2026-12-24: a doctor with Medicine 12 sees an illness early
-- line 424: 2026-12-24: only a cruel expert makes a dark offer
-- line 432: 2026-12-24: the Utinni scenario needs the full Star Wars layer
-- line 438: 2026-12-24: Droidworks is Star Wars, with no other version
-- line 444: 2026-12-24: turn the story you want to tell into RimWorld's materials
-- line 450: 2026-12-23: his canon is a starting point; changing a design is wisdom
-- line 458: 2026-12-23: sarlacc: build all three rooms and the kill, plus more
-- line 468: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
-- line 478: 2026-12-23: the old face mods leave now
-- line 488: 2026-12-23: the plan to combine the mods is accepted
-- line 494: 2026-12-22: all biomes ship as one mod, called Baroque Biomes
-- line 504: 2026-12-22: about sixteen big mods; generic ones free of Star Wars names
-- line 514: 2026-12-22: combine the many small mods into fewer larger ones
-- line 520: 2026-12-22: raid others' cooking mods for ideas, then make our own Cuisine
-- line 530: 2026-12-22: a caught thief goes down the hole, unless a fine is paid
-- line 540: 2026-12-22: Inhabited: custom buildings, scripted people, up to full settlements with quests
-- line 550: 2026-12-21: you were never meant to stay on the first map
-- line 566: 2026-12-21: judge each biome by originality, fun and a reason to go
-- line 572: 2026-12-21: what counts is what each biome element adds to the experience
-- line 578: 2026-12-20: the Tusken crew, and the Star Wars version whenever possible
-- line 586: 2026-12-20: a wrecked machine on the start map belongs to the whole game
-- line 594: 2026-12-20: wrecked machines come from Utinni dungeon maps, not from later landings
-- line 604: 2026-12-20: founders sharing a bed early on is left as it is
-- line 614: 2026-12-20: the start is on tile 17011 with firm camp ground
-- line 624: 2026-12-20: the opening starts with six founders
-- line 634: 2026-12-19: how to bring weapons, art, biomes, plot and dungeons together
-- line 642: 2026-12-16: shared work spots must not slow the game
-- line 650: 2026-12-14: a repaired machine does not count in the wealth that sizes raids
-- line 660: 2026-12-06: warning signs over machines wear the four wiring looks too
-- line 670: 2026-12-04: RimWorld 1.6 is no longer kept
-- line 676: 2026-12-03: RimWorld 1.7 should run our mods as they are, only faster
-- line 682: 2026-12-03: Cherry Picker is always loaded, so the game has one list of things
-- line 690: 2026-12-03: things we do not like are removed only at the end, in a tuning pass
-- line 698: 2026-11-26: a mechanic lives everywhere, though it is critical to one biome
-- line 706: 2026-11-26: Pyrelands mechanics work by physical conditions, changed together with the faster fire
-- line 716: 2026-11-25: every colonist can light anything flammable
-- line 722: 2026-11-24: could a very cheap decision model serve Inhabited during play
-- line 730: 2026-11-23: getting rid of the Alpha Biomes mod would be a fantastic achievement
-- line 738: 2026-11-23: Inhabited will be built into this game
-- line 748: 2026-11-23: Inhabited: a live AI to improve raids, behaviour and plot in play
-- line 758: 2026-11-21: our mechanics act by the same conditions in other mods' biomes
-- line 768: 2026-11-21: none of the three weaker lines enters the guiding principles
-- line 778: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
-- line 792: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
-- line 802: 2026-11-21: the outside-this-biome switches become a plain on/off for each mechanic
-- line 812: 2026-11-21: a mechanic reads physical conditions, never which biome it is in
-- line 822: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
-- line 832: 2026-11-19: a biome's first version has one signature that a stop surely sees
-- line 842: 2026-11-19: the held biome mods are not dropped; the work returns to them
-- line 852: 2026-11-17: the split into 0.1.0 and 0.2.0 is now the plan
-- line 860: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
-- line 866: 2026-11-17: the most comprehensive remake of Rimworld, and a factory experiment
-- line 872: 2026-11-16: rituals and small custom biome details move to next version or retire
-- line 878: 2026-11-16: extras ruled out of the first version are switched off until later
-- line 888: 2026-11-16: a first biome version holds land, life and one signature mechanic
-- line 898: 2026-11-16: a lot of frivolous content in the biomes must be retired
-- line 904: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version
-- line 910: 2026-11-16: working settings and saves are owed by all mods; no old-save work
-- line 918: 2026-11-14: the dead setting for connected water levels is removed
-- line 928: 2026-11-14: five water settings that do nothing are removed
-- line 938: 2026-11-14: Beer stays in the game with its brewing chain
-- line 948: 2026-11-14: every feature has a switch, but save housekeeping is always on
-- line 958: 2026-11-14: shared interaction spots go into the small tweaks mod
-- line 968: 2026-11-13: the Deep Desert Tribes are their own mod, versioned later
-- line 978: 2026-11-13: Pyrelands ships as the biome first; the Tribes come next version
-- line 988: 2026-11-13: the switch that places the Pyrelands in new worlds ships off, unsupported
-- line 998: 2026-11-12: water must run within budget on maps up to 325
-- line 1008: 2026-11-12: which explosion mods to absorb, keep, or keep separate
-- line 1014: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
-- line 1022: 2026-11-08: of course a Pyrelands colony is hard; no bar for that
-- line 1028: 2026-11-08: metal, stone, brick and gem walls never burn
-- line 1034: 2026-11-07: no water guarantee in the Pyrelands; walk away to another map
-- line 1044: 2026-11-07: the game must not run fast, pause, fast, pause
-- line 1052: 2026-11-06: the Pyrelands world switch is off by default and labelled
-- line 1058: 2026-11-06: every sparking end shocks; settings: none, only downed lines, or all
-- line 1064: 2026-11-01: No multiplayer support
-- line 1070: 2026-10-31: Our thirst drops its link to the Dubs mods
-- line 1076: 2026-10-25: Starting scenarios give one shovel
-- line 1082: 2026-10-24: God mode must build a portable ladder without wood
-- line 1088: 2026-10-23: no planning for colour-blind or photosensitive players; maximize beauty
-- line 1096: 2026-10-23: the master switch of explosive growth stops everything, the bands too
-- line 1102: 2026-10-22: the Nine Gods belong in Salvation Rites, not in a mod for general use
-- line 1108: 2026-10-22: Ishko's dark landmarks are a concept of the religion, not a mod
-- line 1114: 2026-10-21: pipe poles have their own switch in the FlowWorks settings
-- line 1120: 2026-10-21: the world being built now is the big repaint, with nothing left of other mods
-- line 1126: 2026-10-20: no Tallmere Combs, Sacrilege Hunters or Space Exchange among the factions
-- line 1132: 2026-10-19: keep the CAI 5000 mod but force its fog of war off
-- line 1138: 2026-10-19: the bazaar trade window and in-game generated voices wait for version two
-- line 1144: 2026-10-19: retire the Minerals mod and make whatever it did ourselves
-- line 1150: 2026-10-19: Sun and Shade is a piece inside Baroque Biomes
-- line 1158: 2026-10-19: Sun and Shade is its own piece in Baroque Biomes, standalone later
-- line 1164: 2026-10-19: Alpha Memes and Vanilla Genetics Expanded stay in the mod list
-- line 1170: 2026-10-16: outside our biomes plants grow as in the base game
-- line 1176: 2026-10-16: every colonist has a strange lacquer command, not so good
-- line 1182: 2026-10-16: fourfold plant growth is on for everyone
-- line 1188: 2026-10-16: an option brings fast and explosive growth to other biomes
-- line 1194: 2026-10-15: explosive plant growth is for Baroque Biomes plants, others by option
-- line 1200: 2026-10-15: cross-biome controls get the label unsupported, not tested
-- line 1208: 2026-10-15: no guarantee that our mechanics work in other biomes
-- line 1216: 2026-10-11: tanks, pipes, hoses and wires go in the normal build menus
-- line 1222: 2026-10-10: tools for editing the world are all removed
-- line 1230: 2026-10-10: remove the five old donor mods, after weighing the consequences
-- line 1238: 2026-10-10: retire the crew-growth mods, study them for our own quests
-- line 1246: 2026-10-10: the landforms mod may go if we can replicate it
-- line 1254: 2026-10-09: rare materials come by trade and salvage; repair is the game
-- line 1262: 2026-10-08: no Anomaly events in the Utinni scenario
-- line 1268: 2026-10-05: River Works becomes part of FlowWorks
-- line 1276: 2026-10-04: solar mirrors become a full mod of their own
-- line 1284: 2026-10-04: choose the art style of poles, reels, hoses and cables when building
-- line 1290: 2026-10-03: Unknown ores of other mods behave as their mod intended
-- line 1298: 2026-10-03: the rites wait until the biome mod is complete
-- line 1306: 2026-10-02: achievements that show players what there is to discover, no rewards needed
-- line 1312: 2026-10-02: unlocked lore is optional, spoiler-free and never in the way
-- line 1320: 2026-10-02: achievements only in the Utinni scenario, with free mods' content
-- line 1328: 2026-10-02: achievements: riddles that flip to hints, shaped like the Utinni
-- line 1336: 2026-10-02: achievements may be rewarded with Jawa or world lore
-- line 1342: 2026-09-29: too much focus on constant advance warning; players do not want it
-- line 1350: 2026-09-27: one biomes mod in which players choose, like AlphaBiomes
-- line 1356: 2026-09-26: only the critical path of research is normalized, side quests are good
-- line 1364: 2026-09-25: always assume all the DLCs
-- line 1370: 2026-09-25: they need not all have equal good and bad
-- line 1378: 2026-09-25: Components and plasteel must not be mined from rock
-- line 1384: 2026-09-24: no base game beasts in Utinni, we make our own
-- line 1390: 2026-09-24: make our own red fog without a Star Wars label
-- line 1396: 2026-09-24: port our own spore allergy so the free mod keeps it
-- line 1404: 2026-09-24: replacing the road is not part of this ship campaign
-- line 1412: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
-- line 1420: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
-- line 1426: 2026-09-23: no Star Wars thing put in only because it might fit
-- line 1434: 2026-09-23: the Dianoga replaces the Sekkulaath when the Star Wars mod is present
-- line 1440: 2026-09-23: two greatbole options are settings, both off in Utinni
-- line 1448: 2026-09-22: Star Wars style naming may live outside the Star Wars layer
-- line 1456: 2026-09-20: everything we use becomes our own thing
-- line 1462: 2026-09-19: make flyers flyers when we can, as a standing rule
-- line 1470: 2026-09-18: keep the cavern biome mods until our own versions exist
-- line 1478: 2026-09-16: ship a big set of liquids at once, others extend it later
-- line 1486: 2026-09-16: a button lets the mod take over a light
-- line 1494: 2026-09-16: other mods can hook the lights; players have settings
-- line 1502: 2026-09-15: mod settings let the player change how each repair grade functions
-- line 1510: 2026-09-13: remove two gadgets, cut the mod, restore Show Me Your Hands
-- line 1518: 2026-09-12: the other mods are not for now, many he actively wants
-- line 1526: 2026-09-12: keep the riding mods only if worth it and better written
-- line 1534: 2026-09-12: we make our own versions of those biomes
-- line 1542: 2026-09-12: facial animation is protected and RunAndGun stays for now
-- line 1550: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
-- line 1556: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
-- line 1562: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
-- line 1568: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
-- line 1576: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod
-- line 1584: 2026-09-10: the mod VQE Ancients stays in a curated form
-- line 1592: 2026-09-10: Cryptoforge is retired after its useful props are remade as ours
-- line 1600: 2026-09-10: Mo'Events is retired and its events are rebuilt as ours
-- line 1608: 2026-09-10: keep Mo'Events, or make our own events inspired by it
-- line 1614: 2026-09-10: does Cryptoforge still belong in this scenario
-- line 1620: 2026-09-09: retire mods that change animal and plant numbers
-- line 1626: 2026-09-09: retire the first group of mods, we do not need them
-- line 1634: 2026-09-09: load screens show realistic beauty shots of the planet from space
-- line 1640: 2026-09-08: all our mods carry the most generous re-use license
-- line 1646: 2026-09-07: ship everything, or else abandon it
-- line 1654: 2026-09-06: the ancient ruins mod with its mall maps likely goes
-- line 1660: 2026-09-06: mod names must be reviewed; perhaps some mods join into one
-- line 1666: 2026-09-06: bring in the orange glowing crystal with our other crystal harvests
-- line 1674: 2026-09-06: be inspired by the alpha biome mods and broaden them
-- line 1680: 2026-09-06: a plain map that improves round the player after GO is acceptable
-- line 1686: 2026-09-05: the tech panel is loved, the rusty buttons are out
-- line 1694: 2026-09-05: no separate stick mods, fold them into Star Wars cuisine
-- line 1702: 2026-09-05: keep both the sandworm and the Long Hunger, side by side
-- line 1708: 2026-09-05: mods reach a language model through Claude Code, not an API key
-- line 1714: 2026-09-05: the Oracle experiment is promoted to a mod
-- line 1722: 2026-09-03: redraft what was thrown out without the non-canon weirdness
-- line 1730: 2026-09-02: port the other nuna under a new name, keep both
-- line 1738: 2026-09-02: take in the tiny electric torches mod, then retire it
-- line 1744: 2026-09-01: food on a stick, taken over without the silly mods
-- line 1750: 2026-08-31: ownership and theft that people notice is superb
-- line 1758: 2026-08-31: colony visibility sets only hostile threats, the rest follows wealth
-- line 1766: 2026-08-31: real fog of war and better pawn combat are wanted
-- line 1774: 2026-08-31: fog of war, and a smarter enemy
-- line 1782: 2026-08-30: how visible the colony is matters only to hostile eyes
-- line 1790: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
-- line 1796: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
-- line 1804: 2026-08-29: the roster of traits and backstories stands as it is
-- line 1812: 2026-08-23: fertility across species does not matter
-- line 1818: 2026-08-22: retag all weapons and armor so that the game uses them
-- line 1824: 2026-08-22: keep the wanderer events, the Jawa will enslave those who come
-- line 1832: 2026-08-21: no ban on planting, Jawa genes are only bad at farming
-- line 1838: 2026-08-15: no true world generation in any version
-- line 1844: 2026-08-15: we keep the mechanoids
-- line 1850: 2026-08-15: build nothing that makes alternative planets
-- line 1856: 2026-08-12: the map changes at a click, without saving and loading
-- line 1862: 2026-08-11: the Curse of the Blind is an excellent, profound change
-- line 1870: 2026-08-11: whether to have warcaskets, and a storyteller in waves
-- line 1876: 2026-08-11: the infinite pocket is found on maps, never built
-- line 1884: 2026-08-10: a wild, surprising world, not steady progress in a line
-- line 1890: 2026-08-07: the campaign is not a steady-state game
-- line 1898: 2026-07-31: more is better: a maximal game, grounded and weird
-- line 1906: date not recorded: own our plants, free of the sizing of many mods
-- line 1914: date not recorded: the peoples are pure Star Wars, others are cut
-- line 1920: date not recorded: bottles of the coloured waters when the thirst mod is present
-- line 1926: date not recorded: early colonies draw people from the colony's list of possible colonists
-- line 1934: date not recorded: Make our own versions, with other similar functions
-- line 1942: date not recorded: every mod ships superb settings, no exceptions
-- line 1948: date not recorded: The fog clears properly on landing, even with buildings
-- line 1956: date not recorded: the caverns do not regenerate between visits
-- line 1964: date not recorded: drop sun heat where day and night are not constant
-- line 1970: date not recorded: no pawn ever vanishes without a readable sign
-- line 1978: date not recorded: retire whole mods when we barely keep their content
-- line 1984: date not recorded: no rebuilding until a target quality is reached
-- line 1992: date not recorded: the clan needs no Force mod at all
+- line 250: 2026-12-26: which walks matter most: the mods closest to finish, then the first scene, the biomes last
+- line 262: 2026-12-26: an expert's offer has a button to silence it
+- line 270: 2026-12-26: a person mentions a switched-off talent once, then keeps silent
+- line 280: 2026-12-25: the expert offers icon must be generic, no man in a hat
+- line 286: 2026-12-25: experts offer from skill, materials and need, independent of their orders
+- line 296: 2026-12-25: an expert may be wrong but never lies
+- line 304: 2026-12-25: the doctor's character decides whose organ he offers for a transplant
+- line 314: 2026-12-25: an expert's lifelong wish always turns out a masterpiece
+- line 324: 2026-12-25: an expert can be wrong but never lies on purpose
+- line 334: 2026-12-25: the concepts for the expert offers are great
+- line 340: 2026-12-24: the experts mod is exciting: offers, opinions, personality, exciting materials, rare events
+- line 346: 2026-12-24: whether a refused expert minds depends on who he is
+- line 356: 2026-12-24: a doctor with Medicine 12 notices an illness early
+- line 366: 2026-12-24: only a cruel expert ever offers the cruel thing that pays
+- line 376: 2026-12-24: a cured guest gives a gift or a price, as you choose
+- line 386: 2026-12-24: experts in medicine, droids, crafting and recipes suggest, or act if allowed
+- line 392: 2026-12-24: a new mod concept: experts of every craft make offers
+- line 398: 2026-12-24: settings decide what doctors and droid fixers do unasked; mending always
+- line 408: 2026-12-24: doctors too offer what their skill could cure, even for guests
+- line 418: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+- line 428: 2026-12-24: a doctor with Medicine 12 sees an illness early
+- line 436: 2026-12-24: only a cruel expert makes a dark offer
+- line 444: 2026-12-24: the Utinni scenario needs the full Star Wars layer
+- line 450: 2026-12-24: Droidworks is Star Wars, with no other version
+- line 456: 2026-12-24: turn the story you want to tell into RimWorld's materials
+- line 462: 2026-12-23: his canon is a starting point; changing a design is wisdom
+- line 470: 2026-12-23: sarlacc: build all three rooms and the kill, plus more
+- line 480: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
+- line 490: 2026-12-23: the old face mods leave now
+- line 500: 2026-12-23: the plan to combine the mods is accepted
+- line 506: 2026-12-22: all biomes ship as one mod, called Baroque Biomes
+- line 516: 2026-12-22: about sixteen big mods; generic ones free of Star Wars names
+- line 526: 2026-12-22: combine the many small mods into fewer larger ones
+- line 532: 2026-12-22: raid others' cooking mods for ideas, then make our own Cuisine
+- line 542: 2026-12-22: a caught thief goes down the hole, unless a fine is paid
+- line 552: 2026-12-22: Inhabited: custom buildings, scripted people, up to full settlements with quests
+- line 562: 2026-12-21: you were never meant to stay on the first map
+- line 578: 2026-12-21: judge each biome by originality, fun and a reason to go
+- line 584: 2026-12-21: what counts is what each biome element adds to the experience
+- line 590: 2026-12-20: the Tusken crew, and the Star Wars version whenever possible
+- line 598: 2026-12-20: a wrecked machine on the start map belongs to the whole game
+- line 606: 2026-12-20: wrecked machines come from Utinni dungeon maps, not from later landings
+- line 616: 2026-12-20: founders sharing a bed early on is left as it is
+- line 626: 2026-12-20: the start is on tile 17011 with firm camp ground
+- line 636: 2026-12-20: the opening starts with six founders
+- line 646: 2026-12-19: how to bring weapons, art, biomes, plot and dungeons together
+- line 654: 2026-12-16: shared work spots must not slow the game
+- line 662: 2026-12-14: a repaired machine does not count in the wealth that sizes raids
+- line 672: 2026-12-06: warning signs over machines wear the four wiring looks too
+- line 682: 2026-12-04: RimWorld 1.6 is no longer kept
+- line 688: 2026-12-03: RimWorld 1.7 should run our mods as they are, only faster
+- line 694: 2026-12-03: Cherry Picker is always loaded, so the game has one list of things
+- line 702: 2026-12-03: things we do not like are removed only at the end, in a tuning pass
+- line 710: 2026-11-26: a mechanic lives everywhere, though it is critical to one biome
+- line 718: 2026-11-26: Pyrelands mechanics work by physical conditions, changed together with the faster fire
+- line 728: 2026-11-25: every colonist can light anything flammable
+- line 734: 2026-11-24: could a very cheap decision model serve Inhabited during play
+- line 742: 2026-11-23: getting rid of the Alpha Biomes mod would be a fantastic achievement
+- line 750: 2026-11-23: Inhabited will be built into this game
+- line 760: 2026-11-23: Inhabited: a live AI to improve raids, behaviour and plot in play
+- line 770: 2026-11-21: our mechanics act by the same conditions in other mods' biomes
+- line 780: 2026-11-21: none of the three weaker lines enters the guiding principles
+- line 790: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
+- line 804: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
+- line 814: 2026-11-21: the outside-this-biome switches become a plain on/off for each mechanic
+- line 824: 2026-11-21: a mechanic reads physical conditions, never which biome it is in
+- line 834: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+- line 844: 2026-11-19: a biome's first version has one signature that a stop surely sees
+- line 854: 2026-11-19: the held biome mods are not dropped; the work returns to them
+- line 864: 2026-11-18: what one biome features works everywhere, like wind on fire
+- line 872: 2026-11-17: the split into 0.1.0 and 0.2.0 is now the plan
+- line 880: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
+- line 886: 2026-11-17: the most comprehensive remake of Rimworld, and a factory experiment
+- line 892: 2026-11-16: rituals and small custom biome details move to next version or retire
+- line 898: 2026-11-16: extras ruled out of the first version are switched off until later
+- line 908: 2026-11-16: a first biome version holds land, life and one signature mechanic
+- line 918: 2026-11-16: a lot of frivolous content in the biomes must be retired
+- line 924: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version
+- line 930: 2026-11-16: working settings and saves are owed by all mods; no old-save work
+- line 938: 2026-11-14: the dead setting for connected water levels is removed
+- line 948: 2026-11-14: five water settings that do nothing are removed
+- line 958: 2026-11-14: Beer stays in the game with its brewing chain
+- line 968: 2026-11-14: every feature has a switch, but save housekeeping is always on
+- line 978: 2026-11-14: shared interaction spots go into the small tweaks mod
+- line 988: 2026-11-13: the Deep Desert Tribes are their own mod, versioned later
+- line 998: 2026-11-13: Pyrelands ships as the biome first; the Tribes come next version
+- line 1008: 2026-11-13: the switch that places the Pyrelands in new worlds ships off, unsupported
+- line 1018: 2026-11-12: water must run within budget on maps up to 325
+- line 1028: 2026-11-12: which explosion mods to absorb, keep, or keep separate
+- line 1034: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
+- line 1042: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 1050: 2026-11-08: of course a Pyrelands colony is hard; no bar for that
+- line 1056: 2026-11-08: metal, stone, brick and gem walls never burn
+- line 1062: 2026-11-07: no water guarantee in the Pyrelands; walk away to another map
+- line 1072: 2026-11-07: the game must not run fast, pause, fast, pause
+- line 1080: 2026-11-06: the Pyrelands world switch is off by default and labelled
+- line 1086: 2026-11-06: every sparking end shocks; settings: none, only downed lines, or all
+- line 1092: 2026-11-01: No multiplayer support
+- line 1098: 2026-10-31: Our thirst drops its link to the Dubs mods
+- line 1104: 2026-10-25: Starting scenarios give one shovel
+- line 1110: 2026-10-24: God mode must build a portable ladder without wood
+- line 1116: 2026-10-23: no planning for colour-blind or photosensitive players; maximize beauty
+- line 1124: 2026-10-23: the master switch of explosive growth stops everything, the bands too
+- line 1130: 2026-10-22: the Nine Gods belong in Salvation Rites, not in a mod for general use
+- line 1136: 2026-10-22: Ishko's dark landmarks are a concept of the religion, not a mod
+- line 1142: 2026-10-22: the physics of liquids does not change in a running game
+- line 1150: 2026-10-21: pipe poles have their own switch in the FlowWorks settings
+- line 1156: 2026-10-21: the world being built now is the big repaint, with nothing left of other mods
+- line 1162: 2026-10-20: no Tallmere Combs, Sacrilege Hunters or Space Exchange among the factions
+- line 1168: 2026-10-19: keep the CAI 5000 mod but force its fog of war off
+- line 1174: 2026-10-19: the bazaar trade window and in-game generated voices wait for version two
+- line 1180: 2026-10-19: retire the Minerals mod and make whatever it did ourselves
+- line 1186: 2026-10-19: Sun and Shade is a piece inside Baroque Biomes
+- line 1194: 2026-10-19: Sun and Shade is its own piece in Baroque Biomes, standalone later
+- line 1200: 2026-10-19: Alpha Memes and Vanilla Genetics Expanded stay in the mod list
+- line 1206: 2026-10-16: outside our biomes plants grow as in the base game
+- line 1212: 2026-10-16: every colonist has a strange lacquer command, not so good
+- line 1218: 2026-10-16: fourfold plant growth is on for everyone
+- line 1224: 2026-10-16: an option brings fast and explosive growth to other biomes
+- line 1230: 2026-10-15: explosive plant growth is for Baroque Biomes plants, others by option
+- line 1236: 2026-10-15: no guarantee that our mechanics work in other biomes
+- line 1244: 2026-10-11: tanks, pipes, hoses and wires go in the normal build menus
+- line 1250: 2026-10-10: tools for editing the world are all removed
+- line 1258: 2026-10-10: remove the five old donor mods, after weighing the consequences
+- line 1266: 2026-10-10: retire the crew-growth mods, study them for our own quests
+- line 1274: 2026-10-10: the landforms mod may go if we can replicate it
+- line 1282: 2026-10-10: study the event mods to make our own custom quests
+- line 1290: 2026-10-10: cut the convenience mods, then rebuild only the key functions
+- line 1298: 2026-10-10: salvage may let many things be packed and carried away
+- line 1306: 2026-10-09: rare materials come by trade and salvage; repair is the game
+- line 1314: 2026-10-08: no Anomaly events in the Utinni scenario
+- line 1320: 2026-10-05: River Works becomes part of FlowWorks
+- line 1328: 2026-10-04: solar mirrors become a full mod of their own
+- line 1336: 2026-10-04: choose the art style of poles, reels, hoses and cables when building
+- line 1342: 2026-10-03: Unknown ores of other mods behave as their mod intended
+- line 1350: 2026-10-03: the rites wait until the biome mod is complete
+- line 1358: 2026-10-02: achievements that show players what there is to discover, no rewards needed
+- line 1364: 2026-10-02: unlocked lore is optional, spoiler-free and never in the way
+- line 1372: 2026-10-02: achievements only in the Utinni scenario, with free mods' content
+- line 1380: 2026-10-02: achievements: riddles that flip to hints, shaped like the Utinni
+- line 1388: 2026-10-02: achievements may be rewarded with Jawa or world lore
+- line 1394: 2026-09-29: too much focus on constant advance warning; players do not want it
+- line 1402: 2026-09-27: one biomes mod in which players choose, like AlphaBiomes
+- line 1408: 2026-09-26: only the critical path of research is normalized, side quests are good
+- line 1416: 2026-09-25: always assume all the DLCs
+- line 1422: 2026-09-25: they need not all have equal good and bad
+- line 1430: 2026-09-25: Components and plasteel must not be mined from rock
+- line 1436: 2026-09-25: the jungle's danger stays flat while the player improves
+- line 1444: 2026-09-24: no base game beasts in Utinni, we make our own
+- line 1450: 2026-09-24: make our own red fog without a Star Wars label
+- line 1456: 2026-09-24: port our own spore allergy so the free mod keeps it
+- line 1464: 2026-09-24: replacing the road is not part of this ship campaign
+- line 1472: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
+- line 1480: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
+- line 1488: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
+- line 1494: 2026-09-23: no Star Wars thing put in only because it might fit
+- line 1502: 2026-09-23: the Dianoga replaces the Sekkulaath when the Star Wars mod is present
+- line 1508: 2026-09-23: biomes stand free of Star Wars; deeper layers add it
+- line 1516: 2026-09-23: two greatbole options are settings, both off in Utinni
+- line 1524: 2026-09-22: Star Wars style naming may live outside the Star Wars layer
+- line 1532: 2026-09-21: growth as a weapon is very hard, but supported
+- line 1540: 2026-09-20: each biome is its own mod; Star Wars creatures come separately
+- line 1546: 2026-09-20: everything we use becomes our own thing
+- line 1552: 2026-09-19: make flyers flyers when we can, as a standing rule
+- line 1560: 2026-09-18: keep the cavern biome mods until our own versions exist
+- line 1568: 2026-09-16: ship a big set of liquids at once, others extend it later
+- line 1576: 2026-09-16: a button lets the mod take over a light
+- line 1584: 2026-09-16: other mods can hook the lights; players have settings
+- line 1592: 2026-09-15: mod settings let the player change how each repair grade functions
+- line 1600: 2026-09-13: remove two gadgets, cut the mod, restore Show Me Your Hands
+- line 1608: 2026-09-12: the other mods are not for now, many he actively wants
+- line 1616: 2026-09-12: keep the riding mods only if worth it and better written
+- line 1624: 2026-09-12: we make our own versions of those biomes
+- line 1632: 2026-09-12: facial animation is protected and RunAndGun stays for now
+- line 1640: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
+- line 1646: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
+- line 1652: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
+- line 1658: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
+- line 1666: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod
+- line 1674: 2026-09-10: the mod VQE Ancients stays in a curated form
+- line 1682: 2026-09-10: Cryptoforge is retired after its useful props are remade as ours
+- line 1690: 2026-09-10: Mo'Events is retired and its events are rebuilt as ours
+- line 1698: 2026-09-10: keep Mo'Events, or make our own events inspired by it
+- line 1704: 2026-09-10: does Cryptoforge still belong in this scenario
+- line 1710: 2026-09-09: retire mods that change animal and plant numbers
+- line 1716: 2026-09-09: retire the first group of mods, we do not need them
+- line 1724: 2026-09-09: load screens show realistic beauty shots of the planet from space (REPLACED)
+- line 1732: 2026-09-08: all our mods carry the most generous re-use license
+- line 1738: 2026-09-07: ship everything, or else abandon it
+- line 1746: 2026-09-06: the ancient ruins mod with its mall maps likely goes
+- line 1752: 2026-09-06: mod names must be reviewed; perhaps some mods join into one
+- line 1758: 2026-09-06: bring in the orange glowing crystal with our other crystal harvests
+- line 1766: 2026-09-06: be inspired by the alpha biome mods and broaden them
+- line 1772: 2026-09-06: a plain map that improves round the player after GO is acceptable
+- line 1778: 2026-09-05: the tech panel is loved, the rusty buttons are out
+- line 1786: 2026-09-05: no separate stick mods, fold them into Star Wars cuisine
+- line 1794: 2026-09-05: keep both the sandworm and the Long Hunger, side by side
+- line 1800: 2026-09-05: mods reach a language model through Claude Code, not an API key
+- line 1806: 2026-09-05: the Oracle experiment is promoted to a mod
+- line 1814: 2026-09-03: redraft what was thrown out without the non-canon weirdness
+- line 1822: 2026-09-02: port the other nuna under a new name, keep both
+- line 1830: 2026-09-02: take in the tiny electric torches mod, then retire it
+- line 1836: 2026-09-02: finding recipes, from basic food up a tree, is very Jawa
+- line 1844: 2026-08-31: ownership and theft that people notice is superb
+- line 1852: 2026-08-31: colony visibility sets only hostile threats, the rest follows wealth
+- line 1860: 2026-08-31: the wrecked machines come back and work again
+- line 1868: 2026-08-31: real fog of war and better pawn combat are wanted
+- line 1876: 2026-08-31: fog of war, and a smarter enemy
+- line 1884: 2026-08-30: how visible the colony is matters only to hostile eyes
+- line 1892: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
+- line 1898: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
+- line 1906: 2026-08-29: the roster of traits and backstories stands as it is
+- line 1914: 2026-08-23: fertility across species does not matter
+- line 1920: 2026-08-22: retag all weapons and armor so that the game uses them
+- line 1926: 2026-08-22: keep the wanderer events, the Jawa will enslave those who come
+- line 1934: 2026-08-21: no ban on planting, Jawa genes are only bad at farming
+- line 1940: 2026-08-15: no true world generation in any version
+- line 1946: 2026-08-15: we keep the mechanoids
+- line 1952: 2026-08-15: build nothing that makes alternative planets
+- line 1958: 2026-08-12: the map changes at a click, without saving and loading
+- line 1964: 2026-08-11: the Curse of the Blind is an excellent, profound change
+- line 1972: 2026-08-11: whether to have warcaskets, and a storyteller in waves
+- line 1978: 2026-08-11: the infinite pocket is found on maps, never built
+- line 1986: 2026-08-10: a wild, surprising world, not steady progress in a line
+- line 1992: 2026-08-07: the campaign is not a steady-state game
+- line 2000: 2026-07-31: more is better: a maximal game, grounded and weird
+- line 2008: date not recorded: own our plants, free of the sizing of many mods
+- line 2016: date not recorded: the peoples are pure Star Wars, others are cut
+- line 2022: date not recorded: bottles of the coloured waters when the thirst mod is present
+- line 2028: date not recorded: early colonies draw people from the colony's list of possible colonists
+- line 2036: date not recorded: Make our own versions, with other similar functions
+- line 2044: date not recorded: every mod ships superb settings, no exceptions
+- line 2050: date not recorded: The fog clears properly on landing, even with buildings
+- line 2058: date not recorded: the caverns do not regenerate between visits
+- line 2066: date not recorded: drop sun heat where day and night are not constant
+- line 2072: date not recorded: no pawn ever vanishes without a readable sign
+- line 2080: date not recorded: retire whole mods when we barely keep their content
+- line 2086: date not recorded: armour, pit traps and more must follow a creature's mass
+- line 2094: date not recorded: no rebuilding until a target quality is reached
+- line 2102: date not recorded: the clan needs no Force mod at all
 
 ### 2026-12-26: which walks matter most: the mods closest to finish, then the first scene, the biomes last
 
@@ -849,6 +861,14 @@ The option "Design text is allowed" said: Why: design is cheap and loses nothing
 
 a card answer, 2026-11-19, 5:35 AM PST, `toolu_01Y2GVfgUGiz35NZqeoEbKdP#3`; also in `biomes_overview.md`
 
+### 2026-11-18: what one biome features works everywhere, like wind on fire
+
+About: He was speaking of the mechanics that the biomes share.
+
+> there IS a lot of shared machinery, and a lot of machinery one builds will actually be active everywhere (just featured and vital in one by design, while more incidental in others... like wind effect on fire for example).
+
+as a design page recorded it, 2026-11-18, 12:00 PM PST, `doc:design/RimMandrake/biome_shared_machinery_2026-11-18.md:16.w1`; also in `biomes_overview.md`, `fire_smoke_and_ash.md`
+
 ### 2026-11-17: the split into 0.1.0 and 0.2.0 is now the plan
 
 About: He was speaking of the file that sorts a biome's content into versions; which biomes it covers is not recorded.
@@ -1019,6 +1039,14 @@ Asked: LongShade is recorded, including your cross-biome shade rule and a deeper
 
 a card answer, 2026-11-10, 1:30 PM PST, `toolu_01VHbtdD16oDa76WjnKtFEt6#1`; also in `biome_gelatinous_slime.md`
 
+### 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+
+Asked: LeaningScrub is recorded. Next, LongShade. Your sentence for it: 'Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't cast yourself.' Picture this: forty colonists, and someone takes apart a wreck whose shadow sheltered the middle of a hauling route. The next worker gets an ordinary hauling job on the far side of that gap. When should the worker stop and hand the decision back to you, and how much sun exposure may an ordinary job accept without asking?
+
+> We need a deeper design discussion here. This mechanic should be true everywhere in the biomes. It’s just about what happens if you get too hot. Colonists don’t necessarily have to predict that. They aren’t evolved beings from that biome. They just seek shade when they start to overheat in every biome and this biome has particular heat and shade availability that makes that driving and important. It’s the beasts that should act specially since they’re evolved to do so, if feasible in the game engine of course.
+
+a card answer, 2026-11-10, 12:14 PM PST, `toolu_01NbKhQaViQC9ZC5fMCYZCSk#1`; also in `biomes_overview.md`, `biome_long_shade.md`, `the_world.md`, `creatures.md`
+
 ### 2026-11-08: of course a Pyrelands colony is hard; no bar for that
 
 > I want to retire the Hard Colony bar entirely. That's not something for us to be checking here. Of course it's hard. Remove that bar.
@@ -1111,6 +1139,14 @@ as the ledger recorded it, on the ticket ISHKO_NINEFOLD_MERGE_ONE_GOD_ONE_HOME, 
 
 as the ledger recorded it, on the ticket ISHKO_NINEFOLD_MERGE_ONE_GOD_ONE_HOME, 2026-10-22, 6:10 PM PST, `ledger:OWNER:1792717815321509837:ownerSaid`; also in `nine_gods.md`
 
+### 2026-10-22: the physics of liquids does not change in a running game
+
+About: He was speaking of the switch for the depth of liquids.
+
+> We shouldn't be supporting live changes to the physics.
+
+as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/RimMandrake/canal_overflow_flooding_2026-10-21.md:487.w1`; also in `digging_water_and_pits.md`
+
 ### 2026-10-21: pipe poles have their own switch in the FlowWorks settings
 
 > Which switch owns pipe poles → (b) their own FlowWorks Mod Setting, registered through AerialLineProfiles
@@ -1197,14 +1233,6 @@ as the ledger recorded it, on the ticket PLANT_GROWTH_MERGE_NEVER_MEANT_APART, 2
 
 as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_MERGE_COMES_HOME, 2026-10-15, 9:07 PM PST, `ledger:OWNER:1792123662200896853:ownerSaid`; also in `biomes_overview.md`
 
-### 2026-10-15: cross-biome controls get the label unsupported, not tested
-
-About: His card on the settings that let a biome's mechanics work outside our own biomes.
-
-> Unsupported: may work outside our biomes, not tested
-
-as a design page recorded it, 2026-10-15, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/cleanse/definition.md:83.1`; also in `biomes_overview.md`
-
 ### 2026-10-15: no guarantee that our mechanics work in other biomes
 
 About: Settings that let a biome's mechanics run outside our own biomes.
@@ -1250,6 +1278,30 @@ About: He was speaking of the mod Geological Landforms.
 > If we can replicate them then yes they can go. Landforms seems like a big lift though. Experiments required to validate. May end up keeping landforms for that reason.
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/geological_landforms_judgment_2026-11-02.md:3.w1`; also in `the_world.md`
+
+### 2026-10-10: study the event mods to make our own custom quests
+
+About: He was speaking of mods that add crew and events, which he retires.
+
+> but study them so we can make our own custom quests like this easily ... Study them deeply and make skills about it.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/event_quest_wisdom.md:3.w1`; also in `the_story.md`
+
+### 2026-10-10: cut the convenience mods, then rebuild only the key functions
+
+About: He was speaking of convenience mods by other makers.
+
+> Cut them all then go back and add only the key functionality we need unless it is too hard. Do a design pass of what we need from them. Much modification will be required.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/convenience_replacements.md:5.w1`
+
+### 2026-10-10: salvage may let many things be packed and carried away
+
+About: He was speaking of the mod that makes things packable (minify), and of the Hauler droid.
+
+> once we get rid of minify, there may be MANY items in the game we want to make minifiable ourselves as part of the Salvage action... we will have to see (see the Hauler droid as part of scavenging... or maybe we handle it totally differently without minification)
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/convenience_replacements.md:123.w1`; also in `trade_fuel_and_water.md`, `droids.md`
 
 ### 2026-10-09: rare materials come by trade and salvage; repair is the game
 
@@ -1381,6 +1433,14 @@ as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 3:0
 
 as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_walks/RimMandrake/Minerals.md:12.1`; also in `technology_and_arms.md`
 
+### 2026-09-25: the jungle's danger stays flat while the player improves
+
+About: He decided this on a card about the Greentide.
+
+> danger stays FLAT as players master the jungle; the player improves, the jungle does not scale.
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/concepts/Greentide/design.md:302.w1`; also in `biome_greentide.md`
+
 ### 2026-09-24: no base game beasts in Utinni, we make our own
 
 > As for the vanilla creatues, we shouldn't be patching them. We should be cutting them. No vanilla beasts in Utinni scenario. We make our own.
@@ -1408,6 +1468,14 @@ About: He was speaking of paving roads anew with the bitumen of the Sump walkway
 > It's ok to make the mod to support that. But replacing the [road] isn't part of this campaign. There are other mods for that. And this one is about the ship.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/SUMP_WALKWAYS_1.md:21.w1`; also in `biome_the_sump.md`
+
+### 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
+
+About: He was speaking of the biome mod of the Sump, which uses helixien gas from another mod.
+
+> It is ok for the free mod to require other mods. It is free of the utinni scenario and Star Wars entanglement that's all. But the utinni layer should rename it to our own form of gas. Let's call it Sumpgas.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/RimMandrake/biome_mod_architecture.md:684.w1`; also in `biome_the_sump.md`, `trade_fuel_and_water.md`
 
 ### 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
 
@@ -1437,6 +1505,14 @@ as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:127.w1`; also in `creatures.md`
 
+### 2026-09-23: biomes stand free of Star Wars; deeper layers add it
+
+About: He was speaking of the biome mods.
+
+> All bio mods will eventually be at the top level and not be Star Wars or OT specific. Then patches will be applied at the deeper levels.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/RimMandrake/biome_mod_architecture.md:678.w1`; also in `biomes_overview.md`
+
 ### 2026-09-23: two greatbole options are settings, both off in Utinni
 
 About: He was speaking of the greatbole as an anima focus and of tree servants.
@@ -1452,6 +1528,20 @@ About: He was speaking of the names of our invented creatures and places.
 > the fact that we will use 'star wars style' naming doesn't mean they have to live in the star wars layer
 
 as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/SEA_BEASTS_TIER_RULING_1.md:27.w1`; also in `the_world.md`
+
+### 2026-09-21: growth as a weapon is very hard, but supported
+
+About: He was speaking of players who trigger explosive plant growth as a weapon.
+
+> Support (2) but this would be VERY hard to weaponize and trigger properly. Support players who try.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:203.w1`; also in `biomes_overview.md`
+
+### 2026-09-20: each biome is its own mod; Star Wars creatures come separately
+
+> please make sure that each of our actively converted biomes is its own mod at the RimMandrake level. Lanterndeep, two deserts, pyrelands, the rot, etc. only Star Wars creatures become patches applies from the utinni scenario layer.
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/RimMandrake/biome_mod_architecture.md:12.w1`; also in `biomes_overview.md`
 
 ### 2026-09-20: everything we use becomes our own thing
 
@@ -1633,6 +1723,8 @@ as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:infrastructure/state
 
 ### 2026-09-09: load screens show realistic beauty shots of the planet from space
 
+**REPLACED (that our graphics pipeline makes the pictures of the planet; that project ended and it is done by hand)** by his words of 2026-09-11, 11:26 PM PST, "planet beauty shots for load screens end; done by hand".
+
 > In the background, use our graphics pipeline to render the planetary beauty shots into actual realistic beauty shots from space. Ask the prompt to replace the settlement icons with actual planetary colony signatures as seen from space. To interpret the biome color tiles as realistic biomes as seen from space. Inform it of the solar incident angle and the planetary tidal lock to inspire it to render better. Vary the prompt, get creative, to achieve the highest quality planetary images for use during load screens.
 
 as the ledger recorded it, on the ticket PLANETARY_BEAUTY_LOADSCREENS_1, 2026-09-09, 7:24 AM PST, `ledger:events:2026-09-09T14:24:18Z@6298:ownerSaid`; also in `art_and_look.md`, `the_world.md`
@@ -1675,7 +1767,7 @@ as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state
 
 > let's make a ticket to look at all the alpha biome mods not just to leverage their capabilities but be inspired by them and broaden them. Do they have a public git we can examine?
 
-as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/ALPHA_FAMILY_SOURCE_REVIEW_1.md:3.w1`; also in `biomes_overview.md`
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/ALPHA_FAMILY_SOURCE_REVIEW_1.md:3.w1`; also in `biomes_overview.md`, `creatures.md`
 
 ### 2026-09-06: a plain map that improves round the player after GO is acceptable
 
@@ -1741,11 +1833,13 @@ as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:infrastructure/state
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:infrastructure/state/items/closed/ELECTRIC_TORCHES_INGEST_RETIRE_1.md:3.w1`; also in `homes_and_furniture.md`
 
-### 2026-09-01: food on a stick, taken over without the silly mods
+### 2026-09-02: finding recipes, from basic food up a tree, is very Jawa
 
-> Ingest the stuff on a stick mod into our own version and jettison that mod eventually... it's rather silly anyway (I think there are two of them). Let's take what we need and release them.
+About: He was speaking of finding recipes.
 
-as the ledger recorded it, on the ticket STICK_FOOD_INGEST_1, 2026-09-01, 10:28 PM PST, `ledger:events:2026-09-02T05:28:17Z@3738:ownerSaid`; also in `trade_fuel_and_water.md`
+> That is SO Jawa!!! Absolutely. Start with basic stuff, and progress up the tree. Ingest the "stuff on a stick" mod into our own version and jettison that mod eventually... it's rather silly anyway (I think there are two of them). Let's take what we need and release them.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:53.w1`; also in `trade_fuel_and_water.md`, `jawa_clan.md`
 
 ### 2026-08-31: ownership and theft that people notice is superb
 
@@ -1762,6 +1856,14 @@ About: His ruling on the colony visibility number, which replaces wealth for rai
 > THREAT-SCOPED patching. The global-vs-threat-scoped fork is closed: the Postfix replaces threat points for HOSTILE events only. Quest budgets, herd sizing and friendly arrivals stay on vanilla wealth scaling.
 
 as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:infrastructure/state/items/closed/COLONY_VISIBILITY_BUILD_1.md:5.w1`; also in `jawa_clan.md`
+
+### 2026-08-31: the wrecked machines come back and work again
+
+About: He was speaking of the mod of wrecked machines.
+
+> let's resurrect that now! Fix it. Make it work in the new regime.
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/wrecked_machines_resurrection.md:1.w1`; also in `technology_and_arms.md`
 
 ### 2026-08-31: real fog of war and better pawn combat are wanted
 
@@ -1980,6 +2082,14 @@ as a design page recorded it, date not recorded, `doc:design/RimMandrake/river_w
 > retire entire mods if we're barely keeping their content and reskinning what they got... Less mod mod conflict, easier maintenance
 
 as a design page recorded it, date not recorded, `doc:design/RimMandrake/mod_audit/GPT_PACKAGE.md:133.w1`
+
+### date not recorded: armour, pit traps and more must follow a creature's mass
+
+About: He was speaking of what else must change with the new body sizes of the creatures.
+
+> Armor and pit trap activation mass and anything else that reacts to damage and mass.
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/mass_consumer_audit.md:3.w1`; also in `creatures.md`
 
 ### date not recorded: no rebuilding until a target quality is reached
 

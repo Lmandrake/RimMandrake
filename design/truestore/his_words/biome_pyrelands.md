@@ -145,21 +145,21 @@ Read this list, then each text that concerns your job, at its line.
 - line 1188: 2026-09-14: Pyrelands ruins are scorched and burned to warn the player
 - line 1194: 2026-09-14: quickgrass in shades of green and gold, like waving golden grass
 - line 1200: 2026-09-14: some plants unlikely belong in the Pyrelands
-- line 1208: 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce
-- line 1214: 2026-09-14: the Pyrelands are filled with grass, or ash where it burned
-- line 1220: 2026-09-11: the grass here has to be unique
-- line 1228: 2026-09-10: fire-hawk and furnace beast light fires, others follow or graze ash
-- line 1236: 2026-09-10: furnace-beasts and fire-hawks are both tameable, with fires all the time
-- line 1244: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
-- line 1250: 2026-09-07: the fire people of the Pyrelands are not farmers
-- line 1258: 2026-09-02: tribes raise a wall of fire; put it out and they turn
-- line 1266: 2026-09-01: animated steam rises from the river
-- line 1272: 2026-09-01: wildfires threaten the colony itself
-- line 1280: 2026-08-31: creatures, weather and reasons that exist only in the fire
-- line 1286: 2026-08-30: the desert tribes are water priests and also reapers of fire
-- line 1294: date not recorded: yes for the Pyrelands and nowhere else
-- line 1302: date not recorded: the head and body stay level while the wings flap
-- line 1310: date not recorded: the uneven wings on the ground are still there
+- line 1208: 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce (REPLACED)
+- line 1216: 2026-09-14: the Pyrelands are filled with grass, or ash where it burned
+- line 1222: 2026-09-11: the grass here has to be unique
+- line 1230: 2026-09-10: fire-hawk and furnace beast light fires, others follow or graze ash
+- line 1238: 2026-09-10: furnace-beasts and fire-hawks are both tameable, with fires all the time
+- line 1246: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
+- line 1252: 2026-09-07: the fire people of the Pyrelands are not farmers
+- line 1260: 2026-09-02: tribes raise a wall of fire; put it out and they turn
+- line 1268: 2026-09-01: animated steam rises from the river
+- line 1274: 2026-09-01: wildfires threaten the colony itself
+- line 1282: 2026-08-31: creatures, weather and reasons that exist only in the fire
+- line 1288: 2026-08-30: the desert tribes are water priests and also reapers of fire
+- line 1296: date not recorded: yes for the Pyrelands and nowhere else
+- line 1304: date not recorded: the head and body stay level while the wings flap
+- line 1312: date not recorded: the uneven wings on the ground are still there
 
 ### 2026-12-23: the letter that the burn is coming is only Pyrelands'
 
@@ -1206,6 +1206,8 @@ About: The ticket is the grass cover of the Pyrelands; which plants he means is 
 as the ledger recorded it, on the ticket PYRELANDS_GRASS_SATURATION_1, 2026-09-14, 9:03 AM PST, `ledger:events:2026-09-14T16:03:08Z@8450:ownerSaid`
 
 ### 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce
+
+**REPLACED (that quickgrass is red, orange and gold; it is green and gold)** by his words of 2026-09-14, 9:17 AM PST, "quickgrass in shades of green and gold, like waving golden grass".
 
 > Quickgrass looks more like a kind of lettuce than grass. Please make it all thematically red, orange, gold, and the smaller versions tinged with green. I really like what you did with Ember Grass.
 

@@ -1,6 +1,36 @@
 # His own words: The Webwork
 
-22 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+25 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 35: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+- line 51: 2026-12-22: Webwork: no shade cloth lesson, bone reading or collapsing skeleton
+- line 65: 2026-12-22: Webwork: no herding beetles through webs, no falling silk that spoils aim
+- line 77: 2026-11-10: Webwork: prepared escape route, major windfall, existing packs for giant kills
+- line 85: 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
+- line 93: 2026-11-10: surviving the Webwork pays a major windfall
+- line 101: 2026-11-10: prepare and guard an escape route in the Webwork
+- line 109: 2026-11-10: elephant-wide ollathrix hunt together, with convincing coordination
+- line 117: 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
+- line 123: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
+- line 129: 2026-10-22: webs do not creep; spiders make them
+- line 135: 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
+- line 141: 2026-10-22: the Webwork is the only source of thrixweave; rare traders resell it dearly
+- line 147: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs
+- line 153: 2026-10-22: the creeping web front of the Webwork is deleted
+- line 159: 2026-10-20: the Webwork: terrible quiet, treasure, it eats all and comes
+- line 167: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 173: 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
+- line 181: 2026-10-02: the traction lance can come from two places
+- line 189: 2026-09-23: black-market spider eggs, and quests to kill with an egg
+- line 197: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
+- line 203: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
+- line 211: 2026-09-11: cutting border web may spawn an emergent Shokk
+- line 219: 2026-09-11: no lamp has the effect of this planet's terrible sun
+- line 227: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
 
 ### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
 
@@ -156,6 +186,20 @@ About: Said in the round of ideas for the Webwork.
 
 as the ledger recorded it, on the ticket WEBWORK_SCORING_SITTING_1, 2026-10-02, 7:25 AM PST, `ledger:OWNER:1790951134668711918:ownerSaid`; also in `technology_and_arms.md`
 
+### 2026-09-23: black-market spider eggs, and quests to kill with an egg
+
+About: He was speaking of the eggs of the Webwork's giant spiders.
+
+> Totally add the black market trader (likely hutt / bounty hunter faction related) and some quests that have opyionalnimmoral solutions to adsassinate someone by planting an egg in their room to hatch in the night.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md:376.w1`; also in `factions.md`, `creatures.md`
+
+### 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
+
+> add this awesome concept to the game for the Wildsteam/Blackstar/Deep Tribe factions, as they all have a concept of respected hunting: Wyyyschokk fangs on a tribal pendant showing the bravery of the person. These should have social consequences for being worn by implying the person is quite brave (with those factions), and be a trade good elsewhere on planet regardless.
+
+as a design page recorded it, 2026-09-13, 1:00 PM PST, `doc:infrastructure/state/items/WYYYSCHOKK_FANG_PENDANT_1.md:3.w1`; also in `factions.md`, `faces_hair_and_clothes.md`, `trade_fuel_and_water.md`, `creatures.md`
+
 ### 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
 
 About: He was speaking on the card about the bound bait of the Webwork.
@@ -179,3 +223,11 @@ About: He was speaking of lamps in the Webwork.
 > There is no night here, and no light a player can make has the effect of this planet's terrible sun.
 
 as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:Webwork/WORDS:15.w1`; also in `the_world.md`
+
+### 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+
+About: He was speaking of the thermal veil, a shield of the ship.
+
+> would reflect all external heat outward with a mild mirror sheen to the shield, but also reflect all internal heat inward, so the temperature slowly climbs anyway.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/concepts/Webwork/design.md:116.w1`; also in `the_ship.md`, `technology_and_arms.md`

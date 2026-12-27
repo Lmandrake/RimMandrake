@@ -1,6 +1,6 @@
 # His own words: The Auroral Umbra
 
-9 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+10 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
 
@@ -47,6 +47,12 @@ About: He was answering whether the propane country has a two-biome structure.
 > No. There is body of liquid called the propane lake. Then there was an alpha biome called propane lakes that we are redoing. That's not. No change. Just confusing words.
 
 as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md:9.1`; also in `biome_the_chill.md`
+
+### 2026-09-21: Umbra is a region; the propane lake is an ocean biome
+
+> Umbra is a region not a biome. The Propane Lake is an ocean-biome made of propane, definitely its own biome.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TheChill_design.md:15.w1`; also in `biome_the_chill.md`
 
 ### 2026-09-06: the Burners are stronger here and their fire is almost required
 

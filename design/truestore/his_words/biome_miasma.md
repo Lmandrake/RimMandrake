@@ -1,47 +1,48 @@
 # His own words: The Miasma
 
-36 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+37 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 46: 2026-12-22: Miasma: the sea surges on every map, inland too
-- line 56: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
-- line 66: 2026-12-22: Miasma: the rite that recalls old machines goes
-- line 76: 2026-12-22: Miasma: the five strange traits go
-- line 86: 2026-12-22: Miasma: no power from rotting food
-- line 96: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
-- line 110: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 120: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
-- line 128: 2026-11-10: extra power comes when chance allows, from waste at hand
-- line 136: 2026-11-10: abundance forces choices between competing worthwhile opportunities
-- line 144: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
-- line 152: 2026-10-16: the salt line of the Miasma stays a water source
-- line 158: 2026-10-16: the braskeen is awesome
-- line 164: 2026-10-16: more pictures like E, the others are too symmetric
-- line 172: 2026-10-08: the silk moth is ours and is named Liliana
-- line 180: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
-- line 188: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
-- line 194: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
-- line 200: 2026-09-23: the game is not long enough to watch a leviathan grow
-- line 208: 2026-09-23: the rainbow blooms are very beautiful and hopeful
-- line 216: 2026-09-23: Miasma plants are strangely beautiful but a little sick
-- line 224: 2026-09-18: the island seat is a prison colony for violent offenders
-- line 232: 2026-09-12: hunting young in open water is not remembered
-- line 240: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
-- line 248: 2026-09-10: keep the giant ambush frog, with new name and alien art
-- line 256: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 264: date not recorded: an expensive oil that restores beauty, a glaze and a balm
-- line 272: date not recorded: a huge whale with alligator skin that stares, then snaps
-- line 280: date not recorded: another gain of similar theme replaces the tide sense
-- line 288: date not recorded: the tide sense is useless for most of the game and goes
-- line 296: date not recorded: plants inspired by real meat-eating plants are added
-- line 304: date not recorded: the young love you but live only in water
-- line 312: date not recorded: the young often tame themselves when no one harms them
-- line 320: date not recorded: the giant sometimes comes with stranded young
-- line 328: date not recorded: a not-so-gentle giant is befriended through its stuck young
-- line 336: date not recorded: out of muck and stink, rebirth, maybe
+- line 47: 2026-12-22: Miasma: the sea surges on every map, inland too
+- line 57: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
+- line 67: 2026-12-22: Miasma: the rite that recalls old machines goes
+- line 77: 2026-12-22: Miasma: the five strange traits go
+- line 87: 2026-12-22: Miasma: no power from rotting food
+- line 97: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
+- line 111: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 121: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
+- line 129: 2026-11-10: extra power comes when chance allows, from waste at hand
+- line 137: 2026-11-10: abundance forces choices between competing worthwhile opportunities
+- line 145: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
+- line 153: 2026-10-16: the salt line of the Miasma stays a water source
+- line 159: 2026-10-16: the braskeen is awesome
+- line 165: 2026-10-16: more pictures like E, the others are too symmetric
+- line 173: 2026-10-08: the silk moth is ours and is named Liliana
+- line 181: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+- line 189: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
+- line 195: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+- line 201: 2026-09-23: the game is not long enough to watch a leviathan grow
+- line 209: 2026-09-23: the rainbow blooms are very beautiful and hopeful
+- line 217: 2026-09-23: Miasma plants are strangely beautiful but a little sick
+- line 225: 2026-09-21: plants of the wet biomes always grow ten times faster
+- line 233: 2026-09-18: the island seat is a prison colony for violent offenders
+- line 241: 2026-09-12: hunting young in open water is not remembered
+- line 249: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
+- line 257: 2026-09-10: keep the giant ambush frog, with new name and alien art
+- line 265: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 273: date not recorded: an expensive oil that restores beauty, a glaze and a balm
+- line 281: date not recorded: a huge whale with alligator skin that stares, then snaps
+- line 289: date not recorded: another gain of similar theme replaces the tide sense
+- line 297: date not recorded: the tide sense is useless for most of the game and goes
+- line 305: date not recorded: plants inspired by real meat-eating plants are added
+- line 313: date not recorded: the young love you but live only in water
+- line 321: date not recorded: the young often tame themselves when no one harms them
+- line 329: date not recorded: the giant sometimes comes with stranded young
+- line 337: date not recorded: a not-so-gentle giant is befriended through its stuck young
+- line 345: date not recorded: out of muck and stink, rebirth, maybe
 
 ### 2026-12-22: Miasma: the sea surges on every map, inland too
 
@@ -221,6 +222,14 @@ About: He was speaking of the plants of the Miasma.
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:Miasma/WORDS:10.w1`; also in `art_and_look.md`
 
+### 2026-09-21: plants of the wet biomes always grow ten times faster
+
+About: He was speaking of plant growth in the Greentide, the Miasma and the Fever Wood.
+
+> It's the same always-on, but stronger: x10 instead of x4 growth here.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:29.w1`; also in `biome_greentide.md`, `biome_fever_wood.md`
+
 ### 2026-09-18: the island seat is a prison colony for violent offenders
 
 About: He was speaking of Bitterleaf, a settlement on a Miasma island in the Grey Sea with no land route.
@@ -255,9 +264,9 @@ as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state
 
 ### 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
 
-About: He was answering the idea of a pantry of hazards for Star Wars Cuisine; his words go on: regularly so much as opportunistically prepared and enjoyed and rolled with. Good, bad, strange, and wonderful effects. Somewhat unreliable as well, to prevent min/maxing.
+About: He was answering the idea of a pantry of hazards for Star Wars Cuisine.
 
-> YES! I really want there to be many strange pens, pits, aquariums, large bottles, cages, floating tethers... the bestiary for a star wars food culturing area should look absolutely amazing and bizarre. Need to think about how to animate it to look even more amazing. Cuisine should all have mild to major effects too, not necessarily intended to be "farmed
+> YES! I really want there to be many strange pens, pits, aquariums, large bottles, cages, floating tethers... the bestiary for a star wars food culturing area should look absolutely amazing and bizarre. Need to think about how to animate it to look even more amazing. Cuisine should all have mild to major effects too, not necessarily intended to be "farmed" regularly so much as opportunistically prepared and enjoyed and rolled with. Good, bad, strange, and wonderful effects. Somewhat unreliable as well, to prevent min/maxing.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:35.w1`; also in `trade_fuel_and_water.md`, `creatures.md`, `homes_and_furniture.md`
 

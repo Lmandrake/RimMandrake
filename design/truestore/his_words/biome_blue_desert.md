@@ -1,6 +1,6 @@
 # His own words: The Blue Desert
 
-20 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+21 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: the sister ship's computer must be fought and overcome
 
@@ -137,6 +137,12 @@ as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state
 > Yes. All of the desert sheet should be keep but replace with our own version of creature and art. Port. All of them. Now.
 
 as the ledger recorded it, on the ticket DESERT_FAMILY_PORT_EXECUTION_1, 2026-09-20, 9:27 AM PST, `ledger:events:2026-09-20T16:27:34Z@10198:ownerSaid`; also in `creatures.md`, `biome_stillsand.md`
+
+### 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
+
+> What kinds of small, innocuous little creatures might be swimming around in the propane lakes (and the big propane lake)? Totally alien life that uses hydrocarbon for blood. A stationary animal that stings/attacks at the bottom of the propane lake. Weird plant-like growths underwater. Keep going like this and make interesting things growing in the blue desert and propane lake biomes and propane lakebed. Do this in the background and commission them.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md:10.w1`; also in `biome_the_chill.md`, `creatures.md`
 
 ### 2026-09-08: the text of the blue propane ring ruling is softened
 

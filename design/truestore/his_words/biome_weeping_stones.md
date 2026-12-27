@@ -1,39 +1,41 @@
 # His own words: The Weeping Stones
 
-28 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+30 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 38: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
-- line 48: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
-- line 62: 2026-12-22: Weeping Stones: eels do not escape the fish pen
-- line 72: 2026-11-20: the Weeping Stones' signature is the truce at the water
-- line 82: 2026-11-10: use the existing animal tools, no new screens
-- line 90: 2026-11-10: the sheltering crab must leave a usable exit and water
-- line 98: 2026-11-10: the walking oasis spares only buildings and built floors
-- line 106: 2026-11-10: pen animals are cared for automatically and harvested only on orders
-- line 112: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
-- line 118: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
-- line 126: 2026-10-07: whether the net hits depends on how fast they are
-- line 134: 2026-10-02: the second idea is cool and must be done
-- line 142: 2026-10-02: none of these ideas, close misses
-- line 150: 2026-10-02: capture it for the Hutts, or keep it free with farmers
-- line 158: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
-- line 166: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
-- line 174: 2026-09-24: ancient machines that slowly make oases near shaded rocks
-- line 180: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 186: 2026-09-24: a large slow gourd gives much food and keeps long
-- line 194: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
-- line 202: 2026-09-24: animals punish anyone who fights near the water
-- line 208: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 216: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 224: date not recorded: the loomu sits in water and sings out what it hears
-- line 232: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 240: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 248: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 256: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 40: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 50: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 64: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 74: 2026-11-20: the Weeping Stones' signature is the truce at the water
+- line 84: 2026-11-10: use the existing animal tools, no new screens
+- line 92: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 100: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 108: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 114: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
+- line 120: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 128: 2026-10-07: whether the net hits depends on how fast they are
+- line 136: 2026-10-02: the second idea is cool and must be done
+- line 144: 2026-10-02: none of these ideas, close misses
+- line 152: 2026-10-02: capture it for the Hutts, or keep it free with farmers
+- line 160: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
+- line 168: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 176: 2026-09-24: ancient machines that slowly make oases near shaded rocks
+- line 182: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 188: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
+- line 196: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 204: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
+- line 212: 2026-09-24: animals punish anyone who fights near the water
+- line 218: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 226: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 234: date not recorded: the loomu sits in water and sings out what it hears
+- line 242: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 250: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 258: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 266: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 274: date not recorded: at the water the truce holds completely, even for the Jawa
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 
@@ -183,13 +185,13 @@ as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:345.1`; also in `creatures.md`
 
-### 2026-09-24: a large slow gourd gives much food and keeps long
+### 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
 
-About: He was speaking of a crop of the Weeping Stones, the dewgourd.
+About: He was speaking of the tree of the Weeping Stones; he then changed its name to Rockfinger.
 
-> a large melon like gourd that takes a long time to grow but is then worth a lot of food and keeps for a long time.
+> Yes scarce but rename to Rimclaw due to its tendency to cast long terrible shadows from the rims of tall rocks. Make it look very scraggly and hardy.
 
-as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:129.1`
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:15.w1`; also in `art_and_look.md`
 
 ### 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
 
@@ -198,6 +200,14 @@ About: He was speaking of a tree of the Weeping Stones, the rockfinger.
 > long terrible shadows from the rims of tall rocks… very scraggly and hardy.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:116.1`; also in `art_and_look.md`
+
+### 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
+
+About: He was speaking of the farmed crop of the Weeping Stones, now named dewgourd.
+
+> Yes and it should be a large melon like gourd that takes a long time to grow but is then worth a lot of food and keeps for a long time.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:10.w1`; also in `trade_fuel_and_water.md`
 
 ### 2026-09-24: animals punish anyone who fights near the water
 
@@ -260,3 +270,11 @@ About: The vhakk of the Weeping Stones, on the art sheet.
 > Make something low and lurking that lays in the water and watches, same niche as an alligator but looking more like a cross between a flounder and a badger. Eyes on short stalks. New description, same name.
 
 as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:353.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: at the water the truce holds completely, even for the Jawa
+
+About: He was speaking of the water of the Weeping Stones.
+
+> At the water, the truce holds — completely. It is strangely sacred, especially for such a deeply dangerous world ... Even the Jawa — who specialize in trade, profit, and salvaging things slightly before they were ready — feel it. If there is enough for all, you take what you need and you leave.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/design.md:46.w1`; also in `jawa_clan.md`

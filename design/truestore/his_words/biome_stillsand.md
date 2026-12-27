@@ -37,21 +37,21 @@ Read this list, then each text that concerns your job, at its line.
 - line 285: 2026-10-04: the ulgga is good, twice as big, in the extreme desert
 - line 293: 2026-09-30: overheating is easy here and hard to avoid
 - line 301: 2026-09-30: the sun angle comes from the latitude on the planet
-- line 309: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
-- line 317: 2026-09-30: the rare rock almost always holds a precious cave
-- line 325: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
-- line 331: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens
-- line 339: 2026-09-30: eye protection from the sun, which the Jawa do not need
-- line 345: 2026-09-30: event creatures that attack, such as the mighty krayt dragon
-- line 353: 2026-09-30: these creatures lurk just under the Fine Sand
-- line 361: 2026-09-30: the Stillsand is the old Tatooine: huge skeletons, barren sand
-- line 369: 2026-09-29: animals do not vanish; some sign shows what happened to them
-- line 375: 2026-09-27: the Stillsand roster needs more
-- line 383: 2026-09-27: the Dune Sea is a region, not a biome
-- line 389: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 397: 2026-09-20: all desert creatures stay, as our own version with our own art
-- line 403: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
-- line 411: date not recorded: the thumper needs moisture, not just the thump
+- line 309: 2026-09-30: the thumper needs moisture, not just the thump
+- line 317: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
+- line 325: 2026-09-30: the rare rock almost always holds a precious cave
+- line 333: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
+- line 339: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens
+- line 347: 2026-09-30: eye protection from the sun, which the Jawa do not need
+- line 353: 2026-09-30: event creatures that attack, such as the mighty krayt dragon
+- line 361: 2026-09-30: these creatures lurk just under the Fine Sand
+- line 369: 2026-09-30: the Stillsand is the old Tatooine: huge skeletons, barren sand
+- line 377: 2026-09-29: animals do not vanish; some sign shows what happened to them
+- line 383: 2026-09-28: the Dune Sea is a region, not a biome
+- line 389: 2026-09-27: the Stillsand roster needs more
+- line 397: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 405: 2026-09-20: all desert creatures stay, as our own version with our own art
+- line 411: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
 - line 419: date not recorded: draw fulgurites from real ones, not as a simple tube
 - line 427: date not recorded: yes, with a beam attack that comes from reflections
 - line 435: date not recorded: deep sand pools are walkable but very slow, their own terrain
@@ -306,6 +306,14 @@ About: He was speaking of the Stillsand.
 
 as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_SUN_FROM_LATITUDE_1.md:9.w1`; also in `the_world.md`
 
+### 2026-09-30: the thumper needs moisture, not just the thump
+
+About: He was speaking of the thumper that draws the sand swimmers of the Stillsand.
+
+> Also thumper needs moisture not just thump.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:35.w1`; also in `creatures.md`
+
 ### 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
 
 About: He was speaking of the Stillsand and the creatures that swim through its sand.
@@ -372,6 +380,12 @@ as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Stillsand/WORDS:
 
 as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:494.1`; also in `biome_long_shade.md`, `creatures.md`
 
+### 2026-09-28: the Dune Sea is a region, not a biome
+
+> The Dune Sea is a region, not a biome. Be careful!
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/concepts/Stillsand/design.md:10.w1`; also in `the_world.md`
+
 ### 2026-09-27: the Stillsand roster needs more
 
 About: The ticket is the design sitting on the Stillsand.
@@ -379,12 +393,6 @@ About: The ticket is the design sitting on the Stillsand.
 > but we need to fill out that roster. That's silly. More!
 
 as the ledger recorded it, on the ticket STILLSAND_DESIGN_SITTING_1, 2026-09-27, 6:48 PM PST, `ledger:OWNER:2026-09-28T01:48:45Z@92:ownerSaid`; also in `creatures.md`
-
-### 2026-09-27: the Dune Sea is a region, not a biome
-
-> Dune Sea is a region, not a biome. Be careful!
-
-as the ledger recorded it, on the ticket STILLSAND_DESIGN_SITTING_1, 2026-09-27, 6:48 PM PST, `ledger:OWNER:2026-09-28T01:48:44Z@91:ownerSaid`; also in `the_world.md`
 
 ### 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
 
@@ -407,14 +415,6 @@ About: He speaks of the furnace beasts.
 > let's make them build up heat in the Deep Desert and intentionally coming into the Pyrelands to help it burn and absorb yet more heat. They should be totally resistant to fire and heat based attacks with a very high maximum temperature well beyond what they will experience normally. Then they migrate all the way to the near terminator where they eat everything in sight while they slowly bleed out all that heat. One of the only things to eat the terrible Thornvine patches. Then they return to build up heat again. Like a slow thermal capacitor cycle.
 
 as the ledger recorded it, on the ticket FURNACEBEAST_THERMAL_CYCLE_1, 2026-09-14, 9:42 AM PST, `ledger:events:2026-09-14T16:42:55Z@8471:ownerSaid`; also in `creatures.md`, `biome_pyrelands.md`
-
-### date not recorded: the thumper needs moisture, not just the thump
-
-About: He was speaking of the thumper that draws the sand swimmers of the Stillsand.
-
-> Also thumper needs moisture not just thump.
-
-as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:35.w1`; also in `creatures.md`
 
 ### date not recorded: draw fulgurites from real ones, not as a simple tube
 

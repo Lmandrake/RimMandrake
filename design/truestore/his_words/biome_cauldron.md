@@ -34,7 +34,7 @@ Read this list, then each text that concerns your job, at its line.
 - line 260: 2026-09-28: Too many exploding giant beasts
 - line 268: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
 - line 274: 2026-09-26: the suush floats, feeds on the air and detonates when shot
-- line 282: 2026-09-12: helixien gas is of the Junkers, in poison forest and Rot
+- line 282: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
 - line 290: 2026-09-07: the poison forest vents by chemistry, not by heat
 - line 298: date not recorded: trees infused with metal are slow to harvest
 - line 304: date not recorded: Oomo dislikes the Cauldron but will go
@@ -279,13 +279,13 @@ About: He was speaking of the suush of the Cauldron.
 
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `concept:Cauldron/WORDS:12.w1`; also in `creatures.md`
 
-### 2026-09-12: helixien gas is of the Junkers, in poison forest and Rot
+### 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
 
-About: He was speaking of helixien gas.
+About: He was speaking of helixien gas vents.
 
-> They are junker related and happen in the poison forest and rot.
+> Nope. They are junker related and happen in the poison forest and rot.
 
-as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/reconciled_lore/01_campaign.md:100.w1`; also in `trade_fuel_and_water.md`, `biome_the_rot.md`, `geysers_and_vents.md`, `factions.md`
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md:201.w1`; also in `geysers_and_vents.md`, `factions.md`, `biome_the_rot.md`, `trade_fuel_and_water.md`
 
 ### 2026-09-07: the poison forest vents by chemistry, not by heat
 

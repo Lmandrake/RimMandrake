@@ -17,100 +17,100 @@ Read this list, then each text that concerns your job, at its line.
 - line 171: 2026-12-26: faces rubbery, eyes wrong, cartoon eyes silly; moving ears are liked
 - line 177: 2026-12-26: show little tools and animations while people cook, craft or work
 - line 183: 2026-12-26: the bodies need to be redone as well, to suit the heads
-- line 191: 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on
-- line 197: 2026-12-25: the Rakatan face will be extremely challenging and important
-- line 203: 2026-12-25: prove the face methods on a few races first, humans included
-- line 209: 2026-12-25: the original Star Wars races already had parts that could be customised
-- line 215: 2026-12-25: facial animation and the repainting of the races become one work
-- line 221: 2026-12-25: each alien must look distinct from others of its species
-- line 227: 2026-12-25: the new faces do not support all asked methods of animation
-- line 233: 2026-12-25: each race's head needs separate parts to customise a character
-- line 239: 2026-12-25: the Ugnaught is shown with a beard that does not match
-- line 245: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
-- line 253: 2026-12-25: the Star Wars faces have permanent expressions; how can they be animated?
-- line 259: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
-- line 265: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
-- line 271: 2026-12-23: the eyes tell the truth, feelings included
-- line 279: 2026-12-23: Jawas are at home in the sun while robed
-- line 289: 2026-12-23: the old face mods leave now
-- line 299: 2026-12-23: Jawa eye lights are protective gems and move only like goggles
-- line 309: 2026-12-23: faces remember wounds and tiredness, for a while and for life
-- line 319: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
-- line 329: 2026-12-23: humans get new heads, hair, mustache, beard and makeup
-- line 339: 2026-12-23: eyes tell the truth about what somebody has in mind
-- line 349: 2026-12-23: faces in three styles: realistic, bigger eyes and mouths, whole head
-- line 361: 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
-- line 371: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
-- line 379: 2026-12-22: a hood removes the Jawa daylight mood penalty
-- line 389: 2026-12-18: the Tusken's face is the mask; never unmasked
-- line 397: 2026-12-18: the Tribes look and sound like canon Tusken
-- line 405: 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
-- line 413: 2026-12-11: tar smoke too black, soot like mud, Grief has no face
-- line 421: 2026-12-05: the redraw of the alien species heads goes on again
-- line 431: 2026-12-04: the redraw of the alien heads and the Togruta's taller montrals stays paused
-- line 441: 2026-12-02: detailed eyes on the heads are uncertain; experiments with facial animation come first
-- line 449: 2026-12-02: strange alien heads with aligned facial animation could be stunning
-- line 455: 2026-11-13: the red coverings on a person in a blood pit look crude
-- line 461: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
-- line 469: 2026-10-21: our Jawa and the Gamorrean stay off the old face mod's skip list
-- line 477: 2026-10-20: the Ortolan's side-view ear is repainted shorter
-- line 483: 2026-10-20: centre a head on its skull, ignoring horns and ears
-- line 489: 2026-10-20: Draw head parts into the head, if attached parts bring trouble
-- line 497: 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
-- line 503: 2026-10-17: Klatooinian skin is slate blue-grey or olive and mud green
-- line 511: 2026-10-16: deepfire lacquer goes on by order or right click at the press
-- line 517: 2026-10-16: every colonist has a strange lacquer command, not so good
-- line 523: 2026-10-10: keep all the face mods for now, perhaps take them over
-- line 529: 2026-10-06: the pictures of the peoples are approved
-- line 535: 2026-09-30: eye protection from the sun, which the Jawa do not need
-- line 541: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
-- line 549: 2026-09-26: two cloth tiers against heat, no powered suit for Tusken
-- line 557: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
-- line 565: 2026-09-25: A Jawa is never seen without a hood
-- line 571: 2026-09-25: Deepfire on personal objects lights a sphere around the wearer
-- line 579: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
-- line 585: 2026-09-25: a Jawa is never seen without a hood
-- line 591: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
-- line 597: 2026-09-20: the Umbaran has greyish skin with a faint blue tone
-- line 603: 2026-09-20: the Chagrian has two shades of blue by choice
-- line 611: 2026-09-17: the Ugnaught has dull pink skin, as in the films
-- line 617: 2026-09-15: cosmetic genes need his permission because they may break animated faces
-- line 623: 2026-09-15: a canon library of our Star Wars races guides how they look
-- line 629: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
-- line 635: 2026-09-12: facial animation is protected and RunAndGun stays for now
-- line 643: 2026-09-08: own desert-wrap art is made and given to our races
-- line 651: 2026-09-02: drop the boring headbands
-- line 657: 2026-08-21: the Cerean hair matters are closed
-- line 663: 2026-08-15: Gand, Selkath and Chagrian have missing art
-- line 669: 2026-08-15: all the races look good enough for version 1
-- line 675: 2026-08-15: the Yoder Force Gremlin should have no hair, a version 2 fix
-- line 683: 2026-08-11: the glow of the Jawa eyes must more than double
-- line 689: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
-- line 695: 2026-08-11: Hutt eyes should be twice as large
-- line 701: 2026-08-11: the Gamorreans do not look great, and the Hutts have eyelashes
-- line 707: 2026-08-11: the eyes look great
-- line 715: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 721: 2026-08-11: the eyes are maybe half again too large
-- line 729: 2026-08-11: the pulse is too subtle and the eyes too large
-- line 737: 2026-08-11: a real blink rather than just a pulse
-- line 745: 2026-08-11: glowing eyes must be eyes, not broad orange light
-- line 753: 2026-08-11: Jawa eyes should really shine and maybe pulse
-- line 759: 2026-08-11: yes to glowing, pulsing Jawa eyes
-- line 767: 2026-08-11: try slit eyes without animation
-- line 775: 2026-08-11: Jawa eyes must glow, brighter at the centre
-- line 783: 2026-08-11: the Hutts do not look good yet
-- line 791: 2026-08-11: brightly coloured eyes with vertical slits
-- line 799: 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
-- line 809: 2026-08-11: Gamorreans need big jowls; their body shapes are cool
-- line 815: 2026-08-11: no blue cowboy hats; the Gand and the Hutts
-- line 823: 2026-08-11: which alien races look right, and the Gand's wrong eyes
-- line 831: 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
-- line 839: 2026-08-10: Jawa heads must not have horns or eye-stalks
-- line 847: 2026-08-10: eye colours are picked at random from several
-- line 853: 2026-08-10: Jawas are male, ink-black, with yellow, orange or amber eyes
-- line 863: 2026-08-10: the Jawas look correct and the humans animate
-- line 871: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
-- line 879: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
+- line 191: 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on (REPLACED)
+- line 199: 2026-12-25: the Rakatan face will be extremely challenging and important
+- line 205: 2026-12-25: prove the face methods on a few races first, humans included
+- line 211: 2026-12-25: the original Star Wars races already had parts that could be customised
+- line 217: 2026-12-25: facial animation and the repainting of the races become one work
+- line 223: 2026-12-25: each alien must look distinct from others of its species
+- line 229: 2026-12-25: the new faces do not support all asked methods of animation
+- line 235: 2026-12-25: each race's head needs separate parts to customise a character
+- line 241: 2026-12-25: the Ugnaught is shown with a beard that does not match
+- line 247: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
+- line 255: 2026-12-25: the Star Wars faces have permanent expressions; how can they be animated?
+- line 261: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
+- line 267: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
+- line 273: 2026-12-23: the eyes tell the truth, feelings included
+- line 281: 2026-12-23: Jawas are at home in the sun while robed
+- line 291: 2026-12-23: the old face mods leave now
+- line 301: 2026-12-23: Jawa eye lights are protective gems and move only like goggles
+- line 311: 2026-12-23: faces remember wounds and tiredness, for a while and for life
+- line 321: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
+- line 331: 2026-12-23: humans get new heads, hair, mustache, beard and makeup
+- line 341: 2026-12-23: eyes tell the truth about what somebody has in mind
+- line 351: 2026-12-23: faces in three styles: realistic, bigger eyes and mouths, whole head
+- line 363: 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
+- line 373: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+- line 381: 2026-12-22: a hood removes the Jawa daylight mood penalty
+- line 391: 2026-12-18: the Tusken's face is the mask; never unmasked
+- line 399: 2026-12-18: the Tribes look and sound like canon Tusken
+- line 407: 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
+- line 415: 2026-12-11: tar smoke too black, soot like mud, Grief has no face
+- line 423: 2026-12-05: the redraw of the alien species heads goes on again
+- line 433: 2026-12-04: the redraw of the alien heads and the Togruta's taller montrals stays paused
+- line 443: 2026-12-02: detailed eyes on the heads are uncertain; experiments with facial animation come first
+- line 451: 2026-12-02: strange alien heads with aligned facial animation could be stunning
+- line 457: 2026-11-13: the red coverings on a person in a blood pit look crude
+- line 463: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
+- line 471: 2026-10-21: our Jawa and the Gamorrean stay off the old face mod's skip list
+- line 479: 2026-10-20: the Ortolan's side-view ear is repainted shorter
+- line 485: 2026-10-20: centre a head on its skull, ignoring horns and ears
+- line 491: 2026-10-20: Draw head parts into the head, if attached parts bring trouble
+- line 499: 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
+- line 505: 2026-10-17: Klatooinian skin is slate blue-grey or olive and mud green
+- line 513: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 519: 2026-10-16: every colonist has a strange lacquer command, not so good
+- line 525: 2026-10-10: keep all the face mods for now, perhaps take them over
+- line 531: 2026-10-06: the pictures of the peoples are approved
+- line 537: 2026-09-30: eye protection from the sun, which the Jawa do not need
+- line 543: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
+- line 551: 2026-09-26: two cloth tiers against heat, no powered suit for Tusken
+- line 559: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+- line 567: 2026-09-25: A Jawa is never seen without a hood
+- line 573: 2026-09-25: Deepfire on personal objects lights a sphere around the wearer
+- line 581: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 587: 2026-09-25: a Jawa is never seen without a hood
+- line 593: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+- line 599: 2026-09-20: the Umbaran has greyish skin with a faint blue tone
+- line 605: 2026-09-20: the Chagrian has two shades of blue by choice
+- line 613: 2026-09-17: the Ugnaught has dull pink skin, as in the films
+- line 619: 2026-09-15: cosmetic genes need his permission because they may break animated faces
+- line 625: 2026-09-15: a canon library of our Star Wars races guides how they look
+- line 631: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
+- line 637: 2026-09-12: facial animation is protected and RunAndGun stays for now
+- line 645: 2026-09-08: own desert-wrap art is made and given to our races
+- line 653: 2026-09-02: drop the boring headbands
+- line 659: 2026-08-21: the Cerean hair matters are closed
+- line 665: 2026-08-15: Gand, Selkath and Chagrian have missing art
+- line 671: 2026-08-15: all the races look good enough for version 1
+- line 677: 2026-08-15: the Yoder Force Gremlin should have no hair, a version 2 fix
+- line 685: 2026-08-11: the glow of the Jawa eyes must more than double
+- line 691: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
+- line 697: 2026-08-11: Hutt eyes should be twice as large
+- line 703: 2026-08-11: the Gamorreans do not look great, and the Hutts have eyelashes
+- line 709: 2026-08-11: the eyes look great
+- line 717: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 723: 2026-08-11: the eyes are maybe half again too large
+- line 731: 2026-08-11: the pulse is too subtle and the eyes too large
+- line 739: 2026-08-11: a real blink rather than just a pulse
+- line 747: 2026-08-11: glowing eyes must be eyes, not broad orange light
+- line 755: 2026-08-11: Jawa eyes should really shine and maybe pulse
+- line 761: 2026-08-11: yes to glowing, pulsing Jawa eyes
+- line 769: 2026-08-11: try slit eyes without animation
+- line 777: 2026-08-11: Jawa eyes must glow, brighter at the centre
+- line 785: 2026-08-11: the Hutts do not look good yet
+- line 793: 2026-08-11: brightly coloured eyes with vertical slits
+- line 801: 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
+- line 811: 2026-08-11: Gamorreans need big jowls; their body shapes are cool
+- line 817: 2026-08-11: no blue cowboy hats; the Gand and the Hutts
+- line 825: 2026-08-11: which alien races look right, and the Gand's wrong eyes
+- line 833: 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
+- line 841: 2026-08-10: Jawa heads must not have horns or eye-stalks
+- line 849: 2026-08-10: eye colours are picked at random from several
+- line 855: 2026-08-10: Jawas are male, ink-black, with yellow, orange or amber eyes
+- line 865: 2026-08-10: the Jawas look correct and the humans animate
+- line 873: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
+- line 881: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
 
 ### 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
 
@@ -189,6 +189,8 @@ About: He was speaking of people's bodies beside the newly painted heads.
 typed, 2026-12-26, 3:06 PM PST, `S20261226T230613Z-48f5`; also in `art_and_look.md`
 
 ### 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on
+
+**REPLACED (that only facial animation goes on and the making of face pictures stops; the art of the faces and peoples is the next big work)** by his words of 2026-12-26, 6:01 PM PST, "clothing and hair show what they went through, faces show mood; wet, dusty, blown by wind".
 
 > Those images of human heads were embarassing. Work with facial animation right now only, and stop this art generation by itself. IT's not useful.
 
@@ -630,7 +632,7 @@ as the ledger recorded it, on the ticket SPECIES_CANON_LIBRARY_1, 2026-09-15, 4:
 
 > add this awesome concept to the game for the Wildsteam/Blackstar/Deep Tribe factions, as they all have a concept of respected hunting: Wyyyschokk fangs on a tribal pendant showing the bravery of the person. These should have social consequences for being worn by implying the person is quite brave (with those factions), and be a trade good elsewhere on planet regardless.
 
-as a design page recorded it, 2026-09-13, 1:00 PM PST, `doc:infrastructure/state/items/WYYYSCHOKK_FANG_PENDANT_1.md:3.w1`; also in `factions.md`, `trade_fuel_and_water.md`
+as a design page recorded it, 2026-09-13, 1:00 PM PST, `doc:infrastructure/state/items/WYYYSCHOKK_FANG_PENDANT_1.md:3.w1`; also in `factions.md`, `trade_fuel_and_water.md`, `creatures.md`, `biome_webwork.md`
 
 ### 2026-09-12: facial animation is protected and RunAndGun stays for now
 

@@ -1,47 +1,46 @@
 # His own words: graffiti
 
-36 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+35 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 46: 2026-12-16: factions remember insults, raiders paint lures, luminous marks, second looks
-- line 54: 2026-12-14: a painter's mark takes only the free wall beside another order
-- line 64: 2026-12-06: graffiti passes; even ugly marks are lovelier than the game's dirt
-- line 72: 2026-12-06: the offensive mark gave no social reaction and no health effect
-- line 80: 2026-12-06: drafted pawns are still affected by insults
-- line 88: 2026-12-06: a mark that should offend a colonist gave no offense
-- line 96: 2026-11-16: a scrawl looks worse than a tally and also inspects as uglier
-- line 106: 2026-11-14: a raider's mark left standing brings a sooner or bigger raid
-- line 116: 2026-11-14: graffiti also includes raiders' threats and marks for future attacks
-- line 126: 2026-11-08: every face-on mark must read at play zoom, not side scraps
-- line 136: 2026-11-07: not yet sure that the vandal scrawl is uglier than a tally
-- line 146: 2026-11-07: wall art gives too much free mood; trim and cap it
-- line 156: 2026-11-07: a painted mockery reads at play zoom by drips and hair colour
-- line 166: 2026-11-07: graffiti is social, more than an art display
-- line 172: 2026-11-07: sociopaths ignore graffiti, sensitive types feel more, clean freaks scrub
-- line 178: 2026-11-07: the Dark Vigil and other rites leave marks on walls
-- line 184: 2026-11-07: a god on a wall shows both Form and figure
-- line 190: 2026-11-07: rereading a mark repeats the mood daily, the opinion once
-- line 198: 2026-11-07: makers gain mood and fun; a mark affects at most daily
-- line 206: 2026-11-07: race personality traits come later; then revisit graffiti temperaments
-- line 214: 2026-11-07: the Aurebesh word maker is useful in many places of the game
-- line 220: 2026-11-07: Aurebesh on walls says real words, every one chosen
-- line 226: 2026-11-07: luminous pigments make graffiti shimmer, more beautiful and permanent
-- line 232: 2026-11-07: art skill decides beauty and mood; haters refuse to clean insults
-- line 238: 2026-11-07: graffiti social rules: reading, answers, gossip, visitors, cleaning
-- line 244: 2026-11-07: each faction paints its own symbols, Aurebesh scrawl and defacings
-- line 250: 2026-11-07: nearly anyone but the Empire might paint a starbird
-- line 256: 2026-11-07: paint dies with its wall
-- line 262: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
-- line 270: 2026-11-07: graffiti option D wins, with the wall top used too
-- line 278: 2026-11-07: graffiti sits on the wall in perspective, painted, not a sticker
-- line 284: 2026-10-22: graffiti lies on the floor cell but is drawn on the wall it faces
-- line 290: 2026-09-25: he picks options one and two for graffiti
-- line 298: 2026-09-09: the base Graffiti mod has urban punk style and ideoligion sigils
-- line 304: 2026-08-30: Jawas love graffiti, of all kinds
-- line 310: 2026-08-30: sacred, infuriating, amusing and beautiful graffiti
+- line 45: 2026-12-16: factions remember insults, raiders paint lures, luminous marks, second looks
+- line 53: 2026-12-14: a painter's mark takes only the free wall beside another order
+- line 63: 2026-12-06: graffiti passes; even ugly marks are lovelier than the game's dirt
+- line 71: 2026-12-06: the offensive mark gave no social reaction and no health effect
+- line 79: 2026-12-06: drafted pawns are still affected by insults
+- line 87: 2026-12-06: a mark that should offend a colonist gave no offense
+- line 95: 2026-11-16: a scrawl looks worse than a tally and also inspects as uglier
+- line 105: 2026-11-14: a raider's mark left standing brings a sooner or bigger raid
+- line 115: 2026-11-14: graffiti also includes raiders' threats and marks for future attacks
+- line 125: 2026-11-08: every face-on mark must read at play zoom, not side scraps
+- line 135: 2026-11-07: not yet sure that the vandal scrawl is uglier than a tally
+- line 145: 2026-11-07: wall art gives too much free mood; trim and cap it
+- line 155: 2026-11-07: a painted mockery reads at play zoom by drips and hair colour
+- line 165: 2026-11-07: graffiti is social, more than an art display
+- line 171: 2026-11-07: sociopaths ignore graffiti, sensitive types feel more, clean freaks scrub
+- line 177: 2026-11-07: the Dark Vigil and other rites leave marks on walls
+- line 183: 2026-11-07: a god on a wall shows both Form and figure
+- line 189: 2026-11-07: rereading a mark repeats the mood daily, the opinion once
+- line 197: 2026-11-07: makers gain mood and fun; a mark affects at most daily
+- line 205: 2026-11-07: race personality traits come later; then revisit graffiti temperaments
+- line 213: 2026-11-07: the Aurebesh word maker is useful in many places of the game
+- line 219: 2026-11-07: Aurebesh on walls says real words, every one chosen
+- line 225: 2026-11-07: luminous pigments make graffiti shimmer, more beautiful and permanent
+- line 231: 2026-11-07: art skill decides beauty and mood; haters refuse to clean insults
+- line 237: 2026-11-07: graffiti social rules: reading, answers, gossip, visitors, cleaning
+- line 243: 2026-11-07: each faction paints its own symbols, Aurebesh scrawl and defacings
+- line 249: 2026-11-07: nearly anyone but the Empire might paint a starbird
+- line 255: 2026-11-07: paint dies with its wall
+- line 261: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
+- line 269: 2026-11-07: graffiti option D wins, with the wall top used too
+- line 277: 2026-10-22: graffiti lies on the floor cell but is drawn on the wall it faces
+- line 283: 2026-09-25: he picks options one and two for graffiti
+- line 291: 2026-09-09: the base Graffiti mod has urban punk style and ideoligion sigils
+- line 297: 2026-08-30: Jawas love graffiti, of all kinds
+- line 303: 2026-08-30: sacred, infuriating, amusing and beautiful graffiti
 
 ### 2026-12-16: factions remember insults, raiders paint lures, luminous marks, second looks
 
@@ -274,12 +273,6 @@ About: He was picking from a sheet of ways to place graffiti on a wall.
 > Go with D. I was against touching the top of the wall, but the extra space does add something. I think we have a winner!
 
 as the ledger recorded it, on the ticket GRAFFITI_FINISH_RALPH_LOOP_PLAYS_FIRST, 2026-11-07, 8:09 AM PST, `ledger:OWNER:1794067751337277608:ownerSaid`; also in `art_and_look.md`
-
-### 2026-11-07: graffiti sits on the wall in perspective, painted, not a sticker
-
-> In GSS the spark of the cut powerline should follow the writhing edge of the cable. Right now it writhes around while the sparking portion stays in the center, a very strange look. Why in GSS did I see three separate cables coming out of a doorway to go to a single terminal node of conduit? There were multiple cables for no reason. Not power lines, just normal cables... that's not ok.
-
-as the ledger recorded it, on the ticket GSS_FINISH_RALPH_LOOP_WAITS_GAME_TURN, 2026-11-07, 1:34 AM PST, `ledger:OWNER:1794044096758671198:ownerSaid`; also in `art_and_look.md`
 
 ### 2026-10-22: graffiti lies on the floor cell but is drawn on the wall it faces
 

@@ -1,61 +1,63 @@
 # His own words: The road to the War Lab: Archon's offer, the Spire, the key, the bomb and the crater
 
-50 messages and card answers of the user, letter for letter, the newest first. `../the_road_to_the_war_lab.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+52 messages and card answers of the user, letter for letter, the newest first. `../the_road_to_the_war_lab.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 60: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
-- line 70: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
-- line 80: 2026-12-26: all three gentle ways to open the Chill stay
-- line 90: 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
-- line 100: 2026-12-26: a crew that refuses Archon goes free, and the offer stands
-- line 110: 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
-- line 120: 2026-12-26: three ends: take the star drive and wake the enemy, blow it up and stay, or the portal in the asteroids
-- line 130: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
-- line 140: 2026-12-26: how the world answers a settlement that the crew wiped out
-- line 150: 2026-12-26: one bomb only; the other ways to open the Chill remain
-- line 160: 2026-12-26: the bomb is Archon's own self-destruct device, a huge offer of trust
-- line 170: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
-- line 180: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
-- line 190: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
-- line 200: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
-- line 210: 2026-12-24: the War Lab's sleepers are first generation Rakatans: hostile, powerful, hateful
-- line 220: 2026-12-24: the War Lab wakes room by room, by warmth
-- line 230: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
-- line 236: 2026-12-01: when the Empire breaks into the War Lab, the crew can enter
-- line 246: 2026-11-02: the Cradle strike can be called until the wake, gate 4
-- line 252: 2026-11-02: the War Lab dive keeps its shape and is fixed
-- line 258: 2026-11-02: the Cradle strike ends it, with no breakout
-- line 264: 2026-11-02: blowing the lake does not light Route 6; heat and garrison only
-- line 270: 2026-11-02: ban eight holds for the biome map only, not the lab site
-- line 276: 2026-10-12: the breakout always starts; failed containment spreads reinfection
-- line 282: 2026-10-12: an ancient Rakatan Hyperdrive draws players inside; Utinni can leave
-- line 290: 2026-10-10: the Rust Cathedral wants revenge on the last Assailants
-- line 298: 2026-10-10: the war lab was built over the impact crater, then excavated
-- line 306: 2026-10-10: the War Lab stands over the Assailants' impact site
-- line 314: 2026-10-10: two terrible forces frozen in combat inside the lab
-- line 322: 2026-10-10: original Assailants in the War Lab can infect the planet again
-- line 328: 2026-10-10: the player decides, a breakout starts, then recover or fail
-- line 336: 2026-10-10: one building in the mountains, visible from the Scald's great lake
-- line 344: 2026-10-10: ship, Narrator and the map all tell that the lake opened
-- line 352: 2026-10-10: blowing up the lake early reveals the War Lab, draws Empire
-- line 358: 2026-10-10: the Cathedral's trust opens the Spire that holds the codes
-- line 364: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 372: 2026-09-27: The cask holds the guts of the dead sarlacc
-- line 378: 2026-09-27: the Empire can bomb open the War Lab and be overrun
-- line 386: 2026-09-27: the garden's beauty makes blowing it up a felt choice
-- line 394: 2026-09-27: several ways to the War Lab, by the player's path
-- line 402: 2026-09-27: a Junker drill makes an approach shaft to the War Lab
-- line 410: 2026-09-27: the Helix offers an oxygen bomb, an air fuel bomb
-- line 418: 2026-09-27: no player act bypasses the door, but the Empire fallback does
-- line 424: 2026-09-27: the dead sarlacc's guts can blow up the lake
-- line 432: 2026-09-12: the Cathedral cannot grant the command codes; the dark spire holds them
-- line 438: 2026-09-07: the War Lab lies beneath the propane lake on the night side
-- line 444: 2026-09-01: how the frozen dungeon thaws, and what its core is
-- line 452: 2026-08-30: a huge frozen complex that players thaw with an old core
-- line 458: date not recorded: the Spire is a thin black needle above the Scald
+- line 62: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
+- line 72: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
+- line 82: 2026-12-26: all three gentle ways to open the Chill stay
+- line 92: 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
+- line 102: 2026-12-26: a crew that refuses Archon goes free, and the offer stands
+- line 112: 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
+- line 122: 2026-12-26: three ends: take the star drive and wake the enemy, blow it up and stay, or the portal in the asteroids
+- line 132: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
+- line 142: 2026-12-26: how the world answers a settlement that the crew wiped out
+- line 152: 2026-12-26: one bomb only; the other ways to open the Chill remain
+- line 162: 2026-12-26: the bomb is Archon's own self-destruct device, a huge offer of trust
+- line 172: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 182: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
+- line 192: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 202: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
+- line 212: 2026-12-24: the War Lab's sleepers are first generation Rakatans: hostile, powerful, hateful
+- line 222: 2026-12-24: the War Lab wakes room by room, by warmth
+- line 232: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
+- line 238: 2026-12-01: when the Empire breaks into the War Lab, the crew can enter
+- line 248: 2026-11-02: the Cradle strike can be called until the wake, gate 4
+- line 254: 2026-11-02: the War Lab dive keeps its shape and is fixed
+- line 260: 2026-11-02: the Cradle strike ends it, with no breakout
+- line 266: 2026-11-02: blowing the lake does not light Route 6; heat and garrison only
+- line 272: 2026-11-02: ban eight holds for the biome map only, not the lab site
+- line 278: 2026-10-12: the breakout always starts; failed containment spreads reinfection
+- line 284: 2026-10-12: an ancient Rakatan Hyperdrive draws players inside; Utinni can leave
+- line 292: 2026-10-10: the Rust Cathedral wants revenge on the last Assailants
+- line 300: 2026-10-10: the war lab was built over the impact crater, then excavated
+- line 308: 2026-10-10: only the War Lab's Assailants can still reinfect the planet
+- line 316: 2026-10-10: the War Lab stands over the Assailants' impact site
+- line 324: 2026-10-10: two terrible forces frozen in combat inside the lab
+- line 332: 2026-10-10: the player decides, a breakout starts, then recover or fail
+- line 340: 2026-10-10: one building in the mountains, visible from the Scald's great lake
+- line 348: 2026-10-10: ship, Narrator and the map all tell that the lake opened
+- line 356: 2026-10-10: blowing up the lake early reveals the War Lab, draws Empire
+- line 362: 2026-10-10: the Cathedral's trust opens the Spire that holds the codes
+- line 368: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 376: 2026-09-27: The cask holds the guts of the dead sarlacc
+- line 382: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 390: 2026-09-27: the garden's beauty makes blowing it up a felt choice
+- line 398: 2026-09-27: several ways to the War Lab, by the player's path
+- line 406: 2026-09-27: a Junker drill makes an approach shaft to the War Lab
+- line 414: 2026-09-27: the Helix offers an oxygen bomb, an air fuel bomb
+- line 422: 2026-09-27: no player act bypasses the door, but the Empire fallback does
+- line 428: 2026-09-27: the dead sarlacc's guts can blow up the lake
+- line 436: 2026-09-12: the Cathedral cannot grant the command codes; the dark spire holds them
+- line 442: 2026-09-10: one big fleshy boom creature with sacks of explosive goo
+- line 450: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 456: 2026-09-01: how the frozen dungeon thaws, and what its core is
+- line 464: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
+- line 472: 2026-08-30: a huge frozen complex that players thaw with an old core
+- line 478: date not recorded: the Spire is a thin black needle above the Scald
 
 ### 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
 
@@ -303,6 +305,14 @@ About: He was speaking of the place where the Assailant struck and the ancient w
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/ASSAILANT_DUNGEON_BUILD_1.md:4.w1`; also in `deep_history.md`, `biome_the_chill.md`
 
+### 2026-10-10: only the War Lab's Assailants can still reinfect the planet
+
+About: He was speaking of the Assailants.
+
+> have effectively been neutralized by time and the slow efforts of the rust cathedral over millennia already … Except the original assailants left in the war lab. They remain fully armed and capable of reinfecting the entire planet just like before and starting it all over again.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/dungeons_arc_spec.md:87.w1`; also in `deep_history.md`, `biome_rust_cathedral.md`
+
 ### 2026-10-10: the War Lab stands over the Assailants' impact site
 
 About: He was speaking of the place where the Assailants came down, under the Chill.
@@ -318,12 +328,6 @@ About: Said of the first sight on entering the War Lab.
 > The environment should be of two terrible forces together. Horrible experiments frozen in progress against the Assailants, hideous mutations and adaptations the other way too. Two immoral forces locked in lethal combat, and an emergency system activation that froze the whole place a LONG time ago when containment was detected... but it was far too late.
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:34.0`; also in `deep_history.md`
-
-### 2026-10-10: original Assailants in the War Lab can infect the planet again
-
-> Except the original assailants left in the war lab. They remain fully armed and capable of reinfecting the entire planet just like before and starting it all over again.
-
-as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:33.0`; also in `deep_history.md`
 
 ### 2026-10-10: the player decides, a breakout starts, then recover or fail
 
@@ -435,6 +439,14 @@ as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:CampaignQuests/W
 
 as a design page recorded it, 2026-09-12, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:24.0`; also in `biome_rust_cathedral.md`
 
+### 2026-09-10: one big fleshy boom creature with sacks of explosive goo
+
+About: He was speaking of the exploding animals; only one stays, for the Assailant dungeon.
+
+> Keep one big reskin boom creature for the assailant dungeon, but redo it to be fleshy-based with sacks of explosive goo, and be done with them.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/goo_boom_commission.md:15.w1`; also in `creatures.md`
+
 ### 2026-09-07: the War Lab lies beneath the propane lake on the night side
 
 > The War Lab refers to the antipodal site beneath the propane lake on the night side, that's where the live assailants being studied trapped in the frozen wastes will happen.
@@ -448,6 +460,14 @@ About: Asked how the thaw of the Assailant dungeon starts, and which object is i
 > QuestNode + map trigger; Vanilla AIPersonaCore
 
 as the ledger recorded it, on the ticket ASSAILANT_DUNGEON_BUILD_1, 2026-09-01, 3:37 PM PST, `ledger:events:2026-09-01T22:37:11Z@3621:ownerSaid`; also in `deep_history.md`
+
+### 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
+
+About: He was speaking of the ship, once the Cradle; FDE are the Free Droid Enclaves.
+
+> remembers how to talk to the Rust Cathedral, only to discover it's been talking to the FDE and no longer trusts the Cradle.
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `doc:design/Jawa/worldbuilding/dungeons_arc_spec.md:252.w1`; also in `the_ship.md`, `biome_rust_cathedral.md`
 
 ### 2026-08-30: a huge frozen complex that players thaw with an old core
 
