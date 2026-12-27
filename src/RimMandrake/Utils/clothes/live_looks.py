@@ -75,14 +75,23 @@ def film(wearfile, tools, out, passes):
     call("jawa/calm_profile", action="arm", driver="hansolo")
     for sw in ("showStyles", "showLanguages", "lampShow"): sc("RM_Faces.RM_FacesMod", "Set", sw + "|false")
     call("jawa/set_fog", action="unfogAll"); call("jawa/fixed_sun", action="mode", mode="all")
-    if not (out / "people.json").exists():
-        face("Clear", "4|4|72|72"); ids = []
-        for row, z in ((PEOPLE, 10), (PEOPLE[:2], 24), (GAMES, 38)):
-            for w, (sex, head, hair, beard, body, skin) in enumerate(row):
-                t = face("Three", "|".join(("Colonist", sex, head, hair, beard, body, skin, "-", str(12 + 8 * w), str(z)))); say("three", body, t)
-                ids.append(re.search(r"ids=(\S+)", t)[1])
-        say(mine("ClothesStage", "Child", ",".join(ids[5:7]))); (out / "people.json").write_text(json.dumps(ids))
-    ids = json.loads((out / "people.json").read_text()); say(face("Clean", "film")); face("Noon", "27|10|11.25"); face("Go"); time.sleep(3)      # the camera is slow the first time
+    def stage(row, z):
+        result = []
+        for w, (sex, head, hair, beard, body, skin) in enumerate(row):
+            t = face("Three", "|".join(("Colonist", sex, head, hair, beard, body, skin, "-", str(12 + 8 * w), str(z))))
+            say("three", body, t)
+            result.append(re.search(r"ids=(\S+)", t)[1])
+        return result
+
+    people = out / "people.json"
+    if people.exists():
+        ids = json.loads(people.read_text())
+    else:
+        face("Clear", "4|4|72|72")
+        ids = stage(PEOPLE, 10) + stage(PEOPLE[:2], 24) + stage(GAMES, 38)
+        say(mine("ClothesStage", "Child", ",".join(ids[5:7])))
+        people.write_text(json.dumps(ids))
+    say(face("Clean", "film")); face("Noon", "27|10|11.25"); face("Go"); time.sleep(3)      # the camera is slow the first time
     for p in passes:
         which, paint, close = (p.split(":") + [""])[:3]; sc("RM_Faces.RM_FacesMod", "Set", "enabled|" + ("false" if paint == "plain" else "true"))
         say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|true", "plain": "true|true", "own": "false|false", "program": "false|true"}[paint]))
@@ -97,12 +106,20 @@ def film(wearfile, tools, out, passes):
             continue
         names = [s for s in rows if rows[s]["set"] == which or which == "all" and rows[s]["set"] in ("first", "rest")] or which.split(",")
         for s in names:
-            kid = rows[s]["set"] == "kids" or paint == "plain"; z = 38 if paint == "plain" else 24 if kid else 10
-            t = mine("ClothesStage", "Dress", ",".join(ids[7:] if paint == "plain" else ids[5:7] if kid else ids[:5]) + "|" + rows[s]["wear"])
+            kid = rows[s]["set"] == "kids"
+            if kid and paint == "plain" and len(ids) == 9:
+                ids.extend(stage(GAMES, 46))
+                say(mine("ClothesStage", "Child", ",".join(ids[9:11])))
+                people.write_text(json.dumps(ids))
+            if paint == "plain":
+                group, z = (ids[9:11], 46) if kid else (ids[7:9], 38)
+            else:
+                group, z = (ids[5:7], 24) if kid else (ids[:5], 10)
+            t = mine("ClothesStage", "Dress", ",".join(group) + "|" + rows[s]["wear"])
             if t.strip() != "dressed;": say(s, t)
             if paint != "own": time.sleep(.5 if paint == "painted" and rows[s]["set"] != "other" else 2.5)      # the program works on a second thread
-            views = [("play", 27, 11.25), ("near0", 18, 4.6), ("near1", 34, 4.6)] if not kid else [("near0", 18, 4.6)]
-            if close: views = [("play", 27, 11.25)] + [(f"close{i}", 14 + 8 * i, 2.1) for i in range(5)]
+            views = [("play", 27, 11.25), ("near0", 18, 4.6), ("near1", 34, 4.6)] if len(group) == 5 else [("near0", 18, 4.6)]
+            if close: views = [("play", 27, 11.25)] + [(f"close{i}", 14 + 8 * i, 2.1) for i in range(len(group))]
             for tag, x, size in views:
                 face("Noon", f"{x}|{z}|{size}"); face("Go"); time.sleep(.25); shot(f"{s}_{paint}_{tag}")
         say(mine("Wardrobe", "Looks", " "))

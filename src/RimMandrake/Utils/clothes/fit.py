@@ -332,7 +332,10 @@ def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "Painted
     return f"{n} pictures, {new} new"
 
 
-def both(slug, out): fit(slug, version(slug), out); painted_people(slug, out); print(slug, flush=True)
+def both(slug, out, v=None):
+    fit(slug, v or version(slug), out)
+    painted_people(slug, out)
+    print(slug, flush=True)
 
 
 if __name__ == "__main__":
@@ -341,6 +344,6 @@ if __name__ == "__main__":
     if a.install: print(install()); sys.exit()
     if a.slug == ["all"]:
         from multiprocessing import Pool
-        with Pool(8) as pool: pool.starmap(both, [(s, a.out) for s in LOOKS if s != "shirt_bare"], chunksize=1); sys.exit()
+        with Pool(8) as pool: pool.starmap(both, [(s, a.out, a.v) for s in LOOKS if s != "shirt_bare"], chunksize=1); sys.exit()
     for s in a.slug:
         print(s, " ".join(fit(s, a.v or version(s), a.out, g)), "painted people", painted_people(s, a.out, g))

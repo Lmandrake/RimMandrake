@@ -5,7 +5,7 @@
 
   PICTURES (Textures/RM_PaintedClothes against worn_looks.json, the list that census.py read from the game's Defs and pictures)
   1. Every worn look of the game and its five expansions is painted: each body, each side that the game itself has.
-  2. A picture has 512 x 512 pixels and something on it, and no thick black outline: the program itself finds no line to take off.
+  2. A picture has 512 x 512 pixels and something on it, and no thick black outline or evenly drawn dark border.
   3. A mask stands for every side of a garment and body, or for none (the game would lend one side's mask to another side).
   4. There is no picture that the game never asks for.
   PROGRAM (the production RM_Unline.cs, run by dotnet on drawings made here)
@@ -26,7 +26,7 @@ sys.path[:0] = [str(UTILS), str(UTILS / "clothes")]
 try:
     import numpy as np
     from PIL import Image, ImageDraw
-    from unline import unline, line_width, lum
+    from unline import DARK, unline, line_width, lum
     from scipy import ndimage as N
 except ImportError as e:
     print("UNMEASURED, not a pass or a fail:", e); sys.exit(2)
@@ -38,6 +38,24 @@ SIDES = ("south", "east", "north")
 def check(name, ok, detail=""):
     print(("ok    " if ok else "FAIL  ") + name + ("" if ok else "  " + str(detail)[:600]))
     if not ok: fails.append(name)
+
+
+def has_outline(a, inside):
+    dist = N.distance_transform_edt(inside)
+    ring = inside & (dist <= 1.5)
+    light = lum(a)
+    if (light[ring] < 20).mean() > .5:
+        return True
+    width, top = line_width(light, inside, dist)
+    if width == 0:
+        return False
+    # Painted straps and shaded folds can trigger the game heuristic. A drawn
+    # border separates the rim from brighter cloth by a nearly uniform band.
+    bright = inside & (light >= top + 50)
+    if not bright.any():
+        return False
+    low, high = np.percentile(N.distance_transform_edt(~bright)[ring], (10, 90))
+    return low >= 4 and high <= 26 and high <= 1.6 * low and (light[ring] <= DARK).mean() >= .9
 
 
 def pictures():
@@ -58,8 +76,8 @@ def pictures():
     for p in sorted(pics & want):
         a = np.asarray(Image.open(root / (p + ".png")).convert("RGBA")).astype(np.float32); inside = a[..., 3] > 127
         if a.shape != (512, 512, 4) or inside.sum() < 200: size.append(p); continue
-        ring = inside & (N.distance_transform_edt(inside) <= 1.5)
-        if (lum(a)[ring] < 20).mean() > .5: lined.append(p)
+        if has_outline(a, inside):
+            lined.append(p)
     check("512 x 512 with something on it", not size, size[:8]); check("no black outline", not lined, lined[:8])
 
 
@@ -88,6 +106,11 @@ def program():
             made[kind] = im, m = drawing(kind)
             for f, p in ((t / f"{kind}.raw", im), (t / f"{kind}.mask.raw", m.convert("RGBA"))):
                 f.write_bytes(struct.pack("<ii", *p.size) + p.tobytes())
+        portrait = Image.new("RGBA", (128, 256))
+        ImageDraw.Draw(portrait).rectangle((20, 20, 108, 236), fill=(200, 196, 190, 255),
+                                          outline=(0, 0, 0, 255), width=8)
+        for name, image in (("portrait", portrait), ("portrait.mask", Image.new("RGBA", portrait.size, (255, 0, 0, 255)))):
+            (t / f"{name}.raw").write_bytes(struct.pack("<ii", *image.size) + image.tobytes())
         win = windows_project_path(str(HERE / "Source/SelfTest/RimMandrakePaintedClothes.SelfTest.csproj"), whole_src=False)
         r = run_interop_captured([dotnet, "run", "--project", win, "-c", "Release", "--", rm_win("build", t.name)], capture_output=True, text=True)
         print(r.stdout.strip())
@@ -95,6 +118,8 @@ def program():
 
         def out(name):
             b = (t / name).read_bytes(); w, x, y = struct.unpack("<fii", b[:12]); return w, np.frombuffer(b[12:], np.uint8).reshape(y, x, 4).astype(float)
+        pw, pa = out("portrait.out"); _, pm = out("portrait.mask.out")
+        check("portrait image and mask fit within 256", pw > 0 and pa.shape == pm.shape == (256, 128, 4), (pw, pa.shape, pm.shape))
         im, m = made["drawn"]; w, a = out("drawn.out"); _, am = out("drawn.mask.out"); ref, rw, rm = unline(im, 256, form=.3, mask=m); ref = np.asarray(ref).astype(float)
         on = ref[..., 3] > 200; diff = np.abs(a - ref)[on][:, :3]
         check("the C# gives the twin's picture", abs(w - rw) < .6 and diff.mean() < 1.5 and np.percentile(diff, 99) < 12, (w, rw, diff.mean(), np.percentile(diff, 99)))

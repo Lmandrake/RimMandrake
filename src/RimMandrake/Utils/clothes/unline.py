@@ -35,7 +35,10 @@ def line_width(L, inside, dist):
     if not ring.any() or (L[ring] <= DARK).mean() < .5:
         return 0., 0.
     top = min(DARK, float(np.median(L[ring & (L <= DARK)])) + 30)      # a dark strap is lighter than the line round it, and stays
-    near = N.distance_transform_edt(~(inside & (L > top)))
+    bright = inside & (L > top)
+    if not bright.any():
+        return 0., 0.
+    near = N.distance_transform_edt(~bright)
     return float(np.percentile(near[ring & (L <= top)], 75)), top
 
 

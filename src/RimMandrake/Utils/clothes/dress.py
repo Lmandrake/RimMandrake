@@ -15,6 +15,7 @@ from looks import LOOKS
 from orders import VIEWS, WORK, garments
 P = Path(__file__).parent / "people"
 SKIN = dict(man=(222, 178, 142), shaved=(150, 104, 74), woman=(228, 186, 152))
+LAYERS = {layer: order for order, layer in enumerate(("OnSkin", "Middle", "Shell", "Belt", "Overhead", "EyeCover"))}
 
 
 def tint(im, rgb, mask=None):
@@ -30,8 +31,14 @@ def big(p): return Image.open(p).convert("RGBA").resize((512, 512), Image.LANCZO
 def person(spec, v, g, tex, game):
     who, wear = (spec.split(":") + [""])[:2]; who, body = who.split("/"); o = Image.new("RGBA", (512, 660))
     o.alpha_composite(tint(big(next(f for f in (P / d / f"{body}_{v}.png" for d in ("bodies_faces", "bodies")) if f.exists())), SKIN[who]), (0, 136)); hats, over = [], []; bald = False
+    worn = []
     for w in filter(None, wear.split("+")):
-        slug, _, c = w.partition("="); look = LOOKS[slug]; r = g[look["name"]]; b = body if body in r["pictures"] else next(iter(r["pictures"]))
+        slug, _, c = w.partition("=")
+        look = LOOKS[slug]
+        worn.append((look, g[look["name"]], c))
+    for look, r, c in sorted(worn, key=lambda item: max(
+            (LAYERS.get(layer, -1) for layer in item[1].get("layers", [])), default=-1)):
+        b = body if body in r["pictures"] else next(iter(r["pictures"]))
         if v not in r["pictures"][b]: continue
         f = Path(r["pictures"][b][v]["file"]) if game else Path(tex) / f"{r['path']}{'_' + b if b else ''}_{v}.png"
         own = Path(tex) / "OnPaintedBodies" / f.relative_to(tex) if not game else f

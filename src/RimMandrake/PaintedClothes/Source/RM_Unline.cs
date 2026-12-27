@@ -118,7 +118,7 @@ namespace RimMandrake.PaintedClothes
                 result.Mask = new Picture(w, h, p);
             }
             // A small drawing is worked on at twice its size and then kept at 256: a person on the map is never drawn larger.
-            while (result.Image.W > 256 && big <= 256)
+            while (Math.Max(result.Image.W, result.Image.H) > 256 && big <= 256)
             {
                 result.Image = Half(result.Image, true);
                 if (result.Mask != null) result.Mask = Half(result.Mask, false);

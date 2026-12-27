@@ -120,7 +120,7 @@ namespace RimMandrake.PaintedClothes
             if (path.NullOrEmpty() || path.StartsWith(Ours) || path.StartsWith(Made)) return;
             try
             {
-                Garment g = Of(path, rec.graphic.Shader, apparel?.Wearer);
+                Garment g = Of(path, apparel?.Wearer);
                 if (g.State != State.Painted && g.State != State.LinesOff) return;
                 Shader shader = rec.graphic.Shader;
                 if (g.State == State.Painted && !forStatue) shader = g.Mask ? ShaderDatabase.CutoutComplex : ShaderDatabase.Cutout;
@@ -136,7 +136,7 @@ namespace RimMandrake.PaintedClothes
             }
         }
 
-        private static Garment Of(string path, Shader shader, Pawn wearer)
+        private static Garment Of(string path, Pawn wearer)
         {
             if (garments.TryGetValue(path, out Garment g))
             {
@@ -148,7 +148,7 @@ namespace RimMandrake.PaintedClothes
                 g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null),
                     Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
             else if (PaintedClothesSettings.takeLinesOff && (owner == null || !PaintedClothesSettings.leftAlone.Contains(owner.PackageId)))
-                g = Start(path, shader, wearer);
+                g = Start(path, wearer);
             else g = new Garment { State = State.AsDrawn };
             garments[path] = g;
             return g;
@@ -178,18 +178,18 @@ namespace RimMandrake.PaintedClothes
             return null;
         }
 
-        private static Garment Start(string path, Shader shader, Pawn wearer)
+        private static Garment Start(string path, Pawn wearer)
         {
             string made = Made + version + "/" + path;
             if (Sides.Any(s => Mine.ContainsKey(made + s))) return new Garment { State = State.LinesOff, Path = made };      // made before a switch went off and on
-            bool masks = shader.SupportsMaskTex();
             var side = new List<string>(); var image = new List<Picture>(); var mask = new List<Picture>();
             foreach (string s in Sides)
             {
                 Texture2D t = Tex(path + s);
                 if (t == null) continue;
                 side.Add(s); image.Add(Read(t));
-                Texture2D m = masks ? Tex(path + s + "m") : null;
+                // The path is shared by callers using different shaders.
+                Texture2D m = Tex(path + s + "m");
                 mask.Add(m == null ? null : Read(m));
             }
             if (side.Count == 0) return new Garment { State = State.AsDrawn };

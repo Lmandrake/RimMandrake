@@ -33,13 +33,15 @@ namespace RimMandrake.PaintedClothes
         public static ModContentPack Pack;
         private Vector2 scroll;
         private float height = 600f;
-        private bool valuesMoved;
+        private float pendingFold, pendingRound;
         private List<ModContentPack> wardrobes;
 
         public PaintedClothesMod(ModContentPack content) : base(content)
         {
             Pack = content;
             GetSettings<PaintedClothesSettings>();
+            pendingFold = PaintedClothesSettings.fold;
+            pendingRound = PaintedClothesSettings.round;
         }
 
         public override string SettingsCategory() => "RimMandrake Painted Clothes";
@@ -56,7 +58,7 @@ namespace RimMandrake.PaintedClothes
             var l = new Listing_Standard { maxOneColumn = true };
             l.Begin(view);
             bool painted = PaintedClothesSettings.painted, lines = PaintedClothesSettings.takeLinesOff;
-            float fold = PaintedClothesSettings.fold, round = PaintedClothesSettings.round; int alone = PaintedClothesSettings.leftAlone.Count;
+            int alone = PaintedClothesSettings.leftAlone.Count;
             l.CheckboxLabeled("Painted clothes", ref PaintedClothesSettings.painted,
                 "The clothes, armour, hats and packs of the base game and its expansions wear our painted pictures. A mod that brings its own "
                 + "pictures for them goes first. Off = the game's own drawings. Takes effect at once.");
@@ -67,15 +69,15 @@ namespace RimMandrake.PaintedClothes
                 + "Off = as drawn. Takes effect at once.");
             if (PaintedClothesSettings.takeLinesOff)
             {
-                l.Label("Folds where inner lines were: " + PaintedClothesSettings.fold.ToStringPercent());
-                PaintedClothesSettings.fold = Mathf.Round(l.Slider(PaintedClothesSettings.fold, 0f, 1f) * 20f) / 20f;
-                l.Label("Round shade: " + PaintedClothesSettings.round.ToStringPercent());
-                PaintedClothesSettings.round = Mathf.Round(l.Slider(PaintedClothesSettings.round, 0f, .6f) * 20f) / 20f;
+                l.Label("Folds where inner lines were: " + pendingFold.ToStringPercent());
+                pendingFold = Mathf.Round(l.Slider(pendingFold, 0f, 1f) * 20f) / 20f;
+                l.Label("Round shade: " + pendingRound.ToStringPercent());
+                pendingRound = Mathf.Round(l.Slider(pendingRound, 0f, .6f) * 20f) / 20f;
                 l.Label("New values show when you close this window.");
                 if (l.ButtonText("Back to the first values"))
                 {
-                    PaintedClothesSettings.fold = PaintedClothesSettings.FoldDefault;
-                    PaintedClothesSettings.round = PaintedClothesSettings.RoundDefault;
+                    pendingFold = PaintedClothesSettings.FoldDefault;
+                    pendingRound = PaintedClothesSettings.RoundDefault;
                 }
                 if (Wardrobes.Count > 0)
                 {
@@ -95,7 +97,6 @@ namespace RimMandrake.PaintedClothes
             height = l.CurHeight + 20f;
             l.End();
             Widgets.EndScrollView();
-            valuesMoved |= fold != PaintedClothesSettings.fold || round != PaintedClothesSettings.round;
             if (painted != PaintedClothesSettings.painted || lines != PaintedClothesSettings.takeLinesOff || alone != PaintedClothesSettings.leftAlone.Count)
                 Wardrobe.Changed(false);
         }
@@ -103,9 +104,11 @@ namespace RimMandrake.PaintedClothes
         // The window closes. The program makes its pictures again once, and not at every step of a slider.
         public override void WriteSettings()
         {
+            bool valuesMoved = pendingFold != PaintedClothesSettings.fold || pendingRound != PaintedClothesSettings.round;
+            PaintedClothesSettings.fold = pendingFold;
+            PaintedClothesSettings.round = pendingRound;
             base.WriteSettings();
-            if (!valuesMoved) return;
-            valuesMoved = false; Wardrobe.Changed(true);
+            if (valuesMoved) Wardrobe.Changed(true);
         }
     }
 }
