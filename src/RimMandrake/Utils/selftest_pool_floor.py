@@ -288,19 +288,22 @@ def t_pool_reuse_sheds_the_clone():
     warm = root / "warm-spare"
     c.rename(warm)
     dest = root / "next"
-    saved = warm / "Transient" / "modcheck"
-    saved.chmod(0o555)
-    try:
-        # Git's clean runs for real. The fixture supplies the idle clone and its fetched state.
-        with patch.object(sc, "pool_root", return_value=root), patch.object(sc, "pool_state_files", return_value=[]), \
-                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
-                patch.object(sc, "clone_of_this_repo", return_value=True), patch.object(sc, "refresh"), \
-                patch.object(sc, "git"), patch.object(sc, "set_identity"):
-            reused = sc.pool_reuse(dest)
-            check(reused is None and warm.is_dir() and not dest.exists(),
-                  "pool-reuse-sheds-the-clone: a cleanup failure restores the warm clone and refuses reuse")
-    finally:
-        (saved if warm.is_dir() else dest / "Transient" / "modcheck").chmod(0o755)
+    real_run = subprocess.run
+    failed_clean = []
+
+    def fail_clean(argv, *args, **kwargs):
+        if argv[:2] == ["git", "clean"] and kwargs.get("cwd") == dest:
+            failed_clean.append(dest)
+            return subprocess.CompletedProcess(argv, 1, "", "fixture cleanup failure")
+        return real_run(argv, *args, **kwargs)
+
+    with patch.object(sc, "pool_root", return_value=root), patch.object(sc, "pool_state_files", return_value=[]), \
+            patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
+            patch.object(sc, "clone_of_this_repo", return_value=True), patch.object(sc, "refresh"), \
+            patch.object(sc, "git"), patch.object(sc, "set_identity"), patch.object(sc.subprocess, "run", fail_clean):
+        reused = sc.pool_reuse(dest)
+    check(failed_clean == [dest] and reused is None and warm.is_dir() and not dest.exists(),
+          "pool-reuse-sheds-the-clone: a cleanup failure restores the warm clone and refuses reuse")
 
 
 def t_pool_reuse_respects_an_item_named_by_the_old_path():
