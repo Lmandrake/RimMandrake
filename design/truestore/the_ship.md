@@ -75,6 +75,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - "Every great part counts" toward the three, ancient and modern alike, a plain big gun too. So every ship ends up different, and most players never see most of the parts in one game. (Card of 2026-12-26) [HISWORDS:4038]
 - The Sinking is a kept great part: "Yes, in sand only". The ship pushes the sand aside and settles to its rim, and the Empire's probes see only dunes, so it hides the ship. It cannot launch until it has dug itself out. (Card of 2026-12-26) [HISWORDS:4039]
 - The carbon freezing chamber was "A Hutt's". A Hutt keeps frozen enemies on the wall and will want it back. (Card of 2026-12-26) [HISWORDS:4040]
+- A whole turbolaser stolen from an Imperial base is "a great part like the others": "it takes one of the ship's three places if it stays aboard". It is one of three ways to that cannon; a clan can also build one on the ground round a heart from a wreck, or find one and repair it. He typed "1+2+4". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4056]
 - OPEN, his to design: which further great parts there are. The open proposals are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; the kept and the refused, with his reasons, are in `GREAT_PARTS_KEPT_AND_REFUSED.md` beside it. Read that page before proposing one. [ANSWERS:32]
 - OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]
 

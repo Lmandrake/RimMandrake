@@ -634,6 +634,41 @@
    }
   },
   {
+   "statement": "Two things decide a fight with a great beast, by his typed \"1+3\" on a card of 2026-12-27. The hide: \"with the wrong weapon you shoot almost for ever; with the right one the fight is short\" (slug guns, mines, the ship's gun). And the size: \"Twice the size is about three times the fight, with any weapon.\" His older ruling that health follows weight is set aside. The great hides also stop a lightsaber, which cuts all other life (`technology_and_arms.md`). [HISWORDS:4057] [HISWORDS:4059]",
+   "sources": {
+    "HISWORDS:4057": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#1\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+3\", \"question\": \"FIGHTING A HUGE BEAST. You wrote: \\\"A whale sincerely never notices a human with a dagger. Never.\\\" Three sets of rules were worked out for the great beasts, such as the krayt dragon.  What decides such a fight?\", \"options\": [[\"The hide decides (Recommended)\", \"Why: with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs. Costs: a new player can waste a whole fight before learning this. Recommended because only here is the dagger never noticed.\"], [\"Only its health counts\", \"Why: any weapon kills anything in the end. Gives: easy to understand, and six colonists with rifles can win. Costs: great beasts become long, dull targets, and it goes against your words.\"], [\"Bigger means far tougher\", \"Why: every giant is an event. Twice the size is about three times the fight, with any weapon. Costs: it sets aside your ruling that health follows weight, and the right weapon hardly matters.\"], [\"Soft spots decide\", \"Why: skill beats firepower. The hide stops nearly everything, but the eyes, the mouth or the belly can be hit up close. Gives: brave, foolish Jawa. Costs: the most work, and hard to show clearly in this game.\"]], \"subjects\": [\"creatures\", \"technology_and_arms\"], \"about\": \"great beasts: the hide decides, and bigger means far tougher\"}"
+     ]
+    },
+    "HISWORDS:4059": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#3\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+2+4\", \"question\": \"THE LIGHTSABER. Nobody can make one, and by your lore it cuts everything people wear. The game now has 16 kinds, most of them weaker than a good vibroblade, and a dragon's hide stops nearly every swing. How strong should it be?\", \"options\": [[\"One blade that cuts all life (Recommended)\", \"Why: many handles and colors, one terrible blade. Whoever finds one and dares to stand beside a dragon can win. Costs: a raider who carries one is a disaster for you. Recommended because it should be the most violent thing a person can hold.\"], [\"One blade, but great hides stop it\", \"Why: the great beasts stay beyond any single person. Gives: a legend with a limit. Costs: the lightsaber loses a little of its terror.\"], [\"Keep the 16 kinds\", \"Why: more to collect, and it matches your answer that each gun keeps its own strength. Costs: most of them stay weak, which is wrong for this weapon, unless all are raised.\"], [\"Deadly, also to an untrained hand\", \"Why: your lore has no Force powers, so a Jawa who swings one may cut off its own arm. Gives: dark comedy and a real choice. Costs: a new accident to build, and some players will be angry.\"]], \"subjects\": [\"technology_and_arms\", \"creatures\"], \"about\": \"one lightsaber that cuts life, great hides stop it, deadly to an untrained hand\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's guess; no words of his join the two): \"The giant Krayt dragon stays as it is\" speaks of its look, size and ways. How many shots it takes follows the answer of 2026-12-27. [YWORDS:117-118] [HISWORDS:4057]",
+   "sources": {
+    "YWORDS:117-118": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-02 05:33Z (ledger, SANDWORM_MYTHOS_BUILD_1): \"Keep the giant Krayt dragon just as it is, but create a NEW",
+      "  massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment.\""
+     ]
+    },
+    "HISWORDS:4057": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#1\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+3\", \"question\": \"FIGHTING A HUGE BEAST. You wrote: \\\"A whale sincerely never notices a human with a dagger. Never.\\\" Three sets of rules were worked out for the great beasts, such as the krayt dragon.  What decides such a fight?\", \"options\": [[\"The hide decides (Recommended)\", \"Why: with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs. Costs: a new player can waste a whole fight before learning this. Recommended because only here is the dagger never noticed.\"], [\"Only its health counts\", \"Why: any weapon kills anything in the end. Gives: easy to understand, and six colonists with rifles can win. Costs: great beasts become long, dull targets, and it goes against your words.\"], [\"Bigger means far tougher\", \"Why: every giant is an event. Twice the size is about three times the fight, with any weapon. Costs: it sets aside your ruling that health follows weight, and the right weapon hardly matters.\"], [\"Soft spots decide\", \"Why: skill beats firepower. The hide stops nearly everything, but the eyes, the mouth or the belly can be hit up close. Gives: brave, foolish Jawa. Costs: the most work, and hard to show clearly in this game.\"]], \"subjects\": [\"creatures\", \"technology_and_arms\"], \"about\": \"great beasts: the hide decides, and bigger means far tougher\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A very large creature does not care for a thin wall: it goes through it and damages it, and a free-standing wall without a roof breaks more easily than a roofed one. A wall as thick as the creature holds it, and so does a passage through a mountain. A gap at least half its width slows it and does not stop it; it steps over a narrow trench. (2026-10-18) [HISWORDS:1917]",
    "sources": {
     "HISWORDS:1917": {

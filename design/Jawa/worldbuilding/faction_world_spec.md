@@ -75,7 +75,7 @@ dossiers — and stays 12.
 | 6 | **Wildsteam Clan** | **Rroowaak** *(Wookiee)* | authored | 4 | +35 | No |
 | 7 | **Deepwater Compact** | **Neris Cal** *(Mon Calamari)* | authored | 5 | +10 | No |
 | 8 | **Geonosian Foundry Hive** | **Korrik the Shaper** *(Geonosian)* | authored | 5 | −100 | No |
-| 9 | **Ascendant Helix** | **Director Ko Saiyan** *(Kaminoan)* | 🔴 **AUTHORED** — `Ancients` is impossible | 3 | 0 | No |
+| 9 | **Ascendant Helix** | **Director Ko Saiyan** *(Arkanian: owner card 2026-12-27)* | 🔴 **AUTHORED** — `Ancients` is impossible | 3 | 0 | No |
 | 10 | **Blackstar Company** | **Jaxen Marr** *(Mandalorian)* | **vanilla `Pirate`**, beefed up | 4 | −10 | No |
 | 11 | **Jawa Trade Moot** | **Kiknik the Wealthy** *("leads")* | authored | 7 | **+40, capped +74** | No |
 | 12 | **the Junkers** | **Tarn Vox the Brutal** | authored | 8 | −90 | No — bribable |
@@ -123,7 +123,7 @@ it. The hive remains as a creature in the world.
 | **Wildsteam Clan** | **Elder** | **Elder Rroowaak** | Wookiee |
 | **Deepwater Compact** | **High Warden** | **High Warden Neris Cal** | Mon Calamari |
 | **Geonosian Foundry Hive** | **Archduke** | **Archduke Korrik the Shaper** | Geonosian |
-| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Kaminoan |
+| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Arkanian (owner card 2026-12-27; Kaminoan before) |
 | **Blackstar Company** | **Captain** | **Captain Jaxen Marr** | Mandalorian |
 | **Jawa Trade Moot** | **First Bargainer** | **First Bargainer Kiknik the Wealthy** | Jawa |
 | **the Junkers** | **Scraplord** | **Scraplord Tarn Vox the Brutal** | — |

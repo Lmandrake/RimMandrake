@@ -153,7 +153,7 @@ words: *"If you will not share your wisdom and power, then I will learn from
 what destroyed you."* They buy every antiquity offered, paying MORE for
 unread pieces (a child would want the reading), brute-forcing a canon
 engineered to resist exactly that. Containment response is a standing pawn
-group. Escaped Assets are hunted alive. **The Overdrive** [owner 2026-09-06,
+group. Escaped Assets are hunted alive. The Director is an Arkanian [owner card 2026-12-27]. **The Overdrive** [owner 2026-09-06,
 `OCULAR_OVERDRIVE_SITE_1`]: their in-faction name for the Contagion and their
 program at the **Ashfall Research Base**
 (`worldbuilding/ashfall_research_base.md`; on the Forge, outside the Spire that they try to enter [owner 2026-12-26]) — actively modifying the weapon to
@@ -207,7 +207,7 @@ hidden; no settlements, no diplomacy, no ideo.
 
 - Inter-faction hostilities named in dossiers (Homestead↔Tribes, Wildsteam↔
   Hutt, Moot↔Junkers, etc.) show on the clan's own ground, and helping one side
-  cools its enemy; the result is shown before the player acts [owner card 2026-12-23].
+  cools its enemy; the result is shown before the player acts [owner card 2026-12-23]. They always fight when they meet there [owner card 2026-12-27].
 - Leader TITLES must be written onto each ideo (def titles are invisible —
   ideo overrides def, 36 of 37 measured); override all twelve
   [ruled 2026-08-22].

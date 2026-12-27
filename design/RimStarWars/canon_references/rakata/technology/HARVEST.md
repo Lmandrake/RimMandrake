@@ -22,7 +22,7 @@ Proposals of ours, not source facts. Each is worked out in the last section.
 4. **Energy cubes.** Small bronze cubes with yellow lamps that only Rakatan works can drink. They are the key, the battery and the trade good of the ruins.
 5. **The steward that takes you for slaves.** A guardian at a ruin door that tries dead slave languages until someone answers, and then enforces its makers' rules on your people.
 
-## Four clashes that run through many entries
+## Four clashes that run through many entries (settled by his card of 2026-12-27: "Yours, with a hint of the Force": our game's side wins in all four, with a wink of the Force once or twice in a line that nobody aboard understands)
 
 | the sources say | our game says | where |
 |---|---|---|

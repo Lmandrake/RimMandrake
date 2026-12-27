@@ -861,6 +861,17 @@
    }
   },
   {
+   "statement": "A whole turbolaser stolen from an Imperial base is \"a great part like the others\": \"it takes one of the ship's three places if it stays aboard\". It is one of three ways to that cannon; a clan can also build one on the ground round a heart from a wreck, or find one and repair it. He typed \"1+2+4\". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4056]",
+   "sources": {
+    "HISWORDS:4056": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#4\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"1+2+4\", \"question\": \"THE GIANT GROUND CANNON. A turbolaser is a cannon made for warships. You once ruled that a ship's weapon can never be bought. Your later list of defenses lets a clan build one on the ground. How does a clan get one?\", \"options\": [[\"Build it round a salvaged heart (Recommended)\", \"Why: it asks for work and for a find. The clan makes the frame, and each cannon needs one part that only a wreck gives. Costs: one new part to make and place in wrecks. Recommended because it can never simply be bought, and it is very Jawa.\"], [\"Only find and repair one\", \"Why: your first ruling wins, and every cannon has a history. Costs: the clan's strongest defense depends on luck.\"], [\"Build it freely, on the ground only\", \"Why: a rich clan gets a clear goal. Gives: the least work. Costs: the arms race you do not want comes closer.\"], [\"Steal a whole one\", \"Why: it is a great part like the others. An Imperial base has it, and the ship must carry it off. Gives: a big raid with a prize. Costs: it takes one of the ship's three places if it stays aboard.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\"], \"about\": \"a turbolaser is built round a salvaged heart, found and repaired, or stolen whole\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "OPEN, his to design: which further great parts there are. The open proposals are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; the kept and the refused, with his reasons, are in `GREAT_PARTS_KEPT_AND_REFUSED.md` beside it. Read that page before proposing one. [ANSWERS:32]",
    "sources": {
     "ANSWERS:32": {

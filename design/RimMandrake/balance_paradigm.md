@@ -189,7 +189,7 @@ escapable by terrain.
 - **Leather is anti-claw, not anti-blaster.** It should be genuinely good against
   melee and teeth, and near-worthless against energy weapons.
 - **Advanced armour ≈ 5 shots to kill** from a standard blaster. That is a
-  contract, and it is what makes armour worth the industry to make.
+  contract, and it is what makes armour worth the industry to make. Since 2026-12-27 each gun keeps its own strength (owner card), so the contract speaks of a typical blaster.
 - This gives materials *identity*: you dress for the wildlife or you dress for
   the war, and being wrong is a real mistake. Uniform damage reduction produces
   one correct answer and no decisions.

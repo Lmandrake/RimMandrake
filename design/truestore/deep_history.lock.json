@@ -610,6 +610,28 @@
    }
   },
   {
+   "statement": "Where the Star Wars books and games clash with this story, he picked \"Yours, with a hint of the Force\". In the sources the ruins mend themselves, the machines run on the Force, archives explain everything, and the cruelty is known from the start. Here \"metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were\". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4050]",
+   "sources": {
+    "HISWORDS:4050": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hint of the Force is \"a wink, once or twice, in a line that nobody aboard understands\". OPEN: which lines, and who says them. None is written. (The same card.) [HISWORDS:4050]",
+   "sources": {
+    "HISWORDS:4050": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:85-88]",
    "sources": {
     "HIST:85-88": {

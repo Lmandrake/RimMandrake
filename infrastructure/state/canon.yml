@@ -1229,7 +1229,7 @@ turrets:
     meant to be awesome: 3x3 = 81x, 5x5 = 625x, 7x7 = 2401x. Forms of harm per
     design/Jawa/worldbuilding/setting_physics.md; measured per-family anchors
     recorded in turret_register.json (anchors key). Living turrets and gravitic
-    shockwave pieces have no honest anchor - scaled by fiat when normalized.
+    shockwave pieces have no honest anchor - scaled by fiat when normalized. How a clan gets a turbolaser: arms_rulings_2026_12_27, at the end of this file.
   official_roster:
     - AA_BlackDefiler
     - AA_FoamBelcher
@@ -1326,7 +1326,7 @@ weapons:
     EMPLACEMENTS = Imperial anti-ship tech; ion PERSONAL ARMS = the Jawa
     innovation and identity (JawaIonWeapons). Both ion turrets on the canon
     roster are assigned to the Galactic Empire on this basis
-    (turret_register.json).
+    (turret_register.json). His rulings of 2026-12-27 on all weapons: arms_rulings_2026_12_27, at the end of this file.
 research_tree:
   shape_ruled: true
   shape_src: >
@@ -2414,3 +2414,30 @@ planetary_wind:
     - "the wind of a place never changes direction (terminator_sea.md and the Stillsand sheets, before 2026-12-24); only the average never does"
     - "one cell: day-side air flows to the night side aloft and returns along the ground (weather_suite_deep_design.md section 4, before 2026-11-30)"
     - "a locked wind blows away from the sun, along the shadows (the default of MovingDunes DuneWindBearing.cs; no biome def sets the reverse, measured 2026-11-30)"
+arms_rulings_2026_12_27:
+  src: >
+    Owner, question cards of 2026-12-27, 12:32 to 1:12 AM PST. An option that he picked carries the card's words, not his own; "typed" means that he
+    wrote the numbers of the options that he joined. Whole, with what follows: /home/mandrake/hansolo/concepts/Arms/ANSWERS.md.
+  each_gun_its_own_strength: >
+    Picked: "Each gun keeps its own strength". He passed over "Yes, one bolt is one bolt" and three classes. The law of one or two shots for a bare person
+    and five against advanced armour then speaks of a typical blaster (an agent's reading).
+  named_guns: 'Picked: "Trophies, not weapons": "They hang on a wall, please the crew, and draw their old owners."'
+  guns_from_outside_star_wars: >
+    Picked: "Only the Junkers' guns". Charge rifles, laser guns and the giant minigun go. That machines keep the guns built into them is an agent's reading.
+  ground_turbolaser: >
+    Typed: "1+2+4": build it round a heart that only a wreck gives; or find one and repair it; or steal a whole one from an Imperial base, which takes one
+    of the ship's three places if it stays aboard. Never built freely, never bought. The Def names it touches: OuterRim_Turbolaser,
+    OuterRim_HeavyTurbolaser, OuterRim_HeavyImperialTurbolaser, OuterRim_AnaxesTurret (the list is an agent's).
+  great_beasts: >
+    Typed: "1+3": "The hide decides" and "Bigger means far tougher" ("Twice the size is about three times the fight, with any weapon").
+    It sets aside his ruling of 2026-09-05 that health follows mass.
+  yayos_combat: 'Picked: "It goes, we rebuild its animations". Card C14 of the mod audit is closed.'
+  lightsaber: >
+    Typed: "1+2+4": one blade with many handles and colors that cuts all life; great hides stop it; deadly also to an untrained hand.
+    Read as: all life except the great hides.
+  rakata_against_star_wars_sources: >
+    Picked: "Yours, with a hint of the Force": his story wins on self-mending ruins, the Force, archives and the known cruelty; a wink once or twice.
+  helix_director_species: 'Picked: "An Arkanian".'
+  feuds_on_the_clans_land: 'Picked: "Yes, always": enemies who meet there always fight.'
+  raiders_paid_off: 'Picked: "A truce you can break by order".'
+  sparks_from_pyres_and_effigies: 'Picked: "Yes, both": they throw sparks that can light new fires.'

@@ -30,6 +30,13 @@
    "changed": [
     "design/Jawa/reconciled_lore/04_factions.md"
    ]
+  },
+  {
+   "at": "2026-12-27T09:27:23Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/04_factions.md",
+    "design/Jawa/worldbuilding/faction_world_spec.md"
+   ]
   }
  ],
  "statements": [
@@ -204,13 +211,24 @@
      "text": [
       "- Inter-faction hostilities named in dossiers (Homestead↔Tribes, Wildsteam↔",
       "  Hutt, Moot↔Junkers, etc.) show on the clan's own ground, and helping one side",
-      "  cools its enemy; the result is shown before the player acts [owner card 2026-12-23]."
+      "  cools its enemy; the result is shown before the player acts [owner card 2026-12-23]. They always fight when they meet there [owner card 2026-12-27]."
      ]
     },
     "FANSWERS:13": {
      "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
      "text": [
       "4. ENEMIES AT YOUR DOOR (same card). Picked: \"Both\": you see the feud on your ground, and helping one cools its enemy. The result is shown before you act."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two peoples who hate each other always fight when they meet on the clan's land, guests too: \"Yes, always\". \"Costs: you can lose guests and goods to a quarrel that is not yours.\" He passed over \"Words first, then maybe shots\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4051]",
+   "sources": {
+    "HISWORDS:4051": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#3\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yes, always (Recommended)\", \"question\": \"ENEMIES MEET ON YOUR LAND. Visitors from two peoples who hate each other can arrive at your camp on the same day. An older page says feuds exist only in the stories. On December 23 you answered \\\"Both\\\": the feud is felt on your land and you can take a side. The game now makes them shoot at each other. Is that right every time?\", \"picked\": [[\"Yes, always (Recommended)\", \"Why: the world is alive, and a battle can break out in your yard. Gives: loot, danger and stories. Costs: you can lose guests and goods to a quarrel that is not yours. Recommended because it is your later answer, and it is already built.\"]], \"options\": [[\"Yes, always (Recommended)\", \"Why: the world is alive, and a battle can break out in your yard. Gives: loot, danger and stories. Costs: you can lose guests and goods to a quarrel that is not yours. Recommended because it is your later answer, and it is already built.\"], [\"Words first, then maybe shots\", \"Why: you get a moment to act. They insult each other, and the clan can part them, pick a side or take cover. Gives: a choice each time. Costs: one more rule to build.\"], [\"Only in a planned event\", \"Why: trade stays safe. The feud is a scene with a beginning and an end. Gives: no surprise losses. Costs: the world feels more staged.\"]], \"subjects\": [\"factions\"], \"about\": \"two peoples who hate each other always fight when they meet on the clan's land\"}"
      ]
     }
    }
@@ -1230,7 +1248,7 @@
     "FACTIONS:156-161": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
-      "group. Escaped Assets are hunted alive. **The Overdrive** [owner 2026-09-06,",
+      "group. Escaped Assets are hunted alive. The Director is an Arkanian [owner card 2026-12-27]. **The Overdrive** [owner 2026-09-06,",
       "`OCULAR_OVERDRIVE_SITE_1`]: their in-faction name for the Contagion and their",
       "program at the **Ashfall Research Base**",
       "(`worldbuilding/ashfall_research_base.md`; on the Forge, outside the Spire that they try to enter [owner 2026-12-26]) — actively modifying the weapon to",
@@ -1277,12 +1295,23 @@
    }
   },
   {
-   "statement": "Their head is Director Ko Saiyan. The Director's species is an open case (`OPEN_CONFLICTS.md`, \"The species of the Director of the Helix\"). [ROSTER:126]",
+   "statement": "Their head is the Director, an Arkanian in every game: \"white-eyed and proud, known in the stories for improving other peoples by force\". Few players know this species, so the texts must introduce it. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4049]",
+   "sources": {
+    "HISWORDS:4049": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#1\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"An Arkanian (Recommended)\", \"question\": \"WHO LEADS THE HELIX. The Helix are clone-makers who injected themselves with ancient blood and claim it as their own. Two design pages disagree about what species their leader, the Director, belongs to, so the game now draws lots.  Who is the Director?\", \"picked\": [[\"An Arkanian (Recommended)\", \"Why: white-eyed and proud, known in the stories for improving other peoples by force. That fits a leader who wears stolen blood as a crown. Costs: few players know this species, so the texts must introduce it. Recommended because pride in blood is what the Helix are about.\"]], \"options\": [[\"An Arkanian (Recommended)\", \"Why: white-eyed and proud, known in the stories for improving other peoples by force. That fits a leader who wears stolen blood as a crown. Costs: few players know this species, so the texts must introduce it. Recommended because pride in blood is what the Helix are about.\"], [\"A Kaminoan\", \"Why: tall, pale and soft-spoken, the cloners of the films. Everybody understands at once. Costs: it is the choice everyone expects, and Kaminoans are calm rather than proud.\"], [\"A different one each game\", \"Why: each story gets its own villain. Gives: surprise when you play again. Costs: the texts can say little about the Director's past or face.\"], [\"Nobody can tell any more\", \"Why: the injections have changed the Director too far. It calls itself Rakatan, and is nothing. Gives: a horror that fits the theft of blood. Costs: a new face to draw, and no known species for fans.\"]], \"subjects\": [\"factions\"], \"about\": \"the Director of the Helix is an Arkanian\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Director's name is an open case: Ko Saiyan in the faction files, Ynnu Sorne-Ehr in the cast of named people (`OPEN_CONFLICTS.md`, \"The name of the Director of the Helix\"). [ROSTER:126]",
    "sources": {
     "ROSTER:126": {
      "file": "design/Jawa/worldbuilding/faction_world_spec.md",
      "text": [
-      "| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Kaminoan |"
+      "| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Arkanian (owner card 2026-12-27; Kaminoan before) |"
      ]
     }
    }
@@ -1536,6 +1565,17 @@
    }
   },
   {
+   "statement": "The Junkers alone keep their loud warcasket guns. The other guns from outside Star Wars (charge rifles, laser guns, the giant minigun) go, and the peoples who carried them need new weapons (his card of 2026-12-27; `technology_and_arms.md`, \"Weapons\"). [HISWORDS:4055]",
+   "sources": {
+    "HISWORDS:4055": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#3\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Only the Junkers' guns (Recommended)\", \"question\": \"GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?\", \"picked\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"]], \"options\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"], [\"All, with new names and looks\", \"Why: no weapon is lost, and each finds a people to belong to. Costs: a lot of new pictures, for guns you may not want.\"], [\"Some, as ancient relics\", \"Why: a strange gun can be a find from a ruin, never sold and never carried by a raider. Gives: odd treasure. Costs: relics of whom? They must fit your ancient builders.\"], [\"All, as they are\", \"Why: no work. Costs: the world looks less like Star Wars, and evening out the weapons gets harder.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"of the guns from outside Star Wars only the Junkers' stay\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Every attack by every faction names its price, and paying it ends the attack. The Empire's price is the ship. A bounty hunter takes a slave in place of the one it hunts. [FANSWERS:4-5]",
    "sources": {
     "FANSWERS:4-5": {
@@ -1543,6 +1583,17 @@
      "text": [
       "   \"Even the empire will do this. They want the ship. Yes always a price. Even bounty hunters will take a slave. Everyone.\"",
       "   So: every attack by every faction names its price, and giving it ends the attack. The Empire's price is the ship. A bounty hunter also takes a slave in place of the one it hunts. The Tusken deal too: no faction is an exception."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Raiders who were paid leave under \"A truce you can break by order\": \"Your guns hold fire until you say so, and then every people hears that your word is worth nothing.\" (His card of 2026-12-27; the words are the card's.) Not in the game now: they count as enemies while they walk off. [HISWORDS:4052]",
+   "sources": {
+    "HISWORDS:4052": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#4\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"A truce you can break by order (Recommended)\", \"question\": \"RAIDERS YOU PAID OFF. You can pay raiders to go away. As built they still count as enemies while they walk off, so your guns shoot them in the back. What should happen?\", \"picked\": [[\"A truce you can break by order (Recommended)\", \"Why: treachery should be a choice and never an accident. Your guns hold fire until you say so, and then every people hears that your word is worth nothing. Costs: one more button and rule to build. Recommended because cheating stays possible, at a price.\"]], \"options\": [[\"A truce you can break by order (Recommended)\", \"Why: treachery should be a choice and never an accident. Your guns hold fire until you say so, and then every people hears that your word is worth nothing. Costs: one more button and rule to build. Recommended because cheating stays possible, at a price.\"], [\"A full truce\", \"Why: a deal is a deal until they are off the map. Gives: the simplest safe rule. Costs: you cannot cheat them, and these are Jawa.\"], [\"No truce, as it is now\", \"Why: take your silver back with bullets. Gives: nothing to build. Costs: your guns may do it when you did not want it.\"]], \"subjects\": [\"factions\"], \"about\": \"raiders who were paid leave under a truce that the clan can break by order\"}"
      ]
     }
    }

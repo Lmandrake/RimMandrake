@@ -76,7 +76,7 @@ and **how long the blade stays in contact**.
 
 - **Anything a person can wear is defeated instantly.** Personal armour is thin
   by necessity; a human must carry it. There is no wearable plate that stops a
-  lightsaber.
+  lightsaber. The hide of a great beast does stop it (owner card, 2026-12-27).
 - **Vehicle-grade plating resists.** A tank's flank is too much mass to melt
   through in the half-second of a swing. A lightsaber-armed duellist can *stall*
   a walker, not kill one.
@@ -286,6 +286,8 @@ Turbolasers and ship-scale ordnance are not big guns; they are a different
 category of event.
 
 - Nothing person-portable meaningfully damages capital plating.
+- A clan gets a turbolaser in three ways and never by money: built round a heart from a wreck, found and repaired, or stolen whole from an Imperial base
+  (owner card, 2026-12-27).
 - Nothing ship-scale is *precise*. They delete areas, not targets.
 - Consequence: when ship weaponry enters a scene, the question changes from
   "can we win this fight" to "how do we stop being here". That genre-shift is
@@ -311,6 +313,7 @@ claws and slugs.
   bypasses mass armour.
 - **The exception, and it defines this world:** fauna evolved for extreme heat
   are naturally **ablative**. Desert megafauna resist thermal weapons.
+- **Size counts beside the hide:** "Twice the size is about three times the fight" (owner card, 2026-12-27). Health no longer follows mass.
 
 **Derives — this is the best consequence in the document:** on a desert world,
 the standard blaster is the *wrong tool* for the local megafauna. Colonists must
@@ -603,7 +606,7 @@ The payoff. Read a row against a column to answer most balance questions.
 | **Slugthrower** | ○ | ○ | ○ | △ | ◎ frames | ○ | **◎** (L11) | ○ metal (L6) |
 | **Spear / primitive melee** | ○ | ○ | △ | ✕ | ○ | **○** reach | **◎** (L11) | **◎** mass+metal |
 | **Vibro-blade** | ◎ | **◎** shears (L14) | ○ | △ | ◎ | ◎ | ◎ | **◎ fastest** (L14) |
-| **Lightsaber** | ◎ | ◎ | ◎ | △ stall only (L3) | ◎ | ◎ | ◎ | ◎ plasma (L6) |
+| **Lightsaber** | ◎ | ◎ | ◎ | △ stall only (L3) | ◎ | ◎ | **△** great hides stop it (card 2026-12-27) | ◎ plasma (L6) |
 | **Ion / lightning** | ✕ dmg · ○ **downs** | ✕ | △ powered | ○ disables | **◎ intact** (L17) | ✕ | ✕ | **◎** drops it |
 | **Stun** | ◎ capture | ○ | ○ | ✕ | ✕ | ○ | ○ | ○ |
 | **Grenade (thrown)** | **◎** | ○ *somewhat* | ○ *a little* | ◎ | ◎ | ◎ | ◎ | ○ partly deflected |
@@ -637,7 +640,7 @@ argument.
 4. **No vertical scaling.** New tech grants new *verbs*, not bigger numbers on
    the same verb (pillar: anti-exponential).
 5. **No player-scalable ship weaponry.** Ship-scale stays a threat category and
-   an earned story beat, never a purchasable upgrade (L9).
+   an earned story beat, never a purchasable upgrade (L9). A salvaged, repaired or stolen turbolaser is such a beat (owner card, 2026-12-27).
 6. **No unavoidable lethality.** Anything that can kill without warning violates
    the counterplay rule; give it a telegraph or remove it.
 7. **No plentiful explosives.** Blast has no hard counter (L13), so availability

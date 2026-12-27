@@ -1,31 +1,36 @@
 # Technology and arms
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`. What Star Wars sources say of Rakatan devices, with our proposals (none ruled), is harvested in `design/RimStarWars/canon_references/rakata/technology/HARVEST.md`; it is source material and no statement of this game.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`. What Star Wars sources say of Rakatan devices, with our proposals (none ruled), is harvested in `design/RimStarWars/canon_references/rakata/technology/HARVEST.md`; it is source material and no statement of this game.
 
 ## The laws of harm
 
 - Harm has seven forms: kinetic, thermal, cutting plasma, ionic, neural, chemical, gravitic. None is best everywhere: each decides somewhere and is useless somewhere else. [ARMS:9-11]
 - Blasters wear a target away: supreme against people, poor against material. [ARMS:15-16]
 - Slugs punch through energy armour. They are the poor man's answer, and they never grow stronger. [ARMS:16-17]
-- A lightsaber melts. It beats anything that can be worn and stalls against a vehicle. [ARMS:17-18]
+- A lightsaber melts. It beats anything that can be worn and stalls against a vehicle; the great hides stop it ("Weapons"). [ARMS:17-18]
 - A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]
 - Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]
 - One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: "Never can reforge yourself, smelting destroys it (converts into other lesser ores)". (2026-10-09) [HISWORDS:1587]
 - The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]
 - The land takes part: sand fouls, heat is a weapon, storms are ionic. [ARMS:23-24]
 - Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
-- The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:84-86]
+- The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. The Rakata carry no more than a hint of the Force, in a line of text (`deep_history.md`). [ARMS:25] [ARMS:84-86] [HISWORDS:4050]
 - Everything explodes: enormous power, little safety. How big the blast is follows how much energy is packed in, not size. A lightsaber is the most violent thing a person can carry, and a blade recovered whole is a prize. [ARMS:26-29]
 
 ## Size and harm (asked for by the design runs of 2026-12-24)
 
-- Damage, armour and health follow mass. Bites, scratches and stomps grow with the size of the body, and so does health; an acid attack may not, though the area that it covers might. "A whale sincerely never notices a human with a dagger. Never." (His ruling of 2026-09-05.) [MASS:20-24]
+- Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. "A whale sincerely never notices a human with a dagger. Never." (His ruling of 2026-09-05. It also had health follow mass; his answer of 2026-12-27 set that aside, next line.) [MASS:20-24]
+- What decides a fight with a great beast: he typed "1+3" and joined two options. "The hide decides": "with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs." And "Bigger means far tougher": "Twice the size is about three times the fight, with any weapon." He passed over "Only its health counts" and "Soft spots decide". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4057]
 - He corrected the part about armour the same day: how well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. "Whale skin is way thicker with blubber than a cow but it's not that much thicker". A rhino as large as a whale would be impervious. [MASS:58-63]
 - The best single blow of a beast does about 12 to 15 times its body size in damage, for every beast of body size 1 and up: one hit of a bull downs a person with no armour. Beasts are no more eager to attack for it. (His cards of 2026-08-31 and 2026-09-11.) [BEASTS:52-60] [BEASTS:128-134]
 - Twenty-eight beasts leave that band on purpose, as his later pass on lore decided. [BEASTS:134-137]
-- PROPOSED (the balance paradigm of 2026-08-10; no words of his were found): advanced armour takes about five shots of a standard blaster, and a heavy weapon breaks that rule on purpose. [PARADIGM:191-193] [PARADIGM:517-521]
+- "advanced materials and armors should take around five shots to kill someone", and leather is "mostly for melee effectiveness but not blasters". (His words of 2026-08-11.) [HISWORDS:242]
+- PROPOSED (an agent's reading of 2026-12-27, a guess): since each gun keeps its own strength, "one or two shots" and "five shots" speak of a typical blaster and not of every gun. The card said that the law is then "often false". [HISWORDS:4053]
+- PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:517-521]
 - Peoples differ in true size, and size sets their health, their blows in melee, what they carry and what they eat: "Big aliens should feel big, small ones small." A human is 1.0. Wookiee, Herglic, Feeorin, Lasat, Massassi, Kaminoan and Hutt are 1.75. Rakata, Gamorrean, Trandoshan, Ithorian, Gungan, Kel Dor, Muun and others are 1.40. Jawa, Ewok, Chadra-Fan and Ugnaught are 0.65. Yoda's people are 0.40. [SIZES:7-12] [SIZES:52-61]
-- In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. Whether that mod stays is his open card. [BALANCE:36] [YAYO:122-139]
+- In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. [BALANCE:36] [YAYO:122-139]
+- Yayo's Combat leaves the game: "It goes, we rebuild its animations", because then "hides and troopers then work as you ruled, and the fights still look good". (His card of 2026-12-27; the words are the card's.) It is still on the mod list until somebody takes it off. [HISWORDS:4058]
+- OPEN: which animations. The card said that the mod "adds nice shooting animations", but its versions for game 1.6 and 1.7 have none: they were taken out for game 1.5 and live in another mod, Yayo's Animation, which is not on our list. Ours even removes the kick of a gun, so that comes back on the day it goes. [YAYOFULL:391-399]
 
 ## Ion
 
@@ -38,8 +43,13 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 ## Weapons
 
 - Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]
-- PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:52-54]
-- The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:55-57]
+- "Each gun keeps its own strength": "there is always a better gun to find". The blasters are not made equal, and not sorted into three classes. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4053]
+- Famous named guns, such as the rifle of the droid HK-47, are "Trophies, not weapons": "collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners." Nobody fires them. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4054]
+- Of the guns from outside Star Wars "Only the Junkers' guns" stay. Charge rifles, laser guns and the giant minigun go, not even kept as ancient relics, "so some enemies need new weapons". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4055]
+- The lightsaber: he typed "1+2+4". One blade with "many handles and colors" that "cuts all life"; the great hides stop it, so "the great beasts stay beyond any single person"; and it is deadly to an untrained hand too, so "a Jawa who swings one may cut off its own arm". That it cuts all life except the great hides is an agent's reading of how the first two join (GUESS). (Card of 2026-12-27.) [HISWORDS:4059]
+- The giant ground cannon, a turbolaser: he typed "1+2+4". A clan builds one round "one part that only a wreck gives", or finds one and repairs it, or steals a whole one from an Imperial base with the ship. It "can never simply be bought", and he passed over "Build it freely, on the ground only". (Card of 2026-12-27.) [HISWORDS:4056]
+- PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. For the blasters this band ends with his answer of 2026-12-27 above. [ARMS:52-54]
+- The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns, and the Junkers their warcasket guns. [ARMS:55-57] [HISWORDS:4055]
 - A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:61-63]
 - The thump cannons are unusually cool. [AWORDS:9]
 - All weapons, armour, beasts, people, droids, mechanoids and vehicles are to be set against each other in one pass: damage against size against health against armour, with the count of standard shots to kill each animal, and the rules for thick armour. The numbers of today are a draft until that pass. [BWORDS:3] [BWORDS:6]
@@ -96,7 +106,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - An emitter mends Rakatan things only, found guns and shields of the makers too: "It can heal rakatan tech only not modern stuff." It "Never works on "modern" technology or base elements like stone or wooden walls." Everything modern is repaired by hand. [SHIPANSWERS:12-13] [SHIPANSWERS:17]
 - Older texts say "smart metal", "smartsteel" and "live-pattern metal". They are orichalc: he asked "So should Smartsteel be the new metal we just named?", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]
 - OPEN (older lore beside his newest words): the Sentinels in the open "repair themselves and slowly devolve", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]
-- Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. [RAKATA:123-126] [WARWORDS:82]
+- Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:82] [HISWORDS:4050]
 - Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
 - Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
 
@@ -144,4 +154,5 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | SIZES | `src/RimStarWars/StarWarsPatches/Patches/BodySizeIsReal.xml` |
 | BALANCE | `/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md` |
 | YAYO | `design/RimMandrake/mod_audit/OWNER_CARDS.md` |
+| YAYOFULL | `design/RimMandrake/mod_deepdive_yayo_full.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

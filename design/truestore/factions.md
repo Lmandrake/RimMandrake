@@ -1,6 +1,6 @@
 # The thirteen factions
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The player's own clan is in `jawa_clan.md`; the Rakata and the Forgotten Arsenal are in `deep_history.md`; the Rust Cathedral is in `biome_rust_cathedral.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The player's own clan is in `jawa_clan.md`; the Rakata and the Forgotten Arsenal are in `deep_history.md`; the Rust Cathedral is in `biome_rust_cathedral.md`. Other pages: `INDEX.md`.
 
 ## All of them
 
@@ -16,6 +16,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Faction decides how visitors behave: attack, negotiate, threaten, complain, or hover and sneak. [FWORDS:34-35]
 - Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]
 - Feuds between factions show on the clan's own ground: the player sees the feud at the door, and helping one side cools its enemy. The result is shown before the player acts. [FACTIONS:208-210] [FANSWERS:13]
+- Two peoples who hate each other always fight when they meet on the clan's land, guests too: "Yes, always". "Costs: you can lose guests and goods to a quarrel that is not yours." He passed over "Words first, then maybe shots" (his card of 2026-12-27; the words are the card's). [HISWORDS:4051]
 - No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]
 - Where the ship stands at a settlement depends on what the place thinks of the clan and on the plans of the Jawa: far off, so that the landing party is vulnerable on the way, or beside it, or inside the walls. Some settlements have big weapons that could hurt the ship or take it. "It has to be that the place supports all options depending on how they think of you and the plans of the Jawa." (2026-12-24) [HISWORDS:3755]
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
@@ -114,7 +115,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - PROPOSED: at that base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. The older pages put it inside the Spire. [FACTIONS:156-161]
 - If the clan protected them in the battle for the ship, they leave it with living war children, for their experiments (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]
 - They have no interest in droids but as research assistants to throw away. They sell the animus vox as a pet. [FWORDS:194-195] [FWORDS:67-68]
-- Their head is Director Ko Saiyan. The Director's species is an open case (`OPEN_CONFLICTS.md`, "The species of the Director of the Helix"). [ROSTER:126]
+- Their head is the Director, an Arkanian in every game: "white-eyed and proud, known in the stories for improving other peoples by force". Few players know this species, so the texts must introduce it. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4049]
+- The Director's name is an open case: Ko Saiyan in the faction files, Ynnu Sorne-Ehr in the cast of named people (`OPEN_CONFLICTS.md`, "The name of the Director of the Helix"). [ROSTER:126]
 - What they sell to a clan in their favour is changes to the body, a ladder of eight steps called the Ascendant Ladder: growth vats, xenogermination, fertility procedures, biosculpting, the neural supercharger, gene processing, archogenetics, bioregeneration. [TECH:188] [LADDER:98-104]
 - On 2026-11-16 he put the trade of the Helix off: "Defer Helix trade to next version." His words of 2026-12-23, for every mod, are newer and end such a wait: "Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now." [OWNER:8523] [QANSWERS:10]
 
@@ -144,10 +146,12 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## Who owns which guns
 
 - Ion emplacements are the Empire's. Tesla and railgun are the Helix's. Big flamers and the dedicated turrets are the Junkers'. Gravitic pieces belong to Rakatan ruins and vaults. Bio spitters are the Hive's, the ballista the Tribes', the uranium slug the Homestead's, beam and incinerator complexes the Hutts'. The anticraft caster is the ship's. [FACTIONS:222-227]
+- The Junkers alone keep their loud warcasket guns. The other guns from outside Star Wars (charge rifles, laser guns, the giant minigun) go, and the peoples who carried them need new weapons (his card of 2026-12-27; `technology_and_arms.md`, "Weapons"). [HISWORDS:4055]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - Every attack by every faction names its price, and paying it ends the attack. The Empire's price is the ship. A bounty hunter takes a slave in place of the one it hunts. [FANSWERS:4-5]
+- Raiders who were paid leave under "A truce you can break by order": "Your guns hold fire until you say so, and then every people hears that your word is worth nothing." (His card of 2026-12-27; the words are the card's.) Not in the game now: they count as enemies while they walk off. [HISWORDS:4052]
 - If the clan hands the ship to the Empire, the Empire keeps it. The player is told that the campaign is over in effect, and goes on living and building. [FANSWERS:8-9]
 - Each faction has up to three recurring people whom play makes: one the clan spared, cheated or traded with. They remember. The leader of each faction is written. [FANSWERS:11-12]
 - Goodwill is not irrational: "Just trading with my enemy does not make me hate you. Selling them weapons does." [FANSWERS:15-16]

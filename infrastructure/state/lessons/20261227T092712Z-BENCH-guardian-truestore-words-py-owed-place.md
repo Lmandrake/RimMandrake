@@ -1,0 +1,1 @@
+On Guardian, `truestore_words.py owed` and `place` say COULD NOT LOOK because his card store lives on Archmagi: copy Archmagi's `/mnt/d/ClaudeWork/rimmandrake/cards/cards.jsonl` to a scratch folder and set `RM_CARDS_STORE` to the copy; copy it again just before you close, for cards answered since.

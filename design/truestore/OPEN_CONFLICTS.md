@@ -15,7 +15,7 @@ The cases stand in rank: those that change what a player sees come first. Each r
 | 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
 | 8 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
 | 9 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
-| 10 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
+| 10 | The name of the Director of the Helix | which name and which person leads the Helix | picked by the run that recorded his cards, 2026-12-27 |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -45,12 +45,13 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **Pick** (picked by the run that carried in his ruling on the voices, 2026-12-24). The fifth and last rite, The Gods Speak Back: it is the high end of the ladder and its name says it. The finish of the shrine room and the holo statues join it when they are designed. `nine_gods.md` marks the pick PROPOSED.
 - **His answer when he was asked** (card of 2026-12-26): "We will negotiate this with you later. There is much design work left on the shrine and gods."
 
-## The species of the Director of the Helix
+## The name of the Director of the Helix
 
-- **One side.** Director Ko Saiyan is a Kaminoan (`design/Jawa/worldbuilding/faction_world_spec.md`, lines 78 and 126).
-- **The other side.** The kit page of the Factions build gives the leader of the Helix as an Arkanian (`/home/mandrake/hansolo/concepts/Factions/kit/Helix.md`, lines 33 and 86). That page is a proposal.
-- In the game the Director's species is drawn by lot from the people of the faction, so neither side is built.
-- **Pick** (picked by the run that filled the gaps of the design runs, 2026-12-24). Kaminoan: it is the older authored text, and the other page is a proposal. The question is with him (question 15 of the Factions build).
+- **One side.** The Director is Ko Saiyan (`design/Jawa/worldbuilding/faction_world_spec.md`, lines 78 and 126; `src/RimUtinni/UtinniPatches/Defs/PawnKindDefs/JawaFactionRoster.xml`, line 2226, the leader of the faction in the game).
+- **The other side.** The cast of named people has "Director Ynnu Sorne-Ehr", an Arkanian woman of 91 who has led for forty years (`design/Jawa/bridge/INHABITED_CAST_HELIX.md`, line 38; `src/RimMandrake/Inhabited/Defs/CastRosters/CastRoster_HELIX.xml`, line 20). Both files ship, so a player can meet two Directors.
+- His card of 2026-12-27 settled the species only: "An Arkanian" (`design/truestore/his_words/words.jsonl`, toolu_017ex7hhpcELqVnjQMdyWCp6#1).
+- **Pick** (picked by the run that recorded his cards, 2026-12-27). The leader of the faction is Ko Saiyan, now an Arkanian: it is the older name, and the game's own leader carries it. Ynnu Sorne-Ehr stays in the cast under another title, such as the head of one house.
+- **The question for him.** Is the Director Ko Saiyan, or is the old Arkanian woman Ynnu Sorne-Ehr the Director?
 
 ## Do the ship's guns spoil the drive inside the Rot's giant
 
@@ -141,3 +142,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - `deep_history.md` held three points of the Reclamation as open. His cards of 2026-12-26, 10:40 PM PST, settle them: living captives only if the clan protected the Helix; the wave strikes everybody once; a Jawa that surrenders to a maker is gone for ever. A design page of HanSolo had such a Jawa escape; it now says for ever.
 - `the_road_to_the_war_lab.md` held as PROPOSED that a bomb after the star drive comes too late and that the crew sees it at once. His words of 2026-12-26, 10:35 PM PST: "it will seem like it ends the enemy and all is well... but it will slowly be revealed that something has survived and escaped". The page now says so.
 - "Is a droid's skill in a module or in a hand" was an open case: "modules and augmentation" (2026-11-28) and skills in "installed chips and plugins" (2026-12-23, 5:56 PM PST) stood against hands only (the same evening, 7:57 PM PST). His card of 2026-12-27, 12:08 AM PST, settles it: "A physical part". Hands, arms, tools and sensors carry all skill, and chips hold only the mind. `droids.md` states it.
+- "The species of the Director of the Helix" was an open case: a Kaminoan (`faction_world_spec.md`) stood against an Arkanian (the kit page of the Factions build), and the game drew lots. His card of 2026-12-27, 12:32 AM PST, settles it: "An Arkanian". `factions.md` states it. The name of the Director is a new case above.
+- `technology_and_arms.md`, `creature_normalization_doctrine.md` and the plan of the arms had health follow mass (his ruling of 2026-09-05). His card of 2026-12-27, 1:12 AM PST ("1+3"), sets it aside for how tough a beast is: "Twice the size is about three times the fight". The hide decides beside it. The pages now say so.
+- `technology_and_arms.md` held Yayo's Combat as his open card C14. His card of 2026-12-27, 1:12 AM PST: "It goes, we rebuild its animations". It also said that no words of his were found for the five shots against advanced armour. They are his words of 2026-08-11, and the page now quotes them.
+- `factions.md` had the clan see feuds at its door and did not say whether every meeting is a fight; it had paid raiders leave and did not say whether the clan may shoot at them. His cards of 2026-12-27, 12:32 AM PST: "Yes, always", and "A truce you can break by order".

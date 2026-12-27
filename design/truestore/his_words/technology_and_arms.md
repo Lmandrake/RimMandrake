@@ -1,387 +1,475 @@
 # His own words: Technology and arms
 
-376 messages and card answers of the user, letter for letter, the newest first. `../technology_and_arms.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+384 messages and card answers of the user, letter for letter, the newest first. `../technology_and_arms.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 386: 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
-- line 396: 2026-12-26: the engine's pulse stops droids and small machines whole; power lines and big machines burn out
-- line 406: 2026-12-26: Power Cubes never run empty
-- line 416: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
-- line 426: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
-- line 436: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
-- line 446: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
-- line 456: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
-- line 466: 2026-12-26: the ship heals only Rakatan technology, not modern things
-- line 476: 2026-12-26: the ship remembers healing through the urns, then builds emitters (REPLACED)
-- line 488: 2026-12-25: harvest the strange Rakatan technology of the canon
-- line 494: 2026-12-25: picture faults of kludged and refurbished machines: arrows, hose, psychic emanators
-- line 500: 2026-12-25: the smart metal already has a name, like orechault: ancient bronze-gold metal
-- line 508: 2026-12-25: wrecks may hold the special components that restore a salvaged machine
-- line 516: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
-- line 528: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
-- line 534: 2026-12-25: Rakatan war machines are hovering slabs round a sphere, like small warships
-- line 544: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
-- line 550: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
-- line 560: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
-- line 566: 2026-12-25: stench grenades work great but should look like greenish bladders only
-- line 572: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines (REPLACED)
-- line 584: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
-- line 594: 2026-12-24: the ancient corroded wall metal is called Ancient Orichalc
-- line 602: 2026-12-24: Rust Cathedral: warm dead power cells; Bronze Wall needs a better name
-- line 608: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
-- line 614: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal
-- line 624: 2026-12-24: the tower's prize is a hideously powerful magnetic field
-- line 634: 2026-12-23: the tower's part could be installed on the Utinni
-- line 642: 2026-12-23: the sounder shows bands and a test bore; later names ore
-- line 652: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
-- line 658: 2026-12-23: thick hides shrug off damage; a mega giant takes ship guns
-- line 668: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
-- line 678: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
-- line 688: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
-- line 694: 2026-12-21: how the wrecked, kludged and refurbished machines should look
-- line 700: 2026-12-20: a wrecked machine on the start map belongs to the whole game
-- line 708: 2026-12-20: wrecked machines come from Utinni dungeon maps, not from later landings
-- line 718: 2026-12-20: the smelter is already aboard the ship
-- line 728: 2026-12-19: weapons, beasts, humanlikes, droids, mechs and vehicles share the graph
-- line 740: 2026-12-19: weapon and creature balance: graphs first, then a talk
-- line 750: 2026-12-19: the weapon numbers stay a draft until creatures are graphed too
-- line 760: 2026-12-19: weapons and beasts are balanced together: damage, size, health and armor
-- line 766: 2026-12-19: biome rituals, specials and unique tech wait for a full design pass
-- line 772: 2026-12-18: gaffi and cycler, with rare scavenged blasters and ion weapons
-- line 780: 2026-12-14: a dormant mech cluster can drop in at any time, as a raid
-- line 788: 2026-12-14: no quest leads to a wrecked machine in this version
-- line 798: 2026-12-14: a repaired machine does not count in the wealth that sizes raids
-- line 808: 2026-12-14: every repaired machine gets its own lights and signs, next version
-- line 818: 2026-12-14: a working smelter shows fire that tells its repair step
-- line 828: 2026-12-14: wrecked machines is not only art, there is logic too
-- line 838: 2026-12-13: wrecked machines version 0.1.0 passes, new art comes next
-- line 848: 2026-12-13: wrecked machines: refurbished is wrong tech done well, kludged barely works
-- line 856: 2026-12-10: Cold Storage begins with stasis and seals, and has canon carbonite storage
-- line 866: 2026-12-05: Explosive Knockback hands over soot and smoke now; the air wave next
-- line 876: 2026-12-05: redraw heaters, benches, turrets, generators; vanilla cartoons look ridiculous beside our art
-- line 882: 2026-12-05: Explosive Knockback hands its soot and smoke to Ignition first, the air wave comes next
-- line 890: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
-- line 898: 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
-- line 904: 2026-12-01: the smelter's fire gutters when kludged and surges when refurbished
-- line 914: 2026-12-01: the redone smelter art and its animations are approved
-- line 920: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
-- line 928: 2026-11-30: the smelter's light is the flame and smoke within, not bulbs
-- line 934: 2026-11-30: Wrecked Machines 0.2.0 tells the kludged to refurbished story through its lights (REPLACED)
-- line 942: 2026-11-30: smelter lights flicker when kludged and hold steady with pulses when refurbished
-- line 948: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper (REPLACED)
-- line 956: 2026-11-30: draw the pristine machine first, then degrade it, then rotate it
-- line 962: 2026-11-30: the tar refinery clamps look good now and pass
-- line 968: 2026-11-30: redo the Smelter art from a new pristine smelter, then degrade it
-- line 974: 2026-11-30: the levels are Wrecked, Kludged, Refurbished, Pristine
-- line 980: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
-- line 986: 2026-11-30: the refined tar refinery art looks superb
-- line 992: 2026-11-30: tar refinery art much closer; clamps wrong, Pristine should look like scifi
-- line 998: 2026-11-30: what Wrecked, Kludged and Repaired machines must look like (REPLACED)
-- line 1014: 2026-11-29: he approves the suggested new sizes for the big works machines
-- line 1022: 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
-- line 1030: 2026-11-27: a thrown colonist leaves the scattered stack for any hauler
-- line 1040: 2026-11-27: a blast that throws a hauled stack out of a colonist's hands sounds great
-- line 1050: 2026-11-27: the last repair of the wrecked forge brings the plasteel recipe
-- line 1058: 2026-11-26: without Droidworks, colonists can carry a wreck home
-- line 1068: 2026-11-26: Ancient Components come only from ruins or through the plot
-- line 1080: 2026-11-26: all 18 factory machines are ancient and must be found
-- line 1090: 2026-11-26: wrecked machines can be moved by special hauler droids or ride-in machines
-- line 1096: 2026-11-26: each wrecked machine gets its own recipes per repair level; water distillation belongs to FlowWorks
-- line 1106: 2026-11-26: wrecks lie in ancient ruins, with a rare one on ordinary maps (REPLACED)
-- line 1118: 2026-11-26: what Wrecked Machines is: found, studied, repaired through Wrecked, Kludged, Refurbished
-- line 1128: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
-- line 1134: 2026-11-26: it teaches how to fix that machine and, slowly, its research item
-- line 1142: 2026-11-26: the VFE factory machine goes, the manual one stays
-- line 1150: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
-- line 1156: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
-- line 1162: 2026-11-26: wrecked machines include turrets, batteries, psychic emitters and other archotech sources
-- line 1168: 2026-11-26: no repaired machine equals or passes the original
-- line 1176: 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
-- line 1182: 2026-11-26: Explosive Knockback passes his whole walk and is extremely satisfying
-- line 1190: 2026-11-25: a blast larger than one square throws things back over a really big range
-- line 1196: 2026-11-25: lighting a pool of chemfuel is an explosion that blows everyone back
-- line 1202: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
-- line 1214: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
-- line 1228: 2026-11-24: Explosive Knockback passes its walk and is very fun
-- line 1234: 2026-11-23: a gun locker must not show its guns; what shows goes flying (REPLACED)
-- line 1244: 2026-11-23: melee across a pit's edge works only for one that could climb
-- line 1250: 2026-11-22: our own explosion effects come in the next version of Explosive Knockback
-- line 1260: 2026-11-22: goods thrown by a blast land in the pit, unless full
-- line 1270: 2026-11-20: the black smudges and the crater left on the ground are hideous
-- line 1278: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
-- line 1284: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
-- line 1296: 2026-11-14: a blast throws a closed container a short way, beyond one cell
-- line 1306: 2026-11-14: a thrown pawn landing on another bruises, in the next version
-- line 1316: 2026-11-14: a thrown colonist holds the load now; later it flies by itself
-- line 1324: 2026-11-13: a gas shove onto an open pit drops the pawn in
-- line 1330: 2026-11-13: the melee shove belongs in FlowWorks, not in Explosive Knockback
-- line 1338: 2026-11-13: knockback force is explosion type times its damage
-- line 1348: 2026-11-13: a mass limit decides which creatures an explosion cannot throw
-- line 1358: 2026-11-13: a pit shove is a contest of mass and melee skill (REPLACED)
-- line 1370: 2026-11-13: explosions throw heavy creatures less, and none beyond a certain mass
-- line 1380: 2026-11-12: which explosion mods to absorb, keep, or keep separate (REPLACED)
-- line 1388: 2026-11-12: chemical gases and gas masks stay as a separate mod
-- line 1398: 2026-11-12: Better Explosions and Dynamic Effects Forge both stay for good (REPLACED)
-- line 1410: 2026-11-12: showier blasts are absorbed into Explosive Knockback with our own art
-- line 1420: 2026-11-12: do we need the other explosion mods, or absorb them
-- line 1428: 2026-11-12: a shelf is open, period; blasts blow items off it
-- line 1436: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
-- line 1442: 2026-11-12: no caps on what a blast throws
-- line 1450: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
-- line 1456: 2026-11-12: the first explosion test looks great, full pass
-- line 1464: 2026-11-12: no noticeable delay in the explosion; the tuning looks good
-- line 1472: 2026-11-12: blast scatter is superb; people and items flew into the pit
-- line 1478: 2026-11-12: thrown goods take less blast damage, more if they hit something solid
-- line 1486: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
-- line 1496: 2026-11-12: Explosive Knockback is shown by a bomb in a storeroom
-- line 1504: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
-- line 1514: 2026-11-11: only heavy flying goods knock people, and lightly
-- line 1524: 2026-11-11: all goods hit by a blast fly, with no limit
-- line 1534: 2026-11-11: a gas clump's burst shoves people one cell, no damage
-- line 1544: 2026-11-11: blast scatter is wild: goods fly far and rebound until spent
-- line 1554: 2026-11-11: a shield belt stops the throw but costs extra charge
-- line 1564: 2026-11-11: only closed containers protect goods; they may be shoved a bit
-- line 1574: 2026-11-11: all harmful explosions throw things, fire blasts at half strength
-- line 1584: 2026-11-11: what Explosive Knockback is: every blast throws what it hits
-- line 1594: 2026-11-10: radiation seeps in, but fabulous technology too; etchant must be reviewed
-- line 1602: 2026-11-10: explosions throw spinning items; every gas clump sets off its blast
-- line 1610: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
-- line 1618: 2026-11-10: a thrown slime chunk makes its victims struggle at once
-- line 1628: 2026-11-10: extra power comes when chance allows, from waste at hand (REPLACED)
-- line 1638: 2026-11-06: every wrecked machine draws in pipes and conduit like the repaired ones
-- line 1644: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
-- line 1650: 2026-10-26: Strength of the Rakatan stasis chamber follows its grade
-- line 1656: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis (REPLACED)
-- line 1664: 2026-10-25: Pit spikes pierce armour like the vanilla spike trap
-- line 1670: 2026-10-19: weather sensing technology and weather on the planet map are deferred (REPLACED)
-- line 1678: 2026-10-18: climbing gear is one belt or backpack item of ropes, grappling hooks and claws
-- line 1684: 2026-10-18: digging does change shooting now, the old ruling is replaced
-- line 1692: 2026-10-18: ways in and out of pits: wall ladder, carried ladder, climbing gear, jump packs, teleportation
-- line 1698: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
-- line 1704: 2026-10-11: metals are usually interchangeable, except for unusual attributes
-- line 1712: 2026-10-11: the mine mod is only for study; make our own structures
-- line 1720: 2026-10-10: spell out all that Yayo's Combat does beyond its renormalization
-- line 1726: 2026-10-10: remove the five old donor mods, after weighing the consequences
-- line 1734: 2026-10-09: too close to bronze, dropped from the game
-- line 1742: 2026-10-09: transparisteel instead of glass, sifted from fine desert sand
-- line 1748: 2026-10-09: Asteroid crust in doonium is mostly lore that connects them
-- line 1756: 2026-10-09: the Forge makes the mineral, asteroids may have it or another
-- line 1764: 2026-10-09: acid air wears ships, people and raiders; right materials protect
-- line 1772: 2026-10-09: a Sith line in the Empire, rare in Crags, never player's
-- line 1778: 2026-10-09: duranium and doonium are mostly salvage and possibly rare trade
-- line 1786: 2026-10-09: the ship smelter re-melts salvage and perhaps makes durasteel
-- line 1792: 2026-10-09: plasteel is Star Wars canon and stays its own material
-- line 1798: 2026-10-09: only a rare person can reforge it, reached through Blackstar
-- line 1806: 2026-10-09: ore also comes from asteroids
-- line 1814: 2026-10-09: an alloy forge: durasteel early, plasteel later
-- line 1820: 2026-10-09: the factory ship may forge some canon metals
-- line 1826: 2026-10-09: not a great idea, ignored
-- line 1834: 2026-10-09: rare materials come by trade and salvage; repair is the game
-- line 1842: 2026-10-09: plasteel is Star Wars canon and equals no other material
-- line 1848: 2026-10-06: mostly found in ruins, rarely on raiders who stole it
-- line 1856: 2026-10-06: very little Shokkweave may be sold by Wildsteam and Hutts
-- line 1862: 2026-10-06: Thump cannons throw farther, like Kinetic Blast attacks
-- line 1868: 2026-10-06: kinetic blast weapons may be ancient Rakatan thump guns
-- line 1876: 2026-10-06: each blast weapon sets its own maximum throw distance
-- line 1884: 2026-10-06: kinetic blast weapons: Junkers, Hutt Cartel, Blackstar Bounty Hunters
-- line 1892: 2026-10-06: no knockback for melee weapons, which often already have blowback
-- line 1900: 2026-10-04: solar mirrors become a full mod of their own
-- line 1908: 2026-10-04: furnace, blinding defence, heliograph and greenhouse are all liked
-- line 1916: 2026-10-03: Wrecks near people are cleaned away within a few decades
-- line 1924: 2026-10-03: wrecks lie in high density on the sea floors
-- line 1932: 2026-10-03: Wrecks persist in remote places, perfect for the Utinni
-- line 1940: 2026-10-03: junk reskinned as Star Wars-like scrap, in many different pictures
-- line 1946: 2026-10-03: salvage means big, nasty, complex pieces of tech
-- line 1954: 2026-10-03: taking things apart is not the same as building them
-- line 1962: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
-- line 1968: 2026-10-02: raise someone from the last time they touched the slime
-- line 1974: 2026-10-02: the traction lance can come from two places
-- line 1982: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
-- line 1988: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens (REPLACED)
-- line 1998: 2026-09-30: he likes powerful tech such as the aerosol shield
-- line 2006: 2026-09-30: powerful tech is welcome, normalised in other ways than scope
-- line 2014: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
-- line 2022: 2026-09-28: the warcasket is a primitive tank around a person
-- line 2030: 2026-09-27: the Helix offers an oxygen bomb, an air fuel bomb
-- line 2038: 2026-09-26: showcase technology for the Deepwater faction
-- line 2046: 2026-09-26: spheres of microorganisms shine like sunlight and grow plants (REPLACED)
-- line 2056: 2026-09-26: stolen imperial plans give industrial materials for your factories
-- line 2064: 2026-09-26: the Empire may hold plans that one must steal
-- line 2072: 2026-09-26: Hutt trade: price is the gate to marked-up Imperial goods
-- line 2080: 2026-09-26: only the critical path of research is normalized, side quests are good
-- line 2088: 2026-09-26: the Wildsteam may have technology of their jungle home
-- line 2094: 2026-09-26: the Hutts fence technology prints and may have unique black market items
-- line 2100: 2026-09-26: the Wildsteam's wet-bulb kit: sealed suit, dry air, steam works
-- line 2108: 2026-09-26: two cloth tiers against heat, no powered suit for Tusken
-- line 2116: 2026-09-26: each people holds the suit tech that it needs to survive
-- line 2122: 2026-09-26: one technology fits the Moisture Farmers
-- line 2130: 2026-09-26: cracking water uses little and disgusting water, so nobody is offended
-- line 2138: 2026-09-26: this is how a Jawa treats kin
-- line 2146: 2026-09-26: option three because they were common; the Empire has them too
-- line 2154: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
-- line 2162: 2026-09-25: Components and plasteel must not be mined from rock
-- line 2168: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
-- line 2174: 2026-09-25: plasteel gets a name that is more Utinni
-- line 2182: 2026-09-25: components and plasteel out of the rock make no sense
-- line 2190: 2026-09-25: beskar, duranium and doonium come only from salvage (REPLACED)
-- line 2200: 2026-09-25: salvage is a major source of advanced materials
-- line 2208: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
-- line 2214: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
-- line 2222: 2026-09-24: psychic storms become disturbances in the Force
-- line 2228: 2026-09-24: oasis-making machines are sold, very expensive, moisture-farming tech
-- line 2236: 2026-09-23: the radioactive charge can be made from uranium
-- line 2244: 2026-09-22: one stench tool repels all the biome's animals, wasps too
-- line 2252: 2026-09-22: grenades of stench, of jungle seeds, and toxins for darts and water
-- line 2260: 2026-09-18: all seventeen things are ported before the research mods are cut
-- line 2268: 2026-09-18: four things of three research mods are ported, then they go (REPLACED)
-- line 2278: 2026-09-15: the urns feed Antiquities, the artifacts do not
-- line 2286: 2026-09-15: reaching for the top grade pleases Ozzik and angers others
-- line 2294: 2026-09-15: mod settings let the player change how each repair grade functions
-- line 2302: 2026-09-15: the ship's auto-repair refurbishes ever-larger machines aboard
-- line 2308: 2026-09-15: the ship's repair later raises the floor, after long manual upgrading
-- line 2316: 2026-09-15: the faint flickering output is for old batteries, not for factories
-- line 2324: 2026-09-15: wrecked machines serve when you cannot build the original technology
-- line 2332: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
-- line 2338: 2026-09-13: remove two gadgets, cut the mod, restore Show Me Your Hands
-- line 2346: 2026-09-13: a distillation system that makes clean water from fitting sources
-- line 2354: 2026-09-13: the mechanoids go all out hostile, plus all the rest
-- line 2362: 2026-09-13: bacta heals bodies and organs, does not regrow or mend minds
-- line 2370: 2026-09-13: the pawn should be visible inside the bacta tank
-- line 2378: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
-- line 2386: 2026-09-12: the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it
-- line 2392: 2026-09-11: the kyber mines are very old, with few later expeditions
-- line 2400: 2026-09-10: the Forgotten Sentinels defend, never raid, pursue or explain
-- line 2408: 2026-09-09: retire mods that change animal and plant numbers
-- line 2414: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 2420: 2026-09-06: hyperweave is renamed Shokkweave and comes only from the silk (REPLACED)
-- line 2428: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
-- line 2436: 2026-09-04: Jedi apparel exists in the game but need not be craftable
-- line 2444: 2026-09-04: bloodflame, catacombs and Jedi apparel go back into the research tree (REPLACED)
-- line 2452: 2026-09-04: the oil cage is for the Hutts too, and odd names
-- line 2458: 2026-09-04: our own shields at the scale of buildings, now
-- line 2466: 2026-09-04: big flame weapons are unlocked with the Junkers
-- line 2472: 2026-09-04: the highest technology belongs to the Rakata themselves
-- line 2480: 2026-09-04: our own shield for whole buildings now
-- line 2488: 2026-09-04: technology without a function can serve our plot
-- line 2494: 2026-09-03: the memory core of the ship reveals the containment buildings
-- line 2502: 2026-09-03: who may build droids, and why nobody teaches lightsabers (REPLACED)
-- line 2510: 2026-09-03: warcaskets belong to the Junkers alone and are earned from them
-- line 2516: 2026-09-03: redraft what was thrown out without the non-canon weirdness
-- line 2524: 2026-09-03: tech prints are earned from the Junkers themselves
-- line 2532: 2026-09-03: technology trees of single peoples: Junker warcaskets, Geonosian sonic weapons
-- line 2538: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
-- line 2544: 2026-09-03: which research goes, and how the trees are regrouped
-- line 2550: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
-- line 2558: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
-- line 2564: 2026-09-02: the heat shield mirrors heat outward, yet the temperature slowly climbs
-- line 2572: 2026-09-02: the heavy shield resists impactors, blaster fire and large animals
-- line 2580: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
-- line 2586: 2026-09-02: what the light shield of the ship keeps out
-- line 2592: 2026-09-02: slow things pass through all shields, so none holds out water
-- line 2598: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
-- line 2604: 2026-09-01: only in key places like dungeons, never random or by timeclock
-- line 2612: 2026-09-01: only the Rust Cathedral grants the strongest gravity technology
-- line 2618: 2026-08-31: bring the Wrecked Machines back
-- line 2624: 2026-08-31: sonic weapons stay few now and grow later
-- line 2630: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
-- line 2636: 2026-08-31: the wrecked machines come back and work again
-- line 2644: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
-- line 2652: 2026-08-31: Jawa steal enemy traps, sandbags, fences and turrets
-- line 2660: 2026-08-30: going underwater in vacsuits, just like space
-- line 2666: 2026-08-30: port the Sith weapons anyway
-- line 2674: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
-- line 2682: 2026-08-30: the Jawa profit from the traps of others
-- line 2690: 2026-08-30: the shape of the Jawa trap plan is accepted
-- line 2698: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
-- line 2704: 2026-08-30: lightsabers and the Force are peripheral to this story
-- line 2710: 2026-08-29: restructure the technology of the whole game
-- line 2716: 2026-08-29: ship systems come online, and weapons are grouped by kind
-- line 2722: 2026-08-29: the cartoonish bug turrets need new art
-- line 2728: 2026-08-29: a disconnected anticraft caster on the starting ship
-- line 2734: 2026-08-29: the official turrets, whose damage grows with their size
-- line 2740: 2026-08-29: Other stun weapons follow our squared rule of body size
-- line 2748: 2026-08-29: look into the other weapons that stun, ion and sonic
-- line 2754: 2026-08-29: ion stun is harder on big bodies, likely by size squared
-- line 2760: 2026-08-29: archotech turrets may do four times the expected damage
-- line 2768: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
-- line 2776: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
-- line 2784: 2026-08-29: everything feels like bringing it in to the shop, not magic
-- line 2790: 2026-08-23: which peoples may carry giant weapons
-- line 2798: 2026-08-23: gear is required at the extremes of heat and cold
-- line 2804: 2026-08-23: cut nothing, leave all twelve
-- line 2812: 2026-08-22: the cheap weapons are bows and knives, never fists
-- line 2818: 2026-08-22: retag all weapons and armor so that the game uses them
-- line 2824: 2026-08-22: the archite power ladder of the Ancients stays in version 1
-- line 2832: 2026-08-22: the vanilla guns stay gone for the Star Wars flavor
-- line 2838: 2026-08-22: vanilla mercenaries carry a surviving blaster
-- line 2846: 2026-08-21: the mining laser needs no new art
-- line 2854: 2026-08-20: the Geonosian answer to lightsabers is only fiction
-- line 2862: 2026-08-20: no Force powers in version one
-- line 2868: 2026-08-15: we keep the mechanoids
-- line 2874: 2026-08-15: the lightsabre position bug waits for version 2
-- line 2882: 2026-08-12: keep the vehicle mods only if enemies raid us with them
-- line 2890: 2026-08-12: rare ores are found on the map and left behind
-- line 2898: 2026-08-12: power density explodes, not the fact it is a machine
-- line 2904: 2026-08-11: blue everywhere, and a stun axe also does real damage
-- line 2912: 2026-08-11: Jawa ion weapons make pale blue stunning electricity
-- line 2918: 2026-08-11: what beats a warcasket, and Jawas fusing suit and wearer
-- line 2924: 2026-08-11: warcaskets give the Junkers scary power out of Imperial trash
-- line 2932: 2026-08-11: the lightsaber hovers away from its user and trashes a warcasket
-- line 2938: 2026-08-11: define directly what traders sell, instead of enforcing tech levels
-- line 2944: 2026-08-11: whether to have warcaskets, and a storyteller in waves
-- line 2950: 2026-08-11: ion weapons down people without harm; Jawas faint too easily
-- line 2958: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
-- line 2968: 2026-08-11: Jawas start with makeshift weapons and earn better ones
-- line 2976: 2026-08-11: the ion blaster's sound and look are not impressive
-- line 2984: 2026-08-11: ship blasters are huge sniper shots; rockets stay slow
-- line 2990: 2026-08-11: leather carries the traits of the creature it came from
-- line 2996: 2026-08-11: only truly thick armour withstands a lightsabre
-- line 3002: 2026-08-11: no lightsaber variety now; vibro weapons scale with size
-- line 3008: 2026-08-11: strange leathers; powered armour stops blows, but fears heat
-- line 3014: 2026-08-11: cortosis stops heat, and is very rare; how armour spreads
-- line 3020: 2026-08-11: genes from the lore, and ship weapons for bases and vehicles
-- line 3026: 2026-08-10: missiles are slow and devastating, meant for vehicles and beasts
-- line 3032: 2026-08-10: missiles are not very Star Wars (REPLACED)
-- line 3040: 2026-08-10: Jawas make traps from worn gear; fewer vanilla rifles
-- line 3048: 2026-08-10: Jawas repair fiendishly in a culture that replaces everything
-- line 3056: 2026-08-10: a destroyed lightsabre goes off in a spectacular way
-- line 3062: 2026-08-10: shields stop bolts but not slow weapons; machines blow up
-- line 3074: 2026-08-10: primitive weapons, explosives, the Force, lightning and shields
-- line 3080: 2026-08-10: lightsabers cut metal slowly; thick armour holds against them
-- line 3086: 2026-08-10: animals range from tiny to truly vast and terrifying
-- line 3096: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
-- line 3106: 2026-08-08: only the mining laser, no laser drill
-- line 3114: 2026-08-08: no laser fence
-- line 3122: 2026-08-08: the Jawa ion weapon: weak, in character, cunning and terrain
-- line 3128: 2026-08-08: the ion blaster is buildable at the start only if industrial
-- line 3136: 2026-08-08: a new amalgam ion weapon for this run
-- line 3144: 2026-08-08: start with an ion weapon in hand and its technology
-- line 3152: 2026-08-06: ship and factory technology comes through quests and trade, not research
-- line 3158: 2026-08-06: make our own carbonite, much cooler than the Outer Rim one
-- line 3166: 2026-08-02: no mass production of drones even when we could
-- line 3174: date not recorded: get a handle on ion damage, against vehicles too
-- line 3182: date not recorded: a shield that takes in heat and holds severe cold off
-- line 3190: date not recorded: Works on dead bodies only if retrieved within a few hours
-- line 3198: date not recorded: slow pressing things pass all shields, so none holds out water
-- line 3204: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
-- line 3214: date not recorded: the mechanoid and insect factions keep their names for now
-- line 3222: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
-- line 3232: date not recorded: salvage is a big, nasty, complex piece of tech
-- line 3240: date not recorded: full restoration of ancient machines is the only true path
-- line 3248: date not recorded: Rakatan batteries lose capacity over millennia, yet still work
-- line 3256: date not recorded: broken and mashed wagons lie along the desert roads
-- line 3264: date not recorded: traps have no range and may be twice as powerful
-- line 3272: date not recorded: the highest research asks traded items and prototypes as costs
-- line 3280: date not recorded: he does not mind not upgrading weapons himself
-- line 3288: date not recorded: the clan needs no Force mod at all
-- line 3296: date not recorded: a cut race says nothing against its gear; rename things
-- line 3304: date not recorded: working shield generators of the Warscar are salvage
-- line 3312: date not recorded: droids, mechanoids and the new crystal minds are three things
-- line 3320: date not recorded: parasols, shade tents and shield generators cast real shade
-- line 3328: date not recorded: a thrown piece of slime is a terrible bomb
+- line 394: 2026-12-27: one lightsaber that cuts life, great hides stop it, deadly to an untrained hand
+- line 404: 2026-12-27: Yayo's Combat goes, and its animations are rebuilt in a mod of ours
+- line 414: 2026-12-27: great beasts: the hide decides, and bigger means far tougher
+- line 424: 2026-12-27: a turbolaser is built round a salvaged heart, found and repaired, or stolen whole
+- line 434: 2026-12-27: of the guns from outside Star Wars only the Junkers' stay
+- line 444: 2026-12-27: famous named guns are trophies, not weapons
+- line 454: 2026-12-27: each gun keeps its own strength; no one bolt for every blaster
+- line 464: 2026-12-27: his story of the Rakata wins over the Star Wars sources, with a hint of the Force
+- line 474: 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
+- line 484: 2026-12-26: the engine's pulse stops droids and small machines whole; power lines and big machines burn out
+- line 494: 2026-12-26: Power Cubes never run empty
+- line 504: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
+- line 514: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
+- line 524: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
+- line 534: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
+- line 544: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
+- line 554: 2026-12-26: the ship heals only Rakatan technology, not modern things
+- line 564: 2026-12-26: the ship remembers healing through the urns, then builds emitters (REPLACED)
+- line 576: 2026-12-25: harvest the strange Rakatan technology of the canon
+- line 582: 2026-12-25: picture faults of kludged and refurbished machines: arrows, hose, psychic emanators
+- line 588: 2026-12-25: the smart metal already has a name, like orechault: ancient bronze-gold metal
+- line 596: 2026-12-25: wrecks may hold the special components that restore a salvaged machine
+- line 604: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+- line 616: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
+- line 622: 2026-12-25: Rakatan war machines are hovering slabs round a sphere, like small warships
+- line 632: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
+- line 638: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
+- line 648: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
+- line 654: 2026-12-25: stench grenades work great but should look like greenish bladders only
+- line 660: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines (REPLACED)
+- line 672: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
+- line 682: 2026-12-24: the ancient corroded wall metal is called Ancient Orichalc
+- line 690: 2026-12-24: Rust Cathedral: warm dead power cells; Bronze Wall needs a better name
+- line 696: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
+- line 702: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal
+- line 712: 2026-12-24: the tower's prize is a hideously powerful magnetic field
+- line 722: 2026-12-23: the tower's part could be installed on the Utinni
+- line 730: 2026-12-23: the sounder shows bands and a test bore; later names ore
+- line 740: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
+- line 746: 2026-12-23: thick hides shrug off damage; a mega giant takes ship guns
+- line 756: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
+- line 766: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
+- line 776: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
+- line 782: 2026-12-21: how the wrecked, kludged and refurbished machines should look
+- line 788: 2026-12-20: a wrecked machine on the start map belongs to the whole game
+- line 796: 2026-12-20: wrecked machines come from Utinni dungeon maps, not from later landings
+- line 806: 2026-12-20: the smelter is already aboard the ship
+- line 816: 2026-12-19: weapons, beasts, humanlikes, droids, mechs and vehicles share the graph
+- line 828: 2026-12-19: weapon and creature balance: graphs first, then a talk
+- line 838: 2026-12-19: the weapon numbers stay a draft until creatures are graphed too
+- line 848: 2026-12-19: weapons and beasts are balanced together: damage, size, health and armor
+- line 854: 2026-12-19: biome rituals, specials and unique tech wait for a full design pass
+- line 860: 2026-12-18: gaffi and cycler, with rare scavenged blasters and ion weapons
+- line 868: 2026-12-14: a dormant mech cluster can drop in at any time, as a raid
+- line 876: 2026-12-14: no quest leads to a wrecked machine in this version
+- line 886: 2026-12-14: a repaired machine does not count in the wealth that sizes raids
+- line 896: 2026-12-14: every repaired machine gets its own lights and signs, next version
+- line 906: 2026-12-14: a working smelter shows fire that tells its repair step
+- line 916: 2026-12-14: wrecked machines is not only art, there is logic too
+- line 926: 2026-12-13: wrecked machines version 0.1.0 passes, new art comes next
+- line 936: 2026-12-13: wrecked machines: refurbished is wrong tech done well, kludged barely works
+- line 944: 2026-12-10: Cold Storage begins with stasis and seals, and has canon carbonite storage
+- line 954: 2026-12-05: Explosive Knockback hands over soot and smoke now; the air wave next
+- line 964: 2026-12-05: redraw heaters, benches, turrets, generators; vanilla cartoons look ridiculous beside our art
+- line 970: 2026-12-05: Explosive Knockback hands its soot and smoke to Ignition first, the air wave comes next
+- line 978: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
+- line 986: 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
+- line 992: 2026-12-01: the smelter's fire gutters when kludged and surges when refurbished
+- line 1002: 2026-12-01: the redone smelter art and its animations are approved
+- line 1008: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
+- line 1016: 2026-11-30: the smelter's light is the flame and smoke within, not bulbs
+- line 1022: 2026-11-30: Wrecked Machines 0.2.0 tells the kludged to refurbished story through its lights (REPLACED)
+- line 1030: 2026-11-30: smelter lights flicker when kludged and hold steady with pulses when refurbished
+- line 1036: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper (REPLACED)
+- line 1044: 2026-11-30: draw the pristine machine first, then degrade it, then rotate it
+- line 1050: 2026-11-30: the tar refinery clamps look good now and pass
+- line 1056: 2026-11-30: redo the Smelter art from a new pristine smelter, then degrade it
+- line 1062: 2026-11-30: the levels are Wrecked, Kludged, Refurbished, Pristine
+- line 1068: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
+- line 1074: 2026-11-30: the refined tar refinery art looks superb
+- line 1080: 2026-11-30: tar refinery art much closer; clamps wrong, Pristine should look like scifi
+- line 1086: 2026-11-30: what Wrecked, Kludged and Repaired machines must look like (REPLACED)
+- line 1102: 2026-11-29: he approves the suggested new sizes for the big works machines
+- line 1110: 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
+- line 1118: 2026-11-27: a thrown colonist leaves the scattered stack for any hauler
+- line 1128: 2026-11-27: a blast that throws a hauled stack out of a colonist's hands sounds great
+- line 1138: 2026-11-27: the last repair of the wrecked forge brings the plasteel recipe
+- line 1146: 2026-11-26: without Droidworks, colonists can carry a wreck home
+- line 1156: 2026-11-26: Ancient Components come only from ruins or through the plot
+- line 1168: 2026-11-26: all 18 factory machines are ancient and must be found
+- line 1178: 2026-11-26: wrecked machines can be moved by special hauler droids or ride-in machines
+- line 1184: 2026-11-26: each wrecked machine gets its own recipes per repair level; water distillation belongs to FlowWorks
+- line 1194: 2026-11-26: wrecks lie in ancient ruins, with a rare one on ordinary maps (REPLACED)
+- line 1206: 2026-11-26: what Wrecked Machines is: found, studied, repaired through Wrecked, Kludged, Refurbished
+- line 1216: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
+- line 1222: 2026-11-26: it teaches how to fix that machine and, slowly, its research item
+- line 1230: 2026-11-26: the VFE factory machine goes, the manual one stays
+- line 1238: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
+- line 1244: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
+- line 1250: 2026-11-26: wrecked machines include turrets, batteries, psychic emitters and other archotech sources
+- line 1256: 2026-11-26: no repaired machine equals or passes the original
+- line 1264: 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
+- line 1270: 2026-11-26: Explosive Knockback passes his whole walk and is extremely satisfying
+- line 1278: 2026-11-25: a blast larger than one square throws things back over a really big range
+- line 1284: 2026-11-25: lighting a pool of chemfuel is an explosion that blows everyone back
+- line 1290: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
+- line 1302: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
+- line 1316: 2026-11-24: Explosive Knockback passes its walk and is very fun
+- line 1322: 2026-11-23: a gun locker must not show its guns; what shows goes flying (REPLACED)
+- line 1332: 2026-11-23: melee across a pit's edge works only for one that could climb
+- line 1338: 2026-11-22: our own explosion effects come in the next version of Explosive Knockback
+- line 1348: 2026-11-22: goods thrown by a blast land in the pit, unless full
+- line 1358: 2026-11-20: the black smudges and the crater left on the ground are hideous
+- line 1366: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+- line 1372: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
+- line 1384: 2026-11-14: a blast throws a closed container a short way, beyond one cell
+- line 1394: 2026-11-14: a thrown pawn landing on another bruises, in the next version
+- line 1404: 2026-11-14: a thrown colonist holds the load now; later it flies by itself
+- line 1412: 2026-11-13: a gas shove onto an open pit drops the pawn in
+- line 1418: 2026-11-13: the melee shove belongs in FlowWorks, not in Explosive Knockback
+- line 1426: 2026-11-13: knockback force is explosion type times its damage
+- line 1436: 2026-11-13: a mass limit decides which creatures an explosion cannot throw
+- line 1446: 2026-11-13: a pit shove is a contest of mass and melee skill (REPLACED)
+- line 1458: 2026-11-13: explosions throw heavy creatures less, and none beyond a certain mass
+- line 1468: 2026-11-12: which explosion mods to absorb, keep, or keep separate (REPLACED)
+- line 1476: 2026-11-12: chemical gases and gas masks stay as a separate mod
+- line 1486: 2026-11-12: Better Explosions and Dynamic Effects Forge both stay for good (REPLACED)
+- line 1498: 2026-11-12: showier blasts are absorbed into Explosive Knockback with our own art
+- line 1508: 2026-11-12: do we need the other explosion mods, or absorb them
+- line 1516: 2026-11-12: a shelf is open, period; blasts blow items off it
+- line 1524: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
+- line 1530: 2026-11-12: no caps on what a blast throws
+- line 1538: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
+- line 1544: 2026-11-12: the first explosion test looks great, full pass
+- line 1552: 2026-11-12: no noticeable delay in the explosion; the tuning looks good
+- line 1560: 2026-11-12: blast scatter is superb; people and items flew into the pit
+- line 1566: 2026-11-12: thrown goods take less blast damage, more if they hit something solid
+- line 1574: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
+- line 1584: 2026-11-12: Explosive Knockback is shown by a bomb in a storeroom
+- line 1592: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
+- line 1602: 2026-11-11: only heavy flying goods knock people, and lightly
+- line 1612: 2026-11-11: all goods hit by a blast fly, with no limit
+- line 1622: 2026-11-11: a gas clump's burst shoves people one cell, no damage
+- line 1632: 2026-11-11: blast scatter is wild: goods fly far and rebound until spent
+- line 1642: 2026-11-11: a shield belt stops the throw but costs extra charge
+- line 1652: 2026-11-11: only closed containers protect goods; they may be shoved a bit
+- line 1662: 2026-11-11: all harmful explosions throw things, fire blasts at half strength
+- line 1672: 2026-11-11: what Explosive Knockback is: every blast throws what it hits
+- line 1682: 2026-11-10: radiation seeps in, but fabulous technology too; etchant must be reviewed
+- line 1690: 2026-11-10: explosions throw spinning items; every gas clump sets off its blast
+- line 1698: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
+- line 1706: 2026-11-10: a thrown slime chunk makes its victims struggle at once
+- line 1716: 2026-11-10: extra power comes when chance allows, from waste at hand (REPLACED)
+- line 1726: 2026-11-06: every wrecked machine draws in pipes and conduit like the repaired ones
+- line 1732: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
+- line 1738: 2026-10-26: Strength of the Rakatan stasis chamber follows its grade
+- line 1744: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis (REPLACED)
+- line 1752: 2026-10-25: Pit spikes pierce armour like the vanilla spike trap
+- line 1758: 2026-10-19: weather sensing technology and weather on the planet map are deferred (REPLACED)
+- line 1766: 2026-10-18: climbing gear is one belt or backpack item of ropes, grappling hooks and claws
+- line 1772: 2026-10-18: digging does change shooting now, the old ruling is replaced
+- line 1780: 2026-10-18: ways in and out of pits: wall ladder, carried ladder, climbing gear, jump packs, teleportation
+- line 1786: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
+- line 1792: 2026-10-11: metals are usually interchangeable, except for unusual attributes
+- line 1800: 2026-10-11: the mine mod is only for study; make our own structures
+- line 1808: 2026-10-10: spell out all that Yayo's Combat does beyond its renormalization
+- line 1814: 2026-10-10: remove the five old donor mods, after weighing the consequences
+- line 1822: 2026-10-09: too close to bronze, dropped from the game
+- line 1830: 2026-10-09: transparisteel instead of glass, sifted from fine desert sand
+- line 1836: 2026-10-09: Asteroid crust in doonium is mostly lore that connects them
+- line 1844: 2026-10-09: the Forge makes the mineral, asteroids may have it or another
+- line 1852: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 1860: 2026-10-09: a Sith line in the Empire, rare in Crags, never player's
+- line 1866: 2026-10-09: duranium and doonium are mostly salvage and possibly rare trade
+- line 1874: 2026-10-09: the ship smelter re-melts salvage and perhaps makes durasteel
+- line 1880: 2026-10-09: plasteel is Star Wars canon and stays its own material
+- line 1886: 2026-10-09: only a rare person can reforge it, reached through Blackstar
+- line 1894: 2026-10-09: ore also comes from asteroids
+- line 1902: 2026-10-09: an alloy forge: durasteel early, plasteel later
+- line 1908: 2026-10-09: the factory ship may forge some canon metals
+- line 1914: 2026-10-09: not a great idea, ignored
+- line 1922: 2026-10-09: rare materials come by trade and salvage; repair is the game
+- line 1930: 2026-10-09: plasteel is Star Wars canon and equals no other material
+- line 1936: 2026-10-06: mostly found in ruins, rarely on raiders who stole it
+- line 1944: 2026-10-06: very little Shokkweave may be sold by Wildsteam and Hutts
+- line 1950: 2026-10-06: Thump cannons throw farther, like Kinetic Blast attacks
+- line 1956: 2026-10-06: kinetic blast weapons may be ancient Rakatan thump guns
+- line 1964: 2026-10-06: each blast weapon sets its own maximum throw distance
+- line 1972: 2026-10-06: kinetic blast weapons: Junkers, Hutt Cartel, Blackstar Bounty Hunters
+- line 1980: 2026-10-06: no knockback for melee weapons, which often already have blowback
+- line 1988: 2026-10-04: solar mirrors become a full mod of their own
+- line 1996: 2026-10-04: furnace, blinding defence, heliograph and greenhouse are all liked
+- line 2004: 2026-10-03: Wrecks near people are cleaned away within a few decades
+- line 2012: 2026-10-03: wrecks lie in high density on the sea floors
+- line 2020: 2026-10-03: Wrecks persist in remote places, perfect for the Utinni
+- line 2028: 2026-10-03: junk reskinned as Star Wars-like scrap, in many different pictures
+- line 2034: 2026-10-03: salvage means big, nasty, complex pieces of tech
+- line 2042: 2026-10-03: taking things apart is not the same as building them
+- line 2050: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 2056: 2026-10-02: raise someone from the last time they touched the slime
+- line 2062: 2026-10-02: the traction lance can come from two places
+- line 2070: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
+- line 2076: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens (REPLACED)
+- line 2086: 2026-09-30: he likes powerful tech such as the aerosol shield
+- line 2094: 2026-09-30: powerful tech is welcome, normalised in other ways than scope
+- line 2102: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+- line 2110: 2026-09-28: the warcasket is a primitive tank around a person
+- line 2118: 2026-09-27: the Helix offers an oxygen bomb, an air fuel bomb
+- line 2126: 2026-09-26: showcase technology for the Deepwater faction
+- line 2134: 2026-09-26: spheres of microorganisms shine like sunlight and grow plants (REPLACED)
+- line 2144: 2026-09-26: stolen imperial plans give industrial materials for your factories
+- line 2152: 2026-09-26: the Empire may hold plans that one must steal
+- line 2160: 2026-09-26: Hutt trade: price is the gate to marked-up Imperial goods
+- line 2168: 2026-09-26: only the critical path of research is normalized, side quests are good
+- line 2176: 2026-09-26: the Wildsteam may have technology of their jungle home
+- line 2182: 2026-09-26: the Hutts fence technology prints and may have unique black market items
+- line 2188: 2026-09-26: the Wildsteam's wet-bulb kit: sealed suit, dry air, steam works
+- line 2196: 2026-09-26: two cloth tiers against heat, no powered suit for Tusken
+- line 2204: 2026-09-26: each people holds the suit tech that it needs to survive
+- line 2210: 2026-09-26: one technology fits the Moisture Farmers
+- line 2218: 2026-09-26: cracking water uses little and disgusting water, so nobody is offended
+- line 2226: 2026-09-26: this is how a Jawa treats kin
+- line 2234: 2026-09-26: option three because they were common; the Empire has them too
+- line 2242: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+- line 2250: 2026-09-25: Components and plasteel must not be mined from rock
+- line 2256: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 2262: 2026-09-25: plasteel gets a name that is more Utinni
+- line 2270: 2026-09-25: components and plasteel out of the rock make no sense
+- line 2278: 2026-09-25: beskar, duranium and doonium come only from salvage (REPLACED)
+- line 2288: 2026-09-25: salvage is a major source of advanced materials
+- line 2296: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+- line 2302: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
+- line 2310: 2026-09-24: psychic storms become disturbances in the Force
+- line 2316: 2026-09-24: oasis-making machines are sold, very expensive, moisture-farming tech
+- line 2324: 2026-09-23: the radioactive charge can be made from uranium
+- line 2332: 2026-09-22: one stench tool repels all the biome's animals, wasps too
+- line 2340: 2026-09-22: grenades of stench, of jungle seeds, and toxins for darts and water
+- line 2348: 2026-09-18: all seventeen things are ported before the research mods are cut
+- line 2356: 2026-09-18: four things of three research mods are ported, then they go (REPLACED)
+- line 2366: 2026-09-15: the urns feed Antiquities, the artifacts do not
+- line 2374: 2026-09-15: reaching for the top grade pleases Ozzik and angers others
+- line 2382: 2026-09-15: mod settings let the player change how each repair grade functions
+- line 2390: 2026-09-15: the ship's auto-repair refurbishes ever-larger machines aboard
+- line 2396: 2026-09-15: the ship's repair later raises the floor, after long manual upgrading
+- line 2404: 2026-09-15: the faint flickering output is for old batteries, not for factories
+- line 2412: 2026-09-15: wrecked machines serve when you cannot build the original technology
+- line 2420: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+- line 2426: 2026-09-13: remove two gadgets, cut the mod, restore Show Me Your Hands
+- line 2434: 2026-09-13: a distillation system that makes clean water from fitting sources
+- line 2442: 2026-09-13: the mechanoids go all out hostile, plus all the rest
+- line 2450: 2026-09-13: bacta heals bodies and organs, does not regrow or mend minds
+- line 2458: 2026-09-13: the pawn should be visible inside the bacta tank
+- line 2466: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
+- line 2474: 2026-09-12: the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it
+- line 2480: 2026-09-11: the kyber mines are very old, with few later expeditions
+- line 2488: 2026-09-10: the Forgotten Sentinels defend, never raid, pursue or explain
+- line 2496: 2026-09-09: retire mods that change animal and plant numbers
+- line 2502: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 2508: 2026-09-06: hyperweave is renamed Shokkweave and comes only from the silk (REPLACED)
+- line 2516: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
+- line 2524: 2026-09-04: Jedi apparel exists in the game but need not be craftable
+- line 2532: 2026-09-04: bloodflame, catacombs and Jedi apparel go back into the research tree (REPLACED)
+- line 2540: 2026-09-04: the oil cage is for the Hutts too, and odd names
+- line 2546: 2026-09-04: our own shields at the scale of buildings, now
+- line 2554: 2026-09-04: big flame weapons are unlocked with the Junkers
+- line 2560: 2026-09-04: the highest technology belongs to the Rakata themselves
+- line 2568: 2026-09-04: our own shield for whole buildings now
+- line 2576: 2026-09-04: technology without a function can serve our plot
+- line 2582: 2026-09-03: the memory core of the ship reveals the containment buildings
+- line 2590: 2026-09-03: who may build droids, and why nobody teaches lightsabers (REPLACED)
+- line 2598: 2026-09-03: warcaskets belong to the Junkers alone and are earned from them
+- line 2604: 2026-09-03: redraft what was thrown out without the non-canon weirdness
+- line 2612: 2026-09-03: tech prints are earned from the Junkers themselves
+- line 2620: 2026-09-03: technology trees of single peoples: Junker warcaskets, Geonosian sonic weapons
+- line 2626: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 2632: 2026-09-03: which research goes, and how the trees are regrouped
+- line 2638: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+- line 2646: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
+- line 2652: 2026-09-02: the heat shield mirrors heat outward, yet the temperature slowly climbs
+- line 2660: 2026-09-02: the heavy shield resists impactors, blaster fire and large animals
+- line 2668: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
+- line 2674: 2026-09-02: what the light shield of the ship keeps out
+- line 2680: 2026-09-02: slow things pass through all shields, so none holds out water
+- line 2686: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
+- line 2692: 2026-09-01: only in key places like dungeons, never random or by timeclock
+- line 2700: 2026-09-01: only the Rust Cathedral grants the strongest gravity technology
+- line 2706: 2026-08-31: bring the Wrecked Machines back
+- line 2712: 2026-08-31: sonic weapons stay few now and grow later
+- line 2718: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 2724: 2026-08-31: the wrecked machines come back and work again
+- line 2732: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
+- line 2740: 2026-08-31: Jawa steal enemy traps, sandbags, fences and turrets
+- line 2748: 2026-08-30: going underwater in vacsuits, just like space
+- line 2754: 2026-08-30: port the Sith weapons anyway
+- line 2762: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
+- line 2770: 2026-08-30: the Jawa profit from the traps of others
+- line 2778: 2026-08-30: the shape of the Jawa trap plan is accepted
+- line 2786: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
+- line 2792: 2026-08-30: lightsabers and the Force are peripheral to this story
+- line 2798: 2026-08-29: restructure the technology of the whole game
+- line 2804: 2026-08-29: ship systems come online, and weapons are grouped by kind
+- line 2810: 2026-08-29: the cartoonish bug turrets need new art
+- line 2816: 2026-08-29: a disconnected anticraft caster on the starting ship
+- line 2822: 2026-08-29: the official turrets, whose damage grows with their size
+- line 2828: 2026-08-29: Other stun weapons follow our squared rule of body size
+- line 2836: 2026-08-29: look into the other weapons that stun, ion and sonic
+- line 2842: 2026-08-29: ion stun is harder on big bodies, likely by size squared
+- line 2848: 2026-08-29: archotech turrets may do four times the expected damage
+- line 2856: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
+- line 2864: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
+- line 2872: 2026-08-29: everything feels like bringing it in to the shop, not magic
+- line 2878: 2026-08-23: which peoples may carry giant weapons
+- line 2886: 2026-08-23: gear is required at the extremes of heat and cold
+- line 2892: 2026-08-23: cut nothing, leave all twelve
+- line 2900: 2026-08-22: the cheap weapons are bows and knives, never fists
+- line 2906: 2026-08-22: retag all weapons and armor so that the game uses them
+- line 2912: 2026-08-22: the archite power ladder of the Ancients stays in version 1
+- line 2920: 2026-08-22: the vanilla guns stay gone for the Star Wars flavor
+- line 2926: 2026-08-22: vanilla mercenaries carry a surviving blaster
+- line 2934: 2026-08-21: the mining laser needs no new art
+- line 2942: 2026-08-20: the Geonosian answer to lightsabers is only fiction
+- line 2950: 2026-08-20: no Force powers in version one
+- line 2956: 2026-08-15: we keep the mechanoids
+- line 2962: 2026-08-15: the lightsabre position bug waits for version 2
+- line 2970: 2026-08-12: keep the vehicle mods only if enemies raid us with them
+- line 2978: 2026-08-12: rare ores are found on the map and left behind
+- line 2986: 2026-08-12: power density explodes, not the fact it is a machine
+- line 2992: 2026-08-11: blue everywhere, and a stun axe also does real damage
+- line 3000: 2026-08-11: Jawa ion weapons make pale blue stunning electricity
+- line 3006: 2026-08-11: what beats a warcasket, and Jawas fusing suit and wearer
+- line 3012: 2026-08-11: warcaskets give the Junkers scary power out of Imperial trash
+- line 3020: 2026-08-11: the lightsaber hovers away from its user and trashes a warcasket
+- line 3026: 2026-08-11: define directly what traders sell, instead of enforcing tech levels
+- line 3032: 2026-08-11: whether to have warcaskets, and a storyteller in waves
+- line 3038: 2026-08-11: ion weapons down people without harm; Jawas faint too easily
+- line 3046: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
+- line 3056: 2026-08-11: Jawas start with makeshift weapons and earn better ones
+- line 3064: 2026-08-11: the ion blaster's sound and look are not impressive
+- line 3072: 2026-08-11: ship blasters are huge sniper shots; rockets stay slow
+- line 3078: 2026-08-11: leather carries the traits of the creature it came from
+- line 3084: 2026-08-11: only truly thick armour withstands a lightsabre
+- line 3090: 2026-08-11: no lightsaber variety now; vibro weapons scale with size
+- line 3096: 2026-08-11: strange leathers; powered armour stops blows, but fears heat
+- line 3102: 2026-08-11: cortosis stops heat, and is very rare; how armour spreads
+- line 3108: 2026-08-11: genes from the lore, and ship weapons for bases and vehicles
+- line 3114: 2026-08-10: missiles are slow and devastating, meant for vehicles and beasts
+- line 3120: 2026-08-10: missiles are not very Star Wars (REPLACED)
+- line 3128: 2026-08-10: Jawas make traps from worn gear; fewer vanilla rifles
+- line 3136: 2026-08-10: Jawas repair fiendishly in a culture that replaces everything
+- line 3144: 2026-08-10: a destroyed lightsabre goes off in a spectacular way
+- line 3150: 2026-08-10: shields stop bolts but not slow weapons; machines blow up
+- line 3162: 2026-08-10: primitive weapons, explosives, the Force, lightning and shields
+- line 3168: 2026-08-10: lightsabers cut metal slowly; thick armour holds against them
+- line 3174: 2026-08-10: animals range from tiny to truly vast and terrifying
+- line 3184: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
+- line 3194: 2026-08-08: only the mining laser, no laser drill
+- line 3202: 2026-08-08: no laser fence
+- line 3210: 2026-08-08: the Jawa ion weapon: weak, in character, cunning and terrain
+- line 3216: 2026-08-08: the ion blaster is buildable at the start only if industrial
+- line 3224: 2026-08-08: a new amalgam ion weapon for this run
+- line 3232: 2026-08-08: start with an ion weapon in hand and its technology
+- line 3240: 2026-08-06: ship and factory technology comes through quests and trade, not research
+- line 3246: 2026-08-06: make our own carbonite, much cooler than the Outer Rim one
+- line 3254: 2026-08-02: no mass production of drones even when we could
+- line 3262: date not recorded: get a handle on ion damage, against vehicles too
+- line 3270: date not recorded: a shield that takes in heat and holds severe cold off
+- line 3278: date not recorded: Works on dead bodies only if retrieved within a few hours
+- line 3286: date not recorded: slow pressing things pass all shields, so none holds out water
+- line 3292: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
+- line 3302: date not recorded: the mechanoid and insect factions keep their names for now
+- line 3310: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
+- line 3320: date not recorded: salvage is a big, nasty, complex piece of tech
+- line 3328: date not recorded: full restoration of ancient machines is the only true path
+- line 3336: date not recorded: Rakatan batteries lose capacity over millennia, yet still work
+- line 3344: date not recorded: broken and mashed wagons lie along the desert roads
+- line 3352: date not recorded: traps have no range and may be twice as powerful
+- line 3360: date not recorded: the highest research asks traded items and prototypes as costs
+- line 3368: date not recorded: he does not mind not upgrading weapons himself
+- line 3376: date not recorded: the clan needs no Force mod at all
+- line 3384: date not recorded: a cut race says nothing against its gear; rename things
+- line 3392: date not recorded: working shield generators of the Warscar are salvage
+- line 3400: date not recorded: droids, mechanoids and the new crystal minds are three things
+- line 3408: date not recorded: parasols, shade tents and shield generators cast real shade
+- line 3416: date not recorded: a thrown piece of slime is a terrible bomb
+
+### 2026-12-27: one lightsaber that cuts life, great hides stop it, deadly to an untrained hand
+
+Asked: THE LIGHTSABER. Nobody can make one, and by your lore it cuts everything people wear. The game now has 16 kinds, most of them weaker than a good vibroblade, and a dragon's hide stops nearly every swing. How strong should it be?
+
+The options that he saw: (1) One blade that cuts all life [Why: many handles and colors, one terrible blade. Whoever finds one and dares to stand beside a dragon can win. Costs: a raider who carries one is a disaster for you. Recommended because it should be the most violent thing a person can hold.]; (2) One blade, but great hides stop it [Why: the great beasts stay beyond any single person. Gives: a legend with a limit. Costs: the lightsaber loses a little of its terror.]; (3) Keep the 16 kinds [Why: more to collect, and it matches your answer that each gun keeps its own strength. Costs: most of them stay weak, which is wrong for this weapon, unless all are raised.]; (4) Deadly, also to an untrained hand [Why: your lore has no Force powers, so a Jawa who swings one may cut off its own arm. Gives: dark comedy and a real choice. Costs: a new accident to build, and some players will be angry.]
+
+> 1+2+4
+
+a card answer, 2026-12-27, 1:12 AM PST, `toolu_01DZgWrD4JpFr5NSYYS6xvSr#3`; also in `creatures.md`
+
+### 2026-12-27: Yayo's Combat goes, and its animations are rebuilt in a mod of ours
+
+Asked: YAYO'S COMBAT. This mod changes how armor works and adds nice shooting animations. The deep look you asked for found two faults. Animal hides do almost nothing: 29 of 23,513 test hits were stopped. And a stormtrooper takes about 19 bolts, not your five. Does the mod leave the game?
+
+> He picked: It goes, we rebuild its animations
+
+The option "It goes, we rebuild its animations" said: Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.
+
+a card answer, 2026-12-27, 1:12 AM PST, `toolu_01DZgWrD4JpFr5NSYYS6xvSr#2`
+
+### 2026-12-27: great beasts: the hide decides, and bigger means far tougher
+
+Asked: FIGHTING A HUGE BEAST. You wrote: "A whale sincerely never notices a human with a dagger. Never." Three sets of rules were worked out for the great beasts, such as the krayt dragon. What decides such a fight?
+
+The options that he saw: (1) The hide decides [Why: with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs. Costs: a new player can waste a whole fight before learning this. Recommended because only here is the dagger never noticed.]; (2) Only its health counts [Why: any weapon kills anything in the end. Gives: easy to understand, and six colonists with rifles can win. Costs: great beasts become long, dull targets, and it goes against your words.]; (3) Bigger means far tougher [Why: every giant is an event. Twice the size is about three times the fight, with any weapon. Costs: it sets aside your ruling that health follows weight, and the right weapon hardly matters.]; (4) Soft spots decide [Why: skill beats firepower. The hide stops nearly everything, but the eyes, the mouth or the belly can be hit up close. Gives: brave, foolish Jawa. Costs: the most work, and hard to show clearly in this game.]
+
+> 1+3
+
+a card answer, 2026-12-27, 1:12 AM PST, `toolu_01DZgWrD4JpFr5NSYYS6xvSr#1`; also in `creatures.md`
+
+### 2026-12-27: a turbolaser is built round a salvaged heart, found and repaired, or stolen whole
+
+Asked: THE GIANT GROUND CANNON. A turbolaser is a cannon made for warships. You once ruled that a ship's weapon can never be bought. Your later list of defenses lets a clan build one on the ground. How does a clan get one?
+
+The options that he saw: (1) Build it round a salvaged heart [Why: it asks for work and for a find. The clan makes the frame, and each cannon needs one part that only a wreck gives. Costs: one new part to make and place in wrecks. Recommended because it can never simply be bought, and it is very Jawa.]; (2) Only find and repair one [Why: your first ruling wins, and every cannon has a history. Costs: the clan's strongest defense depends on luck.]; (3) Build it freely, on the ground only [Why: a rich clan gets a clear goal. Gives: the least work. Costs: the arms race you do not want comes closer.]; (4) Steal a whole one [Why: it is a great part like the others. An Imperial base has it, and the ship must carry it off. Gives: a big raid with a prize. Costs: it takes one of the ship's three places if it stays aboard.]
+
+> 1+2+4
+
+a card answer, 2026-12-27, 12:36 AM PST, `toolu_01JesgMu1vGsaqD6dtteJugq#4`; also in `the_ship.md`
+
+### 2026-12-27: of the guns from outside Star Wars only the Junkers' stay
+
+Asked: GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?
+
+> He picked: Only the Junkers' guns
+
+The option "Only the Junkers' guns" said: Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.
+
+a card answer, 2026-12-27, 12:36 AM PST, `toolu_01JesgMu1vGsaqD6dtteJugq#3`; also in `factions.md`
+
+### 2026-12-27: famous named guns are trophies, not weapons
+
+Asked: FAMOUS NAMED GUNS. The rifle of the killer droid HK-47 costs 75,000 silver and hits more weakly than a cheap pistol. The game counts that price as your wealth, and wealth brings bigger attacks, so finding it is a punishment. What happens to such guns?
+
+> He picked: Trophies, not weapons
+
+The option "Trophies, not weapons" said: Why: collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners. Gives: small stories. Costs: nobody fires HK-47's rifle.
+
+a card answer, 2026-12-27, 12:36 AM PST, `toolu_01JesgMu1vGsaqD6dtteJugq#2`
+
+### 2026-12-27: each gun keeps its own strength; no one bolt for every blaster
+
+Asked: ONE BOLT. The game has 102 blasters from three mods, and they hit for anything between 5 and 56 damage. Nobody can tell from the look of a gun. Your law so far: about two bolts bring down an unarmored person, about five a stormtrooper. Do all ordinary blasters hit equally hard?
+
+> He picked: Each gun keeps its own strength
+
+The option "Each gun keeps its own strength" said: Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.
+
+a card answer, 2026-12-27, 12:36 AM PST, `toolu_01JesgMu1vGsaqD6dtteJugq#1`
+
+### 2026-12-27: his story of the Rakata wins over the Star Wars sources, with a hint of the Force
+
+Asked: YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?
+
+> He picked: Yours, with a hint of the Force
+
+The option "Yours, with a hint of the Force" said: Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.
+
+a card answer, 2026-12-27, 12:32 AM PST, `toolu_017ex7hhpcELqVnjQMdyWCp6#2`; also in `deep_history.md`
 
 ### 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
 

@@ -6,6 +6,15 @@
    "changed": [
     "design/Jawa/reconciled_lore/07_physics_and_arms.md"
    ]
+  },
+  {
+   "at": "2026-12-27T09:27:24Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+    "design/Jawa/worldbuilding/creature_normalization_doctrine.md",
+    "design/RimMandrake/balance_paradigm.md",
+    "design/RimMandrake/mod_audit/OWNER_CARDS.md"
+   ]
   }
  ],
  "statements": [
@@ -47,13 +56,13 @@
    }
   },
   {
-   "statement": "A lightsaber melts. It beats anything that can be worn and stalls against a vehicle. [ARMS:17-18]",
+   "statement": "A lightsaber melts. It beats anything that can be worn and stalls against a vehicle; the great hides stop it (\"Weapons\"). [ARMS:17-18]",
    "sources": {
     "ARMS:17-18": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "answer that never power-creeps (L2); a lightsaber melts, so it beats anything",
-      "wearable and stalls a vehicle (L3); shields are worn plasma that slow things"
+      "wearable and stalls a vehicle (L3), and the great hides stop it [owner card 2026-12-27]; shields are worn plasma that slow things"
      ]
     }
    }
@@ -64,7 +73,7 @@
     "ARMS:18-20": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
-      "wearable and stalls a vehicle (L3); shields are worn plasma that slow things",
+      "wearable and stalls a vehicle (L3), and the great hides stop it [owner card 2026-12-27]; shields are worn plasma that slow things",
       "walk through — mines, rolled grenades and torpedoes are the counters, missiles",
       "barely exist (L6/L13); armour is three unrelated technologies and beskar-class"
      ]
@@ -131,7 +140,7 @@
    }
   },
   {
-   "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:84-86]",
+   "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. The Rakata carry no more than a hint of the Force, in a line of text (`deep_history.md`). [ARMS:25] [ARMS:84-86] [HISWORDS:4050]",
    "sources": {
     "ARMS:25": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
@@ -145,6 +154,12 @@
       "Powers are **v2 entirely** (VPE out of the list); lightsabers are v1 weapons.",
       "Any power expressible as \"X damage\" is mis-specified — rewrite as a verb or",
       "drop it. Force users are problem-changers, not artillery."
+     ]
+    },
+    "HISWORDS:4050": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
      ]
     }
    }
@@ -164,16 +179,27 @@
    }
   },
   {
-   "statement": "Damage, armour and health follow mass. Bites, scratches and stomps grow with the size of the body, and so does health; an acid attack may not, though the area that it covers might. \"A whale sincerely never notices a human with a dagger. Never.\" (His ruling of 2026-09-05.) [MASS:20-24]",
+   "statement": "Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. \"A whale sincerely never notices a human with a dagger. Never.\" (His ruling of 2026-09-05. It also had health follow mass; his answer of 2026-12-27 set that aside, next line.) [MASS:20-24]",
    "sources": {
     "MASS:20-24": {
      "file": "design/Jawa/worldbuilding/creature_normalization_doctrine.md",
      "text": [
-      "3. **Damage/armour/health DO follow mass — intelligently.**",
+      "3. **Damage/armour/health DO follow mass — intelligently.** (Health: replaced on 2026-12-27, it rises faster than mass. See \"health\" in the table.)",
       "   > \"An acid attack from a huge creature might not scale with body size but",
       "   > area of effect might. But physical bites and scratches and stomps would",
       "   > absolutely. Same with their armor absorption and health. A whale sincerely",
       "   > never notices a human with a dagger. Never.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What decides a fight with a great beast: he typed \"1+3\" and joined two options. \"The hide decides\": \"with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs.\" And \"Bigger means far tougher\": \"Twice the size is about three times the fight, with any weapon.\" He passed over \"Only its health counts\" and \"Soft spots decide\". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4057]",
+   "sources": {
+    "HISWORDS:4057": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#1\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+3\", \"question\": \"FIGHTING A HUGE BEAST. You wrote: \\\"A whale sincerely never notices a human with a dagger. Never.\\\" Three sets of rules were worked out for the great beasts, such as the krayt dragon.  What decides such a fight?\", \"options\": [[\"The hide decides (Recommended)\", \"Why: with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs. Costs: a new player can waste a whole fight before learning this. Recommended because only here is the dagger never noticed.\"], [\"Only its health counts\", \"Why: any weapon kills anything in the end. Gives: easy to understand, and six colonists with rifles can win. Costs: great beasts become long, dull targets, and it goes against your words.\"], [\"Bigger means far tougher\", \"Why: every giant is an event. Twice the size is about three times the fight, with any weapon. Costs: it sets aside your ruling that health follows weight, and the right weapon hardly matters.\"], [\"Soft spots decide\", \"Why: skill beats firepower. The hide stops nearly everything, but the eyes, the mouth or the belly can be hit up close. Gives: brave, foolish Jawa. Costs: the most work, and hard to show clearly in this game.\"]], \"subjects\": [\"creatures\", \"technology_and_arms\"], \"about\": \"great beasts: the hide decides, and bigger means far tougher\"}"
      ]
     }
    }
@@ -240,16 +266,30 @@
    }
   },
   {
-   "statement": "PROPOSED (the balance paradigm of 2026-08-10; no words of his were found): advanced armour takes about five shots of a standard blaster, and a heavy weapon breaks that rule on purpose. [PARADIGM:191-193] [PARADIGM:517-521]",
+   "statement": "\"advanced materials and armors should take around five shots to kill someone\", and leather is \"mostly for melee effectiveness but not blasters\". (His words of 2026-08-11.) [HISWORDS:242]",
    "sources": {
-    "PARADIGM:191-193": {
-     "file": "design/RimMandrake/balance_paradigm.md",
+    "HISWORDS:242": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- **Advanced armour ≈ 5 shots to kill** from a standard blaster. That is a",
-      "  contract, and it is what makes armour worth the industry to make.",
-      "- This gives materials *identity*: you dress for the wildlife or you dress for"
+      "{\"id\": \"typed:windows:1786418331162\", \"at\": \"2026-08-11T03:18:51Z\", \"kind\": \"typed\", \"words\": \"So go ahead and start evaluating them for normalization and adjustment. We are entering a design time together now, to identify/brainstorm the many reasons we might tweak these values and the decisions we might make. Some concepts: For weapons, anything that requires a special tech or has a new effect should be significantly, noticably more powerful than the weapons beneath it. Blasters should feel POWERFUL and DANGEROUS, not requiring shot after shot to succeed. Animals on the other hand should scale strongly with their body size. Those bigger than people should be significantly stronger, hit harder, and take many shots of even dangerous weapons. Ship weaponry should be a whole different caliber (order of magnitude more powerful). Armor however is also powerful: leather should be mostly for melee effectiveness but not blasters, while advanced materials and armors should take around five shots to kill someone. Taking all of that into consideration, now expand the justifications and reasons to alter any particular element of the game. Right now we're making the paradigm to use in our decisions. Here are some more. Every tile should have >1 really terrifying creatures lurking around due to size or ability or pack behavior. Thus, we need some really stand-out animals in each of those places. Animals found in one biome should only be found in very similar others (uniqueness and difference is important). Every tile should have some representative very small, innocuous creatures that hopefully have some unusual traits too or speed. When selecting, we should value Star-Wars-like alien behavior or appearance. Largeness should not be rare, it should be common. So shound tinyness. We should think about the possibility that each animal has some unique consumable it can either make or produces upon death. Droids should be physically delicate unless armored for battle and tend to be slow. They are weak at hand to hand but better at armed melee. All of this, take it in, and come up with great, cinematic, story-enriching reasons to make all lists have broad differences, uniqueness enhancement, and a genuine reason and interest for every item if possible.\", \"subjects\": [\"technology_and_arms\", \"creatures\", \"biomes_overview\", \"droids\"], \"about\": \"weapons feel dangerous, beasts scale with size, droids are delicate\", \"passages\": {\"technology_and_arms\": [\"For weapons, anything that requires a special tech or has a new effect should be significantly, noticably more powerful than the weapons beneath it. Blasters should feel POWERFUL and DANGEROUS, not requiring shot after shot to succeed.\", \"Ship weaponry should be a whole different caliber (order of magnitude more powerful). Armor however is also powerful: leather should be mostly for melee effectiveness but not blasters, while advanced materials and armors should take around five shots to kill someone.\"], \"creatures\": [\"Animals on the other hand should scale strongly with their body size. Those bigger than people should be significantly stronger, hit harder, and take many shots of even dangerous weapons.\", \"Every tile should have some representative very small, innocuous creatures that hopefully have some unusual traits too or speed. When selecting, we should value Star-Wars-like alien behavior or appearance. Largeness should not be rare, it should be common. So shound tinyness. We should think about the possibility that each animal has some unique consumable it can either make or produces upon death.\"], \"biomes_overview\": [\"Every tile should have >1 really terrifying creatures lurking around due to size or ability or pack behavior. Thus, we need some really stand-out animals in each of those places. Animals found in one biome should only be found in very similar others (uniqueness and difference is important).\"], \"droids\": [\"Droids should be physically delicate unless armored for battle and tend to be slow. They are weak at hand to hand but better at armed melee.\"]}}"
      ]
-    },
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's reading of 2026-12-27, a guess): since each gun keeps its own strength, \"one or two shots\" and \"five shots\" speak of a typical blaster and not of every gun. The card said that the law is then \"often false\". [HISWORDS:4053]",
+   "sources": {
+    "HISWORDS:4053": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#1\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Each gun keeps its own strength\", \"question\": \"ONE BOLT. The game has 102 blasters from three mods, and they hit for anything between 5 and 56 damage. Nobody can tell from the look of a gun. Your law so far: about two bolts bring down an unarmored person, about five a stormtrooper.  Do all ordinary blasters hit equally hard?\", \"picked\": [[\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"options\": [[\"Yes, one bolt is one bolt (Recommended)\", \"Why: your law is then true for every gun you pick up. Guns differ in range, speed and how far they knock someone back. Costs: fewer differences to collect. Recommended because it is one rule a player can remember.\"], [\"Three classes: pistol, rifle, heavy\", \"Why: the shape of the gun tells you how hard it hits. Gives: more variety, still readable at a glance. Costs: three numbers to remember, and your law then fits only one class.\"], [\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"each gun keeps its own strength; no one bolt for every blaster\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:517-521]",
+   "sources": {
     "PARADIGM:517-521": {
      "file": "design/RimMandrake/balance_paradigm.md",
      "text": [
@@ -294,7 +334,7 @@
    }
   },
   {
-   "statement": "In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. Whether that mod stays is his open card. [BALANCE:36] [YAYO:122-139]",
+   "statement": "In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. [BALANCE:36] [YAYO:122-139]",
    "sources": {
     "BALANCE:36": {
      "file": "/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md",
@@ -305,7 +345,7 @@
     "YAYO:122-139": {
      "file": "design/RimMandrake/mod_audit/OWNER_CARDS.md",
      "text": [
-      "### C14. Yayo's Combat 3, given that Combat Extended is banned",
+      "### C14. Yayo's Combat 3, given that Combat Extended is banned (ANSWERED 2026-12-27: it goes, we rebuild its animations)",
       "**The decision.** The ban covers \"equivalent total combat overhauls\". Yayo's balance XML is small (3 projectiles; the",
       "register moves 10 rows, 9 already cut), and its ammunition is **off** in our game. What runs is engine replacement:",
       "its own armour formula (armour blocks up to 90% of hits while in repair and weakens as it wears; a one-sided tech",
@@ -323,6 +363,36 @@
       "**Recommendation:** C, with Stronger Scaling ruled in the same sitting (`design/RimMandrake/mod_deepdive_yayo_full.md` §0, §10). B if you want to keep feeling Yayo's armour before deciding.",
       "**Evidence:** `design/RimMandrake/mod_deepdive_yayo_full.md` (supersedes `mod_deepdive_yayo.md` in depth); `forbidden_mods.md` \"Combat overhauls\"; `checks/check_group_3.md` \"Ruling conflicts\".",
       ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Yayo's Combat leaves the game: \"It goes, we rebuild its animations\", because then \"hides and troopers then work as you ruled, and the fights still look good\". (His card of 2026-12-27; the words are the card's.) It is still on the mod list until somebody takes it off. [HISWORDS:4058]",
+   "sources": {
+    "HISWORDS:4058": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#2\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"It goes, we rebuild its animations (Recommended)\", \"question\": \"YAYO'S COMBAT. This mod changes how armor works and adds nice shooting animations. The deep look you asked for found two faults. Animal hides do almost nothing: 29 of 23,513 test hits were stopped. And a stormtrooper takes about 19 bolts, not your five. Does the mod leave the game?\", \"picked\": [[\"It goes, we rebuild its animations (Recommended)\", \"Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.\"]], \"options\": [[\"It goes, we rebuild its animations (Recommended)\", \"Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.\"], [\"It stays, its armor part switched off\", \"Why: quick, and the look does not change. Costs: we keep depending on a mod that somebody else repairs, and its next update can break it again.\"], [\"It goes, and nothing is kept\", \"Why: the simplest and safest. Costs: the fights look plainer.\"], [\"It stays as it is\", \"Why: nothing changes today. Costs: thick hide cannot matter beside it, so your whale would notice the dagger.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"Yayo's Combat goes, and its animations are rebuilt in a mod of ours\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: which animations. The card said that the mod \"adds nice shooting animations\", but its versions for game 1.6 and 1.7 have none: they were taken out for game 1.5 and live in another mod, Yayo's Animation, which is not on our list. Ours even removes the kick of a gun, so that comes back on the day it goes. [YAYOFULL:391-399]",
+   "sources": {
+    "YAYOFULL:391-399": {
+     "file": "design/RimMandrake/mod_deepdive_yayo_full.md",
+     "text": [
+      "**Yayo's adds no animation, art or sound in 1.6, but it removes one vanilla animation and changes several",
+      "effects.** Everything below is MEASURED from the code paths named.",
+      "",
+      "| item | what happens | source |",
+      "|---|---|---|",
+      "| weapon draw / aim / swing / twirl animation | **none.** Removed from the mod in 1.5 (its own news entry); the 1.6 and 1.5 DLLs have no render patch. The settings keys `advAni_*`/`ani_twirl_*` survive only as translations. The separate *Yayo's Animation* mod is not in our list | §2.2 |",
+      "| **gun recoil kick (vanilla 1.6)** | **lost** for every pawn and turret shot through Yayo's `TryCastShot` (all of them, with `advShootAcc` and `turretAcc` on): the copy never writes `lastShotTick`, so `EquipmentUtility.Recoil` (pawn weapon draw, `PawnRenderUtility.DrawEquipmentAiming`; turret top, `Building_TurretGun`) sees a shot from tick −999999 and draws no kick. `recoilPower` defaults to 1 on every ThingDef, so every gun is affected | §3.3 |",
+      "| bullets | 3× faster, capped at 2 tiles/tick: tracer sprites cross the screen in a third of the time, mostly a streak or invisible at close range. The cap (`maxBulletSpeed` 200) exists \"to prevent bullets from becoming too invisible\" (its own tooltip) | §3.4 |",
+      "| grenades, thrown pila, arrows (speed >23 or fused) | arc 3× faster | §3.4 |"
      ]
     }
    }
@@ -404,33 +474,94 @@
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
-      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52."
+      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52. Since 2026-12-27 each gun keeps its own strength, so no band binds a blaster [owner card]."
      ]
     }
    }
   },
   {
-   "statement": "PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:52-54]",
+   "statement": "\"Each gun keeps its own strength\": \"there is always a better gun to find\". The blasters are not made equal, and not sorted into three classes. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4053]",
+   "sources": {
+    "HISWORDS:4053": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#1\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Each gun keeps its own strength\", \"question\": \"ONE BOLT. The game has 102 blasters from three mods, and they hit for anything between 5 and 56 damage. Nobody can tell from the look of a gun. Your law so far: about two bolts bring down an unarmored person, about five a stormtrooper.  Do all ordinary blasters hit equally hard?\", \"picked\": [[\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"options\": [[\"Yes, one bolt is one bolt (Recommended)\", \"Why: your law is then true for every gun you pick up. Guns differ in range, speed and how far they knock someone back. Costs: fewer differences to collect. Recommended because it is one rule a player can remember.\"], [\"Three classes: pistol, rifle, heavy\", \"Why: the shape of the gun tells you how hard it hits. Gives: more variety, still readable at a glance. Costs: three numbers to remember, and your law then fits only one class.\"], [\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"each gun keeps its own strength; no one bolt for every blaster\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Famous named guns, such as the rifle of the droid HK-47, are \"Trophies, not weapons\": \"collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners.\" Nobody fires them. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4054]",
+   "sources": {
+    "HISWORDS:4054": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#2\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Trophies, not weapons\", \"question\": \"FAMOUS NAMED GUNS. The rifle of the killer droid HK-47 costs 75,000 silver and hits more weakly than a cheap pistol. The game counts that price as your wealth, and wealth brings bigger attacks, so finding it is a punishment. What happens to such guns?\", \"picked\": [[\"Trophies, not weapons\", \"Why: collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners. Gives: small stories. Costs: nobody fires HK-47's rifle.\"]], \"options\": [[\"A dozen stay, each once in the world (Recommended)\", \"Why: finding one should be a story. Each gets one special gift, such as a silent shot, and a price of a few thousand. Costs: somebody must design a dozen gifts. Recommended because a famous find should never hurt the clan.\"], [\"They all go\", \"Why: a clean and simple armory. Gives: no strange numbers, and no design work. Costs: nothing famous can be found.\"], [\"Trophies, not weapons\", \"Why: collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners. Gives: small stories. Costs: nobody fires HK-47's rifle.\"], [\"They stay as they are\", \"Why: rare, expensive, and no work at all. Costs: they are weak, and still bring bigger attacks.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"famous named guns are trophies, not weapons\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Of the guns from outside Star Wars \"Only the Junkers' guns\" stay. Charge rifles, laser guns and the giant minigun go, not even kept as ancient relics, \"so some enemies need new weapons\". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4055]",
+   "sources": {
+    "HISWORDS:4055": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#3\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Only the Junkers' guns (Recommended)\", \"question\": \"GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?\", \"picked\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"]], \"options\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"], [\"All, with new names and looks\", \"Why: no weapon is lost, and each finds a people to belong to. Costs: a lot of new pictures, for guns you may not want.\"], [\"Some, as ancient relics\", \"Why: a strange gun can be a find from a ruin, never sold and never carried by a raider. Gives: odd treasure. Costs: relics of whom? They must fit your ancient builders.\"], [\"All, as they are\", \"Why: no work. Costs: the world looks less like Star Wars, and evening out the weapons gets harder.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"of the guns from outside Star Wars only the Junkers' stay\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lightsaber: he typed \"1+2+4\". One blade with \"many handles and colors\" that \"cuts all life\"; the great hides stop it, so \"the great beasts stay beyond any single person\"; and it is deadly to an untrained hand too, so \"a Jawa who swings one may cut off its own arm\". That it cuts all life except the great hides is an agent's reading of how the first two join (GUESS). (Card of 2026-12-27.) [HISWORDS:4059]",
+   "sources": {
+    "HISWORDS:4059": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#3\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+2+4\", \"question\": \"THE LIGHTSABER. Nobody can make one, and by your lore it cuts everything people wear. The game now has 16 kinds, most of them weaker than a good vibroblade, and a dragon's hide stops nearly every swing. How strong should it be?\", \"options\": [[\"One blade that cuts all life (Recommended)\", \"Why: many handles and colors, one terrible blade. Whoever finds one and dares to stand beside a dragon can win. Costs: a raider who carries one is a disaster for you. Recommended because it should be the most violent thing a person can hold.\"], [\"One blade, but great hides stop it\", \"Why: the great beasts stay beyond any single person. Gives: a legend with a limit. Costs: the lightsaber loses a little of its terror.\"], [\"Keep the 16 kinds\", \"Why: more to collect, and it matches your answer that each gun keeps its own strength. Costs: most of them stay weak, which is wrong for this weapon, unless all are raised.\"], [\"Deadly, also to an untrained hand\", \"Why: your lore has no Force powers, so a Jawa who swings one may cut off its own arm. Gives: dark comedy and a real choice. Costs: a new accident to build, and some players will be angry.\"]], \"subjects\": [\"technology_and_arms\", \"creatures\"], \"about\": \"one lightsaber that cuts life, great hides stop it, deadly to an untrained hand\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The giant ground cannon, a turbolaser: he typed \"1+2+4\". A clan builds one round \"one part that only a wreck gives\", or finds one and repairs it, or steals a whole one from an Imperial base with the ship. It \"can never simply be bought\", and he passed over \"Build it freely, on the ground only\". (Card of 2026-12-27.) [HISWORDS:4056]",
+   "sources": {
+    "HISWORDS:4056": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#4\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"1+2+4\", \"question\": \"THE GIANT GROUND CANNON. A turbolaser is a cannon made for warships. You once ruled that a ship's weapon can never be bought. Your later list of defenses lets a clan build one on the ground. How does a clan get one?\", \"options\": [[\"Build it round a salvaged heart (Recommended)\", \"Why: it asks for work and for a find. The clan makes the frame, and each cannon needs one part that only a wreck gives. Costs: one new part to make and place in wrecks. Recommended because it can never simply be bought, and it is very Jawa.\"], [\"Only find and repair one\", \"Why: your first ruling wins, and every cannon has a history. Costs: the clan's strongest defense depends on luck.\"], [\"Build it freely, on the ground only\", \"Why: a rich clan gets a clear goal. Gives: the least work. Costs: the arms race you do not want comes closer.\"], [\"Steal a whole one\", \"Why: it is a great part like the others. An Imperial base has it, and the ship must carry it off. Gives: a big raid with a prize. Costs: it takes one of the ship's three places if it stays aboard.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\"], \"about\": \"a turbolaser is built round a salvaged heart, found and repaired, or stolen whole\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. For the blasters this band ends with his answer of 2026-12-27 above. [ARMS:52-54]",
    "sources": {
     "ARMS:52-54": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro 35–52. Those bands are an",
       "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
-      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52."
+      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52. Since 2026-12-27 each gun keeps its own strength, so no band binds a blaster [owner card]."
      ]
     }
    }
   },
   {
-   "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:55-57]",
+   "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns, and the Junkers their warcasket guns. [ARMS:55-57] [HISWORDS:4055]",
    "sources": {
     "ARMS:55-57": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**The vanilla industrial firearm line stays CUT** — theme beat",
       "balance, knowingly; v1's floor is neolithic + cheap blasters",
-      "[owner 2026-08-22]. Mech weapons alone keep industrial firearms."
+      "[owner 2026-08-22]. Mech weapons alone keep industrial firearms. Charge rifles, lasers and the giant minigun go too; the Junkers keep their warcasket guns [owner card 2026-12-27]."
+     ]
+    },
+    "HISWORDS:4055": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#3\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Only the Junkers' guns (Recommended)\", \"question\": \"GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?\", \"picked\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"]], \"options\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"], [\"All, with new names and looks\", \"Why: no weapon is lost, and each finds a people to belong to. Costs: a lot of new pictures, for guns you may not want.\"], [\"Some, as ancient relics\", \"Why: a strange gun can be a find from a ruin, never sold and never carried by a raider. Gives: odd treasure. Costs: relics of whom? They must fit your ancient builders.\"], [\"All, as they are\", \"Why: no work. Costs: the world looks less like Star Wars, and evening out the weapons gets harder.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"of the guns from outside Star Wars only the Junkers' stay\"}"
      ]
     }
    }
@@ -1036,7 +1167,7 @@
    }
   },
   {
-   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. [RAKATA:123-126] [WARWORDS:82]",
+   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:82] [HISWORDS:4050]",
    "sources": {
     "RAKATA:123-126": {
      "file": "design/RimStarWars/canon_references/rakata/description.md",
@@ -1051,6 +1182,12 @@
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    },
+    "HISWORDS:4050": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
      ]
     }
    }

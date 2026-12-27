@@ -1,6 +1,6 @@
 # Creatures: what is true of all of them
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome's own creatures are on its page; what creatures may be eaten is also in `trade_fuel_and_water.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome's own creatures are on its page; what creatures may be eaten is also in `trade_fuel_and_water.md`. Other pages: `INDEX.md`.
 
 ## Where a creature lives
 
@@ -59,6 +59,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - What the great sandworm, the Long Hunger, does on a map is in `the_story.md`, "The arcs". [YWORDS:117-118]
 - "Every biome should have something like this. It's Star Wars.": a giant that passes through. It comes only where giants can exist, and it draws on the hints of its own biome; "a few exceptions such as rust cathedral and dark side biomes". Sea creatures pass only in the seas, land creatures only on land. Calves may come too. (2026-10-21) [WASTESWORDS:12] [HISWORDS:2073]
 - "a mega giant should take ship level guns to kill." Its thick hide makes small arms nearly useless, and the player must be able to see that and why. [ROTCARD:3-5]
+- Two things decide a fight with a great beast, by his typed "1+3" on a card of 2026-12-27. The hide: "with the wrong weapon you shoot almost for ever; with the right one the fight is short" (slug guns, mines, the ship's gun). And the size: "Twice the size is about three times the fight, with any weapon." His older ruling that health follows weight is set aside. The great hides also stop a lightsaber, which cuts all other life (`technology_and_arms.md`). [HISWORDS:4057] [HISWORDS:4059]
+- PROPOSED (an agent's guess; no words of his join the two): "The giant Krayt dragon stays as it is" speaks of its look, size and ways. How many shots it takes follows the answer of 2026-12-27. [YWORDS:117-118] [HISWORDS:4057]
 - A very large creature does not care for a thin wall: it goes through it and damages it, and a free-standing wall without a roof breaks more easily than a roofed one. A wall as thick as the creature holds it, and so does a passage through a mountain. A gap at least half its width slows it and does not stop it; it steps over a narrow trench. (2026-10-18) [HISWORDS:1917]
 - The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:137] [OOMMOK:212] [GLOOMCAST:191] [GLOOMCAST:268]
 - The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. [YWORDS:79-80] [YWORDS:88-89]

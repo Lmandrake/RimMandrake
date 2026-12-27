@@ -119,7 +119,7 @@ fantasy. One salvage rule stops double rewards.
 
 ## Theme 4. Combat and gear
 
-### C14. Yayo's Combat 3, given that Combat Extended is banned
+### C14. Yayo's Combat 3, given that Combat Extended is banned (ANSWERED 2026-12-27: it goes, we rebuild its animations)
 **The decision.** The ban covers "equivalent total combat overhauls". Yayo's balance XML is small (3 projectiles; the
 register moves 10 rows, 9 already cut), and its ammunition is **off** in our game. What runs is engine replacement:
 its own armour formula (armour blocks up to 90% of hits while in repair and weakens as it wears; a one-sided tech

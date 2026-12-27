@@ -181,7 +181,7 @@ Owner direction in the row where one exists; otherwise our content still hard-de
 | Vanilla Races Expanded - Archon | `vanillaracesexpanded.archon` | HARD | defs 1 names (1 unguarded in 1f); patches 4f; FindMod 2f; About 2f | 0 | C20: stays until ported (Mortis wanderers) |
 | Vanilla Races Expanded - Genie | `vanillaracesexpanded.genie` | HARD | defs 1 names (1 unguarded in 1f) | 0 | replicate the unguarded names, then drop (registry KEEP-TEMPORA) |
 | Vanilla Races Expanded - Saurid | `vanillaracesexpanded.saurid` | HARD | defs 1 names (11 unguarded in 1f); patches 3f; FindMod 1f; About 3f | 0 | replicate the unguarded names, then drop (registry KEEP-TEMPORA) |
-| Yayo's Combat 3 (Continued) | `mlie.yayoscombat3` | order only | About 1f | 0 | deep dive: remove, port hand/foot coverage + skill-weighted accuracy, armour wear as a StatPart |
+| Yayo's Combat 3 (Continued) | `mlie.yayoscombat3` | order only | About 1f | 0 | **ruled 2026-12-27: it goes, its animations are rebuilt in our own mod.** Deep dive also proposes: port hand/foot coverage + skill-weighted accuracy, armour wear as a StatPart |
 | Ancient urban ruins | `xmb.ancienturbanruins.mo` | soft | patches 5f; FindMod 4f; About 3f | 1: meteores.ancienturbanruinsvanillaloot.aurvl | held out of wave 1: not save-safe (placed shelf, live faction, precepts); its excision is a wave-2 item |
 | Biome Transitions | `m00nl1ght.geologicallandforms.biometransitions` | none | none | 0 | C06: judged, it goes (`design/RimMandrake/biome_transitions_judgment_2026-11-01.md`) |
 | RimTek DigiPal | `deon.rimtek.digipal` | none | none | 0 | C21: our own bounty-hunter item replaces it, then retire |
@@ -367,7 +367,7 @@ events or state into a test map; **LOW** = cosmetic or narrow.
 |---|---|---|---|---|---|
 | (NWN) Real Fog of War (Continued) | `mlie.nwnrealfogofwar` | KEEP | HIGH | hides things and terrain outside pawn sight on non-home maps (onlyOutsideColony=True live): pocket maps, the sea layer, quicktest sites that are not home; `unfogAll` wedged the game 4 min and the fog came back | exclude in dev tiers TOGETHER with CAI (CAI is what strips fog on player maps); re-add for ship (Route B ruling); DivingInteraction's compat patch is Prepare()-guarded |
 | [1.6] CAI 5000 - Advanced AI + Fog Of War (c | `krkr.rule56` | KEEP | HIGH | rewrites enemy combat AI (cover, retreat, flanking): raid and fight outcomes vary run to run; also strips other mods' fog on player maps (FogOfWar_DisableOnPlayerMap=True) | exclude in dev tiers with Real FoW; ship decision stays Route B |
-| Yayo's Combat 3 (Continued) | `mlie.yayoscombat3` | KEEP | HIGH | replaces shot resolution and injury code; random melee cooldown every swing; breaks other mods' hooks (mod_deepdive_yayo_full.md) | deep dive recommends remove + port ideas; until ruled, exclude from dev tiers |
+| Yayo's Combat 3 (Continued) | `mlie.yayoscombat3` | CUT (ruled 2026-12-27) | HIGH | replaces shot resolution and injury code; random melee cooldown every swing; breaks other mods' hooks (mod_deepdive_yayo_full.md) | ruled out by his card of 2026-12-27; exclude from every tier |
 | Stronger Quality Scaling (1.6) | `kas.strongerscaling` | KEEP-TEMPORA | MED | rescales quality on every armour/weapon stat: a quality roll swings numbers we are tuning | rule with Yayo (deep dive §10); exclude from tuning tiers |
 | Vanilla Events Expanded | `vanillaexpanded.vee` | KEEP | MED | adds random events (psychic rain/bloom, droughts...) | exclude in dev; v1 keep is registry KEEP: re-judge under C09 'only what makes danger different' |
 | Better Infestations (Continued) | `zal.betterinfestations` | KEEP-TEMPORA | MED | infestation events (2 already silenced by C09) | exclude in dev |
@@ -410,7 +410,7 @@ Notes:
 - **Incident Disabler (`mlie.incidentdisabler`) is the opposite**: an evaluation aid. Keep it in every dev tier.
 - Recommended mechanism: one `modset_builder.py` tier, *live list minus class E* (plus, at release, minus class D),
   instead of per-run settings toggles. Not built here.
-- v2 candidates: Real FoW + CAI as the ruled ship feature; Yayo only if the owner keeps it after the deep dive;
+- v2 candidates: Real FoW + CAI as the ruled ship feature; Yayo is out (his card of 2026-12-27);
   RimAI behind the C23 Oracle study; the event mods only through C09 ("only what makes danger different").
 
 ## 8. F1. Keep: frameworks our content hard-depends on (24)

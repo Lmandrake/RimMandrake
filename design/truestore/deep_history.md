@@ -1,6 +1,6 @@
 # Deep history: the Rakata, the Assailant, and what still runs
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
 
 ## One people, two names
 
@@ -50,6 +50,8 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:72-75]
 - Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:76-81]
 - The world itself is therefore the archive, read back one piece at a time. [HIST:82-83]
+- Where the Star Wars books and games clash with this story, he picked "Yours, with a hint of the Force". In the sources the ruins mend themselves, the machines run on the Force, archives explain everything, and the cruelty is known from the start. Here "metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4050]
+- The hint of the Force is "a wink, once or twice, in a line that nobody aboard understands". OPEN: which lines, and who says them. None is written. (The same card.) [HISWORDS:4050]
 - All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:85-88]
 - The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:92-96]
 

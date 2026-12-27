@@ -15,7 +15,7 @@ beaten by metal, mass, and anything SLOW.
 Load-bearing laws, one line each: blasters ablate, supreme anti-personnel and
 poor anti-material (L1); slugs punch through energy-armour — the peasant's
 answer that never power-creeps (L2); a lightsaber melts, so it beats anything
-wearable and stalls a vehicle (L3); shields are worn plasma that slow things
+wearable and stalls a vehicle (L3), and the great hides stop it [owner card 2026-12-27]; shields are worn plasma that slow things
 walk through — mines, rolled grenades and torpedoes are the counters, missiles
 barely exist (L6/L13); armour is three unrelated technologies and beskar-class
 cheats stay quest-gated (L7/L8); ship weapons are a different category of
@@ -51,10 +51,10 @@ stealing droids and stunning people.
 so that a personal weapon kills an unarmoured person in one or two shots. Its generator aimed at
 blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro 35–52. Those bands are an
 agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of
-2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52.
+2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52. Since 2026-12-27 each gun keeps its own strength, so no band binds a blaster [owner card].
 **The vanilla industrial firearm line stays CUT** — theme beat
 balance, knowingly; v1's floor is neolithic + cheap blasters
-[owner 2026-08-22]. Mech weapons alone keep industrial firearms.
+[owner 2026-08-22]. Mech weapons alone keep industrial firearms. Charge rifles, lasers and the giant minigun go too; the Junkers keep their warcasket guns [owner card 2026-12-27].
 
 ## The turret doctrine [owner 2026-08-29, canon.yml > turrets]
 
@@ -84,3 +84,9 @@ is the whole incentive. The full energy-density model is v2
 Powers are **v2 entirely** (VPE out of the list); lightsabers are v1 weapons.
 Any power expressible as "X damage" is mis-specified — rewrite as a verb or
 drop it. Force users are problem-changers, not artillery.
+
+## His cards of 2026-12-27
+
+Seven answers on arms, with the words of the cards: canon.yml > arms_rulings_2026_12_27, and `design/truestore/technology_and_arms.md`. Beside the lines
+corrected above: famous named guns are trophies that nobody fires; a turbolaser is built round a salvaged heart, repaired or stolen, and never bought; a great beast is
+decided by its hide and is far tougher the bigger it is; Yayo's Combat leaves and its animations are rebuilt; an untrained hand can lose its arm to a lightsaber.

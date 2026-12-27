@@ -17,7 +17,7 @@ choose to do with it)._
    > looks like Stegosaurus makes no sense. Nor a 10 cell rat. I am not afraid
    > to regenerate anything... Let's not be afraid and do what's right at least
    > once. Then we will fix problem cases after."
-3. **Damage/armour/health DO follow mass — intelligently.**
+3. **Damage/armour/health DO follow mass — intelligently.** (Health: replaced on 2026-12-27, it rises faster than mass. See "health" in the table.)
    > "An acid attack from a huge creature might not scale with body size but
    > area of effect might. But physical bites and scratches and stomps would
    > absolutely. Same with their armor absorption and health. A whale sincerely
@@ -53,7 +53,7 @@ blubbered. **A disagreement with no stated shape reason is an error, not a style
 | **acid / venom / toxic / ranged** | **damage does NOT scale** | chemistry is chemistry |
 | **acid / blast AREA of effect** | `∝ length` (cells) | a bigger animal sprays/covers more ground |
 | **armour absorption** | **integument TYPE dominates; size modulates weakly** — see below | corrected by the owner, 2026-09-05 |
-| **health (`baseHealthScale`)** | `∝ mass` | this is what makes a whale not notice a dagger |
+| **health (`baseHealthScale`)** | `∝ mass^1.6`, about | his card of 2026-12-27: "Twice the size is about three times the fight". The exponent is an agent's (2^1.6 = 3). Before that date: `∝ mass` |
 
 ### 🔴 Armour is a material property, not a size property (owner correction)
 
@@ -80,11 +80,11 @@ class** carrying the dominant term, and size modulates it only weakly:
 huge). **A whale at whale size is merely very tough** (blubber is thick but
 soft). Both fall out correctly once the TYPE carries the weight and size is a
 weak modifier — the whale-never-notices-a-dagger result then comes mostly from
-HEALTH (∝ mass), not from armour pretending to be armour plate.
+HEALTH (since 2026-12-27 steeper than mass) and from the hide, which decides if a weapon works at all, not from armour pretending to be armour plate.
 
 The whale test is the acceptance test for ruling 3: a trivial weapon against a
 huge creature must be *negligible*. 🔴 CORRECTED: it does NOT fall out of armour —
-armour has no size term at all (below). It comes from **health ∝ mass**, plus the
+armour has no size term at all (below). It comes from **health** (steeper than mass since 2026-12-27), plus the
 integument class where the creature genuinely is armoured.
 
 ## ⚠️ Engine consequences to watch (flagged, not blocking)
