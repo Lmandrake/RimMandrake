@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -937,21 +938,37 @@ def t_filler_fills_no_mod_at_count_zero():
     import steward as ST
     ST.tick_timer_state = lambda: "active"
     pause(False)
-    real = getattr(T, "count_of_mods", None)
-    try:
-        T.count_of_mods = lambda: 0
+    rimflow = os.path.abspath(os.path.join(HERE, "..", "..", "rimflow"))
+    with patch.object(sys, "path", [*sys.path, rimflow]):
+        import control
+        import control_settings as settings
+
+    db = os.path.join(TMP, "filler_count.db")
+    control.init(db, seed_settings=False)
+    settings.seed_fixture_store(db, steps=["mod-pipeline-steering"])
+    settings.set_values({"mod_pipeline.advancing": ["FlowWorks", "LeaningScrub"]},
+                        "both test mods advance", p=db)
+    with patch.dict(os.environ, {"RM_TESTQ_ADVANCING_DB": db}):
         p = T.fill_plan("FlowWorks", 4, 200, now=NOW)
-        check(p["verdict"] == "game_paused" and "count of mods at once is 0" in p["text"],
-              "a count of 0 fills no mod, an advancing one included: %s" % p.get("text"))
-        ls = ST.lane_state(NOW, mods=["FlowWorks", "LeaningScrub"])
-        check(ls["state"] == "GAME_PAUSED" and ls["settled"], "  and the steward reads his order, no idle lane: %s" % ls["state"])
-        for n in (1, None):
-            T.count_of_mods = lambda n=n: n
+        check(p["verdict"] == "pick", "an unset count fills as before: %s" % p.get("text"))
+
+        fixture = os.path.join(TMP, "src", "RimMandrake", "rimflow", "maturation_dispatch.json")
+        os.makedirs(os.path.dirname(fixture), exist_ok=True)
+        with open(fixture, "w", encoding="utf-8") as f:
+            json.dump({"mods_at_once": 0}, f)
+        settings.migrate("mods-at-once", root=TMP, p=db)
+        with patch.object(T, "fill_rank_declared", wraps=T.fill_rank_declared) as rank:
             p = T.fill_plan("FlowWorks", 4, 200, now=NOW)
-            check(p["verdict"] == "pick", "a count of %s fills as before: %s" % (n, p.get("text")))
-    finally:
-        if real:
-            T.count_of_mods = real
+            check(p["verdict"] == "game_paused" and "count of mods at once is 0" in p["text"],
+                  "a count of 0 fills no mod, an advancing one included: %s" % p.get("text"))
+            ls = ST.lane_state(NOW, mods=["FlowWorks", "LeaningScrub"])
+            check(ls["state"] == "GAME_PAUSED" and ls["settled"] and ls["fault_at"] is None,
+                  "  the steward reads a settled lane with no fault: %s" % ls["state"])
+            check(not rank.called, "  a count of 0 never ranks a chain: %s" % rank.call_args_list)
+
+        settings.set_values({"mod_pipeline.mods_at_once": 1}, "one mod at once", p=db)
+        p = T.fill_plan("FlowWorks", 4, 200, now=NOW)
+        check(p["verdict"] == "pick", "a count of 1 fills as before: %s" % p.get("text"))
 
 
 def main():
