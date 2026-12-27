@@ -177,6 +177,26 @@ def cover(q, target, body):
     return q
 
 
+def to_front(q, body):
+    """From the side: a garment that is closed in front reaches the front of the chest, also where the game's picture stops short of it."""
+    g = q[..., 3] > 128; both = g.any(1) & body.any(1); rows = np.where(both)[0]
+    if len(rows) < 20: return q
+    last = lambda m: S - 1 - np.argmax(m[:, ::-1], 1)
+    r = np.arange(S); edge, need = (np.interp(r, rows, v[rows].astype(float)) for v in (last(g), np.clip(last(body) + 2 - last(g), 0, 48)))
+    need = N.gaussian_filter1d(np.where(both, need, 0), 5); mid = 256.
+    k = (edge - mid) / np.maximum(edge + need - mid, 1); k = np.where(edge > mid + 20, k, 1.)
+    x = np.broadcast_to(np.arange(S, dtype=float), (S, S)); y = np.broadcast_to(r[:, None], (S, S))
+    sx = np.where(x > mid, mid + (x - mid) * k[:, None], x)
+    return np.dstack([N.map_coordinates(q[..., i], (y, sx), order=1, mode="constant") for i in range(4)])
+
+
+def lower(q, by):
+    """From behind: a cape or collar that would hide half of the head lies lower; under the shoulders nothing moves."""
+    top = np.where((q[..., 3] > 128).any(1))[0][0]; r = np.interp(np.arange(S), [0, top + by, top + by + 90, S - 1], [0, top, top + by + 90, S - 1])
+    y, x = np.broadcast_to(r[:, None], (S, S)), np.broadcast_to(np.arange(S)[None], (S, S))
+    return np.dstack([N.map_coordinates(q[..., i], (y, x), order=1, mode="constant") for i in range(4)])
+
+
 def hollow(q):
     """The dark hole of a collar in a back view, and the far rim above it, go: the head stands there."""
     a = unpre(q); y, x = np.mgrid[0:S, 0:S]
@@ -216,7 +236,9 @@ def fit(slug, v, out, g=None):
             q = level(c[facing], first)
             if not same: q = warp(q, first, t, 16, axis)
             bm = body_mask(body, facing) if body else None
+            if bm is not None and facing == "east" and look.get("closed"): q = to_front(q, bm)
             if bm is not None: q = cover(q, t, bm)
+            if facing == "north" and look.get("low_back"): q = lower(q, look["low_back"])
             if facing == "north" and look.get("hollow") and body in ("Fat", "Hulk"): q = hollow(q)
             im, mask = finish(q, look, facing, usual)
             if bm is not None and not look.get("own_cut"): im, mask = rim((im, mask), bm)

@@ -113,6 +113,18 @@ class ClothesRegressions(unittest.TestCase):
         ImageDraw.Draw(jacket).rectangle((150, 100, 359, 330), fill=(200, 200, 200, 255))      # the belly under it stays bare
         self.assertEqual(np.asarray(fit.rim((jacket, None), body)[0])[370, 250, 3], 0)
 
+    def test_closed_garment_reaches_the_chest_and_a_cape_lies_lower(self):
+        import numpy as np
+        import fit
+        body = np.zeros((512, 512), bool)
+        body[200:400, 200:340] = True
+        cloth = np.zeros((512, 512, 4), np.float32)
+        cloth[200:400, 200:310] = 255
+        self.assertEqual(cloth[300, 335, 3], 0)
+        self.assertGreater(fit.to_front(cloth, body)[300, 335, 3], 200)
+        low = fit.lower(cloth, 30)[..., 3]
+        self.assertEqual((low[215, 250], low[245, 250] > 200, low[399, 250] > 200), (0, True, True))
+
     def test_plain_kids_pass_dresses_children(self):
         calls = []
         def sc(cls, method, args):
