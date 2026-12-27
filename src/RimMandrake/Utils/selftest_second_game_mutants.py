@@ -57,6 +57,11 @@ MUTANTS = [
     # HARNESS_REPAIR_CAUSE_8B4ECB27: a game never read with its command line is given the owner of a remembered one
     ("unread_game_gets_any_owner", GI, 'inst = owner(cmd) if cmd else _SEEN.get(key)', 'inst = owner(cmd) if cmd else next(iter(_SEEN.values()), None)', "src/RimMandrake/Utils/selftest_game_instance_other_closing.py", ""),
     ("closing_game_forgets_its_owner", GI, 'inst = owner(cmd) if cmd else _SEEN.get(key)', 'inst = owner(cmd) if cmd else None', "src/RimMandrake/Utils/selftest_game_instance_other_closing.py", ""),
+    # HARNESS_REPAIR_CAUSE_0B3F6FA7: a fresh process reads a closing game's owner in that game's own log header
+    ("closing_game_log_not_read", GI, 'if inst is None and key and sess_s != 0:', 'if False:', "src/RimMandrake/Utils/selftest_game_instance_other_closing.py", ""),
+    ("closing_game_log_of_a_reused_pid", GI, 'if began >= start:', 'if True:', "src/RimMandrake/Utils/selftest_game_instance_other_closing.py", ""),
+    ("closing_game_log_of_any_pid", GI, 'if head.get("Process") != "pid %d" % pid_ or not head.get("Command"):', 'if not head.get("Command"):', "src/RimMandrake/Utils/selftest_game_instance_other_closing.py", ""),
+    ("closing_game_log_hides_session_zero", GI, 'if inst is None and key and sess_s != 0:', 'if inst is None and key:', "src/RimMandrake/Utils/selftest_game_instance_other_closing.py", ""),
     ("running_ignores_unattributable", GI, 'g["instance"] in (name, None)', 'g["instance"] == name', T_GI, "blind"),
     ("port_ignores_the_index", GI, 'BASE_PORT + ord(check_name(name or current())) - ord("a")', 'BASE_PORT', T_GI, "names"),
     ("game_a_gets_an_environment", GI, '    if name == DEFAULT:\n        return {}\n', '    if name == DEFAULT:\n        return {"RM_GAME_INSTANCE": "a"}\n', T_GI, "names"),

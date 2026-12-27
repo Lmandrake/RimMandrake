@@ -29,8 +29,9 @@ Exit 0 ok; 1 confirmed stop failed; 2 BLIND (could not look); 3 REFUSED, with th
 Whose game is it? Only the process's command line can say, because both games have one image name and one window title:
 `-savedatafolder=...\instances\<letter>` is that instance, and anything else is `a` (Steam's launch, a direct launch with
 no folder, a private -savedatafolder). The match is on the path's last two parts rather than on this machine's root, so a
-shell that resolved the root differently still cannot read B as A. A game whose command line cannot be read is nobody's:
-stop refuses, and running() says True, because a guess here is what can kill someone else's game.
+shell that resolved the root differently still cannot read B as A. A closing game shows an empty command line in the
+process list; the RimWorld 1.7 log header still holds it (_log_owner). A game that neither names is nobody's: stop
+refuses, and running() says True, because a guess here is what can kill someone else's game.
 
 Launch recipe fixes from the trial: the token is written from here and read back (Set-Content wrote nothing and raised no
 error); Prefs.xml carries a window size beside <fullscreen>False</fullscreen> (the -screen-* flags alone left B
@@ -71,6 +72,7 @@ selftest_second_game_mutants.py.
 import argparse
 import atexit
 import contextlib
+import datetime
 import json
 import os
 import re
@@ -661,10 +663,47 @@ def session_guard(name):
         raise Refused(off)
 
 
+LOG_HEAD_BYTES = 4096       # the 1.7 log header is about 600 bytes
+
+
+def _log_heads():
+    """-> the header, as {field: value}, of each game's newest two logs on this machine (RimWorld 1.7 writes Started,
+    Process and Command there; a 1.6 log has no such header)."""
+    dirs = []
+    try:
+        dirs = [os.path.join(root(), x, "Logs") for x in sorted(os.listdir(root())) if re.fullmatch("[a-z]", x)]
+    except (OSError, RuntimeError):         # RuntimeError: rmpaths knows no data root in this shell
+        pass
+    for d in dirs + [os.path.dirname(a_player_log())]:
+        for f in ("Player.log", "Player-prev.log"):
+            try:
+                with open(os.path.join(d, f), "rb") as fh:
+                    text = fh.read(LOG_HEAD_BYTES).decode("utf-8", "replace").replace("\r", "")
+            except OSError:
+                continue
+            yield dict(re.findall(r"^(Started|Process|Command):[ \t]+(.+)$", text.split("\n\n", 1)[0], re.M))
+
+
+def _log_owner(pid_, start):
+    """-> the instance that the log of process `pid_` (created at `start`, epoch s) names in its own command line, or None.
+    One process holds a pid at a time, so a log that this pid started at or after the process's creation is that
+    process's log; an older one is of an earlier process with the same number."""
+    for head in _log_heads():
+        if head.get("Process") != "pid %d" % pid_ or not head.get("Command"):
+            continue
+        try:
+            began = datetime.datetime.strptime(head.get("Started", ""), "%Y-%m-%d %H:%M:%S.%f %z").timestamp()
+        except ValueError:
+            continue
+        if began >= start:
+            return owner(head["Command"])
+    return None
+
+
 def games(exe=GAME_EXES):
     """-> [{pid, start (epoch s), session (int or None), cmd, instance}]; instance is None when the command line could
-    not be read and this process never read it while the game ran (_SEEN). Raises Blind when the list did not answer: an
-    empty list here is a measured "no game"."""
+    not be read, this process never read it while the game ran (_SEEN) and no game log names it (_log_owner). Raises
+    Blind when the list did not answer: an empty list here is a measured "no game"."""
     try:
         script = _list_script(exe)
         r = _warm_ps(script) or _ps_read(script)
@@ -686,9 +725,11 @@ def games(exe=GAME_EXES):
         cmd = cmd_s.strip()
         key = (int(pid_s), start_s) if start_s else None
         inst = owner(cmd) if cmd else _SEEN.get(key)
+        if inst is None and key and sess_s != 0:    # a session 0 game is a fault that procs() names, never read past
+            inst = _log_owner(int(pid_s), int(start_s) / 1000.0)
         if key:
             keys.add(key)
-            if cmd:
+            if inst is not None:
                 _SEEN[key] = inst
         rows.append({"pid": int(pid_s), "start": int(start_s) / 1000.0 if start_s else None, "session": sess_s,
                      "cmd": cmd, "instance": inst})
@@ -697,11 +738,12 @@ def games(exe=GAME_EXES):
     return rows
 
 
-# (pid, creation ms) -> the instance its command line named, for this process's life. A closing RimWorld reads an empty
+# (pid, creation ms) -> the instance its command line or its log named, for this process's life. A closing RimWorld reads an empty
 # command line before it leaves the list; a game this process already attributed keeps its owner then, so another
 # instance's stop does not blind this one's launch wait (HARNESS_REPAIR_CAUSE_8B4ECB27, Steve3's graceful stop during
-# Steve2's load, 2026-12-14 15:31:49Z). A process never read with its command line still reads None (Blind). Only games in the
-# newest list are kept.
+# Steve2's load, 2026-12-14 15:31:49Z). Each look of rw_game.sh is a new process with an empty memory: it reads the
+# closing game's log header (HARNESS_REPAIR_CAUSE_0B3F6FA7, SteveH1's reload during Steve1's load, 2026-12-27 04:42:01Z).
+# A process that neither names still reads None (Blind). Only games in the newest list are kept.
 _SEEN = {}
 
 

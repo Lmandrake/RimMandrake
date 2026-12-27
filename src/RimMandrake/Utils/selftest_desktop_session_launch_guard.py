@@ -144,7 +144,8 @@ def t_blind_diagnostic_names_session_zero_pid(w):
 
 
 def t_another_instances_closing_game_keeps_its_owner(w):
-    """The cases live in selftest_game_instance_other_closing.py (the outcome check of HARNESS_REPAIR_CAUSE_8B4ECB27)."""
+    """The cases live in selftest_game_instance_other_closing.py (the outcome check of HARNESS_REPAIR_CAUSE_8B4ECB27),
+    with those of fresh-process-reads-a-closing-games-owner-in-its-log (HARNESS_REPAIR_CAUSE_0B3F6FA7)."""
     import selftest_game_instance_other_closing as OC
     before = len(OC.FAILS)
     OC.main()
