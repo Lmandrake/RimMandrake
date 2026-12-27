@@ -2159,6 +2159,30 @@ def pause_text_for(mod):
     return PA.game_pause_text_for(mod, os.environ.get("RM_GAME_PAUSE_FILE") or None)
 
 
+def count_of_mods():
+    """-> the count of mods at once (`./pipe set mod_pipeline.mods_at_once`), or None when it is not set, cannot be read, or
+    this queue is not the live lane (the advancing_applies rule)."""
+    if not advancing_applies():
+        return None
+    d = os.path.abspath(os.path.join(HERE, "..", "..", "rimflow"))
+    saved = list(sys.path)
+    sys.path.append(d)      # appended: testq's own modules still win (as pipeline_admit.game_pause_text_for)
+    try:
+        import temporary_stop
+        return temporary_stop.read_count(os.environ.get("RM_TESTQ_ADVANCING_DB") or None)[0]
+    finally:
+        sys.path[:] = saved
+
+
+def count_text():
+    """-> why the filler fills no mod while the count of mods at once is 0 (0 works no mod: design/specs/2026-12-15-
+    temporary-stop/boundary.md, the-count), or None. A job that a run or a person submits is not refused here."""
+    if count_of_mods() != 0:
+        return None
+    return ("the count of mods at once is 0, so no mod of the Maturation Pipeline is worked and the filler queues none; "
+            "lift: ./pipe set mod_pipeline.mods_at_once <N> --why \"...\"")
+
+
 def pause_refusal(job):
     """-> the refusal record when the game work pause holds JOB's mod, else None. Asked by the queueing the lane does by
     itself: the filler (fill_plan) and the fault-window rerun (fault_monitor.rerun_job). A job that a pipeline run or a
@@ -2638,7 +2662,8 @@ def fill_plan(mod, n, cap=None, *, now=None):   # now keyword-only: an old (.., 
     """-> {"verdict", "text", ...}: what `fill MOD` would do now, without doing it. Shared by `cmd_fill` and the
     steward (steward.py), so the lane's brakes are read from ONE place. verdict:
       switched SteveDesktop's Claude work is pipeline only (rimflow/host_work_switch.py): the filler queues no job of a mod that is not live
-      game_paused  the owner's game work pause is on and MOD is not in its advancing list, or the pause cannot be read
+      game_paused  the owner's game work pause is on and MOD is not in its advancing list, or the pause cannot be read,
+               or the count of mods at once is 0 (count_text)
                (pause_text_for; on every lane, with or without the switch)
       stopped  fill.stop exists          paused  the lane is paused       busy    ready work waits or no game is free
       cap      the daily job backstop                                     brake   last two filler jobs not DONE (a cancel is not counted: brake_tail),
@@ -2654,7 +2679,7 @@ def fill_plan(mod, n, cap=None, *, now=None):   # now keyword-only: an old (.., 
     sw = PA.switch_text_for(mod) if switch_applies() else None    # before fill.stop: the switch is the owner's order; a live mod's jobs pass it
     if sw:
         return {"verdict": "switched", "text": "switched: " + sw}
-    gp = pause_text_for(mod)      # the owner's order too: before fill.stop, and a mod it holds is never ranked
+    gp = pause_text_for(mod) or count_text()      # the owner's order too: before fill.stop, and a mod it holds is never ranked
     if gp:
         return {"verdict": "game_paused", "text": "game_paused: " + gp}
     stop = q("fill.stop")

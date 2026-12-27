@@ -930,8 +930,33 @@ def t_late_guard_held_running_job_reads_held_not_running():
                 os.remove(fn)
 
 
+def t_filler_fills_no_mod_at_count_zero():
+    """filler-fills-no-mod-at-count-zero: his order of 2026-12-16 set the count of mods at once to 0 ("0 works no mod"), and
+    the filler went on: on 2026-12-27 it ranked two mods on each idle tick (the tick took up to 569 processor-seconds) and
+    queued LeaningScrub jobs on Guardian's games. A count over 0, or one not yet set, fills as before."""
+    import steward as ST
+    ST.tick_timer_state = lambda: "active"
+    pause(False)
+    real = getattr(T, "count_of_mods", None)
+    try:
+        T.count_of_mods = lambda: 0
+        p = T.fill_plan("FlowWorks", 4, 200, now=NOW)
+        check(p["verdict"] == "game_paused" and "count of mods at once is 0" in p["text"],
+              "a count of 0 fills no mod, an advancing one included: %s" % p.get("text"))
+        ls = ST.lane_state(NOW, mods=["FlowWorks", "LeaningScrub"])
+        check(ls["state"] == "GAME_PAUSED" and ls["settled"], "  and the steward reads his order, no idle lane: %s" % ls["state"])
+        for n in (1, None):
+            T.count_of_mods = lambda n=n: n
+            p = T.fill_plan("FlowWorks", 4, 200, now=NOW)
+            check(p["verdict"] == "pick", "a count of %s fills as before: %s" % (n, p.get("text")))
+    finally:
+        if real:
+            T.count_of_mods = real
+
+
 def main():
     stub_rank()
+    t_filler_fills_no_mod_at_count_zero()
     t_filler_obeys_the_game_work_pause()
     t_steward_reads_the_pause_as_settled()
     t_steward_reads_order_refused_mods_as_settled()
