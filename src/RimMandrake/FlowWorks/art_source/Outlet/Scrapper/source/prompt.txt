@@ -1,0 +1,7 @@
+Square sheet, 2 by 2 panels, fully transparent background (real alpha). Image 1 is the exact layout and geometry guide: keep every shape, size, position and camera angle of it. Its bottom right panel is a finished RimWorld game sprite of a liquid pump: keep that panel as it is, and paint the other three panels in exactly its hand-painted style, line quality, light and detail. Think about which faces the camera can see from where it stands: orthographic, about 35 degrees above the ground, looking north.
+The three grey-model panels show ONE object from three sides: an open pipe mouth with a valve. Paint the model as finished art:
+- Top left: the open mouth points at the viewer. We look into a big round, dark, empty hole inside a heavy bolted brass flange with a rolled brass lip.
+- Top right: the same object pointing away. We see the solid brass back of the flange and its bell-shaped neck; the opening is on the far side, out of sight. In front, the pipe ends in the same capped, bolted copper flange as the pump's front pipe.
+- Bottom left: side view, the mouth points right; the big brass flange and its lip are seen edge-on.
+Materials, from image 2 (the older version of this object): weathered yellow brass for the mouth, its neck and collars; rust-red riveted metal with green patina for the round valve body; bright red hand wheel lying flat on top; grey rusty steel pipe and copper bolted joining flange exactly like the pump's.
+Every panel's object stays inside its own panel, dry and clean, with crisp outer edges and empty transparent space around it.

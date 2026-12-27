@@ -1,0 +1,45 @@
+[picture_judge] Gemini has no room: NO: agy has 24% left, at or under its 80% line (line schedule)
+[picture_judge] VERDICT=ANSWERED by claude model claude-opus-5-6 in 37s exit=0
+I opened both pictures. All confidence figures are my own estimates by eye; I took no measurements with a tool.
+
+## 1. What is it?
+It is a pipe-end outlet valve: a copper supply pipe bolted to a steel pipe, then a red riveted ball valve with a red handwheel, then a flared brass nozzle. A player would put it at the end of a pipe run and open or close it to discharge whatever the pipe carries. It could also be read as an intake or a hose coupling, because nothing in the art says which way the flow goes.
+
+## 2. Does anything come out, where, and which way?
+No liquid, steam or gas is drawn in any view. This is where the outlet is and where it points:
+
+| View | Outlet | Direction | Sure, large | Sure, small |
+|---|---|---|---|---|
+| A | Open black mouth in the brass flange at the bottom | Down, towards the viewer | ~98% | ~95% |
+| B | Brass bell at the top, seen from behind, mouth hidden | Up, away from the viewer | ~85% | ~65% |
+| C | Brass bell at the right end, opening edge-on and not visible | Right | ~93% | ~88% |
+| D | Brass bell at the left end, opening edge-on and not visible | Left | ~93% | ~88% |
+
+B is the weak one. At small size its bell can pass for a closed brass cap or a shallow dish facing you.
+
+## 3. Same camera as P, and does the pipe match?
+- **Camera:** Yes for all four. They are square-on, and the handwheels are flattened to about the same oval as P's wheel.
+    - A's round mouth matches P's near-round bottom flange.
+    - C and D show edge-on flanges like P's left and right ones.
+    - B shows the back of its bell from above, which is right for this tilt.
+- **Pipe and flanges:** Yes for all four. The steel pipe is about 1.4 times the copper pipe's width, and the bolted flange about 2 times, the same as in P. The copper-brown flange colour and pale bolts also match. The yellow brass and bright red wheel are more saturated than anything on P, but the painting style is the same.
+
+## 4. Is it well made?
+- **A:** Clean. The wheel, neck, ball, collar and mouth overlap in the right order. The parts are tightly stacked between the wheel and the mouth, but nothing is broken.
+- **B:** One weak spot, at the lower bolted flange.
+    - The copper pipe crosses in front of the flange and starts just under its top bolt. Dark gaps show on both sides, and the flange's lower rim fades into shadow.
+    - The overlap order is correct for a pipe coming towards the viewer, but it looks slightly laid on the flange rather than seated in it.
+    - The wheel also covers part of the joint between the bell and the valve, so that area is crowded.
+- **C:** Clean. There is a slightly uneven dark shadow line under the long steel pipe, visible only at large size. The bell ends in a flat bolted rim with no hint of an opening.
+- **D:** The same as C, with the same faint shadow line and the same hidden opening. It looks like a mirror image of C.
+
+I see no halos, smears, floating parts or cut-off parts in any of the four. The copper pipes run off the panel edges, which reads as the pipe continuing.
+
+## 5. Are they plainly the same object?
+Yes. All four have the same parts in the same order, with matching colours and proportions. B takes a moment longer because its mouth is hidden.
+
+## Verdicts
+- **A: PASS**
+- **B: PASS**, marginal. The pipe-to-flange join and the hidden mouth are its weak points, but neither is a break at playing zoom.
+- **C: PASS**
+- **D: PASS**

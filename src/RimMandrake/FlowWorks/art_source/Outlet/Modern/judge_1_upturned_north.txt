@@ -1,0 +1,45 @@
+I opened all three pictures and judged by eye. Sizes are rough pixel readings from picture 1, and percentages are how sure I am.
+
+## 1. What they are
+- **A to D:** an open-ended pipe outlet. A pipe runs through a round, riveted valve body with a handwheel on top and ends in a flared, flanged mouth. The player puts it at the end of a pipe run and opens the valve to discharge liquid onto the ground or into water.
+- **E:** a grated drain or intake. It is P's round drum with a perforated plate and a bolted silver ring in place of the lid, joined to pipes on four sides. The player uses it to collect surface liquid into the pipes. The weed and the green stain at the base support "drain".
+
+## 2. Where the liquid goes
+
+| | Direction on the picture | Large | Normal | Far |
+|---|---|---|---|---|
+| **A** | Out of the black mouth, down the picture and towards the viewer | 98% | 95% | 85% |
+| **B** | Meant to go up the picture, but the mouth looks open to the sky | 65% | 60% | 50% |
+| **C** | Out of the flared end, to the right | 90% | 85% | 75% |
+| **D** | Out of the flared end, to the left | 90% | 85% | 75% |
+
+- **B:** it can equally be read as a funnel you pour into. When zoomed out, the mouth is only a small dark slit.
+- **C and D:** no hole is visible, only the silver lip edge-on. The flare gives the direction. A player could briefly take the end for a capped flange.
+- **E:** liquid would fall in through the holes and leave by the pipes. I am 90% sure at large size, 85% at normal and 70% at far. The main rival reading is a vent or a spill-out grate. The drum also stands above the ground, so it is not a flush floor drain.
+
+## 3. Camera, pipes and metal
+- **Camera**
+  - **A:** matches P. A mouth facing the viewer should look like a nearly full, slightly squashed circle, and it does.
+  - **B:** the valve, pipe and lower flange match, but the mouth does not. From P's camera, a mouth facing up the picture would show only the back of its flange and flare, with no hole. The visible opening (about 100 wide by 28 high) means it points almost straight up.
+  - **C and D:** match P. They are square-on, with flanges edge-on like P's side flanges.
+  - **E:** matches P. The top ellipse has the same proportions as P's lid.
+- **Pipes:** all five match P's stub thickness, flange size, bolts and light-blue pipe joint. The larger mouth flange on A to D is deliberate.
+- **Metal:** all five are the same family as P, with the same blue paint, silver rivets, dark outline and soft highlights. E's broad silver ring is brighter than anything on P but still belongs.
+
+## 4. Workmanship
+- **A:** clean. The wheel covers the valve neck and rear collar, so that area is a little crowded, but the overlap is correct.
+- **B:** the broken shape is the mouth at the top. It is a hopper pointing up, attached to a level pipe with no elbow. The flare, collar and wheel are also squeezed together just below it, with scraps of collar showing on both sides of the wheel.
+- **C:** clean. The silver lip at the far right is a thin, flat strip and could be mistaken for a cap.
+- **D:** clean, with the same minor lip weakness at the far left. It reads as a proper mirror of C.
+- **E:** clean. The weed at the lower right of the ring is a sharper, brighter yellow-green than the rest, and becomes a yellow speck at normal zoom. The green stain at the base is faint and harmless.
+- **All panels:** I see no halos, ghost edges, smears, cut-off parts or floating parts. The light-blue pipes show faint banding, but P's do too. None has a ground shadow, and neither does P.
+
+## 5. Same object?
+**A, C and D: plainly yes.** They share the valve ball, wheel, collars, flanges and flared mouth. **B: yes from the valve down, but its mouth contradicts the others.** They have a level outlet, while B has an upturned funnel.
+
+## Verdicts
+- **A: PASS.** The outlet and its direction are clear at every size.
+- **B: REDO.** The mouth opens to the sky instead of facing away. Show the back of the flange and flare, with no black opening.
+- **C: PASS.** It clearly discharges right; a hint of dark opening inside the lip would help but is not required.
+- **D: PASS.** It clearly discharges left, with the same optional improvement.
+- **E: PASS.** It is a clear grated drain that matches P closely; toning down the weed is optional.

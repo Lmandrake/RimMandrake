@@ -1,0 +1,61 @@
+I opened all three pictures. Sizes and ratios below are estimated by eye, not measured with a tool.
+
+## 1. What the objects are
+
+**A to D:** an open pipe end with a shut-off valve. A pipe runs through a ball-shaped valve body with a handwheel on top, then flares to a wide, bolted, open mouth. The player puts it at the end of a pipe run and opens the valve to pour liquid out onto the ground.
+
+**E:** a drum with a round, perforated grate for a lid, joined to pipes on four sides, with a bit of weed and green grime on it. It is a floor drain or intake. The player sets it where liquid lies, so the liquid falls in and goes off through the pipes. The weed supports "dirty water goes in here".
+
+## 2. Where the liquid goes
+
+| | Direction on the picture | Large | Small | Far |
+|---|---|---|---|---|
+| **A** | Out of the black mouth, down the picture, towards the viewer | Certain | Certain | Certain |
+| **B** | Out of the mouth at the top. It should mean "up the picture", but the drawing says "up into the air", like a cup | Sure of the place, unsure of the direction | Same | Fairly sure of the end; the mouth is just a dark sliver |
+| **C** | Out of the flared end, to the right | Fairly sure; no hole is visible | Fairly sure, from the flare alone | Moderately sure; it could be a horn or a capped end |
+| **D** | Out of the flared end, to the left | As C | As C | As C |
+
+**E:** liquid falls down through the holes into the drum. I am sure of this at large and small size. At far size it is still clearly a grate. Nothing in the picture strictly rules out liquid welling up through it, but "drain" is the natural reading.
+
+## 3. Camera, pipe and metal
+
+**Camera**
+- **A:** matches P. The mouth is a slightly flattened circle, as an upright face turned to this camera should be.
+- **B:** the valve, wheel and pipe match, but the mouth does not. From P's camera, a level pipe pointing away would show the back of its flange and no hole. Here the whole opening shows as a flat ellipse, with the cone below it, so the mouth points mostly at the sky.
+- **C and D:** match. They are square-on, with the mouth correctly edge-on and the wheel at the same tilt as P's.
+- **E:** matches. The drum, lid ellipse and side stubs sit almost exactly as P's do.
+
+**Pipe:** all five match P in thickness, cyan stripe, bolted coupling and cyan ring. The large mouth flange on A to D is wider than the couplings, which looks deliberate.
+
+**Metal:** all five are the same family as P, with pale enamel, warm grey steel trim, round bolts and thin cyan lines.
+
+## 4. Workmanship
+
+- **A:** clean.
+  - The short neck between valve and mouth looks slightly thicker than the pipe behind the valve.
+  - The cone is hidden behind the flange, so the flare seen in C and D is lost.
+  - Neither is a break.
+- **B:** the edges are clean, but the shape is wrong.
+  - The mouth and cone stand up like a cup or funnel on a level pipe, with no elbow to explain the turn.
+  - The handwheel overlaps the bottom of the cone and hides the joint, so the cup seems to sit on or behind the wheel.
+- **C:** clean. The pale lip beyond the flange looks a little like a flat cap, which weakens "open end".
+- **D:** clean, with the same cap-like lip. It appears to be a mirror of C.
+- **E:** clean drum, grate and lugs.
+  - The weed at the lower right of the rim looks a little pasted on, and shrinks to a yellowish fleck at small size.
+  - The green grime along the bottom edge is faint and slightly smudgy.
+
+I see no cut-off parts, ghost edges, open seams or bright halos on any of them. The soft dark edge along the pipes is on P too.
+
+## 5. Are A to D the same object?
+
+**Yes, as a set.** The ball valve, wheel, collars, cyan line and wide bolted mouth recur in all four. A, C and D agree fully as one solid object. B agrees everywhere except the mouth: if it really tilted upward, C and D would show it tilted and open, and they show it level.
+
+## Verdicts
+
+- **A: PASS.** Clear mouth, right camera, clean.
+- **B: REDO.** The mouth points at the sky like a cup instead of away up the picture, which breaks P's camera and disagrees with A, C and D.
+- **C: PASS.** Correct and clean. A thin dark sliver of bore at the lip would make "open" plainer.
+- **D: PASS.** Same as C.
+- **E: PASS.** Reads as a drain at every size and matches P closely.
+
+The upturned mouth in B does make the open end easier to spot. If that was a deliberate cheat for readability, it is a decision for the owner, but as a view of this object it is wrong.

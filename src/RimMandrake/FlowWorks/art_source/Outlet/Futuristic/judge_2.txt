@@ -1,0 +1,54 @@
+I opened all three pictures at full size. Pixel sizes below are read by eye from the large picture, not measured with a tool.
+
+## 1. What the objects are
+- **A to D:** a pipe-end outlet valve. A supply pipe runs into a ball-shaped valve body with a handwheel on top, then into a wide, flanged, bell-shaped mouth. The player puts it on the end of a pipe and opens it to discharge liquid onto the ground or into water.
+- **E:** a floor drain or intake. It is a round, squat drum with a perforated grate on top and pipes on all four sides. The player places it where liquid should be collected and sent into the pipes. The green weed on the rim suggests standing water.
+
+## 2. Where the liquid goes
+
+| | Direction on the picture | Large | Small | Far | What tells me |
+|---|---|---|---|---|---|
+| **A** | Down, toward the viewer | ~99% | ~97% | ~95% | The open black mouth is visible at every size |
+| **B** | Up, away from the viewer | ~85% | ~70% | ~55% | I see only the back of the bell and a sliver of white lip, never an opening |
+| **C** | Right | ~92% | ~85% | ~75% | The bell flares right and the pipe enters from the left; the opening is edge-on |
+| **D** | Left | ~92% | ~85% | ~75% | Mirror of C |
+
+- **B's direction:** it comes mostly from the pipe entering at the bottom. The grey cone can also be misread as a shallow dish facing the viewer, and the white lip above it as a closed cap.
+- **E:** liquid would fall through the holes and leave by the pipes. I am about 90% sure it is an intake. The grate alone does not rule out liquid welling up.
+
+## 3. Camera, pipes and metal compared with P
+
+| | Same camera | Pipe and flanges | Metal |
+|---|---|---|---|
+| **A** | Yes. The wheel has P's flattening, and the mouth is a slightly squashed circle, as an upright disc should be | Supply pipe and joint flange match. The short neck behind the mouth is a little fat, about 64 px against 54 px | Same |
+| **B** | Yes. The bell is correctly seen from behind and above | Match | Same |
+| **C** | Yes, square-on from the side with the wheel tilted like P's | Match | Same |
+| **D** | Yes, as C | Match | Same |
+| **E** | Yes. The drum and lid have practically P's shape and tilt | Match on all four sides | Same, plus the green growth |
+
+All five share P's pale enamel, warm grey bolted flanges, cyan trim and dark outline.
+
+## 4. Workmanship
+I found no broken shapes, floating parts, cut-off parts, smears or halos in any of them. Faint thin lines cross the white pipe sections, but P has them too, so they read as panel lines.
+
+- **A:** clean, with two small faults.
+  - The neck between the ball and the mouth is wider than the supply pipe.
+  - The mouth is flat black with no inner wall showing, which is plain but very readable.
+- **B:** the overlaps are correct, but the parts are crowded. The handwheel sits right over the narrow end of the bell and hides the join between bell and valve. At the far size, wheel, bell and ball merge into a stack of grey lumps.
+- **C:** clean. The white lip past the flange is thin, so the end looks almost capped.
+- **D:** clean, with the same thin lip as C.
+- **E:** clean, with evenly spaced holes and a sound rim. The weed at the lower right of the rim is the only loose-looking detail. At the small size it becomes a yellowish smudge, and the green specks along the bottom edge look like dirt.
+
+## 5. Are A to D the same object?
+Yes, plainly. All four have the same ball with a cyan band, the same wheel, collars, bolted bell and supply joint. C and D are mirror images. There are two small mismatches:
+- A's neck is slightly fatter than in the others.
+- A's cyan ring sits at the ball collar, while in B, C and D it sits where the bell begins.
+
+B is the hardest to match at the far size.
+
+## Verdicts
+- **A: PASS.** The outlet and its direction are unmistakable at every size.
+- **B: PASS, narrowly.** It is correctly drawn, but it is the weakest view because the wheel covers the bell's throat and no opening shows. If you polish one picture, make it this one: show more of the lip at the top and clear the wheel from the throat.
+- **C: PASS.** The flare points clearly to the right and the build is clean.
+- **D: PASS.** The flare points clearly to the left and the build is clean.
+- **E: PASS.** It reads at once as a grated drain and matches P closely.

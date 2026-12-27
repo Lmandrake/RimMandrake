@@ -1,0 +1,7 @@
+You did not draw these. The pictures are game art for RimWorld: a top-down colony game whose buildings are painted from one fixed camera. Picture 1 is large; picture 2 shows the same things at a normal playing zoom. P is a finished machine from the game, the reference for the camera and the style. A, B, C and D are one new object, turned four ways, as a player would see it on the map. Open every picture at full size and answer plainly, with what you see:
+1. What is this object? What does a player do with it?
+2. For each of A, B, C and D: does anything come out of it, and if so where exactly, and in which direction on the picture? Say how sure you are, at both sizes.
+3. For each: is it seen from the same camera as P (same tilt, square-on)? Does its pipe match the thickness and flanges of P's pipes?
+4. For each: is it well made? Name each broken shape, seam, step, ghost edge, smear, floating or cut-off part, wrong occlusion or halo, and where it is.
+5. Are A, B, C and D plainly the same object?
+Give each of A, B, C and D a verdict: PASS or REDO with the one reason.

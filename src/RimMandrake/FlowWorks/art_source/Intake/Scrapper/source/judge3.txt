@@ -1,0 +1,8 @@
+You did not draw these. Picture 1 is a sheet: the liquid PUMP (the reference), an old and a new WATER INTAKE (a strainer that sits in a pond and feeds pipes), dry and under water, and below them other fittings of the same RimWorld mod, old beside new. Pictures 2 to 4 are, at full size: the pump, the new intake, the new sun-pan still. The user's complaint: "The pipe and the water intake are shown at different angles for the game. Make the water intake be the same angle that the pump uses please."
+Judge the NEW intake and the NEW sun-pan still only (the others have been judged). For each answer in one line per question, honestly, with what you see:
+1. ANGLE: is it the same camera as the pump (orthographic, about 35 degrees up, square-on; round tops as ellipses a little over half as tall as wide; front side in view)? YES or NO.
+2. WELL MADE: any broken shape, seam, ghost edge, smear, floating or cut-off part, wrong occlusion, leftover halo? Name each and where.
+3. STILL SAYS WHAT IT IS: would a player know the thing, and is it plainly the same thing as the old picture? For the intake: strainer grate and a bit of weed kept?
+4. READS SMALL (and for the intake, under water): can it be told from the pump at the normal playing zoom row?
+5. For the intake and the outlet: are the four pipe stubs at the same places, thickness and flanges as the pump's?
+Verdict per picture: PASS or REDO with the one reason. Then say whether the sheet itself has any fault that would confuse the user (wrong label, overlap, cut-off text).

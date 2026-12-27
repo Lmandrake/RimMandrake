@@ -1,0 +1,50 @@
+I opened all three pictures at full size. Sizes below are estimates by eye, and the percentages are my confidence.
+
+## 1. What they are
+- **A to D:** a valved pipe outlet. A pipe enters a round valve body with a red handwheel and hazard stripe, then ends in a wide, flanged, brass-lipped mouth. A player puts it at the end of a pipe run and opens it to discharge liquid onto the ground or into a pool.
+- **E:** a floor drain, meaning a round drum with a perforated grate on top and pipes on four sides. A player places it where liquid should be collected and piped away.
+
+## 2. Where liquid goes
+
+| | Direction on the picture | Large | Normal zoom | Far zoom |
+|---|---|---|---|---|
+| A | Out of the black, brass-ringed mouth, **down** towards the viewer | 99% | 98% | 90% |
+| B | Out of the far side of the bell, **up**, away from the viewer | 85% | 70% | 50% |
+| C | Out of the flared end, **right** | 95% | 90% | 75% |
+| D | Out of the flared end, **left** | 95% | 90% | 75% |
+
+- **B:** the opening itself is hidden. Only a thin brass crescent, the bell and the missing pipe on that side show the direction. At far zoom it could pass for a capped end.
+- **C and D:** the opening is edge-on, so no dark hole shows. The flare and brass lip carry the direction.
+- **E:** liquid would fall **in** through the holes and leave by the pipes. I am about 90% sure at large, 85% at normal and 70% at far. Nothing in the picture rules out liquid welling up instead.
+
+## 3. Match to P
+
+| | Camera | Pipe and flanges | Metal |
+|---|---|---|---|
+| A | Same tilt, square-on; the mouth is a slightly flattened circle, as it should be | Match | Same |
+| B | Same; the back of the flange and the top of the lip show correctly | Match | Same |
+| C | Same; the wheel has the same flattened shape as P's | Match | Same |
+| D | Same as C, mirrored | Match | Same |
+| E | Same; the drum and lid shape nearly repeat P's | Match on all four sides | Same, with more rust, brass bolts and some moss |
+
+The brass lip is new compared with P, but it suits the style.
+
+## 4. Workmanship
+I see no halos, ghost edges, smears, or floating or cut-off parts on any of them.
+- **A:** clean. The cone seen in C and D is hidden behind the mouth, so the neck seems to run straight into the flange. That is correct for this view.
+- **B:** no broken shapes. The wheel covers the join between bell and valve, so the bell looks pushed against the wheel. The brass crescent is thin and looks a little like a cap.
+- **C:** a fine vertical line shows where the straight neck meets the cone, left of the bell. It reads as a weld. The brass lip is a rather flat strip on the right edge.
+- **D:** the same weld line and flat strip, mirrored.
+- **E:** the grate holes are even and sit properly inside the rim. The green weed at the lower right lies across the rim, a bolt and the stripe. It is a little scribbly and looks laid on top, but it disappears at playing zoom.
+
+The slightly blocky edges on the long grey pipes also appear on P, so they are not a fault of the new art.
+
+## 5. Same object?
+Yes. A, B, C and D share the wheel, round striped valve body, collars, inlet flange and brass-lipped bell, at matching sizes. C and D are plainly a mirrored pair. B is the least obvious because its mouth is hidden, but it still belongs.
+
+## Verdicts
+- **A: PASS.** The outlet and its direction are unmistakable at every size.
+- **B: PASS, the weakest of the five.** It is well made and correct for the camera, but its direction is about a coin toss at far zoom. A thicker brass lip at the top would help.
+- **C: PASS.** The flare clearly points right, and the weld line is minor.
+- **D: PASS.** The flare clearly points left, with the same minor weld line.
+- **E: PASS.** It reads clearly as a drain and matches P closely; the weed is only a cosmetic nit.

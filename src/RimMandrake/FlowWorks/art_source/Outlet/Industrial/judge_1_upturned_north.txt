@@ -1,0 +1,47 @@
+I opened all three pictures at full size. I can't magnify beyond that, so sizes and angles below are judged by eye.
+
+## 1. What the objects are
+- **A to D:** a valved pipe outlet, i.e. a discharge spout. It has a pipe connection at one end, a round valve body with a red handwheel, and a wide flanged mouth with a brass lip. A player puts it at the end of a pipe run, aims it, and opens or shuts it to pour liquid onto the ground.
+- **E:** a floor drain or grated intake. It is a round drum with a perforated lid and four pipe connections. A player places it where liquid collects, to take that liquid into the pipes.
+
+## 2. Where the liquid goes
+
+| | Direction | Large | Small | Far |
+|---|---|---|---|---|
+| **A** | Out of the big dark mouth, towards the bottom of the picture | Certain | Certain | Very sure |
+| **B** | Out of the mouth at the top. It should go towards the top of the picture, but the mouth looks tipped up at the sky | Sure which end, unsure of the direction | Fairly sure; it could be a funnel that takes liquid in | Unsure; it looks like a cup or funnel |
+| **C** | Out of the flared end, to the right | Very sure | Sure | Fairly sure, from the flare alone |
+| **D** | Out of the flared end, to the left | Very sure | Sure | Fairly sure, from the flare alone |
+
+- **C and D:** no dark opening is visible, only the brass lip edge-on. That is correct for a mouth facing sideways, but the cue is weaker than in A.
+- **E:** liquid would fall down through the holes and leave by the pipes. Nothing suggests it sprays out. The holes still show at the far size. A player could possibly take it for a spot where liquid wells up, but a drain is the natural reading.
+
+## 3. Camera, pipes and metal
+
+| | Same camera as P? | Pipe and flanges match P? | Same metal? |
+|---|---|---|---|
+| **A** | Yes. The wheel ellipse matches, and the mouth is a slightly squashed circle, as a vertical face should be | Yes | Yes |
+| **B** | Body, wheel and lower pipe: yes. **Mouth: no** | Yes | Yes |
+| **C** | Yes. The flanges are edge-on, like P's side flanges | Yes | Yes, slightly rustier |
+| **D** | Yes, as C | Yes | Yes, slightly rustier |
+| **E** | Yes. The lid has the same ellipse and the drum the same depth as P | Yes | Yes, with more brass and rust |
+
+**B's mouth:** a level pipe pointing away from this camera would show the back of its flange and hide the opening. B shows the whole opening as a flat ellipse, so the bell seems to bend upwards. It also sits too far up the picture for a level spout of the length shown in A, C and D.
+
+## 4. How well each is made
+- **A:** clean. The mouth correctly covers the neck, and the wheel correctly covers the valve body. The flare is hidden behind the flange, so the neck looks straight. That is a small loss, not a fault.
+- **B:** cleanly painted, but the shape is wrong at the top. The cone is short and disappears behind the wheel, so the join between bell and valve is cramped and hard to read. The mouth looks like a cup standing behind the wheel.
+- **C:** clean. A thin rust-coloured line runs across the pipe where the flare begins, and it reads as a weld.
+- **D:** clean, with the same weld line. It reads as a proper mirror of C.
+- **E:** clean. The green weed over the lower right rim and hazard stripe is the weakest detail. It looks slightly pasted on at large size and becomes a faint smudge when small. The moss at the foot of the drum is fine.
+- **All panels:** I see no halos, ghost edges, cut-off parts or floating parts on the new objects. The plain blue-grey pipes have faint blocky steps along their edges, but P's pipes have them too, so they are not a fault of the new art.
+
+## 5. Same object?
+Yes. The wheel, round valve body, hazard stripe, brass lip and flanged mouth all carry across. A, C and D agree fully. B is recognisably the same object, but its mouth points up where the others are level.
+
+## Verdicts
+- **A: PASS.** Its direction is unmistakable at every size.
+- **B: REDO.** The mouth opens towards the sky like a funnel, not level and away from the viewer. Show the back of the flange and bell, with at most a sliver of brass lip at the top edge. If the upward tilt was a deliberate choice to keep the opening visible, it still costs a clear direction at the small sizes.
+- **C: PASS.** It is clean, on camera, and clearly points right.
+- **D: PASS.** It is clean, on camera, and clearly points left.
+- **E: PASS.** It reads as a drain at every size and matches P closely.

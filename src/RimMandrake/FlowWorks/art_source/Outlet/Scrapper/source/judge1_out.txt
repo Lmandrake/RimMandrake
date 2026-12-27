@@ -1,0 +1,44 @@
+[picture_judge] Gemini has no room: NO: agy has 24% left, at or under its 80% line (line schedule)
+[picture_judge] VERDICT=ANSWERED by claude model claude-opus-5-6 in 48s exit=0
+I opened both pictures at full size and judged them by eye only. Sizes are approximate pixel readings from picture 1.
+
+**1. What it is**
+
+It is an open pipe outlet with a hand valve. A copper supply pipe bolts onto a short steel pipe, which runs through a round red valve body with a red handwheel and ends in a flared brass mouth. A player would put it on the end of a pipe run and open the valve to discharge what is in the pipe, such as water, steam or gas. It could also be read as an intake or a horn. Nothing in the art says which fluid it carries.
+
+**2. What comes out, and where**
+
+No water, steam or spray is drawn in any view. These are the directions the shape implies:
+
+| View | Where it would come out | Direction | Sure, large | Sure, small |
+|---|---|---|---|---|
+| A | Dark round hole in the brass flange at the bottom | Down, towards the viewer | 98% | 95% |
+| B | Far side of the brass bell at the top; the hole is not visible | Up, away from the viewer | 80% | 65% |
+| C | Right-hand face of the bell, seen edge-on; no hole visible | Right | 93% | 88% |
+| D | Left-hand face of the bell, seen edge-on; no hole visible | Left | 93% | 88% |
+
+B is the weak one. The brass inside the ring can be read as the outside of a cone, which is correct, or as a shallow dish facing you. The supply pipe entering from the bottom, and the lack of a dark hole, settle it as "up".
+
+**3. Camera and pipe match with P**
+
+- **Camera:** All four match P: square-on, with the same tilt. The handwheels are the same kind of flattened oval as P's. A's round mouth matches P's lower pipe end, and the edge-on flanges in C and D match P's side flanges.
+- **Pipes:** All four match in proportion. The flange is about twice the copper pipe's width in both A–D and P, and the steel pipe is about 1.4 times. The copper colour, flange colour and bolts also match. The large panels seem to be drawn at a different zoom from P, so I compared ratios. At small size the pipes look equally thick.
+
+**4. Workmanship**
+
+- **A:** Clean. The wheel, valve, collar and mouth overlap in the right order. I see no broken shapes.
+- **B:** No broken shapes, and the copper pipe correctly passes in front of the lower flange. The wheel covers the narrow neck of the bell, so the bell seems to sit directly on the valve. That hidden join is what makes the bell ambiguous.
+- **C:** Clean. The brass bell meets the steel neck at an abrupt vertical edge with no collar, a small step at the left end of the bell. It reads as a sleeve joint, not a fault.
+- **D:** Same as C, with the same small step at the right end of the bell. It looks like a mirror of C, and the light still comes from above.
+- **All four:** The copper pipe has a soft dark line along both edges. P's pipe has it too, so it is house style. I see no halos, smears, or floating or cut-off parts. There is no ground shadow, which also matches P.
+
+**5. Same object?**
+
+Yes, plainly. All four have the same red wheel, riveted red valve ball, brass collars, steel pipe, copper-coloured flange and brass bell, in the same order. The wheel is slightly wider in C and D than in A and B (about 87 against 79), and A's mouth is slightly wider than the other bells (about 135 against 128). Neither shows in play.
+
+**Verdicts**
+
+- **A: PASS.** The open mouth and its direction are unmistakable at both sizes.
+- **B: PASS, marginal.** It is correctly built and the direction can be worked out, but the bell can be misread as a dish at small size. If you redo one, redo this one, so that the cone visibly narrows towards the valve.
+- **C: PASS.** The flare clearly points right, and the build is clean.
+- **D: PASS.** The flare clearly points left, and the build is clean.

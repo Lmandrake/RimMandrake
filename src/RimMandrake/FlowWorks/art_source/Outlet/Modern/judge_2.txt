@@ -1,0 +1,53 @@
+I opened all three pictures at native size. I could not magnify them, so faults of only a pixel or two may have escaped me. Percentages are my own estimates.
+
+## 1. What they are
+- **A to D:** a valved pipe outlet. It has a flanged pipe stub, a round valve body with a steel handwheel on top, and a wide flanged open mouth. A player joins it to the end of a pipe run and opens the valve to discharge liquid onto the ground.
+- **E:** a round drum with a perforated grate on top, a bolted steel rim, and pipe connections on all four sides. It reads as a drain or intake: a player sets it where liquid lies, and it feeds the pipes. The green weed and the scum at the base support "sits in water".
+
+## 2. Where liquid goes
+
+| | Exit and direction | Large | Small | Far |
+|---|---|---|---|---|
+| A | Black open mouth at the bottom; flows down the picture, toward the viewer | 99% | 97% | 95% |
+| B | Mouth at the top, facing away; flows up the picture | 85% | 65% | 50% |
+| C | Flared end at the right; flows right | 90% | 80% | 65% |
+| D | Flared end at the left; flows left | 90% | 80% | 65% |
+
+- **B:** the opening itself is hidden. I infer the direction from the back of the flared flange, the sliver of steel rim above it, and the supply pipe at the other end. At the far size the handwheel and flange merge into one knob.
+- **C and D:** the opening is edge-on, so only the flare and a pale rim strip show it. At the far size it could pass for a plain flange or a capped end.
+- **E:** liquid would fall down through the holes and leave by the pipes (about 85% large, 80% small, 70% far). Nothing in the picture rules out liquid welling up through the grate instead.
+
+## 3. Match to P
+
+| | Camera | Pipe and flanges | Metal |
+|---|---|---|---|
+| A | Same. The mouth is slightly squashed, as an upright face should be at this tilt | Match | Same |
+| B | Same | Match | Same |
+| C | Same. Square-on side view, with the wheel the same ellipse as P's | Match | Same |
+| D | Same | Match | Same |
+| E | Same. The grate has the same tilt as P's lid | Match on all four sides | Same, with a heavier steel rim |
+
+The outlet's mouth flange is about one and a half times as wide as the pipe flanges. That looks deliberate, and it is the same width in all four views.
+
+## 4. Workmanship
+I found no ghost edges, halos, smears, or floating or cut-off parts in any of them.
+
+- **A:** clean. The wheel, neck, ball, collar and mouth overlap in the right order. The flare seen in C and D is hidden behind the mouth flange, so the neck seems to run straight into it. That is plausible at this angle.
+- **B:** sound. The wheel covers the narrow end of the flare and the lower edge of the mouth flange, which crowds that area. The pale sliver at the very top is thin but correctly placed.
+- **C:** there is a hard vertical tone change where the bright neck meets the darker flare, left of the mouth. It reads as a joint, not a break. The pale rim and bolt heads at the far right edge are cramped and slightly lumpy.
+- **D:** the same two small faults, mirrored: the tone change right of the mouth, and the lumpy rim at the far left.
+- **E:** clean drum, rim and pipe joints. The holes are flat black with little visible thickness to the plate. The weed at the lower right of the rim is sharper and more saturated than the rest, and shrinks to a yellow-green speck when small. It still sits correctly over the rim.
+
+The faint banding along the light blue pipes also appears in P, so I don't count it against the new objects.
+
+## 5. Same object?
+**Yes, plainly.** All four share the wheel, ball, two collars, pipe flange, oversized mouth flange and steel rim, with consistent proportions. A and B look shorter than C and D, as the camera tilt requires. B is the hardest to match at the far size.
+
+## Verdicts
+- **A: PASS.** The open mouth is unmistakable at every size.
+- **B: PASS.** It is a correct rear view; its weakness is that the outlet direction is only a fair guess at the far size.
+- **C: PASS.** The flare points clearly right; the lumpy rim edge is minor.
+- **D: PASS.** The flare points clearly left; it has the same minor rim fault.
+- **E: PASS.** It reads as a grated drain and matches P closely.
+
+If you improve only one thing, make **B**'s mouth easier to read: show more of the steel rim above the flange, or more clear space between the wheel and the flange.
