@@ -143,14 +143,21 @@ def t_blind_diagnostic_names_session_zero_pid(w):
         w.clear()
 
 
-def t_another_instances_closing_game_keeps_its_owner(w):
-    """The cases live in selftest_game_instance_other_closing.py (the outcome check of HARNESS_REPAIR_CAUSE_8B4ECB27),
-    with those of fresh-process-reads-a-closing-games-owner-in-its-log (HARNESS_REPAIR_CAUSE_0B3F6FA7)."""
+def _other_closing(promise, cases):
+    """The cases live in selftest_game_instance_other_closing.py (the outcome check of HARNESS_REPAIR_CAUSE_8B4ECB27 and
+    HARNESS_REPAIR_CAUSE_0B3F6FA7)."""
     import selftest_game_instance_other_closing as OC
     before = len(OC.FAILS)
-    OC.main()
-    check(len(OC.FAILS) == before,
-          "another-instances-closing-game-keeps-its-owner: %s" % (OC.FAILS[before:] or "all cases pass"))
+    getattr(OC, cases)()
+    check(len(OC.FAILS) == before, "%s: %s" % (promise, OC.FAILS[before:] or "all cases pass"))
+
+
+def t_another_instances_closing_game_keeps_its_owner(w):
+    _other_closing("another-instances-closing-game-keeps-its-owner", "same_process")
+
+
+def t_fresh_process_reads_a_closing_games_owner_in_its_log(w):
+    _other_closing("fresh-process-reads-a-closing-games-owner-in-its-log", "fresh_process")
 
 
 def main():
@@ -161,7 +168,8 @@ def main():
                    t_launch_blind_when_session_unreadable,
                    t_rw_game_up_refuses_session_zero_and_elevated,
                    t_blind_diagnostic_names_session_zero_pid,
-                   t_another_instances_closing_game_keeps_its_owner):
+                   t_another_instances_closing_game_keeps_its_owner,
+                   t_fresh_process_reads_a_closing_games_owner_in_its_log):
             fn(w)
     finally:
         w.close()
