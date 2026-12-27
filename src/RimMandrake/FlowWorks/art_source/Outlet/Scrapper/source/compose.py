@@ -1,3 +1,5 @@
+"""compose.py <soil-reference.png>: render the Scrapper outlet sheet from a staging folder."""
+import argparse
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
 T='fw/Textures/';F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',s)
@@ -5,7 +7,6 @@ SH=Image.open(T+'RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_Straights.png
 e=c//8;HP,VP=SH.crop((e,e,c-e,c-e)).resize((512,512),3),SH.crop((e,c+e,c-e,2*c-e)).resize((512,512),3)   # the game shows the middle 3/4 of a tile
 PUMP=Image.open(T+'Things/Building/FlowWorks/Machinery/RM_LiquidPump.png').convert('RGBA')
 OLD=Image.open('old_outlet.png').convert('RGBA');N={k:Image.open(f'pieces/RM_Outlet_{k}.png').convert('RGBA') for k in ('south','north','east','west')}
-ref=Image.open('/mnt/d/ClaudeWork/rimmandrake/art/intake-angle-2026-12-27/intake.png').convert('RGB').crop((34,84,150,170))
 def dirt(w,h):
     t=Image.new('RGB',(ref.width*2,ref.height*2));t.paste(ref,(0,0));t.paste(ref.transpose(0),(ref.width,0));t.paste(t.crop((0,0,t.width,ref.height)).transpose(1),(0,ref.height))
     o=Image.new('RGB',(w,h));[o.paste(t,(x,y)) for x in range(0,w,t.width) for y in range(0,h,t.height)];return o
@@ -33,6 +34,10 @@ def scene(im,sides,px,pipe=.7,pad=.1,ground=True):
     g=dirt(*b.size);g.paste(b,(0,0),b);return g
 BACK=dict(south='N',north='S',east='W',west='E')
 if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("soil_reference")
+    with Image.open(parser.parse_args().soil_reference) as soil:
+        ref = soil.convert("RGB").crop((34, 84, 150, 170))
     S=Image.new('RGB',(1500,2400),(28,28,30));d=ImageDraw.Draw(S)
     def text(x,y,t,s=22):d.text((x,y),t,font=F(s),fill=(235,235,235))
     def put(im,x,y,l=None,s=21):

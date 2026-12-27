@@ -52,10 +52,16 @@ if __name__ == "__main__":
     ap.add_argument("--dry-run", action="store_true", help="draw nothing"); a = ap.parse_args(); north, look, out = a.north, a.look, a.out
     p = (prompt_north if north else prompt)(look); tail = "_north" if north else ""
     open(os.path.join(HERE, look, f"prompt{tail}.txt"), "w").write(p + "\n")
+    reference_dir = os.path.join(HERE, look if north else "Scrapper")
+    references = [os.path.join(reference_dir, f"RM_Outlet_{face}.png") for face in ("south", "east")]
+    if north and not all(os.path.isfile(path) for path in references):
+        result = subprocess.run([sys.executable, os.path.join(HERE, "cutout.py"), "--references-only", look])
+        if result.returncode:
+            sys.exit(result.returncode)
     with tempfile.TemporaryDirectory() as t:
         two = Image.new("RGBA", (1536, 768))
-        for i, f in enumerate(("south", "east")):
-            two.paste(Image.open(os.path.join(HERE, look if north else "Scrapper", f"RM_Outlet_{f}.png")).convert("RGBA").resize((768, 768), Image.LANCZOS), (i * 768, 0))
+        for i, path in enumerate(references):
+            two.paste(Image.open(path).convert("RGBA").resize((768, 768), Image.LANCZOS), (i * 768, 0))
         ref = os.path.join(t, "finished_outlet.png"); two.save(ref)
         sys.exit(subprocess.run([sys.executable, TOOL, "edit", "--image", os.path.join(HERE, look, f"guide{tail}.png"), "--image", ref,
                                  "--prompt", p, "--out", out, "--force", "--job-name", f"Art: pipe outlet {tail[1:]}, {look}"] + ["--dry-run"] * a.dry_run).returncode)

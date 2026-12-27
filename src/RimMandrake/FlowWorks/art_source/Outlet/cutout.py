@@ -3,8 +3,8 @@
 Each drawn facing is laid where the approved brass one stands: the big flange has its width, and the mouth its place. Then the
 arm of the look's own liquid pump is laid back pixel for pixel as the joining stub, so a pipe meets the outlet as it meets the
 pump. West is east mirrored. The approved Scrapper set is never written."""
+import argparse
 import os
-import sys
 import numpy as np
 from PIL import Image
 from cut import pre, un, warp, smooth, span, squeeze
@@ -18,15 +18,20 @@ def widest(a, lo, hi):
     return max((span(a[y, :, 3]) for y in range(lo, hi) if (a[y, :, 3] > 128).any()), key=lambda r: r[1] - r[0])
 
 
-def cut(look):
+def cut(look, *, references_only=False):
     g = pre(Image.open(os.path.join(HERE, look, "raw.png"))); h = g.shape[0] // 2
-    raw = {"south": g[:h, :h], "north": pre(Image.open(os.path.join(HERE, look, "raw_north.png"))), "east": g[h:2 * h, :h]}
+    raw = {"south": g[:h, :h]}
+    if not references_only:
+        raw["north"] = pre(Image.open(os.path.join(HERE, look, "raw_north.png")))
+    raw["east"] = g[h:2 * h, :h]
     q = pre(pump(look)); T = lambda a: a.transpose(1, 0, 2)
     # south and north lie along the rows, east along the columns: turn east so that one rule serves all three
     A = lambda name, a: T(a) if name == "east" else a
     first = {k: A(k, warp(v, 1, 0, 0)) for k, v in raw.items()}; target = {k: A(k, v) for k, v in ap.items()}
     ratio = lambda f, lo, hi: np.subtract(*widest(target[f], lo, hi)[::-1]) / np.subtract(*widest(first[f], lo, hi)[::-1])
-    k = ratio("south", 340, 500); scale = {"south": k, "east": k, "north": ratio("north", 20, 130)}     # one sheet, one scale
+    k = ratio("south", 340, 500); scale = {"south": k, "east": k}     # one sheet, one scale
+    if not references_only:
+        scale["north"] = ratio("north", 20, 130)
     out = {}
     for name, v in raw.items():
         k = scale[name]; a = A(name, warp(v, k, 0, 0)); t = target[name]
@@ -74,7 +79,8 @@ def cut(look):
         same = np.abs(np.asarray(im).astype(int) - np.asarray(un(A(name, p))))[(A(name, np.broadcast_to(w, a.shape)) >= .9999)].max()
         print(f"{look} {name}: scale {k:.3f}, moved {across:.1f} across {along:.1f} along, shaft x {kk:.3f}, box {im.getbbox()}, "
               f"approved {un(ap[name]).getbbox()}, stub differs from the pump by {same}")
-    out["west"] = out["east"].transpose(Image.FLIP_LEFT_RIGHT)
+    if not references_only:
+        out["west"] = out["east"].transpose(Image.FLIP_LEFT_RIGHT)
     for name, im in out.items():
         im.save(os.path.join(HERE, look, f"RM_Outlet_{name}.png"))
 
@@ -93,7 +99,16 @@ def mouth(look):
 
 
 if __name__ == "__main__":
-    for look in sys.argv[1:] or LOOKS:
-        cut(look)
-    for look in ("Scrapper",) + tuple(sys.argv[1:] or LOOKS):
-        mouth(look)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("looks", nargs="*", metavar="Look")
+    parser.add_argument("--references-only", action="store_true", help="cut south and east for the north draw")
+    args = parser.parse_args()
+    looks = args.looks or LOOKS
+    for look in looks:
+        if look not in LOOKS:
+            parser.error(f"invalid choice: {look!r} (choose from {', '.join(LOOKS)})")
+    for look in looks:
+        cut(look, references_only=args.references_only)
+    if not args.references_only:
+        for look in ("Scrapper", *looks):
+            mouth(look)

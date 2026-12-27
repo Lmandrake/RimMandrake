@@ -3,6 +3,7 @@ sheet.py --judge <dir>: per new look two pictures without names (<Look>_large.pn
 
 The pipe is the look's own atlas tile as the game shows it (the middle 3/4 of a tile fills a cell), and a pipe from the south is
 drawn over the capped front as the game draws it: atlas() and socket_piece() of ../PumpOblique/v2/joined.py."""
+import argparse
 import functools
 import os
 import sys
@@ -90,6 +91,7 @@ def user_sheet(out):
 
 
 def judge(out):
+    os.makedirs(out, exist_ok=True)
     for look in LOOKS[1:]:
         things = [(pump(look), "NESW")] + row(look)
         for px, cols, name in ((400, 3, "large"), (96, 6, "small"), (48, 6, "far")):
@@ -101,4 +103,12 @@ def judge(out):
 
 
 if __name__ == "__main__":
-    judge(sys.argv[2]) if sys.argv[1] == "--judge" else user_sheet(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    destination = parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("out", nargs="?", help="output sheet PNG")
+    destination.add_argument("--judge", metavar="DIR", help="output directory for judge pictures")
+    args = parser.parse_args()
+    if args.judge is not None:
+        judge(args.judge)
+    else:
+        user_sheet(args.out)

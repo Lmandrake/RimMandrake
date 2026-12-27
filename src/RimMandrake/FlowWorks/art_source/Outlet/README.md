@@ -40,13 +40,14 @@ zoomed far out. While liquid runs, the stream shows the side.
 
 1. `guide.py` renders the 3D model in each look's colours: `<Look>/guide.png` (the sheet) and `<Look>/guide_north.png`.
 2. `draw.py <Look> <out.png>` and `draw.py --north <Look> <out.png>` make one Codex picture each; `<Look>/prompt.txt` and `prompt_north.txt` are what was sent. The
+   north draw cuts the finished south and east references from `<Look>/raw.png` when needed. The
    chosen drawings are `<Look>/raw.png` (south and east are used, the upturned north is not) and `<Look>/raw_north.png`.
 3. `cutout.py [Look ...]` lays each drawing on the place of the approved one, sets the pump's arm and writes the four textures. The script never writes `Scrapper`.
 4. `sheet.py <out.png>` makes the sheet for the user; `sheet.py --judge <dir>` makes the pictures without names for a judge, who gets `judge.txt`.
 
 `Scrapper/source/` holds the guides, drawings, prompts, scripts and judge's answers of the brass set as they were; its scripts run in a folder with a link `fw` to the mod folder,
-the textures in `pieces/`, `raw_sheet.png` as `gen/sheet_2.png` and `raw_north.png` as `gen/north_2.png`. One fault in them is mended: `compose.py` showed the whole pipe tile in a cell, where the game shows
-the middle 3/4, so the pipe on the brass sheet `outlet.png` of 2026-12-27 is a quarter too thin. The textures were never touched by that fault.
+the textures in `pieces/`, `raw_sheet.png` as `gen/sheet_2.png` and `raw_north.png` as `gen/north_2.png`. `compose.py <soil-reference.png>` takes the soil reference explicitly.
+It uses the middle 3/4 of the pipe tile, as the game does. The older brass sheet `outlet.png` of 2026-12-27 used the whole tile, so its pipe is a quarter too thin. The textures were never touched by that fault.
 
 ## Not tested
 
