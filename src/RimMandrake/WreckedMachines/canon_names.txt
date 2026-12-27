@@ -1,7 +1,8 @@
 # The Star Wars names that sc_text_names_no_setting keeps out of this mod's player text, one per line.
 # Made from the entry folders of design/RimStarWars/canon_references (`chak_root` reads "chak root", every `droid_*`
 # entry reads "droid"); kept here so the check reads only its declared inputs. selftest_wm_text_check_room.py
-# (names_match_library) fails when this list and the library differ.
+# (names_match_library) fails when this list and the library differ. The entry `human` is left out: a base game word names no
+# story setting (BASE_GAME_WORDS in that selftest).
 abednedo
 acklay
 aiwha

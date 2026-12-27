@@ -9,8 +9,9 @@ every tree (blind_round look of 2026-12-06, refusal no_setting_named). The names
 canon_names.txt, which the declared read src/RimMandrake/WreckedMachines covers.
 
   names_match_library     canon_names.txt holds exactly the names that the canon library gives (one per entry folder;
-                          `chak_root` reads "chak root", every `droid_*` entry reads "droid"). Checked only where the
-                          library is in the tree; a judge's room has no library and this row says so.
+                          `chak_root` reads "chak root", every `droid_*` entry reads "droid"; an entry in
+                          BASE_GAME_WORDS gives no name). Checked only where the library is in the tree; a judge's room
+                          has no library and this row says so.
   room_runs_the_check     the row's command, run in a room of its declared reads, ends "sc_text_names_no_setting: PASS".
   room_sees_planted_label the same room with the Refurbished smelter labelled "repaired automated smelter" ends FAIL,
                           and the hit names that label (not the start): the check still sees in the room.
@@ -34,16 +35,20 @@ SMELTER = "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_Wr
 TEST_ID = "sc_text_names_no_setting"
 PASS_LINE = TEST_ID + ": PASS"
 TIMEOUT_S = 600
+# Library entries that are the base game's own words. The bar no_setting_named excludes such words ("the base game's own words
+# ... are not a setting"), so canon_names.txt may not hold them: a text of this mod that says "human" names no story setting.
+# `human` is the library's wardrobe of Star Wars people (its defName is the vanilla xenotype Baseliner).
+BASE_GAME_WORDS = frozenset(("human",))
 
 
 def library_names(lib):
-    """The names the library gives, by the rule the check has always used."""
+    """The Star Wars names the library gives: one per entry folder, without BASE_GAME_WORDS."""
     entries = [n for n in os.listdir(lib) if os.path.isdir(os.path.join(lib, n)) and re.match(r"[a-z][a-z0-9_]+$", n)]
     names = set()
     for n in entries:
         if n.startswith("droid_"):
             names.add("droid")
-        elif len(n) >= 4:
+        elif len(n) >= 4 and n not in BASE_GAME_WORDS:
             names.add(n.replace("_", " "))
     return sorted(names)
 
