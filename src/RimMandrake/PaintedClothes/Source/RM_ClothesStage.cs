@@ -8,14 +8,16 @@ namespace RimMandrake.PaintedClothes
     // For the live test and its pictures only: people on the stage put on named garments. Nothing in play calls it.
     public static class ClothesStage
     {
-        // who: thing ids, comma between. wear: "Def:Stuff:r,g,b[:Style]" with + between; an empty part takes the default. "-" = bare.
+        // who: thing ids, comma between, one person three times in a row: the second and the third get the colours of the first. wear: "Def:Stuff:r,g,b[:Style]" with + between; an empty part takes the default. "-" = bare.
         public static string Dress(string who, string wear)
         {
-            string said = "";
+            string said = ""; int n = -1; Pawn first = null;
             foreach (string id in who.Split(','))
             {
+                n++;
                 Pawn p = Find.CurrentMap?.mapPawns.AllPawnsSpawned.FirstOrDefault(q => q.ThingID == id.Trim());
                 if (p?.apparel == null) { said += id + " not here; "; continue; }
+                if (n % 3 == 0) first = p;
                 p.apparel.DestroyAll();
                 foreach (string w in wear.Split('+'))
                 {
@@ -30,6 +32,7 @@ namespace RimMandrake.PaintedClothes
                         float[] c = s[2].Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture) / 255f).ToArray();
                         a.TryGetComp<CompColorable>()?.SetColor(new Color(c[0], c[1], c[2]));
                     }
+                    else if (p != first && first?.apparel?.WornApparel.FirstOrDefault(q => q.def == d) is Apparel same) a.TryGetComp<CompColorable>()?.SetColor(same.DrawColor);
                     if (s[3] != "") a.StyleDef = DefDatabase<ThingStyleDef>.GetNamedSilentFail(s[3]);
                     if (!ApparelUtility.HasPartsToWear(p, d)) { said += p.LabelShort + " has no parts for " + s[0] + "; "; a.Destroy(); continue; }
                     p.apparel.Wear(a, false);

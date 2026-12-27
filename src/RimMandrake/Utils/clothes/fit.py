@@ -2,6 +2,7 @@
 """fit.py: a painted sheet becomes the game's worn pictures: three facings, every body type, with the tint mask.
 
     python3 src/RimMandrake/Utils/clothes/fit.py <slug>... [--v v1] [--out <Textures folder>]
+    python3 src/RimMandrake/Utils/clothes/fit.py all                 every look, on 8 processors
     python3 src/RimMandrake/Utils/clothes/fit.py --install           what is fitted goes into the mod Painted Clothes
 
 The painting is laid back on the 512 canvas through the window of its guide and set level with the game's own picture of the body it
@@ -140,6 +141,7 @@ def finish(p, look, facing, usual):
     mx, mn = rgb.max(2), rgb.min(2); sat = (mx - mn) / np.maximum(mx, 24)
     if look.get("colour"):                 # a thing with a colour of its own: the whole of it takes a dye, as in the game
         tint = np.ones_like(lum)
+        if look.get("light"): rgb = np.clip(rgb * (look["light"] / np.percentile(lum[on], 85)), 0, 250)      # the game's picture is pale, so that a dark dye leaves it readable
     else:
         # `usual`: a warm grey is still cloth, and a strap stands out from it
         tint = 1 - np.clip((sat - usual - .11) / .08, 0, 1)
@@ -175,6 +177,17 @@ def cover(q, target, body):
     return q
 
 
+def hollow(q):
+    """The dark hole of a collar in a back view, and the far rim above it, go: the head stands there."""
+    a = unpre(q); y, x = np.mgrid[0:S, 0:S]
+    dark = N.binary_opening((a[..., :3].max(2) < 62) & (a[..., 3] > 128) & (y < 200) & (abs(x - 256) < 90), iterations=2)
+    lab, n = N.label(dark)
+    if not n: return q
+    big = 1 + int(np.argmax(N.sum(dark, lab, range(1, n + 1))))
+    hole = N.binary_dilation(lab == big, iterations=2)
+    return q * (1 - N.gaussian_filter((np.cumsum(hole[::-1], 0)[::-1] > 0).astype(np.float32), .8))[..., None]
+
+
 def body_mask(body, facing):
     f = Path(__file__).parent / "people/bodies" / f"{body}_{facing}.png"
     return np.asarray(Image.open(f).convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 90 if f.exists() else None
@@ -207,6 +220,7 @@ def fit(slug, v, out, g=None):
             if not same: q = warp(q, first, t, 16, axis)
             bm = body_mask(body, facing) if body else None
             if bm is not None: q = cover(q, t, bm)
+            if facing == "north" and look.get("hollow") and body in ("Fat", "Hulk"): q = hollow(q)
             im, mask = finish(q, look, facing, usual)
             f = Path(out) / f"{r['path']}{'_' + body if body else ''}_{facing}.png"
             f.parent.mkdir(parents=True, exist_ok=True)
@@ -220,33 +234,61 @@ def fit(slug, v, out, g=None):
     return said
 
 
-SLIM = "OnPaintedBodies"                    # the garments for the woman's and the Hulk's torso of the mod Faces, which are slimmer than the game's
+SLIM = "OnPaintedBodies"                    # the clothes once more for the painted people of the mod Faces: slimmer women and Hulks, eyes higher in the head
+EYES, BROWS = 245, 224                      # of those heads, on the canvas of a hat
 
 
-def slim(slug, out, g=None):
-    """The fitted pictures of a look once more, row by row as much narrower as that torso is."""
+def remap(im, sy, sx):
+    """A finished picture (or its mask) taken from other places of itself."""
+    p = np.asarray(im.convert("RGBA").resize((S, S), Image.LANCZOS)).astype(np.float32)
+    q = np.dstack([N.map_coordinates(ch, (sy, sx), order=1, mode="nearest") for ch in np.moveaxis(p, 2, 0)])
+    return Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA").convert(im.mode)
+
+
+def lift(front):
+    """How a hat goes up on a painted head, from its front view: a hat until the brows show, a helmet or a mask until its opening lies at the eyes.
+    -> the y to read for each y of the new picture, or None when it sits well."""
+    on = np.asarray(front.convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128
+    ys = np.where(on.any(1))[0]; top, low = ys[0], np.where(on[:, 200:312].mean(1) > .3)[0][-1]
+    eyes = np.hstack([on[:, 208:236], on[:, 278:306]]).mean(1) > .5; k = np.where(eyes)[0]
+    if not len(k) or k[0] > EYES: return None                                   # nothing over the eyes: a veil, a collar
+    gap = next((y for y in range(max(k[0], 190), S) if not eyes[y]), S); end = next((y for y in range(gap, S) if eyes[y]), S)
+    if gap > 320: return None                                                   # closed down to the chin, or a visor
+    up = (gap + end) / 2 - EYES if end - gap < 60 else gap - BROWS
+    up = float(np.clip(up, 0, 44))
+    if up < 5: return None
+    y = np.arange(S, dtype=float); new_top = max(6., top - up)
+    if low > 320: return np.interp(y, [new_top, gap - up, low, S - 1], [top, gap, low, S - 1], left=0)      # it covers the chin: that stays covered
+    return np.interp(y, [new_top, gap - up, S - 1 - up, S - 1], [top, gap, S - 1, S - 1], left=0)
+
+
+def painted_people(slug, out, g=None):
+    """The fitted pictures of a look once more: a garment row by row as much narrower as the torso is, a hat higher."""
     r = (g or garments())[LOOKS[slug]["name"]]; n = 0
+    def put(f, sy, sx):
+        for file in (f, f.with_name(f.stem + "m.png")):
+            if not file.exists(): continue
+            o = Path(out) / SLIM / file.relative_to(out); o.parent.mkdir(parents=True, exist_ok=True)
+            remap(Image.open(file), sy, sx).save(o, optimize=True); nonlocal n; n += 1
+    x = np.broadcast_to(np.arange(S)[None], (S, S)); y = np.broadcast_to(np.arange(S)[:, None], (S, S))
+    if "" in r["pictures"] and (r.get("head") or r["kind"] == "style"):
+        f = Path(out) / f"{r['path']}_south.png"; sy = lift(Image.open(f)) if f.exists() else None
+        for facing in VIEWS:
+            f = Path(out) / f"{r['path']}_{facing}.png"
+            if sy is not None and f.exists(): put(f, np.broadcast_to(sy[:, None], (S, S)), x)
     for body in ("Female", "Hulk"):
         for facing in VIEWS:
             f = Path(out) / f"{r['path']}_{body}_{facing}.png"
             if body not in r["pictures"] or not f.exists(): continue
             to = np.asarray(Image.open(Path(__file__).parent / "people/bodies_faces" / f"{body}_{facing}.png").convert("RGBA"))[..., 3] > 90
-            (t0, t1, a), (n0, n1, b) = spans(body_mask(body, facing), 3), spans(to, 3)
+            (t0, _, a), (n0, n1, b) = spans(body_mask(body, facing), 3), spans(to, 3)
             wide = lambda y0, e: np.stack([np.interp(np.arange(S), np.arange(len(e)) + y0, e[:, i]) for i in (0, 1)], 1)
-            a, b = wide(t0, a), wide(n0, b); y = np.arange(S)
-            sh = n0 + int(np.argmax(np.diff(N.gaussian_filter1d(b[n0:n0 + (n1 - n0) // 2, 1] - b[n0:n0 + (n1 - n0) // 2, 0], 4)))) + 22      # under the neck: where the shoulders have their width
-            half = lambda e: (e[:, 1] - e[:, 0]) / 2
+            a, b = wide(t0, a), wide(n0, b); half = lambda e: (e[:, 1] - e[:, 0]) / 2
+            sh = n0 + int(np.argmax(np.diff(N.gaussian_filter1d(2 * half(b)[n0:n0 + (n1 - n0) // 2], 4)))) + 22      # under the neck: where the shoulders have their width
             k = half(b) / half(a); c0, c1 = a.mean(1), b.mean(1)
             for q in (k, c1, c0): q[:sh] = q[sh]
             k = N.gaussian_filter1d(np.clip(k, .66, 1.06), 14, mode="nearest"); c0, c1 = (N.gaussian_filter1d(q, 14, mode="nearest") for q in (c0, c1))
-            sx = c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None]; sy = np.broadcast_to(y[:, None], (S, S))
-            for file in (f, f.with_name(f.stem + "m.png")):
-                if not file.exists(): continue
-                im = Image.open(file); p = np.asarray(im.convert("RGBA").resize((S, S), Image.LANCZOS)).astype(np.float32); al = p[..., 3:] / 255
-                if im.mode == "RGB": al = np.ones_like(al)
-                q = np.dstack([N.map_coordinates(ch, (sy, sx), order=1, mode="nearest") for ch in np.moveaxis(np.dstack([p[..., :3], al * 255]), 2, 0)])
-                o = Path(out) / SLIM / file.relative_to(out); o.parent.mkdir(parents=True, exist_ok=True)
-                Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA").convert(im.mode).save(o, optimize=True); n += 1
+            put(f, y, c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None])
     return n
 
 
@@ -264,9 +306,15 @@ def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "Painted
     return f"{n} pictures, {new} new"
 
 
+def both(slug, out): fit(slug, version(slug), out); painted_people(slug, out); print(slug, flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("slug", nargs="*"); ap.add_argument("--install", action="store_true"); ap.add_argument("--v"); ap.add_argument("--out", default=str(WORK / "fit"))
     a = ap.parse_args(); g = garments()
     if a.install: print(install()); sys.exit()
+    if a.slug == ["all"]:
+        from multiprocessing import Pool
+        with Pool(8) as pool: pool.starmap(both, [(s, a.out) for s in LOOKS if s != "shirt_bare"], chunksize=1); sys.exit()
     for s in a.slug:
-        print(s, " ".join(fit(s, a.v or version(s), a.out, g)), "slim", slim(s, a.out, g))
+        print(s, " ".join(fit(s, a.v or version(s), a.out, g)), "painted people", painted_people(s, a.out, g))

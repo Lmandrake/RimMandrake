@@ -4,8 +4,9 @@
     live_looks.py wear OUT.json                     what each look wears (def, stuff, dye, style); here, with the garment list
     live_looks.py film WEAR.json TOOLS OUT PASS...  in the game that TOOLS (a HanSolo run's tools/ folder) holds; the pictures go to OUT
 
-A PASS is <set>:<paint>. set: first | rest | all | kids | other, or looks with a comma between. paint: painted (the mod as it ships),
-own (both parts off: the game's own pictures), program (the painting off, the program on).
+A PASS is <set>:<paint>[:close]. set: first | rest | all | kids | other, or looks with a comma between. paint: painted (the mod as it ships),
+own (both parts off: the game's own pictures), program (the painting off, the program on), plain (painted clothes on people of the
+game: the Faces mod off). A third part `:close` takes one person at a time, very near.
 The people are RM_FaceDebug.Three of the Faces mod: one person three times, facing south, east and north. Five persons stand in a
 row, one of each body: Male, Female, Hulk, Fat, Thin. For a look the camera takes the whole row at play zoom (48 pixels a cell),
 then two persons at a time, near. A garment that the game refuses to put on is written to OUT/said.txt."""
@@ -25,6 +26,8 @@ PALE, DARK = "0.93;0.76;0.62", "0.42;0.28;0.20"
 PEOPLE = [("Male", "RM_Head_ManB", "RM_Hair_Swept;0.36;0.23;0.14", "RM_Beard_Boxed", "Male", PALE), ("Female", "RM_Head_WomanB", "RM_Hair_Loose;0.52;0.27;0.13", "NoBeard", "Female", PALE),
           ("Male", "RM_Head_ManB", "RM_Hair_Swept;0.13;0.11;0.10", "RM_Beard_Full", "Hulk", DARK), ("Male", "RM_Head_ManE", "RM_Hair_Tousled;0.72;0.56;0.33", "NoBeard", "Fat", PALE),
           ("Female", "RM_Head_WomanF", "RM_Hair_Long;0.12;0.10;0.09", "NoBeard", "Thin", "0.86;0.68;0.53")]
+
+GAMES = [("Male", "Male_AverageNormal", "Shaved", "NoBeard", "Male", PALE), ("Female", "Female_AverageNormal", "Shaved", "NoBeard", "Female", PALE)]      # with the game's own heads
 
 
 def wear(out):
@@ -64,21 +67,24 @@ def film(wearfile, tools, out, passes):
     call("jawa/set_fog", action="unfogAll"); call("jawa/fixed_sun", action="mode", mode="all")
     if not (out / "people.json").exists():
         face("Clear", "4|4|72|72"); ids = []
-        for row, z in ((PEOPLE, 10), (PEOPLE[:2], 24)):
+        for row, z in ((PEOPLE, 10), (PEOPLE[:2], 24), (GAMES, 38)):
             for w, (sex, head, hair, beard, body, skin) in enumerate(row):
                 t = face("Three", "|".join(("Colonist", sex, head, hair, beard, body, skin, "-", str(12 + 8 * w), str(z)))); say("three", body, t)
                 ids.append(re.search(r"ids=(\S+)", t)[1])
-        say(mine("ClothesStage", "Child", ",".join(ids[5:]))); (out / "people.json").write_text(json.dumps(ids))
+        say(mine("ClothesStage", "Child", ",".join(ids[5:7]))); (out / "people.json").write_text(json.dumps(ids))
     ids = json.loads((out / "people.json").read_text()); say(face("Clean", "film"))
     for p in passes:
-        which, paint = p.split(":"); say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|true", "own": "false|false", "program": "false|true"}[paint]))
+        which, paint, close = (p.split(":") + [""])[:3]; sc("RM_Faces.RM_FacesMod", "Set", "enabled|" + ("false" if paint == "plain" else "true"))
+        say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|true", "plain": "true|true", "own": "false|false", "program": "false|true"}[paint]))
         names = [s for s in rows if rows[s]["set"] == which or which == "all" and rows[s]["set"] in ("first", "rest")] or which.split(",")
         for s in names:
-            kid = rows[s]["set"] == "kids"; z = 24 if kid else 10
-            t = mine("ClothesStage", "Dress", ",".join(ids[5:] if kid else ids[:5]) + "|" + rows[s]["wear"])
+            kid = rows[s]["set"] == "kids" or paint == "plain"; z = 38 if paint == "plain" else 24 if kid else 10
+            t = mine("ClothesStage", "Dress", ",".join(ids[7:] if paint == "plain" else ids[5:7] if kid else ids[:5]) + "|" + rows[s]["wear"])
             if t.strip() != "dressed;": say(s, t)
             if paint != "own": time.sleep(.5 if paint == "painted" and rows[s]["set"] != "other" else 2.5)      # the program works on a second thread
-            for tag, x, size in ([("near0", 18, 4.6)] if kid else [("play", 30, 11.25), ("near0", 18, 4.6), ("near1", 34, 4.6)]):
+            views = [("play", 27, 11.25), ("near0", 18, 4.6), ("near1", 34, 4.6)] if not kid else [("near0", 18, 4.6)]
+            if close: views = [("play", 27, 11.25)] + [(f"close{i}", 14 + 8 * i, 2.1) for i in range(5)]
+            for tag, x, size in views:
                 face("Noon", f"{x}|{z}|{size}"); face("Go"); time.sleep(.25); shot(f"{s}_{paint}_{tag}")
         say(mine("Wardrobe", "Looks", " "))
     say("END")

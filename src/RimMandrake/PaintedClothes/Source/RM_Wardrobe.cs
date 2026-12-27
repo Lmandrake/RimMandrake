@@ -17,26 +17,36 @@ namespace RimMandrake.PaintedClothes
         static PaintedClothesStartup() => Wardrobe.Install();
     }
 
-    // The mod Faces gives the woman and the Hulk a painted torso that is slimmer than the game's. Does this person wear one now?
-    // Asked by name, so neither mod needs the other. No Faces, or a Faces without these doors: no.
-    internal static class PaintedTorso
+    // The painted people of the mod Faces: the woman and the Hulk have a torso slimmer than the game's, and the eyes of every
+    // painted head sit higher than the edge of the game's hats. Is this person one of them now? Asked by name, so neither mod
+    // needs the other. No Faces, or a Faces without these doors: no.
+    internal static class PaintedPeople
     {
-        private static readonly MethodInfo gene = Door("RM_FaceLookup", "ByGene"), head = Door("RM_FaceLookup", "ByHead"), own = Door("RM_PawnRenderNode_Body", "Own");
+        private static readonly MethodInfo gene = Door("RM_FaceLookup", "ByGene"), head = Door("RM_FaceLookup", "ByHead"), torso = Door("RM_PawnRenderNode_Body", "Own");
+        private static readonly FieldInfo eyes = Field("paintedEyes"), hatFront = Field("hatSouth"), hatSide = Field("hatEast");
 
         private static MethodInfo Door(string type, string method)
         {
             Type t = AccessTools.TypeByName("RM_Faces." + type);
             MethodInfo m = t == null ? null : AccessTools.Method(t, method);
-            if (t != null && m == null) Log.Warning(Wardrobe.LogTag + " the mod Faces has no " + type + "." + method + "; clothes on its painted women and Hulks keep the game's width.");
+            if (t != null && m == null) Log.Warning(Wardrobe.LogTag + " the mod Faces has no " + type + "." + method + "; clothes on its painted people keep the size and place of the game's.");
             return m;
         }
 
-        public static bool On(Pawn p)
+        private static FieldInfo Field(string name)
         {
-            if (own == null || head == null || gene == null || p == null) return false;
-            object def = gene.Invoke(null, new object[] { p }) ?? head.Invoke(null, new object[] { p });
-            return def != null && own.Invoke(null, new[] { p, def }) != null;
+            Type t = AccessTools.TypeByName("RM_Faces.RM_FaceDef");
+            return t == null ? null : AccessTools.Field(t, name);
         }
+
+        private static object Record(Pawn p) => p == null || gene == null || head == null ? null : gene.Invoke(null, new object[] { p }) ?? head.Invoke(null, new object[] { p });
+
+        public static bool Torso(Pawn p) => torso != null && Record(p) is object def && torso.Invoke(null, new[] { p, def }) != null;
+
+        // A head for which Faces moves every hat itself keeps the hat of the game's place.
+        public static bool Head(Pawn p) => eyes != null && Record(p) is object def && true.Equals(eyes.GetValue(def)) && Still(hatFront, def) && Still(hatSide, def);
+
+        private static bool Still(FieldInfo f, object def) => f == null || f.GetValue(def) is Vector3 v && v == Vector3.zero;
     }
 
     // Which picture a worn garment gets. The game builds one graphic for a garment and a body in
@@ -59,7 +69,7 @@ namespace RimMandrake.PaintedClothes
             public State State;
             public string Path;                                        // where the pictures to use are
             public bool Mask;                                          // painted: a mask says which parts the dye leaves alone
-            public string Slim;                                        // painted: the same garment for the slimmer painted torso, or null
+            public string Slim;                                        // painted: the same for the painted people of the mod Faces, or null
             public List<Pawn> Wearers;                                 // who is to be drawn anew when the worker is ready
         }
 
@@ -71,7 +81,8 @@ namespace RimMandrake.PaintedClothes
 
         private static readonly Dictionary<string, Garment> garments = new Dictionary<string, Garment>();
         private static readonly ConcurrentQueue<Job> ready = new ConcurrentQueue<Job>();
-        private static int version, working;
+        private static int version, working, madeCount;
+        private static long madeMs;                                 // what the program cost, over all threads
         private static bool routed;
         private static MethodInfo standRecache;
 
@@ -113,7 +124,9 @@ namespace RimMandrake.PaintedClothes
                 if (g.State != State.Painted && g.State != State.LinesOff) return;
                 Shader shader = rec.graphic.Shader;
                 if (g.State == State.Painted && !forStatue) shader = g.Mask ? ShaderDatabase.CutoutComplex : ShaderDatabase.Cutout;
-                string own = g.Slim != null && !forStatue && PaintedTorso.On(apparel?.Wearer) ? g.Slim : g.Path;
+                Pawn p = forStatue ? null : apparel?.Wearer;
+                bool fitted = p?.story?.bodyType != null && path.EndsWith("_" + p.story.bodyType.defName);      // a garment of the body; else a hat
+                string own = g.Slim != null && (fitted ? PaintedPeople.Torso(p) : PaintedPeople.Head(p)) ? g.Slim : g.Path;
                 rec = new ApparelGraphicRecord(GraphicDatabase.Get<Graphic_Multi>(own, shader, rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo), rec.sourceApparel);
             }
             catch (Exception e)
@@ -191,12 +204,14 @@ namespace RimMandrake.PaintedClothes
 
         private static void Work(Job job)
         {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             try
             {
                 job.Done = new Unline.Result[job.Image.Length];
                 for (int i = 0; i < job.Image.Length; i++) job.Done[i] = Unline.Run(job.Image[i], job.Mask[i], job.Fold, job.Round);
             }
             catch (Exception e) { job.Fault = e; }
+            Interlocked.Add(ref madeMs, watch.ElapsedMilliseconds); Interlocked.Add(ref madeCount, job.Image.Length);
         }
 
         private static void AfterUpdate()
@@ -271,7 +286,7 @@ namespace RimMandrake.PaintedClothes
         }
 
         // For the live test: what each garment seen so far gets, and a switch as the settings window turns it.
-        public static string Looks(string part) => working + " in work\n" + string.Join("\n", garments.Where(e => e.Key.Contains(part.Trim())).Select(e => e.Value.State + " " + e.Key).OrderBy(s => s));
+        public static string Looks(string part) => working + " in work; the program made " + madeCount + " pictures in " + madeMs + " ms\n" + string.Join("\n", garments.Where(e => e.Key.Contains(part.Trim())).Select(e => e.Value.State + " " + e.Key).OrderBy(s => s));
 
         public static string Switch(bool painted, bool lines)
         {

@@ -20,7 +20,7 @@ What the first set taught:
   drape over one shoulder does not stretch well to the Fat and Hulk bodies: order that body on its own with
   `orders.py file <look>@Fat`. `fit.py` then takes the body's own sheet.
 - `people/bodies_faces` holds the woman's and the Hulk's torso of the mod Faces. When that mod changes them, copy the new ones
-  here and run `fit.py` for every look: it writes the second set, `OnPaintedBodies`.
+  here and run `fit.py all`: it writes the second set, `OnPaintedBodies`.
 - `looks.py` holds the version of each sheet that is in use (`VERSION`).
 - Empty cuffs in the picture read as cut-off arms, and a coat with no sleeves reads as a sack. The order asks for sleeves
   that are only hinted at the shoulder (`v2`).

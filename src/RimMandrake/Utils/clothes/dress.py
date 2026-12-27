@@ -29,15 +29,17 @@ def big(p): return Image.open(p).convert("RGBA").resize((512, 512), Image.LANCZO
 
 def person(spec, v, g, tex, game):
     who, wear = (spec.split(":") + [""])[:2]; who, body = who.split("/"); o = Image.new("RGBA", (512, 660))
-    o.alpha_composite(tint(big(P / "bodies" / f"{body}_{v}.png"), SKIN[who]), (0, 136)); hats, over = [], []; bald = False
+    o.alpha_composite(tint(big(next(f for f in (P / d / f"{body}_{v}.png" for d in ("bodies_faces", "bodies")) if f.exists())), SKIN[who]), (0, 136)); hats, over = [], []; bald = False
     for w in filter(None, wear.split("+")):
         slug, _, c = w.partition("="); look = LOOKS[slug]; r = g[look["name"]]; b = body if body in r["pictures"] else next(iter(r["pictures"]))
         if v not in r["pictures"][b]: continue
         f = Path(r["pictures"][b][v]["file"]) if game else Path(tex) / f"{r['path']}{'_' + b if b else ''}_{v}.png"
+        own = Path(tex) / "OnPaintedBodies" / f.relative_to(tex) if not game else f
+        if own.exists(): f = own                 # these people are the painted ones of the mod Faces
         if not f.exists(): continue
         m = f.with_name(f.stem + "m.png"); im = tint(big(f), tuple(map(int, c.split(","))) if c else (255, 255, 255), Image.open(m) if m.exists() else None)
-        if r["head"]: hats.append(im); bald = bald or not look.get("hair")
-        elif v == "north" and "Shell" in r["layers"]: over.append(im)
+        if r["head"] or r["kind"] == "style" and "" in r["pictures"]: hats.append(im); bald = bald or not look.get("hair")
+        elif v == "north" and "Shell" in (r.get("layers") or ()): over.append(im)
         else: o.alpha_composite(im, (0, 136))
     x = 14 if v == "east" else 0
     o.alpha_composite(big(P / f"{who}{'_bald' if bald else ''}_{v}.png"), (x, 20))
