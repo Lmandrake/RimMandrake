@@ -1654,10 +1654,10 @@ def return_foreign(borrows=None) -> list[str]:
                 if not why:
                     shutil.rmtree(c)
             except Exception as e:  # noqa: BLE001 - one unreadable clone is said and stays
-                why = "could not look: %s: %s" % (type(e).__name__, str(e)[:160])
+                why = "could not look: %s: %s" % (type(e).__name__, e)
             out.append("foreign %s: %s" % (c.name, "kept (%s)" % why if why else "freed (idle, clean, on its remote)"))
     except Exception as e:  # noqa: BLE001 - the sweep before it stands
-        out.append("foreign clones: could not look: %s: %s" % (type(e).__name__, str(e)[:160]))
+        out.append("foreign clones: could not look: %s: %s" % (type(e).__name__, e))
     return out
 
 
