@@ -5720,6 +5720,8 @@ def _main(argv=None):
             text = "\n".join([text] + job_clone_return.return_strays() + job_clone_return.return_ended())
             import maturation_dispatch      # its fourth: a walk-look clone that a dead unit left dirty, with no run record
             text = "\n".join([text] + maturation_dispatch.sweep_stranded_walk_look_clones([os.path.join(r, "clones") for r in pool_roots()], args.grace_s))
+            import scratch_clone      # its fifth: a clone of another repo that a run made by hand in the pool folder
+            text = "\n".join([text] + scratch_clone.return_foreign())
         else:
             rc, text = return_clone(args.unit, publish_ledger=not args.no_publish_ledger)
     else:

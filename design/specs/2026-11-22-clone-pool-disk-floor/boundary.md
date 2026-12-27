@@ -94,5 +94,11 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
   step took 7 to 12 minutes against 27 to 32 s for a reused clone of this repo in the same hour.
 - **pool-reuse-records-the-clone-it-renamed.** A reuse writes the old path of the clone it renamed (`reused_from`) and that
   clone's alternates lines (`reused_alternates`) on its `uses.jsonl` record, so a reused clone can be traced to its source.
+- **the-return-sweep-frees-an-idle-landed-clone-of-another-repo.** `return_foreign`, called hourly by `detached_helper.py
+  return --all`, removes a pool clone of another repo when all of these are true: no work in it for 24 h
+  (`FOREIGN_IDLE_S`), no process in it, no borrower, no commit or stash that its remote lacks, and no changed, untracked
+  or ignored path (`__pycache__` apart). A `.det` clone and a `warm-` clone are left to their owners. What cannot be read
+  stays, and each such clone gets one line in the sweep's log. Danger: measured 2026-12-26 on Archmagi, a landed 27 GB
+  HanSolo clone stood 53 h with no returner and held the floor margin at -35.5 GB, which refused every new clone.
 
 Later lists beside this page: `polish.md`.

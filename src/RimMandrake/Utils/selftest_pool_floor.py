@@ -518,6 +518,63 @@ def t_pool_reuse_records_the_clone_it_renamed():
               f"pool-reuse-records-the-clone-it-renamed: the use record names the source and its alternates: {rec}")
 
 
+def t_the_return_sweep_frees_an_idle_landed_clone_of_another_repo():
+    """Archmagi, 2026-12-26: a landed, clean 27 GB HanSolo clone stood 53 h in the pool and rang disk.pool_breach."""
+    import scratch_reap as sr
+    name = "the-return-sweep-frees-an-idle-landed-clone-of-another-repo"
+    with tempfile.TemporaryDirectory(prefix="pool_foreign_") as tmp:
+        base = Path(tmp)
+        ours, other, root = base / "ours.git", base / "other.git", base / "pool"
+        root.mkdir()
+
+        def commit(work, path, text):
+            (work / path).write_text(text)
+            git(work, "add", path)
+            git(work, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", text.strip())
+
+        for origin in (ours, other):
+            work = base / (origin.stem + "_work")
+            git(base, "init", "-q", "--bare", "-b", "main", str(origin))
+            git(base, "clone", "-q", str(origin), str(work))
+            commit(work, "who.txt", origin.stem + "\n")     # first: two equal root commits in one second share a hash
+            commit(work, ".gitignore", "out/\n")
+            git(work, "push", "-q", "origin", "HEAD:main")
+        names = ("landed", "unpushed", "stashed", "untracked", "ignored", "busy", "fresh", "lender", "run.det", "warm-x")
+        for n in names:
+            git(base, "clone", "-q", str(other), str(root / n))
+        git(base, "clone", "-q", str(ours), str(root / "mine"))
+        commit(root / "unpushed", "a.txt", "a\n")
+        (root / "stashed/who.txt").write_text("changed\n")
+        git(root / "stashed", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "stash", "-q")
+        (root / "untracked/new.txt").write_text("x\n")
+        (root / "ignored/out").mkdir()
+        (root / "ignored/out/film.png").write_text("x\n")
+        (root / "landed/__pycache__").mkdir()
+        (root / "landed/__pycache__/m.pyc").write_text("x\n")
+
+        class Borrows:
+            hold: list = []
+
+            def of(self, c):
+                return ["another clone borrows objects from it"] if Path(c).name == "lender" else []
+
+        tip = git(ours, "rev-parse", "main")
+        with patch.object(sc, "pool_roots", return_value=[root]), patch.object(sr, "mirror_tips", return_value=[tip]), \
+                patch.object(sr, "origin_mirrors", return_value=[ours]), \
+                patch.object(sc, "clone_idle_s", side_effect=lambda c: 60 if c.name == "fresh" else sc.FOREIGN_IDLE_S), \
+                patch.object(sc, "clone_in_use", side_effect=lambda c: c.name == "busy"):
+            blind = Borrows()
+            blind.hold = ["an alternates file cannot be read"]
+            sc.return_foreign(blind)
+            check((root / "landed").is_dir(), f"{name}: a blind borrower walk frees nothing")
+            lines = sc.return_foreign(Borrows())
+        left = sorted(c.name for c in root.iterdir())
+        check(left == sorted([n for n in names if n != "landed"] + ["mine"]), f"{name}: only the landed clone goes: {left}")
+        check(len(lines) == 8 and sum("freed" in x for x in lines) == 1, f"{name}: each such clone gets its line: {lines}")
+        with patch.object(sr, "mirror_tips", return_value=[]):
+            check("could not look" in " ".join(sc.return_foreign(Borrows())), f"{name}: no mirror is said, nothing goes")
+
+
 def main() -> int:
     for t in (t_a_pool_of_normal_clones_with_free_disk_is_admitted, t_a_near_full_disk_refuses_a_new_clone,
               t_the_floor_subtracts_the_largest_clone,
@@ -528,7 +585,8 @@ def main() -> int:
               t_a_reused_clone_keeps_no_pack_of_the_stores_objects, t_pool_reuse_sheds_the_clone,
               t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path,
               t_reuse_ignores_archive_tags, t_pool_reuse_skips_a_clone_that_borrows_another_clone,
-              t_pool_reuse_skips_a_clone_of_another_repo, t_pool_reuse_records_the_clone_it_renamed):
+              t_pool_reuse_skips_a_clone_of_another_repo, t_pool_reuse_records_the_clone_it_renamed,
+              t_the_return_sweep_frees_an_idle_landed_clone_of_another_repo):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises is a red, named

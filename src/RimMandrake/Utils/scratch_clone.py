@@ -507,6 +507,7 @@ SLOT_RULES = _DEFAULT_SLOT_RULES
 FLOOR_KEY = "disk_brake_free_gb"
 POOL_IDLE_S = 3600
 POOL_WARM = "warm-"     # relentless_disk.WARM
+FOREIGN_IDLE_S = 24 * 3600   # a clone of another repo in the pool goes only after a day with no work in it
 
 
 def pool_root() -> Path:
@@ -1610,6 +1611,54 @@ def pool_reuse(dest: Path, fetch: bool = False, rec: dict | None = None) -> Path
             if dest.exists() and not c.exists():
                 os.rename(dest, c)
     return None
+
+
+def foreign_kept(c: Path, borrows) -> str:
+    """Why this pool clone of another repo must stay, or "" when it holds nothing that its own remote lacks and nothing
+    uses it. Fails closed: what cannot be read is a reason to stay."""
+    if clone_idle_s(c) < FOREIGN_IDLE_S:
+        return "worked in within a day"
+    if clone_in_use(c):
+        return "a process works in it"
+    if reasons := borrows.hold + borrows.of(c):
+        return "; ".join(map(str, reasons[:2]))
+    if git("rev-list", "-n", "1", "--branches", "--tags", "HEAD", "--not", "--remotes", cwd=c, timeout=120):
+        return "it holds a commit that its remote lacks"
+    if git("stash", "list", cwd=c, timeout=60):
+        return "it holds a stash"
+    left = [e for e in git("--no-optional-locks", "status", "--porcelain", "--ignored", "--untracked-files=all",
+                           cwd=c, timeout=300).splitlines() if e.strip() and "__pycache__/" not in e]
+    return "it holds %d changed, untracked or ignored path(s)" % len(left) if left else ""
+
+
+def return_foreign(borrows=None) -> list[str]:
+    """The hourly return sweep's last part (detached_helper.py return --all): a clone of another repo that a run made by
+    hand in the pool folder. No run record names it, and pool_reuse never hands it out, so nothing returned it: a 27 GB
+    HanSolo clone, landed and clean, stood 53 h, held the pool's floor margin under zero and rang disk.pool_breach
+    (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-26). A .det clone is its run's, a warm- clone the belt's.
+    -> one line per such clone; never raises."""
+    out = []
+    try:
+        import scratch_reap as sr
+        tips = sr.mirror_tips()
+        if not tips:
+            return ["foreign clones: could not look: no mirror to tell this repo by"]
+        for c in sorted(c for r in pool_roots() if r.is_dir() for c in r.iterdir()):
+            if c.is_symlink() or not (c / ".git").is_dir() or c.name.endswith(".det") or c.name.startswith(POOL_WARM):
+                continue
+            try:
+                if not is_foreign_repo(c, tips[0]):
+                    continue
+                borrows = borrows or sr.Borrows()
+                why = foreign_kept(c, borrows)
+                if not why:
+                    shutil.rmtree(c)
+            except Exception as e:  # noqa: BLE001 - one unreadable clone is said and stays
+                why = "could not look: %s: %s" % (type(e).__name__, str(e)[:160])
+            out.append("foreign %s: %s" % (c.name, "kept (%s)" % why if why else "freed (idle, clean, on its remote)"))
+    except Exception as e:  # noqa: BLE001 - the sweep before it stands
+        out.append("foreign clones: could not look: %s: %s" % (type(e).__name__, str(e)[:160]))
+    return out
 
 
 # ---------------------------------------------------------------- periodic sample
