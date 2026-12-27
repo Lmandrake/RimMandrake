@@ -239,7 +239,8 @@ for _,n in pick:
 # A read that fails says why ({"why": ...}); it never becomes 0.
 LIVE_TOKENS = RUN_SIG + r"""import glob,json,subprocess,sys
 _sig=run_sig(sys.argv[1])     # before the reading: a file that changes during it is read again at the next pass
-p=subprocess.run([sys.executable,"harness/now.py","--json",sys.argv[1]],capture_output=True,text=True)
+# no page shows whether the game runs, and now.py asks Windows for it at about 1.2 s a run: NO_PID leaves that out
+p=subprocess.run([sys.executable,"harness/now.py","--json",sys.argv[1]],capture_output=True,text=True,env=dict(os.environ,HANSOLO_NOW_NO_PID="1"))
 if p.returncode:
     sys.stderr.write(p.stderr);sys.exit(p.returncode)
 d=json.loads(p.stdout)
@@ -387,13 +388,22 @@ d["_run"]=sys.argv[1];d["_sig"]=_sig
 print(json.dumps(d))"""
 
 
+# After this many seconds a machine's pass starts no more reads. It stands below gather_solo's 300 s hang guard with room
+# for the read under way: SteveDesktop's 134 runs at 4 s each never ended inside 300 s, so nothing was kept and every pass
+# read all of them again (2026-12-27).
+SOLO_READ_S = 200
+
+
 def solo_cmd(home, held=None):
     """-> a shell line that prints one JSON list: now.py --json of every run of this machine, live loops first; a run that
-    HELD ({run: signature}) still describes comes back as {"_held": run}, unread."""
-    return ("cd %s && python3 -c %s %s | { printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
-            "case \"$r\" in =*) printf '{\"_held\":\"%%s\"}' \"${r#=}\";; *) python3 -c %s \"$r\" || printf 'null';; esac; "
+    HELD ({run: signature}) still describes comes back as {"_held": run}, unread, and a run the pass has no time for
+    (SOLO_READ_S) as {"_later": run}."""
+    return ("cd %s && python3 -c %s %s | { t0=$(date +%%s%%3N); printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
+            "case \"$r\" in =*) printf '{\"_held\":\"%%s\"}' \"${r#=}\";; "
+            "*) if [ $(($(date +%%s%%3N)-t0)) -ge %d ]; then printf '{\"_later\":\"%%s\"}' \"$r\"; "
+            "else python3 -c %s \"$r\" || printf 'null'; fi;; esac; "
             "s=','; done; printf ']'; }"
-            % (home, shlex.quote(PICK_RUN), shlex.quote(json.dumps(held or {})), shlex.quote(LIVE_TOKENS)))
+            % (home, shlex.quote(PICK_RUN), shlex.quote(json.dumps(held or {})), SOLO_READ_S * 1000, shlex.quote(LIVE_TOKENS)))
 
 
 def keepable(d):
@@ -480,7 +490,14 @@ def gather_solo(now, state_dir=None):
             rows.append({"machine": name, "could_not": why or "no run of this machine found"})
             fresh[name] = kept.get(name) or {}
             continue
+        later = 0
         for d in got:
+            if d is not None and d.get("_later"):
+                old = (kept.get(name) or {}).get(d["_later"])
+                if not old:
+                    later += 1
+                    continue
+                d = old     # its last reading stands, with its old signature, until a pass has time for it
             if d is not None and d.get("_held"):
                 d = kept[name][d["_held"]]
             keep = keepable(d) if d is not None else None
@@ -490,6 +507,8 @@ def gather_solo(now, state_dir=None):
                 rows.append({"machine": name, "could_not": "now.py failed on one of its runs"})
                 continue
             rows.append(solo_row(name, d, now))
+        if later:
+            rows.append({"machine": name, "could_not": "%d of its %d runs not read yet; the next pass goes on" % (later, len(got))})
     if cache and fresh != kept:
         write_atomic(cache, json.dumps(fresh))
     # each account's room, so the page can say how much is left on the account each run draws from

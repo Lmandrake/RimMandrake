@@ -301,7 +301,7 @@ def test_solo_reads_a_finished_run_once(tmp):
     (h / "now.py").write_text(
         "import json,os,sys\n"
         "name=os.path.basename(sys.argv[-1])\n"
-        "open('reads.txt','a').write(name+'\\n')\n"
+        "open('reads.txt','a').write(name+('' if os.environ.get('HANSOLO_NOW_NO_PID') else '+askedWindows')+'\\n')\n"
         "print(json.dumps({'run':{'name':name,'dir':sys.argv[-1]},'state':{'key':'done'},'commit':{'time':1797619000},\n"
         "  'sessions':{'rows':[]},'bars':{'rows':[{'state':'passing'}]},'walk':{'needed':name.startswith('Walk')},\n"
         "  'now':1797620000}))\n")
@@ -341,6 +341,22 @@ def test_solo_reads_a_finished_run_once(tmp):
             (h / "now.py").write_text((h / "now.py").read_text() + "# newer\n")
             solo(1797620300.0)
             check(len(reads()) == 4, "a changed now.py reads every run again")
+            # SteveDesktop's 134 runs at 4 s each never fitted the 300 s hang guard, so nothing was kept (2026-12-27)
+            (state / "solo_cache.json").unlink()
+            (tmp / "runs" / "WalkOwed" / "metrics" / "loop.json").unlink()     # read at every pass: not part of this
+            add("Done3", at=3, state="stopped", pid=99999999)
+            (h / "now.py").write_text((h / "now.py").read_text() + "import time;time.sleep(0 if name=='Live' else 2.1)\n")
+            with patch.object(PM, "SOLO_READ_S", 2):
+                cut = solo(1797620400.0)
+                got = reads()
+                check(0 < len(got) < 4 and "Live" in got, "a pass out of time starts no more reads: %r" % got)
+                check([r["could_not"] for r in cut if r.get("could_not")] ==
+                      ["%d of its 4 runs not read yet; the next pass goes on" % (4 - len(got))],
+                      "the page names how many runs wait: %r" % cut)
+                for i in range(6):     # one finished run a pass, and a slow machine may need a pass more
+                    last = solo(1797620500.0 + i)
+                check(len([r for r in last if not r.get("could_not")]) == 4 and len(last) == 4,
+                      "the next passes go on from the runs already read: %r" % last)
     finally:
         child.kill()
         child.wait()
