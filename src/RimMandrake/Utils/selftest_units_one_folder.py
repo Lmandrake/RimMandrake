@@ -128,7 +128,11 @@ def t_install_writes_only_what_differs_and_never_over_a_mask():
           and any(l.startswith("unchanged") and l.endswith("rm-x.service") for l in out),
           "the plan says which file it would write and which is unchanged", out)
     out, sc = [], FakeSC()
+    unchanged = dest / "rm-x.service"
+    os.utime(unchanged, (1_700_000_000, 1_700_000_000))
+    before = unchanged.stat().st_mtime_ns
     rc = OC.install(["rm-x"], apply=True, folder_dir=folder, dest=dest, sc=sc, out=out.append)
+    check(unchanged.stat().st_mtime_ns == before, "apply does not rewrite the unchanged service")
     check(rc == 0 and "05/15" in (dest / "rm-x.timer").read_text() and sc.calls == [["daemon-reload"]],
           "apply writes the file that differs and reloads once, enabling nothing", (rc, sc.calls))
     out, sc = [], FakeSC()

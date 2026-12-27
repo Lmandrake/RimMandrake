@@ -361,11 +361,9 @@ def t_a_red_re_run_of_the_commit_takes_the_checks_own_tree():
     red = [({"test": "d1/f1.txt"}, "FAIL one\n", 1)]
 
     def proof(t, committed, hold_other, plant=None):
-        seen = {"runs": [], "fresh": set()}
+        seen = {"runs": []}
 
         def run_one(c, tree):
-            seen["fresh"].update(n for n in os.listdir(os.path.join(t, ".git")) if n.startswith(P.CHECKTREE_PREFIX)
-                                 and not n.endswith(".lock"))
             seen["runs"].append((tree, g(tree, "rev-parse", "HEAD"), exact(top, tree, g(tree, "rev-parse", "HEAD"))
                                  if tree != top else None, g(tree, "status", "--porcelain", "--ignored", "-uall")))
             return c, 1, "FAIL one\n", 0.0
@@ -379,8 +377,10 @@ def t_a_red_re_run_of_the_commit_takes_the_checks_own_tree():
             Path(t, "d1", "f3.txt").write_text("an edit the door's run made\n")
             if plant:
                 plant(t)
-            (still, pre), seen["out"] = quiet(lambda: P.split_pre_existing(t, (a, "the base"), red, run_one,
-                                                                          committed=committed))
+            with patch.object(P, "_fresh_tree", wraps=P._fresh_tree) as checkout:
+                (still, pre), seen["out"] = quiet(lambda: P.split_pre_existing(t, (a, "the base"), red, run_one,
+                                                                              committed=committed))
+            seen["fresh"] = [call.args[1] for call in checkout.call_args_list]
         finally:
             if fd is not None:
                 os.close(fd)
@@ -397,6 +397,8 @@ def t_a_red_re_run_of_the_commit_takes_the_checks_own_tree():
           "re-run in the checks' own tree, made exact first, and the proof makes one fresh tree at most and leaves none "
           "(%s; fresh %s; left %s)" % ([(os.path.basename(r[0]), r[2]) for r in heads], sorted(seen["fresh"]),
                                         seen["left"]))
+    # Populate the free slot before measuring whether the proof reuses it.
+    tree_at(top, keep=lambda t: tree_at(t, rev=a))
     t, (seen, still, pre), _o = door(True, False)
     trees = sorted(os.path.basename(r[0]) for r in seen["runs"])
     check(not seen["fresh"] and trees == sorted(os.path.basename(k) for k in (kept_at(root, 0), kept_at(root, 1)))
