@@ -1449,6 +1449,17 @@ def noise_on_mirror(c: Path, path: str, tip: str) -> bool:
         return False
 
 
+def never_a_clone(c: Path) -> bool:
+    """A directory someone ran `git init` in and nothing more: no commit, no ref, no remote, nothing staged. It was cloned
+    from nothing, so it is loose files in scratch, which this scan never reads (a build's `git archive` export rang
+    disk.pool_breach, 2026-12-27). Any doubt, a git that cannot answer: False."""
+    import scratch_reap as sr
+    if sr.git(c, "rev-parse", "-q", "--verify", "HEAD").returncode != 1:     # 1 = an unborn branch
+        return False
+    return all(not r.returncode and not r.stdout.strip()
+               for r in (sr.git(c, *a) for a in (("for-each-ref",), ("remote",), ("ls-files",))))
+
+
 def scratch_stranded() -> dict:
     """Live: every helper clone holding work nowhere else that nobody has touched for an hour. A clone on the reaper's PROTECTED
     list counts like any other: protected from deletion is not excused from landing. Written for RimPulse; ops_watch alarms."""
@@ -1491,6 +1502,8 @@ def scratch_stranded() -> dict:
             row["owner_live"] = True
         else:
             row["stranded"] = idle >= POOL_IDLE_S and not clone_in_use(c)
+            if row["stranded"] and never_a_clone(c):
+                row.update(stranded=False, not_a_clone=True)
         return row
 
     try:

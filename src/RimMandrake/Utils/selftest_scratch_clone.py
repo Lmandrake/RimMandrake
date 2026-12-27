@@ -309,6 +309,40 @@ def t_a_readers_fetch_does_not_restart_the_idle_clock(work: Path, scr: Path, pla
     check(sc.clone_idle_s(c) < 60, "work on the index still restarts it")
 
 
+def t_an_export_under_git_init_is_no_helper_clone(work: Path) -> None:
+    """OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-27T21:35Z: a live run filled scratch/BENCH/pl_today from `git
+    archive`, ran `git init` in it for a build, and it rang disk.pool_breach as a stranded helper clone. No commit, no ref,
+    no remote and nothing staged: it was cloned from nothing, and is loose files, which this scan never reads."""
+    scr = BASE / "export_scratch"
+    names = ("export", "export_staged", "export_remote", "export_committed")
+    for n in names:
+        sh("git", "init", "-q", str(scr / n))
+        (scr / n / "src").mkdir()
+        (scr / n / "src" / "only_here.cs").write_text("// " + n + "\n")
+    sh("git", "-C", str(scr / "export_staged"), "add", "-A")
+    sh("git", "-C", str(scr / "export_remote"), "remote", "add", "origin", str(work))
+    subprocess.run(["git", "-C", str(scr / "export_committed"), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
+                    "--allow-empty", "-m", "export work"], check=True,
+                   env={**os.environ, "GIT_AUTHOR_DATE": "1700007000 +0000", "GIT_COMMITTER_DATE": "1700007000 +0000"})
+    t0 = time.time() - 7200
+    for n in names:
+        for f in [*(scr / n).rglob("*"), scr / n]:
+            os.utime(f, (t0, t0))
+    was = os.environ.get("RM_SCRATCH_ROOT")
+    os.environ["RM_SCRATCH_ROOT"] = str(scr)
+    try:
+        ss = sc.scratch_stranded()
+    finally:
+        os.environ.pop("RM_SCRATCH_ROOT") if was is None else os.environ.update(RM_SCRATCH_ROOT=was)
+    rows = {Path(r["path"]).name: r for r in ss["rows"]}
+    got = {Path(p).name for p in ss["stranded"] if Path(p).parent == scr}
+    check(rows.get("export", {}).get("not_a_clone") and "export" not in got,
+          f"a bare `git init` over exported files is no stranded clone: {rows.get('export')}")
+    check({"export_staged", "export_remote", "export_committed"} <= got,
+          f"something staged, a remote or a commit still strands: {sorted(got)}")
+    check(sc.clone_unlanded(scr / "export")[0] != [], "it still reads as holding files, so nothing deletes it as empty")
+
+
 def sweep_dead_fixtures() -> None:
     """A run killed mid-way (SIGKILL, timeout) leaves its pid-named fixture under the live scratch root, where the live
     census reads its fixture clones as stranded work (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL: pool_breach 4 for hours
@@ -1074,6 +1108,7 @@ def main() -> int:
         t_clone_unlanded_skips_unchecked_and_creating_clones(work, scr, plant)
         t_a_scratch_clones_only_residue_is_a_transcript(work, scr, plant)
         t_a_readers_fetch_does_not_restart_the_idle_clock(work, scr, plant)
+        t_an_export_under_git_init_is_no_helper_clone(work)
         sr_git, sr.git = sr.git, lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "fatal: planted")
         try:
             check("unreadable" in " ".join(sc.clone_unlanded(scr / "pushed")[0]), "a clone that cannot be read is held, not clean")
