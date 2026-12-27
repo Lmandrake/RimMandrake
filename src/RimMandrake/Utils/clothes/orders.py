@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""orders.py: the guide sheets and orders of the painted clothes, for the art queue.
+
+    orders.py file <garment slug>... [--v v1] [--priority 15]     draw the guides and put the orders in the queue
+    orders.py state [<slug>...] [--v v1]                          which are here, which wait, which failed
+
+A sheet is 1536 x 1024: three columns (front, side facing right, back) and two rows of 512. The top row shows one garment as a flat
+cut-out without its black line (unline.py), the bottom row the painted man who wears it: the sample of the hand. The window that was
+cut from the 512 canvas is written beside the guide, so that fit.py lays the painting back where the game's picture lies.
+"""
+from __future__ import annotations
+import argparse, json, subprocess, sys
+from pathlib import Path
+from PIL import Image
+sys.path.insert(0, str(Path(__file__).parent))
+from looks import LOOKS
+from unline import unline, upscale
+
+HERE = Path(__file__).resolve().parent
+WORK = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/clothes")
+QUEUE = Path("/mnt/d/ClaudeWork/rimmandrake/artpipe")
+VIEWS = ("south", "east", "north")
+ITEM = "RIMMANDRAKE_REPAINT_EVERY_GARMENT_OF_THE_GAME_AND_ITS"
+
+HEAD = ("This guide sheet has three columns and two rows: front view, side view facing right, back view. The top row shows one {kind} as flat plain "
+        "cut-outs, empty, as a layer that a small game piece wears. The bottom row shows the man who will wear it, already painted: he is the sample of the hand, "
+        "the light and the finish. Leave the bottom row unchanged. Paint over the three pictures of the top row so that they become the same {kind}, painted by the same painter: ")
+HAND = ("Broad matte planes, soft visible brushstrokes that follow the form, soft light from the upper left, a few big folds and seams that show what it is made of and how it "
+        "hangs on a round body, deep soft shade where one layer lies over another. Its edge is only the material turning away from the light, a little darker: no drawn outline and "
+        "no black line anywhere. True and serious, like the costume of a good adventure film, never a cartoon. The parts that tell what it is are large and clear, "
+        "because it is seen from far away. ")
+KEEP = ("Each picture of the top row keeps its outline, its openings and its size and stays at exactly the same place. An opening stays empty and see-through, and a place of the top row that is empty in this sheet stays empty. Nobody is inside: no skin, "
+        "no head, no hands, no legs. Transparent background. No text.")
+PIECE = ("The game piece has a trunk only, without arms and legs, and the garment ends where the outline ends. ")
+SLEEVES = ("The game piece has a trunk without arms and legs. Only hint at the sleeves: a clear armhole seam round each shoulder and one long soft fold down each flank, where the sleeve lies "
+           "close to the body; it runs on down to the lower hem and is lost in it. No cuff, no end of a sleeve and no empty sleeve shows in any view. ")
+PALE = "The {stuff} is pale, plain light neutral grey, almost white in the light, because the game dyes it later; "
+
+
+def window(looks):
+    """One square window of the 512 canvas for the three views of a garment."""
+    x0, y0, x1, y1 = 512, 512, 0, 0
+    for im in looks:
+        b = im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+        x0, y0, x1, y1 = min(x0, b[0]), min(y0, b[1]), max(x1, b[2]), max(y1, b[3])
+    side = min(512, round(max(x1 - x0, y1 - y0) * 1.16))
+    cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+    return (max(0, min(512 - side, cx - side // 2)), max(0, min(512 - side, cy - side // 2)), side)
+
+
+def plain(im, size):
+    a = upscale(im, size).astype("uint8"); return Image.fromarray(a, "RGBA")
+
+
+def flats(pics, size=512, raw=False):
+    """raw: a thing of many colours or dark parts keeps its lines in the guide, and the order says that they are none."""
+    return [(plain if raw else lambda i, z: unline(i, z)[0])(Image.open(pics[v]["file"]), size) if v in pics else None for v in VIEWS]
+
+
+def guide(slug, garments, body, out):
+    pics = garments[LOOKS[slug]["name"]]["pictures"]
+    fl = flats(pics[body], raw=LOOKS[slug].get("raw", False))
+    x, y, s = window([f for f in fl if f])
+    sheet = Image.new("RGBA", (1536, 1024), (0, 0, 0, 0))
+    for i, f in enumerate(fl):
+        if f:
+            sheet.alpha_composite(f.crop((x, y, x + s, y + s)).resize((512, 512), Image.LANCZOS), (i * 512, 0))
+        man = Image.open(HERE / "people" / f"sample_{VIEWS[i]}.png")
+        k = 490 / man.height
+        man = man.resize((round(man.width * k), 490), Image.LANCZOS)
+        sheet.alpha_composite(man, (i * 512 + (512 - man.width) // 2, 512 + 16))
+    sheet.save(out)
+    return x, y, s
+
+
+def prompt(slug):
+    k = LOOKS[slug]
+    how = ("The thick black lines of the cut-outs are only a drawing aid and are gone in the painting. " if k.get("raw") else "") if k.get("head") or k.get("raw") else SLEEVES if k.get("sleeves") else PIECE
+    colour = k["colour"] if k.get("colour") else PALE.format(stuff=k.get("stuff", "cloth")) + (k.get("accents") or "nothing on it has another colour") + ". "
+    return HEAD.format(kind=k["kind"]) + k["what"].strip() + " " + how + colour + HAND + KEEP
+
+
+def garments():
+    rows = json.loads((WORK / "garments.json").read_text())
+    out = {}
+    for r in rows:
+        out.setdefault(r["name"], r)
+        out.setdefault(r["path"].split("/")[-1], r)
+    return out
+
+
+def file(slugs, v, priority):
+    g, rows = garments(), []
+    (WORK / "guides").mkdir(parents=True, exist_ok=True)
+    for s in slugs:
+        i = f"clothes_{s}_{v}"
+        body = "" if LOOKS[s].get("head") or "" in g[LOOKS[s]["name"]]["pictures"] else "Child" if "Child" in g[LOOKS[s]["name"]]["pictures"] else "Male"
+        f = WORK / "guides" / f"{i}.png"
+        win = guide(s, g, body, f)
+        (WORK / "guides" / f"{i}.json").write_text(json.dumps({"slug": s, "window": win, "body": body}))
+        rows.append(dict(id=i, rimflow_item_id=ITEM, prompt=prompt(s), canvas_w=1536, canvas_h=1024, reference=str(f), background="transparent",
+                         biome_neutral=True, drawsize=1.5, priority=priority, no_subject="a sheet of one garment in three views for the painted clothes",
+                         style_notes="Realistic painted rendering, soft painted edges, never cartoonish, no outlines.",
+                         oversize_reason="one sheet holds six pictures"))
+    f = WORK / "guides" / f"rows_{rows[0]['id']}_{len(rows)}.json"
+    f.write_text(json.dumps(rows))
+    r = subprocess.run([sys.executable, str(HERE.parent / "artpipe" / "fill_queue.py"), "--input", str(f)], capture_output=True, text=True)
+    print((r.stdout + r.stderr)[-1500:]); return r.returncode
+
+
+def state(slugs, v):
+    out = {}
+    for s in slugs:
+        i = f"clothes_{s}_{v}"
+        out[s] = next((d for d in ("done", "failed", "active", "pending") if (QUEUE / d / f"{i}.json").exists() or (QUEUE / d / f"{i}.manifest.json").exists()), "absent")
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("do", choices=("file", "state", "prompt")); ap.add_argument("slug", nargs="*"); ap.add_argument("--v", default="v1"); ap.add_argument("--priority", type=int, default=15)
+    a = ap.parse_args(); sl = a.slug or list(LOOKS)
+    if a.do == "file": sys.exit(file(sl, a.v, a.priority))
+    if a.do == "prompt": print("\n\n".join(prompt(s) for s in sl))
+    if a.do == "state": print("\n".join("%-28s %s" % kv for kv in state(sl, a.v).items()))
