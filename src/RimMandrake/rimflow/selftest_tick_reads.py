@@ -14,6 +14,7 @@ import json
 import os
 import random
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -827,6 +828,16 @@ def t_tick_sync_reset_reads_no_other_file():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t_a_stopped_count_makes_a_full_pass_at_most_every_ten_minutes():
+    """The promise of this page, proved on whole ticks by selftest_idle_upkeep_cadence (its own temp state and store)."""
+    r = subprocess.run([sys.executable, "-c", "import selftest_idle_upkeep_cadence as I\n"
+                        "I.t_stopped_count_makes_a_full_pass_every_ten_minutes()\n"
+                        "raise SystemExit(1 if I.FAILS or not I.SEEN else 0)"],
+                       cwd=os.path.dirname(os.path.abspath(__file__)), capture_output=True, text=True)
+    check(r.returncode == 0, "a stopped count makes a full pass at most every ten minutes: %s" % (r.stdout + r.stderr)[-600:]
+          if r.returncode else "a stopped count makes a full pass at most every ten minutes")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", help="also compare on a frozen copy of this clone's ledger")
@@ -846,6 +857,7 @@ def main(argv=None):
     t_tick_decisions_unchanged()
     t_tick_exit_readings_use_the_deploy_stamp()
     t_tick_sync_reset_reads_no_other_file()
+    t_a_stopped_count_makes_a_full_pass_at_most_every_ten_minutes()
     if o.ledger:
         real_ledger(os.path.abspath(o.ledger))
     if FAILS:

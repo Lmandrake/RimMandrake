@@ -261,7 +261,7 @@ def code_sig(root):
         r = subprocess.run(["git", "-C", root, *a], capture_output=True, stdin=subprocess.DEVNULL,
                            timeout=TB.CALL_S)
         if r.returncode:
-            raise OSError(r.stderr.decode("utf-8", "replace")[:200])
+            raise OSError(r.stderr.decode("utf-8", "replace"))
         return r.stdout
     try:
         dirs = [d for d in CODE_DIRS if os.path.isdir(os.path.join(root, d))]

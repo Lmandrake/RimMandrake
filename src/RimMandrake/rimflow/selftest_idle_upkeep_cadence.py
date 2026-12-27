@@ -54,6 +54,7 @@ import control as CTL           # noqa: E402
 import deadman_check as DM      # noqa: E402
 import detached_helper as DH    # noqa: E402
 import live_line as LL          # noqa: E402
+import machine_line as MLN      # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
 import owner_queue as OQ        # noqa: E402
 import pipeline_pause as PP     # noqa: E402
@@ -135,6 +136,7 @@ def _base_fx(page_calls, live_units_fn=None):
         "convergence": lambda root, rd: None,
         "hands": {"events": lambda: [], "known": set, "lane_units": set},
         "live_mod_units": live_units_fn or (lambda: []),
+        "machine_load": lambda: MLN.read_local(getloadavg=lambda: (1.0, 1.0, 1.0)),     # a test's own load
         "page_trigger": lambda: (page_calls.append(1), "page build started")[1],
     }
 

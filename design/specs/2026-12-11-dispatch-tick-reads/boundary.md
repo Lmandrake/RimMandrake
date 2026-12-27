@@ -144,6 +144,5 @@ of the live runs, which is the clock moving between the two reads.
   build (`rm-maturation-page.timer` builds it every 15 minutes). An act on the store, a due pause, or a count over 0 makes
   the next tick a full pass. A run's end is then recorded up to 600 s late. Evidence: 1,329 full passes, 24,949
   processor-seconds, and 315 page builds, 9,210 processor-seconds, on Archmagi in the 24 hours to 2026-12-27 1:25 PM PST.
-  Test: `selftest_idle_upkeep_cadence.py` `t_stopped_count_makes_a_full_pass_every_ten_minutes`.
 - **tick-decisions-unchanged.** On recorded inputs (the dispatcher selftest's fixture mods and a fixture ledger), the
   tick's `decisions` and `launched` are the same with the shared reads as without them (`RM_TICK_SCOPE=off`).
