@@ -342,9 +342,19 @@ def test_solo_reads_a_finished_run_once(tmp):
             solo(1797620300.0)
             check(len(reads()) == 4, "a changed now.py reads every run again")
             # SteveDesktop's 134 runs at 4 s each never fitted the 300 s hang guard, so nothing was kept (2026-12-27)
-            (state / "solo_cache.json").unlink()
             (tmp / "runs" / "WalkOwed" / "metrics" / "loop.json").unlink()     # read at every pass: not part of this
             add("Done3", at=3, state="stopped", pid=99999999)
+            (tmp / "runs" / "Done1" / "BAR_STATUS.md").write_text("1. working")
+            with patch.object(PM, "SOLO_READ_S", 0):
+                warm_cut = solo(1797620350.0)
+            cached = next((r for r in warm_cut if r.get("run") == "Done1"), {})
+            old = next(r for r in second if r["run"] == "Done1")
+            check(cached.get("bars") == old["bars"] and cached.get("last_commit") == 1350,
+                  "a changed run deferred by the budget keeps its old bars and shows its current commit age: %r" % cached)
+            check([r["could_not"] for r in warm_cut if r.get("could_not")] ==
+                  ["1 of its 4 runs not read yet; the next pass goes on"],
+                  "only the run without a cached reading counts as unread: %r" % warm_cut)
+            (state / "solo_cache.json").unlink()
             (h / "now.py").write_text((h / "now.py").read_text() + "import time;time.sleep(0 if name=='Live' else 2.1)\n")
             with patch.object(PM, "SOLO_READ_S", 2):
                 cut = solo(1797620400.0)
