@@ -1,92 +1,140 @@
 # His own words: Trade, fuel, water and food: what the clan lives on
 
-81 messages and card answers of the user, letter for letter, the newest first. `../trade_fuel_and_water.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+129 messages and card answers of the user, letter for letter, the newest first. `../trade_fuel_and_water.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 91: 2026-12-26: the Slow Room: a closed room where no time moves for anything
-- line 103: 2026-12-26: a thirsty crew is infected on the second day
-- line 111: 2026-12-23: a cook's record shows how often he was wrong
-- line 119: 2026-12-23: the cook tells the danger in words and a record
-- line 127: 2026-12-23: a buyer refuses stolen goods that he recognises
-- line 135: 2026-12-23: ready deals of a trade droid depend on the droid
-- line 143: 2026-12-23: haggling uses tricks from your crew
-- line 151: 2026-12-22: locals bring broken droids; you fix them well or badly
-- line 159: 2026-12-22: a dinner for a Hutt comes after the pantry
-- line 167: 2026-12-22: a find starts a dish; any tank can become dinner
-- line 175: 2026-12-22: a living pantry from which the cook proposes dishes
-- line 183: 2026-11-21: vanilla crops need water nearby wherever the ground is dry and hot
-- line 193: 2026-11-20: Cold Storage is too small alone; join it to a larger mod
-- line 199: 2026-11-20: make our own version of RimFridge as part of a mod
-- line 205: 2026-11-20: remove the RimFridge mod now
-- line 213: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 223: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 231: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
-- line 239: 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms
-- line 249: 2026-11-14: Beer stays in the game with its brewing chain
-- line 259: 2026-11-13: a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk
-- line 265: 2026-11-11: a titan harvest is an expedition that leaves plenty for tomorrow
-- line 275: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
-- line 283: 2026-11-10: ice is an ordinary mineral, cools a room, melts very slowly
-- line 291: 2026-11-07: no water guarantee in the Pyrelands; walk away to another map
-- line 301: 2026-11-07: colonies start with a water bottle so doctors can water patients
-- line 311: 2026-11-03: titan meat rots no faster than normal meat
-- line 317: 2026-11-01: Natives of every Baroque Biome drink their own water
-- line 323: 2026-10-31: Our thirst drops its link to the Dubs mods
-- line 329: 2026-10-26: Anyone can roast on a stick, and hungry colonists do it themselves
-- line 335: 2026-10-26: One roast-on-a-stick item instead of many stick meals
-- line 341: 2026-10-26: Strength of the Rakatan stasis chamber follows its grade
-- line 347: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis
-- line 353: 2026-10-25: Cut ice yields only the water that was dug
-- line 359: 2026-10-25: Blue ice blocks from the night side go into the melter too
-- line 365: 2026-10-25: Dug ice and packed snow give crushed ice that melts to water
-- line 371: 2026-10-23: weirs catch only what floats downstream, never make fish
-- line 377: 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
-- line 383: 2026-10-22: spilled propane, chemfuel and astrofuel should behave by realistic numbers
-- line 389: 2026-10-22: a spilled sheet of fuel stops at the shore of a lake or canal
-- line 395: 2026-10-22: the Webwork is the only source of thrixweave; rare traders resell it dearly
-- line 401: 2026-10-21: fuel can spill too, with its own setting; overflow is in version 1.0 and on
-- line 407: 2026-10-19: the bazaar trade window and in-game generated voices wait for version two
-- line 413: 2026-10-17: sanguophages drink stored blood, which counts fully as hemogen
-- line 419: 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
-- line 425: 2026-10-17: boiled water is drinkable once cooled; buckets can fight fires
-- line 431: 2026-10-17: taozin grub brine in cooking helps both mood and break resistance
-- line 437: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 445: 2026-10-17: people drink slime under the same rules as eating rotten food
-- line 453: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
-- line 459: 2026-10-17: any civilized access to drink is free of penalty; only awkward drinking is penalized
-- line 467: 2026-09-26: the Hutts fence technology prints and may have unique black market items
-- line 473: 2026-09-26: a huge variety for Star Wars cooking
-- line 481: 2026-09-26: cracking water uses little and disgusting water, so nobody is offended
-- line 489: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
-- line 497: 2026-09-25: Stillfluid, a universal preservative, from the toxic Thornwillow of the Poison Forest
-- line 503: 2026-09-25: salvage is a major source of advanced materials
-- line 511: 2026-09-25: no significant ore veins to mine, except things like iron
-- line 519: 2026-09-23: dianoga are not farmed, they are imprisoned
-- line 527: 2026-09-20: bargaining gives a poor combat droid like C-3PO a reason to exist
-- line 535: 2026-09-20: the player did not fall from space
-- line 543: 2026-09-20: stolen goods deserve their own design pass
-- line 551: 2026-09-20: knowing a thing is from the fall avoids stolen goods
-- line 559: 2026-09-20: the scanner is a registry of lost and stolen goods
-- line 567: 2026-09-20: stolen goods are cheaper but bring wrath or raids
-- line 575: 2026-09-20: stolen goods become part of trade, together with the property mod
-- line 581: 2026-09-17: the fish list: six of ours replace four, nicknames stay, LungerFry added
-- line 587: 2026-09-10: the behemoth is a huge pack animal of traders
-- line 595: 2026-09-10: rare goods from traders or loot are fun and expensive; economic sweep
-- line 603: 2026-09-07: the vehicle fuel patch covers draught vehicles only
-- line 609: 2026-09-06: hyperweave is renamed Shokkweave and comes only from the silk
-- line 615: 2026-09-02: a guest eats a live creature and it honours the Hutt
-- line 623: 2026-09-02: ownership fades, faster for generic things
-- line 631: 2026-09-02: debts and favours work with anyone, the Hutts push them
-- line 639: 2026-09-02: recipes are found by eating things and climbing the tree
-- line 647: 2026-09-02: some cooking works better in some biomes or latitudes
-- line 655: 2026-09-02: meals for guests are a very big boon or bane
-- line 663: 2026-09-02: use the cooking mods we carry and reskin them
-- line 671: 2026-08-20: a town's food stocks stand exposed
-- line 679: date not recorded: some of the kyber is donated to the cause
-- line 687: date not recorded: selling kyber is extremely illegal to the Empire
+- line 139: 2026-12-26: the Slow Room: a closed room where no time moves for anything
+- line 151: 2026-12-26: a thirsty crew is infected on the second day
+- line 161: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
+- line 167: 2026-12-25: no free water in the Contagion: distill it or bring it
+- line 175: 2026-12-24: a Jawa trader lives in the walls of all nine peoples' towns
+- line 185: 2026-12-24: a cured guest gives a gift or a price, as you choose
+- line 195: 2026-12-24: one in five sold droids is heard of again, good or bad
+- line 205: 2026-12-24: a named house droid may always be sold, with a scene
+- line 215: 2026-12-24: droids are stock with a soul: sell, work or strip each find
+- line 225: 2026-12-23: the cook tells the danger in words and a record
+- line 233: 2026-12-23: a buyer refuses stolen goods that he recognises
+- line 241: 2026-12-23: ready deals of a trade droid depend on the droid
+- line 249: 2026-12-23: haggling uses tricks from your crew
+- line 257: 2026-12-22: Cuisine: scars stay, and only neglect kills
+- line 267: 2026-12-22: Cuisine: you choose the diner; the effect also depends on race
+- line 277: 2026-12-22: raid others' cooking mods for ideas, then make our own Cuisine
+- line 287: 2026-12-22: Cuisine builds dinner for a Hutt second
+- line 297: 2026-12-22: FlowWorks makes its own astrofuel, matched to the expansion
+- line 307: 2026-12-22: Cuisine: the cook's skill decides how often a risky meal succeeds
+- line 317: 2026-12-22: Cuisine: a living pantry, and the cook proposes from what is aboard
+- line 327: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+- line 335: 2026-12-22: The Rot: colonists can drink the milk, at a price
+- line 345: 2026-12-22: locals bring broken droids; you fix them well or badly
+- line 353: 2026-12-22: a dinner for a Hutt comes after the pantry
+- line 361: 2026-12-22: the cook's quality tells how often they are right; a wrong dish can harm
+- line 369: 2026-12-22: a living pantry from which the cook proposes dishes
+- line 377: 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
+- line 387: 2026-12-22: Cauldron: the water filter factory goes
+- line 397: 2026-12-22: Stillsand: no secret water debt, brine boiling or listening spike
+- line 411: 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
+- line 423: 2026-12-22: Blue Desert: the cold rack of blue ice goes
+- line 433: 2026-12-22: Cracked Lands: no price shift after a bloom, no Hutt toll gate
+- line 445: 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
+- line 459: 2026-12-22: the current burn should be for Astrofuel instead
+- line 467: 2026-12-10: the powered cooling units move into Cold Storage itself
+- line 477: 2026-12-10: Cold Storage begins with stasis and seals, and has canon carbonite storage
+- line 487: 2026-12-10: Cold Storage can be a mod by itself, at least at first
+- line 493: 2026-12-05: RimFridge may join the mod that redraws vanilla electrical devices and workbenches
+- line 499: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 509: 2026-12-01: helixien is found only at Junker and wreck sites
+- line 519: 2026-11-21: vanilla crops need water nearby wherever the ground is dry and hot
+- line 529: 2026-11-20: Cold Storage is too small alone; join it to a larger mod
+- line 535: 2026-11-20: make our own version of RimFridge as part of a mod
+- line 541: 2026-11-20: remove the RimFridge mod now
+- line 549: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 559: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 567: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
+- line 575: 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms
+- line 585: 2026-11-14: Beer stays in the game with its brewing chain
+- line 595: 2026-11-13: a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk
+- line 601: 2026-11-11: a titan harvest is an expedition that leaves plenty for tomorrow
+- line 611: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
+- line 619: 2026-11-10: ice is an ordinary mineral, cools a room, melts very slowly
+- line 627: 2026-11-07: no water guarantee in the Pyrelands; walk away to another map
+- line 637: 2026-11-07: colonies start with a water bottle so doctors can water patients
+- line 647: 2026-11-03: titan meat rots no faster than normal meat
+- line 653: 2026-11-01: Natives of every Baroque Biome drink their own water
+- line 659: 2026-10-31: Our thirst drops its link to the Dubs mods
+- line 665: 2026-10-26: Anyone can roast on a stick, and hungry colonists do it themselves
+- line 671: 2026-10-26: One roast-on-a-stick item instead of many stick meals
+- line 677: 2026-10-26: Strength of the Rakatan stasis chamber follows its grade
+- line 683: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis
+- line 689: 2026-10-25: Cut ice yields only the water that was dug
+- line 695: 2026-10-25: Blue ice blocks from the night side go into the melter too
+- line 701: 2026-10-25: Dug ice and packed snow give crushed ice that melts to water
+- line 707: 2026-10-23: weirs catch only what floats downstream, never make fish
+- line 713: 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
+- line 719: 2026-10-22: spilled propane, chemfuel and astrofuel should behave by realistic numbers
+- line 725: 2026-10-22: a spilled sheet of fuel stops at the shore of a lake or canal
+- line 731: 2026-10-22: the Webwork is the only source of thrixweave; rare traders resell it dearly
+- line 737: 2026-10-21: fuel can spill too, with its own setting; overflow is in version 1.0 and on
+- line 743: 2026-10-19: the bazaar trade window and in-game generated voices wait for version two
+- line 749: 2026-10-17: sanguophages drink stored blood, which counts fully as hemogen
+- line 755: 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
+- line 761: 2026-10-17: boiled water is drinkable once cooled; buckets can fight fires
+- line 767: 2026-10-17: taozin grub brine in cooking helps both mood and break resistance
+- line 773: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 781: 2026-10-17: people drink slime under the same rules as eating rotten food
+- line 789: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
+- line 795: 2026-10-17: any civilized access to drink is free of penalty; only awkward drinking is penalized
+- line 803: 2026-10-17: bad water is gathered only by order; buckets can be drunk from
+- line 809: 2026-10-16: all animals get thirsty and drink from terrain
+- line 815: 2026-10-16: the five coloured Dubs bottles are renamed
+- line 821: 2026-10-16: thirst: empty in 1.25 days, death three days later
+- line 827: 2026-10-16: drinking from pond or river is slower, at that water's quality
+- line 833: 2026-10-16: thirst of the Dubs mod runs and ours steps aside
+- line 839: 2026-10-16: our own bottles and thirst, compatible with the Dubs mod
+- line 845: 2026-10-15: a plain vaporator that leaves no scar
+- line 851: 2026-10-15: water is not food
+- line 857: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
+- line 863: 2026-10-09: rare materials come by trade and salvage; repair is the game
+- line 871: 2026-10-08: watchers cannot be flushed, die easily, remains are sad
+- line 877: 2026-10-06: bottles and barrels of the material you have most
+- line 883: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+- line 889: 2026-09-26: the Hutts fence technology prints and may have unique black market items
+- line 895: 2026-09-26: a huge variety for Star Wars cooking
+- line 903: 2026-09-26: cracking water uses little and disgusting water, so nobody is offended
+- line 911: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
+- line 919: 2026-09-25: Stillfluid, a universal preservative, from the toxic Thornwillow of the Poison Forest
+- line 925: 2026-09-25: salvage is a major source of advanced materials
+- line 933: 2026-09-25: no significant ore veins to mine, except things like iron
+- line 941: 2026-09-23: dianoga are not farmed, they are imprisoned
+- line 949: 2026-09-20: bargaining gives a poor combat droid like C-3PO a reason to exist
+- line 957: 2026-09-20: the player did not fall from space
+- line 965: 2026-09-20: stolen goods deserve their own design pass
+- line 973: 2026-09-20: knowing a thing is from the fall avoids stolen goods
+- line 981: 2026-09-20: the scanner is a registry of lost and stolen goods
+- line 989: 2026-09-20: stolen goods are cheaper but bring wrath or raids
+- line 997: 2026-09-20: stolen goods become part of trade, together with the property mod
+- line 1003: 2026-09-17: the fish list: six of ours replace four, nicknames stay, LungerFry added
+- line 1009: 2026-09-10: the behemoth is a huge pack animal of traders
+- line 1017: 2026-09-10: rare goods from traders or loot are fun and expensive; economic sweep
+- line 1025: 2026-09-07: the vehicle fuel patch covers draught vehicles only
+- line 1031: 2026-09-06: hyperweave is renamed Shokkweave and comes only from the silk
+- line 1037: 2026-09-04: the oil cage is for the Hutts too, and odd names
+- line 1043: 2026-09-02: a guest eats a live creature and it honours the Hutt
+- line 1051: 2026-09-02: ownership fades, faster for generic things
+- line 1059: 2026-09-02: debts and favours work with anyone, the Hutts push them
+- line 1067: 2026-09-02: recipes are found by eating things and climbing the tree
+- line 1075: 2026-09-02: some cooking works better in some biomes or latitudes
+- line 1083: 2026-09-02: meals for guests are a very big boon or bane
+- line 1091: 2026-09-02: use the cooking mods we carry and reskin them
+- line 1099: 2026-08-30: three fuel roles for the Junkers
+- line 1107: 2026-08-24: you can raid the well without besieging the town
+- line 1113: 2026-08-20: a town's food stocks stand exposed
+- line 1121: 2026-08-11: huge animals give absurd amounts of meat
+- line 1127: 2026-08-11: define directly what traders sell, instead of enforcing tech levels
+- line 1133: date not recorded: some of the kyber is donated to the cause
+- line 1141: date not recorded: selling kyber is extremely illegal to the Empire
 
 ### 2026-12-26: the Slow Room: a closed room where no time moves for anything
 
@@ -102,19 +150,77 @@ a card answer, 2026-12-26, 8:13 PM PST, `toolu_01GZYV1jCqgTJchkbXWisN4U#2`; also
 
 ### 2026-12-26: a thirsty crew is infected on the second day
 
-About: The option he picked on whether it is right that a thirsty crew is infected on the second day: keep it as it is.
+Asked: Is it right that a thirsty crew is infected on the second day?
 
-> The valley punishes a crew that came unprepared, and the story is remembered. A new player may lose people before the danger is understood.
+> He picked: Keep it as it is.
+
+The option "Keep it as it is." said: The valley punishes a crew that came unprepared, and the story is remembered. A new player may lose people before the danger is understood.
 
 as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:Contagion/ANSWERS:21.0`; also in `biome_contagion.md`
 
-### 2026-12-23: a cook's record shows how often he was wrong
+### 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
 
-About: Part of his pick on how the cook tells you the danger of a dish: the cook later admits the mistake.
+> [Image #5] Trading booths clearly are a thing. Cloth sprawled out with many possibilities laid out upon them, also an image for a workspace area. Dirty is not considered bad, clearly. [For that last idea, it's a whole mod storage concept: organized chaos, the art of storage piles!]
 
-> Easy. Wrong 3 times out of 9.
+typed, 2026-12-25, 12:38 PM PST, `S20261225T203827Z-d64a`; also in `homes_and_furniture.md`, `jawa_clan.md`
 
-as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:Cuisine/ANSWERS:11.1`
+### 2026-12-25: no free water in the Contagion: distill it or bring it
+
+About: He was answering whether clean water at the Contagion landing should be free or earned.
+
+> No free water. Gotta distill it or bring it.
+
+typed, 2026-12-25, 8:52 AM PST, `S20261225T165229Z-edcb`; also in `biome_contagion.md`
+
+### 2026-12-24: a Jawa trader lives in the walls of all nine peoples' towns
+
+Asked: The design proposes a 'trader's hole' in each town of nine peoples: a low door in the outer wall, a short crawl, and a nest where a trader of the Jawa Trade Moot (the Jawa nation) lives, known to the town and ignored by it. Tusken, Empire and Hive towns have none. Does a Jawa trader live in the walls of those towns?
+
+> He picked: Yes, in all nine peoples' towns
+
+The option "Yes, in all nine peoples' towns" said: Why: your own people are quietly everywhere, and only a Jawa enters with ease. Buys a secret friend in most towns. Costs one more small place to build into each town, and every town becomes a little friendlier to the clan. Best because it makes being small pay off.
+
+a card answer, 2026-12-24, 5:49 PM PST, `toolu_01KYkb9JYBBZK4TjrJVbTRZx#3`; also in `factions.md`, `jawa_clan.md`
+
+### 2026-12-24: a cured guest gives a gift or a price, as you choose
+
+Asked: In the new mod, a skilled colonist (a doctor, tailor or cook) offers work he could do well. You said doctors may also offer care to guests. Example: a village visitor limps, your doctor could fit a peg leg, and the guest says yes. What does a guest give for a cure?
+
+> He picked: You choose: gift or price
+
+The option "You choose: gift or price" said: Why: a clinic can be a kindness or a business, guest by guest. A gift earns goodwill with his people; a price earns silver, half again what you used. Costs one more button on a rare offer. Best because it closes off neither way to play.
+
+a card answer, 2026-12-24, 5:45 PM PST, `toolu_01UbJ4ZYVhcYZBhizShBQ3oC#1`; also in `the_game.md`
+
+### 2026-12-24: one in five sold droids is heard of again, good or bad
+
+Asked: A sold droid walks off the map behind its new owner. What do you hear of it afterwards?
+
+> He picked: One in five, good or bad
+
+The option "One in five, good or bad" said: Why: sales should matter afterwards. A letter says the droid you sold for 200 could open Hutt vaults, or you meet it in a town: glad, wiped, or for sale at four times the price. Costs: your clean conscience. My pick: you start choosing the buyer, not just the price.
+
+a card answer, 2026-12-24, 3:01 PM PST, `toolu_01K1bNDbaKvHysztztbgYLP9#3`; also in `droids.md`
+
+### 2026-12-24: a named house droid may always be sold, with a scene
+
+Asked: A droid of the house wears no bolt and has a name. A rich buyer makes an offer, which stands on the droid's card and grows as you learn what it can do. May you sell it?
+
+> He picked: Always, and it makes a scene
+
+The option "Always, and it makes a scene" said: Why: the hardest choice in the mod stays your own free click. A protocol droid protests at length and complies; a labor droid says nothing. Costs: ten bad days for its Jawa, and less trust from the others. My pick: guilt only weighs if you really could do it.
+
+a card answer, 2026-12-24, 3:01 PM PST, `toolu_01K1bNDbaKvHysztztbgYLP9#2`; also in `droids.md`
+
+### 2026-12-24: droids are stock with a soul: sell, work or strip each find
+
+Asked: What is a droid in the clan's life? Three finished designs answer this in three ways, and the droid mod's next stage builds on one of them. In all three, no droid gets a colonist's Work tab row or draft button. A restraining bolt is the device that holds a droid captive; what it does is a separate question. Which life should droids have?
+
+> He picked: Stock with a soul
+
+The option "Stock with a soul" said: Why: the clan deals in droids, like the 1977 Jawas. Each find gets a number and a price: sell it, work it or strip it. Buys: a living, and the pain of selling one you know. Costs: a player can stay a cold dealer. My pick: it adds to the droid minds plan you liked and changes nothing in it.
+
+a card answer, 2026-12-24, 2:39 PM PST, `toolu_01S6Pbkyfs5o2GZtssBqp5ZR#1`; also in `droids.md`
 
 ### 2026-12-23: the cook tells the danger in words and a record
 
@@ -148,6 +254,94 @@ About: His pick on how haggling works in the Bazaar: only when the player choose
 
 as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:Bazaar/ANSWERS:14.0`
 
+### 2026-12-22: Cuisine: scars stay, and only neglect kills
+
+Asked: You named a creature growing in someone's stomach and half a tongue burned off. The builder must know where the floor is. How bad may a meal get?
+
+> He picked: Scars stay, only neglect kills
+
+The option "Scars stay, only neglect kills" said: Why: no plate kills on the spot, but marks last, and something growing in you kills if nobody acts for days. Cost: a few cures to build and explain. My pick: a scar is a story, and a sudden corpse is a reload.
+
+a card answer, 2026-12-22, 10:52 PM PST, `toolu_012HjXZY87NG7ZYgfjPTwudb#4`
+
+### 2026-12-22: Cuisine: you choose the diner; the effect also depends on race
+
+Asked: A dish can go wonderfully or horribly, and somebody has to find out. This decides whom you risk, and how a meal looks on screen. Who takes the first bite?
+
+The options that he saw: (1) The cook tastes first [Why: he bets his own tongue. A burned tongue makes him a worse judge of the next dish, so mistakes have a story; the table eats only what he survived. Cost: your best cook is always the one in danger. My pick: one accident changes the kitchen for days.]; (2) You choose the diner [Why: a real choice each time: the brave, the sick or a prisoner. Buys control over the risk. Cost: players will feed every risky dish to a prisoner.]; (3) The whole table together [Why: a meal is shared. Buys huge joy or huge disaster. Cost: one bad dish can stop the whole ship.]; (4) It depends on the dish [Why: a small dish is for one person, a great dish is for all. Buys variety. Cost: one more thing to read before you say yes.]
+
+> (2) yes prisoners will be often chosen, but it's also a function of race, so you can't always tell what will happen to a Hutt.
+
+a card answer, 2026-12-22, 10:52 PM PST, `toolu_012HjXZY87NG7ZYgfjPTwudb#3`; also in `factions.md`
+
+### 2026-12-22: raid others' cooking mods for ideas, then make our own Cuisine
+
+Asked: Two cooking and brewing mods by other authors are in your game now. Together they add about 84 foods and drinks and 71 recipes. In September you said to reuse and reskin them; tonight you said no hundreds of ingredients and bins. What happens to them?
+
+The options that he saw: (1) Drop cooking, keep brewing; (2) Reskin both; (3) Drop both; (4) Keep both as they are
+
+> RAid them for ideas, then make our own into our own Cuisine. They were always here just to inspire. MANY of other people's mods are like that right now. Raid, strip, reproduce, improve, transcend, own.
+
+a card answer, 2026-12-22, 10:52 PM PST, `toolu_012HjXZY87NG7ZYgfjPTwudb#2`; also in `the_game.md`
+
+### 2026-12-22: Cuisine builds dinner for a Hutt second
+
+Asked: Star Wars Cuisine starts with the ship's own kitchen: strange creatures in tanks, and a cook who offers dishes. You also want guests, the gods, drinks, and the Feastboss (your master of feasts). Which one gets built second?
+
+> He picked: Dinner for a Hutt
+
+The option "Dinner for a Hutt" said: Why: one guest, one table, one huge result, so food changes the world outside the ship. Cost: a guest who comes, sits, eats and judges is the hardest scene of the four. My pick: the same tanks serve a guest at once, and it suits the Hutt town.
+
+a card answer, 2026-12-22, 10:52 PM PST, `toolu_012HjXZY87NG7ZYgfjPTwudb#1`; also in `factions.md`
+
+### 2026-12-22: FlowWorks makes its own astrofuel, matched to the expansion
+
+Asked: FlowWorks, the liquids mod: astrofuel is the ship fuel added by the Gravship Expanded mod. It works in our pipes and tanks, but a player without that mod cannot get any. As built, spilled astrofuel explodes all at once instead of burning. What should FlowWorks do about it?
+
+The options that he saw: (1) Leave it as it is [Why: your own game has that mod, and exploding fuel is a clear danger. Buys no new work. Cost: other players without that mod never see astrofuel. My pick: nothing is missing in your campaign.]; (2) Make our own astrofuel [Why: FlowWorks stands alone, with a way to refine astrofuel from ordinary chemical fuel. Buys a complete mod for everyone. Cost: a new resource to balance, and care so the two versions do not clash.]; (3) Burn fast, not explode [Why: a racing sheet of fire can be watched, fled and fought. Buys a longer, more readable disaster. Cost: loses the shock of the blast, and long fires cost more game speed.]
+
+> (2) and match it to the expansion
+
+a card answer, 2026-12-22, 10:27 PM PST, `toolu_01PH7wxx7mZdTVGfbJuivQe4#4`; also in `digging_water_and_pits.md`
+
+### 2026-12-22: Cuisine: the cook's skill decides how often a risky meal succeeds
+
+Asked: Star Wars Cuisine: the cook proposes dishes from what is aboard and tells you what would make each one better. The next choice sets how strong the effects can be and how many living ingredients you look after. How often should a strange meal be a real event?
+
+The options that he saw: (1) A find triggers it [Why: bring something odd home and the cook lights up with ideas; otherwise the crew eats plainly. Buys surprise and a reason to explore. Cost: the timing is uneven, so quiet stretches happen. My pick: it matches your 'see what happens' and never becomes a chore.]; (2) Every few days [Why: the kitchen is a steady pleasure of ship life. Buys regular use of the tanks and pens. Cost: effects must be milder, and it can turn into routine.]; (3) Only for guests and gods [Why: strange food is for diplomacy and holy feasts, with huge results either way. Buys high drama. Cost: the kitchen sits idle most of the time, and the crew rarely enjoys it.]; (4) Whenever you choose [Why: full freedom; any tank can become dinner any day. Buys control. Cost: players hunt for the best dish and repeat it, which you said you want to prevent.]
+
+> 1+4, and the quality of your cook suggests how often they are "right." Get it wrong and you might have a frog-alien growing in your stomach or burn half your tongue off. Get it right and the meal is so sublime all tension in the colony is briefly soothed. Give options with different risks/rewards/difficulties, and the skill of the chef doesn't just unlock or enable them, but also represents how good he is at assessing something's difficulty entirely (perhaps also with intelligence).
+
+a card answer, 2026-12-22, 10:18 PM PST, `toolu_01WeZYuhAr6CaHq3dRPDLV5X#4`
+
+### 2026-12-22: Cuisine: a living pantry, and the cook proposes from what is aboard
+
+Asked: Star Wars Cuisine: what keeps it exciting instead of hundreds of ingredient bins? You already ruled that you want bizarre pens, tanks and jars; food with strong, unreliable effects; and meals that are a very big boon or bane with guests. Which idea should carry the mod?
+
+The options that he saw: (1) Living pantry, cook proposes [Why: joins the next two ideas. Strange food lives in tanks and pens, and the cook offers a few dishes from what is aboard. Buys spectacle with almost no stockpile work. Cost: the most new code and animation. My pick: it removes the bins and the recipe hunting.]; (2) Living pantry only [Why: the weird food is alive on display and never becomes a stack in a bin. The cook takes it straight from the tank. Buys a stunning room. Cost: you still choose recipes yourself, and each creature needs a tank and animation.]; (3) Cook proposes only [Why: the cook becomes a character who pitches three dishes and what each might do. Buys surprise and no recipe hunting. Cost: ingredients are still items in storage, though they could be few.]; (4) A few traits, any ingredient [Why: hundreds of oddities collapse into about six kinds, such as slimy, spicy or still moving, and recipes ask for kinds. Buys variety with six bins. Cost: single ingredients feel less special, and the room is less of a sight.]
+
+> (1) is SO GOOD! The cook is your helper, realizing the opportunities, and the player selects from what is possible... also is told what would make things much better so he can keep an eye out for cool new things. Makes the player WANT to bring back odd ingredients to "see what happens." That's GREAT!
+
+a card answer, 2026-12-22, 10:10 PM PST, `toolu_018gWw5cieU6TdcyaDRUJzs3#3`
+
+### 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+
+> And then there's another HUGE mod: Star Wars Cuisine. This one needs real, deep design work to make it as exciting and interesting as possible so it's not just tedious "weird recipies" and hundreds of odd ingredient bins/types to keep track of, plus all the benefits of it.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261223T060427Z-b837.)
+
+typed, 2026-12-22, 10:04 PM PST, `S20261223T060427Z-b837`; also in `droids.md`, `faces_hair_and_clothes.md`, `factions.md`
+
+### 2026-12-22: The Rot: colonists can drink the milk, at a price
+
+Asked: THE ROT. The milk ponds are an opaque white liquid that colonists can wade through. The native animals drink it. Can a colonist ever drink the milk?
+
+> He picked: Yes, at a price
+
+The option "Yes, at a price" said: A desperate, thirsty colonist can drink it and pays for it with sickness or a slow change. It makes a tempting choice. Cost: one more effect to build and tune.
+
+a card answer, 2026-12-22, 6:39 PM PST, `toolu_01L4pCSjt966PVSuFK7cdgjk#1`; also in `biome_the_rot.md`
+
 ### 2026-12-22: locals bring broken droids; you fix them well or badly
 
 About: A card text that he ranked second of four on what comes first in the droid mod.
@@ -164,11 +358,11 @@ About: His pick on what comes after the pantry: one guest, one table, one huge r
 
 as a design page recorded it, 2026-12-22, 12:00 PM PST, `concept:Cuisine/WORDS:24.0`; also in `factions.md`
 
-### 2026-12-22: a find starts a dish; any tank can become dinner
+### 2026-12-22: the cook's quality tells how often they are right; a wrong dish can harm
 
-About: The rhythm of cuisine that he picked (1+4), as the page tells the two options.
+About: He picked options 1 and 4 (a find triggers a new dish; any tank can become dinner any day) and added this.
 
-> (a find triggers it; and any tank can become dinner any day), and:
+> and the quality of your cook suggests how often they are "right." Get it wrong and you might have a frog-alien growing in your stomach or burn half your tongue off. Get it right and the meal is so sublime all tension in the colony is briefly soothed. Give options with different risks/rewards/difficulties, and the skill of the chef doesn't just unlock or enable them, but also represents how good he is at assessing something's difficulty entirely (perhaps also with intelligence).
 
 as a design page recorded it, 2026-12-22, 12:00 PM PST, `concept:Cuisine/WORDS:16.0`
 
@@ -179,6 +373,148 @@ About: His pick on what carries the cuisine mod.
 > Living pantry, cook proposes
 
 as a design page recorded it, 2026-12-22, 12:00 PM PST, `concept:Cuisine/WORDS:12.0`
+
+### 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
+
+Asked: THE OPENING, FOOD. The six Jawa start with 30 packaged meals, about two days of food, and they are forbidden to sow. In tests on two different landing places they had no meals left on day 3. What should they live on in the first week?
+
+The options that he saw: (1) Loot the yard before launch [Why: food becomes part of the theft. Crates in the yard hold about a week of food, but carrying them uses alarm time. Cost: a clan that grabs only fuel goes hungry. Recommended because it adds a choice to a scene you already want.]; (2) More stores on the ship [Why: the simplest and safest. The ship starts with about a week of food. Cost: no tension about food, and nothing new to do.]; (3) Hunt or trade where they land [Why: scavengers live off the land. Cost: some landing places have nothing to hunt or gather, so each would need game or an early trader.]; (4) Leave it at 30 meals [Why: a hard, hungry start. No work. Cost: in the tests the meals were gone by day 3.]
+
+> 1+3 + scavenge local fruit
+
+a card answer, 2026-12-22, 11:26 AM PST, `toolu_0126TgmpJvTgEx2nJ5XcsdHf#1`; also in `the_story.md`
+
+### 2026-12-22: Cauldron: the water filter factory goes
+
+Asked: Machines of the Cauldron. Which of these should go OFF?
+
+> He picked: Water filter factory
+
+The option "Water filter factory" said: Study a ruined rig, then build a big filter for the bad water. Built. The ruin goes too. Off: bring clean water. Lost: a way to live here for a long time.
+
+a card answer, 2026-12-22, 8:01 AM PST, `toolu_019jnTAduA5fdVT5DgRtqCUK#1`; also in `biome_cauldron.md`
+
+### 2026-12-22: Stillsand: no secret water debt, brine boiling or listening spike
+
+Asked: Water and sand customs of the Stillsand. Which of these should go OFF?
+
+> He picked: Secret water debt to the sun, Dipping and boiling brine for salt, Spike that hears things coming
+
+The option "Secret water debt to the sun" said: The game counts water that you owe, and you pour some into the sand. Built. Off: water is only water. Lost: a faith of the desert, but players cannot see the count.
+
+The option "Dipping and boiling brine for salt" said: Fill jars at a cave pool, then boil them. Built. Off: cave brine is only scenery. Lost: a small trade good.
+
+The option "Spike that hears things coming" said: The geophone trembles when something swims below. Built. Your watchers can hear through it. Off: read the sand by eye. Lost: an early warning.
+
+a card answer, 2026-12-22, 7:57 AM PST, `toolu_01MvMgsVisbYZnLPuExRCxMB#2`; also in `biome_stillsand.md`
+
+### 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
+
+Asked: Tools and useful stuff from the Contagion. Which of these should go OFF?
+
+> He picked: Flesh fertilizer and rich soil, Tapping water from animals
+
+The option "Flesh fertilizer and rich soil" said: Mulch and seed-fists make the best farm soil. Built. Off: dead flesh leaves only a stain. You said "Jawa don't farm". Lost: a use for the mess.
+
+The option "Tapping water from animals" said: Drain red water from a sloshbelly, then let the sun clean it. Off: no water from here. Lost: a disgusting way to survive.
+
+a card answer, 2026-12-22, 7:47 AM PST, `toolu_01Cyin1eDvJQLZRwk7qcvdZe#2`; also in `biome_contagion.md`
+
+### 2026-12-22: Blue Desert: the cold rack of blue ice goes
+
+Asked: Weather and ice in the Blue Desert. Which of these should go OFF?
+
+> He picked: Cold rack made of blue ice
+
+The option "Cold rack made of blue ice" said: A steel rack of ice keeps the hold cold with no power, groaning as it melts. Built. Off: loose ice still cools the hold. Lost: a neat ship gadget.
+
+a card answer, 2026-12-22, 7:38 AM PST, `toolu_01M3HMzSHNXtYSd9SfEcUdMZ#1`; also in `biome_blue_desert.md`
+
+### 2026-12-22: Cracked Lands: no price shift after a bloom, no Hutt toll gate
+
+Asked: Cracked Lands places and events. These are ideas on the list, not confirmed as built. Which of these should go OFF?
+
+> He picked: Prices shift after a bloom, Hutt toll gate
+
+The option "Prices shift after a bloom" said: Traders far away change their prices when the canyon blooms. Off: removes an effect you would not see happen. Lost: a reason to sell fast after a flood.
+
+The option "Hutt toll gate" said: A Hutt post charges you to use the canyon. Off: it can still return later as a story stop. Lost: a greedy neighbour on the way to the loot.
+
+a card answer, 2026-12-22, 7:04 AM PST, `toolu_019FK8hta4GaHeB7putyp7V4#4`; also in `biome_cracked_lands.md`, `factions.md`
+
+### 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
+
+Asked: Abyss machines and resources. Which of these should go OFF?
+
+> He picked: Chemistry seeps that explode, Fuel from gill ash, Learning the lamp from warm air
+
+The option "Chemistry seeps that explode" said: You tap chemical seeps in the ground, at the risk of a blast. Off: the swept hull dust is the fuel here. Lost: a loud way to be found in the dark.
+
+The option "Fuel from gill ash" said: The gharrek leaves ash that can be cooked into fuel. Off: one fuel chain instead of two. Lost: a use for that animal.
+
+The option "Learning the lamp from warm air" said: Watching how warmth folds the Dark teaches your crew the special lamp. You marked it for later in November. Off: the lamp is ordinary research. Lost: a discovery made by looking.
+
+a card answer, 2026-12-22, 6:59 AM PST, `toolu_01UW5T5bhp6n7b9UE5pNuqTk#2`; also in `biome_abyss.md`
+
+### 2026-12-22: the current burn should be for Astrofuel instead
+
+About: The two numbered questions are not recorded; the entries beside it speak of the looks of fire in Ignition.
+
+> 1: accepted. The current burn should be for Astrofuel instead. 2: Are you recommending yes? If so yes. I can't tell from your language
+
+typed, 2026-12-22, 12:48 AM PST, `S20261222T084855Z-8499`; also in `fire_smoke_and_ash.md`
+
+### 2026-12-10: the powered cooling units move into Cold Storage itself
+
+Asked: The four powered cooling units are defs inside the Cuisine mod's package, not in Cold Storage's own folder. As proposed, they appear only when Cuisine is loaded; Cold Storage loaded without Cuisine gives the clay crock alone. Your word this morning was "Cold Storage can be developed by itself at least initially", which could mean it must also load and work by itself. Where do the cooling units live?
+
+> He picked: Move into Cold Storage
+
+The option "Move into Cold Storage" said: Why: by itself should mean it works by itself. Buys: one mod, one folder; the full fridge line loads without Cuisine and the build stage reads it as it is. Costs: Star Wars-named units sit in a mod of the plain RimMandrake tier, so either the names change or the mod changes tier.
+
+a card answer, 2026-12-10, 9:32 AM PST, `toolu_01R244YU68kSfRRfETXkPdyF#2`
+
+### 2026-12-10: Cold Storage begins with stasis and seals, and has canon carbonite storage
+
+Asked: The Designer started on Cold Storage and asks what its first version is. Its proposed sentence: "From the first powered research a colonist can store food cold in Star Wars cooling units of a few sizes and tech levels (a kitchen supply unit, a unit set in the wall, a walk-in chamber, and a spacer cryo unit cold enough to freeze), so food in them stays fresh in a hot room as it did in RimFridge; before power, a clay evaporative crock cools a little in dry air." The evidence against it is your own words of 2026-10-26, which name far more than a fridge: "Rakatan would be full Stasis Chambers", tar and sap seals, canning, and storage "required to impart particularly wonderful tastes". Much of that is already built: stasis lockers, seals, aging, frost-curing and encasing are about 43% of the mod's code, tested offline, never run in a game. With the fridge sentence they stay in the files but ship switched off until the next version. What is the first version of Cold Storage?
+
+The options that he saw: (1) Fridge first; (2) Stasis and seals too; (3) Tastes are the heart; (4) Walk it first
+
+> Stasis and seals. This should also have the famous canon carbonite storage.
+
+a card answer, 2026-12-10, 9:32 AM PST, `toolu_01R244YU68kSfRRfETXkPdyF#1`; also in `technology_and_arms.md`
+
+### 2026-12-10: Cold Storage can be a mod by itself, at least at first
+
+> Cold syoragr can be developed by itself at least initially.
+
+typed, 2026-12-10, 9:09 AM PST, `typed:a34e5eef:489`
+
+### 2026-12-05: RimFridge may join the mod that redraws vanilla electrical devices and workbenches
+
+> I wonder if RimFridge should be part of the same RimMandrake mod that holds all of our reskinning of vanilla electrical devices and workbenches etc. Might even already be something there, or if that should be merged with some other mod all together, your call. But we should decide now so it can become an item that's worked and the art gathered out of the main pool.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS, 2026-12-05, 6:55 PM PST, `ledger:OWNER:1796525705636713727:ownerSaid`; also in `art_and_look.md`
+
+### 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+
+> Then some "shells" as commodities left over after harvesting the "animal."
+> [...]
+> We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:a8332525:1591.)
+
+typed, 2026-12-05, 10:11 AM PST, `typed:a8332525:1591`; also in `creatures.md`, `art_and_look.md`, `biome_the_chill.md`
+
+### 2026-12-01: helixien is found only at Junker and wreck sites
+
+Asked: Helixien is the fuel gas. You ruled that its vents are Junker and wreck related and occur in the Poison Forest and the Rot, never on volcanic or deep-desert ground. The Forge design (the volcanic biome) still cites the older rule that puts helixien on volcanic and deep-desert tiles. Where can a crew find helixien?
+
+> He picked: Junker sites only
+
+The option "Junker sites only" said: Why: your later word, and it ties fuel to wrecks and their owners. Buys one clear fuel geography. Cost: the Forge loses its fuel premise and needs another reason to matter. Recommended: you rejected the volcanic placement in so many words.
+
+a card answer, 2026-12-01, 10:52 AM PST, `toolu_011XwMouFBGNh6CB7x9mKw4j#3`; also in `geysers_and_vents.md`, `biome_the_forge.md`
 
 ### 2026-11-21: vanilla crops need water nearby wherever the ground is dry and hot
 
@@ -464,6 +800,92 @@ About: He was answering what counts as drinking from a bottle in the thirst rule
 
 as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT, 2026-10-17, 10:14 AM PST, `ledger:OWNER:1792257247978282847:ownerSaid`
 
+### 2026-10-17: bad water is gathered only by order; buckets can be drunk from
+
+> Thirst build calls beyond the design: keep them? → (write-in) No non-potable water should be automatically gathered, that should be an order. Buckets can be drank from, even barrels if there are no other choices. … Throw these rulings together and do a 3x3 deep design pass
+
+as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT, 2026-10-17, 8:54 AM PST, `ledger:OWNER:1792252458577064552:byCard`; also in `digging_water_and_pits.md`
+
+### 2026-10-16: all animals get thirsty and drink from terrain
+
+> Do animals get thirsty? → Yes, all animals; they drink from terrain
+
+as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 8:13 PM PST, `ledger:OWNER:1792206795972563996:byCard`; also in `creatures.md`
+
+### 2026-10-16: the five coloured Dubs bottles are renamed
+
+> OQ-4 rename five coloured Dubs bottles → Yes, accept the loss
+
+as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 8:08 PM PST, `ledger:OWNER:1792206536040325895:byCard`
+
+### 2026-10-16: thirst: empty in 1.25 days, death three days later
+
+> OQ-3 thirst speed → Empty in ~1.25 days, up to 3x faster in heat, death ~3 days after empty
+
+as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 8:08 PM PST, `ledger:OWNER:1792206534934279584:byCard`
+
+### 2026-10-16: drinking from pond or river is slower, at that water's quality
+
+> OQ-2 drink from pond/river → Yes, slower than a bottle, at that water's quality
+
+as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 8:08 PM PST, `ledger:OWNER:1792206533949931377:byCard`
+
+### 2026-10-16: thirst of the Dubs mod runs and ours steps aside
+
+> OQ-1 whose thirst under Dubs → Dubs' runs, ours steps aside
+
+as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 8:08 PM PST, `ledger:OWNER:1792206532839961322:byCard`
+
+### 2026-10-16: our own bottles and thirst, compatible with the Dubs mod
+
+> We should have our own bottles and thirst, but if Dubs Lite is loaded be compatible with it. Not require it, but not conflict either.
+
+as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 2:02 PM PST, `ledger:OWNER:1792184553543922840:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-10-15: a plain vaporator that leaves no scar
+
+> Vaporator scope → Plain vaporator, no scar
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:45 PM PST, `ledger:OWNER:1792111546358402235:byCard`; also in `biome_leaning_scrub.md`
+
+### 2026-10-15: water is not food
+
+> Drinking water also counts as food...Should it? → Water isn't food
+
+as the ledger recorded it, on the ticket WATER_NUTRITION_JUDGE_DRINKING_DINNER, 2026-10-15, 12:01 PM PST, `ledger:OWNER:1792090917893127856:byCard`
+
+### 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
+
+> Connect it today and make it tremendous. ... a powerful, intense fire that should feel like you lit a moat of gasoline ... Then there's astrofuel. That should simply be a massive explosion that burns all of it up almost instantly ... In Utinni such a thing should instantly summon raids ... and massive imperial heat increase.
+
+as the ledger recorded it, on the ticket CHEMFUEL_MOAT_WIRE_MISSING_CHANNEL, 2026-10-15, 11:45 AM PST, `ledger:OWNER:1792089913894656651:ownerSaid`; also in `fire_smoke_and_ash.md`, `digging_water_and_pits.md`, `factions.md`
+
+### 2026-10-09: rare materials come by trade and salvage; repair is the game
+
+About: Said of the Star Wars materials and where they come from.
+
+> 1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.
+
+as the ledger recorded it, on the ticket CANON_MATERIALS_DESIGN_1, 2026-10-09, 7:09 AM PST, `ledger:OWNER:1791554980660441151:ownerSaid`; also in `technology_and_arms.md`, `deep_history.md`, `the_game.md`
+
+### 2026-10-08: watchers cannot be flushed, die easily, remains are sad
+
+> Watchers can't be flushed. They just won't. Many damage types will take them out like fire explosions acid l, mostly aoe. Should take almost no damage to destroy them. Remains are of highly dubious value and kind of sad. But they could easily become Star Wars cuisine ingredients.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Watchers/WORDS:29.0`; also in `creatures.md`
+
+### 2026-10-06: bottles and barrels of the material you have most
+
+> Player can set what kinds of bottles they use (leather, glass(any stone), metal) depending on what they have in abundance and what crafting stations they have. Barrels are like this too: wooden, metal, plasteel
+
+as the ledger recorded it, on the ticket FLOWWORKS_CONTAINER_MATERIALS_1, 2026-10-06, 11:34 PM PST, `ledger:OWNER:1791354883289378977:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+
+> Decay cells, but they become a rotting bed that is part of Star Wars Cuisine ingredients
+
+as the ledger recorded it, on the ticket MIASMA_SCORING_SITTING_1, 2026-10-02, 3:56 PM PST, `ledger:OWNER:1790981774745786745:ownerSaid`; also in `biome_miasma.md`
+
 ### 2026-09-26: the Hutts fence technology prints and may have unique black market items
 
 > Hutts fencing them makes sense, but they may have some black market unique items too.
@@ -612,6 +1034,12 @@ as the ledger recorded it, on the ticket VEHICLE_FUEL_PATCH_UNFILTERED_1, 2026-0
 
 as the ledger recorded it, on the ticket SHOKKWEAVE_SOLE_SOURCE_1, 2026-09-06, 9:37 PM PST, `ledger:events:2026-09-07T04:37:00Z@5426:ownerSaid`; also in `technology_and_arms.md`
 
+### 2026-09-04: the oil cage is for the Hutts too, and odd names
+
+> OilPourCage should be Hutt-available. I don't know what many of these things are. GiveThrumboValley? That shouldn't even be something I see...
+
+as the ledger recorded it, on the ticket RESEARCH_TREE_NORMALIZATION_1, 2026-09-04, 2:32 PM PST, `ledger:events:2026-09-04T21:32:32Z@4503:ownerSaid`; also in `technology_and_arms.md`, `factions.md`
+
 ### 2026-09-02: a guest eats a live creature and it honours the Hutt
 
 About: His note on a guest who eats a live thing.
@@ -668,6 +1096,20 @@ About: His note on the cooking mods that the mod list carries.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:40.0`
 
+### 2026-08-30: three fuel roles for the Junkers
+
+About: The roles were Shore-Rat, Still-Master and Pipe-Tapper.
+
+> Add three fuel-economy entries
+
+as the ledger recorded it, on the ticket PAWN_FLAVOR_ROUND9_FUEL_1, 2026-08-30, 9:42 AM PST, `ledger:events:2026-08-30T16:42:17Z@3115:ownerSaid`; also in `factions.md`
+
+### 2026-08-24: you can raid the well without besieging the town
+
+> you can raid the well without besieging the town
+
+as a design page recorded it, 2026-08-24, 1:00 PM PST, `concept:Factions/WORDS:94.0`; also in `factions.md`
+
 ### 2026-08-20: a town's food stocks stand exposed
 
 About: Said of the stores of a town.
@@ -675,6 +1117,18 @@ About: Said of the stores of a town.
 > I like that their food stocks are exposed. Very realistic.
 
 as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:Inhabited/WORDS:26.0`; also in `factions.md`
+
+### 2026-08-11: huge animals give absurd amounts of meat
+
+> Oh! Please modify whatever you have to to ensure that huge animals produce STUPID amounts of meat. Like precisely as much as you'd think from their bodysize. If they are x3 as large, that's 3^3=9 times as much meat, and so on. Modify anything needed, this is important. If you DO kill a truly enormous creature, you'll be swimming in perverse quantities of meat. We might even want to look at meat chunks like Anomaly has, just to carry it more efficiently and process it down at the butcher table or something.
+
+typed, 2026-08-11, 10:26 PM PST, `typed:windows:1786512407390`; also in `creatures.md`
+
+### 2026-08-11: define directly what traders sell, instead of enforcing tech levels
+
+> Or should we abandon Tech Level Enforcement and do this by defining traders directly?
+
+typed, 2026-08-11, 8:54 PM PST, `typed:windows:1786506875328`; also in `technology_and_arms.md`
 
 ### date not recorded: some of the kyber is donated to the cause
 

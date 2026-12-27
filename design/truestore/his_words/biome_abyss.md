@@ -1,14 +1,96 @@
 # His own words: The Abyss
 
-10 messages and card answers of the user, letter for letter, the newest first. `../biome_abyss.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+29 messages and card answers of the user, letter for letter, the newest first. `../biome_abyss.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 39: 2026-12-24: the Abyss map starts black far away and dim near the ship
+- line 49: 2026-12-24: the Abyss starts black far away and dim near the ship
+- line 59: 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
+- line 69: 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
+- line 83: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+- line 95: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
+- line 107: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 117: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
+- line 125: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
+- line 131: 2026-11-10: wonder draws you out, searches interrupt work, danger grows more frequent
+- line 137: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
+- line 143: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
+- line 151: 2026-10-17: the Abyss is the Crags he meant
+- line 159: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
+- line 167: 2026-10-01: the name Drokattak for a beast
+- line 175: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
+- line 183: 2026-10-01: no eclipses here; a dark rite is found in the deep
+- line 189: 2026-10-01: rites that can only be done in absolute darkness
+- line 197: 2026-10-01: a great bone on the ship lets the beast egg bond
+- line 205: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
+- line 213: 2026-10-01: the name Forsaken came from a donor mod, not here
+- line 221: 2026-10-01: the crashed ship below repairs yours while dragons sleep
+- line 229: 2026-10-01: the free version gets a creature of our own
+- line 237: 2026-10-01: two Abyss beasts get new art and names, no donor
+- line 245: 2026-09-30: probe droids still come to the Abyss and must be avoided
+- line 253: 2026-09-01: the Forsaken Crags are the dark biomes of the night
+- line 259: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
+- line 265: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 271: date not recorded: weird fish live in the Abyss pools
+
+### 2026-12-24: the Abyss map starts black far away and dim near the ship
+
+Asked: The Abyss is the dark land. Today its whole map shows from the first second, dim, with every outline visible. The new plan starts the map black. Your crew uncovers it by walking, and ground they have seen then keeps the dim look. The game's fog was made for closed rooms and has not been tried on a whole map. How should the Abyss start?
+
+> He picked: Black far away, dim near the ship
+
+The option "Black far away, dim near the ship" said: Why: you can settle in at once and still have a dark country to explore. Cost: the same untested fog, plus an edge between the two that has to look natural. The first landing is less frightening.
+
+a card answer, 2026-12-24, 7:10 PM PST, `toolu_016WgXbzHCbPr5ckn7qJEuqR#2`
 
 ### 2026-12-24: the Abyss starts black far away and dim near the ship
 
-About: The option he picked on a card about how the Abyss starts: black far away, dim near the ship, and not all black.
+Asked: How does the Abyss start?
 
-> you can settle in at once and still have a dark country to explore. Cost: the same untested fog, plus an edge between the two that has to look natural. The first landing is less frightening.
+> He picked: Black far away, dim near the ship
+
+The option "Black far away, dim near the ship" said: you can settle in at once and still have a dark country to explore. Cost: the same untested fog, plus an edge between the two that has to look natural. The first landing is less frightening.
 
 as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:Abyss/ANSWERS:7.1`
+
+### 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
+
+Asked: Weather and sky over the Sleeping Ice. The first two are in the files today, and the other two may be ideas only. Which of these should go OFF?
+
+> He picked: The Abyss's Dark drifting in
+
+The option "The Abyss's Dark drifting in" said: The lamp-eating Dark from the Abyss floats over the ice. Off: the Dark stays special to the Abyss. Lost: a night when both heat and light betray you.
+
+a card answer, 2026-12-22, 7:26 AM PST, `toolu_01UeMR4wa1NN3Doyo59RmrWF#2`; also in `biome_sleeping_ice.md`
+
+### 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
+
+Asked: Abyss machines and resources. Which of these should go OFF?
+
+> He picked: Chemistry seeps that explode, Fuel from gill ash, Learning the lamp from warm air
+
+The option "Chemistry seeps that explode" said: You tap chemical seeps in the ground, at the risk of a blast. Off: the swept hull dust is the fuel here. Lost: a loud way to be found in the dark.
+
+The option "Fuel from gill ash" said: The gharrek leaves ash that can be cooked into fuel. Off: one fuel chain instead of two. Lost: a use for that animal.
+
+The option "Learning the lamp from warm air" said: Watching how warmth folds the Dark teaches your crew the special lamp. You marked it for later in November. Off: the lamp is ordinary research. Lost: a discovery made by looking.
+
+a card answer, 2026-12-22, 6:59 AM PST, `toolu_01UW5T5bhp6n7b9UE5pNuqTk#2`; also in `trade_fuel_and_water.md`
+
+### 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+
+Asked: THE ABYSS (5 of 23): slip the ship into the dark and the Empire searches above you. The Dark, the hiding, the lamp-eating moths, the opening gills, the junk-sorting creature and the great chasm all stay. Which strange specials should go OFF?
+
+The options that he saw: (1) The five darkness rites; (2) Raising the stolen giant's egg; (3) Stolen egg calls storms; (4) The unseen visitors' signs
+
+> The five darkness rites (Recommended), Stolen egg calls storms, There IS a junk sorter beast here already actually!
+
+The option "The five darkness rites" said: A vigil, a snuffing of lamps, a burial, a wedding and a blind offering. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a funny wedding in the pitch dark.
+
+a card answer, 2026-12-22, 6:59 AM PST, `toolu_01UW5T5bhp6n7b9UE5pNuqTk#1`; also in `nine_gods.md`, `creatures.md`
 
 ### 2026-11-21: limits live in the world; mechanics go by condition, not by biome
 
@@ -73,6 +155,118 @@ About: The ticket is about where the taozin belongs.
 > Is the Abyss the Crags you meant? → Yes, the Abyss
 
 as the ledger recorded it, on the ticket TAOZIN_SPLIT_BUILD_ONE_WORM_BECOMES_TWO, 2026-10-17, 10:49 AM PST, `ledger:OWNER:1792259396570326944:byCard`; also in `creatures.md`
+
+### 2026-10-01: brood mother as big as a landscape, the little one keeps growing
+
+About: Said of the dragons' brood at the bottom of Lightfall in the Abyss.
+
+> Summing for the little one. (Not so little ) the brood mother must be landscape sized. And the little one should be constantly growing problemmatically.
+
+as the ledger recorded it, on the ticket ABYSS_LIGHTFALL_BROOD_WRECK_1, 2026-10-01, 12:00 PM PST, `ledger:OWNER:2026-10-01T19:00:30Z@155:ownerSaid`; also in `creatures.md`
+
+### 2026-10-01: the name Drokattak for a beast
+
+About: Naming one of the Abyss beasts that were freed from the donor mod.
+
+> Drokattak
+
+as the ledger recorded it, on the ticket ABYSS_DONOR_BEASTS_FREED_1, 2026-10-01, 11:40 AM PST, `ledger:OWNER:2026-10-01T18:40:33Z@152:ownerSaid`; also in `creatures.md`
+
+### 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
+
+About: Naming one of the two Abyss beasts that were freed from the donor mod.
+
+> Summ the All-Render, with the lesser forms of it other Summ creatures.
+
+as the ledger recorded it, on the ticket ABYSS_DONOR_BEASTS_FREED_1, 2026-10-01, 11:40 AM PST, `ledger:OWNER:2026-10-01T18:40:33Z@151:ownerSaid`; also in `creatures.md`
+
+### 2026-10-01: no eclipses here; a dark rite is found in the deep
+
+> There are no eclipses on this planet. This mod is going to be specific to the utinni scenario. Just make a discoverable rite here in the deep dark that they can perform later. That’s the discoverable tech, or one of them anyway.
+
+as the ledger recorded it, on the ticket CONDITION_GATED_RITUALS_MOD_1, 2026-10-01, 10:06 AM PST, `ledger:OWNER:2026-10-01T17:06:49Z@148:ownerSaid`; also in `nine_gods.md`, `the_world.md`
+
+### 2026-10-01: rites that can only be done in absolute darkness
+
+About: The ticket is about rituals that need a certain condition; the biome he means is the dark one, by the tickets around it the Abyss.
+
+> These are very good ideas about having a special ritual. They should not be about this particular biome, but rather something that you can do in absolute darkness, and this entire biome is resident with that so this should have implications into the Uini gods very richly and enable certain rituals that can be done in darkness. This may be an entire new mod for the idea, religion concept of rituals that can be done in certain situations or in certain conditions.
+
+as the ledger recorded it, on the ticket CONDITION_GATED_RITUALS_MOD_1, 2026-10-01, 9:20 AM PST, `ledger:OWNER:2026-10-01T16:20:01Z@147:ownerSaid`; also in `nine_gods.md`
+
+### 2026-10-01: a great bone on the ship lets the beast egg bond
+
+About: Said of the dragons' brood at the bottom of Lightfall in the Abyss.
+
+> Perhaps you MUST have one of those great bones on your ship in order for the beast egg to bond with you? It will not imprint without it present. And the beast should be a bane and a boon. It should be very hungry and very aggressive, killing wildlife indescriminantly and semi-randomly. But it should also be deeply tough and powerful. UV sensitive but able to see in darkness.
+
+as the ledger recorded it, on the ticket ABYSS_LIGHTFALL_BROOD_WRECK_1, 2026-10-01, 8:25 AM PST, `ledger:OWNER:2026-10-01T15:25:52Z@144:ownerSaid`; also in `creatures.md`, `the_ship.md`
+
+### 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
+
+About: Said of the dragons at the bottom of Lightfall in the Abyss.
+
+> We must be careful with those dragons to make sure they don't turn into fantasy dragons. They must remain starwars-esque beasts from an alien world. We need to carefully tune and balance that risk down there: get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing. It's ok to require load/save to learn the boundry, that's pretty normal in these games.
+
+as the ledger recorded it, on the ticket ABYSS_LIGHTFALL_BROOD_WRECK_1, 2026-10-01, 8:18 AM PST, `ledger:OWNER:2026-10-01T15:18:35Z@142:ownerSaid`; also in `creatures.md`
+
+### 2026-10-01: the name Forsaken came from a donor mod, not here
+
+About: Said of the name for the cryptid of the Abyss.
+
+> Forsaken actually came from Forsaken Crags from the donor mod, so we should not use it here
+
+as the ledger recorded it, on the ticket ABYSS_FREE_CRYPTID_1, 2026-10-01, 8:11 AM PST, `ledger:OWNER:2026-10-01T15:11:58Z@141:ownerSaid`; also in `deep_history.md`
+
+### 2026-10-01: the crashed ship below repairs yours while dragons sleep
+
+About: Said of the bottom of Lightfall in the Abyss.
+
+> Improve the crashed ship. You can’t have two ships but you can cannibalize that one to improve yours. A rich haul. But only then do they discover that their ship only wants certain parts. It likes what it is and doesn’t want deep redesign. Just repair. This is a chance to restore much of its glory. While the sleeping dragons threaten to pummel you.
+
+as the ledger recorded it, on the ticket ABYSS_LIGHTFALL_BROOD_WRECK_1, 2026-10-01, 7:55 AM PST, `ledger:OWNER:2026-10-01T14:55:06Z@140:ownerSaid`; also in `the_ship.md`
+
+### 2026-10-01: the free version gets a creature of our own
+
+About: Said of the cryptid of the Abyss.
+
+> For the free version we would make our own. Do so.
+
+as the ledger recorded it, on the ticket ABYSS_FREE_CRYPTID_1, 2026-10-01, 7:44 AM PST, `ledger:OWNER:2026-10-01T14:44:05Z@139:ownerSaid`; also in `creatures.md`
+
+### 2026-10-01: two Abyss beasts get new art and names, no donor
+
+About: The two beasts are the ghorrumak and the zhurrakor of the Abyss.
+
+> Fully regenerate art and names for those two beasts. No donor dependencies tolerable. Free us.
+
+as the ledger recorded it, on the ticket ABYSS_DONOR_BEASTS_FREED_1, 2026-10-01, 7:35 AM PST, `ledger:OWNER:2026-10-01T14:35:08Z@137:ownerSaid`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-09-30: probe droids still come to the Abyss and must be avoided
+
+About: Said of probes in the Abyss.
+
+> Yes but probe droids will still come that must be avoided.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Abyss/WORDS:12.0`; also in `factions.md`
+
+### 2026-09-01: the Forsaken Crags are the dark biomes of the night
+
+> Others get promoted to other crag creatures. The forsaken crags are the dark biomes on the night side.
+
+as the ledger recorded it, on the ticket FORSAKEN_CRAGS_FAUNA_1, 2026-09-01, 2:49 PM PST, `ledger:events:2026-09-01T21:49:05Z@3591:ownerSaid`; also in `creatures.md`
+
+### 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
+
+> we will use HorrorWastes instead of RockyCrags for any tile above 0C
+
+as the ledger recorded it, on the ticket ROCKY_CRAGS_SPANS_HUNDRED_DEGREES_1, 2026-08-23, 12:15 AM PST, `ledger:events:2026-08-23T07:15:38Z@1638:ownerSaid`; also in `biomes_overview.md`
+
+### 2026-08-13: hiding the ship from pursuit is a big deal
+
+> 'Hiding' your gravship from pursuit is a big deal in this campaign.
+
+as a design page recorded it, 2026-08-13, 1:00 PM PST, `concept:Abyss/WORDS:9.0`; also in `the_story.md`
 
 ### date not recorded: weird fish live in the Abyss pools
 

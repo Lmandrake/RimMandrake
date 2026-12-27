@@ -1,6 +1,6 @@
 # His own words: The Chill, the sea of fuel
 
-19 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+22 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
 
@@ -42,13 +42,33 @@ The options that he saw: (1) Ask a few questions [Why: you described a scene tha
 
 a card answer, 2026-12-26, 6:42 PM PST, `toolu_01PFazd6AvtfbuDN1DKi1tpH#1`; also in `the_road_to_the_war_lab.md`, `biome_rust_cathedral.md`, `the_story.md`
 
-### 2026-12-23: what the shore of each sea holds
+### 2026-12-22: Chill: no food vats, happy drug or aurora power
 
-About: His picks for the shores: at the Scald the steam sets the clock and the pools are the prize; at the Twilight Sea the wind brings gifts and the tide glows; at the Grey Sea salt grows on everything and the domes hold things; the Chill keeps its pump and its listener.
+Asked: THE CHILL: a sea of cold fuel where fire is forbidden and pumping calls a lake creature. The fuel pools, the glass garden that defends itself, the wax procession and the fuel making all stay. Which Chill extras should go OFF?
 
-> (the steam sets the clock; the pools are the prize); the Twilight shore
+> He picked: Cold vats for growing food, Happy drug from a garden plant, Power from the aurora
 
-as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.0`; also in `biome_the_scald.md`, `biome_twilight_sea.md`, `biome_grey_sea.md`
+The option "Cold vats for growing food" said: Grow crops in cryo vats and a floor bed. Built. Off: you find food and do not farm it here. Lost: a way to live on the sea floor.
+
+The option "Happy drug from a garden plant" said: Tarspool sap splits into parts, and one is a drug. Built. Off: the plant only gives fuel. Lost: a guilty product to sell.
+
+The option "Power from the aurora" said: A mast catches sky surges, which also shock the floor. An idea. Off: the aurora is only a view. Lost: free power with a sting.
+
+a card answer, 2026-12-22, 7:54 AM PST, `toolu_01HwAYUdtfkthXxfLnmNotjn#1`
+
+### 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+
+> Hesuun description is cool, I like the filter sheet creation. The art did a pretty good job here. r4 is best. You're very close. They're just inconsistent. Make the different facings consistent almost arbitrary which set of details you keep, and you're done. I like the combs hanging down from the East facing the most, and the shell of the East facing too... but don't have anything actually falling off of it in the artwork. Now, for the Tarnn: a fascinating fusion of traditional biochemistry and hydrocarbon-based chemistry living like a lichen in harmony as a colony. Facings here make no sense as usual. I like r4 north due to its lack of symmetry. Likely need a few variants of this, but I think you're mostly done, it looks  good.
+
+typed, 2026-12-05, 10:24 AM PST, `typed:a8332525:1768`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+
+> This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is "taking this home in mittens and heating it." We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:a8332525:1591.)
+
+typed, 2026-12-05, 10:11 AM PST, `typed:a8332525:1591`; also in `creatures.md`, `art_and_look.md`, `trade_fuel_and_water.md`
 
 ### 2026-11-22: the underwater river comes to the Twilight first, other seas later
 
@@ -117,6 +137,14 @@ as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP,
 > A frigid alien sea with unspeakable beauty and strangeness. All is fuel yet nothing burns.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/WORDS:8.0`
+
+### 2026-10-06: the ulkhoss is dropped
+
+About: The ticket is about the hydrocarbon tentacled creature of the propane lake.
+
+> Drop the ulkhoss, don't need it.
+
+as the ledger recorded it, on the ticket PROPANE_LAKE_HYDROCARBON_TENTACLER_1, 2026-10-06, 6:24 AM PST, `ledger:OWNER:1791293097782089398:ownerSaid`; also in `creatures.md`
 
 ### 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
 

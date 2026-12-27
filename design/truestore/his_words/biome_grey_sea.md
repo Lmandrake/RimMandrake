@@ -1,14 +1,24 @@
 # His own words: The Grey Sea
 
-11 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+15 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
-### 2026-12-23: what the shore of each sea holds
+### 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
 
-About: His picks for the shores: at the Scald the steam sets the clock and the pools are the prize; at the Twilight Sea the wind brings gifts and the tide glows; at the Grey Sea salt grows on everything and the domes hold things; the Chill keeps its pump and its listener.
+About: He took both options on the card for the Grey shore: salt grows on everything; the domes hold things.
 
-> (the steam sets the clock; the pools are the prize); the Twilight shore
+> Both
 
-as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.0`; also in `biome_the_scald.md`, `biome_twilight_sea.md`, `biome_the_chill.md`
+as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.2`
+
+### 2026-12-01: rivers may reach seas; five leave the Scald
+
+Asked: Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea. Which is true of the world?
+
+> He picked: Rivers may reach seas
+
+The option "Rivers may reach seas" said: Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.
+
+a card answer, 2026-12-01, 10:52 AM PST, `toolu_011XwMouFBGNh6CB7x9mKw4j#1`; also in `the_world.md`, `biome_the_scald.md`, `biome_miasma.md`
 
 ### 2026-11-22: the underwater river comes to the Twilight first, other seas later
 
@@ -56,6 +66,20 @@ as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/W
 
 as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-10-18, 5:24 PM PST, `ledger:OWNER:1792369466608368498:byCard`
 
+### 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
+
+> Five Grey Sea additions → All five stand; Sallik in the Grey Sea → Remove from the Grey Sea only
+
+as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-10-12, 9:35 AM PST, `ledger:OWNER:1791822905769063279:byCard`; also in `creatures.md`
+
+### 2026-10-08: the Grey Sea gets its own watcher that hides in place
+
+About: The creepy thing he speaks of is another creature of the Grey Sea.
+
+> That is not a watcher, that's its own creepy thing. Add an independent watcher that hides in place.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Watchers/WORDS:27.0`; also in `creatures.md`
+
 ### 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
 
 > Yes. The grey sea should crystallize the hull, freeze doors shut. twilight drops sky panes on the ship that need to be cleared off.
@@ -83,3 +107,9 @@ About: The ticket is the floor of the Grey Sea.
 > There should be fish
 
 as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-09-26, 10:20 AM PST, `ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid`
+
+### 2026-08-22: brine patches around the Grey Sea, like the Dead Sea
+
+> Around the gray sea I would like there to be some small patchy bits of water dotted around as though low-lying regions were still flooded with brine while it slowly dessicates away, like the Dead Sea.
+
+as the ledger recorded it, on the ticket GREY_SEA_BRINE_PATCHES_1, 2026-08-22, 1:06 PM PST, `ledger:events:2026-08-22T20:06:18Z@1433:ownerSaid`

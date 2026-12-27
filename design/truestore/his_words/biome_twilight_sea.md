@@ -1,14 +1,30 @@
 # His own words: The Twilight Sea
 
-22 messages and card answers of the user, letter for letter, the newest first. `../biome_twilight_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+24 messages and card answers of the user, letter for letter, the newest first. `../biome_twilight_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
-### 2026-12-23: what the shore of each sea holds
+### 2026-12-23: the Twilight shore: the wind brings gifts and the tide glows
 
-About: His picks for the shores: at the Scald the steam sets the clock and the pools are the prize; at the Twilight Sea the wind brings gifts and the tide glows; at the Grey Sea salt grows on everything and the domes hold things; the Chill keeps its pump and its listener.
+About: He answered the card for the Twilight shore: the wind brings gifts; the glowing tide.
 
-> (the steam sets the clock; the pools are the prize); the Twilight shore
+> Both of the first two.
 
-as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.0`; also in `biome_the_scald.md`, `biome_grey_sea.md`, `biome_the_chill.md`
+as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.1`
+
+### 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
+
+Asked: THE TWILIGHT SEA: golden light falls through wells in a glass lid, and a river runs along the sea floor. The wells, the river, the false-lamp hunter and the giant gardener overhead all stay. Which Twilight extras should go OFF?
+
+> He picked: Animal that eats your lamplight, Riding and shipping on the current, Home-grown sun lamp, Town under the sea
+
+The option "Animal that eats your lamplight" said: The suulk comes and dims your lamps. Built. Off: the false-lamp hunter is the one light creature. Lost: a pest that makes darkness spread.
+
+The option "Riding and shipping on the current" said: A float harness for people and floats for cargo. Built. Off: the river only pushes you. Lost: a fun ride, though it has no proper end yet.
+
+The option "Home-grown sun lamp" said: Study, then grow a glowing sun-sphere. Built. Off: use normal lamps. Lost: a piece of this sea's gold light for your ship.
+
+The option "Town under the sea" said: The Compact, a people of this sea, have a town and homes here. An idea. Off: it waits for the big story. Lost: neighbors on the sea floor.
+
+a card answer, 2026-12-22, 7:54 AM PST, `toolu_01HwAYUdtfkthXxfLnmNotjn#3`; also in `creatures.md`, `factions.md`
 
 ### 2026-11-22: dark between the wells may be pitch, with glowing coloured shafts
 
@@ -87,6 +103,12 @@ as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP,
 > A ceiling of cathedral living glass, where every creature is bedecked in reverent light. Shame most of them are so big, hungry, and quick.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/WORDS:9.0`
+
+### 2026-10-16: the Twilight Sea is a sea floor without rain
+
+> Twilight Sea is a sea floor... no rain.
+
+as the ledger recorded it, on the ticket TWILIGHT_SEA_FIX_IT_RAINS_UNDERWATER, 2026-10-16, 12:00 PM PST, `ledger:OWNER:1792177241295043368:ownerSaid`; also in `weather_and_moving_sand.md`
 
 ### 2026-09-26: fishing is on the shore, not at the bottom of the ocean
 

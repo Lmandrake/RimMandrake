@@ -1,6 +1,48 @@
 # His own words: The Webwork
 
-7 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+12 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+
+Asked: Webwork leftovers. Which of these should go OFF?
+
+> He picked: The noon rite, Silk gutters that carry water, Learning the lance from a gutter, These spiders on other maps
+
+The option "The noon rite" said: The Felled Noon rite of Sh'kaar. You marked it for later on Oct 23. Off: it leaves this biome's list. Lost: a link between the sun god and the spiders' fear of light.
+
+The option "Silk gutters that carry water" said: Old silk pipes that move water. Off: a large system that nothing places any more goes. Lost: a strange plumbing set for builders.
+
+The option "Learning the lance from a gutter" said: You learn the silk lance by cutting an old gutter joint. You asked for it on Oct 2. Off: the lance is learned another way. Lost: a hands-on discovery. Nobody can reach it today.
+
+The option "These spiders on other maps" said: A nest of the Webwork's great spider can appear in other biomes. Off: you meet it only here. Lost: a nasty surprise elsewhere.
+
+a card answer, 2026-12-22, 7:07 AM PST, `toolu_01T8C2xEFq9y91Y7XiyDkeJ1#3`; also in `nine_gods.md`, `creatures.md`
+
+### 2026-12-22: Webwork: no shade cloth lesson, bone reading or collapsing skeleton
+
+Asked: Webwork: the giant bones, and things you learn or make. Which of these should go OFF?
+
+> He picked: Lesson in shade cloth, Reading the bones, Skeleton that collapses
+
+The option "Lesson in shade cloth" said: Studying the dulloth plant teaches shade cloth. Off: no research lesson in the middle of a robbery. Lost: a link to living under the sun.
+
+The option "Reading the bones" said: You study a giant skeleton bone by bone for a four-part story. Off: the skeleton is scenery and shelter. Lost: the tale of what died here.
+
+The option "Skeleton that collapses" said: Loaded giant bones creak, then fall. Off: the bones are safe to stand and build on. Lost: a trap you could spring on a spider.
+
+a card answer, 2026-12-22, 7:07 AM PST, `toolu_01T8C2xEFq9y91Y7XiyDkeJ1#2`
+
+### 2026-12-22: Webwork: no herding beetles through webs, no falling silk that spoils aim
+
+Asked: Webwork behaviour of spiders and small animals. Which of these should go OFF?
+
+> He picked: Herding beetles through webs, Falling silk spoils aim
+
+The option "Herding beetles through webs" said: You lead beetles to eat a silent path through the web. Off: beetles still make gaps on their own. Lost: a sneaky plan for a patient thief.
+
+The option "Falling silk spoils aim" said: Drifting silk lowers everyone's shooting accuracy. Off: the silk is only to look at. Lost: a reason to rob rather than shoot.
+
+a card answer, 2026-12-22, 7:07 AM PST, `toolu_01T8C2xEFq9y91Y7XiyDkeJ1#1`; also in `creatures.md`
 
 ### 2026-11-10: Webwork: prepared escape route, major windfall, existing packs for giant kills
 
@@ -45,3 +87,17 @@ as the ledger recorded it, on the ticket WEB_SIEGE_DESIGN_SPIDERS_BRING_SHADE, 2
 > Webwork Q2 front creep -> delete it
 
 as the ledger recorded it, on the ticket SHOKKWEAVE_SOLE_SOURCE_1, 2026-10-22, 9:31 AM PST, `ledger:OWNER:1792686713768606511:byCard`
+
+### 2026-10-12: a jungle with thick cables of web and big shade patches
+
+> Some silk carpet is ok but it should still look like a jungle with web shit through it. Thick powerful cables running through are the main portions with thinner local webs and the finer carpet where the spiders have “sites” they use. Webfall weather is cool. But the trees above should have shade canopy that produces areas of shade. This is true in the other jungle adjacent heavily vegetated biomes. Big shade patches. A bright sunlit regions should shine and be clearly visible.
+
+as the ledger recorded it, on the ticket WEBWORK_TERRAIN_WEATHER_PASS_1, 2026-10-12, 9:35 AM PST, `ledger:OWNER:1791822902873060194:ownerSaid`; also in `biomes_overview.md`, `weather_and_moving_sand.md`
+
+### 2026-10-02: the traction lance can come from two places
+
+About: Said in the round of ideas for the Webwork.
+
+> That traction lance was just suggested in another biome too. So now there are two places to get it from I guess. Lasso relative.
+
+as the ledger recorded it, on the ticket WEBWORK_SCORING_SITTING_1, 2026-10-02, 7:25 AM PST, `ledger:OWNER:1790951134668711918:ownerSaid`; also in `technology_and_arms.md`

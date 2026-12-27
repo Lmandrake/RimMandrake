@@ -1,6 +1,93 @@
 # His own words: Geysers and vents: where the ground breathes, and why
 
-18 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+30 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 40: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 50: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+- line 56: 2026-12-01: helixien is found only at Junker and wreck sites
+- line 66: 2026-11-30: the geyser bubbles look good in the live game and pass
+- line 72: 2026-11-30: geyser bubble picture A looks good, try that one
+- line 78: 2026-11-30: the bubbles from a sunk geyser now look much better
+- line 84: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
+- line 92: 2026-11-22: geysers no longer have the white ring
+- line 98: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
+- line 106: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+- line 114: 2026-11-20: the white squares around geysers may be a map overlay
+- line 120: 2026-11-20: the pale area around steam geysers is ugly
+- line 126: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
+- line 132: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
+- line 140: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
+- line 146: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
+- line 152: 2026-11-13: a geyser heats pit water only when it lies beneath that water
+- line 158: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
+- line 166: 2026-11-12: an unwelcome dark square around the geyser in a pit
+- line 172: 2026-11-12: a soak at the geyser gives the small hot spring mood
+- line 182: 2026-11-12: a generator in a dry pit caps the sunken geyser
+- line 192: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
+- line 202: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
+- line 208: 2026-10-22: the deadlife vents are dropped
+- line 214: 2026-10-15: vent gas is a new gas type that burns
+- line 220: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 228: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 236: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
+- line 242: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 250: 2026-08-10: the Helixian geyser is a find, not an infinite source
+
+### 2026-12-22: Cauldron: no flowers that show a vent's mood
+
+Asked: Plants and small effects in the Cauldron. Which of these should go OFF?
+
+> He picked: Flowers that show a vent's mood
+
+The option "Flowers that show a vent's mood" said: Rings of flowers change before a vent blows. An idea. Off: the puffs of gas already warn you. Lost: a garden you can read.
+
+a card answer, 2026-12-22, 8:01 AM PST, `toolu_019jnTAduA5fdVT5DgRtqCUK#2`; also in `biome_cauldron.md`
+
+### 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+
+> Wait. If Ignition is resting at 0.1.0, let's now go back and look at all the mods that were waiting on it! [I am back, at the keyboard] MANY mods needed to port their own flame, smoke, or air effects to it. Pyrelands, Explosive Knockback, FlowWorks... there may even have been more. Wind-based ones. Smoke and the green geysers. FlowWorks with its flammable liquids, tar smoke, and pipable gas. I think there's already a mod list made of all the mods with known intersections for Ignition. Please make a plan on how to incorporate the 0.1.0 Ignition into those mods at this time. I believe 0.1.0 was designed to be able to support them, was it not? Design with me for a moment to get this done.
+
+typed, 2026-12-05, 9:37 PM PST, `typed:f23cf609:808`; also in `fire_smoke_and_ash.md`, `digging_water_and_pits.md`, `biome_pyrelands.md`
+
+### 2026-12-01: helixien is found only at Junker and wreck sites
+
+Asked: Helixien is the fuel gas. You ruled that its vents are Junker and wreck related and occur in the Poison Forest and the Rot, never on volcanic or deep-desert ground. The Forge design (the volcanic biome) still cites the older rule that puts helixien on volcanic and deep-desert tiles. Where can a crew find helixien?
+
+> He picked: Junker sites only
+
+The option "Junker sites only" said: Why: your later word, and it ties fuel to wrecks and their owners. Buys one clear fuel geography. Cost: the Forge loses its fuel premise and needs another reason to matter. Recommended: you rejected the volcanic placement in so many words.
+
+a card answer, 2026-12-01, 10:52 AM PST, `toolu_011XwMouFBGNh6CB7x9mKw4j#3`; also in `trade_fuel_and_water.md`, `biome_the_forge.md`
+
+### 2026-11-30: the geyser bubbles look good in the live game and pass
+
+> Bubbles live visit looks good, pass
+
+typed, 2026-11-30, 5:57 PM PST, `typed:b5d3d4d9:858`; also in `digging_water_and_pits.md`
+
+### 2026-11-30: geyser bubble picture A looks good, try that one
+
+> I don't understand the geyser bubble question. Option A looks good. Can we just try that one please?
+
+typed, 2026-11-30, 8:09 AM PST, `typed:ef0aa556:600`; also in `art_and_look.md`
+
+### 2026-11-30: the bubbles from a sunk geyser now look much better
+
+> YES the bubbles from a sunk geyser now look much better. Will SteveDesktop filler be connected into the "one authority" system we're building so that our decisions will be honored by such automated systems?
+
+typed, 2026-11-30, 6:56 AM PST, `typed:fa3376d3:576`; also in `digging_water_and_pits.md`, `art_and_look.md`
+
+### 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
+
+> It would take up all the ash work, footprints, flammable gasses, smoke plumes, global smoke conditions, health effects, gas plumes from the green geysers, custom fire behavior.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:40fd7795:915.)
+
+typed, 2026-11-29, 7:51 PM PST, `typed:40fd7795:915`; also in `fire_smoke_and_ash.md`
 
 ### 2026-11-22: geysers no longer have the white ring
 
@@ -124,8 +211,46 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_SINK_GEYSER_INTO_PIT_BUBBLI
 
 as the ledger recorded it, on the ticket VEE_DEADLIFE_VENTS_ASK_ZOMBIES_AGAIN, 2026-10-22, 10:00 PM PST, `ledger:OWNER:1792731621384636100:byCard`; also in `the_world.md`
 
+### 2026-10-15: vent gas is a new gas type that burns
+
+> How should vent gas burn → A brand-new gas type
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 6:31 PM PST, `ledger:OWNER:1792114302644040420:byCard`; also in `biome_cauldron.md`, `fire_smoke_and_ash.md`
+
+### 2026-10-15: the Cauldron falters about an hour before it blooms
+
+About: The falter is the drop in the breath of the vents that warns of a bloom.
+
+> Cauldron falter warning length → About one in-game hour
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108481222070856:byCard`; also in `biome_cauldron.md`
+
+### 2026-10-15: drifting gas clouds plus the gas system of the base game
+
+About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; it is not recorded for which, gas fits the Cauldron.
+
+> Drifting gas clouds plus the native gas system already built into rimworld
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108480288682934:ownerSaid`; also in `biome_cauldron.md`
+
 ### 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
 
 > The closer the players get to any mountain ranges or overt vulcanism, the more frequently they encounter steam geysers. They are NOT uniformly distributed around the planet. They should radially decay away from mountains until they stop completely before you get to the terminator. We also need to think about the different other vent types out there and where they go... that's a whole review for the worldmap, make a ticket for all vapor/smoke/gas emitters on the map
 
 as the ledger recorded it, on the ticket VAPOR_EMITTER_PLACEMENT_1, 2026-09-06, 5:20 PM PST, `ledger:events:2026-09-07T00:20:23Z@5327:ownerSaid`; also in `the_world.md`
+
+### 2026-08-12: a boring new map becomes amazing and fascinating to explore
+
+> Geyser maps where explosive fumes provide reusable explosives when you shoot the green fumes spewing out.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:windows:1786523129397.)
+
+typed, 2026-08-12, 1:25 AM PST, `typed:windows:1786523129397`; also in `the_world.md`, `factions.md`, `creatures.md`
+
+### 2026-08-10: the Helixian geyser is a find, not an infinite source
+
+About: Said of the Helixian geyser, a mod he had just added.
+
+> Add it to the whole corpus. We are adopting it as a cool thing to find added to  tile map, not as an infinite source, because we must always keep moving. Make that modification everywhere, already in  the mod list.
+
+typed, 2026-08-10, 10:10 PM PST, `typed:windows:1786425057971`; also in `the_ship.md`

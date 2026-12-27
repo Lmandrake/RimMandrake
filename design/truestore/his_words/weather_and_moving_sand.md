@@ -1,46 +1,465 @@
 # His own words: weather and moving sand
 
-35 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+100 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 45: 2026-12-19: the pace of the dunes is tunable and slow
-- line 53: 2026-12-19: sand, ash and snow all drift
-- line 61: 2026-12-19: moving dunes work with snow, sand and ash
-- line 67: 2026-12-19: dunes move wherever the powder is
-- line 75: 2026-12-19: fences, clearing, plants and plows hold back the drift
-- line 83: 2026-12-19: deep drift buries wild items, bodies and wrecks
-- line 91: 2026-11-26: black rain fills a moat exactly as any heavy rain does
-- line 99: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
-- line 105: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
-- line 111: 2026-11-17: smoke weather in the Pyrelands waits for the next version
-- line 121: 2026-11-17: harvesting black rain into moats and tanks waits for next version
-- line 131: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
-- line 139: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
-- line 147: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
-- line 157: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
-- line 165: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
-- line 173: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
-- line 185: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
-- line 191: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
-- line 197: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
-- line 203: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
-- line 211: 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
-- line 217: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
-- line 225: 2026-10-19: the storms and aurora of the weather suite must be on
-- line 231: 2026-10-19: the weather instrument mast is deleted, and its higher tiers are cut for good
-- line 237: 2026-10-18: the Sump has no precipitation at all
-- line 243: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
-- line 249: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
-- line 255: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 263: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
-- line 269: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
-- line 275: 2026-09-08: real moving dunes of any particle type on a map
-- line 281: 2026-09-08: piled-up deposits could grow into moving dunes
-- line 287: 2026-09-08: Pyrelands as its own biome: scorch fruit, blowing ash, Cinderfall, fast grass
-- line 293: date not recorded: the drift of the Blue Desert must go deep
+- line 110: 2026-12-26: the wind always blows north; shifting it did nothing
+- line 116: 2026-12-26: a haboob moves much sand; the downburst must be far fiercer
+- line 122: 2026-12-26: the haboob must send items flying and pile them in the lees
+- line 128: 2026-12-26: a worse example of sand jumping up on a wall
+- line 134: 2026-12-26: sand piled against a wall needs smoothing
+- line 140: 2026-12-26: sand should cover a dead body; deeper dunes are wanted
+- line 146: 2026-12-26: the dust grains and vortices in the wind are utterly amazing
+- line 152: 2026-12-24: wrecks and skeletons look better with an irregular line on the sand
+- line 160: 2026-12-22: Windswept: small animals lie down, house walls are at risk
+- line 172: 2026-12-22: bigger bodies resist more wind; items blow by mass, per block
+- line 182: 2026-12-22: storms reach the top of the wind scale; crank it up
+- line 192: 2026-12-22: undrafted colonists take shelter from a Haboob by themselves
+- line 202: 2026-12-22: intense heat and humidity must breed severe storms; day and night differ
+- line 210: 2026-12-22: the planet's winds and windstorms by real physics, latitude and biome
+- line 216: 2026-12-22: a wind model for the whole planet, with variability and storms
+- line 226: 2026-12-22: call them Windstorms or Haboobs; study where the planet breeds them
+- line 236: 2026-12-22: Windswept owns all wind; Ignition is fire, flame and smoke
+- line 246: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+- line 258: 2026-12-21: a buried wreck is uncovered before you build over it
+- line 268: 2026-12-21: sand buries raid loot, weapons and clothing too
+- line 278: 2026-12-21: drifting sand buries your own colonists' bodies too, with a letter
+- line 288: 2026-12-21: ash and snow leave a wall's sheltered side clear, like sand
+- line 298: 2026-12-21: snow on a desert pins the sand and becomes the drifting powder
+- line 308: 2026-12-21: blowing grains show only when sand really moves
+- line 318: 2026-12-21: sand is always walkable but slow; double thick walls hold more sand
+- line 326: 2026-12-21: the partly buried cactus looks great, but the dunes are still shallow
+- line 334: 2026-12-21: loves the shifting ripples, but they run diagonal to north wind
+- line 340: 2026-12-21: dune lighting follows the solar angle, not the time
+- line 346: 2026-12-21: rain falls upside down in the game under test
+- line 352: 2026-12-21: fences and walls catch sand a while; paving stops a source
+- line 360: 2026-12-21: sand piles in a one-way slope against walls, doors and mountains
+- line 366: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+- line 372: 2026-12-21: asks if sand terrain is a perpetual source of blown sand
+- line 380: 2026-12-21: deep dunes partly cover trees and objects; no mound on bare ground
+- line 388: 2026-12-21: ripples in many directions that track the wind, or gently drift
+- line 396: 2026-12-21: asks if the wind really turned when the ripples switched
+- line 404: 2026-12-21: dunes at speed: steady ripples and slow shading
+- line 414: 2026-12-21: blowing grains show the wind; Moving Dunes sets it, Ignition fits
+- line 424: 2026-12-21: a buried item shows as a mound of the local powder
+- line 434: 2026-12-21: the powder that covers the most ground is the one that drifts
+- line 444: 2026-12-21: dune ripples flip direction, wind is unreadable, one powder per map
+- line 450: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
+- line 458: 2026-12-20: shimmering hot air and cinders are loved; wind shows beside the weather
+- line 464: 2026-12-19: the pace of the dunes is tunable and slow
+- line 472: 2026-12-19: sand, ash and snow all drift
+- line 480: 2026-12-19: moving dunes work with snow, sand and ash
+- line 486: 2026-12-19: dunes move wherever the powder is
+- line 494: 2026-12-19: fences, clearing, plants and plows hold back the drift
+- line 502: 2026-12-19: deep drift buries wild items, bodies and wrecks
+- line 510: 2026-12-19: the dunes show grid lines and blur, but the patterns read well
+- line 516: 2026-12-15: hanging wires sag and move; violent wind blows things around
+- line 522: 2026-12-05: Ignition 0.2.0 holds the handoffs, the ash storm and hot walls
+- line 532: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
+- line 538: 2026-12-03: the wind is dynamic, and so must the mod be
+- line 546: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+- line 556: 2026-12-01: embers are always there; more wind means more embers and farther travel, no threshold
+- line 566: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
+- line 574: 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods
+- line 582: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+- line 590: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+- line 598: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+- line 606: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
+- line 614: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
+- line 622: 2026-11-26: black rain fills a moat exactly as any heavy rain does
+- line 630: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
+- line 636: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
+- line 642: 2026-11-17: smoke weather in the Pyrelands waits for the next version
+- line 652: 2026-11-17: harvesting black rain into moats and tanks waits for next version
+- line 662: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
+- line 670: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
+- line 678: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 688: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
+- line 696: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
+- line 704: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
+- line 716: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+- line 722: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+- line 728: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
+- line 734: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
+- line 742: 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
+- line 748: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
+- line 756: 2026-10-19: the storms and aurora of the weather suite must be on
+- line 762: 2026-10-19: the weather instrument mast is deleted, and its higher tiers are cut for good
+- line 768: 2026-10-18: the Sump has no precipitation at all
+- line 774: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 780: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
+- line 786: 2026-10-16: blowing snow melts like water; it does not snow fuel
+- line 792: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 798: 2026-10-16: rain counts for a few hours, shown by puddles
+- line 806: 2026-10-16: the Twilight Sea is a sea floor without rain
+- line 812: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 818: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 826: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+- line 832: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
+- line 838: 2026-09-08: real moving dunes of any particle type on a map
+- line 844: 2026-09-08: piled-up deposits could grow into moving dunes
+- line 850: 2026-09-08: Pyrelands as its own biome: scorch fruit, blowing ash, Cinderfall, fast grass
+- line 856: 2026-09-02: what the light shield of the ship keeps out
+- line 862: 2026-09-01: animated steam rises from the river
+- line 868: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 874: date not recorded: the drift of the Blue Desert must go deep
+
+### 2026-12-26: the wind always blows north; shifting it did nothing
+
+> I tried to "shift wind" but nothing happened. The wind always blows towards north. Walk ended.
+
+typed, 2026-12-26, 10:26 AM PST, `S20261226T182634Z-975f`
+
+### 2026-12-26: a haboob moves much sand; the downburst must be far fiercer
+
+> And there should be a LOT of sand moved during a Haboob. The downburst was even more of a letdown. This is the single most violent wind of the game allegedly... and it just make the swirling particles thicker. The haboob was much more impressive. I didn't really see any major consequence of the downburst at all, not even sand moving much. Crank that sucker WAY up. In general, we need the very strong winds to feel much fiercer.
+
+typed, 2026-12-26, 10:25 AM PST, `S20261226T182527Z-7a84`
+
+### 2026-12-26: the haboob must send items flying and pile them in the lees
+
+> I did the Haboob, and although the graphics were very impressive, its effects were not. I really didn't notice anything but one gun shift one square. The haboob should send items flying! They should travel fast along where the wind particles flow linearly, and get stuck in the vortices and lees, gathering in piles that way. The same way the sand should get "dropped" in the vortices and anywhere the wind is forced to bend. I also saw a Husky sleep it out in the lee behind a wall with absolutely no ill effects, making it look strange that everyone ran inside
+
+typed, 2026-12-26, 10:22 AM PST, `S20261226T182237Z-9fd7`
+
+### 2026-12-26: a worse example of sand jumping up on a wall
+
+> Worse example of the sand jumping up on a wall: [Image #2]
+
+typed, 2026-12-26, 10:16 AM PST, `S20261226T181652Z-d5f0`; also in `art_and_look.md`
+
+### 2026-12-26: sand piled against a wall needs smoothing
+
+> Need some smoothing [Image #1] where sand piles against a wall.
+
+typed, 2026-12-26, 10:12 AM PST, `S20261226T181237Z-ea31`; also in `art_and_look.md`
+
+### 2026-12-26: sand should cover a dead body; deeper dunes are wanted
+
+> A monitor lizard's dead body is not being covered in sand, it's floating on top for some reason. Yes we want deeper dunes.
+
+typed, 2026-12-26, 10:10 AM PST, `S20261226T181045Z-d235`; also in `art_and_look.md`
+
+### 2026-12-26: the dust grains and vortices in the wind are utterly amazing
+
+> Windswept walk: The little moving dust grains in the wind now look UTTERLY AMAZING and much more physical. I love the vortices, the movement around obstacles. I love the rough burying graphics for items in the way.  I used the debug tool to "add sand" and it functioned correctly. It still doesn't g et very deep, but it's great to the depth it goes. (still walking)
+
+typed, 2026-12-26, 10:09 AM PST, `S20261226T180958Z-2c24`; also in `art_and_look.md`
+
+### 2026-12-24: wrecks and skeletons look better with an irregular line on the sand
+
+About: He was judging a before and after picture of a wreck and a giant skeleton in the Stillsand, whose flat line at the sand had been replaced by an uneven one.
+
+> Yes the irregular line on the sand looks way better. The art still needs regeneration to match the sand color with the permanent sand in the bone shape though. That's different. Nice on the cut line improvement.
+
+typed, 2026-12-24, 6:29 PM PST, `S20261225T022922Z-ff17`; also in `art_and_look.md`, `biome_stillsand.md`
+
+### 2026-12-22: Windswept: small animals lie down, house walls are at risk
+
+Asked: Windswept, the storm mod: strong wind now pushes and throws things by their weight. Four details are open, and each stands alone. Which of these do you want?
+
+> He picked: Small animals lie down, House walls at risk
+
+The option "Small animals lie down" said: Why: today a big sandstorm can throw a chicken or a cat, so a pen without a roof can lose its flock. Lying down lets them hold on longer. Buys fairness. Cost: a little less chaos. My pick: losing pets to weather feels cheap.
+
+The option "House walls at risk" said: Why: today a violent downburst breaks only wooden walls with no roof beside them, so a house always survives. Buys real fear of the worst storms. Cost: wooden bases can lose rooms and need repairs.
+
+a card answer, 2026-12-22, 10:27 PM PST, `toolu_01PH7wxx7mZdTVGfbJuivQe4#2`; also in `creatures.md`
+
+### 2026-12-22: bigger bodies resist more wind; items blow by mass, per block
+
+Asked: A haboob is the giant sandstorm of the Windswept mod. In the last live test I have on record, someone in the open at its height could make no way upwind for about three game hours. Each gust also cancelled the job they were doing. Behind a wall or under a roof they moved freely. How hard should the storm stop people?
+
+The options that he saw: (1) Nobody walks against it; (2) They lose ground but keep trying; (3) Slow, but always possible
+
+> It should be a function of size. The bigger the creature, the more wind they can resist. So that small things like rat get blown around much earlier. Same with items and their mass. And individual items (like blocks) should be per-block values, not per pile. Keep going like that. Make this interesting!
+
+a card answer, 2026-12-22, 8:41 PM PST, `toolu_014NgpvyN7NWy5GPdWbdQK5F#4`; also in `creatures.md`
+
+### 2026-12-22: storms reach the top of the wind scale; crank it up
+
+Asked: Your planet wind tables put natural haboobs at storm strength, below the top step of the wind scale. At the top step, wind shoves people about and fells trees. The tables show one natural way to reach it: a downburst, a short, violent blast of wind falling out of a thunderstorm, mostly in the inner desert. The numbers are stored, but nothing uses them. Should downbursts become a real event?
+
+The options that he saw: (1) Yes, short and violent; (2) No, leave the top step unused; (3) Make some haboobs that strong instead
+
+> Absolutely this planet should have storms that get to the top. It’s an alien world. Crank it up.
+
+a card answer, 2026-12-22, 7:02 PM PST, `toolu_01NbPgFmiTF6zhF6oLc2pNMK#4`; also in `the_world.md`
+
+### 2026-12-22: undrafted colonists take shelter from a Haboob by themselves
+
+Asked: TAKING SHELTER. A Haboob, the new worst windstorm, throws unsheltered people and objects. Today a letter tells you it is coming and you must bring people in yourself. Nobody runs for a roof alone. Should colonists take shelter by themselves?
+
+> He picked: Yes, anyone not drafted
+
+The option "Yes, anyone not drafted" said: Why: it is a chore nobody enjoys, and sensible people would run. Buys fewer silly deaths; drafted people still obey you. Costs interrupted work, and less danger from the storm. Recommended because the game already does this for toxic fallout.
+
+a card answer, 2026-12-22, 2:57 PM PST, `toolu_011b58pDjnTj31teJKi9hGwx#1`
+
+### 2026-12-22: intense heat and humidity must breed severe storms; day and night differ
+
+About: He was answering a report on the wind model of the planet; which place he means by there is not recorded.
+
+> But there's GOT to be some vicious convection from all that intense heating and high temperature and humidity around there, right? Severe storm activity and lots of ambient temperature gradients... / And make sure to consider the wildly different day and night temperatures
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND, 2026-12-22, 2:45 PM PST, `ledger:OWNER:1797979539174732000:ownerSaid`; also in `the_world.md`
+
+### 2026-12-22: the planet's winds and windstorms by real physics, latitude and biome
+
+> A ticket was just published about a hand wind model for the planet. I'd like you in the background as a detached worker to work that ticket... explore where on this particular tidally locked worldmap, by real physics, the wind would blow according to the current model and where variability and cyclone-like forces might make fearsome windstorms as a function of latitude and biome.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND, 2026-12-22, 1:46 PM PST, `ledger:OWNER:1797975960262157000:ownerSaid`; also in `the_world.md`
+
+### 2026-12-22: a wind model for the whole planet, with variability and storms
+
+Asked: WINDSWEPT, ORDINARY DAYS. On the Pyrelands walk you said it is never windy. Measured: in clear weather the average wind is about 1, where 3 was meant as ordinary. Wind strong enough to drive a grass fire blows only 4% of the time. The cause is a built-in lull that cuts the wind by more than half. How windy should ordinary days be?
+
+The options that he saw: (1) Moderately windier; (2) Much windier; (3) Windier only in some biomes; (4) Leave it
+
+> Let's build an actual wind model for the whole planet to assess this (mostly already done in the average sense, so now we just need to add variability/storms in such an arid world, but there IS humidity in a few places that could make violent windstorms more possiblle, TBD)
+
+a card answer, 2026-12-22, 11:31 AM PST, `toolu_01BHSEwi4aCqP7LbEjvsZWnw#2`; also in `the_world.md`
+
+### 2026-12-22: call them Windstorms or Haboobs; study where the planet breeds them
+
+Asked: WINDSWEPT, HURRICANES. Windswept will own all wind. Its strongest step is a hurricane that throws unsheltered people and objects. The storms we already have are Stillsand's dune gale, the Leaning Scrub gale and the Wastes storms. What may bring hurricane-strength wind?
+
+The options that he saw: (1) Only a new hurricane event; (2) Old storms can grow into one; (3) Only in the windy biomes
+
+> We should develop a deeper assessment of the planetary locations prone to hurricanes with this unusual fixed sun tidal locked configuration. But yes, Windstorms (not called hurricanes, just call them Windstorms or even better Haboob)
+
+a card answer, 2026-12-22, 11:31 AM PST, `toolu_01BHSEwi4aCqP7LbEjvsZWnw#1`; also in `the_world.md`
+
+### 2026-12-22: Windswept owns all wind; Ignition is fire, flame and smoke
+
+Asked: Which mod should own the wind? Today Ignition (the fire and smoke mod) holds the full wind model: direction, gusts and calm. Moving Dunes follows Ignition's wind when both are loaded. You want Moving Dunes to become High Winds, up to hurricanes that throw pawns and objects. Four or more other mods also mention Ignition in their code, and some of them read its wind. Where should the wind live?
+
+The options that he saw: (1) High Winds owns all wind [Why: one mod decides the wind, from calm to hurricane. Ignition keeps fire, smoke and the air a fire pulls in, and reads the wind from High Winds. Alone, Ignition uses the game's plain wind. Cost: moving the model and re-pointing its readers. Recommended because two wind owners would drift apart.]; (2) High Winds adds only storms [Why: least disruption. Ignition keeps the everyday wind; High Winds adds gales, hurricanes and throwing on top. Quickest to build. Cost: two mods shape one wind, and High Winds without Ignition needs its own everyday wind anyway.]; (3) A small shared wind mod [Why: neither mod depends on the other. A third mod holds only the wind, and both read it. Cleanest for the other mods too. Cost: one more mod players must install, and it does nothing visible by itself.]; (4) Ignition owns all wind [Why: the model is already built there. Hurricanes and throwing would go into Ignition, and Moving Dunes would stay a sand mod. Cost: anyone who wants storms must take the whole fire mod, and it goes against your High Winds idea.]
+
+> It should be called Windswept (was Moving Dunes + High Winds) and it should own all the Wind in the whole game, leaving Ignition to be about Fire and Flame and Smoke
+
+a card answer, 2026-12-22, 10:34 AM PST, `toolu_01M4RKk6rNimZDkdsWp3EP9J#1`; also in `fire_smoke_and_ash.md`
+
+### 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+
+About: He gave his notes from the walk of the Moving Dunes review map.
+
+> Moving Dunes walk: need better wind blown sand graphic for when the wind starts the sand moving. Please spend some graphics time indicating it IN the map, not just as a flat layer on top of the whole thing. Swirling tracers of blowing particles appropriately colored for the map particles. Have it go AROUND walls and other high objects, appropriately show some tiny movement on the dune surfaces themselves, show "streamers" blowing along flat stretches, vortices where they would appear. It's worth making this read beautifully. Moving Dunes is going to be made into the "High Winds" mod for now, though I'd like a design decision on how this plays with Ignition where we ALSO talked about having high winds reside... but Moving Dunes seems like a better place for it all the way up to hurricane-force winds that blow pawns and objects around the map.
+> [...]
+> Shadows do NOT match between game shadows from walls/mountains and dunes... I think we should relax our attempts here until we combine it with Direct Sun. Without Direct Sun, it should just draw the shadows like the game already does so they match. With Direct Sun, it should refer to that mod to generate the shadows for the dunes.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261222T182218Z-afe3.)
+
+typed, 2026-12-22, 10:22 AM PST, `S20261222T182218Z-afe3`; also in `art_and_look.md`, `fire_smoke_and_ash.md`
+
+### 2026-12-21: a buried wreck is uncovered before you build over it
+
+Asked: Sand can bury a wreck, such as an ancient car. If you then build a wall on that spot, the build goes ahead today and the wreck is destroyed for good. Smaller buried items are handed back beside the wall instead. What should happen when you build over a buried wreck?
+
+> He picked: Uncover it first
+
+The option "Uncover it first" said: Why: nothing is lost without you knowing. Placing the blueprint brings the wreck into view, and you clear it as usual before building. Costs an extra step and a small build.
+
+a card answer, 2026-12-21, 9:54 PM PST, `toolu_01VysGUkP5rp7vrAfaK3syHG#2`
+
+### 2026-12-21: sand buries raid loot, weapons and clothing too
+
+Asked: Raid loot means what raiders drop, which carries the game's red X (forbidden) until you allow it. Today drifting sand can bury dropped stacks while the red X is on. Once you allow a stack, or set the X yourself, it is yours and stays on top. Raiders' weapons and clothing are never buried. What should sand do with raid loot?
+
+> He picked: Bury weapons and clothing too
+
+The option "Bury weapons and clothing too" said: Why: a whole battlefield vanishes under the sand, to be dug up later. Costs more lost gear if you're slow after a raid. A small change; anything your own people dropped stays safe.
+
+a card answer, 2026-12-21, 9:54 PM PST, `toolu_01VysGUkP5rp7vrAfaK3syHG#1`
+
+### 2026-12-21: drifting sand buries your own colonists' bodies too, with a letter
+
+Asked: Drifting sand buries wild animals, dead enemies and strangers left lying out. It never buries the bodies of your own colonists, colony animals, prisoners, slaves, guests or friendly factions. Should your colonists' bodies go under too?
+
+> He picked: Yes, with a letter
+
+The option "Yes, with a letter" said: Why: the desert takes everyone alike. A letter tells you and jumps to the spot, and digging brings the body back. Costs extra digging in a crisis, and a small build.
+
+a card answer, 2026-12-21, 9:50 PM PST, `toolu_01VDoTWQiYeYuVCQLYoQZfJr#4`
+
+### 2026-12-21: ash and snow leave a wall's sheltered side clear, like sand
+
+Asked: Ash and snow pile up on both sides of a wall, and in one test the ash was deepest on the sheltered side. Sand piles only on the windward side and leaves the sheltered side clear. So a wall built to keep ash off a yard collects ash in the yard. Should ash leave the sheltered side clear, as sand does?
+
+> He picked: Yes, clear like sand
+
+The option "Yes, clear like sand" said: Why: walls become a defence that works the same against sand and ash, which fits your plan for walls in deeper dunes. Costs the difference in feel between the powders. One value to change.
+
+a card answer, 2026-12-21, 9:50 PM PST, `toolu_01VDoTWQiYeYuVCQLYoQZfJr#3`
+
+### 2026-12-21: snow on a desert pins the sand and becomes the drifting powder
+
+Asked: When snow covers most of a desert, the snow becomes the map's one drifting powder. It is drawn over the dunes, the dunes hold still, and a sandstorm adds no sand until the snow melts. The sand underneath is kept. Is that how a snowed-in desert should behave?
+
+> He picked: Yes, snow takes over
+
+The option "Yes, snow takes over" said: Why: snow on top really does pin the sand down, and it follows your rule that whatever covers the most ground drifts. Costs nothing; a sandstorm in snow does little.
+
+a card answer, 2026-12-21, 9:50 PM PST, `toolu_01VDoTWQiYeYuVCQLYoQZfJr#2`
+
+### 2026-12-21: blowing grains show only when sand really moves
+
+Asked: The blowing grains are the wisps of sand specks that skim the ground and show which way the wind blows (station 2). Today they fly in any wind above a breath, even one too light to move sand, and get thicker in a storm. How should the grains look?
+
+> He picked: Only when sand really moves
+
+The option "Only when sand really moves" said: Why: grains would mean the dunes are shifting right now. Costs the wind reading on calm days, when nothing would show it. A small change.
+
+a card answer, 2026-12-21, 9:50 PM PST, `toolu_01VDoTWQiYeYuVCQLYoQZfJr#1`; also in `art_and_look.md`
+
+### 2026-12-21: sand is always walkable but slow; double thick walls hold more sand
+
+About: He was answering questions on deeper dunes in Moving Dunes: whether deep sand blocks walking, and what decides how much sand a wall holds back.
+
+> 1) Agreed, you can always walk on sand, it's just slow. 2) No, it has nothing to do with strength, it has to do with height. DOUBLE thick walls should be able to hold back yet more sand. (that's the proxy for higher walls in Rimworld)
+
+typed, 2026-12-21, 9:37 PM PST, `S20261222T053758Z-a49a`
+
+### 2026-12-21: the partly buried cactus looks great, but the dunes are still shallow
+
+About: He was walking the Moving Dunes review map again.
+
+> The partially buried cactus looks great! But it shows just how shallow the dunes really are... can they get deep yet?
+
+typed, 2026-12-21, 9:36 PM PST, `S20261222T053627Z-7e65`; also in `art_and_look.md`
+
+### 2026-12-21: loves the shifting ripples, but they run diagonal to north wind
+
+> I LOVE the look of the slowly shifting sand ripples now, much more reasonable and no sudden strange shifting. BUT they are all diagonal... and I don't get it. The wind shows straight North, yet the ripples are drawn as though it is blowing NorthEast.
+
+typed, 2026-12-21, 9:31 PM PST, `S20261222T053104Z-2aa2`; also in `art_and_look.md`
+
+### 2026-12-21: dune lighting follows the solar angle, not the time
+
+> I am looking at the Moving Dunes mod walkthrough again. I would first like to say that it's very important that we look at the Solar Angle to ensure the lighting on the Dunes makes sense. Please confirm that is true. NOT the time, the solar angle.
+
+typed, 2026-12-21, 9:23 PM PST, `S20261222T052303Z-c6e3`; also in `art_and_look.md`
+
+### 2026-12-21: rain falls upside down in the game under test
+
+> (why is there upside-down rain on my Rimworld game in the background in testing?)
+
+typed, 2026-12-21, 8:12 PM PST, `S20261222T041226Z-08c5`; also in `art_and_look.md`
+
+### 2026-12-21: fences and walls catch sand a while; paving stops a source
+
+About: He was walking the Moving Dunes review map and spoke of what stops blown sand.
+
+> Fences catch it for awhile. Walls catch it farther but still for awhile: it stars to "blow over the top" if it piles up too high. Paving over sand terrain would "shut off" one of the sources (still blows in from the edge in some biomes). Look more deeply into the game source code. Can we just overload their "max 1" definition so we can get their existing system to go higher?
+
+typed, 2026-12-21, 7:06 PM PST, `S20261222T030615Z-4d91`
+
+### 2026-12-21: sand piles in a one-way slope against walls, doors and mountains
+
+> We need graphics that show the sand piling up against a wall, door, or mountain, not going up and then coming down right before the mountain (as it does now). A one-way slope piling up in a readable way.
+
+typed, 2026-12-21, 7:03 PM PST, `S20261222T030335Z-11f4`; also in `art_and_look.md`
+
+### 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+
+> I think we should think about even deeper blowing sand dunes. So it's a real threat to a colony, and they have to build real walls to keep it at bay to prevent it from clogging doorways, killing fields, filling water sources, etc. No, I don't think a "sand" terrain type should blow away, but I do think it should be a constant source of blown sand when under windy conditions. Same with snow or deep ash in the Pyrelands or volcanic tiles.
+
+typed, 2026-12-21, 7:02 PM PST, `S20261222T030252Z-e94f`; also in `homes_and_furniture.md`
+
+### 2026-12-21: asks if sand terrain is a perpetual source of blown sand
+
+About: He was walking the Moving Dunes review map.
+
+> I'm curious what happens to the terrain-type "sand" when blowing sand is going over the map. Is it a perpetual source of blown sand? Does it ever change?
+
+typed, 2026-12-21, 7:01 PM PST, `S20261222T030115Z-fbf4`
+
+### 2026-12-21: deep dunes partly cover trees and objects; no mound on bare ground
+
+About: He was walking the Moving Dunes review map.
+
+> How thick can the dunes get? If thick, we should have it "partially cover" objects just as we draw water today, so you can see trees standing out of the dunes partly covered without their base, until they get fully covered. This would really drive home the effect. Covered objects would be temporarily covered, then revealed again. I'm not sure about a "mound" just sitting on bare ground... why would the sand stay there over it instead of blowing away? It was meant to show something "buring relatively nearby under the surface" not just a coccoon.
+
+typed, 2026-12-21, 7:00 PM PST, `S20261222T030002Z-9aaa`; also in `art_and_look.md`
+
+### 2026-12-21: ripples in many directions that track the wind, or gently drift
+
+About: He was walking the Moving Dunes review map.
+
+> Perhaps it would be better to render many different directions of ripples so that it can roughly track the wind, say every 1/8th of a circle? Or more elaborately, the ripples might be seen to actually gently drift and move along being drawn after the fact like we did in Gimme some Slack? Just some thoughts to consider for some really great visuals...
+
+typed, 2026-12-21, 6:51 PM PST, `S20261222T025127Z-c0ef`; also in `art_and_look.md`
+
+### 2026-12-21: asks if the wind really turned when the ripples switched
+
+About: He was walking the Moving Dunes review map, where the sand ripples flipped direction at speed 3.
+
+> Was the wind really switching direction in this scenario? That's why the ripples were switching so much?
+
+typed, 2026-12-21, 6:47 PM PST, `S20261222T024757Z-8f6c`
+
+### 2026-12-21: dunes at speed: steady ripples and slow shading
+
+Asked: At speed 3 you saw the ripples flip between north-south and east-west, and dark and light patches change in ways you could not read. The ripples are turned in quarter steps to run across the wind, and the dark patches are the shaded downwind faces of the dunes, recomputed as sand moves. What should the dunes look like at speed?
+
+> He picked: Steady ripples, slow shading
+
+The option "Steady ripples, slow shading" said: Why: keep the swell you like, and remove the flicker. Ripples follow the wind of the last day, never flipping in quarter steps. Shading changes only as a dune truly moves. Cost: a look pass, plus a check at 3x.
+
+a card answer, 2026-12-21, 6:47 PM PST, `toolu_01QuVjD7aovPHhbhq6QSRHVw#4`; also in `art_and_look.md`
+
+### 2026-12-21: blowing grains show the wind; Moving Dunes sets it, Ignition fits
+
+Asked: The mod shows nothing for wind direction. (You guessed east, and that is right for this save.) Should the game show which way the wind blows?
+
+The options that he saw: (1) Blowing grains in the air [Why: you read the wind from the world itself, as in a real desert; it grows in storms. Cost: a particle effect to build and tune, and a small cost in frame time.]; (2) An arrow in the weather readout [Why: exact and cheap; it sits beside the temperature in the corner. Cost: it is a user-interface element, not something you see on the map itself.]; (3) Both grains and the arrow [Why: the grains for feel, the arrow for precision when planning walls. Cost: the build cost of both.]; (4) Nothing; the ripples show it [Why: the ripples already run across the wind once they stop flipping. Cost: a subtle cue that most players will miss.]
+
+> (1) and this mod will need to work with ignition where winds are also being handled (though right now this mod is ahead and gets to set the stage as it desires)
+
+a card answer, 2026-12-21, 6:47 PM PST, `toolu_01QuVjD7aovPHhbhq6QSRHVw#3`; also in `fire_smoke_and_ash.md`
+
+### 2026-12-21: a buried item shows as a mound of the local powder
+
+Asked: The grey mounds in your picture are the markers for buried items. They are always drawn as ash-grey mounds, whatever covers them. How should a buried item look?
+
+> He picked: A mound of the local powder
+
+The option "A mound of the local powder" said: Why: a sand mound on sand, a snow drift on snow, an ash heap on ash: the item reads as buried under what is there. Cost: three mound pictures to draw, and the picture changes if the cover changes.
+
+a card answer, 2026-12-21, 6:47 PM PST, `toolu_01QuVjD7aovPHhbhq6QSRHVw#2`; also in `art_and_look.md`
+
+### 2026-12-21: the powder that covers the most ground is the one that drifts
+
+Asked: You said: "I think we should stick to one per map." Right now Moving Dunes moves sand, snow and ash at the same time if all three are on a map, which is why ash mounds show up in the sand. If we keep one powder per map, the mod needs a rule for which powder that is. Which rule picks the one powder?
+
+> He picked: Whatever covers the most ground
+
+The option "Whatever covers the most ground" said: Why: works on any biome, ours or other mods', with no list. Cost: the drifting powder can change mid-game (a heavy snow on a desert takes over), which may feel arbitrary.
+
+a card answer, 2026-12-21, 6:47 PM PST, `toolu_01QuVjD7aovPHhbhq6QSRHVw#1`
+
+### 2026-12-21: dune ripples flip direction, wind is unreadable, one powder per map
+
+> I am confused. I set it to speed 3, and I see the sand ripples oscillating between N/S ripples and E/W ripples. I see dark and light patches changing on the dunes in ways I cannot read. It almost feels like the time/lighting is changing rapidly, but it is not. I like the broad swell of the dunes in general geometry. I can see it rise and fall in depth when I scroll over with my mouse. I see it piling against only the western side of the mountains. That all seems good. I do not see any indication of wind direction though, so I'm assuming the wind blows towards the east. In the lower left of the map I saw [Image #1] which is odd: sitting in the sandy dunes, there are ash mounds. No idea why. I had never really imagined trying to run this mod with all three snow, ash, sand together, and it's VERY odd thinking through what it means to do so. I think we should stick to one per map. Each of the buried objects should be clearly buried under whatever the local particle type is, not just "ash" always. Ask me question cards about this mod now
+
+typed, 2026-12-21, 6:44 PM PST, `S20261222T024416Z-3a25`; also in `art_and_look.md`
+
+### 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
+
+About: He had just finished walking the Pyrelands; cinderfall is its falling ash.
+
+> This place also needs the moving dunes heavy ash piling mechanics to make the ash storms make sense... cinderfall did not drop nearly as much ash as I was hoping.
+
+typed, 2026-12-21, 5:03 PM PST, `S20261222T010326Z-a1cf`; also in `biome_pyrelands.md`, `fire_smoke_and_ash.md`
+
+### 2026-12-20: shimmering hot air and cinders are loved; wind shows beside the weather
+
+> I LOVE the shimmering air over a heat source, the cinders from fires! That's amazing. But I really need the ability to induce wind direction and intensity for debugging purposes. IT's also a big deal with Ignition here, so it should be on the right as importantly as any weather condition or temperature. And add those debug abilities to "dial in" whatever wind we need. I wanted to test the fire movement, but it's never windy.
+
+typed, 2026-12-20, 10:33 PM PST, `S20261221T063356Z-b799`; also in `fire_smoke_and_ash.md`
 
 ### 2026-12-19: the pace of the dunes is tunable and slow
 
@@ -87,6 +506,118 @@ About: His pick on what deep drift may bury.
 > Plus corpses and wrecks
 
 as a design page recorded it, 2026-12-19, 12:00 PM PST, `concept:MovingDunes/WORDS:10.0`
+
+### 2026-12-19: the dunes show grid lines and blur, but the patterns read well
+
+> I see two games on Archmagi right now. One is Pyrelands, and one is Moving Dunes. For the moving dunes, I can give feedback right now that graphically it looks pretty awful: [Image #1] the dunes have discontinuities in them (coarse grid lines visible) and otherwise read as blurry and odd close up. But I do like the dune patterns overall, they read like dunes. (that feedback can be given to the agent in its message box). The other game is a Pyrelands run and it too seems to be doing something. Which of those two processes said it was ready for a human review?
+
+typed, 2026-12-19, 9:24 AM PST, `S20261219T172413Z-80a6`; also in `art_and_look.md`
+
+### 2026-12-15: hanging wires sag and move; violent wind blows things around
+
+> Yes, that new phone pic of the fallen wire is very promising. I would need to see it from all four looks NSEW to know if it now looks good, but I suspect so. I'd also like to re-see the moving wires hanging, to ensure they have some sag and differentiation as well as motion. It would be even better to see them in no wind and high wind conditions. That is part of the Ignition mod too: violent wind higher than regular values in the game that actually blow things around. I'm not sure that was ever properly specified, but it should be. Question card me on the judges, I need more context.
+
+typed, 2026-12-15, 8:18 AM PST, `S20261215T161854Z-17cb`; also in `cords_pipes_and_hoses.md`, `fire_smoke_and_ash.md`
+
+### 2026-12-05: Ignition 0.2.0 holds the handoffs, the ash storm and hot walls
+
+Asked: Ignition 0.2.0. Explosive Knockback and Pyrelands must hand their fire, smoke and ash work to Ignition, so Ignition's next version decides what they can build on. Measured tonight with Ignition and Pyrelands in one game: Ignition's fire already replaces the Pyrelands fire and runs about four times faster, but ash is kept twice, and a colonist under smoke weather gets two lung conditions. Already ruled by you, so not asked: Ignition takes soot, blast smoke, fire lit by a hot blast, and the firefoam sprayer. How much should Ignition 0.2.0 hold?
+
+> He picked: Move-in, storm and hot walls
+
+The option "Move-in, storm and hot walls" said: Why: take everything you already ruled for Ignition in one version. Adds, beyond the ash storm, stone walls that heat up behind a fierce fire and a map mark for where a fire started. Buys one big walk. Costs: the largest version, and the highest risk that Ignition sticks and holds the other mods.
+
+a card answer, 2026-12-05, 11:35 PM PST, `toolu_018i3Y6jqsrswjWdmiyyhLwz#1`; also in `fire_smoke_and_ash.md`
+
+### 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
+
+> Is it an optimization that causes Smoke to sit "unchanging" in visual appearance? It changes apperaance as it gets thicker,thinner, but otherwise it remains the same variation of a smoke cloud in each time over time. I assume you did that for CPU preservation? It would look better if it slowly changed as smoke clouds tend to do. I am also confused that the "black tar" smoke appears to overtake the rest of the greyer plume in columns B and C. Help me interpret that, or was I not supposed to let time advance in walk 2? I also noted that the whole map turned grey in hue after awhile in walk 2... was that in responce to the large fires? It says "forced weather" and "clear" so I was surprised to see a whole screen change without any indication. Without changing smoke, a solid unchanging plume of dense smoke reads as though it's actually ash or soot on the ground because it isn't moving or altering, even though it's dynamically being emitted from a source and then fading away...
+
+typed, 2026-12-05, 11:17 AM PST, `typed:a8332525:2590`; also in `fire_smoke_and_ash.md`, `art_and_look.md`
+
+### 2026-12-03: the wind is dynamic, and so must the mod be
+
+About: He was answering a report that the fire and smoke mod, Ignition, reads only a single wind from the map.
+
+> What precisely do you mean the mod only reads a single wind from the map? That's bullshit. The wind is dynamic and so must the mod be.
+
+typed, 2026-12-03, 12:42 PM PST, `typed:a48f770c:872`; also in `fire_smoke_and_ash.md`
+
+### 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+
+> YES, reading the wind! Windsocks, weather vanes... superb. Even wind turbines that turn into the wind. Gusts and lulls absolutely yes. It was always strange the wind in Rimworld was so laminar. Even have some eddies and swirls perhaps in later versions!
+> [...]
+> On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:a9cbeb40:764.)
+
+typed, 2026-12-01, 11:00 PM PST, `typed:a9cbeb40:764`; also in `fire_smoke_and_ash.md`, `art_and_look.md`, `creatures.md`
+
+### 2026-12-01: embers are always there; more wind means more embers and farther travel, no threshold
+
+Asked: Ignition is the fire, smoke and gas mod in design. You ruled that long embers (burning coals that the wind throws far ahead of a fire, over a firebreak) happen only in a visible extreme. The simulator swept 275 settings of wind strength and grass dryness and tested two rules for when that extreme starts; you have the three pick images. In both rules a prepared crew holds every ordinary running fire, and no ember crosses one step below the extreme. Only these two rules were swept, so a third rule needs a new sweep. Which rule starts the ember extreme?
+
+The options that he saw: (1) Wind and dryness together; (2) Two fixed limits
+
+> Let's be clear. Physics is physics. Extreme fire is just fire. Embers are just embers. The ember graphics should always be present. On a calm map they should just float almost straight up and then float back down again, sometimes 1 square away and start fires. This could even take the place of vanilla fire spreading and be tuned to be similar. When the Wind picks up though, more embers are produced, and they visibly arc downwind and land on things with a chance to ignite them. More fire, more embers, and farther travel. That's what it will look like the players. there's no "threshold" where it becomes "intense fire, embers appear!" we just need to tune it such that it behaves as we need. Same for the intense heat that's "pushed" by the wind in one direction or another, as you've already indicated. Real physics.
+
+a card answer, 2026-12-01, 10:16 PM PST, `toolu_01WLXMGdQkN8RWqcfakHDuwU#1`; also in `fire_smoke_and_ash.md`
+
+### 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
+
+About: He was answering five numbered questions on the design of Ignition, the fire and smoke mod; the questions are not in this record.
+
+> 1) drift in wind of course [Create a giant fan that makes local wind and can even ventilate corridors of gas!] 2) Ignition owns soot, explosive knockback uses it if it's loaded or ignores it (doesn't have it) if not 3) Yes, it BEGINS to bury plants like water. Only very small plants get covered, or very deep ash. 4) Explosive Knockback keeps what it has, but anything about smoke or lingering effects in the air go to Ignition (as well as lighting things on fire after a hot explosion washes past, unlike now) 5) If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something... [I'm not sure how much of this vanilla already does, but I suspect it might!]
+
+typed, 2026-12-01, 9:49 PM PST, `typed:c16a128a:791`; also in `fire_smoke_and_ash.md`, `technology_and_arms.md`
+
+### 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods
+
+About: He was speaking of the design of Ignition, the fire and smoke mod.
+
+> We also need to absorb ALL the many smoke, wind, and gas mentions throughout the other biomes and mods. That's a big part of this mod too... explosive knockback for example.
+
+typed, 2026-12-01, 8:41 PM PST, `typed:5dcf5082:1334`; also in `fire_smoke_and_ash.md`
+
+### 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+
+> The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:bb9e8350:1203.)
+
+typed, 2026-11-30, 8:32 PM PST, `typed:bb9e8350:1203`; also in `digging_water_and_pits.md`, `fire_smoke_and_ash.md`, `art_and_look.md`
+
+### 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+
+> But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:fa3376d3:816.)
+
+typed, 2026-11-30, 7:11 AM PST, `typed:fa3376d3:816`; also in `fire_smoke_and_ash.md`, `the_world.md`, `the_ship.md`
+
+### 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+
+> I also really like that the fountain shows the wind, the freeze temperature, and the colony water pressure. Drop the rainbow for now.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:02514baa:1323.)
+
+typed, 2026-11-30, 6:03 AM PST, `typed:02514baa:1323`; also in `digging_water_and_pits.md`, `cords_pipes_and_hoses.md`, `fire_smoke_and_ash.md`
+
+### 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
+
+> Next version I'd also like to watch an ash storm bury everything like snow.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:40fd7795:146.)
+
+typed, 2026-11-29, 5:40 PM PST, `typed:40fd7795:146`; also in `fire_smoke_and_ash.md`, `biome_pyrelands.md`
+
+### 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
+
+> Second observation: "The Burn is coming" event happened to occur during this walkthrough. That's awesome. It appeared at the edge of the map correctly. But it immediately was extinguished because the wind was blowing against it. So the Burn event needs to read the wind and have it approach from upwind or else it's a non-event, as a next version issue.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:f36dcd95:1065.)
+
+typed, 2026-11-29, 5:30 PM PST, `typed:f36dcd95:1065`; also in `biome_pyrelands.md`, `fire_smoke_and_ash.md`
 
 ### 2026-11-26: black rain fills a moat exactly as any heavy rain does
 
@@ -252,6 +783,38 @@ as the ledger recorded it, on the ticket CAULDRON_BIOME_FIX_DRY_STORM_LEFTOVER, 
 
 as the ledger recorded it, on the ticket SUMP_TAR_LIVING_SYSTEMS_1, 2026-10-18, 5:23 PM PST, `ledger:OWNER:1792369429752067759:ownerSaid`; also in `biome_the_sump.md`
 
+### 2026-10-16: blowing snow melts like water; it does not snow fuel
+
+> Blowing snow melts like water and rain yes. It doesn't snow fuel.
+
+as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS, 2026-10-16, 8:41 PM PST, `ledger:OWNER:1792208519162501196:ownerSaid`
+
+### 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+
+> Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation
+
+as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS, 2026-10-16, 8:35 PM PST, `ledger:OWNER:1792208116047391807:ownerSaid`; also in `biome_the_sump.md`, `biome_wastes.md`
+
+### 2026-10-16: rain counts for a few hours, shown by puddles
+
+About: Said of the explosive growth of plants.
+
+> OQ-9 after rain → A few hours, shown by puddles
+
+as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS, 2026-10-16, 8:28 PM PST, `ledger:OWNER:1792207701476367941:byCard`; also in `biomes_overview.md`
+
+### 2026-10-16: the Twilight Sea is a sea floor without rain
+
+> Twilight Sea is a sea floor... no rain.
+
+as the ledger recorded it, on the ticket TWILIGHT_SEA_FIX_IT_RAINS_UNDERWATER, 2026-10-16, 12:00 PM PST, `ledger:OWNER:1792177241295043368:ownerSaid`; also in `biome_twilight_sea.md`
+
+### 2026-10-12: a jungle with thick cables of web and big shade patches
+
+> Some silk carpet is ok but it should still look like a jungle with web shit through it. Thick powerful cables running through are the main portions with thinner local webs and the finer carpet where the spiders have “sites” they use. Webfall weather is cool. But the trees above should have shade canopy that produces areas of shade. This is true in the other jungle adjacent heavily vegetated biomes. Big shade patches. A bright sunlit regions should shine and be clearly visible.
+
+as the ledger recorded it, on the ticket WEBWORK_TERRAIN_WEATHER_PASS_1, 2026-10-12, 9:35 AM PST, `ledger:OWNER:1791822902873060194:ownerSaid`; also in `biome_webwork.md`, `biomes_overview.md`
+
 ### 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
 
 About: He speaks of deep sand.
@@ -289,6 +852,24 @@ as the ledger recorded it, on the ticket MOVING_DUNES_ENGINE_1, 2026-09-08, 7:34
 > The pyre land has no biome of its own. It should be self contained as you said. So lets make it self contained. Scorch fruit. Strange weather the lot. Ash that blows like snow. Cinderfall storms. Rapidly growing grass
 
 as the ledger recorded it, on the ticket PYRELANDS_SELF_CONTAINED_BIOME_1, 2026-09-08, 7:10 PM PST, `ledger:events:2026-09-09T02:10:09Z@6131:ownerSaid`; also in `biome_pyrelands.md`, `fire_smoke_and_ash.md`
+
+### 2026-09-02: what the light shield of the ship keeps out
+
+> Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Wastes/WORDS:22.0`; also in `the_ship.md`
+
+### 2026-09-01: animated steam rises from the river
+
+> could we add animated steam rising from the river? That is an amazing idea, file a ticket on that alone!
+
+as the ledger recorded it, on the ticket RIVER_STEAM_ANIMATION_1, 2026-09-01, 10:28 PM PST, `ledger:events:2026-09-02T05:28:16Z@3735:ownerSaid`; also in `biome_pyrelands.md`
+
+### 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+
+> Meaningful dust storms that damage structures and move light objects. Boiling water that burns you. Plants that visibly grow as you watch. Better desert like plants that are nasty and scraggly as compared to the strange rainbow plants we have now.
+
+as the ledger recorded it, on the ticket DUST_STORMS_DESTRUCTIVE_1, 2026-08-31, 10:43 AM PST, `ledger:events:2026-08-31T17:43:16Z@3386:ownerSaid`; also in `biomes_overview.md`, `biome_the_scald.md`
 
 ### date not recorded: the drift of the Blue Desert must go deep
 

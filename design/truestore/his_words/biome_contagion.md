@@ -1,6 +1,54 @@
 # His own words: The Contagion
 
-18 messages and card answers of the user, letter for letter, the newest first. `../biome_contagion.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+43 messages and card answers of the user, letter for letter, the newest first. `../biome_contagion.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 53: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
+- line 63: 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
+- line 75: 2026-12-26: the land shows red for wet, grey for shade, black for bare
+- line 85: 2026-12-26: a thirsty crew is infected on the second day
+- line 95: 2026-12-26: only deep water hides a body from the Burn
+- line 105: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
+- line 115: 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
+- line 125: 2026-12-25: no free water in the Contagion: distill it or bring it
+- line 133: 2026-12-25: the Contagion's ground is darker, because it is a volcanic mountain
+- line 141: 2026-12-25: the new Contagion maps are much better; pale tree approved
+- line 149: 2026-12-25: the Contagion needs real terrain: plants in patches, clusters round red pools
+- line 155: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
+- line 161: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
+- line 169: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
+- line 175: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+- line 181: 2026-12-22: Contagion: its creatures burst with infection, not acid
+- line 191: 2026-12-22: red waterfalls turn clear before they reach the jungle far below
+- line 197: 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
+- line 203: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
+- line 213: 2026-12-22: Contagion: shade is rare everywhere
+- line 223: 2026-12-22: Contagion: the three rites go
+- line 233: 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
+- line 245: 2026-12-22: Contagion: corpses do not become prints
+- line 255: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
+- line 265: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version
+- line 271: 2026-11-15: the Contagion return trip gives other useful tissue
+- line 277: 2026-11-15: the grown limb work moves to the next version
+- line 285: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
+- line 295: 2026-11-10: under the clear sky one dash is possible, at a cost
+- line 305: 2026-11-10: weather and body changes lead; expeditions are reasons to risk them
+- line 315: 2026-10-24: Contagion-stained mountains weep, for now only in look
+- line 321: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
+- line 327: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 335: 2026-10-15: at bloom time, stronger in burn, and by contact
+- line 343: 2026-10-15: things visibly sink and shake before a Burn
+- line 351: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
+- line 357: 2026-10-15: mulch from the Contagion is plain fertilizer only
+- line 363: 2026-10-15: it stops current mutations but does not protect later
+- line 371: 2026-10-08: the Contagion gets another creature
+- line 379: 2026-10-05: the shambles belong in the Rot, not the Contagion
+- line 387: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 393: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 399: 2026-09-12: the Contagion's effect on a body varies; half the time all bad
 
 ### 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
 
@@ -26,27 +74,183 @@ a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#1`; also
 
 ### 2026-12-26: the land shows red for wet, grey for shade, black for bare
 
-About: The option he picked on the look of the Contagion's new valley: yes, build this.
+Asked: Is this the look of the new valley?
 
-> The work goes on at once, and a crew can read the land from the ship: red means wet, grey means shade, black means bare. You see it in the game on the next walk.
+> He picked: Yes, build this.
+
+The option "Yes, build this." said: The work goes on at once, and a crew can read the land from the ship: red means wet, grey means shade, black means bare. You see it in the game on the next walk.
 
 as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:Contagion/ANSWERS:8.0`
 
 ### 2026-12-26: a thirsty crew is infected on the second day
 
-About: The option he picked on whether it is right that a thirsty crew is infected on the second day: keep it as it is.
+Asked: Is it right that a thirsty crew is infected on the second day?
 
-> The valley punishes a crew that came unprepared, and the story is remembered. A new player may lose people before the danger is understood.
+> He picked: Keep it as it is.
+
+The option "Keep it as it is." said: The valley punishes a crew that came unprepared, and the story is remembered. A new player may lose people before the danger is understood.
 
 as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:Contagion/ANSWERS:21.0`; also in `trade_fuel_and_water.md`
 
 ### 2026-12-26: only deep water hides a body from the Burn
 
-About: The option he picked on whether shallow water hides a person from the Burn: no, only deep water covers a body.
+Asked: Does shallow water hide a person from the Burn?
 
-> The Burn stays frightening, and people must run for a roof, a tree or a rock. Deep water does hide a person, but it changes whoever swallows it and drowns them in time.
+> He picked: No, only deep water covers a body.
+
+The option "No, only deep water covers a body." said: The Burn stays frightening, and people must run for a roof, a tree or a rock. Deep water does hide a person, but it changes whoever swallows it and drowns them in time.
 
 as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:Contagion/ANSWERS:15.0`
+
+### 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
+
+Asked: The game's letters and texts still call that tearing of the cloud "the Burn", although it no longer burns anyone. It does scorch the plants and heat the ground. What should the name be?
+
+> He picked: Keep "the Burn"
+
+The option "Keep "the Burn"" said: Why: it is short, and it pairs with "the Bloom", the name of the closed red storm. Buys: no text changes. Costs: a player may expect burn wounds. Your taste decides; I default to it because the plants really do burn.
+
+a card answer, 2026-12-25, 6:31 PM PST, `toolu_01E4cYRduexVhLdJzqgMsqir#3`; also in `voice_of_the_texts.md`
+
+### 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
+
+Asked: In Contagion, the red storm cloud sometimes tears open and white sun hits the whole valley. It used to burn people; now it only heats them. Measured: staying in the open for one whole opening brings a person about a tenth of the way to heatstroke, and the heat does not fade in the valley's air, so several openings add up. Is that enough to make a crew fear it?
+
+The options that he saw: (1) Make one opening hurt; (2) Keep it slow; (3) Heat plus a second cost
+
+> The second cost is UV. This is now high altitude on the most direct sun on the planet, so that's where the "it burns you" comes from. Not nearly as badly as it burns the Contagion creatures, but it burns you. Extreme sunburn.
+
+a card answer, 2026-12-25, 6:31 PM PST, `toolu_01E4cYRduexVhLdJzqgMsqir#2`; also in `the_world.md`
+
+### 2026-12-25: no free water in the Contagion: distill it or bring it
+
+About: He was answering whether clean water at the Contagion landing should be free or earned.
+
+> No free water. Gotta distill it or bring it.
+
+typed, 2026-12-25, 8:52 AM PST, `S20261225T165229Z-edcb`; also in `trade_fuel_and_water.md`
+
+### 2026-12-25: the Contagion's ground is darker, because it is a volcanic mountain
+
+About: He was taking back his word that beige ground is fine on the new Contagion maps.
+
+> I take it back. This is a volcanic mountain, so a dakrer ground would do better
+
+typed, 2026-12-25, 8:42 AM PST, `S20261225T164235Z-755d`; also in `art_and_look.md`
+
+### 2026-12-25: the new Contagion maps are much better; pale tree approved
+
+About: He was judging the new Contagion maps: 1 was a pale tree on dry rock on about one map in three, 2 was whether the dry, shaded strip under the sunward wall is a fair place to hide when the cloud opens, and beige was the ground's colour.
+
+> 1 pale tree: yes. 2: yes. YES I like your maps much better. Sure biege is fine.
+
+typed, 2026-12-25, 8:42 AM PST, `S20261225T164211Z-7e92`
+
+### 2026-12-25: the Contagion needs real terrain: plants in patches, clusters round red pools
+
+> [Image #12] I'm noticing that this place doesn't look like a biome. It looks like a random scattering of various plants and objects. We need to significantly change the generator so it makes "terrain." the same kind of plant should occur in patches like real plants grow. More plants should cluster around red slime pools, while a few strange plants only occur far from the red slime against rocks or mountainside or walls. Things like that. Please do a design pass on the map generator to make a realistic ecosystem portrayal here.
+
+typed, 2026-12-25, 7:35 AM PST, `S20261225T153515Z-66b2`
+
+### 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
+
+> Your text should not say "a helix subeam stops it" and things like that. It should read instead "Intense sunlight burns it out but leaves the changes in place." There's a few places this needs to be changed. The Helix sunbeam is indeed a tech device to do this wherever you are (if you need to do it on this map say, on command), though just being in any direct sun biome with very strong sunlight will do it as well otherwise (hence why the contagion doesn't spread)
+
+typed, 2026-12-25, 7:30 AM PST, `S20261225T153033Z-c654`; also in `voice_of_the_texts.md`, `technology_and_arms.md`
+
+### 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
+
+About: He was on the Contagion walk, where the red cloud opens and lets the sun through.
+
+> So the harmful sun of a cloud opening here should be nothing more than the natural consequences of DirectSun, beefed up a little because of the altitude. The two need to be brought together into harmony. And not just big plants for huge things, big animals too.
+
+typed, 2026-12-25, 7:28 AM PST, `S20261225T152831Z-f109`; also in `the_world.md`, `art_and_look.md`
+
+### 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
+
+> The rattlegrope starting shaking because of the impending cloudburst. But all of them across the map started rocking in strange unison like an ocean wave, with each one occasionally vibrating. Wierd effect, not good. Instead, each one should just rattle where it sits. No big swelling ocean wave. The smaller rattle motion is ok. I think every biome tester map should just have Huge Things from now on, ok? It's fundamental to Baroque Biomes. (still walking)
+
+typed, 2026-12-25, 7:26 AM PST, `S20261225T152616Z-1706`; also in `art_and_look.md`, `biomes_overview.md`
+
+### 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+
+> Read how the Assailants turned into the Contagion, the Rot, the Horrors on the nightside
+
+typed, 2026-12-24, 9:25 PM PST, `S20261225T052513Z-e75d`; also in `deep_history.md`, `biome_the_rot.md`
+
+### 2026-12-22: Contagion: its creatures burst with infection, not acid
+
+Asked: Contagion, the red valley: you ruled that its red slime is alive, not acid. Three of its native creatures still burst into acid when they are killed, and one of them also strikes with a burning lash. What should their bodies do to someone standing close?
+
+> He picked: Infect, not burn
+
+The option "Infect, not burn" said: Why: one rule for the whole valley, where everything red is alive and wants in. A burst seeds the infection in anyone near. Buys dread and a reason to kill from afar. Cost: harsher than acid over time, so it needs a clear warning. My pick: it follows your slime ruling.
+
+a card answer, 2026-12-22, 10:27 PM PST, `toolu_01PH7wxx7mZdTVGfbJuivQe4#1`; also in `creatures.md`
+
+### 2026-12-22: red waterfalls turn clear before they reach the jungle far below
+
+> Please confirm that you can access the lore docs that describe all of this, including the red waterfalls that turn clear by the time they reach the jungle far below. That should be associated with the mod.
+
+typed, 2026-12-22, 8:51 PM PST, `S20261223T045125Z-8c72`
+
+### 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
+
+> The red slime should not burn with acid. It isn't acidic at all. It is violently biologically active and infests the person at the genetic level, mutating them and converting them steadily into part of the Bioweapon (see lore) but in a random way that's drifted over the years so it's far too active, too fast mutating, and uncontrolled/ineffective as a weapon of war anymore. That's the red slime. It is cleansed when exposed to bright sunlight for any significant duration, hence it can only exist in sealed containers or under the perpetual stormclouds of the Contagion's tall mountain sites.
+
+typed, 2026-12-22, 8:46 PM PST, `S20261223T044643Z-2cac`; also in `deep_history.md`
+
+### 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
+
+Asked: Contagion is the diseased biome with red pools. The game cannot colour its own water red, so the pools are painted ground that acts like water: they wet people, slow them and can be drunk. They lie still, with slow bubble rings. Should they move like real water?
+
+The options that he saw: (1) Still, thick and bubbling; (2) Flow like the game's water; (3) Still, with a slow sheen
+
+> What are you talking about? We have blood in FlowWorks as a liquid type that looks red. This should just be red slime like that, right?
+
+a card answer, 2026-12-22, 8:41 PM PST, `toolu_014NgpvyN7NWy5GPdWbdQK5F#3`; also in `digging_water_and_pits.md`, `art_and_look.md`
+
+### 2026-12-22: Contagion: shade is rare everywhere
+
+Asked: THE CONTAGION, SHADE. Direct light there burns people, and a dash between patches of shade is the core of the place. At first, trees stood so close that nobody could ever go too far. The builder thinned them into groves and added wide bare stone flats, about a sixth of the valley floor, that must be crossed in the open. How rare should shade be?
+
+> He picked: Shade is rare everywhere
+
+The option "Shade is rare everywhere" said: Why: every trip outside should be a plan. Buys dread on each step. Costs daily work: farming, hauling and building in the open become very hard.
+
+a card answer, 2026-12-22, 2:57 PM PST, `toolu_011b58pDjnTj31teJKi9hGwx#2`
+
+### 2026-12-22: Contagion: the three rites go
+
+Asked: Traders, places and rites of the Contagion. The Helix are the scientists who study it. Which of these should go OFF?
+
+> He picked: Three rites
+
+The option "Three rites" said: The Kept Mistake, the Sunning and the Unfinished Laid Down. You marked them for later on Oct 23. Off: they leave this list. Lost: a ceremony for a half-made creature.
+
+a card answer, 2026-12-22, 7:47 AM PST, `toolu_01Cyin1eDvJQLZRwk7qcvdZe#3`; also in `nine_gods.md`
+
+### 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
+
+Asked: Tools and useful stuff from the Contagion. Which of these should go OFF?
+
+> He picked: Flesh fertilizer and rich soil, Tapping water from animals
+
+The option "Flesh fertilizer and rich soil" said: Mulch and seed-fists make the best farm soil. Built. Off: dead flesh leaves only a stain. You said "Jawa don't farm". Lost: a use for the mess.
+
+The option "Tapping water from animals" said: Drain red water from a sloshbelly, then let the sun clean it. Off: no water from here. Lost: a disgusting way to survive.
+
+a card answer, 2026-12-22, 7:47 AM PST, `toolu_01Cyin1eDvJQLZRwk7qcvdZe#2`; also in `trade_fuel_and_water.md`
+
+### 2026-12-22: Contagion: corpses do not become prints
+
+Asked: THE CONTAGION (15 of 23): a red valley of living flesh under a storm that never stops, until the sky tears open and the sun burns everything. The storm, the Burn, the half-made monsters, the eyed trees, the false shelter and growing matched organs all stay. A tick means OFF. Which grown body parts and big flesh ideas should go OFF?
+
+> He picked: Corpses that become prints
+
+The option "Corpses that become prints" said: A dead body slowly flattens to a skin, then a print that you can sample. Off: bodies just rot. Lost: a very creepy picture on the ground.
+
+a card answer, 2026-12-22, 7:47 AM PST, `toolu_01Cyin1eDvJQLZRwk7qcvdZe#1`
 
 ### 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
 
@@ -127,6 +331,58 @@ About: He was answering what drinking slime does to a person.
 > Much worse. Red is Contagion: full mutation exposure right away. Green is full exposure to the absorption rules from that biome. White infects you with the Rot spores. Yellow is just nausea and vomiting.
 
 as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT, 2026-10-17, 10:14 AM PST, `ledger:OWNER:1792257251116472141:ownerSaid`; also in `trade_fuel_and_water.md`, `biome_gelatinous_slime.md`, `biome_the_rot.md`
+
+### 2026-10-15: at bloom time, stronger in burn, and by contact
+
+About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; it is not recorded what he was answering, a Burn belongs to the Contagion.
+
+> Bloom time, stronger in burn, and contact.
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 6:31 PM PST, `ledger:OWNER:1792114303556704085:ownerSaid`
+
+### 2026-10-15: things visibly sink and shake before a Burn
+
+About: A Burn is the time when the sky over the Contagion opens to the sun.
+
+> Build the visible Burn tell motion → Build the visible sink and shake
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:44 PM PST, `ledger:OWNER:1792111466528104188:byCard`
+
+### 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
+
+> Who sells the Cloud Repulsor and Sunbeam → Quests plus a visiting Helix trader
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:44 PM PST, `ledger:OWNER:1792111465613572070:byCard`; also in `factions.md`, `technology_and_arms.md`
+
+### 2026-10-15: mulch from the Contagion is plain fertilizer only
+
+> Contagion mulch scope → Plain fertilizer only
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:44 PM PST, `ledger:OWNER:1792111464689406295:byCard`
+
+### 2026-10-15: it stops current mutations but does not protect later
+
+About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; mutations belong to the Contagion.
+
+> Stops current mutations. No protection if you get exposed again later.
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108482178656968:ownerSaid`
+
+### 2026-10-08: the Contagion gets another creature
+
+About: Said of a watcher for the Contagion.
+
+> Of course it can get another creature. Just make one.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Watchers/WORDS:28.0`; also in `creatures.md`
+
+### 2026-10-05: the shambles belong in the Rot, not the Contagion
+
+About: Said of the shambles, which stood in the Contagion.
+
+> this belongs in the Rot, not here.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `concept:Contagion/WORDS:25.0`; also in `biome_the_rot.md`
 
 ### 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
 

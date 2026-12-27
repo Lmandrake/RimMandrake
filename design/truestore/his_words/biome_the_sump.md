@@ -1,6 +1,42 @@
 # His own words: The Sump
 
-9 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+22 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+
+Asked: The Sump's rites and leftovers. Which of these should go OFF?
+
+> He picked: Two tar rites, Re-paving the Ashfall Road
+
+The option "Two tar rites" said: Mob'Unloo's Price and the Sinking. You marked both for later on Oct 23. Off: they leave this biome's list. Lost: a ceremony for giving things to the tar.
+
+The option "Re-paving the Ashfall Road" said: A road-building job using tar. Off: a crew with a ship needs no road. Lost: a big campaign errand.
+
+a card answer, 2026-12-22, 7:16 AM PST, `toolu_01XmLUgcMvv72ExRcd9KfYWF#3`; also in `nine_gods.md`
+
+### 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
+
+Asked: Walking around the Sump. Which of these should go OFF?
+
+> He picked: Slipping on tar glass, Special duckboards, Two Jawa stuck in one hole
+
+The option "Slipping on tar glass" said: Cooled tar turns to glass, and people fall on it at random. Off: the glass is just ground. Lost: some harmless slapstick.
+
+The option "Special duckboards" said: A walkway made for tar. Off: plain wood floor already does the job. Lost: the look of a proper swamp path.
+
+The option "Two Jawa stuck in one hole" said: An idea from September: someone sinks, and the rescuer sinks too. Off: only the simple false floor stays. Lost: the best joke in the tar, which still has to be built.
+
+a card answer, 2026-12-22, 7:16 AM PST, `toolu_01XmLUgcMvv72ExRcd9KfYWF#2`
+
+### 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
+
+Asked: The Sump's tar gas and tar storage. Which of these should go OFF?
+
+> He picked: Flames that teach
+
+The option "Flames that teach" said: Watching a natural flame or geyser teaches the tar gas craft, as you ruled on Sep 24. Off: normal research only. Lost: a discovery made by looking.
+
+a card answer, 2026-12-22, 7:16 AM PST, `toolu_01XmLUgcMvv72ExRcd9KfYWF#1`
 
 ### 2026-11-20: the Sump's signature is the tar burden, not the dig
 
@@ -63,6 +99,76 @@ as the ledger recorded it, on the ticket SUMP_TAR_LIVING_SYSTEMS_1, 2026-10-18, 
 > Flowworks supports tar rain but campaign does not. The biome itself does except for the campaign. Correct.
 
 as the ledger recorded it, on the ticket SUMP_TAR_LIVING_SYSTEMS_1, 2026-10-18, 5:23 PM PST, `ledger:OWNER:1792369429752067759:ownerSaid`; also in `weather_and_moving_sand.md`
+
+### 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+
+> Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation
+
+as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS, 2026-10-16, 8:35 PM PST, `ledger:OWNER:1792208116047391807:ownerSaid`; also in `weather_and_moving_sand.md`, `biome_wastes.md`
+
+### 2026-10-02: the rite does not reduce heat, it delays the Empire
+
+About: Said of the sinking rite at the tar of the Sump.
+
+> We already ruled this I thought. It doesn't actually reduce heat, it just pushes the next Imperial probe or raid away x5
+
+as the ledger recorded it, on the ticket SUMP_SINKING_RITE_BUILD_1, 2026-10-02, 6:26 AM PST, `ledger:OWNER:1790947604559290840:ownerSaid`; also in `nine_gods.md`, `factions.md`
+
+### 2026-10-02: solvent thrown into the pit wakes the beast in rage
+
+About: Said of the tar pit of the Sump.
+
+> Oh! Throwing solvent into the pit should INSTANTLY wake the beast in Manhunter
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-02, 6:08 AM PST, `ledger:OWNER:1790946483826463687:ownerSaid`; also in `creatures.md`
+
+### 2026-10-02: the forgetting vault should work for almost anything you own
+
+About: Said of an idea for the Sump with the name Vault forgets.
+
+> I like Vault forgets, but it should be true about almost anything you own
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-02, 6:08 AM PST, `ledger:OWNER:1790946483313009307:ownerSaid`
+
+### 2026-10-01: ideas come close; a player on this map must care
+
+About: Said of ideas for the Sump; the ideas are not recorded here.
+
+> These are all really poignant, but they're just not hitting. But so close! Try again, and try to make it something a player on THIS map would care about.
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:37 PM PST, `ledger:OWNER:2026-10-02T05:37:50Z@181:ownerSaid`
+
+### 2026-10-01: it holds off the Empire five times longer on this map
+
+About: Said of a rite at the tar of the Sump, choosing the third of some options.
+
+> (3) but it effectively holds off the Empire for x5 the normal time on this map
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:37 PM PST, `ledger:OWNER:2026-10-02T05:37:49Z@180:ownerSaid`; also in `factions.md`, `nine_gods.md`
+
+### 2026-10-01: two tar rites: one lowers heat, one harms someone else
+
+> I could see two rites here. Throwing one thing in the tar of value lowers heat, erases ownership as part of RimProperty (perhaps of something you still keep...), and lowers raid frequency. Whereas throwing in one good thing and one hated effigy to Mob'Unloo brings about unfortunate consequences on someone else, paid for by you.
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:37 PM PST, `ledger:OWNER:2026-10-02T05:37:49Z@179:ownerSaid`; also in `nine_gods.md`
+
+### 2026-10-01: the tribe tosses a treasure and a hated effigy into tar
+
+> There should be a rite where the tribe tosses an object of value as sacrifice into the tar, as well as an effigy of something hated. If it's the Empire, it might reduce the current heat level. If it's one of the factions, perhaps some of their members when next seen appear covered in tar. You should keep going on these ideas and flesh them out more.
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:02 PM PST, `ledger:OWNER:2026-10-02T05:02:04Z@178:ownerSaid`; also in `nine_gods.md`, `factions.md`
+
+### 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
+
+> I love the Blackline Capstan. Model it after the Lasso already built in the game (pulls people towards you, weirdly nonphysical since it doesn't move you at all. But if that mechanic is attached to a turret, it makes complete sense and is awesome. Remove lasso's from the game, but keep this)
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:01 PM PST, `ledger:OWNER:2026-10-02T05:01:21Z@177:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
+
+> Move it all into the free mod that is now part of the Baroque Biomes mod
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:01 PM PST, `ledger:OWNER:2026-10-02T05:01:20Z@176:ownerSaid`
 
 ### 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
 

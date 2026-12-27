@@ -1,6 +1,12 @@
 # His own words: The Auroral Umbra
 
-4 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+6 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
+
+> Whoa! The ice hunters on the sleeping ice were pretty trippy... I liked the little cracks along the ice, then they appeared and took it out. I think you need a bit more animation to show them coming up, then going down again so they don't "appear" and "disappear" quite so abruptly, but nice! Similar,y the aurora is a nice first attempt, but it doesn't read aurora, it reads shifting caustics or something... something nondynamic. Make it actually wavy auroral patterns like a real aurora please. (still walking)
+
+typed, 2026-12-24, 9:36 PM PST, `S20261225T053643Z-0b7a`; also in `biome_sleeping_ice.md`, `creatures.md`, `art_and_look.md`
 
 ### 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
 
@@ -27,3 +33,11 @@ as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026
 > How should this frozen biome be settled? → Back to Umbra, dark: totally dark except for the aurora; call it the Auroral Umbra; precipitation from the original concept sheet's phase ruling
 
 as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026-10-19, 9:14 PM PST, `ledger:OWNER:1792469659376786222:byCard`
+
+### 2026-08-30: yes to the frozen flesh dungeon of the Assailants
+
+About: Said of the plan for a frozen complex deep in the Umbra, which opens only by a thaw.
+
+> All of this! :)
+
+as the ledger recorded it, on the ticket ASSAILANT_DUNGEON_BUILD_1, 2026-08-30, 9:17 AM PST, `ledger:events:2026-08-30T16:17:59Z@3097:ownerSaid`; also in `deep_history.md`, `the_story.md`

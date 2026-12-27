@@ -1,6 +1,36 @@
 # His own words: The Long Shade
 
-18 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+25 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 35: 2026-12-23: the mod alone gets a plain dead hauler
+- line 43: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+- line 53: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
+- line 65: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
+- line 75: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
+- line 85: 2026-11-10: the colony may negotiate with the clan to keep the crawler
+- line 95: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
+- line 105: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 113: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
+- line 119: 2026-09-29: some shady spots may not be natural
+- line 127: 2026-09-29: strict dashing animals and a more interesting shade
+- line 135: 2026-09-29: the tazzok should be more red
+- line 143: 2026-09-29: the vrekka should be a bit darker
+- line 151: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 159: 2026-09-29: the maidenbloom is tinted a little greener
+- line 167: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
+- line 175: 2026-09-29: leave the belief idea of the Long Shade for now
+- line 183: 2026-09-29: no sundial line and no farm on the horizon
+- line 191: 2026-09-29: the sound of heat follows the camera
+- line 197: 2026-09-29: the Long Shade has a perpetual golden sunset
+- line 203: 2026-09-29: sun and shade follow geometry alone, no heat per biome
+- line 209: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
+- line 215: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 223: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 231: date not recorded: parasols, shade tents and shield generators cast real shade
 
 ### 2026-12-23: the mod alone gets a plain dead hauler
 
@@ -9,6 +39,28 @@ About: His pick on the wreck of the Long Shade: the campaign swaps in the sandcr
 > Yes, a plain hauler
 
 as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:LongShade/ANSWERS:4.0`; also in `the_story.md`
+
+### 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+
+Asked: Rites and stories of the Long Shade. Which of these should go OFF?
+
+> He picked: Two found rites
+
+The option "Two found rites" said: The Shade Tithe and the Shadow Walk. You marked them for later on Oct 23. Off: they leave this list. Lost: a ceremony for walking under the giant.
+
+a card answer, 2026-12-22, 8:07 AM PST, `toolu_019ZypikCwQsE9N6nsKksjVP#2`; also in `nine_gods.md`
+
+### 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
+
+Asked: Tools, sky and learning in the Long Shade. Which of these should go OFF?
+
+> He picked: Smoke haze, Learning shade tricks from animals
+
+The option "Smoke haze" said: Far fires dim the sun and make shadows longer. Built. Ignition already makes smoke. Off: the sky stays clear. Lost: a strange day when shade grows.
+
+The option "Learning shade tricks from animals" said: Watch the animals to unlock shade gear. Off: normal research. Lost: a lesson from nature, but a slow and hidden one.
+
+a card answer, 2026-12-22, 8:07 AM PST, `toolu_019ZypikCwQsE9N6nsKksjVP#1`; also in `fire_smoke_and_ash.md`
 
 ### 2026-11-22: the Long Shade's draw is black chitin and the shade mast
 
@@ -63,6 +115,46 @@ a card answer, 2026-11-10, 12:14 PM PST, `toolu_01NbKhQaViQC9ZC5fMCYZCSk#1`; als
 > Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't cast yourself.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:LongShade/WORDS:6.0`
+
+### 2026-09-29: some shady spots may not be natural
+
+About: Said of the Long Shade.
+
+> Maybe some of those shady spots aren't so natural after all?
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:LongShade/WORDS:8.0`
+
+### 2026-09-29: strict dashing animals and a more interesting shade
+
+About: His verdict on the Long Shade as a place.
+
+> It's ok... but a tad boring unless we get really strict about the dashing animal behavior. If we can do that it's quite interesting. But the shade should be more interesting. That's where everything's hanging out.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:LongShade/WORDS:7.0`
+
+### 2026-09-29: the tazzok should be more red
+
+About: Said of the picture of the tazzok of the Long Shade.
+
+> Tint this more red
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:LongShade/WORDS:32.4`; also in `art_and_look.md`
+
+### 2026-09-29: the vrekka should be a bit darker
+
+About: Said of the picture of the vrekka of the Long Shade.
+
+> Tint it a bit darker please.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:LongShade/WORDS:32.3`; also in `art_and_look.md`
+
+### 2026-09-29: the skiralim keeps its art and gets a new description
+
+About: Said of the picture of the skiralim, an animal of the Long Shade.
+
+> Keep art, redo description based on image.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:LongShade/WORDS:32.2`; also in `art_and_look.md`, `voice_of_the_texts.md`
 
 ### 2026-09-29: the maidenbloom is tinted a little greener
 

@@ -1,6 +1,76 @@
 # His own words: The Cauldron
 
-8 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+20 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
+
+Asked: THE CAULDRON, THE AIR. As you ruled earlier, the open air there burns an unsuited person a little, about six times a day. A sealed suit or a roof stops it. New in this build: a burn on the face or hands can leave a permanent scar. So a crew that works outside unsuited for a season will collect scars. How harsh should ordinary air be?
+
+> He picked: Burns and scars, as built
+
+The option "Burns and scars, as built" said: Why: suits become the normal work wear, so the place changes how you live. Buys a real reason to make or buy suits. Costs lasting harm to crews that arrive without them. Recommended because it follows your ruling.
+
+a card answer, 2026-12-22, 2:51 PM PST, `toolu_013ewge8wK9aV7bNqNPXGoxq#3`
+
+### 2026-12-22: Cauldron: recolour the plants, keep the trees
+
+Asked: THE CAULDRON, RECOLOUR. This is the picture you just looked at: in each pair of rows, your kept art is on top and the recolour is below. The Cauldron's written aim says nothing there is green and the trunks are pale, but some art you kept was green or dark brown. The builder changed colours, and also trimmed the loose metal flecks around two trees so they sit on the trunk. In dewfall, four of the plants still flare green, as you ruled earlier. The originals are saved. Which version goes in the game?
+
+> He picked: Recolour the plants, keep the trees
+
+The option "Recolour the plants, keep the trees" said: Why: the green leaves are the clearest break with the aim, while the dark twisted trees may be art you love. Buys back the brown trunks and the gold tree. Costs pale trunks, so the trees may sink into the dark ground.
+
+a card answer, 2026-12-22, 2:51 PM PST, `toolu_013ewge8wK9aV7bNqNPXGoxq#1`; also in `art_and_look.md`
+
+### 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+
+Asked: Rites, bottles and big ideas of the Cauldron. Which of these should go OFF?
+
+> He picked: Rites and Oomo's shrine, The Engine Below
+
+The option "Rites and Oomo's shrine" said: The Capping, the Engine Hour, the Filtered Cup and a shrine. You marked them all for later. Off: they leave this list. Lost: a prayer to a breathing ground.
+
+The option "The Engine Below" said: A deep machine makes the ground breathe, and you learn its rhythm by ear. An idea. Off: the ground breathes with no reason given. Lost: a mystery under your feet.
+
+a card answer, 2026-12-22, 8:01 AM PST, `toolu_019jnTAduA5fdVT5DgRtqCUK#3`; also in `nine_gods.md`
+
+### 2026-12-22: Cauldron: no flowers that show a vent's mood
+
+Asked: Plants and small effects in the Cauldron. Which of these should go OFF?
+
+> He picked: Flowers that show a vent's mood
+
+The option "Flowers that show a vent's mood" said: Rings of flowers change before a vent blows. An idea. Off: the puffs of gas already warn you. Lost: a garden you can read.
+
+a card answer, 2026-12-22, 8:01 AM PST, `toolu_019jnTAduA5fdVT5DgRtqCUK#2`; also in `geysers_and_vents.md`
+
+### 2026-12-22: Cauldron: the water filter factory goes
+
+Asked: Machines of the Cauldron. Which of these should go OFF?
+
+> He picked: Water filter factory
+
+The option "Water filter factory" said: Study a ruined rig, then build a big filter for the bad water. Built. The ruin goes too. Off: bring clean water. Lost: a way to live here for a long time.
+
+a card answer, 2026-12-22, 8:01 AM PST, `toolu_019jnTAduA5fdVT5DgRtqCUK#1`; also in `trade_fuel_and_water.md`
+
+### 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+
+Asked: THE LANTERN DEEPS (1 of 23): the glowing cave where your own lamp calls the hunter. The lamp, the hunter moth, the walking dead suits, the peaceful suit and the blue stone all stay. These four cave animals each have a small extra trick. The trick is built, and the animal stays without it. Which tricks do you want switched OFF?
+
+The options that he saw: (1) Lamp-dimming vermin; (2) Fire-smothering animal; (3) Battery-draining animal; (4) Burning slime trail
+
+> Lamp-dimming vermin (Recommended), Move Burning slime trail trick to Cauldron
+
+The option "Lamp-dimming vermin" said: The sipper slowly crusts over your lamps. Off: no slow annoyance that few players would trace to its cause. Lost: a second pressure on your light, in a cave that is all about light.
+
+a card answer, 2026-12-22, 6:28 AM PST, `toolu_01KYcVmArRyQUeJQza8mdESE#1`; also in `biome_lantern_deeps.md`, `creatures.md`
+
+### 2026-12-06: both repaired Cauldron soils are approved
+
+> Approve both cauldron soil repaired versions.
+
+typed, 2026-12-06, 9:19 AM PST, `typed:7cc393de:1195`; also in `art_and_look.md`
 
 ### 2026-11-11: our existing gases explode; remember the gas in the Cauldron
 
@@ -55,6 +125,42 @@ as the ledger recorded it, on the ticket RHOSSAK_MIGRATE_ROOTS_TAKE_HOLD, 2026-1
 > Dry thunderstorms are welcome in the cauldron. There is a roiling perpetual storm cloud in the sky there.
 
 as the ledger recorded it, on the ticket CAULDRON_BIOME_FIX_DRY_STORM_LEFTOVER, 2026-10-18, 5:47 PM PST, `ledger:OWNER:1792370870264139349:ownerSaid`; also in `weather_and_moving_sand.md`
+
+### 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
+
+> Keep it for a Cauldron creature. Add firespit to something in the Cauldron that needs some pizzaz.
+
+as the ledger recorded it, on the ticket FIRESPIT_EXPLAIN_BEFORE_JUDGING, 2026-10-16, 7:36 AM PST, `ledger:OWNER:1792161415424935554:ownerSaid`; also in `creatures.md`
+
+### 2026-10-15: vent gas is a new gas type that burns
+
+> How should vent gas burn → A brand-new gas type
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 6:31 PM PST, `ledger:OWNER:1792114302644040420:byCard`; also in `geysers_and_vents.md`, `fire_smoke_and_ash.md`
+
+### 2026-10-15: everything except the Seismometer, he dislikes that idea
+
+About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; it is not recorded for which of them.
+
+> Everything except the Seismometer. I don't like that idea.
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:44 PM PST, `ledger:OWNER:1792111463695647001:ownerSaid`
+
+### 2026-10-15: the Cauldron falters about an hour before it blooms
+
+About: The falter is the drop in the breath of the vents that warns of a bloom.
+
+> Cauldron falter warning length → About one in-game hour
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108481222070856:byCard`; also in `geysers_and_vents.md`
+
+### 2026-10-15: drifting gas clouds plus the gas system of the base game
+
+About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; it is not recorded for which, gas fits the Cauldron.
+
+> Drifting gas clouds plus the native gas system already built into rimworld
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108480288682934:ownerSaid`; also in `geysers_and_vents.md`
 
 ### date not recorded: sealed suits protect people in the Cauldron
 

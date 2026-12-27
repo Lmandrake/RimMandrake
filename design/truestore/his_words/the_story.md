@@ -1,46 +1,91 @@
 # His own words: The story, from the theft on
 
-35 messages and card answers of the user, letter for letter, the newest first. `../the_story.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+80 messages and card answers of the user, letter for letter, the newest first. `../the_story.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 45: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
-- line 55: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
-- line 65: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
-- line 75: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
-- line 85: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
-- line 95: 2026-12-26: the Sun Cage was a hospital that became a prison
-- line 103: 2026-12-24: the skulls of five people lie in the rows
-- line 111: 2026-12-23: the mod alone gets a plain dead hauler
-- line 119: 2026-12-23: if you take the Hutt town, another Hutt moves in
-- line 127: 2026-12-23: the farmers believe you until you are found out
-- line 135: 2026-12-23: the last battle is fought where the droid line stands
-- line 143: 2026-12-22: thieves enter by debt or because everyone's coin is good
-- line 151: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 157: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
-- line 163: 2026-10-19: the derelict gene lab is an ordinary world mutator
-- line 171: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
-- line 177: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 183: 2026-10-10: stealing the droid cores feels like a violation
-- line 191: 2026-09-26: it is ship or nothing
-- line 199: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
-- line 205: 2026-09-20: the player did not fall from space
-- line 213: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
-- line 219: 2026-09-12: a scene that first told only aliveness and scale
-- line 227: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
-- line 233: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
-- line 239: 2026-09-10: the scavenger events ship without the rescue event
-- line 247: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
-- line 255: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
-- line 261: 2026-09-07: the dark tower in the volcanic lake near the Scald
-- line 267: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 273: 2026-09-06: the ancient ruins mod with its mall maps likely goes
-- line 279: 2026-09-06: the plot shows the player the canyon flood at least once
-- line 287: 2026-09-02: a bad rumour must still lead to something fun
-- line 295: 2026-08-20: people who die while you are away are forgotten
-- line 303: date not recorded: some of the kyber is donated to the cause
+- line 90: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
+- line 100: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
+- line 110: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
+- line 120: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
+- line 130: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
+- line 140: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
+- line 146: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+- line 154: 2026-12-24: a four way conflict on the map, with the players choosing sides
+- line 162: 2026-12-24: woken war children return to take the Utinni; the Helix help
+- line 168: 2026-12-24: rejected: a builder place dies when its heart is taken
+- line 178: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 188: 2026-12-24: the descent is a setting where Archon shows its true power
+- line 196: 2026-12-24: the descent under the mine is bizarre: what is its point?
+- line 204: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
+- line 214: 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
+- line 224: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
+- line 230: 2026-12-24: the Forge tower is the Spire; many ways off the planet
+- line 240: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
+- line 250: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
+- line 260: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
+- line 270: 2026-12-24: shut off the base game's ancient things and make our own places
+- line 280: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 290: 2026-12-24: the skulls of five people lie in the rows
+- line 300: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
+- line 308: 2026-12-23: the mod alone gets a plain dead hauler
+- line 316: 2026-12-23: if you take the Hutt town, another Hutt moves in
+- line 324: 2026-12-23: the farmers believe you until you are found out
+- line 332: 2026-12-23: the last battle is fought where the droid line stands
+- line 340: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
+- line 352: 2026-12-22: the Hutt town admits you: you owe them, coin is good
+- line 362: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
+- line 372: 2026-12-22: thieves enter by debt or because everyone's coin is good
+- line 380: 2026-12-22: the first flight reaches 40 tiles, seven biomes
+- line 390: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
+- line 400: 2026-12-22: a hood removes the Jawa daylight mood penalty
+- line 410: 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
+- line 420: 2026-12-21: you were never meant to stay on the first map
+- line 436: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 446: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them
+- line 456: 2026-12-01: the pale tree gives no Force ability in the first version
+- line 466: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 472: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
+- line 478: 2026-10-19: the derelict gene lab is an ordinary world mutator
+- line 486: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
+- line 492: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 498: 2026-10-10: one building in the mountains, visible from the Scald's great lake
+- line 506: 2026-10-10: stealing the droid cores feels like a violation
+- line 514: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
+- line 522: 2026-10-09: only a rare person can reforge it, reached through Blackstar
+- line 530: 2026-10-08: no Anomaly events in the Utinni scenario
+- line 536: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+- line 546: 2026-09-26: it is ship or nothing
+- line 554: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
+- line 560: 2026-09-20: the player did not fall from space
+- line 568: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
+- line 574: 2026-09-12: a scene that first told only aliveness and scale
+- line 582: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
+- line 588: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
+- line 594: 2026-09-10: the scavenger events ship without the rescue event
+- line 602: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
+- line 610: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 616: 2026-09-07: the dark tower in the volcanic lake near the Scald
+- line 622: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 628: 2026-09-06: the ancient ruins mod with its mall maps likely goes
+- line 634: 2026-09-06: the plot shows the player the canyon flood at least once
+- line 642: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 648: 2026-09-02: a bad rumour must still lead to something fun
+- line 656: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
+- line 662: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 670: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
+- line 676: 2026-08-30: the vault maps are large and impressive
+- line 684: 2026-08-30: yes to the frozen flesh dungeon of the Assailants
+- line 692: 2026-08-30: lightsabers and the Force are peripheral to this story
+- line 698: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+- line 704: 2026-08-29: dungeons in the old vaults
+- line 712: 2026-08-20: people who die while you are away are forgotten
+- line 720: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 726: 2026-08-11: the Curse of the Blind is an excellent, profound change
+- line 734: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+- line 742: date not recorded: some of the kyber is donated to the cause
 
 ### 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
 
@@ -92,21 +137,173 @@ The option "People the slime had begun to turn" said: Why: long sunlight cleans 
 
 a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#2`; also in `biome_contagion.md`
 
-### 2026-12-26: the Sun Cage was a hospital that became a prison
+### 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
 
-About: The option he picked on what the light of the Sun Cage holds: people the slime had begun to turn.
+> I like your new Voice A B C. For the narrator, let's keep going with what you have. That opening of the game is pretty good!
 
-> Why: long sunlight cleans the red, so this was a hospital that became a prison. Fits your history best. Buys: the remains of the patients, and a cure lamp. Costs: it is sad, and needs careful text.
+typed, 2026-12-25, 8:04 AM PST, `S20261225T160424Z-70a8`; also in `voice_of_the_texts.md`
 
-as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:AncientDangers/ANSWERS:23.1`; also in `deep_history.md`
+### 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+
+About: He was speaking of the late battle for the Utinni, in which the Rust Cathedral is one of the sides.
+
+> Yes. This should happen after the rust cathedral learns to talk through the utinni so its sentinels are not needed physically there to participate.
+
+typed, 2026-12-24, 8:56 PM PST, `S20261225T045618Z-7014`; also in `biome_rust_cathedral.md`, `the_ship.md`
+
+### 2026-12-24: a four way conflict on the map, with the players choosing sides
+
+About: He was speaking of the late battle in which the woken war children try to take the Utinni back.
+
+> Of course it should be a four way conflict on the map with the players choosing sides.
+
+typed, 2026-12-24, 8:55 PM PST, `S20261225T045505Z-376f`
+
+### 2026-12-24: woken war children return to take the Utinni; the Helix help
+
+> And please make sure you search the lore for what happens from all those woken war children when they decide to finally come back and try to take the utinni back as a vestige of their former power in this new world. And the face off with the helixians who are there temporary allies in this. All of this should be put into the true store.
+
+typed, 2026-12-24, 8:45 PM PST, `S20261225T044559Z-d96f`; also in `deep_history.md`, `factions.md`
+
+### 2026-12-24: rejected: a builder place dies when its heart is taken
+
+Asked: When the crew takes the heart out of a small builder place, the place stops working. For example, a frost well becomes a dry ring of salt. How lasting should that loss be?
+
+The options that he saw: (1) For ever, on that tile; (2) For ever, and the planet counts; (3) The place mends in time
+
+> This is simply not true.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#2`; also in `the_ship.md`
+
+### 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+
+Asked: The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. Are the hearts pieces of the ship herself?
+
+The options that he saw: (1) Yes, she gave herself away; (2) No, only parts she knows
+
+> This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#1`; also in `the_ship.md`, `deep_history.md`
+
+### 2026-12-24: the descent is a setting where Archon shows its true power
+
+About: He was answering what the Stone Below, the descent under the mine, should be.
+
+> The descent sounds like it was supposed to be revealing a special control building where archon could reveal some of its true power, intimidate the player with its true power, surround them with mechanoids under its control, and tell them things like the spire true nature, the history of the war, and fundamentally change their relationship with the helix and the ancients. It's a plot point not a true dungeon. A setting.
+
+typed, 2026-12-24, 7:47 PM PST, `S20261225T034737Z-84e3`; also in `biome_rust_cathedral.md`, `deep_history.md`
+
+### 2026-12-24: the descent under the mine is bizarre: what is its point?
+
+About: He was speaking of the Stone Below, the one-time descent under the mine that ends at a wall which speaks to the crew.
+
+> That descent is still bizarre to me. What's the point? Why doesn't happen? What does it teach or give the players? How does it start? How does it end?
+
+typed, 2026-12-24, 7:23 PM PST, `S20261225T032316Z-2923`
+
+### 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
+
+Asked: One ruin in your story holds the belongings of survivors, laid out in neat rows. Your line for it is "the keepers tidied; nobody stole." The story does not say what became of the five people. In a trial on paper, a reader without that detail thought the survivors had laid out their own gear. What should a player find of the five people?
+
+> He picked: Their skulls, in the rows
+
+The option "Their skulls, in the rows" said: Why: it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open. Cost: the keepers become colder and more frightening. My pick because the scene reads clearly.
+
+a card answer, 2026-12-24, 7:10 PM PST, `toolu_016WgXbzHCbPr5ckn7qJEuqR#4`
+
+### 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
+
+Asked: The Stone Below is the one-time descent under the mine, ending at a wall that speaks to the crew. Near the end is a cold river, and the bridge over it is only as long as the light the crew carries. In the plan, a crew that has done wrong down there loses its light. It cannot cross until it gives back what it took and earns some light back. If it never does, it never hears the wall. May a crew lose the end of the descent for good?
+
+The options that he saw: (1) Yes, it can be lost; (2) No, everyone reaches the wall
+
+> I don’t have context for this decision.
+
+a card answer, 2026-12-24, 7:10 PM PST, `toolu_016WgXbzHCbPr5ckn7qJEuqR#3`
+
+### 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
+
+> Make sure all relevant builders know the update spire forge relationship and the many endings not just the one I made with you now.
+
+typed, 2026-12-24, 5:41 PM PST, `S20261225T014128Z-1403`; also in `ways_to_win.md`, `biome_the_forge.md`
+
+### 2026-12-24: the Forge tower is the Spire; many ways off the planet
+
+Asked: The gate is the way off the planet: the clan raises a mast (the magnetic device) on the ship, and the ship calls the gate open. Where does the clan win that mast? Two towers could hold it: the Tall Tower in the Forge, and the Spire, which only a clan trusted by the Rust Cathedral can enter. Which tower holds the working mast?
+
+The options that he saw: (1) Tall Tower; dead one in Spire; (2) In the Spire only
+
+> The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.
+
+a card answer, 2026-12-24, 5:39 PM PST, `toolu_018MNcQ1XQhc4QXybBmEf5nW#1`; also in `biome_the_forge.md`, `ways_to_win.md`
+
+### 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
+
+Asked: The old guard machines in the Spire see the forgery in the light and shoot. You want the thing that hides the rescued Helix to exist in the world already. Your game has a lacquered cloak: film scraped from a Warscar beast that bends light and hides a wearer who stands still. What should get them past the machines?
+
+> He picked: The lacquered cloak
+
+The option "The lacquered cloak" said: Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.
+
+a card answer, 2026-12-24, 3:41 PM PST, `toolu_01JfcCL97VPgY6tSvSLRAtHN#3`; also in `technology_and_arms.md`, `biome_warscar.md`
+
+### 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
+
+Asked: A crew can save one of the first Helix from the Spire. The Helix sect claims descent from the old builders; this person is living proof that the claim is forged. You ruled the Jawa won't keep a guest for long, so the rescue ends with where you bring them. Which endings should exist?
+
+The options that he saw: (1) Several buyers, you choose [Why: very Jawa, a person as the most valuable salvage of all. Back to the Helix for a fortune in silence; to the Hutts to blackmail the Helix; or to the farmers, who only offer a bed. Costs: three short endings to build. My pick: who you sell to says who you are.]; (2) One safe refuge [Why: a rescue should feel like one. You carry them to the hidden people of the Rot, or to the farmers' village on the green. Buys: one warm ending, less to build. Costs: no temptation, so there is no real choice.]; (3) Back to the Helix only [Why: the Helix retrieve what they own, and they come for this one. Buys: one tense handover, for a price or by force. Costs: the proof of the forgery never gets out into the world.]
+
+> All of these options are possible.
+
+a card answer, 2026-12-24, 3:41 PM PST, `toolu_01JfcCL97VPgY6tSvSLRAtHN#2`; also in `factions.md`
+
+### 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
+
+Asked: The Spire is a dark tower where the Helix breed the red slime. The Helix forged themselves a descent from the old builders. On its sealed bottom floor sit seven of the first Helix to take that forged blood. When your crew brings light down there, the old guard machines see the forgery and kill them, unless you prevent it. May one of the seven come home with you alive?
+
+The options that he saw: (1) Yes, as a guest who knows little; (2) No, they stay in the dark
+
+> Yes you should be able to take them out but I don’t know this plan yet nor the parasol etc. I approve that you’re getting into the lore so deeply though. The Jawa won’t want a long term guest living with them though so it would need to resolve in where you bring them. And the cloak to bring them out should not be something so simple. More like a real cloak or the dark from the abyss or something. Or sensor reflective material. Something already in the world not some one use trinket.
+
+a card answer, 2026-12-24, 3:28 PM PST, `toolu_0173jzLxvqdRi2rChz1Ns1gy#4`; also in `factions.md`, `technology_and_arms.md`
+
+### 2026-12-24: shut off the base game's ancient things and make our own places
+
+Asked: The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?
+
+> He picked: Shut them off, make our own
+
+The option "Shut them off, make our own" said: Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.
+
+a card answer, 2026-12-24, 3:28 PM PST, `toolu_0173jzLxvqdRi2rChz1Ns1gy#3`; also in `the_world.md`, `the_ship.md`
+
+### 2026-12-24: the healed ship's doors stay shut against the woken old builders
+
+Asked: Late in the game, all the old builders you woke from frozen sleep attack together to take the ship back. She knows them as her makers. You can heal her part by part during the game. Do the doors in her healed parts open for them?
+
+> He picked: No, her doors stay shut
+
+The option "No, her doors stay shut" said: Why: she has chosen the clan. Buys: loyalty, and an easier last defense. Costs: healing her has no price at all, so everyone always does it.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#3`; also in `the_ship.md`, `deep_history.md`
 
 ### 2026-12-24: the skulls of five people lie in the rows
 
-About: The option he picked on what is left of the crew at the fallen ship in the Rust Cathedral.
+Asked: Station 16: are the five people in the rows?
 
-> it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open.
+> He picked: Their skulls, in the rows
+
+The option "Their skulls, in the rows" said: it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open.
 
 as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:StoryToGround/ANSWERS:7.1`; also in `biome_rust_cathedral.md`
+
+### 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
+
+> Then there's all the dungeon designs that need a lot of refinement and enrichment.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T194640Z-afdb.)
+
+typed, 2026-12-24, 11:46 AM PST, `S20261224T194640Z-afdb`; also in `the_world.md`
 
 ### 2026-12-23: the mod alone gets a plain dead hauler
 
@@ -140,13 +337,131 @@ About: His pick on where the last battle of the Unfinished Line, the droid line,
 
 as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:CampaignQuests/ANSWERS:6.0`; also in `droids.md`
 
+### 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
+
+Asked: The town has a dungeon you enter from inside. You already ruled that the Hutt slave hole stays sealed and is reached only by the ship's winch, so this is a different place. What lies below?
+
+The options that he saw: (1) The Book, guarded by the beast; (2) The Book; (3) The beast; (4) What the town was built on
+
+> You need to read the story lore so far extensively before taking on the player debt from the ship... there's a whole arc already there. But as for the dungeon, yes make it a battle arena that can be snuck into and some great salvage/loot taken (yet more theft!) while the beasts sleep. Don't wake them!
+
+The option "The beast" said: Why: the trapdoor under the throne, with bones, keepers and a gate that opens. Buys the great scene of the films. Cost: once it is dead or tamed, there is little reason to return.
+
+a card answer, 2026-12-22, 10:39 PM PST, `toolu_0153WM6yg1GvLgh8huRjReyY#3`; also in `factions.md`
+
+### 2026-12-22: the Hutt town admits you: you owe them, coin is good
+
+Asked: The Hutts are furious, because you flew off with a ship from their yard. If their town shoots on sight, there are no shops and no lives to watch. Why does the town let you in?
+
+The options that he saw: (1) You owe them [Why: a Hutt would rather be paid than avenged. The lord names the price of the ship; accept, and you are a debtor with the run of the town. Cost: the debt follows you for a long part of the game. My pick: the first crime becomes the reason to come back.]; (2) Nobody knows you yet [Why: all Jawas look alike under a hood. Every visit is a disguise that can slip. Cost: when it slips, the town turns on you and the shops are lost for a while.]; (3) Everyone's coin is good [Why: gate law. Pay the toll, hand in your weapons, no questions asked. Buys the simplest start and an open town. Cost: the theft that opens the game means little here.]; (4) Buy your peace first [Why: rage must cost something, so gifts or a favour earn the first visit. Buys a sense of achievement. Cost: many players will not see the town for a long time.]
+
+> 1+3
+
+a card answer, 2026-12-22, 10:39 PM PST, `toolu_0153WM6yg1GvLgh8huRjReyY#2`; also in `factions.md`
+
+### 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
+
+Asked: Inhabited starts with one whole Hutt town with a dungeon below. Three Hutt places already on the painted planet can carry it. The choice sets the map, the lord, the people and how soon a player can walk in. Which town do we build?
+
+> He picked: Zeddo's Toll
+
+The option "Zeddo's Toll" said: Why: it stands beside the scrap yard where the game begins, so these are the people you robbed. The town matters from day one. Cost: Zeddo has no palace left, so his hall is small and shabby. My pick: nobody forgets a town still looking for the ship you are standing in.
+
+a card answer, 2026-12-22, 10:39 PM PST, `toolu_0153WM6yg1GvLgh8huRjReyY#1`; also in `factions.md`
+
 ### 2026-12-22: thieves enter by debt or because everyone's coin is good
 
 About: The page's telling of the two options he picked on how thieves walk into the Hutt town; he added that the debt from the ship has its own story already.
 
-> (you owe them; everyone's coin is good), with a limit:
+> You need to read the story lore so far extensively before taking on the player debt from the ship... there's a whole arc already there.
 
 as a design page recorded it, 2026-12-22, 12:00 PM PST, `concept:Inhabited/WORDS:14.0`; also in `factions.md`
+
+### 2026-12-22: the first flight reaches 40 tiles, seven biomes
+
+Asked: THE OPENING, FIRST FLIGHT. You said the clan picks any other place at will. With its four small thrusters the ship reaches 40 map tiles. That covers seven biomes: Stillsand, Cracked Lands, Leaning Scrub, Contagion, Warscar, Greentide and Miasma. How far should the first flight reach?
+
+> He picked: Keep the 40-tile ring
+
+The option "Keep the 40-tile ring" said: Why: seven biomes is a real choice, and the farther ones stay something to earn with better engines. No work. Cost: not truly 'any tile'. Recommended because it gives the ship room to grow.
+
+a card answer, 2026-12-22, 11:26 AM PST, `toolu_0126TgmpJvTgEx2nJ5XcsdHf#4`; also in `the_ship.md`, `the_world.md`
+
+### 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
+
+Asked: THE OPENING, THE YARD. When the ship flies off, a mod in our list asks the player in mid-flight whether to keep the shipyard map or discard it. If kept, the clan can go back there later. Is the yard gone for good?
+
+The options that he saw: (1) Gone for good [Why: a theft you cannot undo is a cleaner story, and one less map to run. Cost: anything left behind is lost. Recommended because it also removes a strange question in the middle of the escape.]; (2) A place to come back to [Why: unfinished loot and angry owners make a good later raid. Cost: one more map to keep, and the owners' behaviour on a return must be built.]; (3) Let the player choose [Why: it already works this way. Cost: the question interrupts the escape.]
+
+> (2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.
+
+a card answer, 2026-12-22, 11:26 AM PST, `toolu_0126TgmpJvTgEx2nJ5XcsdHf#3`; also in `factions.md`
+
+### 2026-12-22: a hood removes the Jawa daylight mood penalty
+
+Asked: THE OPENING, DAYLIGHT. Every founder has -8 mood outdoors by day, from the clan's faith, and the yard sits where the sun never sets. With two smaller penalties, three of the six are close to a mental break in the first hour, before anything goes wrong. What do you want?
+
+> He picked: A hood removes the penalty
+
+The option "A hood removes the penalty" said: Why: hooded Jawa are at ease in the sun, and losing the hood then matters. Cost: a small change to the faith's rule. Recommended because it ends the early breakdowns and keeps the idea.
+
+a card answer, 2026-12-22, 11:26 AM PST, `toolu_0126TgmpJvTgEx2nJ5XcsdHf#2`; also in `jawa_clan.md`, `faces_hair_and_clothes.md`
+
+### 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
+
+Asked: THE OPENING, FOOD. The six Jawa start with 30 packaged meals, about two days of food, and they are forbidden to sow. In tests on two different landing places they had no meals left on day 3. What should they live on in the first week?
+
+The options that he saw: (1) Loot the yard before launch [Why: food becomes part of the theft. Crates in the yard hold about a week of food, but carrying them uses alarm time. Cost: a clan that grabs only fuel goes hungry. Recommended because it adds a choice to a scene you already want.]; (2) More stores on the ship [Why: the simplest and safest. The ship starts with about a week of food. Cost: no tension about food, and nothing new to do.]; (3) Hunt or trade where they land [Why: scavengers live off the land. Cost: some landing places have nothing to hunt or gather, so each would need game or an early trader.]; (4) Leave it at 30 meals [Why: a hard, hungry start. No work. Cost: in the tests the meals were gone by day 3.]
+
+> 1+3 + scavenge local fruit
+
+a card answer, 2026-12-22, 11:26 AM PST, `toolu_0126TgmpJvTgEx2nJ5XcsdHf#1`; also in `trade_fuel_and_water.md`
+
+### 2026-12-21: you were never meant to stay on the first map
+
+Asked: HanSolo, cheaper and surer: the same report finds your walk is now the bottleneck, nobody knows whether a clean review predicts your pass, and waiting is Solo's main pure waste. Which should HanSolo get?
+
+About: He corrected a report on an automated whole-game trial that said no Jawa survived the first week.
+
+The options that he saw: (1) Review vs. walk record; (2) Two games, no long blocks; (3) Always-on whole-game line; (4) Fewer builders, walks first
+
+> I need to correct something. the \"no Jawa survived week one\" was not a real finding. You weren't supposed to stay on that map, the entire premise of the game was misread.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under toolu_018c2m83Dafm973bSyuVMGuB#3.)
+
+The option "Review vs. walk record" said: Why: the report calls it the most valuable unknown. After each walk, one line: what the last review said and what you found it missed. Five or six walks give a real figure. Costs a minute per walk; tells whether more reviews are worth anything.
+
+a card answer, 2026-12-21, 8:30 PM PST, `toolu_018c2m83Dafm973bSyuVMGuB#3`; also in `the_game.md`
+
+### 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+
+Asked: You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. What state should the ship be in at landing?
+
+The options that he saw: (1) Whole, fuelled, ready; (2) Whole, needs a quick fix; (3) Open hull, as now
+
+> I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.
+
+a card answer, 2026-12-20, 1:28 AM PST, `toolu_017Z27AHXRdxkHDo14uT8H8c#1`; also in `the_ship.md`, `nine_gods.md`, `factions.md`
+
+### 2026-12-20: the founders launch the stolen ship at once; an alarm forces them
+
+Asked: Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?
+
+The options that he saw: (1) Stock plus a food source; (2) Stock only, as now; (3) Spec stock, hard mode
+
+> They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.
+
+a card answer, 2026-12-20, 12:36 AM PST, `toolu_01PoKFFmKN8rvd8NuPfBNxra#3`; also in `the_ship.md`
+
+### 2026-12-01: the pale tree gives no Force ability in the first version
+
+Asked: The pale tree in the Rot. A Sep 17 kit ruling gave the pale tree up to two levels of Force ability in the first campaign version. Your Aug 20 ruling says Force powers are entirely for the second version. The later Rot design already puts the tree in its later scope. Does the pale tree give Force ability in the first campaign version?
+
+> He picked: No Force in version one
+
+The option "No Force in version one" said: Why: one clear rule, no Force powers at all in the first version. Buys no exception to explain or test. Costs: the pale tree is only scenery or a lesser reward until version two.
+
+a card answer, 2026-12-01, 11:57 AM PST, `toolu_01GN6QAjxhJmuzP7dGpBVgME#2`; also in `biome_the_rot.md`
 
 ### 2026-11-18: biomes are designed for a short visit by the hunted Utinni
 
@@ -180,6 +495,14 @@ as the ledger recorded it, on the ticket TEMPLE_RUINS_DESIGN_SEVERAL_FAITHS, 202
 
 as the ledger recorded it, on the ticket TEMPLE_RUINS_DESIGN_SEVERAL_FAITHS, 2026-10-19, 6:21 AM PST, `ledger:OWNER:1792416118940576818:byCard`; also in `the_world.md`, `biome_rust_cathedral.md`, `biome_warscar.md`
 
+### 2026-10-10: one building in the mountains, visible from the Scald's great lake
+
+About: From his notes on the Spire and the War Lab, it seems these two are meant.
+
+> They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:23.0`; also in `the_road_to_the_war_lab.md`, `biome_the_scald.md`
+
 ### 2026-10-10: stealing the droid cores feels like a violation
 
 About: The option he picked on how the theft of droid cores from the Hive should feel.
@@ -187,6 +510,38 @@ About: The option he picked on how the theft of droid cores from the Hive should
 > a violation: the clan takes what it cannot give back
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:CampaignQuests/WORDS:63.0`; also in `droids.md`
+
+### 2026-10-09: free a Mandalorian, or break one out of an imperial prison
+
+About: The ticket is about the quest for the beskar armorer.
+
+> Capturing then freeing a mandalorian bounty hunter is the preferred way. Alternative path later is to receive a quest to help them break out a mandalorian from a small prison run by the empire. Cool quest destination and very direct. I like this quest. Raises your heat a lot.
+
+as the ledger recorded it, on the ticket BESKAR_ARMORER_QUEST_1, 2026-10-09, 4:16 PM PST, `ledger:OWNER:1791587760378558655:ownerSaid`; also in `factions.md`
+
+### 2026-10-09: only a rare person can reforge it, reached through Blackstar
+
+About: Said of one of the Star Wars materials; its name is not given in his words, a later ticket speaks of a beskar armorer.
+
+> (1) and a quest with Blackstar allows you to access that rare individual, otherwise you just use the pieces you find. Never can reforge yourself, smelting destroys it (converts into other lesser ores), only the rare location can properly reforge.
+
+as the ledger recorded it, on the ticket CANON_MATERIALS_BUILD_1, 2026-10-09, 9:39 AM PST, `ledger:OWNER:1791563990622009787:ownerSaid`; also in `technology_and_arms.md`, `factions.md`
+
+### 2026-10-08: no Anomaly events in the Utinni scenario
+
+> We're not going to have Anomaly events. In fact, please suppress them in Utini scenario right now.
+
+as the ledger recorded it, on the ticket ANOMALY_EVENTS_SUPPRESS_UTINNI_1, 2026-10-08, 10:02 PM PST, `ledger:OWNER:1791522170484492855:ownerSaid`; also in `the_game.md`
+
+### 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+
+About: He speaks of an idea for a hoist that he had been shown.
+
+> Could also have dungeon entrances that support this joist up and down.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under concept:Shipworks/WORDS:33.0.)
+
+as a design page recorded it, 2026-10-01, 1:00 PM PST, `concept:Shipworks/WORDS:33.0`; also in `the_ship.md`, `factions.md`
 
 ### 2026-09-26: it is ship or nothing
 
@@ -284,6 +639,12 @@ About: He speaks of the flood of the Cracked Lands (chimes, a wall of water, exp
 
 as the ledger recorded it, on the ticket FLOOD_WITNESS_EVENT_1, 2026-09-06, 6:32 PM PST, `ledger:events:2026-09-07T01:32:12Z@5360:ownerSaid`; also in `biome_cracked_lands.md`
 
+### 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+
+> I did not cut the anomaly content. I only cut the players ability to research that tech tree. Please restore the content for our own repurposing as before e g the sarlacc and assailant dungeons and terminator/night side creatures.
+
+as the ledger recorded it, on the ticket ANOMALY_EXCEPTION_ACCESS_1, 2026-09-03, 10:50 AM PST, `ledger:events:2026-09-03T17:50:05Z@4256:ownerSaid`; also in `creatures.md`, `technology_and_arms.md`
+
 ### 2026-09-02: a bad rumour must still lead to something fun
 
 About: His note on rumours in towns.
@@ -292,6 +653,62 @@ About: His note on rumours in towns.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Inhabited/WORDS:41.0`; also in `factions.md`
 
+### 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
+
+> Keep the giant Krayt dragon just as it is, but create a NEW massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment. Feel free to borrow from the giant worm mod to build another version for the Krayt.
+
+as the ledger recorded it, on the ticket SANDWORM_MYTHOS_BUILD_1, 2026-09-01, 10:33 PM PST, `ledger:events:2026-09-02T05:33:32Z@3740:ownerSaid`; also in `creatures.md`
+
+### 2026-09-01: the size of the vaults, and a new organic landmark
+
+About: Asked how large the six vaults are, and what stands at the vault that the slime broke open.
+
+> 325x325; New organic landmark
+
+as the ledger recorded it, on the ticket VAULT_DUNGEON_BUILD_1, 2026-09-01, 3:37 PM PST, `ledger:events:2026-09-01T22:37:11Z@3622:ownerSaid`; also in `biome_gelatinous_slime.md`
+
+### 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
+
+> Sarlacc spec, Nine Voices cast bible, Research-tree taxonomy, Tier 2 items too, Also include deep sarlacc dungeon experience with wildly animated sarlacc emergence and attack tentacles.
+
+as the ledger recorded it, on the ticket SARLACC_SPEC_SESSION_1, 2026-08-31, 10:42 AM PST, `ledger:events:2026-08-31T17:42:58Z@3380:ownerSaid`; also in `creatures.md`
+
+### 2026-08-30: the vault maps are large and impressive
+
+About: Said of the six vaults of the Forsaken.
+
+> Template grammar + hand-finish. And those vault maps should be LARGE, to add to their impressiveness (in terms of X Y size)
+
+as the ledger recorded it, on the ticket VAULT_DUNGEON_BUILD_1, 2026-08-30, 9:30 AM PST, `ledger:events:2026-08-30T16:30:46Z@3106:ownerSaid`; also in `deep_history.md`
+
+### 2026-08-30: yes to the frozen flesh dungeon of the Assailants
+
+About: Said of the plan for a frozen complex deep in the Umbra, which opens only by a thaw.
+
+> All of this! :)
+
+as the ledger recorded it, on the ticket ASSAILANT_DUNGEON_BUILD_1, 2026-08-30, 9:17 AM PST, `ledger:events:2026-08-30T16:17:59Z@3097:ownerSaid`; also in `deep_history.md`, `biome_auroral_umbra.md`
+
+### 2026-08-30: lightsabers and the Force are peripheral to this story
+
+> Lightsabers and the Force are truly peripheral to this scenario. Let's just keep those in that mod for now, outside our full ingest plan. We'll experimentally add those mods alongside our newly minted rationalized mod later to test for compatibility, but let's just leave them out for now.
+
+as the ledger recorded it, on the ticket FORCE_SYSTEM_OWNERSHIP_1, 2026-08-30, 9:14 AM PST, `ledger:events:2026-08-30T16:14:03Z@3093:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+
+> a disgusting biological dungeon based on the Assailants where perhaps the terrible behavior and history of the Rakata will be revealed
+
+as the ledger recorded it, on the ticket ASSAILANT_FLESH_DUNGEON_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:47Z@2889:ownerSaid`; also in `deep_history.md`
+
+### 2026-08-29: dungeons in the old vaults
+
+About: Said of the vaults of the Forsaken.
+
+> The suggestion of Vault-based dungeons
+
+as the ledger recorded it, on the ticket VAULT_DUNGEON_CONCEPT_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:47Z@2888:ownerSaid`; also in `deep_history.md`
+
 ### 2026-08-20: people who die while you are away are forgotten
 
 About: Said of the dead among the people of the towns.
@@ -299,6 +716,28 @@ About: Said of the dead among the people of the towns.
 > those who die when you aren't watching are simply... forgotten. Lost. Very Star Wars actually. They are 'eaten and forgotten.'
 
 as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:Inhabited/WORDS:24.0`; also in `factions.md`
+
+### 2026-08-13: hiding the ship from pursuit is a big deal
+
+> 'Hiding' your gravship from pursuit is a big deal in this campaign.
+
+as a design page recorded it, 2026-08-13, 1:00 PM PST, `concept:Abyss/WORDS:9.0`; also in `biome_abyss.md`
+
+### 2026-08-11: the Curse of the Blind is an excellent, profound change
+
+About: Said of the curse settings that a storyteller mod offers.
+
+> Of those, I think Curse of the Blind is excellent. That's a profound change to how Rimworld usually runs. Ok, what else can I test using the game I have?
+
+typed, 2026-08-11, 5:02 PM PST, `typed:windows:1786492956382`; also in `the_game.md`
+
+### 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+
+> I wonder if any of those odd storyteller curse settings would be useful for a Jawa playthrough, to make the world seemed "cursed" to the poor Jawa (but it's actually the Jawa themselves of course).
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:windows:1786491994308.)
+
+typed, 2026-08-11, 4:46 PM PST, `typed:windows:1786491994308`; also in `factions.md`, `jawa_clan.md`
 
 ### date not recorded: some of the kyber is donated to the cause
 

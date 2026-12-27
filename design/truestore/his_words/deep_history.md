@@ -1,6 +1,73 @@
 # His own words: Deep history: the Rakata, the Assailant, and what still runs
 
-17 messages and card answers of the user, letter for letter, the newest first. `../deep_history.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+62 messages and card answers of the user, letter for letter, the newest first. `../deep_history.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 72: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
+- line 82: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
+- line 92: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
+- line 102: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
+- line 112: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 120: 2026-12-25: harvest the strange Rakatan technology of the canon
+- line 126: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+- line 138: 2026-12-25: every Warscar wall carries a tally that shows its number
+- line 148: 2026-12-25: a canon source on the Rakatan invaders for the lore database
+- line 154: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
+- line 160: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
+- line 170: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
+- line 180: 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
+- line 190: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
+- line 196: 2026-12-24: the flesh creatures are war children who entered stasis too slowly
+- line 202: 2026-12-24: Anomaly's flesh beasts become weakened versions of the Assailant in ancient dangers
+- line 208: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+- line 214: 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
+- line 222: 2026-12-24: woken war children return to take the Utinni; the Helix help
+- line 228: 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
+- line 234: 2026-12-24: not endorsed: machines in the Forsaken vaults that sunlight blinds
+- line 244: 2026-12-24: the War Lab's sleepers are first generation Rakatans: hostile, powerful, hateful
+- line 254: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 264: 2026-12-24: the descent is a setting where Archon shows its true power
+- line 272: 2026-12-24: where the gate leads has no true answer, written nowhere
+- line 282: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 292: 2026-12-22: many dead droids, few wake, plus six legends
+- line 302: 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
+- line 308: 2026-12-01: the Rot grew from the ancient weapon; players may infer, never told
+- line 318: 2026-12-01: ancient ruins are Rakatan, but imported droid parts are salvage too
+- line 328: 2026-10-10: two terrible forces frozen in combat inside the lab
+- line 336: 2026-10-10: original Assailants in the War Lab can infect the planet again
+- line 342: 2026-10-09: rare materials come by trade and salvage; repair is the game
+- line 350: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 356: 2026-10-01: Forsaken and Forgotten are his names, kept for the Rakatan
+- line 362: 2026-10-01: the name Forsaken came from a donor mod, not here
+- line 370: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
+- line 378: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+- line 384: 2026-09-12: she feels the Rakatan transponder on frequencies no longer used
+- line 392: 2026-09-11: the vault texts are good for now and may change
+- line 400: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
+- line 408: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+- line 414: 2026-09-10: one big fleshy boom creature with explosive sacks in the Assailant dungeon
+- line 420: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 426: 2026-09-07: the dark tower in the volcanic lake near the Scald
+- line 432: 2026-09-04: the Ascendant Helix learns from what destroyed the Rakata
+- line 440: 2026-09-04: the highest technology belongs to the Rakata themselves
+- line 448: 2026-09-01: how the frozen dungeon thaws, and what its core is
+- line 456: 2026-08-30: a huge frozen complex that players thaw with an old core
+- line 462: 2026-08-30: the vault maps are large and impressive
+- line 470: 2026-08-30: yes to the frozen flesh dungeon of the Assailants
+- line 478: 2026-08-29: the Rakata were victims, and tyrants themselves
+- line 484: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+- line 490: 2026-08-29: dungeons in the old vaults
+- line 498: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
+- line 506: 2026-08-29: backstories and forced traits for the Rakata
+- line 512: 2026-08-29: only canon peoples arrive, and ancient sleepers are Rakata
+- line 520: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
+- line 526: 2026-08-23: ancient sleepers and slaves as Rakata
+- line 534: 2026-08-20: the mechanoids are the Forgotten Arsenal of the Rakata
+- line 540: 2026-08-20: the ancient builders were terraformers and mega builders
+- line 546: date not recorded: the Cathedral's old factories still trickle, kept half asleep
 
 ### 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
 
@@ -42,14 +109,6 @@ The options that he saw: (1) Yes, and it knows it; (2) No, it is truly free; (3)
 
 a card answer, 2026-12-26, 8:34 PM PST, `toolu_018MwthJjD8bYnr1BX6aUADh#1`; also in `biome_rust_cathedral.md`, `the_road_to_the_war_lab.md`
 
-### 2026-12-26: the Sun Cage was a hospital that became a prison
-
-About: The option he picked on what the light of the Sun Cage holds: people the slime had begun to turn.
-
-> Why: long sunlight cleans the red, so this was a hospital that became a prison. Fits your history best. Buys: the remains of the patients, and a cure lamp. Costs: it is sad, and needs careful text.
-
-as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:AncientDangers/ANSWERS:23.1`; also in `the_story.md`
-
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 
 About: Typed on a card about the Sun Cage, a sealed place of light that was said to hold a jar of the first slime.
@@ -57,6 +116,256 @@ About: Typed on a card about the Sun Cage, a sealed place of light that was said
 > LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.
 
 as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:AncientDangers/ANSWERS:17.0`; also in `biome_gelatinous_slime.md`, `biome_rust_cathedral.md`
+
+### 2026-12-25: harvest the strange Rakatan technology of the canon
+
+> It would be worth your while to scour the web for rakata (ratakan) technology. There's a bunch of strange stuff out there to harvest. Be efficient at it. Here's a hint to start. https://starwars.fandom.com/wiki/Rakata_energy_cube https://www.google.com/search?num=10&sca_esv=e905fdbdf05bd0b4&rlz=1C1ONGR_enUS1153US1153&sxsrf=AKL5yDibUQKDn04P5ZtItjq4tjMa-lci_A:1798221370187&udm=2&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_koHVe5RLSnJlTH2QYaq_YVWJKALjCNlIJviHEZmQkH1sn-YIO7qUGKgahHUqK1rQegW72r5NeTYPJan702itZhd358wVCLW5GhItg3eUhZz7igTGI79oOyTcxRn4BxuMtq2flCxVxs7d-hWizS0B_AM29jRSZdclfat_qBD_VeYSul-0-aE8zTBwhLCbY5o8nekcOEw&q=rakatan+technology&sa=X&sqi=2&ved=2ahUKEwjbjf3PkO-YAxV-JEQIHQeSBxQQtKgLegQIIRAB&biw=1019&bih=1059&dpr=1.6#sv=CAMSUxoyKhBlLXdGT29hT29VNUFObkxNMg53Rk9vYU9vVTVBTm5MTToOZVlZWGt3c0dBRlZrUk0gBCoXCgFzEhBlLXdGT29hT29VNUFObkxNGAEwAVACGAcg5rjUsQFKCBACGAEgAigB
+
+typed, 2026-12-25, 10:27 PM PST, `S20261226T062728Z-ebd2`; also in `technology_and_arms.md`
+
+### 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+
+Asked: On the Warscar, the builders' war machines (slabs around a sphere) lie dead where they dropped. Section 1 of the page you read ends with a proposal. Rakatan metal repaired itself, but only did useful work with a mind to run it. So on a dead machine the metal could still grow, blindly: square patches of bright new bronze over the bore holes, a cage of straight bars where the sphere broke, and one faint yellow window. It is scenery only, with no effect on play. The builder has it switched off until you pick. Do the dead machines still mend themselves?
+
+The options that he saw: (1) The metal still mends; (2) Wholly dark; (3) Only a rare one mends
+
+> And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under toolu_01LaRNWTyGocuiwqgDyR4pL5#1.)
+
+a card answer, 2026-12-25, 7:11 PM PST, `toolu_01LaRNWTyGocuiwqgDyR4pL5#1`; also in `technology_and_arms.md`, `the_ship.md`, `biome_warscar.md`
+
+### 2026-12-25: every Warscar wall carries a tally that shows its number
+
+Asked: The plan has thirty walls, each raised behind the last that fell. A simple tally of bars and studs, set into every wall, would show its number, so a crew learns how many times the builders began again. On Dec 22 you switched off wall panels in the old tongue; this is a count, not writing. Your new ship picture does show large angular signs cut into the hull. Should the walls carry a mark?
+
+> He picked: A tally on every wall
+
+The option "A tally on every wall" said: Why: six bars on the last wall frightens without a word. You get a puzzle that solves itself as crews travel. It costs one more mark that must never read as text. My pick for that one chilling fact.
+
+a card answer, 2026-12-25, 10:07 AM PST, `toolu_013DN6hBZpncbNRbNXux4sBd#2`; also in `biome_warscar.md`, `art_and_look.md`
+
+### 2026-12-25: a canon source on the Rakatan invaders for the lore database
+
+> Here is some deep canon references to help beef out our canon database (please look and find our established canon database for Star Wars lore) https://www.cinelinx.com/movie-news/movie-stuff/rakatan-invaders-star-wars-andor/
+
+typed, 2026-12-25, 10:06 AM PST, `S20261225T180617Z-a1cb`
+
+### 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
+
+> [Image #13] [Image #14] [Image #15] [Image #16] [Image #17] Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic "ancient" technology appearance. The "ultratech" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans "infinite empire" that existed long, long ago in the Utinni campaign.
+
+typed, 2026-12-25, 10:04 AM PST, `S20261225T180415Z-f65d`; also in `technology_and_arms.md`, `art_and_look.md`
+
+### 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
+
+Asked: The Warscar is safe to explore below ground: all the dangers there are dead. Should anything of the demon flesh still be alive?
+
+The options that he saw: (1) One sealed jar in the world; (2) Nothing at all; (3) Something alive in one place
+
+> The War Lab is that jar writ large later in the story, not from here. There can still be dangers aplenty in the Warscar, but they are not the Assailant enemies, or we would all be doomed. Even the fleshy abberations may be present, but those are pathetic remnants of the old Assailants, just as the Rakatan survivor children who emerge from statis in the ancient dangers are but pale reflections of their ancestors.
+
+a card answer, 2026-12-25, 8:32 AM PST, `toolu_01MCnJ9TcLrGpUsKRZdtHnfU#3`; also in `biome_warscar.md`, `the_road_to_the_war_lab.md`
+
+### 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
+
+Asked: The old lore says the enemy took over the builders' machines. The plan showed that with machine plates grown into some bodies. You have just said the bodies must not look like biological versions of technology: they are twisted demons with bony armor of their own. How should the taking of machines be told now?
+
+The options that he saw: (1) Only by torn-open wrecks; (2) A few bones grown round a plate; (3) Drop the idea
+
+> They infested the machines, corrupted them, disabled them, opened them. The machines were not a barrier or protection. But they didn't fuse with them, just lobotomized them.
+
+a card answer, 2026-12-25, 8:32 AM PST, `toolu_01MCnJ9TcLrGpUsKRZdtHnfU#2`; also in `biome_warscar.md`, `technology_and_arms.md`
+
+### 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
+
+Asked: The Line is the huge ancient wall and ditch where the war machines' builders held back the demon flesh. On the world map the Warscar is a belt of about 90 tiles. On the ground, the plan runs the Line across the tiles, each holding a different piece of it with a different ending. Should the Line cross every Warscar tile?
+
+The options that he saw: (1) Every tile; (2) Middle and inner tiles only
+
+> Yes because there were likely many "walls" that were raised. A new one behind where the last one fell. So each map tile can have something of a wall in it
+
+a card answer, 2026-12-25, 8:32 AM PST, `toolu_01MCnJ9TcLrGpUsKRZdtHnfU#1`; also in `biome_warscar.md`
+
+### 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
+
+> ready for card on warscar. The white bodies are thousands of years old, so only their strange terrrible bones and boney armor would remain. They should not look like biological versions of technology but huge horrible twisted assymmetric creatures all claws and fangs and bloated bodies twisting, thick armor plates up front. Twisting demon flesh, adapting as it goes until the moment it burned.
+
+typed, 2026-12-25, 8:26 AM PST, `S20261225T162653Z-bcc8`; also in `biome_warscar.md`, `art_and_look.md`
+
+### 2026-12-24: the flesh creatures are war children who entered stasis too slowly
+
+> The anomaly flesh c reatures were intended to model what happens when the Rakatan warchildren who end into statis were too slow, and their bodies were corrupted into weakened twisted mutants that attack those who open it. But they do not survive long in the hostile sands of this world.
+
+typed, 2026-12-24, 9:27 PM PST, `S20261225T052732Z-2ba9`; also in `creatures.md`
+
+### 2026-12-24: Anomaly's flesh beasts become weakened versions of the Assailant in ancient dangers
+
+> Read about how the fleshy abberations that Anomaly introduces into the game are being taken by us and turned into weakened, pathetic versions of "The Assailant" in the ancient dangers.
+
+typed, 2026-12-24, 9:25 PM PST, `S20261225T052552Z-af19`; also in `creatures.md`
+
+### 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+
+> Read how the Assailants turned into the Contagion, the Rot, the Horrors on the nightside
+
+typed, 2026-12-24, 9:25 PM PST, `S20261225T052513Z-e75d`; also in `biome_contagion.md`, `biome_the_rot.md`
+
+### 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
+
+> 2) The enemy is not unknown. Use the Truestore. They fought the Assailants, a bioweapon that assaulted the planet from the night to day side, taking over all flesh and creating horrific battle flesh as powerful as the mechanoids the Rakatan defenders wielded, their embankements, everything.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261225T052424Z-efec.)
+
+typed, 2026-12-24, 9:24 PM PST, `S20261225T052424Z-efec`; also in `biome_warscar.md`
+
+### 2026-12-24: woken war children return to take the Utinni; the Helix help
+
+> And please make sure you search the lore for what happens from all those woken war children when they decide to finally come back and try to take the utinni back as a vestige of their former power in this new world. And the face off with the helixians who are there temporary allies in this. All of this should be put into the true store.
+
+typed, 2026-12-24, 8:45 PM PST, `S20261225T044559Z-d96f`; also in `the_story.md`, `factions.md`
+
+### 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
+
+> The original Rakatan are already in Star Wars canon as a violent and conquering race of cruelty. The war children's trauma of losing and losing and losing have crushed their pride but not their self centered callous nature. They do not respect the Jawa or any modern race, but they are pragmatic and will try to simply leave and strike out on their own. But eventually when communicating them is possible, then some of their own questions come out about "why are you flying around one of our ancient colonizer ships?" But the original rakatan makers would be far more hostile. "Thieves who have stolen our vessel, surrender as slaves or be destroyed."
+
+typed, 2026-12-24, 8:41 PM PST, `S20261225T044158Z-6e8c`; also in `the_ship.md`
+
+### 2026-12-24: not endorsed: machines in the Forsaken vaults that sunlight blinds
+
+Asked: In the six Forsaken vaults, old machines guard the dark, and the crew brings in sunlight by opening lids. The machines never hunt a crew that stands in the sun. What does sunlight do to a machine?
+
+The options that he saw: (1) It blinds them; (2) They avoid it but see you; (3) Some blind, some watching
+
+> That is not true. I do not endorse this.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#4`
+
+### 2026-12-24: the War Lab's sleepers are first generation Rakatans: hostile, powerful, hateful
+
+Asked: The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?
+
+The options that he saw: (1) Nothing: the cold retakes them; (2) One can be kept alive
+
+> We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#3`; also in `the_road_to_the_war_lab.md`
+
+### 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+
+Asked: The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. Are the hearts pieces of the ship herself?
+
+The options that he saw: (1) Yes, she gave herself away; (2) No, only parts she knows
+
+> This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#1`; also in `the_ship.md`, `the_story.md`
+
+### 2026-12-24: the descent is a setting where Archon shows its true power
+
+About: He was answering what the Stone Below, the descent under the mine, should be.
+
+> The descent sounds like it was supposed to be revealing a special control building where archon could reveal some of its true power, intimidate the player with its true power, surround them with mechanoids under its control, and tell them things like the spire true nature, the history of the war, and fundamentally change their relationship with the helix and the ancients. It's a plot point not a true dungeon. A setting.
+
+typed, 2026-12-24, 7:47 PM PST, `S20261225T034737Z-84e3`; also in `the_story.md`, `biome_rust_cathedral.md`
+
+### 2026-12-24: where the gate leads has no true answer, written nowhere
+
+Asked: Nobody in the game knows where the gate leads, and no text will say. Two readings fit all the evidence: it is the road the builders came by, or it is what the builders shut behind them. Should a true answer exist, written down for the writers only?
+
+> He picked: No answer exists anywhere
+
+The option "No answer exists anywhere" said: Why: a writer who knows the answer leans toward it. Buys a mystery nobody can leak, with both readings kept in balance. Costs a foundation: later content cannot build on a truth. Best because the mystery stays real.
+
+a card answer, 2026-12-24, 5:49 PM PST, `toolu_01KYkb9JYBBZK4TjrJVbTRZx#4`; also in `ways_to_win.md`
+
+### 2026-12-24: the healed ship's doors stay shut against the woken old builders
+
+Asked: Late in the game, all the old builders you woke from frozen sleep attack together to take the ship back. She knows them as her makers. You can heal her part by part during the game. Do the doors in her healed parts open for them?
+
+> He picked: No, her doors stay shut
+
+The option "No, her doors stay shut" said: Why: she has chosen the clan. Buys: loyalty, and an easier last defense. Costs: healing her has no price at all, so everyone always does it.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#3`; also in `the_ship.md`, `the_story.md`
+
+### 2026-12-22: many dead droids, few wake, plus six legends
+
+Asked: The desert can be full of dead machines, or hold a few legends. This decides whether we write many small stories or a few deep ones, and how a find feels the tenth time. What does the sand give up?
+
+The options that he saw: (1) Many dead, plus six legends [Why: joins the next option with six written droids hidden among the wrecks. Buys surprise that lasts. Cost: two kinds of content, so the six come after the first version. My pick: ordinary droids prove the game, then legends crown it.]; (2) Many dead, few wake [Why: most finds are parts, and about one in four can live. Buys hope at every dig and a steady parts supply. Cost: many digs end in scrap, so scrap must be worth having.]; (3) Few, and each one matters [Why: about one droid at each stop, always able to wake. Buys an event with a full story each time. Cost: long gaps, and few spare parts from the ground.]; (4) A written cast of twenty [Why: named droids, each found once in a game. Buys the deepest characters, and players compare whom they met. Cost: the most writing, and a second game already knows them.]
+
+> 1+2
+
+a card answer, 2026-12-22, 10:35 PM PST, `toolu_01BfB56erBEqKEEzqRj9PWdS#4`; also in `droids.md`
+
+### 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
+
+> The red slime should not burn with acid. It isn't acidic at all. It is violently biologically active and infests the person at the genetic level, mutating them and converting them steadily into part of the Bioweapon (see lore) but in a random way that's drifted over the years so it's far too active, too fast mutating, and uncontrolled/ineffective as a weapon of war anymore. That's the red slime. It is cleansed when exposed to bright sunlight for any significant duration, hence it can only exist in sealed containers or under the perpetual stormclouds of the Contagion's tall mountain sites.
+
+typed, 2026-12-22, 8:46 PM PST, `S20261223T044643Z-2cac`; also in `biome_contagion.md`
+
+### 2026-12-01: the Rot grew from the ancient weapon; players may infer, never told
+
+Asked: The last two lore contradictions. The Rot is the fungal jungle biome; the ancient weapon is the engineered bioweapon of the old war. Your Sep 7 freeze ruling says the Rot's engineered origin is something the player may infer and is never told. The current world definition leaves the fungal jungle off the list of engineered biomes, which reads as a native fungus. Did the Rot grow out of the ancient weapon?
+
+> He picked: Yes, inferred, never told
+
+The option "Yes, inferred, never told" said: Why: it is your freeze ruling and matches the deep-history account. Buys a discovery for the attentive player. Costs: the world definition adds the Rot to the engineered group, and clues must exist for the inference.
+
+a card answer, 2026-12-01, 11:58 AM PST, `toolu_01TsuWhs5hvxG14S1BrBVUK3#1`; also in `biome_the_rot.md`
+
+### 2026-12-01: ancient ruins are Rakatan, but imported droid parts are salvage too
+
+Asked: Salvage origin. On Sep 6 you said droid brains, processors and databanks are imported from off-world makers (Industrial Automaton, Cybot Galactica, Arakyd), and the droid design lets the crew salvage them from wrecked droids. The deep-history page says everything scavengeable on the planet is Rakatan (the ancient builders). Is all salvage Rakatan?
+
+> He picked: Ancient is Rakatan, imports also salvage
+
+The option "Ancient is Rakatan, imports also salvage" said: Why: both rulings can stand if 'Rakatan' means the ancient ruins only. Buys the droid salvage loop as designed. Costs: the 'one side's leavings' line in deep history is narrowed.
+
+a card answer, 2026-12-01, 11:57 AM PST, `toolu_01GN6QAjxhJmuzP7dGpBVgME#4`; also in `droids.md`
+
+### 2026-10-10: two terrible forces frozen in combat inside the lab
+
+About: Said of the first sight on entering the War Lab.
+
+> The environment should be of two terrible forces together. Horrible experiments frozen in progress against the Assailants, hideous mutations and adaptations the other way too. Two immoral forces locked in lethal combat, and an emergency system activation that froze the whole place a LONG time ago when containment was detected... but it was far too late.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:34.0`; also in `the_road_to_the_war_lab.md`
+
+### 2026-10-10: original Assailants in the War Lab can infect the planet again
+
+> Except the original assailants left in the war lab. They remain fully armed and capable of reinfecting the entire planet just like before and starting it all over again.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:33.0`; also in `the_road_to_the_war_lab.md`
+
+### 2026-10-09: rare materials come by trade and salvage; repair is the game
+
+About: Said of the Star Wars materials and where they come from.
+
+> 1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.
+
+as the ledger recorded it, on the ticket CANON_MATERIALS_DESIGN_1, 2026-10-09, 7:09 AM PST, `ledger:OWNER:1791554980660441151:ownerSaid`; also in `technology_and_arms.md`, `trade_fuel_and_water.md`, `the_game.md`
+
+### 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+
+> Grab a chunk of the giant and it becomes a terrible bomb like weapon to use on someone. Bioweapon after all. Can use it to open one of the vault dungeons blocked by assailant seals.
+
+as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026-10-02, 2:46 PM PST, `ledger:OWNER:1790977575993603898:ownerSaid`; also in `biome_gelatinous_slime.md`, `technology_and_arms.md`
+
+### 2026-10-01: Forsaken and Forgotten are his names, kept for the Rakatan
+
+> I chose Forsaken and Forgotten myself, independent of the mod. It was NOT part of them. So we keep those for the Rakatan.
+
+as the ledger recorded it, on the ticket BLACKCRAGS_BEDAZZLE_SITTING_1, 2026-10-01, 8:30 AM PST, `ledger:OWNER:2026-10-01T15:30:58Z@146:ownerSaid`
+
+### 2026-10-01: the name Forsaken came from a donor mod, not here
+
+About: Said of the name for the cryptid of the Abyss.
+
+> Forsaken actually came from Forsaken Crags from the donor mod, so we should not use it here
+
+as the ledger recorded it, on the ticket ABYSS_FREE_CRYPTID_1, 2026-10-01, 8:11 AM PST, `ledger:OWNER:2026-10-01T15:11:58Z@141:ownerSaid`; also in `biome_abyss.md`
 
 ### 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
 
@@ -120,13 +429,119 @@ as the ledger recorded it, on the ticket ANCIENT_WAR_LAB_1, 2026-09-07, 9:12 PM 
 
 as the ledger recorded it, on the ticket SCALD_DARK_TOWER_1, 2026-09-07, 9:12 PM PST, `ledger:events:2026-09-08T04:12:26Z@5614:ownerSaid`; also in `biome_the_scald.md`, `the_story.md`, `biome_rust_cathedral.md`
 
-### 2026-08-29: the Forgotten Arsenal's mechanoids give no usable parts
+### 2026-09-04: the Ascendant Helix learns from what destroyed the Rakata
 
-About: His note on salvage: droids always leave parts, except for the mechanoids.
+About: The words of the Ascendant Helix when it turns.
 
-> of the Forgotten Arsenal, because they are a totally different self-replicating tech (ancients) and are utterly incompatible with modern tech.
+> If you will not share your wisdom and power, then I will learn from what destroyed you.
 
-as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:Droidworks/WORDS:69.1`; also in `technology_and_arms.md`, `droids.md`
+as a design page recorded it, 2026-09-04, 1:00 PM PST, `concept:Factions/WORDS:190.0`; also in `factions.md`
+
+### 2026-09-04: the highest technology belongs to the Rakata themselves
+
+About: Asked who holds the technology that belongs to no faction.
+
+> It's option (1), though rather than planet I would say Rakata themselves
+
+as the ledger recorded it, on the ticket TECHPRINT_FACTION_GATING_1, 2026-09-04, 11:09 AM PST, `ledger:events:2026-09-04T18:09:49Z@4460:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-09-01: how the frozen dungeon thaws, and what its core is
+
+About: Asked how the thaw of the Assailant dungeon starts, and which object is its power core.
+
+> QuestNode + map trigger; Vanilla AIPersonaCore
+
+as the ledger recorded it, on the ticket ASSAILANT_DUNGEON_BUILD_1, 2026-09-01, 3:37 PM PST, `ledger:events:2026-09-01T22:37:11Z@3621:ownerSaid`; also in `the_road_to_the_war_lab.md`
+
+### 2026-08-30: a huge frozen complex that players thaw with an old core
+
+> a really huge complex with meaning and powerful knowledge, weaponry, defenses, and a reason to have remained. Perhaps utterly frozen in the cold depths until the players begin to wake/thaw it by bringing an old power core to its hidden location.
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:31.0`; also in `the_road_to_the_war_lab.md`
+
+### 2026-08-30: the vault maps are large and impressive
+
+About: Said of the six vaults of the Forsaken.
+
+> Template grammar + hand-finish. And those vault maps should be LARGE, to add to their impressiveness (in terms of X Y size)
+
+as the ledger recorded it, on the ticket VAULT_DUNGEON_BUILD_1, 2026-08-30, 9:30 AM PST, `ledger:events:2026-08-30T16:30:46Z@3106:ownerSaid`; also in `the_story.md`
+
+### 2026-08-30: yes to the frozen flesh dungeon of the Assailants
+
+About: Said of the plan for a frozen complex deep in the Umbra, which opens only by a thaw.
+
+> All of this! :)
+
+as the ledger recorded it, on the ticket ASSAILANT_DUNGEON_BUILD_1, 2026-08-30, 9:17 AM PST, `ledger:events:2026-08-30T16:17:59Z@3097:ownerSaid`; also in `the_story.md`, `biome_auroral_umbra.md`
+
+### 2026-08-29: the Rakata were victims, and tyrants themselves
+
+> The Rakata were the victims, absolutely... but they were themselves destructive, self-destroying, dark force wielding megastructure-building tyrants
+
+as the ledger recorded it, on the ticket ASSAILANT_FLESH_DUNGEON_1, 2026-08-29, 4:12 PM PST, `ledger:events:2026-08-29T23:12:21Z@2894:ownerSaid`
+
+### 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+
+> a disgusting biological dungeon based on the Assailants where perhaps the terrible behavior and history of the Rakata will be revealed
+
+as the ledger recorded it, on the ticket ASSAILANT_FLESH_DUNGEON_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:47Z@2889:ownerSaid`; also in `the_story.md`
+
+### 2026-08-29: dungeons in the old vaults
+
+About: Said of the vaults of the Forsaken.
+
+> The suggestion of Vault-based dungeons
+
+as the ledger recorded it, on the ticket VAULT_DUNGEON_CONCEPT_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:47Z@2888:ownerSaid`; also in `the_story.md`
+
+### 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
+
+About: His note on salvage.
+
+> I'd really like there to always be parts. Except for the "mechanoids" of the Forgotten Arsenal, because they are a totally different self-replicating tech (ancients) and are utterly incompatible with modern tech.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:Droidworks/WORDS:69.0`; also in `droids.md`, `technology_and_arms.md`
+
+### 2026-08-29: backstories and forced traits for the Rakata
+
+> could we just create backstories for the Rakata... Forced traits could be superb, the ones I specified
+
+as the ledger recorded it, on the ticket PAWN_FLAVOR_STARWARS_1, 2026-08-29, 12:33 PM PST, `ledger:events:2026-08-29T19:33:23Z@2837:ownerSaid`; also in `factions.md`
+
+### 2026-08-29: only canon peoples arrive, and ancient sleepers are Rakata
+
+About: Asked whether the rule of only Star Wars peoples also covers arrivals, whether Rakata among the ancient sleepers are intended, and whether gene extraction is in scope.
+
+> About arrivals too / Yes, intended / Out of scope
+
+as the ledger recorded it, on the ticket NONCANON_ARRIVES_BY_PAWNKIND_1, 2026-08-29, 12:01 PM PST, `ledger:events:2026-08-29T19:01:54Z@2825:ownerSaid`; also in `factions.md`
+
+### 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
+
+> 'The Kiln' was an old Hutt settlement, the most powerful on the planet, but they messed with the wrong crime syndicate and ended up with a massive Thermal Detonator released in a cargo shipment, taking out the entire area to this day.
+
+as a design page recorded it, 2026-08-23, 1:00 PM PST, `concept:Inhabited/WORDS:31.0`; also in `factions.md`, `the_world.md`
+
+### 2026-08-23: ancient sleepers and slaves as Rakata
+
+About: Asked whether the ancient slaves found asleep should be Rakata; both options shown are not recorded.
+
+> Both are awesome. Do it!
+
+as the ledger recorded it, on the ticket ANCIENT_SLAVE_KIND_NOT_RAKATA_1, 2026-08-23, 12:31 PM PST, `ledger:events:2026-08-23T19:31:43Z@1965:ownerSaid`; also in `factions.md`
+
+### 2026-08-20: the mechanoids are the Forgotten Arsenal of the Rakata
+
+> Mechanoids are absolutely ON and are called the Forgotten Arsenal or the Forsaken Arsenal of the ancient Rakata race that built this place. Period.
+
+as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:Faces/WORDS:38.0`; also in `factions.md`
+
+### 2026-08-20: the ancient builders were terraformers and mega builders
+
+> They were terraformers and mega builders.
+
+as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:AncientDangers/WORDS:49.0`
 
 ### date not recorded: the Cathedral's old factories still trickle, kept half asleep
 

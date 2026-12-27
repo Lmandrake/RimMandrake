@@ -1,6 +1,62 @@
 # His own words: The Sleeping Ice
 
-1 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+8 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-24: why a crack in the ice shows a timer of 18 hours
+
+> Why is there a "crack in the ice, breaks in 18 hours?" Is that timer just for debug testing? Otherwise how would anyone know? And what IS this?
+
+typed, 2026-12-24, 9:37 PM PST, `S20261225T053742Z-a49e`; also in `voice_of_the_texts.md`
+
+### 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
+
+> Whoa! The ice hunters on the sleeping ice were pretty trippy... I liked the little cracks along the ice, then they appeared and took it out. I think you need a bit more animation to show them coming up, then going down again so they don't "appear" and "disappear" quite so abruptly, but nice! Similar,y the aurora is a nice first attempt, but it doesn't read aurora, it reads shifting caustics or something... something nondynamic. Make it actually wavy auroral patterns like a real aurora please. (still walking)
+
+typed, 2026-12-24, 9:36 PM PST, `S20261225T053643Z-0b7a`; also in `creatures.md`, `biome_auroral_umbra.md`, `art_and_look.md`
+
+### 2026-12-22: Sleeping Ice: hunters under the ice claw the edge of the floor
+
+Asked: SLEEPING ICE. Hunters under the ice are drawn to warmth but cannot cross built floor (your rule). The review found that one ring of floor around the ship makes it safe for the whole stop: 12 hunters did no damage. Should the floor wear down?
+
+> He picked: Hunters claw the edge
+
+The option "Hunters claw the edge" said: Hunters held at the edge slowly break the outermost floor tile, in plain view. The crew must guard and mend the line. Nothing comes up through intact floor, so your rule holds. Cost: floor becomes upkeep.
+
+a card answer, 2026-12-22, 6:36 PM PST, `toolu_01MFsuyEdZmkqpwob9KWuvYW#1`; also in `creatures.md`
+
+### 2026-12-22: Sleeping Ice: no Cold Ledger rite, cold-run machines or warmth-drawn raiders
+
+Asked: The Sleeping Ice's machines, rite and raiders. Which of these should go OFF?
+
+> He picked: The Cold Ledger rite, Machines that run on cold, Raiders drawn by warmth
+
+The option "The Cold Ledger rite" said: A rite around the frozen dead. You marked it for later on Oct 23. Off: the dead are a find with no ceremony. Lost: a respectful way to rob them.
+
+The option "Machines that run on cold" said: Superconductors, heat dumping, and a tap that draws power from the aurora. Off: that is settler technology. Lost: the one reward for loving the cold.
+
+The option "Raiders drawn by warmth" said: People and packs also follow your heat. Off: only the hunters under the ice hear it. Lost: a reason to stay cold even when the ice is quiet.
+
+a card answer, 2026-12-22, 7:26 AM PST, `toolu_01UeMR4wa1NN3Doyo59RmrWF#3`; also in `nine_gods.md`
+
+### 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
+
+Asked: Weather and sky over the Sleeping Ice. The first two are in the files today, and the other two may be ideas only. Which of these should go OFF?
+
+> He picked: The Abyss's Dark drifting in
+
+The option "The Abyss's Dark drifting in" said: The lamp-eating Dark from the Abyss floats over the ice. Off: the Dark stays special to the Abyss. Lost: a night when both heat and light betray you.
+
+a card answer, 2026-12-22, 7:26 AM PST, `toolu_01UeMR4wa1NN3Doyo59RmrWF#2`; also in `biome_abyss.md`
+
+### 2026-12-22: Sleeping Ice: no ice that hardens as you cut
+
+Asked: Strange kinds of ice and frost in the Sleeping Ice. These are ideas, not built. Which of these should go OFF?
+
+> He picked: Ice that hardens as you cut
+
+The option "Ice that hardens as you cut" said: The oolm lobes get harder the more you mine them. Off: ice mines like ice. Lost: a mining oddity.
+
+a card answer, 2026-12-22, 7:26 AM PST, `toolu_01UeMR4wa1NN3Doyo59RmrWF#1`
 
 ### 2026-11-10: night ice: crossing leads, beasts seek warmth, rescue in pocket map
 
@@ -9,3 +65,11 @@ About: Answers on the night side ice: crossing leads and settling is rare, the s
 > 1:1 2:2 3:1 (pocket map style)
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:40 PM PST, `ledger:OWNER:1794375612539425835:ownerSaid`; also in `creatures.md`
+
+### 2026-10-01: none of the ideas for the night side ice please him
+
+About: Said of ideas for the ice of the night side; the ideas are not recorded here.
+
+> I don’t like any of these. We should likely just pass this. Home for now.
+
+as the ledger recorded it, on the ticket NIGHTSIDEICE_BEDAZZLE_SITTING_1, 2026-10-01, 2:16 PM PST, `ledger:OWNER:2026-10-01T21:16:58Z@160:ownerSaid`

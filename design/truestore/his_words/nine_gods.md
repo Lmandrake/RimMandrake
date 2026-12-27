@@ -1,43 +1,108 @@
 # His own words: The nine gods and the Narrator
 
-32 messages and card answers of the user, letter for letter, the newest first. `../nine_gods.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+97 messages and card answers of the user, letter for letter, the newest first. `../nine_gods.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 42: 2026-12-26: no ghosts aboard at all
-- line 52: 2026-12-26: when a god first speaks for itself is still to be designed with him
-- line 62: 2026-12-26: odd gifts of the gods are the joke
-- line 72: 2026-12-26: Ishko warns that the bolts are spies: the Hum hears through them
-- line 82: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
-- line 92: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
-- line 102: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
-- line 112: 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
-- line 118: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
-- line 124: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
-- line 132: 2026-11-07: the Dark Vigil and other rites leave marks on walls
-- line 138: 2026-11-07: a god on a wall shows both Form and figure
-- line 144: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
-- line 152: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
-- line 160: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
-- line 168: 2026-10-23: rituals of the Nine built on biome content wait for version two
-- line 174: 2026-10-22: the Nine Gods belong in Salvation Rites, not in a mod for general use
-- line 180: 2026-10-22: many rites and special items of the biomes are somewhat fluff
-- line 186: 2026-10-22: Ishko's dark landmarks are a concept of the religion, not a mod
-- line 192: 2026-10-22: Ishko's landmark texts tell principles that he is drawn toward or away from
-- line 200: 2026-09-25: letters about droids come from the Narrator in third person
-- line 206: 2026-09-25: the player chooses whom a statue honours
-- line 212: 2026-09-25: two statue mods for now: Utinni statues and flame statues
-- line 218: 2026-09-25: statues with places for flames, and statues of the Utinni gods
-- line 224: 2026-09-17: the gods clearly show anger when lights fall below the minimum
-- line 230: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
-- line 236: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
-- line 242: 2026-09-16: the gods act on raids directly, not through the lights
-- line 250: 2026-09-16: the lights speak by colour, motion, brightness and speed
-- line 258: 2026-09-16: aboard the Utinni the gods change the lights, not players
-- line 266: 2026-09-02: throwing evidence to the sarlacc is a rite of offering
-- line 274: 2026-08-29: a room where holograms of the gods give messages
+- line 107: 2026-12-26: no ghosts aboard at all
+- line 117: 2026-12-26: when a god first speaks for itself is still to be designed with him
+- line 127: 2026-12-26: odd gifts of the gods are the joke
+- line 137: 2026-12-26: Ishko warns that the bolts are spies: the Hum hears through them
+- line 147: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 157: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 167: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 177: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
+- line 183: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
+- line 193: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
+- line 199: 2026-12-24: the four gods' clocks stop, on the gate road only
+- line 209: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+- line 219: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+- line 229: 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
+- line 239: 2026-12-24: the ship's old mind is never given back; only its wish shows
+- line 249: 2026-12-24: the ship is not she; use the Narrator and nine gods
+- line 259: 2026-12-22: Wastes: rites go, visitors go, the beast stays
+- line 267: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
+- line 279: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+- line 289: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 303: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+- line 315: 2026-12-22: Stillsand: the three rites go
+- line 325: 2026-12-22: Scald: the Margin Bath rite goes
+- line 335: 2026-12-22: Greentide: the two rites go
+- line 345: 2026-12-22: Contagion: the three rites go
+- line 355: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
+- line 369: 2026-12-22: Blue Desert: no two rites, no red bead feed
+- line 381: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 393: 2026-12-22: Forge: the two rites go
+- line 403: 2026-12-22: Sleeping Ice: no Cold Ledger rite, cold-run machines or warmth-drawn raiders
+- line 417: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+- line 429: 2026-12-22: The Rot: no rites, groves, dead crew's log or far mushroom
+- line 443: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+- line 459: 2026-12-22: Cracked Lands: no canyon rites, ledge carvings, hidden cistern or named fossils
+- line 475: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+- line 487: 2026-12-22: Miasma: the rite that recalls old machines goes
+- line 497: 2026-12-22: Rust Cathedral: the two repair rites go
+- line 507: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
+- line 519: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 529: 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
+- line 535: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+- line 541: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
+- line 549: 2026-11-07: the Dark Vigil and other rites leave marks on walls
+- line 555: 2026-11-07: a god on a wall shows both Form and figure
+- line 561: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
+- line 569: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+- line 577: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+- line 585: 2026-10-23: rituals of the Nine built on biome content wait for version two
+- line 591: 2026-10-22: the Nine Gods belong in Salvation Rites, not in a mod for general use
+- line 597: 2026-10-22: many rites and special items of the biomes are somewhat fluff
+- line 603: 2026-10-22: Ishko's dark landmarks are a concept of the religion, not a mod
+- line 609: 2026-10-22: Ishko's landmark texts tell principles that he is drawn toward or away from
+- line 617: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
+- line 623: 2026-10-15: only fire and ritual beliefs offer the calling pyre
+- line 629: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies
+- line 635: 2026-10-15: the calling pyre is a ritual with all three beliefs
+- line 641: 2026-10-14: all five new relics are approved
+- line 649: 2026-10-12: the four darkness rites keep their names
+- line 655: 2026-10-11: five Star Wars relics replace the five broken ones
+- line 663: 2026-10-02: Pomp's rite of joining water spreads one wound over several
+- line 669: 2026-10-02: Mending Weld, and a rite of repairing a free droid
+- line 675: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+- line 681: 2026-10-02: one is built outside the ship and taken; another elsewhere
+- line 689: 2026-10-02: the rite does not reduce heat, it delays the Empire
+- line 697: 2026-10-01: it holds off the Empire five times longer on this map
+- line 705: 2026-10-01: two tar rites: one lowers heat, one harms someone else
+- line 711: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar
+- line 717: 2026-10-01: Struck Glass, broken in a storm, calls a great lightning blast
+- line 723: 2026-10-01: salvage left for another: Rekko is ambivalent, Ohm loses
+- line 731: 2026-10-01: the Narrator is closer to the gods than to the crew
+- line 737: 2026-10-01: the gods act through events and subtle odds, never clear proof
+- line 745: 2026-10-01: no god is written off as evil; broken things are offerings
+- line 753: 2026-10-01: leaving something broken moves favor from one god to another
+- line 761: 2026-10-01: the first rite with a permanent, game changing decision
+- line 769: 2026-10-01: rites are allowed everywhere
+- line 775: 2026-10-01: the first choice for now, all rites looked at again later
+- line 783: 2026-10-01: the rites are called Salvation Rites
+- line 791: 2026-10-01: in the biomes you discover new rites, not just tech
+- line 797: 2026-10-01: these rites belong to the Jawa religion and are unified
+- line 805: 2026-10-01: no eclipses here; a dark rite is found in the deep
+- line 811: 2026-10-01: rites that can only be done in absolute darkness
+- line 819: 2026-09-25: letters about droids come from the Narrator in third person
+- line 825: 2026-09-25: the player chooses whom a statue honours
+- line 831: 2026-09-25: two statue mods for now: Utinni statues and flame statues
+- line 837: 2026-09-25: statues with places for flames, and statues of the Utinni gods
+- line 843: 2026-09-17: the gods clearly show anger when lights fall below the minimum
+- line 849: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
+- line 855: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
+- line 861: 2026-09-16: the gods act on raids directly, not through the lights
+- line 869: 2026-09-16: the lights speak by colour, motion, brightness and speed
+- line 877: 2026-09-16: aboard the Utinni the gods change the lights, not players
+- line 885: 2026-09-03: throne speech and anima tree rituals do not belong
+- line 891: 2026-09-02: throwing evidence to the sarlacc is a rite of offering
+- line 899: 2026-08-31: try the oracle first
+- line 907: 2026-08-31: a language model makes the gods really come alive
+- line 913: 2026-08-30: two or three new dark landmarks for Ishko
+- line 921: 2026-08-29: a room where holograms of the gods give messages
 
 ### 2026-12-26: no ghosts aboard at all
 
@@ -108,6 +173,358 @@ The options that he saw: (1) They can try, the ship refuses it [Why: the choice 
 > (1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.
 
 a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#3`; also in `the_road_to_the_war_lab.md`, `the_ship.md`
+
+### 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
+
+> [Image #12] A fascinating image to inspire us. A Jawa finding an ancient Rakatan artifact. And on the wall, an actual shadow of one of their gods watching on. Superb portrayal of their workshop.
+
+typed, 2026-12-25, 12:50 PM PST, `S20261225T205054Z-01f3`; also in `jawa_clan.md`, `art_and_look.md`
+
+### 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
+
+> 2) The Narrator is impartial of the Jawa's, sometimes amused or perplexed by them when prosperous, and can become frustrated with them when the colony is doing poorly or badly managed. He is philosophical, wistful, and existential when he speaks of the ship and the strange gods that walk the ship decks now.
+> [...]
+> 3) The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261225T055912Z-27f1.)
+
+typed, 2026-12-24, 9:59 PM PST, `S20261225T055912Z-27f1`; also in `voice_of_the_texts.md`
+
+### 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
+
+> Perhaps we should invest in making a voice file for that rewrite right now? Do a quick bit of design work in Fable to make some beautiful voice files for the Narrator, the gods, the text descriptions in the game, the Letters, etc?
+
+typed, 2026-12-24, 9:47 PM PST, `S20261225T054738Z-d2fe`; also in `voice_of_the_texts.md`
+
+### 2026-12-24: the four gods' clocks stop, on the gate road only
+
+Asked: Four of the gods run clocks that your lore says can be managed and never stopped: Zizzik's sleep (things break), Sh'kaar's hunger (raids), Ta'Baa's impatience (launch demands) and Ozzik's pride (draws fire). The design wants them to stand still once the gate's mouth opens, as the sign that the gods are terrified. May the four clocks stop there?
+
+> He picked: Yes, on the gate road only
+
+The option "Yes, on the gate road only" said: Why: silence is the most frightening sign for a player who knows the gods. Nothing breaks, raiders leave early, no launch is demanded. Taking the mast down starts them again. Costs an exception to your rule and an easier stretch. Best because players feel it, not just read it.
+
+a card answer, 2026-12-24, 5:39 PM PST, `toolu_018MNcQ1XQhc4QXybBmEf5nW#4`; also in `ways_to_win.md`
+
+### 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+
+Asked: THE BROKEN MAST. [revision: at 3:09 PM on Dec 24 you said the word 'she' ignored the Narrator and the nine gods; the design is rewritten around them] One tip of your ship is a broken stump. A mast once stood there, and the ship called to the other works of its ancient builders through it. Your lore says the tip stays broken forever. But a mast that would fit lies in the Spire, and the clan can carry it aboard. May the clan ever raise it?
+
+The options that he saw: (1) Never; it is a prize to fight over; (2) Yes, and the ship calls out; (3) Once, for a single call
+
+> Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it’s too late. A sort of “anomaly” style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)
+
+a card answer, 2026-12-24, 4:39 PM PST, `toolu_011ofHGJSZiayvKtRd9xzYuB#1`; also in `ways_to_win.md`, `the_ship.md`, `the_world.md`
+
+### 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+
+Asked: THE DROID WORKSHOP, part 1 of 4. An 'offer' is what you saw in the first picture: a named Jawa says what he could do to a droid, with one button to start it. Obvious repairs, like a missing arm lying nearby, are always offered. This is about the judgement calls: a better part, a hidden fault, an odd idea. Who makes those offers?
+
+The options that he saw: (1) A Jawa who knows it; (2) The best hand, always; (3) Any Jawa, each his own idea
+
+> Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.
+
+a card answer, 2026-12-24, 4:26 PM PST, `toolu_015qU9LAXP4344GQcaaT1kBy#1`; also in `droids.md`, `the_ship.md`
+
+### 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
+
+Asked: This morning you said the ship is willful, cares deeply about what is added to her, and loves old builder tech because it heals her wounds. The design turned that into a silent third person, "she", beside your nine gods and the Narrator. Your lore says the gods live aboard as persons and argue over the ship, and that the Narrator is what is left of the ship's first mind: hidden, mournful, without ego. The signs stay the same either way: lamps, air, doors, power, and a thing carried out to the ramp. Whose will is it when the ship accepts or refuses something?
+
+> He picked: The gods judge, the Narrator remembers
+
+The option "The gods judge, the Narrator remembers" said: Why: it uses the cast you already have. The nine judge what the clan adds, each by his own taste, so they disagree over your stove. Old builder parts heal the Narrator's own body, so he remembers more. Costs: rewriting that design's judging part. My pick: every sign has an owner you know, and there is no she.
+
+a card answer, 2026-12-24, 3:14 PM PST, `toolu_01EPs46RBdzs81Ey7Gzbckjg#1`; also in `the_ship.md`
+
+### 2026-12-24: the ship's old mind is never given back; only its wish shows
+
+Asked: The clan's computer core, where your nine gods live, sits on top of what remains of the ship's own mind. May the clan ever give her that mind back?
+
+> He picked: No, only show that she wishes it
+
+The option "No, only show that she wishes it" said: Why: longing without an answer. Three times the story brings an old builder core aboard; every lamp on the way to that seat lights early, and all nine gods are afraid. You can't install it. Costs: some players will want to. My pick: it needs no new ending, and it haunts.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#4`; also in `the_ship.md`
+
+### 2026-12-24: the ship is not she; use the Narrator and nine gods
+
+Asked: One tip of the ship is a broken stump. The mast that stood there was how she called to other works of her builders. Your lore says it stays broken forever. May a crew ever force it to be mended?
+
+The options that he saw: (1) No, she keeps this wound; (2) Yes, and then she calls
+
+> I’m worried you are saying her. That sounds like you’re not using the narrator and the nine gods.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#2`; also in `the_ship.md`, `voice_of_the_texts.md`
+
+### 2026-12-22: Wastes: rites go, visitors go, the beast stays
+
+About: It closes the round of question cards on what to switch off in each biome; the question itself is not recorded.
+
+> remove waste rites, drop visitors keep beast
+
+typed, 2026-12-22, 8:20 AM PST, `S20261222T162040Z-9741`; also in `biome_wastes.md`
+
+### 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
+
+Asked: Rites, people and places of the Leaning Scrub. Which of these should go OFF?
+
+> He picked: Two rites, Pilgrims at the rubbing tree
+
+The option "Two rites" said: The Calling-pyre burns fields to bring the giants, and is built. The Stall-Hold is standing still in the calm. Both marked for later. Off: any big fire still calls giants. Lost: a mad ceremony.
+
+The option "Pilgrims at the rubbing tree" said: Visitors camp by the tree, leave wool tokens, and you can read who came. Off: only animals come. Lost: a gentle human place.
+
+a card answer, 2026-12-22, 8:13 AM PST, `toolu_01UiYJCdrdNhSH1Y8DsmhpBR#3`; also in `biome_leaning_scrub.md`
+
+### 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+
+Asked: Rites and stories of the Long Shade. Which of these should go OFF?
+
+> He picked: Two found rites
+
+The option "Two found rites" said: The Shade Tithe and the Shadow Walk. You marked them for later on Oct 23. Off: they leave this list. Lost: a ceremony for walking under the giant.
+
+a card answer, 2026-12-22, 8:07 AM PST, `toolu_019ZypikCwQsE9N6nsKksjVP#2`; also in `biome_long_shade.md`
+
+### 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+
+Asked: People, rites and odd ideas at the Weeping Stones. Which of these should go OFF?
+
+> He picked: Two water rites, Pilgrims with gifts, Machine that grows a pool
+
+The option "Two water rites" said: The Refused Toll and the Open Water. Ideas. Off: the truce already makes the water holy. Lost: a ceremony of defiance at a paid well.
+
+The option "Pilgrims with gifts" said: Pilgrims walk between pools with gifts and truce-stones. An idea. Off: visitors come as usual. Lost: a gentle road of faith.
+
+The option "Machine that grows a pool" said: The Oasis Maker, an ancient device in its own mod. You called it "not very important". Off: nobody makes pools. Lost: a treasure that changes the map.
+
+a card answer, 2026-12-22, 8:05 AM PST, `toolu_018Ekd7pe4Nz9swmf2KJytzt#2`; also in `biome_weeping_stones.md`
+
+### 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+
+Asked: Rites, bottles and big ideas of the Cauldron. Which of these should go OFF?
+
+> He picked: Rites and Oomo's shrine, The Engine Below
+
+The option "Rites and Oomo's shrine" said: The Capping, the Engine Hour, the Filtered Cup and a shrine. You marked them all for later. Off: they leave this list. Lost: a prayer to a breathing ground.
+
+The option "The Engine Below" said: A deep machine makes the ground breathe, and you learn its rhythm by ear. An idea. Off: the ground breathes with no reason given. Lost: a mystery under your feet.
+
+a card answer, 2026-12-22, 8:01 AM PST, `toolu_019jnTAduA5fdVT5DgRtqCUK#3`; also in `biome_cauldron.md`
+
+### 2026-12-22: Stillsand: the three rites go
+
+Asked: Weather, rites and stories of the Stillsand. Which of these should go OFF?
+
+> He picked: Three rites
+
+The option "Three rites" said: The Last Track, the Unspilled March and the tribes' Return. You marked all three for later. Off: they leave this list. Lost: a farewell at the dead sandcrawler.
+
+a card answer, 2026-12-22, 7:57 AM PST, `toolu_01MvMgsVisbYZnLPuExRCxMB#3`; also in `biome_stillsand.md`
+
+### 2026-12-22: Scald: the Margin Bath rite goes
+
+Asked: THE SCALD: a boiling sea with a great herd, a steam clock and a boil-suit. All of those stay, with the glowing pigment mat. Which Scald extras should go OFF?
+
+> He picked: The Margin Bath rite
+
+The option "The Margin Bath rite" said: A ceremony in the warm edge water. You marked it for later on Oct 23. Off: people can still bathe there. Lost: a rite that Jawa would find very odd.
+
+a card answer, 2026-12-22, 7:54 AM PST, `toolu_01HwAYUdtfkthXxfLnmNotjn#2`; also in `biome_the_scald.md`
+
+### 2026-12-22: Greentide: the two rites go
+
+Asked: Rites, people and strange events in the Greentide. Which of these should go OFF?
+
+> He picked: Two rites
+
+The option "Two rites" said: The Ceded Room gives a fine room to the jungle, and the Uprooting pulls up what you planted. Ideas. Off: they leave this list. Lost: a ceremony of peace with the jungle.
+
+a card answer, 2026-12-22, 7:50 AM PST, `toolu_0119MbHT5HG3Tn9YQpJiwZ8W#3`; also in `biome_greentide.md`
+
+### 2026-12-22: Contagion: the three rites go
+
+Asked: Traders, places and rites of the Contagion. The Helix are the scientists who study it. Which of these should go OFF?
+
+> He picked: Three rites
+
+The option "Three rites" said: The Kept Mistake, the Sunning and the Unfinished Laid Down. You marked them for later on Oct 23. Off: they leave this list. Lost: a ceremony for a half-made creature.
+
+a card answer, 2026-12-22, 7:47 AM PST, `toolu_01Cyin1eDvJQLZRwk7qcvdZe#3`; also in `biome_contagion.md`
+
+### 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
+
+Asked: Rites, stories and odd signs in the Warscar. Which of these should go OFF?
+
+> He picked: Three rites, Pilgrim camps and journals, Special habits for each woken droid
+
+The option "Three rites" said: The Deserter's Welcome, the Open Boast and the Vindication Walk. You marked them for later on Oct 23. Off: they leave this list. Lost: a ceremony for a woken droid.
+
+The option "Pilgrim camps and journals" said: Camps of travelers who left diaries about the war. An idea for the big story. Off: no camps in this biome. Lost: human voices in an empty place.
+
+The option "Special habits for each woken droid" said: Seven deserters, each acting out its own past after it wakes. An idea. Off: only their written lives differ. Lost: droids that feel like seven people.
+
+a card answer, 2026-12-22, 7:43 AM PST, `toolu_01XcgddevaE4TNv4xaspkYEN#3`; also in `biome_warscar.md`, `droids.md`
+
+### 2026-12-22: Blue Desert: no two rites, no red bead feed
+
+Asked: Food, stories and rites of the Blue Desert. Which of these should go OFF?
+
+> He picked: Two rites, Red bead feed for local animals
+
+The option "Two rites" said: The Charged Reed and the Returned. You marked both for later on Oct 23. Off: they leave this list. Lost: a ceremony for the bodies found in the ice.
+
+The option "Red bead feed for local animals" said: Qeshra roe feeds tame animals from here. Built. Off: you cannot feed them aboard the ship. Lost: the only way to keep one of them.
+
+a card answer, 2026-12-22, 7:38 AM PST, `toolu_01M3HMzSHNXtYSd9SfEcUdMZ#2`; also in `biome_blue_desert.md`, `creatures.md`
+
+### 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+
+Asked: The slime's crafts, rites and jokes. Which of these should go OFF?
+
+> He picked: All slime rites, Slime-cooks at the edge
+
+The option "All slime rites" said: The Joining Water, the Moving Grave, the Walked-Off Reading and the rite of debts. Ideas. Off: no ceremonies here. Lost: a way for a faith to honor the slime.
+
+The option "Slime-cooks at the edge" said: A small people who live beside the slime and cook it. An idea. Off: nobody lives here. Lost: somebody to trade with and laugh at.
+
+a card answer, 2026-12-22, 7:34 AM PST, `toolu_01M9YMkK4b9EaXtjKSm62GEb#1`; also in `biome_gelatinous_slime.md`, `factions.md`
+
+### 2026-12-22: Forge: the two rites go
+
+Asked: Bigger events and places at the Forge. Which of these should go OFF?
+
+> He picked: Two rites
+
+The option "Two rites" said: The Anvil Gift throws a weapon in the lava, and the Flawed Masterwork needs the tower. You marked both for later on Oct 23. Off: they leave this list. Lost: a ceremony at the lava.
+
+a card answer, 2026-12-22, 7:31 AM PST, `toolu_01F8sZSgk1qHbtUdgTevfJiE#3`; also in `biome_the_forge.md`
+
+### 2026-12-22: Sleeping Ice: no Cold Ledger rite, cold-run machines or warmth-drawn raiders
+
+Asked: The Sleeping Ice's machines, rite and raiders. Which of these should go OFF?
+
+> He picked: The Cold Ledger rite, Machines that run on cold, Raiders drawn by warmth
+
+The option "The Cold Ledger rite" said: A rite around the frozen dead. You marked it for later on Oct 23. Off: the dead are a find with no ceremony. Lost: a respectful way to rob them.
+
+The option "Machines that run on cold" said: Superconductors, heat dumping, and a tap that draws power from the aurora. Off: that is settler technology. Lost: the one reward for loving the cold.
+
+The option "Raiders drawn by warmth" said: People and packs also follow your heat. Off: only the hunters under the ice hear it. Lost: a reason to stay cold even when the ice is quiet.
+
+a card answer, 2026-12-22, 7:26 AM PST, `toolu_01UeMR4wa1NN3Doyo59RmrWF#3`; also in `biome_sleeping_ice.md`
+
+### 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+
+Asked: The Sump's rites and leftovers. Which of these should go OFF?
+
+> He picked: Two tar rites, Re-paving the Ashfall Road
+
+The option "Two tar rites" said: Mob'Unloo's Price and the Sinking. You marked both for later on Oct 23. Off: they leave this biome's list. Lost: a ceremony for giving things to the tar.
+
+The option "Re-paving the Ashfall Road" said: A road-building job using tar. Off: a crew with a ship needs no road. Lost: a big campaign errand.
+
+a card answer, 2026-12-22, 7:16 AM PST, `toolu_01XmLUgcMvv72ExRcd9KfYWF#3`; also in `biome_the_sump.md`
+
+### 2026-12-22: The Rot: no rites, groves, dead crew's log or far mushroom
+
+Asked: The Rot's rites, feelings and stories. Which of these should go OFF?
+
+> He picked: Rites and sacred groves, The dead crew's log, A lone great mushroom far away
+
+The option "Rites and sacred groves" said: The Unjoining rite with its purging draught, and the Wildsteam groves. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a cure for parasites.
+
+The option "The dead crew's log" said: A navigator's log inside the giant points to other salvage sites. Off: the giant holds only its ship core. Lost: a trail to follow, though it needs a written story.
+
+The option "A lone great mushroom far away" said: One of the Rot's great mushrooms stands on a distant tile. Off: plants stay in their own biome. Lost: an odd landmark on the world map.
+
+a card answer, 2026-12-22, 7:11 AM PST, `toolu_01D8spN6wSYQgnDhPj9nsUb3#1`; also in `biome_the_rot.md`
+
+### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+
+Asked: Webwork leftovers. Which of these should go OFF?
+
+> He picked: The noon rite, Silk gutters that carry water, Learning the lance from a gutter, These spiders on other maps
+
+The option "The noon rite" said: The Felled Noon rite of Sh'kaar. You marked it for later on Oct 23. Off: it leaves this biome's list. Lost: a link between the sun god and the spiders' fear of light.
+
+The option "Silk gutters that carry water" said: Old silk pipes that move water. Off: a large system that nothing places any more goes. Lost: a strange plumbing set for builders.
+
+The option "Learning the lance from a gutter" said: You learn the silk lance by cutting an old gutter joint. You asked for it on Oct 2. Off: the lance is learned another way. Lost: a hands-on discovery. Nobody can reach it today.
+
+The option "These spiders on other maps" said: A nest of the Webwork's great spider can appear in other biomes. Off: you meet it only here. Lost: a nasty surprise elsewhere.
+
+a card answer, 2026-12-22, 7:07 AM PST, `toolu_01T8C2xEFq9y91Y7XiyDkeJ1#3`; also in `biome_webwork.md`, `creatures.md`
+
+### 2026-12-22: Cracked Lands: no canyon rites, ledge carvings, hidden cistern or named fossils
+
+Asked: Cracked Lands stories and hidden extras. Which of these should go OFF?
+
+> He picked: Two canyon rites, Carvings on the ledges, Hidden water and cistern, Named one-off fossils
+
+The option "Two canyon rites" said: The Chime Vigil and the Mud Claim. You marked both for later on Oct 23. Off: they leave this biome's list. Lost: a ceremony for the chimes, the best sound here.
+
+The option "Carvings on the ledges" said: Old carvings give one mood boost when read. You picked this on Sep 30. Off: the ledges are only refuges. Lost: proof that others once waited here for the water.
+
+The option "Hidden water and cistern" said: You survey for hidden water, dig, and build a cistern that the flood can fill. Off: that is work for settlers. Lost: a water supply for a long stay.
+
+The option "Named one-off fossils" said: Deep fossils have their own names, and each exists once. Off: fossils are plain cargo. Lost: something to collect.
+
+a card answer, 2026-12-22, 7:04 AM PST, `toolu_019FK8hta4GaHeB7putyp7V4#3`; also in `biome_cracked_lands.md`
+
+### 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+
+Asked: THE ABYSS (5 of 23): slip the ship into the dark and the Empire searches above you. The Dark, the hiding, the lamp-eating moths, the opening gills, the junk-sorting creature and the great chasm all stay. Which strange specials should go OFF?
+
+The options that he saw: (1) The five darkness rites; (2) Raising the stolen giant's egg; (3) Stolen egg calls storms; (4) The unseen visitors' signs
+
+> The five darkness rites (Recommended), Stolen egg calls storms, There IS a junk sorter beast here already actually!
+
+The option "The five darkness rites" said: A vigil, a snuffing of lamps, a burial, a wedding and a blind offering. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a funny wedding in the pitch dark.
+
+a card answer, 2026-12-22, 6:59 AM PST, `toolu_01UW5T5bhp6n7b9UE5pNuqTk#1`; also in `biome_abyss.md`, `creatures.md`
+
+### 2026-12-22: Miasma: the rite that recalls old machines goes
+
+Asked: Small oddities of the Miasma. Which of them should go OFF?
+
+> He picked: Rite that recalls old machines
+
+The option "Rite that recalls old machines" said: A rite of Rekko calls back salvage machines that were written off. You marked it for later on Oct 23. Off: it leaves this biome's list. Lost: a funny use for wrecks.
+
+a card answer, 2026-12-22, 6:46 AM PST, `toolu_01BsVi57JS3XXcBkVWxh7KG3#4`; also in `biome_miasma.md`
+
+### 2026-12-22: Rust Cathedral: the two repair rites go
+
+Asked: Rust Cathedral: rites and small hazards. You marked both rites for later on Oct 23. Which do you want switched OFF?
+
+> He picked: The two repair rites
+
+The option "The two repair rites" said: The Mending Weld for a broken wall, and the Stranger's Overhaul for a droid. Off: both leave this biome's list for good. Lost: some droid faith in the place that suits it best.
+
+a card answer, 2026-12-22, 6:39 AM PST, `toolu_01TVVXdm6mV5hxqkQkLkhKBk#2`; also in `biome_rust_cathedral.md`
+
+### 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
+
+Asked: Lantern Deeps rites, rewards and ideas. The suit reward is built. The others are ideas on the list. Which do you want switched OFF?
+
+> He picked: Nine Faults ceremony, Cave-in as a weapon
+
+The option "Nine Faults ceremony" said: A favour ceremony for Zizzik, found at a dead droid. You marked it for later on Dec 20. Off: it leaves this biome's list for good. Lost: a link between the cave and the droid faith.
+
+The option "Cave-in as a weapon" said: You bring a roof down on purpose to crush enemies. You once called it a good mechanic. Off: few crews would set it up in time. Lost: a clever trap for a planner. Natural cave-ins stay either way.
+
+a card answer, 2026-12-22, 6:28 AM PST, `toolu_01KYcVmArRyQUeJQza8mdESE#4`; also in `biome_lantern_deeps.md`
+
+### 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+
+Asked: You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. What state should the ship be in at landing?
+
+The options that he saw: (1) Whole, fuelled, ready; (2) Whole, needs a quick fix; (3) Open hull, as now
+
+> I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.
+
+a card answer, 2026-12-20, 1:28 AM PST, `toolu_017Z27AHXRdxkHDo14uT8H8c#1`; also in `the_story.md`, `the_ship.md`, `factions.md`
 
 ### 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
 
@@ -197,6 +614,208 @@ About: He was speaking of the descriptions of the landmarks of the god Ishko.
 
 as the ledger recorded it, on the ticket ISHKO_LANDMARKS_CORRECT_DOCTRINE_NOT_GEOLOGY, 2026-10-22, 6:10 PM PST, `ledger:OWNER:1792717813825131612:ownerSaid`
 
+### 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
+
+> The Struck Glass rite used fulgurite as its ingredient; what now? → Glass sand from the Stillsand
+
+as the ledger recorded it, on the ticket PYRELANDS_STRUCK_GLASS_RITE_BUILD_1, 2026-10-15, 7:43 PM PST, `ledger:OWNER:1792118596574968465:byCard`; also in `biome_pyrelands.md`, `biome_stillsand.md`
+
+### 2026-10-15: only fire and ritual beliefs offer the calling pyre
+
+> Which belief systems offer the calling-pyre precept (asked again) → Only fire- and ritual-themed ones
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 6:33 PM PST, `ledger:OWNER:1792114383981291823:byCard`; also in `biome_leaning_scrub.md`
+
+### 2026-10-15: every belief offers the calling pyre, only in Scrub colonies
+
+> Which belief systems offer the calling-pyre precept → Every one, but only in Scrub colonies
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 6:32 PM PST, `ledger:OWNER:1792114324532957760:byCard`; also in `biome_leaning_scrub.md`
+
+### 2026-10-15: the calling pyre is a ritual with all three beliefs
+
+> Calling-pyre size → Ritual plus all three beliefs
+
+as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:45 PM PST, `ledger:OWNER:1792111545451492977:byCard`; also in `biome_leaning_scrub.md`
+
+### 2026-10-14: all five new relics are approved
+
+About: Said of the five Star Wars relics that replace broken ones.
+
+> Relic replacements → Approve all five
+
+as the ledger recorded it, on the ticket SAVE_RELIC_PRECEPTS_REPAIR_VWE_NULLS, 2026-10-14, 11:40 PM PST, `ledger:OWNER:1792046446949277887:byCard`
+
+### 2026-10-12: the four darkness rites keep their names
+
+> Keep the four darkness rite names? → Keep names; agents write inscriptions
+
+as the ledger recorded it, on the ticket SALVATION_RITES_UNIFICATION_1, 2026-10-12, 9:37 AM PST, `ledger:OWNER:1791823039396299805:byCard`
+
+### 2026-10-11: five Star Wars relics replace the five broken ones
+
+About: Said of the relics of the belief in the saved game.
+
+> Replace the five broken relics → We propose five Star Wars items, you approve
+
+as the ledger recorded it, on the ticket SAVE_RELIC_PRECEPTS_REPAIR_VWE_NULLS, 2026-10-11, 5:34 PM PST, `ledger:OWNER:1791765273462745436:byCard`
+
+### 2026-10-02: Pomp's rite of joining water spreads one wound over several
+
+> Pomp's rite. The joining water. The uncomfortable truth that we are all connected not so unlike the slime. Separate for now. Everyone briefly joins hands holding some slime. Can reduce permanent hediffs on one person to weak hediffs on several instead.
+
+as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026-10-02, 2:46 PM PST, `ledger:OWNER:1790977582651134123:ownerSaid`; also in `biome_gelatinous_slime.md`
+
+### 2026-10-02: Mending Weld, and a rite of repairing a free droid
+
+> Mending Weld (Rekko): Repair a stretch of old structure here into a properly formed room, restoring an old creation. Very sacred. 2nd ritual should be about droids: offer to repair one of the free droids here as a sacred act. Option to capture it while it is being repaired (pleases trading god, pleases Ohm, angers prideful god, angers neutral droids, angers Cathedral) or complete the repair and release it (annoys trading god, pleases Ohm, pleases neutral droids, pleases Cathedral).
+
+as the ledger recorded it, on the ticket RUSTCATHEDRAL_SCORING_SITTING_1, 2026-10-02, 10:02 AM PST, `ledger:OWNER:1790960562451743749:ownerSaid`; also in `biome_rust_cathedral.md`, `droids.md`
+
+### 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+
+> Would it be possible for some stowaway bolts to REMAIN on the ship and continue to function due to the internal systems of the Rakatan nature of the ship? These would be almost like external hull pets. Resistant to all weather and many damage types. Would also secretly be spies for the Cathedral to hear through, and the ship would realize that. One of the gods would eventually reveal this to the Jawa, and then they have a dilemma: remove it (and anger the Cathedral) or leave it (and be spied upon).
+
+as the ledger recorded it, on the ticket RUSTCATHEDRAL_SCORING_SITTING_1, 2026-10-02, 10:02 AM PST, `ledger:OWNER:1790960561901719816:ownerSaid`; also in `biome_rust_cathedral.md`, `the_ship.md`
+
+### 2026-10-02: one is built outside the ship and taken; another elsewhere
+
+About: Said of ideas for the Greentide, it seems rites or shrines for a god; the ideas are not recorded here.
+
+> Use first and third. First can be here. Build it outside the ship and let it be taken.  Works better the better the room. The third works on another map that doesn’t have one for this god yet. Likely one with open sight lines.
+
+as the ledger recorded it, on the ticket GREENTIDE_SCORING_SITTING_1, 2026-10-02, 9:11 AM PST, `ledger:OWNER:1790957500105216898:ownerSaid`; also in `biome_greentide.md`
+
+### 2026-10-02: the rite does not reduce heat, it delays the Empire
+
+About: Said of the sinking rite at the tar of the Sump.
+
+> We already ruled this I thought. It doesn't actually reduce heat, it just pushes the next Imperial probe or raid away x5
+
+as the ledger recorded it, on the ticket SUMP_SINKING_RITE_BUILD_1, 2026-10-02, 6:26 AM PST, `ledger:OWNER:1790947604559290840:ownerSaid`; also in `biome_the_sump.md`, `factions.md`
+
+### 2026-10-01: it holds off the Empire five times longer on this map
+
+About: Said of a rite at the tar of the Sump, choosing the third of some options.
+
+> (3) but it effectively holds off the Empire for x5 the normal time on this map
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:37 PM PST, `ledger:OWNER:2026-10-02T05:37:49Z@180:ownerSaid`; also in `biome_the_sump.md`, `factions.md`
+
+### 2026-10-01: two tar rites: one lowers heat, one harms someone else
+
+> I could see two rites here. Throwing one thing in the tar of value lowers heat, erases ownership as part of RimProperty (perhaps of something you still keep...), and lowers raid frequency. Whereas throwing in one good thing and one hated effigy to Mob'Unloo brings about unfortunate consequences on someone else, paid for by you.
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:37 PM PST, `ledger:OWNER:2026-10-02T05:37:49Z@179:ownerSaid`; also in `biome_the_sump.md`
+
+### 2026-10-01: the tribe tosses a treasure and a hated effigy into tar
+
+> There should be a rite where the tribe tosses an object of value as sacrifice into the tar, as well as an effigy of something hated. If it's the Empire, it might reduce the current heat level. If it's one of the factions, perhaps some of their members when next seen appear covered in tar. You should keep going on these ideas and flesh them out more.
+
+as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:02 PM PST, `ledger:OWNER:2026-10-02T05:02:04Z@178:ownerSaid`; also in `biome_the_sump.md`, `factions.md`
+
+### 2026-10-01: Struck Glass, broken in a storm, calls a great lightning blast
+
+> The Lightning breakers is a neat idea. They should be made of metal and sand in a recipe in the forge. Only learnable here because of the frequent lightning and sandy soil. Desert sand works just fine too once you know how. Struck Glass. Make a ~ring of the lightning glass, and then during any lightning storm step on them violently to break them. Triggers a REALLY powerful lightning blast somewhere randomly on the map (maybe even the ship) and utter delight within the god.
+
+as the ledger recorded it, on the ticket PYRELANDS_BEDAZZLE_SITTING_1, 2026-10-01, 8:40 PM PST, `ledger:OWNER:2026-10-02T03:40:03Z@174:ownerSaid`; also in `biome_pyrelands.md`
+
+### 2026-10-01: salvage left for another: Rekko is ambivalent, Ohm loses
+
+About: Said of the rite of the Nine Faults, where broken things are left behind.
+
+> No... you are creating Salvage for another, so Rekko is ambivalent. Ohm loses.
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 7:32 PM PST, `ledger:OWNER:2026-10-02T02:32:20Z@173:ownerSaid`
+
+### 2026-10-01: the Narrator is closer to the gods than to the crew
+
+> The Narrator speaks of the gods with full living color. He seems closer to them than to the "strange creatures that dwell within the vessel now."
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 7:19 PM PST, `ledger:OWNER:2026-10-02T02:19:59Z@172:ownerSaid`; also in `voice_of_the_texts.md`
+
+### 2026-10-01: the gods act through events and subtle odds, never clear proof
+
+About: Said of the rite of the Nine Faults and the favor of the gods.
+
+> You're right. Zizzik would be better served by breaking a new piece of machinery you just found rather than leaving it behind. And leaving things behind that work is more ta baa. Yes events and world and subtle probabilities. Thenjawa sjoild receive very little concrete evidence of the gods remover, but to them it will feel certain they are there and powerful. Nothing so coarse as hediffs of skill blessings.
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 7:07 PM PST, `ledger:OWNER:2026-10-02T02:07:35Z@171:ownerSaid`
+
+### 2026-10-01: no god is written off as evil; broken things are offerings
+
+About: Said of ideas for the rite of the Nine Faults.
+
+> These aren't good. Carrying broken machinery forever is too heavy, the player's choose the next landing site not the gods, and you're never allowed to just write off a god as evil. It's only ok to leave behind something broken as an offering, and then it is lost forever
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 6:31 PM PST, `ledger:OWNER:2026-10-02T01:31:15Z@167:ownerSaid`; also in `the_ship.md`
+
+### 2026-10-01: leaving something broken moves favor from one god to another
+
+About: Said of the rite of the Nine Faults, for the god Zizzik.
+
+> Too magical. Sacrificing breakdowns yo feed a god makes sense. I think my response is the player can choose to not fix something and leave it broken to please one god and anger another. It transfers favor from one to another.
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 4:22 PM PST, `ledger:OWNER:2026-10-01T23:22:36Z@164:ownerSaid`
+
+### 2026-10-01: the first rite with a permanent, game changing decision
+
+About: Said of the rite of the Nine Faults, for the god Zizzik.
+
+> This is the first rite with a permanent decision and consequence. That's pretty cool. Like a game changing decision. We should explore this further.
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 4:09 PM PST, `ledger:OWNER:2026-10-01T23:09:54Z@163:ownerSaid`
+
+### 2026-10-01: rites are allowed everywhere
+
+> Rites are allowed everywhere. I may not have liked the rites. Please explain them to me again.
+
+as the ledger recorded it, on the ticket SALVATION_RITES_UNIFICATION_1, 2026-10-01, 2:07 PM PST, `ledger:OWNER:2026-10-01T21:07:54Z@159:ownerSaid`
+
+### 2026-10-01: the first choice for now, all rites looked at again later
+
+About: Said of the rites; the choices are not recorded here.
+
+> Go with the first for now but we will revisit all the rites and renormalize later.
+
+as the ledger recorded it, on the ticket SALVATION_RITES_UNIFICATION_1, 2026-10-01, 11:54 AM PST, `ledger:OWNER:2026-10-01T18:54:35Z@154:ownerSaid`
+
+### 2026-10-01: the rites are called Salvation Rites
+
+About: Naming the mod that unites the rites.
+
+> Just Salvation Rites.
+
+as the ledger recorded it, on the ticket SALVATION_RITES_UNIFICATION_1, 2026-10-01, 11:54 AM PST, `ledger:OWNER:2026-10-01T18:54:34Z@153:ownerSaid`
+
+### 2026-10-01: in the biomes you discover new rites, not just tech
+
+> Unlike all four of those! Amazing! Each of these should do different sorts of appeasrmentsnif the utinni gods. I am starting to love the idea that you don’t just discover tech in the biomes you discover new rites.
+
+as the ledger recorded it, on the ticket BAROQUE_BEDAZZLE_PROGRAM_1, 2026-10-01, 11:23 AM PST, `ledger:OWNER:2026-10-01T18:23:56Z@150:ownerSaid`; also in `biomes_overview.md`
+
+### 2026-10-01: these rites belong to the Jawa religion and are unified
+
+About: Said of the rites that need a certain condition, such as darkness.
+
+> This is part of the Jawas religion already. So it’s part of the salvation mod suite. Decide where rites go in there and unify them.
+
+as the ledger recorded it, on the ticket CONDITION_GATED_RITUALS_MOD_1, 2026-10-01, 11:23 AM PST, `ledger:OWNER:2026-10-01T18:23:48Z@149:ownerSaid`; also in `jawa_clan.md`
+
+### 2026-10-01: no eclipses here; a dark rite is found in the deep
+
+> There are no eclipses on this planet. This mod is going to be specific to the utinni scenario. Just make a discoverable rite here in the deep dark that they can perform later. That’s the discoverable tech, or one of them anyway.
+
+as the ledger recorded it, on the ticket CONDITION_GATED_RITUALS_MOD_1, 2026-10-01, 10:06 AM PST, `ledger:OWNER:2026-10-01T17:06:49Z@148:ownerSaid`; also in `the_world.md`, `biome_abyss.md`
+
+### 2026-10-01: rites that can only be done in absolute darkness
+
+About: The ticket is about rituals that need a certain condition; the biome he means is the dark one, by the tickets around it the Abyss.
+
+> These are very good ideas about having a special ritual. They should not be about this particular biome, but rather something that you can do in absolute darkness, and this entire biome is resident with that so this should have implications into the Uini gods very richly and enable certain rituals that can be done in darkness. This may be an entire new mod for the idea, religion concept of rituals that can be done in certain situations or in certain conditions.
+
+as the ledger recorded it, on the ticket CONDITION_GATED_RITUALS_MOD_1, 2026-10-01, 9:20 AM PST, `ledger:OWNER:2026-10-01T16:20:01Z@147:ownerSaid`; also in `biome_abyss.md`
+
 ### 2026-09-25: letters about droids come from the Narrator in third person
 
 > Actually we changed our minds. Letters should come from the Narrator. They will speak of the droid in third person. And yes they can come larter for now.
@@ -263,6 +882,12 @@ About: His words on the mod that moves the lights and sounds of a ship.
 
 as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:68.0`; also in `the_ship.md`
 
+### 2026-09-03: throne speech and anima tree rituals do not belong
+
+> Throne speech certainly does not belong. Nor do anima tree rituals.
+
+as the ledger recorded it, on the ticket SALVATION_RITUAL_PRUNE_1, 2026-09-03, 10:59 AM PST, `ledger:events:2026-09-03T17:59:13Z@4260:ownerSaid`; also in `jawa_clan.md`
+
 ### 2026-09-02: throwing evidence to the sarlacc is a rite of offering
 
 About: His note on the idea of throwing evidence into the sarlacc.
@@ -270,6 +895,28 @@ About: His note on the idea of throwing evidence into the sarlacc.
 > Seems more like a religious ceremony. A rite of offering and forgetting. I like it for that.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:25.0`; also in `creatures.md`
+
+### 2026-08-31: try the oracle first
+
+About: Said of letting a language model speak for the gods.
+
+> Let's experiment first with just the oracle concept to test out llm work.
+
+as the ledger recorded it, on the ticket ORACLE_EXPERIMENT_SPIKE_1, 2026-08-31, 12:43 PM PST, `ledger:events:2026-08-31T19:43:32Z@3413:ownerSaid`
+
+### 2026-08-31: a language model makes the gods really come alive
+
+> actually wiring an llm into the game as was always the intent so that small calls out could make the gods really come alive with more than prescribed dialog, create truly interesting raids, and provide real in game content specialization on an infrequent cadence (event triggered).
+
+as the ledger recorded it, on the ticket LLM_INGAME_WIRING_1, 2026-08-31, 10:43 AM PST, `ledger:events:2026-08-31T17:43:17Z@3390:ownerSaid`; also in `voice_of_the_texts.md`
+
+### 2026-08-30: two or three new dark landmarks for Ishko
+
+About: The ideas were a lightless sink, a shadowed overhang and a cold lava tube.
+
+> Author 2-3 new
+
+as the ledger recorded it, on the ticket ISHKO_DARK_LANDMARKS_1, 2026-08-30, 11:52 PM PST, `ledger:events:2026-08-31T06:52:44Z@3342:ownerSaid`; also in `the_world.md`
 
 ### 2026-08-29: a room where holograms of the gods give messages
 

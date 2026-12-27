@@ -1,6 +1,66 @@
 # His own words: homes and furniture
 
-24 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+55 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 65: 2026-12-26: tall people stay unhappy in a home built for Jawa
+- line 75: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
+- line 81: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+- line 91: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
+- line 101: 2026-12-25: all Jawas sleep in one Heap, without family borders
+- line 111: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
+- line 117: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
+- line 123: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
+- line 129: 2026-12-25: storage as sorted piles that show what is in them
+- line 135: 2026-12-25: where does the six to a cabin quote come from?
+- line 143: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
+- line 149: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
+- line 159: 2026-12-25: secret rooms that only Jawas reach through a duct
+- line 167: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
+- line 175: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
+- line 183: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
+- line 191: 2026-12-25: ducts pass air and heat but divide rooms like an open door
+- line 197: 2026-12-24: small passages are shortcuts, never the only way into a room
+- line 207: 2026-12-24: passage tiles need every combination of sides that connect
+- line 215: 2026-12-24: one tile can hold two passages that do not meet
+- line 223: 2026-12-24: small Jawa passages that lead to different places would be amazing
+- line 229: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
+- line 239: 2026-12-24: crawling follows the giants' rule, with a mood hit and bad dodge
+- line 249: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+- line 259: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+- line 269: 2026-12-24: a duct is a short cut, never the only way
+- line 277: 2026-12-24: small passages are shortcuts, never the only way in
+- line 287: 2026-12-22: thinking people animate the buildings we add to a map
+- line 295: 2026-12-22: hot tub works well; dying and dead fish are nice touches
+- line 301: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+- line 307: 2026-12-21: the shared work spots mod is nailed and done
+- line 315: 2026-12-16: shared work spots must not slow the game
+- line 323: 2026-12-16: everything with a work spot may share it
+- line 331: 2026-12-16: an occupied shared spot makes both benches unavailable
+- line 339: 2026-12-16: yes to work spots that benches share
+- line 347: 2026-12-15: the two shades are one object with one purpose
+- line 355: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
+- line 365: 2026-11-27: two workers may both stand in a shared work spot
+- line 375: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
+- line 387: 2026-11-26: he still likes utility creatures and the shared work spot
+- line 393: 2026-11-23: a gun locker must not show its guns; what shows goes flying
+- line 401: 2026-11-14: shared interaction spots go into the small tweaks mod
+- line 411: 2026-11-14: two pieces of furniture should be able to overlap interaction spots
+- line 417: 2026-11-12: a shelf is open, period; blasts blow items off it
+- line 425: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
+- line 431: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
+- line 437: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
+- line 447: 2026-11-11: only closed containers protect goods; they may be shoved a bit
+- line 457: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis
+- line 463: 2026-10-19: different stones should build differently
+- line 469: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 475: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
+- line 483: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
+- line 491: 2026-09-20: the explosive growth sows itself and ignores the player's zones
+- line 499: 2026-09-02: drop the electric torches
 
 ### 2026-12-26: tall people stay unhappy in a home built for Jawa
 
@@ -18,13 +78,83 @@ a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#4`
 
 typed, 2026-12-26, 3:42 PM PST, `S20261226T234240Z-1ab7`; also in `art_and_look.md`
 
-### 2026-12-26: tall people stay unhappy in a home for small people
+### 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
 
-About: The option he picked on tall people in a home made for small people: keep it.
+Asked: WHAT COMES FIRST. Ducts are already being built. After them there are four parts: the warren home (Heap, round table, tin lamps, floors, cables), storage piles (sorted mounds that show what is in them, for any colony), field scavenging (strip a find where it lies and carry the pieces home), and native gear (robe, blade, neck cord of tools). Until Wednesday noon we have little room for new work, so only design and pictures start now. Which part do you want first?
 
-> Why: the size of a home should always matter. Buys: a mixed crew must make room for its tall members. Costs: a small, lasting burden for each of them.
+The options that he saw: (1) The warren home [Pick this to change how your ship looks and feels on day one. It holds the most ideas and gives the ducts a reason. It needs the most new art. Why: it is the center that the other three parts hang on.]; (2) Storage piles [Pick this for the idea that serves every colony, not only Jawas. It is small and clear, and the art is mostly pictures the game already has. One real risk: a big store may slow the game, so it needs a speed test first.]; (3) Field scavenging [Pick this for the core of what a Jawa does. A full design from October already waits, with your rulings. It changes how every wreck gives its goods, so it touches many of our mods and takes the longest.]; (4) Native gear [Pick this so that every Jawa looks right at once, everywhere in the game. It is quick, and we found no Jawa robe, strap or tool of our own. It is mostly art, and drawing room is short until tomorrow afternoon.]
 
-as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:SmallThings/ANSWERS:42.0`; also in `factions.md`
+> 1 then 2 then 3 then 4. And it won't change day 1, because the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones.
+
+a card answer, 2026-12-25, 1:02 PM PST, `toolu_01MQkDjVXR9pP2zqbVBMJqnR#4`; also in `jawa_clan.md`, `the_ship.md`
+
+### 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
+
+Asked: CRAMPED IS COZY. The game makes people unhappy in small, crowded rooms. For Jawas we turn that round: a small room with a bed, food, work and goods all in reach is wonderful, and a big empty hall is daunting. Who feels this way?
+
+> He picked: Nature, and belief makes it stronger
+
+The option "Nature, and belief makes it stronger" said: Pick this for both. Every Jawa likes it close, and a belief called something like the Warren Way turns liking into pride and spreads it to other races. It gives the most depth. It costs two systems to balance.
+
+a card answer, 2026-12-25, 1:02 PM PST, `toolu_01MQkDjVXR9pP2zqbVBMJqnR#2`; also in `jawa_clan.md`
+
+### 2026-12-25: all Jawas sleep in one Heap, without family borders
+
+Asked: THE HEAP. Our sleeping idea: Jawas sleep together in one big mound of rags, old robes and furs, about two to a tile. Each evening they scramble for places: the middle is warm, the edge is cold. More bodies make it warmer and happier. How is the Heap shared?
+
+> He picked: One Heap, no families
+
+The option "One Heap, no families" said: Pick this for the simplest warm idea. Everyone scrambles for the middle every night, and rank and favors decide. It is easy to read and quick to build. It loses family feuds and lasting borders.
+
+a card answer, 2026-12-25, 1:02 PM PST, `toolu_01MQkDjVXR9pP2zqbVBMJqnR#1`; also in `jawa_clan.md`
+
+### 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
+
+> An AMAZING image of what the inside of a sandcrawler might be like showing the precise inspiration we'd like to draw from., though it likely should be MUCH shorter ceilings if it were Jawa made. [Image #11] But in our lore, the sand crawlers were scavenged from a mining company that pulled out of the planet, so it would not have been made for Jawa but rather absconded with once poorly guarded. I mostly show this to you to inspire you with the kinds of coloration and technology they tend to surround themselves with natively, and some of their likely more native construction behind in the distance.
+
+typed, 2026-12-25, 12:49 PM PST, `S20261225T204953Z-2554`; also in `jawa_clan.md`, `art_and_look.md`
+
+### 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
+
+> [Image #7] A possible image of dense workspace with many jawa huddled around a round table to eat or work. They seem to need much less space than people, so large space would be a luxury or even somewhat daunting unless the thing you're working on is large. But large spaces are understandable to meet larger races for trade. In the back there is some kind of green alien that would likely be a slave or a visitor participating in trade. Dense storage portrayed again on shelves this time and racks along all the walls. They dwell within their warehouse, their workspace, mingling all together. A different mentality and aesthetic need.
+
+typed, 2026-12-25, 12:41 PM PST, `S20261225T204133Z-00eb`; also in `jawa_clan.md`
+
+### 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
+
+> [Image #5] Trading booths clearly are a thing. Cloth sprawled out with many possibilities laid out upon them, also an image for a workspace area. Dirty is not considered bad, clearly. [For that last idea, it's a whole mod storage concept: organized chaos, the art of storage piles!]
+
+typed, 2026-12-25, 12:38 PM PST, `S20261225T203827Z-d64a`; also in `jawa_clan.md`, `trade_fuel_and_water.md`
+
+### 2026-12-25: storage as sorted piles that show what is in them
+
+> [Image #4] from this image I take the concept of storage as actual piles: sorted piles that graphically show what's in them but are otherwise just mounds or piles. Good concept.
+
+typed, 2026-12-25, 12:37 PM PST, `S20261225T203722Z-556e`; also in `jawa_clan.md`
+
+### 2026-12-25: where does the six to a cabin quote come from?
+
+About: He had just been told that in the canon Jawas often slept six to a cabin the size of a human's closet.
+
+> Where did that six to a cabin quote come from?
+
+typed, 2026-12-25, 12:35 PM PST, `S20261225T203534Z-31a3`; also in `jawa_clan.md`
+
+### 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
+
+> They seem to actually like rusted brown/patina metal as their native decor, and they also seem to use a lot of native desert stucco to smooth over some surfaces when they make nooks for art objects or storage.
+
+typed, 2026-12-25, 12:35 PM PST, `S20261225T203515Z-b631`; also in `jawa_clan.md`, `art_and_look.md`
+
+### 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
+
+> So the duct mod should have two modes: one in which it simply has a "material" duct type that works just like walls and takes all the regular materials/colors just like a wall. But then there should be the special Jawa materials that look specially like the scavvers look already used for technology but for Jawas, drawing from the canon lore of what their homes look like plus the techno-warren vibe they seem to invite. Plus some special floor tile types, hanging cables that glint with lights and occasional sparks, and other special decor of being uniquely Jawa.
+> [...]
+> And their special furniture should be part of an expanded Jawa support pack that works with ducts to have very space-dense living and basic working areas.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261225T203341Z-3224.)
+
+typed, 2026-12-25, 12:33 PM PST, `S20261225T203341Z-3224`; also in `jawa_clan.md`
 
 ### 2026-12-25: secret rooms that only Jawas reach through a duct
 
@@ -34,6 +164,108 @@ About: The question put to him on secret rooms reached only by a duct; he answer
 
 as a design page recorded it, 2026-12-25, 12:00 PM PST, `concept:SmallThings/ANSWERS:33.0`; also in `jawa_clan.md`
 
+### 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
+
+About: He was answering the plan for half-tile Jawa furniture: with a bunk on each side of one tile there is still room to walk between them, but slower.
+
+> Agreed
+
+typed, 2026-12-25, 9:03 AM PST, `S20261225T170351Z-b1bb`; also in `jawa_clan.md`
+
+### 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
+
+About: He was speaking of the ducts and small passages, once Jawas can really walk through them.
+
+> Then we can have special Jawa-only furniture too that only takes up half a tile, allowing full speed movement by it as well as using it without conflict. Like bedding or sitting places.
+
+typed, 2026-12-25, 8:59 AM PST, `S20261225T165946Z-d1e2`; also in `jawa_clan.md`
+
+### 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
+
+About: He was answering whether he wants secret Jawa-only rooms that people live and work in, now that real pathing through ducts may be possible; it changes his earlier answer that a duct is only a shortcut.
+
+> yes!
+
+typed, 2026-12-25, 8:58 AM PST, `S20261225T165842Z-5f2d`; also in `jawa_clan.md`
+
+### 2026-12-25: ducts pass air and heat but divide rooms like an open door
+
+> For the Ducts: Air and heat should absolutely pass! But it should count as a door in terms of defining a room, like a door that happens to be open (to Jawa). Should also allow other small animals too. Sure wish we could actually allow the pathing to reach it safely though, that would really make it work.
+
+typed, 2026-12-25, 8:55 AM PST, `S20261225T165504Z-c631`; also in `jawa_clan.md`
+
+### 2026-12-24: small passages are shortcuts, never the only way into a room
+
+Asked: Small Jawa passages: these run through walls, in the 14 tile shapes you saw tonight. As designed, a small body goes in one mouth and comes out at the mouth nearest its goal. The game's own pathfinding cannot see passages, so nobody goes by themselves to a room that only a passage reaches. The first version gets built the same way under either answer. May a small passage be the only way into a room?
+
+> He picked: No, passages are shortcuts
+
+The option "No, passages are shortcuts" said: Why: you get the warren without fragile code. Every room keeps some other way in, except a sealed hiding place that a Jawa enters and leaves only on your order. Cost: no secret room that runs itself. My pick because it gives most of the fun for far less work.
+
+a card answer, 2026-12-24, 7:10 PM PST, `toolu_016WgXbzHCbPr5ckn7qJEuqR#1`; also in `jawa_clan.md`
+
+### 2026-12-24: passage tiles need every combination of sides that connect
+
+About: He was correcting the count of tile shapes for the small Jawa passages.
+
+> Actually there's more tiles than that. There would be any combination of each side connecting to any other side.
+
+typed, 2026-12-24, 6:20 PM PST, `S20261225T022015Z-dfdf`
+
+### 2026-12-24: one tile can hold two passages that do not meet
+
+About: He was explaining what he meant by small Jawa passages that lead to different places.
+
+> I had meant having more than one passage in a tile going different places like two J shapes that don't intersect.
+
+typed, 2026-12-24, 5:52 PM PST, `S20261225T015208Z-c7e8`
+
+### 2026-12-24: small Jawa passages that lead to different places would be amazing
+
+> Would it be possible to actually have smaller passages that lead different places for the Jawa? Are they really half the size? That would be amazing but means tiles must become complex with the combinatorics possibilities.
+
+typed, 2026-12-24, 5:51 PM PST, `S20261225T015117Z-60cb`; also in `jawa_clan.md`
+
+### 2026-12-24: animals fit through a Jawa door or they don't; none crawls
+
+Asked: The mod reads body size, not race. By the plain rule a husky (a little bigger than a Jawa) must squeeze at a Jawa door, and a cow may crawl through very slowly. How should animals use a Jawa door?
+
+> He picked: They fit or they don't
+
+The option "They fit or they don't" said: Why: animals already walk on all fours, so none of them crawls. Dogs, goats and wolves walk through; pigs, cows, horses and banthas never do. Buys a low door that works as a pen gate. Costs one special rule for beasts. Best because no cow ever crawls.
+
+a card answer, 2026-12-24, 5:49 PM PST, `toolu_01KYkb9JYBBZK4TjrJVbTRZx#2`; also in `creatures.md`
+
+### 2026-12-24: crawling follows the giants' rule, with a mood hit and bad dodge
+
+Asked: In the small-things mod, tall people can crawl through low Jawa doors and narrow crawlways. You said: 'they can but slowly and it's annoying.' The number you set for giants (twice as slow at half width) would barely slow a human: 1.4 times at a Jawa door. How slow is the crawl for people? Which speed do you want?
+
+The options that he saw: (1) Really slow; (2) Same as your giants' number
+
+> Like the giant rule (and both are tbd tunable) and a mood hit for having to duck and squeeze around places. Severe combat penalties for dodge.
+
+a card answer, 2026-12-24, 5:49 PM PST, `toolu_01KYkb9JYBBZK4TjrJVbTRZx#1`
+
+### 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+
+Asked: HOMES, part 3 of 3: Jawa homes. Their front doors are only knee-high to a human. What happens when a tall person goes in?
+
+The options that he saw: (1) They crawl, slowly; (2) They walk in normally; (3) They cannot get in
+
+> They crawl and mow this is a new mod. The opposite of huge things. Small things. Special passages and doorways that only easily allow smaller races and treat normal ones as “huge.” Same rules that big creatures have for squeezing in places: they can but slowly and it’s annoying. Would let the utinni ship become a warren of little passages. Neat. Also explains the venomvine being traversible.
+
+a card answer, 2026-12-24, 4:39 PM PST, `toolu_011ofHGJSZiayvKtRd9xzYuB#4`; also in `jawa_clan.md`, `the_ship.md`
+
+### 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+
+Asked: Late in the game you can give the ship hands: a machine from the Rust Cathedral that makes small living bolts, which mend her hull. Suppose she has refused something you built for about five days, a stove in the wrong room for example. May her hands carry it out of the ship?
+
+The options that he saw: (1) Yes, with a switch to turn it off; (2) No, she never moves your things
+
+> Yes without the switch. I also think there should be a mod that lets colonists move things around already, take spare items and put them in their quarters, and essentially design their own space. That sounds so fun!
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#1`; also in `the_ship.md`, `the_game.md`
+
 ### 2026-12-24: a duct is a short cut, never the only way
 
 About: His first answer on ducts; he later said yes to secret rooms that only a duct reaches.
@@ -42,19 +274,13 @@ About: His first answer on ducts; he later said yes to secret rooms that only a 
 
 as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:SmallThings/ANSWERS:31.0`
 
-### 2026-12-24: every room keeps another way in, except a hiding place
-
-About: The option that belongs to his pick on small passages that only small people can use.
-
-> Every room keeps some other way in, except a sealed hiding place that a Jawa enters and leaves only on your order.
-
-as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:SmallThings/ANSWERS:22.1`
-
 ### 2026-12-24: small passages are shortcuts, never the only way in
 
 About: His pick on small passages that only small people can use.
 
-> No, passages are shortcuts
+> He picked: No, passages are shortcuts
+
+The option "No, passages are shortcuts" said: Every room keeps some other way in, except a sealed hiding place that a Jawa enters and leaves only on your order.
 
 as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:SmallThings/ANSWERS:22.0`; also in `jawa_clan.md`
 
@@ -65,6 +291,76 @@ About: Said of the mod Inhabited.
 > a way to assign intelligent pawns to animate and embody the tile augmenting buildings and structures we add.
 
 as a design page recorded it, 2026-12-22, 12:00 PM PST, `concept:Inhabited/WORDS:20.0`; also in `factions.md`
+
+### 2026-12-22: hot tub works well; dying and dead fish are nice touches
+
+> Hot tub attracts lots of attention and works well. Ok, I'm done with the FlowWorks walk. Have it continue on these items. The dying and dead fish were very welcome too, nice touch. I'm going AFK now, walk released. See you in the morning.
+
+typed, 2026-12-22, 12:22 AM PST, `S20261222T082230Z-ff18`; also in `digging_water_and_pits.md`
+
+### 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+
+> I think we should think about even deeper blowing sand dunes. So it's a real threat to a colony, and they have to build real walls to keep it at bay to prevent it from clogging doorways, killing fields, filling water sources, etc. No, I don't think a "sand" terrain type should blow away, but I do think it should be a constant source of blown sand when under windy conditions. Same with snow or deep ash in the Pyrelands or volcanic tiles.
+
+typed, 2026-12-21, 7:02 PM PST, `S20261222T030252Z-e94f`; also in `weather_and_moving_sand.md`
+
+### 2026-12-21: the shared work spots mod is nailed and done
+
+About: He had just walked Shared Workspace, the mod in which benches may share one standing place.
+
+> Verdict: you absolutely nailed this mod. It's done! We have a fully finished mod. Let's package it up and set it aside, mark it as done, etc. Whatever that process is, do it. NICE! Release this walk.
+
+typed, 2026-12-21, 10:39 AM PST, `S20261221T183941Z-b9a1`
+
+### 2026-12-16: shared work spots must not slow the game
+
+About: He was answering a bar that the mod does not slow the game.
+
+> yes, and confirm the others
+
+as a design page recorded it, 2026-12-16, 12:00 PM PST, `concept:SharedWorkSpots/WORDS:16.0`; also in `the_game.md`
+
+### 2026-12-16: everything with a work spot may share it
+
+About: He was answering which things may share a work spot.
+
+> Everything with a spot
+
+as a design page recorded it, 2026-12-16, 12:00 PM PST, `concept:SharedWorkSpots/WORDS:14.0`
+
+### 2026-12-16: an occupied shared spot makes both benches unavailable
+
+About: He was answering what happens when two workers want one shared work spot.
+
+> Since the space is occupied, it counts as both benches being "unavailable" or "no path" until they leave, for any other colonist. Advise me though. That seems pretty simple. I hope it is.
+
+as a design page recorded it, 2026-12-16, 12:00 PM PST, `concept:SharedWorkSpots/WORDS:12.0`
+
+### 2026-12-16: yes to work spots that benches share
+
+About: SharedWorkSpots is a mod in which two benches may share one standing place.
+
+> Yes to SharedWorkSpots. That doesn't even include art.
+
+as a design page recorded it, 2026-12-16, 12:00 PM PST, `concept:SharedWorkSpots/WORDS:10.0`
+
+### 2026-12-15: the two shades are one object with one purpose
+
+About: He was speaking of the two shade structures in Direct Sun; the water picture was a separate check.
+
+> Correct, the two shades should be a single object with the same purpose and same function, reused. I have no idea what to do with that water picture, so live game sitting it is... and I'm not sure how an agent could have judged this picture either.
+
+typed, 2026-12-15, 6:32 AM PST, `S20261215T143237Z-2491`; also in `the_world.md`
+
+### 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
+
+Asked: Ignition, smoke indoors. You welcomed chimneys that matter. GPT proposed this rule: a room clears a little smoke by itself, enough for one ordinary wood campfire; a chimney adds much more; several hearths, dirty fuel or a loose fire exceed it, and the smoke builds visibly before it harms. My earlier rule was stricter: any indoor fire fills its room unless it has a smoke hole or a chimney. Which chimney rule does the first version of Ignition use?
+
+The options that he saw: (1) A room clears one campfire; (2) Every indoor fire needs a way out; (3) No indoor smoke rule yet
+
+> Every source needs a way out, but an open door is about enough for a campfire.
+
+a card answer, 2026-11-30, 5:09 PM PST, `toolu_01BUQCQP1mLDtymkRf8kTk4f#4`; also in `fire_smoke_and_ash.md`
 
 ### 2026-11-27: two workers may both stand in a shared work spot
 
@@ -170,6 +466,12 @@ as the ledger recorded it, on the ticket COLD_STORAGE_BUILD_OWN_LINE_DROP_RIMFRI
 
 as the ledger recorded it, on the ticket STONE_BUILDSTATS_TUNE_GRANITE_GETS_RIVALS, 2026-10-19, 8:57 PM PST, `ledger:OWNER:1792468640116012710:byCard`; also in `the_world.md`
 
+### 2026-10-16: deepfire lacquer goes on by order or right click at the press
+
+> How should players lacquer clothes and weapons with deepfire? → Bill + right-click the press
+
+as the ledger recorded it, on the ticket LACQUER_PRESS_REWIRE_BILL_PLUS_RIGHT_CLICK, 2026-10-16, 6:06 AM PST, `ledger:OWNER:1792155963497003263:byCard`; also in `faces_hair_and_clothes.md`, `biome_the_scald.md`
+
 ### 2026-09-25: the pigment bench away from the sea needs salt or boiling water
 
 About: The ticket is the glowing pigment Deepfire.
@@ -193,3 +495,9 @@ About: The ticket is the explosive growth of water-soaked plants.
 > Yes - it sows, and it ignores your zones
 
 as the ledger recorded it, on the ticket EXPLOSIVE_PLANT_GROWTH_1, 2026-09-20, 1:21 AM PST, `ledger:events:2026-09-20T08:21:45Z@10051:ownerSaid`; also in `biomes_overview.md`
+
+### 2026-09-02: drop the electric torches
+
+> Just drop electric torches then. We can always just make a fuel less torch if we really want to. Silly mod.
+
+as the ledger recorded it, on the ticket ELECTRIC_TORCHES_INGEST_RETIRE_1, 2026-09-02, 4:29 PM PST, `ledger:events:2026-09-02T23:29:22Z@3996:ownerSaid`

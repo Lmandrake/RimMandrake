@@ -1,6 +1,66 @@
 # His own words: The Cracked Lands
 
-6 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+12 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-22: Cracked Lands: no price shift after a bloom, no Hutt toll gate
+
+Asked: Cracked Lands places and events. These are ideas on the list, not confirmed as built. Which of these should go OFF?
+
+> He picked: Prices shift after a bloom, Hutt toll gate
+
+The option "Prices shift after a bloom" said: Traders far away change their prices when the canyon blooms. Off: removes an effect you would not see happen. Lost: a reason to sell fast after a flood.
+
+The option "Hutt toll gate" said: A Hutt post charges you to use the canyon. Off: it can still return later as a story stop. Lost: a greedy neighbour on the way to the loot.
+
+a card answer, 2026-12-22, 7:04 AM PST, `toolu_019FK8hta4GaHeB7putyp7V4#4`; also in `trade_fuel_and_water.md`, `factions.md`
+
+### 2026-12-22: Cracked Lands: no canyon rites, ledge carvings, hidden cistern or named fossils
+
+Asked: Cracked Lands stories and hidden extras. Which of these should go OFF?
+
+> He picked: Two canyon rites, Carvings on the ledges, Hidden water and cistern, Named one-off fossils
+
+The option "Two canyon rites" said: The Chime Vigil and the Mud Claim. You marked both for later on Oct 23. Off: they leave this biome's list. Lost: a ceremony for the chimes, the best sound here.
+
+The option "Carvings on the ledges" said: Old carvings give one mood boost when read. You picked this on Sep 30. Off: the ledges are only refuges. Lost: proof that others once waited here for the water.
+
+The option "Hidden water and cistern" said: You survey for hidden water, dig, and build a cistern that the flood can fill. Off: that is work for settlers. Lost: a water supply for a long stay.
+
+The option "Named one-off fossils" said: Deep fossils have their own names, and each exists once. Off: fossils are plain cargo. Lost: something to collect.
+
+a card answer, 2026-12-22, 7:04 AM PST, `toolu_019FK8hta4GaHeB7putyp7V4#3`; also in `nine_gods.md`
+
+### 2026-12-22: Cracked Lands: the wax suit goes
+
+Asked: Cracked Lands goods and crafts. Which of these should go OFF?
+
+> He picked: Wax suit
+
+The option "Wax suit" said: Crack-wax makes a suit that is meant to protect the wearer from the flood. Off: the water stays deadly to everyone. Lost: a way for one brave Jawa to stay down longer.
+
+a card answer, 2026-12-22, 7:04 AM PST, `toolu_019FK8hta4GaHeB7putyp7V4#2`
+
+### 2026-12-22: Cracked Lands: no damming animal; talus plant grows explosively in water
+
+Asked: THE CRACKED LANDS (6 of 23): you hear the flood coming up the canyon and decide who grabs one more thing. The flood, the chimes, the ledges, the salvage and the fossils all stay. Which odd animals and plants should go OFF?
+
+The options that he saw: (1) Steel from a giant plant; (2) Bite that turns flesh to stone; (3) Animal that dams the water; (4) Plant that opens rock seams
+
+> Animal that dams the water, The talus plant should have explosive growth to help mining in shorter times when exposed to water
+
+The option "Animal that dams the water" said: The muttavaq's trail reshapes the flow like a walking weir, and it pushes through buildings. The animal stays. Off: a big system for a small sight goes. Lost: an animal that changes the flood.
+
+a card answer, 2026-12-22, 7:04 AM PST, `toolu_019FK8hta4GaHeB7putyp7V4#1`; also in `creatures.md`
+
+### 2026-12-01: floods in the Cracked Lands can kill
+
+Asked: Card 2 of 4 on contradictions between your older rulings and current texts. The Cracked Lands flood: you ruled that the first flood and the ordinary later floods only injure and knock people down, that nobody drowns outright, and that deaths belong to special authored set pieces. The current Cracked Lands design says being caught can kill by impact and drowning, on the first visit and on later ones. Can an ordinary canyon flood kill?
+
+> He picked: Floods can kill
+
+The option "Floods can kill" said: Why: a flood that cannot kill may not be feared after the first time. Buys real stakes on every visit. Cost: reverses your ruling; a first-week crew can lose colonists to an event they could not yet read.
+
+a card answer, 2026-12-01, 10:55 AM PST, `toolu_01LrKWvjM2dtUpCxGBYQfFys#1`
 
 ### 2026-11-10: floods wound and may kill; valley floors gamble; brief fertility
 
@@ -9,6 +69,14 @@ About: Answers on the floods of the Cracked Lands.
 > 1:1 death not guaranteed but damage that may be lethal is, both from drowning and impact 2:1 you should never rely on a valley floor being safe for slow transport, it's a gamble. 3:2 absolutely, the ground stays wetted and highly fertile but once it's dry, it's over. And in Utinni, there's no farming anyway, so don't spend too much time implementing this deeply into gameplay.
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:12 PM PST, `ledger:OWNER:1794373962606273525:ownerSaid`
+
+### 2026-10-12: the name is shortened to Bloomcrop
+
+About: Said in the round of names for the Cracked Lands.
+
+> Shorten to Bloomcrop.
+
+as the ledger recorded it, on the ticket CRACKEDLANDS_SHIPPING_NAMES_1, 2026-10-12, 8:31 AM PST, `ledger:OWNER:1791819097094372011:ownerSaid`
 
 ### 2026-09-11: flooded canyons with the chime become a standalone biome mod
 

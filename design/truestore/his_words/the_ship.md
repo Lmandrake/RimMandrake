@@ -1,71 +1,132 @@
 # His own words: The ship: The Utinni, born Kolyska
 
-60 messages and card answers of the user, letter for letter, the newest first. `../the_ship.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+121 messages and card answers of the user, letter for letter, the newest first. `../the_ship.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 70: 2026-12-26: no ghosts aboard at all
-- line 80: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
-- line 90: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
-- line 100: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
-- line 110: 2026-12-26: great parts kept: the Shaping, the Silver Cast, the Heavy Hour
-- line 124: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
-- line 134: 2026-12-26: three great parts fit; more make the ship bigger
-- line 144: 2026-12-26: the Slow Room: a closed room where no time moves for anything
-- line 156: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
-- line 166: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
-- line 176: 2026-12-26: walker legs, party deck, magnet crane, second sandcrawler: none taken as great parts
-- line 186: 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
-- line 196: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
-- line 206: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
-- line 216: 2026-12-26: two kinds of great parts: modern ones taken, ancient ones earned and restored
-- line 226: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
-- line 236: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
-- line 246: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
-- line 252: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
-- line 258: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
-- line 264: 2026-11-24: a wire from the ship to the ground snaps at take-off
-- line 270: 2026-11-23: one gravship should carry every test, and break a ground wire
-- line 278: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
-- line 288: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
-- line 298: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
-- line 308: 2026-11-19: each cover slows the Empire's search one step, and covers add up
-- line 318: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
-- line 324: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
-- line 332: 2026-11-18: every biome must be uniquely worth visiting for something
-- line 340: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
-- line 348: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome
-- line 358: 2026-11-18: the assumed stay lengths are the outer edge for each biome
-- line 366: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 372: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
-- line 378: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
-- line 386: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
-- line 394: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
-- line 400: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
-- line 406: 2026-09-28: no downwind lee around the ship
-- line 412: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 418: 2026-09-26: it is ship or nothing
-- line 426: 2026-09-17: the gods clearly show anger when lights fall below the minimum
-- line 432: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
-- line 438: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
-- line 444: 2026-09-16: the ship's lights are dramatic, unmissable signals
-- line 450: 2026-09-16: a button lets the mod take over a light
-- line 458: 2026-09-16: landing is a moment of reset and contemplation
-- line 466: 2026-09-16: the mod of the lights also carries background sounds
-- line 474: 2026-09-16: the lights may go black with a small writhing
-- line 482: 2026-09-16: the gods act on raids directly, not through the lights
-- line 490: 2026-09-16: the lights speak by colour, motion, brightness and speed
-- line 498: 2026-09-16: other mods can hook the lights; players have settings
-- line 506: 2026-09-16: aboard the Utinni the gods change the lights, not players
-- line 514: 2026-09-16: patterns swirl over the lights that the player placed
-- line 522: 2026-09-16: the ship's lights are dramatic and impossible to miss
-- line 530: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
-- line 536: 2026-09-12: he had to land blind under fog and crashed
-- line 542: 2026-09-12: the flying Utinni gets its own picture on the world map
-- line 548: 2026-08-29: a room where holograms of the gods give messages
-- line 556: date not recorded: the ship is restored, never scaled beyond the ship
+- line 131: 2026-12-26: no ghosts aboard at all
+- line 141: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
+- line 151: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
+- line 161: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
+- line 171: 2026-12-26: great parts kept: the Shaping, the Silver Cast, the Heavy Hour
+- line 185: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
+- line 195: 2026-12-26: three great parts fit; more make the ship bigger
+- line 205: 2026-12-26: the Slow Room: a closed room where no time moves for anything
+- line 217: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
+- line 227: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
+- line 237: 2026-12-26: walker legs, party deck, magnet crane, second sandcrawler: none taken as great parts
+- line 247: 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
+- line 257: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 267: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 277: 2026-12-26: two kinds of great parts: modern ones taken, ancient ones earned and restored
+- line 287: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
+- line 297: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 307: 2026-12-26: the tale of urns and ship restoration belongs in the true store
+- line 313: 2026-12-26: the ship heals only Rakatan technology, not modern things
+- line 323: 2026-12-26: the ship's works return in order; its great parts are free
+- line 333: 2026-12-26: the ship remembers healing through the urns, then builds emitters
+- line 343: 2026-12-25: the smart metal already has a name, like orechault: ancient bronze-gold metal
+- line 351: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+- line 363: 2026-12-25: take another person's landing mod, or only its idea into our rules?
+- line 371: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
+- line 377: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+- line 387: 2026-12-25: raiders loot first, then search for the Jawas who hide
+- line 397: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
+- line 403: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+- line 411: 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
+- line 417: 2026-12-24: rejected: a builder place dies when its heart is taken
+- line 427: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 437: 2026-12-24: every use of the ship's engine field alerts the Empire
+- line 447: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+- line 457: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+- line 467: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+- line 477: 2026-12-24: shut off the base game's ancient things and make our own places
+- line 487: 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
+- line 497: 2026-12-24: the ship's old mind is never given back; only its wish shows
+- line 507: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 517: 2026-12-24: the ship is not she; use the Narrator and nine gods
+- line 527: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+- line 537: 2026-12-24: no limit on how many Jawas live aboard the ship
+- line 547: 2026-12-24: where the ship stands depends on the town and your plans
+- line 557: 2026-12-22: at lift-off a Watcher takes a tray, stays, or hides aboard
+- line 567: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
+- line 577: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
+- line 583: 2026-12-22: the first flight reaches 40 tiles, seven biomes
+- line 593: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
+- line 605: 2026-12-20: the smelter is already aboard the ship
+- line 615: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 625: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them
+- line 635: 2026-12-01: cords pass the gravship tests; links broken by landing need repair
+- line 641: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+- line 649: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
+- line 655: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
+- line 661: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
+- line 667: 2026-11-24: a wire from the ship to the ground snaps at take-off
+- line 673: 2026-11-23: one gravship should carry every test, and break a ground wire
+- line 681: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
+- line 691: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
+- line 701: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
+- line 711: 2026-11-19: each cover slows the Empire's search one step, and covers add up
+- line 721: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+- line 727: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
+- line 735: 2026-11-18: every biome must be uniquely worth visiting for something
+- line 743: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
+- line 751: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome
+- line 761: 2026-11-18: the assumed stay lengths are the outer edge for each biome
+- line 769: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 775: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+- line 781: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+- line 789: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+- line 797: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
+- line 803: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
+- line 809: 2026-10-12: an ancient Rakatan Hyperdrive draws players inside; Utinni can leave
+- line 817: 2026-10-09: terrible radiation makes the ship malfunction while it is aboard
+- line 825: 2026-10-09: the factory ship may forge some canon metals
+- line 831: 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
+- line 837: 2026-10-04: furnace, blinding defence, heliograph and greenhouse are all liked
+- line 845: 2026-10-02: the thing inside the giant upgrades your ship's range
+- line 853: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+- line 859: 2026-10-01: the gravship should land in a settlement without counting as attack
+- line 865: 2026-10-01: no god is written off as evil; broken things are offerings
+- line 873: 2026-10-01: the ship's winch can lift slaves from the pit
+- line 881: 2026-10-01: the ship flies to a planet layer called sea floor
+- line 887: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+- line 901: 2026-10-01: a great bone on the ship lets the beast egg bond
+- line 909: 2026-10-01: the crashed ship below repairs yours while dragons sleep
+- line 917: 2026-09-30: the belly sounder does something in every biome
+- line 923: 2026-09-28: no downwind lee around the ship
+- line 929: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 935: 2026-09-26: it is ship or nothing
+- line 943: 2026-09-17: the gods clearly show anger when lights fall below the minimum
+- line 949: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
+- line 955: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
+- line 961: 2026-09-16: the ship's lights are dramatic, unmissable signals
+- line 967: 2026-09-16: a button lets the mod take over a light
+- line 975: 2026-09-16: landing is a moment of reset and contemplation
+- line 983: 2026-09-16: the mod of the lights also carries background sounds
+- line 991: 2026-09-16: the lights may go black with a small writhing
+- line 999: 2026-09-16: the gods act on raids directly, not through the lights
+- line 1007: 2026-09-16: the lights speak by colour, motion, brightness and speed
+- line 1015: 2026-09-16: other mods can hook the lights; players have settings
+- line 1023: 2026-09-16: aboard the Utinni the gods change the lights, not players
+- line 1031: 2026-09-16: patterns swirl over the lights that the player placed
+- line 1039: 2026-09-16: the ship's lights are dramatic and impossible to miss
+- line 1047: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+- line 1053: 2026-09-12: he had to land blind under fog and crashed
+- line 1059: 2026-09-12: the flying Utinni gets its own picture on the world map
+- line 1065: 2026-09-04: our own shield for whole buildings now
+- line 1073: 2026-09-02: what the light shield of the ship keeps out
+- line 1079: 2026-09-02: spores are not magical, just particles
+- line 1085: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 1091: 2026-08-29: ship systems come online, and weapons are grouped by kind
+- line 1097: 2026-08-29: a disconnected anticraft caster on the starting ship
+- line 1103: 2026-08-29: a room where holograms of the gods give messages
+- line 1111: 2026-08-11: the ship gives Jawas production; droids are repaired, never built
+- line 1121: 2026-08-11: Jawas start with makeshift weapons and earn better ones
+- line 1129: 2026-08-10: the Helixian geyser is a find, not an infinite source
+- line 1137: date not recorded: the ship is restored, never scaled beyond the ship
 
 ### 2026-12-26: no ghosts aboard at all
 
@@ -243,6 +304,348 @@ The options that he saw: (1) They can try, the ship refuses it [Why: the choice 
 
 a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#3`; also in `the_road_to_the_war_lab.md`, `nine_gods.md`
 
+### 2026-12-26: the tale of urns and ship restoration belongs in the true store
+
+> Store the tale of urns and ship tech restoration and memory integrity into the true store.
+
+typed, 2026-12-26, 12:26 AM PST, `S20261226T082617Z-fd8c`; also in `the_urns_and_the_ships_memory.md`
+
+### 2026-12-26: the ship heals only Rakatan technology, not modern things
+
+Asked: Late in the game the ship mends its own hull and machines. You said the ship "likes what it is", and also that guns and shields the clan finds may now join it. Does the ship also repair guns and shields that were never part of it?
+
+The options that he saw: (1) No, the crew keeps them alive; (2) Yes, it repairs everything aboard; (3) The ship refuses to hold them
+
+> It can heal rakatan tech only not modern stuff.
+
+a card answer, 2026-12-26, 12:23 AM PST, `toolu_01Jx7ornHzg1jE2pSDUSXptE#3`; also in `technology_and_arms.md`
+
+### 2026-12-26: the ship's works return in order; its great parts are free
+
+Asked: The ship has eight factory machines, called works (mill, loom, kitchen and so on), and room for a few great parts, such as an engine or a giant gun. In September you ruled for the works: "they lock what they unlock. Author it fully." In December you added guns, shields and other systems. Does the ship come back to life in a fixed order?
+
+> He picked: Works in order, great parts free
+
+The option "Works in order, great parts free" said: Why: the campaign gets a backbone, and the clan still has choices for the nine gods aboard to quarrel over. Costs: the player learns two different rules. Recommended: keeps your September ruling and leaves room for choice.
+
+a card answer, 2026-12-26, 12:23 AM PST, `toolu_01Jx7ornHzg1jE2pSDUSXptE#2`
+
+### 2026-12-26: the ship remembers healing through the urns, then builds emitters
+
+Asked: The Utinni is the clan's ship, a wreck the clan brings back to life. You have said three things about how it heals: it is "a little self-repairing of its own" from its first flights; its healing "comes late"; and its gold-bronze metal, orichalc, heals only near special devices called emitters, which the ship must first remember how to make. In the build today, restored hull heals everywhere with no emitter. When does the ship begin to heal itself?
+
+The options that he saw: (1) A trace early, true healing late; (2) Nothing heals until the emitters; (3) Restored hull always heals
+
+> The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.
+
+a card answer, 2026-12-26, 12:23 AM PST, `toolu_01Jx7ornHzg1jE2pSDUSXptE#1`; also in `the_urns_and_the_ships_memory.md`, `technology_and_arms.md`
+
+### 2026-12-25: the smart metal already has a name, like orechault: ancient bronze-gold metal
+
+About: He was recalling the name of the self-healing Rakatan metal of which the Utinni is made.
+
+> No, we named it something like orechault... some ancient bronze-gold metal that was already in lore?
+
+typed, 2026-12-25, 7:12 PM PST, `S20261226T031206Z-9cff`; also in `technology_and_arms.md`
+
+### 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+
+Asked: On the Warscar, the builders' war machines (slabs around a sphere) lie dead where they dropped. Section 1 of the page you read ends with a proposal. Rakatan metal repaired itself, but only did useful work with a mind to run it. So on a dead machine the metal could still grow, blindly: square patches of bright new bronze over the bore holes, a cage of straight bars where the sphere broke, and one faint yellow window. It is scenery only, with no effect on play. The builder has it switched off until you pick. Do the dead machines still mend themselves?
+
+The options that he saw: (1) The metal still mends; (2) Wholly dark; (3) Only a rare one mends
+
+> The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could "remember" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now).
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under toolu_01LaRNWTyGocuiwqgDyR4pL5#1.)
+
+a card answer, 2026-12-25, 7:11 PM PST, `toolu_01LaRNWTyGocuiwqgDyR4pL5#1`; also in `technology_and_arms.md`, `biome_warscar.md`, `deep_history.md`
+
+### 2026-12-25: take another person's landing mod, or only its idea into our rules?
+
+About: He was speaking of the rule for what the ship crushes when it lands, which leaned on someone else's mod at that time.
+
+> Do we need that person's mod, or should we just incorporate ths into our rules inspired by what they did?
+
+typed, 2026-12-25, 2:30 PM PST, `S20261225T223051Z-9292`
+
+### 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
+
+> Comments for the Greentide ecosystem. 1) We must ensure that the Utinni vessel when landing can utterly crush most things without inconvenience so that it can land in complex ecosystems like this. Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it. Machines get destroyed, smaller plants are crushed, boulders are pressed into the ground (all of this just reads "destroyed" in the game, not tracked). Of course you can't land on a great bole or on significant bodies of water, though extending a little over them is ok. Otherwise we have to make big panding pads in every distant jungle, and that makes no sense. 2) question card me for the other topics on this sheet.
+
+typed, 2026-12-25, 2:27 PM PST, `S20261225T222734Z-fea2`; also in `biome_greentide.md`
+
+### 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+
+Asked: WHAT COMES FIRST. Ducts are already being built. After them there are four parts: the warren home (Heap, round table, tin lamps, floors, cables), storage piles (sorted mounds that show what is in them, for any colony), field scavenging (strip a find where it lies and carry the pieces home), and native gear (robe, blade, neck cord of tools). Until Wednesday noon we have little room for new work, so only design and pictures start now. Which part do you want first?
+
+The options that he saw: (1) The warren home [Pick this to change how your ship looks and feels on day one. It holds the most ideas and gives the ducts a reason. It needs the most new art. Why: it is the center that the other three parts hang on.]; (2) Storage piles [Pick this for the idea that serves every colony, not only Jawas. It is small and clear, and the art is mostly pictures the game already has. One real risk: a big store may slow the game, so it needs a speed test first.]; (3) Field scavenging [Pick this for the core of what a Jawa does. A full design from October already waits, with your rulings. It changes how every wreck gives its goods, so it touches many of our mods and takes the longest.]; (4) Native gear [Pick this so that every Jawa looks right at once, everywhere in the game. It is quick, and we found no Jawa robe, strap or tool of our own. It is mostly art, and drawing room is short until tomorrow afternoon.]
+
+> 1 then 2 then 3 then 4. And it won't change day 1, because the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones.
+
+a card answer, 2026-12-25, 1:02 PM PST, `toolu_01MQkDjVXR9pP2zqbVBMJqnR#4`; also in `jawa_clan.md`, `homes_and_furniture.md`
+
+### 2026-12-25: raiders loot first, then search for the Jawas who hide
+
+Asked: HIDING WHEN RAIDED. Small bodies can hide under tables, in closets and in piles, and a whole crew can vanish when the ship is boarded. My worry is that hiding could beat every raid for free. What should hiding cost?
+
+> He picked: Both: loot first, then search
+
+The option "Both: loot first, then search" said: Pick this for a raid in two acts. They fill their bags, and the greedy or angry ones start to look under things. You can pay with goods and still be found. It is the richest version, and the longest to build and tune.
+
+a card answer, 2026-12-25, 1:02 PM PST, `toolu_01MQkDjVXR9pP2zqbVBMJqnR#3`; also in `jawa_clan.md`
+
+### 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
+
+> [Image #9] A fascinating image inspiring what life in an alien town might be for them. Plenty of "hiding spots" for them, under tables and in closets normally too small for a human to hide in, evading detection after a theft was discovered perhaps. Inspiring for town encounter moments or hiding locations on the ship should they be boarded.
+
+typed, 2026-12-25, 12:44 PM PST, `S20261225T204402Z-afc9`; also in `jawa_clan.md`, `factions.md`
+
+### 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+
+About: He was speaking of the late battle for the Utinni, in which the Rust Cathedral is one of the sides.
+
+> Yes. This should happen after the rust cathedral learns to talk through the utinni so its sentinels are not needed physically there to participate.
+
+typed, 2026-12-24, 8:56 PM PST, `S20261225T045618Z-7014`; also in `the_story.md`, `biome_rust_cathedral.md`
+
+### 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
+
+> The original Rakatan are already in Star Wars canon as a violent and conquering race of cruelty. The war children's trauma of losing and losing and losing have crushed their pride but not their self centered callous nature. They do not respect the Jawa or any modern race, but they are pragmatic and will try to simply leave and strike out on their own. But eventually when communicating them is possible, then some of their own questions come out about "why are you flying around one of our ancient colonizer ships?" But the original rakatan makers would be far more hostile. "Thieves who have stolen our vessel, surrender as slaves or be destroyed."
+
+typed, 2026-12-24, 8:41 PM PST, `S20261225T044158Z-6e8c`; also in `deep_history.md`
+
+### 2026-12-24: rejected: a builder place dies when its heart is taken
+
+Asked: When the crew takes the heart out of a small builder place, the place stops working. For example, a frost well becomes a dry ring of salt. How lasting should that loss be?
+
+The options that he saw: (1) For ever, on that tile; (2) For ever, and the planet counts; (3) The place mends in time
+
+> This is simply not true.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#2`; also in `the_story.md`
+
+### 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+
+Asked: The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. Are the hearts pieces of the ship herself?
+
+The options that he saw: (1) Yes, she gave herself away; (2) No, only parts she knows
+
+> This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.
+
+a card answer, 2026-12-24, 8:10 PM PST, `toolu_01DF51bFw9jiEHXtuLFpLbn3#1`; also in `deep_history.md`, `the_story.md`
+
+### 2026-12-24: every use of the ship's engine field alerts the Empire
+
+Asked: The ship's engine field has four powers, such as the pulse, that spend charge and scar the ship. You said the weapon and the ship's voice are the same. When the ship calls, old machines in the asteroids wake step by step and the gate comes nearer. Does holding the engine charged make the ship call?
+
+The options that he saw: (1) Yes, a charged engine calls; (2) No, the call is one act
+
+> Every use lets the empire know exactly where you are.
+
+a card answer, 2026-12-24, 5:39 PM PST, `toolu_018MNcQ1XQhc4QXybBmEf5nW#2`; also in `ways_to_win.md`, `factions.md`
+
+### 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+
+Asked: HOMES, part 3 of 3: Jawa homes. Their front doors are only knee-high to a human. What happens when a tall person goes in?
+
+The options that he saw: (1) They crawl, slowly; (2) They walk in normally; (3) They cannot get in
+
+> They crawl and mow this is a new mod. The opposite of huge things. Small things. Special passages and doorways that only easily allow smaller races and treat normal ones as “huge.” Same rules that big creatures have for squeezing in places: they can but slowly and it’s annoying. Would let the utinni ship become a warren of little passages. Neat. Also explains the venomvine being traversible.
+
+a card answer, 2026-12-24, 4:39 PM PST, `toolu_011ofHGJSZiayvKtRd9xzYuB#4`; also in `homes_and_furniture.md`, `jawa_clan.md`
+
+### 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+
+Asked: THE BROKEN MAST. [revision: at 3:09 PM on Dec 24 you said the word 'she' ignored the Narrator and the nine gods; the design is rewritten around them] One tip of your ship is a broken stump. A mast once stood there, and the ship called to the other works of its ancient builders through it. Your lore says the tip stays broken forever. But a mast that would fit lies in the Spire, and the clan can carry it aboard. May the clan ever raise it?
+
+The options that he saw: (1) Never; it is a prize to fight over; (2) Yes, and the ship calls out; (3) Once, for a single call
+
+> Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it’s too late. A sort of “anomaly” style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)
+
+a card answer, 2026-12-24, 4:39 PM PST, `toolu_011ofHGJSZiayvKtRd9xzYuB#1`; also in `ways_to_win.md`, `nine_gods.md`, `the_world.md`
+
+### 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+
+Asked: THE DROID WORKSHOP, part 1 of 4. An 'offer' is what you saw in the first picture: a named Jawa says what he could do to a droid, with one button to start it. Obvious repairs, like a missing arm lying nearby, are always offered. This is about the judgement calls: a better part, a hidden fault, an odd idea. Who makes those offers?
+
+The options that he saw: (1) A Jawa who knows it; (2) The best hand, always; (3) Any Jawa, each his own idea
+
+> Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.
+
+a card answer, 2026-12-24, 4:26 PM PST, `toolu_015qU9LAXP4344GQcaaT1kBy#1`; also in `droids.md`, `nine_gods.md`
+
+### 2026-12-24: shut off the base game's ancient things and make our own places
+
+Asked: The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?
+
+> He picked: Shut them off, make our own
+
+The option "Shut them off, make our own" said: Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.
+
+a card answer, 2026-12-24, 3:28 PM PST, `toolu_0173jzLxvqdRi2rChz1Ns1gy#3`; also in `the_story.md`, `the_world.md`
+
+### 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
+
+Asked: This morning you said the ship is willful, cares deeply about what is added to her, and loves old builder tech because it heals her wounds. The design turned that into a silent third person, "she", beside your nine gods and the Narrator. Your lore says the gods live aboard as persons and argue over the ship, and that the Narrator is what is left of the ship's first mind: hidden, mournful, without ego. The signs stay the same either way: lamps, air, doors, power, and a thing carried out to the ramp. Whose will is it when the ship accepts or refuses something?
+
+> He picked: The gods judge, the Narrator remembers
+
+The option "The gods judge, the Narrator remembers" said: Why: it uses the cast you already have. The nine judge what the clan adds, each by his own taste, so they disagree over your stove. Old builder parts heal the Narrator's own body, so he remembers more. Costs: rewriting that design's judging part. My pick: every sign has an owner you know, and there is no she.
+
+a card answer, 2026-12-24, 3:14 PM PST, `toolu_01EPs46RBdzs81Ey7Gzbckjg#1`; also in `nine_gods.md`
+
+### 2026-12-24: the ship's old mind is never given back; only its wish shows
+
+Asked: The clan's computer core, where your nine gods live, sits on top of what remains of the ship's own mind. May the clan ever give her that mind back?
+
+> He picked: No, only show that she wishes it
+
+The option "No, only show that she wishes it" said: Why: longing without an answer. Three times the story brings an old builder core aboard; every lamp on the way to that seat lights early, and all nine gods are afraid. You can't install it. Costs: some players will want to. My pick: it needs no new ending, and it haunts.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#4`; also in `nine_gods.md`
+
+### 2026-12-24: the healed ship's doors stay shut against the woken old builders
+
+Asked: Late in the game, all the old builders you woke from frozen sleep attack together to take the ship back. She knows them as her makers. You can heal her part by part during the game. Do the doors in her healed parts open for them?
+
+> He picked: No, her doors stay shut
+
+The option "No, her doors stay shut" said: Why: she has chosen the clan. Buys: loyalty, and an easier last defense. Costs: healing her has no price at all, so everyone always does it.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#3`; also in `deep_history.md`, `the_story.md`
+
+### 2026-12-24: the ship is not she; use the Narrator and nine gods
+
+Asked: One tip of the ship is a broken stump. The mast that stood there was how she called to other works of her builders. Your lore says it stays broken forever. May a crew ever force it to be mended?
+
+The options that he saw: (1) No, she keeps this wound; (2) Yes, and then she calls
+
+> I’m worried you are saying her. That sounds like you’re not using the narrator and the nine gods.
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#2`; also in `nine_gods.md`, `voice_of_the_texts.md`
+
+### 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+
+Asked: Late in the game you can give the ship hands: a machine from the Rust Cathedral that makes small living bolts, which mend her hull. Suppose she has refused something you built for about five days, a stove in the wrong room for example. May her hands carry it out of the ship?
+
+The options that he saw: (1) Yes, with a switch to turn it off; (2) No, she never moves your things
+
+> Yes without the switch. I also think there should be a mod that lets colonists move things around already, take spare items and put them in their quarters, and essentially design their own space. That sounds so fun!
+
+a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#1`; also in `homes_and_furniture.md`, `the_game.md`
+
+### 2026-12-24: no limit on how many Jawas live aboard the ship
+
+Asked: How many Jawa may live aboard the ship? You start with six. One old page says about 3 to 8. Another, from August, sets a firm limit of about 5 to 7, with the rest living in outposts. Both are older than your plan to join the sister ship and double the size. What should the rule be?
+
+> He picked: No limit
+
+The option "No limit" said: Why: a clan that grows as far as the ship can feed it. Buys: a real tribe late in the game. Costs: it becomes a crowd, each Jawa matters less, and all balance must be made for a large crew.
+
+a card answer, 2026-12-24, 2:39 PM PST, `toolu_01S6Pbkyfs5o2GZtssBqp5ZR#3`; also in `jawa_clan.md`
+
+### 2026-12-24: where the ship stands depends on the town and your plans
+
+Asked: Where does your ship stand when the clan visits a town? In September you said the Jawa never bring their massive ship into a settlement and walk in from afar. In October you wanted it to land properly at a settlement without looking like an attack. Those two conflict, and the town builder needs one rule. Where should it stand?
+
+The options that he saw: (1) Beside the town, outside [Why: it honors both of your statements. Buys: you still walk in through the gate, droids carry goods aboard, and pipes can carry water and fuel. Costs: each town map must keep a large clear landing area. My pick: the only answer that keeps both the walk and the pipes.]; (2) Far off, out of sight [Why: the clan looks small and humble. Buys: your September picture exactly, and a real arrival on foot. Costs: a long walk each visit, slow trade and no pipes.]; (3) Inside, on a landing pad [Why: trade at its fastest. Buys: droids and pipes work at once, and a great ship looms over the market. Costs: it goes against your September words, and each town needs a pad big enough.]; (4) It depends on the town [Why: the landing shows what they think of you. Buys: a friendly town gives you the pad inside; elsewhere you land far off and walk. Costs: two kinds of visit to build and test, and pipes only at friendly towns.]
+
+> It has to be that the place supports all options depending on how they think of you and the plans of the Jawa. Sometimes you’ll want to keep your ship far away. But that’s very vulnerable to the landing party to travel away from the ship. But there are settlements with big weapons that could really hurt the ship and even take it so there’s no choice. Others are safer inside their walls.
+
+a card answer, 2026-12-24, 2:39 PM PST, `toolu_01S6Pbkyfs5o2GZtssBqp5ZR#2`; also in `factions.md`
+
+### 2026-12-22: at lift-off a Watcher takes a tray, stays, or hides aboard
+
+Asked: Your clan are nomads, and each Watcher lives on one kind of ground. A friend won over many days would be lost at lift-off. What happens when the ship leaves?
+
+The options that he saw: (1) A tray of its own ground [Why: you dig up its patch and carry it aboard, and it peeks out of the tray in your hold. Buys a shelf of small friends. Cost: a tray for each kind of ground. My pick: a ship full of peeking trays is a picture nobody forgets.]; (2) It stays, and remembers [Why: come back in a season and it comes out at once with what it saved for you. Buys a reason to return. Cost: most players never return, so most never see it.]; (3) A keepsake [Why: it gives you one last thing, a shed eye that still turns toward danger. Buys a goodbye you can hold. Cost: you leave the friend behind each time.]; (4) It hides aboard by itself [Why: days later you find it looking out of the cargo, because it chose you. Buys the best surprise. Cost: you have no say, and it may die far from its ground.]
+
+> 1+2+4
+
+a card answer, 2026-12-22, 10:56 PM PST, `toolu_019VAwJy4iztUeuQDHawWL7Y#4`; also in `creatures.md`
+
+### 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
+
+Asked: Warscar, the old battlefield: when nobody is moving, every old gun in sight of your landed ship slowly turns to point at it, and stays that way. Do you want that for good, or only as an arrival moment?
+
+The options that he saw: (1) For good [Why: the old war never stopped watching you. Every quiet moment has a row of barrels aimed at home. Buys steady unease at no cost in play. Cost: players may get used to it. My pick: it is the strongest single picture in the biome.]; (2) Only at the landing [Why: one great shiver when you arrive, then the guns go back to the old front. Buys a sharp first impression. Cost: the feeling fades after the first day.]; (3) They lose interest, then return [Why: they drift away over days and all snap back when you do something loud. Buys surprise that repeats. Cost: more to build, and the trigger must be easy to notice.]
+
+> (2) must be true, because they would recognize the Utinnin is "one of us" surprisingly (see lore)
+
+a card answer, 2026-12-22, 10:27 PM PST, `toolu_01PH7wxx7mZdTVGfbJuivQe4#3`; also in `biome_warscar.md`
+
+### 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
+
+> It is clear that the utinni ship will need powerful coolers as a fairly ubiquitous technology available in many places including native Jawa scrapper tech.
+
+typed, 2026-12-22, 6:39 PM PST, `S20261223T023938Z-c9f5`; also in `technology_and_arms.md`, `jawa_clan.md`
+
+### 2026-12-22: the first flight reaches 40 tiles, seven biomes
+
+Asked: THE OPENING, FIRST FLIGHT. You said the clan picks any other place at will. With its four small thrusters the ship reaches 40 map tiles. That covers seven biomes: Stillsand, Cracked Lands, Leaning Scrub, Contagion, Warscar, Greentide and Miasma. How far should the first flight reach?
+
+> He picked: Keep the 40-tile ring
+
+The option "Keep the 40-tile ring" said: Why: seven biomes is a real choice, and the farther ones stay something to earn with better engines. No work. Cost: not truly 'any tile'. Recommended because it gives the ship room to grow.
+
+a card answer, 2026-12-22, 11:26 AM PST, `toolu_0126TgmpJvTgEx2nJ5XcsdHf#4`; also in `the_story.md`, `the_world.md`
+
+### 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
+
+Asked: Lantern Deeps crystal oddities. The first three are built. The fourth is on the list, and I have not confirmed how much of it is built. Which do you want switched OFF?
+
+The options that he saw: (1) Farming the blue stone; (2) Crystal growing over sleepers; (3) Aurora night; (4) Crystals that bud new hunters
+
+> Farming the blue stone (Recommended), Aurora night, Crystals that bud new hunters, This is a biome that cannot have the ship fly to it: it's underground
+
+The option "Farming the blue stone" said: You can plant and grow the blue crystal. Off: the stone stays rare, which is the reason to come. Lost: a slow home supply for a crew that settles.
+
+a card answer, 2026-12-22, 6:28 AM PST, `toolu_01KYcVmArRyQUeJQza8mdESE#3`; also in `biome_lantern_deeps.md`
+
+### 2026-12-20: the smelter is already aboard the ship
+
+Asked: Wrecked Machines 0.2.0 puts one wrecked machine near the first landing. Today it is chosen at random: mostly a wrecked power cell (light to carry; its first kludge gives the camp free power), sometimes a wrecked smelter (heavy, mass 60). Which machine should the first landing give?
+
+The options that he saw: (1) Always the power cell; (2) Random, as now; (3) Always the smelter
+
+> Smelter already aboard.
+
+a card answer, 2026-12-20, 1:28 AM PST, `toolu_017Z27AHXRdxkHDo14uT8H8c#3`; also in `technology_and_arms.md`
+
+### 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+
+Asked: You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. What state should the ship be in at landing?
+
+The options that he saw: (1) Whole, fuelled, ready; (2) Whole, needs a quick fix; (3) Open hull, as now
+
+> I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.
+
+a card answer, 2026-12-20, 1:28 AM PST, `toolu_017Z27AHXRdxkHDo14uT8H8c#1`; also in `the_story.md`, `nine_gods.md`, `factions.md`
+
+### 2026-12-20: the founders launch the stolen ship at once; an alarm forces them
+
+Asked: Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?
+
+The options that he saw: (1) Stock plus a food source; (2) Stock only, as now; (3) Spec stock, hard mode
+
+> They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.
+
+a card answer, 2026-12-20, 12:36 AM PST, `toolu_01PoKFFmKN8rvd8NuPfBNxra#3`; also in `the_story.md`
+
+### 2026-12-01: cords pass the gravship tests; links broken by landing need repair
+
+> Gravship tests successful, pass! Polish: [Image #2] Upon landing, poles correctly showed some broken links but they could not be cured via unlink or anything else. The suggested "safely retract cables" option here would clear this up too. Is that it?
+
+typed, 2026-12-01, 8:30 AM PST, `typed:d30db942:436`; also in `cords_pipes_and_hoses.md`
+
+### 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+
+> The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:fa3376d3:816.)
+
+typed, 2026-11-30, 7:11 AM PST, `typed:fa3376d3:816`; also in `fire_smoke_and_ash.md`, `weather_and_moving_sand.md`, `the_world.md`
+
 ### 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
 
 > Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do.
@@ -403,6 +806,120 @@ as the ledger recorded it, on the ticket ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD, 2026
 
 as the ledger recorded it, on the ticket GRAVSHIP_ROTATION_AUDIT_EVERY_BUILDING_TURNS, 2026-10-22, 12:25 AM PST, `ledger:OWNER:1792653952581772344:ownerSaid`; also in `art_and_look.md`, `cords_pipes_and_hoses.md`
 
+### 2026-10-12: an ancient Rakatan Hyperdrive draws players inside; Utinni can leave
+
+About: Said of the dive into the War Lab.
+
+> You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.
+
+as the ledger recorded it, on the ticket CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE, 2026-10-12, 8:26 AM PST, `ledger:OWNER:1791818809823101079:ownerSaid`; also in `the_road_to_the_war_lab.md`, `ways_to_win.md`
+
+### 2026-10-09: terrible radiation makes the ship malfunction while it is aboard
+
+About: Said of the throat cask in the campaign.
+
+> constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `concept:Wastes/WORDS:31.0`; also in `biome_wastes.md`
+
+### 2026-10-09: the factory ship may forge some canon metals
+
+> Yes, hold hard rules, wait for census, AND look at how the factory ship is likely able to forge some of this stuff. Look up the canon requirements for making some of those metals, for example (other ores that might be added to the world or asteroids... look for the canon sources to check viability here)
+
+as the ledger recorded it, on the ticket CANON_MATERIALS_BUILD_1, 2026-10-09, 8:57 AM PST, `ledger:OWNER:1791561454089254317:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
+
+> Make the free tier have its own beasts that get patched by the Star Wars bestiary when active. Same mechanics same mod otherwise.
+
+as the ledger recorded it, on the ticket SHIPVERMIN_FREE_TIER_BEASTS_1, 2026-10-07, 4:17 PM PST, `ledger:OWNER:1791415030533207138:ownerSaid`; also in `creatures.md`
+
+### 2026-10-04: furnace, blinding defence, heliograph and greenhouse are all liked
+
+About: Said of four extensions: furnace, blinding defence, heliograph, greenhouse.
+
+> I like all four
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `concept:Shipworks/WORDS:59.0`; also in `technology_and_arms.md`
+
+### 2026-10-02: the thing inside the giant upgrades your ship's range
+
+About: Said of the giant maggot of the Rot with an old ship inside.
+
+> (1) but more. The thing inside would also be a significant upgrade to your ship if extracted. But you can't use ship weapons on the giant without harming it, making the fight much harder. Would upgrade your range, as it was part of a drive system of an older ship.
+
+as the ledger recorded it, on the ticket ROT_SCORING_SITTING_1, 2026-10-02, 10:56 AM PST, `ledger:OWNER:1790963785567080878:ownerSaid`; also in `biome_the_rot.md`, `creatures.md`
+
+### 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+
+> Would it be possible for some stowaway bolts to REMAIN on the ship and continue to function due to the internal systems of the Rakatan nature of the ship? These would be almost like external hull pets. Resistant to all weather and many damage types. Would also secretly be spies for the Cathedral to hear through, and the ship would realize that. One of the gods would eventually reveal this to the Jawa, and then they have a dilemma: remove it (and anger the Cathedral) or leave it (and be spied upon).
+
+as the ledger recorded it, on the ticket RUSTCATHEDRAL_SCORING_SITTING_1, 2026-10-02, 10:02 AM PST, `ledger:OWNER:1790960561901719816:ownerSaid`; also in `biome_rust_cathedral.md`, `nine_gods.md`
+
+### 2026-10-01: the gravship should land in a settlement without counting as attack
+
+> Yes for small test site. We need a way for gravship to land properly in settlement and not be seen as attacking. That remains to be proven.
+
+as the ledger recorded it, on the ticket SHIP_CARGO_HOIST_DESIGN_1, 2026-10-01, 6:47 PM PST, `ledger:OWNER:2026-10-02T01:47:49Z@169:ownerSaid`; also in `factions.md`
+
+### 2026-10-01: no god is written off as evil; broken things are offerings
+
+About: Said of ideas for the rite of the Nine Faults.
+
+> These aren't good. Carrying broken machinery forever is too heavy, the player's choose the next landing site not the gods, and you're never allowed to just write off a god as evil. It's only ok to leave behind something broken as an offering, and then it is lost forever
+
+as the ledger recorded it, on the ticket NINE_FAULTS_PERMANENT_RITE_1, 2026-10-01, 6:31 PM PST, `ledger:OWNER:2026-10-02T01:31:15Z@167:ownerSaid`; also in `nine_gods.md`
+
+### 2026-10-01: the ship's winch can lift slaves from the pit
+
+About: Said of the slave pit in Hutt territory.
+
+> It is a special map feature you can't go into and don't want to. But your shop winch could reach down and lift up the slaves if you attacked the place and took it over.
+
+as the ledger recorded it, on the ticket SHIP_CARGO_HOIST_DESIGN_1, 2026-10-01, 5:56 PM PST, `ledger:OWNER:2026-10-02T00:56:19Z@166:ownerSaid`; also in `factions.md`
+
+### 2026-10-01: the ship flies to a planet layer called sea floor
+
+> You are confused. I think the sea hatch might have been something from a previous build. Now the ship just flies to a new planetary layer called sea floor.
+
+as the ledger recorded it, on the ticket SEA_DIVE_HATCH_RETIRE_1, 2026-10-01, 5:56 PM PST, `ledger:OWNER:2026-10-02T00:56:19Z@165:ownerSaid`; also in `the_world.md`
+
+### 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+
+About: He speaks of an idea for a hoist that he had been shown.
+
+> Your idea for the hoist should be repurposed.
+> [...]
+> Now I'm wondering if we can have a universal cool new mechanic be the ships's houst. A cargo device that is universal for vertical cargo movement. Could be a unique gravship component in this campaign. Reuse it all over the place.
+> [...]
+> Lots of possibilities here. Just have to be careful we don't get caught in endless animation development.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under concept:Shipworks/WORDS:33.0.)
+
+as a design page recorded it, 2026-10-01, 1:00 PM PST, `concept:Shipworks/WORDS:33.0`; also in `factions.md`, `the_story.md`
+
+### 2026-10-01: a great bone on the ship lets the beast egg bond
+
+About: Said of the dragons' brood at the bottom of Lightfall in the Abyss.
+
+> Perhaps you MUST have one of those great bones on your ship in order for the beast egg to bond with you? It will not imprint without it present. And the beast should be a bane and a boon. It should be very hungry and very aggressive, killing wildlife indescriminantly and semi-randomly. But it should also be deeply tough and powerful. UV sensitive but able to see in darkness.
+
+as the ledger recorded it, on the ticket ABYSS_LIGHTFALL_BROOD_WRECK_1, 2026-10-01, 8:25 AM PST, `ledger:OWNER:2026-10-01T15:25:52Z@144:ownerSaid`; also in `biome_abyss.md`, `creatures.md`
+
+### 2026-10-01: the crashed ship below repairs yours while dragons sleep
+
+About: Said of the bottom of Lightfall in the Abyss.
+
+> Improve the crashed ship. You can’t have two ships but you can cannibalize that one to improve yours. A rich haul. But only then do they discover that their ship only wants certain parts. It likes what it is and doesn’t want deep redesign. Just repair. This is a chance to restore much of its glory. While the sleeping dragons threaten to pummel you.
+
+as the ledger recorded it, on the ticket ABYSS_LIGHTFALL_BROOD_WRECK_1, 2026-10-01, 7:55 AM PST, `ledger:OWNER:2026-10-01T14:55:06Z@140:ownerSaid`; also in `biome_abyss.md`
+
+### 2026-09-30: the belly sounder does something in every biome
+
+> I like the belly sounder immensely and it should do something in every biome actually. Acoustic scanner.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Shipworks/WORDS:27.0`; also in `biomes_overview.md`
+
 ### 2026-09-28: no downwind lee around the ship
 
 > No, we dont need a downwind lee around the ship.
@@ -545,6 +1062,44 @@ as the ledger recorded it, on the ticket GRAVSHIP_LANDING_FOG_REVEAL_1, 2026-09-
 
 as the ledger recorded it, on the ticket UTINNI_WORLDMAP_FLIGHT_ICON_1, 2026-09-12, 8:49 AM PST, `ledger:events:2026-09-12T15:49:43Z@7843:ownerSaid`; also in `art_and_look.md`
 
+### 2026-09-04: our own shield for whole buildings now
+
+About: Asked whether to build a shield of our own at the size of a building.
+
+> Bespoke building comp now
+
+as the ledger recorded it, on the ticket SHIELD_MODS_LEVERAGE_1, 2026-09-04, 11:09 AM PST, `ledger:events:2026-09-04T18:09:48Z@4457:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-09-02: what the light shield of the ship keeps out
+
+> Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Wastes/WORDS:22.0`; also in `weather_and_moving_sand.md`
+
+### 2026-09-02: spores are not magical, just particles
+
+> spores aren't magical, just particulates
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:TheRot/WORDS:22.0`; also in `biome_the_rot.md`
+
+### 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+
+> Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus items only the ship can release. Code all that up. But it could be as simple as who holds the tech prints.
+
+as the ledger recorded it, on the ticket TECHPRINT_FACTION_GATING_1, 2026-08-31, 5:44 PM PST, `ledger:events:2026-09-01T00:44:57Z@3438:ownerSaid`; also in `technology_and_arms.md`, `factions.md`, `jawa_clan.md`
+
+### 2026-08-29: ship systems come online, and weapons are grouped by kind
+
+> the technology tree of the game must be examined (bringing ship systems online, grouping technologies together for the weapons by the kind of tech it is e.g. ion, laser, blaster, sonic, etc.)
+
+as the ledger recorded it, on the ticket TECH_TREE_WEAPON_GROUPS_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:47Z@2887:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-08-29: a disconnected anticraft caster on the starting ship
+
+> let's absolutely keep your decision anticraft caster for the Utinni... In fact I want to put one on the starting ship (disconnected) just to show this bizarre weapon, and let that be part of the initial v1 challenge.
+
+as the ledger recorded it, on the ticket STARTING_SHIP_ANTICRAFT_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:46Z@2885:ownerSaid`; also in `technology_and_arms.md`
+
 ### 2026-08-29: a room where holograms of the gods give messages
 
 About: His sketch of a room on the ship, kept as a near-verbatim record and marked not yet canon.
@@ -552,6 +1107,32 @@ About: His sketch of a room on the ship, kept as a near-verbatim record and mark
 > A room exists where holograms of the gods manifest to deliver messages
 
 as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:ShipStory/WORDS:95.0`; also in `nine_gods.md`
+
+### 2026-08-11: the ship gives Jawas production; droids are repaired, never built
+
+> Agreed on a few rare tools act as keys to gates (likely repairing major ship functions).
+> [...]
+> Everything else the ship will enable them to start producing given time... that's why this is such an unusual moment for them.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:windows:1786477181633.)
+
+typed, 2026-08-11, 12:39 PM PST, `typed:windows:1786477181633`; also in `jawa_clan.md`, `droids.md`, `technology_and_arms.md`
+
+### 2026-08-11: Jawas start with makeshift weapons and earn better ones
+
+> Added Dedicated Turrets, Laser Cannon (love this concept for our primary ship!), removed Security Doors Expanded (now redundant), EGI Holograms and Projectors.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under typed:windows:1786476572269.)
+
+typed, 2026-08-11, 12:29 PM PST, `typed:windows:1786476572269`; also in `technology_and_arms.md`, `jawa_clan.md`
+
+### 2026-08-10: the Helixian geyser is a find, not an infinite source
+
+About: Said of the Helixian geyser, a mod he had just added.
+
+> Add it to the whole corpus. We are adopting it as a cool thing to find added to  tile map, not as an infinite source, because we must always keep moving. Make that modification everywhere, already in  the mod list.
+
+typed, 2026-08-10, 10:10 PM PST, `typed:windows:1786425057971`; also in `geysers_and_vents.md`
 
 ### date not recorded: the ship is restored, never scaled beyond the ship
 

@@ -1,6 +1,6 @@
 # His own words: The Gelatinous Slime
 
-13 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+22 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 
@@ -9,6 +9,46 @@ About: Typed on a card about the Sun Cage, a sealed place of light that was said
 > LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.
 
 as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:AncientDangers/ANSWERS:17.0`; also in `deep_history.md`, `biome_rust_cathedral.md`
+
+### 2026-12-22: the nine slime animals are approved
+
+About: He was approving new pictures sent to him that evening.
+
+> approve nine slime animals
+
+typed, 2026-12-22, 7:45 PM PST, `S20261223T034537Z-f80a`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
+
+Asked: The slime biome has green ground and amber crust. The builder added a third, rosy-pink ground so the plain does not read as a green swamp. Today it behaves exactly like the rich slime ground. Two living things could belong to it: the readerbloom (a plant) and the seeker (an animal that drinks). Should the pink ground mean something?
+
+> He picked: Marks where those two live
+
+The option "Marks where those two live" said: Why: a colour that tells the player something is worth more than decoration. The readerbloom would grow there and the seeker would come there to drink. Buys: a sign players can learn to read. Costs: some work on where both appear. Recommended because it adds meaning cheaply.
+
+a card answer, 2026-12-22, 7:02 PM PST, `toolu_01NbPgFmiTF6zhF6oLc2pNMK#3`; also in `creatures.md`
+
+### 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
+
+Asked: GELATINOUS SLIME. Gelatid herds are meant to melt together at dusk and part by morning. The sun never moves there, so there is no dusk to see. What should make them pool?
+
+> He picked: Both
+
+The option "Both" said: They pool nightly by the clock, and also whenever slime rain falls. Seen most often. Cost: the cause is harder for a player to work out.
+
+a card answer, 2026-12-22, 6:36 PM PST, `toolu_01MFsuyEdZmkqpwob9KWuvYW#3`; also in `creatures.md`
+
+### 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+
+Asked: The slime's crafts, rites and jokes. Which of these should go OFF?
+
+> He picked: All slime rites, Slime-cooks at the edge
+
+The option "All slime rites" said: The Joining Water, the Moving Grave, the Walked-Off Reading and the rite of debts. Ideas. Off: no ceremonies here. Lost: a way for a faith to honor the slime.
+
+The option "Slime-cooks at the edge" said: A small people who live beside the slime and cook it. An idea. Off: nobody lives here. Lost: somebody to trade with and laugh at.
+
+a card answer, 2026-12-22, 7:34 AM PST, `toolu_01M9YMkK4b9EaXtjKSm62GEb#1`; also in `nine_gods.md`, `factions.md`
 
 ### 2026-11-22: the Slime's draw is both the raw slime cure and pit
 
@@ -84,11 +124,43 @@ as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT,
 
 as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT, 2026-10-17, 10:14 AM PST, `ledger:OWNER:1792257249044295818:byCard`; also in `trade_fuel_and_water.md`
 
+### 2026-10-16: natural slime is also slippery
+
+> Natural slime should also be slippery.
+
+as the ledger recorded it, on the ticket SLIME_CROSSING_BUILD_SLIPPERY_SLOPE, 2026-10-16, 6:08 AM PST, `ledger:OWNER:1792156099751111322:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-10-02: Pomp's rite of joining water spreads one wound over several
+
+> Pomp's rite. The joining water. The uncomfortable truth that we are all connected not so unlike the slime. Separate for now. Everyone briefly joins hands holding some slime. Can reduce permanent hediffs on one person to weak hediffs on several instead.
+
+as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026-10-02, 2:46 PM PST, `ledger:OWNER:1790977582651134123:ownerSaid`; also in `nine_gods.md`
+
+### 2026-10-02: resurrection from the last touch of the slime
+
+> An ability to resurrect someone from the last time they touched the slime. Requires expensive helix tech.
+
+as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026-10-02, 2:46 PM PST, `ledger:OWNER:1790977582144466830:ownerSaid`
+
+### 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+
+> Grab a chunk of the giant and it becomes a terrible bomb like weapon to use on someone. Bioweapon after all. Can use it to open one of the vault dungeons blocked by assailant seals.
+
+as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026-10-02, 2:46 PM PST, `ledger:OWNER:1790977575993603898:ownerSaid`; also in `deep_history.md`, `technology_and_arms.md`
+
 ### 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
 
 > This feels like it should be made into a RimMandrake-level mod: the Gelatinous Slime Biome (with full credit to inspiration from Alpha Biomes). Creates the Biome, the strange relationship to genetic archiving, the machine that allows a player to select a target gene, identify it, extract some slime and inject it into their body, collapse into coma and then... turn into slime unless they have a friend nearby to administer the slime antidote in time. Make sure we pull everything in that belongs here, but nothing more.
 
 as the ledger recorded it, on the ticket GELATINOUS_SLIME_MOD_1, 2026-09-10, 9:04 PM PST, `ledger:events:2026-09-11T04:04:07Z@7038:ownerSaid`
+
+### 2026-09-01: the size of the vaults, and a new organic landmark
+
+About: Asked how large the six vaults are, and what stands at the vault that the slime broke open.
+
+> 325x325; New organic landmark
+
+as the ledger recorded it, on the ticket VAULT_DUNGEON_BUILD_1, 2026-09-01, 3:37 PM PST, `ledger:events:2026-09-01T22:37:11Z@3622:ownerSaid`; also in `the_story.md`
 
 ### date not recorded: a thrown piece of slime is a terrible bomb
 

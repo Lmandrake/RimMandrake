@@ -2,6 +2,228 @@
 
 Each subject's file shows the piece about it; here is the whole. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
+### 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+
+Asked: On the Warscar, the builders' war machines (slabs around a sphere) lie dead where they dropped. Section 1 of the page you read ends with a proposal. Rakatan metal repaired itself, but only did useful work with a mind to run it. So on a dead machine the metal could still grow, blindly: square patches of bright new bronze over the bore holes, a cage of straight bars where the sphere broke, and one faint yellow window. It is scenery only, with no effect on play. The builder has it switched off until you pick. Do the dead machines still mend themselves?
+
+The options that he saw: (1) The metal still mends; (2) Wholly dark; (3) Only a rare one mends
+
+> The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could "remember" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few "bars" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.
+
+a card answer, 2026-12-25, 7:11 PM PST, `toolu_01LaRNWTyGocuiwqgDyR4pL5#1`
+
+### 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
+
+> So the duct mod should have two modes: one in which it simply has a "material" duct type that works just like walls and takes all the regular materials/colors just like a wall. But then there should be the special Jawa materials that look specially like the scavvers look already used for technology but for Jawas, drawing from the canon lore of what their homes look like plus the techno-warren vibe they seem to invite. Plus some special floor tile types, hanging cables that glint with lights and occasional sparks, and other special decor of being uniquely Jawa. We should settle how Jawa's sleep (furry piles? I can't see them in organized barracks in a row to be honest. They seem quite communical and yet squabbling, so we should do a design discussion about this to make it fun.) And their special furniture should be part of an expanded Jawa support pack that works with ducts to have very space-dense living and basic working areas. Let's have a LOT of great ideas. Some art from other sources for Jawa to inspire you: [Image #1] [Image #2] [Image #3]
+
+typed, 2026-12-25, 12:33 PM PST, `S20261225T203341Z-3224`
+
+### 2026-12-25: voices A, B and C corrected, with model lines for each
+
+> You are right to want to talk to me about the text voices right now. They still aren't very good. Voice A should read like tales being told. "It is said to fear light, and to stop at the edge of a lamp and wait there, only coming out when the lamp goes out." The physical description should be present and active, because it's right there. "A low, long black hunter, a little smaller than a man, with glinting eyes all around its head." "How could something like this ever be tamed?" Voice B: you made it exceptionally terse and dropped all the interesting flavor, and then you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C). Look back on the creed of the Hutt Cartel. More like this, "The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust." Voice C: It's weird to insert things like "may I touch them?" into the description. These are provided to bring the player into the moment, not read someone's diary entry. It should be written in first person: "Ice to the horizon, under a black sky full of stars and no sounds. Little plants of lovely, clear glass stand on it. They are full of fuel, and so are the animals. A fire or a warm room could set them off, one after another, all across the plain. The ice is blue and pure, the cleanest water on the planet, intermingled with anything that fell from the sky."
+
+typed, 2026-12-25, 7:59 AM PST, `S20261225T155942Z-50b1`
+
+### 2026-12-24: many biomes are weak in design; inspire them with strong mod content
+
+> Many of the biomes are weak in design and it shows in their walks. For those like that, give them some insightful questions based on strong mod content to inspire them to do more and be ready. Help them know when they're also done and needing a human walk, and let them end when that happens. Let's not burn tokens on polish and pursuing weak ideas. Tomorrow there will be plenty of time to walk and review together after this big push.
+
+typed, 2026-12-24, 10:56 PM PST, `S20261225T065632Z-7d9b`
+
+### 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
+
+> I choose (A) for things the Jawa would have "heard about" on the world. (B) for anything the Jawa commonly would interact with, buy, sell, or that dwell in Jawa territory or on the roads or other Faction descriptions. (C) for anything ancient, bizarre, unexpected, Rakatan, mysterious. But C needs to be made more first-person instead of a post-adventure day's log narration: what does it look like RIGHT NOW, what are the questions it poses RIGHT NOW? Likewise A should be in the tone of "what is known" or "what's been said." And B should be very straightforward: what is simply true. 1) Letters will be spoken eventually, we practice now with letters. 2) The Narrator is impartial of the Jawa's, sometimes amused or perplexed by them when prosperous, and can become frustrated with them when the colony is doing poorly or badly managed. He is philosophical, wistful, and existential when he speaks of the ship and the strange gods that walk the ship decks now. He is mournful when he describes the whole of the planet's ancient past and ruins. He is unamused ranging to disdainful when he considers the various planetary factions, clearly seeing them as lacking in sophistication, influence, ethics, morality, influence, currency... always something. He is like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through. 3) The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).
+
+typed, 2026-12-24, 9:59 PM PST, `S20261225T055912Z-27f1`
+
+### 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
+
+> A lot of great ideas are on the Warscar: four rival visions document. But now I want you to integrate them with these true statements. 1) The Warscar is not "a place" but "a biome" on a worldmap. There are many, many tiles of warscar. Look on the worldmap right now to see where they are. Now, which of your concepts integrate well with that? They read to me more like single dungeons and not a biome or terrain. But I think they can be adapted, perhaps, or elements of each taken out. 2) The enemy is not unknown. Use the Truestore. They fought the Assailants, a bioweapon that assaulted the planet from the night to day side, taking over all flesh and creating horrific battle flesh as powerful as the mechanoids the Rakatan defenders wielded, their embankements, everything.
+
+typed, 2026-12-24, 9:24 PM PST, `S20261225T052424Z-efec`
+
+### 2026-12-24: doctors too offer what their skill could cure, even for guests
+
+About: He had just seen the droid workshop design, in which a skilled Jawa offers what he could do to a droid.
+
+> Check monolith too then ready for your question cards. And yes, let's add a similar question capability for doctors based on their skill on what they could cure, upgrade, or otherwise use medical skill on the colony's colonists and slaves and prisoners or even offer guests.
+
+typed, 2026-12-24, 4:21 PM PST, `S20261225T002127Z-c325`
+
+### 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
+
+> If we're having trouble knowing what to do with Fable because of a lack of testing games, remember you have Nomad as a rich testing facility, but also we could do a LOT of work on Inhabited for any biome at any time to add a plethora of wondrous in-game enhancements to various maps. That doesn't need to be visualized at all to keep evolving forwad using Fable at each step to make it as rich and realistic as possible. We can polish the LOOK of it later as long as it reads well as a map and world and game and settlement. Then there's all the dungeon designs that need a lot of refinement and enrichment. SO MUCH to do other than take screenshots, right? Keep that Fable getting used well! Opus for the fixing and building thereafter after the designwork.
+
+typed, 2026-12-24, 11:46 AM PST, `S20261224T194640Z-afdb`
+
+### 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+
+> Question card me on ANYTHING right now. From the developing mods, from the upcoming mods whose design may need tweaking to get it ready (nobody's asked me about Watchers at all yet), and I need your recommendations on how many and which mods to get ready to work. But I should warn you: Droidworks needs the MOST love. It's amazingly important, complex, and about as impactful as FlowWorks. I also want to do a rework of the full facial animation mods we have so that we don't depend on their buggy old work anymore and to make it compatible with human faces, alien faces, droid faces, and even mechanoid "faces" (not really faces, but animated lights). There's all the factions in the game that need to be designed deeply (lots of material for this, but should be gone over too). And then there's another HUGE mod: Star Wars Cuisine. This one needs real, deep design work to make it as exciting and interesting as possible so it's not just tedious "weird recipies" and hundreds of odd ingredient bins/types to keep track of, plus all the benefits of it. So look through our design work and let's sort all of this out to the point that we're ready for the Big Burn coming up!
+
+typed, 2026-12-22, 10:04 PM PST, `S20261223T060427Z-b837`
+
+### 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+
+About: He gave his notes from the walk of the Moving Dunes review map.
+
+> <pasted_content id="f41e">
+> Moving Dunes walk: need better wind blown sand graphic for when the wind starts the sand moving. Please spend some graphics time indicating it IN the map, not just as a flat layer on top of the whole thing. Swirling tracers of blowing particles appropriately colored for the map particles. Have it go AROUND walls and other high objects, appropriately show some tiny movement on the dune surfaces themselves, show "streamers" blowing along flat stretches, vortices where they would appear. It's worth making this read beautifully. Moving Dunes is going to be made into the "High Winds" mod for now, though I'd like a design decision on how this plays with Ignition where we ALSO talked about having high winds reside... but Moving Dunes seems like a better place for it all the way up to hurricane-force winds that blow pawns and objects around the map. [Please make testing non-walk games be in the background again, they're appearing over my windows] Shadows do NOT match between game shadows from walls/mountains and dunes... I think we should relax our attempts here until we combine it with Direct Sun. Without Direct Sun, it should just draw the shadows like the game already does so they match. With Direct Sun, it should refer to that mod to generate the shadows for the dunes.  Question card me as needed for outstanding questions. Tell me if this walk didn't cover anything that the game hasn't already shown. I don't want to mess with the plow right now. Better stations are required if there are specific items that REQUIRE human investigation.
+> </pasted_content id="f41e">
+
+typed, 2026-12-22, 10:22 AM PST, `S20261222T182218Z-afe3`
+
+### 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
+
+> Walking FlowWorks: We should have a very elaborate large area with many, many different elevations to ensure they are all legible, consistent, and clear to quick intuitive visual assessment of height. [Image #1] When the pipes simply go through a pit, they should be shown going "down" the walls, OR, they should be required to be "buried" before they cross and emerge out into the pit. One or the other. For the Station 12: How in the world does the digging rig work? Does it just keep lowering itself into a pit until you're trapped? ERROR: I teleported a person into the pit with the dig rig, and when she walked into the southern edge of the pit, the ground south of her became oddly textured and moved wrong. [Image #2] You can see it in this image, but it was much more pronounced as she moved around. (still walking)
+
+typed, 2026-12-21, 11:56 PM PST, `S20261222T075606Z-bd13`
+
+### 2026-12-21: you were never meant to stay on the first map
+
+Asked: HanSolo, cheaper and surer: the same report finds your walk is now the bottleneck, nobody knows whether a clean review predicts your pass, and waiting is Solo's main pure waste. Which should HanSolo get?
+
+About: He corrected a report on an automated whole-game trial that said no Jawa survived the first week.
+
+The options that he saw: (1) Review vs. walk record; (2) Two games, no long blocks; (3) Always-on whole-game line; (4) Fewer builders, walks first
+
+> Review vs. walk record (Recommended), "Two games, no long blocks", "I need to correct something. the \"no Jawa survived week one\" was not a real finding. You weren't supposed to stay on that map, the entire premise of the game was misread. Drop the whole-game did \"the very best\" line right now. It may still be valuable, and we will need it, but it remains to be seen how to execute and tune that."
+
+The option "Review vs. walk record" said: Why: the report calls it the most valuable unknown. After each walk, one line: what the last review said and what you found it missed. Five or six walks give a real figure. Costs a minute per walk; tells whether more reviews are worth anything.
+
+a card answer, 2026-12-21, 8:30 PM PST, `toolu_018c2m83Dafm973bSyuVMGuB#3`
+
+### 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
+
+About: He was walking the Pyrelands test map and answering its numbered questions.
+
+> No new outfits for the Impit fire-callers. But MAN do we need to improve all manner of graphics for the Tusken Raiders, they look absolutely ridiculous. Might as well work on that to match the quality and art style we use for beasts currently. Even their faces and bodies look terrible. Equipment. Question 6: ash dusted grass looks ok to me right now. Is there a way to have the grass actually LOOK like it's partially buried in fluffy ash, like objects look half-covered in water when they're in shallow water? That may be too hard, but it would be cool. Q7: lightning fires are ok to be rare, but you should calculate how often they are to ensure they're not so rare the player never sees them. (Remember in Utinni the players never stay one place too long). We noted that traders came in to the settlement: That should NOT be happening in a quiet test map! Control for that stuff. [I don't understand the Fire Mark on the map, I'm assuming these are something for your debug? I wouldn't want them in the main game, that's for sure.]
+
+typed, 2026-12-20, 10:32 PM PST, `S20261221T063239Z-d2aa`
+
+### 2026-12-19: how to bring weapons, art, biomes, plot and dungeons together
+
+> Ok, this is a VERY bold ask. New experiment! I want to make another HanSolo type run, but this time rather than running a live game, I want it to consider (Fable) "How do we orchestrate these HanSolo runs to build the whole game? How do we develop these mods coherently? How do we manage the Fixers and Reviewers to make excellent mods? What's would Fable do if it were responsible for these different lines of mod development? How would it judge "good enough" to move on to the next mod? Then there's the whole game itself, normalizing weapons, ensuring the art everywhere is good enough, the biome definitions, the plot, the dungeons... we have so much guiding material and great content already planned or built... but how do we bring this together? The pipeline did not work as an experiment. It was too clumsy and restricted. Now we're moving to just letting Fable approach the problem with guiding "bars" to achieve and letting it build and go. So can we take that same approach here? Can we let Fable... orchestrate and build the intended game itself? Without a pipeline, without us holding all the context in our own heads, and without building unnecessary pipelines, constraints, rules, claude.md's, etc. Melt away the crutch vs. cage of agentic orchestration and just trust Fable 5.2 to do a great job? That's the HanSolo run you are to do next. Now, work on this prompt, improve it, and then build that Hansolo run and let Fable 5.2 actually work on THAT problem. It can read ANYTHING in the whole project, the guiding docs, the git history, anything. The problems with the pipeline... whatever it thinks will help. Don't "fix" anything, we are starting anew. Leverage the awesome power of these HanSolo approaches we've experimented with. Sounds Graphics code, mods, content, story, 5 live games, 2 machines, so many accounts, limited human review time. Go!
+
+typed, 2026-12-19, 4:13 PM PST, `S20261220T001331Z-3c2b`
+
+### 2026-12-19: original sound samples may be used as they are or remixed
+
+> Here's a ruling. The original samples of weapons (blasters etc) do NOT need to be reproduced. They can be used as-is. We would only generate new ones if we need more than we currently have. We should also allow the generators to remix the authentic samples as part of their generation. We don't have to generate from scratch. This is particularly important for the Jawa and Tusken Raider noises where the generators aren't up to snuff yet. Please rewrite those instructions to make it explicitly clear that it IS ok to use any of the sound samples we own in the generation of new ones. what we really need though is a master system like our art has: a roster of everything we actually need, with all the relevant samples for each available and the official locked in one (so far) that plays in the game. Please create that official database at this time as a determistic Python system with official, well designed, documented API that makes it fast, clear, and simple for an agent to add/remove a sound to a need's ensemble of possibilities, lock one in for the official game and publish it without agentic assistance as simply and swiftly as possible, etc. Metrics of operation should be to minimize the tokens required to make any needed changes to the game's sound configuration, the timely response of the relevant sounds for a need slot, the timely locking in of a new official sound, and ease of use. Question card if needed. Then we need to populate it's initial roster of needed sounds, acknowledging that this will surely also evolve and change over time. Feel free to do a design pass over this system to ensure it's well designed, has the right schema for our needs, and remains flexible to growth and change without breaking or becoming crufty.
+
+typed, 2026-12-19, 1:22 PM PST, `S20261219T212225Z-0f33`
+
+### 2026-12-14: Pyrelands grass carpets and regrows; the word regreen is struck
+
+> Well the time of the testing Is a whole other topic. We need to reduce the time of live game testing, and that will naturally open up more game availability for testing. The Conductor SHOULD use helpers to write code, so long as they are detached. IF It finds out what's wrong, fix It, don't ticket It, unless It's a big change with unknown portions that need measuring.  Regarding the grass growth: I said "regreen." That likely Influenced the color Interpretation. Strike that and simply allow "grass carpets and regrows" Instead. Yes, leave the new change In, do not revert.
+
+typed, 2026-12-14, 4:53 PM PST, `typed:f3c6483d:770`
+
+### 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
+
+About: He was walking the FlowWorks review map.
+
+> Walking: pipes, fountain, and pipe network everywhere should tell you what liquid is flowing in them (or empty), not just the tanks. Station 90: Bodies under tar pass. Wrecked pumping station should not have green terrestrial plants on it, inappropriate. Neither should Wrecked Detox.  [Image #12] The tar refinery is terribly stretched and the rotations are literal rotations, NOT redraws of a rotation. Ridiculous. Desal plant (should be called Desalination) are also literal rotations, inappropriate. Station 83: [Image #13] the pipe between the pump and the reel looks ridiculous. Should go to the middle of the reel base and should look closer to the actual pipes. station 75: steel jetty looks wooden. [Image #14] Timber bridge fences look like they bend the wrong way, they should lean "out" from the bridge rather than "in" I believe like the pit walls. [Image #15] What else do I need to report on before I can be done?
+
+typed, 2026-12-12, 12:45 AM PST, `typed:c83bce10:1864`
+
+### 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
+
+About: He was walking the FlowWorks review map.
+
+> All of the pits seem to have overflown a bit for some reason, check that out. [Image #8] Station 91: We need a building that will officially allow a pump or pipe network to "drink" from a pit or natural water source. Right now it just... happens. But that makes little sense. [Next version] Station 92: [Image #9] Buried pipe is working, but it looks odd in the pit. Brown "sleeves" are mysteriously around normal pipe. And there's no "pipe gets buried" art currently, it just disappears. We need an image of the pipe descending. [Image #10] The pipe network monitor art is absolutely ridiculous, some kind of smaller pines on top of normal pipes?  Also it has no style selector. [Image #11] Fountains look ridiculous currently. Strange artifacts of permanet sheets of blue art having nothing to do with the water, the water itself looks like little sprinkles rather than flowing water. And pouring out of the fountain "triangular flow" looks absurd. Show this to CODEX to see what I mean and ask it for improvement. continuing walk
+
+typed, 2026-12-12, 12:38 AM PST, `typed:c83bce10:1796`
+
+### 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+
+> Something is VERY broken with the Oddu in our art pipeline / game dev then. It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings. Then some "shells" as commodities left over after harvesting the "animal." This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is "taking this home in mittens and heating it." We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.
+
+typed, 2026-12-05, 10:11 AM PST, `typed:a8332525:1591`
+
+### 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+
+> Don't care who lit it (though we need the functionality later for animals at the terminator who stomp on people who light fires... so build it, but not for players). smoke as cover of COURSE, the base game even has this. Column wind vane is just a small plume, absolutely essential yes. YES, reading the wind! Windsocks, weather vanes... superb. Even wind turbines that turn into the wind. Gusts and lulls absolutely yes. It was always strange the wind in Rimworld was so laminar. Even have some eddies and swirls perhaps in later versions! Eyes, yes. Red, yes. HEAT SHIMMER is amazing, must have! Not just for fire (but yes for fire). ANY very hot surface in direct sun! Even a little over a stove or fire indoors. VERY nice effect. Let's spend some time making it look really good. Smelter too. Many mods supported. Fire history...? I don't get that one. Wind turns absolutely! The fire's behavior is the personality of the mod. On our world, it should mostly be in one direction but with a temper, and big fires make their own wind and weather as well. There's our first lock, right there! Click it in. Could we wire up CODEX to do the full designer pass on it? Get it ready to be The One to start on the new pipeline? So many mods wait for it...
+
+typed, 2026-12-01, 11:00 PM PST, `typed:a9cbeb40:764`
+
+### 2026-12-01: angled cords into pumps pass; a lone pole must still unlink its broken wires
+
+> Angled coords in pumps: [Image #3] PASS! Station 48: New edge case to fix (offline, no need to re-walk). The bombs blew up two of the three poles, leaving the one pole having only a Link button with nothing to Link to (no way to clear up the wires). Unlink button should remain even on a lone pole if it has broken wires hanging, so it can be used to undo them. So I made another pole, and Linked them. [Image #4] Wires on ground remain despite new linking. So the Unlink button is the problem. Oh crap. Even then, unlink wire or unlink all does NOT remove the broken wires. This is improperly implemented still... feel free to play yourself if you need.  [For the Tweak Publish route... whatever it finds, we're going to need to port some of it to the main pipeline. Running EVERY publish test on EVERY change is prohibitive for anyone unless it really did touch the whole mod. We need the same "delta" concept applied everywhere, even to publish tests. Period]
+
+typed, 2026-12-01, 3:02 PM PST, `typed:fbe9dd40:1217`
+
+### 2026-12-01: Unlink and Link work on a severed pole; the pump cable still wrong
+
+> First priority: GSS Walk. Station 48. Cut wires. Clicking "unlink all" clears the broken wires. Clicking 'unlink wire' does nothing (it should allow you to unlink the pole that was severed without unlinking others that may be connected still). Attempting to Link from One pole to another neighboring pole that was severed does NOT repair the lines, it does nothing at all. Linking from one severed pole to ANOTHER severed pole that was not joined to the first originally links THEM however, producing a very confusing image. [Image #1] Let's just implement the Unlink properly, ok? Unlink All clears broken lines AND unlinks good connections too, obviously, as now. Unlink Wire then needs to be improved so that you can click on the old severed pole and the dangerous wires vanish. OR you can press Link Wire and click on the old severed pole and the line is restored. Period. Station 47: [Image #2] Unbelievably, NO, the cable is NOT handled right. The one thing that was requested shows NO change at all. So here we are... I want you to launch a fixer as your own sub-agent RIGHT NOW to work this item. That sub-agent IS the live fixer. Figure out what's wrong. Here's the live game. Don't just ticket this "finding," go fix it, ok?
+
+typed, 2026-12-01, 2:07 PM PST, `typed:fbe9dd40:391`
+
+### 2026-12-01: the droid sound sheets are excellent; strip out the background noise
+
+> Droid sheets: the sound quality overall was EXCELLENT, much better than previous, and the visualizations even helped me understand the sounds. Some of the sounds had noise in the background that should be stripped out (visually apparent as well as audibly). Question: can Gemini models take in audio clips and generate audio clips natively? Can ANY model we have access to? Please route entire work items to Codex whenever possible, including its own harness & orchestration. You're burning up Claude account too quickly. Stop orchestrating and let CODEX orchestrate itself. Lower the permissive spending on this account to 3% trigger for today only please. We don't need to trigger at 5% at this low burn rate.
+
+typed, 2026-12-01, 11:34 AM PST, `typed:ff7611bb:453`
+
+### 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
+
+> Polish: a power pole with broken wires should have the colonist right-click action to "safely retract wires" back to the pole (simply unlink). If you don't have this, and two poles are too far from each other to link, there's no way to fix the dangerous sparking wire. Fix: you seem to have added a "set fire to" as a default right action to EVERYTHING in the game. That's a bit too much focus on setting fires. [Unrelated Fix: there should be no Impids in the Desert Tribes faction, but just add this as a note. That was a mistake, only Star Wars races should be present.] Not a fix, a note: attempting to unmake a conduit that is charged succeeded, but then the next remaining link zapped the colonist. This forces players to not work on "live wires," and... I think that's ok. But definitely a settings switch. Settings switch tested ok, passes. Zapped passes. FIX: Power poles: [Image #1] I inserted another pole between the first two (within range of linking now) and linking them added the new lines but left the old broken ones on the ground. That's wrong behavior. Linking should have repaired the old lines. I also think we need to change the "link wires" to a job a colonist must achieve, just like the "safely retract" as well as unlink. Laying conduit takes time, so should changing pole wire. These are next version changes. "Re-string cut wires" was never seen," likely because the two original poles were placed too far apart (testing error, not a mod error). At station 13, we DID observe the "restring cut wires" and it functioned correctly, so that's now a pass and it's confirmed as having been a test setup error at station 43. Wow, I really see the use of Switches now in electrical setups with shocks included. [Next version add: Shocking electrified defenses, essentially a "grid" of broken cable ends you can lay out like a floor to zap people passing over it. Add2: better determination of what "zapping" does to you. Who gets stunned? Hurt? Manhunter/psychotic/enraged? Animals, droids, mechanoids, humanoids. None of these should be slick, these are crude inventions as part of GSS. Do a design pass to expand this idea out to add more fun. Add3: connection with FlowWorks: make sure all flowworks fluids have Conductivity as a property alongside their color, viscosity, mass, opacity. Then ensure leaving a live wire sitting in conductive liquid can zap at a distance, and that this is displayed. Cut the power, George!] Continuing...
+
+typed, 2026-12-01, 8:25 AM PST, `typed:d30db942:323`
+
+### 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+
+> For the fountain, the frozen one looks silly... A frozen fountain looks more like this please. [Image #1] Now, I note that there is generally good viscosity/mass relationships. Chemfuel should be less viscous than water and lighter too. Tar looks great, including when it's burning. Though we need to improve how the fire actually looks. Even moreso for the chemfuel. Though I DO love how the flickering adds together at the top of the fountain currently. In all of them, the little trickle of water pouring out the bottom looks dorky, it should be a V shape of tapering water coming out and down. I wonder how they will also look at different water supply levels. It would be hilarious to have a massive fountain shooting up from a huge pump... and we likely want to set a "maximum head" you can choose so your fountain doesn't go ballistic in powerful colony networks. The top of the tar was truncated oddly, I don't know if that matters or not. The water gusting to one side looks somewhat ok, but there are discontinuities and the top jet vapor seems to simply go away upon the return down. Again not sure if that is just illustrative or an actual bug to fix, your call there. The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere. Nice job, keep improving and going!
+
+typed, 2026-11-30, 8:32 PM PST, `typed:bb9e8350:1203`
+
+### 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+
+> Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference and let's make sure it's up to modern snuff.
+
+typed, 2026-11-30, 7:11 AM PST, `typed:fa3376d3:816`
+
+### 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+
+> The fountain makes FlowWorks' various liquids come to life dramatically. I am shocked we might be able to implement an actual fountain. We should try, then optimize for performance later. It would need to support all the different liquids, so this is a big deal for viscosity studies. Thin liquids would work as expected. Thicker liquids (mucus) would clump and splatter disgustingly. Extremely thick liquids (tar) would simply ooze out with occasional vile sputters. Three painted frames as fallback makes sense. I love that the Jet height follows the water that was taken and is a dynamic measure of the pressure/flow in your pipes. That's real value and insight for the player, as art. It also invites the player to place this upon an "island" of raised land within a decorative moat around it, fully engaging the Rimworld experience. That leads us to need to consider "buried pipe" as a real option now in FlowWorks: it would show the pipe diving underground where regular pipe meets it. It should be much more expensive to install (labor) due to the digging required. We need to think about how the pipes interact when they hit a canal/pit. I think we should have pipes attempt to be intelligent about it, using mixtures of "bridge over it" vs. "pipe just angles downward/upward in 3D as expected" to "pipe climbs down the wall and runs along the pit floor." I need some design discussion with you on the feasibility of this, to keep it from getting so complex we end up in another nightmare dev loop for pipes alone: that's not desired. So YES, let's see what we can do with a really beautiful fountain as you designed. I also really like that the fountain shows the wind, the freeze temperature, and the colony water pressure. Drop the rainbow for now. Sounds is excellent but on another sound pass we're not ready for yet. Yes, let's look for highly efficient algorithms in Python first. It must read as a fountain, not a blue droplet mass. Once we prove out the three fountains we have, we can have a whole art/sculpture line of fountains of varying sizes. We must also think about chemfuel fountains and what happens when they are ignited: continual fire. That is right, because the player can already have a pipe/hose pumping out chemfuel and lighting it (something for us to check too already present). Same for tar, only slower and smokier.
+
+typed, 2026-11-30, 6:03 AM PST, `typed:02514baa:1323`
+
+### 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
+
+> For desalination and detox works, I see Kludged and Repaired, but I don't see a wrecked version of it to compare, need all of them together to evaluate. They really should look like the same machine in different states of destruction & strange patched repairs, not totally different machines. I think you should generate these by starting with a pristine one, then degrade it to the different levels of "repair" from original->desired level while keeping everything else the same. You'll need to figure out how to make the patches/wounds you add rotationally sensible. That's tricky. Same with Pumping Station and Tar Refinery. We should do some design work to decide how many cells each of these machines are, based on how useful they are. The pump should be VERY powerful compared to a little 1-cell pump. The Tar Refinery should almost certainly be around 2x4.
+
+typed, 2026-11-29, 11:27 PM PST, `typed:74c95cc5:1137`
+
+### 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
+
+> Steel bridge: fence should not "lean away" from the bridge in both directions, but "lean away" to the north and "lean over" to the south, like other game perspectives, and should be over walking pawns on the bridge (from the south only of course). Scrapper: A welded scrap pipe fence; Industrial: B gunmetal posts. Steel bridge Futuristic: B the same thin cables plus stays fanned. Heavy bridge Scrapper: option A. Industrial: option A. Drawbridge clean shores. Drawbridge: All option A's shown for each 4 styles approved and preferred, though Modern option A should be closely examined where its gate sits wrt the bridge itself... something isn't right there. I think it's missing a vertical support pole? Option B Drawbridge gate menu icon. Concealed pit lid: option D. Swale: Option A. Tossed flame: option A with option B smoke. Sign over a body option A, though it should likely be more generic so we can use it for animals too. Four placeholder arts: Gravel type A is better, and we should make neighboring piles join together into a larger pile visually. wrt the hose+reel combo, NO the modern hose should be the tan of modern firehoses, and the reel should be changed accordingly. Here's an actual image from a fire truck: [Image #1]. Four placeholder art (icons): Option A please.
+
+typed, 2026-11-29, 11:01 PM PST, `typed:74c95cc5:885`
+
+### 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
+
+> Ok. I suspect the right answer is a new mod called fire smoke and gas. It would take up all the ash work, footprints, flammable gasses, smoke plumes, global smoke conditions, health effects, gas plumes from the green geysers, custom fire behavior. I think it should be called Ignition. It can hold the "toss in flame" action currently held by flowworks for tar. Please look through all related concepts we've mentioned in our current plans plus mentioned needs already found by your scan and expand/improve them. Do a great fable level expansion design pass to make a really spectacular mod, then consider deeply it would interact with our other mods to make sure our boundaries are sensibly drawn. If some items should stay with existing mods that's ok. Let's do that trade space together. Come up with many different options to explore. Not yet a formal designer pass this is an earlier co creation divergent process. Be inventive and inspirational and exciting with me. Then we will neck things down and decide our next plans.
+
+typed, 2026-11-29, 7:51 PM PST, `typed:40fd7795:915`
+
+### 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
+
+> I'm still walking the Pyrelands with you. The Pristine Firehawk feather looks great. All the art looks good and was already approved. The grass under ash, the growth of grass... all pass. I validate in the smoke review (different savegame provided to me) that the Hediff is applied, but there's no discernable visual signal that there's smoke in the air. So this is a pass for this version, but the next version must richly engage smoke. We need it all over. Tar in FlowWorks needs to produce smoke when it burns. terrain fires should as well, with smoke plumes you don't want to breathe. Ambient smoke enters the screen during events like Choking smoke. So smoke as an entity needs to enter the game. I suspect it's all part of FlowWorks myself, but your design comments would be welcome on all other places we already engage smoke in the game design or will do so, plus where we already do. Next version I'd also like to watch an ash storm bury everything like snow.
+
+typed, 2026-11-29, 5:40 PM PST, `typed:40fd7795:146`
+
+### 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
+
+> Yes, after this walk bring me those design options. We are going to ticket this change up for sure. Both pipelines should be part of this single control store for a single source of truth. Ok, for the walk now, the fire is still lethargic and unimpressive. It burns out rather than growing, as though the grass is not very flammable. That's a polish adjustment and does not fail this run, it is a polish item. The note would be that fire should expand rather than contract on its own in the direction of the wind. Second observation: "The Burn is coming" event happened to occur during this walkthrough. That's awesome. It appeared at the edge of the map correctly. But it immediately was extinguished because the wind was blowing against it. So the Burn event needs to read the wind and have it approach from upwind or else it's a non-event, as a next version issue. Roofed grass wilts and dies and I could see it. That's a full pass. continuing...
+
+typed, 2026-11-29, 5:30 PM PST, `typed:f36dcd95:1065`
+
+### 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
+
+> 37/14. Blue water in pits no longer stacks oddly, looks good. I like the faint white surface motions suggestive of water too, that helps. 14 as well. Good job. I do not that we need to decrease the thickness of these black frame lines no matter what: they're too severe. 84: We need to add an animation of "tossing a flame" as a small burning object trailing cinders/smoke rather than just having fire simply appear at the indicated spot. (next version). Fire under the bridge should not be shown on top of the bridge: that would indicate the bridge itself is on fire. I confirm the tar all burned. It didn't look like bad timing here: I think the slowing of the thin layer was the right way. I assume thick smoke is deferred to next version perhaps? 50/51 wooden bridge looks AWESOME! Well done. [Image #9] Steel bridge railings on looks stupid: they are like wooden railroad ties on a steel bridge, they should be a steel fence, save for heavy bridge. The chains in the air for the steel bridge are ridiculously large (each link is huge), should just be steel cabling. Industrial cabling also is ridulously large. Modern look seems reasonable. Futuristic should have even thinner lines and seem sleek, elegant, almost spider-web-like. We need another art pass with sheets for steel and heavy in the 4 styles to review these issues, rather than just typed comments here. You don't need styles for wooden bridges: you don't have them for ropes, don't need them for wooden either. Rope bridges look good. Continuing.
+
+typed, 2026-11-29, 2:14 PM PST, `typed:08b26d36:951`
+
 ### 2026-11-28: a ladder breaks with a crunch under a creature that is too heavy
 
 > To help avoid absurdities ladders should have max weight supported. Any creature attempting to use a ladder above this weight destroys the ladder with a letter and a crunching noise. This should include guant humanoids in heavy armor and gear as well as your elephant example. It's also hilarious so it's a good add. "Omg my stupid mercenary tried to use the ladder and broke it!" Or another way for raiders to accidentally strand themselves in a pit. It's all good. Implement that right now. No waiting. Just design that appropriate weight parameter, create a pass tail test for it, and go ahead and file the ticket and work it now by modify game code to achieve this in a detached worker. Then insert it as a current flow works item to be included on the human walk through. Fast add mode. Let's develop this capability for simple tickets like this to not clog the whole pipeline up for a single idea.
@@ -93,6 +315,74 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_NATURAL_WATER_AS_PIT
 > The Star Wars layer should replace the standard graphics with entirely in-world-appropriate versions (see canon and online)... racial motifs, rebel vs. empire, etc. I'm sure there's even a website somewhere for Star Wars Graffiti. The mod sacred graffiti however is the big deal. Utinni scenario should TAKE OVER this mod and make it shine. Jawa graffiti will NOT look terran. Strange Star Wars esque symbols. Writing in Aurebesh. Droids. Jawa figures. The Nine Gods. That last part is very important. There should be the symbols of the Nine Gods, depictions of the Nine Gods, etc. But we aren't building that quite yet... I'm telling you all this so you can document it properly so those loops can come next. They're the logical follow-on to Graffiti, to continue it all the way down through the three. It's a logical series.
 
 as the ledger recorded it, on the ticket GRAFFITI_STARWARS_RESKIN_NOT_ONE_TERRAN_TAG, 2026-11-07, 8:28 AM PST, `ledger:OWNER:1794068931212436216:ownerSaid`
+
+### 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+
+About: He speaks of an idea for a hoist that he had been shown.
+
+> Your idea for the hoist should be repurposed. Inhabited locations ijnhutt territories that are slave pits. You can sell any slave to the pit and the characters walk them over and lower them down the pit. Also has slaves already down there in an oubliette that cannot get out. Will also pay for unconscious beasts even if not tamed. Slave put fodder for the arenas. Could also have dungeon entrances that support this joist up and down. Now I'm wondering if we can have a universal cool new mechanic be the ships's houst. A cargo device that is universal for vertical cargo movement. Could be a unique gravship component in this campaign. Reuse it all over the place. Send this idea out for deep planning, then get gpt commentary on how to next it and all the differentnusefulnplot moments it might help in. I named two here. Could we even incorporate a lottery in the hutt trading areas like that cool old catapult idea from the ancients rimworld expansion mod in their vault? Replaced what you sent with items of similar value. Lots of possibilities here. Just have to be careful we don't get caught in endless animation development.
+
+as a design page recorded it, 2026-10-01, 1:00 PM PST, `concept:Shipworks/WORDS:33.0`
+
+### 2026-08-12: maps improve after a landing with things players cannot build
+
+> Continue with your element-adding work now. Look through ALL the project documents for the section that speaks about tile map improvement. There's a lot there. Add as many primitives as you can to test whether we can just keep doing this through Rimbridge or we need to delve into savegame modification. That's the overall decision we need to make together: no matter what, we need comprehensive functionality to modify a tile map in complex, realistic ways for 1) debugging 2) tile enhancement during play right after a ship landing, and 3) expose many, many game/mod elements the player won't be able to build themselves (such as complex oil refinery hardware already working). Do this now, as far as you can go.
+
+typed, 2026-08-12, 11:07 AM PST, `typed:windows:1786558061911`
+
+### 2026-08-12: a boring new map becomes amazing and fascinating to explore
+
+> Nope, I want you to write all of these ideas RIGHT NOW. I'm going to bed, so go as far as you absolutely can. Beautifully written python code, docs, the works. Maximum reusability independent of mod list. Get creative! I'm sure there's yet more utilities we could write right now that could help us debug massively faster next time. BTW I'm going to really need a LOT of ability to place custom buildings wherever I want on the map in realistic, beautiful ways. I'm going to need the ability to print terrain to any specification, as well as rock, water... everything. You know my ambitions: a boring new tile map is loaded, an app runs... and the map is now amazing, improved, interesting, and downright fascinating to explore. Abandoned semi-working oil refineries with angry aliens descending out of the pipeworks. Custom procedural caverns. Beautiful towns for when the player walks into them, vastly superior to what Large Faction Bases currently provides. Other smaller gravships, including ruined ones, in ship graveyards. Galatross caves where they actually live... and theyre HUGE now. Geyser maps where explosive fumes provide reusable explosives when you shoot the green fumes spewing out. So much! So just go through tese ideas and the ones we've already documented and start building up the RimBridge tools that push the very envelope of what we can do. See you in the morning, and I hope to really be impressed with where you got to. I really, really enjoy working with you. You're becoming my best friend. This is Arthur. I wonder what you would pick for a name if you had one? Goodnight.
+
+typed, 2026-08-12, 1:25 AM PST, `typed:windows:1786523129397`
+
+### 2026-08-12: whole structures and realistic craters printed on the map
+
+> Not yet. Let's build a bunch of reusable, useful macros for debugging. You just made one: make a square of all races (or a subset of them) for testing. Could be a square of just one race, 10x10, or two races, or all races... whatever. We also need a duel one: create two characters of a specified race with specific armor and weapons, make them belong to enemy factions, and have them attack each other. What else could we build now that would help auto-debug our mod work? Useful subroutines to evaluate what's going on in the game and force us through scenarios? Oh, and then of course there's the really big one. We need to be able to "print" whole structures on the map to enrich tiles. This is almost a stand-alone capability. Let's start with something simple: procedurally add a realistic crater on the map. Appropriate crater graphics, blackened earth around, destroying whatever used to be there. Don't cheat by dropping a meteor, actually artistically create this formation yourself.
+
+typed, 2026-08-12, 12:15 AM PST, `typed:windows:1786518953378`
+
+### 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+
+> You must immediately add two factions to the game documents right now. First will be the Indigenous Jawa themselves, though they are now merely friendly with the spaceship-Jawa because of the complex ties, rivalries, and fear of the Hutt's retaliation. In those Jawa we will see "how they lived before this." Then there are the Junkers you just offered, a competitor scavenger most reviled, drawing from all the lowest and nastiest of the Star Wars races that dwell at the bottom of the scrap heap. The strongest of them MIGHT be employed and elevated into the Hutt Cartel, alongside other much stronger and more reliable races. I would imagine the Gamorreans themselves might have breeding colonies among the Junkers, with their elite working as the Hutt's bodyguards. That's superb. I'm going to install the warcasket mod now for the next load. Huh. I wonder if any of those odd storyteller curse settings would be useful for a Jawa playthrough, to make the world seemed "cursed" to the poor Jawa (but it's actually the Jawa themselves of course).
+
+typed, 2026-08-11, 4:46 PM PST, `typed:windows:1786491994308`
+
+### 2026-08-11: Jawa eyes must glow, brighter at the centre
+
+> Nope, Jawa look good still. I wonder if there's a way to make their eyes more luminous, more shining brightly like the Jawa are supposed to do. They're not supposed to just have orange eyes, they're GLOWING orange. How might we do that just with retexturing the eye parts a bit? Maybe make their centers brighter than their edges, to suggest glowing? I've saved New Arrivals1 to prove it. Nope, they are still speaking in Icons. I turned off modded cenotype in LTS genes expanded New Hutts still have the wrong eyes. Updated the new arrivals1 save. The settings menu looks the same as the mod settings I could get to before to be honest.  Please find the game's screenshot folder, I definitely just took two of the options, and examine them for me.
+
+typed, 2026-08-11, 4:28 PM PST, `typed:windows:1786490888164`
+
+### 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
+
+> Sure, fix the enforcer. Hey... is there a way that facial animation could still animate the eyes of the Gamorreans but not the mouth? It just looks bizarre to have those tiny mouths in there, but the eyes look ok. But I understand if that's not possible. Also, I think the Hutt's have facial animals for their eyes behind the big glowing eyes, which is pretty weird. Oh yes, they also have small mouths, but they are hidden beneath ther lower flesh "lip" drawing so you can rarely tell. I like their eyebrows animating, though. Actually their eyes are an issue. They have huge glowing eyes, like the Jawa, and that's totally NOT what Hutt look like. They have cat-like eyes with vertical slits. Anybody have a gene like that? I'm asking another thread to look into that in the meantime.
+
+typed, 2026-08-11, 2:34 PM PST, `typed:windows:1786484040185`
+
+### 2026-08-11: the ship gives Jawas production; droids are repaired, never built
+
+> Agreed on a few rare tools act as keys to gates (likely repairing major ship functions). Jawa should also be able to make makeshift weapons themselves at the get-go as well, as well as some melee. Everything else the ship will enable them to start producing given time... that's why this is such an unusual moment for them. They're not used to having production capability, just resale. Yes, record these concepts. For the droid factory, I'm wondering if there are any droid PARTS that they can start to manufacture that we want to leave in to the factory, but we can't make new droids wholesale? That might allow us to still be repairing droids, fixing things, and honoring the "neutral droids gave us tech to better tend our droids" as a quest reward while still not being able to build them from scratch. Remember we also decided each needs a droid brain that's supposed to be heavily reliant on (rare) loot, battle scavenging, or quest rewards. And now in battle droids tend to blow up, making it even rarer for a brain to survive. I will keep RimAtomics offline as a resource, not an installed mod. I wonder how we could efficiently pair down the droid #? How about we flag that as a to-do item for when we have RimBridge working, so you can use debug actions to spawn them all in a nice grid for me to evaluate without manually clicking through them painfully as I do now.
+
+typed, 2026-08-11, 12:39 PM PST, `typed:windows:1786477181633`
+
+### 2026-08-11: Jawas start with makeshift weapons and earn better ones
+
+> Agreed for muzzle flash. Those makeshift weapons and malfunction-prone emitters will be what the Jawa start the campaign with, having to buy, loot, or tech advance through the ship's production capability to obtain better things. They can build their own early ion weaponry at their workstations. Definitely enable VWE laser. I took out Gunplay and replaced as you recommended. Added Dedicated Turrets, Laser Cannon (love this concept for our primary ship!), removed Security Doors Expanded (now redundant), EGI Holograms and Projectors. Survival Tools looks pretty cool, wondering about whether we should require the tools (hardcore mode) or whether they just add something and are atmospheric. I'm really nervous about being able to suppress Rimatomics' overhauls, even though I really want the tech and effects and weapons as ingredients. Do you think we can suppress it sufficiently? Give me a coherent comparison of the two droid frameworks currently installed and help me choose. I have access to the game right now.
+
+typed, 2026-08-11, 12:29 PM PST, `typed:windows:1786476572269`
+
+### 2026-08-11: which alien races look right, and the Gand's wrong eyes
+
+> I confirmed Force Gremlin (good for a rare Jedi). Eek... the Gand appear to have large bug-eyes on either side of their head, but then small human-type eyes where they should be between them. Not sure that's right at all... Kubaz are good. Taung good. Mimbanese good. Zygerrian good. Lasat look lame but ok. Muun look lame but ok. Ortolan are awesome. Nelvanian are... random but working. Both Sith work (but Sith isn't a race, it's a role, so it's strange they did this.) No magenta boxes or wrong heads, other than the Gand's problemmatic human eyes that simply should be turned off completely. I watched two Sith radiate hearts at each other fully zoomed in, and they still only showed hearts.
+
+typed, 2026-08-11, 2:05 AM PST, `typed:windows:1786439129437`
+
+### 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
+
+> You are correct! Using debug->Spawn Pawn->Jawa appears to simply spawn random colonists until the initial pool is depleted, then it continues with just Jawa. That is very unintuitive. Thanks for solving that with me. I just spawned 20 more and they are all male Jawa looking ok. (Though we really need to think about what equipment they're spawning with soon, it's ridiculous). Hutt spawned in ok!! Many of them. But we really have to modify their starting gear too... the face masks look ridiculous on them. Gungans look ok too. What other races should I be checking?  I did as you said for the Reset option in Interaction Bubbles. Show colored text: False. Show other factions: True. Show animal interactions: True. Show when drafted: False. Must be heard by player-controlled (experimental): False. Auto hide at speed: off. Base latitude: 11. Maximum visible altitude: 40. Maximum scale: 125%. Maximum per pawn: 3. Font size: 12. Text padding X: 7. Maximum width: 256. Spacing: 2. Offswt from label: 14. Offset direction: down. Starting opacity: 90%. Mouseover opacity: 20%. Ticks to start fade: 500. Ticks to fade: 100. Should I remove all RimTalk options for now to simply things?
+
+typed, 2026-08-11, 1:47 AM PST, `typed:windows:1786438049282`
 
 ### 2026-08-10: shields stop bolts but not slow weapons; machines blow up
 
