@@ -17,7 +17,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     ///
     /// census | net:x,z | skipreseed:true|false | reseed:id | link:a,b | unlink:a,b | cut:a,b | restring:a,b (instant, harness) |
     /// restringorder:id | restringjob:id | restringstate:id | kill:id | dismantle:id | explode:x,z,r,dmg[,damageDefName|kinetic]
-    /// | watchdog | poll | set:field=value | defaults           (ids are thingIDNumber)
+    /// | drawcost:N | gale | galestrain:a,b | watchdog | poll | set:field=value | defaults           (ids are thingIDNumber)
     /// per-build style (stage 1, validation_style.py): styles | place:def:Look:x,z[:rot]:god|build | finishbuild
     /// | reinstall:id:x,z | copy:id:x,z | clearpicks
     /// per-build style stage 2 (conduit runs, ConduitStyleProbe): cstyles[:x,z,w,h] | cplace:def:key:x,z:god|build
@@ -319,6 +319,29 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 var list = body == "clear" ? new List<string>() : body.Split(';').Where(e => e.Split(',').Length == 4).ToList();
                 comp.SetReviewStations(list);
                 return Ok(cmd, "\"stations\":" + list.Count);
+            }
+            if (cmd.StartsWith("drawcost:"))   // drawcost:N -- the milliseconds one drawing pass of the overhead lines takes, over N passes in this frame
+            {
+                int n = Math.Max(1, Math.Min(2000, int.Parse(cmd.Substring(9), CultureInfo.InvariantCulture)));
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                for (int i = 0; i < n; i++) comp.MapComponentUpdate();
+                sw.Stop();
+                return Ok(cmd, "\"ms\":" + F((float)(sw.Elapsed.TotalMilliseconds / n)) + ",\"spans\":" + comp.lastSpanDraws + ",\"swaying\":" + comp.lastSwayDraws);
+            }
+            if (cmd.StartsWith("gale"))   // gale | galestrain:a,b -- that span strains now and snaps, whatever the wind
+            {
+                bool begun = false;
+                if (cmd != "gale")
+                {
+                    var (a, b) = Pair(map, cmd.Substring(11));
+                    SpanLink gl = a == null || b == null ? null : a.LinkTo(b);
+                    if (gl != null && a.Kind == AerialLineKind.Power && AerialMath.SpanIsPhysicallyUp(gl.state)) { comp.BeginStrain(a, b, Find.TickManager.TicksGame, true); begun = true; }
+                }
+                var st = comp.Straining;
+                return Ok(cmd, "\"begun\":" + B(begun) + ",\"wind\":" + F((float)comp.galeWindNow) + ",\"from\":" + F((float)GaleRule.From(IgnitionBridge.WindAvailable)) +
+                               ",\"strainA\":" + st.a + ",\"strainB\":" + st.b + ",\"strainAge\":" + st.age + ",\"strains\":" + comp.galeStrains +
+                               ",\"snaps\":" + comp.galeSnaps + ",\"letters\":" + comp.galeLetters +
+                               ",\"words\":[" + string.Join(",", comp.Anchors.Where(x => x.Kind == AerialLineKind.Power && x.links.Count > 0).Select(x => "{\"id\":" + x.thingIDNumber + ",\"words\":" + S(x.GaleWords()) + "}")) + "]");
             }
             if (cmd.StartsWith("set:"))
             {

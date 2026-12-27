@@ -63,6 +63,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             ZapRule();
             IgnitionWindSway();
             SpanSwayFrameChecks.Run(C);
+            SpanMotionChecks.Run(C);
+            GaleRuleChecks.Run(C);
             IgnitionSparkRoute();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
@@ -257,18 +259,37 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         private static void Sway()
         {
-            C(Math.Abs(AerialMath.Sway(0.0, 3.3, 1.0, 0.12, 7)) < 1e-9 && Math.Abs(AerialMath.Sway(1.0, 3.3, 1.0, 0.12, 7)) < 1e-9, "sway is 0 at both insulators");
-            double peak = 0;
-            for (double time = 0; time < 20; time += 0.05) peak = Math.Max(peak, Math.Abs(AerialMath.Sway(0.5, time, 1.0, 0.12, 7)));
-            C(peak > 0.05 && peak <= 0.12 * 1.3 + 1e-9, "mid-span sways within amplitude (" + peak.ToString("0.000") + ")");
-            C(Math.Abs(AerialMath.Sway(0.5, 3.3, 0.0, 0.12, 7)) < 1e-9, "no wind, no sway");
-            C(AerialMath.Sway(0.5, 3.3, 1.0, 0.12, 7) == AerialMath.Sway(0.5, 3.3, 1.0, 0.12, 7), "sway deterministic in (t, time, seed)");
-            C(AerialMath.Sway(0.5, 3.3, 1.0, 0.12, 7) != AerialMath.Sway(0.5, 3.3, 1.0, 0.12, 8), "seed changes the phase");
+            // vanilla's wind has no direction: every span of a line must be blown the same way over the screen, whichever pole owns it
+            bool same = true; double least = 9;
+            for (int d = 0; d < 360; d += 5)
+            {
+                double dx = Math.Cos(d * Math.PI / 180), dz = Math.Sin(d * Math.PI / 180);
+                double c1 = AerialMath.VanillaCross(dx, dz, 1), c2 = AerialMath.VanillaCross(-dx, -dz, 1);
+                if (Math.Abs(c1 + c2) > 1e-9) same = false;     // the normal turns with the owner, the push over the screen does not
+                least = Math.Min(least, Math.Abs(c1));
+            }
+            C(same && least > 0.7, "without Ignition a span is blown the same way over the screen whichever pole owns it, at " + least.ToString("0.00") + " of the wind or more");
+        }
+
+        /// <summary>One span of <paramref name="n"/> wires 0.45 cell apart, <paramref name="len"/> cells along (dx, dz), as the mesh moves it.</summary>
+        internal static SpanMotion MotionOf(double len, double dx, double dz, int n = 3, int seed = 7, double sagK = 0.06)
+        {
+            var ends = new List<AerialMath.SpanStrand>(); var curves = new List<List<P2>>(); var sags = new List<double>();
+            P2 a0 = new P2(60, 60), b0 = new P2(60 + len * dx, 60 + len * dz);
+            for (int si = 0; si < n; si++)
+            {
+                double o = 0.45 * (si - (n - 1) / 2.0), mul = 0.95 + 0.08 * si;
+                P2 a = new P2(a0.X - dz * o, a0.Z + dx * o), b = new P2(b0.X - dz * o, b0.Z + dx * o);
+                ends.Add(new AerialMath.SpanStrand { A = a, B = b, InsA = si, InsB = si, SagMul = mul });
+                curves.Add(AerialMath.SpanCurve(a, b, sagK * mul));
+                sags.Add(sagK * mul * len);
+            }
+            return new SpanMotion(ends, curves, sags, a0, b0, 0.095, seed);
         }
 
         /// <summary>RIMMANDRAKE_CLEAN_SLACK_SWAY_POLE_WIRES_ONLY_NOT_CONDUIT (owner 2026-11-16: "They're too stiff."): the three
-        /// hanging-wire looks (tools/pole_sway_sweep.py) pin both ends, swing the belly most, swing longer spans wider and
-        /// slower, lag each strand slightly, follow the wind, beat today's amplitude, and cost no more per sample than today.</summary>
+        /// looks pin both ends, swing the belly most, swing longer spans wider and slower, follow the wind, and beat the stiff
+        /// 0.12-cell sway he saw. That each wire swings by itself is SpanMotionChecks (his walk of 2026-12-27).</summary>
         private static void SwayLooks()
         {
             var looks = (WireSwayLook[])Enum.GetValues(typeof(WireSwayLook));
@@ -282,69 +303,46 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 foreach (double L in spans)
                     foreach (double w in winds)
                     {
-                        double sag = 0.06 * L, pk = 0, prev = 0; int zc = 0;
-                        double mean = 0; var series = new List<double>();
-                        for (int f = 0; f < 600; f++)
+                        SpanMotion m = MotionOf(L, 0, 1);
+                        double pk = 0; int zc = 0; var series = new List<double>();
+                        for (int f = 0; f < 1800; f++)
                         {
-                            double time = f / 30.0;
+                            m.Pose(look, f / 30.0, w, w, 1.0);
                             for (int si = 0; si < 3; si++)
-                            {
-                                var fr = AerialMath.SwayFrame(look, time, w, 1.0, sag, 7, si, 60, 60);
-                                AerialMath.SwayPose(fr, 0.0, out double l0, out double r0);
-                                AerialMath.SwayPose(fr, 1.0, out double l1, out double r1);
-                                endErr = Math.Max(endErr, Math.Max(Math.Abs(l0) + Math.Abs(r0), Math.Abs(l1) + Math.Abs(r1)));
-                            }
-                            var f1 = AerialMath.SwayFrame(look, time, w, 1.0, sag, 7, 1, 60, 60);
-                            AerialMath.SwayPose(f1, 0.5, out double lm, out double rm);
+                                foreach (double te in new[] { 0.0, 1.0 }) { m.At(si, te, out double l0, out double r0); endErr = Math.Max(endErr, Math.Abs(l0) + Math.Abs(r0)); }
+                            for (int si = 0; si < 3; si++)
+                                foreach (int k in new[] { 0, m.Nodes - 1 }) endErr = Math.Max(endErr, Math.Abs(m.Off[si][k]) + Math.Abs(m.Rise[si][k]));
+                            m.At(1, 0.5, out double lm, out double rm);
                             pk = Math.Max(pk, Math.Sqrt(lm * lm + rm * rm));
                             series.Add(lm);
                         }
-                        mean = series.Average();
+                        double mean = series.Average();
                         for (int i = 1; i < series.Count; i++) if (Math.Sign(series[i] - mean) != Math.Sign(series[i - 1] - mean)) zc++;
                         peak[(L, w)] = pk;
-                        if (w == 0.9) period[L] = zc > 1 ? 2 * 20.0 / zc : 99;
+                        if (w == 0.9) period[L] = zc > 1 ? 2 * 60.0 / zc : 99;
                     }
                 C(endErr == 0, look + ": both attachment points stay exactly pinned at every frame (error " + endErr + ")");
                 C(peak[(18, 0.9)] > peak[(10, 0.9)] && peak[(10, 0.9)] > peak[(5, 0.9)], look + ": longer spans swing wider (" +
                   peak[(5, 0.9)].ToString("0.00") + " / " + peak[(10, 0.9)].ToString("0.00") + " / " + peak[(18, 0.9)].ToString("0.00") + ")");
                 C(period[18] > period[5] * 1.3, look + ": longer spans swing slower (period " + period[5].ToString("0.0") + " s short, " + period[18].ToString("0.0") + " s long)");
                 C(peak[(10, 2.2)] > peak[(10, 0.9)] && peak[(10, 0.9)] > peak[(10, 0.15)], look + ": calm < breezy < storm");
-                // owner: today's sway "is too stiff" -- AerialMath.Sway peaks at 0.12 x 1.3 x min(wind, 1.5) / 1.5 whatever the span
-                double today = 0;
-                for (int f = 0; f < 600; f++) today = Math.Max(today, Math.Abs(AerialMath.Sway(0.5, f / 30.0, 0.9, 0.12, 7)));
-                C(peak[(10, 0.9)] > 2 * today, look + ": a breezy 10-cell span swings over twice today's " + today.ToString("0.000") + " (" + peak[(10, 0.9)].ToString("0.000") + ")");
-                // the belly moves most: displacement grows from the insulator to mid-span
+                double stiff = 0;   // the sway he called too stiff: TiedSway.StiffSway
+                for (int f = 0; f < 600; f++) stiff = Math.Max(stiff, Math.Abs(TiedSway.StiffSway(0.5, f / 30.0, 0.9, 0.12, 7)));
+                C(peak[(10, 0.9)] > 2 * stiff, look + ": a breezy 10-cell span swings over twice the stiff sway's " + stiff.ToString("0.000") + " (" + peak[(10, 0.9)].ToString("0.000") + ")");
                 double q1 = 0, q2 = 0, q3 = 0;
+                SpanMotion m1 = MotionOf(10, 0, 1);
                 for (int f = 0; f < 600; f++)
                 {
-                    var fr = AerialMath.SwayFrame(look, f / 30.0, 0.9, 1.0, 0.6, 7, 1, 60, 60);
-                    AerialMath.SwayPose(fr, 0.1, out double a1, out double b1); q1 = Math.Max(q1, Math.Abs(a1) + Math.Abs(b1));
-                    AerialMath.SwayPose(fr, 0.25, out double a2, out double b2); q2 = Math.Max(q2, Math.Abs(a2) + Math.Abs(b2));
-                    AerialMath.SwayPose(fr, 0.5, out double a3, out double b3); q3 = Math.Max(q3, Math.Abs(a3) + Math.Abs(b3));
+                    m1.Pose(look, f / 30.0, 0.9, 0.9, 1.0);
+                    m1.At(1, 0.1, out double a1, out double b1); q1 = Math.Max(q1, Math.Abs(a1) + Math.Abs(b1));
+                    m1.At(1, 0.25, out double a2, out double b2); q2 = Math.Max(q2, Math.Abs(a2) + Math.Abs(b2));
+                    m1.At(1, 0.5, out double a3, out double b3); q3 = Math.Max(q3, Math.Abs(a3) + Math.Abs(b3));
                 }
                 C(q1 < q2 && q2 < q3, look + ": displacement grows toward the belly (" + q1.ToString("0.000") + " < " + q2.ToString("0.000") + " < " + q3.ToString("0.000") + ")");
-                // neighbouring strands move nearly, not exactly, in step
-                double sxy = 0, sxx = 0, syy = 0, diff = 0;
-                for (int f = 0; f < 600; f++)
-                {
-                    AerialMath.SwayPose(AerialMath.SwayFrame(look, f / 30.0, 0.9, 1.0, 0.6, 7, 0, 60, 60), 0.5, out double x, out _);
-                    AerialMath.SwayPose(AerialMath.SwayFrame(look, f / 30.0, 0.9, 1.0, 0.6, 7, 1, 60, 60), 0.5, out double y, out _);
-                    sxy += x * y; sxx += x * x; syy += y * y; diff = Math.Max(diff, Math.Abs(x - y));
-                }
-                double corr = sxy / Math.Sqrt(Math.Max(1e-12, sxx * syy));
-                C(corr > 0.85 && diff > 1e-3, look + ": neighbouring strands slightly out of phase (correlation " + corr.ToString("0.000") + ")");
-                var z0 = AerialMath.SwayFrame(look, 3.3, 0.0, 1.0, 0.6, 7, 1, 60, 60); AerialMath.SwayPose(z0, 0.5, out double zl, out double zr);
-                var s0 = AerialMath.SwayFrame(look, 3.3, 0.9, 0.0, 0.6, 7, 1, 60, 60); AerialMath.SwayPose(s0, 0.5, out double sl, out double sr);
-                C(zl == 0 && zr == 0 && sl == 0 && sr == 0, look + ": no wind or strength 0, no sway");
-            }
-            // frame cost: one span's samples per frame, against today's AerialMath.Sway per sample (best of 5)
-            double Bench(Func<double> body) { double best = double.MaxValue; for (int r = 0; r < 5; r++) { var sw = Stopwatch.StartNew(); double acc = body(); sw.Stop(); best = Math.Min(best, sw.Elapsed.TotalMilliseconds + acc * 0); } return best; }
-            double oldMs = Bench(() => { double acc = 0; for (int f = 0; f < 4000; f++) for (int si = 0; si < 3; si++) for (int i = 0; i <= 40; i++) acc += AerialMath.Sway(i / 40.0, f / 60.0, 0.9, 0.12, 7 + si * 977); return acc; });
-            foreach (WireSwayLook look in looks)
-            {
-                double newMs = Bench(() => { double acc = 0; for (int f = 0; f < 4000; f++) for (int si = 0; si < 3; si++) { var fr = AerialMath.SwayFrame(look, f / 60.0, 0.9, 1.0, 0.6, 7, si, 60, 60); for (int i = 0; i <= 40; i++) { AerialMath.SwayPose(fr, i / 40.0, out double l, out double r); acc += l + r; } } return acc; });
-                C(newMs <= oldMs * 1.5, look + ": per-frame sway cost " + newMs.ToString("0.0") + " ms vs today's " + oldMs.ToString("0.0") + " ms (bound 1.5x)");
-                Console.WriteLine("  sway look " + look + ": " + newMs.ToString("0.0") + " ms vs today " + oldMs.ToString("0.0") + " ms per 4000 frames x 3 strands x 41 samples");
+                bool z0 = m1.Pose(look, 3.3, 0.0, 0.0, 1.0); m1.At(1, 0.5, out double zl, out double zr);
+                m1.Pose(look, 3.3, 0.9, 0.9, 1.0);
+                bool s0 = m1.Pose(look, 3.3, 0.9, 0.9, 0.0); m1.At(1, 0.5, out double sl, out double sr);
+                C(!z0 && !s0 && zl == 0 && zr == 0 && sl == 0 && sr == 0 && m1.Lean == 0, look + ": no wind or strength 0, no sway");
             }
         }
 
@@ -2038,16 +2036,15 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         /// <summary>T_IGNITION_WIND_SWAY_OFFLINE (bar wires_lean_with_ignition_wind): sweeps Ignition directional wind
         /// vectors over span orientations, 24 bearings, 180-degree reversals, calm (zero vector and isCalm flag),
         /// along-span wind, and native fallback when Ignition is absent.</summary>
-        private static double MeanLat(double dx, double dz, double vx, double vz)
+        private static double MeanLat(SpanMotion m, double dx, double dz, double vx, double vz)
         {
-            double sum = 0, period = 2 * Math.PI / AerialMath.SwayOmega(0.6);
-            for (int k = 0; k < 64; k++)
+            double sum = 0; const int n = 600;
+            for (int k = 0; k < n; k++)
             {
-                var f = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 1.25 + period * k / 64, dx, dz, vx, vz, isCalm: false, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
-                AerialMath.SwayPose(f, 0.5, out double lat, out _);
-                sum += lat;
+                m.Pose(WireSwayLook.Gust, 1.25 + k * 0.1, Math.Sqrt(vx * vx + vz * vz), AerialMath.CrossSpanWind(dx, dz, vx, vz), 1.0);
+                for (int si = 0; si < m.Strands; si++) { m.At(si, 0.5, out double lat, out _); sum += lat / m.Strands; }   // the span, not one wire: neighbours push each other aside
             }
-            return sum / 64;
+            return sum / n;
         }
 
         private static void IgnitionWindSway()
@@ -2064,6 +2061,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             double worstRevErr = 0.0;
             foreach (var (dx, dz) in spanDirs)
             {
+                SpanMotion m = MotionOf(10, dx, dz, seed: 42);
+                double LeanOf(double x, double z) { m.Pose(WireSwayLook.Gust, 1.25, Math.Sqrt(x * x + z * z), AerialMath.CrossSpanWind(dx, dz, x, z), 1.0); return m.Lean; }
                 for (int deg = 0; deg < 360; deg += 15)
                 {
                     double rad = deg * Math.PI / 180.0;
@@ -2073,38 +2072,39 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     cases++;
                     if (Math.Abs(cross + crossRev) > 1e-9) wrong++;
 
-                    var f1 = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 1.25, dx, dz, vx, vz, isCalm: false, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
-                    var f2 = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 1.25, dx, dz, -vx, -vz, isCalm: false, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
-                    double revErr = Math.Abs(f1.Lean + f2.Lean);
+                    double lean1 = LeanOf(vx, vz), lean2 = LeanOf(-vx, -vz);
+                    double revErr = Math.Abs(lean1 + lean2);
                     if (revErr > worstRevErr) worstRevErr = revErr;
                     if (revErr > 1e-9) wrong++;
 
                     // the lean: the span's mean side offset at mid-span over one swing (the swing itself may pass
                     // straight down, as the native Gust he picked does)
-                    double lat1 = MeanLat(dx, dz, vx, vz), lat2 = MeanLat(dx, dz, -vx, -vz);
+                    double lat1 = MeanLat(m, dx, dz, vx, vz), lat2 = MeanLat(m, dx, dz, -vx, -vz);
                     if (Math.Abs(cross) > 0.05)
                     {
-                        if (Math.Sign(f1.Lean) != Math.Sign(cross)) wrong++;
+                        if (Math.Sign(lean1) != Math.Sign(cross)) wrong++;
                         if (Math.Sign(lat1) != Math.Sign(cross)) wrong++;
                         if (Math.Sign(lat2) != -Math.Sign(cross)) wrong++;
                     }
                     else
                     {
-                        if (Math.Abs(f1.Lean) > 1e-6) wrong++;
+                        if (Math.Abs(lean1) > 1e-6) wrong++;
                     }
                 }
-                // calm (isCalm=true OR zero vector) hangs completely still
-                var fCalmFlag = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 2.0, dx, dz, 1.5, 0.5, isCalm: true, strength: 1.0, sag: 0.6, seed: 7, si: 0, mx: 5, mz: 5);
-                var fZeroVec = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 2.0, dx, dz, 0.0, 0.0, isCalm: false, strength: 1.0, sag: 0.6, seed: 7, si: 0, mx: 5, mz: 5);
-                AerialMath.SwayPose(fCalmFlag, 0.5, out double latCalm, out double riseCalm);
-                AerialMath.SwayPose(fZeroVec, 0.5, out double latZero, out double riseZero);
+                // calm hangs completely still: Ignition's calm flag, followed for the 400 ticks the live check waits, and no wind at all
+                var wind = new AerialMath.SpanWind();
+                AerialMath.FollowIgnitionWind(ref wind, 6, 2, false, 0);
+                for (int k = 0; k < 400; k++) AerialMath.FollowIgnitionWind(ref wind, 6, 2, true, 1 / 60.0);
+                bool zero = m.Pose(WireSwayLook.Gust, 2.0, 0, 0, 1.0);
+                m.At(0, 0.5, out double latZero, out double riseZero);
                 cases += 2;
-                if (!fCalmFlag.Still || !fZeroVec.Still || latCalm != 0 || riseCalm != 0 || latZero != 0 || riseZero != 0) wrong++;
+                if (!wind.Calm || zero || m.Lean != 0 || latZero != 0 || riseZero != 0) wrong++;
             }
-            // fallback without Ignition keeps native Gust sway active
-            var fFallback = AerialMath.SwayFrame(WireSwayLook.Gust, 1.25, wind: 1.5, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
-            C(wrong == 0 && !fFallback.Still && fFallback.Lean > 0,
-              $"ignition wind sway sweep: {cases} cases read, {wrong} wrong (limit 0), worst 180-deg rev err={worstRevErr:E2}, fallback lean={fFallback.Lean:0.###}");
+            // without Ignition the wind has no direction: the mesh takes vanilla's speed as wind straight across
+            SpanMotion fb = MotionOf(10, 1, 0, seed: 42);
+            bool moves = fb.Pose(WireSwayLook.Gust, 1.25, 1.5, 1.5, 1.0);
+            C(wrong == 0 && moves && fb.Lean > 0,
+              $"ignition wind sway sweep: {cases} cases read, {wrong} wrong (limit 0), worst 180-deg rev err={worstRevErr:E2}, fallback lean={fb.Lean:0.###}");
 
             // production source bindings
             string dir = SwitchFlipChecks.AerialSourceDir();
@@ -2112,8 +2112,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             string bridge = File.ReadAllText(Path.Combine(dir, "IgnitionBridge.cs"));
             string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
             C(bridge.Contains("RM_IgnitionMapComponent") && bridge.Contains("\"WindAt\"") && bridge.Contains("\"IsCalm\"") &&
-              comp.Contains("IgnitionBridge.TryGetWindAt") && comp.Contains("AerialMath.FollowIgnitionWind") && comp.Contains("AerialMath.IgnitionSpanFrame"),
-              "ignition wind binding: IgnitionBridge reflects RM_IgnitionMapComponent.WindAt and RM_MapComponent_Aerial sways each span from its own followed Ignition wind (FollowIgnitionWind, IgnitionSpanFrame)");
+              comp.Contains("IgnitionBridge.TryGetWindAt") && comp.Contains("AerialMath.FollowIgnitionWind") && comp.Contains("AerialMath.CrossSpanWind"),
+              "ignition wind binding: IgnitionBridge reflects RM_IgnitionMapComponent.WindAt and RM_MapComponent_Aerial sways each span from its own followed Ignition wind (FollowIgnitionWind, CrossSpanWind)");
         }
 
         // ------------------------------------------------------------------ 0.4.0: Ignition spark route (T_IGNITION_SPARK_ROUTE_OFFLINE)

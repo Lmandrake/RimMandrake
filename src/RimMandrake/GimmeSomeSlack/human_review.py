@@ -1045,6 +1045,8 @@ SETTINGS = [
     ("aerial", "sway", "Auto", "wire sway: Auto / CPU (always) / Off", "6, 21 (unpause)"),
     ("aerial", "swayStrength", "1.0", "wire sway strength", "6, 21"),
     ("aerial", "swayLook", "Gust", "how pole wires swing: Pendulum, Rope or Gust", "6, 21"),
+    ("aerial", "galeBreaksWires", "True", "a gale sometimes breaks a power line", "6, 21 (debug menu: Snap a power line)"),
+    ("aerial", "galeBreakStrength", "1", "how readily a gale breaks power lines", "6, 21 (a gale dialled in Ignition)"),
     ("aerial", "explosionsCut", "True", "explosions cut wires", "13"),
     ("aerial", "kineticSway", "True", "Kinetic Arms push waves swing wires, never cut", "no station (needs a Kinetic Arms push wave)"),
     ("aerial", "shockOn", "True", "live wires can shock (off: nothing shocks; the reach below is kept)", "29"),

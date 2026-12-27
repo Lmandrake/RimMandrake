@@ -54,16 +54,16 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(AerialMath.TapStolenPerTick(0, 1, 0, k, false, true, 0, true) == 0, "tapRate 0 takes nothing");
             Check(AerialMath.TapStolenPerTick(500, 1, 0, k, false, false, 0, true) == 0, "tapsEnabled off takes nothing");
 
-            // swayStrength scales the CPU sway amplitude; 0 is still
-            double peak1 = 0, peak2 = 0, peak0 = 0;
-            for (int i = 0; i < 200; i++)
+            // swayStrength scales the drawn swing; 0 is still
+            SpanMotion span = AerialSelfTest.MotionOf(10, 0, 1);
+            double Peak(double strength)
             {
-                double t = i * 0.05;
-                peak1 = Math.Max(peak1, Math.Abs(AerialMath.Sway(0.5, t, 1, 0.12 * 1, 3)));
-                peak2 = Math.Max(peak2, Math.Abs(AerialMath.Sway(0.5, t, 1, 0.12 * 2, 3)));
-                peak0 = Math.Max(peak0, Math.Abs(AerialMath.Sway(0.5, t, 1, 0.12 * 0, 3)));
+                double pk = 0;
+                for (int i = 0; i < 400; i++) { span.Pose(WireSwayLook.Gust, i * 0.05, 1, 1, strength); span.At(1, 0.5, out double off, out double _); pk = Math.Max(pk, Math.Abs(off)); }
+                return pk;
             }
-            Check(peak1 > 0 && Math.Abs(peak2 - 2 * peak1) < 1e-9 && peak0 == 0, "swayStrength 2 doubles the sway, 0 stills it");
+            double peak1 = Peak(1), peak2 = Peak(2), peak0 = Peak(0);
+            Check(peak1 > 0 && peak2 > 1.3 * peak1 && peak0 == 0, $"swayStrength 2 swings a wire wider than 1 ({peak2:0.00} against {peak1:0.00} cells), 0 stills it");
 
             // the production call sites feed these functions the setting
             string dir = AerialSourceDir();
@@ -77,7 +77,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(Regex.Matches(comp, @"BlastKindFor\([^;]*AerialSettings\.explosionsCut, AerialSettings\.kineticSway\)").Count >= 2,
                   "both blast paths pass explosionsCut and kineticSway");
             Check(Regex.IsMatch(tap, @"TapStolenPerTick\(AerialSettings\.tapRate,[^;]*AerialSettings\.tapsEnabled"), "the tap passes tapRate and tapsEnabled");
-            Check(Regex.IsMatch(comp, @"AerialMath\.Sway\([^;]*AerialSettings\.swayStrength"), "the span sway passes swayStrength");
+            Check(comp.Contains("strength = AerialSettings.swayStrength;") && Regex.IsMatch(comp, @"m\.Sway\(look, swayClock, speed, cross, strength,"), "the span sway passes swayStrength");
+            Check(Regex.IsMatch(comp, @"GaleRule\.Chance\([^;]*AerialSettings\.galeBreakStrength\)") && comp.Contains("!AerialSettings.galeBreaksWires"), "the gale reads galeBreaksWires and galeBreakStrength");
 
             // PIPE_POLE_SWITCH_DECIDE_HOSTAGE_TO_WIRES (owner by card 2026-10-21: "Their own switch."): a pipe pole obeys FlowWorks'
             // pipe-pole switch, a power anchor GSS's power master, and neither the other's

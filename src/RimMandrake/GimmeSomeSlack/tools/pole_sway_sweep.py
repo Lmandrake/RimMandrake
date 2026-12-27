@@ -6,7 +6,7 @@ Top-down RimWorld fakes height as +z on screen, so a span hanging sag S below it
 (AerialMath.SpanCurve). A hanging wire in wind swings like a pendulum about its chord: at swing angle theta its belly is
 d sin(theta) to the side (ground-plane normal n) and d cos(theta) below the chord, d = S x Droop(t). Families:
 
-  today     AerialMath.Sway as shipped: one shape (Droop) x one scalar, 0.12 cells whatever the span, w 1.1-1.6 rad/s,
+  today     the first sway that shipped (gone since; the game draws SpanMotion.cs): one shape (Droop) x one scalar, 0.12 cells whatever the span, w 1.1-1.6 rad/s,
             each strand its own random frequency and phase.
   pendulum  the sag swings about the chord (side AND rise), theta = A(wind) x gust x sin(w t + phase), w from the sag
             (longer, slacker spans swing slower), strands of a span share w, each lagging the last by a fixed phase.
@@ -232,7 +232,7 @@ if __name__ == "__main__" and "--matrix" not in sys.argv:
 
 def preview_matrix(out, fps=20, secs=8, scale=26):
     """The owner's matrix as an OFFLINE preview: look x span x wind, one looping GIF per cell (a 35-degree span, the Python
-    twin of AerialMath.SwayPose), numbered as the in-game stations of stage_pole_sway_matrix.py, plus index.html."""
+    twin of the November 2026 sway; the game draws SpanMotion.cs now), numbered as the in-game stations of stage_pole_sway_matrix.py, plus index.html."""
     picks = [("Pendulum", "pendulum"), ("Rope", "rope"), ("Gust", "gust")]
     p = {"deg": 22, "t0": 2.6, "lag": 0.15, "k": 2.2}
     os.makedirs(out, exist_ok=True)

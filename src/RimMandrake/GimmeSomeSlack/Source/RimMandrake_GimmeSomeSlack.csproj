@@ -107,6 +107,8 @@
   <!-- aerial power lines, lane B / L5 (design phase2 section 2): AerialMath.cs is Verse-free and ALSO compiled by SelfTest -->
   <ItemGroup>
     <Compile Include="Aerial\AerialMath.cs" />
+    <Compile Include="Aerial\SpanMotion.cs" />
+    <Compile Include="Aerial\GaleRule.cs" />
     <Compile Include="Aerial\FallenUnkink.cs" />
     <Compile Include="Aerial\ShockRule.cs" />
     <Compile Include="Aerial\ZapRule.cs" />

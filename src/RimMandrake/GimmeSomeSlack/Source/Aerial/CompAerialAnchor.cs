@@ -27,6 +27,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public SpanState state = SpanState.Up;
         public float hp = SpanMaxHp;
         public int changedTick = -1;
+        /// <summary>The tick a gale last snapped this span (-1 never): one letter for a gale holds over a load (GaleRule.LetterDue).</summary>
+        public int galeTick = -1;
         public const float SpanMaxHp = 30f;
 
         public void ExposeData()
@@ -34,6 +36,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_References.Look(ref otherThing, "other");
             Scribe_Values.Look(ref state, "state", SpanState.Up);
             Scribe_Values.Look(ref hp, "hp", SpanMaxHp);
+            Scribe_Values.Look(ref galeTick, "galeTick", -1);
         }
     }
 
@@ -819,10 +822,27 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             else
                 yield return RM_PaneText.Row(parent, "RM_GSS_Card_Wires_Label".Translate(), "RM_GSS_Card_Wires_Value".Translate(up, MaxLinks),
                     "RM_GSS_Card_Wires_Report".Translate(), 0);
-            if (planned > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Planned_Label".Translate(), planned.ToString(), "RM_GSS_Card_Planned_Report".Translate(), 1);
-            if (unlinking > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Unlinking_Label".Translate(), unlinking.ToString(), "RM_GSS_Card_Unlinking_Report".Translate(), 2);
-            if (cut > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Cut_Label".Translate(), cut.ToString(), "RM_GSS_Card_Cut_Report".Translate(), 3);
-            if (fallen.Count > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Down_Label".Translate(), fallen.Count.ToString(), "RM_GSS_Card_Down_Report".Translate(), 4);
+            if (Kind == AerialLineKind.Power && up > 0 && Spawned && AerialSettings.enabled && AerialSettings.galeBreaksWires && AerialSettings.galeBreakStrength > 0f)
+                yield return RM_PaneText.Row(parent, "RM_GSS_Card_Gale_Label".Translate(), ("RM_GSS_Card_Gale_" + GaleWords()).Translate(), "RM_GSS_Card_Gale_Report".Translate(), 1);
+            if (planned > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Planned_Label".Translate(), planned.ToString(), "RM_GSS_Card_Planned_Report".Translate(), 2);
+            if (unlinking > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Unlinking_Label".Translate(), unlinking.ToString(), "RM_GSS_Card_Unlinking_Report".Translate(), 3);
+            if (cut > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Cut_Label".Translate(), cut.ToString(), "RM_GSS_Card_Cut_Report".Translate(), 4);
+            if (fallen.Count > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Down_Label".Translate(), fallen.Count.ToString(), "RM_GSS_Card_Down_Report".Translate(), 5);
+        }
+
+        /// <summary>How the wires here stand to the wind that blows now: the words of the one a gale would take first (GaleRule.Words).</summary>
+        public string GaleWords()
+        {
+            RM_MapComponent_Aerial comp = Map?.GetComponent<RM_MapComponent_Aerial>();
+            if (comp == null) return "Safe";
+            double worst = -1, lee = 0;
+            foreach (SpanLink l in links)
+            {
+                if (l.other == null || !l.other.Spawned || !AerialMath.SpanIsPhysicallyUp(l.state)) continue;
+                double e = comp.GaleExposure(this, l.other, out double s);
+                if (e > worst) { worst = e; lee = s; }
+            }
+            return GaleRule.Words(worst, lee);
         }
 
         public override void PostDrawExtraSelectionOverlays()

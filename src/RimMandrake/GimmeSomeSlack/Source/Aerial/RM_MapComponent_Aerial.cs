@@ -6,6 +6,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 using RimMandrake.GimmeSomeSlack.Core;
 using RimMandrake.Shared.Slack;
 
@@ -96,17 +97,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public double swayClock = double.NaN;
         /// <summary>Review stations (RIMMANDRAKE_CLEAN_SLACK_SWAY_POLE_WIRES_ONLY_NOT_CONDUIT, the owner's sway matrix): a span whose
         /// midpoint cell is listed ("x,z,Look,wind") always sways in that look at that fixed wind, so one map can show every
-        /// look x wind cell side by side. Saved with the map; empty on every ordinary map. Set by the probe's swaystation:.</summary>
+        /// look x wind cell side by side. Not saved (this component never is); empty on every ordinary map. Set by the probe's swaystation:.</summary>
         public List<string> reviewSwayStations = new List<string>();
         private Dictionary<(int, int), (WireSwayLook, float)> stationCache;
-
-        public override void ExposeData()
-        {
-            base.ExposeData();
-            Scribe_Collections.Look(ref reviewSwayStations, "reviewSwayStations", LookMode.Value);
-            if (reviewSwayStations == null) reviewSwayStations = new List<string>();
-            stationCache = null;
-        }
 
         public void SetReviewStations(List<string> st) { reviewSwayStations = st ?? new List<string>(); stationCache = null; }
 
@@ -159,9 +152,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// without Object.Destroy (a leak per span per change).</summary>
         private void ClearSpanMeshes()
         {
-            foreach (SpanMesh m in meshes.Values) if (m?.mesh != null) UnityEngine.Object.Destroy(m.mesh);
+            if (meshes.Count == 0) return;
+            spanWinds.Clear();
+            foreach (var kv in meshes)
+            {
+                if (kv.Value == null) continue;
+                spanWinds[kv.Key] = kv.Value.wind;
+                if (kv.Value.mesh != null) UnityEngine.Object.Destroy(kv.Value.mesh);
+            }
             meshes.Clear();
         }
+        /// <summary>The wind each span was following when its mesh was dropped. Every link change on the map rebuilds every
+        /// mesh; without this, all the wires jumped to the raw wind of that moment when one wire was strung or broke.</summary>
+        private readonly Dictionary<long, SpanMesh.Wind> spanWinds = new Dictionary<long, SpanMesh.Wind>();
 
         /// <summary>GPT deep review 2026-10-22 #10: span, fallen-wire and local-drop meshes are native Unity objects; free them
         /// with the map (RM_MapComponent_CordGraph.MapRemoved does the same for the floor layer).</summary>
@@ -169,6 +172,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             base.MapRemoved();
             ClearSpanMeshes();
+            spanWinds.Clear();
             foreach (var kv in drops.Values)
             {
                 if (kv.Value.hang != null) UnityEngine.Object.Destroy(kv.Value.hang);
@@ -259,6 +263,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 if (liquidCells.Count > 0) RM_FallenWireShock.CheckLiquidPawns(map, liquidCells);
             }
             Sparks(now);
+            GaleTick(now);
             ShockFloorSparks(now);
             LiquidCrackle(now);
             TapSparks(now);
@@ -778,6 +783,184 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return n;
         }
 
+        // ------------------------------------------------------------------ the gale (his words 2026-12-27: "REALLY high winds
+        // should actually sometimes break the power lines"; the rules are GaleRule.cs)
+        /// <summary>Each power span's wind as the gale rule reads it (vanilla scale, a gust held a few seconds). Transient.</summary>
+        private readonly Dictionary<long, (double wind, int tick)> galeHeld = new Dictionary<long, (double, int)>();
+        /// <summary>The span that strains now (none: null), the tick it began, and whether it goes at A's insulator or B's.</summary>
+        private CompAerialAnchor strainA, strainB;
+        private int strainSince;
+        private bool strainAtA, strainForced;
+        private GaleRule.Watch gale = GaleRule.Watch.New;
+        private bool galeStateRead;
+        /// <summary>The last wire a gale took on this map (-1 none): read back after a load from SpanLink.galeTick.</summary>
+        private int lastGaleSnap = -1;
+        public int galeStrains, galeSnaps, galeLetters;
+        /// <summary>State read (AerialProbe "gale"): the strongest wind on any power span at the last look, vanilla's scale.</summary>
+        public double galeWindNow;
+        public (int a, int b, int age) Straining => strainA == null ? (-1, -1, -1) : (strainA.thingIDNumber, strainB.thingIDNumber, Find.TickManager.TicksGame - strainSince);
+
+        /// <summary>How hard this span is drawn straining, 0..1.</summary>
+        private double GaleStrain(CompAerialAnchor a, CompAerialAnchor b, int tick) =>
+            strainA == a && strainB == b ? GaleRule.Shown(tick - strainSince) : 0;
+
+        /// <summary>The wind on a span as a gale blows it: speed on vanilla's scale, how squarely it crosses the wire (0..1), and
+        /// the way it blows (0,0: vanilla's wind has no direction).</summary>
+        private (double wind, double across, double vx, double vz) GaleWindOn(CompAerialAnchor a, CompAerialAnchor b)
+        {
+            Vector3 pa = a.BasePoint, pb = b.BasePoint;
+            if (IgnitionBridge.WindAvailable &&
+                IgnitionBridge.TryGetWindAt(map, new IntVec3(Mathf.FloorToInt((pa.x + pb.x) / 2), 0, Mathf.FloorToInt((pa.z + pb.z) / 2)), out double vx, out double vz, out bool calm))
+            {
+                double v = Math.Sqrt(vx * vx + vz * vz), len = Math.Max(0.01, Vector3.Distance(pa, pb));
+                if (calm || v < 1e-6) return (0, 0.7071, 0, 0);
+                return (v / IgnitionBridge.WindPerVanilla, Math.Abs(AerialMath.CrossSpanWind((pb.x - pa.x) / len, (pb.z - pa.z) / len, vx, vz)) / v, vx / v, vz / v);
+            }
+            return (map.windManager.WindSpeed, 0.7071, 0, 0);
+        }
+
+        /// <summary>How the span stands to the wind that blows on it now (GaleRule.Exposure), and its shelter 0..1.</summary>
+        public double GaleExposure(CompAerialAnchor a, CompAerialAnchor b, out double shelter)
+        {
+            var w = GaleWindOn(a, b);
+            Vector3 pa = a.BasePoint, pb = b.BasePoint;
+            shelter = GaleRule.Shelter(pa.x, pa.z, pb.x, pb.z, w.vx, w.vz,
+                (x, z) => { var c = new IntVec3(x, 0, z); return c.InBounds(map) && c.Filled(map); },
+                (x, z) => { var c = new IntVec3(x, 0, z); return c.InBounds(map) && c.Roofed(map); });
+            return GaleRule.Exposure(Vector3.Distance(pa, pb), AerialLineProfiles.SagFor(a.Kind), w.across, shelter);
+        }
+
+        private void GaleTick(int now)
+        {
+            bool look = now % GaleRule.CheckTicks == (map.uniqueID * 13 + 7) % GaleRule.CheckTicks;
+            if (strainA == null && !look) return;
+            if (!AerialSettings.enabled || !AerialSettings.galeBreaksWires || AerialSettings.galeBreakStrength <= 0f) { strainA = strainB = null; galeWindNow = 0; return; }
+            if (!galeStateRead)
+            {
+                galeStateRead = true;
+                foreach (CompAerialAnchor a in Anchors) foreach (SpanLink l in a.links) lastGaleSnap = Math.Max(lastGaleSnap, l.galeTick);
+            }
+            bool ignition = IgnitionBridge.WindAvailable;
+            if (look)
+            {
+                double most = 0;
+                int spans = 0;
+                CompAerialAnchor nextA = null, nextB = null;
+                bool may = GaleRule.MayBegin(strainA != null, now, lastGaleSnap);
+                foreach (CompAerialAnchor a in Anchors)
+                {
+                    if (a.Kind != AerialLineKind.Power) continue;     // a pipe on poles never breaks by the wind
+                    foreach (SpanLink l in a.links)
+                    {
+                        if (l.other == null || !l.other.Spawned || !AerialMath.SpanIsPhysicallyUp(l.state) || !AerialMath.Owns(a.thingIDNumber, l.other.thingIDNumber)) continue;
+                        long key = SwingKey(a, l.other);
+                        var w = GaleWindOn(a, l.other);
+                        galeHeld.TryGetValue(key, out var last);
+                        double held = GaleRule.HoldGust(last.wind, w.wind, GaleRule.CheckTicks / 60.0);
+                        galeHeld[key] = (held, now);
+                        spans++;
+                        most = Math.Max(most, held);
+                        if (!may || nextA != null || GaleRule.Force(held, ignition) <= 0) continue;
+                        // one roll: shelter only lowers the chance, so the cells round a span are read only when the open ground's chance hits
+                        float roll = Rand.Value;
+                        double open = GaleRule.Exposure(Vector3.Distance(a.BasePoint, l.other.BasePoint), AerialLineProfiles.SagFor(a.Kind), w.across, 0);
+                        if (roll >= GaleRule.Chance(held, ignition, open, AerialSettings.galeBreakStrength)) continue;
+                        if (roll < GaleRule.Chance(held, ignition, GaleExposure(a, l.other, out _), AerialSettings.galeBreakStrength)) { nextA = a; nextB = l.other; }
+                    }
+                }
+                galeWindNow = most;
+                if (galeHeld.Count > spans)     // spans gone since the last look
+                    foreach (long k in galeHeld.Where(kv => kv.Value.tick != now).Select(kv => kv.Key).ToList()) galeHeld.Remove(k);
+                gale.Look(GaleRule.Force(most, ignition) > 0, now);
+                if (nextA != null) BeginStrain(nextA, nextB, now);
+            }
+            if (strainA == null) return;
+            SpanLink link = strainA.Spawned && strainB.Spawned ? strainA.LinkTo(strainB) : null;
+            if (link == null || !AerialMath.SpanIsPhysicallyUp(link.state)) { strainA = strainB = null; return; }
+            galeHeld.TryGetValue(SwingKey(strainA, strainB), out var on);
+            switch (GaleRule.Next(now - strainSince, strainForced ? GaleRule.Full(ignition) : on.wind, ignition))
+            {
+                case GaleRule.Strain.Eases: strainA = strainB = null; return;
+                case GaleRule.Strain.Snaps: Snap(now); return;
+                default: StrainSparks(now); return;
+            }
+        }
+
+        /// <summary>A span begins to strain toward its snap (the rule above, or the probe's galestrain: and the debug action).</summary>
+        public void BeginStrain(CompAerialAnchor a, CompAerialAnchor b, int now, bool forced = false)
+        {
+            if (!AerialMath.Owns(a.thingIDNumber, b.thingIDNumber)) (a, b) = (b, a);
+            strainA = a; strainB = b; strainSince = now; strainAtA = Rand.Bool; strainForced = forced;
+            galeStrains++;
+        }
+
+        /// <summary>The debug menu: click a mast and one of its wires strains and snaps, whatever the wind.</summary>
+        [LudeonTK.DebugAction("Gimme Some Slack", "Snap a power line (click its mast)", actionType = LudeonTK.DebugActionType.ToolMap, allowedGameStates = LudeonTK.AllowedGameStates.PlayingOnMap)]
+        private static void DebugSnap()
+        {
+            Map map = Find.CurrentMap;
+            CompAerialAnchor a = UI.MouseCell().GetThingList(map).Select(CompAerialAnchor.Of).FirstOrDefault(x => x != null && x.Kind == AerialLineKind.Power);
+            CompAerialAnchor b = a?.links.FirstOrDefault(l => l.other != null && l.other.Spawned && AerialMath.SpanIsPhysicallyUp(l.state))?.other;
+            string no = a == null ? "No power mast stands there." : b == null ? "No wire hangs from that mast." :
+                !AerialSettings.enabled || !AerialSettings.galeBreaksWires || AerialSettings.galeBreakStrength <= 0f ? "Gales break no power lines: that switch is off in Mod Settings." : null;
+            if (no != null) { Messages.Message(no, MessageTypeDefOf.RejectInput, false); return; }
+            map.GetComponent<RM_MapComponent_Aerial>()?.BeginStrain(a, b, Find.TickManager.TicksGame, true);
+        }
+
+        private void Snap(int now)
+        {
+            CompAerialAnchor a = strainA, b = strainB;
+            strainA = strainB = null;
+            bool live = AnchorLive(a);
+            P2 tip = StrainTip(a, b, 0);
+            SpanLink la = a.LinkTo(b), lb = b.LinkTo(a);
+            if (!CompAerialAnchor.Cut(a, b, strainAtA ? 0.12f : 0.88f, true)) return;
+            if (la != null) la.galeTick = now;
+            if (lb != null) lb.galeTick = now;
+            int before = lastGaleSnap;
+            lastGaleSnap = now;
+            galeSnaps++;
+            var at = new IntVec3((int)Math.Floor(tip.X), 0, (int)Math.Floor(tip.Z)).ClampInsideMap(map);
+            var target = new TargetInfo(at, map);
+            DefDatabase<SoundDef>.GetNamedSilentFail("BuildingDestroyed_Metal_Small")?.PlayOneShot(target);
+            if (live)
+            {
+                DefDatabase<SoundDef>.GetNamedSilentFail("Zap_Loud")?.PlayOneShot(target);
+                if (SparksAllowed) for (int i = 0; i < 10; i++) TipSparks.Throw(map, (float)tip.X, (float)tip.Z, Rand.Range(-1f, 1f), Rand.Range(-1f, 1f));
+                if (Find.CurrentMap == map) FleckMaker.ThrowLightningGlow(new Vector3((float)tip.X, 0f, (float)tip.Z), map, 0.8f);
+            }
+            if (a.parent.Faction != Faction.OfPlayer && b.parent.Faction != Faction.OfPlayer) return;
+            if (!GaleRule.LetterDue(gale.Since, before, now)) return;
+            Find.LetterStack.ReceiveLetter("RM_GSS_Letter_GaleSnap_Label".Translate(), "RM_GSS_Letter_GaleSnap_Text".Translate(),
+                LetterDefOf.NegativeEvent, new LookTargets(target));
+            galeLetters++;
+        }
+
+        /// <summary>The insulator tip that is giving way: wire <paramref name="wire"/>'s end on the pole the span goes at.</summary>
+        private P2 StrainTip(CompAerialAnchor a, CompAerialAnchor b, int wire)
+        {
+            CompAerialAnchor at = strainAtA ? a : b;
+            List<P2> tips = at.InsulatorTips();
+            return tips.Count == 0 ? new P2(at.AttachPoint.x, at.AttachPoint.z) : tips[wire % tips.Count];
+        }
+
+        private void StrainSparks(int now)
+        {
+            int age = now - strainSince;
+            if (Find.CurrentMap != map || !SparksAllowed || !AnchorLive(strainA)) return;
+            // now and then at first, a steady spit at the end
+            int period = Mathf.Max(4, Mathf.RoundToInt((float)(26 - 18 * GaleRule.Shown(age)) / Mathf.Max(0.2f, GimmeSomeSlackSettings.sparkIntensity)));
+            if (age % period != 0) return;
+            P2 tip = StrainTip(strainA, strainB, age / period / 3);
+            for (int i = 0; i < 1 + Mathf.RoundToInt(3f * (float)GaleRule.Shown(age)); i++) TipSparks.Throw(map, (float)tip.X, (float)tip.Z, Rand.Range(-0.6f, 0.6f), -1f);
+            if (age / period % 4 == 1)
+            {
+                FleckMaker.ThrowLightningGlow(new Vector3((float)tip.X, 0f, (float)tip.Z), map, 0.35f);
+                DefDatabase<SoundDef>.GetNamedSilentFail("Zap_Quiet")?.PlayOneShot(new TargetInfo(new IntVec3((int)Math.Floor(tip.X), 0, (int)Math.Floor(tip.Z)).ClampInsideMap(map), map));
+            }
+        }
+        // ---- end of the gale
+
         // ------------------------------------------------------------------ drawing
         public override void MapComponentUpdate()
         {
@@ -792,10 +975,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             lastIgnitionWindAvailable = IgnitionBridge.WindAvailable;
             lastSpanLean = 0;
             // the sway clock (game seconds, a double: a float of TicksGame / 60 loses whole ticks on a long game)
-            double prevClock = swayClock;
             swayClock = AerialMath.AdvanceSwayClock(swayClock, Time.deltaTime, Find.TickManager.TickRateMultiplier, Find.TickManager.TicksGame / 60.0);
-            double clockStep = double.IsNaN(prevClock) ? 0 : Math.Max(0, swayClock - prevClock);
-            float time = (float)swayClock;
+            int tick = Find.TickManager.TicksGame;
             float spanY = SpanAltitude;
             foreach (CompAerialAnchor a in Anchors)
             {
@@ -823,34 +1004,39 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     SpanMesh m = MeshFor(a, l.other, spanY);
                     if (m == null || !m.rect.Overlaps(view)) continue;
                     bool swung = SwingOf(a, l.other, out BlastSwing bs, out int age);
-                    if (AerialKinds.Sways(a.Kind) && ReviewStation(m, out WireSwayLook stLook, out float stWind))
+                    if (!AerialKinds.Sways(a.Kind)) m.Rest();   // phase 4: a pipe span is rigid, it never sways
+                    else
                     {
-                        m.Sway(time, stWind, Mathf.Max(AerialSettings.swayStrength, 0.25f), swung ? age : -1, bs.kick, bs.side, 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f), stLook);
-                        lastSwayDraws++;
-                    }
-                    else if (AerialKinds.Sways(a.Kind) && ignitionWindOn &&
-                             IgnitionBridge.TryGetWindAt(map, new IntVec3((int)Math.Floor(m.MidX), 0, (int)Math.Floor(m.MidZ)), out double iwx, out double iwz, out bool icalm))
-                    {
-                        lastIgnitionWindVx = iwx;
-                        lastIgnitionWindVz = iwz;
-                        lastIgnitionWindCalm = icalm;
-                        AerialMath.FollowIgnitionWind(ref m.ignitionWind, iwx, iwz, icalm, clockStep, IgnitionBridge.WindPerVanilla);
-                        float amp = 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f);
-                        if (m.ignitionWind.Calm && !swung) { m.Rest(); }
+                        float blastAmp = 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f), strength = AerialSettings.swayStrength;
+                        double speed = 0, cross = 0;
+                        WireSwayLook look = AerialSettings.swayLook;
+                        if (ReviewStation(m, out WireSwayLook stLook, out float stWind))
+                        {
+                            look = stLook; speed = stWind; strength = Mathf.Max(strength, 0.25f);
+                            cross = AerialMath.VanillaCross(m.Dir.X, m.Dir.Z, speed);
+                        }
+                        else if (ignitionWindOn && m.ReadIgnitionWind(map, tick, swayClock))
+                        {
+                            lastIgnitionWindVx = m.wind.RawVx;
+                            lastIgnitionWindVz = m.wind.RawVz;
+                            lastIgnitionWindCalm = m.wind.RawCalm;
+                            AerialMath.SpanWind w = m.wind.Span;
+                            speed = w.Calm ? 0 : Math.Sqrt(w.Vx * w.Vx + w.Vz * w.Vz);
+                            cross = w.Calm ? 0 : AerialMath.CrossSpanWind(m.Dir.X, m.Dir.Z, w.Vx, w.Vz);
+                        }
+                        else if (sway)
+                        {
+                            speed = wind;
+                            cross = AerialMath.VanillaCross(m.Dir.X, m.Dir.Z, speed);
+                        }
+                        if ((speed <= 0 || strength <= 0.001f) && !swung) m.Rest();
                         else
                         {
-                            m.SwayWithWind(swayClock, AerialSettings.swayStrength, swung ? age : -1, bs.kick, bs.side, amp);
+                            m.Sway(look, swayClock, speed, cross, strength, GaleStrain(a, l.other, tick), swung ? age : -1, bs.kick, bs.side, blastAmp);
                             lastSwayDraws++;
                         }
                         lastSpanLean = m.LastLean;
                     }
-                    else if ((sway || swung) && AerialKinds.Sways(a.Kind))   // phase 4: a pipe span is rigid, it never sways
-                    {
-                        float amp = 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f);
-                        m.Sway(sway ? time : 0f, sway ? wind : 0f, sway ? AerialSettings.swayStrength : 0f, swung ? age : -1, bs.kick, bs.side, amp);
-                        lastSwayDraws++;
-                    }
-                    else m.Rest();
                     Graphics.DrawMesh(m.mesh, Matrix4x4.identity, m.mat, 0);
                     lastSpanDraws++;
                 }
@@ -1421,7 +1607,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             sig = Gen.HashCombineInt(sig, Gen.HashCombineInt(lm.Look.GetHashCode(), (AerialMaterials.LookOf(a) + "|" + AerialMaterials.LookOf(b)).GetHashCode()));
             if (meshes.TryGetValue(key, out SpanMesh m) && m.sig == sig) return m;
             if (m?.mesh != null) UnityEngine.Object.Destroy(m.mesh);     // A18: the stale span's mesh, replaced below
+            SpanMesh.Wind kept = m?.wind;
             m = SpanMesh.Build(a, b, y, sig, lm);
+            if (kept == null) spanWinds.TryGetValue(key, out kept);
+            if (kept != null) m.wind = kept;
+            spanWinds.Remove(key);
             meshes[key] = m;
             return m;
         }
@@ -1444,16 +1634,17 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private readonly List<List<UvRun.Station>> strandStations = new List<List<UvRun.Station>>();
         /// <summary>State read: each strand's end points and insulator indices (B23).</summary>
         public List<AerialMath.SpanStrand> ends = new List<AerialMath.SpanStrand>();
-        private readonly List<double> ts = new List<double>();
         private readonly List<double[]> strandTs = new List<double[]>();
-        /// <summary>Each strand's mid-span sag (cells) and the span midpoint: the hanging-wire sway reads them (AerialMath.SwayFrame).</summary>
-        private readonly List<double> strandSag = new List<double>();
+        /// <summary>How the wires of this span move: each its own swing (SpanMotion.cs).</summary>
+        private SpanMotion motion;
+        private double[] px, pz, cum;       // one strand's drawn points of the frame being written
         private double midX, midZ;
         public double MidX => midX;
         public double MidZ => midZ;
         public double LastLean { get; private set; }
         private Vector3[] verts;
         private P2 dir;
+        public P2 Dir => dir;
         private float y;
         private bool atRest = true;
         /// <summary>The span look's cable width (AerialMaterials.WidthOf; set from the look's mats when the mesh is built).</summary>
@@ -1478,15 +1669,20 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             float sagK = AerialLineProfiles.SagFor(kind);
             m.ends = AerialMath.SpanStrands(new P2(ba.x, ba.z), AerialMaterials.InsulatorsFor(a), new P2(bb.x, bb.z), AerialMaterials.InsulatorsFor(b), m.seed, AerialKinds.StrandCap(kind, AerialSettings.maxStrands), lm.Width);
             List<List<P2>> curves = AerialMath.SpanStrandCurves(m.ends, new P2(ba.x, ba.z), new P2(bb.x, bb.z), sagK, AerialKinds.Drips(kind, AerialSettings.dripLoops), AerialSettings.DripDepth, AerialSettings.DripReach);
+            var sags = new List<double>();
+            int most = 2;
             for (int k = 0; k < m.ends.Count; k++)
             {
                 AerialMath.SpanStrand s = m.ends[k];
                 List<P2> c = curves[k];
                 m.strands.Add(c);
-                m.strandSag.Add(Math.Max(0, sagK * s.SagMul) * P2.Dist(s.A, s.B));
+                sags.Add(Math.Max(0, sagK * s.SagMul) * P2.Dist(s.A, s.B));
+                most = Math.Max(most, c.Count);
                 // sway pins by the projected fraction (drip-loop samples are not uniform in t)
                 m.strandTs.Add(c.Select(q => AerialMath.ProjectT(s.A, s.B, q)).ToArray());
             }
+            m.px = new double[most]; m.pz = new double[most]; m.cum = new double[most];
+            if (m.ends.Count > 0) m.motion = new SpanMotion(m.ends, curves, sags, new P2(ba.x, ba.z), new P2(bb.x, bb.z), lm.Width, m.seed);
             var uvs = new List<Vector2>();
             var tris = new List<int>();
             int minX = int.MaxValue, minZ = int.MaxValue, maxX = int.MinValue, maxZ = int.MinValue;
@@ -1519,13 +1715,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
             }
             m.verts = new Vector3[uvs.Count];
-            m.rect = CellRect.FromLimits(minX - 1, minZ - 1, maxX + 1, maxZ + 1);
+            // the room a gale or a blast swings the wires through, so a wire that swings into view is drawn
+            float swingRoom = 0.5f + 1.7f * (float)(sags.Count > 0 ? sags.Max() : 0);
+            int cells = 1 + Mathf.CeilToInt(swingRoom);
+            m.rect = CellRect.FromLimits(minX - cells, minZ - cells, maxX + cells, maxZ + cells);
             m.mesh = new Mesh { name = "RM_AerialSpan" };
-            m.WriteVerts(0, 0, 0);
+            m.mesh.MarkDynamic();
+            m.WriteVerts(false);
             m.mesh.vertices = m.verts;
             m.mesh.uv = uvs.ToArray();
             m.mesh.SetTriangles(tris, 0);
             m.mesh.RecalculateBounds();
+            Bounds bounds = m.mesh.bounds;
+            m.mesh.bounds = new Bounds(bounds.center, bounds.size + new Vector3(2f * swingRoom, 0f, 2f * swingRoom));
             return m;
         }
 
@@ -1533,78 +1735,91 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             LastLean = 0;
             if (atRest) return;
-            WriteVerts(0, 0, 0);
-            mesh.vertices = verts;
+            WriteVerts(false);
+            Upload();
             atRest = true;
         }
 
-        /// <summary>Wind sway (the chosen AerialSettings.swayLook at <paramref name="strength"/>) plus, while
-        /// <paramref name="blastAge"/> is in [0, BlastSwayTicks), a kinetic blast's swing.</summary>
-        public void Sway(float time, float wind, float strength, int blastAge, double kick, int side, float blastAmp, WireSwayLook? look = null)
+        /// <summary>Blow the span: <paramref name="wind"/> and its part across the span on vanilla's scale, how near it is to
+        /// snapping in a gale (<paramref name="strain"/>, GaleRule.Shown), plus, while <paramref name="blastAge"/> is in
+        /// [0, BlastSwayTicks), a kinetic blast's swing.</summary>
+        public void Sway(WireSwayLook look, double time, double wind, double cross, float strength, double strain, int blastAge, double kick, int side, float blastAmp)
         {
-            WriteVerts(time, wind, strength, blastAge, kick, side, blastAmp, look ?? AerialSettings.swayLook);
-            mesh.vertices = verts;
+            bool moves = motion != null && motion.Pose(look, time, wind, cross, strength, strain);
+            LastLean = moves ? motion.Lean : 0;
+            WriteVerts(moves, blastAge, kick, side, blastAmp);
+            Upload();
             atRest = false;
         }
 
-        /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): wind sway driven by the span's own Ignition wind,
-        /// <see cref="ignitionWind"/> (AerialMath.FollowIgnitionWind).</summary>
-        public void SwayWithWind(double time, float strength, int blastAge, double kick, int side, float blastAmp, WireSwayLook? look = null)
+        /// <summary>The bounds were set at build with room for the widest swing, so they stay as they are.</summary>
+        private void Upload() => mesh.vertices = verts;
+
+        /// <summary>One span's Ignition wind: the last raw reading and the wind its sway follows (AerialMath.FollowIgnitionWind).</summary>
+        public sealed class Wind
         {
-            WriteVerts((float)time, 0f, strength, blastAge, kick, side, blastAmp, look ?? AerialSettings.swayLook,
-                useDirectionalWind: true, timeD: time);
-            mesh.vertices = verts;
-            atRest = ignitionWind.Calm && blastAge < 0;
+            public AerialMath.SpanWind Span;
+            public double RawVx, RawVz;
+            public bool RawCalm;
+            public int ReadTick = -1;
+            public double Clock = double.NaN;
+        }
+        public Wind wind = new Wind();
+        /// <summary>Ticks between two readings of Ignition's wind for one span (Ignition renews its sample every 15).</summary>
+        private const int WindReadTicks = 5;
+
+        /// <summary>Follow Ignition's wind at mid-span up to <paramref name="clock"/>, the sway clock. False: no Ignition here.</summary>
+        public bool ReadIgnitionWind(Map map, int tick, double clock)
+        {
+            if (wind.ReadTick < 0 || tick < wind.ReadTick || tick - wind.ReadTick >= WindReadTicks)
+            {
+                if (!IgnitionBridge.TryGetWindAt(map, new IntVec3((int)Math.Floor(midX), 0, (int)Math.Floor(midZ)), out double vx, out double vz, out bool calm)) return false;
+                wind.RawVx = vx; wind.RawVz = vz; wind.RawCalm = calm; wind.ReadTick = tick;
+            }
+            // since this span was last drawn: one off the screen for a minute has caught up with the wind when it comes back
+            double step = double.IsNaN(wind.Clock) ? 0 : Math.Max(0, clock - wind.Clock);
+            wind.Clock = clock;
+            AerialMath.FollowIgnitionWind(ref wind.Span, wind.RawVx, wind.RawVz, wind.RawCalm, step, IgnitionBridge.WindPerVanilla);
+            return true;
         }
 
-        /// <summary>This span's Ignition wind as its sway reads it (AerialMath.FollowIgnitionWind, once per drawn frame).</summary>
-        public AerialMath.SpanWind ignitionWind;
-
-        /// <summary>Ribbon vertices; each sample swung as a hanging wire (AerialMath.SwayPose: sideways along the span's ground
-        /// normal, rising toward the chord as it swings out), the insulator samples (t 0 and 1) never moved.</summary>
-        private void WriteVerts(float time, float wind, float strength, int blastAge = -1, double kick = 0, int side = 0, float blastAmp = 0f,
-                                WireSwayLook look = WireSwayLook.Rope, bool useDirectionalWind = false, double timeD = double.NaN)
+        /// <summary>Ribbon vertices; each sample moved as SpanMotion has its wire now (sideways along the span's ground normal,
+        /// rising toward the chord as it swings out), the insulator samples (t 0 and 1) never moved.</summary>
+        private void WriteVerts(bool moves, int blastAge = -1, double kick = 0, int side = 0, float blastAmp = 0f)
         {
-            var n = new P2(-dir.Z, dir.X);
+            double normX = -dir.Z, normZ = dir.X;
             int v = 0;
-            LastLean = 0;
-            // The wires of one span swing as one (AerialMath.SpanSwingSag): each strand swinging on its own sag drifted out of
-            // step with its neighbour, and two Futuristic wires 0.19 cell apart closed to 0.12 and merged (selftest_gss_span_raster.py).
-            double swingSag = AerialMath.SpanSwingSag(strandSag);
             for (int si = 0; si < strands.Count; si++)
             {
                 List<P2> s = strands[si];
-                double sag = si < strandSag.Count ? swingSag : 0;
-                AerialMath.SwayStrandFrame fr = useDirectionalWind
-                    ? AerialMath.IgnitionSpanFrame(ignitionWind, look, double.IsNaN(timeD) ? time : timeD, dir.X, dir.Z, strength, sag, seed, si, midX, midZ)
-                    : AerialMath.SwayFrame(look, time, strength > 0 ? wind : 0, strength, sag, seed, si, midX, midZ);
-                if (si == 0) LastLean = fr.Still ? 0 : fr.Lean;
-                var swungPts = new P2[s.Count];
-                for (int i = 0; i < s.Count; i++)
+                double[] at = strandTs[si];
+                int n = s.Count;
+                for (int i = 0; i < n; i++)
                 {
-                    double t = si < strandTs.Count && i < strandTs[si].Length ? strandTs[si][i] : i / (double)(s.Count - 1);
-                    AerialMath.SwayPose(fr, t, out double off, out double rise);
-                    if (blastAge >= 0) off += AerialMath.BlastSway(t, blastAge, kick, side, blastAmp, seed + si * 977);
-                    swungPts[i] = new P2(s[i].X + n.X * off, s[i].Z + n.Z * off + rise);
+                    double off = 0, rise = 0;
+                    if (moves) motion.At(si, at[i], out off, out rise);
+                    if (blastAge >= 0) off += AerialMath.BlastSway(at[i], blastAge, kick, side, blastAmp, seed + si * 977);
+                    px[i] = s[i].X + normX * off;
+                    pz[i] = s[i].Z + normZ * off + rise;
+                    if (i == 0) { cum[0] = 0; continue; }
+                    double ex = px[i] - px[i - 1], ez = pz[i] - pz[i - 1];
+                    cum[i] = cum[i - 1] + Math.Sqrt(ex * ex + ez * ez);
                 }
-                var cum = new double[swungPts.Length];
-                for (int i = 1; i < swungPts.Length; i++) cum[i] = cum[i - 1] + P2.Dist(swungPts[i - 1], swungPts[i]);
-                double totalLen = cum[swungPts.Length - 1];
+                double totalLen = cum[n - 1];
                 List<UvRun.Station> stations = strandStations[si];
                 for (int k = 0; k < stations.Count; k++)
                 {
                     UvRun.Station st = stations[k];
                     int i1 = st.I, i0 = i1 > 0 ? i1 - 1 : 0;
-                    double px = swungPts[i0].X + (swungPts[i1].X - swungPts[i0].X) * st.T;
-                    double pz = swungPts[i0].Z + (swungPts[i1].Z - swungPts[i0].Z) * st.T;
-                    P2 prev = i0 > 0 ? swungPts[i0 - 1] : swungPts[i0], next = i1 < swungPts.Length - 1 ? swungPts[i1 + 1] : swungPts[i1];
-                    double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
+                    double x = px[i0] + (px[i1] - px[i0]) * st.T, z = pz[i0] + (pz[i1] - pz[i0]) * st.T;
+                    int before = i0 > 0 ? i0 - 1 : i0, after = i1 < n - 1 ? i1 + 1 : i1;
+                    double tx = px[after] - px[before], tz = pz[after] - pz[before], tl = Math.Sqrt(tx * tx + tz * tz);
                     if (tl < 1e-9) { tx = dir.X; tz = dir.Z; tl = 1; }
                     double sHere = cum[i0] + (cum[i1] - cum[i0]) * st.T;
                     double hw = AerialMath.SpanHalfWidth(Width, Math.Min(sHere, totalLen - sHere)) * DrawScale;
                     double nx = -tz / tl * hw, nz = tx / tl * hw;
-                    verts[v] = new Vector3((float)(px + nx), y, (float)(pz + nz));
-                    verts[v + 1] = new Vector3((float)(px - nx), y, (float)(pz - nz));
+                    verts[v] = new Vector3((float)(x + nx), y, (float)(z + nz));
+                    verts[v + 1] = new Vector3((float)(x - nx), y, (float)(z - nz));
                     v += 2;
                 }
             }
@@ -1627,13 +1842,6 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (AerialSettings.swayStrength <= 0.001f) { reason = "strength 0"; return false; }
             reason = Prefs.PlantWindSway ? "cpu" : "cpu (Always: plant-sway preference overridden)";
             return true;
-        }
-
-        /// <summary>Perpendicular offset (cells) of a point at fraction t along a piece pinned at both ends.</summary>
-        public static float Offset(Map map, float t, int seed, float amp = 0.12f)
-        {
-            if (!Active(map, out _)) return 0f;
-            return (float)AerialMath.Sway(t, Find.TickManager.TicksGame / 60.0, map.windManager.WindSpeed, amp * AerialSettings.swayStrength, seed);
         }
     }
 

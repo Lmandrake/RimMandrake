@@ -643,12 +643,23 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     double len = 0; for (int i = 1; i < curve.Count; i++) len += P2.Dist(curve[i - 1], curve[i]);
                     if (len < P2.Dist(a, b) - 1e-9) return "aerial: span curve shorter than its chord";
                     if (len > P2.Dist(a, b) * (1 + 4 * sagF * sagF * 3) + 1e-6 + 1.0) return "aerial: span curve " + len.ToString("0.00") + " too long for chord " + P2.Dist(a, b).ToString("0.00");
-                    double wind = r.Range(0, 3), amp = r.Range(0, 0.6);
-                    for (int k = 0; k <= 8; k++)
+                    if (P2.Dist(a, b) > 0.5)
                     {
-                        double sw = AerialMath.Sway(k / 8.0, r.Range(0, 1000), wind, amp, q.Id);
-                        if (!Finite(sw) || Math.Abs(sw) > amp * Math.Min(wind, 1.5) * 1.0 + 1e-9) return "aerial: sway " + sw.ToString("0.000") + " exceeds amp x min(wind,1.5)";
-                        if ((k == 0 || k == 8) && sw != 0) return "aerial: sway moves an insulator";
+                        // two wires of this span, any look, wind, strength and strain, hours into a game: finite, pinned, never crossed
+                        double hw = P2.Dist(a, b), ox = -(b.Z - a.Z) / hw * 0.2, oz = (b.X - a.X) / hw * 0.2;
+                        var up = new AerialMath.SpanStrand { A = new P2(a.X + ox, a.Z + oz), B = new P2(b.X + ox, b.Z + oz), SagMul = 1 };
+                        var dn = new AerialMath.SpanStrand { A = new P2(a.X - ox, a.Z - oz), B = new P2(b.X - ox, b.Z - oz), SagMul = 1 };
+                        var wires = new List<AerialMath.SpanStrand> { up, dn };
+                        var m = new SpanMotion(wires, wires.Select(q2 => AerialMath.SpanCurve(q2.A, q2.B, sagF)).ToList(), new List<double> { sagF * hw, sagF * hw }, a, b, 0.095, q.Id);
+                        double wind = r.Range(0, 8);
+                        m.Pose((WireSwayLook)(int)Math.Min(2, r.Range(0, 3)), r.Range(0, 1e6), wind, r.Range(-1, 1) * wind, r.Range(0, 2), r.Range(0, 1));
+                        for (int k = 0; k <= 8; k++)
+                            for (int si = 0; si < 2; si++)
+                            {
+                                m.At(si, k / 8.0, out double off, out double rise);
+                                if (!Finite(off) || !Finite(rise) || Math.Abs(off) > 3 * sagF * hw + 1 || Math.Abs(rise) > 3 * sagF * hw + 1) return "aerial: a wire in wind " + wind.ToString("0.0") + " swings " + off.ToString("0.00") + ", " + rise.ToString("0.00") + " off a sag of " + (sagF * hw).ToString("0.00");
+                                if ((k == 0 || k == 8) && (off != 0 || rise != 0)) return "aerial: the wind moves an insulator";
+                            }
                     }
                     var sh = AerialMath.SpanShadow(a, b, 3, 3, sagF);
                     if (sh.Any(c => !Finite(c.X) || !Finite(c.Z))) return "aerial: span shadow has a non-finite point";

@@ -1,9 +1,9 @@
 // RIMMANDRAKE_GIMME_SOME_SLACK_REGRESSION_HE_SAW_2026_12_15, his words at 7:23 AM PST 2026-12-15 on the walk save
 // GSS_040_GROUPED_WALK (Ignition loaded): "Augh! The beautiful power line swaying you used to have is stuttery too!" He
 // also saw the standing spans read thick and taut. The sway he called beautiful (2026-11-23, the Gust look) is the
-// native sway, AerialMath.SwayFrame on vanilla's wind. With Ignition loaded the spans sway on Ignition's wind instead
+// native sway, now kept as TiedSway.SwayFrame, on vanilla's wind. With Ignition loaded the spans sway on Ignition's wind instead
 // (bar wires_lean_with_ignition_wind), and this check drives that path frame by frame through the production functions
-// (AerialMath.AdvanceSwayClock, FollowIgnitionWind, IgnitionSpanFrame, SwayPose), as RM_MapComponent_Aerial calls them.
+// (AerialMath.AdvanceSwayClock, FollowIgnitionWind, SpanMotion), as RM_MapComponent_Aerial calls them.
 //
 // The stimulus is Ignition's wind as Ignition hands it out: a new sample every WindStepTicks (15) ticks (Ignition
 // Source/Game/Wind.cs), its strength the vanilla wind times RM_WindLevels.VanillaFactor (4), shaped by the gust and lull
@@ -58,18 +58,18 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         /// <summary>The planted fault's frame: AerialMath.SwayFrameWithWindVector as it stood from 270f33c90a (2026-12-06)
         /// to the walk build, verbatim (the swing from the cross-span part alone, the 0.4 floor on the lean, the swing
         /// capped at 0.45 of the lean).</summary>
-        private static AerialMath.SwayStrandFrame Planted040Frame(double timeSec, double dirX, double dirZ, double windVx, double windVz,
+        private static TiedSway.SwayStrandFrame Planted040Frame(double timeSec, double dirX, double dirZ, double windVx, double windVz,
                                                                   bool isCalm, double strength, double sag, int seed, int si, double mx, double mz)
         {
-            var f = new AerialMath.SwayStrandFrame { Look = WireSwayLook.Gust, Sag = sag, Directional = true };
+            var f = new TiedSway.SwayStrandFrame { Look = WireSwayLook.Gust, Sag = sag, Directional = true };
             double speed = Math.Sqrt(windVx * windVx + windVz * windVz);
             if (isCalm || speed <= 1e-6 || strength <= 0 || sag <= 0) { f.Still = true; return f; }
             double cross = AerialMath.CrossSpanWind(dirX, dirZ, windVx, windVz);
             double crossAbs = Math.Abs(cross);
             if (crossAbs <= 1e-6) { f.Still = true; return f; }
-            double a0 = AerialMath.SwayAngle(crossAbs, strength);
+            double a0 = TiedSway.SwayAngle(crossAbs, strength);
             if (a0 <= 0) { f.Still = true; return f; }
-            double a = a0 * AerialMath.Gust(timeSec, mx, mz), w = AerialMath.SwayOmega(sag), ph = 2 * Math.PI * AerialMath.U(seed, 3) + si * AerialMath.SwayStrandLag;
+            double a = a0 * TiedSway.Gust(timeSec, mx, mz), w = AerialMath.SwayOmega(sag), ph = 2 * Math.PI * AerialMath.U(seed, 3) + si * TiedSway.SwayStrandLag;
             double leanMag = 1.1 * a0 * Math.Min(Math.Max(crossAbs, 0.4), 2.5) / 2.5;
             f.Lean = Math.Sign(cross) * leanMag;
             f.Amp = Math.Min(0.45 * leanMag, 0.7 * a);
@@ -95,6 +95,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             var winds = new AerialMath.SpanWind[StrandMul.Length];
             var w = new AerialMath.SpanWind();
             int n = (int)Math.Round(seconds * fps);
+            var motion = MotionOf();
             for (int f = 0; f < n; f++)
             {
                 double frameSec = 1.0 / fps;
@@ -109,22 +110,27 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     AerialMath.FollowIgnitionWind(ref w, vx, vz, calm, step);
                     r.followedSum += Math.Sqrt(w.Vx * w.Vx + w.Vz * w.Vz); r.followedN++;
                 }
+                if (arm == Arm.Production) motion.Pose(WireSwayLook.Gust, clock, w.Calm ? 0 : Math.Sqrt(w.Vx * w.Vx + w.Vz * w.Vz), AerialMath.CrossSpanWind(1, 0, w.Vx, w.Vz), 1.0);
                 var strands = keepFrames ? new List<double[]>[StrandMul.Length] : null;
                 for (int si = 0; si < StrandMul.Length; si++)
                 {
                     double sag = Sag * StrandMul[si];
-                    AerialMath.SwayStrandFrame fr = arm == Arm.Native
-                        ? AerialMath.SwayFrame(WireSwayLook.Gust, clock, nativeWind, 1.0, sag, Seed, si, SpanLen / 2, 0)
-                        : arm == Arm.Planted
-                            ? Planted040Frame(clock, 1, 0, vx, vz, calm, 1.0, sag, Seed, si, SpanLen / 2, 0)
-                            : AerialMath.IgnitionSpanFrame(w, WireSwayLook.Gust, clock, 1, 0, 1.0, sag, Seed, si, SpanLen / 2, 0);
+                    int s0 = si;
+                    TiedSway.SwayStrandFrame fr = arm == Arm.Native
+                        ? TiedSway.SwayFrame(WireSwayLook.Gust, clock, nativeWind, 1.0, sag, Seed, si, SpanLen / 2, 0)
+                        : arm == Arm.Planted ? Planted040Frame(clock, 1, 0, vx, vz, calm, 1.0, sag, Seed, si, SpanLen / 2, 0) : default;
+                    void At(double t, out double lat, out double rise)
+                    {
+                        if (arm == Arm.Production) motion.At(s0, t, out lat, out rise);
+                        else TiedSway.SwayPose(fr, t, out lat, out rise);
+                    }
                     if (si == 0)
                     {
-                        AerialMath.SwayPose(fr, 0.5, out double lat, out double rise);
+                        At(0.5, out double lat, out double rise);
                         r.mid.Add(new[] { 0.0, -sag + lat + rise });   // east-west span: its ground normal is +z
                         r.theta.Add(Math.Abs(Math.Atan2(lat, sag - rise)) * 180 / Math.PI);
                         r.signedTheta.Add(Math.Atan2(lat, sag - rise) * 180 / Math.PI);
-                        r.still.Add(fr.Still);
+                        r.still.Add(arm == Arm.Production ? w.Calm : fr.Still);
                     }
                     if (keepFrames)
                     {
@@ -134,7 +140,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         for (int i = 0; i < rest.Count; i++)
                         {
                             double t = i / (double)(rest.Count - 1);
-                            AerialMath.SwayPose(fr, t, out double lat, out double rise);
+                            At(t, out double lat, out double rise);
                             pts.Add(new[] { rest[i].X, rest[i].Z + lat + rise });
                         }
                         strands[si] = pts;
@@ -143,6 +149,20 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 if (keepFrames) r.frames.Add(strands);
             }
             return r;
+        }
+
+        /// <summary>The span of this check, one wire per strand of StrandMul on its own insulator, level, 0.45 cell apart.</summary>
+        private static SpanMotion MotionOf()
+        {
+            var ends = new List<AerialMath.SpanStrand>(); var curves = new List<List<P2>>(); var sags = new List<double>();
+            for (int si = 0; si < StrandMul.Length; si++)
+            {
+                P2 a = new P2(0, 0.45 * si), b = new P2(SpanLen, 0.45 * si);
+                ends.Add(new AerialMath.SpanStrand { A = a, B = b, InsA = si, InsB = si, SagMul = StrandMul[si] });
+                curves.Add(AerialMath.SpanCurve(a, b, 0.06 * StrandMul[si]));
+                sags.Add(Sag * StrandMul[si]);
+            }
+            return new SpanMotion(ends, curves, sags, new P2(0, 0), new P2(SpanLen, 0), 0.095, Seed);
         }
 
         private static double MaxStep(Run1 r)
@@ -191,6 +211,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         private static void CrosswindReversal()
         {
             var wind = new AerialMath.SpanWind();
+            SpanMotion motion = MotionOf();
             double time = 0;
             const double dt = 1.0 / 60;
             int swingFrames = (int)Math.Round(2 * Math.PI / AerialMath.SwayOmega(Sag) / dt);
@@ -203,9 +224,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     time += dt;
                     AerialMath.FollowIgnitionWind(ref wind, 0, rawZ, false, dt);
                     if (i < 0) continue;
-                    var frame = AerialMath.IgnitionSpanFrame(wind, WireSwayLook.Gust, time, 1, 0,
-                        1, Sag, Seed, 0, SpanLen / 2, 0);
-                    AerialMath.SwayPose(frame, 0.5, out double lat, out _);
+                    motion.Pose(WireSwayLook.Gust, time, Math.Abs(wind.Vz), AerialMath.CrossSpanWind(1, 0, wind.Vx, wind.Vz), 1);
+                    motion.At(0, 0.5, out double lat, out _);
                     sum += lat;
                 }
                 return sum / swingFrames;

@@ -34,13 +34,18 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static int maxStrands = 3;
         public static WireSwayMode sway = WireSwayMode.Auto;
         public static float swayStrength = 1f;
-        /// <summary>How a pole wire swings (owner 2026-11-16, "too stiff"; AerialMath.SwayPose): Gust by default (his pick of
+        /// <summary>How a pole wire swings (owner 2026-11-16, "too stiff"; SpanMotion.Pose): Gust by default (his pick of
         /// the three at the walk of 2026-11-22: "the Gusts works best for overhead power lines").</summary>
         public static WireSwayLook swayLook = WireSwayLook.Gust;
         /// <summary>An explosion whose radius reaches a span's ground line cuts it.</summary>
         public static bool explosionsCut = true;
         /// <summary>A kinetic blast (Kinetic Arms' push wave) swings the spans it reaches; it never cuts them (owner Q3).</summary>
         public static bool kineticSway = true;
+        /// <summary>A gale sometimes snaps an overhead power wire (his words 2026-12-27: "REALLY high winds should actually sometimes
+        /// break the power lines"; GaleRule).</summary>
+        public static bool galeBreaksWires = true;
+        /// <summary>How readily: 1 = ten middling wires lose about one in a long gale (GaleRule.LostOfTenInALongGale).</summary>
+        public static float galeBreakStrength = 1f;
         /// <summary>The one-way power tap clamp (owner 2026-10-02: build it now).</summary>
         public static bool tapsEnabled = true;
         /// <summary>Most a tap takes from the victim grid, watts.</summary>
@@ -115,6 +120,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_Values.Look(ref swayLook, "swayLook", WireSwayLook.Gust);
             Scribe_Values.Look(ref explosionsCut, "explosionsCut", true);
             Scribe_Values.Look(ref kineticSway, "kineticSway", true);
+            Scribe_Values.Look(ref galeBreaksWires, "galeBreaksWires", true);
+            Scribe_Values.Look(ref galeBreakStrength, "galeBreakStrength", 1f);
             Scribe_Values.Look(ref tapsEnabled, "tapsEnabled", true);
             Scribe_Values.Look(ref tapRate, "tapRate", 500f);
             Scribe_Values.Look(ref tapEvents, "tapEvents", true);
@@ -152,6 +159,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             swayLook = WireSwayLook.Gust;
             explosionsCut = true;
             kineticSway = true;
+            galeBreaksWires = true;
+            galeBreakStrength = 1f;
             tapsEnabled = true;
             tapRate = 500f;
             tapEvents = true;
@@ -246,19 +255,31 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             swayStrength = list.Slider(swayStrength, 0f, 2f);
             list.Label("How the wires swing");
             foreach (WireSwayLook k in Enum.GetValues(typeof(WireSwayLook)))
-                if (list.RadioButton(k == WireSwayLook.Pendulum ? "   Pendulum (the sag swings out and back as one)" :
-                                     k == WireSwayLook.Rope ? "   Rope (the belly wanders, the wire flexes)" :
-                                     "   Gust (default: leans downwind, ripples travel along the span)", swayLook == k))
+                if (list.RadioButton(k == WireSwayLook.Pendulum ? "   Pendulum (each wire swings out and back whole)" :
+                                     k == WireSwayLook.Rope ? "   Rope (each wire flexes and wanders as it swings)" :
+                                     "   Gust (default: gusts run along the line from pole to pole)", swayLook == k))
                     swayLook = k;
             }
                 list.GapLine();
             }
 
-            if (Group(list, "Damage, shock and alerts", RimMandrake.Shared.SettingScope.Now, new[] { "explosionsCut", "kineticSway", "shockOn", "shockReach", "fallenWireKnockback", "shockFloorsEnabled", "electrifiedLiquidEnabled", "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange" }))
+            if (Group(list, "Damage, shock and alerts", RimMandrake.Shared.SettingScope.Now, new[] { "explosionsCut", "kineticSway", "galeBreaksWires", "galeBreakStrength", "shockOn", "shockReach", "fallenWireKnockback", "shockFloorsEnabled", "electrifiedLiquidEnabled", "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange" }))
             {
             list.CheckboxLabeled("Explosions cut wires (the halves hang and spark)", ref explosionsCut);
             list.CheckboxLabeled("Kinetic blasts (Kinetic Arms push waves) swing wires instead of cutting them", ref kineticSway,
                 "A push wave never cuts a wire. Off: the wires ignore it.");
+            using (Dependent(list, "galeBreaksWires", "galeBreakStrength"))
+            {
+            list.CheckboxLabeled("A gale can snap a power line", ref galeBreaksWires,
+                "In the strongest winds a wire now and then whips itself to pieces. It strains and spits sparks for some seconds, then " +
+                "snaps, and its ends come down. Long tight wires that stand across the wind go first; a wire behind a hill or a wall " +
+                "is safer. Mend it like any cut wire. Pipes on poles never break this way. Off: no wind breaks a wire. Applies now.");
+            using (Dependent(list, "galeBreakStrength"))
+            {
+            list.Label("How often: " + galeBreakStrength.ToString("0.0") + "x (at 1.0x, about one wire in ten in a long gale)");
+            galeBreakStrength = Mathf.Round(list.Slider(galeBreakStrength, 0f, 5f) * 10f) / 10f;
+            }
+            }
             // the plain switch, then the reach under it (0.3.0: the owner's three values of 2026-11-06, None moved to the switch);
             // read with the overhead-lines master off: floor ends still bite
             list.CheckboxLabeled("Live wires can shock", ref shockOn,
@@ -344,14 +365,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// under the sway mode: a kinetic swing reads it with sway off. Clamp chain: tapsEnabled -> tapRate, tapEvents;
         /// tapEvents -> theftGoodwill (TapEvents.Raise -> PowerTheftConsequences.OnDrained) -> per-day loss, sight range.</summary>
         internal static readonly RimMandrake.Shared.SettingDependencies Masters = new RimMandrake.Shared.SettingDependencies()
-            .Declare("enabled", "sag", "autoLink", "wireWorkIsJob", "dripLoops", "sway", "swayStrength", "swayLook", "fallenWireIgnites",
+            .Declare("enabled", "sag", "autoLink", "wireWorkIsJob", "dripLoops", "sway", "swayStrength", "swayLook", "galeBreaksWires", "fallenWireIgnites",
                      "wireDownAlert", "cutWiresOnOwnerChange", "tapsEnabled")
+            .Declare("galeBreaksWires", "galeBreakStrength")
             .Declare("tapsEnabled", "tapRate", "tapEvents")
             .Declare("tapEvents", "theftGoodwill")
             .Declare("theftGoodwill", "theftGoodwillPerDay", "theftSightRange")
             .Declare("shockOn", "shockReach", "fallenWireKnockback", "shockFloorsEnabled", "electrifiedLiquidEnabled")
             .Independent("maxSpan", "maxStrands", "rejoinClearsCut", "keepWiresOnGravship", "warnSnapAtLaunch", "explosionsCut", "kineticSway", "shockOn")
             .Name("enabled", "Aerial power lines (master switch)").Name("shockOn", "Live wires can shock")
+            .Name("galeBreaksWires", "A gale can snap a power line")
             .Name("tapsEnabled", "Allow power-tap clamps").Name("tapEvents", "Taps have consequences").Name("theftGoodwill", "Caught theft drains goodwill");
 
         private static object GetField(string n) => typeof(AerialSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);

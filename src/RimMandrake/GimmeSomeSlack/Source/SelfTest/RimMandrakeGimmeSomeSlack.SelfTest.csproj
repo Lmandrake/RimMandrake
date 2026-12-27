@@ -99,6 +99,8 @@
     <Compile Include="Program.cs" />
     <Compile Include="LaneAChecks.cs" />
     <Compile Include="..\Aerial\AerialMath.cs" />
+    <Compile Include="..\Aerial\SpanMotion.cs" />
+    <Compile Include="..\Aerial\GaleRule.cs" />
     <Compile Include="..\Aerial\IgnitionBridge.cs" />
     <Compile Include="..\Aerial\FallenUnkink.cs" />
     <Compile Include="..\Aerial\ShockRule.cs" />
@@ -113,6 +115,9 @@
     <Compile Include="..\Aerial\BracketGeometryTable.cs" />
     <Compile Include="AerialSelfTest.cs" />
     <Compile Include="SpanSwayFrameChecks.cs" />
+    <Compile Include="TiedSway.cs" />
+    <Compile Include="SpanMotionChecks.cs" />
+    <Compile Include="GaleRuleChecks.cs" />
     <Compile Include="SwitchFlipChecks.cs" />
     <Compile Include="..\..\..\_Shared\SlackGeometry\DrawOrder.cs" Link="Shared\SlackGeometry\DrawOrder.cs" />
     <Compile Include="ReviewRound6Checks.cs" />

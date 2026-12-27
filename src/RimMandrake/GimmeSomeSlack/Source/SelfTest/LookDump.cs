@@ -1,7 +1,7 @@
 // The overhead wires of the look of 2026-12-15 as JSON, for the offline raster (selftest_gss_span_raster.py): `--look-dump OUT.json`.
 // For each look's mast (its seated insulators, PoleGeometryTable) it writes, through the PRODUCTION functions the game draws with:
 //   * spans: the capture's east-west span, a north-south one and a diagonal; each strand's centre line and drawn half width (SpanStrands,
-//     SpanStrandCurves, SwayFrame + SwayPose and SpanHalfWidth as SpanMesh.WriteVerts runs them, times the look's cable draw scale), at
+//     SpanStrandCurves, SpanMotion and SpanHalfWidth as SpanMesh.WriteVerts runs them, times the look's cable draw scale), at
 //     rest and on two sway frames two frames apart at 60 fps (the capture's sway_f0 and sway_f2);
 //   * the same spans through the layout as it stood on the walk build 866040c11a (PlantedStrands, kept verbatim: insulator i to
 //     insulator i), drawn at draw scale 1 (the planted arm: it must read what the judges saw);
@@ -61,7 +61,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         }
 
         /// <summary>The look's span width (AerialMaterials.WidthOf), read from AerialMaterials.cs (the offline build has no Unity materials).</summary>
-        private static double WidthOf(string look)
+        internal static double WidthOf(string look)
         {
             string root = LookIconChecks.ModRoot();
             string mats = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialMaterials.cs"));
@@ -70,7 +70,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return look == "Futuristic" ? (float)(ww * fac) : ww;
         }
 
-        private static List<P2> Seated(string look, string def)
+        internal static List<P2> Seated(string look, string def)
         {
             var r = new List<P2>();
             UnityEngine.Vector2[] xs = PoleGeometryTable.Insulators()[look + "/" + def];
@@ -88,20 +88,23 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             var sb = new StringBuilder("[");
             var sags = new List<double>();
             foreach (AerialMath.SpanStrand e0 in ends) sags.Add(Math.Max(0, 0.06 * e0.SagMul) * P2.Dist(e0.A, e0.B));
+            // production: SpanMotion at vanilla wind 1.0; the planted arm swings each wire freely on its own sag, as the walk build did
+            var motion = new SpanMotion(ends, curves, sags, a, b, width, seed);
+            if (!double.IsNaN(time)) motion.Pose(WireSwayLook.Gust, time, 1.0, 1.0, 1.0);
             for (int si = 0; si < curves.Count; si++)
             {
                 List<P2> s = curves[si];
                 AerialMath.SpanStrand e = ends[si];
-                // production swings every wire on the span's one sag (RM_MapComponent_Aerial WriteVerts); the planted arm on its own
-                double sag = planted ? sags[si] : AerialMath.SpanSwingSag(sags);
                 var pts = new P2[s.Count];
                 if (double.IsNaN(time)) pts = s.ToArray();
                 else
                 {
-                    AerialMath.SwayStrandFrame fr = AerialMath.SwayFrame(WireSwayLook.Gust, time, 1.0, 1.0, sag, seed, si, midX, midZ);
+                    TiedSway.SwayStrandFrame fr = TiedSway.SwayFrame(WireSwayLook.Gust, time, 1.0, 1.0, sags[si], seed, si, midX, midZ);
                     for (int i = 0; i < s.Count; i++)
                     {
-                        AerialMath.SwayPose(fr, AerialMath.ProjectT(e.A, e.B, s[i]), out double off, out double rise);
+                        double t = AerialMath.ProjectT(e.A, e.B, s[i]), off, rise;
+                        if (planted) TiedSway.SwayPose(fr, t, out off, out rise);
+                        else motion.At(si, t, out off, out rise);
                         pts[i] = new P2(s[i].X + n.X * off, s[i].Z + n.Z * off + rise);
                     }
                 }

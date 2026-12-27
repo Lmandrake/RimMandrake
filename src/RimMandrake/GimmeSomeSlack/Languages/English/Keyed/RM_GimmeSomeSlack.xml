@@ -29,6 +29,12 @@
   <RM_GSS_Card_Pipes_Label>Lengths of pipe</RM_GSS_Card_Pipes_Label>
   <RM_GSS_Card_Pipes_Value>{0} of {1}</RM_GSS_Card_Pipes_Value>
   <RM_GSS_Card_Pipes_Report>How many run from here, and how many it can hold.</RM_GSS_Card_Pipes_Report>
+  <RM_GSS_Card_Gale_Label>In a gale</RM_GSS_Card_Gale_Label>
+  <RM_GSS_Card_Gale_First>would go first</RM_GSS_Card_Gale_First>
+  <RM_GSS_Card_Gale_Exposed>out in the wind</RM_GSS_Card_Gale_Exposed>
+  <RM_GSS_Card_Gale_Safe>should hold</RM_GSS_Card_Gale_Safe>
+  <RM_GSS_Card_Gale_Sheltered>sheltered</RM_GSS_Card_Gale_Sheltered>
+  <RM_GSS_Card_Gale_Report>How its weakest wire stands to the wind that blows now. A long tight wire strung across the wind snaps first. A short one, or one behind a hill or a wall, is safer.</RM_GSS_Card_Gale_Report>
   <RM_GSS_Card_Planned_Label>Waiting to be strung</RM_GSS_Card_Planned_Label>
   <RM_GSS_Card_Planned_Report>A crew still has to put these up.</RM_GSS_Card_Planned_Report>
   <RM_GSS_Card_Unlinking_Label>Waiting to come down</RM_GSS_Card_Unlinking_Label>
@@ -53,4 +59,8 @@
   <RM_GSS_Card_OurCable_Label>Our cable</RM_GSS_Card_OurCable_Label>
   <RM_GSS_Card_OurCable_Value>within {0} cells</RM_GSS_Card_OurCable_Value>
   <RM_GSS_Card_OurCable_Report>The cord on the handle reaches no farther.</RM_GSS_Card_OurCable_Report>
+
+  <!-- One letter for a gale: the first wire it takes -->
+  <RM_GSS_Letter_GaleSnap_Label>Power line down</RM_GSS_Letter_GaleSnap_Label>
+  <RM_GSS_Letter_GaleSnap_Text>The gale has snapped an overhead power line. Its two ends have come down, and while there is power behind them they will throw anyone who walks into them.\n\nWhile the wind stays this strong it may take another. A line that whips and spits sparks is about to go.\n\nWhen it is safe, select the pole and have the wire strung again.</RM_GSS_Letter_GaleSnap_Text>
 </LanguageData>
