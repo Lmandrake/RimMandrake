@@ -61,6 +61,7 @@ WHY = PROVIDER % ("OverWall", """        // GROUND_CLICK_WHY: it answers only on
         }""")
 NO_WHY = WHY.replace("it answers only on a wall, where nobody can walk", "")
 OWN_BASE = HEAD + "    public abstract class MenuBase : FloatMenuOptionProvider { }\n}\n"
+OWN_INTERMEDIATE = HEAD + "    public abstract class IntermediateMenu : MenuBase { }\n}\n"
 OWN_CHILD = MILK.replace(": FloatMenuOptionProvider", ": MenuBase")
 PATCH = HEAD + """    [HarmonyPatch(typeof(FloatMenuMakerMap), nameof(FloatMenuMakerMap.GetOptions))]
     public static class AddLine
@@ -130,6 +131,9 @@ def t_an_order_on_the_clicked_square_is_red():
             ("a look at the clicked things that then offers a line all the same", {"A.cs": HELPER}, "Hidden"),
             ("a count of the clicked things beside an order for the clicked square", {"A.cs": PLACE_TOO}, "NearThing"),
             ("a provider under a base class of ours in another file", {"A.cs": OWN_BASE, "B.cs": OWN_CHILD}, "DrinkMilk"),
+            ("a provider under a keyword-free intermediate base in another file",
+             {"A.cs": OWN_BASE, "B.cs": OWN_INTERMEDIATE, "C.cs": OWN_CHILD.replace(": MenuBase", ": IntermediateMenu")},
+             "DrinkMilk"),
             ("a Harmony patch that adds a line to the whole menu", {"A.cs": PATCH}, "AddLine"),
             ("a work giver whose squares nobody marked", {"A.cs": ANY_CELL}, "WorkGiver_Mop"),
             ("a reason with no words", {"A.cs": NO_WHY}, "OverWall")):

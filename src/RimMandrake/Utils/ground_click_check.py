@@ -109,12 +109,12 @@ class Source:
 
 
 def read_sources(tops):
-    """-> (sources that can matter, count of .cs files read). A name is <mod folder>/<path in it>."""
-    out, count = [], 0
+    """-> (candidate sources, class bases by name, count of .cs files read)."""
+    out, base, count = [], {}, 0
     for top, mods in tops:
         for m in mods:
-            base = os.path.join(top, m) if m else top
-            for d, dirs, files in os.walk(base):
+            mod_dir = os.path.join(top, m) if m else top
+            for d, dirs, files in os.walk(mod_dir):
                 dirs[:] = sorted(x for x in dirs if x.lower() not in SKIP_DIRS)
                 for f in sorted(files):
                     if not f.endswith(".cs"):
@@ -123,9 +123,12 @@ def read_sources(tops):
                     p = os.path.join(d, f)
                     with open(p, encoding="utf-8-sig", errors="replace") as fh:
                         raw = fh.read()
+                    source = Source(os.path.relpath(p, os.path.dirname(mod_dir)).replace(os.sep, "/"), raw)
+                    for name, parent, _a, _b in source.classes:
+                        base.setdefault(name, parent)
                     if WANTED.search(raw):
-                        out.append(Source(os.path.relpath(p, os.path.dirname(base)).replace(os.sep, "/"), raw))
-    return out, count
+                        out.append(source)
+    return out, base, count
 
 
 def mods_in(top):
@@ -149,13 +152,8 @@ def answers_ground(name, body, param):
     return "the game asks %s for every click, and it does not answer for a clicked thing alone" % name
 
 
-def judge(sources):
+def judge(sources, base):
     """-> [dict(file, line, class, what, why)] for each place that answers a click on bare ground."""
-    base = {}
-    for s in sources:
-        for name, parent, _a, _b in s.classes:
-            base.setdefault(name, parent)
-
     def is_provider(name):
         seen = set()
         while name and name not in seen:
@@ -208,12 +206,12 @@ def main(argv=None):
             src = os.path.join(a.root, "src")
             tops = [mods_in(os.path.join(src, t)) for t in sorted(os.listdir(src))
                     if t.startswith("Rim") and os.path.isdir(os.path.join(src, t))]
-        sources, count = read_sources(tops)
+        sources, base, count = read_sources(tops)
         rows = {(r["file"], r["class"]): r for r in owed_rows(a.root)}
     except (CouldNotLook, OSError) as e:
         print("ground_click_check: COULD NOT LOOK: %s" % e)
         return 2
-    red, met, sites = [], set(), judge(sources)
+    red, met, sites = [], set(), judge(sources, base)
     for f in sites:
         where, row = "%s:%d %s" % (f["file"], f["line"], f["cls"]), rows.get((f["file"], f["cls"]))
         if f["why"]:
