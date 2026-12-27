@@ -1,0 +1,3 @@
+The game's light knows no ground height. Measured on Steve3 at night, 2026-12-27 (jawa/glow_at): a lamp on the rim of a 10 m FlowWorks pit makes its floor Lit 0.5, the same as open ground; a lamp on the floor of a 10 m pit lights the ground above 0.5 out to 3 squares and 0.48 at 6. By day GlowGrid.GroundGlowAt returns the full sky glow (1.0, Overlit) for every square without a roof, in a wall's shadow and on a pit floor alike, so a lamp in a pit shows nothing by day and a black-looking pit floor is fully lit for work, mood and plants. A test of light in a pit must not read GroundGlowAt as depth-aware.
+item: RIMMANDRAKE_ONE_LIGHT_FOR_THE_MAP_ROOFS_SUN_SHADOWS_PITS
+home: skills/rimworld-modding/references/project-engine-facts.md

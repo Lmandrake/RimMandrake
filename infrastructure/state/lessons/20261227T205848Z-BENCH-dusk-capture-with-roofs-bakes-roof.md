@@ -1,0 +1,3 @@
+A capture taken at dusk to get shadow-free ground colours still holds the roof shade: roofed squares in base_board_dusk captures drew at 0.62 of open soil, with a soft edge one square wide. A simulation that multiplies its own roof darkness onto such a capture darkens twice (two edges, a halo). Capture the ground with no roof standing, or divide the measured ratio back out. Also: after jawa/destroy_batch a paused capture keeps the destroyed trees' shadows until the map redraws (jawa/refresh_rect and a few seconds at Normal speed), and camera root sizes 7 and 7.5 both give 45 pixels a square, so read cellPx from the capture's own cells file, never from the request.
+item: RIMMANDRAKE_ONE_LIGHT_FOR_THE_MAP_ROOFS_SUN_SHADOWS_PITS
+home: skills/rimworld-live-review/SKILL.md
