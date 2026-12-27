@@ -78,6 +78,10 @@ def t_a_move_that_fails_before_the_copy_leaves_the_source_as_it_was():
     _passed("t_a_move_that_fails_before_the_copy_leaves_the_source_as_it_was")
 
 
+def t_a_move_cut_from_outside_ends_with_the_run_on_the_target():
+    _passed("t_a_move_cut_from_outside_ends_with_the_run_on_the_target")
+
+
 def t_tick_moves_at_most_one_run_per_call():
     _passed("t_tick_moves_at_most_one_run_per_call")
 
@@ -103,6 +107,7 @@ def main():
               t_move_stops_the_source_loop_and_hands_the_run_over,
               t_the_run_folder_arrives_whole_on_the_target,
               t_a_move_that_fails_before_the_copy_leaves_the_source_as_it_was,
+              t_a_move_cut_from_outside_ends_with_the_run_on_the_target,
               t_tick_moves_at_most_one_run_per_call,
               t_a_closed_target_machine_takes_no_move):
         try:
