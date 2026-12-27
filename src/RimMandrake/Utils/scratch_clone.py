@@ -1812,8 +1812,8 @@ def dedupe(repos: list | None = None) -> dict:
         last = {d["repo"]: d["after_mb"] for rec in read_jsonl("dedupe.jsonl") for d in rec.get("done") or []}
         repos = []
         for repo in dedupe_targets():
-            o = objects_dir(repo) if str(repo) in last else None
-            grew = sum(own_bytes(o)) / 1e6 - last[str(repo)] if o else None
+            o = objects_dir(repo)       # no record: a new pool clone, whose every own byte came since it was made
+            grew = sum(own_bytes(o)) / 1e6 - last.get(str(repo), 0) if o else None
             if grew is None or grew >= DEDUPE_GROWTH_MB:
                 repos.append(repo)
             else:

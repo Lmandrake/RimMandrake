@@ -54,6 +54,14 @@ def full_copy_borrowing(src, dest, alt):
 
 
 def t_borrowers_keep_no_copy_of_the_store():
+    limit, sc.DEDUPE_GROWTH_MB = sc.DEDUPE_GROWTH_MB, 0       # each borrower is due: these clones hold a few MB
+    try:
+        _borrowers_keep_no_copy_of_the_store()
+    finally:
+        sc.DEDUPE_GROWTH_MB = limit
+
+
+def _borrowers_keep_no_copy_of_the_store():
     work = BASE / "work"
     g("init", "-q", "-b", "main", str(work))
     for i in range(3):
@@ -141,14 +149,17 @@ def t_borrowers_keep_no_copy_of_the_store():
 def t_a_borrower_waits_until_it_grew():
     """Uses the clones and the record of the test before it."""
     seat, pooled = BASE / "seats" / "runner", BASE / "pool" / "SOME_ITEM.det"
+    new = BASE / "pool" / "NEW_ITEM.det"        # no record of a repack: on Guardian each such clone bought a whole pass
+    full_copy_borrowing(BASE / "work", new, sc.store_path() / "objects")
     calls, real, limit = [], sc.anchor_store, sc.DEDUPE_GROWTH_MB
     sc.anchor_store = lambda: calls.append(1) or real()
     try:
         rec = sc.dedupe()
         check(not calls and not rec["done"] and not rec["failed"]
-              and {str(seat), str(pooled)} <= {w["repo"] for w in rec["waits"]},
+              and {str(seat), str(pooled), str(new)} <= {w["repo"] for w in rec["waits"]},
               "a-borrower-waits-until-it-grew: no borrower grew, so none is repacked and the store is not read "
               "(done %s, store reads %d)" % ([d["repo"] for d in rec["done"]], len(calls)))
+        shutil.rmtree(new)
         sc.DEDUPE_GROWTH_MB = 1
         (seat / "new.bin").write_text(os.urandom(1500000).hex())
         blob = g("-C", str(seat), "hash-object", "-w", "new.bin")

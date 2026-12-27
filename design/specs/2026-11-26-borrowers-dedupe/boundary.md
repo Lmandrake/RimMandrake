@@ -67,7 +67,7 @@ SteveDesktop's `~/rm` is an 80 GB disk. On 2026-11-26 its hourly room reading sa
   lacks. A repo whose alternates do not reach the store is left as it is. A repo that git cannot repack is reported
   failed, and the others are still done. The command exits 1 when one failed, else 0.
 - **a-borrower-waits-until-it-grew.** The hourly `dedupe` repacks a borrower only when it grew by `DEDUPE_GROWTH_MB`
-  (500 MB) since its last repack, or when it has no record of one. When each one waits, the store is not read. Danger
+  (500 MB) since its last repack, or since it was made when it has no record of one. When each one waits, the store is not read. Danger
   of repacking every hour: on Guardian it took 133 to 376 s an hour to free 0.1 to 0.5 GB (2026-12-27). Danger of
   waiting: the copies fill the disk, at most 500 MB and an hour's growth for each borrower.
 - **a-durable-clone-shares-the-store-and-loses-nothing.** `share` drops the clone's copy of the history. The clone still
