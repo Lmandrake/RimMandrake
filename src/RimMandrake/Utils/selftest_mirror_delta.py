@@ -98,11 +98,10 @@ def t_a_sync_writes_only_what_changed():
 
 
 def t_a_whole_look_comes_back_each_day_and_when_the_delta_cannot_be_trusted():
-    put(ORIGIN, "a b [1].txt", "again\n")
-    land("three")
+    put(TARGET, "kept.txt", "a hand's edit while main is idle")
     os.utime(M.full_mark(TARGET), (1, 1))
     rc, n = full_looks(lambda: M.sync(TARGET))
-    check(rc == 0 and n == 1 and export() == main_tree(), "after FULL_EVERY_S a sync looks at every file, and a hand's edit goes", (rc, n))
+    check(rc == 0 and n == 1 and export() == main_tree(), "after FULL_EVERY_S a sync repairs a hand's edit even when main is unchanged", (rc, n))
     put(ORIGIN, "a b [1].txt", "once more\n")
     land("four")
     M.stamp(TARGET, M.STALE, "the last sync failed\n")

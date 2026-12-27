@@ -83,14 +83,18 @@ def full_mark(target):
     return index_for(target).replace("index.", "full-look.")
 
 
+def full_look_is_current(target):
+    try:
+        return time.time() - os.path.getmtime(full_mark(target)) <= FULL_EVERY_S
+    except OSError:
+        return False
+
+
 def delta(target, old, new):
     """Write into the target what changed from commit `old` to `new`, and look at no other file. -> False when the whole
     tree must be looked at, with nothing written. A run that is cut leaves MIRROR_HEAD at `old`, so the next one writes
     the same files again."""
-    try:
-        if time.time() - os.path.getmtime(full_mark(target)) > FULL_EVERY_S:
-            return False
-    except OSError:
+    if not full_look_is_current(target):
         return False
     if not old or git("cat-file", "-t", old, check=False) != "commit":
         return False
@@ -169,7 +173,7 @@ def sync(target, timer=False, seed=None, create=False):
         except (OSError, IndexError):
             old = None
         if old == new and not os.path.exists(os.path.join(target, STALE)) \
-                and os.path.exists(index_for(target)):
+                and os.path.exists(index_for(target)) and full_look_is_current(target):
             print("mirror: %s already at %s" % (target, new[:12]))
             return 0
         if not os.path.exists(index_for(target)) and any(
