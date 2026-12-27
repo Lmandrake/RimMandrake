@@ -1,0 +1,3 @@
+Before you call a full disk on Guardian a burst, read the 10-minute series: `journalctl --user -u rm-ssd-check` prints big_free_gb of ~/rmbig every 10 minutes. On 2026-12-27 the writers active at 4:26 AM looked like the cause, but the series showed a steady fall of 5.7 GB an hour for 9 hours, made by one HanSolo run that saved film frames. A dry run of a unit setting is no proof either: scratch_reap.py read ARCHIVE for six named clones before its drop-in was installed and REFUSE after, because it reads the systemd units for clones in use. Read the first real run of the installed unit before you report it.
+item: NONE
+home: using-stevedesktop
