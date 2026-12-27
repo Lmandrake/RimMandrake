@@ -211,7 +211,7 @@ lives in the history event and the chain, not in a number.
 ## 4. The Reclamation — `RUT_Reclamation`
 
 "Reclamation" is **not** a gap: it was ruled 2026-09-04 (canon.yml
-`rakata.reclamation`, `09_arcs_dungeons_quests.md` §2b). Built, one quest:
+`rakata.reclamation`, `09_arcs_dungeons_quests.md` §2b). **Not yet built (his words of 2026-12-24 and 2026-12-26):** in the battle itself the two allies fight each other after Archon exposes the Helix, the clan takes a side by whom it shoots at or flees, and Archon speaks through the bolts on the hull; the plan is `/home/mandrake/hansolo/concepts/TheReclamation/`. Built, one quest:
 
 1. Accept letter (the Narrator: *all of them*, and *the Helix boons stop
    today — anyone could have seen that coming*).

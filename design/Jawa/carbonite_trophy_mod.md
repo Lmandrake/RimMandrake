@@ -194,3 +194,6 @@ Per unit: **a lot of Chemfuel** (the carbon-bearing bulk medium — tune high, e
 - Slab as building-only vs minifiable → **both** (placeable furniture AND minifiable for the rack/trade).
 - Reagent → **Chemfuel** (bulk) + Uranium (core); custom "carbonite compound" supply-chain shelved as optional.
 - Extraction-raid incident → still optional/deferrable.
+
+## 2026-12-26: the chamber is a great part of the ship
+The user kept a carbon freezing chamber as one of the great parts of the Utinni, and said that it *"was always intended to include in Cold Storage mod."* Its home and what is open (built by hand, as above, or taken from others): `design/RimStarWars/cold_storage_line_2026-10-26.md` §4.3b. The Cold Storage mod is on hold, so nothing is built from this yet.

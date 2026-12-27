@@ -128,9 +128,9 @@ nine say and want, in a rite too. A god's own words are "very rare and powerful"
 and come only "when the Shrine is built to a high level" [owner 2026-12-24, 9:59 PM
 PST]; then they come from the ship's speakers. Everywhere else the nine are felt,
 not heard. No one voice speaks for the whole ship; the cast must be
-a revelation, not a retcon. The ghosts aboard are the core's holographic
-hallucinations of its old crew — the clan reads them as Mob'Unloo's unsettled
-debtors; both readings coexist.
+a revelation, not a retcon. There are no ghosts aboard: "No ghosts at all" [owner
+2026-12-26, by card]. It replaces the older design of the core's holograms of its
+old crew. The gods' own holograms stay.
 
 ## Identity features (all accepted)
 

@@ -45,7 +45,9 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - In the Council of Voices the gods argue and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]
 - "The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, 9:59 PM PST. They end the older rule that the gods speak for themselves in every rite.) [SAID:1694]
 - So a Council has two forms. Until the Shrine is highly built, the Narrator tells the whole argument and what each god said, in reported speech: "Ta'Baa calls this place a grave." At a highly built Shrine a god may speak for himself, from the ship's speakers, with the Narrator between the voices. Outside a rite no god speaks. (The voice page that he approved on 2026-12-24, 10:27 PM PST.) [VGODS:24-25] [SWORDS:92-93]
-- PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. [VGODS:22-24] [SHRINE:22]
+- PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. Asked again on 2026-12-26 he kept it open: "We will negotiate this with you later. There is much design work left on the shrine and gods." [VGODS:22-24] [SHRINE:22] [SHIPSTORYANSWERS:56]
+- A pleased god may give an odd gift that hurts, such as a heat wave from Sh'kaar: "Yes, odd gifts are the joke" (his pick on a card, 2026-12-26). [SHIPSTORYANSWERS:55]
+- There are no ghosts aboard: "No ghosts at all" (his pick on a card, 2026-12-26). Only the gods are more than human there. The gods' own holograms stay. [SHIPSTORYANSWERS:57]
 - A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. The model line is his own: "Old machine work again! Three owners before you. Story goes on. Right right thing." No line ever shows a god's name: "Unsigned always." [LINES:3-21]
 - All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]
 - Nine Faults is Zizzik's rite: the clan breaks a machine that it has just found. Zizzik gains and Rekko loses. [OWNER:171] [OWNER:172]
@@ -74,7 +76,6 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
 - His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:145-147]
 - PROPOSED (halted, the same): the ship is his body. Old builder parts heal it, and then he remembers more. He wishes for the old core back, and the game shows only the wish. [WILL:8] [WILL:12-13]
-- PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:131-133]
 - As the ship nears the gate he seems to grow more confident, which makes even the player doubt that road, only after it is too late (`the_story.md`, "The gate"). [GWORDS:5]
 - He varies what he calls the Jawa: "strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time." [NAMES:3-4]
 - His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:77-78]
@@ -100,6 +101,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | VGODS | `/home/mandrake/hansolo/concepts/GameText/voices/gods.md` |
 | VNARR | `/home/mandrake/hansolo/concepts/GameText/voices/narrator.md` |
 | RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
+| SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
 | CVOICE | `/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md` |
 | WARLAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | SHRINE | `/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md` |

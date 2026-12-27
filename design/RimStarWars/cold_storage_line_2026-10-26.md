@@ -226,6 +226,27 @@ food def needs no mod; the symbols need Cuisine and Cold Storage. The RUT on/off
 - **Blast-chill.** Without a full encasing, the press flash-chills ingredients. Carbonite 'n' Cream Pie
   **requires** this (§5).
 
+### 4.3b The carbon freezing chamber as a great part of the ship (CONCEPT NOTE, 2026-12-26; nothing is built from it)
+
+The mod is on hold until the design pass with the user, so this is a note for that pass and no order to build.
+
+- **His words** (question card, 2026-12-26), on a carbon freezing chamber as a great part of the ship: it *"was always
+  intended to include in Cold Storage mod."* So the part is kept, and its home is here and not in a mod of the ship.
+- **What a great part is.** Few and huge. Three fit in the open middle of the ship, and more make the ship bigger. A great
+  part comes aboard in one of two ways: the ship lands around it, or droids carry it in still-huge pieces. The list of what
+  he kept and refused, with his reasons: `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_KEPT_AND_REFUSED.md`.
+- **What exists.** The 2x2 press of §4.3 freezes food only. The large chamber that freezes a person, a prisoner or a full
+  stack has a design that he approved: `design/Jawa/carbonite_trophy_mod.md`. No part of that chamber is built.
+- **What it lets the player do that he cannot do today:** keep a living enemy as a slab with no power and no upkeep, for
+  years, and carry, show or sell it. The press and the stasis chambers of this page do none of that.
+- **Open, and his.** The approved design lets the clan build the chamber by hand. As a great part it is taken from others:
+  "Big modern stuff taken from modern Star Wars races". GUESS until he answers: there is one great chamber, taken and never
+  built; the press stays a thing to build.
+- **The Stasis Room**, kept the same evening, is an ancient great part: a room in which, with its door shut, *"no time moves. At
+  all. For anything."* He said of it, beside the stasis food store: *"We had already intended to make a Stasis-based ancient
+  food storage device. I like this better, though."* He did not say that the small casket and vault of §4.2 go. They stay as
+  they are until he does.
+
 ### 4.4 The strange seals (Sealed mode; RM inventions)
 
 | Method | Station | Input | Size | Power | Gate | Behaviour | Home |

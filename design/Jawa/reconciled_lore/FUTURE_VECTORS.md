@@ -42,8 +42,8 @@ simulation produces Star Wars-shaped stories on its own.
 - **The Desert Below / Shipwreck Archaeology** — persistent subterranean
   layers; buried settlements; planetary deep history (the vaults already point
   down).
-- **Holo-Deception** — projection and tactical misdirection; ties to the ghost
-  layer the ship already carries.
+- **Holo-Deception** — projection and tactical misdirection. (It no longer ties to a
+  ghost layer: "No ghosts at all", his card of 2026-12-26.)
 - **Legend Generation / Recurring Characters / Cinematic Failure** — the
   Inhabited mod's memory layer is the substrate these want.
 

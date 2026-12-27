@@ -1,6 +1,6 @@
 # The ways to win, and the ways off the planet
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED unless it says PROPOSED. The section "How his word stands on each way" says which ways rest on quoted words and which on his ruling as an agent wrote it down. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED unless it says PROPOSED. The section "How his word stands on each way" says which ways rest on quoted words and which on his ruling as an agent wrote it down. Other pages: `INDEX.md`.
 
 ## The rule
 
@@ -38,8 +38,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## The builders' drive from the War Lab
 
 - What the clan does: it goes down into the War Lab and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_road_to_the_war_lab.md`. [OWNER:410]
-- Archon now sends the crew in itself, to destroy the lab (his words of 2026-12-26). In his words of 2026-10-12 to go in was to defy it. Whether to take the drive still defies it is OPEN. [LAB:34] [OWNER:410]
-- What it costs: the strike on the lab from outside, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]
+- Archon's wish is that the crew destroys the lab with its bomb, and the drive with it. The ship itself finds the drive just before the drop, so a crew that goes for it keeps the bomb and opens the ice in another way (his words and cards of 2026-12-26). [LAB:70] [LAB:72]
+- What it costs: the clean end of the lab, and the world. To take the drive "starts the walking cycle for the enemy causing the release on the world but allowing the players to leave" ("walking" is read as waking; 2026-12-26). [LAB:69]
 - How it ends: the ship can "finally leave the planet". What the player sees then is not ruled. [OWNER:410]
 
 ## The gate
@@ -72,7 +72,9 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## Great events that are no way to win
 
-- The Reclamation, the Cathedral's strike on the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]
+- The Reclamation, the destruction of the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]
+- A crew that destroys the War Lab with Archon's bomb has no star drive: they "blow it up cleanly and stay trapped", or leave by the gate, "the strange portal in the asteroids" (2026-12-26). [LAB:69]
+- OPEN: whether "stay trapped" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]
 - To help the Rebellion wins nothing here: "they lost, that's it". [QWORDS:45-46]
 - The sister ship doubles the clan's ship. It carries no drive that leaves the planet (`the_ship.md`, "The sister ship"). [SISTER:7-8]
 

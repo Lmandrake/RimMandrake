@@ -21,13 +21,20 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md"
    ]
+  },
+  {
+   "at": "2026-12-27T04:45:31Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
+    "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
+   ]
   }
  ],
  "statements": [
   {
-   "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:156-157]",
+   "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:161-162]",
    "sources": {
-    "SHIP:156-157": {
+    "SHIP:161-162": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "The Jawa CLANS stole the **sandcrawlers** from the collapsed silicax oxalate",
@@ -37,9 +44,9 @@
    }
   },
   {
-   "statement": "Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:157-160]",
+   "statement": "Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:162-165]",
    "sources": {
-    "SHIP:157-160": {
+    "SHIP:162-165": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "mining holdings — the founding wealth of the Jawa as a people. Much later, the",
@@ -280,7 +287,7 @@
    }
   },
   {
-   "statement": "**The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. If the clan survives, the ancients become neutral for good. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269]",
+   "statement": "**The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. The two allies turn on each other in the battle, and that gives the ship its chance to escape; the clan takes a side by whom it shoots at, or flees (2026-12-26). If the clan survives, the ancients become neutral for good. `deep_history.md`, \"The Reclamation\", has the whole. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269] [RECL:6-7]",
    "sources": {
     "ARCS:31-36": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -297,6 +304,13 @@
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 13 (what starts the Reclamation):** when enough ancients are woken (a count; the number is owed tuning). Decision taken by question card. Replaces the built \"45 days after refusal\" trigger."
+     ]
+    },
+    "RECL:6-7": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **How does the player choose a side in the last battle?** (He passed over one Jawa who walks across the field, a letter with buttons, and \"only by whom you shoot\".) \"The players are Jawa. They should do no such brave walk across a battlefield. It's more like who they start shooting at. They can also simply flee and ally with none.\"",
+      "- **Why does the alliance of the war children and the Helix break, before the player's eyes?** (He passed over the changed bodies, the quarrel over loot, and cold betrayal.) \"The Rakatan do not consider the Helix equal partners. The Helix want access to the ship, the Rakatan simply \"own\" it already and are willing to tolerate the Helix's continued cooperation. The Helix demand that Archon reveal the secrets of access to the ancient technology and its remaining ruins, and in response Archon exposes that they have willingly injected themselves with a false genetic legacy that is a theft of blood, not a true relationship. The Rakatan are so disgusted by this they vow the Helix will never be given access to Rakatan tech. In return, the Helixians speak that if the Rakatan do not reveal their information, they would be forced to instead adjust their alliance with the lessons of the Assailant weapon... they think they are being clever by showing that they have a choice of side. But the Rakatan are so nauseated and filled with vile rage at the thought the Helix would even CONSIDER such an alliance or willing use of their twisted genetic methods that they open fire on the Helixians, and the two sides begin fighting. It is this that saves the ship and gives it a chance to escape properly. The ship & Archon are essentially \"on the same side\" during this interaction, with Archon only \"present\" through its comm relays of the shifting bolts on the hull surface.\""
      ]
     }
    }
@@ -579,7 +593,7 @@
    }
   },
   {
-   "statement": "The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab. Archon never held that key. [CARDS:257] [LAB:34]",
+   "statement": "The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69]",
    "sources": {
     "CARDS:257": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -591,6 +605,13 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "LAB:68-69": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what it means to confront the military mind in the Spire. Picked: it judges them while the fire climbs. No guards. A truth, a lie or a claim of rank can each win.",
+      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
      ]
     }
    }
@@ -726,15 +747,19 @@
    }
   },
   {
-   "statement": "The lab can be destroyed by the ship's strike from outside or by a crew that goes in. The strike and the descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of the ways off the planet (`ways_to_win.md`). Whether to take it still defies Archon is open since 2026-12-26. [ARCS:82-85] [OWNER:410] [LAB:34]",
+   "statement": "Archon's bomb destroys the lab completely, from outside, and that is Archon's wish. The reason to go in instead is an ancient Rakatan hyperdrive that fits the Utinni; the ship itself finds it, just before the bomb would fall. To take it wakes the enemy and lets it out into the world, and lets the crew leave the planet (`ways_to_win.md`). [LAB:69-70] [LAB:72] [OWNER:410]",
    "sources": {
-    "ARCS:82-85": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+    "LAB:69-70": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "  mid-combat with the Rakatan experiments, and the Rust Cathedral wants the",
-      "  Cradle to strike them. The strike and the player's dive are either/or; the",
-      "  reason to go in is an ancient Rakatan hyperdrive that fits the Utinni [owner",
-      "  2026-10-12] (canon.yml `assailant_reveal_arc` `site_src`,"
+      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)",
+      "- Asked if the strike of the ship's great weapon on the War Lab stays as an ending: \"You are right. The bomb should destroy the place completely and is the wish of archon. It only after they also learn the star drive is there from scans in the utinni itself.\""
+     ]
+    },
+    "LAB:72": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked how the bomb and the War Lab's door fit together. Picked: \"The scan comes just before the drop\". With the bomb ready, the ship finds the star drive below. The crew drops the bomb (the lab is destroyed, and the crew stays for ever or leaves by the portal), or keeps it and opens the ice with the Sarlacc's core to go in."
      ]
     },
     "OWNER:410": {
@@ -742,33 +767,39 @@
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
      ]
-    },
-    "LAB:34": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
-     "text": [
-      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
-     ]
     }
    }
   },
   {
-   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" What a crew may do with one that wakes is open: \"We need to do design about this.\" [OWNER:13405]",
+   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" They can be killed, but are \"ridiculously strong\". What else a crew may do with one that wakes is open: \"We need to do design about this.\" [OWNER:13405] [RECL:8]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"byCard\":\"Woken maker → We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the file that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?\",\"header\":\"Woken maker\",\"answer\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"picked\":[],\"his_words\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"others\":[\"Nothing: the cold retakes them (Recommended)\",\"One can be kept alive\"]}]},\"ts\":\"2026-12-25T04:17:54Z\",\"tsn\":1798172274228234529}"
      ]
+    },
+    "RECL:8": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **What can stop a maker in a fight?** (He passed over an ion hit that opens its armour, only heavy weapons, and nothing that the crew carries.) \"They are not meant to be invulnerable, but they are ridiculously strong. The Empire is still a powerful enemy in the game without much moral ambiguity. The Assailant is the demonic evil that is all-consuming and unrepentently hideous. The Rakatans are somewhere between the two, seen also as self-limiting with their arrogance and xenophobia and all-consuming hatred of the Assailant actions against them.\""
+     ]
     }
    }
   },
   {
-   "statement": "In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]",
+   "statement": "In the lab the player decides what to do with the specimens. Then a breakout begins. His older words then give a chance to recover or to fail; since 2026-12-26 a crew that takes the drive causes \"the release on the world\". [CARDS:248] [LAB:69]",
    "sources": {
     "CARDS:248": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
+     ]
+    },
+    "LAB:69": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
      ]
     }
    }
@@ -865,12 +896,24 @@
    }
   },
   {
-   "statement": "Several ways open the Chill: Archon's bomb and the core of the dead Sarlacc, which leave a huge crater; the Helix's oxygen bomb; a drilled shaft that spares the garden; and the Empire. `the_road_to_the_war_lab.md` has each, and the other use of Archon's bomb. [LAB:34] [ROUTES:22-32]",
+   "statement": "Several ways open the Chill to go in: the core of the dead Sarlacc, which leaves a huge crater; the Helix's small oxygen bomb; a shaft of the Junkers or of the Deepwater people, which spares the garden; and the Empire. Archon's bomb leaves a huge crater too, and no lab. `the_road_to_the_war_lab.md` has each, and the other use of Archon's bomb. [LAB:34] [LAB:70] [LAB:73] [ROUTES:22-32]",
    "sources": {
     "LAB:34": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "LAB:70": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if the strike of the ship's great weapon on the War Lab stays as an ending: \"You are right. The bomb should destroy the place completely and is the wish of archon. It only after they also learn the star drive is there from scans in the utinni itself.\""
+     ]
+    },
+    "LAB:73": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if the ways that spare the garden stay in the game. Picked: all three stay (the Junkers' shaft, the Deepwater people's shaft, a small Helix bomb that scars one part)."
      ]
     },
     "ROUTES:22-32": {
@@ -1061,7 +1104,7 @@
    }
   },
   {
-   "statement": "The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew \"must confront the military-mind that remains there with the access key\" (his words of 2026-12-26, in place of the older machine that does not care who holds them). [ARCS:96-98] [LAB:34]",
+   "statement": "The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew \"must confront the military-mind that remains there with the access key\" (his words of 2026-12-26, in place of the older machine that does not care who holds them). It judges them, and a truth, a lie or a claim of rank can each win. [ARCS:96-98] [LAB:34] [LAB:68]",
    "sources": {
     "ARCS:96-98": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -1075,6 +1118,12 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "LAB:68": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what it means to confront the military mind in the Spire. Picked: it judges them while the fire climbs. No guards. A truth, a lie or a claim of rank can each win."
      ]
     }
    }
@@ -1139,7 +1188,7 @@
      "text": [
       "# The Spire is the Forge's Tall Tower: what the design and the code must change",
       "",
-      "> **Changed by his words of the evening of 2026-12-26** (`ANSWERS.md`, `DESTROY_THE_WARLAB.md`): Archon gives the crew access codes to the Spire when they agree to destroy the War Lab; the key of the War Lab is held by the **military mind** that remains in the Spire, and the crew must confront it; a casket with an original is **refused by the ship at a distance**. Those pages beat this one.",
+      "> **Changed by his words of the evening of 2026-12-26** (`ANSWERS.md`, `DESTROY_THE_WARLAB.md`): Archon gives the crew access codes to the Spire when they agree to destroy the War Lab; the key of the War Lab is held by the **military mind** that remains in the Spire, and the crew must confront it; a casket with an original is **refused by the ship at a distance**. The military mind **judges** the crew while the fire climbs (a truth, a lie or a claim of rank can each win). Archon's bomb **destroys the lab completely**; whoever takes the star drive lets the enemy out. Those pages beat this one.",
       "",
       "> **VOID, his words of 2026-12-24, 8:06 PM PST (`ANSWERS.md`):** War Lab builders whom the cold simply takes again (they are first-generation Rakatans: \"Hostile. Powerful. Hateful.\"). Read `../ShipRestoration/START.md` for what the ship is.",
       "",

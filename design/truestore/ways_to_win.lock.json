@@ -348,35 +348,29 @@
    }
   },
   {
-   "statement": "Archon now sends the crew in itself, to destroy the lab (his words of 2026-12-26). In his words of 2026-10-12 to go in was to defy it. Whether to take the drive still defies it is OPEN. [LAB:34] [OWNER:410]",
+   "statement": "Archon's wish is that the crew destroys the lab with its bomb, and the drive with it. The ship itself finds the drive just before the drop, so a crew that goes for it keeps the bomb and opens the ice in another way (his words and cards of 2026-12-26). [LAB:70] [LAB:72]",
    "sources": {
-    "LAB:34": {
+    "LAB:70": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+      "- Asked if the strike of the ship's great weapon on the War Lab stays as an ending: \"You are right. The bomb should destroy the place completely and is the wish of archon. It only after they also learn the star drive is there from scans in the utinni itself.\""
      ]
     },
-    "OWNER:410": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+    "LAB:72": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+      "- Asked how the bomb and the War Lab's door fit together. Picked: \"The scan comes just before the drop\". With the bomb ready, the ship finds the star drive below. The crew drops the bomb (the lab is destroyed, and the crew stays for ever or leaves by the portal), or keeps it and opens the ice with the Sarlacc's core to go in."
      ]
     }
    }
   },
   {
-   "statement": "What it costs: the strike on the lab from outside, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]",
+   "statement": "What it costs: the clean end of the lab, and the world. To take the drive \"starts the walking cycle for the enemy causing the release on the world but allowing the players to leave\" (\"walking\" is read as waking; 2026-12-26). [LAB:69]",
    "sources": {
-    "OWNER:410": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+    "LAB:69": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
-     ]
-    },
-    "CARDS:248": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
-     "text": [
-      "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
+      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
      ]
     }
    }
@@ -582,7 +576,7 @@
    }
   },
   {
-   "statement": "The Reclamation, the Cathedral's strike on the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]",
+   "statement": "The Reclamation, the destruction of the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
@@ -590,6 +584,34 @@
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
       "shape. The authored endings are the ways to win: many, each one listed in"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew that destroys the War Lab with Archon's bomb has no star drive: they \"blow it up cleanly and stay trapped\", or leave by the gate, \"the strange portal in the asteroids\" (2026-12-26). [LAB:69]",
+   "sources": {
+    "LAB:69": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether \"stay trapped\" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]",
+   "sources": {
+    "LAB:69": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
+     ]
+    },
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
     }
    }

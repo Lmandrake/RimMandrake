@@ -706,9 +706,9 @@
    }
   },
   {
-   "statement": "Factories and grav technology are researched only through quests. [ARCS:156-157]",
+   "statement": "Factories and grav technology are researched only through quests. [ARCS:158-159]",
    "sources": {
-    "ARCS:156-157": {
+    "ARCS:158-159": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "research unlocks nothing since the turret cuts. Configurable Techprints keeps",
@@ -835,6 +835,28 @@
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Emitters, and the ancient Great Things of the ship, run on Power Cubes: \"there is a second economy then of how many you have and what needs what.\" (Card of 2026-12-26) [SHIPANSWERS:38]",
+   "sources": {
+    "SHIPANSWERS:38": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "15. **What do the Shaping, the Silver Cast and the Heavy Hour run on?** (He passed over a pause in the healing, a special part for each, and electricity from the ship.) \"I like this. They run off the Power Cubes (see Rakatan Tech) that supply the emitters, and yes there is a second economy then of how many you have and what needs what.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The big settlement guns that peoples could give the ship wait for the work on arms: \"Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech\". (Card of 2026-12-26) [SHIPANSWERS:39]",
+   "sources": {
+    "SHIPANSWERS:39": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "16. **The six plain big guns of six peoples?** \"Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech\""
      ]
     }
    }
@@ -990,6 +1012,35 @@
      "file": "design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "- **Debuff on thawed pawns (`SWC_HibernationSickness`):** reduces functionality for **~half a day**, **blinds** them, and causes **disorientation** for the duration. Self-healing. Blocks thaw-for-instant-combat cheese; canon Han-Solo nod."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A carbon freezing chamber is one of the great parts that he kept for the ship, and its home is the Cold Storage mod: it \"was always intended to include in Cold Storage mod.\" (Card of 2026-12-26) [SHIPANSWERS:27]",
+   "sources": {
+    "SHIPANSWERS:27": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "8. **Modern great parts, second round ((1) tractor beam from a Star Destroyer, (2) planetary ion cannon, (3) carbon freezing chamber, (4) droid foundry).** He kept the first three and refused the fourth: \"(1) should actually be more useful against ground targets. Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely. (2) causes the crash as indicated and immediately raises Imperial heat to max. (3) was always intended to include in Cold Storage mod. (4) should not be included for the player.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: how the clan gets the chamber. The design of 2026-08-06 lets the clan build it by hand; as a great part it is taken from others. [CARBON:158-159] [SHIPANSWERS:27]",
+   "sources": {
+    "CARBON:158-159": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "## Station: **Class 3 Carbon Freezing Chamber** (`SWC_CarboniteChamber`)",
+      "- Diegetic name is now fixed: **\"Class 3 Carbon Freezing Chamber.\"**"
+     ]
+    },
+    "SHIPANSWERS:27": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "8. **Modern great parts, second round ((1) tractor beam from a Star Destroyer, (2) planetary ion cannon, (3) carbon freezing chamber, (4) droid foundry).** He kept the first three and refused the fourth: \"(1) should actually be more useful against ground targets. Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely. (2) causes the crash as indicated and immediately raises Imperial heat to max. (3) was always intended to include in Cold Storage mod. (4) should not be included for the player.\""
      ]
     }
    }

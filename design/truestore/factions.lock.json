@@ -18,6 +18,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/Factions/VISION.md"
    ]
+  },
+  {
+   "at": "2026-12-27T04:45:31Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/04_factions.md"
+   ]
   }
  ],
  "statements": [
@@ -756,6 +762,17 @@
    }
   },
   {
+   "statement": "They can give the ship a Great Thing, the Great Shade. \"Tuskens will also come to trade with \"one so mighty\" but the quest to obtain it is difficult indeed.\" (Card of 2026-12-26) [SHIPANSWERS:37]",
+   "sources": {
+    "SHIPANSWERS:37": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "14. **Which Great Things from the peoples (the Great Shade, the Well-Maker, the Continuity Vault)?** He kept the Great Shade of the Tusken: \"Make (1) even more special. Tuskens will also come to trade with \"one so mighty\" but the quest to obtain it is difficult indeed.\" He did not choose the other two, and gave no reason."
+     ]
+    }
+   }
+  },
+  {
    "statement": "A Tusken is never unmasked: \"Do not allow the players to \"unmask\" the Tusken Raiders at all. Leaves the mystery intact.\" [PWORDS:17]",
    "sources": {
     "PWORDS:17": {
@@ -1037,15 +1054,21 @@
    }
   },
   {
-   "statement": "Refused by the woken Rakata, they turn, after the Reclamation fails, to what destroyed the Rakata: \"If you will not share your wisdom and power, then I will learn from what destroyed you.\" [FACTIONS:150-153]",
+   "statement": "Refused by the woken Rakata in the battle for the ship, they threaten to turn to what destroyed the Rakata: \"If you will not share your wisdom and power, then I will learn from what destroyed you.\" The Rakatans open fire on them for it, and the alliance is over (2026-12-26; `deep_history.md`, \"The Reclamation\"). [FACTIONS:150-153] [RECL:7]",
    "sources": {
     "FACTIONS:150-153": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "denied, distant grandchildren** — and the rejection is the wound that turns",
-      "them, after the Reclamation fails, to the Assailants' residue in so many",
+      "them, in the battle of the Reclamation (owner 2026-12-26; before that date: after it fails), to the Assailants' residue in so many",
       "words: *\"If you will not share your wisdom and power, then I will learn from",
       "what destroyed you.\"* They buy every antiquity offered, paying MORE for"
+     ]
+    },
+    "RECL:7": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **Why does the alliance of the war children and the Helix break, before the player's eyes?** (He passed over the changed bodies, the quarrel over loot, and cold betrayal.) \"The Rakatan do not consider the Helix equal partners. The Helix want access to the ship, the Rakatan simply \"own\" it already and are willing to tolerate the Helix's continued cooperation. The Helix demand that Archon reveal the secrets of access to the ancient technology and its remaining ruins, and in response Archon exposes that they have willingly injected themselves with a false genetic legacy that is a theft of blood, not a true relationship. The Rakatan are so disgusted by this they vow the Helix will never be given access to Rakatan tech. In return, the Helixians speak that if the Rakatan do not reveal their information, they would be forced to instead adjust their alliance with the lessons of the Assailant weapon... they think they are being clever by showing that they have a choice of side. But the Rakatan are so nauseated and filled with vile rage at the thought the Helix would even CONSIDER such an alliance or willing use of their twisted genetic methods that they open fire on the Helixians, and the two sides begin fighting. It is this that saves the ship and gives it a chance to escape properly. The ship & Archon are essentially \"on the same side\" during this interaction, with Archon only \"present\" through its comm relays of the shifting bolts on the hull surface.\""
      ]
     }
    }

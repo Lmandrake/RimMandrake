@@ -12,6 +12,7 @@ What is true now, on 2026-12-26. The page was begun again after his words of 202
 - Its old masters called it the Cradle, "Kolyska in their long dead tongue". The Narrator knows that name. [CANON:1835-1844]
 - To the Rakatans it is one of their colonizer ships. A woken war child, once he can be spoken with, asks "why are you flying around one of our ancient colonizer ships?" The original makers would say: "Thieves who have stolen our vessel, surrender as slaves or be destroyed." [SAID:1636]
 - The woken war children come back at last to take the Utinni "as a vestige of their former power in this new world", with the Helix as temporary allies. It is a four-way conflict, and it comes after the Rust Cathedral has learned to talk through the Utinni. `deep_history.md`, "The Reclamation", has the whole. [SAID:1638] [SAID:1640] [SAID:1642]
+- In that battle "The ship & Archon are essentially "on the same side"". The two allies fall out over the truth that Archon tells, and that "saves the ship and gives it a chance to escape properly". (Card of 2026-12-26) [RECL:7]
 - OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were "The SHIP was terraforming". His words of 2026-12-24 are "factory ship" (8:06 PM) and "ancient colonizer ships" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]
 - BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]
 - PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]
@@ -24,7 +25,7 @@ What is true now, on 2026-12-26. The page was begun again after his words of 202
 - "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1957-1963]
 - The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]
 - The ship can "feel" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]
-- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2201-2206]
+- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2213-2218]
 - PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]
 - PROPOSED: a talk with the ship is a talk with whoever answered; ask twice and another god may answer. "The Cradle-Mind" is the crew's name for the thing in the walls. [SHIP:35-41]
 - PROPOSED: each god wants to grow into the ship as his own body: one hull, nine claimants. [SHIP:44-45]
@@ -46,7 +47,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 
 ## The factory, its pieces and their repair
 
-- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2133-2135]
+- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2145-2147]
 - To repair broken machinery "to its glory" is "MUCH easier than building from scratch, and about all the Jawa can do". [OWNER:10289]
 - A machine is found, brought to a safe place, studied, and then repaired in steps: wrecked, kludged, refurbished. Original is never reached again. [OWNER:10296]
 - Refurbishment needs Ancient Components, "a truly scarce and valuable resource", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:82]
@@ -54,8 +55,8 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Wrecked machine versions of ancient factories can be taken from the Rust Cathedral and put on the ship, as rare valuables, at the risk of angering the Hum. [SAID:1277]
 - The ship "only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair." The words of 2026-12-24 add systems that were perhaps not there at first. The ship mends those of the makers and leaves modern ones to the crew. Whether it wants them is open. [OWNER:140] [OWNER:13403] [ANSWERS:12-13]
 - The factory ship can perhaps forge some of the great metals itself. [OWNER:252]
-- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2138-2140] [ANSWERS:11]
-- PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2141-2142]
+- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2150-2152] [ANSWERS:11]
+- PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2153-2154]
 - There are two kinds of great part: "Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored." The furnace and the hiding device that an agent proposed are out: "I cannot accept either of the two proposed". (Card of the evening of 2026-12-26) [ANSWERS:19]
 - Old hull is treasure: "finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game." Until then "the ship's repair can be crafted at first as a make-shift stop-gap". (The same evening) [ANSWERS:17]
 - Three modern great parts are kept: a tractor beam from a Star Destroyer, a planetary ion cannon and a carbon freezing chamber. The tractor beam works on the ground: "Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely." The ion cannon "causes the crash as indicated and immediately raises Imperial heat to max." The chamber "was always intended to include in Cold Storage mod." A droid foundry "should not be included for the player." (Card of the evening of 2026-12-26) [ANSWERS:27]
@@ -63,9 +64,13 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - An ancient great part is installed on the ship and works in the makers' manner: he asks for "what could be installed ON the ship and do something with its power more coherently akin to what the ancients do", and refuses ideas that "move ancient planet tech to do something" (the Great Mirror, the Breath, the Mason, the Shepherd). (The same evening) [ANSWERS:28]
 - Each people has a Great Thing: "at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements". (The same evening) [ANSWERS:28]
 - The Stasis Room is a kept ancient great part: "a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing." The Table and the Twin Doors of that round were not kept. (The same evening) [ANSWERS:29]
+- Kept later the same evening: three ancient ones that sit in the ship itself, the Shaping (old hull walls and doors move on command), the Silver Cast (a silver dome, thrown over a patch of ground, in which no time passes) and the Heavy Hour (for an hour everything outside the ring weighs three times as much). "They run off the Power Cubes (see Rakatan Tech) that supply the emitters". (Cards of 2026-12-26) [ANSWERS:36] [ANSWERS:38]
+- Kept from a people: the Great Shade of the Tusken, a krayt hide that shades the whole court. "Tuskens will also come to trade with "one so mighty" but the quest to obtain it is difficult indeed." (Card of 2026-12-26) [ANSWERS:37]
+- The plain big guns of the peoples wait: "Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech". (Card of 2026-12-26) [ANSWERS:39]
+- PROPOSED (an agent's sentence, drawn from his reasons): a great part must let the player do what he cannot do today, and must not be a thing that he can simply build. [KEPT:8]
 - A great part comes aboard in one of two ways: "Depends on the part, but (1) for many (it must be prepared in a place capable of doing this), while others can be disassembled and reassembled into still-huge parts and carried by haulder droids". (1) is: the ship lands around it. (The same evening) [ANSWERS:31]
 - DELEGATED (his pick of a card option on the evening of 2026-12-26, with no words of his own): three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. [ANSWERS:30]
-- OPEN, his to design: which further great parts there are. Proposals for his talk, 21 modern and 7 ancient, are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; that paper replaces `GREAT_PARTS_TALK.md`. [ANSWERS:32]
+- OPEN, his to design: which further great parts there are. The open proposals are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; the kept and the refused, with his reasons, are in `GREAT_PARTS_KEPT_AND_REFUSED.md` beside it. Read that page before proposing one. [ANSWERS:32]
 - OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]
 
 ## Its metal and the emitters (his words of 2026-12-25 and 2026-12-26)
@@ -79,12 +84,14 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship's own repair is a thing of the late game: "this self-repair capability comes late, it's not an early part of the experience." The first small emitter may come sooner, "just to get the player used to it". [ARCHO:267-268] [ANSWERS:17]
 - The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: "It can heal rakatan tech only not modern stuff." And that evening: "Never works on "modern" technology or base elements like stone or wooden walls." Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13] [ANSWERS:17]
 - BUILT: the one rule "am I inside an emitter's field" stands in shared code (Creature Behaviors), and it answers no, because no emitter is built. The pattern hull of the Rust Cathedral mod asks it, so that hull does not heal. The copy in the mod's run folder has the same rule since the evening of 2026-12-26; the build that waits for his walk is older and still heals. [FIELD:8-10] [HULL:7-10]
-- OPEN, his to design: how many cells one emitter fills (he wrote "(x)"), what it looks like, how far its field reaches at each step, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]
+- The emitters run on Power Cubes, and the ancient Great Things run on the same cubes: "there is a second economy then of how many you have and what needs what." (Card of 2026-12-26) [ANSWERS:38]
+- PROPOSED: the Power Cube is the Rakata energy cube of our list of Rakatan technology, a small bronze block with yellow lamps whose energy only Rakatan technology can draw. [RTECH:39-45]
+- OPEN, his to design: how many cells one emitter fills (he wrote "(x)"), what it looks like, how far its field reaches at each step, and how many cubes it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]
 
 ## What the ship remembers
 
 - The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1957-1963]
-- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2111-2122]
+- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2123-2134]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
 - When an old piece comes aboard, the Narrator gives "A feeling, a habit, the facts of what this is, and warnings of how it might go wrong." (Card of the evening of 2026-12-26) Nobody writes an event of the ship's past for it. [ANSWERS:21-22] [OWNER:13403]
 - PROPOSED (a written default that was not put to him): a memory, when it returns, is a page in a book with torn edges and no count, and no sealed part of the hull opens with it. [SWORDS:149-151]
@@ -158,4 +165,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | FIELD | `src/RimMandrake/CreatureBehaviors/Source/RM_EmitterField.cs` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
 | CVOICE | `/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md` |
+| RTECH | `design/RimStarWars/canon_references/rakata/technology/HARVEST.md` |
+| KEPT | `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_KEPT_AND_REFUSED.md` |
+| RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |

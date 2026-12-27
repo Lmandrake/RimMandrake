@@ -62,6 +62,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]
 - Only Star Wars peoples are among them. [FWORDS:133-134]
 - Their weapons are almost entirely gaffi sticks and cycler rifles, with a few scavenged blasters and ion weapons, which are rare. [PWORDS:16]
+- They can give the ship a Great Thing, the Great Shade. "Tuskens will also come to trade with "one so mighty" but the quest to obtain it is difficult indeed." (Card of 2026-12-26) [SHIPANSWERS:37]
 - A Tusken is never unmasked: "Do not allow the players to "unmask" the Tusken Raiders at all. Leaves the mystery intact." [PWORDS:17]
 
 ## The Free Droid Enclaves
@@ -97,7 +98,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## The Ascendant Helix
 
 - A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]
-- Refused by the woken Rakata, they turn, after the Reclamation fails, to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." [FACTIONS:150-153]
+- Refused by the woken Rakata in the battle for the ship, they threaten to turn to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." The Rakatans open fire on them for it, and the alliance is over (2026-12-26; `deep_history.md`, "The Reclamation"). [FACTIONS:150-153] [RECL:7]
 - Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
 - At the Ashfall Research Base, which is inside the Spire, they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]
@@ -176,6 +177,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
 | SEATS | `world/_final/live_settlements.csv` |
 | FANSWERS | `/home/mandrake/hansolo/concepts/Factions/ANSWERS.md` |
+| SHIPANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
+| RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | INHABITEDANSWERS | `/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md` |
 | TUSKEN | `design/RimStarWars/canon_references/tusken_raider/description.md` |
 | FVISION | `/home/mandrake/hansolo/concepts/Factions/VISION.md` |

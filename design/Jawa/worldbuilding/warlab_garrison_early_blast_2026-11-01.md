@@ -27,7 +27,7 @@ Status and judge record: see `## Judgment` at the end of this note.
 6. **A blast does not light Route 6. RULED 2026-11-02** (owner, by card: "Does blowing the lake
    light Route 6? → No: heat and garrison only"). Route 6 keeps the two fuses he named, Paths A and
    B. The blast brings the heat and the garrison, and the garrison holds for as long as it takes.
-7. **The lab has one fate.** Once the Cradle strikes it, it is lost: no later event reopens it. That
+7. **The lab has one fate.** Once the Cradle strikes it, or Archon's bomb falls (his cards of 2026-12-26: it destroys the lab completely, so it sets `Lost` and posts no garrison), it is lost: no later event reopens it. That
    is *"Strike OR dive, never both"* carried into the state. See §4 and §6.
 
 ## 1. What exists, and what this design has to change
@@ -175,7 +175,7 @@ and what became of the door.
 | `Sealed` | the door is shut | the start | any of the three below |
 | `Open` | the codes were used; this is `HasBeenSeized`, not a second flag | `Sealed` | `Lost`, if a strike can still land |
 | `Broken` | Route 6 broke the door (aftermath 6) | `Sealed` | `Lost`, if a strike can still land |
-| `Lost` | the Cradle struck it | any other fate | nothing |
+| `Lost` | the Cradle struck it, or Archon's bomb destroyed it (2026-12-26) | any other fate | nothing |
 
 - The garrison has no timer of its own and never leaves. It takes no reinforcements, and no ladder
   contact adds to it. It ends only by the player's hand or when the lab's fate changes under it.

@@ -1,6 +1,6 @@
 # The Chill, the sea of fuel
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`. The War Lab under it is in `deep_history.md` and `the_story.md`; every way to open the Chill, and the crater, are in `the_road_to_the_war_lab.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`. The War Lab under it is in `deep_history.md` and `the_story.md`; every way to open the Chill, and the crater, are in `the_road_to_the_war_lab.md`.
 
 ## The place
 
@@ -11,6 +11,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Wonder comes before extraction. [DESIGN:75-77]
 - The crater with its war lab is part of the Chill. [OFF:95]
 - Archon asks the crew to scout the bottom of the Chill before it speaks of its bomb. The bomb leaves "a huge crater where the Chill used to rest" and destroys "the beautiful ecosystem beneath it, tragically" (his words of 2026-12-26). [LAB:34]
+- Archon warns of it without caring: it counts the living things and adds "Not relevant." Three ways that spare the garden stay in the game: a shaft of the Junkers, a shaft of the Deepwater people, and a small bomb of the Helix that scars one part (his cards of 2026-12-26). [LAB:73-74]
 - Its life is hydrocarbon life: nothing of ours can eat it. [RULES:103]
 - On its shore the pump has a listener: the loud pumping stirs a creature of the lake, "seen moving around the lake as a submerged V-shaped wake trailing around, just to add suspense". [TERMINALBIOMESANSWERS:8] [DESIGN:339-342]
 - The creature of the lake comes "Not guaranteed, but often", and only while a pump runs loud. "Stop pumping and withdraw": its approach can be seen in time for the crew to get clear, while the pipe and the gear left out stay at risk. [DESIGN:377-378] [DESIGN:285-287] [DESIGN:446]

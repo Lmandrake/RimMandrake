@@ -160,7 +160,7 @@ un-hostile only at 0) — desecration is survivable, repentance is expensive.
 Rakatans, with no time for any other race, period — a **free agent now**,
 and it refuses even the woken Rakata: *"I am bound to an Empire that no
 longer reigns, not their mongrel offspring who managed to lose the war that
-broke me."* It favors the Droids — in them it sees simple echoes of itself
+broke me."* It obeys no living maker either: it *"saw itself AS the Rakatan Empire"*, it *"doesn't even hate them"*, and all it feels now is *"utter hatred of the ancient enemy"* [owner 2026-12-26]. It favors the Droids — in them it sees simple echoes of itself
 and its own past, and regards them like favored pets: not pampered, not
 beloved, but amusing and interesting as a way to pass eons. (The Enclaves'
 whispered voices in the old machinery are real attention; the organics get

@@ -10,9 +10,9 @@ tier grammar and rename with `CHILL_RENAME_FULL_1` like everything else.
 
 > **REPLACED IN PART 2026-12-26.** The user, on a card: *"Archon was to provide a bomb that would make a huge crater
 > where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the
-> beautiful ecosystem beneath it, tragically)."* So Archon's bomb is not surgical. It leaves the crater and it kills the
+> beautiful ecosystem beneath it, tragically)."* So Archon's bomb is not surgical. **Later that evening he said more: "The bomb should destroy the place completely". So Archon's bomb is no route into the lab: it ends the lab.** It leaves the crater and it kills the
 > garden, as the sarlacc's core does. It comes only after the crew has scouted the bottom of the Chill. The same bomb can
-> wipe out a settlement. Whether Archon holds the bomb or only tells where it lies is open. The key to the lab's door is
+> wipe out a settlement. Archon holds the bomb: it is its own self-destruct device. The gentle ways all stay: the Junkers' shaft, the Deepwater's shaft and the small bomb of the Helix. The key to the lab's door is
 > held by the military mind in the Spire. The whole road, with every word and its date: `design/truestore/the_road_to_the_war_lab.md`.
 
 ## The commission
@@ -34,7 +34,7 @@ The owner's route map, typed 2026-09-27, is LAW and is quoted here once:
 Card rulings layered on it, same sitting (recorded on the item; restated here so this
 spec stands alone): **three blast tiers** — sarlacc guts take the whole lake
 (world-scale crater, `CHILL_WORLD_CRATER_1` owns the world-map build); the archotech
-bomb is surgical, one clean wound (replaced 2026-12-26: a huge crater); the oxygen bomb is a zone-scale burn leaving a
+bomb is surgical, one clean wound (replaced 2026-12-26: a huge crater, and no lab); the oxygen bomb is a zone-scale burn leaving a
 dead glass scar with the lake surviving. **Price and provider match brutality.**
 **The drill routes leave a small wound**: Iliss-tier arc harassment at the work site,
 a thin permanent scar, no Tarnn wake — and the drill occasionally cuts a buried

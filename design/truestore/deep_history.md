@@ -61,25 +61,32 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:116-118]
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:120-122]
 - The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:239-241]
-- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1974-1978]
+- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1977-1981]
 - Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:242-244]
-- The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one is open, his to design. [OWNER:13405] [HIST:244-245]
+- The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one, beside fighting it, is open, his to design. [OWNER:13405] [HIST:244-245]
+- A maker can be killed: "They are not meant to be invulnerable, but they are ridiculously strong." The Rakatans stand between the Empire, a powerful enemy, and the Assailant, "the demonic evil". They are "self-limiting with their arrogance and xenophobia and all-consuming hatred of the Assailant actions against them" (his card of 2026-12-26). [RECL:8]
+- Archon obeys no maker. "It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire." The makers "have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that." It does not even hate them: they are "just another pathetic piece of history" (his card of 2026-12-26). [RECL:5]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
 
 ## The Reclamation: the war children come back for the ship
 
-- Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:2006-2012] [CANON:2020-2026]
-- It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2031-2035] [THAW:27]
-- If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:2003-2011]
-- The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:2008-2014]
-- The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2144-2150]
-- What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2144-2155]
-- The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2156-2159] [CANON:2023-2028]
-- Then comes the face-off. Refused, the Helix say: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." So the Helix turn to the residue of the Assailant. [CANON:2152-2155]
-- If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:2009-2013]
+- Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:2009-2015] [CANON:2023-2029]
+- It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2034-2038] [THAW:27]
+- If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:2006-2014]
+- The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:2011-2017]
+- The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2159-2165]
+- What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2159-2170]
+- The two are no equals. "The Helix want access to the ship, the Rakatan simply "own" it already" and tolerate the help of the Helix (his card of 2026-12-26). [RECL:7]
+- The alliance is temporary and breaks in the battle itself. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2171-2174] [CANON:2026-2031] [RECL:7]
+- How it breaks, in his order: the Helix demand that Archon reveal the way to the ancient technology and its ruins; Archon exposes that they injected themselves with "a false genetic legacy that is a theft of blood"; the Rakatans, disgusted, vow that the Helix will never have Rakatan technology; the Helix answer that they would then turn to the lessons of the Assailant weapon; the Rakatans open fire, and the two sides fight (his card of 2026-12-26). [RECL:7]
+- His line for the threat of the Helix: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." On 2026-09-04 it came after the battle; since 2026-12-26 it causes the shooting. [CANON:2167-2170] [RECL:7]
+- The break "saves the ship and gives it a chance to escape properly". The ship and Archon are "on the same side" here, and Archon is present only "through its comm relays of the shifting bolts on the hull surface" (his card of 2026-12-26). [RECL:7]
+- If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:2012-2016]
 - Afterwards the woken go to the Rust Cathedral, and it refuses them: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [ARCS:37-42]
-- The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2054-2056] [CANON:2060-2061]
-- It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2057-2061]
+- The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2057-2059] [CANON:2063-2064]
+- A side is chosen by "who they start shooting at". No Jawa walks across the battlefield to choose, and the clan "can also simply flee and ally with none" (his card of 2026-12-26). [RECL:6]
+- OPEN: whether the Helix may carry living war children away, whether the disgust of the Rakata is felt by everybody on the map, and whether a Jawa can surrender to a maker. [RECL:29]
+- It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2060-2064]
 - Built now, not yet as he ruled: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]
 - PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]
 
@@ -133,3 +140,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | CONTAGION | `/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md` |
 | FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |
+| RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |

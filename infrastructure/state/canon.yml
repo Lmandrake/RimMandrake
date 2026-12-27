@@ -1644,8 +1644,8 @@ assailant_reveal_arc:
     fits the Utinni and lets it leave the planet. Open parts (the cost of
     defiance, where the choice falls, what leaving means for an open-ended
     v1): dungeons_arc_spec.md §2.9. Owner, 2026-12-26, typed on a card: Archon
-    itself sends the crew in to destroy the lab, and its bomb leaves "a huge
-    crater where the Chill used to rest". What still defies it is open:
+    itself presses the crew to destroy the lab, and its bomb leaves "a huge
+    crater where the Chill used to rest"; later that evening, by card: "The bomb should destroy the place completely and is the wish of archon." and "Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids." So Archon's bomb is the clean end from outside, and to take the drive lets the enemy out. Open is whether the ship's own strike stays:
     design/truestore/the_road_to_the_war_lab.md
   breakout_ruled: true
   breakout_src: >
@@ -1656,7 +1656,7 @@ assailant_reveal_arc:
     reinfection spreads from the lake across the world over seasons, game
     continues harder." Builds on card 3 of 2026-10-10, typed: "Player decides
     what to do. Then there is the start of a breakout. Then a chance to
-    recover or fail."
+    recover or fail." Owner, 2026-12-26, by card: to go for the star drive causes "the release on the world" (strike_or_dive_src).
   breakout_design_src: >
     delegated:design (WARLAB_SPECIMENS_DESIGN_BREAKOUT_CHOICE, 2026-11-01), not
     ruled by him; PROVISIONAL. Full text: dungeons_arc_spec.md §2.10. Five
@@ -2016,7 +2016,7 @@ rakata:
     dominated-neutral after. The Helix hostility switch ends the Ascendant
     Ladder boon economy - a real price the player should see coming.
     Sequencing: the Helix's true-heart reveal (helix_lineage) fires AFTER
-    this event; the Cathedral's hatred of the Helix (rust_cathedral) dates
+    this event (replaced 2026-12-26: in its battle, reclamation_break_src); the Cathedral's hatred of the Helix (rust_cathedral) dates
     from their siding with the Assailants here.
   reclamation_motive_ruled: true
   reclamation_motive_src: >
@@ -2062,6 +2062,18 @@ rakata:
     through the utinni so its sentinels are not needed physically there to
     participate." So the four sides are the clan, the war children, the Helix
     and the Rust Cathedral, and the Cathedral takes part by voice.
+  reclamation_sides_ruled: true
+  reclamation_sides_src: >
+    Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked how the player chooses a side in that battle: "The players are Jawa. They should do no such brave walk across a battlefield. It's more like who they start shooting at. They can also simply flee and ally with none."
+  reclamation_break_ruled: true
+  reclamation_break_src: >
+    Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked why the alliance breaks: "The Rakatan do not consider the Helix equal partners. The Helix want access to the ship, the Rakatan simply "own" it already and are willing to tolerate the Helix's continued cooperation. The Helix demand that Archon reveal the secrets of access to the ancient technology and its remaining ruins, and in response Archon exposes that they have willingly injected themselves with a false genetic legacy that is a theft of blood, not a true relationship. The Rakatan are so disgusted by this they vow the Helix will never be given access to Rakatan tech. In return, the Helixians speak that if the Rakatan do not reveal their information, they would be forced to instead adjust their alliance with the lessons of the Assailant weapon... they think they are being clever by showing that they have a choice of side. But the Rakatan are so nauseated and filled with vile rage at the thought the Helix would even CONSIDER such an alliance or willing use of their twisted genetic methods that they open fire on the Helixians, and the two sides begin fighting. It is this that saves the ship and gives it a chance to escape properly. The ship & Archon are essentially "on the same side" during this interaction, with Archon only "present" through its comm relays of the shifting bolts on the hull surface."
+  makers_in_a_fight_ruled: true
+  makers_in_a_fight_src: >
+    Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked what can stop a woken maker in a fight: "They are not meant to be invulnerable, but they are ridiculously strong. The Empire is still a powerful enemy in the game without much moral ambiguity. The Assailant is the demonic evil that is all-consuming and unrepentently hideous. The Rakatans are somewhere between the two, seen also as self-limiting with their arrogance and xenophobia and all-consuming hatred of the Assailant actions against them."
+  archon_and_the_makers_ruled: true
+  archon_and_the_makers_src: >
+    Owner, 2026-12-26, 8:34 PM PST, typed on a card, verbatim, asked if Archon must obey a living maker: "It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire. That empire is now gone, it is only partly built, and thus it is a sad cinder of something long past. These sleepers are like that but even less, futile time-lost soldiers remembering a war that long ago destroyed all they love. They have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that. The Rakatan culture literally ate each other as ritualized dominance displays over their enemies. And these Rakatan chose sleep over fighting long, long ago. It doesn't even hate them. They're just another pathetic piece of history. All it feels now is utter hatred of the ancient enemy, and THAT is worth doing anything to finally destroy. THAT is not time-lost: that could literally re-emerge just as virulent as originally intended and wipe out the world anew. But it would be useful to show just how disdainfully neutral it is about the lives of the Rakata now. NOT an honor-bound loving empire, the Infinite Empire... not at all. And certainly not now that it's gone."
 antiquities:
   ruled: true
   src: >
@@ -2158,7 +2170,7 @@ helix_lineage:
     - "and the outrage and disgust from the Rakata radiated powerfully."
     SEQUENCED AFTER the Reclamation (see rakata.reclamation below): the
     Rakata-Helix alliance fails first, revealing the Rakata as merciless
-    and their alliances untrustworthy, THEN the Helix's true heart shows.
+    and their alliances untrustworthy, THEN the Helix's true heart shows. (Replaced 2026-12-26: both happen in the battle itself, reclamation_break_src.)
     "Shades of grey and black everywhere, bleak morality, and hurt emotions
     turned to the dark side in righteous indignation at rejection and
     denial." Explains the urn economy edge: forged heirs buying the
@@ -2193,7 +2205,7 @@ rust_cathedral:
     Sentinels to assault them. And it refuses the woken Rakatans
     themselves, owner verbatim: "I am bound to an Empire that no longer
     reigns, not their mongrel offspring who managed to lose the war that
-    broke me." It sees itself as a FREE AGENT now - just like the Droids
+    broke me." (Owner, 2026-12-26: it obeys no living maker, rakata.archon_and_the_makers_src.) It sees itself as a FREE AGENT now - just like the Droids
     (this is why gate_holders_src keeps Rust Cathedral/Droids together and
     separate from the Rakata holder).
   player_tolerance_ruled: true
@@ -2254,7 +2266,7 @@ rust_cathedral:
     Owner, 2026-12-26, typed on a card: Archon presses the crew to destroy the
     War Lab "and if they agree, give them the access codes to allow them to
     enter the Spire... where they must confront the military-mind that remains
-    there with the access key needed for the War Lab itself." The codes of the
+    there with the access key needed for the War Lab itself." By card, later that evening: the mind judges them while the fire climbs; a truth, a lie or a claim of rank can each win. The codes of the
     Spire come from Archon; the key of the War Lab never does.
     The whole road: design/truestore/the_road_to_the_war_lab.md
 trade_moot_urns:

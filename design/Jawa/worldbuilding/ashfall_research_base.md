@@ -173,8 +173,8 @@ How it braids with standing canon:
     the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab
     itself."* So two things have one old name. The access codes open the Spire, and Archon gives them to a crew that
     agrees to destroy the War Lab. The key opens the War Lab, Archon never held it, and a second mind in the Spire holds it. A
-    mind that must be confronted takes the place of the machine that does not care. How it is confronted is
-    open. The whole road: `design/truestore/the_road_to_the_war_lab.md`.
+    mind that must be confronted takes the place of the machine that does not care. It judges the crew while the fire climbs,
+    and a truth, a lie or a claim of rank can each win (his card of that evening). The whole road: `design/truestore/the_road_to_the_war_lab.md`.
   - **The lake can end before the codes are held** (card 8, typed): *"Blowing
     up the lake early (harder than you think, but possible) will reveal the War
     Lab even if it cannot be opened yet. Then the Empire's heat will

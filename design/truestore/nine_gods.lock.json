@@ -36,6 +36,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md"
    ]
+  },
+  {
+   "at": "2026-12-27T04:53:30Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/06_the_ship.md"
+   ]
   }
  ],
  "statements": [
@@ -546,7 +552,7 @@
    }
   },
   {
-   "statement": "PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. [VGODS:22-24] [SHRINE:22]",
+   "statement": "PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. Asked again on 2026-12-26 he kept it open: \"We will negotiate this with you later. There is much design work left on the shrine and gods.\" [VGODS:22-24] [SHRINE:22] [SHIPSTORYANSWERS:56]",
    "sources": {
     "VGODS:22-24": {
      "file": "/home/mandrake/hansolo/concepts/GameText/voices/gods.md",
@@ -560,6 +566,34 @@
      "file": "/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md",
      "text": [
       "| The Gods Speak Back | VOICE | a god may now speak for himself in a Council; the clan may bring a matter: in the rite dialog the player names one matter (the next ground, a prisoner, a trade, the dead), the gods argue that matter, and both arranged events come from its rows; and the last memory |"
+     ]
+    },
+    "SHIPSTORYANSWERS:56": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "- **When does a god first speak for himself?** \"We will negotiate this with you later. There is much design work left on the shrine and gods.\" So the fifth rite stays a proposal. Do not ask again on a card alone: it belongs to the talk about the shrine and the gods."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A pleased god may give an odd gift that hurts, such as a heat wave from Sh'kaar: \"Yes, odd gifts are the joke\" (his pick on a card, 2026-12-26). [SHIPSTORYANSWERS:55]",
+   "sources": {
+    "SHIPSTORYANSWERS:55": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "- **Is an odd gift right (a heat wave from pleased Sh'kaar, a dust haze from pleased Ishko)?** He picked: \"Yes, odd gifts are the joke\". So a pleased god may give what only he would call a gift. The rows as built stand, and question 4 of the run is answered in this part."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are no ghosts aboard: \"No ghosts at all\" (his pick on a card, 2026-12-26). Only the gods are more than human there. The gods' own holograms stay. [SHIPSTORYANSWERS:57]",
+   "sources": {
+    "SHIPSTORYANSWERS:57": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "- **Who are the ghosts aboard?** He picked: \"No ghosts at all\". Only the gods are more than human here, and a dead crew member stays gone. This replaces the older design in which the ship shows its dead crew (`divine_satiation_engine.md` section 7 of RimMandrake). The gods' own holograms stay. The Narrator \"like a butler ghost\" is a manner of speech and stays."
      ]
     }
    }
@@ -1011,19 +1045,6 @@
      "text": [
       "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator.",
       "So answer 4 above reads: the wish for the old core is the Narrator's (what is left of the first mind), and all nine gods fear it."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:131-133]",
-   "sources": {
-    "SHIP:131-133": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "a revelation, not a retcon. The ghosts aboard are the core's holographic",
-      "hallucinations of its old crew — the clan reads them as Mob'Unloo's unsettled",
-      "debtors; both readings coexist."
      ]
     }
    }

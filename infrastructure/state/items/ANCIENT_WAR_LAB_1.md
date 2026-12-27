@@ -36,7 +36,7 @@ Owner rulings 2026-09-06 (`the_propane_lakes.md` §3 "The machine" and §8).
   (cards 1–2). Ruled 2026-10-12: the Cradle strike and the player's dive are
   either/or, and the hook for going in is an ancient Rakatan hyperdrive that fits
   the Utinni; the breakout always starts, the specimen choice sets how bad
-  (`dungeons_arc_spec.md` §2.1, §2.6). The specimen choices, the breakout and what a
+  (`dungeons_arc_spec.md` §2.1, §2.6). Since 2026-12-26 Archon's bomb is what ends the lab from outside, completely, and to take the drive lets the enemy out into the world (`design/truestore/the_road_to_the_war_lab.md`). The specimen choices, the breakout and what a
   recovery leaves are designed (delegated, `dungeons_arc_spec.md` §2.10) and owed as a
   build (`WARLAB_BREAKOUT_BUILD_SEALS_HOLD_THE_LINE`). Owed: the Imperial garrison
   after an early blast (`WARLAB_GARRISON_BUILD_TWELVE_MEN_ON_GLASS`). This item owns the whole site since

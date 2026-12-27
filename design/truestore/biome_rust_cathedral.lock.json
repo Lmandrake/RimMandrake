@@ -12,6 +12,12 @@
    "changed": [
     "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Items/RM_LivePatternMetal.xml"
    ]
+  },
+  {
+   "at": "2026-12-27T04:45:31Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/03_deep_history.md"
+   ]
   }
  ],
  "statements": [
@@ -464,7 +470,7 @@
       "Rakatans, with no time for any other race, period — a **free agent now**,",
       "and it refuses even the woken Rakata: *\"I am bound to an Empire that no",
       "longer reigns, not their mongrel offspring who managed to lose the war that",
-      "broke me.\"* It favors the Droids — in them it sees simple echoes of itself"
+      "broke me.\"* It obeys no living maker either: it *\"saw itself AS the Rakatan Empire\"*, it *\"doesn't even hate them\"*, and all it feels now is *\"utter hatred of the ancient enemy\"* [owner 2026-12-26]. It favors the Droids — in them it sees simple echoes of itself"
      ]
     }
    }
@@ -475,7 +481,7 @@
     "HISTORY:163-167": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
-      "broke me.\"* It favors the Droids — in them it sees simple echoes of itself",
+      "broke me.\"* It obeys no living maker either: it *\"saw itself AS the Rakatan Empire\"*, it *\"doesn't even hate them\"*, and all it feels now is *\"utter hatred of the ancient enemy\"* [owner 2026-12-26]. It favors the Droids — in them it sees simple echoes of itself",
       "and its own past, and regards them like favored pets: not pampered, not",
       "beloved, but amusing and interesting as a way to pass eons. (The Enclaves'",
       "whispered voices in the old machinery are real attention; the organics get",
@@ -603,12 +609,40 @@
    }
   },
   {
-   "statement": "In that hall Archon does more than reveal: it presses the crew \"to Destroy the War Lab\", and a crew that agrees gets the access codes of the Spire (his words of 2026-12-26). The road from there is in `the_road_to_the_war_lab.md`. [LAB:34]",
+   "statement": "In that hall Archon does more than reveal: it presses the crew \"to Destroy the War Lab\", and a crew that agrees gets the access codes of the Spire; one that refuses is let go, and the offer stands (his words of 2026-12-26). The road from there is in `the_road_to_the_war_lab.md`. [LAB:34] [LAB:71]",
    "sources": {
     "LAB:34": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+     ]
+    },
+    "LAB:71": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked what happens when the crew refuses Archon's offer. Picked: it lets them go, and the offer stands: \"You will come back.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Archon has kept \"a self destruct device ... to ensure it is not ever taken captive and studied\". To hand it to the crew, for the War Lab, is \"a huge offer of trust\" and shows \"its hatred of the enemy\" (2026-12-26). [LAB:65]",
+   "sources": {
+    "LAB:65": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- Asked if Archon has the bomb: \"The bomb is a self destruct device archon has been saving to ensure it is not ever taken captive and studied. This is a huge offer of trust to offer it to the player. And thus also its hatred of the enemy.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Archon saw itself as the Rakatan Empire and not as its slave. It obeys no maker who wakes, codes or no codes. It is \"disdainfully neutral\" about the lives of the Rakata, and all that it feels now is \"utter hatred of the ancient enemy\" (2026-12-26). [LAB:80]",
+   "sources": {
+    "LAB:80": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+     "text": [
+      "- **Must Archon obey a maker who wakes?** No. \"It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire.\" The makers \"have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that.\" \"It doesn't even hate them. They're just another pathetic piece of history. All it feels now is utter hatred of the ancient enemy, and THAT is worth doing anything to finally destroy.\" So Archon's one reason to destroy the lab is the enemy, and no fear of the makers stands behind it. It is \"disdainfully neutral\" about the lives of the Rakata."
      ]
     }
    }

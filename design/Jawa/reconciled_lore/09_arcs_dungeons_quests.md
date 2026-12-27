@@ -34,9 +34,9 @@
    price the player should see coming). Survive it and the ancients become
    permanently neutral — dominated. It starts when enough ancients are woken
    (a count; owner 2026-10-10, card 13), independent of the crater event.
-   AFTER it, two scenes: the Helix's true
+   In the battle itself (owner 2026-12-26) the two allies break: the Helix demand Archon's secrets, Archon exposes their "theft of blood", and the Helix threaten to turn to the Assailant weapon: their true
    heart (*"If you will not share your wisdom and power, then I will learn
-   from what destroyed you"* — the Rakata's outrage radiating), and the
+   from what destroyed you"* — the Rakata's outrage radiating). The Rakatans open fire on them, and that gives the ship its chance to escape. The clan takes a side by whom it shoots at, or flees. AFTER it, one scene: the
    Rakatans refused by the Rust Cathedral (*"I am bound to an Empire that no
    longer reigns, not their mongrel offspring who managed to lose the war
    that broke me"*).
@@ -80,7 +80,7 @@
   over it and the crater they excavated around it [owner 2026-10-10, story
   sitting card 5]. The original Assailants wait there, fully armed, frozen
   mid-combat with the Rakatan experiments, and the Rust Cathedral wants the
-  Cradle to strike them. The strike and the player's dive are either/or; the
+  Cradle to strike them. Since 2026-12-26 Archon gives the crew its own bomb, which destroys the lab completely, and to take the drive wakes the enemy and lets it out into the world, but lets the crew leave (`design/truestore/the_road_to_the_war_lab.md`). The strike and the player's dive are either/or; the
   reason to go in is an ancient Rakatan hyperdrive that fits the Utinni [owner
   2026-10-12] (canon.yml `assailant_reveal_arc` `site_src`,
   `strike_target_src`, `strike_or_dive_src`, `breakout_src`).

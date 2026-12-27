@@ -257,7 +257,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
     `ANCIENT_WAR_LAB_1`.
 - ⭐ **AMENDMENT 2026-12-26 (the user, by card).** Archon sends the crew to scout the bottom of the Chill and only then
   speaks of its bomb: *"a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all
-  that ice (and destroying the beautiful ecosystem beneath it, tragically)."* *"There were also other ways of igniting the
+  that ice (and destroying the beautiful ecosystem beneath it, tragically)."* Later that evening: *"The bomb should destroy the place completely and is the wish of archon."* So this bomb leaves a crater and no lab; the sarlacc's core and the gentle ways uncover the lab. *"There were also other ways of igniting the
   Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too."* The key to
   the door is held by the military mind in the Spire. The whole road: `design/truestore/the_road_to_the_war_lab.md`.
 - ⭐ **AMENDMENT 2026-10-10 (story sitting, owner; adds detail).**
@@ -288,7 +288,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
     player decides their fate, then a breakout, then recover or fail; and the Rust
     Cathedral wants the Cradle to strike this lab. Ruled 2026-10-12: the breakout
     always starts and the choice sets how bad; a failed containment spreads
-    reinfection. The strike and the dive are either/or, and the reason to go in is
+    reinfection. (Since 2026-12-26 Archon's bomb does what the strike did, and to take the drive lets the enemy out.) The strike and the dive are either/or, and the reason to go in is
     an ancient Rakatan hyperdrive that fits the Utinni. Quotes in
     `../dungeons_arc_spec.md` §2.1 and §2.6; the specimen design (delegated) is §2.10,
     open parts §2.9.

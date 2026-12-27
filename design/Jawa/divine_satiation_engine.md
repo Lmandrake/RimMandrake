@@ -545,7 +545,7 @@ This is explicitly the agent's judgment domain — the reason G needs the agenti
 
 ---
 
-## 7. Ghosts = the AI's holographic hallucinations (RESOLVED 2026-08-08, user) + divine actors
+## 7. Ghosts: OUT since 2026-12-26 (owner, by card: "No ghosts at all"; everything on ghosts in this section and in the rest of this file is replaced, and nothing of it is built; the gods' own holograms stay). The old text (2026-08-08): ghosts = the AI's holographic hallucinations + divine actors
 
 **★ The ghosts finally have an identity:** they are **holographic hallucinations projected by the
 semi-sane AI core** — the Cradle-Mind projecting out members of **its own old (pre-Jawa) crew.** This

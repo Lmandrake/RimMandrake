@@ -148,7 +148,7 @@ Rakatan sequence into their germline to claim the rest, calling it descent
 (their theology performed on themselves; Rakatan kinship was carried in
 literacy, not base pairs, which is why the ship can tell). **Cast-off,
 denied, distant grandchildren** — and the rejection is the wound that turns
-them, after the Reclamation fails, to the Assailants' residue in so many
+them, in the battle of the Reclamation (owner 2026-12-26; before that date: after it fails), to the Assailants' residue in so many
 words: *"If you will not share your wisdom and power, then I will learn from
 what destroyed you."* They buy every antiquity offered, paying MORE for
 unread pieces (a child would want the reading), brute-forcing a canon

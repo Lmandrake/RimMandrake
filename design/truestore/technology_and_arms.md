@@ -69,7 +69,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 ## Research and what a tribe may build
 
-- Factories and grav technology are researched only through quests. [ARCS:156-157]
+- Factories and grav technology are researched only through quests. [ARCS:158-159]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
 - One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]
@@ -81,6 +81,8 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The "ultratech" of the base game, such as the vanometric power generator, is Rakatan technology of the "infinite empire" that existed long, long ago in the Utinni campaign. Its look ("highly angular designs", "blue and yellow glowing lights", "smooth bronze-like materials") is in `deep_history.md`. [SAID:1828]
 - Orichalc is the metal of the Rakata: "some ancient bronze-gold metal". It acts and heals only inside the field of "special field emitters that caused its smart behavior and healing"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: "Orichalc it is.") [WARWORDS:82] [SAID:1927] [SAID:1467]
 - "The emitters become one of the Wrecked Machines to study and reclaim." They are found in ancient ruins, one is needed for every so many cells, and the first has a small radius; with better technology the radius and the kinds of machine grow. They are technology that the Utinni must "remember", through the art on the urns. None is built in the game yet (`the_ship.md`, "Its metal and the emitters"). (Card of the evening of 2026-12-26; it replaces "the ship builds the emitters" of that morning.) [SHIPANSWERS:17] [SHIPANSWERS:3-10] [WARWORDS:82]
+- Emitters, and the ancient Great Things of the ship, run on Power Cubes: "there is a second economy then of how many you have and what needs what." (Card of 2026-12-26) [SHIPANSWERS:38]
+- The big settlement guns that peoples could give the ship wait for the work on arms: "Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech". (Card of 2026-12-26) [SHIPANSWERS:39]
 - An emitter mends Rakatan things only, found guns and shields of the makers too: "It can heal rakatan tech only not modern stuff." It "Never works on "modern" technology or base elements like stone or wooden walls." Everything modern is repaired by hand. [SHIPANSWERS:12-13] [SHIPANSWERS:17]
 - Older texts say "smart metal", "smartsteel" and "live-pattern metal". They are orichalc: he asked "So should Smartsteel be the new metal we just named?", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]
 - OPEN (older lore beside his newest words): the Sentinels in the open "repair themselves and slowly devolve", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]
@@ -94,6 +96,8 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - A Class 3 Carbon Freezing Chamber freezes a downed person or a prisoner, or a full stack of any material, into a carbonite slab. What is frozen does not decay, and volatile things stay frozen in time. [CARBON:158-159] [CARBON:173]
 - The slab is a black monolith. It needs no power once frozen, shows what is inside, can be carried, sold and stood against a wall as a trophy, and is nearly indestructible: a slab that is destroyed gives burning debris and never its contents. [CARBON:166] [CARBON:176-179]
 - A thawed person is blind, disoriented and weak for about half a day. [CARBON:180]
+- A carbon freezing chamber is one of the great parts that he kept for the ship, and its home is the Cold Storage mod: it "was always intended to include in Cold Storage mod." (Card of 2026-12-26) [SHIPANSWERS:27]
+- OPEN: how the clan gets the chamber. The design of 2026-08-06 lets the clan build it by hand; as a great part it is taken from others. [CARBON:158-159] [SHIPANSWERS:27]
 - PROPOSED (the design, not his words): slabs are a good for the Hutt market, which buys a frozen captive whatever the clan's standing. [CARBON:46]
 
 ## Keys

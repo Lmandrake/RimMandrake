@@ -154,6 +154,17 @@
    }
   },
   {
+   "statement": "In that battle \"The ship & Archon are essentially \"on the same side\"\". The two allies fall out over the truth that Archon tells, and that \"saves the ship and gives it a chance to escape properly\". (Card of 2026-12-26) [RECL:7]",
+   "sources": {
+    "RECL:7": {
+     "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
+     "text": [
+      "- **Why does the alliance of the war children and the Helix break, before the player's eyes?** (He passed over the changed bodies, the quarrel over loot, and cold betrayal.) \"The Rakatan do not consider the Helix equal partners. The Helix want access to the ship, the Rakatan simply \"own\" it already and are willing to tolerate the Helix's continued cooperation. The Helix demand that Archon reveal the secrets of access to the ancient technology and its remaining ruins, and in response Archon exposes that they have willingly injected themselves with a false genetic legacy that is a theft of blood, not a true relationship. The Rakatan are so disgusted by this they vow the Helix will never be given access to Rakatan tech. In return, the Helixians speak that if the Rakatan do not reveal their information, they would be forced to instead adjust their alliance with the lessons of the Assailant weapon... they think they are being clever by showing that they have a choice of side. But the Rakatan are so nauseated and filled with vile rage at the thought the Helix would even CONSIDER such an alliance or willing use of their twisted genetic methods that they open fire on the Helixians, and the two sides begin fighting. It is this that saves the ship and gives it a chance to escape properly. The ship & Archon are essentially \"on the same side\" during this interaction, with Archon only \"present\" through its comm relays of the shifting bolts on the hull surface.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were \"The SHIP was terraforming\". His words of 2026-12-24 are \"factory ship\" (8:06 PM) and \"ancient colonizer ships\" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]",
    "sources": {
     "TERRA:37-38": {
@@ -307,9 +318,9 @@
    }
   },
   {
-   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2201-2206]",
+   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2213-2218]",
    "sources": {
-    "CANON:2201-2206": {
+    "CANON:2213-2218": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, addendum: the Cathedral tolerates the player Jawa",
@@ -500,9 +511,9 @@
    }
   },
   {
-   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2133-2135]",
+   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2145-2147]",
    "sources": {
-    "CANON:2133-2135": {
+    "CANON:2145-2147": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
@@ -609,9 +620,9 @@
    }
   },
   {
-   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2138-2140] [ANSWERS:11]",
+   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2150-2152] [ANSWERS:11]",
    "sources": {
-    "CANON:2138-2140": {
+    "CANON:2150-2152": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
@@ -628,9 +639,9 @@
    }
   },
   {
-   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2141-2142]",
+   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2153-2154]",
    "sources": {
-    "CANON:2141-2142": {
+    "CANON:2153-2154": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
@@ -717,6 +728,56 @@
    }
   },
   {
+   "statement": "Kept later the same evening: three ancient ones that sit in the ship itself, the Shaping (old hull walls and doors move on command), the Silver Cast (a silver dome, thrown over a patch of ground, in which no time passes) and the Heavy Hour (for an hour everything outside the ring weighs three times as much). \"They run off the Power Cubes (see Rakatan Tech) that supply the emitters\". (Cards of 2026-12-26) [ANSWERS:36] [ANSWERS:38]",
+   "sources": {
+    "ANSWERS:36": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "13. **Which ancient organs of the ship (the Shaping, the Silver Cast, the Heavy Hour, the Carried Ground)?** He kept the first three. He did not choose the Carried Ground, and gave no reason."
+     ]
+    },
+    "ANSWERS:38": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "15. **What do the Shaping, the Silver Cast and the Heavy Hour run on?** (He passed over a pause in the healing, a special part for each, and electricity from the ship.) \"I like this. They run off the Power Cubes (see Rakatan Tech) that supply the emitters, and yes there is a second economy then of how many you have and what needs what.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Kept from a people: the Great Shade of the Tusken, a krayt hide that shades the whole court. \"Tuskens will also come to trade with \"one so mighty\" but the quest to obtain it is difficult indeed.\" (Card of 2026-12-26) [ANSWERS:37]",
+   "sources": {
+    "ANSWERS:37": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "14. **Which Great Things from the peoples (the Great Shade, the Well-Maker, the Continuity Vault)?** He kept the Great Shade of the Tusken: \"Make (1) even more special. Tuskens will also come to trade with \"one so mighty\" but the quest to obtain it is difficult indeed.\" He did not choose the other two, and gave no reason."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plain big guns of the peoples wait: \"Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech\". (Card of 2026-12-26) [ANSWERS:39]",
+   "sources": {
+    "ANSWERS:39": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "16. **The six plain big guns of six peoples?** \"Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's sentence, drawn from his reasons): a great part must let the player do what he cannot do today, and must not be a thing that he can simply build. [KEPT:8]",
+   "sources": {
+    "KEPT:8": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_KEPT_AND_REFUSED.md",
+     "text": [
+      "**A great part must let the player do what he cannot do today, and it must not be a thing that he can simply build.**"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A great part comes aboard in one of two ways: \"Depends on the part, but (1) for many (it must be prepared in a place capable of doing this), while others can be disassembled and reassembled into still-huge parts and carried by haulder droids\". (1) is: the ship lands around it. (The same evening) [ANSWERS:31]",
    "sources": {
     "ANSWERS:31": {
@@ -739,7 +800,7 @@
    }
   },
   {
-   "statement": "OPEN, his to design: which further great parts there are. Proposals for his talk, 21 modern and 7 ancient, are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; that paper replaces `GREAT_PARTS_TALK.md`. [ANSWERS:32]",
+   "statement": "OPEN, his to design: which further great parts there are. The open proposals are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; the kept and the refused, with his reasons, are in `GREAT_PARTS_KEPT_AND_REFUSED.md` beside it. Read that page before proposing one. [ANSWERS:32]",
    "sources": {
     "ANSWERS:32": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -907,7 +968,35 @@
    }
   },
   {
-   "statement": "OPEN, his to design: how many cells one emitter fills (he wrote \"(x)\"), what it looks like, how far its field reaches at each step, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
+   "statement": "The emitters run on Power Cubes, and the ancient Great Things run on the same cubes: \"there is a second economy then of how many you have and what needs what.\" (Card of 2026-12-26) [ANSWERS:38]",
+   "sources": {
+    "ANSWERS:38": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "15. **What do the Shaping, the Silver Cast and the Heavy Hour run on?** (He passed over a pause in the healing, a special part for each, and electricity from the ship.) \"I like this. They run off the Power Cubes (see Rakatan Tech) that supply the emitters, and yes there is a second economy then of how many you have and what needs what.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the Power Cube is the Rakata energy cube of our list of Rakatan technology, a small bronze block with yellow lamps whose energy only Rakatan technology can draw. [RTECH:39-45]",
+   "sources": {
+    "RTECH:39-45": {
+     "file": "design/RimStarWars/canon_references/rakata/technology/HARVEST.md",
+     "text": [
+      "### ⭐ Rakata energy cube",
+      "- **Does:** holds a large store of energy, something like a datacron that holds power instead of records. Only Rakatan technology can draw it properly.",
+      "- **Looks:** a cracked bronze-brown block with round yellow lamps, seated on a lit blue cradle (*energy_cube*).",
+      "- **Power:** it is the power. How it is filled: `unknown`.",
+      "- **Cost or fault:** useless to other technology. Whether it can rupture: `unknown`.",
+      "- **In the game SWTOR:** loose cubes lie about Belsavis; four of them open a hidden cache.",
+      "- **Source:** [Rakata energy cube](https://starwars.fandom.com/wiki/Rakata_energy_cube) (Legends); [datacron guide](https://swtorista.com/articles/datacrons/belsavis-green-matrix-shard/) (game)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN, his to design: how many cells one emitter fills (he wrote \"(x)\"), what it looks like, how far its field reaches at each step, and how many cubes it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
    "sources": {
     "ANSWERS:3-6": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -938,9 +1027,9 @@
    }
   },
   {
-   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2111-2122]",
+   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2123-2134]",
    "sources": {
-    "CANON:2111-2122": {
+    "CANON:2123-2134": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",

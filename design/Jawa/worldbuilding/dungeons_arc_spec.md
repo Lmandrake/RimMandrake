@@ -28,7 +28,7 @@ exonym in all authored player-facing text.
 | **RULED** (owner sittings, do not re-litigate) | site families, thaw-gate concept, guardian register, learning chain/endgame, vault count+siting+type mix, concentric grammar doctrine, wake/loot/leave payoff ladder, LARGE maps, template-then-hand-finish authoring route — all cited below with their canon.yml/item-history source |
 | **DRAFTED FOR REAL, this pass** | this doc's narrative/site writeup for both dungeons; the content-palette-to-defName assignment (§2.3, §3.4); the map-layout CONCEPTS (§2.4, §3.3); one illustrative KCSG `StructureLayoutDef` skeleton (§3.5); the quicktest-proven verify bar (§3.6) |
 | **RULED 2026-09-01** (owner, via BENCH cards) | thaw trigger = QuestNode + map signal; power core = vanilla `AIPersonaCore`; vaults 325×325; V5 gets a new organic landmark; `RUT_` tier for all dungeon defNames; KCSG pawn symbol = `SymbolDef`+`pawnKindDef`; territories mod = Faction Territories (§2.7, §3.8, §3.9) |
-| **RULED 2026-10-12** (owner, ledger; §2.1, §2.6) | the Cradle strike and the lab dive are either/or, and the hook for going in is an ancient Rakatan hyperdrive that fits the Utinni; the breakout always starts and the specimen choice sets how bad; a failed containment spreads reinfection. Open parts: §2.9; the specimen design is delegated, §2.10 |
+| **RULED 2026-10-12** (owner, ledger; §2.1, §2.6) | the Cradle strike and the lab dive are either/or, and the hook for going in is an ancient Rakatan hyperdrive that fits the Utinni; the breakout always starts and the specimen choice sets how bad; a failed containment spreads reinfection. **Replaced in part 2026-12-26** (§2.6): Archon's own bomb destroys the lab from outside and is Archon's wish; to take the drive lets the enemy out into the world. Open parts: §2.9; the specimen design is delegated, §2.10 |
 | **HELD FOR OWNER** | exact KCSG authoring of all templates and all seven maps; dialogue/letters for the reveal beat, the wake/loot/leave branches, and the ship-claim thread; per-vault hand-finish set-pieces; the territorial-access conflict mechanic (its own item); the bridge placement writes for the seven sites |
 
 ## 1. Shared spine
@@ -175,7 +175,7 @@ what you came in to.** The socket is inside the door, so the order is forced.
   core, and no clock starts until then. *"Nothing the player does bypasses the door"* is unaffected;
   gate 4 is not a door. What overran the Empire is the last watch at the inner wall, which goes back
   to its posts.
-- **The strike branch** skips all of this: it ends the lab from outside (§2.6). Gate 4 is the wake,
+- **The strike branch** (since 2026-12-26 this is Archon's bomb, §2.6; whether the ship's own weapon still strikes is open) skips all of this: it ends the lab from outside (§2.6). Gate 4 is the wake,
   which is the dive, so by *"strike OR dive, never both"* no strike follows gate 4. **RULED 2026-11-02** (owner, by card: "Up to what point can the player still call the Cradle strike? → At the wake, gate 4"; §2.9 question 2): the
   point of no return is seating the core. Before it, even after the codes open the door (gate 3), and even
   when Route 6 opened it, the crew may enter and scout the dormant approach band, leave, and still call the
@@ -282,15 +282,15 @@ children," the droids.**
   chooses. Letting the Cradle strike keeps the Cathedral's full trust and
   loses the lab and everything in it. Going in defies the Cathedral, and the
   reason to go in is an ancient Rakatan hyperdrive inside, the one that fits
-  the Utinni and is what it needs to leave the planet. Open parts: §2.9.
+  the Utinni and is what it needs to leave the planet. Open parts: §2.9. (Replaced in part 2026-12-26: the next point.)
 
 - **Archon presses the crew to destroy the lab — RULED 2026-12-26** (the user, by card): in its hall Archon offers the
   crew the destruction of the War Lab. If the crew agrees, it gives *"the access codes to allow them to enter the
   Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab
   itself."* Then it asks the crew to scout the bottom of the Chill, and only after that speaks of the bomb that leaves *"a huge
-  crater where the Chill used to rest"*. So Archon now sends the crew in. What still counts as defying it (the drive, a
-  lab left standing) and whether the strike from outside stays are open, and are with the user as question cards. The
-  whole road: `design/truestore/the_road_to_the_war_lab.md`.
+  crater where the Chill used to rest"*. **His cards of that evening:** *"The bomb should destroy the place completely and is the wish of archon."* The ship finds the drive by its own scan just before the drop. The crew then drops the bomb (the lab, the drive and the garden are gone, and the crew stays), or keeps the bomb and opens the ice with the Sarlacc's core or a gentle way to go in, or leaves by the portal in the asteroids.
+  *"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave."* So once the drive is lifted, something gets out; an agent's reading, not his: the seals and the picks of §2.10 then decide how many. Open: whether the ship's own strike stays, and what Archon does to a crew that goes for the drive. The
+  whole road: `design/truestore/the_road_to_the_war_lab.md`; the page for a builder: `/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md`.
 
 Register: the Rust Cathedral SPEAKS (has a voice, treats the droids as its
 children); FDE nightside refugees are the last waypoint before the site.
@@ -363,7 +363,7 @@ to the quest at build.
 
 These are agent-drafted questions. Nothing below is ruled unless marked RULED.
 
-1. **What does defying the Cathedral cost?** Trust lost, hostility, the droids' standing, the Hutt-knowledge deal (§2.6 chain)?
+1. **What does defying the Cathedral cost?** (Since 2026-12-26 to defy it is to go for the drive against its wish; the cost is still open.) Trust lost, hostility, the droids' standing, the Hutt-knowledge deal (§2.6 chain)?
 2. ~~Where is the choice made?~~ **RULED 2026-11-02** (owner, by card: "Up to what point can the player still call the Cradle strike? → At the wake, gate 4"; `WARLAB_DIVE_DECIDE_JUDGES_STUCK_AT_THREE`). The point of no return is seating the core (gate 4, the wake). Before that, even after the codes open the door and even when Route 6 opened it, the crew may enter and scout the dormant approach band, leave, and still call the strike. Once the core is seated, no strike (§2.3, §2.10). Route 6 needs no special rule.
 3. ~~Is the hyperdrive the only way off the planet?~~ **RULED 2026-12-24**: no. There are many ways (`design/truestore/ways_to_win.md`), so the strike branch keeps the others.
 4. **Does leaving the planet end the game?** v1 is ruled open-ended, nothing rolls credits (`design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` G14). What happens after the hyperdrive is fitted is unruled. So is how it relates to the older "punch through the orbital blockade" endgame (`desert_world_design.md` §4-Orbital).
@@ -371,7 +371,7 @@ These are agent-drafted questions. Nothing below is ruled unless marked RULED.
 
 The specimen choices and what a recovery leaves are in §2.10.
 
-### 2.10 The specimens: the choice, the breakout, recover or fail — DELEGATED 2026-11-01, SHAPE KEPT BY HIM 2026-11-02, STRIKE CUTOFF OWNER-RULED 2026-11-02, JUDGE-KEPT 2026-11-02 (ROUND 6), NUMBERS PROVISIONAL
+### 2.10 The specimens: the choice, the breakout, recover or fail (REPLACED IN PART 2026-12-26: a crew that lifts the drive lets some of the enemy out, §2.6) — DELEGATED 2026-11-01, SHAPE KEPT BY HIM 2026-11-02, STRIKE CUTOFF OWNER-RULED 2026-11-02, JUDGE-KEPT 2026-11-02 (ROUND 6), NUMBERS PROVISIONAL
 
 Delegated design (`delegation_policy.md` §1, class `design`; item
 `WARLAB_SPECIMENS_DESIGN_BREAKOUT_CHOICE`; judge record
@@ -544,7 +544,7 @@ from the lake across the world over seasons, game continues harder."*
 - **The game stays harder after the war is won.** Every open node adds 5% to the threat points of
   all raids, capped at +40%, and the peak reached is a floor that clearing nodes never lowers, so every failure leaves at least +5% for good.
 
-**The strike branch: RULED 2026-11-02** (owner, by card: "Does the Cradle strike skip the
+**The strike branch (Archon's bomb since 2026-12-26, §2.6): RULED 2026-11-02** (owner, by card: "Does the Cradle strike skip the
 breakout? → Strike ends it, no breakout"; §2.9 question 5). The strike ends the lab outright, with
 no choice, no breakout, no recovery and no reinfection, and the drive is lost (§2.6). *"Breakout
 always starts"* is the dive's. His words on the strike: *"destroy them once and for all. Only the
