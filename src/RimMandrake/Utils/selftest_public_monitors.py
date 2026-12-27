@@ -348,10 +348,12 @@ def test_solo_reads_a_finished_run_once(tmp):
 
 def test_mods_takes_the_page_units_own_reading(tmp):
     """mods_takes_the_page_units_own_reading: rm-maturation-page writes the facts of its build beside the page, and the
-    mods page takes them while they are younger than MODS_FILE_S, so one gather serves both; older or absent, it gathers."""
+    mods page takes them while they are at most 20 minutes old, so one gather serves both; older or absent, it gathers."""
     (tmp / "conductor").mkdir()
-    state = tmp / "state"
-    state.mkdir()
+    fresh_state = tmp / "fresh_state"
+    stale_state = tmp / "stale_state"
+    fresh_state.mkdir()
+    stale_state.mkdir()
     ran = []
 
     def run_json(argv, timeout, cwd=None):
@@ -360,13 +362,15 @@ def test_mods_takes_the_page_units_own_reading(tmp):
     NOW_M = 1797620000.0
     f = tmp / "conductor" / "MATURATION_NOW.json"
     with patch.dict(os.environ, {"RM_DATA_ROOT": str(tmp)}), patch.object(PM, "run_json", run_json):
-        f.write_text(json.dumps({"now": NOW_M - 800, "mods": [{"name": "FromFile", "bars_met": 1, "bars_total": 2}]}))
-        d = PM.gather_mods(NOW_M, str(state))
-        check(not ran and d["rows"][0]["mod"] == "FromFile" and d["_at"] == NOW_M - 800,
-              "a page reading of 800 s ago is taken, with its own time: %r" % d)
-        f.write_text(json.dumps({"now": NOW_M - 9000, "mods": []}))
-        d = PM.gather_mods(NOW_M + 700, str(state))
-        check(len(ran) == 1 and d["rows"][0]["mod"] == "Gathered", "an old page reading is not taken: %r" % d)
+        f.write_text(json.dumps({"now": NOW_M - 1200, "mods": [{"name": "FromFile", "bars_met": 1, "bars_total": 2}]}))
+        d = PM.gather_mods(NOW_M, str(fresh_state))
+        check(not ran and d["rows"][0]["mod"] == "FromFile" and d["_at"] == NOW_M - 1200,
+              "a page reading of exactly 1200 s ago is taken, with its own time: %r" % d)
+        f.write_text(json.dumps({"now": NOW_M - 1201, "mods": [{"name": "StaleFile"}]}))
+        calls_before_stale = len(ran)
+        d = PM.gather_mods(NOW_M, str(stale_state))
+        check(len(ran) == calls_before_stale + 1 and d["rows"][0]["mod"] == "Gathered",
+              "a page reading of 1201 s ago triggers a gather: %r" % d)
 
 
 def t_mods_takes_the_page_units_own_reading():
