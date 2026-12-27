@@ -156,5 +156,6 @@ def _refused(change):
 
 check(_refused(lambda r: r.pop("why")), "an idea with no reason is refused by name")
 check(_refused(lambda r: r.update(prefill="maybe")), "a suggestion that is no option is refused by name")
+check(".gh.nostick{position:sticky}" in A.BIOME_STYLE, "the heading of a small group sticks too: no row stands under the heading of another group")
 print("ALL PASS" if not fails else f"{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

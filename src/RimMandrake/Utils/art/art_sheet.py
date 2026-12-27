@@ -2398,6 +2398,8 @@ window.itemBody = it => { try { return _itemBody(it); } catch (e) { return `<div
 """
 
 BIOME_STYLE = """<style>
+/* the template un-sticks the heading of a group of 3 rows or fewer; the heading of the group before then stood over its rows */
+.gh.nostick{position:sticky}
 .id-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.id-pic{cursor:zoom-in}.id-pic img{display:block;max-width:100%}.id-text{flex:1 1 260px;font-size:15px;max-width:60ch}.id-text p{margin:0 0 8px}
 .bs-fresh-banner{font-size:12.5px;padding:6px 10px;margin:4px 0;border:1px solid #6b5a3a;border-radius:6px;background:#2a2116;color:#e9dcc0;max-height:30vh;overflow:auto}
 .bs-fresh{font-size:12px;padding:2px 6px;border-radius:4px;margin:2px 0;display:inline-block}
