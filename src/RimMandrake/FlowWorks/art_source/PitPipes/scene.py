@@ -1,12 +1,16 @@
 """scene.py: pits with pipes, drawn only from the pieces (NEW) or by the rules of FlowWorks 0.4.2 (TODAY). px = 264 a cell."""
 import os, sys, json, math
+from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageFilter
 from pipe3d import HERE, TILE, TEX, OFF, BEND, KN, KS, Hd, Wd, depth3d, PX, R
 import pit
 P = os.environ.get("PIECES", HERE + "/pieces/"); W0 = .20
-def sp(n): return np.asarray(Image.open(P + n + ".png").convert("RGBA")).astype(np.float32)
-INFO = json.load(open(P + "sizes.json"))
+def sp(n): return np.asarray(Image.open(os.path.join(P, n + ".png")).convert("RGBA")).astype(np.float32)
+@lru_cache(maxsize=1)
+def piece_sizes():
+    with open(os.path.join(P, "sizes.json")) as src:
+        return json.load(src)
 ATLAS = Image.open(TEX + "Pipe/Scrapper/UniversalPipe_Atlas.png").convert("RGBA"); STR = Image.open(TEX + "Pipe/Scrapper/UniversalPipe_Straights.png").convert("RGBA")
 def tile(mask):
     x, y = mask % 4, mask // 4; return np.asarray(ATLAS.crop((x * 352 + 44, (3 - y) * 352 + 44, x * 352 + 308, (3 - y) * 352 + 308))).astype(np.float32)
@@ -51,8 +55,9 @@ def drop_new(n): return KS[1] * depth3d(n)
 def side(b, x, z, n, east=False, top=0.0, draw=True):
     """rim at (x, z); the pipe comes from the bank and goes down the wall into the pit. east: the pit's east wall. Returns the floor run's (x, z)."""
     D = depth3d(n); f = -1 if east else 1; fl = (lambda a: a[:, ::-1]) if east else (lambda a: a)
-    ex, ez = INFO["side"]["rim"]["leaves_at"]; u = INFO["side"]["slope"]; L = math.hypot(*KS) * (D - 2 * BEND); fx, fz = ex + u[0] * L, ez + u[1] * L; ov = .02
-    lx, lz = INFO["side"]["foot"]["leaves_from_enter"]; out = (x + f * (fx + lx), z + fz + lz)
+    info = piece_sizes()["side"]
+    ex, ez = info["rim"]["leaves_at"]; u = info["slope"]; L = math.hypot(*KS) * (D - 2 * BEND); fx, fz = ex + u[0] * L, ez + u[1] * L; ov = .02
+    lx, lz = info["foot"]["leaves_from_enter"]; out = (x + f * (fx + lx), z + fz + lz)
     if not draw: return out
     d1 = BEND / D * n; g = lambda q: tone(top + q * (1 - 0)); ang = math.degrees(math.atan2(u[1], u[0])); ang = 180 - ang if east else ang
     def strip(nm, ov):
@@ -70,7 +75,7 @@ def side(b, x, z, n, east=False, top=0.0, draw=True):
     return out
 def far(b, x, z, n, draw=True):
     """rim at (x, z); down the far wall, whose drawn height is Hd(n). Returns the z where the floor run starts."""
-    D = Hd(n) / KN; I = INFO["far"]; L = KN * (D - 2 * BEND); d1 = BEND / D * n; zr = z - I["rim_len"]; ov = .01
+    D = Hd(n) / KN; I = piece_sizes()["far"]; L = KN * (D - 2 * BEND); d1 = BEND / D * n; zr = z - I["rim_len"]; ov = .01
     if not draw: return zr - L - I["foot_len"]
     def ver(a, z0):                              # tone each row by its depth on the wall
         q = z0 - (np.arange(a.shape[0]) + .5) / PX; dd = np.interp(-q, [-z, -zr, -(zr - L), -(zr - L - I["foot_len"])], [0, d1, n - d1, n]); a[..., :3] *= np.array([tone(v) for v in dd])[:, None, None]; return a
@@ -83,7 +88,7 @@ def far(b, x, z, n, draw=True):
         b.put(ver(sp("rim_far" + sh), z + e), x - W0, z + e); b.put(ver(sp("foot_far" + sh), zr - L + e), x - W0, zr - L + e)
     return zr - L - I["foot_len"]
 def near_shade(b, x, z): a = sp("lip_near_shade"); b.put(a, x - W0, z + a.shape[0] / PX)
-def near(b, x, z): b.put(sp("lip_near"), x - W0, z + INFO["near"]["top_above_edge"])
+def near(b, x, z): b.put(sp("lip_near"), x - W0, z + piece_sizes()["near"]["top_above_edge"])
 
 def pit_base(n, gname, cols=5, rows=5, hole=(1, 1, 3, 3), tint=(1, 1, 1), bright=1.0):
     G = [[0] * cols for _ in range(rows)]; x0, z0, w, h = hole
@@ -104,30 +109,48 @@ def new_scene(n, gname, **kw):
     b.floor(xw, zf, xe, zf, k); b.floor(c, zn, c, zf, k); side(b, 1, c, n); side(b, 4, c, n, True); far(b, c, 4, n); near(b, c, 1); b.hub(c, zf, k=k); return b
 # --------------------------------------------------------------- TODAY, by FlowWorks 0.4.2 (RM_PipeAtPitMath.CellStrokes / CellFittings, RM_PipeAtPitDraw)
 SIDE = [0, .06, .11, .17, .23, .29]; NORTH = [0, .12, .23, .35, .50, .62]
-def today_scene(n, gname, **kw):
-    b = Board(5, 5, pit_base(n, gname, **kw)); c = 2.5; sd = SIDE[min(n, 5)]; nf = max(NORTH[min(n, 5)], Hd(n) if n > 5 else 0); dr = min(.42, .2 + .04 * n)
-    k = tone(n); zf = c - dr; t = tile(10); th = np.rot90(t[100:164], 1)
+def today_band(b, t, x, z, ln, girth, ew, kk):
+    q = Image.fromarray(t[100:164, :24].astype(np.uint8), "RGBA").resize((max(1, round(ln * PX)), round(girth * PX)), Image.LANCZOS)
+    if not ew: q = q.transpose(Image.ROTATE_90)
+    q = np.asarray(q).astype(np.float32); b.put(b.t(q, kk), x - q.shape[1] / 2 / PX, z + q.shape[0] / 2 / PX)
+
+def today_side_crossing(b, west, east, z, n):
+    sd = SIDE[min(n, 5)]
+    dr = min(.42, .2 + .04 * n)
+    k = tone(n)
+    zf = z - dr
+    t = tile(10)
     def strip(x0, z0, x1, z1, kk):
         L = math.hypot(x1 - x0, z1 - z0); w = max(1, round(L * PX)); b.rot(b.t(t[114:150][:, np.arange(w) % PX], kk), x0, z0, math.degrees(math.atan2(z1 - z0, x1 - x0)))
-    def band(x, z, ln, girth, ew, kk):
-        q = Image.fromarray(t[100:164, :24].astype(np.uint8), "RGBA").resize((max(1, round(ln * PX)), round(girth * PX)), Image.LANCZOS)
-        if not ew: q = q.transpose(Image.ROTATE_90)
-        q = np.asarray(q).astype(np.float32); b.put(b.t(q, kk), x - q.shape[1] / 2 / PX, z + q.shape[0] / 2 / PX)
+    b.straight(west + sd, zf, east - sd, zf, k)
+    for i in range(3):
+        f0, f1 = i / 3, (i + 1) / 3
+        kk = tone(n * (f0 + f1) / 2)
+        strip(west + sd * f0, z - dr * f0, west + sd * f1, z - dr * f1, kk)
+        strip(east - sd * f0, z - dr * f0, east - sd * f1, z - dr * f1, kk)
+    for x, direction in ((west, 1), (east, -1)):
+        today_band(b, t, x, z, .13, .24 * 1.7, True, .84)
+        today_band(b, t, x + direction * sd, zf, .13, .24 * 1.7, True, .84 * k)
+        count = 2 if math.hypot(sd, dr) >= .32 else 1
+        for i in range(1, count + 1):
+            f = i / (count + 1)
+            today_band(b, t, x + direction * sd * f, z - dr * f,
+                       .055, .24 * 2.6, False, .42 * tone(n * f))
+
+def today_scene(n, gname, **kw):
+    b = Board(5, 5, pit_base(n, gname, **kw)); c = 2.5; nf = max(NORTH[min(n, 5)], Hd(n) if n > 5 else 0); dr = min(.42, .2 + .04 * n)
+    k = tone(n); zf = c - dr; t = tile(10)
     b.straight(0, c, 1, c); b.straight(4, c, 5, c); b.straight(c, 4, c, 5); b.straight(c, 0, c, 1)
     gap = min(.6, max(.3, nf)); b.straight(c, 1 + gap, c, zf, k)
     for i, q in enumerate((.62, .38, .2)): r = gap * .6 / 3; b.straight(c, 1 + gap - r * (i + 1), c, 1 + gap - r * i, k * q)
-    b.straight(c, 4 - nf - dr, c, zf, k); b.straight(1 + sd, zf, 4 - sd, zf, k)
+    b.straight(c, 4 - nf - dr, c, zf, k); today_side_crossing(b, 1, 4, c, n)
     for i in range(3):
         f0, f1 = i / 3, (i + 1) / 3; kk = tone(n * (f0 + f1) / 2)
-        strip(1 + sd * f0, c - dr * f0, 1 + sd * f1, c - dr * f1, kk); strip(4 - sd * f0, c - dr * f0, 4 - sd * f1, c - dr * f1, kk)
         b.straight(c, 4 - (nf + dr) * f0, c, 4 - (nf + dr) * f1, kk)
-    G = .24; E = (.13, G * 1.7); NS = (.169, G * 1.7 * 1.35); B = (.055, G * 2.6)
-    for x, sg in ((1, 1), (4, -1)):
-        band(x, c, *E, True, .84); band(x + sg * sd, zf, *E, True, .84 * k); m = 2 if math.hypot(sd, dr) >= .32 else 1
-        for i in range(1, m + 1): f = i / (m + 1); band(x + sg * sd * f, c - dr * f, *B, False, .42 * tone(n * f))
-    band(c, 4, *NS, False, .84); band(c, 4 - nf - dr, *NS, False, .84 * k); band(c, 1, *NS, False, .84)
-    for i in (1, 2): f = i / 3; band(c, 4 - (nf + dr) * f, *B, False, .42 * tone(n * f))
-    band(c, zf, .09, G * .95, True, .84 * k); return b
+    G = .24; NS = (.169, G * 1.7 * 1.35); B = (.055, G * 2.6)
+    today_band(b, t, c, 4, *NS, False, .84); today_band(b, t, c, 4 - nf - dr, *NS, False, .84 * k); today_band(b, t, c, 1, *NS, False, .84)
+    for i in (1, 2): f = i / 3; today_band(b, t, c, 4 - (nf + dr) * f, *B, False, .42 * tone(n * f))
+    today_band(b, t, c, zf, .09, G * .95, True, .84 * k); return b
 if __name__ == "__main__":
     n, g, kind, out = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
     (new_scene if kind == "new" else today_scene)(n, g).image().save(out)

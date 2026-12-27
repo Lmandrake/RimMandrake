@@ -87,7 +87,7 @@ def grow(p, bx, g=.12):
 def sm0(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 def axes(p, bx):
     H, W = p.shape[:2]; return bx[0] + (np.arange(W) + .5) / Z, bx[3] - (np.arange(H) + .5) / Z
-def save(n, a): img(a).save(OUT + n + ".png")
+def save(n, a): img(a).save(os.path.join(OUT, n + ".png"))
 def blk(a): return np.dstack([np.zeros(a.shape + (3,)), a])
 if __name__ == "__main__":
     D = depth3d(20); b = BEND; info = {}
@@ -164,11 +164,12 @@ if __name__ == "__main__":
         cv[..., :3] *= (1 - sh)[..., None]; pa = pa[..., None] / 255
         oa = pa + cv[..., 3:] / 255 * (1 - pa); rgb = (full[..., :3] * pa + cv[..., :3] * cv[..., 3:] / 255 * (1 - pa)) / np.maximum(oa, 1e-4)
         save("ground_" + d, fit(np.dstack([rgb, oa * 255]), (-.5, -.5, .5, .5), (-.5, -.5, .5, .5)))
-    Image.open(OUT + "ground_W.png").transpose(Image.FLIP_LEFT_RIGHT).save(OUT + "ground_E.png")
-    json.dump(info, open(OUT + "sizes.json", "w"), indent=1)
+    Image.open(os.path.join(OUT, "ground_W.png")).transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(OUT, "ground_E.png"))
+    with open(os.path.join(OUT, "sizes.json"), "w") as dst:
+        json.dump(info, dst, indent=1)
     fs = sorted(f for f in os.listdir(OUT) if f.endswith(".png")); S = Image.new("RGB", (1500, 900), (104, 86, 70)); x = y = 8; rowh = 0; dr = ImageDraw.Draw(S)
     for f in fs:
-        im = Image.open(OUT + f); im = im.resize((im.width * 5 // 4, im.height * 5 // 4), Image.LANCZOS)
+        im = Image.open(os.path.join(OUT, f)); im = im.resize((im.width * 5 // 4, im.height * 5 // 4), Image.LANCZOS)
         if x + im.width > 1490: x = 8; y += rowh + 24; rowh = 0
         S.paste(im, (x, y + 14), im); dr.rectangle((x, y + 14, x + im.width, y + 14 + im.height), outline=(150, 130, 110)); dr.text((x, y), f, fill="white"); x += max(im.width, 90) + 14; rowh = max(rowh, im.height)
     S.save(WORK + "pieces.png"); print(json.dumps(info))

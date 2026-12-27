@@ -75,7 +75,7 @@ def sweep(P, T, s, rad, iron, box, tex_s=None, px=PX, ss=SS, keep=None):
         z = P[i, 2] + rad[i] * np.sqrt(np.clip(q, 0, None)); w = ok & (z > zb[b0:b1, a0:a1] + 1e-7)
         zb[b0:b1, a0:a1][w] = z[w]; idx[b0:b1, a0:a1][w] = i
         nx[b0:b1, a0:a1][w] = np.broadcast_to(dx[None], w.shape)[w]; ny[b0:b1, a0:a1][w] = np.broadcast_to(dy[:, None], w.shape)[w]
-    return dict(idx=idx, nx=nx, ny=ny, z=zb, K=K)
+    return dict(idx=idx, nx=nx, ny=ny, z=zb, K=K, ss=ss, origin=(x0, y1))
 
 def shade(m, P, T, s, iron, tex_s, spec=0.30):
     hit = m["idx"] >= 0; i = m["idx"][hit]; n = np.stack([m["nx"][hit], m["ny"][hit]], 1)
@@ -84,6 +84,19 @@ def shade(m, P, T, s, iron, tex_s, spec=0.30):
     b = np.stack([-t[:, 1], t[:, 0]], 1); b /= np.linalg.norm(b, axis=1, keepdims=True) + 1e-9     # left of travel, on screen
     v = (n[:, :2] * b).sum(1); flat = np.concatenate([b * v[:, None], np.sqrt(np.clip(1 - v ** 2, 0, 1))[:, None]], 1)
     row = np.clip((0.5 - v / 2) * 36, 0, 35.99).astype(int); col = np.floor(tex_s[i] * 264).astype(int) % 264
+    # Give every supersample of a flat copper pixel the same texture lookup.
+    level = (t[:, 2] == 0) & (iron[i] == 0)
+    if np.any(level):
+        py, px = np.nonzero(hit)
+        ss = m["ss"]
+        x0, y1 = m["origin"]
+        x = x0 + (px[level] // ss + .5) * ss / m["K"]
+        y = y1 - (py[level] // ss + .5) * ss / m["K"]
+        delta = np.stack([x, y], 1) - P[i[level], :2]
+        across = (delta * b[level]).sum(1) / R
+        along = (delta * t[level, :2]).sum(1)
+        row[level] = np.clip((.5 - across / 2) * 36, 0, 35.99).astype(int)
+        col[level] = np.floor((tex_s[i[level]] + along) * PX).astype(int) % PX
     c = TILE[row, col].copy()
     fe = iron[i] > 0; c[fe] = IRON * (LUM[row[fe]] ** 0.8)[:, None] * 1.35
     k = lit(n) / lit(flat)

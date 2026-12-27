@@ -37,6 +37,8 @@ flow(pj.s_bend(2, 4.5, 3, pz) + [("L", 3, pz, 3.6, pz)]); flow(pj.s_bend(6, 5.5,
 if NEW:
     zf = 1.5 - drop_new(N); xw, xe = side(b, 2, 1.5, N, draw=False)[0], side(b, 5, 1.5, N, True, draw=False)[0]
     b.floor(xw, zf, xe, zf, tone(N)); side(b, 2, 1.5, N); side(b, 5, 1.5, N, True)
+else:
+    today_side_crossing(b, 2, 5, 1.5, N)
 # reel feed under the base
 RZ = 2.0; SEAT = RZ - .40           # the reel's centre row; the middle of its base plate lies .40 below it
 b.straight(11, 1.5, 11.5, 1.5); flow(pj.s_bend(11.5, 1.5, 12.15, SEAT) + [("L", 12.15, SEAT, 12.9, SEAT)])

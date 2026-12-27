@@ -4,11 +4,12 @@ from pipe3d import WORK
 from pipe3d import *
 Z = 704                                   # px a cell on the sheet
 def ground_path(wall, D=0.42, bank=0.5, k=0.60, b=0.11, step=0.0016):
-    """a pipe that lies on the ground and curls down into a hole at (0,0)"""
-    L = bank - b + b * math.pi / 2 + D; n = int(L / step); X = []; d = []; s = []
+    """a pipe that lies on the ground and curls down into a hole at (0,0) to depth D"""
+    b = min(b, D)
+    L = bank - b + b * math.pi / 2 + (D - b); n = int(L / step); X = []; d = []; s = []
     for i in range(n + 1):
         q = L * i / n; s.append(q - bank)
-        if q <= bank - b: X.append(-bank + q); d.append(0.)
+        if b == 0 or q <= bank - b: X.append(-bank + q); d.append(0.)
         elif q <= bank - b + b * math.pi / 2: a = (q - bank + b) / b; X.append(-b + b * math.sin(a)); d.append(b - b * math.cos(a))
         else: X.append(0.); d.append(b + q - (bank - b + b * math.pi / 2))
     X, d, s = map(np.array, (X, d, s)); o = 0 * X
