@@ -1,0 +1,2 @@
+A selftest that runs a child under its own HOME, or runs rimflow file, reads one verdict by hand and another at the door: Lodestar's machine table lies in the real HOME (give RM_GAME_BACKUPS_ROOT or AGENT_STORAGE_ROOT), and the door sets RM_DISPATCHER_STATE, which turns the filing gate on (give the child its own RM_DISPATCHER_STATE and RM_FILING_PROGRAM). Reproduce a door-only red with RM_DISPATCHER_STATE set to a temp folder.
+home: infrastructure/state/facts/instrument_traps.md
