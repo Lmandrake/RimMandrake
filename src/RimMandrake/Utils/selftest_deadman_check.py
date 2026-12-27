@@ -844,6 +844,36 @@ def t_an_item_with_two_promises_gets_one_verdict():
     DM.sweep_file().unlink(missing_ok=True)
 
 
+def t_an_open_ops_alarm_holds_its_item_broken():
+    """2026-12-26: OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL got `kept` from the sweep and `broken` from ops_watch by turns
+    every 12 minutes, 329 outages, because its live timer ran while its alarm stood over the line."""
+    DM.sweep_file().unlink(missing_ok=True)
+    calls = []
+
+    def filer(todo, _conf):
+        calls.extend(todo)
+        return {t["item"]: None for t in todo}
+    alarms = DM.ops_dir() / "alarms.json"
+    before = alarms.read_text() if alarms.exists() else None
+    said = "Ops alarm CLONE_POOL_BREACH: disk.pool_breach = 1"
+    try:
+        items = {"OPS_A": It(state="ready", live=GOOD, live_broken=said, live_repeats=1),
+                 "B_FIX_1": It(state="ready", live=GOOD, live_broken="it died", live_repeats=1)}
+        alarms.write_text(json.dumps({"X:x": {"item": "OPS_A", "state": "OPEN"}, "Y:y": {"item": "B_FIX_1", "state": "OPEN"}}))
+        DM.sweep(NOW, filer, items, [], {}, lambda line: None)
+        check([(t["item"], t["result"]) for t in calls] == [("B_FIX_1", "kept")],
+              "an open alarm holds its item broken; an outage of the live line itself still ends: %s" % calls)
+        for text in ("{}", "not json"):
+            calls.clear()
+            alarms.write_text(text)
+            DM.sweep(NOW, filer, {"OPS_A": items["OPS_A"]}, [], {}, lambda line: None)
+            check([(t["item"], t["result"]) for t in calls] == [("OPS_A", "kept")],
+                  "the alarm gone or unreadable (%s): the sweep ends the outage" % text)
+    finally:
+        alarms.unlink(missing_ok=True) if before is None else alarms.write_text(before)
+        DM.sweep_file().unlink(missing_ok=True)
+
+
 def main():
     j = DM.judge({"ops_watch": NOW - 600, "dispatcher": NOW - 60}, NOW)
     check(j == {"ops_watch": None, "dispatcher": None}, "fresh stamps: both alive")
@@ -909,7 +939,7 @@ def main():
               t_a_timer_awaiting_its_first_firing_after_boot_waits, t_windows_and_wsl_paths_group_into_one_outage,
               t_remote_stevedesktop_deployment_is_read_from_runner,
               t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage,
-              t_an_item_with_two_promises_gets_one_verdict,
+              t_an_item_with_two_promises_gets_one_verdict, t_an_open_ops_alarm_holds_its_item_broken,
               t_deployed_fix_checks_runner_overlay_pointer):
         try:
             t()

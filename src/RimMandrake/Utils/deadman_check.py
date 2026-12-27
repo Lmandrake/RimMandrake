@@ -91,6 +91,15 @@ def sweep_file():
     return ops_dir() / "live_sweep.json"
 
 
+def alarmed_items():
+    """The items whose ops_watch alarm is OPEN now. Such an item was reopened by its reading, not by its live line."""
+    try:
+        rows = json.loads((ops_dir() / "alarms.json").read_text())
+        return {str(r.get("item")) for r in rows.values() if r.get("state") == "OPEN" and r.get("item")}
+    except (OSError, ValueError, AttributeError):
+        return set()        # not readable: the sweep's own verdict stands, as before
+
+
 def _json_answer(p):
     import monitor_read as MR
     return MR.read_json(p, retries=1, missing="could_not_look")
@@ -646,6 +655,7 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     observed = rows
     rows, streaks, pending = _confirmed_failures(observed, items, prior.get("failure_streaks") or {})
     todo = []
+    alarmed = alarmed_items()
     shared = hosts_of(observed, items)
     # One outage files ONE ticket, its host's (RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET): a host no row already
     # reads broken is filed broken, its reading naming every member; a member files, reopens and raises nothing of its
@@ -682,6 +692,10 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
         elif r["why"] and not it.live_broken:
             todo.append({"item": r["item"], "result": "broken", "detail": r["why"]})
         elif not r["why"] and it is not None and it.live_broken:
+            # The live unit runs, but the alarm that reopened the item still reads over its line. `kept` here was undone
+            # by the next alarm pass: 329 false outages on one item (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-26).
+            if str(it.live_broken).startswith("Ops alarm ") and r["item"] in alarmed:
+                continue
             todo.append({"item": r["item"], "result": "kept", "detail": "sweep: running again"})
     todo.sort(key=lambda t: t["item"] not in shared.values())      # stable: hosts first, the rest in sweep order
     held = todo[MAX_PER_PASS:]        # a mass outage files over several passes, never a wall of commits in one
