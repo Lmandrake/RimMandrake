@@ -1,77 +1,90 @@
 # His own words: voice of the texts
 
-66 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+79 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 76: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
-- line 86: 2026-12-26: the button's words tell the person to stop asking
-- line 94: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
-- line 104: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
-- line 110: 2026-12-25: voices A, B and C corrected, with model lines for each
-- line 118: 2026-12-25: each biome's texts get the voice rewrite; present ones are painful
-- line 124: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
-- line 130: 2026-12-25: a dead Gristle's text does not say what a Gristle is
-- line 136: 2026-12-25: no oracular language on the signs of a walk
-- line 142: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
-- line 150: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
-- line 160: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
-- line 166: 2026-12-24: cleanse the snide, oracular, cryptic texts; creatures need plain descriptions
-- line 172: 2026-12-24: why a crack in the ice shows a timer of 18 hours
-- line 178: 2026-12-24: the ship is not she; use the Narrator and nine gods
-- line 188: 2026-12-22: a draining pool also called itself a hot tub
-- line 196: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
-- line 202: 2026-12-01: graphics tell the story of a dangerous fire; no letters needed
-- line 212: 2026-11-29: a grated bridge lets liquid drain and fire rise; describe it so
-- line 218: 2026-11-20: the bridge tool should say to start on the landing
-- line 224: 2026-11-16: take out the claim of far from buildings; no physics supports it
-- line 232: 2026-11-13: the crestfeather is named for the Firehawk, not the Emberhawk
-- line 240: 2026-11-13: a letter tells of the Firehawk's embers when first seen
-- line 248: 2026-11-12: the label shows the exact depth; pit and canal are the same
-- line 254: 2026-11-05: Pyrelands text: engineered grass savanna; black rain adds to the burn benefit
-- line 260: 2026-10-25: Only our own biome names everywhere, always
-- line 268: 2026-10-25: The heavy bridge is called heavy truss bridge
-- line 274: 2026-10-24: Fleshsops are weapon systems, not sad zombies
-- line 282: 2026-10-22: the liquid tap is renamed, since it is not a faucet
-- line 288: 2026-10-21: call the covered pit a Concealed Pit
-- line 294: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 302: 2026-10-01: the Narrator is closer to the gods than to the crew
-- line 308: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 316: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
-- line 322: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
-- line 328: 2026-09-26: it is just called waveglass
-- line 336: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
-- line 342: 2026-09-25: the droid voice varies across all of them
-- line 350: 2026-09-25: letters about droids come from the Narrator in third person
-- line 356: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
-- line 362: 2026-09-25: the name Crowncarpet
-- line 370: 2026-09-21: one thing of the scrub is named Yanker
-- line 378: 2026-09-20: beasts outside canon get new names in Star Wars style
-- line 384: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
-- line 390: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
-- line 396: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
-- line 402: 2026-09-11: the vault texts are good for now and may change
-- line 410: 2026-09-02: town talk is written first, enriched by a language model
-- line 418: 2026-09-01: all the drafted texts about people are approved
-- line 424: 2026-08-31: a language model makes the gods really come alive
-- line 430: 2026-08-23: funny, lore-true Star Wars names for pets
-- line 436: 2026-08-22: nine faiths get a full paragraph each
-- line 444: 2026-08-22: the species is called Human again
-- line 452: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
-- line 460: 2026-08-20: the people of the Hutts fit a cutthroat place
-- line 466: 2026-08-12: Jawa English is short and clipped, with few articles
-- line 472: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
-- line 478: 2026-08-11: terrible Jawaese insults, in character
-- line 484: 2026-08-11: the races look pretty good, with more Jawaese wanted
-- line 490: 2026-08-11: the Jawas are described, not really talking
-- line 498: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
-- line 504: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 510: 2026-08-11: Jawaese dominates in the speech of the Jawas
-- line 516: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 524: date not recorded: people are theatrically interesting, like the traditional Star Wars films
-- line 532: date not recorded: all the people are documented deeply
+- line 89: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 99: 2026-12-26: an expert's offer has a button to silence it
+- line 107: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
+- line 117: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
+- line 123: 2026-12-25: voices A, B and C corrected, with model lines for each
+- line 131: 2026-12-25: each biome's texts get the voice rewrite; present ones are painful
+- line 137: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
+- line 143: 2026-12-25: a dead Gristle's text does not say what a Gristle is
+- line 149: 2026-12-25: no oracular language on the signs of a walk
+- line 155: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
+- line 163: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
+- line 173: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
+- line 179: 2026-12-24: cleanse the snide, oracular, cryptic texts; creatures need plain descriptions
+- line 185: 2026-12-24: why a crack in the ice shows a timer of 18 hours
+- line 191: 2026-12-24: the ship is not she; use the Narrator and nine gods
+- line 201: 2026-12-24: creature texts say what you sense, not what it is
+- line 207: 2026-12-24: creature descriptions: atmosphere first, rules behind the information key
+- line 213: 2026-12-24: Drazzik drums under the sand, yet sits on top
+- line 219: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+- line 229: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+- line 239: 2026-12-23: the gods still speak as I and You, unlike the Narrator
+- line 245: 2026-12-23: the Narrator varies what he calls the Jawas
+- line 251: 2026-12-23: rewrite all Narrator lines without the word you
+- line 261: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
+- line 271: 2026-12-22: a draining pool also called itself a hot tub
+- line 279: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
+- line 285: 2026-12-01: graphics tell the story of a dangerous fire; no letters needed
+- line 295: 2026-11-29: a grated bridge lets liquid drain and fire rise; describe it so
+- line 301: 2026-11-20: the bridge tool should say to start on the landing
+- line 307: 2026-11-16: take out the claim of far from buildings; no physics supports it
+- line 315: 2026-11-13: the crestfeather is named for the Firehawk, not the Emberhawk
+- line 323: 2026-11-13: a letter tells of the Firehawk's embers when first seen
+- line 331: 2026-11-12: the label shows the exact depth; pit and canal are the same
+- line 337: 2026-11-05: Pyrelands text: engineered grass savanna; black rain adds to the burn benefit
+- line 343: 2026-10-25: Only our own biome names everywhere, always
+- line 351: 2026-10-25: The heavy bridge is called heavy truss bridge
+- line 357: 2026-10-24: Fleshsops are weapon systems, not sad zombies
+- line 365: 2026-10-22: the liquid tap is renamed, since it is not a faucet
+- line 371: 2026-10-21: call the covered pit a Concealed Pit
+- line 377: 2026-10-20: an endless water body simply says Endless
+- line 385: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 393: 2026-10-01: the Narrator is closer to the gods than to the crew
+- line 399: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 407: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 413: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 419: 2026-09-26: it is just called waveglass
+- line 427: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
+- line 433: 2026-09-25: the droid voice varies across all of them
+- line 441: 2026-09-25: letters about droids come from the Narrator in third person
+- line 447: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 453: 2026-09-25: the name Crowncarpet
+- line 461: 2026-09-21: one thing of the scrub is named Yanker
+- line 469: 2026-09-20: beasts outside canon get new names in Star Wars style
+- line 475: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
+- line 481: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
+- line 487: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
+- line 493: 2026-09-11: the vault texts are good for now and may change
+- line 501: 2026-09-02: town talk is written first, enriched by a language model
+- line 509: 2026-09-01: all the drafted texts about people are approved
+- line 515: 2026-08-31: a language model makes the gods really come alive
+- line 521: 2026-08-23: funny, lore-true Star Wars names for pets
+- line 527: 2026-08-22: nine faiths get a full paragraph each
+- line 535: 2026-08-22: the species is called Human again
+- line 543: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
+- line 551: 2026-08-20: the people of the Hutts fit a cutthroat place
+- line 557: 2026-08-12: Jawa English is short and clipped, with few articles
+- line 563: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
+- line 569: 2026-08-11: terrible Jawaese insults, in character
+- line 575: 2026-08-11: the races look pretty good, with more Jawaese wanted
+- line 581: 2026-08-11: the Jawas are described, not really talking
+- line 589: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
+- line 595: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 601: 2026-08-11: Jawaese dominates in the speech of the Jawas
+- line 607: 2026-08-08: he loves all eight ideas for rites and visible conditions
+- line 615: date not recorded: To remember one thing is to remember others
+- line 623: date not recorded: Ancient lore enters the collective Knowing of the gods
+- line 631: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 639: date not recorded: people are theatrically interesting, like the traditional Star Wars films
+- line 647: date not recorded: all the people are documented deeply
 
 ### 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
 
@@ -83,13 +96,13 @@ The options that he saw: (1) A feeling or a habit; (2) A true piece of history; 
 
 a card answer, 2026-12-26, 6:31 PM PST, `toolu_018nhq4fNgPCZAxWQ5YZprro#4`; also in `the_ship.md`, `nine_gods.md`
 
-### 2026-12-26: the button's words tell the person to stop asking
+### 2026-12-26: an expert's offer has a button to silence it
 
-About: The text of the button that stops a person from offering expert work that is switched off for him.
+About: His words on people who offer their expert work when it is switched off for them.
 
-> Don't talk to me about this again.
+> (C) When they offer, there's a button that says "Don't talk to me about this again."
 
-as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:ExpertOffers/ANSWERS:18.0`; also in `the_game.md`
+as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:ExpertOffers/ANSWERS:17.0`; also in `the_game.md`
 
 ### 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
 
@@ -185,6 +198,76 @@ The options that he saw: (1) No, she keeps this wound; (2) Yes, and then she cal
 
 a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#2`; also in `nine_gods.md`, `the_ship.md`
 
+### 2026-12-24: creature texts say what you sense, not what it is
+
+> OH! In that case, the text needs to be significantly changed. "It sounds fat and wounded" sounded like the creature was telling me the truth about itself and I was some kind of thumping expert. Instead it should be something like "You feel the phantom footfalls of something fat and wounded... a Drumma is nearby." Then it should be explained in its <I> description more richly. All of them need this treatment. And yes, there will be a REALLY big text redo later on in the project, but the closer we can get the local text now, the easier that later pass will become.
+
+typed, 2026-12-24, 10:07 AM PST, `S20261224T180722Z-401b`; also in `creatures.md`
+
+### 2026-12-24: creature descriptions: atmosphere first, rules behind the information key
+
+> [Image #5] I appreciate your enthusiasm for informing the player all the rules of large creatures, but we will want to tidy up these words to keep atmospherics more close at hand and only a sprinkling of critical information in the one-click description. If they press <I> for more information they can get the breakdown.
+
+typed, 2026-12-24, 10:00 AM PST, `S20261224T180005Z-cea3`; also in `creatures.md`
+
+### 2026-12-24: Drazzik drums under the sand, yet sits on top
+
+> Drazzik: Drumming under the sand, it sounds fat and wounded. Yet I see it on top of the sand, sitting there. Confusing.
+
+typed, 2026-12-24, 9:58 AM PST, `S20261224T175849Z-eda8`; also in `creatures.md`
+
+### 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+
+Asked: SHIP'S STORY. The Narrator knows the whole plot. How plainly he speaks decides whether a player ever needs another guide. How does he tell you what to do next?
+
+> He picked: Sideways, and written down
+
+The option "Sideways, and written down" said: The same sideways hints, plus a page of what the ship still lacks, in his words, to open at any time. Cost: a list of things to do is a game's voice, not a mourner's.
+
+a card answer, 2026-12-23, 1:55 PM PST, `toolu_018HGbms1ZJ9q6Jedc8wb74R#3`; also in `nine_gods.md`, `the_story.md`
+
+### 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+
+Asked: SHIP'S STORY. The Narrator is the sad old ghost of the ship's first mind. Today nearly all his lines are letters at the right edge of the screen that you click to open. On September 11 you ruled he is "a real voice from the ship speakers and comms only". How do his lines reach you?
+
+The options that he saw: (1) A band of his own [The speakers crackle, the ship's lamps rise to a still white, and his line writes itself across the bottom of the screen and fades. A book aboard keeps every line. A spoken voice can be added later. Cost: new screen to build and keep clear of fights; he is still read, not heard.]; (2) Letters, as now [Nothing new to build, and the game's own list keeps them. Cost: he reads like any other game message, and a letter you do not open is never read.]; (3) Spoken aloud [A sad male voice speaks each line from the ship, with the words below. This is your ruling word for word. Cost: you choose his voice first, every line needs its own sound file, and a changed line must be spoken again.]
+
+> 1 then 3 later
+
+a card answer, 2026-12-23, 1:55 PM PST, `toolu_018HGbms1ZJ9q6Jedc8wb74R#1`; also in `nine_gods.md`, `sound.md`
+
+### 2026-12-23: the gods still speak as I and You, unlike the Narrator
+
+> And yes, the Gods still speak as I and You. They are a very different set of intelligences.
+
+typed, 2026-12-23, 12:56 PM PST, `S20261223T205637Z-9f38`; also in `nine_gods.md`
+
+### 2026-12-23: the Narrator varies what he calls the Jawas
+
+> While I do like the new Narrator tone, please vary what it calls the Jawa. strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time.
+
+typed, 2026-12-23, 12:55 PM PST, `S20261223T205552Z-9a6f`; also in `nine_gods.md`, `jawa_clan.md`
+
+### 2026-12-23: rewrite all Narrator lines without the word you
+
+Asked: THE NARRATOR. You said today that he speaks of everything in the third person, and calls the Jawas the strange little creatures. The lines already written for him speak to the player as "you" ("You have been here five days. The ship counted every one of them."). Your August example had no "you" in it. What should happen to those lines?
+
+> He picked: Rewrite all without "you"
+
+The option "Rewrite all without "you"" said: "The strange little creatures have been here five days." Why: it is what you just described, and the distance makes him sadder. Cost: the written lines get one rewriting pass, then your read.
+
+a card answer, 2026-12-23, 12:14 PM PST, `toolu_01NUbYZyrA3nFPeAWM8i5wXo#1`; also in `nine_gods.md`
+
+### 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
+
+Asked: THE OPENING. The written opening gives the mad ship a voice: she answers to Kolyska and runs her pre-flight sequence out loud. In play nothing speaks as her today. Do you want her to have a voice?
+
+The options that he saw: (1) Yes, short written lines; (2) Lines plus a sound; (3) Written live by Claude; (4) No voice
+
+> Actually, if you look back in the notes, the ship was supposed to speak with a voice that is known only as the narrator. It doesn't call itself that. It just speaks, and it speaks of itself in the third person as well as everything else in the third person. Refers to the Jawas as the strange little creatures and seems kind of melancholy and sad and has some memories of what happened before and some memories of what's going on now. It's the voice that describes and narrates to the player what's supposed to be going on in terms of the plot and story, as well as from its own point of view, outside the view of the gods as they begin waking up.
+
+a card answer, 2026-12-23, 12:07 PM PST, `toolu_01CcKfNTyf6wvbDWFyqc955i#3`; also in `nine_gods.md`, `the_ship.md`
+
 ### 2026-12-22: a draining pool also called itself a hot tub
 
 About: He was walking the FlowWorks review map, station 6.
@@ -273,11 +356,11 @@ as the ledger recorded it, on the ticket HEAVY_BRIDGE_RENAME_TRUSS_LIKE_THE_PHOT
 
 ### 2026-10-24: Fleshsops are weapon systems, not sad zombies
 
-About: The ticket is about the Fleshsop and its description.
+About: The pictures and text of the fleshsop.
 
-> These are weapon systems, not sad zombies. Eliminate the "it needs to be loved to live another day." That's ridiculous.
+> Eliminate the sad-sorrowful versions. Keep  original. These are weapon systems, not sad zombies. Eliminate the "it needs to be loved to live another day." That's ridiculous.
 
-as the ledger recorded it, on the ticket FLESHSOP_REDESIGN_AS_WEAPON_SYSTEM, 2026-10-24, 7:10 AM PST, `ledger:OWNER:1792851007615502705:ownerSaid`; also in `creatures.md`
+as a design page recorded it, 2026-10-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLESHSOP_REDESIGN_AS_WEAPON_SYSTEM.md:3.1`; also in `biome_contagion.md`, `creatures.md`, `art_and_look.md`
 
 ### 2026-10-22: the liquid tap is renamed, since it is not a faucet
 
@@ -290,6 +373,14 @@ as the ledger recorded it, on the ticket LIQUID_TAP_RENAME_NOT_A_FAUCET, 2026-10
 > Maybe if you just call it a Concealed Pit it would make more sense.
 
 as the ledger recorded it, on the ticket PIT_COVER_FIX_PLANKS_DRAWN_AS_DIRT, 2026-10-21, 11:55 PM PST, `ledger:OWNER:1792652124919550522:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-10-20: an endless water body simply says Endless
+
+About: The mark on a limitless body of water in FlowWorks.
+
+> it should simply say Endless, for simplicity
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/flowworks_bars_answers_2026-10-20.md:7.1`; also in `digging_water_and_pits.md`
 
 ### 2026-10-09: the frethik gets a new name and text, not Star Wars
 
@@ -512,6 +603,30 @@ typed, 2026-08-11, 6:00 PM PST, `typed:windows:1786496454352`; also in `faces_ha
 > And yes, have Jawaese dominate for Jawa.
 
 typed, 2026-08-11, 5:32 PM PST, `typed:windows:1786494745882`; also in `jawa_clan.md`
+
+### 2026-08-08: he loves all eight ideas for rites and visible conditions
+
+About: He was speaking of eight ideas: rites that end in stories, and conditions of the body that show in behaviour and in the voice of the ship.
+
+> I love all of these
+
+as a design page recorded it, 2026-08-08, 1:00 PM PST, `doc:design/Jawa/worldbuilding/enrichment_agents.md:229.1`; also in `nine_gods.md`
+
+### date not recorded: To remember one thing is to remember others
+
+About: The end of his model for the Narrator's line when a piece of memory returns.
+
+> To remember one thing is to remember others too, or at least recognize their absence.
+
+as a design page recorded it, date not recorded, `doc:design/truestore/the_urns_and_the_ships_memory.md:58.2`; also in `the_urns_and_the_ships_memory.md`
+
+### date not recorded: Ancient lore enters the collective Knowing of the gods
+
+About: His model for the Narrator's line when a piece of memory returns.
+
+> As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw.
+
+as a design page recorded it, date not recorded, `doc:design/truestore/the_urns_and_the_ships_memory.md:58.1`; also in `the_urns_and_the_ships_memory.md`, `nine_gods.md`
 
 ### date not recorded: the plant is called Maidenbloom, not Middenbloom
 

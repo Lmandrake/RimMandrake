@@ -1,6 +1,6 @@
 # His own words: The Grey Sea
 
-15 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+19 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
 
@@ -9,6 +9,26 @@ About: He took both options on the card for the Grey shore: salt grows on everyt
 > Both
 
 as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.2`
+
+### 2026-12-23: Grey shore: salt domes are both a warning and a prize
+
+Asked: GREY SHORE. Today it is only a look: white crust and salt domes under a sideways wind, with nothing for a crew to harvest. On its sea floor, whatever touches a brine pool is encased in salt. What should the shore's special rule be?
+
+> He picked: Both
+
+The option "Both" said: Why: the domes show what the wind will do to you. Buys: a warning and a prize in one place. Costs: the most work of the three.
+
+a card answer, 2026-12-23, 11:22 AM PST, `toolu_01DvZK1wUqbppMJQHKEPKRr5#3`
+
+### 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+
+Asked: SEA FLOORS (Scald, Twilight, Grey, Chill). You are right: the crew stands under a whole sea, and the pages had that wrong. The Scald's floor now burns everywhere outside the ship. The same mistake left out air: today nobody on any sea floor needs any. How does the crew breathe outside the ship?
+
+> He picked: A sealed suit gives air
+
+The option "A sealed suit gives air" said: Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.
+
+a card answer, 2026-12-23, 11:19 AM PST, `toolu_0169WufieGyWtBTaxuraB2vr#1`; also in `biomes_overview.md`, `biome_the_scald.md`, `biome_twilight_sea.md`
 
 ### 2026-12-01: rivers may reach seas; five leave the Scald
 
@@ -108,8 +128,24 @@ About: The ticket is the floor of the Grey Sea.
 
 as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-09-26, 10:20 AM PST, `ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid`
 
+### 2026-09-07: the floor of the Grey Sea is a great place to gather
+
+About: The page gives it as his words on the soluble minerals of the Grey Deep, the floor of the Grey Sea.
+
+> a great place to gather
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep.md:458.1`
+
 ### 2026-08-22: brine patches around the Grey Sea, like the Dead Sea
 
 > Around the gray sea I would like there to be some small patchy bits of water dotted around as though low-lying regions were still flooded with brine while it slowly dessicates away, like the Dead Sea.
 
 as the ledger recorded it, on the ticket GREY_SEA_BRINE_PATCHES_1, 2026-08-22, 1:06 PM PST, `ledger:events:2026-08-22T20:06:18Z@1433:ownerSaid`
+
+### date not recorded: the pools of the Grey Deep are the center of weirdness
+
+About: He was speaking of the pools on the floor of the Grey Sea.
+
+> the center of the weird mechanisms
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/grey_deep_sitting_agenda_2026-09-27.md:107.1`

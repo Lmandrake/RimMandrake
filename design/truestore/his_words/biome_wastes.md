@@ -1,6 +1,61 @@
 # His own words: The Wastes
 
-21 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+30 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 40: 2026-12-23: Wastes: the cinderwire storm may come anywhere
+- line 50: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
+- line 60: 2026-12-22: Wastes: rites go, visitors go, the beast stays
+- line 68: 2026-12-22: Wastes: no glow halo that comes with counter clicks
+- line 78: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
+- line 84: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
+- line 92: 2026-11-10: a waste contract's liability ends at its stated term
+- line 98: 2026-11-10: the Wastes' landscape shows safer from worse exposure, roughly but reliably
+- line 104: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
+- line 110: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
+- line 116: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 122: 2026-10-16: three more realistic versions, twice as large
+- line 130: 2026-10-16: very realistic, in vivid odd glowing colors
+- line 138: 2026-10-12: four working names of the Wastes stay
+- line 146: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 154: 2026-10-10: the name Isi Isi
+- line 162: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 170: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
+- line 176: 2026-10-09: the kroffa was never a Star Wars creature
+- line 184: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 192: 2026-09-30: four ideas for the Wastes are refused
+- line 200: 2026-09-30: the Middenshell can make something 20 wide
+- line 208: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
+- line 216: 2026-09-29: the Gripper steals and always carries something
+- line 222: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+- line 230: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
+- line 236: 2026-09-28: ugly warty animals tough enough to live on waste
+- line 242: 2026-09-28: the warcasket is a primitive tank around a person
+- line 250: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+- line 258: date not recorded: a creature with a shell of waste, twenty cells wide
+
+### 2026-12-23: Wastes: the cinderwire storm may come anywhere
+
+Asked: WASTES. A second storm there, the cinderwire storm, crawls with static, floats scraps in the air, then hurts machines and people. Where may it come by itself?
+
+> He picked: Anywhere in the Wastes
+
+The option "Anywhere in the Wastes" said: Why: every visit carries the threat. Buys: everyone sees it. Costs: a droid crew is at risk on each landing, with no way to plan.
+
+a card answer, 2026-12-23, 11:13 AM PST, `toolu_013hiJk7cN8LWT1NmSJ5tvRE#4`; also in `weather_and_moving_sand.md`
+
+### 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
+
+Asked: WASTES. In this poisoned land, ash storms bury loose things, the dead and old wrecks, and uncover others. Do they also bury goods that your own crew left in the open?
+
+> He picked: Yes, and you can dig them up
+
+The option "Yes, and you can dig them up" said: Why: one rule for everything. Buys: a reason to build a roof, and a hunt after each storm. Costs: digging chores, and a player may think goods vanished.
+
+a card answer, 2026-12-23, 11:13 AM PST, `toolu_013hiJk7cN8LWT1NmSJ5tvRE#3`; also in `weather_and_moving_sand.md`
 
 ### 2026-12-22: Wastes: rites go, visitors go, the beast stays
 
@@ -25,6 +80,32 @@ a card answer, 2026-12-22, 8:10 AM PST, `toolu_01McKnM5SPqFabDoUMVUthps#1`
 > Wasteland: What makes ordinary life consequential -> 3, Keeping a habitable refuge; How well dangerous ground can be judged -> 1, Reliable rough comparison; What obligation survives a waste contract -> 3, The contract ends with its stated term
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:23 PM PST, `ledger:OWNER:1794378181870428678:byCard`
+
+### 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
+
+About: How well dangerous ground in the Wastes can be judged.
+
+> Uses landscape and existing inspection tools, not new UI; actual visual cues still need comparison scenes.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:384.1`
+
+### 2026-11-10: a waste contract's liability ends at its stated term
+
+> The contract ends with its stated term. Later mishandling still has physical pollution consequences, but continuing contractual liability ends at that term.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:383.1`; also in `trade_fuel_and_water.md`
+
+### 2026-11-10: the Wastes' landscape shows safer from worse exposure, roughly but reliably
+
+> Reliable rough comparison: landscape observation distinguishes safer from worse exposure...
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:233.1`
+
+### 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
+
+> Keeping a habitable refuge leads...
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:232.1`
 
 ### 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
 
@@ -62,6 +143,14 @@ About: The four names are not recorded here.
 
 as the ledger recorded it, on the ticket WASTELAND_SHIPPING_NAMES_1, 2026-10-12, 8:31 AM PST, `ledger:OWNER:1791819099177005055:byCard`
 
+### 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+
+About: The art of the brine battery of the Wastes, later named Isi Isi.
+
+> Nope. This is an alien being, a strange rubbery disc with a few thin, disturbing appendages hanging out for unknown purposes. Strange patterns along its surface.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:367.1`; also in `creatures.md`, `art_and_look.md`
+
 ### 2026-10-10: the name Isi Isi
 
 About: The ticket is about names for shipping in the wasteland; it is not recorded what the name is for.
@@ -70,13 +159,13 @@ About: The ticket is about names for shipping in the wasteland; it is not record
 
 as the ledger recorded it, on the ticket WASTELAND_SHIPPING_NAMES_1, 2026-10-10, 2:04 AM PST, `ledger:OWNER:1791623049847994784:ownerSaid`
 
-### 2026-10-09: terrible radiation makes the ship malfunction while it is aboard
+### 2026-10-09: The throat cask gives off terrible radiation and harms the ship
 
-About: Said of the throat cask in the campaign.
+About: His answer by card on the throat cask as an item: he chose option 1, a heavy thing that is hauled and bursts if its carrier is hurt or it burns.
 
-> constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.
+> (1) and constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.
 
-as a design page recorded it, 2026-10-09, 1:00 PM PST, `concept:Wastes/WORDS:31.0`; also in `the_ship.md`
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:infrastructure/state/items/THROAT_CASK_ITEM_1.md:3.1`; also in `the_road_to_the_war_lab.md`, `biome_the_chill.md`, `the_ship.md`
 
 ### 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
 
@@ -130,6 +219,14 @@ as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:Wastes/WORDS:26.
 
 as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:Wastes/WORDS:25.0`; also in `creatures.md`
 
+### 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+
+About: The warcasket suit.
+
+> an alternative to space suits and ocean access, but very slow, bulky, prone to failure under compound threats
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:359.1`; also in `technology_and_arms.md`
+
 ### 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
 
 > radiation AND pollution, ridden mostly on the Biotech pollution mechanism
@@ -149,6 +246,14 @@ About: He speaks of the warcasket.
 > a primitive tank around a person
 
 as a design page recorded it, 2026-09-28, 1:00 PM PST, `concept:Wastes/WORDS:24.0`; also in `technology_and_arms.md`
+
+### 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+
+About: The option he chose for the thin map of the Wastes: caves, junkyards, ruins, rich ground.
+
+> use what already exists, turned up
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:382.1`; also in `the_world.md`
 
 ### date not recorded: a creature with a shell of waste, twenty cells wide
 

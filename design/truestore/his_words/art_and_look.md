@@ -1,717 +1,803 @@
 # His own words: art and look
 
-706 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+792 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 716: 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
-- line 726: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
-- line 732: 2026-12-26: show little tools and animations while people cook, craft or work
-- line 738: 2026-12-26: the bodies need to be redone as well, to suit the heads
-- line 746: 2026-12-26: all the different fire types must be shown moving upwards
-- line 752: 2026-12-26: likes the whiter woodsmoke and how it drifts with the wind
-- line 758: 2026-12-26: wood fire works better; flames must rise, not wiggle like tentacles
-- line 764: 2026-12-26: the contrast of bright cloth fire and red wet fire is welcome
-- line 770: 2026-12-26: cloth fire is beautiful, cinders loved; try fires that only flow upwards
-- line 776: 2026-12-26: smoke remains after the chemfuel fire (good); the particle beam is odd
-- line 782: 2026-12-26: chemfuel fire: smokes, wind and particle streams do not agree
-- line 788: 2026-12-26: the look of tar smoke is amazing
-- line 794: 2026-12-26: tar fire must billow always upwards into black smoke, never shrink down
-- line 800: 2026-12-26: a worse example of sand jumping up on a wall
-- line 806: 2026-12-26: sand piled against a wall needs smoothing
-- line 812: 2026-12-26: sand should cover a dead body; deeper dunes are wanted
-- line 818: 2026-12-26: the dust grains and vortices in the wind are utterly amazing
-- line 824: 2026-12-26: FlowWorks' thin and very shallow waters are smoothed, without rings
-- line 832: 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on
-- line 838: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
-- line 846: 2026-12-25: many buildings are shown upside down, but heaters are not
-- line 852: 2026-12-25: small wooden sculptures are shown upside down on the map
-- line 858: 2026-12-25: picture faults of kludged and refurbished machines: arrows, hose, psychic emanators
-- line 864: 2026-12-25: the expert offers icon must be generic, no man in a hat
-- line 870: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
-- line 876: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
-- line 882: 2026-12-25: Jawas take a found droid apart and carry it back
-- line 888: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
-- line 894: 2026-12-25: glass takes the colour of what melted in it
-- line 902: 2026-12-25: the war machine is slabs that hover round a sphere
-- line 910: 2026-12-25: the Warscar's glass takes its colour from what melted
-- line 920: 2026-12-25: every Warscar wall carries a tally that shows its number
-- line 930: 2026-12-25: Rakatan war machines are hovering slabs round a sphere, like small warships
-- line 940: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
-- line 946: 2026-12-25: the Contagion's ground is darker, because it is a volcanic mountain
-- line 954: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
-- line 960: 2026-12-25: the new soorrak flight pictures look great
-- line 966: 2026-12-25: the new Greentide plant drawings are much better
-- line 972: 2026-12-25: floating creatures bob slowly, everywhere, so they read as in the air
-- line 978: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
-- line 986: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
-- line 992: 2026-12-25: stench grenades work great but should look like greenish bladders only
-- line 998: 2026-12-25: glitches where plants are drawn with interlacing lines
-- line 1004: 2026-12-25: root causeways should be huge single Greatbole roots, walkable above the jungle
-- line 1010: 2026-12-25: big trees draw wrongly beside a mountain that conceals the map
-- line 1016: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
-- line 1022: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
-- line 1030: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
-- line 1036: 2026-12-25: loves the Greatbole's aggressive regrowth, but it reads like a growing zone
-- line 1042: 2026-12-25: dark artifacts on the north outside of the Greatbole
-- line 1048: 2026-12-25: the cut wood of the Greatbole should look smoother, less square
-- line 1056: 2026-12-25: the Greatbole is a great first pass; its outside needs more texture
-- line 1062: 2026-12-25: redraw the cartoonish Kaddrath and all plants with black edges; Illurin varies
-- line 1068: 2026-12-25: buried goods show only disturbed mud, no box beside it
-- line 1074: 2026-12-25: Greentide's plants need Huge Things for clicking; their click box is misaligned
-- line 1080: 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
-- line 1086: 2026-12-24: the Stillsand's white shade plant becomes twice as large, for more shade
-- line 1092: 2026-12-24: wrecks and skeletons look better with an irregular line on the sand
-- line 1100: 2026-12-24: the bolt's light strains to show the someone still inside
-- line 1110: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
-- line 1120: 2026-12-22: Greentide: ground steam stays thin threads
-- line 1130: 2026-12-22: the new Fever Wood trunks are approved
-- line 1138: 2026-12-22: the new look of the pits is approved
-- line 1146: 2026-12-22: the nine slime animals are approved
-- line 1154: 2026-12-22: the wood pictures look fantastic; pit pictures too low resolution to judge
-- line 1162: 2026-12-22: wuum and gappos share identical mouths; do not make all alike
-- line 1168: 2026-12-22: loves picture B; A and C too cartoonish; D hideous but nice
-- line 1176: 2026-12-22: pits: darken people deep down, mark metres, let far wall grow
-- line 1186: 2026-12-22: Cauldron: recolour the plants, keep the trees
-- line 1196: 2026-12-22: the new pit pictures look amazing
-- line 1202: 2026-12-22: large plants and animals sort so overlaps draw in proper order
-- line 1208: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
-- line 1220: 2026-12-22: chemfuel fire bright and frightening; fires differ in heat, size, color, duration
-- line 1228: 2026-12-22: several kinds of fire, by what burns
-- line 1236: 2026-12-22: the drawbridge is excellent and the pond waves are very impressive
-- line 1244: 2026-12-22: the fire icon must be much less cartoonish
-- line 1250: 2026-12-22: pipe network monitor looks awesome; make it show real contents and pressure
-- line 1258: 2026-12-21: moving water looks bizarre, like a blossoming flower
-- line 1266: 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
-- line 1276: 2026-12-21: the Tusken Raiders' art needs a lot of help
-- line 1282: 2026-12-21: blowing grains show only when sand really moves
-- line 1292: 2026-12-21: the partly buried cactus looks great, but the dunes are still shallow
-- line 1300: 2026-12-21: loves the shifting ripples, but they run diagonal to north wind
-- line 1306: 2026-12-21: dune lighting follows the solar angle, not the time
-- line 1312: 2026-12-21: rain falls upside down in the game under test
-- line 1318: 2026-12-21: sand piles in a one-way slope against walls, doors and mountains
-- line 1324: 2026-12-21: deep dunes partly cover trees and objects; no mound on bare ground
-- line 1332: 2026-12-21: ripples in many directions that track the wind, or gently drift
-- line 1340: 2026-12-21: dunes at speed: steady ripples and slow shading
-- line 1350: 2026-12-21: a buried item shows as a mound of the local powder
-- line 1360: 2026-12-21: dune ripples flip direction, wind is unreadable, one powder per map
-- line 1366: 2026-12-21: how the wrecked, kludged and refurbished machines should look
-- line 1372: 2026-12-21: they look fine and may not be there anymore
-- line 1380: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
-- line 1392: 2026-12-20: all four directions of the flying Firehawk look awesome
-- line 1398: 2026-12-20: the Firehawk looks fantastic in live flight
-- line 1404: 2026-12-19: the dunes show grid lines and blur, but the patterns read well
-- line 1410: 2026-12-15: the Abyssal colo picture is accepted
-- line 1418: 2026-12-15: the scrapper lamp needs its cord at one fitting height
-- line 1426: 2026-12-15: scrapper battery charge bar far too small, fixed with the vanilla redraw
-- line 1432: 2026-12-15: the animated embers are superb; a campfire should have a light ring
-- line 1438: 2026-12-15: the stair-step shade shadow of Direct Sun is wrong
-- line 1444: 2026-12-15: power lines drawn much thinner, the futuristic ones thinner yet
-- line 1450: 2026-12-15: embers: small glowing orange bits, erratic, wind-blown, many wink out
-- line 1456: 2026-12-15: the fallen pole wires look good in all four looks
-- line 1462: 2026-12-15: the shock floor looks awesome
-- line 1470: 2026-12-15: broken power lines hang down toward the lost connection
-- line 1478: 2026-12-15: a light and a power hole drawn overlapping is ugly
-- line 1486: 2026-12-15: power lines now read thick and taut, which is wrong
-- line 1492: 2026-12-15: fallen power lines hang down, curve onto the ground, and are thinner
-- line 1498: 2026-12-15: the bottom railing stands to the north, not outward
-- line 1506: 2026-12-15: steel jetty railings stick out at the corners
-- line 1512: 2026-12-15: real shade is drawn for every solid, tent and parasol now
-- line 1522: 2026-12-15: a shade must cast a visible shadow, that is its point
-- line 1530: 2026-12-14: the battery's charge indicator does not line up with its picture
-- line 1536: 2026-12-14: a cord goes under the lamp's base, not into its middle
-- line 1542: 2026-12-14: every drawn shadow follows the fixed sun
-- line 1552: 2026-12-14: snagroot is leafless; drawn shadow and real shade must agree
-- line 1560: 2026-12-14: every repaired machine gets its own lights and signs, next version
-- line 1570: 2026-12-14: a working smelter shows fire that tells its repair step
-- line 1580: 2026-12-13: wrecked machines version 0.1.0 passes, new art comes next
-- line 1590: 2026-12-13: cable ends, switch and lamp plug look wrong; judge your own pictures
-- line 1596: 2026-12-13: wrecked machines: refurbished is wrong tech done well, kludged barely works
-- line 1604: 2026-12-12: the feed pipe must reach the reel's centre beneath it
-- line 1612: 2026-12-12: steel bridge and jetty railings wrong; a jetty collapses under one walker
-- line 1620: 2026-12-12: tangled corners where a higher channel enters a lower pit
-- line 1628: 2026-12-12: water of every depth keeps its white patterns and ripples
-- line 1634: 2026-12-12: the black frame of a flooded pit is drawn under water
-- line 1640: 2026-12-12: timber bridge fences lean out, without knee braces
-- line 1650: 2026-12-12: scrapper steel jetty: riveted plate and grating
-- line 1660: 2026-12-12: the feed pipe goes under the hose reel toward its centre
-- line 1670: 2026-12-12: never rotate a building picture to make its other facings
-- line 1676: 2026-12-12: tar refinery: kept art installed, long side facing south
-- line 1686: 2026-12-12: desalination plant: the four truly drawn sides are accepted
-- line 1696: 2026-12-12: wrecked detox works: rust, salt and tar, no green
-- line 1706: 2026-12-12: wrecked pumping station: rust, salt and tar, no green
-- line 1716: 2026-12-12: a collar where pipe goes underground; pipes in pits drawn lower
-- line 1726: 2026-12-12: a buried pipe enters the pit wall through a rough hole
-- line 1736: 2026-12-12: pipe monitor is a control panel with animated screens, four distinct styles
-- line 1746: 2026-12-12: fountain water: see-through ribbons, fills its notches, wind and pressure show
-- line 1756: 2026-12-12: Iliss front and back: the steep redraw, A
-- line 1766: 2026-12-12: the redrawn Iliss is better and accepted
-- line 1774: 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
-- line 1792: 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
-- line 1806: 2026-12-12: pit walls and edges must join cleanly at the right height
-- line 1812: 2026-12-12: the new diagonal Iliss picture is accepted
-- line 1820: 2026-12-12: Klorslug, swimming Blarth and Crimson Opee diagonal views accepted
-- line 1828: 2026-12-11: new Murrin approved; all three Blixus pictures horrible, draw again
-- line 1834: 2026-12-11: Iliss front and back turned more; Crimson Opee, Blarth, Klorslug approved
-- line 1840: 2026-12-06: picture B is the better fire hawk and is accepted
-- line 1846: 2026-12-06: graffiti passes; even ugly marks are lovelier than the game's dirt
-- line 1854: 2026-12-06: the fire hawk's east view, kept level, is accepted
-- line 1860: 2026-12-06: the female Peko-Peko is accepted, both A and B as variants
-- line 1866: 2026-12-06: the second-round Convor, Peko-Peko and Neebray pictures are accepted
-- line 1872: 2026-12-06: the female Peko-Peko is redrawn
-- line 1878: 2026-12-06: the crown shade experiment is dropped until the whole Greatbole is built
-- line 1886: 2026-12-06: the Great Arbole is a region of wood under one vast shade
-- line 1892: 2026-12-06: Neebray, Peko-Peko and Convor: canon alien features and a bigger wing beat
-- line 1898: 2026-12-06: both repaired Cauldron soils are approved
-- line 1904: 2026-12-06: warning signs over machines wear the four wiring looks too
-- line 1914: 2026-12-06: the female Beldon uses the male pictures
-- line 1924: 2026-12-06: a giant billowing gas cloud needs no female and male
-- line 1932: 2026-12-06: compare the art to canon; the Convor must be more alien than an owl
-- line 1938: 2026-12-05: redraw heaters, benches, turrets, generators; vanilla cartoons look ridiculous beside our art
-- line 1944: 2026-12-05: RimFridge may join the mod that redraws vanilla electrical devices and workbenches
-- line 1950: 2026-12-05: the Oddu art is approved
-- line 1956: 2026-12-05: smoke changes slowly, so it reads as smoke in the air, not ground
-- line 1962: 2026-12-05: the Hesuun and Tarnn art is approved
-- line 1968: 2026-12-05: tar smoke is extremely black at all times; column C is preferred
-- line 1976: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
-- line 1982: 2026-12-05: the fire looks superb; the red of the sky light is approved
-- line 1990: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
-- line 1996: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
-- line 2004: 2026-12-05: the offered Oddu pictures: try again
-- line 2014: 2026-12-05: the offered Hesuun pictures: try again
-- line 2024: 2026-12-04: the picture with the eyes removed is the pick
-- line 2032: 2026-12-04: the brilliant cut is awesome
-- line 2040: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
-- line 2046: 2026-12-04: the top of the power pole still shows bad stubs for wires
-- line 2052: 2026-12-04: power pole bases look like real mountings, not a truncated pole
-- line 2058: 2026-12-04: the bandages on the scrapper cables are now very rare
-- line 2064: 2026-12-04: power pole cables no longer connect properly
-- line 2070: 2026-12-04: the new battery art is beautiful, the vanilla battery indicator is horrible
-- line 2076: 2026-12-04: free sparking ends must have the same art as their cable
-- line 2082: 2026-12-04: a cord must leave in line with the cord stump in the art
-- line 2088: 2026-12-04: modern look: the cable's wall plug is good, the plug on the wall is missing
-- line 2094: 2026-12-04: the holes where cables go into walls are gone; a defect
-- line 2100: 2026-12-04: scrapper cables lost their bandage wrappings and now read industrial
-- line 2106: 2026-12-04: the first fire is beautiful; smoke must thin out, and hovering must name it
-- line 2114: 2026-12-02: the proposed mynock, FanbackV_C, Neebray and all the mushrooms are approved
-- line 2122: 2026-12-02: the Heemin gets option A
-- line 2130: 2026-12-02: the Brathek's shift is approved, but it may need to be bigger
-- line 2136: 2026-12-02: an animal that reads badly head-on is turned a little diagonal
-- line 2142: 2026-12-02: he accepts all the redrawn art examples
-- line 2150: 2026-12-02: the fan eel (Vizhik) looks good, with diagonal front and back views
-- line 2156: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
-- line 2164: 2026-12-01: the Heemin gets only its front and back views redrawn
-- line 2172: 2026-12-01: the uvak's reskinned wings are accepted
-- line 2180: 2026-12-01: the join rings are accepted
-- line 2188: 2026-12-01: the smelter's fire gutters when kludged and surges when refurbished
-- line 2198: 2026-12-01: the redone smelter art and its animations are approved
-- line 2204: 2026-11-30: the smelter's light is the flame and smoke within, not bulbs
-- line 2210: 2026-11-30: Wrecked Machines 0.2.0 tells the kludged to refurbished story through its lights
-- line 2216: 2026-11-30: smelter lights flicker when kludged and hold steady with pulses when refurbished
-- line 2222: 2026-11-30: draw the pristine machine first, then degrade it, then rotate it
-- line 2228: 2026-11-30: the tar refinery clamps look good now and pass
-- line 2234: 2026-11-30: redo the Smelter art from a new pristine smelter, then degrade it
-- line 2240: 2026-11-30: the levels are Wrecked, Kludged, Refurbished, Pristine
-- line 2246: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
-- line 2252: 2026-11-30: the fountains pass, fantastic work
-- line 2258: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
-- line 2270: 2026-11-30: the fountain is absolutely amazing; he wants wind and other liquids
-- line 2276: 2026-11-30: the refined tar refinery art looks superb
-- line 2282: 2026-11-30: the fountains look cartoony; he prefers the painterly, more realistic style
-- line 2288: 2026-11-30: geyser bubble picture A looks good, try that one
-- line 2294: 2026-11-30: tar refinery art much closer; clamps wrong, Pristine should look like scifi
-- line 2300: 2026-11-30: the bubbles from a sunk geyser now look much better
-- line 2306: 2026-11-30: what Wrecked, Kludged and Repaired machines must look like
-- line 2320: 2026-11-30: the fountain variants are excellent; animate the fountain as a showpiece
-- line 2326: 2026-11-30: his picks for tar body and firehose; pipe runs beneath the reel
-- line 2332: 2026-11-30: the steel bridge's railing must stand on the bridge's southern edge
-- line 2338: 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
-- line 2346: 2026-11-29: all three fountain pictures stay as alternatives, with their basins aligned
-- line 2352: 2026-11-29: tank gauges: sight glass on older looks, inset window on newer
-- line 2358: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
-- line 2368: 2026-11-29: rope bridge picture A is the better one
-- line 2374: 2026-11-29: the jetties now look good and pass
-- line 2380: 2026-11-29: the ladders look great
-- line 2386: 2026-11-29: power cables enter pumps from the diagonals, never through a pipe connector
-- line 2392: 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
-- line 2400: 2026-11-29: a concealed pit looks like the ground around it, small tells only
-- line 2406: 2026-11-29: the drawbridge and its lowering are amazing; its ground art should go
-- line 2414: 2026-11-29: the north-south sluice gate wrongly shows bare dirt where water stands
-- line 2420: 2026-11-29: pit edges: even black lines, no white lines, equal drops look equal
-- line 2426: 2026-11-28: the ysalamiri gets the whole new painted set from canon
-- line 2436: 2026-11-28: the young Runyip gets the new painted canon set
-- line 2446: 2026-11-28: the womp rat gets the new canon front and back views
-- line 2456: 2026-11-28: the canon name is ysalamiri; redraw the set with canon beside it
-- line 2466: 2026-11-28: the young Runyip must follow canon; the offered redraw is so bad
-- line 2476: 2026-11-28: womp rats follow canon: hideous, not at all like terrestrial rats
-- line 2486: 2026-11-28: swimming Blarth: side fine, front too big, back is another creature; redo
-- line 2496: 2026-11-28: Blixus: kept side and new front are liked; the swimming redraw is hated
-- line 2506: 2026-11-28: the Gorg gets a new back view, seen from behind
-- line 2516: 2026-11-28: the Candler gets a new back view without eye stalks
-- line 2526: 2026-11-28: the Aveluthia gets a new back view without eyes
-- line 2536: 2026-11-28: the Crimson Opee gets the new front view; its back view is redrawn
-- line 2546: 2026-11-28: the young Harvester Beetle gets new front and back views, its painted side stays
-- line 2556: 2026-11-28: the Blixus gets new front and back views; he later took back the back view
-- line 2566: 2026-11-28: the new tanks are good; several hoses share one port, the later ones behind
-- line 2576: 2026-11-28: the Skinflap passes with its crazy butterfly flight and no size jump
-- line 2582: 2026-11-28: a mountain's long shadow is drawn as a soft dark band on the ground
-- line 2592: 2026-11-28: flyers that fly at their baby's size are clearly an error
-- line 2598: 2026-11-27: tree shade stays in Direct Sun, with much larger shadows cast by mountains
-- line 2608: 2026-11-27: the desiccated creature bodies look good and pass
-- line 2616: 2026-11-27: Heemin, Vizhik, Murrin, Vhakk and Tarruq get new front and back views, sides stay
-- line 2626: 2026-11-27: east-facing creature pictures are often much larger than north or south
-- line 2634: 2026-11-27: the Skinflap should fly like a chaotic butterfly, at its walking size
-- line 2640: 2026-11-26: the crestfeather gets its own picture; grass must show under fallen ash
-- line 2650: 2026-11-26: the new art on the sheet is all better than the old and goes in
-- line 2658: 2026-11-25: he missed ripples on the water
-- line 2666: 2026-11-25: each fluid needs its own look and flow as a thin sheet on the ground
-- line 2672: 2026-11-25: the timber bridge has no ropes tied to the ground
-- line 2680: 2026-11-25: the rope bridge is ropes along the sides with sparse wood slats
-- line 2686: 2026-11-25: a jetty reads as one seamless whole, not two blocks
-- line 2692: 2026-11-25: bodies under water look good but must not lie on the east wall
-- line 2698: 2026-11-25: no odd pit walls may show under water
-- line 2706: 2026-11-24: all the art of the Pyrelands creatures is approved
-- line 2712: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
-- line 2720: 2026-11-24: battery reskin looks great; cords curve naturally and enter the rock wall
-- line 2726: 2026-11-24: an unlit switch lamp that vanishes at far zoom is no defect
-- line 2734: 2026-11-24: wall lamps must point out of the wall; cables enter holes
-- line 2740: 2026-11-24: stepped pit look approved; next version makes pits look deeper
-- line 2746: 2026-11-24: the drawbridge look is approved and closed
-- line 2752: 2026-11-23: option S is superior and is the pick
-- line 2760: 2026-11-23: both looks of the cord at the wall plug's stub are acceptable
-- line 2768: 2026-11-23: the drawbridges look great and are approved
-- line 2774: 2026-11-23: the cord must join the wall plug's stub, not its side
-- line 2780: 2026-11-23: a cord may cross itself rather than look nonphysical
-- line 2788: 2026-11-23: the liquid pumps are approved
-- line 2796: 2026-11-23: pump art accepted; a joined pipe must cover the capped end
-- line 2802: 2026-11-23: a cord must leave the wall plug straight, in line with it
-- line 2808: 2026-11-23: liquid pumps are half good: keep the 3D body, redo the rest
-- line 2814: 2026-11-23: grey mud is a redo: art lost against the ground
-- line 2824: 2026-11-23: option B for the ullai, and no more effort on it
-- line 2830: 2026-11-22: the Rot's giant mushroom is unclickable because its root cell is misplaced
-- line 2838: 2026-11-22: the ullai gets a thin outline
-- line 2846: 2026-11-22: shadows make pit heights clear; he asks how lamps light a pit
-- line 2852: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
-- line 2860: 2026-11-22: one tank design per look; extra designs stay in reserve
-- line 2870: 2026-11-22: a colonist cut at the liquid's surface comes first
-- line 2880: 2026-11-22: colonist in liquid: all four picks loved
-- line 2886: 2026-11-22: modern pipe: dusty, mostly clean looks best
-- line 2892: 2026-11-22: a pit's inner cliff rises only part way to the rim
-- line 2898: 2026-11-22: bridge art picks: Scrapper C, Industrial A, Modern A, Futuristic A
-- line 2904: 2026-11-22: steel jetty: option B
-- line 2912: 2026-11-22: futuristic tank A, with a little graph of its fill over time
-- line 2918: 2026-11-22: the tank's level indicator is vertical, like peeking in at churning liquid
-- line 2926: 2026-11-22: industrial tank: C is excellent, D is a valid option
-- line 2934: 2026-11-22: modern tank designs kept; every tank must show fill and liquid colour
-- line 2940: 2026-11-22: tank and sprinkler picks; modern pipes must be organic and not repeat
-- line 2948: 2026-11-22: our own explosion effects come in the next version of Explosive Knockback
-- line 2958: 2026-11-22: steel box girders with concrete topping, option B
-- line 2966: 2026-11-22: jetties must read as one steel structure; bridges need bolder art
-- line 2972: 2026-11-22: FlowWorks tanks: how the modern, futuristic, industrial and scrapper looks must differ
-- line 2978: 2026-11-22: the water sheet on people looks terrible; find new ways
-- line 2984: 2026-11-22: a pit with steps is not clear; side walls must show depth
-- line 2992: 2026-11-22: modern pipes and sprinklers look plastic and futuristic; add worn, patched realism
-- line 2998: 2026-11-22: white frames show everywhere there is water and look bad
-- line 3004: 2026-11-22: strange pale frames around the pit spikes; walls should have real art
-- line 3010: 2026-11-22: no water shown over an east-west sluice gate; north-south is right
-- line 3016: 2026-11-22: look at the ullai in the game before any redraw
-- line 3024: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
-- line 3032: 2026-11-20: dry and wet pits differ in colour; water needs stronger surface distortion
-- line 3040: 2026-11-20: the black smudges and the crater left on the ground are hideous
-- line 3048: 2026-11-20: the battery gets a look for each style, as the lamp has
-- line 3054: 2026-11-20: the change style menu needs a proper icon for each look
-- line 3060: 2026-11-20: power poles draw in front when south of something, like Huge Things
-- line 3066: 2026-11-20: the power pole buttons miss a lot of art
-- line 3072: 2026-11-20: extend the cable a little into the black hole; no printed stub
-- line 3078: 2026-11-20: ladders show through water
-- line 3086: 2026-11-20: depth need not show on a person; dry canal misreads as wall
-- line 3094: 2026-11-20: the white squares around geysers may be a map overlay
-- line 3100: 2026-11-20: dry canals need a darker floor; pits and canals are one thing
-- line 3106: 2026-11-20: a stepped pit must show its change of depth
-- line 3112: 2026-11-20: pits as relative terrain: walls where two neighbouring squares differ in height
-- line 3122: 2026-11-20: water colour and clarity first, shown over varied ground, furniture and bodies
-- line 3132: 2026-11-20: water needs a full design pass: colour, transparency and waves by depth
-- line 3140: 2026-11-20: water is too transparent again; shallow water must be easier to see
-- line 3146: 2026-11-20: the pale area around steam geysers is ugly
-- line 3152: 2026-11-20: the wet look on people is ridiculous: two blue patches on top
-- line 3158: 2026-11-20: the pale rectangle over a flooded pit's walls looks bad
-- line 3164: 2026-11-20: a covered pit must hide its walls and outline
-- line 3172: 2026-11-19: wrongly sized facings may be refused; those animals were simply unwanted
-- line 3180: 2026-11-17: his picks among the creature pictures were style decisions
-- line 3188: 2026-11-17: size was not why he purged the Peeper picture
-- line 3196: 2026-11-16: the live cord end is awesome as built; sharp kicks are physical
-- line 3204: 2026-11-16: the proposed cord looks like a real unstretchy cord
-- line 3212: 2026-11-16: the swaying wires are too stiff and not a great effect
-- line 3218: 2026-11-16: power switches need the same place and angle match as junction boxes
-- line 3224: 2026-11-16: rock acts like wall: no sparking from a conduit that ends inside
-- line 3230: 2026-11-16: sparking ends inside walls are simply not shown
-- line 3236: 2026-11-16: connectors without stubs in their art may join at position only
-- line 3244: 2026-11-16: a live wire end grafted without the slope makes a nonphysical pinch
-- line 3250: 2026-11-16: the position and slope rule is hard wired into the mod
-- line 3256: 2026-11-16: wires join stubs at the place and at the matching angle
-- line 3262: 2026-11-16: a second, slowly flailing wire out of the wall is a bug
-- line 3268: 2026-11-16: no sparking end beside a wall plug; junction box stubs must match
-- line 3274: 2026-11-15: the giant must be big enough for its claim, with new art
-- line 3282: 2026-11-15: four old donor placeholder plant pictures are deleted
-- line 3292: 2026-11-14: a colonist sinks 0.05 per half metre of pit depth
-- line 3302: 2026-11-14: the new shovel art looks good
-- line 3308: 2026-11-14: all four rules for giant fungi, solid stem to sealed doorway
-- line 3318: 2026-11-14: the flier art is all accepted
-- line 3326: 2026-11-14: the Swale is a soaking floor tile that makes soil fertile
-- line 3332: 2026-11-14: all wetness becomes a thin film; drained water leaves drying mud
-- line 3338: 2026-11-13: power disconnect icons should sink under water with their item
-- line 3344: 2026-11-13: the cooler's red arrow still shows above the tar
-- line 3350: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
-- line 3358: 2026-11-13: no Thrumbo belongs in the game, and its image is hideous
-- line 3364: 2026-11-13: the shovels look terrible and need much better art
-- line 3370: 2026-11-13: the pit water's transparency and colour now look great
-- line 3376: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
-- line 3384: 2026-11-13: the cooler's arrow still shows above the tar that covers it
-- line 3390: 2026-11-13: the waterline on walls, ladders and spikes follows the true level smoothly
-- line 3400: 2026-11-12: deep tar fails to cover bodies, torches and machine signs
-- line 3406: 2026-11-12: an unwelcome dark square around the geyser in a pit
-- line 3412: 2026-11-12: pit water still reads as faint blue mist, too little opacity
-- line 3418: 2026-11-12: pit water is blue that grows with depth
-- line 3428: 2026-11-12: connectors and wires show above items in a pit, but belong beneath
-- line 3434: 2026-11-12: a dinosaur in the pit; items hang out and cast strange shadows
-- line 3440: 2026-11-12: new pit water is much better; darker colour, half as opaque
-- line 3446: 2026-11-12: liquid must cover items; the swale is drawn as a floor tile
-- line 3452: 2026-11-12: a pit's shadows are always inside the pit only
-- line 3458: 2026-11-12: Better Explosions and Dynamic Effects Forge both stay for good
-- line 3468: 2026-11-12: showier blasts are absorbed into Explosive Knockback with our own art
-- line 3478: 2026-11-12: a drained lake shows mud, dying plants, stranded fish and angry beasts
-- line 3488: 2026-11-12: objects in water stand on their bottom and slowly submerge
-- line 3494: 2026-11-12: at two metres of water the northern ladder hides behind the wall
-- line 3500: 2026-11-12: things in a flooded pit: clear water against unobscured view
-- line 3508: 2026-11-12: ladders, spikes and pit fittings stand partly under the water
-- line 3514: 2026-11-12: climbing slows a pawn only while it crosses the ladder itself
-- line 3520: 2026-11-12: the wall art of dug pits all looks good
-- line 3526: 2026-11-11: blast scatter is wild: goods fly far and rebound until spent
-- line 3536: 2026-11-11: a huge fungus grown over the door must be cut down
-- line 3544: 2026-11-11: huge plants and titans are two promises, not one
-- line 3554: 2026-11-09: three closeups of cords and plugs look fantastic, approved
-- line 3562: 2026-11-09: a wire matches position and slope where the plug ends
-- line 3568: 2026-11-09: the plug must fully cover the three prongs of the outlet
-- line 3574: 2026-11-08: a cord slides under a lamp to the middle of its base
-- line 3584: 2026-11-08: a cord into raw rock goes into a hole, no outlet
-- line 3594: 2026-11-08: power poles: industrial and scrapper styles avoid sharp bends better
-- line 3600: 2026-11-08: ash coats and layers beautifully; footprints missing; new Quickgrass passes
-- line 3608: 2026-11-08: large southern animals and objects draw over northern ones, everywhere
-- line 3614: 2026-11-08: the wet one looks good; the dry one was not seen
-- line 3622: 2026-11-08: the Pyrelands animals look good and all facings work
-- line 3628: 2026-11-08: the Firehawk and the Porg are done as flyers
-- line 3634: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
-- line 3640: 2026-11-08: Quickgrass is darker, tougher and yellower, tinted in our own art
-- line 3646: 2026-11-08: ash piles up faster like snow, darker, and wet ash is black
-- line 3652: 2026-11-07: not yet sure that the vandal scrawl is uglier than a tally
-- line 3662: 2026-11-07: FireHawk flight: no second still wing, steady eyes, no torn wings
-- line 3668: 2026-11-07: tall grass hides the cord
-- line 3674: 2026-11-07: the Aurebesh word maker is useful in many places of the game
-- line 3680: 2026-11-07: graffiti option D wins, with the wall top used too
-- line 3688: 2026-11-07: graffiti sits on the wall in perspective, painted, not a sticker
-- line 3694: 2026-11-06: the silt traps look good, approved
-- line 3700: 2026-11-06: modern style is not bright red; silt trap looks swapped
-- line 3706: 2026-11-06: the pump station redraw is dropped
-- line 3712: 2026-11-06: every wrecked machine draws in pipes and conduit like the repaired ones
-- line 3718: 2026-11-05: power strip for the modern look, junctions for the industrial look
-- line 3724: 2026-11-04: no plank pile by any bridge; raised bridges never straight up
-- line 3732: 2026-11-04: world map colours over The Rot break to grey when zoomed
-- line 3740: 2026-11-03: drawbridge: row 3 holds at 85 degrees, smooth motion, no double drawbridges
-- line 3748: 2026-11-03: no pile of material in the drawbridge pictures
-- line 3756: 2026-11-03: the raised drawbridge holds at 55 degrees
-- line 3764: 2026-11-03: drawbridges accepted; see-through gate, no far-side winch
-- line 3770: 2026-11-03: raised drawbridge: far cables slack, near winch cables taut
-- line 3776: 2026-11-03: no stretching; else 4 to 10 drawn steps for the drawbridge
-- line 3784: 2026-11-03: drawbridge cables stay connected to the winch side when raised
-- line 3790: 2026-11-03: the drawbridge opening and shutting must not look ridiculous
-- line 3796: 2026-11-03: drawbridge option B: gate like a doorway, winch on friendly side
-- line 3802: 2026-11-03: a raised drawbridge never goes fully vertical to the camera
-- line 3808: 2026-11-03: a huge tree is clicked far below where it is seen
-- line 3816: 2026-11-03: the Thrumbungus art and description do not feel like ours
-- line 3822: 2026-11-03: a normal tree stands in the mushroom biome, cut off and unclickable
-- line 3828: 2026-11-03: the mushroom forest jumps up and down in size
-- line 3834: 2026-11-03: raised drawbridges look broken and cannot be recognised
-- line 3840: 2026-11-03: look for creatures whose facing art is not wired up
-- line 3846: 2026-11-03: the titan looks cartoonish and unlike our modern art
-- line 3854: 2026-11-03: all four hose pictures accepted, though connected hoses may look different
-- line 3862: 2026-11-03: fix any live art that needs it; unused art does not matter
-- line 3868: 2026-11-02: six creature looks ruled against the Star Wars wiki
-- line 3876: 2026-11-01: messy sprawling cables, power strips at junctions, four art styles
-- line 3882: 2026-11-01: The mushrooms swell gently
-- line 3888: 2026-10-31: The Barbslinger must have two tails
-- line 3896: 2026-10-31: Firewasp: no yellow-black wasp pictures, use the brown scaly one and let it fly
-- line 3902: 2026-10-31: The Shiro is redrawn, the six others stay
-- line 3908: 2026-10-26: The new Muttavaq picture is much better than the white one
-- line 3916: 2026-10-26: Fix the pipe caps, the new pipe art looks good
-- line 3922: 2026-10-25: Pit spikes approved as shown
-- line 3928: 2026-10-24: Pit spikes at twice the size are better
-- line 3934: 2026-10-24: Show the Surrik hunkered down, without terrain around it
-- line 3940: 2026-10-24: All the ocean and sea concepts are approved
-- line 3948: 2026-10-24: Four kinds of bridge, their looks, widths and lengths
-- line 3956: 2026-10-24: Heavy bridge of steel with paved crossing and no cables
-- line 3962: 2026-10-24: Modern suspension bridge of cement, wood and steel, no red
-- line 3968: 2026-10-24: Weir designs chosen for each look, with better moving water
-- line 3974: 2026-10-24: Choice C for the look of the pit spikes
-- line 3982: 2026-10-24: Old bottles and new buckets are the better ones
-- line 3990: 2026-10-24: The ladders look great
-- line 3996: 2026-10-24: Excretor gets a new picture, more alien than in Star Wars
-- line 4002: 2026-10-24: Portable ladder in the paler wood, not the yellower one
-- line 4008: 2026-10-24: The look of the portable ladder is approved
-- line 4014: 2026-10-24: The pit spikes look great
-- line 4020: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 4028: 2026-10-24: Vexxiss: D is the main look, E a variant
-- line 4034: 2026-10-24: The hose reel needs a firehose wrapped on it, not a blue hose
-- line 4040: 2026-10-24: Weirs in four looks, soda bottle, orange bucket, bridges like modern bridges
-- line 4046: 2026-10-24: Show the sprinkler as seen from above, like the pump
-- line 4052: 2026-10-24: The new blue pipes are liked
-- line 4058: 2026-10-24: Contagion-stained mountains weep, for now only in look
-- line 4064: 2026-10-24: The whole world map needs love, major landforms first
-- line 4070: 2026-10-24: Shrink pictures by redrawing, or they will be mutilated
-- line 4076: 2026-10-24: World map: clean background, icons of each region's land and life, big mountains
-- line 4082: 2026-10-24: Suush picture to be shrunk by redrawing, not by a filter
-- line 4088: 2026-10-24: The new pipe joins look much better
-- line 4094: 2026-10-24: Modern pipes must not be firehouse red
-- line 4102: 2026-10-24: Shorten the straight lead-out of a short hose
-- line 4110: 2026-10-24: Vexxiss pictures D and E accepted in higher resolution
-- line 4118: 2026-10-24: Both at the bigger size with fitting resolution
-- line 4126: 2026-10-24: TunnelSnake and Vurra pictures shrunk to the size rule
-- line 4132: 2026-10-24: The Zhool'Iza, a new creature a third the size of the Zhool
-- line 4140: 2026-10-24: Surrik pictures made smaller, to 256
-- line 4146: 2026-10-24: Use the ladder drawing that lies on the ground
-- line 4154: 2026-10-24: Make the sprinkler shorter, squatter and wider so it fits any pipe
-- line 4160: 2026-10-24: The plank-covered pit looks like an empty pit
-- line 4166: 2026-10-24: Pit spikes drawn over the pale walls, and spikes under water
-- line 4172: 2026-10-24: Pipe joins, corners, caps and tank collar look horrible
-- line 4178: 2026-10-24: Grate doors should slide up and leave a passable gap
-- line 4184: 2026-10-24: The shallowest water must ripple and look like liquid
-- line 4190: 2026-10-24: steel is a true suspension bridge with towers; the heavy one is the toughest, with girders
-- line 4196: 2026-10-24: a sluice gate slides up, is worked from beside it, and shows open or closed
-- line 4202: 2026-10-24: the steel rail ladder is good as it is
-- line 4210: 2026-10-24: the wooden rail ladder must be thicker because it is wood
-- line 4216: 2026-10-24: side ladders need real depth; the south one shows only small nubs
-- line 4222: 2026-10-24: portable ladders on side walls must run up and down, not north and south
-- line 4228: 2026-10-24: side-wall rail ladders are steeper and do not reach into the pit's dark
-- line 4234: 2026-10-24: the redrawn rail ladder on the north wall looks good
-- line 4240: 2026-10-23: the kludged pumping station goes back to his original art
-- line 4246: 2026-10-23: the portable ladder on a north wall needs a steeper perspective
-- line 4252: 2026-10-23: the rail ladder should look like a real fire-escape ladder, not a dense fence
-- line 4258: 2026-10-23: sprinkler water must look realistic and show the radius it wets
-- line 4264: 2026-10-23: the scavenger-style pipe needs higher resolution art
-- line 4270: 2026-10-23: a sprinkler on a curved pipe must sit on the pipe
-- line 4276: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
-- line 4284: 2026-10-23: the kludged pump looks bizarre and too alien
-- line 4290: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
-- line 4298: 2026-10-23: no planning for colour-blind or photosensitive players; maximize beauty
-- line 4306: 2026-10-23: south-facing hose joins must not show the pipe's opening
-- line 4312: 2026-10-23: the scavenger-style pipes still look horrible and badly aligned
-- line 4318: 2026-10-23: the anchors are redrawn as upright bollards
-- line 4324: 2026-10-23: the ropes of a raised drawbridge are slack and disconnected
-- line 4330: 2026-10-23: pump connectors must match the thinner pipes and hoses
-- line 4336: 2026-10-23: the weir looks horrible; its white water must be animated and match
-- line 4342: 2026-10-23: Modern means consumer and commercial; industrial means brutalist
-- line 4350: 2026-10-23: the Modern style is what you see in the real world now, not red enamel
-- line 4356: 2026-10-23: the hose coupler must not lie beneath the reel's open pipe
-- line 4362: 2026-10-23: east and west ladders sit right but lean the wrong way
-- line 4368: 2026-10-23: an animal in a pit carries a strange bright square of ground
-- line 4374: 2026-10-23: fountains: sculptures that spew water over the ground, caught and pumped back
-- line 4380: 2026-10-23: we should own our own world-map art
-- line 4386: 2026-10-23: couplers must look like the art they join, not plain and generic
-- line 4392: 2026-10-23: do not draw pipes so that one looks into their opening; keep the right perspective
-- line 4398: 2026-10-23: the uvak's south flap reads as paddling, not as lift
-- line 4404: 2026-10-23: couplers go under the tank or pump, so nobody sees how they end
-- line 4410: 2026-10-22: the modern hose reel is a swinging pedestal reel
-- line 4416: 2026-10-22: the redrawn portable ladder is used, but must read clearly at play zoom
-- line 4422: 2026-10-22: modern tanks: white leg tank, green poly tank, steel cage and white poly cargo tanks
-- line 4430: 2026-10-22: the ladder on side walls stays and gets a shadow
-- line 4436: 2026-10-22: hoses, reels and connectors have obvious faults where they join
-- line 4442: 2026-10-22: the portable ladder needs a much more vertical profile
-- line 4448: 2026-10-22: modern tanks and reels look like real shop products, not things in primary colours
-- line 4454: 2026-10-22: the new pipe art is accepted, with bolder end caps
-- line 4460: 2026-10-22: the pipe joint fittings are accepted, with down-spigot saddles
-- line 4466: 2026-10-22: water art: the shadow band and navy
-- line 4474: 2026-10-22: pipes get real three- and four-way fittings, one coupling per joint, matched end caps
-- line 4480: 2026-10-22: the Timber and Steel drawbridge pictures he picked win over the style's pictures
-- line 4486: 2026-10-22: an empty Scrapper hose stands out by a darker shadow first
-- line 4492: 2026-10-22: pipe joints get drawn fittings, and a riser where a pipe meets a tank
-- line 4498: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
-- line 4504: 2026-10-21: three of the new pit spike pictures become random variants
-- line 4512: 2026-10-21: the little rope loop on the ladders probably will not work
-- line 4518: 2026-10-21: pipes are far too thick; make them half, and hoses much thinner
-- line 4524: 2026-10-21: the sluice gate has a grey outline on the north where black belongs
-- line 4530: 2026-10-21: rail ladders must hug the wall and go up and down, not along it
-- line 4536: 2026-10-21: pit spikes are thin spokes pointing up that you slide down, not solid logs
-- line 4542: 2026-10-20: mountains on the world map are peaks lit from the sun's side
-- line 4548: 2026-10-20: the sun must not shine through the planet on its dark side
-- line 4554: 2026-10-20: the uvak's red wings are recoloured to canon
-- line 4560: 2026-10-20: odd colours for roads and rivers on the world map near the Scald
-- line 4566: 2026-10-20: landmark icons on the world map are faded and shrunk
-- line 4572: 2026-10-20: rivers on the world map get darker, in the same hues
-- line 4578: 2026-10-20: a flier's body stays still while its wings flap
-- line 4584: 2026-10-20: centre a head on its skull, ignoring horns and ears
-- line 4590: 2026-10-20: the Cauldron gets its own dark soil art
-- line 4596: 2026-10-20: make our own world-map art for our biomes, not another mod's
-- line 4602: 2026-10-20: the world map must look great again; now it is barely recognizable
-- line 4608: 2026-10-19: tree crowns cast full shade, shown by overlay, for anything 1.5 cells or larger
-- line 4614: 2026-10-19: the guardrail gets its own look, not a borrowed fence
-- line 4620: 2026-10-19: thirteen plants and the lunger fry get newly drawn art
-- line 4626: 2026-10-18: water half a metre deep keeps the grey silt look
-- line 4632: 2026-10-18: the pump looks ridiculous; make it squarish with clear joins from any side
-- line 4638: 2026-10-18: pipes are drawn as if they run into the centre of the building
-- line 4644: 2026-10-18: many of the new tree pictures become random variants of one tree
-- line 4650: 2026-10-18: all his picked dragonsnake variants become one creature's random looks
-- line 4656: 2026-10-18: the white dragonsnake is the Albino; the canon one gets colourful variants
-- line 4662: 2026-10-18: picture detail should follow the zoom level at which a thing is seen
-- line 4670: 2026-10-18: trees show the trunk up close and the canopy far out
-- line 4676: 2026-10-18: four tree size tiers from small to titanic; zoomed out, show the forest canopy
-- line 4682: 2026-10-18: every biome gets its own world-map texture, distinct in colour and texture
-- line 4688: 2026-10-18: most trees are not yet very large, as the setting prefers
-- line 4696: 2026-10-17: the taozin becomes two creatures; the existing art is unacceptable
-- line 4704: 2026-10-17: water is exactly level, with a new look for very shallow water
-- line 4710: 2026-10-17: new art for the pit wall band and deep-lake tints, but he sees it first
-- line 4716: 2026-10-17: two official dragonsnakes: an albino one and the canon one
-- line 4722: 2026-10-16: venomvine is as tall as a tree
-- line 4728: 2026-10-16: thin water gets its own texture
-- line 4734: 2026-10-16: ford stones use our own art
-- line 4740: 2026-10-16: weirs join into one continuous wall
-- line 4746: 2026-10-16: the first option, but in the four art styles
-- line 4754: 2026-10-16: a sprinkler nozzle in each of the four pipe looks
-- line 4760: 2026-10-16: three more realistic versions, twice as large
-- line 4768: 2026-10-16: very realistic, in vivid odd glowing colors
-- line 4776: 2026-10-16: each species gets its own dried corpse picture
-- line 4782: 2026-10-16: the braskeen is awesome
-- line 4788: 2026-10-16: the angry picture must be very scary
-- line 4796: 2026-10-16: a few shared packs for all pack animals
-- line 4802: 2026-10-16: the art of the containers is fully approved
-- line 4810: 2026-10-16: the material colour shows only on cap, handle and hoops
-- line 4818: 2026-10-16: the pump must be heftier and the hose a bit thinner
-- line 4824: 2026-10-16: tanks need switchable art like everything else
-- line 4830: 2026-10-16: bottles, buckets and barrels in four styles, no mana potions
-- line 4836: 2026-10-16: pit spikes only half as tall as a man, pointing up
-- line 4842: 2026-10-16: all eight water controls, looking like a small rock
-- line 4850: 2026-10-16: the pit ladder hangs on a side and slides up or down
-- line 4856: 2026-10-16: a boar sleeping in a pit hangs out over the lip
-- line 4862: 2026-10-16: south is drawn before north in all Baroque Biomes
-- line 4868: 2026-10-16: front and back pictures are redrawn to match the side
-- line 4874: 2026-10-16: a big mushroom further south is drawn in front
-- line 4880: 2026-10-16: tar ripples and looks thick and slow
-- line 4886: 2026-10-16: creatures that look bigger from the front are rescaled
-- line 4892: 2026-10-16: an old version of a Rot creature, ridiculous from the south
-- line 4900: 2026-10-16: the Ismerrow uses all its pictures except E
-- line 4906: 2026-10-16: more pictures like E, the others are too symmetric
-- line 4914: 2026-10-15: the hose reel gets a plain sleeve in all four looks
-- line 4920: 2026-10-15: the reel's hose connection is seen straight from the side
-- line 4926: 2026-10-15: pictures B, C and D are all used as variants
-- line 4934: 2026-10-15: the Fleet Flier must be much more alien, less a bird
-- line 4940: 2026-10-15: the whole Pyrelands sheet is amazing and approved
-- line 4948: 2026-10-15: some beasts are larger from front than from the side
-- line 4954: 2026-10-15: the new art is much better and nothing looks broken
-- line 4962: 2026-10-15: the new pit ramp is accepted
-- line 4968: 2026-10-15: the pit ramp becomes a visible slope
-- line 4974: 2026-10-15: the Aiwha should be about 10 cells wide, its face bad
-- line 4980: 2026-10-14: small ground cover plants lie lower in all biomes
-- line 4986: 2026-10-14: a wider canvas for the wingspan of the Aiwha
-- line 4992: 2026-10-14: new tanks are much better, in the four styles, short ones too
-- line 4998: 2026-10-14: tall tanks must be seen from the angle of machines and walls
-- line 5004: 2026-10-14: the male scurrier gets a new picture
-- line 5010: 2026-10-14: the snoruuk gets picture B
-- line 5016: 2026-10-14: the Pyrelands art sheet is accepted as it stands
-- line 5022: 2026-10-13: a pond pumped dry shows a cracked lakebed
-- line 5028: 2026-10-11: the clamp must look clamped down onto the wire
-- line 5036: 2026-10-09: the bat faced Mynock with red eyes is not canon
-- line 5042: 2026-10-08: on ground and water, with their little holes in the art
-- line 5050: 2026-10-08: realistic, not the cartoon versions
-- line 5058: 2026-10-06: the pictures of the peoples are approved
-- line 5064: 2026-10-05: no art of other mods is kept, only seen as past
-- line 5070: 2026-10-04: looks of modern, brown and futuristic cables, connectors and poles
-- line 5076: 2026-10-04: no power strips in the Star Wars cables; ten faults seen
-- line 5082: 2026-10-04: cable piles look plugged together and flow as one
-- line 5088: 2026-10-04: Jawa use the grungy Star Wars look for cables and poles
-- line 5094: 2026-10-04: power poles follow the cable style: cybertek, modern, Star Wars
-- line 5100: 2026-10-02: brown sack cloth style like the Jawa robes
-- line 5108: 2026-10-02: several art styles for wires: cybertek, modern, Star Wars
-- line 5114: 2026-10-02: the tolluk cap is too cartoonish and gets new art
-- line 5120: 2026-10-01: two Abyss beasts get new art and names, no donor
-- line 5128: 2026-09-29: the tazzok should be more red
-- line 5136: 2026-09-29: the vrekka should be a bit darker
-- line 5144: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 5152: 2026-09-29: the maidenbloom is tinted a little greener
-- line 5160: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
-- line 5168: 2026-09-29: the Long Shade has a perpetual golden sunset
-- line 5174: 2026-09-29: the colour palette of each biome needs more variety
-- line 5180: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
-- line 5186: 2026-09-25: they need not all have equal good and bad
-- line 5194: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
-- line 5202: 2026-09-25: the glowing pigment needs no curing step
-- line 5210: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
-- line 5216: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
-- line 5222: 2026-09-25: the player chooses whom a statue honours
-- line 5228: 2026-09-25: two statue mods for now: Utinni statues and flame statues
-- line 5234: 2026-09-25: statues with places for flames, and statues of the Utinni gods
-- line 5240: 2026-09-25: lots of wreckage everywhere, since this is a salvage game
-- line 5246: 2026-09-25: Scald art must be lush, with a few variants for each item
-- line 5252: 2026-09-24: the barbslinger's claws must match in the south and side views
-- line 5258: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
-- line 5264: 2026-09-20: the art of the Rot is approved
-- line 5270: 2026-09-20: the mycoid colossus keeps the same size when it turns north
-- line 5278: 2026-09-20: it is fifteen cells wide, the size the art was drawn for
-- line 5286: 2026-09-18: the new orray art is far better, but south view too fat
-- line 5292: 2026-09-18: new plant art of the Lantern Deeps is accepted
-- line 5300: 2026-09-18: living things of the Lantern Deeps lean purple, the crystals stay blue
-- line 5306: 2026-09-18: all reviewed art of the Lantern Deeps is approved
-- line 5312: 2026-09-18: all sweetline pictures are loved and rotate as alternatives
-- line 5320: 2026-09-18: the pictures of the growing quickgrass are liked
-- line 5328: 2026-09-18: the green Pyrelands grass is drawn twice as big
-- line 5334: 2026-09-17: barrels and buckets are matching sets of dented, hammered patchwork metal
-- line 5342: 2026-09-17: universal tanks from many metals with many connectors along the bottom
-- line 5348: 2026-09-17: the barbslinger is a yellowish domed scorpion that shoots two tail javelins
-- line 5354: 2026-09-17: the new iriaz art is locked in
-- line 5360: 2026-09-16: the lights may go black with a small writhing
-- line 5368: 2026-09-16: patterns swirl over the lights that the player placed
-- line 5376: 2026-09-16: the ship's lights are dramatic and impossible to miss
-- line 5384: 2026-09-16: the scorch fruit pod lies in ashes without a stalk; item loved
-- line 5392: 2026-09-16: bolotaur too cartoonish, gualaar and fulgurite to be redone
-- line 5398: 2026-09-16: more alternate pictures of the leafless ember grass
-- line 5404: 2026-09-16: tar needs a viscous look most of all liquids
-- line 5410: 2026-09-15: a library of marks that show something happened: blaster, burn, scorch, scrape
-- line 5416: 2026-09-14: the barbslinger is a domed scorpion with a split double tail
-- line 5424: 2026-09-14: no cartoonish art; the present hawk is better than the new one
-- line 5430: 2026-09-14: the mantis is camouflaged among our plants, not radiant red
-- line 5436: 2026-09-14: scorch fruit lies half buried in ash and cracks open, no stalk
-- line 5444: 2026-09-14: the iriaz needs new art
-- line 5450: 2026-09-14: the male nuna needs new art
-- line 5456: 2026-09-14: creatures must look the way they walk
-- line 5464: 2026-09-14: the razorjack is camouflaged in yellow-gold grass, not a lava beast
-- line 5470: 2026-09-14: the new pictures of the Pyrelands creatures are accepted
-- line 5478: 2026-09-14: quickgrass looks like thick, fast-growing green-gold grass
-- line 5484: 2026-09-14: quickgrass in shades of green and gold, like waving golden grass
-- line 5490: 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce
-- line 5496: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
-- line 5502: 2026-09-12: the flying Utinni gets its own picture on the world map
-- line 5508: 2026-09-11: planet beauty shots for load screens end; done by hand
-- line 5516: 2026-09-11: Star Wars names stay true, other creatures become aliens with thick outlines
-- line 5522: 2026-09-10: plant art needs its own guidance so that the ecosystem stays coherent
-- line 5528: 2026-09-09: load screens show realistic beauty shots of the planet from space
-- line 5534: 2026-09-08: water and slime come in many colours
-- line 5540: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
-- line 5546: 2026-09-08: own desert-wrap art is made and given to our races
-- line 5554: 2026-09-07: world map biome pictures follow the plants the biome really has
-- line 5560: 2026-09-06: no more reskins of terrestrial animals; Revenant and Atispec dropped
-- line 5566: 2026-09-05: the tech panel is loved, the rusty buttons are out
-- line 5574: 2026-09-05: we make our own tree graphics at the scales we want
-- line 5580: 2026-09-02: the sea monsters look great
-- line 5586: 2026-09-01: the chosen looks of onnik, karrask and moornak
-- line 5592: 2026-08-31: keep every sea monster, each as its own creature
-- line 5598: 2026-08-30: Star Wars is legendary for huge beasts and alien life
-- line 5604: 2026-08-30: body size should track the size you see
-- line 5610: 2026-08-29: the cartoonish bug turrets need new art
-- line 5616: 2026-08-29: charging shows sparks, lightning and a pulsing glow
-- line 5624: 2026-08-11: Jawa ion weapons make pale blue stunning electricity
-- line 5630: 2026-08-11: the lightsaber hovers away from its user and trashes a warcasket
-- line 5636: date not recorded: the Twilight Sea is lustrous green and blue-green
-- line 5644: date not recorded: golden shafts of light reach the floor of the sea
-- line 5652: date not recorded: the Great Arbole's trunk is a mineable region of wood
+- line 802: 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
+- line 812: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
+- line 818: 2026-12-26: show little tools and animations while people cook, craft or work
+- line 824: 2026-12-26: the bodies need to be redone as well, to suit the heads
+- line 832: 2026-12-26: all the different fire types must be shown moving upwards
+- line 838: 2026-12-26: likes the whiter woodsmoke and how it drifts with the wind
+- line 844: 2026-12-26: wood fire works better; flames must rise, not wiggle like tentacles
+- line 850: 2026-12-26: the contrast of bright cloth fire and red wet fire is welcome
+- line 856: 2026-12-26: cloth fire is beautiful, cinders loved; try fires that only flow upwards
+- line 862: 2026-12-26: smoke remains after the chemfuel fire (good); the particle beam is odd
+- line 868: 2026-12-26: chemfuel fire: smokes, wind and particle streams do not agree
+- line 874: 2026-12-26: the look of tar smoke is amazing
+- line 880: 2026-12-26: tar fire must billow always upwards into black smoke, never shrink down
+- line 886: 2026-12-26: a worse example of sand jumping up on a wall
+- line 892: 2026-12-26: sand piled against a wall needs smoothing
+- line 898: 2026-12-26: sand should cover a dead body; deeper dunes are wanted
+- line 904: 2026-12-26: the dust grains and vortices in the wind are utterly amazing
+- line 910: 2026-12-26: FlowWorks' thin and very shallow waters are smoothed, without rings
+- line 918: 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on
+- line 924: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
+- line 932: 2026-12-25: many buildings are shown upside down, but heaters are not
+- line 938: 2026-12-25: small wooden sculptures are shown upside down on the map
+- line 944: 2026-12-25: picture faults of kludged and refurbished machines: arrows, hose, psychic emanators
+- line 950: 2026-12-25: the expert offers icon must be generic, no man in a hat
+- line 956: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
+- line 962: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
+- line 968: 2026-12-25: Jawas take a found droid apart and carry it back
+- line 974: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
+- line 980: 2026-12-25: glass takes the colour of what melted in it
+- line 988: 2026-12-25: the war machine is slabs that hover round a sphere
+- line 996: 2026-12-25: the Warscar's glass takes its colour from what melted
+- line 1006: 2026-12-25: every Warscar wall carries a tally that shows its number
+- line 1016: 2026-12-25: Rakatan war machines are hovering slabs round a sphere, like small warships
+- line 1026: 2026-12-25: Rakatan technology is angular, smooth bronze, glowing blue and yellow
+- line 1032: 2026-12-25: the Contagion's ground is darker, because it is a volcanic mountain
+- line 1040: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
+- line 1046: 2026-12-25: the new soorrak flight pictures look great
+- line 1052: 2026-12-25: the new Greentide plant drawings are much better
+- line 1058: 2026-12-25: floating creatures bob slowly, everywhere, so they read as in the air
+- line 1064: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
+- line 1072: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
+- line 1078: 2026-12-25: stench grenades work great but should look like greenish bladders only
+- line 1084: 2026-12-25: glitches where plants are drawn with interlacing lines
+- line 1090: 2026-12-25: root causeways should be huge single Greatbole roots, walkable above the jungle
+- line 1096: 2026-12-25: big trees draw wrongly beside a mountain that conceals the map
+- line 1102: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
+- line 1108: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
+- line 1116: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
+- line 1122: 2026-12-25: loves the Greatbole's aggressive regrowth, but it reads like a growing zone
+- line 1128: 2026-12-25: dark artifacts on the north outside of the Greatbole
+- line 1134: 2026-12-25: the cut wood of the Greatbole should look smoother, less square
+- line 1142: 2026-12-25: the Greatbole is a great first pass; its outside needs more texture
+- line 1148: 2026-12-25: redraw the cartoonish Kaddrath and all plants with black edges; Illurin varies
+- line 1154: 2026-12-25: buried goods show only disturbed mud, no box beside it
+- line 1160: 2026-12-25: Greentide's plants need Huge Things for clicking; their click box is misaligned
+- line 1166: 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
+- line 1172: 2026-12-24: the Stillsand's white shade plant becomes twice as large, for more shade
+- line 1178: 2026-12-24: wrecks and skeletons look better with an irregular line on the sand
+- line 1186: 2026-12-24: the bolt's light strains to show the someone still inside
+- line 1196: 2026-12-24: a bolted droid shows a bolt that pulses blue and red
+- line 1202: 2026-12-24: are the droid images canon Star Wars or placeholders
+- line 1208: 2026-12-24: cut buried things irregularly, no blurry sand-colored blob
+- line 1216: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+- line 1224: 2026-12-24: use color first, then material, to tell the story
+- line 1230: 2026-12-24: paint with color; do not change material to get color
+- line 1236: 2026-12-24: the ship husk reads as a blob; show the failed survivors
+- line 1244: 2026-12-24: Rust Cathedral: rusted brown steel is nice; droid offerings look modern
+- line 1250: 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
+- line 1258: 2026-12-24: correct all shadows once the game's graphics settle
+- line 1264: 2026-12-24: the huge creatures look awesome and are a centerpiece
+- line 1270: 2026-12-24: the bones are beautiful, but their sand is the wrong shade
+- line 1276: 2026-12-24: the white shade plant: selectable, with a proper shadow
+- line 1282: 2026-12-24: sand over a half-buried object needs an irregular edge
+- line 1288: 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
+- line 1296: 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
+- line 1304: 2026-12-23: the pictures of sand swimmers and their attacks are entirely approved
+- line 1310: 2026-12-23: sand swimmers fight waist-deep or strike and drop, by animal
+- line 1320: 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
+- line 1328: 2026-12-23: Rust Cathedral walk: more buildings and plazas, far more ancient rust
+- line 1334: 2026-12-23: Warscar: mint green may stay in the pools, nothing green grows
+- line 1344: 2026-12-23: humans get new heads, hair, mustache, beard and makeup
+- line 1354: 2026-12-23: faces in three styles: realistic, bigger eyes and mouths, whole head
+- line 1366: 2026-12-23: Watchers stay small; their eyes catch the light
+- line 1376: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
+- line 1386: 2026-12-22: Greentide: ground steam stays thin threads
+- line 1396: 2026-12-22: the new Fever Wood trunks are approved
+- line 1404: 2026-12-22: the new look of the pits is approved
+- line 1412: 2026-12-22: the nine slime animals are approved
+- line 1420: 2026-12-22: the wood pictures look fantastic; pit pictures too low resolution to judge
+- line 1428: 2026-12-22: wuum and gappos share identical mouths; do not make all alike
+- line 1434: 2026-12-22: loves picture B; A and C too cartoonish; D hideous but nice
+- line 1442: 2026-12-22: pits: darken people deep down, mark metres, let far wall grow
+- line 1452: 2026-12-22: Cauldron: recolour the plants, keep the trees
+- line 1462: 2026-12-22: the new pit pictures look amazing
+- line 1468: 2026-12-22: large plants and animals sort so overlaps draw in proper order
+- line 1474: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+- line 1486: 2026-12-22: chemfuel fire bright and frightening; fires differ in heat, size, color, duration
+- line 1494: 2026-12-22: several kinds of fire, by what burns
+- line 1502: 2026-12-22: the drawbridge is excellent and the pond waves are very impressive
+- line 1510: 2026-12-22: the fire icon must be much less cartoonish
+- line 1516: 2026-12-22: pipe network monitor looks awesome; make it show real contents and pressure
+- line 1524: 2026-12-21: moving water looks bizarre, like a blossoming flower
+- line 1532: 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
+- line 1542: 2026-12-21: the Tusken Raiders' art needs a lot of help
+- line 1548: 2026-12-21: blowing grains show only when sand really moves
+- line 1558: 2026-12-21: the partly buried cactus looks great, but the dunes are still shallow
+- line 1566: 2026-12-21: loves the shifting ripples, but they run diagonal to north wind
+- line 1572: 2026-12-21: dune lighting follows the solar angle, not the time
+- line 1578: 2026-12-21: rain falls upside down in the game under test
+- line 1584: 2026-12-21: sand piles in a one-way slope against walls, doors and mountains
+- line 1590: 2026-12-21: deep dunes partly cover trees and objects; no mound on bare ground
+- line 1598: 2026-12-21: ripples in many directions that track the wind, or gently drift
+- line 1606: 2026-12-21: dunes at speed: steady ripples and slow shading
+- line 1616: 2026-12-21: a buried item shows as a mound of the local powder
+- line 1626: 2026-12-21: dune ripples flip direction, wind is unreadable, one powder per map
+- line 1632: 2026-12-21: how the wrecked, kludged and refurbished machines should look
+- line 1638: 2026-12-21: they look fine and may not be there anymore
+- line 1646: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
+- line 1658: 2026-12-20: all four directions of the flying Firehawk look awesome
+- line 1664: 2026-12-20: the Firehawk looks fantastic in live flight
+- line 1670: 2026-12-19: the dunes show grid lines and blur, but the patterns read well
+- line 1676: 2026-12-15: the Abyssal colo picture is accepted
+- line 1684: 2026-12-15: the scrapper lamp needs its cord at one fitting height
+- line 1692: 2026-12-15: scrapper battery charge bar far too small, fixed with the vanilla redraw
+- line 1698: 2026-12-15: the animated embers are superb; a campfire should have a light ring
+- line 1704: 2026-12-15: the stair-step shade shadow of Direct Sun is wrong
+- line 1710: 2026-12-15: power lines drawn much thinner, the futuristic ones thinner yet
+- line 1716: 2026-12-15: embers: small glowing orange bits, erratic, wind-blown, many wink out
+- line 1722: 2026-12-15: the fallen pole wires look good in all four looks
+- line 1728: 2026-12-15: the shock floor looks awesome
+- line 1736: 2026-12-15: broken power lines hang down toward the lost connection
+- line 1744: 2026-12-15: a light and a power hole drawn overlapping is ugly
+- line 1752: 2026-12-15: power lines now read thick and taut, which is wrong
+- line 1758: 2026-12-15: fallen power lines hang down, curve onto the ground, and are thinner
+- line 1764: 2026-12-15: the bottom railing stands to the north, not outward
+- line 1772: 2026-12-15: steel jetty railings stick out at the corners
+- line 1778: 2026-12-15: real shade is drawn for every solid, tent and parasol now
+- line 1788: 2026-12-15: a shade must cast a visible shadow, that is its point
+- line 1796: 2026-12-14: the battery's charge indicator does not line up with its picture
+- line 1802: 2026-12-14: a cord goes under the lamp's base, not into its middle
+- line 1808: 2026-12-14: every drawn shadow follows the fixed sun
+- line 1818: 2026-12-14: snagroot is leafless; drawn shadow and real shade must agree
+- line 1826: 2026-12-14: every repaired machine gets its own lights and signs, next version
+- line 1836: 2026-12-14: a working smelter shows fire that tells its repair step
+- line 1846: 2026-12-13: wrecked machines version 0.1.0 passes, new art comes next
+- line 1856: 2026-12-13: cable ends, switch and lamp plug look wrong; judge your own pictures
+- line 1862: 2026-12-13: wrecked machines: refurbished is wrong tech done well, kludged barely works
+- line 1870: 2026-12-12: the feed pipe must reach the reel's centre beneath it
+- line 1878: 2026-12-12: steel bridge and jetty railings wrong; a jetty collapses under one walker
+- line 1886: 2026-12-12: tangled corners where a higher channel enters a lower pit
+- line 1894: 2026-12-12: water of every depth keeps its white patterns and ripples
+- line 1900: 2026-12-12: the black frame of a flooded pit is drawn under water
+- line 1906: 2026-12-12: timber bridge fences lean out, without knee braces
+- line 1916: 2026-12-12: scrapper steel jetty: riveted plate and grating
+- line 1926: 2026-12-12: the feed pipe goes under the hose reel toward its centre
+- line 1936: 2026-12-12: never rotate a building picture to make its other facings
+- line 1942: 2026-12-12: tar refinery: kept art installed, long side facing south
+- line 1952: 2026-12-12: desalination plant: the four truly drawn sides are accepted
+- line 1962: 2026-12-12: wrecked detox works: rust, salt and tar, no green
+- line 1972: 2026-12-12: wrecked pumping station: rust, salt and tar, no green
+- line 1982: 2026-12-12: a collar where pipe goes underground; pipes in pits drawn lower
+- line 1992: 2026-12-12: a buried pipe enters the pit wall through a rough hole
+- line 2002: 2026-12-12: pipe monitor is a control panel with animated screens, four distinct styles
+- line 2012: 2026-12-12: fountain water: see-through ribbons, fills its notches, wind and pressure show
+- line 2022: 2026-12-12: Iliss front and back: the steep redraw, A
+- line 2032: 2026-12-12: the redrawn Iliss is better and accepted
+- line 2040: 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
+- line 2058: 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
+- line 2072: 2026-12-12: pit walls and edges must join cleanly at the right height
+- line 2078: 2026-12-12: the new diagonal Iliss picture is accepted
+- line 2086: 2026-12-12: Klorslug, swimming Blarth and Crimson Opee diagonal views accepted
+- line 2094: 2026-12-11: new Murrin approved; all three Blixus pictures horrible, draw again
+- line 2100: 2026-12-11: Iliss front and back turned more; Crimson Opee, Blarth, Klorslug approved
+- line 2106: 2026-12-06: picture B is the better fire hawk and is accepted
+- line 2112: 2026-12-06: graffiti passes; even ugly marks are lovelier than the game's dirt
+- line 2120: 2026-12-06: the fire hawk's east view, kept level, is accepted
+- line 2126: 2026-12-06: the female Peko-Peko is accepted, both A and B as variants
+- line 2132: 2026-12-06: the second-round Convor, Peko-Peko and Neebray pictures are accepted
+- line 2138: 2026-12-06: the female Peko-Peko is redrawn
+- line 2144: 2026-12-06: the crown shade experiment is dropped until the whole Greatbole is built
+- line 2152: 2026-12-06: the Great Arbole is a region of wood under one vast shade
+- line 2158: 2026-12-06: Neebray, Peko-Peko and Convor: canon alien features and a bigger wing beat
+- line 2164: 2026-12-06: both repaired Cauldron soils are approved
+- line 2170: 2026-12-06: warning signs over machines wear the four wiring looks too
+- line 2180: 2026-12-06: the female Beldon uses the male pictures
+- line 2190: 2026-12-06: a giant billowing gas cloud needs no female and male
+- line 2198: 2026-12-06: compare the art to canon; the Convor must be more alien than an owl
+- line 2204: 2026-12-05: redraw heaters, benches, turrets, generators; vanilla cartoons look ridiculous beside our art
+- line 2210: 2026-12-05: RimFridge may join the mod that redraws vanilla electrical devices and workbenches
+- line 2216: 2026-12-05: the Oddu art is approved
+- line 2222: 2026-12-05: smoke changes slowly, so it reads as smoke in the air, not ground
+- line 2228: 2026-12-05: the Hesuun and Tarnn art is approved
+- line 2234: 2026-12-05: tar smoke is extremely black at all times; column C is preferred
+- line 2242: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
+- line 2248: 2026-12-05: the fire looks superb; the red of the sky light is approved
+- line 2256: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+- line 2262: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 2270: 2026-12-05: the offered Oddu pictures: try again
+- line 2280: 2026-12-05: the offered Hesuun pictures: try again
+- line 2290: 2026-12-04: the picture with the eyes removed is the pick
+- line 2298: 2026-12-04: the brilliant cut is awesome
+- line 2306: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
+- line 2312: 2026-12-04: the top of the power pole still shows bad stubs for wires
+- line 2318: 2026-12-04: power pole bases look like real mountings, not a truncated pole
+- line 2324: 2026-12-04: the bandages on the scrapper cables are now very rare
+- line 2330: 2026-12-04: power pole cables no longer connect properly
+- line 2336: 2026-12-04: the new battery art is beautiful, the vanilla battery indicator is horrible
+- line 2342: 2026-12-04: free sparking ends must have the same art as their cable
+- line 2348: 2026-12-04: a cord must leave in line with the cord stump in the art
+- line 2354: 2026-12-04: modern look: the cable's wall plug is good, the plug on the wall is missing
+- line 2360: 2026-12-04: the holes where cables go into walls are gone; a defect
+- line 2366: 2026-12-04: scrapper cables lost their bandage wrappings and now read industrial
+- line 2372: 2026-12-04: the first fire is beautiful; smoke must thin out, and hovering must name it
+- line 2380: 2026-12-02: the proposed mynock, FanbackV_C, Neebray and all the mushrooms are approved
+- line 2388: 2026-12-02: the Heemin gets option A
+- line 2396: 2026-12-02: the Brathek's shift is approved, but it may need to be bigger
+- line 2402: 2026-12-02: an animal that reads badly head-on is turned a little diagonal
+- line 2408: 2026-12-02: he accepts all the redrawn art examples
+- line 2416: 2026-12-02: the fan eel (Vizhik) looks good, with diagonal front and back views
+- line 2422: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+- line 2430: 2026-12-01: the Heemin gets only its front and back views redrawn
+- line 2438: 2026-12-01: the uvak's reskinned wings are accepted
+- line 2446: 2026-12-01: the join rings are accepted
+- line 2454: 2026-12-01: the smelter's fire gutters when kludged and surges when refurbished
+- line 2464: 2026-12-01: the redone smelter art and its animations are approved
+- line 2470: 2026-11-30: the smelter's light is the flame and smoke within, not bulbs
+- line 2476: 2026-11-30: Wrecked Machines 0.2.0 tells the kludged to refurbished story through its lights
+- line 2482: 2026-11-30: smelter lights flicker when kludged and hold steady with pulses when refurbished
+- line 2488: 2026-11-30: draw the pristine machine first, then degrade it, then rotate it
+- line 2494: 2026-11-30: the tar refinery clamps look good now and pass
+- line 2500: 2026-11-30: redo the Smelter art from a new pristine smelter, then degrade it
+- line 2506: 2026-11-30: the levels are Wrecked, Kludged, Refurbished, Pristine
+- line 2512: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
+- line 2518: 2026-11-30: the fountains pass, fantastic work
+- line 2524: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+- line 2536: 2026-11-30: the fountain is absolutely amazing; he wants wind and other liquids
+- line 2542: 2026-11-30: the refined tar refinery art looks superb
+- line 2548: 2026-11-30: the fountains look cartoony; he prefers the painterly, more realistic style
+- line 2554: 2026-11-30: geyser bubble picture A looks good, try that one
+- line 2560: 2026-11-30: tar refinery art much closer; clamps wrong, Pristine should look like scifi
+- line 2566: 2026-11-30: the bubbles from a sunk geyser now look much better
+- line 2572: 2026-11-30: what Wrecked, Kludged and Repaired machines must look like
+- line 2586: 2026-11-30: the fountain variants are excellent; animate the fountain as a showpiece
+- line 2592: 2026-11-30: his picks for tar body and firehose; pipe runs beneath the reel
+- line 2598: 2026-11-30: the steel bridge's railing must stand on the bridge's southern edge
+- line 2604: 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
+- line 2612: 2026-11-29: all three fountain pictures stay as alternatives, with their basins aligned
+- line 2618: 2026-11-29: tank gauges: sight glass on older looks, inset window on newer
+- line 2624: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
+- line 2634: 2026-11-29: rope bridge picture A is the better one
+- line 2640: 2026-11-29: the jetties now look good and pass
+- line 2646: 2026-11-29: the ladders look great
+- line 2652: 2026-11-29: power cables enter pumps from the diagonals, never through a pipe connector
+- line 2658: 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
+- line 2666: 2026-11-29: a concealed pit looks like the ground around it, small tells only
+- line 2672: 2026-11-29: the drawbridge and its lowering are amazing; its ground art should go
+- line 2680: 2026-11-29: the north-south sluice gate wrongly shows bare dirt where water stands
+- line 2686: 2026-11-29: pit edges: even black lines, no white lines, equal drops look equal
+- line 2692: 2026-11-28: the ysalamiri gets the whole new painted set from canon
+- line 2702: 2026-11-28: the young Runyip gets the new painted canon set
+- line 2712: 2026-11-28: the womp rat gets the new canon front and back views
+- line 2722: 2026-11-28: the canon name is ysalamiri; redraw the set with canon beside it
+- line 2732: 2026-11-28: the young Runyip must follow canon; the offered redraw is so bad
+- line 2742: 2026-11-28: womp rats follow canon: hideous, not at all like terrestrial rats
+- line 2752: 2026-11-28: swimming Blarth: side fine, front too big, back is another creature; redo
+- line 2762: 2026-11-28: Blixus: kept side and new front are liked; the swimming redraw is hated
+- line 2772: 2026-11-28: the Gorg gets a new back view, seen from behind
+- line 2782: 2026-11-28: the Candler gets a new back view without eye stalks
+- line 2792: 2026-11-28: the Aveluthia gets a new back view without eyes
+- line 2802: 2026-11-28: the Crimson Opee gets the new front view; its back view is redrawn
+- line 2812: 2026-11-28: the young Harvester Beetle gets new front and back views, its painted side stays
+- line 2822: 2026-11-28: the Blixus gets new front and back views; he later took back the back view
+- line 2832: 2026-11-28: the new tanks are good; several hoses share one port, the later ones behind
+- line 2842: 2026-11-28: the Skinflap passes with its crazy butterfly flight and no size jump
+- line 2848: 2026-11-28: a mountain's long shadow is drawn as a soft dark band on the ground
+- line 2858: 2026-11-28: flyers that fly at their baby's size are clearly an error
+- line 2864: 2026-11-27: tree shade stays in Direct Sun, with much larger shadows cast by mountains
+- line 2874: 2026-11-27: the desiccated creature bodies look good and pass
+- line 2882: 2026-11-27: Heemin, Vizhik, Murrin, Vhakk and Tarruq get new front and back views, sides stay
+- line 2892: 2026-11-27: east-facing creature pictures are often much larger than north or south
+- line 2900: 2026-11-27: the Skinflap should fly like a chaotic butterfly, at its walking size
+- line 2906: 2026-11-26: the crestfeather gets its own picture; grass must show under fallen ash
+- line 2916: 2026-11-26: the new art on the sheet is all better than the old and goes in
+- line 2924: 2026-11-25: he missed ripples on the water
+- line 2932: 2026-11-25: each fluid needs its own look and flow as a thin sheet on the ground
+- line 2938: 2026-11-25: the timber bridge has no ropes tied to the ground
+- line 2946: 2026-11-25: the rope bridge is ropes along the sides with sparse wood slats
+- line 2952: 2026-11-25: a jetty reads as one seamless whole, not two blocks
+- line 2958: 2026-11-25: bodies under water look good but must not lie on the east wall
+- line 2964: 2026-11-25: no odd pit walls may show under water
+- line 2972: 2026-11-24: all the art of the Pyrelands creatures is approved
+- line 2978: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
+- line 2986: 2026-11-24: battery reskin looks great; cords curve naturally and enter the rock wall
+- line 2992: 2026-11-24: an unlit switch lamp that vanishes at far zoom is no defect
+- line 3000: 2026-11-24: wall lamps must point out of the wall; cables enter holes
+- line 3006: 2026-11-24: stepped pit look approved; next version makes pits look deeper
+- line 3012: 2026-11-24: the drawbridge look is approved and closed
+- line 3018: 2026-11-23: option S is superior and is the pick
+- line 3026: 2026-11-23: both looks of the cord at the wall plug's stub are acceptable
+- line 3034: 2026-11-23: the drawbridges look great and are approved
+- line 3040: 2026-11-23: the cord must join the wall plug's stub, not its side
+- line 3046: 2026-11-23: a cord may cross itself rather than look nonphysical
+- line 3054: 2026-11-23: the liquid pumps are approved
+- line 3062: 2026-11-23: pump art accepted; a joined pipe must cover the capped end
+- line 3068: 2026-11-23: a cord must leave the wall plug straight, in line with it
+- line 3074: 2026-11-23: liquid pumps are half good: keep the 3D body, redo the rest
+- line 3080: 2026-11-23: grey mud is a redo: art lost against the ground
+- line 3090: 2026-11-23: option B for the ullai, and no more effort on it
+- line 3096: 2026-11-22: the Rot's giant mushroom is unclickable because its root cell is misplaced
+- line 3104: 2026-11-22: the ullai gets a thin outline
+- line 3112: 2026-11-22: shadows make pit heights clear; he asks how lamps light a pit
+- line 3118: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
+- line 3126: 2026-11-22: one tank design per look; extra designs stay in reserve
+- line 3136: 2026-11-22: a colonist cut at the liquid's surface comes first
+- line 3146: 2026-11-22: colonist in liquid: all four picks loved
+- line 3152: 2026-11-22: modern pipe: dusty, mostly clean looks best
+- line 3158: 2026-11-22: a pit's inner cliff rises only part way to the rim
+- line 3164: 2026-11-22: bridge art picks: Scrapper C, Industrial A, Modern A, Futuristic A
+- line 3170: 2026-11-22: steel jetty: option B
+- line 3178: 2026-11-22: futuristic tank A, with a little graph of its fill over time
+- line 3184: 2026-11-22: the tank's level indicator is vertical, like peeking in at churning liquid
+- line 3192: 2026-11-22: industrial tank: C is excellent, D is a valid option
+- line 3200: 2026-11-22: modern tank designs kept; every tank must show fill and liquid colour
+- line 3206: 2026-11-22: tank and sprinkler picks; modern pipes must be organic and not repeat
+- line 3214: 2026-11-22: our own explosion effects come in the next version of Explosive Knockback
+- line 3224: 2026-11-22: steel box girders with concrete topping, option B
+- line 3232: 2026-11-22: jetties must read as one steel structure; bridges need bolder art
+- line 3238: 2026-11-22: FlowWorks tanks: how the modern, futuristic, industrial and scrapper looks must differ
+- line 3244: 2026-11-22: the water sheet on people looks terrible; find new ways
+- line 3250: 2026-11-22: a pit with steps is not clear; side walls must show depth
+- line 3258: 2026-11-22: modern pipes and sprinklers look plastic and futuristic; add worn, patched realism
+- line 3264: 2026-11-22: white frames show everywhere there is water and look bad
+- line 3270: 2026-11-22: strange pale frames around the pit spikes; walls should have real art
+- line 3276: 2026-11-22: no water shown over an east-west sluice gate; north-south is right
+- line 3282: 2026-11-22: look at the ullai in the game before any redraw
+- line 3290: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
+- line 3298: 2026-11-20: dry and wet pits differ in colour; water needs stronger surface distortion
+- line 3306: 2026-11-20: the black smudges and the crater left on the ground are hideous
+- line 3314: 2026-11-20: the battery gets a look for each style, as the lamp has
+- line 3320: 2026-11-20: the change style menu needs a proper icon for each look
+- line 3326: 2026-11-20: power poles draw in front when south of something, like Huge Things
+- line 3332: 2026-11-20: the power pole buttons miss a lot of art
+- line 3338: 2026-11-20: extend the cable a little into the black hole; no printed stub
+- line 3344: 2026-11-20: ladders show through water
+- line 3352: 2026-11-20: depth need not show on a person; dry canal misreads as wall
+- line 3360: 2026-11-20: the white squares around geysers may be a map overlay
+- line 3366: 2026-11-20: dry canals need a darker floor; pits and canals are one thing
+- line 3372: 2026-11-20: a stepped pit must show its change of depth
+- line 3378: 2026-11-20: pits as relative terrain: walls where two neighbouring squares differ in height
+- line 3388: 2026-11-20: water colour and clarity first, shown over varied ground, furniture and bodies
+- line 3398: 2026-11-20: water needs a full design pass: colour, transparency and waves by depth
+- line 3406: 2026-11-20: water is too transparent again; shallow water must be easier to see
+- line 3412: 2026-11-20: the pale area around steam geysers is ugly
+- line 3418: 2026-11-20: the wet look on people is ridiculous: two blue patches on top
+- line 3424: 2026-11-20: the pale rectangle over a flooded pit's walls looks bad
+- line 3430: 2026-11-20: a covered pit must hide its walls and outline
+- line 3438: 2026-11-19: wrongly sized facings may be refused; those animals were simply unwanted
+- line 3446: 2026-11-17: his picks among the creature pictures were style decisions
+- line 3454: 2026-11-17: size was not why he purged the Peeper picture
+- line 3462: 2026-11-16: the live cord end is awesome as built; sharp kicks are physical
+- line 3470: 2026-11-16: the proposed cord looks like a real unstretchy cord
+- line 3478: 2026-11-16: the swaying wires are too stiff and not a great effect
+- line 3484: 2026-11-16: power switches need the same place and angle match as junction boxes
+- line 3490: 2026-11-16: rock acts like wall: no sparking from a conduit that ends inside
+- line 3496: 2026-11-16: sparking ends inside walls are simply not shown
+- line 3502: 2026-11-16: connectors without stubs in their art may join at position only
+- line 3510: 2026-11-16: a live wire end grafted without the slope makes a nonphysical pinch
+- line 3516: 2026-11-16: the position and slope rule is hard wired into the mod
+- line 3522: 2026-11-16: wires join stubs at the place and at the matching angle
+- line 3528: 2026-11-16: a second, slowly flailing wire out of the wall is a bug
+- line 3534: 2026-11-16: no sparking end beside a wall plug; junction box stubs must match
+- line 3540: 2026-11-15: the giant must be big enough for its claim, with new art
+- line 3548: 2026-11-15: four old donor placeholder plant pictures are deleted
+- line 3558: 2026-11-14: a colonist sinks 0.05 per half metre of pit depth
+- line 3568: 2026-11-14: the new shovel art looks good
+- line 3574: 2026-11-14: all four rules for giant fungi, solid stem to sealed doorway
+- line 3584: 2026-11-14: the flier art is all accepted
+- line 3592: 2026-11-14: the Swale is a soaking floor tile that makes soil fertile
+- line 3598: 2026-11-14: all wetness becomes a thin film; drained water leaves drying mud
+- line 3604: 2026-11-13: power disconnect icons should sink under water with their item
+- line 3610: 2026-11-13: the cooler's red arrow still shows above the tar
+- line 3616: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
+- line 3624: 2026-11-13: no Thrumbo belongs in the game, and its image is hideous
+- line 3630: 2026-11-13: the shovels look terrible and need much better art
+- line 3636: 2026-11-13: the pit water's transparency and colour now look great
+- line 3642: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
+- line 3650: 2026-11-13: the cooler's arrow still shows above the tar that covers it
+- line 3656: 2026-11-13: the waterline on walls, ladders and spikes follows the true level smoothly
+- line 3666: 2026-11-12: deep tar fails to cover bodies, torches and machine signs
+- line 3672: 2026-11-12: an unwelcome dark square around the geyser in a pit
+- line 3678: 2026-11-12: pit water still reads as faint blue mist, too little opacity
+- line 3684: 2026-11-12: pit water is blue that grows with depth
+- line 3694: 2026-11-12: connectors and wires show above items in a pit, but belong beneath
+- line 3700: 2026-11-12: a dinosaur in the pit; items hang out and cast strange shadows
+- line 3706: 2026-11-12: new pit water is much better; darker colour, half as opaque
+- line 3712: 2026-11-12: liquid must cover items; the swale is drawn as a floor tile
+- line 3718: 2026-11-12: a pit's shadows are always inside the pit only
+- line 3724: 2026-11-12: Better Explosions and Dynamic Effects Forge both stay for good
+- line 3734: 2026-11-12: showier blasts are absorbed into Explosive Knockback with our own art
+- line 3744: 2026-11-12: a drained lake shows mud, dying plants, stranded fish and angry beasts
+- line 3754: 2026-11-12: The kept explosion effects look good to him
+- line 3762: 2026-11-12: objects in water stand on their bottom and slowly submerge
+- line 3768: 2026-11-12: at two metres of water the northern ladder hides behind the wall
+- line 3774: 2026-11-12: things in a flooded pit: clear water against unobscured view
+- line 3782: 2026-11-12: ladders, spikes and pit fittings stand partly under the water
+- line 3788: 2026-11-12: climbing slows a pawn only while it crosses the ladder itself
+- line 3794: 2026-11-12: the wall art of dug pits all looks good
+- line 3800: 2026-11-11: blast scatter is wild: goods fly far and rebound until spent
+- line 3810: 2026-11-11: a huge fungus grown over the door must be cut down
+- line 3818: 2026-11-11: huge plants and titans are two promises, not one
+- line 3828: 2026-11-09: three closeups of cords and plugs look fantastic, approved
+- line 3836: 2026-11-09: The hose meets the plug in position and slope
+- line 3844: 2026-11-09: a wire matches position and slope where the plug ends
+- line 3850: 2026-11-09: the plug must fully cover the three prongs of the outlet
+- line 3856: 2026-11-08: a cord slides under a lamp to the middle of its base
+- line 3866: 2026-11-08: a cord into raw rock goes into a hole, no outlet
+- line 3876: 2026-11-08: power poles: industrial and scrapper styles avoid sharp bends better
+- line 3882: 2026-11-08: ash coats and layers beautifully; footprints missing; new Quickgrass passes
+- line 3890: 2026-11-08: large southern animals and objects draw over northern ones, everywhere
+- line 3896: 2026-11-08: the wet one looks good; the dry one was not seen
+- line 3904: 2026-11-08: the Pyrelands animals look good and all facings work
+- line 3910: 2026-11-08: the Firehawk and the Porg are done as flyers
+- line 3916: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
+- line 3922: 2026-11-08: Quickgrass is darker, tougher and yellower, tinted in our own art
+- line 3928: 2026-11-08: ash piles up faster like snow, darker, and wet ash is black
+- line 3934: 2026-11-07: not yet sure that the vandal scrawl is uglier than a tally
+- line 3944: 2026-11-07: FireHawk flight: no second still wing, steady eyes, no torn wings
+- line 3950: 2026-11-07: tall grass hides the cord
+- line 3956: 2026-11-07: the Aurebesh word maker is useful in many places of the game
+- line 3962: 2026-11-07: graffiti option D wins, with the wall top used too
+- line 3970: 2026-11-07: graffiti sits on the wall in perspective, painted, not a sticker
+- line 3976: 2026-11-06: the silt traps look good, approved
+- line 3982: 2026-11-06: modern style is not bright red; silt trap looks swapped
+- line 3988: 2026-11-06: the pump station redraw is dropped
+- line 3994: 2026-11-06: every wrecked machine draws in pipes and conduit like the repaired ones
+- line 4000: 2026-11-05: power strip for the modern look, junctions for the industrial look
+- line 4006: 2026-11-04: no plank pile by any bridge; raised bridges never straight up
+- line 4014: 2026-11-04: world map colours over The Rot break to grey when zoomed
+- line 4022: 2026-11-03: drawbridge: row 3 holds at 85 degrees, smooth motion, no double drawbridges
+- line 4030: 2026-11-03: no pile of material in the drawbridge pictures
+- line 4038: 2026-11-03: the raised drawbridge holds at 55 degrees
+- line 4046: 2026-11-03: drawbridges accepted; see-through gate, no far-side winch
+- line 4052: 2026-11-03: raised drawbridge: far cables slack, near winch cables taut
+- line 4058: 2026-11-03: no stretching; else 4 to 10 drawn steps for the drawbridge
+- line 4066: 2026-11-03: drawbridge cables stay connected to the winch side when raised
+- line 4072: 2026-11-03: the drawbridge opening and shutting must not look ridiculous
+- line 4078: 2026-11-03: drawbridge option B: gate like a doorway, winch on friendly side
+- line 4084: 2026-11-03: a raised drawbridge never goes fully vertical to the camera
+- line 4090: 2026-11-03: a huge tree is clicked far below where it is seen
+- line 4098: 2026-11-03: the Thrumbungus art and description do not feel like ours
+- line 4104: 2026-11-03: a normal tree stands in the mushroom biome, cut off and unclickable
+- line 4110: 2026-11-03: the mushroom forest jumps up and down in size
+- line 4116: 2026-11-03: raised drawbridges look broken and cannot be recognised
+- line 4122: 2026-11-03: look for creatures whose facing art is not wired up
+- line 4128: 2026-11-03: the titan looks cartoonish and unlike our modern art
+- line 4136: 2026-11-03: all four hose pictures accepted, though connected hoses may look different
+- line 4144: 2026-11-03: fix any live art that needs it; unused art does not matter
+- line 4150: 2026-11-02: six creature looks ruled against the Star Wars wiki
+- line 4158: 2026-11-01: messy sprawling cables, power strips at junctions, four art styles
+- line 4164: 2026-11-01: The mushrooms swell gently
+- line 4170: 2026-10-31: The Barbslinger must have two tails
+- line 4178: 2026-10-31: Firewasp: no yellow-black wasp pictures, use the brown scaly one and let it fly
+- line 4184: 2026-10-31: The Shiro is redrawn, the six others stay
+- line 4190: 2026-10-26: The new Muttavaq picture is much better than the white one
+- line 4198: 2026-10-26: Fix the pipe caps, the new pipe art looks good
+- line 4204: 2026-10-25: Pit spikes approved as shown
+- line 4210: 2026-10-24: Pit spikes at twice the size are better
+- line 4216: 2026-10-24: Show the Surrik hunkered down, without terrain around it
+- line 4222: 2026-10-24: All the ocean and sea concepts are approved
+- line 4230: 2026-10-24: Four kinds of bridge, their looks, widths and lengths
+- line 4238: 2026-10-24: Heavy bridge of steel with paved crossing and no cables
+- line 4244: 2026-10-24: Modern suspension bridge of cement, wood and steel, no red
+- line 4250: 2026-10-24: Weir designs chosen for each look, with better moving water
+- line 4256: 2026-10-24: Choice C for the look of the pit spikes
+- line 4264: 2026-10-24: Fleshsops are weapon systems, not sad zombies
+- line 4272: 2026-10-24: Contagion-stained mountains are drawn as makers of water
+- line 4278: 2026-10-24: Old bottles and new buckets are the better ones
+- line 4286: 2026-10-24: The ladders look great
+- line 4292: 2026-10-24: Excretor gets a new picture, more alien than in Star Wars
+- line 4298: 2026-10-24: Portable ladder in the paler wood, not the yellower one
+- line 4304: 2026-10-24: The look of the portable ladder is approved
+- line 4310: 2026-10-24: The pit spikes look great
+- line 4316: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 4324: 2026-10-24: Vexxiss: D is the main look, E a variant
+- line 4330: 2026-10-24: The hose reel needs a firehose wrapped on it, not a blue hose
+- line 4336: 2026-10-24: Weirs in four looks, soda bottle, orange bucket, bridges like modern bridges
+- line 4342: 2026-10-24: Show the sprinkler as seen from above, like the pump
+- line 4348: 2026-10-24: The new blue pipes are liked
+- line 4354: 2026-10-24: Contagion-stained mountains weep, for now only in look
+- line 4360: 2026-10-24: The whole world map needs love, major landforms first
+- line 4366: 2026-10-24: Shrink pictures by redrawing, or they will be mutilated
+- line 4372: 2026-10-24: World map: clean background, icons of each region's land and life, big mountains
+- line 4378: 2026-10-24: Suush picture to be shrunk by redrawing, not by a filter
+- line 4384: 2026-10-24: The new pipe joins look much better
+- line 4390: 2026-10-24: Modern pipes must not be firehouse red
+- line 4398: 2026-10-24: Shorten the straight lead-out of a short hose
+- line 4406: 2026-10-24: Vexxiss pictures D and E accepted in higher resolution
+- line 4414: 2026-10-24: Both at the bigger size with fitting resolution
+- line 4422: 2026-10-24: TunnelSnake and Vurra pictures shrunk to the size rule
+- line 4428: 2026-10-24: The Zhool'Iza, a new creature a third the size of the Zhool
+- line 4436: 2026-10-24: Surrik pictures made smaller, to 256
+- line 4442: 2026-10-24: Use the ladder drawing that lies on the ground
+- line 4450: 2026-10-24: Make the sprinkler shorter, squatter and wider so it fits any pipe
+- line 4456: 2026-10-24: The plank-covered pit looks like an empty pit
+- line 4462: 2026-10-24: Pit spikes drawn over the pale walls, and spikes under water
+- line 4468: 2026-10-24: Pipe joins, corners, caps and tank collar look horrible
+- line 4474: 2026-10-24: Grate doors should slide up and leave a passable gap
+- line 4480: 2026-10-24: The shallowest water must ripple and look like liquid
+- line 4486: 2026-10-24: steel is a true suspension bridge with towers; the heavy one is the toughest, with girders
+- line 4492: 2026-10-24: a sluice gate slides up, is worked from beside it, and shows open or closed
+- line 4498: 2026-10-24: the steel rail ladder is good as it is
+- line 4506: 2026-10-24: the wooden rail ladder must be thicker because it is wood
+- line 4512: 2026-10-24: side ladders need real depth; the south one shows only small nubs
+- line 4518: 2026-10-24: portable ladders on side walls must run up and down, not north and south
+- line 4524: 2026-10-24: side-wall rail ladders are steeper and do not reach into the pit's dark
+- line 4530: 2026-10-24: the redrawn rail ladder on the north wall looks good
+- line 4536: 2026-10-23: the kludged pumping station goes back to his original art
+- line 4542: 2026-10-23: the portable ladder on a north wall needs a steeper perspective
+- line 4548: 2026-10-23: the rail ladder should look like a real fire-escape ladder, not a dense fence
+- line 4554: 2026-10-23: sprinkler water must look realistic and show the radius it wets
+- line 4560: 2026-10-23: the scavenger-style pipe needs higher resolution art
+- line 4566: 2026-10-23: a sprinkler on a curved pipe must sit on the pipe
+- line 4572: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+- line 4580: 2026-10-23: the kludged pump looks bizarre and too alien
+- line 4586: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+- line 4594: 2026-10-23: no planning for colour-blind or photosensitive players; maximize beauty
+- line 4602: 2026-10-23: south-facing hose joins must not show the pipe's opening
+- line 4608: 2026-10-23: the scavenger-style pipes still look horrible and badly aligned
+- line 4614: 2026-10-23: the free end of the hose looks horrible
+- line 4620: 2026-10-23: each god has many light patterns; some are player settings
+- line 4628: 2026-10-23: the anchors are redrawn as upright bollards
+- line 4634: 2026-10-23: the ropes of a raised drawbridge are slack and disconnected
+- line 4640: 2026-10-23: pump connectors must match the thinner pipes and hoses
+- line 4646: 2026-10-23: the weir looks horrible; its white water must be animated and match
+- line 4652: 2026-10-23: Modern means consumer and commercial; industrial means brutalist
+- line 4660: 2026-10-23: the Modern style is what you see in the real world now, not red enamel
+- line 4666: 2026-10-23: the hose coupler must not lie beneath the reel's open pipe
+- line 4672: 2026-10-23: east and west ladders sit right but lean the wrong way
+- line 4678: 2026-10-23: an animal in a pit carries a strange bright square of ground
+- line 4684: 2026-10-23: fountains: sculptures that spew water over the ground, caught and pumped back
+- line 4690: 2026-10-23: we should own our own world-map art
+- line 4696: 2026-10-23: couplers must look like the art they join, not plain and generic
+- line 4702: 2026-10-23: do not draw pipes so that one looks into their opening; keep the right perspective
+- line 4708: 2026-10-23: the uvak's south flap reads as paddling, not as lift
+- line 4714: 2026-10-23: couplers go under the tank or pump, so nobody sees how they end
+- line 4720: 2026-10-22: the modern hose reel is a swinging pedestal reel
+- line 4726: 2026-10-22: the redrawn portable ladder is used, but must read clearly at play zoom
+- line 4732: 2026-10-22: modern tanks: white leg tank, green poly tank, steel cage and white poly cargo tanks
+- line 4740: 2026-10-22: the ladder on side walls stays and gets a shadow
+- line 4746: 2026-10-22: hoses, reels and connectors have obvious faults where they join
+- line 4752: 2026-10-22: the portable ladder needs a much more vertical profile
+- line 4758: 2026-10-22: modern tanks and reels look like real shop products, not things in primary colours
+- line 4764: 2026-10-22: for the modern hose reel, look at fire hose reels
+- line 4772: 2026-10-22: the new pipe art is accepted, with bolder end caps
+- line 4778: 2026-10-22: the pipe joint fittings are accepted, with down-spigot saddles
+- line 4784: 2026-10-22: water art: the shadow band and navy
+- line 4792: 2026-10-22: pipes get real three- and four-way fittings, one coupling per joint, matched end caps
+- line 4798: 2026-10-22: the Timber and Steel drawbridge pictures he picked win over the style's pictures
+- line 4804: 2026-10-22: an empty Scrapper hose stands out by a darker shadow first
+- line 4810: 2026-10-22: pipe joints get drawn fittings, and a riser where a pipe meets a tank
+- line 4816: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
+- line 4822: 2026-10-21: three of the new pit spike pictures become random variants
+- line 4830: 2026-10-21: the little rope loop on the ladders probably will not work
+- line 4836: 2026-10-21: pipes are far too thick; make them half, and hoses much thinner
+- line 4842: 2026-10-21: the sluice gate has a grey outline on the north where black belongs
+- line 4848: 2026-10-21: rail ladders must hug the wall and go up and down, not along it
+- line 4854: 2026-10-21: pit spikes are thin spokes pointing up that you slide down, not solid logs
+- line 4860: 2026-10-20: mountains on the world map are peaks lit from the sun's side
+- line 4866: 2026-10-20: the sun must not shine through the planet on its dark side
+- line 4872: 2026-10-20: the uvak's red wings are recoloured to canon
+- line 4878: 2026-10-20: odd colours for roads and rivers on the world map near the Scald
+- line 4884: 2026-10-20: landmark icons on the world map are faded and shrunk
+- line 4890: 2026-10-20: rivers on the world map get darker, in the same hues
+- line 4896: 2026-10-20: a flier's body stays still while its wings flap
+- line 4902: 2026-10-20: centre a head on its skull, ignoring horns and ears
+- line 4908: 2026-10-20: The stars must not spin over a world that stands still
+- line 4916: 2026-10-20: Take inspiration from other mods for the world map
+- line 4924: 2026-10-20: Mountains on the world map should look like mountains
+- line 4932: 2026-10-20: The uvak picture has odd borrowed art stuffed in
+- line 4940: 2026-10-20: The ancient highway shows as old broken asphalt
+- line 4948: 2026-10-20: Draw head parts into the head, if attached parts bring trouble
+- line 4956: 2026-10-20: pipes and hoses need a better defined width
+- line 4962: 2026-10-20: the Cauldron gets its own dark soil art
+- line 4968: 2026-10-20: make our own world-map art for our biomes, not another mod's
+- line 4974: 2026-10-20: the world map must look great again; now it is barely recognizable
+- line 4980: 2026-10-19: tree crowns cast full shade, shown by overlay, for anything 1.5 cells or larger
+- line 4986: 2026-10-19: the guardrail gets its own look, not a borrowed fence
+- line 4992: 2026-10-19: thirteen plants and the lunger fry get newly drawn art
+- line 4998: 2026-10-18: water half a metre deep keeps the grey silt look
+- line 5004: 2026-10-18: the pump looks ridiculous; make it squarish with clear joins from any side
+- line 5010: 2026-10-18: pipes are drawn as if they run into the centre of the building
+- line 5016: 2026-10-18: many of the new tree pictures become random variants of one tree
+- line 5022: 2026-10-18: all his picked dragonsnake variants become one creature's random looks
+- line 5028: 2026-10-18: The world map wrongly looks all mountainous
+- line 5036: 2026-10-18: retire the art of other mods fully
+- line 5042: 2026-10-18: the white dragonsnake is the Albino; the canon one gets colourful variants
+- line 5048: 2026-10-18: picture detail should follow the zoom level at which a thing is seen
+- line 5056: 2026-10-18: trees show the trunk up close and the canopy far out
+- line 5062: 2026-10-18: four tree size tiers from small to titanic; zoomed out, show the forest canopy
+- line 5068: 2026-10-18: every biome gets its own world-map texture, distinct in colour and texture
+- line 5074: 2026-10-18: most trees are not yet very large, as the setting prefers
+- line 5082: 2026-10-17: the taozin becomes two creatures; the existing art is unacceptable
+- line 5090: 2026-10-17: water is exactly level, with a new look for very shallow water
+- line 5096: 2026-10-17: new art for the pit wall band and deep-lake tints, but he sees it first
+- line 5102: 2026-10-17: two official dragonsnakes: an albino one and the canon one
+- line 5108: 2026-10-16: venomvine is as tall as a tree
+- line 5114: 2026-10-16: thin water gets its own texture
+- line 5120: 2026-10-16: ford stones use our own art
+- line 5126: 2026-10-16: weirs join into one continuous wall
+- line 5132: 2026-10-16: the first option, but in the four art styles
+- line 5140: 2026-10-16: a sprinkler nozzle in each of the four pipe looks
+- line 5146: 2026-10-16: three more realistic versions, twice as large
+- line 5154: 2026-10-16: very realistic, in vivid odd glowing colors
+- line 5162: 2026-10-16: each species gets its own dried corpse picture
+- line 5168: 2026-10-16: the braskeen is awesome
+- line 5174: 2026-10-16: the angry picture must be very scary
+- line 5182: 2026-10-16: a few shared packs for all pack animals
+- line 5188: 2026-10-16: the art of the containers is fully approved
+- line 5196: 2026-10-16: the material colour shows only on cap, handle and hoops
+- line 5204: 2026-10-16: the pump must be heftier and the hose a bit thinner
+- line 5210: 2026-10-16: tanks need switchable art like everything else
+- line 5216: 2026-10-16: bottles, buckets and barrels in four styles, no mana potions
+- line 5222: 2026-10-16: pit spikes only half as tall as a man, pointing up
+- line 5228: 2026-10-16: all eight water controls, looking like a small rock
+- line 5236: 2026-10-16: the pit ladder hangs on a side and slides up or down
+- line 5242: 2026-10-16: a boar sleeping in a pit hangs out over the lip
+- line 5248: 2026-10-16: south is drawn before north in all Baroque Biomes
+- line 5254: 2026-10-16: front and back pictures are redrawn to match the side
+- line 5260: 2026-10-16: a big mushroom further south is drawn in front
+- line 5266: 2026-10-16: tar ripples and looks thick and slow
+- line 5272: 2026-10-16: creatures that look bigger from the front are rescaled
+- line 5278: 2026-10-16: an old version of a Rot creature, ridiculous from the south
+- line 5286: 2026-10-16: the Ismerrow uses all its pictures except E
+- line 5292: 2026-10-16: more pictures like E, the others are too symmetric
+- line 5300: 2026-10-15: the hose reel gets a plain sleeve in all four looks
+- line 5306: 2026-10-15: the reel's hose connection is seen straight from the side
+- line 5312: 2026-10-15: pictures B, C and D are all used as variants
+- line 5320: 2026-10-15: the Fleet Flier must be much more alien, less a bird
+- line 5326: 2026-10-15: the whole Pyrelands sheet is amazing and approved
+- line 5334: 2026-10-15: some beasts are larger from front than from the side
+- line 5340: 2026-10-15: the new art is much better and nothing looks broken
+- line 5348: 2026-10-15: the new pit ramp is accepted
+- line 5354: 2026-10-15: the pit ramp becomes a visible slope
+- line 5360: 2026-10-15: The fire-hawk from behind looks grotesquely wingless
+- line 5368: 2026-10-15: the Aiwha should be about 10 cells wide, its face bad
+- line 5374: 2026-10-14: small ground cover plants lie lower in all biomes
+- line 5380: 2026-10-14: a wider canvas for the wingspan of the Aiwha
+- line 5386: 2026-10-14: new tanks are much better, in the four styles, short ones too
+- line 5392: 2026-10-14: tall tanks must be seen from the angle of machines and walls
+- line 5398: 2026-10-14: the male scurrier gets a new picture
+- line 5404: 2026-10-14: the snoruuk gets picture B
+- line 5410: 2026-10-14: the Pyrelands art sheet is accepted as it stands
+- line 5416: 2026-10-13: a pond pumped dry shows a cracked lakebed
+- line 5422: 2026-10-11: the clamp must look clamped down onto the wire
+- line 5430: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 5438: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 5446: 2026-10-09: the megatardi gets new art, a new name and description
+- line 5454: 2026-10-09: the bat faced Mynock with red eyes is not canon
+- line 5460: 2026-10-08: male and female art for every herd animal
+- line 5468: 2026-10-08: on ground and water, with their little holes in the art
+- line 5476: 2026-10-08: realistic, not the cartoon versions
+- line 5484: 2026-10-07: Trees: solid trunk, open canopy
+- line 5490: 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
+- line 5498: 2026-10-06: the pictures of the peoples are approved
+- line 5504: 2026-10-06: Show pit walls and floor beneath translucent water
+- line 5510: 2026-10-06: Liquid propane is a medium-pale grey
+- line 5516: 2026-10-06: Acid eerie yellow-green and bubbling; slime bubbles lightly
+- line 5522: 2026-10-06: cords dive through walls, rock and water; only water art is missing
+- line 5530: 2026-10-05: The earlier ikee art was liked and must not change
+- line 5538: 2026-10-05: tar should look like black liquid
+- line 5546: 2026-10-05: no art of other mods is kept, only seen as past
+- line 5552: 2026-10-04: The false vapaad moves to the Propane Lakes
+- line 5560: 2026-10-04: looks of modern, brown and futuristic cables, connectors and poles
+- line 5566: 2026-10-04: no power strips in the Star Wars cables; ten faults seen
+- line 5572: 2026-10-04: cable piles look plugged together and flow as one
+- line 5578: 2026-10-04: Jawa use the grungy Star Wars look for cables and poles
+- line 5584: 2026-10-04: power poles follow the cable style: cybertek, modern, Star Wars
+- line 5590: 2026-10-03: The fungal art impresses, but the ground is barren grey
+- line 5598: 2026-10-03: Dust drifts in live play and in ruins
+- line 5604: 2026-10-03: A broken door leaves a broken doorway
+- line 5610: 2026-10-03: Welded plates mark a plain repair
+- line 5616: 2026-10-03: Blaster scars that remain on a wall after repair
+- line 5624: 2026-10-02: brown sack cloth style like the Jawa robes
+- line 5632: 2026-10-02: several art styles for wires: cybertek, modern, Star Wars
+- line 5638: 2026-10-02: the tolluk cap is too cartoonish and gets new art
+- line 5644: 2026-10-01: two Abyss beasts get new art and names, no donor
+- line 5652: 2026-09-29: the tazzok should be more red
+- line 5660: 2026-09-29: the vrekka should be a bit darker
+- line 5668: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 5676: 2026-09-29: the maidenbloom is tinted a little greener
+- line 5684: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
+- line 5692: 2026-09-29: the Long Shade has a perpetual golden sunset
+- line 5698: 2026-09-29: the colour palette of each biome needs more variety
+- line 5704: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
+- line 5710: 2026-09-25: they need not all have equal good and bad
+- line 5718: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
+- line 5726: 2026-09-25: the glowing pigment needs no curing step
+- line 5734: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
+- line 5740: 2026-09-25: Deepfire on personal objects lights a sphere around the wearer
+- line 5748: 2026-09-25: Deepfire things show at night like normal lights
+- line 5756: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
+- line 5764: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
+- line 5770: 2026-09-25: the player chooses whom a statue honours
+- line 5776: 2026-09-25: two statue mods for now: Utinni statues and flame statues
+- line 5782: 2026-09-25: statues with places for flames, and statues of the Utinni gods
+- line 5788: 2026-09-25: lots of wreckage everywhere, since this is a salvage game
+- line 5794: 2026-09-25: Scald art must be lush, with a few variants for each item
+- line 5800: 2026-09-24: the barbslinger's claws must match in the south and side views
+- line 5806: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 5814: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
+- line 5820: 2026-09-21: the churn of explosive growth looks strange, alien, almost frightening
+- line 5828: 2026-09-20: the gamma family gets our own def and our own art
+- line 5836: 2026-09-20: the art of the Rot is approved
+- line 5842: 2026-09-20: the mycoid colossus keeps the same size when it turns north
+- line 5850: 2026-09-20: it is fifteen cells wide, the size the art was drawn for
+- line 5858: 2026-09-18: the new orray art is far better, but south view too fat
+- line 5864: 2026-09-18: new plant art of the Lantern Deeps is accepted
+- line 5872: 2026-09-18: living things of the Lantern Deeps lean purple, the crystals stay blue
+- line 5878: 2026-09-18: all reviewed art of the Lantern Deeps is approved
+- line 5884: 2026-09-18: all sweetline pictures are loved and rotate as alternatives
+- line 5892: 2026-09-18: the pictures of the growing quickgrass are liked
+- line 5900: 2026-09-18: the green Pyrelands grass is drawn twice as big
+- line 5906: 2026-09-17: barrels and buckets are matching sets of dented, hammered patchwork metal
+- line 5914: 2026-09-17: universal tanks from many metals with many connectors along the bottom
+- line 5920: 2026-09-17: the barbslinger is a yellowish domed scorpion that shoots two tail javelins
+- line 5926: 2026-09-17: the new iriaz art is locked in
+- line 5932: 2026-09-16: the lights may go black with a small writhing
+- line 5940: 2026-09-16: patterns swirl over the lights that the player placed
+- line 5948: 2026-09-16: the ship's lights are dramatic and impossible to miss
+- line 5956: 2026-09-16: the scorch fruit pod lies in ashes without a stalk; item loved
+- line 5964: 2026-09-16: bolotaur too cartoonish, gualaar and fulgurite to be redone
+- line 5970: 2026-09-16: more alternate pictures of the leafless ember grass
+- line 5976: 2026-09-16: tar needs a viscous look most of all liquids
+- line 5982: 2026-09-15: a library of marks that show something happened: blaster, burn, scorch, scrape
+- line 5988: 2026-09-14: The bolotaur is liked and done
+- line 5996: 2026-09-14: the barbslinger is a domed scorpion with a split double tail
+- line 6004: 2026-09-14: no cartoonish art; the present hawk is better than the new one
+- line 6010: 2026-09-14: the mantis is camouflaged among our plants, not radiant red
+- line 6016: 2026-09-14: scorch fruit lies half buried in ash and cracks open, no stalk
+- line 6024: 2026-09-14: the iriaz needs new art
+- line 6030: 2026-09-14: the male nuna needs new art
+- line 6036: 2026-09-14: creatures must look the way they walk
+- line 6044: 2026-09-14: the razorjack is camouflaged in yellow-gold grass, not a lava beast
+- line 6050: 2026-09-14: the new pictures of the Pyrelands creatures are accepted
+- line 6058: 2026-09-14: quickgrass looks like thick, fast-growing green-gold grass
+- line 6064: 2026-09-14: quickgrass in shades of green and gold, like waving golden grass
+- line 6070: 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce
+- line 6076: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
+- line 6082: 2026-09-12: the flying Utinni gets its own picture on the world map
+- line 6088: 2026-09-11: planet beauty shots for load screens end; done by hand
+- line 6096: 2026-09-11: Star Wars names stay true, other creatures become aliens with thick outlines
+- line 6102: 2026-09-10: plant art needs its own guidance so that the ecosystem stays coherent
+- line 6108: 2026-09-09: load screens show realistic beauty shots of the planet from space
+- line 6114: 2026-09-08: water and slime come in many colours
+- line 6120: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 6126: 2026-09-08: own desert-wrap art is made and given to our races
+- line 6134: 2026-09-07: world map biome pictures follow the plants the biome really has
+- line 6140: 2026-09-07: The region names on the world map are huge now
+- line 6148: 2026-09-06: A colour gradient along the rivers would be cooler
+- line 6156: 2026-09-06: no more reskins of terrestrial animals; Revenant and Atispec dropped
+- line 6162: 2026-09-05: the tech panel is loved, the rusty buttons are out
+- line 6170: 2026-09-05: we make our own tree graphics at the scales we want
+- line 6176: 2026-09-02: the sea monsters look great
+- line 6182: 2026-09-02: The nightside aurora at greatest brightness and colour
+- line 6190: 2026-09-01: the chosen looks of onnik, karrask and moornak
+- line 6196: 2026-08-31: keep every sea monster, each as its own creature
+- line 6202: 2026-08-30: Star Wars is legendary for huge beasts and alien life
+- line 6208: 2026-08-30: body size should track the size you see
+- line 6214: 2026-08-29: the cartoonish bug turrets need new art
+- line 6220: 2026-08-29: charging shows sparks, lightning and a pulsing glow
+- line 6228: 2026-08-20: go all out in version 1 on Ancients that look Rakatan
+- line 6236: 2026-08-11: Jawa ion weapons make pale blue stunning electricity
+- line 6242: 2026-08-11: the lightsaber hovers away from its user and trashes a warcasket
+- line 6248: 2026-08-06: an old battlefield strewn with corpses and dropped gear
+- line 6254: 2026-08-06: make our own carbonite, much cooler than the Outer Rim one
+- line 6262: date not recorded: The niim: picture B here, the old one for elsewhere
+- line 6270: date not recorded: The gorg: two legs, webbed and clawed feet, long tongue
+- line 6278: date not recorded: The megapleura is liked, but without eyes
+- line 6286: date not recorded: Pitch black hide with four glowing yellow eyes
+- line 6294: date not recorded: The wyyyschokk must show the cross on its abdomen
+- line 6302: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 6310: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 6318: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 6326: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 6334: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 6342: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 6350: date not recorded: everything is a too-long extension cord
+- line 6358: date not recorded: the thrumbungus is multi-hued and partly digests itself
+- line 6366: date not recorded: all art is made again as our own
+- line 6374: date not recorded: buildings can be shifted a little with a button
+- line 6382: date not recorded: the Twilight Sea is lustrous green and blue-green
+- line 6390: date not recorded: golden shafts of light reach the floor of the sea
 
 ### 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
 
@@ -1106,6 +1192,186 @@ Asked: THE RESTRAINING BOLT, part 3 of 3. The bolt is a stud on the droid's ches
 The option "A straining light" said: Why: you can tell someone is still in there. The stud races when its friend or a temptation comes near, and turns redder as it grows bitter, so you see the danger day coming. Cost: a small sign, easy to miss at far zoom. My pick: sad and useful, and cheap to draw.
 
 a card answer, 2026-12-24, 4:04 PM PST, `toolu_0198Tr7preQvzVMD8QEHE2Lb#3`; also in `droids.md`
+
+### 2026-12-24: a bolted droid shows a bolt that pulses blue and red
+
+> I see LX-586 is tinted darker/redder than CLL-63 and LX-435. Is that what I'm supposed to read for "bolted"? Yes, I think a bolted droid should have a [Image #2] bolt visibly added to its chassy in a conspicuous place, and while functional it should show a nasty oscillating blue/red coloration to show it's operational and constraining them.
+
+typed, 2026-12-24, 11:25 AM PST, `S20261224T192530Z-5047`; also in `droids.md`
+
+### 2026-12-24: are the droid images canon Star Wars or placeholders
+
+> Are these images actually canon Star Wars androids, or just your placeholder?
+
+typed, 2026-12-24, 11:22 AM PST, `S20261224T192223Z-de87`; also in `droids.md`
+
+### 2026-12-24: cut buried things irregularly, no blurry sand-colored blob
+
+About: He is on the Droidworks walk and looks at a buried thing.
+
+> That is... only visually OK [Image #1]. Not great. A blurry sand-colored blob over the buried thing. Better to actually cut it irregularly like we do for buried things in the Moving Dunes, rather that a blob over the otherwise beautiful ground.
+
+typed, 2026-12-24, 11:21 AM PST, `S20261224T192148Z-525f`; also in `weather_and_moving_sand.md`, `droids.md`
+
+### 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+
+> I like the hint of "glower" corrosion around the purple pools, but they have no information otherwise and I can't understand them visually. The purple pool just looks like a region selection box, blocky and dischordant with the surrounding environment.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T185255Z-c005.)
+
+typed, 2026-12-24, 10:52 AM PST, `S20261224T185255Z-c005`; also in `biome_warscar.md`, `digging_water_and_pits.md`, `creatures.md`
+
+### 2026-12-24: use color first, then material, to tell the story
+
+> This should be something in the brief of every builder: USE COLOR FIRST, then material. Material should be fixed by purpose, plot, world. Color can be used to tell the story.
+
+typed, 2026-12-24, 10:38 AM PST, `S20261224T183804Z-ce38`
+
+### 2026-12-24: paint with color; do not change material to get color
+
+> The ruin reads great right now (rusted steel areas). Remember, you can paint with color too, not just material and object. That will save a lot of item creation to just be able to color things. That's what we did on the utinni a lot too, and it KEPT trying to use material to change color, but you don't have to.
+
+typed, 2026-12-24, 10:37 AM PST, `S20261224T183713Z-fb4d`; also in `biome_rust_cathedral.md`, `the_ship.md`
+
+### 2026-12-24: the ship husk reads as a blob; show the failed survivors
+
+About: He is on the walk of the Rust Cathedral.
+
+> I see what you tried to do in S16. It doesn't read as a ship husk, just a blob of grey. I don't know what to make of this: [Image #12] I suspect you'll need to use custom graphics to make this read better. And if they lived here awhile or something, use old ruined beds and such to show that. A failed little colony of survivors, if that's what you were going for.
+
+typed, 2026-12-24, 10:32 AM PST, `S20261224T183236Z-384a`; also in `biome_rust_cathedral.md`
+
+### 2026-12-24: Rust Cathedral: rusted brown steel is nice; droid offerings look modern
+
+> Oh wow, in the lower right you DID explore the rusted brown steel look! Nice! We definitely want the generator to clean up this stuff: [Image #10] it's distracting from all your beautiful work. I take it this is meant to be a modern offering from the Droids? [Image #11] It might be good to make it look more like Star Wars-level tech that's rusted rather than ancient stuff.
+
+typed, 2026-12-24, 10:26 AM PST, `S20261224T182655Z-4e54`; also in `biome_rust_cathedral.md`, `droids.md`
+
+### 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
+
+> I think I had expected a little less green and more bronze/red/brown rust, but the patina is wild and exotic too. Explore all of the corroded color regimes on this one, I love the creativity.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T181759Z-2168.)
+
+typed, 2026-12-24, 10:17 AM PST, `S20261224T181759Z-2168`; also in `biome_rust_cathedral.md`, `cords_pipes_and_hoses.md`
+
+### 2026-12-24: correct all shadows once the game's graphics settle
+
+> [Image #6] We're going to have to do a large shade-correcting pass after the graphics in the whole game settle. Here's an example where you did it quite right and it looks pretty good (assuming the sun angle works out well, I didn't check)
+
+typed, 2026-12-24, 10:01 AM PST, `S20261224T180134Z-41d2`
+
+### 2026-12-24: the huge creatures look awesome and are a centerpiece
+
+> God the huge creatures look AWESOME. This is one of the centerpieces of this game build.
+
+typed, 2026-12-24, 10:00 AM PST, `S20261224T180039Z-082b`; also in `creatures.md`
+
+### 2026-12-24: the bones are beautiful, but their sand is the wrong shade
+
+> [Image #4] your bones are utterly beautiful, but the sand is the wrong shade for the game so it looks a bit odd. That should be an easy tweak (check all the desert pics to align this)
+
+typed, 2026-12-24, 9:57 AM PST, `S20261224T175758Z-be65`; also in `biome_stillsand.md`
+
+### 2026-12-24: the white shade plant: selectable, with a proper shadow
+
+> I cannot select the white plant that casts shade (fix this). And the shade should show appropriately: right now it's just a disc around the plant. [Image #3]
+
+typed, 2026-12-24, 9:57 AM PST, `S20261224T175700Z-e116`; also in `biome_stillsand.md`
+
+### 2026-12-24: sand over a half-buried object needs an irregular edge
+
+> The sand covering an object should have an irregular "cut" where the sand comes up on a semi buried object, not a razor-flat line like liquid. It looks like a graphics issue at the moment rather than a cool effect.
+
+typed, 2026-12-24, 9:55 AM PST, `S20261224T175523Z-1118`; also in `weather_and_moving_sand.md`
+
+### 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
+
+> You rotate a dome that is supposed to have emerged out of the ground, so it looks more like the ground is rotating than that they are. No sense that they're even eyes really or why they're rotating. They need to be much more conspicuous and have different graphics that show which way they're looking, like really bend towards staring at something.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T175121Z-aafd.)
+
+typed, 2026-12-24, 9:51 AM PST, `S20261224T175121Z-aafd`; also in `creatures.md`, `biome_stillsand.md`
+
+### 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
+
+> The boot prints look like exclamation points and are too cartoonish. Please make them look more like real boot prints sunk into sand or snow.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T174726Z-4d72.)
+
+typed, 2026-12-24, 9:47 AM PST, `S20261224T174726Z-4d72`; also in `biome_stillsand.md`, `creatures.md`, `weather_and_moving_sand.md`
+
+### 2026-12-23: the pictures of sand swimmers and their attacks are entirely approved
+
+> I can say that the graphical concepts for sand swimming creatures and their attacks you showed me were spectacular and are entirely approved.
+
+typed, 2026-12-23, 8:49 PM PST, `S20261224T044959Z-4ce9`; also in `creatures.md`
+
+### 2026-12-23: sand swimmers fight waist-deep or strike and drop, by animal
+
+Asked: Sand swimming: after it bursts out and is fighting, how much of the animal is above the sand?
+
+The options that he saw: (1) Waist-deep [It stays half sunk in a churning collar of sand that keeps pouring off it. This does most to make sand read as water. You never see the whole animal alive, except perhaps in a big breach.]; (2) Hauls out fully [The whole animal climbs onto the sand to fight. It shows off all the art, but looks like an ordinary animal, as it does today.]; (3) Strikes and drops [It bursts out, hits once, and goes straight back under, again and again. Most like a shark, but your people get very little time to shoot it.]
+
+> 1 or 3 based on animal, though the dead body will need to be fully drawn out. Or any animal that can leave the sand in pursuit will still need a fully exposed body too.
+
+a card answer, 2026-12-23, 5:59 PM PST, `toolu_01HZYr8RWVy7THfQ8CR8wZwY#2`; also in `creatures.md`
+
+### 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
+
+> Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T005020Z-1ba4.)
+
+typed, 2026-12-23, 4:50 PM PST, `S20261224T005020Z-1ba4`; also in `biome_rust_cathedral.md`, `droids.md`
+
+### 2026-12-23: Rust Cathedral walk: more buildings and plazas, far more ancient rust
+
+> I had originally envisioned more buildings standing with open plazas between them, strange machine-oriented housing with ancient ruined machines within, etc. It's fascinating you made giant mazes. You're very literal. They can stay in the sense that any mystery is appropriate in this place. I was hoping the art would be MUCH more rusted and ancient, like millenia-old metal, rather than mostly pretty modern-looking. It should have a similar ancient corroded bronze nature as the Utinni ship itself (same culture / technology). (continuing walk)
+
+typed, 2026-12-23, 4:36 PM PST, `S20261224T003623Z-a1e4`; also in `biome_rust_cathedral.md`, `the_ship.md`
+
+### 2026-12-23: Warscar: mint green may stay in the pools, nothing green grows
+
+Asked: WARSCAR. Nothing green may grow on this old battlefield. Its poisoned pools change colour through the day: amber, violet, mint green and pink. Does your "nothing green" rule cover the pools too?
+
+> He picked: Mint may stay
+
+The option "Mint may stay" said: Why: it is a sick, chemical green, not life. Buys: four clearly different signs. Costs: one green note in a land without green. Recommended: your rule was about growing things.
+
+a card answer, 2026-12-23, 11:45 AM PST, `toolu_01BnrvzcEWjpTesZ7NAvfL1H#4`; also in `biome_warscar.md`
+
+### 2026-12-23: humans get new heads, hair, mustache, beard and makeup
+
+Asked: LIVING FACES. When the old face mods go, humans fall back to the game's flat cartoon heads. They will stand beside your realistic painted aliens. 26 of our 70 alien kinds also use human-shaped heads. What should humans look like?
+
+The options that he saw: (1) Painted, same outline; (2) Game heads, living eyes; (3) The old mods' look, our art; (4) Paint heads and hair
+
+> Everything. New heads. Hair. Mustache. Beard. Makeup. Let’s really do this.
+
+a card answer, 2026-12-23, 10:25 AM PST, `toolu_01VbX7QtNCZC7cDQyRUyT57o#2`; also in `faces_hair_and_clothes.md`
+
+### 2026-12-23: faces in three styles: realistic, bigger eyes and mouths, whole head
+
+Asked: LIVING FACES (sixth build). On a normal screen a whole head is about 29 dots high, and an eye about 4 wide. A true-size blink is nearly invisible in normal play. How much should faces exaggerate so that you notice them?
+
+The options that he saw: (1) The whole head acts; (2) True to life; (3) Bigger eyes and mouths; (4) Small signs beside the head
+
+> We need to develop three solutions side by side so players can choose which works for them. One for realism. One with bigger eyes and mouths. And one that involves the whole face more in the read. Then judge and cross inform.
+
+The option "Bigger eyes and mouths" said: Why: it is how the old face mods read from afar. Buys: clear feelings. Costs: it breaks the realistic head paintings, and every head needs repainting.
+
+a card answer, 2026-12-23, 10:17 AM PST, `toolu_01N6morVz7CGY2fZ9UvV9F1s#4`; also in `faces_hair_and_clothes.md`
+
+### 2026-12-23: Watchers stay small; their eyes catch the light
+
+Asked: WATCHERS. One of these small staring creatures is already built. At normal zoom it is as big as a grain of rice, and a tester could not see it turn to look. How do we make its stare visible?
+
+> He picked: Eyes that catch the light
+
+The option "Eyes that catch the light" said: Why: real eyes glint. The body stays small, and two glints show from far away and slide as you move. Costs: an extra moving layer in every picture. Recommended: it stays small, and you still see it look at you.
+
+a card answer, 2026-12-23, 10:07 AM PST, `toolu_011DFUQ2ddWq8PrYyq34jbZo#2`; also in `creatures.md`
 
 ### 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
 
@@ -3485,6 +3751,14 @@ a card answer, 2026-11-12, 4:48 PM PST, `toolu_01WARMGZrPfUnyyHhNvrMqAZ#1`; also
 
 as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_NATURAL_WATER_AS_PITS_NOT_FLAT_PONDS, 2026-11-12, 2:59 PM PST, `ledger:OWNER:1794524394044841038:ownerSaid`; also in `digging_water_and_pits.md`, `creatures.md`
 
+### 2026-11-12: The kept explosion effects look good to him
+
+About: The explosion effects of the mods that were kept.
+
+> I can already certify that I like how they look, no test needed.
+
+as a design page recorded it, 2026-11-12, 12:00 PM PST, `doc:infrastructure/state/items/closed/RIMMANDRAKE_ABSORB_EXTRA_EXPLOSION_EFFECTS_OWN_FLECKS.md:27.1`; also in `fire_smoke_and_ash.md`
+
 ### 2026-11-12: objects in water stand on their bottom and slowly submerge
 
 > So looking at your mockup_contents, it seems clear to me that we should treat items as though they are "standing on their bottom." We know their size, thus we can compute where the "line should be" the same way we do for ladders, ramps, etc. So all objects should have a line that advances up them appropriate to their drawn size, eventually submerging them. That will not work for art that is supposed to be seen straight-down (some art in the game behaves like that, but it is not supposed to).
@@ -3558,6 +3832,14 @@ About: He was looking at three closeup pictures for Gimme Some Slack, the cords 
 > Those three closeups look fantastic! Approve!
 
 as the ledger recorded it, on the ticket GSS_FINISH_RALPH_LOOP_WAITS_GAME_TURN, 2026-11-09, 2:22 PM PST, `ledger:OWNER:1794262948713994766:ownerSaid`; also in `cords_pipes_and_hoses.md`
+
+### 2026-11-09: The hose meets the plug in position and slope
+
+About: How a drawn hose or cord joins its adapter plug.
+
+> Match position AND slope ... where your adapter plug ENDS
+
+as a design page recorded it, 2026-11-09, 12:00 PM PST, `doc:design/validation_walks/RimMandrake/GimmeSomeSlack.md:26.1`; also in `cords_pipes_and_hoses.md`
 
 ### 2026-11-09: a wire matches position and slope where the plug ends
 
@@ -3979,6 +4261,20 @@ About: The ticket is about pit spikes that read as fuzz in the game; what choice
 
 as the ledger recorded it, on the ticket PIT_SPIKES_FIX_READ_AS_FUZZ_LIVE, 2026-10-24, 1:07 PM PST, `ledger:OWNER:1792872436147562423:ownerSaid`; also in `digging_water_and_pits.md`
 
+### 2026-10-24: Fleshsops are weapon systems, not sad zombies
+
+About: The pictures and text of the fleshsop.
+
+> Eliminate the sad-sorrowful versions. Keep  original. These are weapon systems, not sad zombies. Eliminate the "it needs to be loved to live another day." That's ridiculous.
+
+as a design page recorded it, 2026-10-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLESHSOP_REDESIGN_AS_WEAPON_SYSTEM.md:3.1`; also in `biome_contagion.md`, `creatures.md`, `voice_of_the_texts.md`
+
+### 2026-10-24: Contagion-stained mountains are drawn as makers of water
+
+> Contagion-stained mountains (the only place we use Contagion) is particularly important, and to draw those as wet/water generators (about the only places that are, so important!)
+
+as a design page recorded it, 2026-10-24, 1:00 PM PST, `doc:infrastructure/state/items/CONTAGION_PEAKS_REDRAW_AS_RAIN_MAKERS.md:3.1`; also in `biome_contagion.md`, `the_world.md`
+
 ### 2026-10-24: Old bottles and new buckets are the better ones
 
 About: He was comparing pictures of the modern water bottle and bucket before and after a redraw.
@@ -4315,6 +4611,20 @@ as the ledger recorded it, on the ticket HOSE_JOIN_REDRAW_STILL_SHOWS_ITS_BORE, 
 
 as the ledger recorded it, on the ticket SCRAPPER_PIPE_REDRAW_ASKED_TWICE_NOW, 2026-10-23, 5:44 PM PST, `ledger:OWNER:1792802646045859115:ownerSaid`; also in `cords_pipes_and_hoses.md`
 
+### 2026-10-23: the free end of the hose looks horrible
+
+> the end of this hose looks horrible.
+
+as a design page recorded it, 2026-10-23, 1:00 PM PST, `doc:design/RimMandrake/flowworks_modern_style_2026-10-23.md:114.1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-23: each god has many light patterns; some are player settings
+
+About: The shapes and patterns of the ship's atmospheric lighting.
+
+> The various gods should [be] associated with many such patterns. In the [Utinni]-aligned version they will be player settings.
+
+as a design page recorded it, 2026-10-23, 1:00 PM PST, `doc:design/RimMandrake/atmospheric_base_review_package_2026-10-24.md:550.1`; also in `nine_gods.md`, `the_ship.md`
+
 ### 2026-10-23: the anchors are redrawn as upright bollards
 
 > Redraw the anchors as upright bollards? → Redraw, I'll judge after (Recommended)
@@ -4450,6 +4760,14 @@ as the ledger recorded it, on the ticket PORTABLE_LADDER_REDRAW_STAND_UP_STRAIGH
 > The "modern" tank and reel art isn't supposed to be just painted with the primary colors that the extension coords use. They're supposed to be precisely that: modern. Modern water tanks. Modern hose reels. Like you would buy in home depot or find behind a modern store. Please re-examine the modern art to do much more than just paint things in primary colors. Search the web for real-world examples of modern versions of all this.
 
 as the ledger recorded it, on the ticket MODERN_TANK_REDRAW_NOT_JUST_RED_PAINT, 2026-10-22, 6:50 PM PST, `ledger:OWNER:1792720228136838498:ownerSaid`; also in `digging_water_and_pits.md`, `cords_pipes_and_hoses.md`
+
+### 2026-10-22: for the modern hose reel, look at fire hose reels
+
+About: The art options for the modern hose reel.
+
+> Try looking up firehose reel
+
+as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/RimMandrake/flowworks_modern_art_brief.md:113.1`; also in `cords_pipes_and_hoses.md`
 
 ### 2026-10-22: the new pipe art is accepted, with bolder end caps
 
@@ -4587,6 +4905,60 @@ as the ledger recorded it, on the ticket FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREM
 
 as the ledger recorded it, on the ticket HEADS_REMEASURE_ON_SKULL_NOT_EAR_TIPS, 2026-10-20, 5:22 PM PST, `ledger:OWNER:1792542140899628916:ownerSaid`; also in `faces_hair_and_clothes.md`
 
+### 2026-10-20: The stars must not spin over a world that stands still
+
+About: The stars seen from the world map.
+
+> when you advance time in the planet view/worldmap, the Tidally Locked correctly shows the shadow as unmoving. But the stars still rotate around you as though the planet is spinning. Can we fix them too?
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY.md:3.1`; also in `the_world.md`
+
+### 2026-10-20: Take inspiration from other mods for the world map
+
+About: The mountains on the world map, which looked like farm fields.
+
+> Can we study the other worldmap graphics mods to see what they do and how they do it? Maybe we just need to get some inspiration.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_MOUNTAINS_REDRAW_PEAKS_NOT_FIELDS.md:3.2`; also in `the_world.md`
+
+### 2026-10-20: Mountains on the world map should look like mountains
+
+About: The mountains on the world map.
+
+> Mountains look ok, better than the sharp stamp from before, but now they are barely visible. Mountains dont look like mountains they look like farm fields or something. Any chance mountains could actually look like mountains?
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_MOUNTAINS_REDRAW_PEAKS_NOT_FIELDS.md:3.1`; also in `the_world.md`
+
+### 2026-10-20: The uvak picture has odd borrowed art stuffed in
+
+About: His note on the card about the uvak, whose red wings he had recoloured to canon.
+
+> but note the weird donor art stuffed in there too
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/UVAK_WINGS_RESKIN_TO_CANON.md:3.1`; also in `creatures.md`
+
+### 2026-10-20: The ancient highway shows as old broken asphalt
+
+About: The ancient highway on the world map.
+
+> old asphalt broken from long ago
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/RIVERS_ROADS_REDESIGN_WORTH_LOOKING_AT.md:6.1`; also in `the_world.md`
+
+### 2026-10-20: Draw head parts into the head, if attached parts bring trouble
+
+About: Whether the parts that shape a head's outline are painted in or attached.
+
+> perhaps it merely allows them to overlap the body, but likely creates more issues later if avoidable. If so, let's just draw them
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/FACE_ART_DESIGN_ALIGNING_EARS_AND_HELMETS.md:10.1`; also in `faces_hair_and_clothes.md`
+
+### 2026-10-20: pipes and hoses need a better defined width
+
+> Both pipe and hose art need a better definition of width. Colonists don't have arms. Need an in-game look
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/flowworks_bars_answers_2026-10-20.md:23.1`; also in `cords_pipes_and_hoses.md`
+
 ### 2026-10-20: the Cauldron gets its own dark soil art
 
 > Cauldron soil art → Commission dark soil art
@@ -4652,6 +5024,20 @@ as the ledger recorded it, on the ticket TREE_TIERS_JUDGE_FORTY_FOUR_TRUNKS, 202
 > I approve all the variants as I have selected on the sheet, now please combine them into a single creature with those as the random pool options, for the Dragon Snake (non-albino).
 
 as the ledger recorded it, on the ticket DRAGONSNAKE_PAIR_BUILD_ONE_PALE_ONE_PROPER, 2026-10-18, 3:13 PM PST, `ledger:OWNER:1792361583256505243:ownerSaid`; also in `creatures.md`
+
+### 2026-10-18: The world map wrongly looks all mountainous
+
+About: The world map after a change of its pictures.
+
+> made of mountainous terrain, unlike before
+
+as a design page recorded it, 2026-10-18, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLDMAP_REPAIR_LOST_BIOMES_ROCKY_TEXTURES.md:3.1`; also in `the_world.md`
+
+### 2026-10-18: retire the art of other mods fully
+
+> Focus on retiring donor art fully.
+
+as a design page recorded it, 2026-10-18, 1:00 PM PST, `doc:design/RimMandrake/donor_art_census_2026-10-18.md:5.1`
 
 ### 2026-10-18: the white dragonsnake is the Albino; the canon one gets colourful variants
 
@@ -4971,6 +5357,14 @@ as the ledger recorded it, on the ticket PIT_RAMP_BUILD_STAIRS_BEAT_LADDERS, 202
 
 as the ledger recorded it, on the ticket PIT_RAMP_BUILD_STAIRS_BEAT_LADDERS, 2026-10-15, 5:50 PM PST, `ledger:OWNER:1792111814743142189:byCard`; also in `digging_water_and_pits.md`
 
+### 2026-10-15: The fire-hawk from behind looks grotesquely wingless
+
+About: The picture of the resting fire-hawk seen from behind.
+
+> just its wingless form, grotesquely
+
+as a design page recorded it, 2026-10-15, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLYER_NORTH_REDRAW_WINGS_LEFT_AT_HOME.md:4.1`; also in `creatures.md`, `biome_pyrelands.md`
+
 ### 2026-10-15: the Aiwha should be about 10 cells wide, its face bad
 
 > Your Aiwha is supposed to be like 10 cells wide, and the face still looks pretty bad.
@@ -5033,11 +5427,43 @@ About: Said of the picture of the clamp that taps a power line.
 
 as the ledger recorded it, on the ticket TAPCLAMP_REDRAW_BITES_DOWN_AT_LAST, 2026-10-11, 5:29 PM PST, `ledger:OWNER:1791764988550409469:ownerSaid`; also in `cords_pipes_and_hoses.md`
 
+### 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+
+About: The dewglider of the Weeping Stones, on the art sheet.
+
+> an alien comb-flier, slotted trailing teeth-like combs that flow from its 'wings' as it glides on the moist updraft to drink. Quasi-avian bird thing
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:352.1`; also in `creatures.md`, `biome_weeping_stones.md`
+
+### 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+
+About: The art of the brine battery of the Wastes, later named Isi Isi.
+
+> Nope. This is an alien being, a strange rubbery disc with a few thin, disturbing appendages hanging out for unknown purposes. Strange patterns along its surface.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:367.1`; also in `biome_wastes.md`, `creatures.md`
+
+### 2026-10-09: the megatardi gets new art, a new name and description
+
+About: He was speaking of the slow blind beast called megatardi, now thuffor.
+
+> Remake N and S. Redo name and description.
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:286.1`; also in `creatures.md`
+
 ### 2026-10-09: the bat faced Mynock with red eyes is not canon
 
 > I kept ALL the new descriptions. Please remove the second canon Mynock image that shows a more bat-like face with red eyes, that is NOT canon. The other three are great.
 
 as the ledger recorded it, on the ticket CANON_ENTRY_BRIEFS_OWED_1, 2026-10-09, 6:23 AM PST, `ledger:OWNER:1791552182248979156:ownerSaid`; also in `creatures.md`
+
+### 2026-10-08: male and female art for every herd animal
+
+About: Which animals get separate male and female art.
+
+> I'm happy with every herd animal
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimMandrake/extra_art_commission/README.md:3.1`; also in `creatures.md`
 
 ### 2026-10-08: on ground and water, with their little holes in the art
 
@@ -5055,17 +5481,81 @@ About: Said of a picture of the gizka.
 
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Bestiary/WORDS:91.0`; also in `creatures.md`
 
+### 2026-10-07: Trees: solid trunk, open canopy
+
+> Solid trunk, open canopy — the stem blocks a small patch (~2×2 to 4×4 by species) so pawns path around it
+
+as a design page recorded it, 2026-10-07, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:471.1`; also in `biomes_overview.md`
+
+### 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
+
+About: He was speaking of the pale flower called pellareth.
+
+> This needs a full redo. Small graveyard-like flowers meant to be a sober ceremony to the death of this biome. No need for new state machine building.
+
+as a design page recorded it, 2026-10-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md:124.1`; also in `biome_webwork.md`
+
 ### 2026-10-06: the pictures of the peoples are approved
 
 > I approve your racial images you just took, not sure why you were doing that, but great.
 
 as the ledger recorded it, on the ticket XENOTYPE_CANON_CORRECTION_1, 2026-10-06, 6:48 PM PST, `ledger:OWNER:1791337732465171028:ownerSaid`; also in `faces_hair_and_clothes.md`
 
+### 2026-10-06: Show pit walls and floor beneath translucent water
+
+> Is it possible to still show the pit walls/floor beneath the translucent water? That would be MUCH more effective than just a blue liquid surface.
+
+as a design page recorded it, 2026-10-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLOWWORKS_REVIEW_LOOKS_ROUND_1.md:23.1`; also in `digging_water_and_pits.md`
+
+### 2026-10-06: Liquid propane is a medium-pale grey
+
+> Make propane a medium-pale grey
+
+as a design page recorded it, 2026-10-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLOWWORKS_REVIEW_LOOKS_ROUND_1.md:21.1`; also in `digging_water_and_pits.md`
+
+### 2026-10-06: Acid eerie yellow-green and bubbling; slime bubbles lightly
+
+> acid should be an eerie yellow-green and bubbling. slimes should lightly bubble too. Boiling liquid should bubble quite a bit.
+
+as a design page recorded it, 2026-10-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLOWWORKS_REVIEW_LOOKS_ROUND_1.md:20.1`; also in `digging_water_and_pits.md`
+
+### 2026-10-06: cords dive through walls, rock and water; only water art is missing
+
+About: A blocked power cord dives into a wall, rock or water and comes up on the far side.
+
+> (1). We already have the wall and rock hole art. So we just need the water. This is a good solution.
+
+as a design page recorded it, 2026-10-06, 1:00 PM PST, `doc:design/RimMandrake/gss_offline_fuzz_B.md:97.1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-05: The earlier ikee art was liked and must not change
+
+About: The picture of the ikee on the Contagion sheet.
+
+> Not again! Where's the ikee art I had before? I liked it! Why do you keep changing the ikee art?
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:infrastructure/state/items/closed/ART_RULING_RENAME_CARRY_1.md:3.1`; also in `creatures.md`
+
+### 2026-10-05: tar should look like black liquid
+
+About: He was speaking of the look of tar in pits and on the ground.
+
+> should look like black liquid
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/specs/2026-11-27-fluid-thin-sheets/design.md:15.1`; also in `digging_water_and_pits.md`
+
 ### 2026-10-05: no art of other mods is kept, only seen as past
 
 > Please note that any remaining MLIE, donor, alpha animals, alpha biomes, etc. art MUST be regenerated at least once for me tonight and wired into the sheets, ok? I don't want to review donor art. We're not keeping any. -- I DO want to see donor art in "past art" so I can see where something came from though, please. I just don't want it to be all there is.
 
 as the ledger recorded it, on the ticket BIOME_FLORAFAUNA_ART_REVIEW_1, 2026-10-05, 8:26 AM PST, `ledger:OWNER:1791214015998282886:ownerSaid`
+
+### 2026-10-04: The false vapaad moves to the Propane Lakes
+
+About: Picture B in the vapaad row of the Blue Desert sheet.
+
+> Option B is a FANTASTIC creature to move to the Propane Lakes biome, but it's simply not a vapaad (canon creature)... keep Option B in the Propane Lakes.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:infrastructure/state/items/closed/PROPANE_LAKE_HYDROCARBON_TENTACLER_1.md:3.1`; also in `creatures.md`, `biome_blue_desert.md`
 
 ### 2026-10-04: looks of modern, brown and futuristic cables, connectors and poles
 
@@ -5096,6 +5586,40 @@ as the ledger recorded it, on the ticket MESSYCONDUIT_STYLED_POLES_1, 2026-10-04
 > The poles should be like the cables: a cybertek-style piece of art with sleek futuristic cables, a modern power pole with modern cables, and then an industrial grungy steel Star Wars-style one for the black thick cables.
 
 as the ledger recorded it, on the ticket MESSYCONDUIT_STYLED_POLES_1, 2026-10-04, 11:07 AM PST, `ledger:OWNER:1791137274762398188:ownerSaid`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-03: The fungal art impresses, but the ground is barren grey
+
+About: A live map with huge mushrooms.
+
+> Very impressive art, but it also looks... odd. The ground is barren grey.
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:infrastructure/state/items/BIOME_VISUAL_BEDAZZLE_PASS_1.md:3.1`; also in `biome_lantern_deeps.md`
+
+### 2026-10-03: Dust drifts in live play and in ruins
+
+> Dust drift in both live play and pre-made ruins
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:406.1`; also in `weather_and_moving_sand.md`
+
+### 2026-10-03: A broken door leaves a broken doorway
+
+> Broken door leaves a broken doorway
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:405.1`; also in `homes_and_furniture.md`
+
+### 2026-10-03: Welded plates mark a plain repair
+
+> Reuse the weld-plate art as the plain repair mark
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:404.1`; also in `homes_and_furniture.md`
+
+### 2026-10-03: Blaster scars that remain on a wall after repair
+
+About: Blaster scars that remain on a wall after its repair.
+
+> How cool would that be?
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:403.1`; also in `homes_and_furniture.md`
 
 ### 2026-10-02: brown sack cloth style like the Jawa robes
 
@@ -5213,6 +5737,30 @@ as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 2:3
 
 as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 2:32 PM PST, `ledger:OWNER:2026-09-25T21:32:38Z@39:ownerSaid`; also in `biome_the_scald.md`
 
+### 2026-09-25: Deepfire on personal objects lights a sphere around the wearer
+
+About: Deepfire, the glowing pigment.
+
+> personal objects -> light sphere around the pawn
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:221.1`; also in `faces_hair_and_clothes.md`
+
+### 2026-09-25: Deepfire things show at night like normal lights
+
+About: Deepfire, the glowing pigment.
+
+> night visibility = normal lights
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:220.1`; also in `homes_and_furniture.md`
+
+### 2026-09-25: Deepfire: colour from the dye, glow from the pigment
+
+About: Deepfire, the glowing pigment, on dyed objects.
+
+> colour from the normal dye object, pigment supplies glow
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:219.1`; also in `homes_and_furniture.md`
+
 ### 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
 
 > What do you want me to say about (2)? Yes, they look a bit odd. Are you saying you can fix that? If so yes, you should to better match the sprite that's generating it. There is a difference in the margin vs shallow, though it's faint. Anything else we could do to make the boiling Scald water look a little more... boiling? Perhaps some rippling animation from bubles emerging from the surface? I notice that when people walk through the water they emit little ripples of disturbance, so perhaps we could just trigger those all over with a little bubble animation? Or just the disturbances themselves would be welcome to show how agitated the water is. That could be used to distinguish margin vs shallow vs deep as well: margin is calm, shallow has a bit of agitation, and deep has constant agitation.
@@ -5255,11 +5803,35 @@ as the ledger recorded it, on the ticket SCALD_ART_UPGRADE_WAVE_1, 2026-09-25, 1
 
 as the ledger recorded it, on the ticket BARBSLINGER_SCORPION_REDESIGN_1, 2026-09-24, 1:15 PM PST, `ledger:OWNER:2026-09-24T20:15:16Z@2:ownerSaid`; also in `creatures.md`
 
+### 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+
+About: He was speaking of a tree of the Weeping Stones, the rockfinger.
+
+> long terrible shadows from the rims of tall rocks… very scraggly and hardy.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:116.1`; also in `biome_weeping_stones.md`
+
 ### 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
 
 > There has been a significant error in communication. Here's what I want. A blob of wood on the map, representing a trunk so vast that you can't even see the tree in the game. The outside edge looks like Bark, the same way that the outside edge of stone or minerals looks different than the inside. And it "heals" slowly within itself: wood once removed slowly returns back. The player can carve out tunnels within and even remain inside so long as they continue to mine out the wood. How this became a Deep Drill I have no idea.
 
 as the ledger recorded it, on the ticket GREATBOLE_BARK_EDGE_ART_1, 2026-09-23, 3:51 AM PST, `ledger:events:2026-09-23T10:51:09Z@10769:ownerSaid`; also in `biome_greentide.md`
+
+### 2026-09-21: the churn of explosive growth looks strange, alien, almost frightening
+
+About: He was speaking of plants that split, die and sow sprouts again and again.
+
+> strange and alien and almost frightening
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:116.1`; also in `biomes_overview.md`
+
+### 2026-09-20: the gamma family gets our own def and our own art
+
+About: He was speaking of the creatures gamma, stikehr, radagast and septimum, taken from another mod.
+
+> replace with our own def and our own art
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md:111.1`; also in `biome_abyss.md`
 
 ### 2026-09-20: the art of the Rot is approved
 
@@ -5413,6 +5985,14 @@ as the ledger recorded it, on the ticket TAR_VISCOUS_SURFACE_ART_1, 2026-09-16, 
 
 as the ledger recorded it, on the ticket EVENT_TRACE_PROPS_LIBRARY_1, 2026-09-15, 5:00 AM PST, `ledger:events:2026-09-15T12:00:32Z@8526:ownerSaid`
 
+### 2026-09-14: The bolotaur is liked and done
+
+About: The look of the bolotaur in the game.
+
+> I like the Bolotaur... call those done
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:infrastructure/state/items/closed/PYRELANDS_CREATURE_RERENDER_1.md:110.1`; also in `creatures.md`, `biome_pyrelands.md`
+
 ### 2026-09-14: the barbslinger is a domed scorpion with a split double tail
 
 About: He speaks of the barbslinger, a beast of the Pyrelands work.
@@ -5557,6 +6137,22 @@ as the ledger recorded it, on the ticket DESERT_WRAPS_ART_COMMISSION_1, 2026-09-
 
 as the ledger recorded it, on the ticket WORLDMAP_BIOME_ICONS_REGEN_1, 2026-09-07, 9:36 PM PST, `ledger:events:2026-09-08T04:36:45Z@5617:ownerSaid`; also in `the_world.md`
 
+### 2026-09-07: The region names on the world map are huge now
+
+About: The names of regions on the world map.
+
+> the labels are now HUUUGE
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:369.1`; also in `the_world.md`
+
+### 2026-09-06: A colour gradient along the rivers would be cooler
+
+About: The colours of the rivers on the world map.
+
+> It would be even cooler if we could add a gradient to it
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_RIVER_COLORS_1.md:37.1`; also in `the_world.md`
+
 ### 2026-09-06: no more reskins of terrestrial animals; Revenant and Atispec dropped
 
 > Revenant and Atispec are separate from the terrestrial three. They should just be dropped and no longer reskinned. Unneeded. My comments are in [on the review sheet]. We shouldn't just reskin terrestrials anymore, it's not productive.
@@ -5582,6 +6178,14 @@ as the ledger recorded it, on the ticket TREE_GRAPHICS_OWNERSHIP_1, 2026-09-05, 
 > They look great!
 
 as the ledger recorded it, on the ticket SW_SEA_MONSTERS_ART_1, 2026-09-02, 10:35 PM PST, `ledger:events:2026-09-03T05:35:58Z@4185:ownerSaid`; also in `creatures.md`
+
+### 2026-09-02: The nightside aurora at greatest brightness and colour
+
+About: The aurora over the night side.
+
+> Beautiful, and use the Aurora graphic effect but maximized in brightness and color. It should be awesome!
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:344.1`; also in `weather_and_moving_sand.md`
 
 ### 2026-09-01: the chosen looks of onnik, karrask and moornak
 
@@ -5621,6 +6225,14 @@ About: His note on the ways a droid charges.
 
 as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:Droidworks/WORDS:66.0`; also in `droids.md`
 
+### 2026-08-20: go all out in version 1 on Ancients that look Rakatan
+
+About: He was speaking of the frozen Ancients, the sleepers, who are to look like Rakata.
+
+> let's go all out for v1 here.
+
+as a design page recorded it, 2026-08-20, 1:00 PM PST, `doc:design/V2_DREAMS.md:1430.1`; also in `deep_history.md`
+
 ### 2026-08-11: Jawa ion weapons make pale blue stunning electricity
 
 > THAT's the stunning electricity that the Jawa ion weaponry should create! Precisely that effect! It's perfect.Is there a way to color it pale blue instead?
@@ -5632,6 +6244,140 @@ typed, 2026-08-11, 10:13 PM PST, `typed:windows:1786511580027`; also in `technol
 > Bizarrely the lightsaber is hovering well away from the cahracter using it. That sucks. And the lightsaber utterly TRASHED the warcasket. snapshot and save available.
 
 typed, 2026-08-11, 9:16 PM PST, `typed:windows:1786508189392`; also in `technology_and_arms.md`
+
+### 2026-08-06: an old battlefield strewn with corpses and dropped gear
+
+> old battlefield strewn with dead corpses + dropped gear
+
+as a design page recorded it, 2026-08-06, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:879.2`; also in `the_world.md`
+
+### 2026-08-06: make our own carbonite, much cooler than the Outer Rim one
+
+About: He was speaking of the carbonite of the Outer Rim mod.
+
+> so much lamer than the carbonite I thought we might have… make our own that would be SO MUCH COOLER.
+
+as a design page recorded it, 2026-08-06, 1:00 PM PST, `doc:design/Jawa/carbonite_trophy_mod.md:4.1`; also in `technology_and_arms.md`
+
+### date not recorded: The niim: picture B here, the old one for elsewhere
+
+About: The pictures of the niim, a sea creature of the Twilight Sea.
+
+> Old art (a) can be kept for fishing elsewhere, but (B) belongs here now.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/TWILIGHT_ART_REUSE_ELSEWHERE_1.md:11.1`; also in `creatures.md`, `biome_twilight_sea.md`
+
+### date not recorded: The gorg: two legs, webbed and clawed feet, long tongue
+
+About: What a picture of the gorg must show.
+
+> Two legs only, webbed AND clawed feet, long tongue
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/CANON_ENTRY_BRIEFS_OWED_1.md:6.1`; also in `creatures.md`
+
+### date not recorded: The megapleura is liked, but without eyes
+
+About: The picture of the megapleura.
+
+> I like but remove eyes, Mandrake tier
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/RIMMANDRAKE_INSTALL_GEMBUG_MEGAPLEURA_EYES_AFTER_HIS_PICK.md:7.1`; also in `creatures.md`
+
+### date not recorded: Pitch black hide with four glowing yellow eyes
+
+About: The dark vandal of the Abyss.
+
+> Make hide pitch black with four glowing yellow eyes
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:69.1`; also in `creatures.md`, `biome_abyss.md`
+
+### date not recorded: The wyyyschokk must show the cross on its abdomen
+
+About: The art of the wyyyschokk, whose abdomen bears a yellow-orange cross.
+
+> a regen without the abdomen cross fails review
+
+as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:245.1`; also in `creatures.md`
+
+### date not recorded: the vellak: less camel, a furred snake for neck and head
+
+About: The vellak of the Weeping Stones, on the art sheet.
+
+> less recognizably camel, more like a furred snake for a neck/head. Sometimes used for pack animals.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:358.2`; also in `creatures.md`, `biome_weeping_stones.md`
+
+### date not recorded: the tirbak's wind intakes drain moisture and howl low
+
+About: The tirbak of the Weeping Stones, on the art sheet.
+
+> Flexible wind intakes constantly drain moisture from any dampness in the breeze and make a low howling sound in a strong gust. Pack animal.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:358.1`; also in `creatures.md`, `biome_weeping_stones.md`, `sound.md`
+
+### date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+
+About: The murrin of the Weeping Stones, on the art sheet.
+
+> A fast alien fish with twin dorsal comb-fins and small hand-like fins near its head. Colorful and odd.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:356.1`; also in `creatures.md`, `biome_weeping_stones.md`
+
+### date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+
+About: The skarrin of the Weeping Stones, on the art sheet.
+
+> a slender knife-like silver eel-thing with a cruel suction-like mouth for sucking water, blood, and flesh away. Sharp fins emit regularly from its body that can be flexed into painfully cutting lines. Extremely delicious.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:355.1`; also in `creatures.md`, `biome_weeping_stones.md`
+
+### date not recorded: the huldu: alien otter with gripping arms and whale tail
+
+About: The huldu of the Weeping Stones, on the art sheet.
+
+> an alien otter-equivalent with gripping arms and a whale-like tail, covering in luxurious fur. Hunts in the water but can drag itself onto land as needed ... Very beautiful fur that is a trading commodity.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:354.1`; also in `creatures.md`, `biome_weeping_stones.md`
+
+### date not recorded: the vhakk: low water lurker, flounder crossed with badger
+
+About: The vhakk of the Weeping Stones, on the art sheet.
+
+> Make something low and lurking that lays in the water and watches, same niche as an alligator but looking more like a cross between a flounder and a badger. Eyes on short stalks. New description, same name.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:353.1`; also in `creatures.md`, `biome_weeping_stones.md`
+
+### date not recorded: everything is a too-long extension cord
+
+About: The look of the power cords of Gimme Some Slack.
+
+> Everything is a too-long extension cord.
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/designer_brief_for_gpt_2026-11-02.md:139.1`; also in `cords_pipes_and_hoses.md`
+
+### date not recorded: the thrumbungus is multi-hued and partly digests itself
+
+About: He was speaking of the gentle giant of fungus called thrumbungus.
+
+> multi-hued, surface partially digesting itself
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:267.1`; also in `creatures.md`
+
+### date not recorded: all art is made again as our own
+
+About: He was speaking of the cast of the Leaning Scrub.
+
+> Regen all art to become our own
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md:444.1`; also in `biome_leaning_scrub.md`
+
+### date not recorded: buildings can be shifted a little with a button
+
+About: He was speaking of a way to nudge how a building stands, for looks only.
+
+> shift them around slightly with a button push
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/mods/required_mods.md:1432.1`; also in `homes_and_furniture.md`
 
 ### date not recorded: the Twilight Sea is lustrous green and blue-green
 
@@ -5648,9 +6394,3 @@ About: Said of the Twilight Sea.
 > literal golden shafts of long beautiful light reaching down to the sea floor.
 
 as a design page recorded it, date not recorded, `concept:TerminalBiomes/WORDS:29.0`; also in `biome_twilight_sea.md`
-
-### date not recorded: the Great Arbole's trunk is a mineable region of wood
-
-> Oh dear. So there's been a vast miscommunication about the Great Arbole. The intention was that the tree would appear to look like a literal "mineable region of wood" because the tree is SO BIG that it's trunk is just a large region of the map filled in with wood, essentially "projecting out of the screen towards the player". Then, the shade region surrounding the Great Arbole would depict a VAST region of shade from the crown "above" the screen for a huge chunk of the map. Instead I'm seeing a large (and unselectable) tree with a big fat trunk and narrow top, with large circles of shade surrounding it in a grid. There had also been a discussion that when the player zooms WAY out on the map, a "canopy" view overlays the map, showing the true "huge region of leaves" that covers the map, explaining the shade. That was all in the Great Arbole mod, and I understand that's not quite what you're showing me, but I want to make sure that all exists and is properly recorded. Please confirm in that Biome that this is the content recorded. Now... for this shade walk... what subset of that functionality was intended to be shown? I can't imagine it passes. In no situation should there be a large grid of circular shade spots...
-
-as a design page recorded it, date not recorded, `concept:Greentide/WORDS:8.0`; also in `biome_greentide.md`

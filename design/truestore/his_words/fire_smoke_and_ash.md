@@ -1,163 +1,172 @@
 # His own words: fire smoke and ash
 
-152 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+161 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 162: 2026-12-26: all the different fire types must be shown moving upwards
-- line 168: 2026-12-26: likes the whiter woodsmoke and how it drifts with the wind
-- line 174: 2026-12-26: wood fire works better; flames must rise, not wiggle like tentacles
-- line 180: 2026-12-26: the ash makes the particle beam; wet plants burned too fast
-- line 188: 2026-12-26: the contrast of bright cloth fire and red wet fire is welcome
-- line 194: 2026-12-26: cloth fire is beautiful, cinders loved; try fires that only flow upwards
-- line 200: 2026-12-26: smoke remains after the chemfuel fire (good); the particle beam is odd
-- line 206: 2026-12-26: chemfuel fire: smokes, wind and particle streams do not agree
-- line 212: 2026-12-26: the look of tar smoke is amazing
-- line 218: 2026-12-26: a woman fleeing tar smoke with stinging eyes was cool
-- line 224: 2026-12-26: tar fire must billow always upwards into black smoke, never shrink down
-- line 230: 2026-12-22: Windswept owns all wind; Ignition is fire, flame and smoke
-- line 240: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
-- line 250: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
-- line 262: 2026-12-22: nine kinds of fire, plus exotic fires for strange technologies, ten
-- line 270: 2026-12-22: not only four fires; survey the game's burnables first
-- line 276: 2026-12-22: chemfuel fire bright and frightening; fires differ in heat, size, color, duration
-- line 284: 2026-12-22: several kinds of fire, by what burns
-- line 292: 2026-12-22: the current burn should be for Astrofuel instead
-- line 300: 2026-12-22: the fire icon must be much less cartoonish
-- line 306: 2026-12-21: blowing grains show the wind; Moving Dunes sets it, Ignition fits
-- line 316: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
-- line 324: 2026-12-21: the whoosh stays in Explosive Knockback, which is done
-- line 330: 2026-12-21: any fire source of several cells produces a whoosh
-- line 336: 2026-12-21: they look fine and may not be there anymore
-- line 344: 2026-12-21: the whoosh is high wind meeting fire, as in Ignition
-- line 350: 2026-12-21: a lit chemfuel trench whooshes, then burns as a violent, roiling fire
-- line 356: 2026-12-20: shimmering hot air and cinders are loved; wind shows beside the weather
-- line 362: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
-- line 374: 2026-12-19: a quiet Pyrelands gets an upwind edge fire with a letter
-- line 384: 2026-12-15: the animated embers are superb; a campfire should have a light ring
-- line 390: 2026-12-15: embers under a closed roof ignore the wind; effigy and pyres make them
-- line 396: 2026-12-15: embers from open fires, not from a fireplace or wood stove
-- line 404: 2026-12-15: embers: small glowing orange bits, erratic, wind-blown, many wink out
-- line 410: 2026-12-15: hanging wires sag and move; violent wind blows things around
-- line 416: 2026-12-15: flying cinders look bad: jerky glowing dots that stutter forward
-- line 422: 2026-12-14: a working smelter shows fire that tells its repair step
-- line 432: 2026-12-12: flying embers look like green grass seeds, need fire and smoke streamers
-- line 440: 2026-12-12: soot and tar smoke pass; far more ash must lie and stay
-- line 448: 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
-- line 456: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
-- line 462: 2026-12-05: Pyrelands 0.3.0 is the handoff only; no burning of fields for farming
-- line 472: 2026-12-05: Explosive Knockback hands over soot and smoke now; the air wave next
-- line 482: 2026-12-05: Ignition 0.2.0 holds the handoffs, the ash storm and hot walls
-- line 492: 2026-12-05: FlowWorks takes Ignition in with its third version
-- line 502: 2026-12-05: firefoam goes to Ignition; the burned-ground soil bonus stays in Pyrelands
-- line 512: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
-- line 518: 2026-12-05: smoke changes slowly, so it reads as smoke in the air, not ground
-- line 524: 2026-12-05: Explosive Knockback hands its soot and smoke to Ignition first, the air wave comes next
-- line 532: 2026-12-05: tar smoke is extremely black at all times; column C is preferred
-- line 540: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
-- line 546: 2026-12-05: the fire looks superb; the red of the sky light is approved
-- line 554: 2026-12-04: the first fire is beautiful; smoke must thin out, and hovering must name it
-- line 562: 2026-12-03: the wind is dynamic, and so must the mod be
-- line 570: 2026-12-02: he likes the Ignition design outcome; nothing to strike
-- line 578: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
-- line 588: 2026-12-01: Ignition's first version holds everything that other mods depend on
-- line 594: 2026-12-01: graphics tell the story of a dangerous fire; no letters needed
-- line 604: 2026-12-01: embers are always there; more wind means more embers and farther travel, no threshold
-- line 614: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
-- line 622: 2026-12-01: the fire and smoke simulation is beautiful; keep it
-- line 630: 2026-12-01: long embers cross a firebreak only in a visible extreme
-- line 640: 2026-12-01: fire is a moving edge that runs with the wind; smoke drifts in plumes
-- line 650: 2026-12-01: Ignition was already expanded with lovely ideas beyond the short list
-- line 658: 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods
-- line 666: 2026-12-01: the smelter's fire gutters when kludged and surges when refurbished
-- line 676: 2026-11-30: the smelter's light is the flame and smoke within, not bulbs
-- line 682: 2026-11-30: FlowWorks 0.2.0 ships the fountain and raids; tossed flame stays
-- line 688: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper
-- line 694: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
-- line 700: 2026-11-30: names: Earth and Water with Fire and Air, or FlowWorks with Ignition
-- line 706: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
-- line 714: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
-- line 724: 2026-11-30: smoke and gas can kill, chimneys matter; nervous about gas in pipes
-- line 732: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
-- line 740: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
-- line 748: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
-- line 756: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
-- line 766: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
-- line 774: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
-- line 782: 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
-- line 790: 2026-11-26: Struck Glass rite, field burning and caravan warmth all wait for later
-- line 800: 2026-11-26: the crestfeather gets its own picture; grass must show under fallen ash
-- line 810: 2026-11-26: Pyrelands takes all five polish groups: regrown grass, fire-hawk, foam sprayer, settings words
-- line 820: 2026-11-26: Pyrelands mechanics work by physical conditions, changed together with the faster fire
-- line 830: 2026-11-25: pits, grate doors, ladders pass; wants complex shapes in a very large pit
-- line 838: 2026-11-25: a blast larger than one square throws things back over a really big range
-- line 844: 2026-11-25: lighting a pool of chemfuel is an explosion that blows everyone back
-- line 850: 2026-11-25: every colonist can light anything flammable
-- line 856: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
-- line 862: 2026-11-25: he could not find how a player lights tar
-- line 868: 2026-11-25: tar catches and burns slowly, like dry grass
-- line 874: 2026-11-24: the Firehawk flies and passes; slow fire now, more aggressive fire next version
-- line 880: 2026-11-24: Pyrelands walk: fire barely catches, grass dies all at once, scorchfruit and beasts good
-- line 886: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
-- line 896: 2026-11-22: char may be a kind of paint
-- line 904: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
-- line 912: 2026-11-22: fire under a bridge deck burns people crossing, but less strongly
-- line 918: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
-- line 928: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
-- line 934: 2026-11-17: smoke weather in the Pyrelands waits for the next version
-- line 944: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
-- line 952: 2026-11-17: ash can be sown dry; burnt ground is green within a week
-- line 962: 2026-11-16: the fire placement stays as it is
-- line 968: 2026-11-16: a natural grassfire feel matters, not a strict fire line
-- line 974: 2026-11-16: two dozen, very flammable: embrace the fire, it looks natural
-- line 982: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version
-- line 992: 2026-11-14: the Pyrelands text no longer promises that paving stops the fire
-- line 1002: 2026-11-14: the fire-hawk keeps carrying its twig anywhere on the map
-- line 1012: 2026-11-13: the Firehawk carries its ember anywhere on the map, to largest fuel
-- line 1020: 2026-11-13: the Firehawk only spreads fire, and carries embers three times farther
-- line 1028: 2026-11-13: a full season on the Pyre: it wants to burn
-- line 1038: 2026-11-13: Pyrelands grasses grow swiftly on dry ash; crops treat ash as fertile
-- line 1046: 2026-11-13: the paved firebreak promise is deleted from the Pyrelands
-- line 1056: 2026-11-12: showier blasts are absorbed into Explosive Knockback with our own art
-- line 1066: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
-- line 1076: 2026-11-11: a gas clump's burst shoves people one cell, no damage
-- line 1086: 2026-11-11: all harmful explosions throw things, fire blasts at half strength
-- line 1096: 2026-11-11: what Explosive Knockback is: every blast throws what it hits
-- line 1106: 2026-11-10: explosions throw spinning items; every gas clump sets off its blast
-- line 1114: 2026-11-10: giants find the fire lighter by witness and trail
-- line 1122: 2026-11-08: ash coats and layers beautifully; footprints missing; new Quickgrass passes
-- line 1130: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
-- line 1136: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
-- line 1148: 2026-11-08: ash piles up faster like snow, darker, and wet ash is black
-- line 1154: 2026-11-08: metal, stone, brick and gem walls never burn
-- line 1160: 2026-11-08: furnace beast heats with no cap and ignites grass it sleeps in
-- line 1170: 2026-11-07: dry ash keeps 70 percent and can be sown
-- line 1176: 2026-11-05: a firebreak needs no chemfuel and is likely not needed
-- line 1182: 2026-11-04: a new order to toss a flame lights the moat
-- line 1188: 2026-11-04: one moat: tired swimmers, drained prison pit, then chemfuel and fire
-- line 1196: 2026-11-04: three stories: draining burning moat, covered spike pit, island drawbridges
-- line 1204: 2026-10-22: a fresh Pyrelands map starts with a smouldering front
-- line 1210: 2026-10-17: bridges over water or dry spans, also grated ones that let fire up
-- line 1216: 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
-- line 1222: 2026-10-17: boiled water is drinkable once cooled; buckets can fight fires
-- line 1228: 2026-10-16: ash counts as fresh for 3 days, again with a seedling
-- line 1236: 2026-10-16: sprayed acid and boiling water hurt, fuels leave flammable filth
-- line 1242: 2026-10-15: vent gas is a new gas type that burns
-- line 1248: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
-- line 1254: 2026-10-15: Pyrelands across biomes is not picked to be on
-- line 1262: 2026-10-12: Black Rain waters the ash for about a day
-- line 1268: 2026-10-12: a lot of ash blows around like snow
-- line 1274: 2026-10-12: deep ash everywhere and a bonus after a fresh burn
-- line 1280: 2026-10-12: deep ash almost everywhere, quite fertile when water is added
-- line 1286: 2026-09-26: the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs
-- line 1292: 2026-09-25: statues with places for flames, and statues of the Utinni gods
-- line 1298: 2026-09-16: Deep Tribes come to light the fire and harvest scorch fruit
-- line 1304: 2026-09-14: Pyrelands fires come every few days, not as a rare event
-- line 1310: 2026-09-08: Pyrelands as its own biome: scorch fruit, blowing ash, Cinderfall, fast grass
-- line 1316: 2026-09-01: wildfires threaten the colony itself
-- line 1324: 2026-08-30: four fire roles for the Deep Desert people
+- line 171: 2026-12-26: all the different fire types must be shown moving upwards
+- line 177: 2026-12-26: likes the whiter woodsmoke and how it drifts with the wind
+- line 183: 2026-12-26: wood fire works better; flames must rise, not wiggle like tentacles
+- line 189: 2026-12-26: the ash makes the particle beam; wet plants burned too fast
+- line 197: 2026-12-26: the contrast of bright cloth fire and red wet fire is welcome
+- line 203: 2026-12-26: cloth fire is beautiful, cinders loved; try fires that only flow upwards
+- line 209: 2026-12-26: smoke remains after the chemfuel fire (good); the particle beam is odd
+- line 215: 2026-12-26: chemfuel fire: smokes, wind and particle streams do not agree
+- line 221: 2026-12-26: the look of tar smoke is amazing
+- line 227: 2026-12-26: a woman fleeing tar smoke with stinging eyes was cool
+- line 233: 2026-12-26: tar fire must billow always upwards into black smoke, never shrink down
+- line 239: 2026-12-23: the letter that the burn is coming is only Pyrelands'
+- line 249: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
+- line 259: 2026-12-22: Windswept owns all wind; Ignition is fire, flame and smoke
+- line 269: 2026-12-22: blown sand drawn in the map; High Winds mod; dune shadows match
+- line 279: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
+- line 291: 2026-12-22: nine kinds of fire, plus exotic fires for strange technologies, ten
+- line 299: 2026-12-22: not only four fires; survey the game's burnables first
+- line 305: 2026-12-22: chemfuel fire bright and frightening; fires differ in heat, size, color, duration
+- line 313: 2026-12-22: several kinds of fire, by what burns
+- line 321: 2026-12-22: the current burn should be for Astrofuel instead
+- line 329: 2026-12-22: the fire icon must be much less cartoonish
+- line 335: 2026-12-21: blowing grains show the wind; Moving Dunes sets it, Ignition fits
+- line 345: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
+- line 353: 2026-12-21: the whoosh stays in Explosive Knockback, which is done
+- line 359: 2026-12-21: any fire source of several cells produces a whoosh
+- line 365: 2026-12-21: they look fine and may not be there anymore
+- line 373: 2026-12-21: the whoosh is high wind meeting fire, as in Ignition
+- line 379: 2026-12-21: a lit chemfuel trench whooshes, then burns as a violent, roiling fire
+- line 385: 2026-12-20: shimmering hot air and cinders are loved; wind shows beside the weather
+- line 391: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
+- line 403: 2026-12-19: a quiet Pyrelands gets an upwind edge fire with a letter
+- line 413: 2026-12-15: the animated embers are superb; a campfire should have a light ring
+- line 419: 2026-12-15: embers under a closed roof ignore the wind; effigy and pyres make them
+- line 425: 2026-12-15: embers from open fires, not from a fireplace or wood stove
+- line 433: 2026-12-15: embers: small glowing orange bits, erratic, wind-blown, many wink out
+- line 439: 2026-12-15: hanging wires sag and move; violent wind blows things around
+- line 445: 2026-12-15: flying cinders look bad: jerky glowing dots that stutter forward
+- line 451: 2026-12-14: a working smelter shows fire that tells its repair step
+- line 461: 2026-12-12: flying embers look like green grass seeds, need fire and smoke streamers
+- line 469: 2026-12-12: soot and tar smoke pass; far more ash must lie and stay
+- line 477: 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
+- line 485: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
+- line 491: 2026-12-05: Pyrelands 0.3.0 is the handoff only; no burning of fields for farming
+- line 501: 2026-12-05: Explosive Knockback hands over soot and smoke now; the air wave next
+- line 511: 2026-12-05: Ignition 0.2.0 holds the handoffs, the ash storm and hot walls
+- line 521: 2026-12-05: FlowWorks takes Ignition in with its third version
+- line 531: 2026-12-05: firefoam goes to Ignition; the burned-ground soil bonus stays in Pyrelands
+- line 541: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+- line 547: 2026-12-05: smoke changes slowly, so it reads as smoke in the air, not ground
+- line 553: 2026-12-05: Explosive Knockback hands its soot and smoke to Ignition first, the air wave comes next
+- line 561: 2026-12-05: tar smoke is extremely black at all times; column C is preferred
+- line 569: 2026-12-05: smoke must slowly change its look, or it reads as ash on the ground
+- line 575: 2026-12-05: the fire looks superb; the red of the sky light is approved
+- line 583: 2026-12-04: the first fire is beautiful; smoke must thin out, and hovering must name it
+- line 591: 2026-12-03: the wind is dynamic, and so must the mod be
+- line 599: 2026-12-02: he likes the Ignition design outcome; nothing to strike
+- line 607: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+- line 617: 2026-12-01: Ignition's first version holds everything that other mods depend on
+- line 623: 2026-12-01: graphics tell the story of a dangerous fire; no letters needed
+- line 633: 2026-12-01: embers are always there; more wind means more embers and farther travel, no threshold
+- line 643: 2026-12-01: a giant fan, soot, ash that buries small plants, walls that heat up
+- line 651: 2026-12-01: the fire and smoke simulation is beautiful; keep it
+- line 659: 2026-12-01: long embers cross a firebreak only in a visible extreme
+- line 669: 2026-12-01: fire is a moving edge that runs with the wind; smoke drifts in plumes
+- line 679: 2026-12-01: Ignition was already expanded with lovely ideas beyond the short list
+- line 687: 2026-12-01: Ignition absorbs the smoke, wind and gas of all biomes and mods
+- line 695: 2026-12-01: the smelter's fire gutters when kludged and surges when refurbished
+- line 705: 2026-11-30: the smelter's light is the flame and smoke within, not bulbs
+- line 711: 2026-11-30: FlowWorks 0.2.0 ships the fountain and raids; tossed flame stays
+- line 717: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper
+- line 723: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
+- line 729: 2026-11-30: names: Earth and Water with Fire and Air, or FlowWorks with Ignition
+- line 735: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+- line 743: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
+- line 753: 2026-11-30: smoke and gas can kill, chimneys matter; nervous about gas in pipes
+- line 761: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+- line 769: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+- line 777: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
+- line 785: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
+- line 795: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
+- line 803: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
+- line 811: 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
+- line 819: 2026-11-26: Struck Glass rite, field burning and caravan warmth all wait for later
+- line 829: 2026-11-26: the crestfeather gets its own picture; grass must show under fallen ash
+- line 839: 2026-11-26: Pyrelands takes all five polish groups: regrown grass, fire-hawk, foam sprayer, settings words
+- line 849: 2026-11-26: Pyrelands mechanics work by physical conditions, changed together with the faster fire
+- line 859: 2026-11-25: pits, grate doors, ladders pass; wants complex shapes in a very large pit
+- line 867: 2026-11-25: a blast larger than one square throws things back over a really big range
+- line 873: 2026-11-25: lighting a pool of chemfuel is an explosion that blows everyone back
+- line 879: 2026-11-25: every colonist can light anything flammable
+- line 885: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
+- line 891: 2026-11-25: he could not find how a player lights tar
+- line 897: 2026-11-25: tar catches and burns slowly, like dry grass
+- line 903: 2026-11-24: the Firehawk flies and passes; slow fire now, more aggressive fire next version
+- line 909: 2026-11-24: Pyrelands walk: fire barely catches, grass dies all at once, scorchfruit and beasts good
+- line 915: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
+- line 925: 2026-11-22: char may be a kind of paint
+- line 933: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
+- line 941: 2026-11-22: fire under a bridge deck burns people crossing, but less strongly
+- line 947: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
+- line 957: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
+- line 963: 2026-11-17: The fire walks with the wind
+- line 971: 2026-11-17: Far more abundant fire than vanilla in the Pyrelands
+- line 979: 2026-11-17: Clear regions before and after the fire, a bed for scorchfruit
+- line 987: 2026-11-17: smoke weather in the Pyrelands waits for the next version
+- line 997: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
+- line 1005: 2026-11-17: ash can be sown dry; burnt ground is green within a week
+- line 1015: 2026-11-16: the fire placement stays as it is
+- line 1021: 2026-11-16: a natural grassfire feel matters, not a strict fire line
+- line 1027: 2026-11-16: two dozen, very flammable: embrace the fire, it looks natural
+- line 1035: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version
+- line 1045: 2026-11-14: the Pyrelands text no longer promises that paving stops the fire
+- line 1055: 2026-11-14: the fire-hawk keeps carrying its twig anywhere on the map
+- line 1065: 2026-11-13: the Firehawk carries its ember anywhere on the map, to largest fuel
+- line 1073: 2026-11-13: the Firehawk only spreads fire, and carries embers three times farther
+- line 1081: 2026-11-13: a full season on the Pyre: it wants to burn
+- line 1091: 2026-11-13: Pyrelands grasses grow swiftly on dry ash; crops treat ash as fertile
+- line 1099: 2026-11-13: the paved firebreak promise is deleted from the Pyrelands
+- line 1109: 2026-11-12: showier blasts are absorbed into Explosive Knockback with our own art
+- line 1119: 2026-11-12: The kept explosion effects look good to him
+- line 1127: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
+- line 1137: 2026-11-11: a gas clump's burst shoves people one cell, no damage
+- line 1147: 2026-11-11: all harmful explosions throw things, fire blasts at half strength
+- line 1157: 2026-11-11: what Explosive Knockback is: every blast throws what it hits
+- line 1167: 2026-11-10: explosions throw spinning items; every gas clump sets off its blast
+- line 1175: 2026-11-10: giants find the fire lighter by witness and trail
+- line 1183: 2026-11-08: ash coats and layers beautifully; footprints missing; new Quickgrass passes
+- line 1191: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
+- line 1197: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
+- line 1209: 2026-11-08: ash piles up faster like snow, darker, and wet ash is black
+- line 1215: 2026-11-08: metal, stone, brick and gem walls never burn
+- line 1221: 2026-11-08: furnace beast heats with no cap and ignites grass it sleeps in
+- line 1231: 2026-11-07: dry ash keeps 70 percent and can be sown
+- line 1237: 2026-11-05: a firebreak needs no chemfuel and is likely not needed
+- line 1243: 2026-11-04: a new order to toss a flame lights the moat
+- line 1249: 2026-11-04: one moat: tired swimmers, drained prison pit, then chemfuel and fire
+- line 1257: 2026-11-04: three stories: draining burning moat, covered spike pit, island drawbridges
+- line 1265: 2026-10-22: a fresh Pyrelands map starts with a smouldering front
+- line 1271: 2026-10-17: bridges over water or dry spans, also grated ones that let fire up
+- line 1277: 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
+- line 1283: 2026-10-17: boiled water is drinkable once cooled; buckets can fight fires
+- line 1289: 2026-10-16: ash counts as fresh for 3 days, again with a seedling
+- line 1297: 2026-10-16: sprayed acid and boiling water hurt, fuels leave flammable filth
+- line 1303: 2026-10-15: vent gas is a new gas type that burns
+- line 1309: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
+- line 1315: 2026-10-15: Pyrelands across biomes is not picked to be on
+- line 1323: 2026-10-12: Black Rain waters the ash for about a day
+- line 1329: 2026-10-12: a lot of ash blows around like snow
+- line 1335: 2026-10-12: deep ash everywhere and a bonus after a fresh burn
+- line 1341: 2026-10-12: deep ash almost everywhere, quite fertile when water is added
+- line 1347: 2026-09-26: the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs
+- line 1353: 2026-09-25: statues with places for flames, and statues of the Utinni gods
+- line 1359: 2026-09-16: Deep Tribes come to light the fire and harvest scorch fruit
+- line 1365: 2026-09-14: Pyrelands fires come every few days, not as a rare event
+- line 1371: 2026-09-08: Pyrelands as its own biome: scorch fruit, blowing ash, Cinderfall, fast grass
+- line 1377: 2026-09-04: big flame weapons are unlocked with the Junkers
+- line 1383: 2026-09-02: ash blows in vortices around structures, mountains and vehicles
+- line 1391: 2026-09-01: wildfires threaten the colony itself
+- line 1399: 2026-08-30: four fire roles for the Deep Desert people
+- line 1407: date not recorded: Fires all the time, and he loves it
 
 ### 2026-12-26: all the different fire types must be shown moving upwards
 
@@ -226,6 +235,26 @@ typed, 2026-12-26, 10:37 AM PST, `S20261226T183759Z-7028`
 > Tar fire: [Image #3] Good start. It looks good when it's going up and expanding, but it looks terrible when it shrinks back down: reads more like a red puff mushroom breathing. The clouds should be seen to billow upwards and become open, more diffuse and black smoke, less luminous, and then release at their top. Always flowing up, never down. (still walking)
 
 typed, 2026-12-26, 10:37 AM PST, `S20261226T183727Z-c8f8`; also in `art_and_look.md`
+
+### 2026-12-23: the letter that the burn is coming is only Pyrelands'
+
+Asked: PYRELANDS. A letter titled "The burn is coming" warns that a fire is near your home. Today it is sent on every map, not only in the Pyrelands grassland. Which do you want?
+
+> He picked: Only in the Pyrelands
+
+The option "Only in the Pyrelands" said: The letter belongs to that biome. Fires elsewhere give only the base game's own notice.
+
+a card answer, 2026-12-23, 12:14 PM PST, `toolu_01NUbYZyrA3nFPeAWM8i5wXo#3`; also in `biome_pyrelands.md`
+
+### 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
+
+Asked: LEANING SCRUB. Fire giants live here and come when the plain burns. Today no plant of the plain can catch fire, so a fire never spreads and the giants are never called. Does the grass burn?
+
+> He picked: Burns slowly downwind
+
+The option "Burns slowly downwind" said: Why: fire is what calls the giants. Buys: a slow front you can plan around, and real danger in a gale. Costs: tuning, so one spark does not end a visit. Recommended: without it the giants have no reason to come.
+
+a card answer, 2026-12-23, 10:07 AM PST, `toolu_011DFUQ2ddWq8PrYyq34jbZo#4`; also in `biome_leaning_scrub.md`, `creatures.md`
 
 ### 2026-12-22: Windswept owns all wind; Ignition is fire, flame and smoke
 
@@ -931,6 +960,30 @@ a card answer, 2026-11-21, 2:35 PM PST, `toolu_01Gc3BU1eEi8HJYX4cSR2bo8#2`; also
 
 as the ledger recorded it, on the ticket RIMMANDRAKE_GENERALIZE_WIND_FIRE_ALL_BAROQUE_BIOMES_NEXT_VERSION, 2026-11-17, 4:03 PM PST, `ledger:OWNER:1794960187206634495:ownerSaid`; also in `biomes_overview.md`, `weather_and_moving_sand.md`
 
+### 2026-11-17: The fire walks with the wind
+
+About: His pick by card: the one thing the fire of the Pyrelands must show.
+
+> Fire bars -> Just 'The fire walks with the wind.'
+
+as a design page recorded it, 2026-11-17, 12:00 PM PST, `doc:infrastructure/state/items/closed/RIMMANDRAKE_REPIN_PYRE_AFTER_ROUND_NINE_GAPS.md:17.1`; also in `biome_pyrelands.md`
+
+### 2026-11-17: Far more abundant fire than vanilla in the Pyrelands
+
+About: How much fire the Pyrelands should have.
+
+> significantly more abundant fire than vanilla
+
+as a design page recorded it, 2026-11-17, 12:00 PM PST, `doc:design/specs/2026-11-17-judge-flaws-not-polish/2_conductor_suggestions.md:12.1`; also in `biome_pyrelands.md`
+
+### 2026-11-17: Clear regions before and after the fire, a bed for scorchfruit
+
+About: What the fire of the Pyrelands should leave on the map.
+
+> clear before and after regions so scorchfruit have a bed
+
+as a design page recorded it, 2026-11-17, 12:00 PM PST, `doc:design/specs/2026-11-17-judge-flaws-not-polish/2_conductor_suggestions.md:10.2`; also in `biome_pyrelands.md`
+
 ### 2026-11-17: smoke weather in the Pyrelands waits for the next version
 
 Asked: On your walk you named 'the choking smoke that sometimes comes as its own weather'. Today only the Longshade biome has a smoke weather. The Pyrelands version passes 2 of its 6 acceptance checks and sits outside the locked bars. There are only two choices here because it is either in this version or not. Should smoke weather be in Pyrelands 0.1.0?
@@ -1062,6 +1115,14 @@ Asked: Our mod folders hold four explosion-effect mods. None is active on today'
 The option "Absorb the idea into Knockback" said: Why: one mod of ours owns how blasts look and throw, with no donor art. We draw our own blast effects inside Explosive Knockback and drop this mod. Costs: about 2 to 3 agent-days plus art, and a look from you. Recommended: showier blasts fit the mod you just praised.
 
 a card answer, 2026-11-12, 4:48 PM PST, `toolu_01WARMGZrPfUnyyHhNvrMqAZ#1`; also in `technology_and_arms.md`, `art_and_look.md`
+
+### 2026-11-12: The kept explosion effects look good to him
+
+About: The explosion effects of the mods that were kept.
+
+> I can already certify that I like how they look, no test needed.
+
+as a design page recorded it, 2026-11-12, 12:00 PM PST, `doc:infrastructure/state/items/closed/RIMMANDRAKE_ABSORB_EXTRA_EXPLOSION_EFFECTS_OWN_FLECKS.md:27.1`; also in `art_and_look.md`
 
 ### 2026-11-11: our existing gases explode; remember the gas in the Cauldron
 
@@ -1313,6 +1374,20 @@ as the ledger recorded it, on the ticket PYRELANDS_MECHANICS_1, 2026-09-14, 9:28
 
 as the ledger recorded it, on the ticket PYRELANDS_SELF_CONTAINED_BIOME_1, 2026-09-08, 7:10 PM PST, `ledger:events:2026-09-09T02:10:09Z@6131:ownerSaid`; also in `biome_pyrelands.md`, `weather_and_moving_sand.md`
 
+### 2026-09-04: big flame weapons are unlocked with the Junkers
+
+> BIG flame weapons — flamethrowers and heavy projectors — join the Junker unlock
+
+as a design page recorded it, 2026-09-04, 1:00 PM PST, `doc:design/Jawa/worldbuilding/faction_tech_alignment.md:228.1`; also in `factions.md`, `technology_and_arms.md`
+
+### 2026-09-02: ash blows in vortices around structures, mountains and vehicles
+
+About: He was speaking of thick ash that blows around in the wind, on a review sheet about fire.
+
+> vortex-like action ... around structures and mountains and vehicles
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/pre_design_concepts/ignition.md:563.1`; also in `weather_and_moving_sand.md`
+
 ### 2026-09-01: wildfires threaten the colony itself
 
 About: Asked whether the fire of the savanna also reaches the land of the colony.
@@ -1328,3 +1403,11 @@ About: The roles were Pyre-Watcher, Flame-Reaper, Ash-Speaker and Reaps-the-Flam
 > These three plus a fourth
 
 as the ledger recorded it, on the ticket PAWN_FLAVOR_ROUND7_FIRE_1, 2026-08-30, 9:38 AM PST, `ledger:events:2026-08-30T16:38:01Z@3113:ownerSaid`; also in `factions.md`
+
+### date not recorded: Fires all the time, and he loves it
+
+About: The Pyrelands.
+
+> Fires all the time! I love it.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/PYRELANDS_MECHANICS_1.md:29.1`; also in `biome_pyrelands.md`

@@ -1,41 +1,80 @@
 # His own words: Geysers and vents: where the ground breathes, and why
 
-30 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+37 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 40: 2026-12-22: Cauldron: no flowers that show a vent's mood
-- line 50: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
-- line 56: 2026-12-01: helixien is found only at Junker and wreck sites
-- line 66: 2026-11-30: the geyser bubbles look good in the live game and pass
-- line 72: 2026-11-30: geyser bubble picture A looks good, try that one
-- line 78: 2026-11-30: the bubbles from a sunk geyser now look much better
-- line 84: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
-- line 92: 2026-11-22: geysers no longer have the white ring
-- line 98: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
-- line 106: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
-- line 114: 2026-11-20: the white squares around geysers may be a map overlay
-- line 120: 2026-11-20: the pale area around steam geysers is ugly
-- line 126: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
-- line 132: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
-- line 140: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
-- line 146: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
-- line 152: 2026-11-13: a geyser heats pit water only when it lies beneath that water
-- line 158: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
-- line 166: 2026-11-12: an unwelcome dark square around the geyser in a pit
-- line 172: 2026-11-12: a soak at the geyser gives the small hot spring mood
-- line 182: 2026-11-12: a generator in a dry pit caps the sunken geyser
-- line 192: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
-- line 202: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
-- line 208: 2026-10-22: the deadlife vents are dropped
-- line 214: 2026-10-15: vent gas is a new gas type that burns
-- line 220: 2026-10-15: the Cauldron falters about an hour before it blooms
-- line 228: 2026-10-15: drifting gas clouds plus the gas system of the base game
-- line 236: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
-- line 242: 2026-08-12: a boring new map becomes amazing and fascinating to explore
-- line 250: 2026-08-10: the Helixian geyser is a find, not an infinite source
+- line 47: 2026-12-24: geyser and vent facts go in the single-source canon pages
+- line 53: 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
+- line 59: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+- line 69: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+- line 79: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 89: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+- line 95: 2026-12-01: helixien is found only at Junker and wreck sites
+- line 105: 2026-11-30: the geyser bubbles look good in the live game and pass
+- line 111: 2026-11-30: geyser bubble picture A looks good, try that one
+- line 117: 2026-11-30: the bubbles from a sunk geyser now look much better
+- line 123: 2026-11-29: a new mod named Ignition holds fire, smoke, ash and gas
+- line 131: 2026-11-22: geysers no longer have the white ring
+- line 137: 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
+- line 145: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+- line 153: 2026-11-20: the white squares around geysers may be a map overlay
+- line 159: 2026-11-20: the pale area around steam geysers is ugly
+- line 165: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
+- line 171: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
+- line 179: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
+- line 185: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
+- line 191: 2026-11-13: a geyser heats pit water only when it lies beneath that water
+- line 197: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
+- line 205: 2026-11-12: an unwelcome dark square around the geyser in a pit
+- line 211: 2026-11-12: a soak at the geyser gives the small hot spring mood
+- line 221: 2026-11-12: a generator in a dry pit caps the sunken geyser
+- line 231: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
+- line 241: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
+- line 247: 2026-10-22: the deadlife vents are dropped
+- line 253: 2026-10-15: vent gas is a new gas type that burns
+- line 259: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 267: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 275: 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+- line 283: 2026-09-07: Geothermal geysers thin out away from the mountains
+- line 289: 2026-09-07: The Cauldron needs no geothermal; it is about chemistry
+- line 297: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
+- line 303: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 311: 2026-08-10: the Helixian geyser is a find, not an infinite source
+
+### 2026-12-24: geyser and vent facts go in the single-source canon pages
+
+> No no, I mean we did an experiment to bring canon pages into harmony with each other in single-source pages that improved token usage. We did an experiment with Jawa and it worked yesterday, so I ordered a bunch more made. I'm saying the geyser and vent facts should go there.
+
+typed, 2026-12-24, 10:05 AM PST, `S20261224T180514Z-4634`
+
+### 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
+
+> [Image #7] There is lore about where geysers appear on this world, and it isn't "in every biome randomly." It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.
+
+typed, 2026-12-24, 10:02 AM PST, `S20261224T180249Z-333c`; also in `biome_stillsand.md`, `the_world.md`
+
+### 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+
+Asked: THE CAULDRON. This is the land of steam vents and steel trees. Today all the vents fall silent together and then breathe out together, which harms anyone in the open. The design adds a smaller version: one vent that was blocked or drunk dry breathes alone, over its own ring of ground only. It would never happen in the first two days, and at most once between two great silences. May one vent breathe by itself?
+
+> He picked: Yes, but rare and small
+
+The option "Yes, but rare and small" said: Why: the crew learns the danger in small before the great one, and blocking or tapping a vent gets a consequence. Cost: a player who has seen small silences may run less hard at the great one. My pick because the first silence a player meets is still the great one.
+
+a card answer, 2026-12-23, 9:54 PM PST, `toolu_012TxCSWzbksYLfn342mrAcM#1`; also in `biome_cauldron.md`
+
+### 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+
+Asked: CAULDRON. The vents release a metal bloom into the air. Today a person who stands outside through a whole bloom feels nothing: the metal stays in the body, and the first pain comes after about ten blooms (three if beside a vent). How much should one ignored bloom hurt?
+
+> He picked: Felt at once, mild
+
+The option "Felt at once, mild" said: The first bloom gives a cough and a slightly worse day; serious harm still needs many. Why: the player learns the rule while it is cheap. The live reviewer asked for this too.
+
+a card answer, 2026-12-23, 12:10 PM PST, `toolu_01Ur9hcnVfUZxY7uxjgtMxdp#1`; also in `biome_cauldron.md`
 
 ### 2026-12-22: Cauldron: no flowers that show a vent's mood
 
@@ -232,6 +271,28 @@ About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; 
 > Drifting gas clouds plus the native gas system already built into rimworld
 
 as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108480288682934:ownerSaid`; also in `biome_cauldron.md`
+
+### 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+
+About: Where the green gas geysers stand.
+
+> near the terminator right where the sump tends to be
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:18.1`; also in `biome_the_sump.md`
+
+### 2026-09-07: Geothermal geysers thin out away from the mountains
+
+> likelihood of geothermal geysers and other vents that decreases as you move away from mountain ranges on the dayside and drops to zero on the terminator for sure.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:8.1`
+
+### 2026-09-07: The Cauldron needs no geothermal; it is about chemistry
+
+About: Geysers in the Cauldron.
+
+> we don't need the geothermal here. It's all about the chemistry at the local site, not anything heat-based.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:67.1`; also in `biome_cauldron.md`
 
 ### 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
 

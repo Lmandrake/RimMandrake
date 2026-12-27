@@ -1,68 +1,73 @@
 # His own words: The Greentide
 
-57 messages and card answers of the user, letter for letter, the newest first. `../biome_greentide.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+62 messages and card answers of the user, letter for letter, the newest first. `../biome_greentide.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 67: 2026-12-26: roots slowly close every dark room on bare soil
-- line 77: 2026-12-26: the Greentide's mud is a thick liquid that creeps
-- line 87: 2026-12-26: no more dungeons now under the great tree
-- line 95: 2026-12-26: sunk things stay near the top of the mud
-- line 105: 2026-12-25: a map may have more than one Greatbole, or rarely none
-- line 111: 2026-12-25: animals wear trails through the Greentide, with dangers on them
-- line 121: 2026-12-25: under the great crown: dense growth mixed with low, soft growth
-- line 131: 2026-12-25: Greentide bays are leaf mounds; the giant trees stand on firm ground
-- line 141: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
-- line 147: 2026-12-25: the new Greentide plant drawings are much better
-- line 153: 2026-12-25: so much fruit and wood lying around seems weird
-- line 159: 2026-12-25: stench grenades work great but should look like greenish bladders only
-- line 165: 2026-12-25: glitches where plants are drawn with interlacing lines
-- line 171: 2026-12-25: pulling a stuck friend out of the mud works
-- line 177: 2026-12-25: loves the sheer density of plants and slow passage through the jungle
-- line 183: 2026-12-25: root causeways should be huge single Greatbole roots, walkable above the jungle
-- line 189: 2026-12-25: big trees draw wrongly beside a mountain that conceals the map
-- line 195: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
-- line 201: 2026-12-25: should Churnmud be a kind of FlowWorks liquid?
-- line 207: 2026-12-25: loves the dhollock: creepy, determined from the water, predictable but tense
-- line 213: 2026-12-25: a dead Gristle's text does not say what a Gristle is
-- line 219: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
-- line 227: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
-- line 233: 2026-12-25: the toxin-sealed floor marks where the Greatbole is safe
-- line 239: 2026-12-25: loves the Greatbole's aggressive regrowth, but it reads like a growing zone
-- line 245: 2026-12-25: dark artifacts on the north outside of the Greatbole
-- line 251: 2026-12-25: the cut wood of the Greatbole should look smoother, less square
-- line 259: 2026-12-25: the Greatbole is a great first pass; its outside needs more texture
-- line 265: 2026-12-25: redraw the cartoonish Kaddrath and all plants with black edges; Illurin varies
-- line 271: 2026-12-25: buried goods show only disturbed mud, no box beside it
-- line 277: 2026-12-25: Greentide's plants need Huge Things for clicking; their click box is misaligned
-- line 283: 2026-12-22: Greentide: ground steam stays thin threads
-- line 293: 2026-12-22: Greentide: mud stays half hidden, with bare banks as the clue
-- line 303: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
-- line 313: 2026-12-22: Greentide: keep the full heat; shade saves you, with Direct Sun
-- line 323: 2026-12-22: the jungle keeps its heat; the shade of trees saves you
-- line 331: 2026-12-22: Greentide: the two rites go
-- line 341: 2026-12-22: Greentide: no lifelong mark of the fever
-- line 351: 2026-12-22: Greentide: no giant ant raids
-- line 361: 2026-12-06: the crown shade experiment is dropped until the whole Greatbole is built
-- line 369: 2026-12-06: the Great Arbole is a region of wood under one vast shade
-- line 375: 2026-11-10: defend an inhabited foothold; recover from neglect; rescue ends on firm ground
-- line 381: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
-- line 387: 2026-10-20: Greentide: abundance with teeth, everything grows and everything sinks
-- line 393: 2026-10-12: the yearning fruit keeps its name
-- line 399: 2026-10-02: one is built outside the ship and taken; another elsewhere
-- line 407: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
-- line 413: 2026-09-22: tiny wasps boil out of hives and their stings add up
-- line 419: 2026-09-22: trees that hum at different pitches as you walk through the grove
-- line 425: 2026-09-22: the jungle is choked with foliage and extremely hard to cross
-- line 431: 2026-09-22: some animals are hostile plants that move
-- line 437: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
-- line 443: 2026-09-22: ten or more wild jungle trees with bizarre names, plus the giant
-- line 449: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
-- line 455: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
-- line 461: 2026-09-06: the Greentide is no oasis but an open free-for-all
-- line 467: date not recorded: the Great Arbole's trunk is a mineable region of wood
+- line 72: 2026-12-26: roots slowly close every dark room on bare soil
+- line 82: 2026-12-26: the Greentide's mud is a thick liquid that creeps
+- line 92: 2026-12-26: no more dungeons now under the great tree
+- line 100: 2026-12-26: sunk things stay near the top of the mud
+- line 110: 2026-12-25: a map may have more than one Greatbole, or rarely none
+- line 116: 2026-12-25: animals wear trails through the Greentide, with dangers on them
+- line 126: 2026-12-25: under the great crown: dense growth mixed with low, soft growth
+- line 136: 2026-12-25: Greentide bays are leaf mounds; the giant trees stand on firm ground
+- line 146: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
+- line 152: 2026-12-25: the new Greentide plant drawings are much better
+- line 158: 2026-12-25: so much fruit and wood lying around seems weird
+- line 164: 2026-12-25: stench grenades work great but should look like greenish bladders only
+- line 170: 2026-12-25: glitches where plants are drawn with interlacing lines
+- line 176: 2026-12-25: pulling a stuck friend out of the mud works
+- line 182: 2026-12-25: loves the sheer density of plants and slow passage through the jungle
+- line 188: 2026-12-25: root causeways should be huge single Greatbole roots, walkable above the jungle
+- line 194: 2026-12-25: big trees draw wrongly beside a mountain that conceals the map
+- line 200: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
+- line 206: 2026-12-25: should Churnmud be a kind of FlowWorks liquid?
+- line 212: 2026-12-25: loves the dhollock: creepy, determined from the water, predictable but tense
+- line 218: 2026-12-25: a dead Gristle's text does not say what a Gristle is
+- line 224: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
+- line 232: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
+- line 238: 2026-12-25: the toxin-sealed floor marks where the Greatbole is safe
+- line 244: 2026-12-25: loves the Greatbole's aggressive regrowth, but it reads like a growing zone
+- line 250: 2026-12-25: dark artifacts on the north outside of the Greatbole
+- line 256: 2026-12-25: the cut wood of the Greatbole should look smoother, less square
+- line 264: 2026-12-25: the Greatbole is a great first pass; its outside needs more texture
+- line 270: 2026-12-25: redraw the cartoonish Kaddrath and all plants with black edges; Illurin varies
+- line 276: 2026-12-25: buried goods show only disturbed mud, no box beside it
+- line 282: 2026-12-25: Greentide's plants need Huge Things for clicking; their click box is misaligned
+- line 288: 2026-12-24: the Greentide's giant tree stands still, round, as built
+- line 298: 2026-12-24: what would a walking giant tree look like from the ground
+- line 308: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
+- line 318: 2026-12-23: Greentide: shade is enough on the milder half
+- line 328: 2026-12-22: Greentide: ground steam stays thin threads
+- line 338: 2026-12-22: Greentide: mud stays half hidden, with bare banks as the clue
+- line 348: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
+- line 358: 2026-12-22: Greentide: keep the full heat; shade saves you, with Direct Sun
+- line 368: 2026-12-22: the jungle keeps its heat; the shade of trees saves you
+- line 376: 2026-12-22: Greentide: the two rites go
+- line 386: 2026-12-22: Greentide: no lifelong mark of the fever
+- line 396: 2026-12-22: Greentide: no giant ant raids
+- line 406: 2026-12-06: the crown shade experiment is dropped until the whole Greatbole is built
+- line 414: 2026-12-06: the Great Arbole is a region of wood under one vast shade
+- line 420: 2026-11-10: defend an inhabited foothold; recover from neglect; rescue ends on firm ground
+- line 426: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
+- line 432: 2026-10-20: Greentide: abundance with teeth, everything grows and everything sinks
+- line 438: 2026-10-12: the yearning fruit keeps its name
+- line 444: 2026-10-02: one is built outside the ship and taken; another elsewhere
+- line 452: 2026-09-25: Royal Rind clothing is immune to extreme heat and cold
+- line 460: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
+- line 466: 2026-09-22: tiny wasps boil out of hives and their stings add up
+- line 472: 2026-09-22: trees that hum at different pitches as you walk through the grove
+- line 478: 2026-09-22: the jungle is choked with foliage and extremely hard to cross
+- line 484: 2026-09-22: some animals are hostile plants that move
+- line 490: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
+- line 496: 2026-09-22: ten or more wild jungle trees with bizarre names, plus the giant
+- line 502: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
+- line 508: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
+- line 514: 2026-09-06: the Greentide is no oasis but an open free-for-all
+- line 520: date not recorded: You see the Greentide map and decide to go around
 
 ### 2026-12-26: roots slowly close every dark room on bare soil
 
@@ -280,6 +285,46 @@ typed, 2026-12-25, 6:46 AM PST, `S20261225T144645Z-7b97`; also in `art_and_look.
 
 typed, 2026-12-25, 6:43 AM PST, `S20261225T144317Z-6961`; also in `art_and_look.md`
 
+### 2026-12-24: the Greentide's giant tree stands still, round, as built
+
+Asked: [revision: since your card answer of Dec 24, 12:37 AM, your question about the walk has been answered] The Greentide's giant tree: nobody would see the wood move. It grows at its front and rots at its back, very slowly, so the land shows it: hanging roots ahead, solid wood in the middle, black hollow ground and old wrecks behind. How should the tree move?
+
+> He picked: It stands still, round, as built
+
+The option "It stands still, round, as built" said: Why: least work and no new lore. Keeps the vast shade and the greens. Loses nearly all of the new design, and the roots under it have no shape to build toward.
+
+a card answer, 2026-12-24, 1:37 AM PST, `toolu_01Re267yzZqerw5rLbHbjMgW#1`
+
+### 2026-12-24: what would a walking giant tree look like from the ground
+
+Asked: The Greentide (jungle): the first new design makes the giant tree walk. It grows in front and rots behind, so how long ago something happened is a distance you can pace. The second design instead dates abandoned places by how tall the jungle has regrown on them. The two can be combined. Does the great tree walk?
+
+The options that he saw: (1) It walks, using both designs; (2) It only seems to have moved; (3) It stands still, second design only
+
+> When you say walk what would it actually look like to someone in the ground watching this massive giant tree move?
+
+a card answer, 2026-12-24, 12:37 AM PST, `toolu_011iYBx27dmNnQFccrw6KzEZ#1`
+
+### 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
+
+Asked: THE WILDSTEAM GREAT TREES. People live inside these trees. A room cut with a blade slowly closes again, but a room burnt in stays open because charred wood does not grow back. The forest clan's faith says cutting a living tree is a sin. Does the clan burn its homes in and never cut?
+
+The options that he saw: (1) Yes, they burn and never cut; (2) No, they carve like anyone
+
+> Burning won’t work. But cutting and painting with a toxin does as the lore of the place says.
+
+a card answer, 2026-12-23, 9:46 PM PST, `toolu_01WRw62heuSPurtzPT3oimPY#3`; also in `homes_and_furniture.md`, `factions.md`
+
+### 2026-12-23: Greentide: shade is enough on the milder half
+
+Asked: GREENTIDE. You said that everyone in this hot jungle must cool themselves. On its hottest land, shade saves nobody. On its milder half, three people under the great trees were fine for two days with no coolers, while those in the open were dying. Is shade enough on the milder half?
+
+> He picked: Yes, shade is enough
+
+The option "Yes, shade is enough" said: Why: the great trees should matter somewhere. Buys: where you land becomes a real choice. Costs: it bends your rule on half of the land. Recommended: one honest sun rule gives both results.
+
+a card answer, 2026-12-23, 11:43 AM PST, `toolu_01NzfSZ71CLijQS7PDXaaPJy#2`
+
 ### 2026-12-22: Greentide: ground steam stays thin threads
 
 Asked: Greentide also has a hot steam that rises from the ground. Today it is drawn as thin threads, so you can still see the floor. How thick should the steam look?
@@ -404,6 +449,14 @@ About: Said of ideas for the Greentide, it seems rites or shrines for a god; the
 
 as the ledger recorded it, on the ticket GREENTIDE_SCORING_SITTING_1, 2026-10-02, 9:11 AM PST, `ledger:OWNER:1790957500105216898:ownerSaid`; also in `nine_gods.md`
 
+### 2026-09-25: Royal Rind clothing is immune to extreme heat and cold
+
+About: The Royal Rind, a material from the fruit of the greatbole tree.
+
+> immune to heat and cold to extreme levels
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/exposure_gear_matrix_spec.md:30.1`; also in `technology_and_arms.md`
+
 ### 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
 
 > There has been a significant error in communication. Here's what I want. A blob of wood on the map, representing a trunk so vast that you can't even see the tree in the game. The outside edge looks like Bark, the same way that the outside edge of stone or minerals looks different than the inside. And it "heals" slowly within itself: wood once removed slowly returns back. The player can carve out tunnels within and even remain inside so long as they continue to mine out the wood. How this became a Deep Drill I have no idea.
@@ -464,8 +517,10 @@ as the ledger recorded it, on the ticket EXPLOSIVE_PLANT_GROWTH_1, 2026-09-06, 6
 
 as a design page recorded it, 2026-09-06, 1:00 PM PST, `concept:Greentide/WORDS:13.0`
 
-### date not recorded: the Great Arbole's trunk is a mineable region of wood
+### date not recorded: You see the Greentide map and decide to go around
 
-> Oh dear. So there's been a vast miscommunication about the Great Arbole. The intention was that the tree would appear to look like a literal "mineable region of wood" because the tree is SO BIG that it's trunk is just a large region of the map filled in with wood, essentially "projecting out of the screen towards the player". Then, the shade region surrounding the Great Arbole would depict a VAST region of shade from the crown "above" the screen for a huge chunk of the map. Instead I'm seeing a large (and unselectable) tree with a big fat trunk and narrow top, with large circles of shade surrounding it in a grid. There had also been a discussion that when the player zooms WAY out on the map, a "canopy" view overlays the map, showing the true "huge region of leaves" that covers the map, explaining the shade. That was all in the Great Arbole mod, and I understand that's not quite what you're showing me, but I want to make sure that all exists and is properly recorded. Please confirm in that Biome that this is the content recorded. Now... for this shade walk... what subset of that functionality was intended to be shown? I can't imagine it passes. In no situation should there be a large grid of circular shade spots...
+About: How the Greentide should strike the player on landing.
 
-as a design page recorded it, date not recorded, `concept:Greentide/WORDS:8.0`; also in `art_and_look.md`
+> You look at the map when you land and decide to go around.
+
+as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:74.1`

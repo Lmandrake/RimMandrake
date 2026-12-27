@@ -1,91 +1,107 @@
 # His own words: The story, from the theft on
 
-80 messages and card answers of the user, letter for letter, the newest first. `../the_story.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+96 messages and card answers of the user, letter for letter, the newest first. `../the_story.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 90: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
-- line 100: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
-- line 110: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
-- line 120: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
-- line 130: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
-- line 140: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
-- line 146: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
-- line 154: 2026-12-24: a four way conflict on the map, with the players choosing sides
-- line 162: 2026-12-24: woken war children return to take the Utinni; the Helix help
-- line 168: 2026-12-24: rejected: a builder place dies when its heart is taken
-- line 178: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
-- line 188: 2026-12-24: the descent is a setting where Archon shows its true power
-- line 196: 2026-12-24: the descent under the mine is bizarre: what is its point?
-- line 204: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
-- line 214: 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
-- line 224: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
-- line 230: 2026-12-24: the Forge tower is the Spire; many ways off the planet
-- line 240: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
-- line 250: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
-- line 260: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
-- line 270: 2026-12-24: shut off the base game's ancient things and make our own places
-- line 280: 2026-12-24: the healed ship's doors stay shut against the woken old builders
-- line 290: 2026-12-24: the skulls of five people lie in the rows
-- line 300: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
-- line 308: 2026-12-23: the mod alone gets a plain dead hauler
-- line 316: 2026-12-23: if you take the Hutt town, another Hutt moves in
-- line 324: 2026-12-23: the farmers believe you until you are found out
-- line 332: 2026-12-23: the last battle is fought where the droid line stands
-- line 340: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
-- line 352: 2026-12-22: the Hutt town admits you: you owe them, coin is good
-- line 362: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
-- line 372: 2026-12-22: thieves enter by debt or because everyone's coin is good
-- line 380: 2026-12-22: the first flight reaches 40 tiles, seven biomes
-- line 390: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
-- line 400: 2026-12-22: a hood removes the Jawa daylight mood penalty
-- line 410: 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
-- line 420: 2026-12-21: you were never meant to stay on the first map
-- line 436: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
-- line 446: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them
-- line 456: 2026-12-01: the pale tree gives no Force ability in the first version
-- line 466: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 472: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
-- line 478: 2026-10-19: the derelict gene lab is an ordinary world mutator
-- line 486: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
-- line 492: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 498: 2026-10-10: one building in the mountains, visible from the Scald's great lake
-- line 506: 2026-10-10: stealing the droid cores feels like a violation
-- line 514: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
-- line 522: 2026-10-09: only a rare person can reforge it, reached through Blackstar
-- line 530: 2026-10-08: no Anomaly events in the Utinni scenario
-- line 536: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
-- line 546: 2026-09-26: it is ship or nothing
-- line 554: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
-- line 560: 2026-09-20: the player did not fall from space
-- line 568: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
-- line 574: 2026-09-12: a scene that first told only aliveness and scale
-- line 582: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
-- line 588: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
-- line 594: 2026-09-10: the scavenger events ship without the rescue event
-- line 602: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
-- line 610: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
-- line 616: 2026-09-07: the dark tower in the volcanic lake near the Scald
-- line 622: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 628: 2026-09-06: the ancient ruins mod with its mall maps likely goes
-- line 634: 2026-09-06: the plot shows the player the canyon flood at least once
-- line 642: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
-- line 648: 2026-09-02: a bad rumour must still lead to something fun
-- line 656: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
-- line 662: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 670: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
-- line 676: 2026-08-30: the vault maps are large and impressive
-- line 684: 2026-08-30: yes to the frozen flesh dungeon of the Assailants
-- line 692: 2026-08-30: lightsabers and the Force are peripheral to this story
-- line 698: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
-- line 704: 2026-08-29: dungeons in the old vaults
-- line 712: 2026-08-20: people who die while you are away are forgotten
-- line 720: 2026-08-13: hiding the ship from pursuit is a big deal
-- line 726: 2026-08-11: the Curse of the Blind is an excellent, profound change
-- line 734: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
-- line 742: date not recorded: some of the kyber is donated to the cause
+- line 106: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
+- line 116: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
+- line 126: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
+- line 136: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
+- line 146: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
+- line 156: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
+- line 162: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+- line 170: 2026-12-24: a four way conflict on the map, with the players choosing sides
+- line 178: 2026-12-24: woken war children return to take the Utinni; the Helix help
+- line 184: 2026-12-24: rejected: a builder place dies when its heart is taken
+- line 194: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 204: 2026-12-24: the descent is a setting where Archon shows its true power
+- line 212: 2026-12-24: the descent under the mine is bizarre: what is its point?
+- line 220: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
+- line 230: 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
+- line 240: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
+- line 246: 2026-12-24: the Forge tower is the Spire; many ways off the planet
+- line 256: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
+- line 266: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
+- line 276: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
+- line 286: 2026-12-24: shut off the base game's ancient things and make our own places
+- line 296: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 306: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
+- line 314: 2026-12-24: turn the story you want to tell into RimWorld's materials
+- line 320: 2026-12-23: his canon is a starting point; changing a design is wisdom
+- line 328: 2026-12-23: fit the Forge and its tower into the major plot dungeons
+- line 334: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
+- line 344: 2026-12-23: your kyber answer is believed until the lie is found out
+- line 354: 2026-12-23: the last droid line battle is fought where the line stands
+- line 364: 2026-12-23: seven campaign quests stay separate for now
+- line 374: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+- line 384: 2026-12-23: the Utinni starts fully open, no roof, every room earned
+- line 394: 2026-12-23: the mod alone gets a plain dead hauler
+- line 402: 2026-12-23: if you take the Hutt town, another Hutt moves in
+- line 410: 2026-12-23: the farmers believe you until you are found out
+- line 418: 2026-12-23: the last battle is fought where the droid line stands
+- line 426: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
+- line 438: 2026-12-22: the Hutt town admits you: you owe them, coin is good
+- line 448: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
+- line 458: 2026-12-22: the first flight reaches 40 tiles, seven biomes
+- line 468: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
+- line 478: 2026-12-22: a hood removes the Jawa daylight mood penalty
+- line 488: 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
+- line 498: 2026-12-21: you were never meant to stay on the first map
+- line 514: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 524: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them
+- line 534: 2026-12-01: the pale tree gives no Force ability in the first version
+- line 544: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 550: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
+- line 556: 2026-10-19: the derelict gene lab is an ordinary world mutator
+- line 564: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
+- line 570: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 576: 2026-10-10: the stranded quest was a test; no official quests exist yet
+- line 582: 2026-10-10: retire the crew-growth mods, study them for our own quests
+- line 590: 2026-10-10: the Fever Wood horror stays a mystery for most of the game
+- line 598: 2026-10-10: the first launch is a shock, a disaster with awe
+- line 606: 2026-10-10: one building in the mountains, visible from the Scald's great lake
+- line 614: 2026-10-10: stealing the droid cores feels like a violation
+- line 622: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
+- line 630: 2026-10-09: only a rare person can reforge it, reached through Blackstar
+- line 638: 2026-10-08: no Anomaly events in the Utinni scenario
+- line 644: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+- line 654: 2026-09-27: The cask holds the guts of the dead sarlacc
+- line 660: 2026-09-26: it is ship or nothing
+- line 668: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
+- line 674: 2026-09-20: the player did not fall from space
+- line 682: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
+- line 688: 2026-09-12: Knit the story together without a whole new game
+- line 696: 2026-09-12: a scene that first told only aliveness and scale
+- line 704: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
+- line 710: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
+- line 716: 2026-09-10: the scavenger events ship without the rescue event
+- line 724: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
+- line 732: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 738: 2026-09-07: the dark tower in the volcanic lake near the Scald
+- line 744: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 750: 2026-09-06: the ancient ruins mod with its mall maps likely goes
+- line 756: 2026-09-06: the plot shows the player the canyon flood at least once
+- line 764: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 770: 2026-09-02: a bad rumour must still lead to something fun
+- line 778: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
+- line 784: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 792: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
+- line 798: 2026-08-30: the vault maps are large and impressive
+- line 806: 2026-08-30: yes to the frozen flesh dungeon of the Assailants
+- line 814: 2026-08-30: lightsabers and the Force are peripheral to this story
+- line 820: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+- line 826: 2026-08-29: dungeons in the old vaults
+- line 834: 2026-08-20: people who die while you are away are forgotten
+- line 842: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 848: 2026-08-11: the Curse of the Blind is an excellent, profound change
+- line 856: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+- line 864: date not recorded: The Rebellion lost here and cannot be helped
+- line 872: date not recorded: calling other Jawa for news of a region is cool
+- line 880: date not recorded: wandering caravans and quests for nomads sound awesome
+- line 888: date not recorded: some of the kyber is donated to the cause
 
 ### 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
 
@@ -209,7 +225,7 @@ Asked: One ruin in your story holds the belongings of survivors, laid out in nea
 
 The option "Their skulls, in the rows" said: Why: it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open. Cost: the keepers become colder and more frightening. My pick because the scene reads clearly.
 
-a card answer, 2026-12-24, 7:10 PM PST, `toolu_016WgXbzHCbPr5ckn7qJEuqR#4`
+a card answer, 2026-12-24, 7:10 PM PST, `toolu_016WgXbzHCbPr5ckn7qJEuqR#4`; also in `biome_rust_cathedral.md`
 
 ### 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
 
@@ -287,16 +303,6 @@ The option "No, her doors stay shut" said: Why: she has chosen the clan. Buys: l
 
 a card answer, 2026-12-24, 3:09 PM PST, `toolu_01Jg9NQBNq1aYay1UUAFBGhG#3`; also in `the_ship.md`, `deep_history.md`
 
-### 2026-12-24: the skulls of five people lie in the rows
-
-Asked: Station 16: are the five people in the rows?
-
-> He picked: Their skulls, in the rows
-
-The option "Their skulls, in the rows" said: it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open.
-
-as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:StoryToGround/ANSWERS:7.1`; also in `biome_rust_cathedral.md`
-
 ### 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
 
 > Then there's all the dungeon designs that need a lot of refinement and enrichment.
@@ -304,6 +310,86 @@ as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:StoryToGround/A
 (A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T194640Z-afdb.)
 
 typed, 2026-12-24, 11:46 AM PST, `S20261224T194640Z-afdb`; also in `the_world.md`
+
+### 2026-12-24: turn the story you want to tell into RimWorld's materials
+
+> Yes, we need to develop a powerful ability to translate the story you want to tell (you're already good at writing those) into the materials available in RimWorld (now and those you can make later). That's what we're working on right now, and we'll need it everywhere. Do a design pass on a modern agentic way to do this with Fable 5.2 please. It's needed at Design Time (now) everywhere, but then we're trying to crowbar some of it into Inhabited as well during Playtime.
+
+typed, 2026-12-24, 10:35 AM PST, `S20261224T183506Z-ff6e`; also in `the_game.md`
+
+### 2026-12-23: his canon is a starting point; changing a design is wisdom
+
+About: It is not recorded what he was answering.
+
+> Yes. And please take my existing canon as a starting point. We can make it much better together. So let's keep talking. Changing a design is the sign of wisdom.
+
+typed, 2026-12-23, 10:02 PM PST, `S20261224T060206Z-edc4`; also in `the_game.md`
+
+### 2026-12-23: fit the Forge and its tower into the major plot dungeons
+
+> Please look up the notes on major plot dungeons and bring it to the forge and tower to help it fit into the plan.
+
+typed, 2026-12-23, 9:55 PM PST, `S20261224T055522Z-bde6`; also in `biome_the_forge.md`
+
+### 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
+
+Asked: CAMPAIGN QUESTS. The Long Hunger is your dune-style sandworm. Today it bursts up on your own map 8 to 14 hours after you accept a contract, even beside your kitchen, and the machine that should call it does nothing. How do you meet it?
+
+> He picked: Call it, then it hunts
+
+The option "Call it, then it hunts" said: First you fly to the empty dunes, plant the caller and choose when to run; the wreckage of lost crews is thrown up as it comes. After that, noise on deep dunes can bring it any time. Cost: both parts to build.
+
+a card answer, 2026-12-23, 2:16 PM PST, `toolu_01BiP7eazMfPTMZmk37BCfbJ#4`; also in `creatures.md`, `biome_stillsand.md`
+
+### 2026-12-23: your kyber answer is believed until the lie is found out
+
+Asked: CAMPAIGN QUESTS. After your second kyber sale, three moisture farmers ask how you got it. One may be a Jedi, and nobody says so. You can say you dug it up, took it from the dead, bought it, stole it, or say nothing. Today all four answers do the same thing. What does your answer do?
+
+> He picked: Believed, until found out
+
+The option "Believed, until found out" said: Each answer sets how they treat you. The truth costs a little now. A lie is smooth, until one of the three comes back with what they learned: goodwill falls, and the door to their cause may shut. Cost: the game must remember where your kyber came from.
+
+a card answer, 2026-12-23, 2:16 PM PST, `toolu_01BiP7eazMfPTMZmk37BCfbJ#3`; also in `factions.md`
+
+### 2026-12-23: the last droid line battle is fought where the line stands
+
+Asked: CAMPAIGN QUESTS. You help the free droids and the Geonosians make droids again. You ruled that the line never stands in your colony, so today you never see it. The day it first runs, the Empire strikes at your own home. Where is the last battle?
+
+> He picked: Where the line stands
+
+The option "Where the line stands" said: You bring a party to a real place with furnaces and its people at the wall. The first new droid in a generation walks off the line while you watch. Cost: a new place to build, and your best fighters are away from home.
+
+a card answer, 2026-12-23, 2:16 PM PST, `toolu_01BiP7eazMfPTMZmk37BCfbJ#2`; also in `droids.md`, `factions.md`
+
+### 2026-12-23: seven campaign quests stay separate for now
+
+Asked: CAMPAIGN QUESTS. There are seven: three stories (the kyber trade, the droid line, the Cathedral's trust) and four jobs (a man who owes the Hutts, a spider-egg bounty, a hold full of poison, the great sandworm). They do not know about each other today. How do they hang together?
+
+The options that he saw: (1) Stories fed by the jobs [Each story runs at its own pace, the jobs lead into them, and about five things cross over: a kyber sale makes your own droids go quiet; a droid you helped speaks for you later. Only the Cathedral is on the main road. Cost: the crossings must be written and kept few.]; (2) One road [Each quest opens the next, so nobody can miss the plot. Cost: a player who dislikes one quest is stuck behind it, and the wandering is gone.]; (3) Seven separate quests [Each is made good alone, which is the least risk. Cost: the world never notices what you did elsewhere.]
+
+> (3) then we examine whether they should inform each other later please
+
+a card answer, 2026-12-23, 2:16 PM PST, `toolu_01BiP7eazMfPTMZmk37BCfbJ#1`
+
+### 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+
+Asked: SHIP'S STORY. The Narrator knows the whole plot. How plainly he speaks decides whether a player ever needs another guide. How does he tell you what to do next?
+
+> He picked: Sideways, and written down
+
+The option "Sideways, and written down" said: The same sideways hints, plus a page of what the ship still lacks, in his words, to open at any time. Cost: a list of things to do is a game's voice, not a mourner's.
+
+a card answer, 2026-12-23, 1:55 PM PST, `toolu_018HGbms1ZJ9q6Jedc8wb74R#3`; also in `nine_gods.md`, `voice_of_the_texts.md`
+
+### 2026-12-23: the Utinni starts fully open, no roof, every room earned
+
+Asked: THE OPENING. The Utinni, your stolen ship, is today an open rusted outline of 80 by 85 cells, with gaps and no roof. It flies like that. Nothing aboard is an indoor room until the clan builds one. Is that the ship you meant for day one?
+
+> He picked: Fully open, as built
+
+The option "Fully open, as built" said: Every room must be earned by building it. The harshest and most honest wreck; first nights are outdoors.
+
+a card answer, 2026-12-23, 12:07 PM PST, `toolu_01CcKfNTyf6wvbDWFyqc955i#1`; also in `the_ship.md`
 
 ### 2026-12-23: the mod alone gets a plain dead hauler
 
@@ -368,14 +454,6 @@ Asked: Inhabited starts with one whole Hutt town with a dungeon below. Three Hut
 The option "Zeddo's Toll" said: Why: it stands beside the scrap yard where the game begins, so these are the people you robbed. The town matters from day one. Cost: Zeddo has no palace left, so his hall is small and shabby. My pick: nobody forgets a town still looking for the ship you are standing in.
 
 a card answer, 2026-12-22, 10:39 PM PST, `toolu_0153WM6yg1GvLgh8huRjReyY#1`; also in `factions.md`
-
-### 2026-12-22: thieves enter by debt or because everyone's coin is good
-
-About: The page's telling of the two options he picked on how thieves walk into the Hutt town; he added that the debt from the ship has its own story already.
-
-> You need to read the story lore so far extensively before taking on the player debt from the ship... there's a whole arc already there.
-
-as a design page recorded it, 2026-12-22, 12:00 PM PST, `concept:Inhabited/WORDS:14.0`; also in `factions.md`
 
 ### 2026-12-22: the first flight reaches 40 tiles, seven biomes
 
@@ -495,6 +573,36 @@ as the ledger recorded it, on the ticket TEMPLE_RUINS_DESIGN_SEVERAL_FAITHS, 202
 
 as the ledger recorded it, on the ticket TEMPLE_RUINS_DESIGN_SEVERAL_FAITHS, 2026-10-19, 6:21 AM PST, `ledger:OWNER:1792416118940576818:byCard`; also in `the_world.md`, `biome_rust_cathedral.md`, `biome_warscar.md`
 
+### 2026-10-10: the stranded quest was a test; no official quests exist yet
+
+> It was just a test quest. No official quests have been made yet for the game by me. Our own stranded quest should be re-tuned at our discretion once we get more of a handle on the plot progression itself (TBD) gated on getting all the biomes and standard mods cleared up.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/mod_audit/OWNER_RULINGS.md:35.1`
+
+### 2026-10-10: retire the crew-growth mods, study them for our own quests
+
+About: His card on the mods We Are United and More Slaves.
+
+> Kill all the mods that do this but study them so we can make our own custom quests like this easily. Duplicate functionality. But retire now.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/RimMandrake/mod_audit/OWNER_RULINGS.md:11.1`; also in `the_game.md`
+
+### 2026-10-10: the Fever Wood horror stays a mystery for most of the game
+
+About: He was speaking of the creature under the Fever Wood pools, on a story card.
+
+> not an unknown mystery, but a mystery still for most of the game.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:40.1`; also in `biome_fever_wood.md`, `creatures.md`
+
+### 2026-10-10: the first launch is a shock, a disaster with awe
+
+About: He was answering a story card on what the first launch of the ship should feel like.
+
+> (3) Shock! Exposure! It was supposed to be a quiet heist … NEVER was it supposed to power up and fly everyone away, attract Hutt rage and Imperial curiosity/suspicion. It's a disaster, with the silver lining of absolute wonder and awe …
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md:241.1`; also in `the_ship.md`
+
 ### 2026-10-10: one building in the mountains, visible from the Scald's great lake
 
 About: From his notes on the Spire and the War Lab, it seems these two are meant.
@@ -543,6 +651,12 @@ About: He speaks of an idea for a hoist that he had been shown.
 
 as a design page recorded it, 2026-10-01, 1:00 PM PST, `concept:Shipworks/WORDS:33.0`; also in `the_ship.md`, `factions.md`
 
+### 2026-09-27: The cask holds the guts of the dead sarlacc
+
+> the cask holds the guts of the dead sarlacc
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/truestore/OPEN_CONFLICTS.md:113.1`; also in `the_road_to_the_war_lab.md`, `biome_the_chill.md`
+
 ### 2026-09-26: it is ship or nothing
 
 About: It stands on the design page about the first landing; the question is not recorded here.
@@ -570,6 +684,14 @@ as a design page recorded it, 2026-09-20, 1:00 PM PST, `concept:Bazaar/WORDS:42.
 > Make a note that the injected wreckage in the fall zone can lead to quests about lost cargo of interest
 
 as the ledger recorded it, on the ticket FALLZONE_LOST_CARGO_QUESTS_1, 2026-09-20, 7:08 AM PST, `ledger:events:2026-09-20T14:08:00Z@10130:ownerSaid`
+
+### 2026-09-12: Knit the story together without a whole new game
+
+About: How the pieces of the campaign story should be stitched together.
+
+> without generating a whole new game.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:infrastructure/state/items/closed/CAMPAIGN_STORY_SITTING_1.md:146.1`
 
 ### 2026-09-12: a scene that first told only aliveness and scale
 
@@ -738,6 +860,30 @@ typed, 2026-08-11, 5:02 PM PST, `typed:windows:1786492956382`; also in `the_game
 (A piece of a longer message; the whole stands in `whole_messages.md` under typed:windows:1786491994308.)
 
 typed, 2026-08-11, 4:46 PM PST, `typed:windows:1786491994308`; also in `factions.md`, `jawa_clan.md`
+
+### date not recorded: The Rebellion lost here and cannot be helped
+
+About: The Rebellion on this world.
+
+> Still no way to help it here: they lost, that's it.
+
+as a design page recorded it, date not recorded, `doc:design/truestore/OPEN_CONFLICTS.md:71.2`; also in `factions.md`
+
+### date not recorded: calling other Jawa for news of a region is cool
+
+About: He was speaking of the mod Call For Intel.
+
+> calling other Jawa for info on a region is cool!
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/mods/required_mods.md:1336.1`; also in `jawa_clan.md`
+
+### date not recorded: wandering caravans and quests for nomads sound awesome
+
+About: He was speaking of the mods Wandering Caravans and Nomad Friendly Quests.
+
+> sounds awesome, add if no red flags.
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/mods/required_mods.md:1335.1`; also in `trade_fuel_and_water.md`
 
 ### date not recorded: some of the kyber is donated to the cause
 

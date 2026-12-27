@@ -1,6 +1,75 @@
 # His own words: The Sump
 
-22 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+34 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 44: 2026-12-23: Sump: no wick plant candles, light is only what you bring
+- line 54: 2026-12-23: Sump: the visiting giant comes in a later version
+- line 64: 2026-12-23: Sump: raiders find an unlit camp after a day
+- line 74: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+- line 86: 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
+- line 100: 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
+- line 110: 2026-11-20: the Sump's signature is the tar burden, not the dig
+- line 120: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 130: 2026-11-10: from the tar beast you save people and chosen goods
+- line 140: 2026-11-10: a nearby skilled miner can reach the trap in time
+- line 150: 2026-11-10: routine tar work is automatic; the big choices stay yours
+- line 160: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
+- line 168: 2026-10-18: the Sump has no precipitation at all
+- line 174: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
+- line 180: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 186: 2026-10-05: the Sump's wick-plant is cut, no longer needed
+- line 194: 2026-10-02: the rite does not reduce heat, it delays the Empire
+- line 202: 2026-10-02: solvent thrown into the pit wakes the beast in rage
+- line 210: 2026-10-02: the forgetting vault should work for almost anything you own
+- line 218: 2026-10-01: ideas come close; a player on this map must care
+- line 226: 2026-10-01: it holds off the Empire five times longer on this map
+- line 234: 2026-10-01: two tar rites: one lowers heat, one harms someone else
+- line 240: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar
+- line 246: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
+- line 252: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
+- line 258: 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+- line 266: 2026-09-24: the tar-bed crop grows slowly because the sun is low
+- line 274: 2026-09-24: only ancient machines or assailants come alive out of the tar
+- line 282: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
+- line 288: 2026-09-24: a tar pit now and then belches tar over the land
+- line 294: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
+- line 300: 2026-09-02: the tar also holds grenades and bombs put there with malice
+- line 308: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
+- line 314: date not recorded: one hive raid gives plenty of tar solvent, no starvation
+
+### 2026-12-23: Sump: no wick plant candles, light is only what you bring
+
+Asked: THE SUMP. Your rule is that nothing here glows by itself. An older page has a wick plant that the crew harvests to make candles. The plant itself does not glow. Do you want that light?
+
+> He picked: No such light
+
+The option "No such light" said: Light comes only from what you bring. The dark stays harder, and nothing is built.
+
+a card answer, 2026-12-23, 12:10 PM PST, `toolu_01Ur9hcnVfUZxY7uxjgtMxdp#3`
+
+### 2026-12-23: Sump: the visiting giant comes in a later version
+
+Asked: THE SUMP. You kept a visiting giant on an earlier card for this tar biome. It is not built. Should it be in the version you walk first?
+
+> He picked: Later version
+
+The option "Later version" said: You walk the dark, the tar and the raiders first; the giant follows. Why: raiders that search for a day were just added, and the biome should be judged before its biggest guest.
+
+a card answer, 2026-12-23, 12:10 PM PST, `toolu_01Ur9hcnVfUZxY7uxjgtMxdp#2`; also in `creatures.md`
+
+### 2026-12-23: Sump: raiders find an unlit camp after a day
+
+Asked: THE SUMP. This land is very dark. Raiders cannot see a camp that lights no lamp: four of them walked past three people in the open, wandered the map, and never found anyone. Should raiders ever find an unlit camp?
+
+> He picked: Yes, after a day
+
+The option "Yes, after a day" said: Why: they search in the dark, and you hear and see them come closer. Buys: a day of hiding, then a fight. Costs: the dark is no perfect shield. Recommended: raids stay a threat, and hiding still pays.
+
+a card answer, 2026-12-23, 11:45 AM PST, `toolu_01BnrvzcEWjpTesZ7NAvfL1H#1`; also in `factions.md`
 
 ### 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
 
@@ -88,6 +157,14 @@ The option "Routine is automatic" said: Why: resistance without click-chores. Bu
 
 a card answer, 2026-11-10, 3:01 PM PST, `toolu_0197uxgzFKW9kMDH78nbSUJY#1`
 
+### 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
+
+About: His card answer on what an evacuation from the Sump's tar beast saves.
+
+> People and chosen goods: everyone escapes and he picks which valuable stores to carry; buildings are lost
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/TheSump/rewrite_choices.md:279.1`; also in `the_ship.md`
+
 ### 2026-10-18: the Sump has no precipitation at all
 
 > Sump rain → No precipitation at all
@@ -105,6 +182,14 @@ as the ledger recorded it, on the ticket SUMP_TAR_LIVING_SYSTEMS_1, 2026-10-18, 
 > Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation
 
 as the ledger recorded it, on the ticket EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS, 2026-10-16, 8:35 PM PST, `ledger:OWNER:1792208116047391807:ownerSaid`; also in `weather_and_moving_sand.md`, `biome_wastes.md`
+
+### 2026-10-05: the Sump's wick-plant is cut, no longer needed
+
+About: The wick-plant, on the art sheet.
+
+> cut this no longer needed
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/concepts/TheSump/rewrite_choices.md:310.2`
 
 ### 2026-10-02: the rite does not reduce heat, it delays the Empire
 
@@ -170,6 +255,30 @@ as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10
 
 as the ledger recorded it, on the ticket SUMP_BEDAZZLE_SITTING_1, 2026-10-01, 10:01 PM PST, `ledger:OWNER:2026-10-02T05:01:20Z@176:ownerSaid`
 
+### 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+
+About: Where the green gas geysers stand.
+
+> near the terminator right where the sump tends to be
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:18.1`; also in `geysers_and_vents.md`
+
+### 2026-09-24: the tar-bed crop grows slowly because the sun is low
+
+About: He was speaking of dorvel, a crop raised in the tar-beds of the Sump.
+
+> Yes though due to the inclination of the sun it wouldn't grow very fast.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md:90.1`
+
+### 2026-09-24: only ancient machines or assailants come alive out of the tar
+
+About: He was speaking of what can be dug up living from the tar of the Sump.
+
+> Only truly ancient machines or assailants. No normal life can survive otherwise.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md:75.1`
+
 ### 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
 
 > Old ruins of tar gathering expeditions. Attempts at refineries. Some rather miserable moisture farmers trying a go at it.
@@ -181,3 +290,31 @@ as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:Inhabited/WORDS:
 > There should also occasionally be a random event when a tar pit just belches a huge amount of tar out all over the local terrain.
 
 as the ledger recorded it, on the ticket SUMP_TAR_BELCH_EVENT_1, 2026-09-24, 6:42 AM PST, `ledger:OWNER:2026-09-24T13:42:41Z@1:ownerSaid`
+
+### 2026-09-02: a huge tar-pit creature excretes tar, also when captured
+
+> a tar pit harbors a huge creature that ... excretes it as a biological outcome. If captured, continues to do so at a very slow rate (not magical, very slow)
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/concepts/TheSump/rewrite_choices.md:432.1`; also in `creatures.md`
+
+### 2026-09-02: the tar also holds grenades and bombs put there with malice
+
+About: What a dig in the Sump's tar may bring up.
+
+> things people maliciously put down there (grenades/bombs). Especially if it's in the territory of a terrible faction that's vindictive against territory thieves
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/concepts/TheSump/rewrite_choices.md:423.1`; also in `factions.md`
+
+### 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
+
+> Superb! The loot table is the fun part. Draw from fossils but also sealed alien eggs, technology, dead bodies with equipment intact, and story-rich objects. And of course Assailant and Forgotten Arsenal aspects.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/concepts/TheSump/rewrite_choices.md:418.1`; also in `deep_history.md`
+
+### date not recorded: one hive raid gives plenty of tar solvent, no starvation
+
+About: The solvent that cleans the Sump's tar, got from the hives.
+
+> one raid should give you a lot. Not meant as a starvation mechanism.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/TheSump/design.md:191.1`; also in `trade_fuel_and_water.md`

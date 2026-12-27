@@ -1,6 +1,16 @@
 # His own words: The Cracked Lands
 
-12 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+15 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-23: Cracked Lands: the flood mostly hurts, few die
+
+Asked: CRACKED LANDS. [revision: since Dec 22 a review measured who dies in the flood; that was not asked before] Chimes ring before the canyon floods, and people who climb are untouched. Of those who stay on the floor for the whole flood, about half die and most others are badly hurt. What should the river do to people it catches?
+
+> He picked: Mostly hurt, few die
+
+The option "Mostly hurt, few die" said: Why: a mistake becomes a story, not a funeral. Survivors wash up downstream, broken. Buys: rescue and a long recovery. Costs: the river feels less final. Recommended: the chimes warn, but people move by themselves.
+
+a card answer, 2026-12-23, 11:43 AM PST, `toolu_01NzfSZ71CLijQS7PDXaaPJy#1`
 
 ### 2026-12-22: Cracked Lands: no price shift after a bloom, no Hutt toll gate
 
@@ -103,6 +113,22 @@ About: He speaks of the flood of the Cracked Lands (chimes, a wall of water, exp
 > Most of the time that won't be happening in these canyons, but we will have to organize an event when it does as part of the plot so they get to see it at least once (file a plot ticket for that)
 
 as the ledger recorded it, on the ticket FLOOD_WITNESS_EVENT_1, 2026-09-06, 6:32 PM PST, `ledger:events:2026-09-07T01:32:12Z@5360:ownerSaid`; also in `the_story.md`
+
+### 2026-09-06: No buildings on the canyon floor, only on higher tiers
+
+About: The canyons of the Cracked Lands.
+
+> No structure on the canyon bottom — higher tiers, NEVER the floor
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:212.1`
+
+### 2026-09-06: Water-soaked plants visibly grow bigger
+
+About: The plants of the Cracked Lands when water comes.
+
+> water-soaked plants grow VISIBLY — actually getting bigger on screen
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:210.1`
 
 ### date not recorded: never build at the bottom of a canyon
 

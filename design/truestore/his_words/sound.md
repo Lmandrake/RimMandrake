@@ -1,6 +1,67 @@
 # His own words: sound
 
-20 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+26 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 36: 2026-12-23: the Narrator's voice is dry, exact and old
+- line 46: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+- line 56: 2026-12-23: Watchers warn with a soft sound from the danger's side
+- line 66: 2026-12-19: original sound samples may be used as they are or remixed
+- line 76: 2026-12-18: the Tribes look and sound like canon Tusken
+- line 84: 2026-12-01: the new R2-D2 sound re-creations are off the charts amazing
+- line 90: 2026-12-01: try new sounds like R2D2's, in various states of agitation and mood
+- line 96: 2026-12-01: the droid sound sheets are excellent; strip out the background noise
+- line 104: 2026-12-01: first make sounds like real Star Wars droids, emotions much later
+- line 110: 2026-11-25: a large library of realistic Star Wars inspired sounds for every droid model
+- line 116: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 126: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
+- line 134: 2026-11-09: droid voices draw on canon Star Wars sounds and our synthesis
+- line 144: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
+- line 150: 2026-10-03: base game sounds for now, sound work comes later
+- line 156: 2026-09-29: the sound of heat follows the camera
+- line 162: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
+- line 168: 2026-09-22: trees that hum at different pitches as you walk through the grove
+- line 174: 2026-09-16: the mod of the lights also carries background sounds
+- line 182: 2026-09-01: take over all the sounds of the creatures
+- line 188: 2026-08-31: sonic weapons stay few now and grow later
+- line 194: 2026-08-11: the ion blaster's sound and look are not impressive
+- line 202: 2026-08-06: the Star Wars Themed Sounds are fully accepted
+- line 208: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 216: date not recorded: the loomu sits in water and sings out what it hears
+- line 224: date not recorded: each bird of the Fever Wood makes its own noise
+
+### 2026-12-23: the Narrator's voice is dry, exact and old
+
+Asked: The Narrator is the ship's sad male storyteller, who speaks only in the third person and is nearer to the gods than to the crew. You chose text on a band first and the spoken voice later. Your answer steers which sample voices I bring you to hear; it does not lock one in. When his lines are spoken aloud, what should his voice be like?
+
+The options that he saw: (1) Old and worn; (2) Dry and exact; (3) The ship itself; (4) Close and quiet
+
+> Dry, exact, and old
+
+a card answer, 2026-12-23, 3:43 PM PST, `toolu_01B8J13fuQzPYCckZsCkwDDb#1`; also in `nine_gods.md`
+
+### 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+
+Asked: SHIP'S STORY. The Narrator is the sad old ghost of the ship's first mind. Today nearly all his lines are letters at the right edge of the screen that you click to open. On September 11 you ruled he is "a real voice from the ship speakers and comms only". How do his lines reach you?
+
+The options that he saw: (1) A band of his own [The speakers crackle, the ship's lamps rise to a still white, and his line writes itself across the bottom of the screen and fades. A book aboard keeps every line. A spoken voice can be added later. Cost: new screen to build and keep clear of fights; he is still read, not heard.]; (2) Letters, as now [Nothing new to build, and the game's own list keeps them. Cost: he reads like any other game message, and a letter you do not open is never read.]; (3) Spoken aloud [A sad male voice speaks each line from the ship, with the words below. This is your ruling word for word. Cost: you choose his voice first, every line needs its own sound file, and a changed line must be spoken again.]
+
+> 1 then 3 later
+
+a card answer, 2026-12-23, 1:55 PM PST, `toolu_018HGbms1ZJ9q6Jedc8wb74R#1`; also in `nine_gods.md`, `voice_of_the_texts.md`
+
+### 2026-12-23: Watchers warn with a soft sound from the danger's side
+
+Asked: WATCHERS. In most places they are charming, and they duck out of sight before gas, a hidden hunter or strangers arrive. You are often looking elsewhere on the map at that moment. How loud is that warning?
+
+> He picked: A soft sound
+
+The option "A soft sound" said: Why: ears work off screen. A run of tiny plops comes from the side where the danger is. Buys: a reflex you learn. Costs: one sound for each kind of ground. Recommended because it never feels like an interface.
+
+a card answer, 2026-12-23, 9:56 AM PST, `toolu_01GpZW74fnh67aiy8QXXHDtS#3`; also in `creatures.md`
 
 ### 2026-12-19: original sound samples may be used as they are or remixed
 
@@ -137,6 +198,28 @@ About: Part of his report from a test game.
 > New game is live. Speech bubble icon STILL won't bring up shift-click menu. I'm starting to think you're wrong on that one or we're missing something. I spawned a TON of jawa and they are showing hoods now. The ion blaster seems to work ok, though it's not that impressive of sound effect or image. But it never seems to hit, even when the shooter has 20 in shooting, weirdly. I've updated New Arrivals4 with this in-combat state for your investigation. I don't see text still.
 
 typed, 2026-08-11, 12:04 PM PST, `typed:windows:1786475089469`; also in `technology_and_arms.md`
+
+### 2026-08-06: the Star Wars Themed Sounds are fully accepted
+
+> fully accept Star Wars Themed Sounds
+
+as a design page recorded it, 2026-08-06, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:1143.1`
+
+### date not recorded: the tirbak's wind intakes drain moisture and howl low
+
+About: The tirbak of the Weeping Stones, on the art sheet.
+
+> Flexible wind intakes constantly drain moisture from any dampness in the breeze and make a low howling sound in a strong gust. Pack animal.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:358.1`; also in `creatures.md`, `biome_weeping_stones.md`, `art_and_look.md`
+
+### date not recorded: the loomu sits in water and sings out what it hears
+
+About: The loomu of the Weeping Stones, on the art sheet.
+
+> it sits in the water and sings out what it hears. Should have very strange sound work.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:357.1`; also in `creatures.md`, `biome_weeping_stones.md`
 
 ### date not recorded: each bird of the Fever Wood makes its own noise
 

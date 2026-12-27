@@ -1,6 +1,6 @@
 # His own words: The Webwork
 
-12 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+16 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
 
@@ -52,6 +52,22 @@ About: Answers on the Webwork: a prepared escape route is essential, a windfall 
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:28 PM PST, `ledger:OWNER:1794378539292101822:ownerSaid`; also in `creatures.md`
 
+### 2026-11-10: in the Webwork a prepared escape route is essential
+
+About: Escape from the giant spiders of the Webwork.
+
+> A prepared escape route is essential...
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Webwork/rewrite_choices.md:273.1`
+
+### 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
+
+About: Whether giant kills in the Webwork need another creature than the ollathrix.
+
+> The existing ollathrix are enough ... coordination must be convincing
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Webwork/rewrite_choices.md:259.1`; also in `creatures.md`
+
 ### 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
 
 > Biome card 5 → port egg market and caravan, then cut Shokkweave
@@ -88,11 +104,27 @@ as the ledger recorded it, on the ticket WEB_SIEGE_DESIGN_SPIDERS_BRING_SHADE, 2
 
 as the ledger recorded it, on the ticket SHOKKWEAVE_SOLE_SOURCE_1, 2026-10-22, 9:31 AM PST, `ledger:OWNER:1792686713768606511:byCard`
 
+### 2026-10-20: the Webwork: terrible quiet, treasure, it eats all and comes
+
+About: The experience line of the Webwork.
+
+> So quiet that you know you're in terrible danger. It makes treasure, it eats all, and it's coming for you.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/concepts/Webwork/cleanse/definition.md:19.1`
+
 ### 2026-10-12: a jungle with thick cables of web and big shade patches
 
 > Some silk carpet is ok but it should still look like a jungle with web shit through it. Thick powerful cables running through are the main portions with thinner local webs and the finer carpet where the spiders have “sites” they use. Webfall weather is cool. But the trees above should have shade canopy that produces areas of shade. This is true in the other jungle adjacent heavily vegetated biomes. Big shade patches. A bright sunlit regions should shine and be clearly visible.
 
 as the ledger recorded it, on the ticket WEBWORK_TERRAIN_WEATHER_PASS_1, 2026-10-12, 9:35 AM PST, `ledger:OWNER:1791822902873060194:ownerSaid`; also in `biomes_overview.md`, `weather_and_moving_sand.md`
+
+### 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
+
+About: He was speaking of the pale flower called pellareth.
+
+> This needs a full redo. Small graveyard-like flowers meant to be a sober ceremony to the death of this biome. No need for new state machine building.
+
+as a design page recorded it, 2026-10-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md:124.1`; also in `art_and_look.md`
 
 ### 2026-10-02: the traction lance can come from two places
 

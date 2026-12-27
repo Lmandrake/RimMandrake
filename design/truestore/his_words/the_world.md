@@ -1,161 +1,183 @@
 # His own words: The world: Ash'karr and its one sun
 
-150 messages and card answers of the user, letter for letter, the newest first. `../the_world.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+172 messages and card answers of the user, letter for letter, the newest first. `../the_world.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 160: 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
-- line 170: 2026-12-25: strong sun kills the small flesh beasts in about a minute
-- line 180: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
-- line 188: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
-- line 198: 2026-12-24: shut off the base game's ancient things and make our own places
-- line 208: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
-- line 218: 2026-12-22: no morning or night here; now and then a new Watcher rises
-- line 228: 2026-12-22: storms reach the top of the wind scale; crank it up
-- line 238: 2026-12-22: Greentide: keep the full heat; shade saves you, with Direct Sun
-- line 248: 2026-12-22: intense heat and humidity must breed severe storms; day and night differ
-- line 256: 2026-12-22: the planet's winds and windstorms by real physics, latitude and biome
-- line 262: 2026-12-22: the jungle keeps its heat; the shade of trees saves you
-- line 270: 2026-12-22: a wind model for the whole planet, with variability and storms
-- line 280: 2026-12-22: call them Windstorms or Haboobs; study where the planet breeds them
-- line 290: 2026-12-22: the first flight reaches 40 tiles, seven biomes
-- line 300: 2026-12-18: the Tribes' settlements come from the canonical planet
-- line 308: 2026-12-15: the stair-step shade shadow of Direct Sun is wrong
-- line 314: 2026-12-15: the two shades are one object with one purpose
-- line 322: 2026-12-15: moving sun and fixed sun both work; shadows obey the fixed sun
-- line 332: 2026-12-15: real shade is drawn for every solid, tent and parasol now
-- line 342: 2026-12-15: a shade must cast a visible shadow, that is its point
-- line 350: 2026-12-14: every drawn shadow follows the fixed sun
-- line 360: 2026-12-14: shade dims the cell, so the lit number drops too
-- line 370: 2026-12-14: brightly lit and in full shade at once is confusing
-- line 378: 2026-12-14: snagroot is leafless; drawn shadow and real shade must agree
-- line 386: 2026-12-01: the Horror Wastes belt is gone; its two outposts stay
-- line 396: 2026-12-01: freak plant growth needs both water and light, absolutely everywhere
-- line 406: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 416: 2026-11-30: the old canon texts he worked hard on are important
-- line 424: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
-- line 432: 2026-11-28: shade takes warmth and light, so crops grow slower and solar panels weaken
-- line 442: 2026-11-28: a mountain's long shadow is drawn as a soft dark band on the ground
-- line 452: 2026-11-28: Direct Sun's root sentence: not every sunlit map; unwanted mountain shade is a major concern
-- line 462: 2026-11-27: tree shade stays in Direct Sun, with much larger shadows cast by mountains
-- line 472: 2026-11-27: tree shade touches all the biomes and is worth designing now
-- line 478: 2026-11-26: creatures dash across hot ground from one shade patch to the next
-- line 486: 2026-11-26: Direct Sun is essential to the setting and required by the biomes; stand-alone still open
-- line 492: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
-- line 498: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
-- line 508: 2026-11-21: hot water scalds anywhere; the Scald is no exception
-- line 518: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
-- line 526: 2026-11-19: crew hurt by the sun walk to shade alone
-- line 536: 2026-11-18: every biome must be uniquely worth visiting for something
-- line 544: 2026-11-12: no ground above zero elevation will be pursued
-- line 552: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
-- line 560: 2026-11-12: big lakes in wet biomes are finite, with fast refill and rain
-- line 570: 2026-11-12: a lake at the map edge refills slowly; rivers need the same
-- line 580: 2026-11-12: an honest elevation map in place of pits and canals
-- line 586: 2026-11-12: full conversion of natural water to filled pits; rivers still open
-- line 592: 2026-11-12: natural water becomes real pits with a bottom altitude map
-- line 598: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
-- line 606: 2026-11-04: world map colours over The Rot break to grey when zoomed
-- line 614: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 622: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
-- line 630: 2026-10-28: Mountain bands for minerals: hard rule per tile, soft band
-- line 636: 2026-10-28: Some biomes are left without minerals
-- line 644: 2026-10-28: Each mineral has a home biome and a minor second one
-- line 650: 2026-10-28: Rocky biomes have about ten steel deposits per map
-- line 656: 2026-10-28: Minerals of each biome counted as deposits per map
-- line 662: 2026-10-28: Minerals sparse and unique, so that certain biomes must be visited
-- line 668: 2026-10-25: Meteorites bring only metals and ores of space
-- line 674: 2026-10-25: The world saved on October 20 is the canonical start
-- line 680: 2026-10-24: All the ocean and sea concepts are approved
-- line 688: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 696: 2026-10-24: Contagion-stained mountains weep, for now only in look
-- line 702: 2026-10-24: The whole world map needs love, major landforms first
-- line 708: 2026-10-24: World rivers in any colour: red, bluish, thick green, then death
-- line 714: 2026-10-24: World map: clean background, icons of each region's land and life, big mountains
-- line 720: 2026-10-23: hoses of the map must not show on the world map
-- line 726: 2026-10-23: we should own our own world-map art
-- line 732: 2026-10-22: the deadlife vents are dropped
-- line 738: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
-- line 744: 2026-10-22: all world mutators and landmarks of the VEE mod are ported to our own
-- line 750: 2026-10-22: the Scald must be where it originally was
-- line 756: 2026-10-21: the world being built now is the big repaint, with nothing left of other mods
-- line 762: 2026-10-20: mountains on the world map are peaks lit from the sun's side
-- line 768: 2026-10-20: the sun must not shine through the planet on its dark side
-- line 774: 2026-10-20: the planet's rings ship with the game
-- line 780: 2026-10-20: the Dune Sea's name stands at the centre of the Dune Sea
-- line 786: 2026-10-20: the ownerless Tallmere Combs farmer camps are removed from the world
-- line 792: 2026-10-20: odd colours for roads and rivers on the world map near the Scald
-- line 798: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
-- line 806: 2026-10-20: landmark icons on the world map are faded and shrunk
-- line 812: 2026-10-20: region names on the globe shrink to about 70 percent
-- line 818: 2026-10-20: dusk light reaches 12 degrees below the horizon
-- line 824: 2026-10-20: the starting map is 325 by 325
-- line 830: 2026-10-20: no seasonal temperature swing
-- line 836: 2026-10-20: daylight on the locked planet follows the sun
-- line 842: 2026-10-20: rivers on the world map get darker, in the same hues
-- line 848: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
-- line 854: 2026-10-20: roads go where they were before, for now
-- line 860: 2026-10-20: make our own world-map art for our biomes, not another mod's
-- line 866: 2026-10-20: the stars drift slowly over the year
-- line 872: 2026-10-20: the planet is tidally locked, with a fixed sun angle per tile, rings and correct temperatures
-- line 878: 2026-10-20: the world map must look great again; now it is barely recognizable
-- line 884: 2026-10-19: geological landmarks are planned for the painting of the world
-- line 890: 2026-10-19: different stones should build differently
-- line 896: 2026-10-19: each biome names its own stones; basalt for volcanic biomes
-- line 902: 2026-10-19: shade is pure geometry, never a matter of the biome
-- line 910: 2026-10-19: the Archonexus ruin is dropped because the Rust Cathedral is that at grand scale
-- line 918: 2026-10-19: the derelict gene lab is an ordinary world mutator
-- line 926: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
-- line 932: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 938: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
-- line 946: 2026-10-19: the world-map mutators of other mods are remade as our own
-- line 952: 2026-10-19: direct sun works on every sunlit map; any natural sand glares
-- line 958: 2026-10-19: tree crowns cast full shade, shown by overlay, for anything 1.5 cells or larger
-- line 964: 2026-10-19: with a good tree shade model, direct sun works the same everywhere on the day side
-- line 970: 2026-10-19: on Ash'karr time of day is location; day and night worlds are not the target
-- line 978: 2026-10-19: no biome-specific sun or heat; only shade geometry, parasols and roofs matter
-- line 984: 2026-10-19: sun heat is 55 C everywhere by pure geometry, with no biome kind
-- line 990: 2026-10-18: the world will get a full repaint later; the present one is for testing
-- line 996: 2026-10-18: every biome gets its own world-map texture, distinct in colour and texture
-- line 1002: 2026-10-16: where it is always lit, plants never rest
-- line 1008: 2026-10-16: river colors join FlowWorks with the liquids of the world
-- line 1014: 2026-10-12: five painted regions stay for now, looked at again later
-- line 1022: 2026-10-09: ore also comes from asteroids
-- line 1030: 2026-10-01: the ship flies to a planet layer called sea floor
-- line 1036: 2026-10-01: no eclipses here; a dark rite is found in the deep
-- line 1042: 2026-09-29: the Deep Desert and the volcanic lands also roast you
-- line 1050: 2026-09-29: sun and shade follow geometry alone, no heat per biome
-- line 1056: 2026-09-27: the Dune Sea is a region, not a biome
-- line 1062: 2026-09-25: no significant ore veins to mine, except things like iron
-- line 1070: 2026-09-25: lots of wreckage everywhere, since this is a salvage game
-- line 1076: 2026-09-25: a land tile beside a sea takes that sea's shore
-- line 1082: 2026-09-20: the world may be remade as last step before first play
-- line 1088: 2026-09-18: a rule about the night side is dropped
-- line 1096: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
-- line 1102: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
-- line 1108: 2026-09-12: the player's settlement is named Zeddo's salvage yard
-- line 1114: 2026-09-09: load screens show realistic beauty shots of the planet from space
-- line 1120: 2026-09-08: the player starts among ruined ships and old megastructures
-- line 1126: 2026-09-07: world map biome pictures follow the plants the biome really has
-- line 1132: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
-- line 1138: 2026-09-01: very high stations on repulsorlifts, in the style of Bespin
-- line 1144: 2026-08-30: two or three new dark landmarks for Ishko
-- line 1152: 2026-08-30: going underwater in vacsuits, just like space
-- line 1158: 2026-08-30: we simply must fill the seas
-- line 1164: 2026-08-23: the current map stands
-- line 1170: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
-- line 1176: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
-- line 1182: 2026-08-23: gear is required at the extremes
-- line 1190: 2026-08-23: the peoples adapt fully to the heat and cold
-- line 1198: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest
-- line 1204: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons
-- line 1210: 2026-08-22: shrink the meridian water bodies to about half
-- line 1216: 2026-08-12: the map changes at a click, without saving and loading
-- line 1222: 2026-08-12: maps improve after a landing with things players cannot build
-- line 1230: 2026-08-12: a boring new map becomes amazing and fascinating to explore
-- line 1244: 2026-08-12: whole structures and realistic craters printed on the map
+- line 182: 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
+- line 192: 2026-12-25: strong sun kills the small flesh beasts in about a minute
+- line 202: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
+- line 210: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+- line 220: 2026-12-24: shut off the base game's ancient things and make our own places
+- line 230: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
+- line 240: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology
+- line 248: 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
+- line 254: 2026-12-24: nothing rises in the dark on a tidally locked world
+- line 262: 2026-12-24: winds point inward on average, with gusts and storms
+- line 272: 2026-12-22: no morning or night here; now and then a new Watcher rises
+- line 282: 2026-12-22: storms reach the top of the wind scale; crank it up
+- line 292: 2026-12-22: Greentide: keep the full heat; shade saves you, with Direct Sun
+- line 302: 2026-12-22: intense heat and humidity must breed severe storms; day and night differ
+- line 310: 2026-12-22: the planet's winds and windstorms by real physics, latitude and biome
+- line 316: 2026-12-22: the jungle keeps its heat; the shade of trees saves you
+- line 324: 2026-12-22: a wind model for the whole planet, with variability and storms
+- line 334: 2026-12-22: call them Windstorms or Haboobs; study where the planet breeds them
+- line 344: 2026-12-22: the first flight reaches 40 tiles, seven biomes
+- line 354: 2026-12-18: the Tribes' settlements come from the canonical planet
+- line 362: 2026-12-15: the stair-step shade shadow of Direct Sun is wrong
+- line 368: 2026-12-15: the two shades are one object with one purpose
+- line 376: 2026-12-15: moving sun and fixed sun both work; shadows obey the fixed sun
+- line 386: 2026-12-15: real shade is drawn for every solid, tent and parasol now
+- line 396: 2026-12-15: a shade must cast a visible shadow, that is its point
+- line 404: 2026-12-14: every drawn shadow follows the fixed sun
+- line 414: 2026-12-14: shade dims the cell, so the lit number drops too
+- line 424: 2026-12-14: brightly lit and in full shade at once is confusing
+- line 432: 2026-12-14: snagroot is leafless; drawn shadow and real shade must agree
+- line 440: 2026-12-01: the Horror Wastes belt is gone; its two outposts stay
+- line 450: 2026-12-01: freak plant growth needs both water and light, absolutely everywhere
+- line 460: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 470: 2026-11-30: the old canon texts he worked hard on are important
+- line 478: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+- line 486: 2026-11-28: shade takes warmth and light, so crops grow slower and solar panels weaken
+- line 496: 2026-11-28: a mountain's long shadow is drawn as a soft dark band on the ground
+- line 506: 2026-11-28: Direct Sun's root sentence: not every sunlit map; unwanted mountain shade is a major concern
+- line 516: 2026-11-27: tree shade stays in Direct Sun, with much larger shadows cast by mountains
+- line 526: 2026-11-27: tree shade touches all the biomes and is worth designing now
+- line 532: 2026-11-26: creatures dash across hot ground from one shade patch to the next
+- line 540: 2026-11-26: Direct Sun is essential to the setting and required by the biomes; stand-alone still open
+- line 546: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
+- line 552: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
+- line 562: 2026-11-21: hot water scalds anywhere; the Scald is no exception
+- line 572: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+- line 580: 2026-11-19: crew hurt by the sun walk to shade alone
+- line 590: 2026-11-18: every biome must be uniquely worth visiting for something
+- line 598: 2026-11-12: no ground above zero elevation will be pursued
+- line 606: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
+- line 614: 2026-11-12: big lakes in wet biomes are finite, with fast refill and rain
+- line 624: 2026-11-12: a lake at the map edge refills slowly; rivers need the same
+- line 634: 2026-11-12: an honest elevation map in place of pits and canals
+- line 640: 2026-11-12: full conversion of natural water to filled pits; rivers still open
+- line 646: 2026-11-12: natural water becomes real pits with a bottom altitude map
+- line 652: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 660: 2026-11-04: world map colours over The Rot break to grey when zoomed
+- line 668: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 676: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
+- line 684: 2026-10-28: Mountain bands for minerals: hard rule per tile, soft band
+- line 690: 2026-10-28: Some biomes are left without minerals
+- line 698: 2026-10-28: Each mineral has a home biome and a minor second one
+- line 704: 2026-10-28: Rocky biomes have about ten steel deposits per map
+- line 710: 2026-10-28: Minerals of each biome counted as deposits per map
+- line 716: 2026-10-28: Minerals sparse and unique, so that certain biomes must be visited
+- line 722: 2026-10-25: Meteorites bring only metals and ores of space
+- line 728: 2026-10-25: The world saved on October 20 is the canonical start
+- line 734: 2026-10-24: All the ocean and sea concepts are approved
+- line 742: 2026-10-24: Contagion-stained mountains are drawn as makers of water
+- line 748: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 756: 2026-10-24: Contagion-stained mountains weep, for now only in look
+- line 762: 2026-10-24: The whole world map needs love, major landforms first
+- line 768: 2026-10-24: World rivers in any colour: red, bluish, thick green, then death
+- line 774: 2026-10-24: World map: clean background, icons of each region's land and life, big mountains
+- line 780: 2026-10-23: hoses of the map must not show on the world map
+- line 786: 2026-10-23: we should own our own world-map art
+- line 792: 2026-10-22: the deadlife vents are dropped
+- line 798: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
+- line 804: 2026-10-22: all world mutators and landmarks of the VEE mod are ported to our own
+- line 810: 2026-10-22: the Scald must be where it originally was
+- line 816: 2026-10-21: the world being built now is the big repaint, with nothing left of other mods
+- line 822: 2026-10-20: mountains on the world map are peaks lit from the sun's side
+- line 828: 2026-10-20: the sun must not shine through the planet on its dark side
+- line 834: 2026-10-20: the planet's rings ship with the game
+- line 840: 2026-10-20: the Dune Sea's name stands at the centre of the Dune Sea
+- line 846: 2026-10-20: the ownerless Tallmere Combs farmer camps are removed from the world
+- line 852: 2026-10-20: odd colours for roads and rivers on the world map near the Scald
+- line 858: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
+- line 866: 2026-10-20: landmark icons on the world map are faded and shrunk
+- line 872: 2026-10-20: region names on the globe shrink to about 70 percent
+- line 878: 2026-10-20: dusk light reaches 12 degrees below the horizon
+- line 884: 2026-10-20: the starting map is 325 by 325
+- line 890: 2026-10-20: no seasonal temperature swing
+- line 896: 2026-10-20: daylight on the locked planet follows the sun
+- line 902: 2026-10-20: rivers on the world map get darker, in the same hues
+- line 908: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
+- line 914: 2026-10-20: The stars must not spin over a world that stands still
+- line 922: 2026-10-20: Take inspiration from other mods for the world map
+- line 930: 2026-10-20: Mountains on the world map should look like mountains
+- line 938: 2026-10-20: The ancient highway shows as old broken asphalt
+- line 946: 2026-10-20: roads go where they were before, for now
+- line 952: 2026-10-20: make our own world-map art for our biomes, not another mod's
+- line 958: 2026-10-20: the stars drift slowly over the year
+- line 964: 2026-10-20: the planet is tidally locked, with a fixed sun angle per tile, rings and correct temperatures
+- line 970: 2026-10-20: the world map must look great again; now it is barely recognizable
+- line 976: 2026-10-19: geological landmarks are planned for the painting of the world
+- line 982: 2026-10-19: different stones should build differently
+- line 988: 2026-10-19: each biome names its own stones; basalt for volcanic biomes
+- line 994: 2026-10-19: Landmarks on the world map, and no Fog of War
+- line 1002: 2026-10-19: shade is pure geometry, never a matter of the biome
+- line 1010: 2026-10-19: the Archonexus ruin is dropped because the Rust Cathedral is that at grand scale
+- line 1018: 2026-10-19: the derelict gene lab is an ordinary world mutator
+- line 1026: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
+- line 1032: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 1038: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
+- line 1046: 2026-10-19: the world-map mutators of other mods are remade as our own
+- line 1052: 2026-10-19: direct sun works on every sunlit map; any natural sand glares
+- line 1058: 2026-10-19: tree crowns cast full shade, shown by overlay, for anything 1.5 cells or larger
+- line 1064: 2026-10-19: with a good tree shade model, direct sun works the same everywhere on the day side
+- line 1070: 2026-10-19: on Ash'karr time of day is location; day and night worlds are not the target
+- line 1078: 2026-10-19: no biome-specific sun or heat; only shade geometry, parasols and roofs matter
+- line 1084: 2026-10-19: sun heat is 55 C everywhere by pure geometry, with no biome kind
+- line 1090: 2026-10-18: the world will get a full repaint later; the present one is for testing
+- line 1096: 2026-10-18: The world map wrongly looks all mountainous
+- line 1104: 2026-10-18: every biome gets its own world-map texture, distinct in colour and texture
+- line 1110: 2026-10-16: where it is always lit, plants never rest
+- line 1116: 2026-10-16: river colors join FlowWorks with the liquids of the world
+- line 1122: 2026-10-12: five painted regions stay for now, looked at again later
+- line 1130: 2026-10-09: Own landforms on the world map, own map makers per biome
+- line 1138: 2026-10-09: ore also comes from asteroids
+- line 1146: 2026-10-03: Wrecks near people are cleaned away within a few decades
+- line 1154: 2026-10-03: Wrecks persist in remote places, perfect for the Utinni
+- line 1162: 2026-10-01: the ship flies to a planet layer called sea floor
+- line 1168: 2026-10-01: no eclipses here; a dark rite is found in the deep
+- line 1174: 2026-09-29: the Deep Desert and the volcanic lands also roast you
+- line 1182: 2026-09-29: sun and shade follow geometry alone, no heat per biome
+- line 1188: 2026-09-27: the Dune Sea is a region, not a biome
+- line 1194: 2026-09-25: no significant ore veins to mine, except things like iron
+- line 1202: 2026-09-25: lots of wreckage everywhere, since this is a salvage game
+- line 1208: 2026-09-25: a land tile beside a sea takes that sea's shore
+- line 1214: 2026-09-20: The Fall Line is a major, clearly labelled world region
+- line 1222: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+- line 1230: 2026-09-20: the planet is painted once and for all
+- line 1238: 2026-09-20: the world may be remade as last step before first play
+- line 1244: 2026-09-18: a rule about the night side is dropped
+- line 1252: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
+- line 1258: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
+- line 1264: 2026-09-12: the player's settlement is named Zeddo's salvage yard
+- line 1270: 2026-09-09: load screens show realistic beauty shots of the planet from space
+- line 1276: 2026-09-08: the player starts among ruined ships and old megastructures
+- line 1282: 2026-09-07: world map biome pictures follow the plants the biome really has
+- line 1288: 2026-09-07: The region names on the world map are huge now
+- line 1296: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
+- line 1302: 2026-09-06: A colour gradient along the rivers would be cooler
+- line 1310: 2026-09-01: very high stations on repulsorlifts, in the style of Bespin
+- line 1316: 2026-08-30: two or three new dark landmarks for Ishko
+- line 1324: 2026-08-30: going underwater in vacsuits, just like space
+- line 1330: 2026-08-30: we simply must fill the seas
+- line 1336: 2026-08-23: the current map stands
+- line 1342: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
+- line 1348: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
+- line 1354: 2026-08-23: gear is required at the extremes
+- line 1362: 2026-08-23: the peoples adapt fully to the heat and cold
+- line 1370: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest
+- line 1376: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons
+- line 1382: 2026-08-22: shrink the meridian water bodies to about half
+- line 1388: 2026-08-12: the map changes at a click, without saving and loading
+- line 1394: 2026-08-12: maps improve after a landing with things players cannot build
+- line 1402: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 1416: 2026-08-12: whole structures and realistic craters printed on the map
+- line 1428: 2026-08-06: an old battlefield strewn with corpses and dropped gear
+- line 1434: date not recorded: Faction territory spreads more along roads than open desert
+- line 1442: date not recorded: A white lab rat falls from a ship
 
 ### 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
 
@@ -214,6 +236,38 @@ a card answer, 2026-12-24, 3:28 PM PST, `toolu_0173jzLxvqdRi2rChz1Ns1gy#3`; also
 (A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T194640Z-afdb.)
 
 typed, 2026-12-24, 11:46 AM PST, `S20261224T194640Z-afdb`; also in `the_story.md`
+
+### 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology
+
+> The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own).
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under S20261224T182438Z-b428.)
+
+typed, 2026-12-24, 10:24 AM PST, `S20261224T182438Z-b428`; also in `biome_rust_cathedral.md`, `cords_pipes_and_hoses.md`, `the_ship.md`
+
+### 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
+
+> [Image #7] There is lore about where geysers appear on this world, and it isn't "in every biome randomly." It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.
+
+typed, 2026-12-24, 10:02 AM PST, `S20261224T180249Z-333c`; also in `geysers_and_vents.md`, `biome_stillsand.md`
+
+### 2026-12-24: nothing rises in the dark on a tidally locked world
+
+About: It is not recorded which text he was correcting.
+
+> Rises in the dark? It's a tidally locked world!
+
+typed, 2026-12-24, 9:18 AM PST, `S20261224T171854Z-38a5`
+
+### 2026-12-24: winds point inward on average, with gusts and storms
+
+Asked: Wind direction, for the whole planet. No lore page says which way the wind blows. The wind study you ordered on Dec 22 finds that on the day side it blows toward the point under the sun. If that becomes lore, every dune walks sunward, and the kind of dune tells a crew how near the sun they are. Should the ground wind blow toward the sun?
+
+The options that he saw: (1) Yes, everywhere on the day side; (2) No, each map keeps its own direction; (3) Only in the dune country
+
+> The winds point inward on average but there are gusty variations and storms that change it temporarily.
+
+a card answer, 2026-12-24, 1:37 AM PST, `toolu_01Re267yzZqerw5rLbHbjMgW#4`; also in `weather_and_moving_sand.md`
 
 ### 2026-12-22: no morning or night here; now and then a new Watcher rises
 
@@ -685,6 +739,12 @@ About: He was speaking of how the seas look on the world map.
 
 as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 8:26 PM PST, `ledger:OWNER:1792898777162069168:ownerSaid`; also in `art_and_look.md`
 
+### 2026-10-24: Contagion-stained mountains are drawn as makers of water
+
+> Contagion-stained mountains (the only place we use Contagion) is particularly important, and to draw those as wet/water generators (about the only places that are, so important!)
+
+as a design page recorded it, 2026-10-24, 1:00 PM PST, `doc:infrastructure/state/items/CONTAGION_PEAKS_REDRAW_AS_RAIN_MAKERS.md:3.1`; also in `biome_contagion.md`, `art_and_look.md`
+
 ### 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
 
 About: He was answering on how the seas and mountains look on the world map.
@@ -851,6 +911,38 @@ as the ledger recorded it, on the ticket RIVER_COLOURS_DEPLOY_DARKER_WATER_AT_LA
 
 as the ledger recorded it, on the ticket UMBRA_SLIME_ROADS_VERIFY_FINALLY_DRAWN, 2026-10-20, 6:00 PM PST, `ledger:OWNER:1792544409019968917:byCard`; also in `biome_auroral_umbra.md`, `biome_gelatinous_slime.md`
 
+### 2026-10-20: The stars must not spin over a world that stands still
+
+About: The stars seen from the world map.
+
+> when you advance time in the planet view/worldmap, the Tidally Locked correctly shows the shadow as unmoving. But the stars still rotate around you as though the planet is spinning. Can we fix them too?
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY.md:3.1`; also in `art_and_look.md`
+
+### 2026-10-20: Take inspiration from other mods for the world map
+
+About: The mountains on the world map, which looked like farm fields.
+
+> Can we study the other worldmap graphics mods to see what they do and how they do it? Maybe we just need to get some inspiration.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_MOUNTAINS_REDRAW_PEAKS_NOT_FIELDS.md:3.2`; also in `art_and_look.md`
+
+### 2026-10-20: Mountains on the world map should look like mountains
+
+About: The mountains on the world map.
+
+> Mountains look ok, better than the sharp stamp from before, but now they are barely visible. Mountains dont look like mountains they look like farm fields or something. Any chance mountains could actually look like mountains?
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_MOUNTAINS_REDRAW_PEAKS_NOT_FIELDS.md:3.1`; also in `art_and_look.md`
+
+### 2026-10-20: The ancient highway shows as old broken asphalt
+
+About: The ancient highway on the world map.
+
+> old asphalt broken from long ago
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/RIVERS_ROADS_REDESIGN_WORTH_LOOKING_AT.md:6.1`; also in `art_and_look.md`
+
 ### 2026-10-20: roads go where they were before, for now
 
 > For now just replicate where we had roads before.
@@ -898,6 +990,14 @@ as the ledger recorded it, on the ticket STONE_BUILDSTATS_TUNE_GRANITE_GETS_RIVA
 > Rock types per tile, card 1 → Each biome names its stones; card 2 → basalt for volcanic biomes
 
 as the ledger recorded it, on the ticket BIOME_STONES_DESIGN_BASALT_JOINS_THE_BAND, 2026-10-19, 8:57 PM PST, `ledger:OWNER:1792468637708121344:byCard`; also in `biomes_overview.md`
+
+### 2026-10-19: Landmarks on the world map, and no Fog of War
+
+About: His answer by card on great landmarks of rock: option 1 was to plan them for the painting of the world.
+
+> (1) plus we should get rid of the Fog of War
+
+as a design page recorded it, 2026-10-19, 1:00 PM PST, `doc:infrastructure/state/items/closed/GEO_LANDMARKS_SKETCH_BEFORE_THE_PAINT_DRIES.md:3.1`
 
 ### 2026-10-19: shade is pure geometry, never a matter of the biome
 
@@ -993,6 +1093,14 @@ as the ledger recorded it, on the ticket DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES
 
 as the ledger recorded it, on the ticket WORLDMAP_REPAIR_LOST_BIOMES_ROCKY_TEXTURES, 2026-10-18, 11:19 PM PST, `ledger:OWNER:1792390767746511432:ownerSaid`
 
+### 2026-10-18: The world map wrongly looks all mountainous
+
+About: The world map after a change of its pictures.
+
+> made of mountainous terrain, unlike before
+
+as a design page recorded it, 2026-10-18, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLDMAP_REPAIR_LOST_BIOMES_ROCKY_TEXTURES.md:3.1`; also in `art_and_look.md`
+
 ### 2026-10-18: every biome gets its own world-map texture, distinct in colour and texture
 
 > Please make new world-map textures for ALL of our Biomes at this time. These are placeholder for now, to enable worldmap painting. We will refine them later. So simply read each of their descriptions and create something appropriate. Make each of them distinct from each other in color and texture. Then simply install them. I can review them in parallel, but do not block on me.
@@ -1019,6 +1127,14 @@ About: Said of Ashteeth, Ember Sink, Fall Line Barrens, a region at the Scald an
 
 as the ledger recorded it, on the ticket PAINTER_REGIONS_RETHINK_GHOSTS_MAY_HAUNT, 2026-10-12, 8:31 AM PST, `ledger:OWNER:1791819106596903855:ownerSaid`
 
+### 2026-10-09: Own landforms on the world map, own map makers per biome
+
+About: Special landforms and the way maps of each biome are made.
+
+> This is an exploratory branch of Inhabited that would use tilemap generators rather than Bridge injection. Then we made Baroque Biomes. So now I suppose this has two thrusts to it: 1) custom mutators/landforms per-tile modifier definitions we paint on the map (similar to parts of Inhabited) and 2) part of custom generators we ship with Baroque Biomes for each biome. And it was never developed deeply.
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:infrastructure/state/items/closed/MAP_LANDFORM_MUTATORS_DESIGN_1.md:3.1`; also in `biomes_overview.md`
+
 ### 2026-10-09: ore also comes from asteroids
 
 About: Said of the Star Wars materials.
@@ -1026,6 +1142,22 @@ About: Said of the Star Wars materials.
 > Also asteroid ore
 
 as the ledger recorded it, on the ticket CANON_MATERIALS_BUILD_1, 2026-10-09, 9:39 AM PST, `ledger:OWNER:1791563989778050191:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-10-03: Wrecks near people are cleaned away within a few decades
+
+About: Crashed ships that fall where people live or travel.
+
+> is cleaned off the surface within a few decades
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:387.1`; also in `technology_and_arms.md`
+
+### 2026-10-03: Wrecks persist in remote places, perfect for the Utinni
+
+About: Crashed ships in hostile places far from normal travel.
+
+> perfect for the Utinni to visit
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:386.1`; also in `technology_and_arms.md`
 
 ### 2026-10-01: the ship flies to a planet layer called sea floor
 
@@ -1079,6 +1211,30 @@ as the ledger recorded it, on the ticket SALVAGE_WRECKAGE_EVERYWHERE_1, 2026-09-
 
 as the ledger recorded it, on the ticket SEA_SHORE_TILE_MUTATOR_1, 2026-09-25, 10:16 AM PST, `ledger:OWNER:2026-09-25T17:16:22Z@27:ownerSaid`
 
+### 2026-09-20: The Fall Line is a major, clearly labelled world region
+
+About: The Fall Line on the world map.
+
+> …a major world region with beautiful clear label on worldmap.
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:367.1`
+
+### 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+
+About: The option he chose for the thin map of the Wastes: caves, junkyards, ruins, rich ground.
+
+> use what already exists, turned up
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:382.1`; also in `biome_wastes.md`
+
+### 2026-09-20: the planet is painted once and for all
+
+About: The painting of the biomes on the world map, when all biomes are in mods.
+
+> we will do the painting once and for all
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/RimMandrake/biome_mod_architecture.md:57.1`
+
 ### 2026-09-20: the world may be remade as last step before first play
 
 > it is pretty much assured that we will be remaking the world at some point once all the biome mods and content donor retirement issues are done. It's just very likely and we will handle that when the time comes after everything. I mean maybe not but it's ok if we do. We have the worldmap saved out and the gravship and the founders. Everything else can be regenerated. So don't stress too hard. Let's put that as the very last item to do before the official first play session so that you don't get too upset when we can't slowly migrate there.
@@ -1129,11 +1285,27 @@ as the ledger recorded it, on the ticket PLAYER_START_SITE_1, 2026-09-08, 9:46 P
 
 as the ledger recorded it, on the ticket WORLDMAP_BIOME_ICONS_REGEN_1, 2026-09-07, 9:36 PM PST, `ledger:events:2026-09-08T04:36:45Z@5617:ownerSaid`; also in `art_and_look.md`
 
+### 2026-09-07: The region names on the world map are huge now
+
+About: The names of regions on the world map.
+
+> the labels are now HUUUGE
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:369.1`; also in `art_and_look.md`
+
 ### 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
 
 > The closer the players get to any mountain ranges or overt vulcanism, the more frequently they encounter steam geysers. They are NOT uniformly distributed around the planet. They should radially decay away from mountains until they stop completely before you get to the terminator. We also need to think about the different other vent types out there and where they go... that's a whole review for the worldmap, make a ticket for all vapor/smoke/gas emitters on the map
 
 as the ledger recorded it, on the ticket VAPOR_EMITTER_PLACEMENT_1, 2026-09-06, 5:20 PM PST, `ledger:events:2026-09-07T00:20:23Z@5327:ownerSaid`; also in `geysers_and_vents.md`
+
+### 2026-09-06: A colour gradient along the rivers would be cooler
+
+About: The colours of the rivers on the world map.
+
+> It would be even cooler if we could add a gradient to it
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_RIVER_COLORS_1.md:37.1`; also in `art_and_look.md`
 
 ### 2026-09-01: very high stations on repulsorlifts, in the style of Bespin
 
@@ -1252,3 +1424,25 @@ typed, 2026-08-12, 1:25 AM PST, `typed:windows:1786523129397`; also in `factions
 (A piece of a longer message; the whole stands in `whole_messages.md` under typed:windows:1786518953378.)
 
 typed, 2026-08-12, 12:15 AM PST, `typed:windows:1786518953378`
+
+### 2026-08-06: an old battlefield strewn with corpses and dropped gear
+
+> old battlefield strewn with dead corpses + dropped gear
+
+as a design page recorded it, 2026-08-06, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:879.2`; also in `art_and_look.md`
+
+### date not recorded: Faction territory spreads more along roads than open desert
+
+About: The territories of the factions on the world map.
+
+> bleed more along roads than into open desert
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/TERRITORY_ROAD_WEIGHTED_SCALE_1.md:59.1`; also in `factions.md`
+
+### date not recorded: A white lab rat falls from a ship
+
+About: What falls to the world from ships.
+
+> actual terrestrial rats might be fun to fall from a ship as a white lab rat. That is all. So keep it.
+
+as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:311.1`; also in `creatures.md`

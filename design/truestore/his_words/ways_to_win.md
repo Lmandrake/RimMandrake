@@ -1,6 +1,6 @@
 # His own words: The ways to win, and the ways off the planet
 
-13 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+14 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
 
@@ -105,6 +105,16 @@ About: His pick on whether an answer about the Gate is written down.
 > No answer exists anywhere
 
 as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:TheGate/ANSWERS:14.0`
+
+### 2026-12-23: give the Empire the ship: they keep it, you live on
+
+Asked: FACTIONS. You said everyone has a price, and the Empire's price is your ship. The ship is also your home and the heart of the campaign. What happens if you really hand the ship to the Empire?
+
+The options that he saw: (1) You can steal it back; (2) The game ends there; (3) They take part of it; (4) They keep it; you go on
+
+> They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.
+
+a card answer, 2026-12-23, 10:51 AM PST, `toolu_017fSddfrsR983VpXQR3GsPn#1`; also in `factions.md`, `the_ship.md`
 
 ### 2026-12-01: when the Empire breaks into the War Lab, the crew can enter
 

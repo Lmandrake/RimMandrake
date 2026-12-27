@@ -1,6 +1,6 @@
 # His own words: The Auroral Umbra
 
-6 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+8 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
 
@@ -33,6 +33,22 @@ as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026
 > How should this frozen biome be settled? → Back to Umbra, dark: totally dark except for the aurora; call it the Auroral Umbra; precipitation from the original concept sheet's phase ruling
 
 as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026-10-19, 9:14 PM PST, `ledger:OWNER:1792469659376786222:byCard`
+
+### 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+
+About: He was answering whether the propane country has a two-biome structure.
+
+> No. There is body of liquid called the propane lake. Then there was an alpha biome called propane lakes that we are redoing. That's not. No change. Just confusing words.
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md:9.1`; also in `biome_the_chill.md`
+
+### 2026-09-06: the Burners are stronger here and their fire is almost required
+
+About: He was speaking of the blue-fire creatures called Burners in the propane lakes country.
+
+> yet more powerful here and almost required
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_propane_lakes.md:125.1`; also in `creatures.md`
 
 ### 2026-08-30: yes to the frozen flesh dungeon of the Assailants
 

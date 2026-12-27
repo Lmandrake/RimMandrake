@@ -1,6 +1,6 @@
 # His own words: The Miasma
 
-15 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+19 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-22: Miasma: the sea surges on every map, inland too
 
@@ -92,6 +92,14 @@ About: This is the answer on what leads life in the Miasma.
 
 as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:Miasma/WORDS:15.0`
 
+### 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
+
+About: The experience line of the Miasma, picked by card.
+
+> A stinking, beautiful nursery where the sea dumps everything. Rot is power, and every surge brings orphans.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/designer_codex_2026-11-09/Miasma/QUESTIONS.md:3.1`
+
 ### 2026-10-16: the salt line of the Miasma stays a water source
 
 > OQ-13 miasma salt-line → stays a water source, as today
@@ -112,6 +120,14 @@ About: Said of the pictures of the braskeen.
 
 as the ledger recorded it, on the ticket BRASKEEN_REDRAW_VARIATIONS_ON_E, 2026-10-16, 5:16 AM PST, `ledger:OWNER:1792152984503921757:ownerSaid`; also in `art_and_look.md`
 
+### 2026-10-08: the silk moth is ours and is named Liliana
+
+About: He was speaking of the wingless silk moth called aaroxis dendoria.
+
+> RimMandrake tier, not SW. … Rename it Liliana.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:122.1`; also in `creatures.md`
+
 ### 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
 
 > That rotting bed could also be used to corpse dispose as well... and produce skulls and bones!
@@ -131,3 +147,19 @@ About: He speaks of the rainbow blooms of the Miasma.
 > VERY beautiful and hopeful
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:Miasma/WORDS:12.0`
+
+### 2026-09-18: the island seat is a prison colony for violent offenders
+
+About: He was speaking of Bitterleaf, a settlement on a Miasma island in the Grey Sea with no land route.
+
+> Island exception, AND it's kind of a prison colony where they try to reform violent offenders
+
+as a design page recorded it, 2026-09-18, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:561.1`; also in `factions.md`
+
+### date not recorded: Many strange pens, pits, aquariums and large bottles
+
+About: The pantry of dangerous foods.
+
+> many strange pens, pits, aquariums, large bottles…
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/MIASMA_ROTTING_BED_CUISINE_1.md:12.1`; also in `trade_fuel_and_water.md`

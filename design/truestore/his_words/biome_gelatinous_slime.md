@@ -1,6 +1,37 @@
 # His own words: The Gelatinous Slime
 
-22 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+26 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 36: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 44: 2026-12-22: the nine slime animals are approved
+- line 52: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
+- line 62: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
+- line 72: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 84: 2026-11-22: the Slime's draw is both the raw slime cure and pit
+- line 92: 2026-11-20: the Slime's signature is the contact film, not the gene journey
+- line 102: 2026-11-10: a thrown slime chunk makes its victims struggle at once
+- line 112: 2026-11-10: a person grown back learns the truth, grieves and moves on
+- line 122: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
+- line 130: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
+- line 136: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 144: 2026-10-17: people drink slime under the same rules as eating rotten food
+- line 152: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
+- line 158: 2026-10-16: natural slime is also slippery
+- line 164: 2026-10-02: Pomp's rite of joining water spreads one wound over several
+- line 170: 2026-10-02: resurrection from the last touch of the slime
+- line 176: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 182: 2026-09-24: Yes to visitors standing on a slime map from the start
+- line 190: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 196: 2026-09-20: A creature that gets larger as it eats
+- line 204: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
+- line 210: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 218: date not recorded: The great slime swallows pawns of nearly any size whole
+- line 226: date not recorded: a thrown piece of slime is a terrible bomb
+- line 234: date not recorded: those who come back from the slime may not be the same
 
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 
@@ -148,6 +179,28 @@ as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026
 
 as the ledger recorded it, on the ticket GELATINOUSSLIME_SCORING_SITTING_1, 2026-10-02, 2:46 PM PST, `ledger:OWNER:1790977575993603898:ownerSaid`; also in `deep_history.md`, `technology_and_arms.md`
 
+### 2026-09-24: Yes to visitors standing on a slime map from the start
+
+About: His yes to an offer that a new map of the slime biome starts with three to five visiting beasts from neighbouring lands, already turning to slime.
+
+> Yes, I think that's a good idea.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/GELATINOUSSLIME_RM_MOD_BUILD_1.md:205.1`; also in `creatures.md`
+
+### 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+
+> The gelatinous slime mod should focus on green, the rot has white, and the contagion has red.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/RimMandrake/flowworks_liquid_matrix.md:102.1`; also in `biome_the_rot.md`, `biome_contagion.md`
+
+### 2026-09-20: A creature that gets larger as it eats
+
+About: The titanic green slime.
+
+> Is it possible to have a creature that gets larger as it eats?
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:149.1`; also in `creatures.md`
+
 ### 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
 
 > This feels like it should be made into a RimMandrake-level mod: the Gelatinous Slime Biome (with full credit to inspiration from Alpha Biomes). Creates the Biome, the strange relationship to genetic archiving, the machine that allows a player to select a target gene, identify it, extract some slime and inject it into their body, collapse into coma and then... turn into slime unless they have a friend nearby to administer the slime antidote in time. Make sure we pull everything in that belongs here, but nothing more.
@@ -161,6 +214,14 @@ About: Asked how large the six vaults are, and what stands at the vault that the
 > 325x325; New organic landmark
 
 as the ledger recorded it, on the ticket VAULT_DUNGEON_BUILD_1, 2026-09-01, 3:37 PM PST, `ledger:events:2026-09-01T22:37:11Z@3622:ownerSaid`; also in `the_story.md`
+
+### date not recorded: The great slime swallows pawns of nearly any size whole
+
+About: The titanic slime.
+
+> swallow pawns whole of nearly any size
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/TITANOSLIME_SLIME_BIOME_1.md:55.1`; also in `creatures.md`
 
 ### date not recorded: a thrown piece of slime is a terrible bomb
 

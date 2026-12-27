@@ -1,36 +1,59 @@
 # His own words: The Long Shade
 
-25 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+28 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 35: 2026-12-23: the mod alone gets a plain dead hauler
-- line 43: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
-- line 53: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
-- line 65: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
-- line 75: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
-- line 85: 2026-11-10: the colony may negotiate with the clan to keep the crawler
-- line 95: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
-- line 105: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
-- line 113: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
-- line 119: 2026-09-29: some shady spots may not be natural
-- line 127: 2026-09-29: strict dashing animals and a more interesting shade
-- line 135: 2026-09-29: the tazzok should be more red
-- line 143: 2026-09-29: the vrekka should be a bit darker
-- line 151: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 159: 2026-09-29: the maidenbloom is tinted a little greener
-- line 167: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
-- line 175: 2026-09-29: leave the belief idea of the Long Shade for now
-- line 183: 2026-09-29: no sundial line and no farm on the horizon
-- line 191: 2026-09-29: the sound of heat follows the camera
-- line 197: 2026-09-29: the Long Shade has a perpetual golden sunset
-- line 203: 2026-09-29: sun and shade follow geometry alone, no heat per biome
-- line 209: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
-- line 215: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 223: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 231: date not recorded: parasols, shade tents and shield generators cast real shade
+- line 38: 2026-12-23: only a thirsty young sarlacc swallows people
+- line 48: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
+- line 58: 2026-12-23: the mod alone gets a plain dead hauler
+- line 66: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
+- line 76: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+- line 86: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
+- line 98: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
+- line 108: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
+- line 118: 2026-11-10: the colony may negotiate with the clan to keep the crawler
+- line 128: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
+- line 138: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 146: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
+- line 152: 2026-09-29: some shady spots may not be natural
+- line 160: 2026-09-29: strict dashing animals and a more interesting shade
+- line 168: 2026-09-29: the tazzok should be more red
+- line 176: 2026-09-29: the vrekka should be a bit darker
+- line 184: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 192: 2026-09-29: the maidenbloom is tinted a little greener
+- line 200: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
+- line 208: 2026-09-29: leave the belief idea of the Long Shade for now
+- line 216: 2026-09-29: no sundial line and no farm on the horizon
+- line 224: 2026-09-29: the sound of heat follows the camera
+- line 230: 2026-09-29: the Long Shade has a perpetual golden sunset
+- line 236: 2026-09-29: sun and shade follow geometry alone, no heat per biome
+- line 242: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
+- line 248: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 256: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 264: date not recorded: parasols, shade tents and shield generators cast real shade
+
+### 2026-12-23: only a thirsty young sarlacc swallows people
+
+Asked: BESTIARY. You ruled that the great sand worm of the Long Shade, now named the gulloth, is the young sarlacc. Today it eats small animals and leaves people alone unless provoked. The Devourer, which you chose as the young one's model, swallows a person whole. Does the young sarlacc take people?
+
+> He picked: Only a thirsty one
+
+The option "Only a thirsty one" said: A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.
+
+a card answer, 2026-12-23, 2:06 PM PST, `toolu_01JLG9iJYCLYBZ9jCq8GL58P#2`; also in `creatures.md`
+
+### 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
+
+Asked: LONG SHADE build. In your campaign a huge dead sandcrawler lies at the end of a wreck road, and it is the best shade on the map. Jawas later come back for it and bargain. The Long Shade mod also ships alone, without Star Wars, and there it has no such wreck at all. Should it get its own plain version?
+
+> He picked: Yes, a plain hauler
+
+The option "Yes, a plain hauler" said: A dead hauler of the same size with no Star Wars name; any friendly people may come to bargain for it. The campaign swaps in the sandcrawler and the Jawas. Why: the best scene of the mod then works everywhere.
+
+a card answer, 2026-12-23, 12:01 PM PST, `toolu_014sv5UAK1KLNF72dHsX8eQe#3`; also in `the_game.md`
 
 ### 2026-12-23: the mod alone gets a plain dead hauler
 
@@ -39,6 +62,16 @@ About: His pick on the wreck of the Long Shade: the campaign swaps in the sandcr
 > Yes, a plain hauler
 
 as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:LongShade/ANSWERS:4.0`; also in `the_story.md`
+
+### 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
+
+Asked: LONG SHADE (seventh build): a hot land under a low sun, where safety is the long shadows. Desert animals could dash from shadow to shadow at all times, or only when the sun would really hurt them. Do they dash by habit?
+
+> He picked: Yes, by habit
+
+The option "Yes, by habit" said: Why: the land teaches its own rule by showing it. Buys: movement you notice at once, with distance set by body size. Costs: animals dash even when it is not needed. Recommended: a new player learns to use shade by watching.
+
+a card answer, 2026-12-23, 10:38 AM PST, `toolu_01XX36jV8DJuvo47rZMUj4Wh#3`; also in `creatures.md`
 
 ### 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
 

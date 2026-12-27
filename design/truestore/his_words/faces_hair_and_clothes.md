@@ -1,90 +1,103 @@
 # His own words: faces hair and clothes
 
-79 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+92 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 89: 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
-- line 99: 2026-12-26: the first painted people in the game: faces, bodies, clothes, the Jawa; a lost ear or eye must show
-- line 105: 2026-12-26: clothing and hair show what they went through, faces show mood; wet, dusty, blown by wind
-- line 111: 2026-12-26: look at many Rhodians, Star Wars humans and Jawa before painting faces
-- line 117: 2026-12-26: hair and clothes that flap, look dishevelled or tidy, with a small effect on mood
-- line 125: 2026-12-26: hair that shows battle, wind, calm and wet; discuss the design first
-- line 131: 2026-12-26: human hair and beards are vital; no goofy ones from the game
-- line 137: 2026-12-26: facial animation is still a worthwhile goal, but pretty far off
-- line 145: 2026-12-26: faces rubbery, eyes wrong, cartoon eyes silly; moving ears are liked
-- line 151: 2026-12-26: show little tools and animations while people cook, craft or work
-- line 157: 2026-12-26: the bodies need to be redone as well, to suit the heads
-- line 165: 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on
-- line 171: 2026-12-25: the Rakatan face will be extremely challenging and important
-- line 177: 2026-12-25: prove the face methods on a few races first, humans included
-- line 183: 2026-12-25: the original Star Wars races already had parts that could be customised
-- line 189: 2026-12-25: facial animation and the repainting of the races become one work
-- line 195: 2026-12-25: each alien must look distinct from others of its species
-- line 201: 2026-12-25: the new faces do not support all asked methods of animation
-- line 207: 2026-12-25: each race's head needs separate parts to customise a character
-- line 213: 2026-12-25: the Ugnaught is shown with a beard that does not match
-- line 219: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
-- line 227: 2026-12-25: the Star Wars faces have permanent expressions; how can they be animated?
-- line 233: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
-- line 239: 2026-12-23: the eyes tell the truth, feelings included
-- line 247: 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
-- line 257: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
-- line 265: 2026-12-22: a hood removes the Jawa daylight mood penalty
-- line 275: 2026-12-18: the Tusken's face is the mask; never unmasked
-- line 283: 2026-12-18: the Tribes look and sound like canon Tusken
-- line 291: 2026-12-18: players may never unmask the Tusken Raiders
-- line 297: 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
-- line 305: 2026-12-05: the redraw of the alien species heads goes on again
-- line 315: 2026-12-04: the redraw of the alien heads and the Togruta's taller montrals stays paused
-- line 325: 2026-12-02: detailed eyes on the heads are uncertain; experiments with facial animation come first
-- line 333: 2026-12-02: strange alien heads with aligned facial animation could be stunning
-- line 339: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
-- line 347: 2026-10-21: our Jawa and the Gamorrean stay off the old face mod's skip list
-- line 355: 2026-10-20: the Ortolan's side-view ear is repainted shorter
-- line 361: 2026-10-20: centre a head on its skull, ignoring horns and ears
-- line 367: 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
-- line 373: 2026-10-16: deepfire lacquer goes on by order or right click at the press
-- line 379: 2026-10-16: every colonist has a strange lacquer command, not so good
-- line 385: 2026-10-10: the face mods stay for now, perhaps we make our own
-- line 391: 2026-10-06: the pictures of the peoples are approved
-- line 397: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
-- line 405: 2026-09-25: a Jawa is never seen without a hood
-- line 411: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
-- line 417: 2026-09-15: cosmetic genes need his permission because they may break animated faces
-- line 423: 2026-09-15: a canon library of our Star Wars races guides how they look
-- line 429: 2026-09-12: facial animation is protected and RunAndGun stays for now
-- line 437: 2026-09-08: own desert-wrap art is made and given to our races
-- line 445: 2026-09-02: drop the boring headbands
-- line 451: 2026-08-11: the glow of the Jawa eyes must more than double
-- line 457: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
-- line 463: 2026-08-11: Hutt eyes should be twice as large
-- line 469: 2026-08-11: the Gamorreans do not look great, and the Hutts have eyelashes
-- line 475: 2026-08-11: the eyes look great
-- line 483: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 489: 2026-08-11: the eyes are maybe half again too large
-- line 497: 2026-08-11: the pulse is too subtle and the eyes too large
-- line 505: 2026-08-11: a real blink rather than just a pulse
-- line 513: 2026-08-11: glowing eyes must be eyes, not broad orange light
-- line 521: 2026-08-11: Jawa eyes should really shine and maybe pulse
-- line 527: 2026-08-11: yes to glowing, pulsing Jawa eyes
-- line 535: 2026-08-11: try slit eyes without animation
-- line 543: 2026-08-11: Jawa eyes must glow, brighter at the centre
-- line 551: 2026-08-11: the Hutts do not look good yet
-- line 559: 2026-08-11: brightly coloured eyes with vertical slits
-- line 567: 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
-- line 577: 2026-08-11: Gamorreans need big jowls; their body shapes are cool
-- line 583: 2026-08-11: no blue cowboy hats; the Gand and the Hutts
-- line 591: 2026-08-11: which alien races look right, and the Gand's wrong eyes
-- line 599: 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
-- line 607: 2026-08-10: Jawa heads must not have horns or eye-stalks
-- line 615: 2026-08-10: eye colours are picked at random from several
-- line 621: 2026-08-10: Jawas are male, ink-black, with yellow, orange or amber eyes
-- line 631: 2026-08-10: the Jawas look correct and the humans animate
-- line 639: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
-- line 647: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
+- line 102: 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
+- line 112: 2026-12-26: the first painted people in the game: faces, bodies, clothes, the Jawa; a lost ear or eye must show
+- line 118: 2026-12-26: clothing and hair show what they went through, faces show mood; wet, dusty, blown by wind
+- line 124: 2026-12-26: look at many Rhodians, Star Wars humans and Jawa before painting faces
+- line 130: 2026-12-26: hair and clothes that flap, look dishevelled or tidy, with a small effect on mood
+- line 138: 2026-12-26: hair that shows battle, wind, calm and wet; discuss the design first
+- line 144: 2026-12-26: human hair and beards are vital; no goofy ones from the game
+- line 150: 2026-12-26: facial animation is still a worthwhile goal, but pretty far off
+- line 158: 2026-12-26: faces rubbery, eyes wrong, cartoon eyes silly; moving ears are liked
+- line 164: 2026-12-26: show little tools and animations while people cook, craft or work
+- line 170: 2026-12-26: the bodies need to be redone as well, to suit the heads
+- line 178: 2026-12-25: the human head pictures were embarrassing; only facial animation work goes on
+- line 184: 2026-12-25: the Rakatan face will be extremely challenging and important
+- line 190: 2026-12-25: prove the face methods on a few races first, humans included
+- line 196: 2026-12-25: the original Star Wars races already had parts that could be customised
+- line 202: 2026-12-25: facial animation and the repainting of the races become one work
+- line 208: 2026-12-25: each alien must look distinct from others of its species
+- line 214: 2026-12-25: the new faces do not support all asked methods of animation
+- line 220: 2026-12-25: each race's head needs separate parts to customise a character
+- line 226: 2026-12-25: the Ugnaught is shown with a beard that does not match
+- line 232: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
+- line 240: 2026-12-25: the Star Wars faces have permanent expressions; how can they be animated?
+- line 246: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
+- line 252: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
+- line 258: 2026-12-23: the eyes tell the truth, feelings included
+- line 266: 2026-12-23: Jawas are at home in the sun while robed
+- line 276: 2026-12-23: the old face mods leave now
+- line 286: 2026-12-23: Jawa eye lights are protective gems and move only like goggles
+- line 296: 2026-12-23: faces remember wounds and tiredness, for a while and for life
+- line 306: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
+- line 316: 2026-12-23: humans get new heads, hair, mustache, beard and makeup
+- line 326: 2026-12-23: eyes tell the truth about what somebody has in mind
+- line 336: 2026-12-23: faces in three styles: realistic, bigger eyes and mouths, whole head
+- line 348: 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
+- line 358: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+- line 366: 2026-12-22: a hood removes the Jawa daylight mood penalty
+- line 376: 2026-12-18: the Tusken's face is the mask; never unmasked
+- line 384: 2026-12-18: the Tribes look and sound like canon Tusken
+- line 392: 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
+- line 400: 2026-12-05: the redraw of the alien species heads goes on again
+- line 410: 2026-12-04: the redraw of the alien heads and the Togruta's taller montrals stays paused
+- line 420: 2026-12-02: detailed eyes on the heads are uncertain; experiments with facial animation come first
+- line 428: 2026-12-02: strange alien heads with aligned facial animation could be stunning
+- line 434: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
+- line 442: 2026-10-21: our Jawa and the Gamorrean stay off the old face mod's skip list
+- line 450: 2026-10-20: the Ortolan's side-view ear is repainted shorter
+- line 456: 2026-10-20: centre a head on its skull, ignoring horns and ears
+- line 462: 2026-10-20: Draw head parts into the head, if attached parts bring trouble
+- line 470: 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
+- line 476: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 482: 2026-10-16: every colonist has a strange lacquer command, not so good
+- line 488: 2026-10-10: the face mods stay for now, perhaps we make our own
+- line 494: 2026-10-06: the pictures of the peoples are approved
+- line 500: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+- line 508: 2026-09-25: A Jawa is never seen without a hood
+- line 514: 2026-09-25: Deepfire on personal objects lights a sphere around the wearer
+- line 522: 2026-09-25: a Jawa is never seen without a hood
+- line 528: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+- line 534: 2026-09-15: cosmetic genes need his permission because they may break animated faces
+- line 540: 2026-09-15: a canon library of our Star Wars races guides how they look
+- line 546: 2026-09-12: facial animation is protected and RunAndGun stays for now
+- line 554: 2026-09-08: own desert-wrap art is made and given to our races
+- line 562: 2026-09-02: drop the boring headbands
+- line 568: 2026-08-21: The Cerean hair items are closed for good
+- line 574: 2026-08-15: the Yoder Force Gremlin should have no hair, a version 2 fix
+- line 582: 2026-08-11: the glow of the Jawa eyes must more than double
+- line 588: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
+- line 594: 2026-08-11: Hutt eyes should be twice as large
+- line 600: 2026-08-11: the Gamorreans do not look great, and the Hutts have eyelashes
+- line 606: 2026-08-11: the eyes look great
+- line 614: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 620: 2026-08-11: the eyes are maybe half again too large
+- line 628: 2026-08-11: the pulse is too subtle and the eyes too large
+- line 636: 2026-08-11: a real blink rather than just a pulse
+- line 644: 2026-08-11: glowing eyes must be eyes, not broad orange light
+- line 652: 2026-08-11: Jawa eyes should really shine and maybe pulse
+- line 658: 2026-08-11: yes to glowing, pulsing Jawa eyes
+- line 666: 2026-08-11: try slit eyes without animation
+- line 674: 2026-08-11: Jawa eyes must glow, brighter at the centre
+- line 682: 2026-08-11: the Hutts do not look good yet
+- line 690: 2026-08-11: brightly coloured eyes with vertical slits
+- line 698: 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
+- line 708: 2026-08-11: Gamorreans need big jowls; their body shapes are cool
+- line 714: 2026-08-11: no blue cowboy hats; the Gand and the Hutts
+- line 722: 2026-08-11: which alien races look right, and the Gand's wrong eyes
+- line 730: 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
+- line 738: 2026-08-10: Jawa heads must not have horns or eye-stalks
+- line 746: 2026-08-10: eye colours are picked at random from several
+- line 752: 2026-08-10: Jawas are male, ink-black, with yellow, orange or amber eyes
+- line 762: 2026-08-10: the Jawas look correct and the humans animate
+- line 770: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
+- line 778: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
 
 ### 2026-12-26: clothes with the thick black outline: paint the game's own, a program for the rest
 
@@ -236,6 +249,12 @@ typed, 2026-12-25, 6:40 PM PST, `S20261226T024027Z-6fbc`
 
 typed, 2026-12-25, 12:47 PM PST, `S20261225T204705Z-8556`; also in `jawa_clan.md`, `technology_and_arms.md`
 
+### 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
+
+> Then I walked right over the light-pipe nub and they didn't even flinch. Only some of them are reacting and others are not. Apparently they are plants? I cannot attack them, but I can mark them "cut plant." I love how deadly the heat is though. The game needs to have excellent options for heat resistant clothing, there are notes in our materials for building different technologies for these from the different factions at different competence levels, in the tech area. I LOVE the animations for the sand swimmers so far. Anything else I need to do here right now?
+
+typed, 2026-12-24, 9:54 AM PST, `S20261224T175430Z-3945`; also in `biome_stillsand.md`, `technology_and_arms.md`, `creatures.md`
+
 ### 2026-12-23: the eyes tell the truth, feelings included
 
 About: His pick on what a face tells you: never wrong; lying comes later, if ever.
@@ -243,6 +262,88 @@ About: His pick on what a face tells you: never wrong; lying comes later, if eve
 > Eyes tell the truth
 
 as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:Faces/ANSWERS:7.0`
+
+### 2026-12-23: Jawas are at home in the sun while robed
+
+Asked: STILLSAND. Your design says a Jawa can "stroll out into heat that drops a human". In today's game the reverse is true: a small body heats faster, so a Jawa falls in open sun after about 11 hours, and a human after about 13. Should Jawas be at home in the sun?
+
+> He picked: Yes, while robed
+
+The option "Yes, while robed" said: Why: the robe and hood do the work. Buys: a reason to keep them dressed, and danger when a robe is lost. Costs: you must watch clothing.
+
+a card answer, 2026-12-23, 11:43 AM PST, `toolu_01NzfSZ71CLijQS7PDXaaPJy#3`; also in `biome_stillsand.md`, `jawa_clan.md`
+
+### 2026-12-23: the old face mods leave now
+
+Asked: LIVING FACES. Ten old face mods are in your game, and you asked to keep them until we have our own. Two face systems on one person would draw two faces. When do the old ones leave?
+
+> He picked: Now
+
+The option "Now" said: Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.
+
+a card answer, 2026-12-23, 10:38 AM PST, `toolu_01XX36jV8DJuvo47rZMUj4Wh#2`; also in `the_game.md`
+
+### 2026-12-23: Jawa eye lights are protective gems and move only like goggles
+
+Asked: LIVING FACES. A Jawa has no face, only two steady lights in a dark hood. You settled that glow in August after four tries. Your clan is what you watch most. How much may those two lights move?
+
+The options that he saw: (1) Never blink, but look; (2) They blink; (3) Leave them alone; (4) The hood acts too
+
+> The glowing lights are actually gems put in front of their eyes to protect from the sun for their light sensitive eyes. So they should respect that goggle like nature. Only what goggles do
+
+a card answer, 2026-12-23, 10:38 AM PST, `toolu_01XX36jV8DJuvo47rZMUj4Wh#1`; also in `jawa_clan.md`
+
+### 2026-12-23: faces remember wounds and tiredness, for a while and for life
+
+Asked: LIVING FACES. A face could carry what happened to its owner: a lost eye, a cheek swollen from a fist fight, the bags of a sleepless week. How long do faces remember?
+
+The options that he saw: (1) For a while [Why: you see who had a bad week. A lost eye stays shut, a beaten face swells, then it heals. Costs: about four shared overlay pictures, placed on each head. Recommended: much life for little art.]; (2) For life [Why: old wounds become scars and the crew ages before you. Buys: attachment to old hands. Costs: more art, and marks pile up until a face is hard to read.]; (3) Only the lost eye [Why: the one wound where a living eye is plainly wrong. Buys: honesty for the least work. Costs: a person beaten half to death still looks fresh.]; (4) For a while, machines too [Why: a droid shows one dead lamp, or a flicker after a bad repair. Buys: your repair shop shows its work. Costs: it ties this build to the droid mod, built at the same time.]
+
+> All these options.
+
+a card answer, 2026-12-23, 10:25 AM PST, `toolu_01VbX7QtNCZC7cDQyRUyT57o#4`
+
+### 2026-12-23: droid and mechanoid lamps vary by style; explore many live
+
+Asked: LIVING FACES. Droids and killing machines have lamps for eyes. A lamp can change in rhythm, brightness and colour, and it is easier to see from afar than any mouth. What should the lamps say?
+
+The options that he saw: (1) Rhythm speaks; (2) One colour code; (3) Own habits per model; (4) Quiet, with loud moments
+
+> We are going to need to explore here with live looks. And it should vary between droid styles and mechanoids etc. so develop many and let’s explore.
+
+a card answer, 2026-12-23, 10:25 AM PST, `toolu_01VbX7QtNCZC7cDQyRUyT57o#3`; also in `droids.md`, `technology_and_arms.md`
+
+### 2026-12-23: humans get new heads, hair, mustache, beard and makeup
+
+Asked: LIVING FACES. When the old face mods go, humans fall back to the game's flat cartoon heads. They will stand beside your realistic painted aliens. 26 of our 70 alien kinds also use human-shaped heads. What should humans look like?
+
+The options that he saw: (1) Painted, same outline; (2) Game heads, living eyes; (3) The old mods' look, our art; (4) Paint heads and hair
+
+> Everything. New heads. Hair. Mustache. Beard. Makeup. Let’s really do this.
+
+a card answer, 2026-12-23, 10:25 AM PST, `toolu_01VbX7QtNCZC7cDQyRUyT57o#2`; also in `art_and_look.md`
+
+### 2026-12-23: eyes tell the truth about what somebody has in mind
+
+Asked: LIVING FACES. A face can be decoration, or it can carry true information about what somebody wants, fears or is about to do. This decides what drives every eye, stalk and lamp in the game. What should a face tell you?
+
+> He picked: Eyes tell the truth
+
+The option "Eyes tell the truth" said: Why: everyone looks at what they really have in mind. Buys: you see a thief eye your crate, or a raider pick a target. Costs: it must never be wrong, or trust is lost. Recommended: it makes faces useful; feelings are included.
+
+a card answer, 2026-12-23, 10:25 AM PST, `toolu_01VbX7QtNCZC7cDQyRUyT57o#1`
+
+### 2026-12-23: faces in three styles: realistic, bigger eyes and mouths, whole head
+
+Asked: LIVING FACES (sixth build). On a normal screen a whole head is about 29 dots high, and an eye about 4 wide. A true-size blink is nearly invisible in normal play. How much should faces exaggerate so that you notice them?
+
+The options that he saw: (1) The whole head acts; (2) True to life; (3) Bigger eyes and mouths; (4) Small signs beside the head
+
+> We need to develop three solutions side by side so players can choose which works for them. One for realism. One with bigger eyes and mouths. And one that involves the whole face more in the read. Then judge and cross inform.
+
+The option "Bigger eyes and mouths" said: Why: it is how the old face mods read from afar. Buys: clear feelings. Costs: it breaks the realistic head paintings, and every head needs repainting.
+
+a card answer, 2026-12-23, 10:17 AM PST, `toolu_01N6morVz7CGY2fZ9UvV9F1s#4`; also in `art_and_look.md`
 
 ### 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
 
@@ -287,12 +388,6 @@ About: His answer on the look and the sound of the Deep Desert Tribes.
 > Look up the canon! There's plentiful sources online for the staves, ion weaponry, blasters, specialized robes, and distinctive facial helmets they use to survive the intense desert heat and survive. They are also known for their incredibly distinctive sounds like an inhale-based roar. There should be some existing equipment donor-added from the Star Wars mods we have access to to further inspire you. Read the canon lore as well, that's very important for this work, and fuse it with our guiding documents. Ask clarifying questions as we go.
 
 as a design page recorded it, 2026-12-18, 12:00 PM PST, `concept:Pyrelands/WORDS:13.0`; also in `factions.md`, `sound.md`
-
-### 2026-12-18: players may never unmask the Tusken Raiders
-
-> Do not allow the players to unmask the Tusken Raiders at all
-
-as a design page recorded it, 2026-12-18, 12:00 PM PST, `concept:Faces/WORDS:33.0`; also in `factions.md`
 
 ### 2026-12-11: tar smoke too black, soot looks like mud, ash vanishes too fast
 
@@ -364,6 +459,14 @@ as the ledger recorded it, on the ticket ORTOLAN_SIDE_EAR_REDRAW_OUTGROWS_ITS_CA
 
 as the ledger recorded it, on the ticket HEADS_REMEASURE_ON_SKULL_NOT_EAR_TIPS, 2026-10-20, 5:22 PM PST, `ledger:OWNER:1792542140899628916:ownerSaid`; also in `art_and_look.md`
 
+### 2026-10-20: Draw head parts into the head, if attached parts bring trouble
+
+About: Whether the parts that shape a head's outline are painted in or attached.
+
+> perhaps it merely allows them to overlap the body, but likely creates more issues later if avoidable. If so, let's just draw them
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/FACE_ART_DESIGN_ALIGNING_EARS_AND_HELMETS.md:10.1`; also in `art_and_look.md`
+
 ### 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
 
 > Gand/Chadra-Fan → keep, explain in description; Nelvaanian → remove the slow-witted gene; heads → yes, show me each head first
@@ -401,6 +504,20 @@ About: The ticket is the dive maps of the seas.
 > There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space suits are well known. Locals make their own. Vary them along that axis. Cheap tier, moderate tier, then delux set (all the way to space).
 
 as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 4:47 PM PST, `ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid`; also in `technology_and_arms.md`, `biome_the_scald.md`
+
+### 2026-09-25: A Jawa is never seen without a hood
+
+> Jawa must never be seen without a hood
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:366.1`; also in `jawa_clan.md`
+
+### 2026-09-25: Deepfire on personal objects lights a sphere around the wearer
+
+About: Deepfire, the glowing pigment.
+
+> personal objects -> light sphere around the pawn
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:221.1`; also in `art_and_look.md`
 
 ### 2026-09-25: a Jawa is never seen without a hood
 
@@ -447,6 +564,20 @@ as the ledger recorded it, on the ticket DESERT_WRAPS_ART_COMMISSION_1, 2026-09-
 > Just drop the headbands. I'm over them. They're boring.
 
 as the ledger recorded it, on the ticket SWAPPAREL_NEURALBAND_TEXTURE_MISSING_1, 2026-09-02, 5:34 PM PST, `ledger:events:2026-09-03T00:34:39Z@4047:ownerSaid`
+
+### 2026-08-21: The Cerean hair items are closed for good
+
+> completely close all Cerean hair items
+
+as a design page recorded it, 2026-08-21, 1:00 PM PST, `doc:infrastructure/state/TEST_PLAN.md:92.1`; also in `factions.md`
+
+### 2026-08-15: the Yoder Force Gremlin should have no hair, a version 2 fix
+
+About: He was looking at the picture grid of the 70 species in the game.
+
+> Oops. Yoder has hair... that's a v2 fix.
+
+as a design page recorded it, 2026-08-15, 1:00 PM PST, `doc:design/V2_DREAMS.md:1326.1`; also in `factions.md`
 
 ### 2026-08-11: the glow of the Jawa eyes must more than double
 

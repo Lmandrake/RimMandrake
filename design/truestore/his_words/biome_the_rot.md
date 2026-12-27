@@ -1,63 +1,75 @@
 # His own words: The Rot
 
-52 messages and card answers of the user, letter for letter, the newest first. `../biome_the_rot.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+64 messages and card answers of the user, letter for letter, the newest first. `../biome_the_rot.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 62: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
-- line 68: 2026-12-24: runaway Hutt slaves live in the Rot, as settlers, not a faction
-- line 80: 2026-12-24: loves building with bodies in the Rot, but who lives there?
-- line 90: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
-- line 100: 2026-12-22: The Rot: colonists can drink the milk, at a price
-- line 110: 2026-12-22: The Rot: no rites, groves, dead crew's log or far mushroom
-- line 124: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
-- line 136: 2026-12-01: the Rot grew from the ancient weapon; players may infer, never told
-- line 146: 2026-12-01: the pale tree gives no Force ability in the first version
-- line 156: 2026-12-01: fast rot acts on living mat anywhere and everywhere in the Rot
-- line 168: 2026-11-23: still fix the strange root cell of the Rot's spore mushroom
-- line 174: 2026-11-22: the Rot's giant mushroom is unclickable because its root cell is misplaced
-- line 182: 2026-11-22: the Rot has a dangerous mushroom whose red spores attack people
-- line 188: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
-- line 198: 2026-11-22: the Rot's draw is food that warms its storage room
-- line 208: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
-- line 214: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
-- line 224: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
-- line 232: 2026-11-10: comfort and danger come from the same life; prompt rescue succeeds
-- line 238: 2026-11-03: a normal tree stands in the mushroom biome, cut off and unclickable
-- line 244: 2026-11-03: the mushroom forest jumps up and down in size
-- line 250: 2026-10-23: the bladder-like growths on the ground could not be recognized or selected
-- line 258: 2026-10-22: the warm mat is a living floor tile, and a well-fed root buds another
-- line 266: 2026-10-22: the Rot's warm mat: a quest reward, fed raw food, buds, looks like floor tile
-- line 272: 2026-10-22: the next hwelgrue may claim a swallowed core whose carrier has left
-- line 278: 2026-10-22: the dustveil flies, is grown of fungus and comes from no laboratory
-- line 284: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
-- line 290: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
-- line 298: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
-- line 304: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 312: 2026-10-16: an old version of a Rot creature, ridiculous from the south
-- line 320: 2026-10-10: it is intended and that is ok
-- line 328: 2026-10-05: the shambles belong in the Rot, not the Contagion
-- line 336: 2026-10-02: hybrids are made of our own creatures, not Earth animals
-- line 342: 2026-10-02: the thing inside the giant upgrades your ship's range
-- line 350: 2026-10-02: none of the ideas for the Rot hit the mark
-- line 358: 2026-10-02: a huge slow maggot with an old ship pinging inside
-- line 364: 2026-09-20: the purged silly plants of the Rot get no new versions
-- line 370: 2026-09-20: the art of the Rot is approved
-- line 376: 2026-09-20: it is fifteen cells wide, the size the art was drawn for
-- line 384: 2026-09-18: healing per day follows body size
-- line 392: 2026-09-18: the Deeps share no mushroom with the Rot; twitching puffer is theirs
-- line 398: 2026-09-18: the dulcis mushroom stays with the Rot
-- line 406: 2026-09-17: decay harvest works only in walled and roofed rooms
-- line 414: 2026-09-17: the symbiont is a conscience and punishes selling the Rot's treasures
-- line 422: 2026-09-17: gear only slows the sheen; nothing can be totally sterilised
-- line 430: 2026-09-17: the Rot's warm mat gives warmth free forever
-- line 438: 2026-09-17: the pale tree is capped at level 2
-- line 446: 2026-09-17: five years the first time, only once a year, hard to obtain
-- line 454: 2026-09-17: the Rot's warm floor just helps a lot
-- line 462: 2026-09-02: spores are not magical, just particles
-- line 468: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
+- line 74: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+- line 80: 2026-12-24: runaway Hutt slaves live in the Rot, as settlers, not a faction
+- line 92: 2026-12-24: loves building with bodies in the Rot, but who lives there?
+- line 102: 2026-12-23: The Rot: people never enter bursting mushroom rings by themselves
+- line 112: 2026-12-23: thick hides shrug off damage; a mega giant takes ship guns
+- line 122: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
+- line 132: 2026-12-22: The Rot: colonists can drink the milk, at a price
+- line 142: 2026-12-22: The Rot: no rites, groves, dead crew's log or far mushroom
+- line 156: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
+- line 168: 2026-12-01: the Rot grew from the ancient weapon; players may infer, never told
+- line 178: 2026-12-01: the pale tree gives no Force ability in the first version
+- line 188: 2026-12-01: fast rot acts on living mat anywhere and everywhere in the Rot
+- line 200: 2026-11-23: still fix the strange root cell of the Rot's spore mushroom
+- line 206: 2026-11-22: the Rot's giant mushroom is unclickable because its root cell is misplaced
+- line 214: 2026-11-22: the Rot has a dangerous mushroom whose red spores attack people
+- line 220: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
+- line 230: 2026-11-22: the Rot's draw is food that warms its storage room
+- line 240: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
+- line 246: 2026-11-21: dangerous mechanics are on by default on every map; conditions decide
+- line 256: 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+- line 264: 2026-11-10: comfort and danger come from the same life; prompt rescue succeeds
+- line 270: 2026-11-03: a normal tree stands in the mushroom biome, cut off and unclickable
+- line 276: 2026-11-03: the mushroom forest jumps up and down in size
+- line 282: 2026-10-23: the bladder-like growths on the ground could not be recognized or selected
+- line 290: 2026-10-22: the warm mat is a living floor tile, and a well-fed root buds another
+- line 298: 2026-10-22: the Rot's warm mat: a quest reward, fed raw food, buds, looks like floor tile
+- line 304: 2026-10-22: the next hwelgrue may claim a swallowed core whose carrier has left
+- line 310: 2026-10-22: the dustveil flies, is grown of fungus and comes from no laboratory
+- line 316: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
+- line 322: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
+- line 330: 2026-10-20: the Rot: a cathedral of mushrooms, generous and hungry
+- line 338: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
+- line 344: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 352: 2026-10-16: an old version of a Rot creature, ridiculous from the south
+- line 360: 2026-10-10: it is intended and that is ok
+- line 368: 2026-10-05: the shambles belong in the Rot, not the Contagion
+- line 376: 2026-10-02: hybrids are made of our own creatures, not Earth animals
+- line 382: 2026-10-02: the thing inside the giant upgrades your ship's range
+- line 390: 2026-10-02: none of the ideas for the Rot hit the mark
+- line 398: 2026-10-02: a huge slow maggot with an old ship pinging inside
+- line 404: 2026-09-24: the Rot's liquid is white slime, the shine
+- line 412: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 418: 2026-09-20: cut the six plain cave animals from the Rot
+- line 426: 2026-09-20: the purged silly plants of the Rot get no new versions
+- line 432: 2026-09-20: the art of the Rot is approved
+- line 438: 2026-09-20: it is fifteen cells wide, the size the art was drawn for
+- line 446: 2026-09-18: healing per day follows body size
+- line 454: 2026-09-18: the Deeps share no mushroom with the Rot; twitching puffer is theirs
+- line 460: 2026-09-18: the dulcis mushroom stays with the Rot
+- line 468: 2026-09-17: decay harvest works only in walled and roofed rooms
+- line 476: 2026-09-17: the symbiont is a conscience and punishes selling the Rot's treasures
+- line 484: 2026-09-17: gear only slows the sheen; nothing can be totally sterilised
+- line 492: 2026-09-17: the Rot's warm mat gives warmth free forever
+- line 500: 2026-09-17: the pale tree is capped at level 2
+- line 508: 2026-09-17: five years the first time, only once a year, hard to obtain
+- line 516: 2026-09-17: the Rot's Force gift should make you seek a teacher
+- line 524: 2026-09-17: the Rot's Force gift is a real minor kit
+- line 532: 2026-09-17: selling the Rot's treasures feels like selling part of yourself
+- line 540: 2026-09-17: the Rot's age-reversing tea is a rate-limited pilgrimage, never routine
+- line 548: 2026-09-17: the Rot's warm mat makes the night side bearable without heating power
+- line 556: 2026-09-17: the Rot's warm floor just helps a lot
+- line 564: 2026-09-06: raid the Fungal Forest biome for its cool contents
+- line 572: 2026-09-02: spores are not magical, just particles
+- line 578: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes
 
 ### 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
 
@@ -86,6 +98,26 @@ The options that he saw: (1) Yes, and they buy any body; (2) Only their own dead
 > Love the image of building with bodies. But I never wrote of any faction preferring this biome. Tell me more of who the builder thinks lives here and is consistent with our factions and lore. I’m curious and open.
 
 a card answer, 2026-12-24, 3:28 PM PST, `toolu_0173jzLxvqdRi2rChz1Ns1gy#1`; also in `factions.md`
+
+### 2026-12-23: The Rot: people never enter bursting mushroom rings by themselves
+
+Asked: THE ROT. Some mushrooms arm themselves, then burst into a harmful cloud. Your people used to stroll into the ring and whole crews died. Now they stay out by themselves unless you order them in. Should they still blunder in now and then?
+
+> He picked: Never by themselves
+
+The option "Never by themselves" said: Why: a death nobody chose feels like a fault. Buys: danger only from your own orders, fights and flight. Costs: the mushrooms are less of a daily threat. Recommended: it was killing whole crews.
+
+a card answer, 2026-12-23, 11:36 AM PST, `toolu_01KZVTvcfA4HA7sTnNiBJEMb#2`
+
+### 2026-12-23: thick hides shrug off damage; a mega giant takes ship guns
+
+Asked: THE ROT. A slow giant roams there. You once said the game should be "begging the players to figure out how to kill it". Today two people with rifles kill it from a distance in half a minute, and nobody is hurt. How should the giant be killed?
+
+The options that he saw: (1) One weak way in; (2) Several ways in; (3) A hard gunfight; (4) As it is
+
+> Hey! We had this whole armor system we were working on to make thick hides nearly impervious to some kinds of damage. Make sure to look at that. And then yes a mega giant should take ship level guns to kill.
+
+a card answer, 2026-12-23, 11:36 AM PST, `toolu_01KZVTvcfA4HA7sTnNiBJEMb#1`; also in `creatures.md`, `technology_and_arms.md`
 
 ### 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
 
@@ -295,6 +327,14 @@ About: The ticket is about how these three biomes look on the world map.
 
 as the ledger recorded it, on the ticket WORLD_FACES_REDRAW_ABYSS_ROT_RUST, 2026-10-20, 10:05 PM PST, `ledger:OWNER:1792559134552404364:ownerSaid`; also in `biome_abyss.md`, `biome_rust_cathedral.md`, `the_world.md`
 
+### 2026-10-20: the Rot: a cathedral of mushrooms, generous and hungry
+
+About: The experience line of the Rot, picked by card.
+
+> A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/designer_codex_2026-11-09/TheRot/QUESTIONS.md:9.1`
+
 ### 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
 
 > tree_burst §8 Q1-Q17 → Q1/Q4 litres buy days of life (40 L/day); Q2 size 3.0+ only; Q3 small wood plants stop giving wood; Q7 keep 6-9 sprouts; Q8 Rot None plants cycle as wet natives; Q9 Rot giant fungi all fungi; Q10 Sheen moot; Q11 jungle trees x4 to maturity, normal ageing, burst at end of life; Q12 logs plus own product; Q13 Sweetline slower growth and longer life; Q14 immortal trees never burst, water gives growth spike; Q15 Contagion rupture is their burst; Q16/17 own fruit + 2-4 seedlings
@@ -360,6 +400,28 @@ as the ledger recorded it, on the ticket ROT_SCORING_SITTING_1, 2026-10-02, 10:4
 > (2) is AWESOME. Like a huge maggot slow maggot covered in small wriggling tentacles and eye spots, I love the old ship that's pinging from within begging the players to figure out how to kill it.
 
 as the ledger recorded it, on the ticket ROT_SCORING_SITTING_1, 2026-10-02, 10:44 AM PST, `ledger:OWNER:1790963063214126951:ownerSaid`; also in `creatures.md`
+
+### 2026-09-24: the Rot's liquid is white slime, the shine
+
+About: Which liquid belongs to the Rot.
+
+> It's white slime. The description calls it the shine I believe.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/RimMandrake/flowworks_liquid_matrix.md:87.1`
+
+### 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+
+> The gelatinous slime mod should focus on green, the rot has white, and the contagion has red.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/RimMandrake/flowworks_liquid_matrix.md:102.1`; also in `biome_gelatinous_slime.md`, `biome_contagion.md`
+
+### 2026-09-20: cut the six plain cave animals from the Rot
+
+About: The Rot's cavern animals: chem snail, pillbug, giant slug, giant snail, cave spider and one more.
+
+> Yes cut the 6 fauna
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:487.2`; also in `creatures.md`
 
 ### 2026-09-20: the purged silly plants of the Rot get no new versions
 
@@ -451,6 +513,46 @@ About: The ticket is the live preparations of the Rot, which a pilgrimage can ob
 
 as the ledger recorded it, on the ticket ROT_LIVE_PREPARATIONS_1, 2026-09-17, 7:29 PM PST, `ledger:events:2026-09-18T02:29:56Z@8977:ownerSaid`
 
+### 2026-09-17: the Rot's Force gift should make you seek a teacher
+
+About: The Force abilities given by the pale tree of the Rot; replaced on 2026-12-01 by no Force in version one.
+
+> that you really should find someone to train you
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:410.2`
+
+### 2026-09-17: the Rot's Force gift is a real minor kit
+
+About: The Force abilities given by the pale tree of the Rot; replaced on 2026-12-01 by no Force in version one.
+
+> a real minor kit, not just a door ajar
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:410.1`
+
+### 2026-09-17: selling the Rot's treasures feels like selling part of yourself
+
+About: The mood loss of a pawn that carries the Rot symbiont when the colony sells the Rot's treasures.
+
+> selling a part of yourself
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:409.1`
+
+### 2026-09-17: the Rot's age-reversing tea is a rate-limited pilgrimage, never routine
+
+About: The limits on the Rot's tea that takes years off a pawn.
+
+> a pilgrimage industry, rate-limited so it never becomes routine
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:407.1`
+
+### 2026-09-17: the Rot's warm mat makes the night side bearable without heating power
+
+About: Why the Rot's warm living mat stays free.
+
+> likely the only way to tolerate the night side at all without spending all your power on heating
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:405.1`; also in `biomes_overview.md`
+
 ### 2026-09-17: the Rot's warm floor just helps a lot
 
 About: He speaks of the warm floor of the Rot.
@@ -458,6 +560,14 @@ About: He speaks of the warm floor of the Rot.
 > It just helps a lot.
 
 as a design page recorded it, 2026-09-17, 1:00 PM PST, `concept:TheRot/WORDS:12.0`
+
+### 2026-09-06: raid the Fungal Forest biome for its cool contents
+
+About: The Fungal Forest biome of another mod, dissolved into the Rot.
+
+> raid this biome for its cool contents
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/concepts/TheRot/old_text_carried_2026-11-28.md:14.1`
 
 ### 2026-09-02: spores are not magical, just particles
 

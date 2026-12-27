@@ -56,6 +56,54 @@ typed, 2026-12-24, 4:21 PM PST, `S20261225T002127Z-c325`
 
 typed, 2026-12-24, 11:46 AM PST, `S20261224T194640Z-afdb`
 
+### 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+
+> Ugh. Warscar reads as just a big slab of concrete. I like the lines but they just look visually like rock made to look like lines, they don't look like piled up slag made into defensive lines at all. The ground doesn't look destroyed, it looks like industrial blight. The "polluted scorched megastructure" is the right idea visually, but it's hardly a "megastructure" it's just a big blob. There's a big lack of inspiration in this area, I can see that. The ground should be crater-pitted from explosions, blaster marks, fires, etc. There should be ground bunker installations that were ripped open and now use FlowWorks pits to allow actual depth to explore and tell the story. Total redesign I think...  I like the hint of "glower" corrosion around the purple pools, but they have no information otherwise and I can't understand them visually. The purple pool just looks like a region selection box, blocky and dischordant with the surrounding environment. "Old line gun, barrel turned on Cathedral" is here, that's not even plot consistent. I'm aborting this walk and I'm upset. This is a very low quality product asking questions that don't make sense. Please tell it to read the canon again, get a better idea, and completely redo this look. This is sloppy, inconsistent, and unhelpful. So much history should be said here. And what the heck is a Totchak? [Image #13] It was NOT part of the last line, that was thousands of years ago...
+
+typed, 2026-12-24, 10:52 AM PST, `S20261224T185255Z-c005`
+
+### 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology
+
+> [Image #9] This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve. I should say this now, even though it's about the Ship rather than this place: The Ship is WILLFUL and will deeply care when you "add things to it." Adding old Rakatan tech is seen as wonderful and helpful, restoring its "wounds." The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own). (continuing walk)
+
+typed, 2026-12-24, 10:24 AM PST, `S20261224T182438Z-b428`
+
+### 2026-12-24: Rust Cathedral walk: amazing; explore corroded colors, fix the broken pipes
+
+> We're calling it the Truestore. File that with Lodestar as a ticket, and implement it here. Put that in your Lexicon please. Ok, now for the Cathedral walk. Zoomed entirely out, it's ABSOLUTELY AMAZING! I think I had expected a little less green and more bronze/red/brown rust, but the patina is wild and exotic too. Explore all of the corroded color regimes on this one, I love the creativity. I find myself reacting a lot to [Image #8] where pipe shapes don't connect well, even though I love your creativity again. I think it's distracting to have the broken pipe look everywhere. (walking still)
+
+typed, 2026-12-24, 10:17 AM PST, `S20261224T181759Z-2168`
+
+### 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
+
+> S12, vanish under the sand is awesome and frightening. S9: these don't look good. You rotate a dome that is supposed to have emerged out of the ground, so it looks more like the ground is rotating than that they are. No sense that they're even eyes really or why they're rotating. They need to be much more conspicuous and have different graphics that show which way they're looking, like really bend towards staring at something. Alternatively, have that bubble that looks almost like a pupil really rotate around on its surface: the base stays put, but the pupil slides along the dome clearly looking where intended. The animation used when they "pull back down" looked like they were destroyed: they disappeared leaving a little muddy brown mark. I thought they popped until they returned. (still walking)
+
+typed, 2026-12-24, 9:51 AM PST, `S20261224T175121Z-aafd`
+
+### 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
+
+> Stillsand: Soorrak looks so good as do their eggs! But their flying graphics need lots of work, looks ridiculous with the wings all scrunched up with only the bottom tips flexing. The sand grains swirling in the wind, eddying near items, looks pretty good. The grains often are seen to "bump along in half circles" by the wall, that's never what they do in real life. They follow lines that don't intersect the wall but rapidly bend out of the way. The sand wakes for the different creatures look amazing. The boot prints look like exclamation points and are too cartoonish. Please make them look more like real boot prints sunk into sand or snow. [Image #1] [Image #2]
+
+typed, 2026-12-24, 9:47 AM PST, `S20261224T174726Z-4d72`
+
+### 2026-12-23: Rust Cathedral redesign approved: a map generator, and make it denser
+
+> I just looked at your proposition for the rust cathedral. AMAZING! This is a quantum jump up in quality and rightness. Yes, we need a generator (there are many rust cathedral tiles), and we will use it not just for random tiles but to inspire special tiles later with focused plot purposes too. This is also an example of Inhabited vs. Mutator. Mutators produce maps with high quality perturbations of terrain and contents and we should use them as much as possible. Inhabited puts everything a mutator can't on it. The difference between the two and how they interplay is yours to explore and decide, the strengths and weaknesses. Likely a design pass AFTER we deeply learn what's eaasy and hard for each method, not just guessing beforehand.Agree to all of your deicisions, and make it denser, yes. Question card me though. This is SO GOOD! More like this! Was that Fable or Opus 5.6 that did that redesign?
+
+typed, 2026-12-23, 5:47 PM PST, `S20261224T014704Z-0c2e`
+
+### 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
+
+> I think I'm done with this walk. Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both. Feel free to do a deep design pass with Fable 5.2 to get some really great ideas to add to the surface to animate all of these ideas into a more vivid architectural plan. Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less "this is where you pay" and "this is where you would incur cost" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness. I'm done with the walk.
+
+typed, 2026-12-23, 4:50 PM PST, `S20261224T005020Z-1ba4`
+
+### 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
+
+> ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than "smash this wall down." (stil walking)
+
+typed, 2026-12-23, 4:45 PM PST, `S20261224T004511Z-bec1`
+
 ### 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
 
 > Question card me on ANYTHING right now. From the developing mods, from the upcoming mods whose design may need tweaking to get it ready (nobody's asked me about Watchers at all yet), and I need your recommendations on how many and which mods to get ready to work. But I should warn you: Droidworks needs the MOST love. It's amazingly important, complex, and about as impactful as FlowWorks. I also want to do a rework of the full facial animation mods we have so that we don't depend on their buggy old work anymore and to make it compatible with human faces, alien faces, droid faces, and even mechanoid "faces" (not really faces, but animated lights). There's all the factions in the game that need to be designed deeply (lots of material for this, but should be gone over too). And then there's another HUGE mod: Star Wars Cuisine. This one needs real, deep design work to make it as exciting and interesting as possible so it's not just tedious "weird recipies" and hundreds of odd ingredient bins/types to keep track of, plus all the benefits of it. So look through our design work and let's sort all of this out to the point that we're ready for the Big Burn coming up!

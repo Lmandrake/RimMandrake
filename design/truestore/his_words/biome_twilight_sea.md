@@ -1,14 +1,61 @@
 # His own words: The Twilight Sea
 
-24 messages and card answers of the user, letter for letter, the newest first. `../biome_twilight_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+30 messages and card answers of the user, letter for letter, the newest first. `../biome_twilight_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
-### 2026-12-23: the Twilight shore: the wind brings gifts and the tide glows
+## The list
 
-About: He answered the card for the Twilight shore: the wind brings gifts; the glowing tide.
+Read this list, then each text that concerns your job, at its line.
+
+- line 40: 2026-12-23: Twilight shore: the wind brings gifts, and a glowing tide
+- line 50: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 60: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
+- line 76: 2026-11-22: dark between the wells may be pitch, with glowing coloured shafts
+- line 84: 2026-11-22: the light well is in the Twilight Sea's first version
+- line 92: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 102: 2026-11-22: the Twilight Sea's signature: light wells far brighter than the coloured gloom
+- line 110: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 118: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 126: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
+- line 132: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 140: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 148: 2026-10-20: the Twilight Sea: a ceiling of living glass and big, hungry, quick creatures
+- line 154: 2026-10-16: the Twilight Sea is a sea floor without rain
+- line 160: 2026-10-02: the mee and the faa go to the Twilight Sea
+- line 168: 2026-09-26: fishing is on the shore, not at the bottom of the ocean
+- line 174: 2026-09-26: the channel current breaches by default, and rivers get it too
+- line 182: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 188: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 194: 2026-09-26: light on the Twilight floor moves over a week; grown lights too
+- line 202: 2026-09-26: it is just called waveglass
+- line 210: 2026-09-26: a huge variety for Star Wars cooking
+- line 218: 2026-09-20: only the surface of the Twilight Sea is made fishable
+- line 226: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
+- line 232: 2026-09-07: the bottom of the Twilight Sea is as rich as the land
+- line 240: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 246: date not recorded: The niim: picture B here, the old one for elsewhere
+- line 254: date not recorded: the Deepwater faction may have settlements beneath the waves
+- line 260: date not recorded: the Twilight Sea is lustrous green and blue-green
+- line 268: date not recorded: golden shafts of light reach the floor of the sea
+
+### 2026-12-23: Twilight shore: the wind brings gifts, and a glowing tide
+
+Asked: TWILIGHT SHORE. Today it is only a look: a white salt pan, a low fixed sunset, very long shadows, one black blade-like plant, and a wind that never stops. You fish there for things that glow. What should its special rule be?
+
+The options that he saw: (1) The wind brings gifts [Why: the wind carries glowing sea life, fog water and lost goods. You set nets and vanes to catch them. Buys: a calm shore that feeds and waters a crew. Costs: nets to build and tune. Recommended: it suits the pretty sea, and it is very Jawa.]; (2) The glowing tide [Why: now and then the shallows light up and rare catches come close for an hour. Buys: beauty and a rush to the lines. Costs: it matters only to those who fish.]; (3) Nothing hides here [Why: flat, bright, long shadows. You see everyone from afar, and they see you. Buys: tension in every visit. Costs: a hard shore beside the friendliest sea.]; (4) Leave it a view [Why: one shore may simply be lovely. Buys: no work. Costs: no reason to land there twice.]
 
 > Both of the first two.
 
-as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.1`
+a card answer, 2026-12-23, 11:22 AM PST, `toolu_01DvZK1wUqbppMJQHKEPKRr5#2`
+
+### 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+
+Asked: SEA FLOORS (Scald, Twilight, Grey, Chill). You are right: the crew stands under a whole sea, and the pages had that wrong. The Scald's floor now burns everywhere outside the ship. The same mistake left out air: today nobody on any sea floor needs any. How does the crew breathe outside the ship?
+
+> He picked: A sealed suit gives air
+
+The option "A sealed suit gives air" said: Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.
+
+a card answer, 2026-12-23, 11:19 AM PST, `toolu_0169WufieGyWtBTaxuraB2vr#1`; also in `biomes_overview.md`, `biome_the_scald.md`, `biome_grey_sea.md`
 
 ### 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
 
@@ -110,6 +157,14 @@ as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/W
 
 as the ledger recorded it, on the ticket TWILIGHT_SEA_FIX_IT_RAINS_UNDERWATER, 2026-10-16, 12:00 PM PST, `ledger:OWNER:1792177241295043368:ownerSaid`; also in `weather_and_moving_sand.md`
 
+### 2026-10-02: the mee and the faa go to the Twilight Sea
+
+About: He was speaking of two fish, mee and faa, that stood on the floor of the Scald.
+
+> Put them in the twilight sea instead.
+
+as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md:217.1`; also in `biome_the_scald.md`, `creatures.md`
+
 ### 2026-09-26: fishing is on the shore, not at the bottom of the ocean
 
 > you don't fish at the bottom of the ocean, I had meant the shoreline fishing
@@ -173,6 +228,34 @@ as the ledger recorded it, on the ticket TWILIGHT_DEEP_WATER_LAYER_1, 2026-09-20
 > The Twilight Sea is FILLED with strange landmarks. Could you please re-evaluate why these are here? A few I could understand, but that many ports randomly sitting in the middle of the ocean? Or smokestacks? Or beaches? Please clean this up sensibly.
 
 as the ledger recorded it, on the ticket SEA_LANDMARK_CLEANUP_REPLAY_1, 2026-09-12, 8:35 AM PST, `ledger:events:2026-09-12T15:35:50Z@7842:ownerSaid`; also in `the_world.md`
+
+### 2026-09-07: the bottom of the Twilight Sea is as rich as the land
+
+About: He was speaking of the underwater biome beneath the Twilight Sea.
+
+> a biome as rich and varied as the land.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_twilight_deep.md:25.1`
+
+### 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+
+> I kinda love that we might be able to go down into the VERY SCARY Star Wars underwater environment. A whole new class of problematic monsters… and it should have the same issues as vacuum for breathing.
+
+as a design page recorded it, 2026-08-13, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:582.1`; also in `the_ship.md`, `creatures.md`, `biomes_overview.md`
+
+### date not recorded: The niim: picture B here, the old one for elsewhere
+
+About: The pictures of the niim, a sea creature of the Twilight Sea.
+
+> Old art (a) can be kept for fishing elsewhere, but (B) belongs here now.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/TWILIGHT_ART_REUSE_ELSEWHERE_1.md:11.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: the Deepwater faction may have settlements beneath the waves
+
+> the Deepwater faction have settlements beneath the waves
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/faction_tech_alignment.md:161.3`; also in `factions.md`
 
 ### date not recorded: the Twilight Sea is lustrous green and blue-green
 

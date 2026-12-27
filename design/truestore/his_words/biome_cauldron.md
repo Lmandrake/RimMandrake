@@ -1,6 +1,66 @@
 # His own words: The Cauldron
 
-20 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+25 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 35: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
+- line 45: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+- line 55: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+- line 65: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
+- line 75: 2026-12-22: Cauldron: recolour the plants, keep the trees
+- line 85: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+- line 97: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 107: 2026-12-22: Cauldron: the water filter factory goes
+- line 117: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 129: 2026-12-06: both repaired Cauldron soils are approved
+- line 135: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
+- line 145: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
+- line 153: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
+- line 161: 2026-10-25: Only our own biome names everywhere, always
+- line 169: 2026-10-20: the Cauldron gets its own dark soil art
+- line 175: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
+- line 183: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 189: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
+- line 195: 2026-10-15: vent gas is a new gas type that burns
+- line 201: 2026-10-15: everything except the Seismometer, he dislikes that idea
+- line 209: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 217: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 225: 2026-09-28: Too many exploding giant beasts
+- line 233: 2026-09-07: The Cauldron needs no geothermal; it is about chemistry
+- line 241: date not recorded: sealed suits protect people in the Cauldron
+
+### 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
+
+Asked: THE CAULDRON'S DEAD. In the design, a stranger killed by the vents' breath does not fall. He stays standing where he stopped, plated in a little more steel by each breath. One breath is mild and death takes many, so this would be rare for your own people. Should your own colonists stand too, until someone chisels them free to bury them?
+
+> He picked: Yes, the same for everybody
+
+The option "Yes, the same for everybody" said: Why: the land treats nobody as special, and a lost friend standing on the bare ground is a picture nobody forgets. The body can always be freed and buried. Cost: it is a hard sight, and burial takes extra work in a dangerous spot. My pick because one law is stronger than an exception.
+
+a card answer, 2026-12-23, 9:54 PM PST, `toolu_012TxCSWzbksYLfn342mrAcM#2`
+
+### 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+
+Asked: THE CAULDRON. This is the land of steam vents and steel trees. Today all the vents fall silent together and then breathe out together, which harms anyone in the open. The design adds a smaller version: one vent that was blocked or drunk dry breathes alone, over its own ring of ground only. It would never happen in the first two days, and at most once between two great silences. May one vent breathe by itself?
+
+> He picked: Yes, but rare and small
+
+The option "Yes, but rare and small" said: Why: the crew learns the danger in small before the great one, and blocking or tapping a vent gets a consequence. Cost: a player who has seen small silences may run less hard at the great one. My pick because the first silence a player meets is still the great one.
+
+a card answer, 2026-12-23, 9:54 PM PST, `toolu_012TxCSWzbksYLfn342mrAcM#1`; also in `geysers_and_vents.md`
+
+### 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+
+Asked: CAULDRON. The vents release a metal bloom into the air. Today a person who stands outside through a whole bloom feels nothing: the metal stays in the body, and the first pain comes after about ten blooms (three if beside a vent). How much should one ignored bloom hurt?
+
+> He picked: Felt at once, mild
+
+The option "Felt at once, mild" said: The first bloom gives a cough and a slightly worse day; serious harm still needs many. Why: the player learns the rule while it is cheap. The live reviewer asked for this too.
+
+a card answer, 2026-12-23, 12:10 PM PST, `toolu_01Ur9hcnVfUZxY7uxjgtMxdp#1`; also in `geysers_and_vents.md`
 
 ### 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
 
@@ -161,6 +221,22 @@ About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; 
 > Drifting gas clouds plus the native gas system already built into rimworld
 
 as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108480288682934:ownerSaid`; also in `geysers_and_vents.md`
+
+### 2026-09-28: Too many exploding giant beasts
+
+About: The vexxiss, which gets no explosion at its death.
+
+> too many exploding giant beasts
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/validation_walks/RimMandrake/Cauldron.md:54.1`; also in `creatures.md`
+
+### 2026-09-07: The Cauldron needs no geothermal; it is about chemistry
+
+About: Geysers in the Cauldron.
+
+> we don't need the geothermal here. It's all about the chemistry at the local site, not anything heat-based.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:67.1`; also in `geysers_and_vents.md`
 
 ### date not recorded: sealed suits protect people in the Cauldron
 

@@ -1,6 +1,38 @@
 # His own words: The Weeping Stones
 
-13 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+27 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 37: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 47: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 61: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 71: 2026-11-20: the Weeping Stones' signature is the truce at the water
+- line 81: 2026-11-10: use the existing animal tools, no new screens
+- line 89: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 97: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 105: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 111: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
+- line 117: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 125: 2026-10-07: whether the net hits depends on how fast they are
+- line 133: 2026-10-02: the second idea is cool and must be done
+- line 141: 2026-10-02: none of these ideas, close misses
+- line 149: 2026-10-02: capture it for the Hutts, or keep it free with farmers
+- line 157: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
+- line 165: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 171: 2026-09-24: a large slow gourd gives much food and keeps long
+- line 179: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 187: 2026-09-24: the pools hold nasty active fish and doubtful alien beasts
+- line 193: 2026-09-24: animals punish anyone who fights near the water
+- line 199: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 207: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 215: date not recorded: the loomu sits in water and sings out what it hears
+- line 223: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 231: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 239: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 247: date not recorded: the vhakk: low water lurker, flounder crossed with badger
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 
@@ -54,6 +86,22 @@ About: Answers on the Weeping Stones: automatic care and harvest on orders, the 
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:32 PM PST, `ledger:OWNER:1794378745022165965:ownerSaid`; also in `creatures.md`
 
+### 2026-11-10: the sheltering crab must leave a usable exit and water
+
+About: When the giant crab's protection at the Weeping Stones becomes captivity.
+
+> A usable exit and the promised access to water fulfil the promise
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:280.1`; also in `creatures.md`
+
+### 2026-11-10: the walking oasis spares only buildings and built floors
+
+About: What the walking oasis of the Weeping Stones leaves untouched.
+
+> Buildings and built floors only
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:279.1`; also in `creatures.md`
+
 ### 2026-11-10: pen animals are cared for automatically and harvested only on orders
 
 > Care automatically; harvest only on orders. Use existing RimWorld animal tools for this work; do not invent new UI. Deliberate harvest orders protect breeding stock, while the player must notice overcrowding.
@@ -65,6 +113,14 @@ as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:WeepingStones/W
 > Bright dry stone and secret weeping shade, where every pool is a gathering. Keep the oasis healthy, or it breeds something wrong.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:WeepingStones/WORDS:6.0`
+
+### 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+
+About: The dewglider of the Weeping Stones, on the art sheet.
+
+> an alien comb-flier, slotted trailing teeth-like combs that flow from its 'wings' as it glides on the moist updraft to drink. Quasi-avian bird thing
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:352.1`; also in `creatures.md`, `art_and_look.md`
 
 ### 2026-10-07: whether the net hits depends on how fast they are
 
@@ -98,6 +154,36 @@ About: Said of the first of some ideas for the Weeping Stones, a creature; its n
 
 as the ledger recorded it, on the ticket WEEPINGSTONES_SCORING_SITTING_1, 2026-10-02, 1:13 PM PST, `ledger:OWNER:1790972004219944071:ownerSaid`; also in `creatures.md`, `factions.md`
 
+### 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
+
+About: The rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones.
+
+> This is pretty cool ... Gotta do it.
+
+as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/concepts/WeepingStones/design.md:431.1`; also in `nine_gods.md`
+
+### 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+
+> Summit crab should be adapted into the weeping stones as a whole canyon filling crab
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:345.1`; also in `creatures.md`
+
+### 2026-09-24: a large slow gourd gives much food and keeps long
+
+About: He was speaking of a crop of the Weeping Stones, the dewgourd.
+
+> a large melon like gourd that takes a long time to grow but is then worth a lot of food and keeps for a long time.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:129.1`
+
+### 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+
+About: He was speaking of a tree of the Weeping Stones, the rockfinger.
+
+> long terrible shadows from the rims of tall rocks… very scraggly and hardy.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:116.1`; also in `art_and_look.md`
+
 ### 2026-09-24: the pools hold nasty active fish and doubtful alien beasts
 
 > Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.
@@ -109,3 +195,59 @@ as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WO
 > I like that anyone fighting including raiders attacking you near the water get animal retribution. That's cool ... Don't fight back and the creatures will fight for you.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WORDS:8.0`; also in `creatures.md`
+
+### date not recorded: the vellak: less camel, a furred snake for neck and head
+
+About: The vellak of the Weeping Stones, on the art sheet.
+
+> less recognizably camel, more like a furred snake for a neck/head. Sometimes used for pack animals.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:358.2`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: the tirbak's wind intakes drain moisture and howl low
+
+About: The tirbak of the Weeping Stones, on the art sheet.
+
+> Flexible wind intakes constantly drain moisture from any dampness in the breeze and make a low howling sound in a strong gust. Pack animal.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:358.1`; also in `creatures.md`, `art_and_look.md`, `sound.md`
+
+### date not recorded: the loomu sits in water and sings out what it hears
+
+About: The loomu of the Weeping Stones, on the art sheet.
+
+> it sits in the water and sings out what it hears. Should have very strange sound work.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:357.1`; also in `creatures.md`, `sound.md`
+
+### date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+
+About: The murrin of the Weeping Stones, on the art sheet.
+
+> A fast alien fish with twin dorsal comb-fins and small hand-like fins near its head. Colorful and odd.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:356.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+
+About: The skarrin of the Weeping Stones, on the art sheet.
+
+> a slender knife-like silver eel-thing with a cruel suction-like mouth for sucking water, blood, and flesh away. Sharp fins emit regularly from its body that can be flexed into painfully cutting lines. Extremely delicious.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:355.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: the huldu: alien otter with gripping arms and whale tail
+
+About: The huldu of the Weeping Stones, on the art sheet.
+
+> an alien otter-equivalent with gripping arms and a whale-like tail, covering in luxurious fur. Hunts in the water but can drag itself onto land as needed ... Very beautiful fur that is a trading commodity.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:354.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: the vhakk: low water lurker, flounder crossed with badger
+
+About: The vhakk of the Weeping Stones, on the art sheet.
+
+> Make something low and lurking that lays in the water and watches, same niche as an alligator but looking more like a cross between a flounder and a badger. Eyes on short stalks. New description, same name.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:353.1`; also in `creatures.md`, `art_and_look.md`

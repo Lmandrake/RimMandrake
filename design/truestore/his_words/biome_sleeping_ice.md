@@ -1,6 +1,6 @@
 # His own words: The Sleeping Ice
 
-8 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+10 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: why a crack in the ice shows a timer of 18 hours
 
@@ -13,6 +13,26 @@ typed, 2026-12-24, 9:37 PM PST, `S20261225T053742Z-a49e`; also in `voice_of_the_
 > Whoa! The ice hunters on the sleeping ice were pretty trippy... I liked the little cracks along the ice, then they appeared and took it out. I think you need a bit more animation to show them coming up, then going down again so they don't "appear" and "disappear" quite so abruptly, but nice! Similar,y the aurora is a nice first attempt, but it doesn't read aurora, it reads shifting caustics or something... something nondynamic. Make it actually wavy auroral patterns like a real aurora please. (still walking)
 
 typed, 2026-12-24, 9:36 PM PST, `S20261225T053643Z-0b7a`; also in `creatures.md`, `biome_auroral_umbra.md`, `art_and_look.md`
+
+### 2026-12-23: Sleeping Ice: only the Empire sees the ship's heat
+
+Asked: SLEEPING ICE. An early design had the Empire's search notice your ship by its heat on the ice. You later switched off raiders and animals that are drawn by warmth, so the builder left this out. Should the Empire's search see your ship's heat on the ice?
+
+> He picked: Yes, only the Empire
+
+The option "Yes, only the Empire" said: Why: they have the instruments. A hot engine shortens your stay. Buys: a choice between warmth and time. Costs: an exception to explain.
+
+a card answer, 2026-12-23, 11:45 AM PST, `toolu_01BnrvzcEWjpTesZ7NAvfL1H#3`; also in `factions.md`, `the_ship.md`
+
+### 2026-12-23: Sleeping Ice: hunters slowly claw the ship's deck
+
+Asked: SLEEPING ICE. Hunters under the ice come up where a ship lands. You ruled that nothing breaks through a floor or the hull. So a ship with one row of bare deck round its walls is fully safe: the hunters wait at the edge, then give up. Should a ship on its own deck ever be in danger from them?
+
+> He picked: They slowly claw the deck
+
+The option "They slowly claw the deck" said: Why: the deck buys time, not peace. Nothing comes up through it; they tear at its edge. Buys: a reason to act or leave. Costs: repairs. Recommended: one row of deck should not end the threat.
+
+a card answer, 2026-12-23, 11:45 AM PST, `toolu_01BnrvzcEWjpTesZ7NAvfL1H#2`; also in `creatures.md`, `the_ship.md`
 
 ### 2026-12-22: Sleeping Ice: hunters under the ice claw the edge of the floor
 

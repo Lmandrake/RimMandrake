@@ -1,6 +1,39 @@
 # His own words: The Chill, the sea of fuel
 
-22 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+28 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 38: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
+- line 48: 2026-12-26: all three gentle ways to open the Chill stay
+- line 58: 2026-12-26: one bomb only; the other ways to open the Chill remain
+- line 68: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
+- line 78: 2026-12-22: Chill: no food vats, happy drug or aurora power
+- line 92: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+- line 98: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 106: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 116: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 124: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 132: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
+- line 138: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
+- line 144: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 152: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 160: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 168: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
+- line 174: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 182: 2026-10-06: the ulkhoss is dropped
+- line 190: 2026-09-27: The cask holds the guts of the dead sarlacc
+- line 196: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
+- line 204: 2026-09-27: the biome is named the Chill
+- line 210: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
+- line 218: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
+- line 226: 2026-09-27: the Compact does not sell light
+- line 232: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+- line 240: 2026-09-08: two things of the propane lakes are dropped
+- line 248: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 254: date not recorded: the young grow in the water and then migrate
 
 ### 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
 
@@ -138,6 +171,14 @@ as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP,
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/WORDS:8.0`
 
+### 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+
+About: His answer by card on the throat cask as an item: he chose option 1, a heavy thing that is hauled and bursts if its carrier is hurt or it burns.
+
+> (1) and constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:infrastructure/state/items/THROAT_CASK_ITEM_1.md:3.1`; also in `the_road_to_the_war_lab.md`, `the_ship.md`, `biome_wastes.md`
+
 ### 2026-10-06: the ulkhoss is dropped
 
 About: The ticket is about the hydrocarbon tentacled creature of the propane lake.
@@ -145,6 +186,26 @@ About: The ticket is about the hydrocarbon tentacled creature of the propane lak
 > Drop the ulkhoss, don't need it.
 
 as the ledger recorded it, on the ticket PROPANE_LAKE_HYDROCARBON_TENTACLER_1, 2026-10-06, 6:24 AM PST, `ledger:OWNER:1791293097782089398:ownerSaid`; also in `creatures.md`
+
+### 2026-09-27: The cask holds the guts of the dead sarlacc
+
+> the cask holds the guts of the dead sarlacc
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/truestore/OPEN_CONFLICTS.md:113.1`; also in `the_road_to_the_war_lab.md`, `the_story.md`
+
+### 2026-09-27: the ice bones serve cooking and, with power, are a real water source
+
+About: He was speaking of a plant of the propane lake floor whose skeleton is water ice.
+
+> Cooking + real water source w/ power
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md:239.1`; also in `trade_fuel_and_water.md`
+
+### 2026-09-27: the biome is named the Chill
+
+> Let's call it the Chill.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biome_name_candidates_2026-09-26.md:26.1`
 
 ### 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
 
@@ -168,6 +229,14 @@ as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:TerminalBiomes/W
 
 as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:TerminalBiomes/WORDS:30.0`; also in `factions.md`
 
+### 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+
+About: He was answering whether the propane country has a two-biome structure.
+
+> No. There is body of liquid called the propane lake. Then there was an alpha biome called propane lakes that we are redoing. That's not. No change. Just confusing words.
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md:9.1`; also in `biome_auroral_umbra.md`
+
 ### 2026-09-08: two things of the propane lakes are dropped
 
 About: The ticket is our own biome for the Propane Lakes; it is not recorded which two things he dropped.
@@ -181,3 +250,11 @@ as the ledger recorded it, on the ticket PROPANE_LAKES_SELF_CONTAINED_BIOME_1, 2
 > The War Lab refers to the antipodal site beneath the propane lake on the night side, that's where the live assailants being studied trapped in the frozen wastes will happen.
 
 as the ledger recorded it, on the ticket ANCIENT_WAR_LAB_1, 2026-09-07, 9:12 PM PST, `ledger:events:2026-09-08T04:12:26Z@5615:ownerSaid`; also in `the_road_to_the_war_lab.md`, `deep_history.md`
+
+### date not recorded: the young grow in the water and then migrate
+
+About: The page gives it as his words on creatures caught young; which creature he named is not recorded there.
+
+> young versions that grow ... then migrate
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md:175.1`; also in `creatures.md`

@@ -1,6 +1,32 @@
 # His own words: The Blue Desert
 
-8 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+12 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-24: the sister ship's computer must be fought and overcome
+
+> The sister ship should be a very complex moment. Its computer wouldn't be corrupted by Jawa minds, so it wouldn't want anything to do with the modern ship and would effectively have to be fought to overcome it. The gods would like that. The narrator less so.
+
+typed, 2026-12-24, 1:39 AM PST, `S20261224T093938Z-b55b`; also in `the_ship.md`, `nine_gods.md`
+
+### 2026-12-24: the whole sister ship can be won, doubling yours
+
+Asked: [revision: since your card answer of Dec 24, 12:37 AM, your question has been answered: doubling was not the intention] The buried sister ship in the Blue Desert: the design offered only weeks of digging for matching plate and fittings, with her main drive long gone. You pointed out that a player would want to dig her out and double their own ship. What should the player be able to get from her?
+
+> He picked: The whole ship, doubling yours
+
+The option "The whole ship, doubling yours" said: Why: the grandest reward in the game, as a huge late project. Costs the most: every landing map, fight and ship system must cope with a ship twice the size, and the ship's fixed shape changes.
+
+a card answer, 2026-12-24, 1:37 AM PST, `toolu_01Re267yzZqerw5rLbHbjMgW#3`; also in `the_ship.md`
+
+### 2026-12-24: a buried sister ship would have to be exhumed and joined
+
+Asked: The Blue Desert: each garden on the blue plain draws the shape of what lies in the ice under it. One place in the world could draw your own ship, the Utinni, because a second ship of the same make lies below. That would become part of the ship's story. What lies there?
+
+The options that he saw: (1) A sister of the Utinni, once in the world; (2) Some other great ship; (3) No ship drawn there
+
+> I am willing to consider a sister ship, but the player would be compelled to exhume it and then double their own ship in a go. No? Or was that your intention.
+
+a card answer, 2026-12-24, 12:37 AM PST, `toolu_011iYBx27dmNnQFccrw6KzEZ#4`; also in `the_ship.md`
 
 ### 2026-12-22: Blue Desert is always dark, on an ordinary world too
 
@@ -51,6 +77,14 @@ About: Answers on the Blue Desert; the numbers picked: containment, time to rest
 > I'm not sure cold-cutting matters here... it's just ice. It should be minable like an ordinary mineral. The mod may be making more to-do about making ice blocks than is warranted. But 1:3 otherwise. We likely need to revisit this biome and do a full redesign pass. 2: Ice itself should simply keep the room cool, no rack needed, until the ice gets dangerously warm. Even then, as it melts, it takes a huge amount of heat to turn ice into water, so it should take a very, very long time. 2:1 3:2
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 8:52 PM PST, `ledger:OWNER:1794372742106744680:ownerSaid`; also in `trade_fuel_and_water.md`
+
+### 2026-10-04: The false vapaad moves to the Propane Lakes
+
+About: Picture B in the vapaad row of the Blue Desert sheet.
+
+> Option B is a FANTASTIC creature to move to the Propane Lakes biome, but it's simply not a vapaad (canon creature)... keep Option B in the Propane Lakes.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:infrastructure/state/items/closed/PROPANE_LAKE_HYDROCARBON_TENTACLER_1.md:3.1`; also in `creatures.md`, `art_and_look.md`
 
 ### 2026-09-20: all desert creatures stay, as our own version with our own art
 
