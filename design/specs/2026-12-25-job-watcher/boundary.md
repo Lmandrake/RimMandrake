@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/job_watch.py`.
 Tests: `src/RimMandrake/rimflow/selftest_job_watch.py`. Replay of the week: `src/RimMandrake/rimflow/acceptance/job_watch_replay.py`.
-Line: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`. Version 1.1.0.
+Line: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`. Version 1.1.1.
 
 One small program, `rm-job-watch.timer` on Archmagi, every 5 minutes, no model call. It looks at Archmagi itself and runs its
 own `runs` verb on Guardian over ssh, so there is one switch, one record and one Conductor log. It repairs two things and
@@ -48,6 +48,11 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **an_unsure_sleep_is_never_ended.** With no matching process, or more than one, nothing is ended and the Conductor is told. A sleep
   that runs below `game_lock.py run` holds a game for its run, so it is never ended. When the sleep's whole length has passed, the
   command's next part works, and that is no case.
+- **a_call_whose_answer_was_lost_is_closed.** A later message of the same thread (the main one, or one subagent) closes each Bash
+  call of an earlier message, because the model writes it only after each call has its answer. Calls of one message stay open side
+  by side, and one thread closes nothing of another. Evidence: on 2026-12-27 a full disk lost one answer, and GAME DAYS was told
+  of a command that had ended 55 minutes before. In 120 transcripts with 8,480 calls no answer came after a later message, and
+  the rule closed two calls, both of that full disk.
 - **a_wait_for_another_jobs_game_passes.** A wait that `long_wait.LOCK_WAIT` marks is no case.
 - **a_wait_on_a_held_game_is_named_once.** One row per session, however long it goes on. A run whose turn has
   ended while its script works in the game is no case: that is how a scripted check should be waited for.

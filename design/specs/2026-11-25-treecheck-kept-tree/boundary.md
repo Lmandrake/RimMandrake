@@ -138,6 +138,10 @@ refused a fifth run at its disk floor.
   each one that no publish holds, and says so; a held one stays. Evidence: SteveDesktop, 2026-12-10, a resumed run whose
   unit lacked the settings left `rm-treecheck-kept-0` and `rm-treecheck-text` there (11.4 GB of the 80 GB work disk) and
   `rm-pool-room` read SHORT (`LIVE_RESTORE_RM_POOL_ROOM`).
+- **a-kept-tree-that-no-lane-uses-is-removed.** A kept tree of any lane that nothing used for 7 days (`KEPT_IDLE_S`; each use
+  marks its `.git` folder) is removed by the next publish; a held one, and one with no `.git` yet, stays. Evidence: Guardian ran
+  the tip check until 2026-12-15, and its 7.1 GB tree stood until `~/rmbig` read 0 MB free on 2026-12-27. A lane that comes
+  back makes its tree again (53.8 s the same day). Test: `selftest_publish_small_lane.py`.
 
 ## LIMITS
 

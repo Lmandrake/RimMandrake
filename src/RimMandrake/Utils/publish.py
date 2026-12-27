@@ -3069,9 +3069,24 @@ def _drop_default_root_kept(root):
     _drop_extra_kept(old, keep_none=True)
 
 
+# budget: danger=a lane that a machine no longer runs leaves its tree for good: Guardian's tip check ended 2026-12-15 and its
+# budget: 7.1 GB stood until ~/rmbig read 0 MB free, 2026-12-27; ends no work: a tree in use is held, and a lane that comes back
+# budget: makes its tree again (53.8 s, the same day)
+KEPT_IDLE_S = 7 * 86400
+
+
+def _kept_idle(tree):
+    """True when no check has used the kept tree for KEPT_IDLE_S: each use moves its index, which marks its .git folder. A
+    tree with no .git is one being made: not idle."""
+    try:
+        return time.time() - os.stat(os.path.join(tree, ".git")).st_mtime > KEPT_IDLE_S
+    except OSError:
+        return False
+
+
 def _drop_extra_kept(root, keep_none=False):
-    """Remove each kept tree under `root` that this machine's settings do not keep: a slot tree past kept_n(), and the
-    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV); keep_none: every check tree there. A held tree stays (its flock is tried, never waited
+    """Remove each kept tree under `root` that this machine's settings do not keep: a slot tree past kept_n(), the
+    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV), and a tree that nothing used for a week (_kept_idle); keep_none: every check tree there. A held tree stays (its flock is tried, never waited
     for). A publish that ran without the machine's settings makes such a tree, and a kept tree stays for good, so on
     SteveDesktop's 80 GB disk the owner's one check tree (card of 2026-11-29) became two again on 2026-11-30."""
     keep = {CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())}
@@ -3085,6 +3100,7 @@ def _drop_extra_kept(root, keep_none=False):
             (n.startswith(CHECKTREE_PREFIX + "kept-") and n not in keep) or \
             (n == TEXT_LANE and text_in_slot()) or (is_text_lane_name(n) and n not in keep_text)
         p = os.path.join(root, n)
+        extra = extra or (n.startswith(CHECKTREE_PREFIX) and _kept_idle(p))
         if not extra or n.endswith(".lock") or not os.path.isdir(p):
             continue
         try:
@@ -3099,7 +3115,7 @@ def _drop_extra_kept(root, keep_none=False):
         try:
             _rmtree_hard(p)
             # the lock file stays: a waiter holds its inode open, and a new file would let a newcomer lock another one
-            print("tree checks: removed the kept tree %s, which this machine's settings do not keep (%s)"
+            print("tree checks: removed the kept tree %s, which this machine's settings do not keep or nothing used for a week (%s)"
                   % (n, "FAILED" if os.path.lexists(p) else "gone"), flush=True)
         finally:
             os.close(fd)

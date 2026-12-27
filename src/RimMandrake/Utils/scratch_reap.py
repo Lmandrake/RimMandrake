@@ -18,7 +18,7 @@ dir, and 150 GB stood REFUSED behind 15 session dirs.
     scratch_reap.py --pressure-check  if the root disk is low and no run is recent, start the reaper's unit now
 
 Candidates (never anything else — loose files and other dirs are left alone):
-  * a git clone anywhere under /home/mandrake/rm/scratch/** or ~/.seat-tmp/** (a dir holding `.git`);
+  * a git clone anywhere under /home/mandrake/rm/scratch/** or ~/.seat-tmp/** (a dir holding `.git`), or named in SCRATCH_REAP_CLONES;
   * an agent session dir  ~/.seat-tmp/<SEAT>/claude-*/<project>/<session-uuid>/ . Its inner clones are judged one by
     one, so one bad clone no longer keeps the rest; the session shell goes only when none of its clones is kept.
 
@@ -82,7 +82,7 @@ which fails the unit, which reaches the Conductor (signal_watch).
 
 Env (the selftest uses them): SCRATCH_REAP_ROOTS, _CORPUS, _SCAN, _MIRRORS, _PROTECTED (os.pathsep lists);
 SCRATCH_REAP_TTL_HOURS, _STATE, _TRANSCRIPTS, _PRESSURE_GB, _COOLDOWN_MIN, _UNIT; LEFTOVERS_ARCHIVE_ROOT.
-SCRATCH_REAP_DISK_PATH selects the filesystem to read. SCRATCH_REAP_KEEP_UNLANDED=1 refuses clones with work
+SCRATCH_REAP_CLONES names single clones outside the roots (named_clones). SCRATCH_REAP_DISK_PATH selects the filesystem to read. SCRATCH_REAP_KEEP_UNLANDED=1 refuses clones with work
 rather than archiving them. SteveDesktop sets both for its work disk and scratch clones.
 """
 from __future__ import annotations
@@ -198,6 +198,15 @@ def env_paths(name: str, default: list[Path]) -> list[Path]:
 
 def roots() -> list[Path]:
     return env_paths("SCRATCH_REAP_ROOTS", DEFAULT_ROOTS)
+
+
+def named_clones() -> list[Path]:
+    """SCRATCH_REAP_CLONES: clones judged by name, each alone in a folder that is no root (live work stands beside it), with
+    what a killed run renamed aside there. Every other hold stands. Guardian 2026-12-27: ~/rmbig/cdr_old, 7.6 GB idle for 5 days."""
+    out: list[Path] = []
+    for c in env_paths("SCRATCH_REAP_CLONES", []):
+        out += [c, *(Path(x) for x in sorted(glob.glob(str(c.parent / (".reaping-*-" + glob.escape(c.name))))) if PIN.sub("", Path(x).name) == c.name)]
+    return out
 
 
 def scan_roots() -> list[Path]:
@@ -710,6 +719,8 @@ def candidates() -> list[tuple[str, Path]]:
             fp = Path(f)
             if fp.is_dir() and not fp.is_symlink() and not (fp / ".git").exists() and not find_clones(fp):
                 cands.append(("fixture", fp))
+    have = {p for _, p in cands}
+    cands += [("clone", c) for c in dict.fromkeys(named_clones()) if c not in have and is_clone(c)]
     return cands
 
 
@@ -2664,7 +2675,7 @@ class Ctx:
 
 def _guard_tables() -> tuple[list[str], list[str]]:
     global _GUARD_CACHE
-    key = (os.environ.get("SCRATCH_REAP_ROOTS"), os.environ.get("SCRATCH_REAP_PROTECTED"))
+    key = (os.environ.get("SCRATCH_REAP_ROOTS"), os.environ.get("SCRATCH_REAP_PROTECTED"))      # named clones are read each time
     if _GUARD_CACHE is None or _GUARD_CACHE[0] != key:
         rs = [str(r.resolve()).rstrip("/") or "/" for r in roots()]
         ps = [str(q.resolve()).rstrip("/") or "/" for q in protected()]
@@ -2677,7 +2688,7 @@ def guard(p: Path) -> str | None:
         return "a symlink"
     rp = os.path.realpath(str(p)).rstrip("/") or "/"
     rs, ps = _guard_tables()
-    if not any(rp != r and (r == "/" or rp.startswith(r + "/")) for r in rs):
+    if not any(rp != r and (r == "/" or rp.startswith(r + "/")) for r in rs) and p not in named_clones():
         return "outside the reap roots, or a root itself"
     for q in ps:
         if rp == q or (q != "/" and rp.startswith(q + "/")) or (rp != "/" and q.startswith(rp + "/")):

@@ -2050,6 +2050,47 @@ finally:
     OW.subprocess.run = _run_real
 check("runner sync: cut/fused runners framing sets runners_err (UNMEASURED, never silent empty)",
       _rb_cut.get("runners") is None and bool(_rb_cut.get("runners_err")), _rb_cut)
+# RIMMANDRAKE_KEEP_GUARDIAN_S_SECOND_WORK_DISK_FROM_FILLING: ~/rmbig read 0 MB free at 4:26 AM PST 2026-12-27 and a run lost a
+# command's output. The free room fell about 6 GB an hour for 9 h, and no line of the Conductor's log said so.
+_WD = "steve.work_disk_free_gb"
+
+
+def _disk_says(out):
+    box = {}
+    OW.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, "120\nup seat-runner\n%sprobe-done\n" % out, "")
+    try:
+        return _probe_real(_cfg, runners_out=box), OW.c_steve_work_disk(box).get(_WD)
+    finally:
+        OW.subprocess.run = _run_real
+
+
+_wd_got, _wd_pt = _disk_says("rmbig-free 700000000\n")
+check("work disk: the seat probe carries ~/rmbig's free room, in GB", _wd_got == (True, 120, {"seat-runner"})
+      and _wd_pt["m"] == "MEASURED" and _wd_pt["v"] == 0.7, (_wd_got, _wd_pt))
+for _wd_out in ("", "rmbig-free \n", "rmbig-free df: no such file\n"):
+    _wd_pt = _disk_says(_wd_out)[1]
+    check("work disk: no readable number is UNMEASURED, never 0 (%r)" % _wd_out, _wd_pt["m"] == "UNMEASURED", _wd_pt)
+_wd_sh = [ln for ln in OW.SEAT_PROBE.splitlines() if "rmbig-free" in ln]
+_wd_o = subprocess.run(["sh", "-c", _wd_sh[0].replace("/home/mandrake/rmbig", str(TMP))], capture_output=True, text=True).stdout if _wd_sh else ""
+_wd_real = shutil.disk_usage(TMP).free
+check("work disk: the probe's own shell line reads the disk", _wd_o.startswith("rmbig-free ") and
+      abs(int(_wd_o.split()[1]) - _wd_real) < 2e9, (_wd_o, _wd_real))
+_wd_o = subprocess.run(["sh", "-c", _wd_sh[0].replace("/home/mandrake/rmbig", str(TMP / "not_mounted"))], capture_output=True, text=True).stdout if _wd_sh else ""
+check("work disk: a folder that is not there gives no number", _wd_o.split() == ["rmbig-free"], _wd_o)
+_wd_rows = [t for t in json.loads((OW.HERE / "ops_watch_rules.json").read_text())["targets"] if t["key"] == _WD]
+check("work disk: one rule calls the Conductor, with hours left at the measured fall (6 GB an hour, 21 the worst)",
+      len(_wd_rows) == 1 and _wd_rows[0]["op"] == "<" and _wd_rows[0]["value"] >= 20 and _wd_rows[0]["alarm"] and _wd_rows[0].get("conductor_log"), _wd_rows)
+if _wd_rows:
+    _dlog = TMP / "disk_log.md"
+    _wd_rules = json.loads(json.dumps(RULES))
+    _wd_rules["targets"] = [dict(_wd_rows[0], conductor_log=str(_dlog))]
+    (OW.ops_dir() / "alarms.json").unlink(missing_ok=True)
+    OW.run_alarms({_WD: OW.c_steve_work_disk({"rmbig_free": 26.9e9})[_WD]}, _wd_rules, NOW, known, filer_ok)
+    check("work disk: over the line nothing is said", not _dlog.exists())
+    OW.run_alarms({_WD: OW.c_steve_work_disk({"rmbig_free": 19.4e9})[_WD]}, _wd_rules, NOW, known, filer_ok)
+    check("work disk: under the line the Conductor's log says how much is left", _dlog.exists() and "19.4" in _dlog.read_text(),
+          _dlog.read_text() if _dlog.exists() else None)
+    (OW.ops_dir() / "alarms.json").unlink(missing_ok=True)
 _ok_runners = {"/home/mandrake/rm/dispatch": {"ok": True}}
 _bad_runners = {"/home/mandrake/rm/dispatch": {"ok": False, "rc": 2, "why": "REFUSED: dirty"}}
 _r0 = OW.c_steve_runner_sync(NOW, RULES, {}, runners=_ok_runners).get("steve.runner_sync_fail_min")

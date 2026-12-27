@@ -93,11 +93,13 @@ def run_cmd(argv, runner=subprocess.run, timeout=SSH_S):
 # ------------------------------------------------------------------------------------------------ a run that waits
 
 def open_calls(path, now):
-    """-> [(id, start, command, its own limit in seconds or None)] of the Bash calls that have no answer yet in this transcript."""
-    open_ = {}
+    """-> [(id, start, command, its own limit in seconds or None)] of the Bash calls that have no answer yet in this transcript.
+    A later message of the same thread closes a call too: the model writes it only after each call of its last message has its
+    answer (8,480 calls of 120 transcripts, no exception), and a full disk lost the answer of an ended call on 2026-12-27."""
+    open_, asked = {}, {}           # asked: {call: (its thread, the id of its message)}
     with open(path, encoding="utf-8", errors="replace") as fh:
         for ln in fh:
-            if '"tool_' not in ln:
+            if '"tool_' not in ln and '"assistant"' not in ln:
                 continue
             try:
                 d = json.loads(ln)
@@ -107,9 +109,15 @@ def open_calls(path, now):
             if d.get("type") not in ("assistant", "user") or t > now or not isinstance(d.get("message"), dict):
                 continue
             body = d["message"].get("content")
+            here = (d.get("parent_tool_use_id") or d.get("agentId"), d["message"].get("id"))
+            if d["type"] == "assistant" and here[1]:
+                for k in [k for k, (thread, mid) in asked.items() if thread == here[0] and mid and mid != here[1]]:
+                    del asked[k]
+                    open_.pop(k, None)
             for c in body if isinstance(body, list) else []:
                 if c.get("type") == "tool_use" and c.get("name") == "Bash" and not c["input"].get("run_in_background"):
                     limit = c["input"].get("timeout")
+                    asked[c["id"]] = here
                     open_[c["id"]] = (c["id"], t, str(c["input"].get("command")), limit / 1000 if isinstance(limit, (int, float)) else None)
                 elif c.get("type") == "tool_result":
                     open_.pop(c.get("tool_use_id"), None)

@@ -1179,6 +1179,7 @@ echo runners-start
 cat /home/mandrake/rm/tip-check/runners.json 2>/dev/null || true
 echo
 echo runners-end
+echo "rmbig-free $(df -B1 --output=avail /home/mandrake/rmbig 2>/dev/null | tail -n +2 | tr -d ' ')"
 echo probe-done"""
 SEAT_PROBE_RESERVE_S = 2.0   # inside a beat: room left after the ssh for c_steve_seats to write its reading
 SEAT_PROBE_MIN_S = 2.0       # a probe given less than this would read a slow ssh as an unreachable machine
@@ -1190,7 +1191,8 @@ def steve_seat_probe(cfg, runners_out=None):
     metronome beat (15 s) the ssh ends SEAT_PROBE_RESERVE_S before the beat's kill: a 30 s wait on a hung host was
     killed with the pass every beat, so absent_since was never written and STEVE_SEATS never fired. A beat with no
     room left for a probe -> (None, None, set()): no reading, not an unreachable machine. When `runners_out` (dict) is
-    passed and the probe output carries a runners-start..runners-end block, stores `runners` or `runners_err` there."""
+    passed and the probe output carries a runners-start..runners-end block, stores `runners` or `runners_err` there, and
+    `rmbig_free`, the free bytes of Guardian's second work disk, when the probe read them."""
     cmd = SEAT_PROBE % (" ".join(cfg["seats"]), cfg["ready"])
     budget = 30.0
     dl = beat_deadline()
@@ -1206,6 +1208,10 @@ def steve_seat_probe(cfg, runners_out=None):
     lines = r.stdout.split("\n")
     if "probe-done" not in lines or not lines[0].isdigit():
         return False, None, set()
+    if runners_out is not None:
+        free = next((x.split()[1:] for x in lines if x.startswith("rmbig-free")), [])
+        if len(free) == 1 and free[0].isdigit():
+            runners_out["rmbig_free"] = int(free[0])
     if runners_out is not None and "runners-start" in lines:
         i0 = lines.index("runners-start") + 1
         if "runners-end" not in lines[i0:]:
@@ -1257,6 +1263,21 @@ def c_steve_runner_sync(now, rules, ctx, runners=None, runners_err=None):
     atomic_json(p, {"fail_since": since})
     said = "; ".join(bad)
     return {STEVE_RUNNER_SYNC_KEY: M(round((now - since) / 60.0, 1), unit, said=said)}
+
+
+# steve.work_disk_free_gb: the free room of ~/rmbig, where Guardian's runs, clones and check trees write. Danger it guards: a
+# full disk loses a command's output and a run's writes. 2026-12-27 it read 0 MB at 4:26 AM PST after 9 h of steady fall, and
+# only the pool's "holds 10 runs" ticket rang. Whether ~/rmbig is its own mounted disk is rm_ssd_check.py's reading.
+STEVE_WORK_DISK_KEY = "steve.work_disk_free_gb"
+
+
+def c_steve_work_disk(box):
+    """From the seat probe's one ssh (`rmbig_free`, bytes). A probe with no number reads UNMEASURED, never 0."""
+    unit, free = "GB free on Guardian's ~/rmbig", box.get("rmbig_free")
+    if free is None:
+        return {STEVE_WORK_DISK_KEY: U("the probe of Guardian gave no free room of ~/rmbig", unit)}
+    gb = round(free / 1e9, 1)
+    return {STEVE_WORK_DISK_KEY: M(gb, unit, said="Guardian's work disk ~/rmbig has %s GB free" % gb)}
 
 
 def c_steve_seats(now, rules, ctx, probed=None):
@@ -1650,6 +1671,7 @@ def c_steve_all(now, rules, ctx):
         if box["r"][0] is True:
             out.update(c_steve_runner_sync(now, rules, ctx, runners=box.get("runners"),
                                            runners_err=box.get("runners_err")))
+            out.update(c_steve_work_disk(box))
     if th is not None:
         th.join(STEVE_HOLD_MAX_S + 1)   # bounded: the probe's ssh has its own timeout inside the beat
         if not th.is_alive():

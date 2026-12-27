@@ -124,6 +124,32 @@ def t_a_line_of_another_shape_is_passed_over(self):
     self.assertEqual([c["kind"] for c in W.wait_cases(s, NOW, {})], ["SLEEP"])
 
 
+def t_a_call_whose_answer_was_lost_is_closed(self):
+    """2026-12-27: a full disk lost the tool_result of a call, and GAME DAYS was told of a command that had ended 55 min before.
+    The model writes its next message only after each call of the last one has its answer, so a later message of the same
+    thread closes it. Calls of one message, and another thread's messages, close nothing."""
+    def line(t, mid, thread, *body):
+        return json.dumps({"type": "assistant", "timestamp": iso(t), "parent_tool_use_id": thread,
+                           "message": {"id": mid, "content": list(body)}}) + "\n"
+
+    def bash(cid):
+        return {"type": "tool_use", "name": "Bash", "id": cid, "input": {"command": cid}}
+
+    def still(*lines):
+        p = os.path.join(self.d, "lost.jsonl")
+        with open(p, "w") as fh:
+            fh.write("".join(lines))
+        return [c[0] for c in W.open_calls(p, NOW)]
+    lost = line(NOW - 900, "m1", None, bash("lost"))
+    self.assertEqual(still(lost), ["lost"])
+    self.assertEqual(still(lost, line(NOW - 600, "m2", None, {"type": "text", "text": "The disk filled."})), [])
+    self.assertEqual(still(lost, line(NOW - 600, "m2", None, bash("next"))), ["next"])
+    self.assertEqual(still(lost, line(NOW - 899, "m1", None, bash("beside"))), ["lost", "beside"])
+    self.assertEqual(still(lost, line(NOW - 600, "s1", "toolu_agent", bash("sub"))), ["lost", "sub"])
+    self.assertEqual(still(lost, line(NOW - 700, "s1", "toolu_agent", bash("sub")), line(NOW - 600, "m2", None, bash("next"))),
+                     ["sub", "next"])
+
+
 def t_a_wait_for_another_jobs_game_passes(self):
     self.assertEqual(self.kinds([(NOW - 900, None, "sleep 1200; grep CLAIMED wait.log")]), [])
     LW.said = {"seconds": 3000, "on": "x", "lock": True, "tag": "t_s001"}
@@ -748,6 +774,7 @@ def main():
     bad = 0
     for f in (t_a_sleep_of_ten_minutes_is_a_case_after_ten_minutes,
               t_a_line_of_another_shape_is_passed_over,
+              t_a_call_whose_answer_was_lost_is_closed,
               t_a_wait_for_another_jobs_game_passes,
               t_the_same_sleep_again_is_told_not_ended,
               t_a_wait_on_a_held_game_is_named_once,

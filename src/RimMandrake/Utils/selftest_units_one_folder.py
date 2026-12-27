@@ -184,6 +184,15 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
                   and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
                   "the SteveDesktop service uses the runner and archives unlanded clones on the mounted D: (a kept "
                   "clone filled the work disk, 2026-12-02)", service)
+            env = dict(e.split("=", 1) for e in service["Environment"])
+            check("%h/rmbig/runs/hansolo_idle_clones" in env["SCRATCH_REAP_ROOTS"].split(":")
+                  and env["SCRATCH_REAP_MIRRORS"].split(":")[0] == "%h/rm/runner" and "%h/hansolo" in env["SCRATCH_REAP_MIRRORS"].split(":")
+                  and "%h/rmbig/cdr_old" in env.get("SCRATCH_REAP_CLONES", "").split(":"),
+                  "Guardian's idle HanSolo clones expire, proved against HanSolo's own main, with RimMandrake's mirror still first "
+                  "(51 GB of them stood on ~/rmbig when it read 0 MB free, 2026-12-27)", env)
+            check(not any(r == "%h/rmbig" or "%h/rmbig/runs/clones".startswith(r) or r.startswith("%h/rmbig/hansolo")
+                          for r in env["SCRATCH_REAP_ROOTS"].split(":")),
+                  "no root holds the live pool clones or the HanSolo runs", env["SCRATCH_REAP_ROOTS"])
             startup = service.get("ExecStartPre", [])
             check(startup[:2] == [
                 "/usr/bin/mountpoint -q /mnt/d",
