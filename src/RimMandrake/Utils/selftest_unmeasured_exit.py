@@ -24,6 +24,7 @@ from unittest.mock import patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
+import game_version as GV  # noqa: E402
 import unmeasured_exit as UE  # noqa: E402
 import rmpaths  # noqa: E402
 import run_selftests as RS  # noqa: E402
@@ -72,9 +73,6 @@ def blind_env(tmp):
                 os.symlink(p, link)
     home = os.path.join(tmp, "home")
     os.makedirs(home)
-    dev = os.path.expanduser("~/dev")       # the agent storage root is read through ~/dev/Lodestar
-    if os.path.isdir(dev):
-        os.symlink(dev, os.path.join(home, "dev"))
     fake = os.path.join(tmp, "dotnet")
     with open(fake, "w") as f:
         f.write("#!/bin/sh\necho 8.0.428\n")
@@ -86,6 +84,12 @@ def blind_env(tmp):
         try:
             env["RM_DATA_ROOT"] = str(rmpaths.rm_data_root())
         except rmpaths.RmDataRootUnset:
+            pass
+    if not env.get("RM_GAME_BACKUPS_ROOT"):
+        # Lodestar's machine table lies in the real HOME, so its helper gives no storage root under this one
+        try:
+            env["RM_GAME_BACKUPS_ROOT"] = GV.storage_root()
+        except GV.CouldNotLook:
             pass
     return env
 
