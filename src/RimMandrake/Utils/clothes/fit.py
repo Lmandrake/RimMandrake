@@ -2,20 +2,22 @@
 """fit.py: a painted sheet becomes the game's worn pictures: three facings, every body type, with the tint mask.
 
     python3 src/RimMandrake/Utils/clothes/fit.py <slug>... [--v v1] [--out <Textures folder>]
+    python3 src/RimMandrake/Utils/clothes/fit.py --install           what is fitted goes into the mod Painted Clothes
 
-The painting is laid back on the 512 canvas through the window of its guide. Its outline is then drawn onto the outline of the game's own
-picture of each body type, row by row: wide moves only, so that a frayed hem stays frayed. The middle of a row keeps its scale (a
+The painting is laid back on the 512 canvas through the window of its guide and set level with the game's own picture of the body it
+was painted for. For another body it follows the way that the game's own picture goes from the first body to that body, row by row:
+wide moves only, so that a frayed hem stays frayed and a collar tip never grows into a horn. The middle of a row keeps its scale (a
 button stays round, a collar keeps its width under a head that has one size for every body); the flanks take up the difference.
 Coloured parts (straps, buckles) are left out of the mask `_<facing>m`, so that the colour of the stuff dyes the cloth alone.
 """
 from __future__ import annotations
-import argparse, json, sys
+import argparse, io, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
-from looks import LOOKS
+from looks import LOOKS, VERSION, version
 from orders import QUEUE, VIEWS, WORK, garments
 from unline import unline
 
@@ -80,10 +82,23 @@ def centre(e, axis):
     return N.gaussian_filter1d(c, 8, mode="nearest")
 
 
-def warp(p, target, soft, axis, keep=.55):
-    """The painting p (premultiplied, 512) on the outline `target` (a mask)."""
-    y0, y1, e0 = spans(p[..., 3] > 128)
-    t0, t1, e1 = spans(target)
+def level(p, target):
+    """The painting on the place and size of the game's picture: one shift and one scale for each axis, and only where that fits better."""
+    def box(m): return [np.searchsorted(np.cumsum(m.sum(k)) / m.sum(), q) for k in (0, 1) for q in (.02, .98)]
+    a = p[..., 3] > 128; ax0, ax1, ay0, ay1 = box(a); bx0, bx1, by0, by1 = box(target)
+    kx, ky = (np.clip((a1 - a0) / max(1, b1 - b0), .88, 1.14) for a0, a1, b0, b1 in ((ax0, ax1, bx0, bx1), (ay0, ay1, by0, by1)))
+    m, o = (ky, kx), ((ay0 + ay1) / 2 - ky * (by0 + by1) / 2, (ax0 + ax1) / 2 - kx * (bx0 + bx1) / 2)
+    q = np.dstack([N.affine_transform(p[..., i], m, o, order=1) for i in range(4)])
+    iou = lambda g: (g & target).sum() / max(1, (g | target).sum())
+    return q if iou(q[..., 3] > 128) > iou(a) + .004 else p
+
+
+def warp(p, first, target, soft, axis, keep=.55):
+    """The painting p (premultiplied, 512) from the outline of the body it was painted for to the outline of another body (masks)."""
+    def wide(sp):                          # the width of the body of the garment: a tip at the neck or a rag at the hem is no width
+        e = N.median_filter(sp[2], (31, 1), mode="nearest"); k = max(1, len(e) // 9); e[:k] = e[k]; e[-k:] = e[-k - 1]; return sp[0], sp[1], e
+    y0, y1, e0 = wide(spans(first))
+    t0, t1, e1 = wide(spans(target))
     ry = (np.arange(S) - t0) / max(1, t1 - t0)
     rs = np.clip(ry, 0, 1) * (len(e0) - 1); rt = np.clip(np.arange(S) - t0, 0, len(e1) - 1)
     at = lambda arr, r: np.interp(r, np.arange(len(arr)), arr)
@@ -101,7 +116,7 @@ def warp(p, target, soft, axis, keep=.55):
         pw = np.where(m > 1.01, np.minimum(2.2, .8 * m / np.maximum(m - 1, 1e-3)), 2.2)
         dx = np.abs(x - ct[:, None]); u = dx / ht[:, None]
         g = m[:, None] * np.minimum(u, 1) + (1 - m[:, None]) * np.minimum(u, 1) ** pw[:, None]
-        g = np.where(u > 1, 1 + (u - 1) * (ht / hs)[:, None], g) * hs[:, None]        # past the edge: one to one
+        g = np.where(u > 1, 1 + (u - 1) * np.clip(ht / hs, .8, 1.25)[:, None], g) * hs[:, None]        # past the edge: one to one
         on = (x < ct[:, None]) if side == 0 else (x >= ct[:, None])
         sx = np.where(on, cs[:, None] + (-g if side == 0 else g), sx)
     kv = (y1 - y0) / max(1, t1 - t0)
@@ -109,7 +124,14 @@ def warp(p, target, soft, axis, keep=.55):
     return np.dstack([N.map_coordinates(p[..., i], (sy, sx), order=1, mode="constant") for i in range(4)])
 
 
-def finish(p, look, facing):
+def warmth(p):
+    """How much hue the cloth itself has in this view."""
+    a = unpre(p); rgb = a[..., :3]; mx, mn = rgb.max(2), rgb.min(2)
+    on = (a[..., 3] > 200) & (rgb @ np.array([.299, .587, .114], np.float32) > 110)
+    return float(np.median(((mx - mn) / np.maximum(mx, 24))[on])) if on.any() else 0.
+
+
+def finish(p, look, facing, usual):
     """Premultiplied painting -> the picture and its mask. Pale cloth to one brightness, folds a little stronger, no hue in what is dyed."""
     a = unpre(p); al = a[..., 3]
     a[..., 3] = np.where(al > 24, al, 0)
@@ -119,7 +141,7 @@ def finish(p, look, facing):
     if look.get("colour"):                 # a thing with a colour of its own: the whole of it takes a dye, as in the game
         tint = np.ones_like(lum)
     else:
-        usual = np.median(sat[on & (lum > 110)]) if (on & (lum > 110)).any() else 0      # a warm grey is still cloth: a strap stands out from it
+        # `usual`: a warm grey is still cloth, and a strap stands out from it
         tint = 1 - np.clip((sat - usual - .11) / .08, 0, 1)
         dark = np.clip((95 - lum) / 30, 0, 1) if look.get("dark_parts") else 0
         tint = np.minimum(tint, 1 - dark)
@@ -144,7 +166,7 @@ def cover(q, target, body):
     """No rim of skin beside a garment that the game's picture closes: the cloth runs on to the body's edge."""
     g = q[..., 3] > 128
     d, (iy, ix) = N.distance_transform_edt(~g, return_indices=True)
-    gap = N.binary_dilation(target, iterations=4) & N.binary_dilation(body, iterations=2) & ~g & (d < 9)
+    gap = N.binary_dilation(target, iterations=4) & N.binary_dilation(body, iterations=2) & ~g & (d < 14)
     if gap.any():
         solid = N.binary_erosion(g, iterations=2)
         iy, ix = N.distance_transform_edt(~solid, return_indices=True)[1]
@@ -164,37 +186,57 @@ def outline(file):
 
 def fit(slug, v, out, g=None):
     look = LOOKS[slug]; g = g or garments(); r = g[look["name"]]
-    i = f"clothes_{slug}_{v}"
-    render = QUEUE / "_artsrc" / i / f"{i}.png"
-    info = json.loads((WORK / "guides" / f"{i}.json").read_text())
-    c = cells(render, info["window"]); said, masks = [], []
-    for facing in VIEWS:
-        if facing not in r["pictures"][info["body"]]:
-            continue
-        if facing not in c:
-            said.append(f"{facing}: no painting"); continue
-        for body, pics in r["pictures"].items():
+    said, masks, sheets = [], [], {}
+    for own in ("", *ADULT):               # one painting for every body, and a painting of its own for a body that has one
+        i = f"clothes_{slug}{'_' + own.lower() if own else ''}_{VERSION.get(f'{slug}@{own}', v)}"
+        render = QUEUE / "_artsrc" / i / f"{i}.png"
+        if own and not render.exists(): continue
+        info = json.loads((WORK / "guides" / f"{i}.json").read_text()); c = cells(render, info["window"]); sheets[own] = (c, info["body"], min(map(warmth, c.values())))
+    for body, pics in r["pictures"].items():
+        c, painted, usual = sheets.get(body) or sheets[""]
+        for facing in VIEWS:
+            if facing not in pics:
+                continue
+            if facing not in c:
+                said.append(f"{facing}: no painting"); continue
             t = outline(pics[facing]["file"])
-            same = body == info["body"]
+            same = body == painted
             axis = None if facing == "east" else 256
-            q = warp(c[facing], t, 14 if same else 6, axis, keep=1. if same else .55)
+            first = outline(r["pictures"][painted][facing]["file"])
+            q = level(c[facing], first)
+            if not same: q = warp(q, first, t, 16, axis)
             bm = body_mask(body, facing) if body else None
             if bm is not None: q = cover(q, t, bm)
-            im, mask = finish(q, look, facing)
+            im, mask = finish(q, look, facing, usual)
             f = Path(out) / f"{r['path']}{'_' + body if body else ''}_{facing}.png"
             f.parent.mkdir(parents=True, exist_ok=True)
             im.save(f, optimize=True)
             masks.append((f.with_name(f.stem + "m.png"), mask))
             got = np.asarray(im)[..., 3] > 127
-            said.append(f"{facing[0]}{body[:1]} iou {(got & t).sum() / (got | t).sum():.2f}")
+            said.append(f"{facing[0]}{body[:1]} {(got & t).sum() / (got | t).sum():.2f}")
     for m, mask in masks:                  # for every facing or for none: the game lends a missing mask from another facing
         if any(x for _, x in masks): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
         elif m.exists(): m.unlink()
     return said
 
 
+def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "PaintedClothes/Textures/RM_PaintedClothes"):
+    """Through the art ledger. A picture whose pixels did not change keeps its bytes; one that the game never asks for goes."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
+    from artwrite import TextureWriter
+    tw = TextureWriter(__file__); n = new = 0
+    for f in sorted(Path(src).rglob("*.png")):
+        o = dst / f.relative_to(src); im = Image.open(f); n += 1
+        if o.stem.endswith("m") and im.mode == "RGB" and im.width > 256: im = im.resize((256, 256), Image.LANCZOS)
+        if o.exists() and np.array_equal(np.asarray(Image.open(o)), np.asarray(im)): tw.put(o.read_bytes(), o); continue
+        b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), o); new += 1
+    tw.sync(dst); tw.report()
+    return f"{n} pictures, {new} new"
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("slug", nargs="+"); ap.add_argument("--v", default="v1"); ap.add_argument("--out", default=str(WORK / "fit"))
+    ap = argparse.ArgumentParser(); ap.add_argument("slug", nargs="*"); ap.add_argument("--install", action="store_true"); ap.add_argument("--v"); ap.add_argument("--out", default=str(WORK / "fit"))
     a = ap.parse_args(); g = garments()
+    if a.install: print(install()); sys.exit()
     for s in a.slug:
-        print(s, " ".join(fit(s, a.v, a.out, g)))
+        print(s, " ".join(fit(s, a.v or version(s), a.out, g)))

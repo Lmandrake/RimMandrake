@@ -142,12 +142,13 @@
       "packageId": "mandrake.rm.graffitiandlooks",
       "target": "RimMandrake.GraffitiAndLooks",
       "joined": false,
-      "description": "Marks, paint, statues and chrome.",
+      "description": "Marks, paint, statues, chrome and painted clothes.",
       "parts": [
         {"folder": "RimMandrake/Graffiti", "name": "Graffiti", "note": "His last walk (2026-12-19) asked for one more round of fixes."},
         {"folder": "RimMandrake/LuminousPigment", "name": "Luminous Pigment"},
         {"folder": "RimMandrake/FlameStatues", "name": "Flame Statues"},
-        {"folder": "RimMandrake/RustChrome", "name": "Rust Chrome"}
+        {"folder": "RimMandrake/RustChrome", "name": "Rust Chrome"},
+        {"folder": "RimMandrake/PaintedClothes", "name": "Painted Clothes", "note": "The painted garments of the game, and the program that takes the black line off the garments of other mods."}
       ]
     },
     "kinetic_arms": {

@@ -4,6 +4,8 @@
     orders.py file <garment slug>... [--v v1] [--priority 15]     draw the guides and put the orders in the queue
     orders.py state [<slug>...] [--v v1]                          which are here, which wait, which failed
 
+`<slug>@Fat` orders one body on its own, after the Male painting is here: for a garment that cannot be fitted by program.
+
 A sheet is 1536 x 1024: three columns (front, side facing right, back) and two rows of 512. The top row shows one garment as a flat
 cut-out without its black line (unline.py), the bottom row the painted man who wears it: the sample of the hand. The window that was
 cut from the 512 canvas is written beside the guide, so that fit.py lays the painting back where the game's picture lies.
@@ -13,7 +15,7 @@ import argparse, json, subprocess, sys
 from pathlib import Path
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
-from looks import LOOKS
+from looks import LOOKS, version
 from unline import unline, upscale
 
 HERE = Path(__file__).resolve().parent
@@ -29,6 +31,7 @@ HAND = ("Broad matte planes, soft visible brushstrokes that follow the form, sof
         "hangs on a round body, deep soft shade where one layer lies over another. Its edge is only the material turning away from the light, a little darker: no drawn outline and "
         "no black line anywhere. True and serious, like the costume of a good adventure film, never a cartoon. The parts that tell what it is are large and clear, "
         "because it is seen from far away. ")
+HARD = ("Everything is hard metal: flat plates, sharp bevels, bolts, joints; no cloth, no folds, no creases. ")
 KEEP = ("Each picture of the top row keeps its outline, its openings and its size and stays at exactly the same place. An opening stays empty and see-through, and a place of the top row that is empty in this sheet stays empty. Nobody is inside: no skin, "
         "no head, no hands, no legs. Transparent background. No text.")
 PIECE = ("The game piece has a trunk only, without arms and legs, and the garment ends where the outline ends. ")
@@ -57,7 +60,11 @@ def flats(pics, size=512, raw=False):
     return [(plain if raw else lambda i, z: unline(i, z)[0])(Image.open(pics[v]["file"]), size) if v in pics else None for v in VIEWS]
 
 
-def guide(slug, garments, body, out):
+SAME = ("The man in the bottom row already wears the same {kind}: the top row is this very {kind} again, same colours, same parts, same brush, made for a {size} man, so it is wider. ")
+SIZE = dict(Fat="very fat", Hulk="huge broad-shouldered", Thin="thin", Female="slim")
+
+
+def guide(slug, garments, body, out, wears=None):
     pics = garments[LOOKS[slug]["name"]]["pictures"]
     fl = flats(pics[body], raw=LOOKS[slug].get("raw", False))
     x, y, s = window([f for f in fl if f])
@@ -65,7 +72,7 @@ def guide(slug, garments, body, out):
     for i, f in enumerate(fl):
         if f:
             sheet.alpha_composite(f.crop((x, y, x + s, y + s)).resize((512, 512), Image.LANCZOS), (i * 512, 0))
-        man = Image.open(HERE / "people" / f"sample_{VIEWS[i]}.png")
+        man = wears[i] if wears else Image.open(HERE / "people" / f"sample_{VIEWS[i]}.png")
         k = 490 / man.height
         man = man.resize((round(man.width * k), 490), Image.LANCZOS)
         sheet.alpha_composite(man, (i * 512 + (512 - man.width) // 2, 512 + 16))
@@ -73,11 +80,12 @@ def guide(slug, garments, body, out):
     return x, y, s
 
 
-def prompt(slug):
+def prompt(slug, body=None):
     k = LOOKS[slug]
     how = ("The thick black lines of the cut-outs are only a drawing aid and are gone in the painting. " if k.get("raw") else "") if k.get("head") or k.get("raw") else SLEEVES if k.get("sleeves") else PIECE
     colour = k["colour"] if k.get("colour") else PALE.format(stuff=k.get("stuff", "cloth")) + (k.get("accents") or "nothing on it has another colour") + ". "
-    return HEAD.format(kind=k["kind"]) + k["what"].strip() + " " + how + colour + HAND + KEEP
+    if body: how += SAME.format(kind=k["kind"], size=SIZE[body])
+    return HEAD.format(kind=k["kind"]) + k["what"].strip() + " " + how + colour + (HAND.replace("a few big folds and seams that show what it is made of and how it hangs on a round body, ", "") + HARD if k.get("hard") else HAND) + KEEP
 
 
 def garments():
@@ -89,16 +97,20 @@ def garments():
     return out
 
 
-def file(slugs, v, priority):
+def file(slugs, ver, priority):
     g, rows = garments(), []
     (WORK / "guides").mkdir(parents=True, exist_ok=True)
-    for s in slugs:
-        i = f"clothes_{s}_{v}"
-        body = "" if LOOKS[s].get("head") or "" in g[LOOKS[s]["name"]]["pictures"] else "Child" if "Child" in g[LOOKS[s]["name"]]["pictures"] else "Male"
+    for key in slugs:
+        s, _, only = key.partition("@"); v = ver or version(key); i = f"clothes_{key.replace('@', '_').lower()}_{v}"
+        wears = None
+        if only:
+            import dress
+            wears = [dress.person(f"man/Male:{s}", view, g, WORK / "fit", False) for view in VIEWS]
+        body = only or (""  if LOOKS[s].get("head") or "" in g[LOOKS[s]["name"]]["pictures"] else "Child" if "Child" in g[LOOKS[s]["name"]]["pictures"] else "Male")
         f = WORK / "guides" / f"{i}.png"
-        win = guide(s, g, body, f)
+        win = guide(s, g, body, f, wears)
         (WORK / "guides" / f"{i}.json").write_text(json.dumps({"slug": s, "window": win, "body": body}))
-        rows.append(dict(id=i, rimflow_item_id=ITEM, prompt=prompt(s), canvas_w=1536, canvas_h=1024, reference=str(f), background="transparent",
+        rows.append(dict(id=i, rimflow_item_id=ITEM, prompt=prompt(s, only), canvas_w=1536, canvas_h=1024, reference=str(f), background="transparent",
                          biome_neutral=True, drawsize=1.5, priority=priority, no_subject="a sheet of one garment in three views for the painted clothes",
                          style_notes="Realistic painted rendering, soft painted edges, never cartoonish, no outlines.",
                          oversize_reason="one sheet holds six pictures"))
@@ -111,14 +123,14 @@ def file(slugs, v, priority):
 def state(slugs, v):
     out = {}
     for s in slugs:
-        i = f"clothes_{s}_{v}"
+        i = f"clothes_{s.replace('@', '_').lower()}_{v or version(s)}"
         out[s] = next((d for d in ("done", "failed", "active", "pending") if (QUEUE / d / f"{i}.json").exists() or (QUEUE / d / f"{i}.manifest.json").exists()), "absent")
     return out
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("do", choices=("file", "state", "prompt")); ap.add_argument("slug", nargs="*"); ap.add_argument("--v", default="v1"); ap.add_argument("--priority", type=int, default=15)
+    ap.add_argument("do", choices=("file", "state", "prompt")); ap.add_argument("slug", nargs="*"); ap.add_argument("--v"); ap.add_argument("--priority", type=int, default=15)
     a = ap.parse_args(); sl = a.slug or list(LOOKS)
     if a.do == "file": sys.exit(file(sl, a.v, a.priority))
     if a.do == "prompt": print("\n\n".join(prompt(s) for s in sl))

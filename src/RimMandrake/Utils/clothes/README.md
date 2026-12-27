@@ -10,12 +10,15 @@ bodies and heads, and take the thick black line off all other garments by a prog
 | order | `orders.py file <look>... --v v2` | one sheet per look goes to the art queue; `orders.py state` reads the queue |
 | fit | `fit.py <look>... --v v2` | the sheet cut, fitted to each body, with its colour mask |
 | look | `dress.py out.png man/Male:shirt=150,120,90` | painted people that wear the fitted clothes, without a game |
+| into the mod | `fit.py --install` | the fitted pictures and masks go to `PaintedClothes/Textures/RM_PaintedClothes` |
 | other mods | `unline.py` | the Python twin of the program in the mod that takes the black line off |
 
 What the first set taught:
 
-- Paint the garment for the Male body and fit the other four by program. The one exception is a garment of separate stiff
-  plates seen from the side (the flak vest) on the Fat and Hulk bodies: paint these two.
+- Paint the garment for the Male body and fit the other four by program. A garment of stiff plates, a slanting hem or a
+  drape over one shoulder does not stretch well to the Fat and Hulk bodies: order that body on its own with
+  `orders.py file <look>@Fat`. `fit.py` then takes the body's own sheet.
+- `looks.py` holds the version of each sheet that is in use (`VERSION`).
 - Empty cuffs in the picture read as cut-off arms, and a coat with no sleeves reads as a sack. The order asks for sleeves
   that are only hinted at the shoulder (`v2`).
 - Fringes come back as small hands. The order says "never like fingers".
