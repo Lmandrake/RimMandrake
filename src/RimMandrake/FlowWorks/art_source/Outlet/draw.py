@@ -2,6 +2,7 @@
 the approved brass outlet, south and east side by side.
 draw.py --north <Look> <raw.png>: north alone, as <Look>/guide_north.png; image 2 is that look's own finished south and east.
 The prompt that was sent is kept in <Look>/prompt.txt or <Look>/prompt_north.txt."""
+import argparse
 import os
 import subprocess
 import sys
@@ -46,7 +47,9 @@ Dry and clean, crisp outer edges, empty transparent space all around."""
 
 
 if __name__ == "__main__":
-    north = sys.argv[1] == "--north"; look, out = sys.argv[1 + north:3 + north]
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("look", choices=LOOK); ap.add_argument("out"); ap.add_argument("--north", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="draw nothing"); a = ap.parse_args(); north, look, out = a.north, a.look, a.out
     p = (prompt_north if north else prompt)(look); tail = "_north" if north else ""
     open(os.path.join(HERE, look, f"prompt{tail}.txt"), "w").write(p + "\n")
     with tempfile.TemporaryDirectory() as t:
@@ -55,4 +58,4 @@ if __name__ == "__main__":
             two.paste(Image.open(os.path.join(HERE, look if north else "Scrapper", f"RM_Outlet_{f}.png")).convert("RGBA").resize((768, 768), Image.LANCZOS), (i * 768, 0))
         ref = os.path.join(t, "finished_outlet.png"); two.save(ref)
         sys.exit(subprocess.run([sys.executable, TOOL, "edit", "--image", os.path.join(HERE, look, f"guide{tail}.png"), "--image", ref,
-                                 "--prompt", p, "--out", out, "--force", "--job-name", f"Art: pipe outlet {tail[1:]}, {look}"]).returncode)
+                                 "--prompt", p, "--out", out, "--force", "--job-name", f"Art: pipe outlet {tail[1:]}, {look}"] + ["--dry-run"] * a.dry_run).returncode)

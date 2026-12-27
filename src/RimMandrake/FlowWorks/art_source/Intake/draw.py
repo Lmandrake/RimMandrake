@@ -1,5 +1,6 @@
 """draw.py <Look> <raw.png>: one Codex picture of the intake in that look. Image 1 is <Look>/guide.png, image 2 the approved
 brass intake (Scrapper/RM_PoolIntake.png). The prompt that was sent is kept in <Look>/prompt.txt."""
+import argparse
 import os
 import subprocess
 import sys
@@ -27,8 +28,10 @@ Hand-painted RimWorld building style of image 1, light from above, crisp outer e
 
 
 if __name__ == "__main__":
-    look, out = sys.argv[1:3]
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("look", choices=LOOK); ap.add_argument("out"); ap.add_argument("--dry-run", action="store_true", help="draw nothing")
+    a = ap.parse_args(); look, out = a.look, a.out
     p = prompt(look); open(os.path.join(HERE, look, "prompt.txt"), "w").write(p + "\n")
     sys.exit(subprocess.run([sys.executable, TOOL, "edit", "--image", os.path.join(HERE, look, "guide.png"), "--image",
                              os.path.join(HERE, "Scrapper/RM_PoolIntake.png"), "--prompt", p, "--out", out, "--force",
-                             "--job-name", f"Art: water intake, {look}"]).returncode)
+                             "--job-name", f"Art: water intake, {look}"] + ["--dry-run"] * a.dry_run).returncode)
