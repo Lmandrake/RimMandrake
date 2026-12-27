@@ -1,36 +1,47 @@
 # His own words: The Cauldron
 
-25 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+36 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 35: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
-- line 45: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
-- line 55: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
-- line 65: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
-- line 75: 2026-12-22: Cauldron: recolour the plants, keep the trees
-- line 85: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
-- line 97: 2026-12-22: Cauldron: no flowers that show a vent's mood
-- line 107: 2026-12-22: Cauldron: the water filter factory goes
-- line 117: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
-- line 129: 2026-12-06: both repaired Cauldron soils are approved
-- line 135: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
-- line 145: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
-- line 153: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
-- line 161: 2026-10-25: Only our own biome names everywhere, always
-- line 169: 2026-10-20: the Cauldron gets its own dark soil art
-- line 175: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
-- line 183: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
-- line 189: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
-- line 195: 2026-10-15: vent gas is a new gas type that burns
-- line 201: 2026-10-15: everything except the Seismometer, he dislikes that idea
-- line 209: 2026-10-15: the Cauldron falters about an hour before it blooms
-- line 217: 2026-10-15: drifting gas clouds plus the gas system of the base game
-- line 225: 2026-09-28: Too many exploding giant beasts
-- line 233: 2026-09-07: The Cauldron needs no geothermal; it is about chemistry
-- line 241: date not recorded: sealed suits protect people in the Cauldron
+- line 46: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
+- line 56: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+- line 66: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+- line 76: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
+- line 86: 2026-12-22: Cauldron: recolour the plants, keep the trees
+- line 96: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+- line 108: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 118: 2026-12-22: Cauldron: the water filter factory goes
+- line 128: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 140: 2026-12-06: both repaired Cauldron soils are approved
+- line 146: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
+- line 156: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
+- line 164: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
+- line 172: 2026-10-25: Only our own biome names everywhere, always
+- line 180: 2026-10-20: the Cauldron gets its own dark soil art
+- line 186: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
+- line 194: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 200: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
+- line 206: 2026-10-15: vent gas is a new gas type that burns
+- line 212: 2026-10-15: everything except the Seismometer, he dislikes that idea
+- line 220: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 228: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 236: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 244: 2026-09-29: more colour in the palette and more plants
+- line 252: 2026-09-28: rename all to the Cauldron, down to the defs
+- line 260: 2026-09-28: Too many exploding giant beasts
+- line 268: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
+- line 274: 2026-09-26: the suush floats, feeds on the air and detonates when shot
+- line 282: 2026-09-12: helixien gas is of the Junkers, in poison forest and Rot
+- line 290: 2026-09-07: the poison forest vents by chemistry, not by heat
+- line 298: date not recorded: trees infused with metal are slow to harvest
+- line 304: date not recorded: Oomo dislikes the Cauldron but will go
+- line 312: date not recorded: the technology to find turns one fluid into another by filtering
+- line 320: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
+- line 328: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
+- line 336: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
 
 ### 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
 
@@ -222,6 +233,30 @@ About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; 
 
 as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 4:54 PM PST, `ledger:OWNER:1792108480288682934:ownerSaid`; also in `geysers_and_vents.md`
 
+### 2026-10-09: acid air wears ships, people and raiders; right materials protect
+
+About: He was speaking of hull materials that stand the acid air.
+
+> the Forge and Cauldron have ambient acidic environments that would constantly damage the ship and even players, but materials like this allow the ship to exist there without such damage... and raids from the empire suffer constant slow damage from that ambient acidity when they raid the players there. Environmental/vacsuits will protect the players of course
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:design/concepts/Cauldron/rewrite_choices.md:402.1`; also in `biome_the_forge.md`, `the_ship.md`, `technology_and_arms.md`
+
+### 2026-09-29: more colour in the palette and more plants
+
+About: He was speaking of the Cauldron.
+
+> Needs more color in palette and more plants.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:infrastructure/state/items/closed/BEDAZZLE_FLORA_EXPANSION_1.md:3.w1`; also in `art_and_look.md`
+
+### 2026-09-28: rename all to the Cauldron, down to the defs
+
+About: He was speaking of the biome once called Poison Forest.
+
+> Rename all to the cauldron all the way down to the defs.
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:infrastructure/state/items/closed/CAULDRON_FULL_RENAME_1.md:3.w1`
+
 ### 2026-09-28: Too many exploding giant beasts
 
 About: The vexxiss, which gets no explosion at its death.
@@ -230,18 +265,78 @@ About: The vexxiss, which gets no explosion at its death.
 
 as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/validation_walks/RimMandrake/Cauldron.md:54.1`; also in `creatures.md`
 
-### 2026-09-07: The Cauldron needs no geothermal; it is about chemistry
+### 2026-09-26: the Suush floats, feeds on the air and detonates when shot
 
-About: Geysers in the Cauldron.
+> floats around the Cauldron feasting on the strange chemistry of its roiling atmosphere and that detonates when you shoot it... Make it both disturbing and beautiful. Size 2 cells. Docile, tamable, bizarre. The Suush
 
-> we don't need the geothermal here. It's all about the chemistry at the local site, not anything heat-based.
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/Cauldron/rewrite_choices.md:412.1`; also in `creatures.md`
 
-as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/truestore/geysers_and_vents.md:67.1`; also in `geysers_and_vents.md`
+### 2026-09-26: the suush floats, feeds on the air and detonates when shot
 
-### date not recorded: sealed suits protect people in the Cauldron
+About: He was speaking of the suush of the Cauldron.
 
-About: Said of sealed suits in the Cauldron.
+> floats around the Cauldron feasting on the strange chemistry of its roiling atmosphere and... detonates when you shoot it... Make it both disturbing and beautiful... Docile, tamable, bizarre.
 
-> Environmental/vacsuits will protect the players of course
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `concept:Cauldron/WORDS:12.w1`; also in `creatures.md`
 
-as a design page recorded it, date not recorded, `concept:Cauldron/WORDS:15.0`; also in `technology_and_arms.md`
+### 2026-09-12: helixien gas is of the Junkers, in poison forest and Rot
+
+About: He was speaking of helixien gas.
+
+> They are junker related and happen in the poison forest and rot.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/reconciled_lore/01_campaign.md:100.w1`; also in `trade_fuel_and_water.md`, `biome_the_rot.md`, `geysers_and_vents.md`, `factions.md`
+
+### 2026-09-07: the poison forest vents by chemistry, not by heat
+
+About: He was speaking of the poison forest on the terminator.
+
+> You showed we didn't actually need the additional heat source, so we don't need the geothermal here. It's all about the chemistry at the local site, not anything heat-based. The venting was intended to describe flowing complex chemistry, vapor formation, and powerful reactions anyway, not vulcanism or thermal dependence.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:294.w1`; also in `geysers_and_vents.md`
+
+### date not recorded: trees infused with metal are slow to harvest
+
+> The metallic infused trees should be slow to harvest
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/CAULDRON_RULED_CONTENT_1.md:37.w1`
+
+### date not recorded: Oomo dislikes the Cauldron but will go
+
+About: He was speaking of the god Oomo and the Cauldron.
+
+> Oomo will dislike it but not refuse to go.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/CAULDRON_MECHANICS_BUILD_1.md:55.w1`; also in `nine_gods.md`
+
+### date not recorded: the technology to find turns one fluid into another by filtering
+
+About: He was speaking of the old works of the Cauldron.
+
+> the discoverable tech is about conversion of one fluid to another via filtering
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Cauldron/rewrite_choices.md:409.2`; also in `technology_and_arms.md`
+
+### date not recorded: the gas burns with toxic smoke and refines into liquid reagents
+
+About: He was speaking of the gas of the Cauldron.
+
+> The gas is highly flammable with toxic smoke and should be stopped. It can also be refined for valuable liquid reagents
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Cauldron/rewrite_choices.md:409.1`; also in `trade_fuel_and_water.md`
+
+### date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
+
+About: He was speaking of the Cauldron.
+
+> The ground should rush and groan and sigh and rumble and gurgle from all the strange chemistry flowing around. Hisses and dull slow roars. Like a slow steam engine
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Cauldron/rewrite_choices.md:408.1`; also in `sound.md`
+
+### date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
+
+About: It is his line on the experience of the Cauldron.
+
+> The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and life twists under the load… including you.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Cauldron/rewrite_choices.md:217.1`

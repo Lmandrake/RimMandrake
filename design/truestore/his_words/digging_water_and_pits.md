@@ -1,592 +1,659 @@
 # His own words: digging water and pits
 
-581 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+648 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 591: 2026-12-26: there is more than one kind of mud
-- line 599: 2026-12-26: most lake mud can be dug; only the very soft kinds cannot, and shoring is an answer
-- line 609: 2026-12-26: the Greentide's mud is a thick liquid that creeps
-- line 619: 2026-12-26: FlowWorks' thin and very shallow waters are smoothed, without rings
-- line 627: 2026-12-25: flooring can coat pit walls: decorative, and harder to dig out
-- line 635: 2026-12-25: a flood dirties plants and floors but does not destroy them
-- line 641: 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
-- line 647: 2026-12-25: biomes use FlowWorks for real depth; craters can be real holes now
-- line 653: 2026-12-25: should Churnmud be a kind of FlowWorks liquid?
-- line 659: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
-- line 667: 2026-12-24: Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs
-- line 673: 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
-- line 681: 2026-12-23: a mine shaft is a real hole with the crew inside
-- line 691: 2026-12-23: Shipworks: real holes open beside the landed ship, by cable
-- line 701: 2026-12-22: FlowWorks makes its own astrofuel, matched to the expansion
-- line 711: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
-- line 721: 2026-12-22: the new look of the pits is approved
-- line 729: 2026-12-22: the wood pictures look fantastic; pit pictures too low resolution to judge
-- line 737: 2026-12-22: pits: darken people deep down, mark metres, let far wall grow
-- line 747: 2026-12-22: the new pit pictures look amazing
-- line 753: 2026-12-22: one switch on each tank: stock from bottles, yes or no
-- line 763: 2026-12-22: hot tub works well; dying and dead fish are nice touches
-- line 769: 2026-12-22: the drawbridge is excellent and the pond waves are very impressive
-- line 777: 2026-12-22: built railings are right on the bridge; only the icon misleads
-- line 785: 2026-12-22: the bridge railings preview shows railings across the entrance
-- line 793: 2026-12-22: a draining pool also called itself a hot tub
-- line 801: 2026-12-22: small bits of water pulse toward the larger pool
-- line 809: 2026-12-22: tank and pump controls confuse; rethink them simple and intuitive
-- line 815: 2026-12-22: pipe network monitor looks awesome; make it show real contents and pressure
-- line 823: 2026-12-21: moving water looks bizarre, like a blossoming flower
-- line 831: 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
-- line 841: 2026-12-17: natural lakes on real maps can be drained, fished and swum
-- line 849: 2026-12-15: the bottom railing stands to the north, not outward
-- line 857: 2026-12-15: steel jetty railings stick out at the corners
-- line 863: 2026-12-12: a steel jetty holds at least three normal colonists at once
-- line 869: 2026-12-12: steel bridge and jetty railings wrong; a jetty collapses under one walker
-- line 877: 2026-12-12: sluices pass; drawbridge raise, lower, hold, winch power, railings and cables
-- line 885: 2026-12-12: tangled corners where a higher channel enters a lower pit
-- line 893: 2026-12-12: water-based fluids and slimes dampen the ground, oils and fuels do not
-- line 899: 2026-12-12: water of every depth keeps its white patterns and ripples
-- line 905: 2026-12-12: the black frame of a flooded pit is drawn under water
-- line 911: 2026-12-12: spoil from digging and the cost of filling wait for v2.0.0
-- line 917: 2026-12-12: the fill order is missing; does digging make debris or not
-- line 925: 2026-12-12: timber bridge fences lean out, without knee braces
-- line 935: 2026-12-12: scrapper steel jetty: riveted plate and grating
-- line 945: 2026-12-12: tar refinery: kept art installed, long side facing south
-- line 955: 2026-12-12: desalination plant: the four truly drawn sides are accepted
-- line 965: 2026-12-12: wrecked detox works: rust, salt and tar, no green
-- line 975: 2026-12-12: wrecked pumping station: rust, salt and tar, no green
-- line 985: 2026-12-12: fountain water: see-through ribbons, fills its notches, wind and pressure show
-- line 995: 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
-- line 1009: 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
-- line 1023: 2026-12-12: pit walls and edges must join cleanly at the right height
-- line 1029: 2026-12-11: the digging animal: speed, flatten or lower by one, job interrupts
-- line 1037: 2026-12-09: a small loss of depth must not turn a moat into a cliff
-- line 1047: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
-- line 1053: 2026-12-05: safe retract, wire jobs, shock floor, zap effects and live liquids together
-- line 1063: 2026-12-05: FlowWorks takes Ignition in with its third version
-- line 1073: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
-- line 1079: 2026-12-05: the digging animal by itself digs real pits outside home and mines rock
-- line 1089: 2026-12-05: working animals are powerful beasts, a risk when neglected, with plus and minus
-- line 1099: 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
-- line 1105: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
-- line 1113: 2026-11-30: FlowWorks 0.2.0 ships the fountain and raids; tossed flame stays
-- line 1119: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
-- line 1125: 2026-11-30: the fountains pass, fantastic work
-- line 1131: 2026-11-30: names: Earth and Water with Fire and Air, or FlowWorks with Ignition
-- line 1137: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
-- line 1147: 2026-11-30: the fountain is absolutely amazing; he wants wind and other liquids
-- line 1153: 2026-11-30: the geyser bubbles look good in the live game and pass
-- line 1159: 2026-11-30: the network panel opens anywhere once the central monitor is built
-- line 1169: 2026-11-30: an intake needs a working pump on its network
-- line 1179: 2026-11-30: each pump has a rate and a lift depth
-- line 1189: 2026-11-30: a pipe follows the dug floor and climbs the pit wall
-- line 1199: 2026-11-30: the fountains look cartoony; he prefers the painterly, more realistic style
-- line 1205: 2026-11-30: he asks what decides the need for pumps
-- line 1211: 2026-11-30: tanks are set to one liquid; networks do the right thing
-- line 1219: 2026-11-30: gas as a fluid type, and managing tanks that hold different liquids
-- line 1225: 2026-11-30: smoke and gas can kill, chimneys matter; nervous about gas in pipes
-- line 1233: 2026-11-30: the bubbles from a sunk geyser now look much better
-- line 1239: 2026-11-30: he agrees with four lines put to him
-- line 1247: 2026-11-30: no hydraulic pressure, but larger or more pumps need a reason
-- line 1253: 2026-11-30: a buildable intake in deep liquid feeds the pipe network
-- line 1259: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
-- line 1269: 2026-11-30: the fountain variants are excellent; animate the fountain as a showpiece
-- line 1275: 2026-11-30: his picks for tar body and firehose; pipe runs beneath the reel
-- line 1281: 2026-11-30: the steel bridge's railing must stand on the bridge's southern edge
-- line 1287: 2026-11-29: he approves the suggested new sizes for the big works machines
-- line 1295: 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
-- line 1303: 2026-11-29: all three fountain pictures stay as alternatives, with their basins aligned
-- line 1309: 2026-11-29: tank gauges: sight glass on older looks, inset window on newer
-- line 1315: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
-- line 1323: 2026-11-29: rope bridge picture A is the better one
-- line 1329: 2026-11-29: FlowWorks passes his walk with a polish list for the next version
-- line 1337: 2026-11-29: a grated bridge lets liquid drain and fire rise; describe it so
-- line 1343: 2026-11-29: the jetties now look good and pass
-- line 1349: 2026-11-29: the ladders look great
-- line 1355: 2026-11-29: a moat drains into the deeper pit; the reach choice is right
-- line 1363: 2026-11-29: a device that needs both cords and pipes needs one general solution
-- line 1371: 2026-11-29: he asks why there are both grated and plain suspension bridges
-- line 1377: 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
-- line 1389: 2026-11-29: a concealed pit looks like the ground around it, small tells only
-- line 1395: 2026-11-29: the drawbridge and its lowering are amazing; its ground art should go
-- line 1403: 2026-11-29: the north-south sluice gate wrongly shows bare dirt where water stands
-- line 1409: 2026-11-29: the east-west sluice gate correctly holds water on one side
-- line 1415: 2026-11-29: pit edges: even black lines, no white lines, equal drops look equal
-- line 1421: 2026-11-28: elephants and other huge things cannot climb ladders
-- line 1429: 2026-11-28: steel ladders never break from weight; wooden ones break under a giant
-- line 1435: 2026-11-28: an armoured giant breaks a ladder; an armoured normal human does not
-- line 1441: 2026-11-28: the new tanks are good; several hoses share one port, the later ones behind
-- line 1451: 2026-11-28: a ladder breaks with a crunch under a creature that is too heavy
-- line 1459: 2026-11-28: animals leave marks or real holes away from home, by species; they also mine
-- line 1469: 2026-11-26: each wrecked machine gets its own recipes per repair level; water distillation belongs to FlowWorks
-- line 1479: 2026-11-26: black rain fills a moat exactly as any heavy rain does
-- line 1487: 2026-11-25: pits, grate doors, ladders pass; wants complex shapes in a very large pit
-- line 1495: 2026-11-25: he missed ripples on the water
-- line 1503: 2026-11-25: lighting a pool of chemfuel is an explosion that blows everyone back
-- line 1509: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
-- line 1515: 2026-11-25: each fluid needs its own look and flow as a thin sheet on the ground
-- line 1521: 2026-11-25: he could not find how a player lights tar
-- line 1527: 2026-11-25: tar catches and burns slowly, like dry grass
-- line 1533: 2026-11-25: the timber bridge has no ropes tied to the ground
-- line 1541: 2026-11-25: the rope bridge is ropes along the sides with sparse wood slats
-- line 1547: 2026-11-25: a jetty reads as one seamless whole, not two blocks
-- line 1553: 2026-11-25: bodies under water look good but must not lie on the east wall
-- line 1559: 2026-11-25: pipe style can be changed with all the options the cords have
-- line 1567: 2026-11-25: no odd pit walls may show under water
-- line 1575: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
-- line 1585: 2026-11-24: stepped pit look approved; next version makes pits look deeper
-- line 1591: 2026-11-24: the drawbridge look is approved and closed
-- line 1597: 2026-11-23: the drawbridges look great and are approved
-- line 1603: 2026-11-23: the liquid pumps are approved
-- line 1611: 2026-11-23: pump art accepted; a joined pipe must cover the capped end
-- line 1617: 2026-11-23: liquid pumps are half good: keep the 3D body, redo the rest
-- line 1623: 2026-11-23: melee across a pit's edge works only for one that could climb
-- line 1629: 2026-11-22: shadows make pit heights clear; he asks how lamps light a pit
-- line 1635: 2026-11-22: rain may flood a pit prison in one night, with a warning
-- line 1645: 2026-11-22: one tank design per look; extra designs stay in reserve
-- line 1655: 2026-11-22: a colonist cut at the liquid's surface comes first
-- line 1665: 2026-11-22: no cutaway view for a colonist beneath the water
-- line 1673: 2026-11-22: colonist in liquid: all four picks loved
-- line 1679: 2026-11-22: modern pipe: dusty, mostly clean looks best
-- line 1685: 2026-11-22: a pit's inner cliff rises only part way to the rim
-- line 1691: 2026-11-22: bridge art picks: Scrapper C, Industrial A, Modern A, Futuristic A
-- line 1697: 2026-11-22: steel jetty: option B
-- line 1705: 2026-11-22: futuristic tank A, with a little graph of its fill over time
-- line 1711: 2026-11-22: the tank's level indicator is vertical, like peeking in at churning liquid
-- line 1719: 2026-11-22: industrial tank: C is excellent, D is a valid option
-- line 1727: 2026-11-22: modern tank designs kept; every tank must show fill and liquid colour
-- line 1733: 2026-11-22: tank and sprinkler picks; modern pipes must be organic and not repeat
-- line 1741: 2026-11-22: goods thrown by a blast land in the pit, unless full
-- line 1751: 2026-11-22: steel box girders with concrete topping, option B
-- line 1759: 2026-11-22: the trenches look good
-- line 1767: 2026-11-22: fire under a bridge deck burns people crossing, but less strongly
-- line 1773: 2026-11-22: jetties must read as one steel structure; bridges need bolder art
-- line 1779: 2026-11-22: FlowWorks and Gimme Some Slack each restyle only their own line
-- line 1785: 2026-11-22: FlowWorks tanks: how the modern, futuristic, industrial and scrapper looks must differ
-- line 1791: 2026-11-22: transparent pit covers and walking beneath them belong in this version
-- line 1797: 2026-11-22: the water sheet on people looks terrible; find new ways
-- line 1803: 2026-11-22: a pit with steps is not clear; side walls must show depth
-- line 1811: 2026-11-22: people should walk beneath every pit cover, and covers turn transparent
-- line 1817: 2026-11-22: a person walks well in an 8 m pit
-- line 1823: 2026-11-22: pit floors can grow plants: river mud very fertile, dried mud less
-- line 1829: 2026-11-22: modern pipes and sprinklers look plastic and futuristic; add worn, patched realism
-- line 1835: 2026-11-22: change style must change everything along the connected length
-- line 1843: 2026-11-22: white frames show everywhere there is water and look bad
-- line 1849: 2026-11-22: strange pale frames around the pit spikes; walls should have real art
-- line 1855: 2026-11-22: no water shown over an east-west sluice gate; north-south is right
-- line 1861: 2026-11-21: raiders at a 4 m prison pit try a ladder too short
-- line 1871: 2026-11-20: dry and wet pits differ in colour; water needs stronger surface distortion
-- line 1879: 2026-11-20: the change style menu needs a proper icon for each look
-- line 1885: 2026-11-20: a plank-covered pit spares your own colonists and drops heavy enemies
-- line 1895: 2026-11-20: a bridge should go over a pit holding a ruined bridge's scrap
-- line 1901: 2026-11-20: the bridge tool should say to start on the landing
-- line 1907: 2026-11-20: bridges have styles but no button to choose one
-- line 1913: 2026-11-20: ladders show through water
-- line 1921: 2026-11-20: depth need not show on a person; dry canal misreads as wall
-- line 1929: 2026-11-20: dry canals need a darker floor; pits and canals are one thing
-- line 1935: 2026-11-20: a stepped pit must show its change of depth
-- line 1941: 2026-11-20: pits as relative terrain: walls where two neighbouring squares differ in height
-- line 1951: 2026-11-20: water colour and clarity first, shown over varied ground, furniture and bodies
-- line 1961: 2026-11-20: walking around a pit now works sensibly
-- line 1969: 2026-11-20: water needs a full design pass: colour, transparency and waves by depth
-- line 1977: 2026-11-20: water shows past a closed sluice gate; opening levels it correctly
-- line 1983: 2026-11-20: water is too transparent again; shallow water must be easier to see
-- line 1989: 2026-11-20: bridge railings exist to stop people being blown over them
-- line 1995: 2026-11-20: FlowWorks walk: wrong depth on hover, sluice gates, wrong style, missing jetties
-- line 2003: 2026-11-20: a style change must spread to everything along that line
-- line 2011: 2026-11-20: the wet look on people is ridiculous: two blue patches on top
-- line 2017: 2026-11-20: the pale rectangle over a flooded pit's walls looks bad
-- line 2023: 2026-11-20: a covered pit must hide its walls and outline
-- line 2031: 2026-11-17: harvesting black rain into moats and tanks waits for next version
-- line 2041: 2026-11-14: a colonist sinks 0.05 per half metre of pit depth
-- line 2051: 2026-11-14: wetted ground waits for the next version with the thin film
-- line 2061: 2026-11-14: the new shovel art looks good
-- line 2067: 2026-11-14: the dead setting for connected water levels is removed
-- line 2077: 2026-11-14: ripples might be detected and treated only where they happen
-- line 2083: 2026-11-14: ripple fixes come after a live look, in the next version
-- line 2091: 2026-11-14: natural water uses the engine with right timing and thin rivers
-- line 2101: 2026-11-14: a water tap pours whatever fits, so the channel fills
-- line 2111: 2026-11-14: five water settings that do nothing are removed
-- line 2121: 2026-11-14: the melee shove into a pit comes in the next FlowWorks version
-- line 2131: 2026-11-14: loose ground walls collapse over time, in the next version
-- line 2141: 2026-11-14: the Swale rebuild waits for next version; the furniture stays for now
-- line 2151: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
-- line 2157: 2026-11-14: pits get floor and wall types that change drainage and toughness
-- line 2163: 2026-11-14: conductive liquid over electronics shorts and explodes them like rain does
-- line 2169: 2026-11-14: no digging in sand, loose snow or other very loose ground
-- line 2175: 2026-11-14: the Swale is a soaking floor tile that makes soil fertile
-- line 2181: 2026-11-14: all wetness becomes a thin film; drained water leaves drying mud
-- line 2187: 2026-11-13: power disconnect icons should sink under water with their item
-- line 2193: 2026-11-13: the cooler's red arrow still shows above the tar
-- line 2199: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
-- line 2207: 2026-11-13: the dig interface redesign belongs to the next version
-- line 2217: 2026-11-13: the shovels look terrible and need much better art
-- line 2223: 2026-11-13: the changed settings fixed walking around in pits
-- line 2231: 2026-11-13: the dig interface has too many options and needs one consolidated design
-- line 2237: 2026-11-13: colonists in pits end up two squares from where he clicked
-- line 2243: 2026-11-13: a gas shove onto an open pit drops the pawn in
-- line 2249: 2026-11-13: climbing the ladder now slows the colonist more accurately
-- line 2255: 2026-11-13: the pit water's transparency and colour now look great
-- line 2261: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
-- line 2269: 2026-11-13: the cooler's arrow still shows above the tar that covers it
-- line 2275: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
-- line 2281: 2026-11-13: a drafted pawn in a large pit walks to the wrong place
-- line 2287: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
-- line 2293: 2026-11-13: a geyser heats pit water only when it lies beneath that water
-- line 2299: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
-- line 2307: 2026-11-13: the melee shove belongs in FlowWorks, not in Explosive Knockback
-- line 2315: 2026-11-13: a pit shove is a contest of mass and melee skill
-- line 2325: 2026-11-13: the waterline on walls, ladders and spikes follows the true level smoothly
-- line 2335: 2026-11-13: a pit square counts as wet above 5 cm of water
-- line 2345: 2026-11-13: water has one exact number; the old whole-notch fill is deleted
-- line 2355: 2026-11-12: groundwater works both ways: a pond refills and seeps away slowly
-- line 2365: 2026-11-12: water must run within budget on maps up to 325
-- line 2375: 2026-11-12: waves are simulated swell plus drawn chop and foam
-- line 2385: 2026-11-12: poured water runs at a natural on-screen pace, slow terms by calendar
-- line 2395: 2026-11-12: deep tar fails to cover bodies, torches and machine signs
-- line 2401: 2026-11-12: an unwelcome dark square around the geyser in a pit
-- line 2407: 2026-11-12: pit water still reads as faint blue mist, too little opacity
-- line 2413: 2026-11-12: pit water is blue that grows with depth
-- line 2423: 2026-11-12: poured liquid should overflow and bulge, never say no room
-- line 2429: 2026-11-12: connectors and wires show above items in a pit, but belong beneath
-- line 2435: 2026-11-12: a soak at the geyser gives the small hot spring mood
-- line 2445: 2026-11-12: a generator in a dry pit caps the sunken geyser
-- line 2455: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
-- line 2465: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
-- line 2471: 2026-11-12: a dinosaur in the pit; items hang out and cast strange shadows
-- line 2477: 2026-11-12: new pit water is much better; darker colour, half as opaque
-- line 2483: 2026-11-12: a debug tool to pour liquids on the ground and remove them
-- line 2489: 2026-11-12: the label shows the exact depth; pit and canal are the same
-- line 2495: 2026-11-12: liquid must cover items; the swale is drawn as a floor tile
-- line 2501: 2026-11-12: a pit's shadows are always inside the pit only
-- line 2507: 2026-11-12: liquid in pits: tar too grey, ladders unseen, items never covered
-- line 2515: 2026-11-12: no ground above zero elevation will be pursued
-- line 2523: 2026-11-12: a drained lake shows mud, dying plants, stranded fish and angry beasts
-- line 2535: 2026-11-12: water must run well on big maps with rivers, lakes, oceans, waves
-- line 2541: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
-- line 2549: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
-- line 2557: 2026-11-12: big lakes in wet biomes are finite, with fast refill and rain
-- line 2567: 2026-11-12: a lake at the map edge refills slowly; rivers need the same
-- line 2577: 2026-11-12: a fast smoothing pass might help the water weir trouble
-- line 2585: 2026-11-12: an honest elevation map in place of pits and canals
-- line 2591: 2026-11-12: full conversion of natural water to filled pits; rivers still open
-- line 2597: 2026-11-12: natural water becomes real pits with a bottom altitude map
-- line 2603: 2026-11-12: water goes entirely to true height and true deciliters
-- line 2609: 2026-11-12: objects in water stand on their bottom and slowly submerge
-- line 2615: 2026-11-12: at two metres of water the northern ladder hides behind the wall
-- line 2621: 2026-11-12: mood penalty for prisoners exposed in a pit: minus three, five counted
-- line 2631: 2026-11-12: pit water by exact depth, no more numbered fill steps
-- line 2639: 2026-11-12: things in a flooded pit: clear water against unobscured view
-- line 2647: 2026-11-12: blast scatter is superb; people and items flew into the pit
-- line 2653: 2026-11-12: ladders, spikes and pit fittings stand partly under the water
-- line 2659: 2026-11-12: climbing slows a pawn only while it crosses the ladder itself
-- line 2665: 2026-11-12: hauling an item out of a pit to storage works
-- line 2671: 2026-11-12: the wall art of dug pits all looks good
-- line 2677: 2026-11-12: Explosive Knockback is shown by a bomb in a storeroom
-- line 2685: 2026-11-11: what Explosive Knockback is: every blast throws what it hits
-- line 2695: 2026-11-07: a raid's rescue ladder may free pit prisoners, with a warning
-- line 2705: 2026-11-06: the silt traps look good, approved
-- line 2711: 2026-11-06: modern style is not bright red; silt trap looks swapped
-- line 2717: 2026-11-06: the pump station redraw is dropped
-- line 2723: 2026-11-06: water scene S5 is correct and met
-- line 2729: 2026-11-04: a new order to toss a flame lights the moat
-- line 2735: 2026-11-04: a drained moat is a prison for the raiders in it
-- line 2741: 2026-11-04: no plank pile by any bridge; raised bridges never straight up
-- line 2749: 2026-11-04: one moat: tired swimmers, drained prison pit, then chemfuel and fire
-- line 2757: 2026-11-04: three stories: draining burning moat, covered spike pit, island drawbridges
-- line 2765: 2026-11-04: canals wet ground two squares away; explosive plants drain it
-- line 2771: 2026-11-04: water spilt from a canal wets the ground and feeds plant growth
-- line 2777: 2026-11-03: drawbridge: row 3 holds at 85 degrees, smooth motion, no double drawbridges
-- line 2785: 2026-11-03: no pile of material in the drawbridge pictures
-- line 2793: 2026-11-03: the raised drawbridge holds at 55 degrees
-- line 2801: 2026-11-03: drawbridges accepted; see-through gate, no far-side winch
-- line 2807: 2026-11-03: raised drawbridge: far cables slack, near winch cables taut
-- line 2813: 2026-11-03: no stretching; else 4 to 10 drawn steps for the drawbridge
-- line 2821: 2026-11-03: drawbridge cables stay connected to the winch side when raised
-- line 2827: 2026-11-03: the drawbridge opening and shutting must not look ridiculous
-- line 2833: 2026-11-03: drawbridge option B: gate like a doorway, winch on friendly side
-- line 2839: 2026-11-03: a raised drawbridge never goes fully vertical to the camera
-- line 2845: 2026-11-03: raised drawbridges look broken and cannot be recognised
-- line 2851: 2026-11-03: a lying ladder may mean it cannot reach, if clear in game
-- line 2857: 2026-11-03: the pump scene looks great if pond and canal are separate
-- line 2865: 2026-10-31: Raiders fill only shallow pits, so deep pits are a real defence
-- line 2871: 2026-10-31: At a trench, melee raiders dig and gunners cover them
-- line 2877: 2026-10-31: Digging finds, sluice mining and gold panning as smaller pieces
-- line 2883: 2026-10-25: Pit spikes approved as shown
-- line 2889: 2026-10-25: Raiders fill trenches as slowly as colonists
-- line 2895: 2026-10-25: Melting ice cools the room substantially
-- line 2903: 2026-10-25: A stack of crushed ice melts one pile at a time
-- line 2909: 2026-10-25: Cut ice yields only the water that was dug
-- line 2915: 2026-10-25: Starting scenarios give one shovel
-- line 2921: 2026-10-25: All shovelling needs a shovel, Pyrelands sand too
-- line 2927: 2026-10-25: Sappers bring shovels and ladders, sieges use mortars
-- line 2933: 2026-10-25: Blue ice blocks from the night side go into the melter too
-- line 2939: 2026-10-25: Shovels belong in the first version now
-- line 2945: 2026-10-25: Old bills stay as they are
-- line 2953: 2026-10-25: Later idea: utility creatures that dig pits and cut trees on command
-- line 2959: 2026-10-25: No digging without a shovel, for raiders too
-- line 2965: 2026-10-25: Digging or filling a ditch takes hours and everyone pays
-- line 2971: 2026-10-25: Dug ice and packed snow give crushed ice that melts to water
-- line 2977: 2026-10-25: Dragging out a drawbridge includes its gate
-- line 2983: 2026-10-25: Drawbridges may be four cells wide
-- line 2989: 2026-10-25: Bridge towers grow with width and need no components
-- line 2995: 2026-10-25: The heavy bridge is called heavy truss bridge
-- line 3001: 2026-10-25: A two-leaf drawbridge may have a winch on the far bank
-- line 3007: 2026-10-25: Pit spikes pierce armour like the vanilla spike trap
-- line 3013: 2026-10-24: Pit spikes at twice the size are better
-- line 3019: 2026-10-24: Salt crusts, packed snow and asphalt dig up as rubble
-- line 3025: 2026-10-24: Costly towers, one-drag drawbridges, and gravel and chunks from digging
-- line 3031: 2026-10-24: Three ways forward for suspension bridges, drawbridges and digging
-- line 3037: 2026-10-24: Four kinds of bridge, their looks, widths and lengths
-- line 3045: 2026-10-24: The player can paint the bridges
-- line 3051: 2026-10-24: Heavy bridge of steel with paved crossing and no cables
-- line 3057: 2026-10-24: Modern suspension bridge of cement, wood and steel, no red
-- line 3063: 2026-10-24: Weir designs chosen for each look, with better moving water
-- line 3069: 2026-10-24: Choice C for the look of the pit spikes
-- line 3077: 2026-10-24: Old bottles and new buckets are the better ones
-- line 3085: 2026-10-24: The ladders look great
-- line 3091: 2026-10-24: Portable ladder in the paler wood, not the yellower one
-- line 3097: 2026-10-24: The look of the portable ladder is approved
-- line 3103: 2026-10-24: The pit spikes look great
-- line 3109: 2026-10-24: Weirs in four looks, soda bottle, orange bucket, bridges like modern bridges
-- line 3115: 2026-10-24: Show the sprinkler as seen from above, like the pump
-- line 3121: 2026-10-24: World rivers in any colour: red, bluish, thick green, then death
-- line 3127: 2026-10-24: Use the ladder drawing that lies on the ground
-- line 3135: 2026-10-24: Make the sprinkler shorter, squatter and wider so it fits any pipe
-- line 3141: 2026-10-24: The plank-covered pit looks like an empty pit
-- line 3147: 2026-10-24: Pit spikes drawn over the pale walls, and spikes under water
-- line 3153: 2026-10-24: Grate doors should slide up and leave a passable gap
-- line 3159: 2026-10-24: God mode must build a portable ladder without wood
-- line 3165: 2026-10-24: The shallowest water must ripple and look like liquid
-- line 3171: 2026-10-24: A click in a pit moves the colonist one cell too low
-- line 3177: 2026-10-24: a drafted swimmer keeps swimming and can reach the whole pit
-- line 3183: 2026-10-24: deep water in a pit needs a splash, swimming and waves
-- line 3189: 2026-10-24: water 2 m deep should be swum, not walked
-- line 3195: 2026-10-24: a flooded pit can be swum and built in like any pit
-- line 3201: 2026-10-24: steel is a true suspension bridge with towers; the heavy one is the toughest, with girders
-- line 3207: 2026-10-24: a sluice gate slides up, is worked from beside it, and shows open or closed
-- line 3213: 2026-10-24: the steel rail ladder is good as it is
-- line 3221: 2026-10-24: the wooden rail ladder must be thicker because it is wood
-- line 3227: 2026-10-24: side ladders need real depth; the south one shows only small nubs
-- line 3233: 2026-10-24: portable ladders on side walls must run up and down, not north and south
-- line 3239: 2026-10-24: side-wall rail ladders are steeper and do not reach into the pit's dark
-- line 3245: 2026-10-24: the redrawn rail ladder on the north wall looks good
-- line 3251: 2026-10-24: the rail ladder comes in steel and in wood
-- line 3257: 2026-10-23: the kludged pumping station goes back to his original art
-- line 3263: 2026-10-23: the portable ladder on a north wall needs a steeper perspective
-- line 3269: 2026-10-23: the rail ladder should look like a real fire-escape ladder, not a dense fence
-- line 3275: 2026-10-23: sprinkler water must look realistic and show the radius it wets
-- line 3281: 2026-10-23: the kludged pump looks bizarre and too alien
-- line 3287: 2026-10-23: a weir catches occasional flotsam and turns itself across the current
-- line 3293: 2026-10-23: the ropes of a raised drawbridge are slack and disconnected
-- line 3299: 2026-10-23: the bleed well gets an on and off switch and a clear status
-- line 3305: 2026-10-23: weirs catch only what floats downstream, never make fish
-- line 3311: 2026-10-23: the weir looks horrible; its white water must be animated and match
-- line 3317: 2026-10-23: sprinklers look good; debug actions to fill or empty any container
-- line 3323: 2026-10-23: east and west ladders sit right but lean the wrong way
-- line 3329: 2026-10-23: an animal in a pit carries a strange bright square of ground
-- line 3335: 2026-10-23: who can climb ladders; raiders chop wood for them; a prison ladder left down is an open door
-- line 3341: 2026-10-23: fountains: sculptures that spew water over the ground, caught and pumped back
-- line 3347: 2026-10-23: both sides build, use, move and take each other's ladders; digging in is slow
-- line 3353: 2026-10-22: the redrawn portable ladder is used, but must read clearly at play zoom
-- line 3359: 2026-10-22: modern tanks: white leg tank, green poly tank, steel cage and white poly cargo tanks
-- line 3367: 2026-10-22: the ladder on side walls stays and gets a shadow
-- line 3373: 2026-10-22: a person beneath a covered pit must not be seen over the cover
-- line 3379: 2026-10-22: the portable ladder needs a much more vertical profile
-- line 3385: 2026-10-22: modern tanks and reels look like real shop products, not things in primary colours
-- line 3391: 2026-10-22: a natural pond can be pumped to the last drop
-- line 3397: 2026-10-22: spilled propane, chemfuel and astrofuel should behave by realistic numbers
-- line 3403: 2026-10-22: a spilled sheet of fuel stops at the shore of a lake or canal
-- line 3409: 2026-10-22: overflow works for all FlowWorks liquids
-- line 3417: 2026-10-22: Digging and water must be logical, handsome and workable
-- line 3425: 2026-10-22: floods also spill into the sheet of water
-- line 3431: 2026-10-22: water art: the shadow band and navy
-- line 3439: 2026-10-22: the Timber and Steel drawbridge pictures he picked win over the style's pictures
-- line 3445: 2026-10-22: standing water above a lowered cap stays and drains naturally
-- line 3451: 2026-10-22: a spilled sheet below freezing turns into its own ice
-- line 3457: 2026-10-22: small ground relief that holds water is real physics, not only drawing
-- line 3463: 2026-10-22: spilled sheets of water lie level too
-- line 3469: 2026-10-22: a drill or ground well cannot be placed where the survey shows no liquid
-- line 3475: 2026-10-22: the covered cells of a pit are walked on like floor
-- line 3481: 2026-10-22: the liquid tap is renamed, since it is not a faucet
-- line 3487: 2026-10-21: someone in a pit when it is covered stays below, hidden
-- line 3493: 2026-10-21: call the covered pit a Concealed Pit
-- line 3499: 2026-10-21: three of the new pit spike pictures become random variants
-- line 3507: 2026-10-21: in Utinni droids and labour mechs dig deep; a dig rig comes in version two
-- line 3513: 2026-10-21: the little rope loop on the ladders probably will not work
-- line 3519: 2026-10-21: spilled water spreads as a film, leaves real leftovers and freezes to ice
-- line 3527: 2026-10-21: the sluice gate has a grey outline on the north where black belongs
-- line 3533: 2026-10-21: rail ladders must hug the wall and go up and down, not along it
-- line 3539: 2026-10-21: pit spikes are thin spokes pointing up that you slide down, not solid logs
-- line 3545: 2026-10-21: fuel can spill too, with its own setting; overflow is in version 1.0 and on
-- line 3551: 2026-10-21: overflow kills plants after a week, otherwise irrigates, and leaks slowly under things
-- line 3559: 2026-10-21: colonists dig to 2 m, only machines and droids go deeper
-- line 3565: 2026-10-21: droid labour and ridable machines allow digging past 2 m
-- line 3571: 2026-10-21: an overfull canal spills as a sheet of water
-- line 3577: 2026-10-20: slow levelling through a pipe is off while the pump runs
-- line 3585: 2026-10-20: a hose joins a pump at one of four sides; a solid pipe only needs to be adjacent
-- line 3593: 2026-10-20: a colonist walks over to raise or lower the ladder
-- line 3599: 2026-10-20: the readout of limitless water says Endless and still gives its depth
-- line 3605: 2026-10-20: rigid conduit crosses by poles; a flexible power cord lies on bridge decks
-- line 3611: 2026-10-20: a pipe between two bodies of water levels them slowly
-- line 3617: 2026-10-20: the pump has one port per side for a pipe or a hose
-- line 3623: 2026-10-20: two connected bodies of water slowly level out by gravity
-- line 3629: 2026-10-20: pipes cross pits and bridges only on supports with saggy hose
-- line 3635: 2026-10-20: an endless water body simply says Endless
-- line 3643: 2026-10-20: flying, jumping and floating creatures cross into and out of pits
-- line 3651: 2026-10-20: a wall ladder rises from both ends, lowers only from above
-- line 3659: 2026-10-20: people on a pit cover fall when it is taken down
-- line 3667: 2026-10-19: very deep pits reach a deeper kind of stone
-- line 3673: 2026-10-19: the guardrail gets its own look, not a borrowed fence
-- line 3679: 2026-10-18: climbing walls is about twenty times slower; which factions carry climbing gear
-- line 3687: 2026-10-18: climbing gear is one belt or backpack item of ropes, grappling hooks and claws
-- line 3693: 2026-10-18: water half a metre deep keeps the grey silt look
-- line 3699: 2026-10-18: the pump looks ridiculous; make it squarish with clear joins from any side
-- line 3705: 2026-10-18: anyone who can climb out goes into a pit to tend or rescue
-- line 3711: 2026-10-18: cover from standing in water: waist and chest depth, wet cost, raiders use it
-- line 3719: 2026-10-18: the new bridges should also span rivers, oceans and large lakes if possible
-- line 3727: 2026-10-18: bridges show their load; grates pass spilled liquid only; no vanilla bridge over canals
-- line 3735: 2026-10-18: bridge rules: dragged like a wall, limited span, towers, optional rails, short jetties, collapse
-- line 3743: 2026-10-18: the new bridges need rules for building, guardrail or open designs, and cantilevers
-- line 3749: 2026-10-18: any dug hole with a wall gives cover; digging now changes shooting
-- line 3755: 2026-10-18: bridges that you walk under need another name than bridge
-- line 3761: 2026-10-18: the depth readout puts hole, ledge and water on one line
-- line 3767: 2026-10-18: fish live in dug water by size; a drained beach is simply dry
-- line 3773: 2026-10-18: ways in and out of pits: wall ladder, carried ladder, climbing gear, jump packs, teleportation
-- line 3779: 2026-10-18: a red alert for stuck people; spikes in cells with a sheer 2 m drop
-- line 3785: 2026-10-18: raiders go around a trench, and breach when there is no way
-- line 3791: 2026-10-18: fall damage goes by metres fallen, and deep falls can kill
-- line 3797: 2026-10-18: guardrails have a real need; raiders use jump packs, ladders and mortars at trenches
-- line 3803: 2026-10-18: digging cost keeps its curve; ground above a person's height blocks shooting
-- line 3809: 2026-10-18: lakes refill themselves from groundwater
-- line 3817: 2026-10-18: a lake counts as limitless by a size cutoff for each biome
-- line 3823: 2026-10-18: a pit makes a room from 3 m deep, scaled by body size
-- line 3829: 2026-10-18: a pit holds people when they cannot jump out; limitless water has no sloped floor; hose spills wet the ground
-- line 3837: 2026-10-17: a shallow canal could count as a trench that gives cover
-- line 3843: 2026-10-17: bridges over water or dry spans, also grated ones that let fire up
-- line 3849: 2026-10-17: natural water that is limitless must be clearly marked so
-- line 3855: 2026-10-17: people may swim in water 2 m and deeper
-- line 3861: 2026-10-17: lake depth varies by biome, deeper in mountains, with an uneven floor
-- line 3869: 2026-10-17: a dug pond and a natural pond are the same water; rivers and oceans stay vanilla
-- line 3875: 2026-10-17: real raised ground and cells above cells is dead, not deferred
-- line 3881: 2026-10-17: drowning, falls, spikes and shooting go by height difference, not a fixed depth
-- line 3887: 2026-10-17: colonists dig to 8 m by default, settable from 2 to 20 m
-- line 3893: 2026-10-17: perhaps do not limit the player to four levels of canal
-- line 3899: 2026-10-17: water is exactly level, with a new look for very shallow water
-- line 3905: 2026-10-17: water must have a very smooth, level surface
-- line 3911: 2026-10-17: show the depth of the hole and the depth of the water separately, with volume
-- line 3917: 2026-10-17: new art for the pit wall band and deep-lake tints, but he sees it first
-- line 3923: 2026-10-17: pit height stays 2 m; the extra over head height is only visual
-- line 3929: 2026-10-17: very large lakes and oceans can go 50 m deep
-- line 3937: 2026-10-17: lake floors go to 20 m by default, settable to 125 m
-- line 3943: 2026-10-17: liquid depth is kept in litres and metres, with half-metre steps
-- line 3951: 2026-10-17: water cut off below a shut gate stays where it is
-- line 3957: 2026-10-17: a drill or tap fills the canal it stands in; on the surface it needs a pipe or hose
-- line 3965: 2026-10-17: one ruler for water depth and canal depth; natural sources go much deeper than canals
-- line 3971: 2026-10-17: bad water is gathered only by order; buckets can be drunk from
-- line 3977: 2026-10-16: the other mod's sprinklers need a pump like ours
-- line 3985: 2026-10-16: the other mod's sprinkler boost goes only inside our biomes
-- line 3991: 2026-10-16: thin water gets its own texture
-- line 3997: 2026-10-16: still ponds lose no water to the sun
-- line 4003: 2026-10-16: water sloshes around until it levels
-- line 4009: 2026-10-16: pond and canal settle at one flat level
-- line 4015: 2026-10-16: one pump rate for any network, more pumps for speed
-- line 4021: 2026-10-16: ford stones use our own art
-- line 4027: 2026-10-16: weirs join into one continuous wall
-- line 4033: 2026-10-16: the first option, but in the four art styles
-- line 4041: 2026-10-16: walls stop the spray of a sprinkler
-- line 4047: 2026-10-16: a sprinkler nozzle in each of the four pipe looks
-- line 4053: 2026-10-16: sprayed acid and boiling water hurt, fuels leave flammable filth
-- line 4059: 2026-10-16: the moisture valve is the first sprinkler upgrade
-- line 4065: 2026-10-16: the other mod's sprinkler boost without water is removed everywhere
-- line 4071: 2026-10-16: sprinklers need no power but a pump in their network
-- line 4077: 2026-10-16: a sprinkler sprays half a litre per cell and hour
-- line 4083: 2026-10-16: river colors join FlowWorks with the liquids of the world
-- line 4089: 2026-10-16: natural ponds get shallower as they empty
-- line 4095: 2026-10-16: water should level out smoothly across a wide field
-- line 4101: 2026-10-16: our own bottles and thirst, compatible with the Dubs mod
-- line 4107: 2026-10-16: our own sprinklers are simple heads on pipes
-- line 4113: 2026-10-16: liquid is counted in litres and shows its depth in meters
-- line 4119: 2026-10-16: the art of the containers is fully approved
-- line 4127: 2026-10-16: the material colour shows only on cap, handle and hoops
-- line 4135: 2026-10-16: tanks need switchable art like everything else
-- line 4141: 2026-10-16: bottles, buckets and barrels in four styles, no mana potions
-- line 4147: 2026-10-16: pit spikes only half as tall as a man, pointing up
-- line 4153: 2026-10-16: a flood trigger and a soak zone are also built
-- line 4161: 2026-10-16: all eight water controls, looking like a small rock
-- line 4169: 2026-10-16: the pit ladder hangs on a side and slides up or down
-- line 4175: 2026-10-16: map makers get a Source and a Sink for any liquid
-- line 4181: 2026-10-16: natural slime is also slippery
-- line 4187: 2026-10-16: sluice gates and water blocks turn by themselves like doors
-- line 4193: 2026-10-16: a boar sleeping in a pit hangs out over the lip
-- line 4199: 2026-10-16: digging canals through rock is much harder and gives rock chunks
-- line 4205: 2026-10-16: tar ripples and looks thick and slow
-- line 4211: 2026-10-16: water spreads by the level of its surface
-- line 4217: 2026-10-16: dry plants barely grow, then grow explosively when water is present
-- line 4223: 2026-10-15: the new pit ramp is accepted
-- line 4229: 2026-10-15: only superdeep pits work as prisons
-- line 4235: 2026-10-15: the pit ramp becomes a visible slope
-- line 4241: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
-- line 4247: 2026-10-14: new tanks are much better, in the four styles, short ones too
-- line 4253: 2026-10-14: tall tanks must be seen from the angle of machines and walls
-- line 4259: 2026-10-14: a colonist can dig deeper from a dried pond bed
-- line 4265: 2026-10-13: a pond pumped dry shows a cracked lakebed
-- line 4271: 2026-10-13: an extra tall cargo tank that holds 320
-- line 4277: 2026-10-13: tall tanks hold double
-- line 4283: 2026-10-12: a raised ladder traps whoever is in the pit
-- line 4289: 2026-10-12: a digging machine, a digger droid, and droids that operate it
-- line 4295: 2026-10-12: deep water is four notches or more; tanks in many sizes
-- line 4301: 2026-10-12: one square of tank, deep pond and deep canal hold equal
-- line 4307: 2026-10-12: a dry channel fills from its mouth outward
-- line 4313: 2026-10-12: creature height against relative depth decides who is trapped
-- line 4321: 2026-10-11: natural bodies of water become the same as filled canals
-- line 4327: 2026-10-11: pitch stays pitch
-- line 4335: 2026-10-11: a pouring pump drains a tank faster than gravity
-- line 4343: 2026-10-11: a tank feeds a hose screwed into it without a pump
-- line 4349: 2026-10-10: hoses belong to FlowWorks, Gimme Some Slack is only about electricity
-- line 4355: 2026-10-06: bottles and barrels of the material you have most
-- line 4361: 2026-10-06: he says it looks great
-- line 4369: 2026-10-06: normal walking inside a pit, slow climbing, fast falling
-- line 4375: 2026-10-06: Show pit walls and floor beneath translucent water
-- line 4381: 2026-10-06: Liquid propane is a medium-pale grey
-- line 4387: 2026-10-06: Acid eerie yellow-green and bubbling; slime bubbles lightly
-- line 4393: 2026-10-06: a covered pit loses its cover when something falls in
-- line 4399: 2026-10-06: nobody falls into a pit by careless walking, only by force
-- line 4405: 2026-10-06: two doors: a sealed sluice gate and a metal grate gate
-- line 4411: 2026-10-05: tar should look like black liquid
-- line 4419: 2026-10-04: Hoses connect to standard pipes, tanks and the like
-- line 4427: 2026-10-03: Sluice mining slowly gives ore out of a river
-- line 4433: 2026-10-03: Panning for gold in a river
-- line 4439: 2026-10-03: Digging a canal can turn up materials of the local biome
-- line 4445: 2026-10-02: A pit is no special thing, only a dug channel
-- line 4451: 2026-10-02: a pit must be as wide as the creature it holds
-- line 4457: 2026-10-02: the easiest of three ways for superdeep pits, preferably the first
-- line 4465: 2026-09-26: the channel current breaches by default, and rivers get it too
-- line 4473: 2026-09-24: A ground pump for some liquids, switchable in the options
-- line 4479: 2026-09-24: poison rain is built into the mod but not used in the campaign
-- line 4487: 2026-09-24: pumping chemfuel or astrofuel is enabled, but no campaign biome has it
-- line 4495: 2026-09-17: barrels and buckets are matching sets of dented, hammered patchwork metal
-- line 4503: 2026-09-17: universal tanks from many metals with many connectors along the bottom
-- line 4509: 2026-09-17: no mark for limited or limitless water; the idea is cut
-- line 4517: 2026-09-17: a pit is just a deep canal
-- line 4525: 2026-09-17: an enclosed superdeep pit is a room for prisoners
-- line 4531: 2026-09-17: liquid sources are very deep filled tiles, as a player could place
-- line 4537: 2026-09-16: he picks terrain for FlowWorks
-- line 4545: 2026-09-16: think about how canals interact with pits
-- line 4551: 2026-09-16: one fluid mod holds containers, tubing, pumps, canals, sources and sinks
-- line 4557: 2026-09-16: sinks at the edge of the map drain canals
-- line 4563: 2026-09-16: tar needs a viscous look most of all liquids
-- line 4569: 2026-09-16: filling in a canal pushes the liquid back; only overflow is destroyed
-- line 4575: 2026-09-16: underground liquid can be drilled on the right maps with custom buildings
-- line 4581: 2026-09-13: liquids advance and recede in pulses, without physics on each tick
-- line 4587: 2026-09-13: one liquid core, one entry per substance; colours and slime are data
-- line 4593: 2026-09-08: water and slime come in many colours
-- line 4599: 2026-09-06: a mod for many kinds of liquid, also on the world map
-- line 4605: 2026-09-02: pits defend difficult ground for deep desert tribes
-- line 4611: 2026-09-01: channels that flood with water, slime, oil or tar
-- line 4617: 2026-08-31: the pit traps follow the new sizes of the beasts
-- line 4625: 2026-08-30: the masses of our beasts do not sound right
-- line 4633: 2026-08-30: covered pit traps, and a gated pit for prisoners
+- line 658: 2026-12-26: there is more than one kind of mud
+- line 666: 2026-12-26: most lake mud can be dug; only the very soft kinds cannot, and shoring is an answer
+- line 676: 2026-12-26: the Greentide's mud is a thick liquid that creeps
+- line 686: 2026-12-26: FlowWorks' thin and very shallow waters are smoothed, without rings
+- line 694: 2026-12-25: flooring can coat pit walls: decorative, and harder to dig out
+- line 702: 2026-12-25: a flood dirties plants and floors but does not destroy them
+- line 708: 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
+- line 714: 2026-12-25: biomes use FlowWorks for real depth; craters can be real holes now
+- line 720: 2026-12-25: should Churnmud be a kind of FlowWorks liquid?
+- line 726: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+- line 734: 2026-12-24: Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs
+- line 740: 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
+- line 748: 2026-12-23: a mine shaft is a real hole with the crew inside
+- line 758: 2026-12-23: Shipworks: real holes open beside the landed ship, by cable
+- line 768: 2026-12-22: FlowWorks makes its own astrofuel, matched to the expansion
+- line 778: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
+- line 788: 2026-12-22: the new look of the pits is approved
+- line 796: 2026-12-22: the wood pictures look fantastic; pit pictures too low resolution to judge
+- line 804: 2026-12-22: pits: darken people deep down, mark metres, let far wall grow
+- line 814: 2026-12-22: the new pit pictures look amazing
+- line 820: 2026-12-22: one switch on each tank: stock from bottles, yes or no
+- line 830: 2026-12-22: hot tub works well; dying and dead fish are nice touches
+- line 836: 2026-12-22: the drawbridge is excellent and the pond waves are very impressive
+- line 844: 2026-12-22: built railings are right on the bridge; only the icon misleads
+- line 852: 2026-12-22: the bridge railings preview shows railings across the entrance
+- line 860: 2026-12-22: a draining pool also called itself a hot tub
+- line 868: 2026-12-22: small bits of water pulse toward the larger pool
+- line 876: 2026-12-22: tank and pump controls confuse; rethink them simple and intuitive
+- line 882: 2026-12-22: pipe network monitor looks awesome; make it show real contents and pressure
+- line 890: 2026-12-21: moving water looks bizarre, like a blossoming flower
+- line 898: 2026-12-21: pit heights read at a glance; pipes climb walls or are buried
+- line 908: 2026-12-17: natural lakes on real maps can be drained, fished and swum
+- line 916: 2026-12-15: the bottom railing stands to the north, not outward
+- line 924: 2026-12-15: steel jetty railings stick out at the corners
+- line 930: 2026-12-12: a steel jetty holds at least three normal colonists at once
+- line 936: 2026-12-12: steel bridge and jetty railings wrong; a jetty collapses under one walker
+- line 944: 2026-12-12: sluices pass; drawbridge raise, lower, hold, winch power, railings and cables
+- line 952: 2026-12-12: tangled corners where a higher channel enters a lower pit
+- line 960: 2026-12-12: water-based fluids and slimes dampen the ground, oils and fuels do not
+- line 966: 2026-12-12: water of every depth keeps its white patterns and ripples
+- line 972: 2026-12-12: the black frame of a flooded pit is drawn under water
+- line 978: 2026-12-12: spoil from digging and the cost of filling wait for v2.0.0
+- line 984: 2026-12-12: the fill order is missing; does digging make debris or not
+- line 992: 2026-12-12: timber bridge fences lean out, without knee braces
+- line 1002: 2026-12-12: scrapper steel jetty: riveted plate and grating
+- line 1012: 2026-12-12: tar refinery: kept art installed, long side facing south
+- line 1022: 2026-12-12: desalination plant: the four truly drawn sides are accepted
+- line 1032: 2026-12-12: wrecked detox works: rust, salt and tar, no green
+- line 1042: 2026-12-12: wrecked pumping station: rust, salt and tar, no green
+- line 1052: 2026-12-12: fountain water: see-through ribbons, fills its notches, wind and pressure show
+- line 1062: 2026-12-12: pipes name their liquid; no green on wrecks; redrawn facings, bridge fences
+- line 1076: 2026-12-12: pits overflow, an intake building, buried pipe art, monitor and fountain
+- line 1090: 2026-12-12: pit walls and edges must join cleanly at the right height
+- line 1096: 2026-12-11: the digging animal: speed, flatten or lower by one, job interrupts
+- line 1104: 2026-12-09: a small loss of depth must not turn a moat into a cliff
+- line 1114: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
+- line 1120: 2026-12-05: safe retract, wire jobs, shock floor, zap effects and live liquids together
+- line 1130: 2026-12-05: FlowWorks takes Ignition in with its third version
+- line 1140: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+- line 1146: 2026-12-05: the digging animal by itself digs real pits outside home and mines rock
+- line 1156: 2026-12-05: working animals are powerful beasts, a risk when neglected, with plus and minus
+- line 1166: 2026-12-05: damp ground around the pits looks nice
+- line 1174: 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
+- line 1180: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
+- line 1188: 2026-11-30: FlowWorks 0.2.0 ships the fountain and raids; tossed flame stays
+- line 1194: 2026-11-30: the names Ignition and FlowWorks stay; clamps must really clamp
+- line 1200: 2026-11-30: the fountains pass, fantastic work
+- line 1206: 2026-11-30: names: Earth and Water with Fire and Air, or FlowWorks with Ignition
+- line 1212: 2026-11-30: fountain: frozen look, liquids, burning, height limit, and very hard wind
+- line 1222: 2026-11-30: the fountain is absolutely amazing; he wants wind and other liquids
+- line 1228: 2026-11-30: the geyser bubbles look good in the live game and pass
+- line 1234: 2026-11-30: the network panel opens anywhere once the central monitor is built
+- line 1244: 2026-11-30: an intake needs a working pump on its network
+- line 1254: 2026-11-30: each pump has a rate and a lift depth
+- line 1264: 2026-11-30: a pipe follows the dug floor and climbs the pit wall
+- line 1274: 2026-11-30: the fountains look cartoony; he prefers the painterly, more realistic style
+- line 1280: 2026-11-30: he asks what decides the need for pumps
+- line 1286: 2026-11-30: tanks are set to one liquid; networks do the right thing
+- line 1294: 2026-11-30: gas as a fluid type, and managing tanks that hold different liquids
+- line 1300: 2026-11-30: smoke and gas can kill, chimneys matter; nervous about gas in pipes
+- line 1308: 2026-11-30: the bubbles from a sunk geyser now look much better
+- line 1314: 2026-11-30: he agrees with four lines put to him
+- line 1322: 2026-11-30: no hydraulic pressure, but larger or more pumps need a reason
+- line 1328: 2026-11-30: a buildable intake in deep liquid feeds the pipe network
+- line 1334: 2026-11-30: fountains for every liquid, buried pipe, and pipes that meet a pit
+- line 1344: 2026-11-30: the fountain variants are excellent; animate the fountain as a showpiece
+- line 1350: 2026-11-30: his picks for tar body and firehose; pipe runs beneath the reel
+- line 1356: 2026-11-30: the steel bridge's railing must stand on the bridge's southern edge
+- line 1362: 2026-11-29: he approves the suggested new sizes for the big works machines
+- line 1370: 2026-11-29: wrecked, Kludged and Repaired look like one machine; pumps very powerful
+- line 1378: 2026-11-29: all three fountain pictures stay as alternatives, with their basins aligned
+- line 1384: 2026-11-29: tank gauges: sight glass on older looks, inset window on newer
+- line 1390: 2026-11-29: his picks for bridges, pit lid, thrown flame, gravel and fire hose
+- line 1398: 2026-11-29: rope bridge picture A is the better one
+- line 1404: 2026-11-29: FlowWorks passes his walk with a polish list for the next version
+- line 1412: 2026-11-29: a grated bridge lets liquid drain and fire rise; describe it so
+- line 1418: 2026-11-29: the jetties now look good and pass
+- line 1424: 2026-11-29: the ladders look great
+- line 1430: 2026-11-29: a moat drains into the deeper pit; the reach choice is right
+- line 1438: 2026-11-29: a device that needs both cords and pipes needs one general solution
+- line 1446: 2026-11-29: he asks why there are both grated and plain suspension bridges
+- line 1452: 2026-11-29: FlowWorks walk: wooden and rope bridges good, steel bridge railings wrong
+- line 1464: 2026-11-29: a concealed pit looks like the ground around it, small tells only
+- line 1470: 2026-11-29: the drawbridge and its lowering are amazing; its ground art should go
+- line 1478: 2026-11-29: the north-south sluice gate wrongly shows bare dirt where water stands
+- line 1484: 2026-11-29: the east-west sluice gate correctly holds water on one side
+- line 1490: 2026-11-29: pit edges: even black lines, no white lines, equal drops look equal
+- line 1496: 2026-11-28: elephants and other huge things cannot climb ladders
+- line 1504: 2026-11-28: steel ladders never break from weight; wooden ones break under a giant
+- line 1510: 2026-11-28: an armoured giant breaks a ladder; an armoured normal human does not
+- line 1516: 2026-11-28: the new tanks are good; several hoses share one port, the later ones behind
+- line 1526: 2026-11-28: a ladder breaks with a crunch under a creature that is too heavy
+- line 1534: 2026-11-28: animals leave marks or real holes away from home, by species; they also mine
+- line 1544: 2026-11-26: each wrecked machine gets its own recipes per repair level; water distillation belongs to FlowWorks
+- line 1554: 2026-11-26: black rain fills a moat exactly as any heavy rain does
+- line 1562: 2026-11-25: pits, grate doors, ladders pass; wants complex shapes in a very large pit
+- line 1570: 2026-11-25: he missed ripples on the water
+- line 1578: 2026-11-25: lighting a pool of chemfuel is an explosion that blows everyone back
+- line 1584: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
+- line 1590: 2026-11-25: each fluid needs its own look and flow as a thin sheet on the ground
+- line 1596: 2026-11-25: he could not find how a player lights tar
+- line 1602: 2026-11-25: tar catches and burns slowly, like dry grass
+- line 1608: 2026-11-25: the timber bridge has no ropes tied to the ground
+- line 1616: 2026-11-25: the rope bridge is ropes along the sides with sparse wood slats
+- line 1622: 2026-11-25: a jetty reads as one seamless whole, not two blocks
+- line 1628: 2026-11-25: bodies under water look good but must not lie on the east wall
+- line 1634: 2026-11-25: pipe style can be changed with all the options the cords have
+- line 1642: 2026-11-25: no odd pit walls may show under water
+- line 1650: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
+- line 1660: 2026-11-24: stepped pit look approved; next version makes pits look deeper
+- line 1666: 2026-11-24: the drawbridge look is approved and closed
+- line 1672: 2026-11-23: the drawbridges look great and are approved
+- line 1678: 2026-11-23: the liquid pumps are approved
+- line 1686: 2026-11-23: pump art accepted; a joined pipe must cover the capped end
+- line 1692: 2026-11-23: liquid pumps are half good: keep the 3D body, redo the rest
+- line 1698: 2026-11-23: melee across a pit's edge works only for one that could climb
+- line 1704: 2026-11-22: shadows make pit heights clear; he asks how lamps light a pit
+- line 1710: 2026-11-22: rain may flood a pit prison in one night, with a warning
+- line 1720: 2026-11-22: one tank design per look; extra designs stay in reserve
+- line 1730: 2026-11-22: a colonist cut at the liquid's surface comes first
+- line 1740: 2026-11-22: no cutaway view for a colonist beneath the water
+- line 1748: 2026-11-22: colonist in liquid: all four picks loved
+- line 1754: 2026-11-22: modern pipe: dusty, mostly clean looks best
+- line 1760: 2026-11-22: a pit's inner cliff rises only part way to the rim
+- line 1766: 2026-11-22: bridge art picks: Scrapper C, Industrial A, Modern A, Futuristic A
+- line 1772: 2026-11-22: steel jetty: option B
+- line 1780: 2026-11-22: futuristic tank A, with a little graph of its fill over time
+- line 1786: 2026-11-22: the tank's level indicator is vertical, like peeking in at churning liquid
+- line 1794: 2026-11-22: industrial tank: C is excellent, D is a valid option
+- line 1802: 2026-11-22: modern tank designs kept; every tank must show fill and liquid colour
+- line 1808: 2026-11-22: tank and sprinkler picks; modern pipes must be organic and not repeat
+- line 1816: 2026-11-22: goods thrown by a blast land in the pit, unless full
+- line 1826: 2026-11-22: steel box girders with concrete topping, option B
+- line 1834: 2026-11-22: the trenches look good
+- line 1842: 2026-11-22: fire under a bridge deck burns people crossing, but less strongly
+- line 1848: 2026-11-22: jetties must read as one steel structure; bridges need bolder art
+- line 1854: 2026-11-22: FlowWorks and Gimme Some Slack each restyle only their own line
+- line 1860: 2026-11-22: FlowWorks tanks: how the modern, futuristic, industrial and scrapper looks must differ
+- line 1866: 2026-11-22: transparent pit covers and walking beneath them belong in this version
+- line 1872: 2026-11-22: the water sheet on people looks terrible; find new ways
+- line 1878: 2026-11-22: a pit with steps is not clear; side walls must show depth
+- line 1886: 2026-11-22: people should walk beneath every pit cover, and covers turn transparent
+- line 1892: 2026-11-22: a person walks well in an 8 m pit
+- line 1898: 2026-11-22: pit floors can grow plants: river mud very fertile, dried mud less
+- line 1904: 2026-11-22: modern pipes and sprinklers look plastic and futuristic; add worn, patched realism
+- line 1910: 2026-11-22: change style must change everything along the connected length
+- line 1918: 2026-11-22: white frames show everywhere there is water and look bad
+- line 1924: 2026-11-22: strange pale frames around the pit spikes; walls should have real art
+- line 1930: 2026-11-22: no water shown over an east-west sluice gate; north-south is right
+- line 1936: 2026-11-21: raiders at a 4 m prison pit try a ladder too short
+- line 1946: 2026-11-20: dry and wet pits differ in colour; water needs stronger surface distortion
+- line 1954: 2026-11-20: the change style menu needs a proper icon for each look
+- line 1960: 2026-11-20: a plank-covered pit spares your own colonists and drops heavy enemies
+- line 1970: 2026-11-20: a bridge should go over a pit holding a ruined bridge's scrap
+- line 1976: 2026-11-20: the bridge tool should say to start on the landing
+- line 1982: 2026-11-20: bridges have styles but no button to choose one
+- line 1988: 2026-11-20: ladders show through water
+- line 1996: 2026-11-20: depth need not show on a person; dry canal misreads as wall
+- line 2004: 2026-11-20: dry canals need a darker floor; pits and canals are one thing
+- line 2010: 2026-11-20: a stepped pit must show its change of depth
+- line 2016: 2026-11-20: pits as relative terrain: walls where two neighbouring squares differ in height
+- line 2026: 2026-11-20: water colour and clarity first, shown over varied ground, furniture and bodies
+- line 2036: 2026-11-20: walking around a pit now works sensibly
+- line 2044: 2026-11-20: water needs a full design pass: colour, transparency and waves by depth
+- line 2052: 2026-11-20: water shows past a closed sluice gate; opening levels it correctly
+- line 2058: 2026-11-20: water is too transparent again; shallow water must be easier to see
+- line 2064: 2026-11-20: bridge railings exist to stop people being blown over them
+- line 2070: 2026-11-20: FlowWorks walk: wrong depth on hover, sluice gates, wrong style, missing jetties
+- line 2078: 2026-11-20: a style change must spread to everything along that line
+- line 2086: 2026-11-20: the wet look on people is ridiculous: two blue patches on top
+- line 2092: 2026-11-20: the pale rectangle over a flooded pit's walls looks bad
+- line 2098: 2026-11-20: a covered pit must hide its walls and outline
+- line 2106: 2026-11-17: harvesting black rain into moats and tanks waits for next version
+- line 2116: 2026-11-14: a colonist sinks 0.05 per half metre of pit depth
+- line 2126: 2026-11-14: wetted ground waits for the next version with the thin film
+- line 2136: 2026-11-14: the new shovel art looks good
+- line 2142: 2026-11-14: the dead setting for connected water levels is removed
+- line 2152: 2026-11-14: ripples might be detected and treated only where they happen
+- line 2158: 2026-11-14: ripple fixes come after a live look, in the next version
+- line 2166: 2026-11-14: natural water uses the engine with right timing and thin rivers
+- line 2176: 2026-11-14: a water tap pours whatever fits, so the channel fills
+- line 2186: 2026-11-14: five water settings that do nothing are removed
+- line 2196: 2026-11-14: the melee shove into a pit comes in the next FlowWorks version
+- line 2206: 2026-11-14: loose ground walls collapse over time, in the next version
+- line 2216: 2026-11-14: the Swale rebuild waits for next version; the furniture stays for now
+- line 2226: 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
+- line 2232: 2026-11-14: pits get floor and wall types that change drainage and toughness
+- line 2238: 2026-11-14: conductive liquid over electronics shorts and explodes them like rain does
+- line 2244: 2026-11-14: no digging in sand, loose snow or other very loose ground
+- line 2250: 2026-11-14: the Swale is a soaking floor tile that makes soil fertile
+- line 2256: 2026-11-14: all wetness becomes a thin film; drained water leaves drying mud
+- line 2262: 2026-11-14: a floor laid in a pit keeps its name and survives water
+- line 2268: 2026-11-14: pit water reads zero where the Sluice Gate stands
+- line 2276: 2026-11-14: a geyser pit filled with water should read Hot Tub
+- line 2284: 2026-11-14: bubbles of a geyser under pit water look better
+- line 2292: 2026-11-14: bodies in the pit water show flesh above it
+- line 2300: 2026-11-13: power disconnect icons should sink under water with their item
+- line 2306: 2026-11-13: the cooler's red arrow still shows above the tar
+- line 2312: 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
+- line 2320: 2026-11-13: the dig interface redesign belongs to the next version
+- line 2330: 2026-11-13: the shovels look terrible and need much better art
+- line 2336: 2026-11-13: the changed settings fixed walking around in pits
+- line 2344: 2026-11-13: the dig interface has too many options and needs one consolidated design
+- line 2350: 2026-11-13: colonists in pits end up two squares from where he clicked
+- line 2356: 2026-11-13: the murk of deep water looks really good
+- line 2364: 2026-11-13: the red coverings on a person in a blood pit look crude
+- line 2370: 2026-11-13: a gas shove onto an open pit drops the pawn in
+- line 2376: 2026-11-13: climbing the ladder now slows the colonist more accurately
+- line 2382: 2026-11-13: the pit water's transparency and colour now look great
+- line 2388: 2026-11-13: being dirty from liquids should be a condition, with washing made explicit
+- line 2396: 2026-11-13: the cooler's arrow still shows above the tar that covers it
+- line 2402: 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
+- line 2408: 2026-11-13: a drafted pawn in a large pit walks to the wrong place
+- line 2414: 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
+- line 2420: 2026-11-13: a geyser heats pit water only when it lies beneath that water
+- line 2426: 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
+- line 2434: 2026-11-13: the melee shove belongs in FlowWorks, not in Explosive Knockback
+- line 2442: 2026-11-13: a pit shove is a contest of mass and melee skill
+- line 2452: 2026-11-13: the waterline on walls, ladders and spikes follows the true level smoothly
+- line 2462: 2026-11-13: a pit square counts as wet above 5 cm of water
+- line 2472: 2026-11-13: water has one exact number; the old whole-notch fill is deleted
+- line 2482: 2026-11-12: groundwater works both ways: a pond refills and seeps away slowly
+- line 2492: 2026-11-12: water must run within budget on maps up to 325
+- line 2502: 2026-11-12: waves are simulated swell plus drawn chop and foam
+- line 2512: 2026-11-12: poured water runs at a natural on-screen pace, slow terms by calendar
+- line 2522: 2026-11-12: deep tar fails to cover bodies, torches and machine signs
+- line 2528: 2026-11-12: an unwelcome dark square around the geyser in a pit
+- line 2534: 2026-11-12: pit water still reads as faint blue mist, too little opacity
+- line 2540: 2026-11-12: pit water is blue that grows with depth
+- line 2550: 2026-11-12: poured liquid should overflow and bulge, never say no room
+- line 2556: 2026-11-12: connectors and wires show above items in a pit, but belong beneath
+- line 2562: 2026-11-12: a soak at the geyser gives the small hot spring mood
+- line 2572: 2026-11-12: a generator in a dry pit caps the sunken geyser
+- line 2582: 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
+- line 2592: 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
+- line 2598: 2026-11-12: a dinosaur in the pit; items hang out and cast strange shadows
+- line 2604: 2026-11-12: new pit water is much better; darker colour, half as opaque
+- line 2610: 2026-11-12: a debug tool to pour liquids on the ground and remove them
+- line 2616: 2026-11-12: the label shows the exact depth; pit and canal are the same
+- line 2622: 2026-11-12: liquid must cover items; the swale is drawn as a floor tile
+- line 2628: 2026-11-12: a pit's shadows are always inside the pit only
+- line 2634: 2026-11-12: liquid in pits: tar too grey, ladders unseen, items never covered
+- line 2642: 2026-11-12: no ground above zero elevation will be pursued
+- line 2650: 2026-11-12: a drained lake shows mud, dying plants, stranded fish and angry beasts
+- line 2662: 2026-11-12: water must run well on big maps with rivers, lakes, oceans, waves
+- line 2668: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
+- line 2676: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
+- line 2684: 2026-11-12: big lakes in wet biomes are finite, with fast refill and rain
+- line 2694: 2026-11-12: a lake at the map edge refills slowly; rivers need the same
+- line 2704: 2026-11-12: a fast smoothing pass might help the water weir trouble
+- line 2712: 2026-11-12: an honest elevation map in place of pits and canals
+- line 2718: 2026-11-12: full conversion of natural water to filled pits; rivers still open
+- line 2724: 2026-11-12: natural water becomes real pits with a bottom altitude map
+- line 2730: 2026-11-12: water goes entirely to true height and true deciliters
+- line 2736: 2026-11-12: objects in water stand on their bottom and slowly submerge
+- line 2742: 2026-11-12: at two metres of water the northern ladder hides behind the wall
+- line 2748: 2026-11-12: mood penalty for prisoners exposed in a pit: minus three, five counted
+- line 2758: 2026-11-12: pit water by exact depth, no more numbered fill steps
+- line 2766: 2026-11-12: things in a flooded pit: clear water against unobscured view
+- line 2774: 2026-11-12: blast scatter is superb; people and items flew into the pit
+- line 2780: 2026-11-12: ladders, spikes and pit fittings stand partly under the water
+- line 2786: 2026-11-12: climbing slows a pawn only while it crosses the ladder itself
+- line 2792: 2026-11-12: hauling an item out of a pit to storage works
+- line 2798: 2026-11-12: the wall art of dug pits all looks good
+- line 2804: 2026-11-12: Explosive Knockback is shown by a bomb in a storeroom
+- line 2812: 2026-11-11: what Explosive Knockback is: every blast throws what it hits
+- line 2822: 2026-11-07: a raid's rescue ladder may free pit prisoners, with a warning
+- line 2832: 2026-11-06: the silt traps look good, approved
+- line 2838: 2026-11-06: modern style is not bright red; silt trap looks swapped
+- line 2844: 2026-11-06: the pump station redraw is dropped
+- line 2850: 2026-11-06: water scene S5 is correct and met
+- line 2856: 2026-11-04: a new order to toss a flame lights the moat
+- line 2862: 2026-11-04: a drained moat is a prison for the raiders in it
+- line 2868: 2026-11-04: no plank pile by any bridge; raised bridges never straight up
+- line 2876: 2026-11-04: one moat: tired swimmers, drained prison pit, then chemfuel and fire
+- line 2884: 2026-11-04: three stories: draining burning moat, covered spike pit, island drawbridges
+- line 2892: 2026-11-04: canals wet ground two squares away; explosive plants drain it
+- line 2898: 2026-11-04: water spilt from a canal wets the ground and feeds plant growth
+- line 2904: 2026-11-03: drawbridge: row 3 holds at 85 degrees, smooth motion, no double drawbridges
+- line 2912: 2026-11-03: no pile of material in the drawbridge pictures
+- line 2920: 2026-11-03: the raised drawbridge holds at 55 degrees
+- line 2928: 2026-11-03: drawbridges accepted; see-through gate, no far-side winch
+- line 2934: 2026-11-03: raised drawbridge: far cables slack, near winch cables taut
+- line 2940: 2026-11-03: no stretching; else 4 to 10 drawn steps for the drawbridge
+- line 2948: 2026-11-03: drawbridge cables stay connected to the winch side when raised
+- line 2954: 2026-11-03: the drawbridge opening and shutting must not look ridiculous
+- line 2960: 2026-11-03: drawbridge option B: gate like a doorway, winch on friendly side
+- line 2966: 2026-11-03: a raised drawbridge never goes fully vertical to the camera
+- line 2972: 2026-11-03: raised drawbridges look broken and cannot be recognised
+- line 2978: 2026-11-03: a lying ladder may mean it cannot reach, if clear in game
+- line 2984: 2026-11-03: the pump scene looks great if pond and canal are separate
+- line 2992: 2026-10-31: Raiders fill only shallow pits, so deep pits are a real defence
+- line 2998: 2026-10-31: At a trench, melee raiders dig and gunners cover them
+- line 3004: 2026-10-31: Digging finds, sluice mining and gold panning as smaller pieces
+- line 3010: 2026-10-26: wrong looks: reversed ladders, pipe gaps, kinked hoses, half-full pits
+- line 3018: 2026-10-25: Pit spikes approved as shown
+- line 3024: 2026-10-25: Raiders fill trenches as slowly as colonists
+- line 3030: 2026-10-25: Melting ice cools the room substantially
+- line 3038: 2026-10-25: A stack of crushed ice melts one pile at a time
+- line 3044: 2026-10-25: Cut ice yields only the water that was dug
+- line 3050: 2026-10-25: Starting scenarios give one shovel
+- line 3056: 2026-10-25: All shovelling needs a shovel, Pyrelands sand too
+- line 3062: 2026-10-25: Sappers bring shovels and ladders, sieges use mortars
+- line 3068: 2026-10-25: Blue ice blocks from the night side go into the melter too
+- line 3074: 2026-10-25: Shovels belong in the first version now
+- line 3080: 2026-10-25: Old bills stay as they are
+- line 3088: 2026-10-25: Later idea: utility creatures that dig pits and cut trees on command
+- line 3094: 2026-10-25: No digging without a shovel, for raiders too
+- line 3100: 2026-10-25: Digging or filling a ditch takes hours and everyone pays
+- line 3106: 2026-10-25: Dug ice and packed snow give crushed ice that melts to water
+- line 3112: 2026-10-25: Dragging out a drawbridge includes its gate
+- line 3118: 2026-10-25: Drawbridges may be four cells wide
+- line 3124: 2026-10-25: Bridge towers grow with width and need no components
+- line 3130: 2026-10-25: The heavy bridge is called heavy truss bridge
+- line 3136: 2026-10-25: A two-leaf drawbridge may have a winch on the far bank
+- line 3142: 2026-10-25: Pit spikes pierce armour like the vanilla spike trap
+- line 3148: 2026-10-24: Pit spikes at twice the size are better
+- line 3154: 2026-10-24: Salt crusts, packed snow and asphalt dig up as rubble
+- line 3160: 2026-10-24: Costly towers, one-drag drawbridges, and gravel and chunks from digging
+- line 3166: 2026-10-24: Three ways forward for suspension bridges, drawbridges and digging
+- line 3172: 2026-10-24: Four kinds of bridge, their looks, widths and lengths
+- line 3180: 2026-10-24: The player can paint the bridges
+- line 3186: 2026-10-24: Heavy bridge of steel with paved crossing and no cables
+- line 3192: 2026-10-24: Modern suspension bridge of cement, wood and steel, no red
+- line 3198: 2026-10-24: Weir designs chosen for each look, with better moving water
+- line 3204: 2026-10-24: Choice C for the look of the pit spikes
+- line 3212: 2026-10-24: Old bottles and new buckets are the better ones
+- line 3220: 2026-10-24: The ladders look great
+- line 3226: 2026-10-24: Portable ladder in the paler wood, not the yellower one
+- line 3232: 2026-10-24: The look of the portable ladder is approved
+- line 3238: 2026-10-24: The pit spikes look great
+- line 3244: 2026-10-24: Weirs in four looks, soda bottle, orange bucket, bridges like modern bridges
+- line 3250: 2026-10-24: Show the sprinkler as seen from above, like the pump
+- line 3256: 2026-10-24: World rivers in any colour: red, bluish, thick green, then death
+- line 3262: 2026-10-24: Use the ladder drawing that lies on the ground
+- line 3270: 2026-10-24: Make the sprinkler shorter, squatter and wider so it fits any pipe
+- line 3276: 2026-10-24: The plank-covered pit looks like an empty pit
+- line 3282: 2026-10-24: Pit spikes drawn over the pale walls, and spikes under water
+- line 3288: 2026-10-24: Grate doors should slide up and leave a passable gap
+- line 3294: 2026-10-24: God mode must build a portable ladder without wood
+- line 3300: 2026-10-24: The shallowest water must ripple and look like liquid
+- line 3306: 2026-10-24: A click in a pit moves the colonist one cell too low
+- line 3312: 2026-10-24: a drafted swimmer keeps swimming and can reach the whole pit
+- line 3318: 2026-10-24: deep water in a pit needs a splash, swimming and waves
+- line 3324: 2026-10-24: water 2 m deep should be swum, not walked
+- line 3330: 2026-10-24: a flooded pit can be swum and built in like any pit
+- line 3336: 2026-10-24: steel is a true suspension bridge with towers; the heavy one is the toughest, with girders
+- line 3342: 2026-10-24: a sluice gate slides up, is worked from beside it, and shows open or closed
+- line 3348: 2026-10-24: the steel rail ladder is good as it is
+- line 3356: 2026-10-24: the wooden rail ladder must be thicker because it is wood
+- line 3362: 2026-10-24: side ladders need real depth; the south one shows only small nubs
+- line 3368: 2026-10-24: portable ladders on side walls must run up and down, not north and south
+- line 3374: 2026-10-24: side-wall rail ladders are steeper and do not reach into the pit's dark
+- line 3380: 2026-10-24: the redrawn rail ladder on the north wall looks good
+- line 3386: 2026-10-24: the rail ladder comes in steel and in wood
+- line 3392: 2026-10-23: the kludged pumping station goes back to his original art
+- line 3398: 2026-10-23: the portable ladder on a north wall needs a steeper perspective
+- line 3404: 2026-10-23: the rail ladder should look like a real fire-escape ladder, not a dense fence
+- line 3410: 2026-10-23: sprinkler water must look realistic and show the radius it wets
+- line 3416: 2026-10-23: the kludged pump looks bizarre and too alien
+- line 3422: 2026-10-23: a weir catches occasional flotsam and turns itself across the current
+- line 3428: 2026-10-23: the ropes of a raised drawbridge are slack and disconnected
+- line 3434: 2026-10-23: the bleed well gets an on and off switch and a clear status
+- line 3440: 2026-10-23: weirs catch only what floats downstream, never make fish
+- line 3446: 2026-10-23: the weir looks horrible; its white water must be animated and match
+- line 3452: 2026-10-23: sprinklers look good; debug actions to fill or empty any container
+- line 3458: 2026-10-23: east and west ladders sit right but lean the wrong way
+- line 3464: 2026-10-23: an animal in a pit carries a strange bright square of ground
+- line 3470: 2026-10-23: who can climb ladders; raiders chop wood for them; a prison ladder left down is an open door
+- line 3476: 2026-10-23: fountains: sculptures that spew water over the ground, caught and pumped back
+- line 3482: 2026-10-23: both sides build, use, move and take each other's ladders; digging in is slow
+- line 3488: 2026-10-22: the redrawn portable ladder is used, but must read clearly at play zoom
+- line 3494: 2026-10-22: modern tanks: white leg tank, green poly tank, steel cage and white poly cargo tanks
+- line 3502: 2026-10-22: the ladder on side walls stays and gets a shadow
+- line 3508: 2026-10-22: a person beneath a covered pit must not be seen over the cover
+- line 3514: 2026-10-22: the portable ladder needs a much more vertical profile
+- line 3520: 2026-10-22: modern tanks and reels look like real shop products, not things in primary colours
+- line 3526: 2026-10-22: a natural pond can be pumped to the last drop
+- line 3532: 2026-10-22: spilled propane, chemfuel and astrofuel should behave by realistic numbers
+- line 3538: 2026-10-22: a spilled sheet of fuel stops at the shore of a lake or canal
+- line 3544: 2026-10-22: overflow works for all FlowWorks liquids
+- line 3552: 2026-10-22: Digging and water must be logical, handsome and workable
+- line 3560: 2026-10-22: the second version has the dig rig; Utinni has droids that dig
+- line 3568: 2026-10-22: floods also spill into the sheet of water
+- line 3574: 2026-10-22: water art: the shadow band and navy
+- line 3582: 2026-10-22: the Timber and Steel drawbridge pictures he picked win over the style's pictures
+- line 3588: 2026-10-22: standing water above a lowered cap stays and drains naturally
+- line 3594: 2026-10-22: a spilled sheet below freezing turns into its own ice
+- line 3600: 2026-10-22: small ground relief that holds water is real physics, not only drawing
+- line 3606: 2026-10-22: spilled sheets of water lie level too
+- line 3612: 2026-10-22: a drill or ground well cannot be placed where the survey shows no liquid
+- line 3618: 2026-10-22: the covered cells of a pit are walked on like floor
+- line 3624: 2026-10-22: the liquid tap is renamed, since it is not a faucet
+- line 3630: 2026-10-21: someone in a pit when it is covered stays below, hidden
+- line 3636: 2026-10-21: call the covered pit a Concealed Pit
+- line 3642: 2026-10-21: three of the new pit spike pictures become random variants
+- line 3650: 2026-10-21: the little rope loop on the ladders probably will not work
+- line 3656: 2026-10-21: spilled water spreads as a film, leaves real leftovers and freezes to ice
+- line 3664: 2026-10-21: the sluice gate has a grey outline on the north where black belongs
+- line 3670: 2026-10-21: rail ladders must hug the wall and go up and down, not along it
+- line 3676: 2026-10-21: pit spikes are thin spokes pointing up that you slide down, not solid logs
+- line 3682: 2026-10-21: fuel can spill too, with its own setting; overflow is in version 1.0 and on
+- line 3688: 2026-10-21: overflow kills plants after a week, otherwise irrigates, and leaks slowly under things
+- line 3696: 2026-10-21: colonists dig to 2 m, only machines and droids go deeper
+- line 3702: 2026-10-21: droid labour and ridable machines allow digging past 2 m
+- line 3708: 2026-10-21: an overfull canal spills as a sheet of water
+- line 3714: 2026-10-21: colonists dig to 2 m, droids and ridable machines dig deeper
+- line 3720: 2026-10-20: slow levelling through a pipe is off while the pump runs
+- line 3728: 2026-10-20: a hose joins a pump at one of four sides; a solid pipe only needs to be adjacent
+- line 3736: 2026-10-20: a colonist walks over to raise or lower the ladder
+- line 3742: 2026-10-20: the readout of limitless water says Endless and still gives its depth
+- line 3748: 2026-10-20: rigid conduit crosses by poles; a flexible power cord lies on bridge decks
+- line 3754: 2026-10-20: a pipe between two bodies of water levels them slowly
+- line 3760: 2026-10-20: the pump has one port per side for a pipe or a hose
+- line 3766: 2026-10-20: two connected bodies of water slowly level out by gravity
+- line 3772: 2026-10-20: pipes cross pits and bridges only on supports with saggy hose
+- line 3778: 2026-10-20: think out how pipes and conduit work across pits
+- line 3784: 2026-10-20: drawbridges beside the suspension bridges, three ways to weigh
+- line 3790: 2026-10-20: an endless water body simply says Endless
+- line 3798: 2026-10-20: flying, jumping and floating creatures cross into and out of pits
+- line 3806: 2026-10-20: a wall ladder rises from both ends, lowers only from above
+- line 3814: 2026-10-20: people on a pit cover fall when it is taken down
+- line 3822: 2026-10-19: very deep pits reach a deeper kind of stone
+- line 3828: 2026-10-19: the guardrail gets its own look, not a borrowed fence
+- line 3834: 2026-10-18: climbing walls is about twenty times slower; which factions carry climbing gear
+- line 3842: 2026-10-18: climbing gear is one belt or backpack item of ropes, grappling hooks and claws
+- line 3848: 2026-10-18: water half a metre deep keeps the grey silt look
+- line 3854: 2026-10-18: the pump looks ridiculous; make it squarish with clear joins from any side
+- line 3860: 2026-10-18: anyone who can climb out goes into a pit to tend or rescue
+- line 3866: 2026-10-18: cover from standing in water: waist and chest depth, wet cost, raiders use it
+- line 3874: 2026-10-18: the new bridges should also span rivers, oceans and large lakes if possible
+- line 3882: 2026-10-18: bridges show their load; grates pass spilled liquid only; no vanilla bridge over canals
+- line 3890: 2026-10-18: bridge rules: dragged like a wall, limited span, towers, optional rails, short jetties, collapse
+- line 3898: 2026-10-18: digging does change shooting now, the old ruling is replaced
+- line 3906: 2026-10-18: the new bridges need rules for building, guardrail or open designs, and cantilevers
+- line 3912: 2026-10-18: any dug hole with a wall gives cover; digging now changes shooting
+- line 3918: 2026-10-18: bridges that you walk under need another name than bridge
+- line 3924: 2026-10-18: the depth readout puts hole, ledge and water on one line
+- line 3930: 2026-10-18: fish live in dug water by size; a drained beach is simply dry
+- line 3936: 2026-10-18: ways in and out of pits: wall ladder, carried ladder, climbing gear, jump packs, teleportation
+- line 3942: 2026-10-18: a red alert for stuck people; spikes in cells with a sheer 2 m drop
+- line 3948: 2026-10-18: raiders go around a trench, and breach when there is no way
+- line 3954: 2026-10-18: fall damage goes by metres fallen, and deep falls can kill
+- line 3960: 2026-10-18: guardrails have a real need; raiders use jump packs, ladders and mortars at trenches
+- line 3966: 2026-10-18: digging cost keeps its curve; ground above a person's height blocks shooting
+- line 3972: 2026-10-18: lakes refill themselves from groundwater
+- line 3980: 2026-10-18: a lake counts as limitless by a size cutoff for each biome
+- line 3986: 2026-10-18: a pit makes a room from 3 m deep, scaled by body size
+- line 3992: 2026-10-18: a pit holds people when they cannot jump out; limitless water has no sloped floor; hose spills wet the ground
+- line 4000: 2026-10-17: natural water goes much deeper
+- line 4008: 2026-10-17: one kind of surface water, keeping swimming, fishing and aquatic farming
+- line 4014: 2026-10-17: more than four canal depths, ladders by difference, drained lakes sunken
+- line 4020: 2026-10-17: a shallow canal could count as a trench that gives cover
+- line 4026: 2026-10-17: bridges over water or dry spans, also grated ones that let fire up
+- line 4032: 2026-10-17: natural water that is limitless must be clearly marked so
+- line 4038: 2026-10-17: people may swim in water 2 m and deeper
+- line 4044: 2026-10-17: lake depth varies by biome, deeper in mountains, with an uneven floor
+- line 4052: 2026-10-17: a dug pond and a natural pond are the same water; rivers and oceans stay vanilla
+- line 4058: 2026-10-17: real raised ground and cells above cells is dead, not deferred
+- line 4064: 2026-10-17: drowning, falls, spikes and shooting go by height difference, not a fixed depth
+- line 4070: 2026-10-17: colonists dig to 8 m by default, settable from 2 to 20 m
+- line 4076: 2026-10-17: perhaps do not limit the player to four levels of canal
+- line 4082: 2026-10-17: water is exactly level, with a new look for very shallow water
+- line 4088: 2026-10-17: water must have a very smooth, level surface
+- line 4094: 2026-10-17: show the depth of the hole and the depth of the water separately, with volume
+- line 4100: 2026-10-17: new art for the pit wall band and deep-lake tints, but he sees it first
+- line 4106: 2026-10-17: pit height stays 2 m; the extra over head height is only visual
+- line 4112: 2026-10-17: very large lakes and oceans can go 50 m deep
+- line 4120: 2026-10-17: lake floors go to 20 m by default, settable to 125 m
+- line 4126: 2026-10-17: liquid depth is kept in litres and metres, with half-metre steps
+- line 4134: 2026-10-17: water cut off below a shut gate stays where it is
+- line 4140: 2026-10-17: a drill or tap fills the canal it stands in; on the surface it needs a pipe or hose
+- line 4148: 2026-10-17: one ruler for water depth and canal depth; natural sources go much deeper than canals
+- line 4154: 2026-10-17: bad water is gathered only by order; buckets can be drunk from
+- line 4160: 2026-10-16: the other mod's sprinklers need a pump like ours
+- line 4168: 2026-10-16: the other mod's sprinkler boost goes only inside our biomes
+- line 4174: 2026-10-16: thin water gets its own texture
+- line 4180: 2026-10-16: still ponds lose no water to the sun
+- line 4186: 2026-10-16: water sloshes around until it levels
+- line 4192: 2026-10-16: pond and canal settle at one flat level
+- line 4198: 2026-10-16: one pump rate for any network, more pumps for speed
+- line 4204: 2026-10-16: ford stones use our own art
+- line 4210: 2026-10-16: weirs join into one continuous wall
+- line 4216: 2026-10-16: the first option, but in the four art styles
+- line 4224: 2026-10-16: walls stop the spray of a sprinkler
+- line 4230: 2026-10-16: a sprinkler nozzle in each of the four pipe looks
+- line 4236: 2026-10-16: sprayed acid and boiling water hurt, fuels leave flammable filth
+- line 4242: 2026-10-16: the moisture valve is the first sprinkler upgrade
+- line 4248: 2026-10-16: the other mod's sprinkler boost without water is removed everywhere
+- line 4254: 2026-10-16: sprinklers need no power but a pump in their network
+- line 4260: 2026-10-16: a sprinkler sprays half a litre per cell and hour
+- line 4266: 2026-10-16: river colors join FlowWorks with the liquids of the world
+- line 4272: 2026-10-16: natural ponds get shallower as they empty
+- line 4278: 2026-10-16: water should level out smoothly across a wide field
+- line 4284: 2026-10-16: our own bottles and thirst, compatible with the Dubs mod
+- line 4290: 2026-10-16: a barrel must hold less than a one-square solid tank
+- line 4296: 2026-10-16: our own sprinklers are simple heads on pipes
+- line 4302: 2026-10-16: liquid is counted in litres and shows its depth in meters
+- line 4308: 2026-10-16: the art of the containers is fully approved
+- line 4316: 2026-10-16: the material colour shows only on cap, handle and hoops
+- line 4324: 2026-10-16: tanks need switchable art like everything else
+- line 4330: 2026-10-16: bottles, buckets and barrels in four styles, no mana potions
+- line 4336: 2026-10-16: pit spikes only half as tall as a man, pointing up
+- line 4342: 2026-10-16: a flood trigger and a soak zone are also built
+- line 4350: 2026-10-16: all eight water controls, looking like a small rock
+- line 4358: 2026-10-16: the pit ladder hangs on a side and slides up or down
+- line 4364: 2026-10-16: map makers get a Source and a Sink for any liquid
+- line 4370: 2026-10-16: natural slime is also slippery
+- line 4376: 2026-10-16: sluice gates and water blocks turn by themselves like doors
+- line 4382: 2026-10-16: a boar sleeping in a pit hangs out over the lip
+- line 4388: 2026-10-16: digging canals through rock is much harder and gives rock chunks
+- line 4394: 2026-10-16: tar ripples and looks thick and slow
+- line 4400: 2026-10-16: water spreads by the level of its surface
+- line 4406: 2026-10-16: dry plants barely grow, then grow explosively when water is present
+- line 4412: 2026-10-15: the new pit ramp is accepted
+- line 4418: 2026-10-15: only superdeep pits work as prisons
+- line 4424: 2026-10-15: the pit ramp becomes a visible slope
+- line 4430: 2026-10-15: astrofuel in a channel is one spatially continuous bomb
+- line 4438: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
+- line 4444: 2026-10-14: new tanks are much better, in the four styles, short ones too
+- line 4450: 2026-10-14: tall tanks must be seen from the angle of machines and walls
+- line 4456: 2026-10-14: a colonist can dig deeper from a dried pond bed
+- line 4462: 2026-10-13: a pond pumped dry shows a cracked lakebed
+- line 4468: 2026-10-13: an extra tall cargo tank that holds 320
+- line 4474: 2026-10-13: tall tanks hold double
+- line 4480: 2026-10-12: a raised ladder traps whoever is in the pit
+- line 4486: 2026-10-12: water advances from the mouth like a flood front
+- line 4494: 2026-10-12: a gradual change of height lets you simply walk out
+- line 4502: 2026-10-12: a digging machine, a digger droid, and droids that operate it
+- line 4508: 2026-10-12: deep water is four notches or more; tanks in many sizes
+- line 4514: 2026-10-12: one square of tank, deep pond and deep canal hold equal
+- line 4520: 2026-10-12: a dry channel fills from its mouth outward
+- line 4526: 2026-10-12: creature height against relative depth decides who is trapped
+- line 4534: 2026-10-11: natural bodies of water become the same as filled canals
+- line 4540: 2026-10-11: pitch stays pitch
+- line 4548: 2026-10-11: a drained pond leaves a pond-shaped lowered area
+- line 4556: 2026-10-11: natural water as filled canals: drain, refill, and it looks the same
+- line 4562: 2026-10-11: pit exposure should use how vanilla already works
+- line 4570: 2026-10-11: a pouring pump drains a tank faster than gravity
+- line 4578: 2026-10-11: one hose takes in, another lets out, the pump does the rest
+- line 4584: 2026-10-11: a pump moves lake water to a separate canal, no tank needed
+- line 4590: 2026-10-11: colonists must clean up what a hose spills
+- line 4598: 2026-10-11: a rigid universal pipe for any liquid, and a flexible hose
+- line 4604: 2026-10-11: tar and pitch stay thick and gooey, never solid in bulk
+- line 4610: 2026-10-11: tanks, pipes, hoses and wires go in the normal build menus
+- line 4616: 2026-10-11: a tank feeds a hose screwed into it without a pump
+- line 4622: 2026-10-10: hoses belong to FlowWorks, Gimme Some Slack is only about electricity
+- line 4628: 2026-10-06: bottles and barrels of the material you have most
+- line 4634: 2026-10-06: he says it looks great
+- line 4642: 2026-10-06: normal walking inside a pit, slow climbing, fast falling
+- line 4648: 2026-10-06: Show pit walls and floor beneath translucent water
+- line 4654: 2026-10-06: Liquid propane is a medium-pale grey
+- line 4660: 2026-10-06: Acid eerie yellow-green and bubbling; slime bubbles lightly
+- line 4666: 2026-10-06: a covered pit loses its cover when something falls in
+- line 4672: 2026-10-06: nobody falls into a pit by careless walking, only by force
+- line 4678: 2026-10-06: two doors: a sealed sluice gate and a metal grate gate
+- line 4684: 2026-10-05: deep canals look like walls, water moves, tar looks liquid
+- line 4690: 2026-10-05: River Works becomes part of FlowWorks
+- line 4698: 2026-10-05: distillation and the other liquid machines belong to FlowWorks
+- line 4704: 2026-10-04: Hoses connect to standard pipes, tanks and the like
+- line 4712: 2026-10-03: Sluice mining slowly gives ore out of a river
+- line 4718: 2026-10-03: Panning for gold in a river
+- line 4724: 2026-10-03: Digging a canal can turn up materials of the local biome
+- line 4730: 2026-10-02: A pit is no special thing, only a dug channel
+- line 4736: 2026-10-02: a pit must be as wide as the creature it holds
+- line 4742: 2026-10-02: the easiest of three ways for superdeep pits, preferably the first
+- line 4750: 2026-09-26: the channel current breaches by default, and rivers get it too
+- line 4758: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 4766: 2026-09-26: under the sea: only the ship goes down, never a pawn
+- line 4774: 2026-09-24: how tar flows where oceans and rivers are made of tar
+- line 4780: 2026-09-24: A ground pump for some liquids, switchable in the options
+- line 4786: 2026-09-24: poison rain is built into the mod but not used in the campaign
+- line 4794: 2026-09-24: pumping chemfuel or astrofuel is enabled, but no campaign biome has it
+- line 4802: 2026-09-17: barrels and buckets are matching sets of dented, hammered patchwork metal
+- line 4810: 2026-09-17: universal tanks from many metals with many connectors along the bottom
+- line 4816: 2026-09-17: pit spikes hurt only those who fall on them
+- line 4824: 2026-09-17: a ladder in a pit works like opening a prison door
+- line 4830: 2026-09-17: pit spikes kill only a pawn that falls onto them
+- line 4838: 2026-09-17: oil and poison are only what you put in the pit
+- line 4846: 2026-09-17: shallower flooded canals slow you more than empty ones
+- line 4854: 2026-09-17: tormenting prisoners in a hot or cold pit is not nice
+- line 4862: 2026-09-17: the pit heats up quickly
+- line 4868: 2026-09-17: a pit is a room; capture and convert enemies from above
+- line 4874: 2026-09-17: no mark for limited or limitless water; the idea is cut
+- line 4882: 2026-09-17: a pit is just a deep canal
+- line 4890: 2026-09-17: an enclosed superdeep pit is a room for prisoners
+- line 4896: 2026-09-17: liquid sources are very deep filled tiles, as a player could place
+- line 4902: 2026-09-16: he picks terrain for FlowWorks
+- line 4910: 2026-09-16: pit walls show depth, not a flat tile with shadow
+- line 4918: 2026-09-16: great digging and water play without z level or real physics
+- line 4926: 2026-09-16: pits can trap people and have liquid dumped on them
+- line 4934: 2026-09-16: think about how canals interact with pits
+- line 4940: 2026-09-16: filled-in natural shallow water becomes the ground most common beside it
+- line 4948: 2026-09-16: ship a big set of liquids at once, others extend it later
+- line 4956: 2026-09-16: the Canals mod is a liquid engine, needs a better name
+- line 4962: 2026-09-16: a small natural source refills slowly, less punishing
+- line 4968: 2026-09-16: an unfilled pit slows movement like other dug barriers
+- line 4974: 2026-09-16: the pit picture needs perspective, as in the Quarry mod
+- line 4980: 2026-09-16: one fluid mod holds containers, tubing, pumps, canals, sources and sinks
+- line 4986: 2026-09-16: sinks at the edge of the map drain canals
+- line 4992: 2026-09-16: tar needs a viscous look most of all liquids
+- line 4998: 2026-09-16: filling in a canal pushes the liquid back; only overflow is destroyed
+- line 5004: 2026-09-16: underground liquid can be drilled on the right maps with custom buildings
+- line 5010: 2026-09-15: the pit must not look like a trap with Pit written
+- line 5018: 2026-09-13: the pit must look like a big dark pit
+- line 5026: 2026-09-13: liquids advance and recede in pulses, without physics on each tick
+- line 5032: 2026-09-13: one liquid core, one entry per substance; colours and slime are data
+- line 5038: 2026-09-08: water and slime come in many colours
+- line 5044: 2026-09-06: a mod for many kinds of liquid, also on the world map
+- line 5050: 2026-09-06: red mountain rivers, brackish in jungles, toxic at the end
+- line 5056: 2026-09-06: many kinds of water, by what is in it
+- line 5062: 2026-09-02: pits defend difficult ground for deep desert tribes
+- line 5068: 2026-09-01: channels that flood with water, slime, oil or tar
+- line 5074: 2026-08-31: the pit traps follow the new sizes of the beasts
+- line 5082: 2026-08-31: dig canals for tar, then light it on fire
+- line 5088: 2026-08-30: the masses of our beasts do not sound right
+- line 5096: 2026-08-30: covered pit traps, and a gated pit for prisoners
+- line 5102: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
+- line 5110: 2026-08-13: the pitch black biome could pretend to be the ocean floor
+- line 5118: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+- line 5124: date not recorded: the water still looks a bit too blue
+- line 5130: date not recorded: the shadow of a sunken pawn is nice to have if easy
+- line 5138: date not recorded: a colonist walks to the rim and tosses a flame
+- line 5146: date not recorded: a drained moat or pit counts as a prison without a bed
+- line 5154: date not recorded: the liquids: fresh and salt water, tar, propane, coloured water, slime
+- line 5162: date not recorded: the solvent pit grows full of slime, then is cleaned
+- line 5170: date not recorded: every depth must be readable, a pawn visibly rises and lowers
+- line 5178: date not recorded: a steel drawbridge is powered
 
 ### 2026-12-26: there is more than one kind of mud
 
@@ -1095,6 +1162,14 @@ The options that he saw: (1) A change I can read [Why: the animal should feel li
 > 3+4. These are powerful beasts, otherwise why bother? One command could be to "clear an area of trees" or "dig a big pit." It is not intended to be refined work, that is for colonists. Left unpenned and neglected, they mostly are peaceful and benign but occasionally go "work" something unintended because it is nearby, wanted or no. So the digger should be penned on non-diggable ground, and the feller away from fellable trees, or else give it a penned area of the map to surrender to its nature. They should also each be given a natural "consequence" of their behavior: the tree-feller occasionally poops out a baby tree of the kind it felled recently, to slowly replant them. And the digger occasionally fills in a pit given the raw materials that dump out of a pit when dug. That's their nature: both up and down, plus and minus. The colonists command them in a way to achieve meaningful change, with control, training, forethought in access control.
 
 a card answer, 2026-12-05, 5:21 PM PST, `toolu_01SsKjQuGMmW2Q97qmCFsexF#1`; also in `creatures.md`
+
+### 2026-12-05: damp ground around the pits looks nice
+
+About: The damp ground beside water-filled pits on the FlowWorks walk map, after the overflow he had reported was mended.
+
+> I see damp ground... Nice!
+
+as a design page recorded it, 2026-12-05, 12:00 PM PST, `doc:design/RimMandrake/rulings_audit_2026-12-14.tables.md:228.q138`
 
 ### 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
 
@@ -2184,6 +2259,44 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_REBUILD_SWALE_AS_SOAKING_FL
 
 as the ledger recorded it, on the ticket RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE, 2026-11-14, 12:01 PM PST, `ledger:OWNER:1794686496697001780:ownerSaid`; also in `art_and_look.md`
 
+### 2026-11-14: a floor laid in a pit keeps its name and survives water
+
+> FIX you can put "floor types" on a pit correctly, but when you hover over normal floor tile it says (in this case) Lanternstone floor. In the pit, it does not say Lanternstone floor, though the walk speed has correctly been changed to 100%. Then when you fill the pit with water, it correctly places water OVER the lanternstone OUTSIDE the pit, but inside the pit the lanternstone floor is destroyed.
+
+as a design page recorded it, 2026-11-14, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-14.md:38.q151`; also in `homes_and_furniture.md`
+
+### 2026-11-14: pit water reads zero where the Sluice Gate stands
+
+About: He was looking at the filled pits in the game.
+
+> I added water to this pit, and where the Sluice Gate stands, it kept it at water level 0.0 nonsensically. Other furniture read correctly.
+
+as a design page recorded it, 2026-11-14, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-14.md:37.1`
+
+### 2026-11-14: a geyser pit filled with water should read Hot Tub
+
+About: He was looking at the filled pits in the game.
+
+> But it does not say Hot Tub currently even though it should (south of the B2 sign, I filled in your Geyser test pit).
+
+as a design page recorded it, 2026-11-14, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-14.md:28.1`; also in `geysers_and_vents.md`
+
+### 2026-11-14: bubbles of a geyser under pit water look better
+
+About: He was looking at the filled pits in the game.
+
+> Geyser under water in pit: Bubbles look better.
+
+as a design page recorded it, 2026-11-14, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-14.md:27.1`; also in `geysers_and_vents.md`, `art_and_look.md`
+
+### 2026-11-14: bodies in the pit water show flesh above it
+
+About: He was looking at the filled pits in the game.
+
+> The human bodies still show some flesh above the water while their clothing is not. It actually reads like they're floating (if that's what you intended). If not, they need a bit more work to put under the water.
+
+as a design page recorded it, 2026-11-14, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-14.md:25.1`; also in `art_and_look.md`
+
 ### 2026-11-13: power disconnect icons should sink under water with their item
 
 > And yes, if we could put the yellow power disconnect icons under the water too when the item is under water that would be great
@@ -2239,6 +2352,20 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_FLOWWORKS_DIG_INTERF
 > Colonists still can't walk around a pit properly. It's really strange. I just took two in-game screenshots. You can see the green circle say where I clicked, then you can see where they end up in the second shot. Something's really wrong with the click-walk location and pathing in pits. Always has been. 2 squares.
 
 as the ledger recorded it, on the ticket RIMMANDRAKE_JUDGE_PIT_SINK_BODY_DRAWN_OVER_SOUTH_GRASS, 2026-11-13, 9:39 PM PST, `ledger:OWNER:1794634797676039156:ownerSaid`
+
+### 2026-11-13: the murk of deep water looks really good
+
+About: The water in the series of big pits.
+
+> the murk looks really good
+
+as a design page recorded it, 2026-11-13, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-13_evening.md:15.1`; also in `art_and_look.md`
+
+### 2026-11-13: the red coverings on a person in a blood pit look crude
+
+> [Image #5] When I went into this pit (by adding a ladder, the blood pit) there are two strange coverings of red added to the person. I assume this is some kind of "bloodied" effect but it's extremely graphically crude.
+
+as a design page recorded it, 2026-11-13, 12:00 PM PST, `doc:design/RimMandrake/validation_holding/owner_look_defects_2026-11-13.md:17.q150`; also in `art_and_look.md`, `faces_hair_and_clothes.md`
 
 ### 2026-11-13: a gas shove onto an open pit drops the pawn in
 
@@ -2880,6 +3007,14 @@ as the ledger recorded it, on the ticket CAUSEWAY_DIAGNOSE_WAITS_AT_THE_LIP, 202
 
 as the ledger recorded it, on the ticket FLOWWORKS_QUARRY_DIGGING_1, 2026-10-31, 9:42 AM PST, `ledger:OWNER:1793464954907716165:byCard`
 
+### 2026-10-26: wrong looks: reversed ladders, pipe gaps, kinked hoses, half-full pits
+
+About: He was listing faults that he saw in FlowWorks and the hoses.
+
+> They had embarrassing mistakes. The perspectives on the ladders would be the reverse of the walls they leaned on. People stuck in pits couldn't walk around the pit, they could only move along the southern edge. pipes with big graphic gaps that didn't connect. Hoses whose ends suddenly kinked in the wrong direction then terminated. Deep water in half of a pit and empty pit in the other, without flow. How do we make a system that moves towards a more realistic, sensible testing scheme? Can we even?
+
+as a design page recorded it, 2026-10-26, 1:00 PM PST, `doc:design/RimMandrake/player_truth_testing_pilot_2026-10-26.md:7.w1`; also in `cords_pipes_and_hoses.md`, `art_and_look.md`
+
 ### 2026-10-25: Pit spikes approved as shown
 
 > Do you approve these spikes? → Approve as shown
@@ -3422,6 +3557,14 @@ About: The digging and water mod (FlowWorks).
 
 as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/DEEP_DIG_EXPLAIN_WAITING_ON_NO_DROID.md:3.1`
 
+### 2026-10-22: the second version has the dig rig; Utinni has droids that dig
+
+About: He was speaking of deep digging.
+
+> v2 has the buildable dig rig, for Utinni it's droids and labour mechs
+
+as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/concepts/FlowWorks/version/next_version/README.md:108.1`; also in `droids.md`
+
 ### 2026-10-22: floods also spill into the sheet of water
 
 > Floods spill into the sheet? → Yes, fix the faults first
@@ -3504,12 +3647,6 @@ About: He was judging the redrawn pit spikes.
 
 as the ledger recorded it, on the ticket PIT_SPIKES_REDRAW_SPOKES_NOT_LOGS, 2026-10-21, 11:22 PM PST, `ledger:OWNER:1792650167980266018:ownerSaid`; also in `art_and_look.md`
 
-### 2026-10-21: in Utinni droids and labour mechs dig deep; a dig rig comes in version two
-
-> v2 has the buildable dig rig, for Utinni it's droids and labour mechs
-
-as the ledger recorded it, on the ticket DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL, 2026-10-21, 11:06 PM PST, `ledger:OWNER:1792649216327168525:ownerSaid`; also in `droids.md`
-
 ### 2026-10-21: the little rope loop on the ladders probably will not work
 
 > Ladders must be examined in game only, but I don't the little rope loop or whatever that is will work. But let's look at it in game. No sheet review here.
@@ -3574,6 +3711,12 @@ as the ledger recorded it, on the ticket DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL, 
 
 as the ledger recorded it, on the ticket CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED, 2026-10-21, 2:37 PM PST, `ledger:OWNER:1792618632978632977:byCard`
 
+### 2026-10-21: colonists dig to 2 m, droids and ridable machines dig deeper
+
+> COLONISTS go back to a 2 m dig limit; droids / ridable machines dig deeper
+
+as a design page recorded it, 2026-10-21, 1:00 PM PST, `doc:design/RimMandrake/flowworks_composite_review_scenarios_2026-10-21.md:59.w1`; also in `droids.md`
+
 ### 2026-10-20: slow levelling through a pipe is off while the pump runs
 
 About: The ticket is about connected bodies of water levelling through pipes by gravity.
@@ -3631,6 +3774,18 @@ as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/f
 > Pipes get a version of the power pole: supports that provide a somewhat saggy hose between them. Same mechanics, just much thicker and less flexible. Same art variation. Otherwise conduit does not cross bridges or moats or pits without this. Can't build there. Digging a pit destroys them.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/flowworks_pipes_across_pits_design_2026-10-20.md:261.1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-20: think out how pipes and conduit work across pits
+
+> Do a background design pass. We need to think about how pipes and conduit work across pits.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/flowworks_pipes_across_pits_design_2026-10-20.md:10.w1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-20: drawbridges beside the suspension bridges, three ways to weigh
+
+> Please do a design pass in the background to make Drawbridges parallel to suspension bridges. Come up with three potential implementations to consider with tradeoffs.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/flowworks_drawbridge_design_2026-10-20.md:7.w1`
 
 ### 2026-10-20: an endless water body simply says Endless
 
@@ -3740,6 +3895,14 @@ About: He was answering cards on how the new spanning bridges work.
 
 as the ledger recorded it, on the ticket FLOWWORKS_BRIDGES_DESIGN_SPAN_ANYTHING, 2026-10-18, 3:04 PM PST, `ledger:OWNER:1792361044728145969:byCard`
 
+### 2026-10-18: digging does change shooting now, the old ruling is replaced
+
+About: A pawn in a dug hole takes cover from its walls.
+
+> This updates/replaces the old ruling that digging does not change shooting. That is no longer true and needs replacing.
+
+as a design page recorded it, 2026-10-18, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:909.w1`; also in `technology_and_arms.md`
+
 ### 2026-10-18: the new bridges need rules for building, guardrail or open designs, and cantilevers
 
 > (1) and we need to make some rulings now on how they get built (are they like free tiles you "add on to" like a wall is built? Or do they only come in certain widths and lengths and must simply fit? They should have guardrail vs. open designs too. And are cantilevers permitted? Do a design pass first on this, then let's do question cards on this.
@@ -3834,6 +3997,26 @@ About: He was answering FlowWorks questions on drowning in shallows, the pit roo
 
 as the ledger recorded it, on the ticket FLOWWORKS_DEPTH_REBUILD_ONE_BIG_DIG, 2026-10-18, 8:17 AM PST, `ledger:OWNER:1792336669123652661:ownerSaid`; also in `cords_pipes_and_hoses.md`
 
+### 2026-10-17: natural water goes much deeper
+
+About: He was speaking of the depth of natural lakes beside what the player digs.
+
+> natural water goes MUCH deeper
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimMandrake/flowworks_natural_water_play_2026-10-17.md:62.w1`; also in `the_world.md`
+
+### 2026-10-17: one kind of surface water, keeping swimming, fishing and aquatic farming
+
+> Worth thinking back on natural bodies of water now too... should we just replace them on maps with our own pits right away, and enable swimming, fishing, and other water interactions within our own scope? It is a bit odd that there will be 'two kinds of surface water' one that is flattened depth and one that is articulated depth. Please look into this deeply. I certainly wouldn't want to turn off aquatic farming, swimming, fishing, or other water interactions.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimMandrake/flowworks_natural_water_engine_2026-10-17.md:13.w1`
+
+### 2026-10-17: more than four canal depths, ladders by difference, drained lakes sunken
+
+> how should we determine the right number of quantized levels to support? The same goes for max pit depth. I'm starting to think we shouldn't limit the player to just four levels of canal. Please evaluate how much more effort would be required to allow them to make say a square of 4 4 4 4 / 4 7 7 4 / 4 7 7 4 / 4 4 4 4 (arranged as a square, numbers are metres depth) if they wish. How much harder is that? Then we would have rules like 'ladders/ramps are required to go down delta elevation, not just enter a pit of some depth in an absolute sense.' This would allow drained lakes to really look like large stretches of depressed terrain. ... evaluate this full design space in terms of feasibility in the game engine, dev time required, and the fascinating play experience... I realize we don't want to make a whole new z-level engine here, so where are the natural breaks in complexity we could decide on now? Given our two primary use-cases are water storage/movement and prisoner containment. Also plants growing on those squares if left for a while.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimMandrake/flowworks_elevation_feasibility_2026-10-17.md:16.w1`
+
 ### 2026-10-17: a shallow canal could count as a trench that gives cover
 
 > file a ticket to consider standing in a shallow canal a trench with cover implications
@@ -3906,7 +4089,7 @@ as the ledger recorded it, on the ticket WATER_SURFACE_REPAIR_LEVEL_OR_BUST, 202
 
 > We need VERY smooth water. That's water's one primary characteristic: a level surface. So let's get there ASAP, and any previous ruling that's in the way needs to be re-examined. If we end up needing a finer resolution of water depth than the four levels, so be it. But let's show that. Right now I'm seeing 0,4,0,0,4 patterns in places that show the water isn't even flowing at all, so let's certainly fix that first.
 
-as the ledger recorded it, on the ticket WATER_SURFACE_REPAIR_LEVEL_OR_BUST, 2026-10-17, 9:46 AM PST, `ledger:OWNER:1792255608555225816:ownerSaid`
+as the ledger recorded it, on the ticket WATER_SURFACE_REPAIR_LEVEL_OR_BUST, 2026-10-17, 9:46 AM PST, `ledger:OWNER:1792255608555225816:ownerSaid`; also in `art_and_look.md`
 
 ### 2026-10-17: show the depth of the hole and the depth of the water separately, with volume
 
@@ -4104,6 +4287,12 @@ as the ledger recorded it, on the ticket WATER_SURFACE_REWIRE_PUDDLES_LEFT_BEHIN
 
 as the ledger recorded it, on the ticket THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY, 2026-10-16, 2:02 PM PST, `ledger:OWNER:1792184553543922840:ownerSaid`; also in `trade_fuel_and_water.md`
 
+### 2026-10-16: a barrel must hold less than a one-square solid tank
+
+> We ruled on the water tank capacity. A barrel should not be able to hold the same as a 1x1 solid tank. Do some basic volume calculations...
+
+as a design page recorded it, 2026-10-16, 1:00 PM PST, `doc:design/RimMandrake/liquid_litres_2026-10-16.md:3.w1`; also in `trade_fuel_and_water.md`
+
 ### 2026-10-16: our own sprinklers are simple heads on pipes
 
 > Let's define what sprinklers should do first, then adapt VFE and our own together. VFE should incorporate some kind of bold automation and enhancement, whereas the native one should be pretty rudimentary (just sprinklers set on pipes)
@@ -4238,6 +4427,14 @@ as the ledger recorded it, on the ticket PIT_PRISON_JUDGE_D3_ROOMS, 2026-10-15, 
 
 as the ledger recorded it, on the ticket PIT_RAMP_BUILD_STAIRS_BEAT_LADDERS, 2026-10-15, 5:50 PM PST, `ledger:OWNER:1792111814743142189:byCard`; also in `art_and_look.md`
 
+### 2026-10-15: astrofuel in a channel is one spatially continuous bomb
+
+About: What astrofuel that fills a channel does when it is lit.
+
+> spatially continuous bomb
+
+as a design page recorded it, 2026-10-15, 1:00 PM PST, `doc:design/RimMandrake/gpt_consults/FlowWorks_edge_cases_2026-10-16.md:224.q104`; also in `fire_smoke_and_ash.md`
+
 ### 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
 
 > Connect it today and make it tremendous. ... a powerful, intense fire that should feel like you lit a moat of gasoline ... Then there's astrofuel. That should simply be a massive explosion that burns all of it up almost instantly ... In Utinni such a thing should instantly summon raids ... and massive imperial heat increase.
@@ -4286,6 +4483,22 @@ as the ledger recorded it, on the ticket TANK_TALL_BUILD_TWICE_THE_DRINK, 2026-1
 
 as the ledger recorded it, on the ticket FLOWWORKS_LADDER_RAISE_LOWER_1, 2026-10-12, 6:02 PM PST, `ledger:OWNER:1791853325659720408:byCard`
 
+### 2026-10-12: water advances from the mouth like a flood front
+
+About: He was ruling by card on how a canal fills.
+
+> the wet front must visibly advance outward from the mouth like a flood front
+
+as a design page recorded it, 2026-10-12, 1:00 PM PST, `doc:design/RimMandrake/vv_methods/pilot1_shipped_matrix_2026-10-16.md:177.w1`
+
+### 2026-10-12: a gradual change of height lets you simply walk out
+
+About: He was speaking of climbing out of dug ground.
+
+> a gradual change of height ... simply walk out
+
+as a design page recorded it, 2026-10-12, 1:00 PM PST, `doc:design/RimMandrake/relative_depth_climb_design_2026-10-12.md:197.w1`
+
 ### 2026-10-12: a digging machine, a digger droid, and droids that operate it
 
 > Digging machine + digger droid (digs by itself) + droids that can operate the digging machine.
@@ -4332,6 +4545,28 @@ About: The ticket is about tar and glass at the edge inside a channel.
 
 as the ledger recorded it, on the ticket TAR_GLASS_EDGE_DECIDE_INSIDE_THE_CHANNEL, 2026-10-11, 2:30 PM PST, `ledger:OWNER:1791754249446845366:ownerSaid`
 
+### 2026-10-11: a drained pond leaves a pond-shaped lowered area
+
+About: What is left on the ground after a pond is drained.
+
+> a ~circular (pond-shaped) depressed region
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/natural_bodies_as_canals_design_2026-10-11.md:132.1`
+
+### 2026-10-11: natural water as filled canals: drain, refill, and it looks the same
+
+> please do a deep design dive on the feasibility of natural bodies of water becoming the same thing as filled canals … Start with A filled, then move it into tanks, then move it into empty reservoir B of a bigger size. Then drain B back into the tanks and back into A... and A looks the same. … looking for gotchas both in the expansion of the concepts as well as NOT expanding them.
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/natural_bodies_as_canals_design_2026-10-11.md:10.w1`
+
+### 2026-10-11: pit exposure should use how vanilla already works
+
+About: How a pawn in an open pit suffers from sun and cold.
+
+> best leverages how Vanilla already works
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/mod_definition_lessons_2026-11-02.md:88.1`
+
 ### 2026-10-11: a pouring pump drains a tank faster than gravity
 
 About: The pour mode of the liquid pump.
@@ -4339,6 +4574,44 @@ About: The pour mode of the liquid pump.
 > Keep it as faster draining
 
 as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md:46.1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-11: one hose takes in, another lets out, the pump does the rest
+
+> one hose be intake, and another be outflow, and the pump does the rest
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md:344.w1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-11: a pump moves lake water to a separate canal, no tank needed
+
+> have a pump suck water from a lake and put it in a disconnected canal … Wouldn't even need to have a tank in the mix really.
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md:325.w1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-11: colonists must clean up what a hose spills
+
+About: Liquid that drains out of a hose taken off its ends.
+
+> you have to have colonists "clean it up" if it's in a cleanable area
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md:239.q110`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-11: a rigid universal pipe for any liquid, and a flexible hose
+
+> Yes, we need a rigid universal pipe that can carry any liquid and plugs into other pipe networks cleanly. We will need special art for that (examine art for dubs, chemfuel expanded, etc. for guidance). Support the different art styles as we did for the wires, using the same interface. Then there's the flexible pipe that's all about NOT having to build out permanent pipe for fast deployment (already done). That's called Hose.
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/gss_flowworks_rulings_2026-10-11.md:6.w1`; also in `cords_pipes_and_hoses.md`, `art_and_look.md`
+
+### 2026-10-11: tar and pitch stay thick and gooey, never solid in bulk
+
+> Solid liquid tar/pitch stays thick, slow, gooey. Don't include solidification for the bulk liquid at this time. That's too much: solidified pipes, storage tanks, buckets... not what we're after today. Pitch stays pitch.
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/gss_flowworks_rulings_2026-10-11.md:24.w1`
+
+### 2026-10-11: tanks, pipes, hoses and wires go in the normal build menus
+
+> Our tanks should go where other storage tanks go. Our pipes/hoses/wires/conduit should go where those normally go. Only ask me this if there is ambiguity (say tanks occur in different places, or pipes)
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/gss_flowworks_rulings_2026-10-11.md:20.w1`; also in `the_game.md`, `cords_pipes_and_hoses.md`
 
 ### 2026-10-11: a tank feeds a hose screwed into it without a pump
 
@@ -4408,13 +4681,25 @@ as the ledger recorded it, on the ticket FLOWWORKS_PIT_FALL_ONLY_FORCED_1, 2026-
 
 as the ledger recorded it, on the ticket FLOWWORKS_SLUICE_TWO_DOORS_1, 2026-10-06, 9:27 AM PST, `ledger:OWNER:1791304039105250167:ownerSaid`
 
-### 2026-10-05: tar should look like black liquid
+### 2026-10-05: deep canals look like walls, water moves, tar looks liquid
 
-About: He was speaking of the look of tar in pits and on the ground.
+> Principle 1: The canals, when dug deep enough to hold a man, should have the same perspective appearance as the walls do when viewed from above (tall enough to stop a man). The deeper canals should be even more extended in appearance. 2: the walls should look like either dirt or stone, depending on the terrain beside them. 3: When filled with water it should move and act like water (ripples, V waves, etc.) not just be solid coloration. 4) Tar should not simply be solid black, because that just looks like the burned surface after a fire. It should look like black liquid. 5) The burned pit must look like an empty pit that is scorched, not just a black surface or a normal pit.
 
-> should look like black liquid
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:infrastructure/state/items/closed/FLOWWORKS_VISUAL_PRINCIPLES_1.md:3.w1`; also in `art_and_look.md`, `fire_smoke_and_ash.md`
 
-as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/specs/2026-11-27-fluid-thin-sheets/design.md:15.1`; also in `art_and_look.md`
+### 2026-10-05: River Works becomes part of FlowWorks
+
+About: River Works was a mod of its own, with weirs and stakes in rivers.
+
+> I think river works needs to be part of flow works.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimMandrake/river_works_mod_design_2026-10-03.md:3.1`; also in `the_game.md`
+
+### 2026-10-05: distillation and the other liquid machines belong to FlowWorks
+
+> Build the distillation and other associated machinery for liquids part of this mod. Build all flowworks components.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimMandrake/flowworks_remaining_2026-10-05.md:10.w1`; also in `trade_fuel_and_water.md`
 
 ### 2026-10-04: Hoses connect to standard pipes, tanks and the like
 
@@ -4470,6 +4755,28 @@ About: The ticket is the channel current of the Twilight Sea.
 
 as the ledger recorded it, on the ticket TWILIGHT_CHANNEL_CURRENT_1, 2026-09-26, 8:38 PM PST, `ledger:OWNER:2026-09-27T03:38:00Z@87:ownerSaid`; also in `biome_twilight_sea.md`
 
+### 2026-09-26: no single person dives or returns; it is ship or nothing
+
+About: He was speaking of how one gets to a sea floor.
+
+> You can't 'dive' as an individual pawn nor return as one. It's ship or nothing.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TheChill_design.md:17.1`; also in `biome_the_chill.md`, `the_ship.md`, `the_story.md`
+
+### 2026-09-26: under the sea: only the ship goes down, never a pawn
+
+About: Whether a pawn can dive in the sea on its own.
+
+> it is ship or nothing
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/RimMandrake/mod_audit/records/batch_15.md:357.1`; also in `the_ship.md`
+
+### 2026-09-24: how tar flows where oceans and rivers are made of tar
+
+> how the flow works on the rest of this biome since making tar [moats] was one of the original inspirations of that particular mod and all the places that the tar liquid might go in terms of an entire ecosystem if oceans and rivers were made of tar
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/SUMP_TAR_HYDROLOGY_1.md:3.w1`; also in `biome_the_sump.md`
+
 ### 2026-09-24: A ground pump for some liquids, switchable in the options
 
 > for flow works for some liquids it will make sense to be able to add a ground pump to produce the liquid on site to fill canals these should be switchable options in the mod because it is scenario dependent on whether it makes sense clearly
@@ -4505,6 +4812,64 @@ as the ledger recorded it, on the ticket LIQUID_BOTTLE_LOOP_1, 2026-09-17, 6:42 
 > Those universal tanks should look really cool. Patched together of many kinds of metal, they should also be shown to have many adaptors and connector types all along their bottom edges as though many different kinds of pipes could be attached. A real scavenging work of art.
 
 as the ledger recorded it, on the ticket LIQUID_BOTTLE_LOOP_1, 2026-09-17, 6:40 PM PST, `ledger:events:2026-09-18T01:40:13Z@8955:ownerSaid`; also in `art_and_look.md`, `cords_pipes_and_hoses.md`
+
+### 2026-09-17: pit spikes hurt only those who fall on them
+
+About: He was speaking of spikes in a pit.
+
+> if you walk up to them they don't hurt you
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:933.w2`
+
+### 2026-09-17: a ladder in a pit works like opening a prison door
+
+> ladder behaves like opening a prison door
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:93.w2`
+
+### 2026-09-17: pit spikes kill only a pawn that falls onto them
+
+About: Spikes placed in a part of a very deep canal or pit.
+
+> they just only kill if you fall into
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:791.1`
+
+### 2026-09-17: oil and poison are only what you put in the pit
+
+About: He was speaking of pit fittings: all but the spikes are liquids that you put in with the trapped people.
+
+> what do you put in the canal pit with them
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:688.w1`
+
+### 2026-09-17: shallower flooded canals slow you more than empty ones
+
+About: He was speaking of every depth but the deepest, where a pawn drowns.
+
+> all other flooded canal depths just slow you down more with the water than the empty canal did.
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:648.w1`
+
+### 2026-09-17: tormenting prisoners in a hot or cold pit is not nice
+
+About: Heat or cold in a pit used to break the resistance of a prisoner.
+
+> But it's not something nice colonists do…
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:534.1`
+
+### 2026-09-17: the pit heats up quickly
+
+> raise the temperature in the pit **quickly**
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:467.w1`
+
+### 2026-09-17: a pit is a room; capture and convert enemies from above
+
+> It's just a room until you put a prisoner bed in it. So when people fall into it they aren't prinsoners yet, they're just trapped enemies. But that should be one of those interactions that is helped by letting them roast in there: easy prisoner capture once they're in the pit, and no you don't have to go down and enter the room to capture them. You can 'capture down' and 'convert down'
+
+as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:343.w1`
 
 ### 2026-09-17: no mark for limited or limitless water; the idea is cut
 
@@ -4542,11 +4907,75 @@ About: The ticket is the first FlowWorks build (depth, fill, pulses); the questi
 
 as the ledger recorded it, on the ticket FLOWWORKS_BUILD_PROGRAM_1, 2026-09-16, 6:20 PM PST, `ledger:events:2026-09-17T01:20:09Z@8628:ownerSaid`
 
+### 2026-09-16: pit walls show depth, not a flat tile with shadow
+
+About: How a pit is drawn; the Quarry mod was the model.
+
+> walls with depth, not a flat tile with a lip shadow
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:890.2`; also in `art_and_look.md`
+
+### 2026-09-16: great digging and water play without z level or real physics
+
+About: He was speaking of the pits and canals of FlowWorks.
+
+> How can we capture a lot of great ideas here and gameplay without inventing a whole z surface and physical fluid flow?
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:890.w1`
+
+### 2026-09-16: pits can trap people and have liquid dumped on them
+
+About: He was speaking of pits.
+
+> they can be used to trap people, dump liquid on them.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:861.w1`
+
 ### 2026-09-16: think about how canals interact with pits
 
 > It's worth thinking about how canals interact with Pits too.
 
 as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:764.1`
+
+### 2026-09-16: filled-in natural shallow water becomes the ground most common beside it
+
+About: He was speaking of the player filling in natural shallow water.
+
+> that doesn't bug me at all… I had assumed it morphs into whatever terrain is most abundantly beside it. Your advice is welcome here.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:730.w1`
+
+### 2026-09-16: ship a big set of liquids at once, others extend it later
+
+About: He was answering the worry that new liquids would mean constant updates of FlowWorks.
+
+> I understand your argument about constant updates. I don't think that's actually going to happen. We're going to include a big set of options. Others can extend later via our framework.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:643.w1`; also in `the_game.md`
+
+### 2026-09-16: the Canals mod is a liquid engine, needs a better name
+
+> clearly the Canals mod needs a better name now that it's a full liquid engine.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:614.w1`
+
+### 2026-09-16: a small natural source refills slowly, less punishing
+
+> Less punishing but it can take quite a while to fill up from a very small natural source.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:55.w1`; also in `trade_fuel_and_water.md`
+
+### 2026-09-16: an unfilled pit slows movement like other dug barriers
+
+> an unfilled pit slows movement as per other established dug barriers
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:377.w1`
+
+### 2026-09-16: the pit picture needs perspective, as in the Quarry mod
+
+> The pit graphic itself should have some perspective to it. Check out quarry mod for art and inspiration. They already do this.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimMandrake/flowworks_mod_definition.md:1122.w1`; also in `art_and_look.md`
 
 ### 2026-09-16: one fluid mod holds containers, tubing, pumps, canals, sources and sinks
 
@@ -4578,6 +5007,22 @@ as the ledger recorded it, on the ticket CANAL_FILL_IN_DISPLACEMENT_1, 2026-09-1
 
 as the ledger recorded it, on the ticket MANY_WATERS_DRILL_BUILDINGS_1, 2026-09-16, 7:05 AM PST, `ledger:events:2026-09-16T14:05:48Z@8546:ownerSaid`
 
+### 2026-09-15: the pit must not look like a trap with Pit written
+
+About: His complaint about the first pit in the game.
+
+> stuck in a trap with 'Pit' written on it
+
+as a design page recorded it, 2026-09-15, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:891.2`; also in `art_and_look.md`
+
+### 2026-09-13: the pit must look like a big dark pit
+
+About: He had just seen the first pit, which looked like a simple trap.
+
+> we need a big dark pit
+
+as a design page recorded it, 2026-09-13, 1:00 PM PST, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:890.1`; also in `art_and_look.md`
+
 ### 2026-09-13: liquids advance and recede in pulses, without physics on each tick
 
 > Pulsed spread: no per-tick physics, but liquids CAN advance and recede: flood events, seasonal rise/fall, a breached tank spilling outward over hours, canals filling from a source. If a natural source is available, it naturally plugs into our canals mod.
@@ -4602,6 +5047,18 @@ as the ledger recorded it, on the ticket MANYWATERS_COLOR_SUPPORT_1, 2026-09-08,
 
 as the ledger recorded it, on the ticket LIQUID_TYPES_MOD_1, 2026-09-06, 10:40 PM PST, `ledger:events:2026-09-07T05:40:29Z@5442:ownerSaid`; also in `biomes_overview.md`
 
+### 2026-09-06: red mountain rivers, brackish in jungles, toxic at the end
+
+> Red rivers in the mountains, turning immediately to brackish green/brown in the jungles, and a toxic brown/blue near their end. Propane would be a sort of slate cyan color, very alien indeed.
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/WORLD_RIVER_COLORS_1.md:3.w1`; also in `the_world.md`, `art_and_look.md`
+
+### 2026-09-06: many kinds of water, by what is in it
+
+> Seems like we need to have a LOT of kinds of water. Not just the original distilled, potable, fouled, or toxic. It depends what's in it, and the transmutations necessary to turn one into another.
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/WATER_KINDS_TAXONOMY_1.md:3.w1`; also in `trade_fuel_and_water.md`
+
 ### 2026-09-02: pits defend difficult ground for deep desert tribes
 
 > amazing defensibility of difficult areas, to be used by deep desert tribes and other primitives
@@ -4622,6 +5079,12 @@ About: He was speaking of the change of all beasts to a body size and mass that 
 
 as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/worldbuilding/beast_normalization_spec.md:84.1`; also in `creatures.md`
 
+### 2026-08-31: dig canals for tar, then light it on fire
+
+> What are all the things that could be done with tar pits? Could we dig canals to let the tar flow out, then light them on fire?
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/proposals/tar_pits_deep_design.md:12.w1`; also in `biome_the_sump.md`, `fire_smoke_and_ash.md`
+
 ### 2026-08-30: the masses of our beasts do not sound right
 
 About: Said of the weight that sets off a pit trap.
@@ -4635,3 +5098,87 @@ as the ledger recorded it, on the ticket BEAST_MASS_REALISM_AUDIT_1, 2026-08-30,
 > I think we need to add a queue item to spec out 1x1, 1x2, 2x2 covered pit traps that trigger based on mass and hold based on bodysize/health plus a gated pit for prisoner holding.
 
 as the ledger recorded it, on the ticket COVERED_PIT_TRAPS_1, 2026-08-30, 12:39 PM PST, `ledger:events:2026-08-30T19:39:26Z@3211:ownerSaid`
+
+### 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
+
+About: He was speaking of how often the Empire's pursuit catches up with the ship.
+
+> Matching the initial fast timeline... it takes them that long to 'relocate' the ship on the dayside. But any area that's poorly surveyed (e.g. forsaken crags, or possibly some others, and even in distant v2 maybe on the ocean floor for a sealed ship) it's more like 20-30 days
+
+as a design page recorded it, 2026-08-28, 1:00 PM PST, `doc:infrastructure/state/items/closed/EMPIRE_PURSUIT_SURVEY_SHADOW_1.md:3.w1`; also in `factions.md`, `the_ship.md`
+
+### 2026-08-13: the pitch black biome could pretend to be the ocean floor
+
+About: He was speaking of where a ship goes that lands on water.
+
+> a pitch black Alpha Biomes biome already that is very alien and strange and almost perfect to pretend is at the bottom of the ocean... 'go to that biome' when we try to land on water instead.
+
+as a design page recorded it, 2026-08-13, 1:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:442.1`; also in `biome_abyss.md`
+
+### date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+
+> natural caverns that grumble and moan are great tension. Regions of instability should have animated bits of dust trailing down to warn the player, as well as some piled sand accumulating below.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:361.1`; also in `biome_lantern_deeps.md`, `sound.md`
+
+### date not recorded: the water still looks a bit too blue
+
+> Water look opacity is still a bit too blue, but that's polish.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md:606.1`; also in `art_and_look.md`
+
+### date not recorded: the shadow of a sunken pawn is nice to have if easy
+
+About: He was speaking of the shadow of a person who stands in a pit.
+
+> Nice to have if easy, don't go crazy trying for it.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md:493.1`; also in `art_and_look.md`
+
+### date not recorded: a colonist walks to the rim and tosses a flame
+
+About: It is his choice on how a moat of fuel is lit.
+
+> a new order where a colonist walks to the rim and tosses a flame onto the square the player picks.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/FlowWorks/log.md:36.1`; also in `fire_smoke_and_ash.md`
+
+### date not recorded: a drained moat or pit counts as a prison without a bed
+
+About: It is his choice on how raiders in a pit become prisoners.
+
+> (b) you click 'capture' from the rim as now, but a drained moat (or pit) counts as a prison without a bed.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/FlowWorks/log.md:35.1`
+
+### date not recorded: the liquids: fresh and salt water, tar, propane, coloured water, slime
+
+About: His list of liquids for FlowWorks.
+
+> fresh water, salt water, tar, propane, colored water, slime
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/pit_superdeep_collapse_spec.md:551.w1`
+
+### date not recorded: the solvent pit grows full of slime, then is cleaned
+
+About: He was speaking of the solvent pit.
+
+> grown full of pure slime… then cleaned out and refilled
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/pit_solvent_options_20261011.md:56.w1`; also in `biome_the_rot.md`
+
+### date not recorded: every depth must be readable, a pawn visibly rises and lowers
+
+About: He was speaking of pits and canals.
+
+> All depths must be visually legible... pawn should visibly rise up and lower down
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/mod_definition_lessons_2026-11-02.md:42.w1`; also in `art_and_look.md`
+
+### date not recorded: a steel drawbridge is powered
+
+About: His answer on the drawbridges of FlowWorks, where the timber one has a hand winch.
+
+> steel is powered
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/flowworks_drawbridge_pipes_gpt_review_2026-10-20.gpt_read.md:35.q100`

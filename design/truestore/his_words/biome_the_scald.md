@@ -1,58 +1,67 @@
 # His own words: The Scald, the boiling sea
 
-47 messages and card answers of the user, letter for letter, the newest first. `../biome_the_scald.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+56 messages and card answers of the user, letter for letter, the newest first. `../biome_the_scald.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 57: 2026-12-23: the Scald shore: the steam sets the clock and the pools are the prize
-- line 65: 2026-12-23: Scald shore: steam says when, pools say where
-- line 75: 2026-12-23: four sea shores have own rules; boiling pools belong to Scald's
-- line 81: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 91: 2026-12-23: the Scald is the floor of an entire boiling ocean
-- line 101: 2026-12-22: Scald: the Margin Bath rite goes
-- line 111: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 121: 2026-11-22: the underwater river comes to the Twilight first, other seas later
-- line 131: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
-- line 137: 2026-11-21: hot water scalds anywhere; the Scald is no exception
-- line 147: 2026-11-20: keep the steam clock on the Scald's beach, not the hot water
-- line 157: 2026-11-20: the Scald's signature is the herd, not the vent cycle
-- line 167: 2026-11-20: rivers under every ocean, and each sea gets its own special
-- line 175: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
-- line 181: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
-- line 187: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
-- line 193: 2026-11-01: Bubbles belong to the underwater experience
-- line 201: 2026-11-01: Alien macro life does live in the boil of the Scald
-- line 207: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
-- line 213: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 221: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
-- line 227: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
-- line 233: 2026-10-22: the Scald must be where it originally was
-- line 239: 2026-10-20: the Scald is the boiling kettle where every river starts
-- line 245: 2026-10-16: deepfire lacquer goes on by order or right click at the press
-- line 251: 2026-10-10: one building in the mountains, visible from the Scald's great lake
-- line 259: 2026-10-02: the mee and the faa go to the Twilight Sea
-- line 267: 2026-09-27: the dead sarlacc's guts can blow up the lake
-- line 275: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 281: 2026-09-26: nothing in the Scald is cold
-- line 289: 2026-09-26: the floor of the Scald is not barren
-- line 297: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
-- line 305: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
-- line 311: 2026-09-25: the name Crowncarpet
-- line 319: 2026-09-25: dormant droids lie on the sea floor, not in the ship
-- line 327: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
-- line 335: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
-- line 341: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
-- line 347: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
-- line 353: 2026-09-25: the shulla vanishes and flickers as he zooms
-- line 359: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
-- line 365: 2026-09-25: Scald art must be lush, with a few variants for each item
-- line 371: 2026-09-11: diving gets its interaction and its first content now
-- line 377: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
-- line 383: 2026-09-07: the dark tower in the volcanic lake near the Scald
-- line 389: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 395: date not recorded: the Spire is a thin black needle above the Scald
+- line 66: 2026-12-23: the Scald shore: the steam sets the clock and the pools are the prize
+- line 74: 2026-12-23: Scald shore: steam says when, pools say where
+- line 84: 2026-12-23: four sea shores have own rules; boiling pools belong to Scald's
+- line 90: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 100: 2026-12-23: the Scald is the floor of an entire boiling ocean
+- line 110: 2026-12-22: Scald: the Margin Bath rite goes
+- line 120: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 130: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 140: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
+- line 146: 2026-11-21: hot water scalds anywhere; the Scald is no exception
+- line 156: 2026-11-20: keep the steam clock on the Scald's beach, not the hot water
+- line 166: 2026-11-20: the Scald's signature is the herd, not the vent cycle
+- line 176: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 184: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+- line 190: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
+- line 196: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
+- line 202: 2026-11-01: Bubbles belong to the underwater experience
+- line 210: 2026-11-01: Alien macro life does live in the boil of the Scald
+- line 216: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+- line 222: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 230: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+- line 236: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
+- line 242: 2026-10-22: the Scald must be where it originally was
+- line 248: 2026-10-20: the Scald is the boiling kettle where every river starts
+- line 254: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 260: 2026-10-10: one building in the mountains, visible from the Scald's great lake
+- line 268: 2026-10-02: the mee and the faa go to the Twilight Sea
+- line 276: 2026-09-27: the dead sarlacc's guts can blow up the lake
+- line 284: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 290: 2026-09-26: nothing in the Scald is cold
+- line 298: 2026-09-26: strange little underwater plants with alien twists fill the Scald
+- line 306: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+- line 314: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 320: 2026-09-25: the name Crowncarpet
+- line 328: 2026-09-25: dormant droids lie on the sea floor, not in the ship
+- line 336: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
+- line 344: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
+- line 350: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 356: 2026-09-25: Scald water burns all; its own creatures should be immune
+- line 362: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
+- line 368: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+- line 374: 2026-09-25: the shulla vanishes and flickers as he zooms
+- line 380: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+- line 386: 2026-09-25: Scald art must be lush, with a few variants for each item
+- line 392: 2026-09-11: diving gets its interaction and its first content now
+- line 398: 2026-09-10: the Cathedral hides its heat in the waters of the Scald
+- line 406: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+- line 412: 2026-09-07: the dark tower in the volcanic lake near the Scald
+- line 418: 2026-09-07: look like ocean, yet let you land underwater
+- line 426: 2026-09-07: rivers flow as the lore says; the map only adapts
+- line 434: 2026-09-07: the Scald lies high; the map draws it low by necessity
+- line 440: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 446: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
+- line 452: 2026-08-15: boiling rain and boiling surface water are worth keeping
+- line 460: date not recorded: the boiling Scald is not the biome of the other seas
+- line 468: date not recorded: the Spire is a thin black needle above the Scald
 
 ### 2026-12-23: the Scald shore: the steam sets the clock and the pools are the prize
 
@@ -216,7 +225,7 @@ About: He was choosing how the seas look on the world map.
 
 > Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.
 
-as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_grey_sea.md`
+as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_grey_sea.md`, `art_and_look.md`
 
 ### 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
 
@@ -286,13 +295,13 @@ About: He was refusing a cold plant, the chillbrace, for the floor of the Scald.
 
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md:58.1`
 
-### 2026-09-26: the floor of the Scald is not barren
+### 2026-09-26: strange little underwater plants with alien twists fill the Scald
 
-About: He was speaking of the plants on the sea floor of the Scald.
+About: He was speaking of the bottom of the Scald.
 
-> it should not be barren
+> Give it a density, and we need a design pass to add a bunch of strange little underwater 'plants' like strings and filaments of bacterial colonies, sponges, soft corals, all with alien twists. It should not be barren.
 
-as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md:234.1`
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md:3.w1`
 
 ### 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
 
@@ -300,7 +309,7 @@ About: The ticket is the dive maps of the seas.
 
 > There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space suits are well known. Locals make their own. Vary them along that axis. Cheap tier, moderate tier, then delux set (all the way to space).
 
-as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 4:47 PM PST, `ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid`; also in `technology_and_arms.md`, `faces_hair_and_clothes.md`
+as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 4:47 PM PST, `ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid`; also in `technology_and_arms.md`, `faces_hair_and_clothes.md`, `the_world.md`
 
 ### 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
 
@@ -338,6 +347,18 @@ as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 3:27
 
 as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 2:32 PM PST, `ledger:OWNER:2026-09-25T21:32:38Z@39:ownerSaid`; also in `art_and_look.md`
 
+### 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+
+> To make clothing out of the Royal Rind would render you immune to heat and cold to extreme levels, yes. Neolithic, yes. Yes, deep water should burn harder. Yes, a native would need a gene, but we don't have any plans for that at this time
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/scald_steam_and_hazards_spec.md:474.w1`; also in `faces_hair_and_clothes.md`, `creatures.md`, `technology_and_arms.md`, `biome_greentide.md`
+
+### 2026-09-25: Scald water burns all; its own creatures should be immune
+
+> Everything appears to be burning. Is that the boiling water? Likely should make its own creatures immune to that. Do we already have the water's dangerous nature (and the protections available to the player) wired in?
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/scald_steam_and_hazards_spec.md:12.w1`; also in `creatures.md`
+
 ### 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
 
 > What do you want me to say about (2)? Yes, they look a bit odd. Are you saying you can fix that? If so yes, you should to better match the sprite that's generating it. There is a difference in the margin vs shallow, though it's faint. Anything else we could do to make the boiling Scald water look a little more... boiling? Perhaps some rippling animation from bubles emerging from the surface? I notice that when people walk through the water they emit little ripples of disturbance, so perhaps we could just trigger those all over with a little bubble animation? Or just the disturbances themselves would be welcome to show how agitated the water is. That could be used to distinguish margin vs shallow vs deep as well: margin is calm, shallow has a bit of agitation, and deep has constant agitation.
@@ -374,6 +395,14 @@ as the ledger recorded it, on the ticket SCALD_ART_UPGRADE_WAVE_1, 2026-09-25, 1
 
 as the ledger recorded it, on the ticket SCALD_DIVING_MOD_1, 2026-09-11, 11:10 PM PST, `ledger:events:2026-09-12T06:10:01Z@7623:ownerSaid`
 
+### 2026-09-10: the Cathedral hides its heat in the waters of the Scald
+
+About: He was speaking of the Rust Cathedral.
+
+> Opportunistically reflowing the scald over and into itself was clever and helped reduce resource usage overall. But more importantly it's an easy way to covertly dump heat to avoid detection.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md:236.w1`; also in `biome_rust_cathedral.md`
+
 ### 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
 
 > We did brief you with a coolant leak flowing into the scald. That has been retired. Rather the scald occurred and was built into the cathedral as a coolant access after the collapse of their civilization, while it still had some ability to modify and repair itself. An adaptation. But it is a river.
@@ -386,11 +415,55 @@ as the ledger recorded it, on the ticket RUST_CATHEDRAL_SCALD_HISTORY_1, 2026-09
 
 as the ledger recorded it, on the ticket SCALD_DARK_TOWER_1, 2026-09-07, 9:12 PM PST, `ledger:events:2026-09-08T04:12:26Z@5614:ownerSaid`; also in `the_story.md`, `deep_history.md`, `biome_rust_cathedral.md`
 
+### 2026-09-07: look like ocean, yet let you land underwater
+
+About: He was speaking of the sea biomes.
+
+> make those biomes look like ocean yet allow you to land 'underwater' with that ruleset... It can be a later modification to add underwater biome support.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:infrastructure/state/items/closed/UNDERWATER_BIOME_SUPPORT_1.md:3.w1`; also in `biomes_overview.md`, `biome_twilight_sea.md`, `biome_grey_sea.md`
+
+### 2026-09-07: rivers flow as the lore says; the map only adapts
+
+About: He was speaking of the rivers that flow out of the Scald.
+
+> Remember: the fact the scald is low is an artifact of the limitation of Rimworld, NOT the world itself. So please have the rivers flow as we're saying, and then simply adapt the map the best Rimworld can handle, ok?
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:681.w1`; also in `the_world.md`
+
+### 2026-09-07: the Scald lies high; the map draws it low by necessity
+
+> Rimworld maps cannot handle the concept of an ocean that is at altitude. They MUST be at 0 as defined. The map requires the scald be below in order to be considered ocean, thus we draw it that way.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:16.w1`; also in `the_world.md`
+
 ### 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
 
 > Meaningful dust storms that damage structures and move light objects. Boiling water that burns you. Plants that visibly grow as you watch. Better desert like plants that are nasty and scraggly as compared to the strange rainbow plants we have now.
 
 as the ledger recorded it, on the ticket DUST_STORMS_DESTRUCTIVE_1, 2026-08-31, 10:43 AM PST, `ledger:events:2026-08-31T17:43:16Z@3386:ownerSaid`; also in `weather_and_moving_sand.md`, `biomes_overview.md`
+
+### 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
+
+> Occular forests should added along the mountainous shore of the Scald, and there should be one Helix outpost there.
+
+as a design page recorded it, 2026-08-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:585.w1`; also in `factions.md`, `the_world.md`
+
+### 2026-08-15: boiling rain and boiling surface water are worth keeping
+
+About: He was speaking of the good parts of the mod ReGrowth: Boiling.
+
+> Boiling Rain, boiling surfacewater, their effects... that's pretty cool.
+
+as a design page recorded it, 2026-08-15, 1:00 PM PST, `doc:design/Jawa/mods/REGROWTH_BOILING_LIFT_SPEC.md:4.w1`; also in `weather_and_moving_sand.md`
+
+### date not recorded: the boiling Scald is not the biome of the other seas
+
+About: He was speaking of the Scald.
+
+> this cannot be the same biome as the Twilight or Grey seas... they are not boiling
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/the_scald.md:17.w1`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`
 
 ### date not recorded: the Spire is a thin black needle above the Scald
 

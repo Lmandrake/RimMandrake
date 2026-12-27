@@ -1,43 +1,52 @@
 # His own words: The Abyss
 
-32 messages and card answers of the user, letter for letter, the newest first. `../biome_abyss.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+41 messages and card answers of the user, letter for letter, the newest first. `../biome_abyss.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 42: 2026-12-24: the Abyss map starts black far away and dim near the ship
-- line 52: 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
-- line 62: 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
-- line 76: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
-- line 88: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
-- line 100: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 110: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
-- line 118: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
-- line 124: 2026-11-10: wonder draws you out, searches interrupt work, danger grows more frequent
-- line 130: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
-- line 136: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
-- line 144: 2026-10-17: the Abyss is the Crags he meant
-- line 152: 2026-10-01: The visitors of the Abyss are whispered to be Sith, not Rakatans
-- line 160: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
-- line 168: 2026-10-01: the name Drokattak for a beast
-- line 176: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
-- line 184: 2026-10-01: no eclipses here; a dark rite is found in the deep
-- line 190: 2026-10-01: rites that can only be done in absolute darkness
-- line 198: 2026-10-01: a great bone on the ship lets the beast egg bond
-- line 206: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
-- line 214: 2026-10-01: the name Forsaken came from a donor mod, not here
-- line 222: 2026-10-01: the crashed ship below repairs yours while dragons sleep
-- line 230: 2026-10-01: the free version gets a creature of our own
-- line 238: 2026-10-01: two Abyss beasts get new art and names, no donor
-- line 246: 2026-09-30: This biome is to be called the Abyss everywhere
-- line 254: 2026-09-30: probe droids still come to the Abyss and must be avoided
-- line 262: 2026-09-20: the gamma family gets our own def and our own art
-- line 270: 2026-09-01: the Forsaken Crags are the dark biomes of the night
-- line 276: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
-- line 282: 2026-08-13: hiding the ship from pursuit is a big deal
-- line 288: date not recorded: Pitch black hide with four glowing yellow eyes
-- line 296: date not recorded: weird fish live in the Abyss pools
+- line 51: 2026-12-24: the Abyss map starts black far away and dim near the ship
+- line 61: 2026-12-22: Sleeping Ice: the Dark does not drift in; it stays the Abyss's
+- line 71: 2026-12-22: Abyss: no exploding seeps, gill ash fuel or warm-air lamp lesson
+- line 85: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+- line 97: 2026-11-21: limits live in the world; mechanics go by condition, not by biome
+- line 109: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 119: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
+- line 127: 2026-11-17: the Abyss plan is approved: much in 0.2.0, still daunting
+- line 133: 2026-11-10: wonder draws you out, searches interrupt work, danger grows more frequent
+- line 139: 2026-11-10: danger grows more frequent the longer you stay
+- line 147: 2026-11-10: wonder draws the crew out of shelter and leaves them exposed
+- line 155: 2026-11-10: work is safe between searches, exposed work is dangerous during one
+- line 163: 2026-11-10: wonder in the Abyss draws you out, then leaves you exposed
+- line 171: 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
+- line 177: 2026-10-20: world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral
+- line 185: 2026-10-20: the Abyss: the dark protects you and hides terrors
+- line 193: 2026-10-17: the Abyss is the Crags he meant
+- line 201: 2026-10-01: The visitors of the Abyss are whispered to be Sith, not Rakatans
+- line 209: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
+- line 217: 2026-10-01: the name Drokattak for a beast
+- line 225: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
+- line 233: 2026-10-01: no eclipses here; a dark rite is found in the deep
+- line 239: 2026-10-01: rites that can only be done in absolute darkness
+- line 247: 2026-10-01: a great bone on the ship lets the beast egg bond
+- line 255: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
+- line 263: 2026-10-01: the name Forsaken came from a donor mod, not here
+- line 271: 2026-10-01: the crashed ship below repairs yours while dragons sleep
+- line 279: 2026-10-01: the free version gets a creature of our own
+- line 287: 2026-10-01: two Abyss beasts get new art and names, no donor
+- line 295: 2026-09-30: This biome is to be called the Abyss everywhere
+- line 303: 2026-09-30: probe droids still come to the Abyss and must be avoided
+- line 311: 2026-09-20: the gamma family gets our own def and our own art
+- line 319: 2026-09-01: the Forsaken Crags are the dark biomes of the night
+- line 325: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing
+- line 331: 2026-08-13: the ship hides under water or in the permanently dark terrain
+- line 339: 2026-08-13: the pitch black biome could pretend to be the ocean floor
+- line 347: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 353: date not recorded: Pitch black hide with four glowing yellow eyes
+- line 361: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+- line 367: date not recorded: the pursuit in the Abyss drops to walking pace and short knives
+- line 375: date not recorded: weird fish live in the Abyss pools
 
 ### 2026-12-24: the Abyss map starts black far away and dim near the ship
 
@@ -127,6 +136,38 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_UPGRADE_DESIGNER_CLEANSE_SI
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 8:34 PM PST, `ledger:OWNER:1794371685280758330:byCard`
 
+### 2026-11-10: danger grows more frequent the longer you stay
+
+About: It is his answer by card on why staying becomes frightening.
+
+> Danger becomes more frequent: close threats and frightening reversals gradually leave fewer peaceful stretches, giving a practical reason to depart at the cost of breathing room.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:438.1`
+
+### 2026-11-10: wonder draws the crew out of shelter and leaves them exposed
+
+About: It is his answer by card on when shelter turns frightening.
+
+> Wonder draws you out: beauty offers something worth approaching, then leaves you exposed when darkness returns. Shelter remains worth choosing, while wonder tempts the crew beyond it.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:437.1`
+
+### 2026-11-10: work is safe between searches, exposed work is dangerous during one
+
+About: It is his answer by card on how a hidden colony keeps working.
+
+> Searches interrupt work: ordinary work is safe between searches, but exposed activity becomes dangerous while a search probe passes.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:436.1`
+
+### 2026-11-10: wonder in the Abyss draws you out, then leaves you exposed
+
+About: He was speaking of the Unveiling, the moment of light in the Abyss.
+
+> Wonder draws you out... then leaves you exposed when darkness returns.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:Abyss/WORDS:15.w1`
+
 ### 2026-10-31: The muffled sound of the Abyss is on, to be adjusted later
 
 > Abyss sound → Ship on, adjust later
@@ -140,6 +181,14 @@ About: The ticket is about how these three biomes look on the world map.
 > Abyss I had envisioned as far darker still with eerie swirling within it. The Rot should have a lot more texture and swirls of wild colors. Rust Cathedral is wrong: I really liked the harsh rusty machinery that was visible before.
 
 as the ledger recorded it, on the ticket WORLD_FACES_REDRAW_ABYSS_ROT_RUST, 2026-10-20, 10:05 PM PST, `ledger:OWNER:1792559134552404364:ownerSaid`; also in `biome_the_rot.md`, `biome_rust_cathedral.md`, `the_world.md`
+
+### 2026-10-20: the Abyss: the dark protects you and hides terrors
+
+About: The experience line of the Abyss, typed by him.
+
+> The dark is a palpable tide that protects you yet conceals terrors close by. Wonders emerge just as often for moments of transcendent beauty, only to twist into nightmares just as swiftly. You fear staying here too long will find the source of the nightmares themselves.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:67.1`
 
 ### 2026-10-17: the Abyss is the Crags he meant
 
@@ -279,6 +328,22 @@ as the ledger recorded it, on the ticket FORSAKEN_CRAGS_FAUNA_1, 2026-09-01, 2:4
 
 as the ledger recorded it, on the ticket ROCKY_CRAGS_SPANS_HUNDRED_DEGREES_1, 2026-08-23, 12:15 AM PST, `ledger:events:2026-08-23T07:15:38Z@1638:ownerSaid`; also in `biomes_overview.md`
 
+### 2026-08-13: the ship hides under water or in the permanently dark terrain
+
+About: He was speaking of ways to hide the ship from pursuit.
+
+> ...allowing them to under the (admittedly very small) bodies of water or into the permanently dark terrain is pretty cool! In fact, maybe we should combine both of those concepts…
+
+as a design page recorded it, 2026-08-13, 1:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:443.1`; also in `the_ship.md`
+
+### 2026-08-13: the pitch black biome could pretend to be the ocean floor
+
+About: He was speaking of where a ship goes that lands on water.
+
+> a pitch black Alpha Biomes biome already that is very alien and strange and almost perfect to pretend is at the bottom of the ocean... 'go to that biome' when we try to land on water instead.
+
+as a design page recorded it, 2026-08-13, 1:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:442.1`; also in `digging_water_and_pits.md`
+
 ### 2026-08-13: hiding the ship from pursuit is a big deal
 
 > 'Hiding' your gravship from pursuit is a big deal in this campaign.
@@ -292,6 +357,20 @@ About: The dark vandal of the Abyss.
 > Make hide pitch black with four glowing yellow eyes
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:69.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+
+> Those new smooth names are for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:15.w1`; also in `creatures.md`, `voice_of_the_texts.md`
+
+### date not recorded: the pursuit in the Abyss drops to walking pace and short knives
+
+About: The page gives it as his phrase on how the Empire hunts in the Abyss.
+
+> walking pace and short knives.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Abyss/design.md:339.1`; also in `factions.md`
 
 ### date not recorded: weird fish live in the Abyss pools
 

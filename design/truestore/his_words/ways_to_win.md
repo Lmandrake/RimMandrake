@@ -1,6 +1,6 @@
 # His own words: The ways to win, and the ways off the planet
 
-14 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+17 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
 
@@ -133,3 +133,25 @@ About: Said of the dive into the War Lab.
 > You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.
 
 as the ledger recorded it, on the ticket CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE, 2026-10-12, 8:26 AM PST, `ledger:OWNER:1791818809823101079:ownerSaid`; also in `the_road_to_the_war_lab.md`, `the_ship.md`
+
+### 2026-09-12: the Cathedral falls to the Empire; Hutts sell a sad escape
+
+> The rust cathedral fights the Empire and slowly falls, the planet becomes a warzone again, and in the confusion the Hutts might still be able to get the players offworld... for the right price. But it won't feel very good. Something ancient and wondrous is gone forever, and the ship mourns.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `concept:CampaignQuests/WORDS:35.w1`; also in `biome_rust_cathedral.md`, `factions.md`
+
+### 2026-08-06: hits against the Empire make the clan legally hot
+
+About: The Hutt path off the planet: jobs against the Empire turn Imperial attention onto the clan and away from the Hutts.
+
+> legitimately, legally hot
+
+as a design page recorded it, 2026-08-06, 1:00 PM PST, `doc:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md:50.q3`; also in `factions.md`
+
+### date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
+
+About: He was speaking of the fall of the Rust Cathedral, when the Hutts can take the players offworld.
+
+> for the right price... Something ancient and wondrous is gone forever, and the ship mourns.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/CATHEDRAL_EXPOSURE_COMPLETION_1.md:5.w1`; also in `biome_rust_cathedral.md`, `the_ship.md`

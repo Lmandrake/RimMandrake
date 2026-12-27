@@ -1,6 +1,47 @@
 # His own words: The Miasma
 
-19 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+36 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 46: 2026-12-22: Miasma: the sea surges on every map, inland too
+- line 56: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
+- line 66: 2026-12-22: Miasma: the rite that recalls old machines goes
+- line 76: 2026-12-22: Miasma: the five strange traits go
+- line 86: 2026-12-22: Miasma: no power from rotting food
+- line 96: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
+- line 110: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 120: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
+- line 128: 2026-11-10: extra power comes when chance allows, from waste at hand
+- line 136: 2026-11-10: abundance forces choices between competing worthwhile opportunities
+- line 144: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
+- line 152: 2026-10-16: the salt line of the Miasma stays a water source
+- line 158: 2026-10-16: the braskeen is awesome
+- line 164: 2026-10-16: more pictures like E, the others are too symmetric
+- line 172: 2026-10-08: the silk moth is ours and is named Liliana
+- line 180: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+- line 188: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
+- line 194: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+- line 200: 2026-09-23: the game is not long enough to watch a leviathan grow
+- line 208: 2026-09-23: the rainbow blooms are very beautiful and hopeful
+- line 216: 2026-09-23: Miasma plants are strangely beautiful but a little sick
+- line 224: 2026-09-18: the island seat is a prison colony for violent offenders
+- line 232: 2026-09-12: hunting young in open water is not remembered
+- line 240: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
+- line 248: 2026-09-10: keep the giant ambush frog, with new name and alien art
+- line 256: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 264: date not recorded: an expensive oil that restores beauty, a glaze and a balm
+- line 272: date not recorded: a huge whale with alligator skin that stares, then snaps
+- line 280: date not recorded: another gain of similar theme replaces the tide sense
+- line 288: date not recorded: the tide sense is useless for most of the game and goes
+- line 296: date not recorded: plants inspired by real meat-eating plants are added
+- line 304: date not recorded: the young love you but live only in water
+- line 312: date not recorded: the young often tame themselves when no one harms them
+- line 320: date not recorded: the giant sometimes comes with stranded young
+- line 328: date not recorded: a not-so-gentle giant is befriended through its stuck young
+- line 336: date not recorded: out of muck and stink, rebirth, maybe
 
 ### 2026-12-22: Miasma: the sea surges on every map, inland too
 
@@ -84,6 +125,14 @@ About: Answers on the Miasma; the numbers picked: competing opportunities lead, 
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:36 PM PST, `ledger:OWNER:1794375405825046409:ownerSaid`; also in `creatures.md`, `trade_fuel_and_water.md`
 
+### 2026-11-10: extra power comes when chance allows, from waste at hand
+
+About: It is his answer by card on power in the Miasma.
+
+> Opportunistic extra power, using waste already on hand
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:244.1`; also in `technology_and_arms.md`
+
 ### 2026-11-10: abundance forces choices between competing worthwhile opportunities
 
 About: This is the answer on what leads life in the Miasma.
@@ -128,6 +177,14 @@ About: He was speaking of the wingless silk moth called aaroxis dendoria.
 
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:122.1`; also in `creatures.md`
 
+### 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+
+About: He was speaking of the decay drake of the Miasma.
+
+> Rename the Fermatalis. Keep the mechanic. Rewrite the description. A significant creature for Star Wars Cuisine: it induces fermentation of almost anything and massively accelerates it.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Cuisine/WORDS:74.w1`; also in `creatures.md`, `trade_fuel_and_water.md`
+
 ### 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
 
 > That rotting bed could also be used to corpse dispose as well... and produce skulls and bones!
@@ -140,6 +197,14 @@ as the ledger recorded it, on the ticket MIASMA_DECAY_CELLS_1, 2026-10-02, 4:02 
 
 as the ledger recorded it, on the ticket MIASMA_SCORING_SITTING_1, 2026-10-02, 3:56 PM PST, `ledger:OWNER:1790981774745786745:ownerSaid`; also in `trade_fuel_and_water.md`
 
+### 2026-09-23: the game is not long enough to watch a leviathan grow
+
+About: He was refusing the idea to raise the young of the Miasma into a leviathan.
+
+> The game isn't that long to watch it grow.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:442.2`; also in `creatures.md`
+
 ### 2026-09-23: the rainbow blooms are very beautiful and hopeful
 
 About: He speaks of the rainbow blooms of the Miasma.
@@ -147,6 +212,14 @@ About: He speaks of the rainbow blooms of the Miasma.
 > VERY beautiful and hopeful
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:Miasma/WORDS:12.0`
+
+### 2026-09-23: Miasma plants are strangely beautiful but a little sick
+
+About: He was speaking of the plants of the Miasma.
+
+> These plants should all be strangely beautiful but also a little sick looking.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:Miasma/WORDS:10.w1`; also in `art_and_look.md`
 
 ### 2026-09-18: the island seat is a prison colony for violent offenders
 
@@ -156,10 +229,114 @@ About: He was speaking of Bitterleaf, a settlement on a Miasma island in the Gre
 
 as a design page recorded it, 2026-09-18, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:561.1`; also in `factions.md`
 
-### date not recorded: Many strange pens, pits, aquariums and large bottles
+### 2026-09-12: hunting young in open water is not remembered
 
-About: The pantry of dangerous foods.
+About: It is his card on what the giants of the Miasma remember.
 
-> many strange pens, pits, aquariums, large bottles…
+> Open-water juvenile hunting is not remembered; the fear stays player-learned, not a mechanical fence.
 
-as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/MIASMA_ROTTING_BED_CUISINE_1.md:12.1`; also in `trade_fuel_and_water.md`
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:432.1`; also in `creatures.md`
+
+### 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
+
+About: It is his card on crops in the tide band of the Miasma.
+
+> Physics, not mercy — floors/bridges are the engineering answer
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:396.1`
+
+### 2026-09-10: keep the giant ambush frog, with new name and alien art
+
+About: The option he chose for the frog of the Miasma, which came from another mod.
+
+> non-SW: keep the giant-ambush-frog body plan, new name + alienized art
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/MIASMA_AMBUSH_FROG_REMAKE_1.md:6.w1`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+
+About: He was answering the idea of a pantry of hazards for Star Wars Cuisine; his words go on: regularly so much as opportunistically prepared and enjoyed and rolled with. Good, bad, strange, and wonderful effects. Somewhat unreliable as well, to prevent min/maxing.
+
+> YES! I really want there to be many strange pens, pits, aquariums, large bottles, cages, floating tethers... the bestiary for a star wars food culturing area should look absolutely amazing and bizarre. Need to think about how to animate it to look even more amazing. Cuisine should all have mild to major effects too, not necessarily intended to be "farmed
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:35.w1`; also in `trade_fuel_and_water.md`, `creatures.md`, `homes_and_furniture.md`
+
+### date not recorded: an expensive oil that restores beauty, a glaze and a balm
+
+About: His pick for what the Miasma gives, in place of the medicine.
+
+> an expensive oil that restores beauty… Artists use it as a glaze… the vain use it as a balm
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/MIASMA_ATTAR_STILL_1.md:6.w1`; also in `trade_fuel_and_water.md`
+
+### date not recorded: a huge whale with alligator skin that stares, then snaps
+
+About: He was speaking of the Lockjaw of the Miasma.
+
+> Make it like a huge whale with alligator-like skin sitting and staring... then SNAP.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/LOCKJAW_ART_WIRE_IN_1.md:10.w1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: another gain of similar theme replaces the tide sense
+
+About: He was speaking of the Tide-reader, a lasting gain from the fever of the Miasma.
+
+> Replace it with another similarly themed
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:548.2`
+
+### date not recorded: the tide sense is useless for most of the game and goes
+
+About: He was speaking of the Tide-reader, a lasting gain from the fever of the Miasma.
+
+> The tide aware would be useless for most of the game... strip that one
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:548.1`
+
+### date not recorded: plants inspired by real meat-eating plants are added
+
+About: He was speaking of the plants of the Miasma.
+
+> Especially add things inspired by real-world cannibal plants
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:309.1`
+
+### date not recorded: the young love you but live only in water
+
+About: He was speaking of the young of the giant of the Miasma.
+
+> They love you but can only survive in the water
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:282.1`; also in `creatures.md`
+
+### date not recorded: the young often tame themselves when no one harms them
+
+About: He was speaking of the young of the giant of the Miasma.
+
+> frequently self-tame if there are no hostilities against them
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:281.1`; also in `creatures.md`
+
+### date not recorded: the giant sometimes comes with stranded young
+
+About: He was speaking of the giant of the Miasma.
+
+> When it spawns, so do some stranded young (sometimes)
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:265.1`; also in `creatures.md`
+
+### date not recorded: a not-so-gentle giant is befriended through its stuck young
+
+About: He was speaking of the giant of the Miasma.
+
+> A not-so-gentle giant who can be befriended when its young call out for it and get stuck
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:261.1`; also in `creatures.md`
+
+### date not recorded: out of muck and stink, rebirth, maybe
+
+About: He was speaking of the Miasma.
+
+> Out of darkness, possibility. Out of muck and stink, rebirth... maybe. It's being worked out.
+
+as a design page recorded it, date not recorded, `concept:Miasma/WORDS:8.w1`

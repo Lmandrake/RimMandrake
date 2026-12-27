@@ -1,41 +1,62 @@
 # His own words: The Twilight Sea
 
-30 messages and card answers of the user, letter for letter, the newest first. `../biome_twilight_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+51 messages and card answers of the user, letter for letter, the newest first. `../biome_twilight_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 40: 2026-12-23: Twilight shore: the wind brings gifts, and a glowing tide
-- line 50: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 60: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
-- line 76: 2026-11-22: dark between the wells may be pitch, with glowing coloured shafts
-- line 84: 2026-11-22: the light well is in the Twilight Sea's first version
-- line 92: 2026-11-22: the underwater river comes to the Twilight first, other seas later
-- line 102: 2026-11-22: the Twilight Sea's signature: light wells far brighter than the coloured gloom
-- line 110: 2026-11-20: rivers under every ocean, and each sea gets its own special
-- line 118: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 126: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
-- line 132: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 140: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 148: 2026-10-20: the Twilight Sea: a ceiling of living glass and big, hungry, quick creatures
-- line 154: 2026-10-16: the Twilight Sea is a sea floor without rain
-- line 160: 2026-10-02: the mee and the faa go to the Twilight Sea
-- line 168: 2026-09-26: fishing is on the shore, not at the bottom of the ocean
-- line 174: 2026-09-26: the channel current breaches by default, and rivers get it too
-- line 182: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 188: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 194: 2026-09-26: light on the Twilight floor moves over a week; grown lights too
-- line 202: 2026-09-26: it is just called waveglass
-- line 210: 2026-09-26: a huge variety for Star Wars cooking
-- line 218: 2026-09-20: only the surface of the Twilight Sea is made fishable
-- line 226: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
-- line 232: 2026-09-07: the bottom of the Twilight Sea is as rich as the land
-- line 240: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 246: date not recorded: The niim: picture B here, the old one for elsewhere
-- line 254: date not recorded: the Deepwater faction may have settlements beneath the waves
-- line 260: date not recorded: the Twilight Sea is lustrous green and blue-green
-- line 268: date not recorded: golden shafts of light reach the floor of the sea
+- line 61: 2026-12-23: Twilight shore: the wind brings gifts, and a glowing tide
+- line 71: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 81: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
+- line 97: 2026-11-22: dark between the wells may be pitch, with glowing coloured shafts
+- line 105: 2026-11-22: the light well is in the Twilight Sea's first version
+- line 113: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 123: 2026-11-22: the Twilight Sea's signature: light wells far brighter than the coloured gloom
+- line 131: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 139: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 147: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
+- line 153: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 161: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 169: 2026-10-20: the Twilight Sea: a ceiling of living glass and big, hungry, quick creatures
+- line 175: 2026-10-16: the Twilight Sea is a sea floor without rain
+- line 181: 2026-10-02: the mee and the faa go to the Twilight Sea
+- line 189: 2026-09-26: fishing is on the shore, not at the bottom of the ocean
+- line 195: 2026-09-26: the channel current breaches by default, and rivers get it too
+- line 203: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 209: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 215: 2026-09-26: light on the Twilight floor moves over a week; grown lights too
+- line 223: 2026-09-26: it is just called waveglass
+- line 231: 2026-09-26: showcase technology for the Deepwater faction
+- line 239: 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
+- line 247: 2026-09-26: luminous vines that the players can lay around
+- line 255: 2026-09-26: picked underwater plants stay alive and serve as living decoration
+- line 261: 2026-09-26: spheres of microorganisms shine like sunlight and grow plants
+- line 269: 2026-09-26: floating farms use no floor space because they float above you
+- line 277: 2026-09-26: rich farming on the sea floor, in cages on tethers
+- line 285: 2026-09-26: the Twilight Sea definitely wants kelp analogs
+- line 293: 2026-09-26: a big panel sometimes floats down and can be harvested
+- line 301: 2026-09-26: there could be Deepwater faction houses here with the fitting races
+- line 309: 2026-09-26: wealth lies in plants and animals; the Deepwater faction took the scavenge
+- line 317: 2026-09-26: weather on the sea floor is only changing light and great shadows
+- line 325: 2026-09-26: fishing is prolific and unlimited
+- line 333: 2026-09-26: many little creatures cling to the plants, with many fish analogs
+- line 341: 2026-09-26: glowing creatures and moving golden shafts light a dim, well populated floor
+- line 349: 2026-09-26: skylights are golden shafts of light that reach the sea floor
+- line 355: 2026-09-26: a huge variety for Star Wars cooking
+- line 363: 2026-09-20: only the surface of the Twilight Sea is made fishable
+- line 371: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
+- line 377: 2026-09-07: look like ocean, yet let you land underwater
+- line 385: 2026-09-07: the bottom of the Twilight Sea is as rich as the land
+- line 393: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
+- line 399: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+- line 405: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 411: date not recorded: The niim: picture B here, the old one for elsewhere
+- line 419: date not recorded: the opee sea killer is five squares long
+- line 427: date not recorded: the Deepwater faction may have settlements beneath the waves
+- line 433: date not recorded: something interesting to grow as a plant on the sea floor
+- line 441: date not recorded: the boiling Scald is not the biome of the other seas
+- line 449: date not recorded: the Twilight Sea is lustrous green and blue-green
 
 ### 2026-12-23: Twilight shore: the wind brings gifts, and a glowing tide
 
@@ -143,7 +164,7 @@ About: He was choosing how the seas look on the world map.
 
 > Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.
 
-as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_the_chill.md`, `biome_grey_sea.md`, `biome_the_scald.md`
+as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_the_chill.md`, `biome_grey_sea.md`, `biome_the_scald.md`, `art_and_look.md`
 
 ### 2026-10-20: the Twilight Sea: a ceiling of living glass and big, hungry, quick creatures
 
@@ -207,6 +228,130 @@ About: The ticket is the floor of the Twilight Sea.
 
 as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 4:40 PM PST, `ledger:OWNER:2026-09-26T23:40:58Z@83:ownerSaid`; also in `voice_of_the_texts.md`
 
+### 2026-09-26: showcase technology for the Deepwater faction
+
+About: He was speaking of farming on the floor of the Twilight Sea.
+
+> Show case technology for the Deepwater faction.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:310.1`; also in `factions.md`, `technology_and_arms.md`
+
+### 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> the shadow of the whale-analog leads to eerie booming sounds and little light... animals freak out... and then it starts raining detritus, parasites, barnacle analogs with glowing bits in them like gems. and the whole ecosystem goes into overdrive and starts eating them at great speed.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:307.1`; also in `creatures.md`, `sound.md`
+
+### 2026-09-26: luminous vines that the players can lay around
+
+About: He was speaking of the living plants of the Twilight Sea.
+
+> Luminous vines the players can lay around
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:305.2`; also in `homes_and_furniture.md`, `art_and_look.md`
+
+### 2026-09-26: picked underwater plants stay alive and serve as living decoration
+
+> underwater plants have the unusual property of staying alive after you 'pick' them, so you can then decorate with a living plant easily
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:305.1`; also in `homes_and_furniture.md`
+
+### 2026-09-26: spheres of microorganisms shine like sunlight and grow plants
+
+About: He was speaking of farming on the floor of the Twilight Sea.
+
+> sphere colonies of microorganisms bright enough to be like sunlight to grow plants
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:304.1`; also in `technology_and_arms.md`
+
+### 2026-09-26: floating farms use no floor space because they float above you
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> I love that the floating farming doesn't use up surface space because it floats above you.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:303.2`
+
+### 2026-09-26: rich farming on the sea floor, in cages on tethers
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> I love the idea that there is a rich opportunity to farm down here... tethered like floating cube cages or sphere cages
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:303.1`
+
+### 2026-09-26: the Twilight Sea definitely wants kelp analogs
+
+About: The seaweeds of the Twilight Sea's floor.
+
+> We definitely want kelp analogs
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:248.q77`
+
+### 2026-09-26: a big panel sometimes floats down and can be harvested
+
+About: He was speaking of the living glass lid over the Twilight Sea.
+
+> a big panel that occasionally floats down and can be harvested
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:242.1`
+
+### 2026-09-26: there could be Deepwater faction houses here with the fitting races
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:240.1`; also in `factions.md`
+
+### 2026-09-26: wealth lies in plants and animals; the Deepwater faction took the scavenge
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:239.1`; also in `factions.md`, `trade_fuel_and_water.md`
+
+### 2026-09-26: weather on the sea floor is only changing light and great shadows
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:238.1`; also in `weather_and_moving_sand.md`, `creatures.md`
+
+### 2026-09-26: fishing is prolific and unlimited
+
+About: He was speaking of the Twilight Sea; he later said that he had meant fishing from the shoreline.
+
+> Fishing here should be prolific and unlimited
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:237.1`
+
+### 2026-09-26: many little creatures cling to the plants, with many fish analogs
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> There should be a lot of little creatures clinging around all those plants, a lot of fish analogs.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:236.1`; also in `creatures.md`
+
+### 2026-09-26: glowing creatures and moving golden shafts light a dim, well populated floor
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:234.1`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-09-26: skylights are golden shafts of light that reach the sea floor
+
+> The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:232.1`; also in `art_and_look.md`
+
 ### 2026-09-26: a huge variety for Star Wars cooking
 
 About: The page says that he spoke of the Twilight Deep.
@@ -229,6 +374,14 @@ as the ledger recorded it, on the ticket TWILIGHT_DEEP_WATER_LAYER_1, 2026-09-20
 
 as the ledger recorded it, on the ticket SEA_LANDMARK_CLEANUP_REPLAY_1, 2026-09-12, 8:35 AM PST, `ledger:events:2026-09-12T15:35:50Z@7842:ownerSaid`; also in `the_world.md`
 
+### 2026-09-07: look like ocean, yet let you land underwater
+
+About: He was speaking of the sea biomes.
+
+> make those biomes look like ocean yet allow you to land 'underwater' with that ruleset... It can be a later modification to add underwater biome support.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:infrastructure/state/items/closed/UNDERWATER_BIOME_SUPPORT_1.md:3.w1`; also in `biomes_overview.md`, `biome_grey_sea.md`, `biome_the_scald.md`
+
 ### 2026-09-07: the bottom of the Twilight Sea is as rich as the land
 
 About: He was speaking of the underwater biome beneath the Twilight Sea.
@@ -236,6 +389,18 @@ About: He was speaking of the underwater biome beneath the Twilight Sea.
 > a biome as rich and varied as the land.
 
 as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_twilight_deep.md:25.1`
+
+### 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
+
+> The terminator is solitary not the only place where lush exists. In fact it's not lush there.
+
+as a design page recorded it, 2026-09-05, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:470.1`; also in `biomes_overview.md`
+
+### 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+
+> I would like to shrink the meridian water bodies to around half their current size. Around the gray sea I would like there to be some small patchy bits of water dotted around as though low-lying regions were still flooded with brine while it slowly dessicates away, like the Dead Sea.
+
+as a design page recorded it, 2026-08-22, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:279.w1`; also in `biome_grey_sea.md`, `the_world.md`
 
 ### 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
 
@@ -251,11 +416,35 @@ About: The pictures of the niim, a sea creature of the Twilight Sea.
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/TWILIGHT_ART_REUSE_ELSEWHERE_1.md:11.1`; also in `creatures.md`, `art_and_look.md`
 
+### date not recorded: the opee sea killer is five squares long
+
+About: He was speaking of the opee sea killer.
+
+> make it 5 squares long
+
+as a design page recorded it, date not recorded, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:498.1`; also in `creatures.md`
+
 ### date not recorded: the Deepwater faction may have settlements beneath the waves
 
 > the Deepwater faction have settlements beneath the waves
 
 as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/faction_tech_alignment.md:161.3`; also in `factions.md`
+
+### date not recorded: something interesting to grow as a plant on the sea floor
+
+About: Part of his wish for a plant to grow on the bottom of the Twilight Ocean.
+
+> as a plant to grow
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md:521.q30`
+
+### date not recorded: the boiling Scald is not the biome of the other seas
+
+About: He was speaking of the Scald.
+
+> this cannot be the same biome as the Twilight or Grey seas... they are not boiling
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/the_scald.md:17.w1`; also in `biome_the_scald.md`, `biome_grey_sea.md`
 
 ### date not recorded: the Twilight Sea is lustrous green and blue-green
 
@@ -264,11 +453,3 @@ About: Said of the Twilight Sea.
 > Colors should be lustrous green and blue-green. It's a pretty ocean.
 
 as a design page recorded it, date not recorded, `concept:TerminalBiomes/WORDS:29.1`; also in `art_and_look.md`
-
-### date not recorded: golden shafts of light reach the floor of the sea
-
-About: Said of the Twilight Sea.
-
-> literal golden shafts of long beautiful light reaching down to the sea floor.
-
-as a design page recorded it, date not recorded, `concept:TerminalBiomes/WORDS:29.0`; also in `art_and_look.md`

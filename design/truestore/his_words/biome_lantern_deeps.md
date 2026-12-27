@@ -1,47 +1,59 @@
 # His own words: The Lantern Deeps
 
-36 messages and card answers of the user, letter for letter, the newest first. `../biome_lantern_deeps.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+48 messages and card answers of the user, letter for letter, the newest first. `../biome_lantern_deeps.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 46: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
-- line 54: 2026-12-23: Lantern Deeps: a mind may lend an earned, safe light
-- line 64: 2026-12-23: Lantern Deeps: the treasure is the living crystal itself
-- line 74: 2026-12-23: Lantern Deeps: keep the dead miners' wearable lamp
-- line 84: 2026-12-23: The Lantern Deeps are absurdly cold
-- line 92: 2026-12-23: Lantern Deeps: the drinker drains blood; a friend can save you
-- line 102: 2026-12-22: Lantern Deeps: a carried light calls the hunter too
-- line 112: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
-- line 124: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
-- line 136: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
-- line 148: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
-- line 160: 2026-12-04: the picture with the eyes removed is the pick
-- line 168: 2026-12-04: the brilliant cut is awesome
-- line 176: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
-- line 182: 2026-12-01: the living crystals are sentient minerals, not biological life
-- line 192: 2026-11-10: crystals defend themselves with remote droid bodies; peace by greeting and curiosity
-- line 200: 2026-10-20: the Lantern Deeps: wondrous crystal cavern of haunted technology and riches
-- line 208: 2026-10-03: The fungal art impresses, but the ground is barren grey
-- line 216: 2026-10-01: all seven become hydrocarbon life; yolk is now galuush
-- line 224: 2026-10-01: a living mining suit with a skeleton inside, to befriend
-- line 230: 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
-- line 236: 2026-09-18: the verdicts on the Lantern Deeps animals are accepted
-- line 244: 2026-09-18: new plant art of the Lantern Deeps is accepted
-- line 252: 2026-09-18: the new names of the Lantern Deeps plants are approved
-- line 260: 2026-09-18: the Deeps share no mushroom with the Rot; twitching puffer is theirs
-- line 266: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
-- line 272: 2026-09-18: living things of the Lantern Deeps lean purple, the crystals stay blue
-- line 278: 2026-09-18: all reviewed art of the Lantern Deeps is approved
-- line 284: 2026-09-18: Deeps entrances: a setting in the mod, fixed for the Utinni scenario
-- line 292: 2026-09-18: the dulcis mushroom stays with the Rot
-- line 300: 2026-09-18: fossils come over from the caverns mod because he likes them
-- line 306: 2026-09-18: something is suppressed, as the original caverns mod did
-- line 314: 2026-09-02: the sarlacc's roots reach the caverns
-- line 322: 2026-08-30: the glow is mineral, geological, not alive
-- line 330: date not recorded: nobody mines the crystals but a rare Junker
-- line 338: date not recorded: the crystals remember the Cathedral's hunger and limit it
+- line 58: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
+- line 66: 2026-12-23: Lantern Deeps: a mind may lend an earned, safe light
+- line 76: 2026-12-23: Lantern Deeps: the treasure is the living crystal itself
+- line 86: 2026-12-23: Lantern Deeps: keep the dead miners' wearable lamp
+- line 96: 2026-12-23: The Lantern Deeps are absurdly cold
+- line 104: 2026-12-23: Lantern Deeps: the drinker drains blood; a friend can save you
+- line 114: 2026-12-22: Lantern Deeps: a carried light calls the hunter too
+- line 124: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
+- line 136: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
+- line 148: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
+- line 160: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 172: 2026-12-04: the picture with the eyes removed is the pick
+- line 180: 2026-12-04: the brilliant cut is awesome
+- line 188: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
+- line 194: 2026-12-01: the living crystals are sentient minerals, not biological life
+- line 204: 2026-11-10: crystals defend themselves with remote droid bodies; peace by greeting and curiosity
+- line 212: 2026-11-10: the crystals defend themselves with remote-controlled droid bodies
+- line 220: 2026-10-20: the Lantern Deeps: wondrous crystal cavern of haunted technology and riches
+- line 228: 2026-10-03: The fungal art impresses, but the ground is barren grey
+- line 236: 2026-10-01: all seven become hydrocarbon life; yolk is now galuush
+- line 244: 2026-10-01: a living mining suit with a skeleton inside, to befriend
+- line 250: 2026-09-19: the moss beetle larva is pale blue hydrocarbon life
+- line 258: 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
+- line 264: 2026-09-18: the verdicts on the Lantern Deeps animals are accepted
+- line 272: 2026-09-18: new plant art of the Lantern Deeps is accepted
+- line 280: 2026-09-18: the new names of the Lantern Deeps plants are approved
+- line 288: 2026-09-18: the Deeps share no mushroom with the Rot; twitching puffer is theirs
+- line 294: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
+- line 300: 2026-09-18: living things of the Lantern Deeps lean purple, the crystals stay blue
+- line 306: 2026-09-18: all reviewed art of the Lantern Deeps is approved
+- line 312: 2026-09-18: Deeps entrances: a setting in the mod, fixed for the Utinni scenario
+- line 320: 2026-09-18: the dulcis mushroom stays with the Rot
+- line 328: 2026-09-18: fossils come over from the caverns mod because he likes them
+- line 334: 2026-09-18: the grabber is a pale yellow blob with one crushing pincer arm
+- line 340: 2026-09-18: new names in the style of Star Wars, no nova
+- line 348: 2026-09-18: something is suppressed, as the original caverns mod did
+- line 356: 2026-09-02: our light makes us blazing beacons in the Deeps
+- line 362: 2026-09-02: the sarlacc's roots reach the caverns
+- line 370: 2026-08-30: the glow is mineral, geological, not alive
+- line 378: date not recorded: crystal animals are a bit hokey, rather crystals as creatures
+- line 386: date not recorded: the drinker stores body fluids and dies of warm iron blood
+- line 392: date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
+- line 398: date not recorded: two kinds of entrance are probably enough for now
+- line 406: date not recorded: weird cryotubes on the night side lead into the deep
+- line 414: date not recorded: the caverns do not regenerate between visits
+- line 422: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+- line 428: date not recorded: nobody mines the crystals but a rare Junker
+- line 436: date not recorded: the crystals remember the Cathedral's hunger and limit it
 
 ### 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
 
@@ -197,6 +209,14 @@ About: Answers on the Lantern Deeps; the last pick means that a deeper giant mak
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:30 PM PST, `ledger:OWNER:1794375005355305543:ownerSaid`; also in `droids.md`
 
+### 2026-11-10: the crystals defend themselves with remote-controlled droid bodies
+
+About: He was speaking of the gallery in the Lantern Deeps.
+
+> Recognition changes the relationship, especially as the crystals start to defend themselves with droid bodies remote controlled.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:LanternDeeps/WORDS:16.w1`; also in `droids.md`
+
 ### 2026-10-20: the Lantern Deeps: wondrous crystal cavern of haunted technology and riches
 
 About: The experience line of the Lantern Deeps, picked by card.
@@ -226,6 +246,14 @@ as the ledger recorded it, on the ticket LANTERNDEEPS_BEDAZZLE_SITTING_1, 2026-1
 > I like the mining suit that's alive despite the skeleton within it. But it might not just mine as when animated it is controlled by the sentient crystals. Instead it becomes an inhabitant on the map to study and befriend. I don't think the crystals are too keen mining.
 
 as the ledger recorded it, on the ticket LANTERNDEEPS_BEDAZZLE_SITTING_1, 2026-10-01, 4:09 PM PST, `ledger:OWNER:2026-10-01T23:09:53Z@161:ownerSaid`; also in `creatures.md`
+
+### 2026-09-19: the moss beetle larva is pale blue hydrocarbon life
+
+About: He was speaking of the picture of the moss beetle larva.
+
+> pale blue hydrocarbon-based life
+
+as a design page recorded it, 2026-09-19, 1:00 PM PST, `doc:infrastructure/state/items/DESERT_FAMILY_PORT_EXECUTION_1.md:256.w1`; also in `creatures.md`
 
 ### 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
 
@@ -303,6 +331,20 @@ as the ledger recorded it, on the ticket DEEP_DULCIS_DEDUP_1, 2026-09-18, 3:17 P
 
 as the ledger recorded it, on the ticket CAVERNS_PARITY_BUILD_1, 2026-09-18, 2:53 PM PST, `ledger:events:2026-09-18T21:53:19Z@9431:ownerSaid`
 
+### 2026-09-18: the grabber is a pale yellow blob with one crushing pincer arm
+
+> A small room-sized blob of pale yellow substance with a glass-like carapace, many small legs, and one large pincer-ending arm. Truly alien... Hold someone with its pincer and slowly crush them each round.
+
+as a design page recorded it, 2026-09-18, 1:00 PM PST, `doc:design/concepts/LanternDeeps/rewrite_choices.md:411.1`; also in `creatures.md`
+
+### 2026-09-18: new names in the style of Star Wars, no nova
+
+About: He was speaking of the names of the plants of the Lantern Deeps.
+
+> New names please just in the style of Star Wars. No nova please.
+
+as a design page recorded it, 2026-09-18, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md:46.w1`; also in `voice_of_the_texts.md`
+
 ### 2026-09-18: something is suppressed, as the original caverns mod did
 
 About: The ticket is our version of the caverns biome; it is not recorded what he was answering.
@@ -310,6 +352,12 @@ About: The ticket is our version of the caverns biome; it is not recorded what h
 > Suppress, like the donor
 
 as the ledger recorded it, on the ticket CAVERNS_PARITY_BUILD_1, 2026-09-18, 12:33 PM PST, `ledger:events:2026-09-18T19:33:56Z@9376:ownerSaid`
+
+### 2026-09-02: our light makes us blazing beacons in the Deeps
+
+> Light is what we bring because we need it, but in such great abundance compared to the local creatures we are like blazing beacons begging to be messed with.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:LanternDeeps/WORDS:14.w1`
 
 ### 2026-09-02: the sarlacc's roots reach the caverns
 
@@ -326,6 +374,56 @@ About: He was speaking of glowing crystals; the page says that a ruling of 2026-
 > their glow is MINERAL — geological, not alive
 
 as a design page recorded it, 2026-08-30, 1:00 PM PST, `doc:design/Jawa/reconciled_lore/02_world.md:149.1`
+
+### date not recorded: crystal animals are a bit hokey, rather crystals as creatures
+
+About: He was speaking of the crystal animals of the donor's crystal caverns.
+
+> a bit hokey... I'd rather have crystals AS creatures
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/LANTERN_DEEPS_INJECTION_1.md:8.w1`; also in `creatures.md`
+
+### date not recorded: the drinker stores body fluids and dies of warm iron blood
+
+> sacks that it uses to store drained body fluids. Strangely, if it drains any day-side races with normal warm iron blood, it becomes poisoned and rapidly dies.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:415.1`; also in `creatures.md`
+
+### date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
+
+> builds armor out of crystal shards it collects along the ground. Emits a powerful psychic stun on anyone that gets too close and alarms it. Taming one produces a soothing effect on those around it.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:414.1`; also in `creatures.md`
+
+### date not recorded: two kinds of entrance are probably enough for now
+
+About: He was speaking of the entrances of the Lantern Deeps.
+
+> that's probably enough for now
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:364.2`
+
+### date not recorded: weird cryotubes on the night side lead into the deep
+
+About: He was speaking of more kinds of entrances to the deep caverns.
+
+> Weird cryotubes on the night side
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:364.1`; also in `biomes_overview.md`
+
+### date not recorded: the caverns do not regenerate between visits
+
+About: He was speaking of the deep caverns.
+
+> We don't want regenerating re-visit dungeons. If the game gets bogged down because of savegame size, we'll handle that later as its own issue. (and that will be pruning, collapsing mines, etc...)
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:363.1`; also in `the_game.md`
+
+### date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+
+> natural caverns that grumble and moan are great tension. Regions of instability should have animated bits of dust trailing down to warn the player, as well as some piled sand accumulating below.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:361.1`; also in `digging_water_and_pits.md`, `sound.md`
 
 ### date not recorded: nobody mines the crystals but a rare Junker
 

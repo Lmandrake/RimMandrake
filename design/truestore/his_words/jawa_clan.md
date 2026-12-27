@@ -1,124 +1,144 @@
 # His own words: The Jawa clan: its people, its society, its faith
 
-113 messages and card answers of the user, letter for letter, the newest first. `../jawa_clan.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+133 messages and card answers of the user, letter for letter, the newest first. `../jawa_clan.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 123: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
-- line 133: 2026-12-26: a person mentions a switched-off talent once, then keeps silent
-- line 143: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
-- line 153: 2026-12-25: raiders loot first, then search for the Jawas who hide
-- line 163: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
-- line 173: 2026-12-25: all Jawas sleep in one Heap, without family borders
-- line 183: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
-- line 189: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
-- line 195: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
-- line 201: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
-- line 207: 2026-12-25: Jawas take a found droid apart and carry it back
-- line 213: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
-- line 219: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
-- line 225: 2026-12-25: storage as sorted piles that show what is in them
-- line 231: 2026-12-25: where does the six to a cabin quote come from?
-- line 239: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
-- line 245: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
-- line 253: 2026-12-25: secret rooms that only Jawas reach through a duct
-- line 261: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
-- line 269: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
-- line 277: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
-- line 285: 2026-12-25: ducts pass air and heat but divide rooms like an open door
-- line 291: 2026-12-24: small passages are shortcuts, never the only way into a room
-- line 301: 2026-12-24: small Jawa passages that lead to different places would be amazing
-- line 307: 2026-12-24: a Jawa trader lives in the walls of all nine peoples' towns
-- line 317: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
-- line 327: 2026-12-24: a Jawa can be wrong about how sure his droid offer is
-- line 337: 2026-12-24: a droid joins the house when a Jawa names it, or you
-- line 347: 2026-12-24: no limit on how many Jawas live aboard the ship
-- line 357: 2026-12-24: all Jawas are male or androgynous, with egg, freemating and love rules
-- line 365: 2026-12-24: small passages are shortcuts, never the only way in
-- line 375: 2026-12-24: your Jawas or you decide that a droid is of the house
-- line 383: 2026-12-24: droids are stock with a soul
-- line 391: 2026-12-23: the Narrator varies what he calls the Jawas
-- line 397: 2026-12-23: Jawas are at home in the sun while robed
-- line 407: 2026-12-23: your Jawa kin never attack you
-- line 417: 2026-12-23: Jawa eye lights are protective gems and move only like goggles
-- line 427: 2026-12-23: Leaning Scrub: a Jawa goes through thorn vine slowly, barely marked
-- line 437: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
-- line 443: 2026-12-22: a hood removes the Jawa daylight mood penalty
-- line 453: 2026-12-20: founders sharing a bed early on is left as it is
-- line 463: 2026-12-20: the opening starts with six founders
-- line 473: 2026-12-05: plants spawn only in their own biomes, but players can plant them elsewhere; Jawa don't farm
-- line 479: 2026-12-01: Jawas can build the basic repair droid's body; the brain is imported
-- line 489: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
-- line 495: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
-- line 505: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 513: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 519: 2026-11-07: a god on a wall shows both Form and figure
-- line 525: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
-- line 533: 2026-10-04: Jawa use the grungy Star Wars look for cables and poles
-- line 539: 2026-10-02: All the pitched rites are accepted for now
-- line 547: 2026-10-01: these rites belong to the Jawa religion and are unified
-- line 555: 2026-09-30: slaves might need protection from glare, the Jawa do not
-- line 563: 2026-09-26: this is how a Jawa treats kin
-- line 571: 2026-09-25: A Jawa is never seen without a hood
-- line 577: 2026-09-25: a Jawa is never seen without a hood
-- line 583: 2026-09-06: no rogue droid faction; how each people uses droids
-- line 591: 2026-09-03: who may build droids, and why nobody teaches lightsabers
-- line 597: 2026-09-03: the Jawa keep low repair, reconstruction and maintenance
-- line 605: 2026-09-03: throne speech and anima tree rituals do not belong
-- line 611: 2026-09-02: Jawas walk into a town; guards watch and locals react
-- line 619: 2026-09-02: recipes are found by eating things and climbing the tree
-- line 627: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
-- line 633: 2026-08-30: Jawas love graffiti, of all kinds
-- line 639: 2026-08-30: the Jawa profit from the traps of others
-- line 647: 2026-08-30: the shape of the Jawa trap plan is accepted
-- line 655: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
-- line 661: 2026-08-22: field the unused roles where they make sense in the lore
-- line 667: 2026-08-12: Jawa English is short and clipped, with few articles
-- line 673: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
-- line 679: 2026-08-11: terrible Jawaese insults, in character
-- line 685: 2026-08-11: the glow of the Jawa eyes must more than double
-- line 691: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
-- line 697: 2026-08-11: what beats a warcasket, and Jawas fusing suit and wearer
-- line 703: 2026-08-11: the Jawas are described, not really talking
-- line 711: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
-- line 717: 2026-08-11: the eyes look great
-- line 725: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 731: 2026-08-11: the eyes are maybe half again too large
-- line 739: 2026-08-11: the pulse is too subtle and the eyes too large
-- line 747: 2026-08-11: a real blink rather than just a pulse
-- line 755: 2026-08-11: glowing eyes must be eyes, not broad orange light
-- line 763: 2026-08-11: Jawaese dominates in the speech of the Jawas
-- line 769: 2026-08-11: Jawa eyes should really shine and maybe pulse
-- line 775: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
-- line 783: 2026-08-11: yes to glowing, pulsing Jawa eyes
-- line 791: 2026-08-11: Jawa eyes must glow, brighter at the centre
-- line 799: 2026-08-11: the Jawas' fear should be a little less crazy
-- line 807: 2026-08-11: ion weapons down people without harm; Jawas faint too easily
-- line 815: 2026-08-11: the ship gives Jawas production; droids are repaired, never built
-- line 823: 2026-08-11: Jawas start with makeshift weapons and earn better ones
-- line 831: 2026-08-10: Jawa heads must not have horns or eye-stalks
-- line 839: 2026-08-10: Jawas make traps from worn gear; fewer vanilla rifles
-- line 847: 2026-08-10: Jawas repair fiendishly in a culture that replaces everything
-- line 855: 2026-08-10: the official colonists are only ever Jawas
-- line 861: 2026-08-10: eye colours are picked at random from several
-- line 867: 2026-08-10: Jawas are male, ink-black, with yellow, orange or amber eyes
-- line 877: 2026-08-10: the Jawas look correct and the humans animate
-- line 885: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
-- line 893: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
-- line 905: 2026-08-08: the Jawa will often be going crazy
-- line 913: 2026-08-08: the Jawa ion weapon: weak, in character, cunning and terrain
-- line 919: 2026-08-08: the ion blaster is buildable at the start only if industrial
-- line 927: 2026-08-08: a new amalgam ion weapon for this run
-- line 935: 2026-08-08: start with an ion weapon in hand and its technology
-- line 943: 2026-08-06: slavery is part of the game for sure; more slave content
-- line 949: date not recorded: salvage is a big, nasty, complex piece of tech
-- line 957: date not recorded: the ship knows where things are, the Jawa rarely do
-- line 965: date not recorded: calling other Jawa for news of a region is cool
-- line 973: date not recorded: personal growth moments that often offer choices
-- line 981: date not recorded: are there really little people, when we play Jawas
-- line 989: date not recorded: people bring their broken droids to the clan for repair
+- line 143: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
+- line 153: 2026-12-26: a person mentions a switched-off talent once, then keeps silent
+- line 163: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+- line 173: 2026-12-25: raiders loot first, then search for the Jawas who hide
+- line 183: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
+- line 193: 2026-12-25: all Jawas sleep in one Heap, without family borders
+- line 203: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
+- line 209: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
+- line 215: 2026-12-25: a picture to inspire the equipment Jawas make for themselves
+- line 221: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
+- line 227: 2026-12-25: Jawas take a found droid apart and carry it back
+- line 233: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
+- line 239: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
+- line 245: 2026-12-25: storage as sorted piles that show what is in them
+- line 251: 2026-12-25: where does the six to a cabin quote come from?
+- line 259: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
+- line 265: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
+- line 273: 2026-12-25: secret rooms that only Jawas reach through a duct
+- line 281: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
+- line 289: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
+- line 297: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
+- line 305: 2026-12-25: ducts pass air and heat but divide rooms like an open door
+- line 311: 2026-12-24: small passages are shortcuts, never the only way into a room
+- line 321: 2026-12-24: small Jawa passages that lead to different places would be amazing
+- line 327: 2026-12-24: a Jawa trader lives in the walls of all nine peoples' towns
+- line 337: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+- line 347: 2026-12-24: a Jawa can be wrong about how sure his droid offer is
+- line 357: 2026-12-24: a droid joins the house when a Jawa names it, or you
+- line 367: 2026-12-24: no limit on how many Jawas live aboard the ship
+- line 377: 2026-12-24: all Jawas are male or androgynous, with egg, freemating and love rules
+- line 385: 2026-12-24: small passages are shortcuts, never the only way in
+- line 395: 2026-12-24: your Jawas or you decide that a droid is of the house
+- line 403: 2026-12-24: droids are stock with a soul
+- line 411: 2026-12-23: the Narrator varies what he calls the Jawas
+- line 417: 2026-12-23: Jawas are at home in the sun while robed
+- line 427: 2026-12-23: your Jawa kin never attack you
+- line 437: 2026-12-23: Jawa eye lights are protective gems and move only like goggles
+- line 447: 2026-12-23: Leaning Scrub: a Jawa goes through thorn vine slowly, barely marked
+- line 457: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
+- line 463: 2026-12-22: a hood removes the Jawa daylight mood penalty
+- line 473: 2026-12-20: founders sharing a bed early on is left as it is
+- line 483: 2026-12-20: the opening starts with six founders
+- line 493: 2026-12-05: plants spawn only in their own biomes, but players can plant them elsewhere; Jawa don't farm
+- line 499: 2026-12-01: Jawas can build the basic repair droid's body; the brain is imported
+- line 509: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
+- line 515: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
+- line 525: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 533: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 539: 2026-11-07: a god on a wall shows both Form and figure
+- line 545: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
+- line 553: 2026-10-04: Jawa use the grungy Star Wars look for cables and poles
+- line 559: 2026-10-03: salvage means big, nasty, complex pieces of tech
+- line 567: 2026-10-03: Jawa scavenge, and are good at it: make it a richer system
+- line 573: 2026-10-03: a whole scavenging setup at the ship
+- line 581: 2026-10-03: taking things apart is not the same as building them
+- line 589: 2026-10-02: All the pitched rites are accepted for now
+- line 597: 2026-10-02: hoses that look like fire hoses
+- line 605: 2026-10-02: Jawa cables: smooth, black, less shine, never white
+- line 613: 2026-10-02: messy conduit: loose, snakey, ropey wires all over the floor
+- line 619: 2026-10-01: these rites belong to the Jawa religion and are unified
+- line 627: 2026-09-30: eye protection from the sun, which the Jawa do not need
+- line 633: 2026-09-26: this is how a Jawa treats kin
+- line 641: 2026-09-25: A Jawa is never seen without a hood
+- line 647: 2026-09-25: a Jawa is never seen without a hood
+- line 653: 2026-09-24: Jawa are immune to messes; the others suffer them
+- line 659: 2026-09-06: dig up fungal soil and sell it, while fungal creatures attack
+- line 665: 2026-09-06: no rogue droid faction; how each people uses droids
+- line 673: 2026-09-04: kin Jawa want the hunted ship to stay away
+- line 681: 2026-09-03: who may build droids, and why nobody teaches lightsabers
+- line 687: 2026-09-03: the Jawa keep low repair, reconstruction and maintenance
+- line 695: 2026-09-03: throne speech and anima tree rituals do not belong
+- line 701: 2026-09-02: Jawas walk into a town; guards watch and locals react
+- line 709: 2026-09-02: finding recipes, from basic food up a tree, is very Jawa
+- line 717: 2026-09-02: the Feastboss is a cool role to explore
+- line 725: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 731: 2026-08-31: colony visibility sets only hostile threats, the rest follows wealth
+- line 739: 2026-08-31: Jawa steal enemy traps, sandbags, fences and turrets
+- line 747: 2026-08-30: Jawas love graffiti, of all kinds
+- line 753: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
+- line 761: 2026-08-30: the Jawa profit from the traps of others
+- line 769: 2026-08-30: the shape of the Jawa trap plan is accepted
+- line 777: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
+- line 783: 2026-08-22: keep the wanderer events, the Jawa will enslave those who come
+- line 791: 2026-08-22: field the unused roles where they make sense in the lore
+- line 797: 2026-08-21: no ban on planting, Jawa genes are only bad at farming
+- line 803: 2026-08-21: Jawa icon eyes glow warm yellow and stare out of sand
+- line 811: 2026-08-15: the eyeling becomes the pet of the starting Jawa clan
+- line 819: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map
+- line 825: 2026-08-12: Jawa English is short and clipped, with few articles
+- line 831: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
+- line 837: 2026-08-11: terrible Jawaese insults, in character
+- line 843: 2026-08-11: the glow of the Jawa eyes must more than double
+- line 849: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
+- line 855: 2026-08-11: what beats a warcasket, and Jawas fusing suit and wearer
+- line 861: 2026-08-11: the Jawas are described, not really talking
+- line 869: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
+- line 875: 2026-08-11: the eyes look great
+- line 883: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 889: 2026-08-11: the eyes are maybe half again too large
+- line 897: 2026-08-11: the pulse is too subtle and the eyes too large
+- line 905: 2026-08-11: a real blink rather than just a pulse
+- line 913: 2026-08-11: glowing eyes must be eyes, not broad orange light
+- line 921: 2026-08-11: Jawaese dominates in the speech of the Jawas
+- line 927: 2026-08-11: Jawa eyes should really shine and maybe pulse
+- line 933: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+- line 941: 2026-08-11: yes to glowing, pulsing Jawa eyes
+- line 949: 2026-08-11: Jawa eyes must glow, brighter at the centre
+- line 957: 2026-08-11: the Jawas' fear should be a little less crazy
+- line 965: 2026-08-11: ion weapons down people without harm; Jawas faint too easily
+- line 973: 2026-08-11: the ship gives Jawas production; droids are repaired, never built
+- line 981: 2026-08-11: Jawas start with makeshift weapons and earn better ones
+- line 989: 2026-08-10: Jawa heads must not have horns or eye-stalks
+- line 997: 2026-08-10: Jawas make traps from worn gear; fewer vanilla rifles
+- line 1005: 2026-08-10: Jawas repair fiendishly in a culture that replaces everything
+- line 1013: 2026-08-10: the official colonists are only ever Jawas
+- line 1019: 2026-08-10: eye colours are picked at random from several
+- line 1025: 2026-08-10: Jawas are male, ink-black, with yellow, orange or amber eyes
+- line 1035: 2026-08-10: the Jawas look correct and the humans animate
+- line 1043: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
+- line 1051: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
+- line 1063: 2026-08-08: the Jawa will often be going crazy
+- line 1071: 2026-08-08: the Jawa ion weapon: weak, in character, cunning and terrain
+- line 1077: 2026-08-08: the ion blaster is buildable at the start only if industrial
+- line 1085: 2026-08-08: a new amalgam ion weapon for this run
+- line 1093: 2026-08-08: start with an ion weapon in hand and its technology
+- line 1101: 2026-08-06: slavery is part of the game for sure; more slave content
+- line 1107: 2026-08-02: Jawa trade a lot, so traders come often
+- line 1115: date not recorded: salvage is a big, nasty, complex piece of tech
+- line 1123: date not recorded: the ship knows where things are, the Jawa rarely do
+- line 1131: date not recorded: calling other Jawa for news of a region is cool
+- line 1139: date not recorded: personal growth moments that often offer choices
+- line 1147: date not recorded: are there really little people, when we play Jawas
+- line 1155: date not recorded: people bring their broken droids to the clan for repair
 
 ### 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
 
@@ -536,6 +556,36 @@ as the ledger recorded it, on the ticket GRAFFITI_STARWARS_RESKIN_NOT_ONE_TERRAN
 
 as the ledger recorded it, on the ticket MESSYCONDUIT_STYLED_POLES_1, 2026-10-04, 11:09 AM PST, `ledger:OWNER:1791137388260002066:ownerSaid`; also in `cords_pipes_and_hoses.md`, `art_and_look.md`
 
+### 2026-10-03: salvage means big, nasty, complex pieces of tech
+
+About: He was speaking of what the Jawa scavenge.
+
+> big, nasty, complex pieces of tech
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/RimMandrake/salvage_lift_policy_2026-11-01.md:58.w1`; also in `technology_and_arms.md`
+
+### 2026-10-03: Jawa scavenge, and are good at it: make it a richer system
+
+> It's so important we might even think about if we can expand this into a richer system. Jawa SCAVENGE. It's what they do, and they're good at it.
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md:7.w1`
+
+### 2026-10-03: a whole scavenging setup at the ship
+
+About: He was speaking of the place where the Jawa take salvage apart.
+
+> whole setup at the ship
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md:396.w1`; also in `the_ship.md`
+
+### 2026-10-03: taking things apart is not the same as building them
+
+About: He was leaning to a salvaging skill of its own for the Jawa scavenge work.
+
+> taking things apart is NOT the same thing as building them
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md:329.w1`; also in `technology_and_arms.md`
+
 ### 2026-10-02: All the pitched rites are accepted for now
 
 About: The rites pitched on the salvation rites page (the feast, the Rite of Tipping and others), and which work comes next: the sea floors.
@@ -543,6 +593,28 @@ About: The rites pitched on the salvation rites page (the feast, the Rite of Tip
 > Let's do sea floor. Accept all rites for now.
 
 as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:infrastructure/state/items/closed/BEDAZZLE_TOP_SHAPE_PROGRAM_1.md:64.1`; also in `nine_gods.md`
+
+### 2026-10-02: hoses that look like fire hoses
+
+About: He was speaking of the look of the flexible hoses.
+
+> like the fire hoses they use
+
+as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/RimMandrake/messy_conduit_phase2_design_2026-10-02.md:493.w1`; also in `cords_pipes_and_hoses.md`
+
+### 2026-10-02: Jawa cables: smooth, black, less shine, never white
+
+About: Option 3 is the Star Wars family of cable styles.
+
+> Jawa is certainly more option 3. Though there should be no white versions and many should be smooth black cables with less shine.
+
+as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/RimMandrake/messy_conduit_design_2026-10-02.md:944.w1`; also in `cords_pipes_and_hoses.md`, `art_and_look.md`
+
+### 2026-10-02: messy conduit: loose, snakey, ropey wires all over the floor
+
+> I normally hate how they make conduit invisible, but now that I think about it, Jawa should celebrate that. I almost want to make it weirder like snakey, ropey loose conduit on the floor. Spawn out a design pass to consider how hard it would be to make MESSY CONDUIT, an alternative mod that would make conduit sprawl all over the floor in loose wirey mess like it does in real life.
+
+as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/RimMandrake/messy_conduit_design_2026-10-02.md:3.w1`; also in `cords_pipes_and_hoses.md`
 
 ### 2026-10-01: these rites belong to the Jawa religion and are unified
 
@@ -552,13 +624,11 @@ About: Said of the rites that need a certain condition, such as darkness.
 
 as the ledger recorded it, on the ticket CONDITION_GATED_RITUALS_MOD_1, 2026-10-01, 11:23 AM PST, `ledger:OWNER:2026-10-01T18:23:48Z@149:ownerSaid`; also in `nine_gods.md`
 
-### 2026-09-30: slaves might need protection from glare, the Jawa do not
+### 2026-09-30: eye protection from the sun, which the Jawa do not need
 
-About: Said of the glare in the Stillsand.
+> the sun protection for the eyes is great for races that need it, but the Jawa won't need it, but the slaves might
 
-> the Jawa won't need it, but the slaves might
-
-as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Stillsand/WORDS:8.0`; also in `biome_stillsand.md`
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_GLARE_BLIND_GOGGLES_1.md:9.w1`; also in `biome_stillsand.md`, `faces_hair_and_clothes.md`
 
 ### 2026-09-26: this is how a Jawa treats kin
 
@@ -580,13 +650,33 @@ as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/validation_wa
 
 as a design page recorded it, 2026-09-25, 1:00 PM PST, `concept:Faces/WORDS:32.0`; also in `faces_hair_and_clothes.md`
 
+### 2026-09-24: Jawa are immune to messes; the others suffer them
+
+> Jawa should be immune from messes. The others just live with it and suffer.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:TheSump/WORDS:12.w1`; also in `biome_the_sump.md`
+
+### 2026-09-06: dig up fungal soil and sell it, while fungal creatures attack
+
+> the Jawas might be able to make money by going and digging up fungal soil and transporting it to settlements, especially moisture farmers. Normally quite a long haul, but the ship can get it done quickly. An early game way to make money... and a fast way to make the fungal creatures attack you when they sense the distress signals emerging from the fungal whole.
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/FUNGAL_SOIL_TRADE_1.md:3.w1`; also in `trade_fuel_and_water.md`, `creatures.md`
+
 ### 2026-09-06: no rogue droid faction; how each people uses droids
 
 About: His ruling that there is no rogue droid faction, ever.
 
 > The Empire will use Droids in their attacks. Stormtroopers + Attack Droids working together (and the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility droids also trying to fight alongside (badly). The Hutts mostly rely on muscle but could easily have some military droids they purchased. Junkers might have one or two atrocious, clumsy droids spewing fire and able to blow themselves up against the enemy or their structures. Many traders will come with protocol droids to help them with communication and trade advantage (there should be real trade advantage to having a protocol droid with you, dangerous not to). Then there's the free droid enclave. They won't raid you unless you're in their territory and have already made them enemies. And of course the Trade Moot loves droids of all kinds and buys/sells them, just like you. I think there should be regular events where various local friendlies come to have you repair or upgrade their droids for profit... it's just what everyone knows Jawa are supposed to do. And there should be real opportunities to use superior or inferior parts, get rid of problematic droids or parts, and otherwise be... Jawa. ... Oh, and there's the wild droids that have gone crazy from being left out in the desert after crashing. And those trapped in the torture chambers of the Hutts for displeasing them.
 
-as a design page recorded it, 2026-09-06, 1:00 PM PST, `concept:Droidworks/WORDS:29.0`; also in `droids.md`, `factions.md`
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `concept:Droidworks/WORDS:29.0`; also in `droids.md`, `factions.md`, `trade_fuel_and_water.md`
+
+### 2026-09-04: kin Jawa want the hunted ship to stay away
+
+About: He gave the words that other Jawa of the planet say to the clan.
+
+> Look, you're kin, but WTF are you doing in that huge ship attracting Empire and Hutt hatred?! Stay away please... unless it's safe right now?
+
+as a design page recorded it, 2026-09-04, 1:00 PM PST, `concept:Factions/WORDS:207.w1`; also in `factions.md`
 
 ### 2026-09-03: who may build droids, and why nobody teaches lightsabers
 
@@ -614,15 +704,23 @@ About: His note on walking into a town.
 
 > The Jawa don't enter the settlements with their massive ship, they walk in from afar... so yes! There can be Imperial guards standing by monitoring the situation, and all of the verbs you just offered should be possible interactions. The locals might even cheer your resistance if you do, or just laugh. No such thing as binary "angry/content" town moods, make it interesting!
 
-as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Inhabited/WORDS:40.0`; also in `factions.md`
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Inhabited/WORDS:40.0`; also in `factions.md`, `the_story.md`
 
-### 2026-09-02: recipes are found by eating things and climbing the tree
+### 2026-09-02: finding recipes, from basic food up a tree, is very Jawa
 
-About: His note on finding recipes: start with basic stuff and progress up the tree by eating what is found.
+About: He was speaking of finding recipes; his words go on: mod into our own version and jettison that mod eventually... it's rather silly anyway (I think there are two of them). Let's take what we need and release them.
 
-> That is SO Jawa!!! Absolutely. Start with basic stuff, and progress up the tree. Ingest the
+> That is SO Jawa!!! Absolutely. Start with basic stuff, and progress up the tree. Ingest the "stuff on a stick
 
-as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:53.0`; also in `trade_fuel_and_water.md`
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:53.w1`; also in `trade_fuel_and_water.md`
+
+### 2026-09-02: the Feastboss is a cool role to explore
+
+About: He was answering the idea of the cook as a performer.
+
+> The Feastboss. Cool role. Explore with me how we might do this. There is a feasting ideologion concept currently in play, but I don't remember being particularly impressed by it. But studying it might be useful.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:51.w1`; also in `trade_fuel_and_water.md`
 
 ### 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
 
@@ -630,11 +728,35 @@ as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:53
 
 as the ledger recorded it, on the ticket TECHPRINT_FACTION_GATING_1, 2026-08-31, 5:44 PM PST, `ledger:events:2026-09-01T00:44:57Z@3438:ownerSaid`; also in `technology_and_arms.md`, `factions.md`, `the_ship.md`
 
+### 2026-08-31: colony visibility sets only hostile threats, the rest follows wealth
+
+About: His ruling on the colony visibility number, which replaces wealth for raids.
+
+> THREAT-SCOPED patching. The global-vs-threat-scoped fork is closed: the Postfix replaces threat points for HOSTILE events only. Quest budgets, herd sizing and friendly arrivals stay on vanilla wealth scaling.
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:infrastructure/state/items/closed/COLONY_VISIBILITY_BUILD_1.md:5.w1`; also in `the_game.md`
+
+### 2026-08-31: Jawa steal enemy traps, sandbags, fences and turrets
+
+About: He was speaking of the trapcraft of the Jawa.
+
+> We can steal their traps rather than setting them off... maybe also their sandbags, anti-tank traps, fences, etc. Yes to turrets, yes to unstable fuel nodes and other unconventional 'trap' nodes.
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/trap_renaissance_spec.md:51.w1`; also in `technology_and_arms.md`
+
 ### 2026-08-30: Jawas love graffiti, of all kinds
 
 > Fully flesh out the graffiti mod now for tremendous application in the Jawa game. Jawas love graffiti. All the various kinds. Go for it!
 
 as the ledger recorded it, on the ticket GRAFFITI_FRAMEWORK_BUILD_1, 2026-08-30, 11:36 PM PST, `ledger:events:2026-08-31T06:36:21Z@3336:ownerSaid`; also in `graffiti.md`
+
+### 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
+
+About: The option he chose for how Jawa see and disarm traps.
+
+> Option C, gene + Ishko layer
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/RIMMANDRAKE_PITS_BUILD_1.md:1.w1`; also in `nine_gods.md`, `technology_and_arms.md`
 
 ### 2026-08-30: the Jawa profit from the traps of others
 
@@ -658,11 +780,47 @@ as a design page recorded it, 2026-08-30, 1:00 PM PST, `doc:design/Jawa/trap_ren
 
 as the ledger recorded it, on the ticket JAWA_TRAP_RENAISSANCE_1, 2026-08-30, 11:08 AM PST, `ledger:events:2026-08-30T18:08:10Z@3165:ownerSaid`; also in `technology_and_arms.md`, `droids.md`
 
+### 2026-08-22: keep the wanderer events, the Jawa will enslave those who come
+
+About: He was speaking of events in which a lone wanderer joins.
+
+> keep them in, it allows the Jawa to show that even in those situations, they will be compelled to enslave the individual.
+
+as a design page recorded it, 2026-08-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/JAWA_SCENARIO_PARTS_1.md:146.w1`; also in `the_game.md`
+
 ### 2026-08-22: field the unused roles where they make sense in the lore
 
 > 6) Field them! We just hadn't got this far yet in the construction. But do audit them all to make sure they are lore sensible (e.g. a Jawa heavy or tribal makes no sense)
 
 as the ledger recorded it, on the ticket ORPHANED_ROLE_KINDS_UNFIELDED_1, 2026-08-22, 10:23 AM PST, `ledger:events:2026-08-22T17:23:44Z@1287:ownerSaid`; also in `factions.md`
+
+### 2026-08-21: no ban on planting, Jawa genes are only bad at farming
+
+> I'm afraid I'm going to disagree with the implementation of the no planting. We should simply add a line that Jawa genetics has a disability toward farming.
+
+as a design page recorded it, 2026-08-21, 1:00 PM PST, `doc:infrastructure/state/items/closed/JAWA_SCENARIO_PARTS_1.md:1.w1`; also in `the_game.md`
+
+### 2026-08-21: Jawa icon eyes glow warm yellow and stare out of sand
+
+About: He was speaking of the Jawa faction icon.
+
+> rather than hollow eyes, could you make them a luminous warm yellow? … even when the brown hood is invisible in the sand, the eyes stare out.
+
+as a design page recorded it, 2026-08-21, 1:00 PM PST, `doc:design/Jawa/art/FACTION_ART_SPEC.md:169.w1`; also in `art_and_look.md`
+
+### 2026-08-15: the eyeling becomes the pet of the starting Jawa clan
+
+About: He was speaking of the animal now named ikee.
+
+> AA_Eyeling MUST be made into a star-wars-style pet for the starting Jawa clan to keep!
+
+as a design page recorded it, 2026-08-15, 1:00 PM PST, `doc:design/Jawa/worldbuilding/SCENARIO_SPEC.md:340.w1`; also in `creatures.md`
+
+### 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map
+
+> The pawns emerge upon the broken gravship after having brought it to life. We may create a custom map with other broken ships in v2, but for v1 it's just a ship on a map ready to go. Fixed pawns. Fixed ship. Fixed map.
+
+as a design page recorded it, 2026-08-14, 1:00 PM PST, `doc:design/Jawa/worldbuilding/SCENARIO_SPEC.md:13.w1`; also in `the_story.md`, `the_ship.md`
 
 ### 2026-08-12: Jawa English is short and clipped, with few articles
 
@@ -945,6 +1103,14 @@ as a design page recorded it, 2026-08-08, 1:00 PM PST, `doc:design/Jawa/mods/req
 > Accept More Slavery Stuff, and look for more slave-focused mods (clothing, items, etc.) since we'll be having them for sure.
 
 as a design page recorded it, 2026-08-06, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:1161.1`; also in `trade_fuel_and_water.md`
+
+### 2026-08-02: Jawa trade a lot, so traders come often
+
+About: The design target for how often traders come.
+
+> trade a LOT
+
+as a design page recorded it, 2026-08-02, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:973.q9`; also in `trade_fuel_and_water.md`
 
 ### date not recorded: salvage is a big, nasty, complex piece of tech
 

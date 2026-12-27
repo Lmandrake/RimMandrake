@@ -1,579 +1,762 @@
 # His own words: Creatures: what is true of all of them
 
-568 messages and card answers of the user, letter for letter, the newest first. `../creatures.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+751 messages and card answers of the user, letter for letter, the newest first. `../creatures.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 578: 2026-12-25: animals wear trails through the Greentide, with dangers on them
-- line 588: 2026-12-25: strong sun kills the small flesh beasts in about a minute
-- line 598: 2026-12-25: the new soorrak flight pictures look great
-- line 604: 2026-12-25: voices A, B and C corrected, with model lines for each
-- line 612: 2026-12-25: floating creatures bob slowly, everywhere, so they read as in the air
-- line 618: 2026-12-25: loves the dhollock: creepy, determined from the water, predictable but tense
-- line 624: 2026-12-25: a dead Gristle's text does not say what a Gristle is
-- line 630: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
-- line 638: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
-- line 644: 2026-12-24: cleanse the snide, oracular, cryptic texts; creatures need plain descriptions
-- line 650: 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
-- line 656: 2026-12-24: the flesh creatures are war children who entered stasis too slowly
-- line 662: 2026-12-24: Anomaly's flesh beasts become weakened versions of the Assailant in ancient dangers
-- line 668: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
-- line 678: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
-- line 686: 2026-12-24: Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs
-- line 692: 2026-12-24: creature texts say what you sense, not what it is
-- line 698: 2026-12-24: why does the Duuma drum loudly if it fears predators
-- line 704: 2026-12-24: the huge creatures look awesome and are a centerpiece
-- line 710: 2026-12-24: creature descriptions: atmosphere first, rules behind the information key
-- line 716: 2026-12-24: Drazzik drums under the sand, yet sits on top
-- line 722: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
-- line 728: 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
-- line 736: 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
-- line 746: 2026-12-23: the pictures of sand swimmers and their attacks are entirely approved
-- line 752: 2026-12-23: signs of a deep sand swimmer show only near your people
-- line 762: 2026-12-23: sand swimmers fight waist-deep or strike and drop, by animal
-- line 772: 2026-12-23: sand swimmers strike differently: the muurrok's sail comes in, others sink
-- line 782: 2026-12-23: work out how sand swimming reads before and after emergence
-- line 788: 2026-12-23: creatures must swim through fine sand as though it were water
-- line 794: 2026-12-23: electric ticks stay tiny, and the swarm sparks and crackles
-- line 804: 2026-12-23: sarlacc stages: the replete Dreamer and the giant, grasping Devourer
-- line 814: 2026-12-23: the four sarlacc names sound odd
-- line 820: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
-- line 830: 2026-12-23: famous homeless beasts each get a lair, the rancor first
-- line 840: 2026-12-23: a brain worm's host works secretly for the hive
-- line 850: 2026-12-23: only a thirsty young sarlacc swallows people
-- line 860: 2026-12-23: sarlacc: build all three rooms and the kill, plus more
-- line 870: 2026-12-23: ground and sky answer digging; the ship can always take off
-- line 880: 2026-12-23: Sump: the visiting giant comes in a later version
-- line 890: 2026-12-23: unsettling watchers wear you down and hold a grudge
-- line 898: 2026-12-23: the puppet of the brain worms works for the hive
-- line 906: 2026-12-23: only a thirsty young sarlacc takes people
-- line 914: 2026-12-23: Sleeping Ice: hunters slowly claw the ship's deck
-- line 924: 2026-12-23: Lantern Deeps: the drinker drains blood; a friend can save you
-- line 934: 2026-12-23: thick hides shrug off damage; a mega giant takes ship guns
-- line 944: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
-- line 954: 2026-12-23: Cuisine: the alien grown in a stomach goes in a tank
-- line 964: 2026-12-23: Cuisine: twelve tank creatures, half known to fans, half ours
-- line 974: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
-- line 984: 2026-12-23: Watchers stay small; their eyes catch the light
-- line 994: 2026-12-23: Watchers warn with a soft sound from the danger's side
-- line 1004: 2026-12-23: unsettling Watchers spoil sleep and hold a grudge, never attack
-- line 1014: 2026-12-22: at lift-off a Watcher takes a tray, stays, or hides aboard
-- line 1024: 2026-12-22: a trusting Watcher shows you things and keeps someone company
-- line 1034: 2026-12-22: no morning or night here; now and then a new Watcher rises
-- line 1044: 2026-12-22: unsettling Watchers look at danger, people in trouble or buried things
-- line 1054: 2026-12-22: Windswept: small animals lie down, house walls are at risk
-- line 1066: 2026-12-22: Contagion: its creatures burst with infection, not acid
-- line 1076: 2026-12-22: Watchers: charm that warns, unsettling in grim biomes, trust in hard ones
-- line 1086: 2026-12-22: bigger bodies resist more wind; items blow by mass, per block
-- line 1096: 2026-12-22: the nine slime animals are approved
-- line 1104: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
-- line 1114: 2026-12-22: Lantern Deeps: a carried light calls the hunter too
-- line 1124: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
-- line 1134: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
-- line 1144: 2026-12-22: Sleeping Ice: hunters under the ice claw the edge of the floor
-- line 1154: 2026-12-22: wuum and gappos share identical mouths; do not make all alike
-- line 1160: 2026-12-22: watchers can learn to trust you
-- line 1168: 2026-12-22: unsettling watchers stand there each day, all facing you
-- line 1176: 2026-12-22: charming watchers warn you before danger
-- line 1184: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
-- line 1194: 2026-12-22: large plants and animals sort so overlaps draw in proper order
-- line 1200: 2026-12-22: Leaning Scrub: no smells carried by the wind
-- line 1210: 2026-12-22: Weeping Stones: eels do not escape the fish pen
-- line 1220: 2026-12-22: Stillsand: the grazer that sheds armor goes
-- line 1230: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
-- line 1246: 2026-12-22: Greentide: no giant ant raids
-- line 1256: 2026-12-22: Blue Desert: no two rites, no red bead feed
-- line 1268: 2026-12-22: Forge: giant neither shoves walls nor wears trails; sky hunter hunts anywhere
-- line 1282: 2026-12-22: work on the mod with the little watcher creatures too
-- line 1288: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
-- line 1304: 2026-12-22: Webwork: no herding beetles through webs, no falling silk that spoils aim
-- line 1316: 2026-12-22: Cracked Lands: no damming animal; talus plant grows explosively in water
-- line 1328: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
-- line 1340: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
-- line 1354: 2026-12-22: Fever Wood: no world anger over captive young
-- line 1364: 2026-12-22: Fever Wood: the whole ant hive and all ant parts go
-- line 1380: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
-- line 1392: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
-- line 1404: 2026-12-21: the Pyrelands pass; harvest camps and the barbslinger work
-- line 1410: 2026-12-20: all four directions of the flying Firehawk look awesome
-- line 1416: 2026-12-20: the Firehawk looks fantastic in live flight
-- line 1422: 2026-12-19: weapons, beasts, humanlikes, droids, mechs and vehicles share the graph
-- line 1434: 2026-12-19: weapon and creature balance: graphs first, then a talk
-- line 1444: 2026-12-19: the weapon numbers stay a draft until creatures are graphed too
-- line 1454: 2026-12-19: weapons and beasts are balanced together: damage, size, health and armor
-- line 1460: 2026-12-15: the Abyssal colo picture is accepted
-- line 1468: 2026-12-14: the digging and felling beasts get their own look, name, home later
-- line 1478: 2026-12-12: spoil from digging and the cost of filling wait for v2.0.0
-- line 1484: 2026-12-12: Iliss front and back: the steep redraw, A
-- line 1494: 2026-12-12: the redrawn Iliss is better and accepted
-- line 1502: 2026-12-12: the new diagonal Iliss picture is accepted
-- line 1510: 2026-12-12: Klorslug, swimming Blarth and Crimson Opee diagonal views accepted
-- line 1518: 2026-12-11: the digging animal's present speed is approved
-- line 1526: 2026-12-11: the special trained action stands last in the Train menu
-- line 1534: 2026-12-11: the digging animal: speed, flatten or lower by one, job interrupts
-- line 1542: 2026-12-11: new Murrin approved; all three Blixus pictures horrible, draw again
-- line 1548: 2026-12-11: Iliss front and back turned more; Crimson Opee, Blarth, Klorslug approved
-- line 1554: 2026-12-06: picture B is the better fire hawk and is accepted
-- line 1560: 2026-12-06: his three answers on the utility creatures
-- line 1568: 2026-12-06: the fire hawk's east view, kept level, is accepted
-- line 1574: 2026-12-06: the female Peko-Peko is accepted, both A and B as variants
-- line 1580: 2026-12-06: the second-round Convor, Peko-Peko and Neebray pictures are accepted
-- line 1586: 2026-12-06: the female Peko-Peko is redrawn
-- line 1592: 2026-12-06: Neebray, Peko-Peko and Convor: canon alien features and a bigger wing beat
-- line 1598: 2026-12-06: the female Beldon uses the male pictures
-- line 1608: 2026-12-06: a giant billowing gas cloud needs no female and male
-- line 1616: 2026-12-06: compare the art to canon; the Convor must be more alien than an owl
-- line 1622: 2026-12-05: one command to a working animal is one drag over an area
-- line 1632: 2026-12-05: utility creatures: powerful working animals, each with a nature
-- line 1642: 2026-12-05: the digging animal by itself digs real pits outside home and mines rock
-- line 1652: 2026-12-05: the first digger and the first tree-feller are two new species of ours
-- line 1662: 2026-12-05: working animals are powerful beasts, a risk when neglected, with plus and minus
-- line 1672: 2026-12-05: the Oddu art is approved
-- line 1678: 2026-12-05: the Hesuun and Tarnn art is approved
-- line 1684: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
-- line 1690: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
-- line 1700: 2026-12-05: the offered Oddu pictures: try again
-- line 1710: 2026-12-05: the offered Hesuun pictures: try again
-- line 1720: 2026-12-04: the picture with the eyes removed is the pick
-- line 1728: 2026-12-04: the brilliant cut is awesome
-- line 1736: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
-- line 1742: 2026-12-02: the proposed mynock, FanbackV_C, Neebray and all the mushrooms are approved
-- line 1750: 2026-12-02: the Heemin gets option A
-- line 1758: 2026-12-02: the Brathek's shift is approved, but it may need to be bigger
-- line 1764: 2026-12-02: an animal that reads badly head-on is turned a little diagonal
-- line 1770: 2026-12-02: he accepts all the redrawn art examples
-- line 1778: 2026-12-02: the fan eel (Vizhik) looks good, with diagonal front and back views
-- line 1784: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
-- line 1792: 2026-12-01: the Heemin gets only its front and back views redrawn
-- line 1800: 2026-12-01: digging in the Blue Desert quarry can release a Horror
-- line 1810: 2026-12-01: the uvak's reskinned wings are accepted
-- line 1818: 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
-- line 1824: 2026-11-28: an interrupted animal drops its order, but works exceptionally well
-- line 1834: 2026-11-28: an animal's order that cannot be done is refused at the click
-- line 1844: 2026-11-28: the ysalamiri gets the whole new painted set from canon
-- line 1854: 2026-11-28: the young Runyip gets the new painted canon set
-- line 1864: 2026-11-28: the womp rat gets the new canon front and back views
-- line 1874: 2026-11-28: elephants and other huge things cannot climb ladders
-- line 1882: 2026-11-28: the canon name is ysalamiri; redraw the set with canon beside it
-- line 1892: 2026-11-28: the young Runyip must follow canon; the offered redraw is so bad
-- line 1902: 2026-11-28: womp rats follow canon: hideous, not at all like terrestrial rats
-- line 1912: 2026-11-28: swimming Blarth: side fine, front too big, back is another creature; redo
-- line 1922: 2026-11-28: Blixus: kept side and new front are liked; the swimming redraw is hated
-- line 1932: 2026-11-28: the Gorg gets a new back view, seen from behind
-- line 1942: 2026-11-28: the Candler gets a new back view without eye stalks
-- line 1952: 2026-11-28: the Aveluthia gets a new back view without eyes
-- line 1962: 2026-11-28: the Crimson Opee gets the new front view; its back view is redrawn
-- line 1972: 2026-11-28: the young Harvester Beetle gets new front and back views, its painted side stays
-- line 1982: 2026-11-28: the Blixus gets new front and back views; he later took back the back view
-- line 1992: 2026-11-28: the Skinflap passes with its crazy butterfly flight and no size jump
-- line 1998: 2026-11-28: flyers that fly at their baby's size are clearly an error
-- line 2004: 2026-11-28: utility creatures start with two animals, one digs and one cuts trees
-- line 2014: 2026-11-28: droid work orders belong to the droid mod; utility creatures are animals only
-- line 2024: 2026-11-28: animals leave marks or real holes away from home, by species; they also mine
-- line 2034: 2026-11-27: a utility creature takes one click for one job
-- line 2044: 2026-11-27: animals dig with their own bodies and training directs them; droids use modules
-- line 2054: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
-- line 2066: 2026-11-27: the desiccated creature bodies look good and pass
-- line 2074: 2026-11-27: Heemin, Vizhik, Murrin, Vhakk and Tarruq get new front and back views, sides stay
-- line 2084: 2026-11-27: east-facing creature pictures are often much larger than north or south
-- line 2092: 2026-11-27: the Skinflap should fly like a chaotic butterfly, at its walking size
-- line 2098: 2026-11-26: creatures dash across hot ground from one shade patch to the next
-- line 2106: 2026-11-26: he still likes utility creatures and the shared work spot
-- line 2112: 2026-11-24: all the art of the Pyrelands creatures is approved
-- line 2118: 2026-11-24: the Firehawk flies and passes; slow fire now, more aggressive fire next version
-- line 2124: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
-- line 2132: 2026-11-24: he sees no massive animal grazing in the Pyrelands
-- line 2138: 2026-11-23: option S is superior and is the pick
-- line 2146: 2026-11-23: install the Firehawk; the flamefang's bite danger is accepted
-- line 2152: 2026-11-23: melee across a pit's edge works only for one that could climb
-- line 2158: 2026-11-23: option B for the ullai, and no more effort on it
-- line 2164: 2026-11-22: the ullai gets a thin outline
-- line 2172: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
-- line 2180: 2026-11-22: one flamefang bite is survivable, two can kill
-- line 2190: 2026-11-22: look at the ullai in the game before any redraw
-- line 2198: 2026-11-19: wrongly sized facings may be refused; those animals were simply unwanted
-- line 2206: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
-- line 2214: 2026-11-17: his picks among the creature pictures were style decisions
-- line 2222: 2026-11-17: size was not why he purged the Peeper picture
-- line 2230: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version
-- line 2240: 2026-11-16: Leaning Scrub animals appear naturally and each one's trick really works
-- line 2250: 2026-11-16: animals rub the sweetline trees because it heals parasites and disease
-- line 2260: 2026-11-15: the giant must be big enough for its claim, with new art
-- line 2268: 2026-11-15: the furnace-beast stays twice any other animal: body size 9 or more
-- line 2278: 2026-11-14: a titan breaks what it walks through and leaves remains; crowd undecided
-- line 2288: 2026-11-14: the flier art is all accepted
-- line 2296: 2026-11-14: ullai herds may cross the player's map
-- line 2306: 2026-11-14: the fire-hawk keeps carrying its twig anywhere on the map
-- line 2316: 2026-11-13: no Thrumbo belongs in the game, and its image is hideous
-- line 2322: 2026-11-13: the crestfeather is named for the Firehawk, not the Emberhawk
-- line 2330: 2026-11-13: a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk
-- line 2336: 2026-11-13: a letter tells of the Firehawk's embers when first seen
-- line 2344: 2026-11-13: the Firehawk's unlimited reach gives a reason to hunt it
-- line 2352: 2026-11-13: the Firehawk carries its ember anywhere on the map, to largest fuel
-- line 2360: 2026-11-13: the Firehawk only spreads fire, and carries embers three times farther
-- line 2368: 2026-11-13: a full season on the Pyre: it wants to burn
-- line 2376: 2026-11-13: the furnace-beast banking heat means its warmth and sleep ignition
-- line 2386: 2026-11-13: a titan's crossing breaks walls, trees and crates
-- line 2396: 2026-11-13: a dead titan draws a crowd of three within one day
-- line 2406: 2026-11-12: a dinosaur in the pit; items hang out and cast strange shadows
-- line 2412: 2026-11-12: a drained lake shows mud, dying plants, stranded fish and angry beasts
-- line 2420: 2026-11-11: a titan harvest is an expedition that leaves plenty for tomorrow
-- line 2430: 2026-11-11: each faction claims a titan carcass its own way, visibly
-- line 2440: 2026-11-11: a titan keeps its side and breaks through the wall
-- line 2450: 2026-11-11: people fenced off a titan's remains act by their faction
-- line 2458: 2026-11-11: tremors warn of a titan two hours ahead
-- line 2466: 2026-11-11: first a titan's destructive crossing, then the crowd at its remains
-- line 2476: 2026-11-11: huge plants and titans are two promises, not one
-- line 2486: 2026-11-10: use the existing animal tools, no new screens
-- line 2494: 2026-11-10: Webwork: prepared escape route, major windfall, existing packs for giant kills
-- line 2502: 2026-11-10: shortcuts anger the Hum and open guardian chambers; living bolts gather
-- line 2510: 2026-11-10: night ice: crossing leads, beasts seek warmth, rescue in pocket map
-- line 2518: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
-- line 2526: 2026-11-10: branch routes and tentacles shape life; only pool poison stops young
-- line 2534: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
-- line 2542: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
-- line 2552: 2026-11-10: from the tar beast you save people and chosen goods
-- line 2562: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
-- line 2572: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
-- line 2580: 2026-11-10: the sheltering crab must leave a usable exit and water
-- line 2588: 2026-11-10: the walking oasis spares only buildings and built floors
-- line 2596: 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
-- line 2604: 2026-11-10: pen animals are cared for automatically and harvested only on orders
-- line 2610: 2026-11-10: giants find the fire lighter by witness and trail
-- line 2618: 2026-11-08: large southern animals and objects draw over northern ones, everywhere
-- line 2624: 2026-11-08: the Pyrelands animals look good and all facings work
-- line 2630: 2026-11-08: the Firehawk and the Porg are done as flyers
-- line 2636: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
-- line 2642: 2026-11-08: furnace beast heats with no cap and ignites grass it sleeps in
-- line 2652: 2026-11-07: every Pyrelands map is topped up to eight ashwallows
-- line 2662: 2026-11-07: FireHawk flight: no second still wing, steady eyes, no torn wings
-- line 2668: 2026-11-06: modern style is not bright red; silt trap looks swapped
-- line 2674: 2026-11-03: drop 42 ported creatures and cancel the Thrumbungus
-- line 2680: 2026-11-03: ported creatures may go; we make our own just fine
-- line 2686: 2026-11-03: the Thrumbungus art and description do not feel like ours
-- line 2692: 2026-11-03: look for creatures whose facing art is not wired up
-- line 2698: 2026-11-03: titan meat rots no faster than normal meat
-- line 2704: 2026-11-03: titan stomps across the map, then its carcass draws scavengers
-- line 2710: 2026-11-03: unclear how carcass scavengers relate to a new titan; titan looks ridiculous
-- line 2716: 2026-11-03: the titan looks cartoonish and unlike our modern art
-- line 2724: 2026-11-02: six creature looks ruled against the Star Wars wiki
-- line 2732: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
-- line 2738: 2026-11-01: Natives of every Baroque Biome drink their own water
-- line 2744: 2026-11-01: Alien macro life does live in the boil of the Scald
-- line 2750: 2026-10-31: The Barbslinger must have two tails
-- line 2758: 2026-10-31: Firewasp: no yellow-black wasp pictures, use the brown scaly one and let it fly
-- line 2764: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
-- line 2770: 2026-10-31: The Shiro is redrawn, the six others stay
-- line 2776: 2026-10-26: The new Muttavaq picture is much better than the white one
-- line 2784: 2026-10-26: The Rollbug takes any corpse in reach
-- line 2790: 2026-10-26: The Thornhold stands its ground at its den
-- line 2796: 2026-10-26: The Shirrel truly glides, as a flyer
-- line 2802: 2026-10-26: Only big fish drop fishskin
-- line 2808: 2026-10-25: Later idea: utility creatures that dig pits and cut trees on command
-- line 2814: 2026-10-25: No digging without a shovel, for raiders too
-- line 2820: 2026-10-24: Show the Surrik hunkered down, without terrain around it
-- line 2826: 2026-10-24: Fleshsops are weapon systems, not sad zombies
-- line 2834: 2026-10-24: Excretor gets a new picture, more alien than in Star Wars
-- line 2840: 2026-10-24: Tellurox kept outside Star Wars, its lore removed
-- line 2846: 2026-10-24: Vexxiss: D is the main look, E a variant
-- line 2852: 2026-10-24: Alpha Animals creatures such as Durrok, Mullgoth and Vurra leave Star Wars
-- line 2858: 2026-10-24: Shrink pictures by redrawing, or they will be mutilated
-- line 2864: 2026-10-24: Suush picture to be shrunk by redrawing, not by a filter
-- line 2870: 2026-10-24: Move the Chikka out of the Star Wars creatures now
-- line 2876: 2026-10-24: Vexxiss pictures D and E accepted in higher resolution
-- line 2884: 2026-10-24: Both at the bigger size with fitting resolution
-- line 2892: 2026-10-24: TunnelSnake and Vurra pictures shrunk to the size rule
-- line 2898: 2026-10-24: The Danglemaw sits in a tree or support and does not move
-- line 2906: 2026-10-24: Make a new creature from the third Scaldhide picture
-- line 2914: 2026-10-24: The Zhool'Iza, a new creature a third the size of the Zhool
-- line 2922: 2026-10-24: Surrik pictures made smaller, to 256
-- line 2928: 2026-10-24: The Chikka is not a Star Wars creature
-- line 2936: 2026-10-23: who can climb ladders; raiders chop wood for them; a prison ladder left down is an open door
-- line 2942: 2026-10-23: the uvak's south flap reads as paddling, not as lift
-- line 2948: 2026-10-22: the next hwelgrue may claim a swallowed core whose carrier has left
-- line 2954: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
-- line 2960: 2026-10-22: the Rust Cathedral roaches are cut
-- line 2966: 2026-10-22: the dustveil flies, is grown of fungus and comes from no laboratory
-- line 2972: 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
-- line 2978: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs
-- line 2984: 2026-10-21: giants pass through nearly every biome, sea giants only in seas, calves welcome
-- line 2992: 2026-10-20: the uvak's red wings are recoloured to canon
-- line 2998: 2026-10-20: a flier's body stays still while its wings flap
-- line 3004: 2026-10-20: The uvak picture has odd borrowed art stuffed in
-- line 3012: 2026-10-20: flying, jumping and floating creatures cross into and out of pits
-- line 3020: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
-- line 3028: 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
-- line 3036: 2026-10-19: animals of other mods that we have not made are cut from the biomes
-- line 3042: 2026-10-18: huge creatures break thin walls, step over narrow trenches and squeeze through slowly
-- line 3050: 2026-10-18: all his picked dragonsnake variants become one creature's random looks
-- line 3056: 2026-10-18: the white dragonsnake is the Albino; the canon one gets colourful variants
-- line 3062: 2026-10-18: huge creatures walk through thin walls and squeeze through gaps of half their width
-- line 3068: 2026-10-18: the item for a one-biome-per-animal rule is dropped
-- line 3074: 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
-- line 3080: 2026-10-17: the Abyss is the Crags he meant
-- line 3088: 2026-10-17: taozin grub brine in cooking helps both mood and break resistance
-- line 3094: 2026-10-17: adult taozins are wild only, never kept by a colony
-- line 3100: 2026-10-17: the taozin nest is a map feature with a guarding adult
-- line 3106: 2026-10-17: the taozin becomes two creatures; the existing art is unacceptable
-- line 3114: 2026-10-17: two official dragonsnakes: an albino one and the canon one
-- line 3120: 2026-10-16: all animals get thirsty and drink from terrain
-- line 3126: 2026-10-16: each species gets its own dried corpse picture
-- line 3132: 2026-10-16: death on shrinking is the price of the swell
-- line 3140: 2026-10-16: only attacks make the Dhoggur swell, not rain or fire
-- line 3146: 2026-10-16: the angry picture must be very scary
-- line 3154: 2026-10-16: a placid Dhoggur swells threefold and spews fire when angered
-- line 3160: 2026-10-16: it swells only when hurt, to triple size, once a day
-- line 3168: 2026-10-16: a bizarre creature snuffles and digs at fresh volcanic minerals
-- line 3176: 2026-10-16: the Dhoggur joins the Forge, the Jobbosh is not alien enough
-- line 3182: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
-- line 3188: 2026-10-16: a few shared packs for all pack animals
-- line 3194: 2026-10-16: front and back pictures are redrawn to match the side
-- line 3200: 2026-10-16: creatures that look bigger from the front are rescaled
-- line 3206: 2026-10-16: wonderfully grotesque; it joins the Warscar with a new name
-- line 3214: 2026-10-16: an old version of a Rot creature, ridiculous from the south
-- line 3222: 2026-10-16: the new name is Sikka Sikka
-- line 3230: 2026-10-16: it is dropped from the game
-- line 3238: 2026-10-15: the pit is superb, but such pits get much bigger
-- line 3246: 2026-10-15: pictures B, C and D are all used as variants
-- line 3254: 2026-10-15: the Fleet Flier must be much more alien, less a bird
-- line 3260: 2026-10-15: some beasts are larger from front than from the side
-- line 3266: 2026-10-15: the Aiwha is retired, too much trouble
-- line 3272: 2026-10-15: the ripple hides with a faint shimmer
-- line 3280: 2026-10-15: The fire-hawk from behind looks grotesquely wingless
-- line 3288: 2026-10-15: the Contagion's zhool is rebuilt in our own code
-- line 3296: 2026-10-15: he reverses: the furnace beast does not warm the caravan
-- line 3302: 2026-10-15: a charged furnace beast slowly warms its caravan
-- line 3308: 2026-10-15: a small sign shows who is warmed by the furnace beast
-- line 3314: 2026-10-15: the Aiwha should be about 10 cells wide, its face bad
-- line 3320: 2026-10-14: a wider canvas for the wingspan of the Aiwha
-- line 3326: 2026-10-14: the male scurrier gets a new picture
-- line 3332: 2026-10-14: the snoruuk gets picture B
-- line 3338: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
-- line 3344: 2026-10-12: the rising sekkulaath changes only its region, permanently
-- line 3350: 2026-10-12: creature height against relative depth decides who is trapped
-- line 3358: 2026-10-11: The skorra is cut from one place, not from the game
-- line 3366: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
-- line 3374: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
-- line 3382: 2026-10-10: the Fever Wood horror stays a mystery for most of the game
-- line 3390: 2026-10-10: they steal everything, and there are also stealing raids
-- line 3398: 2026-10-09: the megatardi gets new art, a new name and description
-- line 3406: 2026-10-09: the kroffa was never a Star Wars creature
-- line 3414: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 3422: 2026-10-09: the bat faced Mynock with red eyes is not canon
-- line 3428: 2026-10-08: male and female art for every herd animal
-- line 3436: 2026-10-08: the silk moth is ours and is named Liliana
-- line 3444: 2026-10-08: watchers cannot be flushed, die easily, remains are sad
-- line 3450: 2026-10-08: the Contagion gets another creature
-- line 3458: 2026-10-08: the Grey Sea gets its own watcher that hides in place
-- line 3466: 2026-10-08: it is called Watcher, only here, and is very shy
-- line 3474: 2026-10-08: a watcher like a camera stalk that pulls away
-- line 3480: 2026-10-08: on ground and water, with their little holes in the art
-- line 3488: 2026-10-08: a watcher lives in all biomes
-- line 3496: 2026-10-08: realistic, not the cartoon versions
-- line 3504: 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
-- line 3510: 2026-10-06: the ulkhoss is dropped
-- line 3518: 2026-10-05: The living bolt is a tiny button that flits on walls
-- line 3526: 2026-10-05: The earlier ikee art was liked and must not change
-- line 3534: 2026-10-04: The other vozzik goes into the Warscar
-- line 3542: 2026-10-04: One vozzik moves to the Rust Cathedral
-- line 3550: 2026-10-04: The false vapaad moves to the Propane Lakes
-- line 3558: 2026-10-04: the truffle mole moves to the biome with the Fuzz
-- line 3566: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
-- line 3574: 2026-10-02: capture it for the Hutts, or keep it free with farmers
-- line 3582: 2026-10-02: the mee and the faa go to the Twilight Sea
-- line 3590: 2026-10-02: hybrids are made of our own creatures, not Earth animals
-- line 3596: 2026-10-02: the thing inside the giant upgrades your ship's range
-- line 3604: 2026-10-02: a huge slow maggot with an old ship pinging inside
-- line 3610: 2026-10-02: a pit must be as wide as the creature it holds
-- line 3616: 2026-10-02: solvent thrown into the pit wakes the beast in rage
-- line 3624: 2026-10-01: all seven become hydrocarbon life; yolk is now galuush
-- line 3632: 2026-10-01: a living mining suit with a skeleton inside, to befriend
-- line 3638: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
-- line 3646: 2026-10-01: the name Drokattak for a beast
-- line 3654: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
-- line 3662: 2026-10-01: a great bone on the ship lets the beast egg bond
-- line 3670: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
-- line 3678: 2026-10-01: the free version gets a creature of our own
-- line 3686: 2026-10-01: two Abyss beasts get new art and names, no donor
-- line 3694: 2026-09-30: these creatures lurk just under the Fine Sand
-- line 3702: 2026-09-30: creatures that sit, watch, poke out and jerk away
-- line 3708: 2026-09-30: the Middenshell can make something 20 wide
-- line 3716: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
-- line 3724: 2026-09-29: the Gripper steals and always carries something
-- line 3730: 2026-09-28: Too many exploding giant beasts
-- line 3738: 2026-09-28: ugly warty animals tough enough to live on waste
-- line 3744: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
-- line 3750: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
-- line 3756: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
-- line 3762: 2026-09-27: the Stillsand roster needs more
-- line 3770: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
-- line 3776: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
-- line 3784: 2026-09-27: the dead sarlacc's guts can blow up the lake
-- line 3792: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
-- line 3800: 2026-09-25: dianoga are just that hard to take, not special
-- line 3808: 2026-09-25: seeker, digger, dreamer, devourer
-- line 3816: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
-- line 3822: 2026-09-25: the shulla vanishes and flickers as he zooms
-- line 3828: 2026-09-24: the barbslinger's claws must match in the south and side views
-- line 3834: 2026-09-24: No vanilla beasts in the Utinni scenario; we make our own
-- line 3840: 2026-09-24: Yes to visitors standing on a slime map from the start
-- line 3848: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 3854: 2026-09-24: each fishing water holds at least seven varied catches that make sense
-- line 3862: 2026-09-24: the pools hold nasty active fish and doubtful alien beasts
-- line 3868: 2026-09-24: animals punish anyone who fights near the water
-- line 3874: 2026-09-23: the young Sekkulaath in tanks are imprisoned, not farmed
-- line 3882: 2026-09-23: the tentacles act like different species but are one being
-- line 3890: 2026-09-23: the Fever Wood horror is named Sekkulaath
-- line 3898: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
-- line 3904: 2026-09-23: too big for the screen; it can be driven off, never killed
-- line 3912: 2026-09-23: our own tentacled horror, a Dianoga when Utinni is active
-- line 3920: 2026-09-22: tiny wasps boil out of hives and their stings add up
-- line 3926: 2026-09-22: some animals are hostile plants that move
-- line 3932: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
-- line 3938: 2026-09-21: scrapnest birds steal stored items in flocks, and the game warns you
-- line 3946: 2026-09-20: A creature that gets larger as it eats
-- line 3954: 2026-09-20: cut the six plain cave animals from the Rot
-- line 3962: 2026-09-20: lost beast abilities such as steel eating are rebuilt by us
-- line 3970: 2026-09-20: all desert creatures stay, as our own version with our own art
-- line 3976: 2026-09-20: beasts outside canon get new names in Star Wars style
-- line 3982: 2026-09-20: half of the animals are small
-- line 3990: 2026-09-20: the mycoid colossus keeps the same size when it turns north
-- line 3998: 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
-- line 4004: 2026-09-18: the verdicts on the Lantern Deeps animals are accepted
-- line 4012: 2026-09-18: the new orray art is far better, but south view too fat
-- line 4018: 2026-09-18: the antelope picture is accepted
-- line 4026: 2026-09-17: the fish list: six of ours replace four, nicknames stay, LungerFry added
-- line 4032: 2026-09-17: gizka breed crazily everywhere in the world
-- line 4038: 2026-09-17: the barbslinger is a yellowish domed scorpion that shoots two tail javelins
-- line 4044: 2026-09-17: the new iriaz art is locked in
-- line 4050: 2026-09-16: bolotaur too cartoonish, gualaar and fulgurite to be redone
-- line 4056: 2026-09-16: the boomsnake becomes the venomous Flamefang
-- line 4064: 2026-09-14: The bolotaur is liked and done
-- line 4072: 2026-09-14: yes to the gizka
-- line 4080: 2026-09-14: every ecosystem has many more small critters than large ones
-- line 4086: 2026-09-14: the barbslinger is a domed scorpion with a split double tail
-- line 4094: 2026-09-14: no cartoonish art; the present hawk is better than the new one
-- line 4100: 2026-09-14: the mantis is camouflaged among our plants, not radiant red
-- line 4106: 2026-09-14: the iriaz needs new art
-- line 4112: 2026-09-14: the male nuna needs new art
-- line 4118: 2026-09-14: creatures must look the way they walk
-- line 4126: 2026-09-14: absolutely no boomalopes
-- line 4132: 2026-09-14: the razorjack is camouflaged in yellow-gold grass, not a lava beast
-- line 4138: 2026-09-14: the new pictures of the Pyrelands creatures are accepted
-- line 4146: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
-- line 4154: 2026-09-11: the sarlacc design is accepted; the young swimmer follows the Devourer
-- line 4160: 2026-09-11: vermin can spawn from wreckage
-- line 4166: 2026-09-11: Star Wars names stay true, other creatures become aliens with thick outlines
-- line 4172: 2026-09-11: art and description tell which beast is scary and which harmless
-- line 4180: 2026-09-11: the brain worm never makes corpse-walkers
-- line 4188: 2026-09-11: seven animals of a donor mod are cut, the mod retired
-- line 4196: 2026-09-10: Nightside beasts such as the wampa come only as visitors
-- line 4204: 2026-09-10: only the bug factions control bugs, so infestations do not break
-- line 4212: 2026-09-10: little gear-like creatures dance in the Rust Cathedral
-- line 4218: 2026-09-10: the behemoth is a huge pack animal of traders
-- line 4226: 2026-09-10: the bearded troll is a half-sentient guardian of the Wildsteam
-- line 4234: 2026-09-10: nexu are combat pets of the Wildsteam
-- line 4242: 2026-09-10: the blurrg lives in Moisture Farmers territory and is domesticated
-- line 4250: 2026-09-10: the explosive boom creatures are cut as ridiculous
-- line 4256: 2026-09-10: one big fleshy boom creature with explosive sacks in the Assailant dungeon
-- line 4262: 2026-09-10: a plethora of different fish and sea creatures for each biome
-- line 4268: 2026-09-09: A titan never walks under a mountain roof
-- line 4276: 2026-09-09: A titan smashes through anything built
-- line 4284: 2026-09-09: Titans destroy thin roofs and smash built things
-- line 4290: 2026-09-09: giant creatures are truly giant and wreck what they pass
-- line 4296: 2026-09-08: Eggs that hatch at you when you come near
-- line 4302: 2026-09-07: the Fever Wood horror emerges only for the plot
-- line 4310: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
-- line 4318: 2026-09-06: Fish must be thought about in every fitting biome
-- line 4324: 2026-09-06: the Burners are stronger here and their fire is almost required
-- line 4332: 2026-09-06: no more reskins of terrestrial animals; Revenant and Atispec dropped
-- line 4338: 2026-09-05: their sandworm and ours are compared side by side
-- line 4344: 2026-09-03: bring back only the dark creatures
-- line 4352: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
-- line 4358: 2026-09-02: the sea monsters look great
-- line 4364: 2026-09-02: Many sarlaccs, the truly huge ones semi-permanent
-- line 4370: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
-- line 4376: 2026-09-02: a guest eats a live creature and it honours the Hutt
-- line 4384: 2026-09-02: the sarlacc's roots reach the caverns
-- line 4392: 2026-09-02: what the sarlacc casts out is sarlacc pearls
-- line 4400: 2026-09-02: returning from inside the sarlacc changes you for ever
-- line 4408: 2026-09-02: throwing evidence to the sarlacc is a rite of offering
-- line 4416: 2026-09-01: take over all the sounds of the creatures
-- line 4422: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
-- line 4428: 2026-09-01: livestock changed in its genes by the Helix
-- line 4436: 2026-09-01: the chosen looks of onnik, karrask and moornak
-- line 4442: 2026-09-01: the Forsaken Crags are the dark biomes of the night
-- line 4448: 2026-09-01: only the chosen animals live in each biome
-- line 4456: 2026-09-01: the danger of the moornak is fully hidden
-- line 4464: 2026-08-31: keep every sea monster, each as its own creature
-- line 4470: 2026-08-31: the pit traps follow the new sizes of the beasts
-- line 4478: 2026-08-31: danger matches size: a bull kills without intending to
-- line 4486: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
-- line 4492: 2026-08-30: Star Wars is legendary for huge beasts and alien life
-- line 4498: 2026-08-30: we simply must fill the seas
-- line 4504: 2026-08-30: body size should track the size you see
-- line 4510: 2026-08-30: beasts are as lethal as their size suggests
-- line 4516: 2026-08-30: the masses of our beasts do not sound right
-- line 4524: 2026-08-24: scale all attributes of a creature along with its body size
-- line 4532: 2026-08-23: no fake body sizes for the Star Wars peoples
-- line 4538: 2026-08-23: the terrestrial animals should already be gone
-- line 4544: 2026-08-23: droid raids work again, and only pure Star Wars peoples
-- line 4550: 2026-08-23: funny, lore-true Star Wars names for pets
-- line 4556: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
-- line 4562: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest
-- line 4568: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons
-- line 4574: 2026-08-15: no talking, sapient animals; the mod goes
-- line 4582: 2026-08-15: the Grimstone beasts are not worth it, low quality
-- line 4590: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 4596: 2026-08-13: the fantasy monsters are primitive, off-genre and poorly made
-- line 4604: 2026-08-12: a boring new map becomes amazing and fascinating to explore
-- line 4612: 2026-08-11: how milk and fur grow with body size
-- line 4620: 2026-08-11: how bones and leather grow with body size
-- line 4628: 2026-08-11: huge animals give absurd amounts of meat
-- line 4634: 2026-08-11: leather carries the traits of the creature it came from
-- line 4640: 2026-08-11: strange leathers; powered armour stops blows, but fears heat
-- line 4646: 2026-08-10: animals range from tiny to truly vast and terrifying
-- line 4658: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
-- line 4668: 2026-08-04: hives of spiders and insects, made richer
-- line 4676: 2026-08-04: he looks for huge monsters, a Sarlacc and a Bantha
-- line 4682: 2026-08-04: giant animals are wanted
-- line 4688: date not recorded: The niim: picture B here, the old one for elsewhere
-- line 4696: date not recorded: No more creatures are to be turned out of biomes now
-- line 4704: date not recorded: The giant krayt dragon stays just as it is
-- line 4712: date not recorded: The porter tentacle is more slender and delicate than others
-- line 4720: date not recorded: Some birds of the Fever Wood steal items
-- line 4728: date not recorded: The gorg: two legs, webbed and clawed feet, long tongue
-- line 4736: date not recorded: Make our own versions, with other similar functions
-- line 4744: date not recorded: The great slime swallows pawns of nearly any size whole
-- line 4752: date not recorded: The megapleura is liked, but without eyes
-- line 4760: date not recorded: Pitch black hide with four glowing yellow eyes
-- line 4768: date not recorded: The gallowroot wakes when its neighbours wake
-- line 4776: date not recorded: The gallowroot gives itself away by a leaf twitch
-- line 4784: date not recorded: The gallowroot waits, rooted and still
-- line 4792: date not recorded: Some ship vermin live inside, some outside in vacuum
-- line 4800: date not recorded: Creatures that arrive with wreckage from space
-- line 4808: date not recorded: A white lab rat falls from a ship
-- line 4816: date not recorded: The wyyyschokk must show the cross on its abdomen
-- line 4824: date not recorded: Living bolts dance in strange patterns for no reason
-- line 4832: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 4840: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 4848: date not recorded: the loomu sits in water and sings out what it hears
-- line 4856: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 4864: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 4872: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 4880: date not recorded: the vhakk: low water lurker, flounder crossed with badger
-- line 4888: date not recorded: the young grow in the water and then migrate
-- line 4896: date not recorded: the living bolt looks like a part one picks up and moves away
-- line 4904: date not recorded: the sky eel is an electrostatic flyer over the propane lakes
-- line 4912: date not recorded: the thrumbungus is multi-hued and partly digests itself
-- line 4920: date not recorded: the great devourer is a wandering relative of the Sarlacc
-- line 4928: date not recorded: a creature with a shell of waste, twenty cells wide
-- line 4936: date not recorded: invisible hunters are wanted in the Warscar
-- line 4944: date not recorded: animals like to scratch themselves on the sweetline tree
-- line 4952: date not recorded: each bird of the Fever Wood makes its own noise
-- line 4960: date not recorded: weird fish live in the Abyss pools
+- line 761: 2026-12-25: animals wear trails through the Greentide, with dangers on them
+- line 771: 2026-12-25: strong sun kills the small flesh beasts in about a minute
+- line 781: 2026-12-25: the new soorrak flight pictures look great
+- line 787: 2026-12-25: voices A, B and C corrected, with model lines for each
+- line 795: 2026-12-25: floating creatures bob slowly, everywhere, so they read as in the air
+- line 801: 2026-12-25: loves the dhollock: creepy, determined from the water, predictable but tense
+- line 807: 2026-12-25: a dead Gristle's text does not say what a Gristle is
+- line 813: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
+- line 821: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
+- line 827: 2026-12-24: cleanse the snide, oracular, cryptic texts; creatures need plain descriptions
+- line 833: 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
+- line 839: 2026-12-24: the flesh creatures are war children who entered stasis too slowly
+- line 845: 2026-12-24: Anomaly's flesh beasts become weakened versions of the Assailant in ancient dangers
+- line 851: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
+- line 861: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+- line 869: 2026-12-24: Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs
+- line 875: 2026-12-24: creature texts say what you sense, not what it is
+- line 881: 2026-12-24: why does the Duuma drum loudly if it fears predators
+- line 887: 2026-12-24: the huge creatures look awesome and are a centerpiece
+- line 893: 2026-12-24: creature descriptions: atmosphere first, rules behind the information key
+- line 899: 2026-12-24: Drazzik drums under the sand, yet sits on top
+- line 905: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
+- line 911: 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
+- line 919: 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
+- line 929: 2026-12-23: the pictures of sand swimmers and their attacks are entirely approved
+- line 935: 2026-12-23: signs of a deep sand swimmer show only near your people
+- line 945: 2026-12-23: sand swimmers fight waist-deep or strike and drop, by animal
+- line 955: 2026-12-23: sand swimmers strike differently: the muurrok's sail comes in, others sink
+- line 965: 2026-12-23: work out how sand swimming reads before and after emergence
+- line 971: 2026-12-23: creatures must swim through fine sand as though it were water
+- line 977: 2026-12-23: electric ticks stay tiny, and the swarm sparks and crackles
+- line 987: 2026-12-23: sarlacc stages: the replete Dreamer and the giant, grasping Devourer
+- line 997: 2026-12-23: the four sarlacc names sound odd
+- line 1003: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
+- line 1013: 2026-12-23: famous homeless beasts each get a lair, the rancor first
+- line 1023: 2026-12-23: a brain worm's host works secretly for the hive
+- line 1033: 2026-12-23: only a thirsty young sarlacc swallows people
+- line 1043: 2026-12-23: sarlacc: build all three rooms and the kill, plus more
+- line 1053: 2026-12-23: ground and sky answer digging; the ship can always take off
+- line 1063: 2026-12-23: Sump: the visiting giant comes in a later version
+- line 1073: 2026-12-23: unsettling watchers wear you down and hold a grudge
+- line 1081: 2026-12-23: the puppet of the brain worms works for the hive
+- line 1089: 2026-12-23: only a thirsty young sarlacc takes people
+- line 1097: 2026-12-23: Sleeping Ice: hunters slowly claw the ship's deck
+- line 1107: 2026-12-23: Lantern Deeps: the drinker drains blood; a friend can save you
+- line 1117: 2026-12-23: thick hides shrug off damage; a mega giant takes ship guns
+- line 1127: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
+- line 1137: 2026-12-23: Cuisine: the alien grown in a stomach goes in a tank
+- line 1147: 2026-12-23: Cuisine: twelve tank creatures, half known to fans, half ours
+- line 1157: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
+- line 1167: 2026-12-23: Watchers stay small; their eyes catch the light
+- line 1177: 2026-12-23: Watchers warn with a soft sound from the danger's side
+- line 1187: 2026-12-23: unsettling Watchers spoil sleep and hold a grudge, never attack
+- line 1197: 2026-12-22: at lift-off a Watcher takes a tray, stays, or hides aboard
+- line 1207: 2026-12-22: a trusting Watcher shows you things and keeps someone company
+- line 1217: 2026-12-22: no morning or night here; now and then a new Watcher rises
+- line 1227: 2026-12-22: unsettling Watchers look at danger, people in trouble or buried things
+- line 1237: 2026-12-22: Windswept: small animals lie down, house walls are at risk
+- line 1249: 2026-12-22: Contagion: its creatures burst with infection, not acid
+- line 1259: 2026-12-22: Watchers: charm that warns, unsettling in grim biomes, trust in hard ones
+- line 1269: 2026-12-22: bigger bodies resist more wind; items blow by mass, per block
+- line 1279: 2026-12-22: the nine slime animals are approved
+- line 1287: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
+- line 1297: 2026-12-22: Lantern Deeps: a carried light calls the hunter too
+- line 1307: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
+- line 1317: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
+- line 1327: 2026-12-22: Sleeping Ice: hunters under the ice claw the edge of the floor
+- line 1337: 2026-12-22: wuum and gappos share identical mouths; do not make all alike
+- line 1343: 2026-12-22: watchers can learn to trust you
+- line 1351: 2026-12-22: unsettling watchers stand there each day, all facing you
+- line 1359: 2026-12-22: charming watchers warn you before danger
+- line 1367: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
+- line 1377: 2026-12-22: large plants and animals sort so overlaps draw in proper order
+- line 1383: 2026-12-22: Leaning Scrub: no smells carried by the wind
+- line 1393: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 1403: 2026-12-22: Stillsand: the grazer that sheds armor goes
+- line 1413: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
+- line 1429: 2026-12-22: Greentide: no giant ant raids
+- line 1439: 2026-12-22: Blue Desert: no two rites, no red bead feed
+- line 1451: 2026-12-22: Forge: giant neither shoves walls nor wears trails; sky hunter hunts anywhere
+- line 1465: 2026-12-22: work on the mod with the little watcher creatures too
+- line 1471: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+- line 1487: 2026-12-22: Webwork: no herding beetles through webs, no falling silk that spoils aim
+- line 1499: 2026-12-22: Cracked Lands: no damming animal; talus plant grows explosively in water
+- line 1511: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+- line 1523: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies
+- line 1537: 2026-12-22: Fever Wood: no world anger over captive young
+- line 1547: 2026-12-22: Fever Wood: the whole ant hive and all ant parts go
+- line 1563: 2026-12-22: Lantern Deeps: no shared wounds in a shoal, no drumming before cave-in
+- line 1575: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 1587: 2026-12-21: the Pyrelands pass; harvest camps and the barbslinger work
+- line 1593: 2026-12-20: all four directions of the flying Firehawk look awesome
+- line 1599: 2026-12-20: the Firehawk looks fantastic in live flight
+- line 1605: 2026-12-19: weapons, beasts, humanlikes, droids, mechs and vehicles share the graph
+- line 1617: 2026-12-19: weapon and creature balance: graphs first, then a talk
+- line 1627: 2026-12-19: the weapon numbers stay a draft until creatures are graphed too
+- line 1637: 2026-12-19: weapons and beasts are balanced together: damage, size, health and armor
+- line 1643: 2026-12-15: the Abyssal colo picture is accepted
+- line 1651: 2026-12-14: the digging and felling beasts get their own look, name, home later
+- line 1661: 2026-12-12: spoil from digging and the cost of filling wait for v2.0.0
+- line 1667: 2026-12-12: Iliss front and back: the steep redraw, A
+- line 1677: 2026-12-12: the redrawn Iliss is better and accepted
+- line 1685: 2026-12-12: the new diagonal Iliss picture is accepted
+- line 1693: 2026-12-12: Klorslug, swimming Blarth and Crimson Opee diagonal views accepted
+- line 1701: 2026-12-11: the digging animal's present speed is approved
+- line 1709: 2026-12-11: the special trained action stands last in the Train menu
+- line 1717: 2026-12-11: the digging animal: speed, flatten or lower by one, job interrupts
+- line 1725: 2026-12-11: Crimson Opee, swimming Blarth and Klorslug pictures approved
+- line 1731: 2026-12-11: new Murrin approved; all three Blixus pictures horrible, draw again
+- line 1737: 2026-12-11: Iliss front and back turned more; Crimson Opee, Blarth, Klorslug approved
+- line 1743: 2026-12-06: picture B is the better fire hawk and is accepted
+- line 1749: 2026-12-06: his three answers on the utility creatures
+- line 1757: 2026-12-06: the fire hawk's east view, kept level, is accepted
+- line 1763: 2026-12-06: the female Peko-Peko is accepted, both A and B as variants
+- line 1769: 2026-12-06: the second-round Convor, Peko-Peko and Neebray pictures are accepted
+- line 1775: 2026-12-06: the female Peko-Peko is redrawn
+- line 1781: 2026-12-06: Neebray, Peko-Peko and Convor: canon alien features and a bigger wing beat
+- line 1787: 2026-12-06: the female Beldon uses the male pictures
+- line 1797: 2026-12-06: a giant billowing gas cloud needs no female and male
+- line 1805: 2026-12-06: compare the art to canon; the Convor must be more alien than an owl
+- line 1811: 2026-12-05: one command to a working animal is one drag over an area
+- line 1821: 2026-12-05: utility creatures: powerful working animals, each with a nature
+- line 1831: 2026-12-05: the digging animal by itself digs real pits outside home and mines rock
+- line 1841: 2026-12-05: the first digger and the first tree-feller are two new species of ours
+- line 1851: 2026-12-05: working animals are powerful beasts, a risk when neglected, with plus and minus
+- line 1861: 2026-12-05: the Oddu art is approved
+- line 1867: 2026-12-05: the Hesuun and Tarnn art is approved
+- line 1873: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+- line 1879: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 1889: 2026-12-05: the offered Oddu pictures: try again
+- line 1899: 2026-12-05: the offered Hesuun pictures: try again
+- line 1909: 2026-12-04: the picture with the eyes removed is the pick
+- line 1917: 2026-12-04: the brilliant cut is awesome
+- line 1925: 2026-12-04: the Gembug is no carbon-based life: visual crystals, no normal eyes
+- line 1931: 2026-12-02: the proposed mynock, FanbackV_C, Neebray and all the mushrooms are approved
+- line 1939: 2026-12-02: the Heemin gets option A
+- line 1947: 2026-12-02: the Brathek's shift is approved, but it may need to be bigger
+- line 1953: 2026-12-02: an animal that reads badly head-on is turned a little diagonal
+- line 1959: 2026-12-02: he accepts all the redrawn art examples
+- line 1967: 2026-12-02: the fan eel (Vizhik) looks good, with diagonal front and back views
+- line 1973: 2026-12-01: wind vanes, gusts, heat shimmer, smoke as cover; the fire's behavior is the personality
+- line 1981: 2026-12-01: the Heemin gets only its front and back views redrawn
+- line 1989: 2026-12-01: digging in the Blue Desert quarry can release a Horror
+- line 1999: 2026-12-01: the uvak's reskinned wings are accepted
+- line 2007: 2026-12-01: kinetic blast waits; tar look goes into the next FlowWorks walk
+- line 2013: 2026-11-28: an interrupted animal drops its order, but works exceptionally well
+- line 2023: 2026-11-28: an animal's order that cannot be done is refused at the click
+- line 2033: 2026-11-28: the ysalamiri gets the whole new painted set from canon
+- line 2043: 2026-11-28: the young Runyip gets the new painted canon set
+- line 2053: 2026-11-28: the womp rat gets the new canon front and back views
+- line 2063: 2026-11-28: elephants and other huge things cannot climb ladders
+- line 2071: 2026-11-28: the canon name is ysalamiri; redraw the set with canon beside it
+- line 2081: 2026-11-28: the young Runyip must follow canon; the offered redraw is so bad
+- line 2091: 2026-11-28: womp rats follow canon: hideous, not at all like terrestrial rats
+- line 2101: 2026-11-28: swimming Blarth: side fine, front too big, back is another creature; redo
+- line 2111: 2026-11-28: Blixus: kept side and new front are liked; the swimming redraw is hated
+- line 2121: 2026-11-28: the Gorg gets a new back view, seen from behind
+- line 2131: 2026-11-28: the Candler gets a new back view without eye stalks
+- line 2141: 2026-11-28: the Aveluthia gets a new back view without eyes
+- line 2151: 2026-11-28: the Crimson Opee gets the new front view; its back view is redrawn
+- line 2161: 2026-11-28: the young Harvester Beetle gets new front and back views, its painted side stays
+- line 2171: 2026-11-28: the Blixus gets new front and back views; he later took back the back view
+- line 2181: 2026-11-28: the Skinflap passes with its crazy butterfly flight and no size jump
+- line 2187: 2026-11-28: flyers that fly at their baby's size are clearly an error
+- line 2193: 2026-11-28: utility creatures start with two animals, one digs and one cuts trees
+- line 2203: 2026-11-28: droid work orders belong to the droid mod; utility creatures are animals only
+- line 2213: 2026-11-28: animals leave marks or real holes away from home, by species; they also mine
+- line 2223: 2026-11-27: a utility creature takes one click for one job
+- line 2233: 2026-11-27: animals dig with their own bodies and training directs them; droids use modules
+- line 2243: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
+- line 2255: 2026-11-27: the desiccated creature bodies look good and pass
+- line 2263: 2026-11-27: Heemin, Vizhik, Murrin, Vhakk and Tarruq get new front and back views, sides stay
+- line 2273: 2026-11-27: east-facing creature pictures are often much larger than north or south
+- line 2281: 2026-11-27: the Skinflap should fly like a chaotic butterfly, at its walking size
+- line 2287: 2026-11-26: creatures dash across hot ground from one shade patch to the next
+- line 2295: 2026-11-26: he still likes utility creatures and the shared work spot
+- line 2301: 2026-11-24: all the art of the Pyrelands creatures is approved
+- line 2307: 2026-11-24: the Firehawk flies and passes; slow fire now, more aggressive fire next version
+- line 2313: 2026-11-24: next Explosive Knockback: our own realistic blasts, and bruises by size
+- line 2321: 2026-11-24: he sees no massive animal grazing in the Pyrelands
+- line 2327: 2026-11-23: option S is superior and is the pick
+- line 2335: 2026-11-23: install the Firehawk; the flamefang's bite danger is accepted
+- line 2341: 2026-11-23: melee across a pit's edge works only for one that could climb
+- line 2347: 2026-11-23: option B for the ullai, and no more effort on it
+- line 2353: 2026-11-22: the ullai gets a thin outline
+- line 2361: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
+- line 2369: 2026-11-22: one flamefang bite is survivable, two can kill
+- line 2379: 2026-11-22: look at the ullai in the game before any redraw
+- line 2387: 2026-11-19: wrongly sized facings may be refused; those animals were simply unwanted
+- line 2395: 2026-11-17: fish come in 0.1.0 as creepy dark critters to fish for
+- line 2403: 2026-11-17: his picks among the creature pictures were style decisions
+- line 2411: 2026-11-17: size was not why he purged the Peeper picture
+- line 2419: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version
+- line 2429: 2026-11-16: Leaning Scrub animals appear naturally and each one's trick really works
+- line 2439: 2026-11-16: animals rub the sweetline trees because it heals parasites and disease
+- line 2449: 2026-11-15: the giant must be big enough for its claim, with new art
+- line 2457: 2026-11-15: the furnace-beast stays twice any other animal: body size 9 or more
+- line 2467: 2026-11-14: a titan breaks what it walks through and leaves remains; crowd undecided
+- line 2477: 2026-11-14: the flier art is all accepted
+- line 2485: 2026-11-14: ullai herds may cross the player's map
+- line 2495: 2026-11-14: the fire-hawk keeps carrying its twig anywhere on the map
+- line 2505: 2026-11-13: no Thrumbo belongs in the game, and its image is hideous
+- line 2511: 2026-11-13: the crestfeather is named for the Firehawk, not the Emberhawk
+- line 2519: 2026-11-13: a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk
+- line 2525: 2026-11-13: a letter tells of the Firehawk's embers when first seen
+- line 2533: 2026-11-13: the Firehawk's unlimited reach gives a reason to hunt it
+- line 2541: 2026-11-13: the Firehawk carries its ember anywhere on the map, to largest fuel
+- line 2549: 2026-11-13: the Firehawk only spreads fire, and carries embers three times farther
+- line 2557: 2026-11-13: a full season on the Pyre: it wants to burn
+- line 2565: 2026-11-13: the furnace-beast banking heat means its warmth and sleep ignition
+- line 2575: 2026-11-13: a titan's crossing breaks walls, trees and crates
+- line 2585: 2026-11-13: a dead titan draws a crowd of three within one day
+- line 2595: 2026-11-12: a dinosaur in the pit; items hang out and cast strange shadows
+- line 2601: 2026-11-12: a drained lake shows mud, dying plants, stranded fish and angry beasts
+- line 2609: 2026-11-11: a titan harvest is an expedition that leaves plenty for tomorrow
+- line 2619: 2026-11-11: each faction claims a titan carcass its own way, visibly
+- line 2629: 2026-11-11: a titan keeps its side and breaks through the wall
+- line 2639: 2026-11-11: people fenced off a titan's remains act by their faction
+- line 2647: 2026-11-11: tremors warn of a titan two hours ahead
+- line 2655: 2026-11-11: first a titan's destructive crossing, then the crowd at its remains
+- line 2665: 2026-11-11: huge plants and titans are two promises, not one
+- line 2675: 2026-11-10: use the existing animal tools, no new screens
+- line 2683: 2026-11-10: Webwork: prepared escape route, major windfall, existing packs for giant kills
+- line 2691: 2026-11-10: shortcuts anger the Hum and open guardian chambers; living bolts gather
+- line 2699: 2026-11-10: night ice: crossing leads, beasts seek warmth, rescue in pocket map
+- line 2707: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
+- line 2715: 2026-11-10: branch routes and tentacles shape life; only pool poison stops young
+- line 2723: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
+- line 2731: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
+- line 2741: 2026-11-10: from the tar beast you save people and chosen goods
+- line 2751: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
+- line 2761: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 2769: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 2777: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 2785: 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
+- line 2793: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 2799: 2026-11-10: elephant-wide ollathrix hunt together, with convincing coordination
+- line 2807: 2026-11-10: the shivven leaves heat it cannot reach for warmth it can
+- line 2813: 2026-11-10: giants find the fire lighter by witness and trail
+- line 2821: 2026-11-08: large southern animals and objects draw over northern ones, everywhere
+- line 2827: 2026-11-08: the Pyrelands animals look good and all facings work
+- line 2833: 2026-11-08: the Firehawk and the Porg are done as flyers
+- line 2839: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
+- line 2845: 2026-11-08: furnace beast heats with no cap and ignites grass it sleeps in
+- line 2855: 2026-11-07: every Pyrelands map is topped up to eight ashwallows
+- line 2865: 2026-11-07: FireHawk flight: no second still wing, steady eyes, no torn wings
+- line 2871: 2026-11-06: modern style is not bright red; silt trap looks swapped
+- line 2877: 2026-11-03: drop 42 ported creatures and cancel the Thrumbungus
+- line 2883: 2026-11-03: ported creatures may go; we make our own just fine
+- line 2889: 2026-11-03: the Thrumbungus art and description do not feel like ours
+- line 2895: 2026-11-03: look for creatures whose facing art is not wired up
+- line 2901: 2026-11-03: titan meat rots no faster than normal meat
+- line 2907: 2026-11-03: titan stomps across the map, then its carcass draws scavengers
+- line 2913: 2026-11-03: unclear how carcass scavengers relate to a new titan; titan looks ridiculous
+- line 2919: 2026-11-03: the titan looks cartoonish and unlike our modern art
+- line 2927: 2026-11-02: six creature looks ruled against the Star Wars wiki
+- line 2935: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
+- line 2941: 2026-11-01: Natives of every Baroque Biome drink their own water
+- line 2947: 2026-11-01: Alien macro life does live in the boil of the Scald
+- line 2953: 2026-10-31: The Barbslinger must have two tails
+- line 2961: 2026-10-31: Firewasp: no yellow-black wasp pictures, use the brown scaly one and let it fly
+- line 2967: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
+- line 2973: 2026-10-31: The Shiro is redrawn, the six others stay
+- line 2979: 2026-10-26: The new Muttavaq picture is much better than the white one
+- line 2987: 2026-10-26: The Rollbug takes any corpse in reach
+- line 2993: 2026-10-26: The Thornhold stands its ground at its den
+- line 2999: 2026-10-26: The Shirrel truly glides, as a flyer
+- line 3005: 2026-10-26: Only big fish drop fishskin
+- line 3011: 2026-10-25: Later idea: utility creatures that dig pits and cut trees on command
+- line 3017: 2026-10-25: No digging without a shovel, for raiders too
+- line 3023: 2026-10-24: Show the Surrik hunkered down, without terrain around it
+- line 3029: 2026-10-24: Fleshsops are weapon systems, not sad zombies
+- line 3037: 2026-10-24: Excretor gets a new picture, more alien than in Star Wars
+- line 3043: 2026-10-24: Tellurox kept outside Star Wars, its lore removed
+- line 3049: 2026-10-24: Vexxiss: D is the main look, E a variant
+- line 3055: 2026-10-24: Alpha Animals creatures such as Durrok, Mullgoth and Vurra leave Star Wars
+- line 3061: 2026-10-24: Shrink pictures by redrawing, or they will be mutilated
+- line 3067: 2026-10-24: Suush picture to be shrunk by redrawing, not by a filter
+- line 3073: 2026-10-24: Move the Chikka out of the Star Wars creatures now
+- line 3079: 2026-10-24: Vexxiss pictures D and E accepted in higher resolution
+- line 3087: 2026-10-24: Both at the bigger size with fitting resolution
+- line 3095: 2026-10-24: TunnelSnake and Vurra pictures shrunk to the size rule
+- line 3101: 2026-10-24: The Danglemaw sits in a tree or support and does not move
+- line 3109: 2026-10-24: Make a new creature from the third Scaldhide picture
+- line 3117: 2026-10-24: The Zhool'Iza, a new creature a third the size of the Zhool
+- line 3125: 2026-10-24: Surrik pictures made smaller, to 256
+- line 3131: 2026-10-24: The Chikka is not a Star Wars creature
+- line 3139: 2026-10-23: who can climb ladders; raiders chop wood for them; a prison ladder left down is an open door
+- line 3145: 2026-10-23: the uvak's south flap reads as paddling, not as lift
+- line 3151: 2026-10-22: the next hwelgrue may claim a swallowed core whose carrier has left
+- line 3157: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
+- line 3163: 2026-10-22: the Rust Cathedral roaches are cut
+- line 3169: 2026-10-22: the dustveil flies, is grown of fungus and comes from no laboratory
+- line 3175: 2026-10-22: the bordok has a thick strange mouth, not horse-like
+- line 3183: 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
+- line 3189: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs
+- line 3195: 2026-10-21: giants pass through nearly every biome, sea giants only in seas, calves welcome
+- line 3203: 2026-10-20: the uvak's red wings are recoloured to canon
+- line 3209: 2026-10-20: a flier's body stays still while its wings flap
+- line 3215: 2026-10-20: The uvak picture has odd borrowed art stuffed in
+- line 3223: 2026-10-20: the kybuck is the dark brown one with a facial bone plate
+- line 3231: 2026-10-20: the Forge needs a truly alien, impressive creature
+- line 3239: 2026-10-20: flying, jumping and floating creatures cross into and out of pits
+- line 3247: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
+- line 3255: 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
+- line 3263: 2026-10-19: animals of other mods that we have not made are cut from the biomes
+- line 3269: 2026-10-18: huge creatures break thin walls, step over narrow trenches and squeeze through slowly
+- line 3277: 2026-10-18: all his picked dragonsnake variants become one creature's random looks
+- line 3283: 2026-10-18: the white dragonsnake is the Albino; the canon one gets colourful variants
+- line 3289: 2026-10-18: huge creatures walk through thin walls and squeeze through gaps of half their width
+- line 3295: 2026-10-18: the item for a one-biome-per-animal rule is dropped
+- line 3301: 2026-10-17: the taozin grub is arm-sized, a food, found only in taozin nests
+- line 3307: 2026-10-17: the taozin grub is terra cotta and turns white in brine
+- line 3315: 2026-10-17: the taozin is two creatures, the first a huge deadly predator
+- line 3323: 2026-10-17: the strill: whip tail, toothy maw, four ears, six legs, glides
+- line 3331: 2026-10-17: the black and white picture of the strill goes away
+- line 3339: 2026-10-17: the dragonsnake splits into two official versions
+- line 3347: 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
+- line 3353: 2026-10-17: the Abyss is the Crags he meant
+- line 3361: 2026-10-17: taozin grub brine in cooking helps both mood and break resistance
+- line 3367: 2026-10-17: adult taozins are wild only, never kept by a colony
+- line 3373: 2026-10-17: the taozin nest is a map feature with a guarding adult
+- line 3379: 2026-10-17: the taozin becomes two creatures; the existing art is unacceptable
+- line 3387: 2026-10-16: all animals get thirsty and drink from terrain
+- line 3393: 2026-10-16: each species gets its own dried corpse picture
+- line 3399: 2026-10-16: death on shrinking is the price of the swell
+- line 3407: 2026-10-16: only attacks make the Dhoggur swell, not rain or fire
+- line 3413: 2026-10-16: the angry picture must be very scary
+- line 3421: 2026-10-16: a placid Dhoggur swells threefold and spews fire when angered
+- line 3427: 2026-10-16: it swells only when hurt, to triple size, once a day
+- line 3435: 2026-10-16: a bizarre creature snuffles and digs at fresh volcanic minerals
+- line 3443: 2026-10-16: the Dhoggur joins the Forge, the Jobbosh is not alien enough
+- line 3449: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
+- line 3455: 2026-10-16: a few shared packs for all pack animals
+- line 3461: 2026-10-16: front and back pictures are redrawn to match the side
+- line 3467: 2026-10-16: creatures that look bigger from the front are rescaled
+- line 3473: 2026-10-16: wonderfully grotesque; it joins the Warscar with a new name
+- line 3481: 2026-10-16: an old version of a Rot creature, ridiculous from the south
+- line 3489: 2026-10-16: the new name is Sikka Sikka
+- line 3497: 2026-10-16: it is dropped from the game
+- line 3505: 2026-10-15: the pit is superb, but such pits get much bigger
+- line 3513: 2026-10-15: pictures B, C and D are all used as variants
+- line 3521: 2026-10-15: the Fleet Flier must be much more alien, less a bird
+- line 3527: 2026-10-15: some beasts are larger from front than from the side
+- line 3533: 2026-10-15: the Aiwha is retired, too much trouble
+- line 3539: 2026-10-15: the ripple hides with a faint shimmer
+- line 3547: 2026-10-15: The fire-hawk from behind looks grotesquely wingless
+- line 3555: 2026-10-15: the Contagion's zhool is rebuilt in our own code
+- line 3563: 2026-10-15: he reverses: the furnace beast does not warm the caravan
+- line 3569: 2026-10-15: a charged furnace beast slowly warms its caravan
+- line 3575: 2026-10-15: a small sign shows who is warmed by the furnace beast
+- line 3581: 2026-10-15: the Aiwha should be about 10 cells wide, its face bad
+- line 3587: 2026-10-14: a wider canvas for the wingspan of the Aiwha
+- line 3593: 2026-10-14: the male scurrier gets a new picture
+- line 3599: 2026-10-14: the snoruuk gets picture B
+- line 3605: 2026-10-14: the Scurrier gets a newly drawn male
+- line 3613: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
+- line 3619: 2026-10-12: the rising sekkulaath changes only its region, permanently
+- line 3625: 2026-10-12: creature height against relative depth decides who is trapped
+- line 3633: 2026-10-11: the Ashwallow curls its legs in and seals into a dome
+- line 3641: 2026-10-11: The skorra is cut from one place, not from the game
+- line 3649: 2026-10-11: it looks like an Earth hippo, make it much more alien
+- line 3657: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 3665: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 3673: 2026-10-10: the creature beneath stays a mystery for most of the game
+- line 3681: 2026-10-10: they steal everything, and there are also stealing raids
+- line 3689: 2026-10-09: the megatardi gets new art, a new name and description
+- line 3697: 2026-10-09: the kroffa was never a Star Wars creature
+- line 3705: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 3713: 2026-10-09: the sarlacc turns light desert into extreme desert by drinking it
+- line 3721: 2026-10-09: the bat faced Mynock with red eyes is not canon
+- line 3727: 2026-10-08: the Gristle gets a new name and a realistic look
+- line 3733: 2026-10-08: the sytheclaw does not belong in the Greentide
+- line 3741: 2026-10-08: the beldon is drawn in a much more realistic manner
+- line 3749: 2026-10-08: the purple drawings of the beldon are ignored
+- line 3757: 2026-10-08: canon pictures are realistic, not cartoon versions
+- line 3765: 2026-10-08: a watcher like a camera stalk that turns, watches and pulls away
+- line 3771: 2026-10-08: dried corpses: look-alike families, after the biome art is final
+- line 3779: 2026-10-08: male and female art for every herd animal
+- line 3787: 2026-10-08: the silk moth is ours and is named Liliana
+- line 3795: 2026-10-08: watchers cannot be flushed, die easily, remains are sad
+- line 3801: 2026-10-08: the Contagion gets another creature
+- line 3809: 2026-10-08: the Grey Sea gets its own watcher that hides in place
+- line 3817: 2026-10-08: it is called Watcher, only here, and is very shy
+- line 3825: 2026-10-08: on ground and water, with their little holes in the art
+- line 3833: 2026-10-08: a watcher lives in all biomes
+- line 3841: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+- line 3849: 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
+- line 3855: 2026-10-07: draw the canon creature again from the current donor picture
+- line 3863: 2026-10-07: the Gorrameth is cut from the Fever Wood
+- line 3871: 2026-10-06: the ulkhoss is dropped
+- line 3879: 2026-10-05: The living bolt is a tiny button that flits on walls
+- line 3887: 2026-10-05: The earlier ikee art was liked and must not change
+- line 3895: 2026-10-05: the scrap-nest bird needs flying frames
+- line 3903: 2026-10-05: the vaapad follows the small sprite and the donor art
+- line 3911: 2026-10-05: the Sith wyrm: four eyes, a serpent body, half again larger
+- line 3919: 2026-10-05: the sando aqua monster is not a giant feline
+- line 3927: 2026-10-05: the greater krayt has a broad head with a ramming bone
+- line 3935: 2026-10-05: the greater krayt has a long neck and many leg pairs
+- line 3943: 2026-10-05: the sump mouse keeps huge paws but looks more alien
+- line 3951: 2026-10-04: The other vozzik goes into the Warscar
+- line 3959: 2026-10-04: One vozzik moves to the Rust Cathedral
+- line 3967: 2026-10-04: The false vapaad moves to the Propane Lakes
+- line 3975: 2026-10-04: the vosska swims in the sand of the extreme desert
+- line 3983: 2026-10-04: the ulgga is good, twice as big, in the extreme desert
+- line 3991: 2026-10-04: the longtail gorg has a long tail with a flat spread end
+- line 3999: 2026-10-04: the iriaz has four legs, two horns and is greenish
+- line 4007: 2026-10-04: all gorgs are small
+- line 4015: 2026-10-04: gorgs have two to four eyes, small or large
+- line 4023: 2026-10-04: gorgs are amphibious lizards with slick skin, not frogs
+- line 4031: 2026-10-04: the dalgo follows picture C in high quality, as in canon
+- line 4039: 2026-10-04: the bantha must have the very wide slit mouth
+- line 4047: 2026-10-04: the truffle mole moves to the biome with the Fuzz
+- line 4055: 2026-10-04: the gulloth worm is a questing life stage of the sarlacc
+- line 4063: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
+- line 4071: 2026-10-02: capture it for the Hutts, or keep it free with farmers
+- line 4079: 2026-10-02: the mee and the faa go to the Twilight Sea
+- line 4087: 2026-10-02: hybrids are made of our own creatures, not Earth animals
+- line 4093: 2026-10-02: the thing inside the giant upgrades your ship's range
+- line 4101: 2026-10-02: a huge slow maggot with an old ship pinging inside
+- line 4107: 2026-10-02: a pit must be as wide as the creature it holds
+- line 4113: 2026-10-02: solvent thrown into the pit wakes the beast in rage
+- line 4121: 2026-10-01: all seven become hydrocarbon life; yolk is now galuush
+- line 4129: 2026-10-01: a living mining suit with a skeleton inside, to befriend
+- line 4135: 2026-10-01: brood mother as big as a landscape, the little one keeps growing
+- line 4143: 2026-10-01: the name Drokattak for a beast
+- line 4151: 2026-10-01: the names Summ the All-Render and the lesser Summ creatures
+- line 4159: 2026-10-01: a great bone on the ship lets the beast egg bond
+- line 4167: 2026-10-01: the dragons stay Star Wars beasts; greed wakes an unkillable thing
+- line 4175: 2026-10-01: the free version gets a creature of our own
+- line 4183: 2026-10-01: two Abyss beasts get new art and names, no donor
+- line 4191: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
+- line 4199: 2026-09-30: event creatures that attack, such as the mighty krayt dragon
+- line 4207: 2026-09-30: these creatures lurk just under the Fine Sand
+- line 4215: 2026-09-30: creatures that sit, watch, poke out and jerk away
+- line 4221: 2026-09-30: the Middenshell can make something 20 wide
+- line 4229: 2026-09-29: animals do not vanish; some sign shows what happened to them
+- line 4235: 2026-09-29: too much focus on constant advance warning; players do not want it
+- line 4243: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
+- line 4251: 2026-09-29: the Gripper steals and always carries something
+- line 4257: 2026-09-28: Too many exploding giant beasts
+- line 4265: 2026-09-28: herds that gather at a launching ship are not needed
+- line 4273: 2026-09-28: ugly warty animals tough enough to live on waste
+- line 4279: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
+- line 4285: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 4291: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 4297: 2026-09-27: the Stillsand roster needs more
+- line 4305: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
+- line 4311: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
+- line 4319: 2026-09-27: the dead sarlacc's guts can blow up the lake
+- line 4327: 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
+- line 4335: 2026-09-26: weather on the sea floor is only changing light and great shadows
+- line 4343: 2026-09-26: many little creatures cling to the plants, with many fish analogs
+- line 4351: 2026-09-26: glowing creatures and moving golden shafts light a dim, well populated floor
+- line 4359: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
+- line 4365: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+- line 4373: 2026-09-26: brine pool creatures squirt protein that crystallises at once
+- line 4381: 2026-09-26: the suush floats, feeds on the air and detonates when shot
+- line 4389: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
+- line 4397: 2026-09-25: dianoga are just that hard to take, not special
+- line 4405: 2026-09-25: seeker, digger, dreamer, devourer
+- line 4413: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 4419: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 4425: 2026-09-25: Scald water burns all; its own creatures should be immune
+- line 4431: 2026-09-25: the shulla vanishes and flickers as he zooms
+- line 4437: 2026-09-24: the barbslinger's claws must match in the south and side views
+- line 4443: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 4451: 2026-09-24: no base game beasts in Utinni, we make our own
+- line 4457: 2026-09-24: Yes to visitors standing on a slime map from the start
+- line 4465: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 4471: 2026-09-24: each fishing water holds at least seven varied catches that make sense
+- line 4479: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
+- line 4487: 2026-09-24: all slimes have long single names like ahhhz or zoh
+- line 4493: 2026-09-24: animals punish anyone who fights near the water
+- line 4499: 2026-09-23: the Illisk is a fast shoal of toothy fish, nearly unkillable
+- line 4505: 2026-09-23: buildable lures of chained prey draw one enemy or both
+- line 4513: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
+- line 4519: 2026-09-23: many kinds of tentacles, all of one great elder being
+- line 4527: 2026-09-23: three kinds of sap-suckers, each with a different defense
+- line 4535: 2026-09-23: creatures that drink sugary sap and defend themselves
+- line 4543: 2026-09-23: it is tough, so it is imprisoned and not farmed
+- line 4551: 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
+- line 4557: 2026-09-23: train it outside the tank; it may flee, settle or attack
+- line 4565: 2026-09-23: the Dianoga replaces the Sekkulaath when the Star Wars mod is present
+- line 4571: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+- line 4577: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+- line 4585: 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
+- line 4593: 2026-09-23: the game is not long enough to watch a leviathan grow
+- line 4601: 2026-09-23: the dianoga tank is a high-prize item with many uses
+- line 4609: 2026-09-23: the greatbole grubs are nasty to deal with
+- line 4617: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
+- line 4623: 2026-09-23: too big for the screen; it can be driven off, never killed
+- line 4631: 2026-09-23: the beast under the pools is too big for the screen
+- line 4639: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
+- line 4647: 2026-09-22: tiny wasps boil out of hives and their stings add up
+- line 4653: 2026-09-22: some animals are hostile plants that move
+- line 4659: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
+- line 4665: 2026-09-22: stop the evictions now, there should be no rules here
+- line 4673: 2026-09-22: arid biome approved, the art must meet modern standards
+- line 4681: 2026-09-22: it goes into any arid biome where it is needed
+- line 4689: 2026-09-22: one stench tool repels all the biome's animals, wasps too
+- line 4697: 2026-09-22: The gallowroot wakes when its neighbours wake
+- line 4705: 2026-09-22: The gallowroot gives itself away by a leaf twitch
+- line 4713: 2026-09-22: such an animal gets one dry home, not several
+- line 4721: 2026-09-22: the hives are dungeons with gross insect symbiosis inside
+- line 4729: 2026-09-21: each sea fish swims the floor and can be caught ashore
+- line 4737: 2026-09-21: there are plenty of creatures left to fill the rosters
+- line 4743: 2026-09-21: scrapnest birds steal stored items in flocks, and the game warns you
+- line 4751: 2026-09-20: not part of the biome, met in events and subregions
+- line 4759: 2026-09-20: the Blue Desert should have strange hydrocarbon life
+- line 4765: 2026-09-20: giant creatures such as Krayt dragons in the extreme desert
+- line 4771: 2026-09-20: A creature that gets larger as it eats
+- line 4779: 2026-09-20: cut the six plain cave animals from the Rot
+- line 4787: 2026-09-20: the puffball hatches an ocular creature when damaged
+- line 4795: 2026-09-20: a titanic green slime that swallows pawns whole
+- line 4801: 2026-09-20: lost beast abilities such as steel eating are rebuilt by us
+- line 4809: 2026-09-20: all desert creatures stay, as our own version with our own art
+- line 4815: 2026-09-20: beasts outside canon get new names in Star Wars style
+- line 4821: 2026-09-20: half of the animals are small
+- line 4829: 2026-09-20: the mycoid colossus keeps the same size when it turns north
+- line 4837: 2026-09-19: make flyers flyers when we can, as a standing rule
+- line 4845: 2026-09-19: the moss beetle larva is pale blue hydrocarbon life
+- line 4853: 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
+- line 4859: 2026-09-18: the verdicts on the Lantern Deeps animals are accepted
+- line 4867: 2026-09-18: the new orray art is far better, but south view too fat
+- line 4873: 2026-09-18: the grabber is a pale yellow blob with one crushing pincer arm
+- line 4879: 2026-09-18: the antelope picture is accepted
+- line 4887: 2026-09-17: the fish list: six of ours replace four, nicknames stay, LungerFry added
+- line 4893: 2026-09-17: gizka breed crazily everywhere in the world
+- line 4899: 2026-09-17: the barbslinger is a yellowish domed scorpion that shoots two tail javelins
+- line 4905: 2026-09-17: the new iriaz art is locked in
+- line 4911: 2026-09-16: the gizka is not a frog
+- line 4919: 2026-09-16: the gizka walks on two legs, not four
+- line 4927: 2026-09-16: bolotaur too cartoonish, gualaar and fulgurite to be redone
+- line 4933: 2026-09-16: the boomsnake becomes the venomous Flamefang
+- line 4941: 2026-09-15: venom, eggs, hides, blood, sap, tar and slime are ingredients
+- line 4947: 2026-09-14: The bolotaur is liked and done
+- line 4955: 2026-09-14: the wampa is a giant ape-like predator that can stand upright
+- line 4963: 2026-09-14: two vornskyr pictures are right, the shaggy one is not canon
+- line 4971: 2026-09-14: the shiro-trap could be its own creature
+- line 4979: 2026-09-14: the nuna has thick bird-like legs and is no frog
+- line 4987: 2026-09-14: the kinrath follows the second and third picture
+- line 4995: 2026-09-14: the jerba is shaggy with a huge mouth and long ears
+- line 5003: 2026-09-14: the hawk-bat has notable hooks on its wing ends and feet
+- line 5011: 2026-09-14: the fanback is olive green, not just brown
+- line 5019: 2026-09-14: the dianoga mixes two pictures, the second dominant
+- line 5027: 2026-09-14: white shading on the dewback may mean many colours
+- line 5035: 2026-09-14: the donor art of the dalgo is not too bad
+- line 5043: 2026-09-14: the can-cell follows the realistic film render
+- line 5051: 2026-09-14: the beldon follows this rendition, in RimWorld style
+- line 5059: 2026-09-14: the acklay shows more of the surface texture of its hide
+- line 5067: 2026-09-14: the acklay is made again after the second picture
+- line 5075: 2026-09-14: yes to the gizka
+- line 5083: 2026-09-14: every ecosystem has many more small critters than large ones
+- line 5089: 2026-09-14: the barbslinger is a domed scorpion with a split double tail
+- line 5097: 2026-09-14: no cartoonish art; the present hawk is better than the new one
+- line 5103: 2026-09-14: the mantis is camouflaged among our plants, not radiant red
+- line 5109: 2026-09-14: the iriaz needs new art
+- line 5115: 2026-09-14: the male nuna needs new art
+- line 5121: 2026-09-14: creatures must look the way they walk
+- line 5129: 2026-09-14: absolutely no boomalopes
+- line 5135: 2026-09-14: the razorjack is camouflaged in yellow-gold grass, not a lava beast
+- line 5141: 2026-09-14: the new pictures of the Pyrelands creatures are accepted
+- line 5149: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
+- line 5157: 2026-09-13: Star Wars canon creatures must look close to how they are shown
+- line 5163: 2026-09-13: the wyyyschokk is blue-grey with a yellow-orange cross and bristle tufts
+- line 5171: 2026-09-12: keep the riding mods only if worth it and better written
+- line 5179: 2026-09-12: hunting young in open water is not remembered
+- line 5187: 2026-09-11: the sarlacc design is accepted; the young swimmer follows the Devourer
+- line 5193: 2026-09-11: vermin can spawn from wreckage
+- line 5199: 2026-09-11: Star Wars names stay true, other creatures become aliens with thick outlines
+- line 5205: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
+- line 5213: 2026-09-11: wide tolerances in their own domain, damage by body size
+- line 5219: 2026-09-11: scale beasts by size first, huge terrify and tiny are harmless
+- line 5225: 2026-09-11: cutting border web may spawn an emergent Shokk
+- line 5233: 2026-09-11: enemies hurl brain worm eggs at the ship by catapult
+- line 5241: 2026-09-11: the brain worm never makes corpse-walkers
+- line 5249: 2026-09-11: seven animals of a donor mod are cut, the mod retired
+- line 5257: 2026-09-10: fire-hawk and furnace beast light fires, others follow or graze ash
+- line 5265: 2026-09-10: keep the giant ambush frog, with new name and alien art
+- line 5273: 2026-09-10: the Wreck Fields are a region over biomes, not a biome
+- line 5279: 2026-09-10: Nightside beasts such as the wampa come only as visitors
+- line 5287: 2026-09-10: the former horror animals leave the normal biome lists
+- line 5295: 2026-09-10: base game insects and Black Hive stay infestation factions
+- line 5301: 2026-09-10: only the bug factions control bugs, so infestations do not break
+- line 5309: 2026-09-10: the goo boom beast is one big creature
+- line 5317: 2026-09-10: little gear-like creatures dance in the Rust Cathedral
+- line 5323: 2026-09-10: the refashioned shock goat has a pale blue aura
+- line 5331: 2026-09-10: furnace-beasts and fire-hawks are both tameable, with fires all the time
+- line 5339: 2026-09-10: a plethora of different fish for each biome
+- line 5345: 2026-09-10: the small butterflies move to the jungle
+- line 5353: 2026-09-10: the behemoth is a huge pack animal of traders
+- line 5361: 2026-09-10: the bearded troll is a half-sentient guardian of the Wildsteam
+- line 5369: 2026-09-10: nexu are combat pets of the Wildsteam
+- line 5377: 2026-09-10: the corellian hound is the dog of every people
+- line 5385: 2026-09-10: the animus vox is sold as a pet by the Helix
+- line 5393: 2026-09-10: the blurrg lives in Moisture Farmers territory and is domesticated
+- line 5401: 2026-09-10: the explosive boom creatures are cut as ridiculous
+- line 5407: 2026-09-10: one big fleshy boom creature with explosive sacks in the Assailant dungeon
+- line 5413: 2026-09-10: a plethora of different fish and sea creatures for each biome
+- line 5419: 2026-09-09: A titan never walks under a mountain roof
+- line 5427: 2026-09-09: a titan's corpse becomes a landmark harvested over days
+- line 5435: 2026-09-09: A titan smashes through anything built
+- line 5443: 2026-09-09: retire mods that change animal and plant numbers
+- line 5449: 2026-09-09: Titans destroy thin roofs and smash built things
+- line 5455: 2026-09-09: giant creatures are truly giant and wreck what they pass
+- line 5461: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 5467: 2026-09-08: Eggs that hatch at you when you come near
+- line 5473: 2026-09-07: the blizzarisk is not our canon and leaves the game
+- line 5479: 2026-09-07: some fliers visit multiple biomes
+- line 5485: 2026-09-07: the Fever Wood horror emerges only for the plot
+- line 5493: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
+- line 5501: 2026-09-06: sand fishing in pools of deep sand nobody can walk over
+- line 5507: 2026-09-06: dig up fungal soil and sell it, while fungal creatures attack
+- line 5513: 2026-09-06: Fish must be thought about in every fitting biome
+- line 5519: 2026-09-06: the Burners are stronger here and their fire is almost required
+- line 5527: 2026-09-06: no more reskins of terrestrial animals; Revenant and Atispec dropped
+- line 5533: 2026-09-05: keep both the sandworm and the Long Hunger, side by side
+- line 5539: 2026-09-05: take what we need from the beast mods, add our jerba
+- line 5547: 2026-09-05: their sandworm and ours are compared side by side
+- line 5553: 2026-09-03: bring back only the dark creatures
+- line 5561: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 5567: 2026-09-02: the sea monsters look great
+- line 5573: 2026-09-02: it poisons wildlife for free meat; hiding indoors helps
+- line 5581: 2026-09-02: port the other nuna under a new name, keep both
+- line 5589: 2026-09-02: the ceramic is an art material for beautiful bricks and art
+- line 5597: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
+- line 5603: 2026-09-02: creatures that eat tar run toward the shock
+- line 5611: 2026-09-02: a guest eats a live creature and it honours the Hutt
+- line 5619: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 5627: 2026-09-02: the sarlacc's roots reach the caverns
+- line 5635: 2026-09-02: what the sarlacc casts out is sarlacc pearls
+- line 5643: 2026-09-02: who returns from the sarlacc is changed for ever
+- line 5651: 2026-09-02: Anomaly flesh and grab tools for the sarlacc and Assailant dungeon
+- line 5659: 2026-09-02: noise wakes the sarlacc; you can sneak up on it
+- line 5665: 2026-09-02: throwing evidence to the sarlacc is a rite of offering
+- line 5673: 2026-09-02: no sarlacc mind built from its meals, but dungeons inside
+- line 5681: 2026-09-02: many sarlaccs; the huge ones nearly fixed, smaller ones mobile
+- line 5689: 2026-09-01: take over all the sounds of the creatures
+- line 5695: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
+- line 5701: 2026-09-01: the Tellurox is Helix-made livestock and follows the Helix
+- line 5709: 2026-09-01: the chosen looks of onnik, karrask and moornak
+- line 5715: 2026-09-01: the Forsaken Crags are the dark biomes of the night
+- line 5721: 2026-09-01: only the chosen animals live in each biome
+- line 5729: 2026-09-01: the danger of the moornak is fully hidden
+- line 5737: 2026-08-31: keep every sea monster, each as its own creature
+- line 5743: 2026-08-31: the pit traps follow the new sizes of the beasts
+- line 5751: 2026-08-31: danger matches size: a bull kills without intending to
+- line 5759: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
+- line 5765: 2026-08-31: absolutely ludicrous livestock is wanted
+- line 5771: 2026-08-31: creatures, weather and reasons that exist only in the fire
+- line 5777: 2026-08-31: put what made the titans scary into our own creatures
+- line 5785: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
+- line 5791: 2026-08-30: Star Wars is legendary for huge beasts and alien life
+- line 5797: 2026-08-30: we simply must fill the seas
+- line 5803: 2026-08-30: body size should track the size you see
+- line 5809: 2026-08-30: beasts are as lethal as their size suggests
+- line 5815: 2026-08-30: the masses of our beasts do not sound right
+- line 5823: 2026-08-30: redraw the low-resolution Behemoth as large as the Crags one
+- line 5829: 2026-08-29: ion stun is harder on big bodies, likely by size squared
+- line 5835: 2026-08-29: Anomaly content serves the Assailant, perhaps also the sarlacc
+- line 5843: 2026-08-24: scale all attributes of a creature along with its body size
+- line 5851: 2026-08-23: no fake body sizes for the Star Wars peoples
+- line 5857: 2026-08-23: make the Ikee the posterchild of the creepy little Star Wars pet
+- line 5865: 2026-08-23: the new sizes of the animals are approved, to be felt in play
+- line 5873: 2026-08-23: the brachiosaur becomes very small, unlike Earth
+- line 5881: 2026-08-23: the terrestrial animals should already be gone
+- line 5887: 2026-08-23: droid raids work again, and only pure Star Wars peoples
+- line 5893: 2026-08-23: funny, lore-true Star Wars names for pets
+- line 5899: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
+- line 5905: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest
+- line 5911: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons
+- line 5917: 2026-08-22: all animals placed in biomes, with new temperatures, names and pictures
+- line 5923: 2026-08-16: map features with Star Wars farm animals, not cows and chickens
+- line 5929: 2026-08-15: no more art of animals for the drawn vehicles until version 2
+- line 5937: 2026-08-15: the eyeling becomes the pet of the starting Jawa clan
+- line 5945: 2026-08-15: no talking, sapient animals; the mod goes
+- line 5953: 2026-08-15: the Grimstone beasts are not worth it, low quality
+- line 5961: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 5967: 2026-08-13: the fantasy monsters are primitive, off-genre and poorly made
+- line 5975: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 5983: 2026-08-11: how milk and fur grow with body size
+- line 5991: 2026-08-11: how bones and leather grow with body size
+- line 5999: 2026-08-11: huge animals give absurd amounts of meat
+- line 6005: 2026-08-11: a truly enormous kill leaves you swimming in meat
+- line 6011: 2026-08-11: leather carries the traits of the creature it came from
+- line 6017: 2026-08-11: strange leathers; powered armour stops blows, but fears heat
+- line 6023: 2026-08-10: animals range from tiny to truly vast and terrifying
+- line 6035: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
+- line 6045: 2026-08-04: hives of spiders and insects, made richer
+- line 6053: 2026-08-04: he looks for huge monsters, a Sarlacc and a Bantha
+- line 6059: 2026-08-04: giant animals are wanted
+- line 6065: date not recorded: The niim: picture B here, the old one for elsewhere
+- line 6073: date not recorded: the thumper needs moisture, not just the thump
+- line 6081: date not recorded: The giant krayt dragon stays just as it is
+- line 6089: date not recorded: a huge whale with alligator skin that stares, then snaps
+- line 6097: date not recorded: crystal animals are a bit hokey, rather crystals as creatures
+- line 6105: date not recorded: yes for the Pyrelands and nowhere else
+- line 6113: date not recorded: for all flyers the wings move and the body does not
+- line 6119: date not recorded: the head and body stay level while the wings flap
+- line 6127: date not recorded: the uneven wings on the ground are still there
+- line 6135: date not recorded: The porter tentacle is more slender and delicate than others
+- line 6143: date not recorded: Some birds of the Fever Wood steal items
+- line 6151: date not recorded: The gorg: two legs, webbed and clawed feet, long tongue
+- line 6159: date not recorded: the Furnace Beast changes art style as it turns
+- line 6165: date not recorded: Make our own versions, with other similar functions
+- line 6173: date not recorded: a titanic green slime that swallows pawns whole and grows
+- line 6179: date not recorded: The megapleura is liked, but without eyes
+- line 6187: date not recorded: Pitch black hide with four glowing yellow eyes
+- line 6195: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+- line 6201: date not recorded: The gallowroot waits, rooted and still
+- line 6209: date not recorded: Some ship vermin live inside, some outside in vacuum
+- line 6217: date not recorded: Creatures that arrive with wreckage from space
+- line 6225: date not recorded: The wyyyschokk must show the cross on its abdomen
+- line 6233: date not recorded: Living bolts dance in strange patterns for no reason
+- line 6241: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 6249: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 6257: date not recorded: the loomu sits in water and sings out what it hears
+- line 6265: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 6273: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 6281: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 6289: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 6297: date not recorded: the opee sea killer is five squares long
+- line 6305: date not recorded: yes, with a beam attack that comes from reflections
+- line 6313: date not recorded: the bolts stay on the ship almost like outer hull pets
+- line 6321: date not recorded: the young love you but live only in water
+- line 6329: date not recorded: the young often tame themselves when no one harms them
+- line 6337: date not recorded: the giant sometimes comes with stranded young
+- line 6345: date not recorded: a not-so-gentle giant is befriended through its stuck young
+- line 6353: date not recorded: dustflutters are tiny and come in great numbers
+- line 6361: date not recorded: the drinker stores body fluids and dies of warm iron blood
+- line 6367: date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
+- line 6373: date not recorded: the bunker bug is superb for the wreckage of the Fall
+- line 6381: date not recorded: ship vermin are a nuisance unless there are many
+- line 6389: date not recorded: watchers lurk just under the Fine Sand of the deep desert
+- line 6397: date not recorded: no pawn ever vanishes without a readable sign
+- line 6405: date not recorded: the young grow in the water and then migrate
+- line 6413: date not recorded: the living bolt looks like a part one picks up and moves away
+- line 6421: date not recorded: the mecha-rat lives in the Rust Cathedral and mechanoid dungeons
+- line 6429: date not recorded: the sky eel is an electrostatic flyer over the propane lakes
+- line 6437: date not recorded: the thrumbungus is multi-hued and partly digests itself
+- line 6445: date not recorded: the great devourer is a wandering relative of the Sarlacc
+- line 6453: date not recorded: a white lab rat may fall from a ship
+- line 6461: date not recorded: a creature with a shell of waste, twenty cells wide
+- line 6469: date not recorded: invisible hunters are wanted in the Warscar
+- line 6477: date not recorded: the plated grazer cares about nothing until the madness comes
+- line 6485: date not recorded: animals like to scratch themselves on the sweetline tree
+- line 6493: date not recorded: each bird of the Fever Wood makes its own noise
+- line 6501: date not recorded: finding a gizka aboard is an event, cute then a problem
+- line 6509: date not recorded: the rooted sarlacc is a cistern of living flesh
+- line 6517: date not recorded: weird fish live in the Abyss pools
 
 ### 2026-12-25: animals wear trails through the Greentide, with dangers on them
 
@@ -1539,6 +1722,12 @@ About: He was walking the Utility Creatures review map (a trained digging animal
 
 typed, 2026-12-11, 1:53 PM PST, `typed:457a7157:263`; also in `digging_water_and_pits.md`
 
+### 2026-12-11: Crimson Opee, swimming Blarth and Klorslug pictures approved
+
+> CrimsonOpee approved ... Blarth Swimming: Approved. Klorslug approved.
+
+as a design page recorded it, 2026-12-11, 12:00 PM PST, `doc:design/RimMandrake/rulings_audit_2026-12-14.tables.md:135.1`; also in `art_and_look.md`
+
 ### 2026-12-11: new Murrin approved; all three Blixus pictures horrible, draw again
 
 > NEW Murrin approved. Blixus, the Canon is pretty clear... all three "now in game" are horrible, total regeneration.
@@ -2331,7 +2520,7 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_ADD_PRISTINE_EMBERHAWK_CRES
 
 > +Pristine Emberhawk Crestfeather is a valuable object of beauty to further reward the hunt.
 
-as the ledger recorded it, on the ticket RIMMANDRAKE_ADD_PRISTINE_EMBERHAWK_CRESTFEATHER_HUNT_TROPHY, 2026-11-13, 12:22 PM PST, `ledger:OWNER:1794601370818167138:ownerSaid`; also in `biome_pyrelands.md`, `trade_fuel_and_water.md`
+as the ledger recorded it, on the ticket RIMMANDRAKE_ADD_PRISTINE_EMBERHAWK_CRESTFEATHER_HUNT_TROPHY, 2026-11-13, 12:22 PM PST, `ledger:OWNER:1794601370818167138:ownerSaid`; also in `biome_pyrelands.md`, `trade_fuel_and_water.md`, `art_and_look.md`
 
 ### 2026-11-13: a letter tells of the Firehawk's embers when first seen
 
@@ -2606,6 +2795,20 @@ as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Web
 > Care automatically; harvest only on orders. Use existing RimWorld animal tools for this work; do not invent new UI. Deliberate harvest orders protect breeding stock, while the player must notice overcrowding.
 
 as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:WeepingStones/WORDS:12.0`; also in `biome_weeping_stones.md`
+
+### 2026-11-10: elephant-wide ollathrix hunt together, with convincing coordination
+
+About: He was speaking of the hunters of the Webwork.
+
+> The existing ollathrix are enough. Ordinary elephant-wide spiders hunting together ... coordination must be convincing.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:Webwork/WORDS:17.w1`; also in `biome_webwork.md`
+
+### 2026-11-10: the shivven leaves heat it cannot reach for warmth it can
+
+> an inaccessible heat source loses its appeal, and the shivven redirects toward warmth it can reach.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:SleepingIce/WORDS:11.w1`; also in `biome_sleeping_ice.md`
 
 ### 2026-11-10: giants find the fire lighter by witness and trail
 
@@ -2969,6 +3172,14 @@ as the ledger recorded it, on the ticket ROACHES_MOD_RETIRE_SAVE_STILL_NAMES_ONE
 
 as the ledger recorded it, on the ticket DUSTVEIL_FLIGHT_BUILD_A_MOTH_THAT_WALKED, 2026-10-22, 3:16 PM PST, `ledger:OWNER:1792707368707140678:byCard`; also in `biome_the_rot.md`
 
+### 2026-10-22: the bordok has a thick strange mouth, not horse-like
+
+About: He was speaking of the bordok.
+
+> The face has a very thick strange mouth, not horse-like.
+
+as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/RimStarWars/canon_references/bordok/description.md:35.1`; also in `art_and_look.md`
+
 ### 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
 
 > spider siege questions → shaded only / yields thrixweave / dies after a day / stays until cut
@@ -3008,6 +3219,22 @@ About: His note on the card about the uvak, whose red wings he had recoloured to
 > but note the weird donor art stuffed in there too
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/UVAK_WINGS_RESKIN_TO_CANON.md:3.1`; also in `art_and_look.md`
+
+### 2026-10-20: the kybuck is the dark brown one with a facial bone plate
+
+About: He was speaking of the kybuck.
+
+> Completely remove the absurd standing pronghorn images. Instead, regenerate Canon based on the dark brown standing on a purple background image. Note the prominant facial bone plate.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimStarWars/canon_references/kybuck/description.md:72.1`; also in `art_and_look.md`, `biome_leaning_scrub.md`
+
+### 2026-10-20: the Forge needs a truly alien, impressive creature
+
+About: The lava snail was cut from the Forge and left the place of the slow small grazer empty.
+
+> Create something truly alien and interesting based on the Forge description. Be impressive. Offer three options and ask us what it might be, then do it.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/forge_slowground_concepts_2026-10-20.md:5.w1`; also in `biome_the_forge.md`
 
 ### 2026-10-20: flying, jumping and floating creatures cross into and out of pits
 
@@ -3071,6 +3298,52 @@ as the ledger recorded it, on the ticket BIG_CREATURES_DESIGN_WALLS_AND_SLOTS, 2
 
 as the ledger recorded it, on the ticket BIOME_SPECIFIC_FAUNA_LAW_1, 2026-10-18, 8:38 AM PST, `ledger:OWNER:1792337913439748609:byCard`
 
+### 2026-10-17: the taozin grub is arm-sized, a food, found only in taozin nests
+
+> The second creature is the Taozin Grub, a much smaller creature as large as an arm that is a major component of Star Wars Cuisine mod and can be found only in Taozin nests.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/canon_references/taozin_grub/description.md:63.1`
+
+### 2026-10-17: the taozin grub is terra cotta and turns white in brine
+
+About: He was speaking of the taozin grub.
+
+> I would suggest the grub to be terra cotta in coloration until it is soaked in the brine for a long period, whereupon it turns white
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/canon_references/taozin_grub/description.md:61.1`; also in `art_and_look.md`
+
+### 2026-10-17: the taozin is two creatures, the first a huge deadly predator
+
+About: He was speaking of the taozin, a giant worm.
+
+> This needs to be redone into two creatures. The first is a huge, deadly predator (see canon image of a very small man beside a worm at least ten times his height). This should be a major predator placed in the Crags Biome we have.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/canon_references/taozin/description.md:57.1`; also in `art_and_look.md`
+
+### 2026-10-17: the strill: whip tail, toothy maw, four ears, six legs, glides
+
+About: He was speaking of the strill.
+
+> Note the whip-like tail. Enormously toothy maw. Four ears. Six legs.  Gliding flyers.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/canon_references/strill/description.md:49.1`; also in `art_and_look.md`
+
+### 2026-10-17: the black and white picture of the strill goes away
+
+About: He was speaking of a sketch of the strill named Lord Mirdalan.
+
+> REMOVE Black and white canon image.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/canon_references/strill/description.md:26.1`; also in `art_and_look.md`
+
+### 2026-10-17: the dragonsnake splits into two official versions
+
+About: His note on the review sheet that compared reference pictures of the dragonsnake.
+
+> Split into two official versions. The two pale versions let's call Dragonsnake_albino. The Jedi Fallen Order four variants lets accept as the canon Dragonsnake. Comission both in our Star Wars fauna mod. Remove the huntforziro and cisualencyclopedia versions as crude and cartoonish. Regenerate the "must have" descriptions from these two new creature specs.
+
+as a design page recorded it, 2026-10-17, 1:00 PM PST, `doc:design/RimStarWars/canon_references/dragonsnake/description.md:28.q46`; also in `art_and_look.md`
+
 ### 2026-10-17: ice and snow are gathered for water; animals drink the terrible water of their own biome
 
 > Ice/snow should be gatherable and turn into water (ice/snow buckets, ice blocks, etc. There is already an ice block you can mine on the night side for example) / Sprinklers shouldn't offer spraying brine, buckets fight fires, all animals can drink water and animals from biomes with terrible water can drink that terrible water
@@ -3110,12 +3383,6 @@ About: The ticket splits the taozin into an adult and a grub.
 > Please make two such creatures now and regenerate their art accordingly, removing the existing art as unacceptable. Regenerate the Canon image requirements based on this input.
 
 as the ledger recorded it, on the ticket TAOZIN_SPLIT_BUILD_ONE_WORM_BECOMES_TWO, 2026-10-17, 10:32 AM PST, `ledger:OWNER:1792258353910083266:ownerSaid`; also in `art_and_look.md`
-
-### 2026-10-17: two official dragonsnakes: an albino one and the canon one
-
-> canon blog sheet dragonsnake note → Split into two official versions. The two pale versions let's call Dragonsnake_albino. The Jedi Fallen Order four variants lets accept as the canon Dragonsnake. Comission both in our Star Wars fauna mod.
-
-as the ledger recorded it, on the ticket DRAGONSNAKE_PAIR_BUILD_ONE_PALE_ONE_PROPER, 2026-10-17, 9:18 AM PST, `ledger:OWNER:1792253909457834230:byCard`; also in `art_and_look.md`
 
 ### 2026-10-16: all animals get thirsty and drink from terrain
 
@@ -3335,6 +3602,14 @@ as the ledger recorded it, on the ticket DONOR_DEFS_PORT_TO_OURS_1, 2026-10-14, 
 
 as the ledger recorded it, on the ticket DONOR_DEFS_PORT_TO_OURS_1, 2026-10-14, 8:49 PM PST, `ledger:OWNER:1792036183733248194:byCard`; also in `art_and_look.md`
 
+### 2026-10-14: the Scurrier gets a newly drawn male
+
+About: His card on the male Scurrier, whose borrowed picture was refused.
+
+> Commission a new male (card 2026-10-14)
+
+as a design page recorded it, 2026-10-14, 1:00 PM PST, `doc:design/RimMandrake/scurrier_male_commission_2026-10-14.md:42.1`; also in `art_and_look.md`
+
 ### 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
 
 > Five Grey Sea additions → All five stand; Sallik in the Grey Sea → Remove from the Grey Sea only
@@ -3355,6 +3630,14 @@ About: Said of who can get out of a pit or a pond bed.
 
 as the ledger recorded it, on the ticket POND_BED_DESIGN_LAKES_ARE_TALL_CANALS, 2026-10-12, 7:12 AM PST, `ledger:OWNER:1791814329220360754:ownerSaid`; also in `digging_water_and_pits.md`
 
+### 2026-10-11: the Ashwallow curls its legs in and seals into a dome
+
+About: He was speaking of the creature Ashwallow.
+
+> have its legs curl inward along its body to help it seal up into a dome when it's half-buried ... plus the behavior to assume the defensive stance when under heat attack.
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/ASHWALLOW_HEAT_DOME_WIRE_CURLS_UP_LATE.md:3.w1`; also in `art_and_look.md`
+
 ### 2026-10-11: The skorra is cut from one place, not from the game
 
 About: The skorra, which he had cut on the sheet of the Leaning Scrub.
@@ -3362,6 +3645,14 @@ About: The skorra, which he had cut on the sheet of the Leaning Scrub.
 > I meant cut from where I said cut not from game.
 
 as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/ALPHA_ANIMAL_PORTS_REHOME_1.md:14.1`; also in `biome_leaning_scrub.md`
+
+### 2026-10-11: it looks like an Earth hippo, make it much more alien
+
+About: He was speaking of the picture of one of our invented creatures; the page does not name it.
+
+> it looks like a terran hippo with ash on its back. Much more alien please.
+
+as a design page recorded it, 2026-10-11, 1:00 PM PST, `doc:design/RimMandrake/facing_capped_2026-12-15/judge_cards/fauna_capped_whole_20261215_RM_CrimsonOpee_ns_whole_20261215_r2/RM_CrimsonOpee_ns__whole_20261215_r2/opus_prompt.md:138.w1`; also in `art_and_look.md`
 
 ### 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
 
@@ -3379,13 +3670,13 @@ About: The art of the brine battery of the Wastes, later named Isi Isi.
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:367.1`; also in `biome_wastes.md`, `art_and_look.md`
 
-### 2026-10-10: the Fever Wood horror stays a mystery for most of the game
+### 2026-10-10: the creature beneath stays a mystery for most of the game
 
-About: He was speaking of the creature under the Fever Wood pools, on a story card.
+About: He was speaking of the creature under the Fever Wood.
 
-> not an unknown mystery, but a mystery still for most of the game.
+> Look deeper into that Biome. There is much written now about the creature beneath. It is not an unknown mystery, but a mystery still for most of the game.
 
-as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:40.1`; also in `biome_fever_wood.md`, `the_story.md`
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:3.w1`; also in `biome_fever_wood.md`, `the_story.md`
 
 ### 2026-10-10: they steal everything, and there are also stealing raids
 
@@ -3419,11 +3710,71 @@ About: Said of the frethik of the Wastes.
 
 as a design page recorded it, 2026-10-09, 1:00 PM PST, `concept:Wastes/WORDS:29.0`; also in `biome_wastes.md`, `voice_of_the_texts.md`
 
+### 2026-10-09: the sarlacc turns light desert into extreme desert by drinking it
+
+About: He was speaking of the sarlacc and the biomes where it lives.
+
+> The lore is that it converts light desert into extreme desert by absorbing all the water. So either of those two biomes.
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `concept:Bestiary/WORDS:56.w1`; also in `biomes_overview.md`
+
 ### 2026-10-09: the bat faced Mynock with red eyes is not canon
 
 > I kept ALL the new descriptions. Please remove the second canon Mynock image that shows a more bat-like face with red eyes, that is NOT canon. The other three are great.
 
 as the ledger recorded it, on the ticket CANON_ENTRY_BRIEFS_OWED_1, 2026-10-09, 6:23 AM PST, `ledger:OWNER:1791552182248979156:ownerSaid`; also in `art_and_look.md`
+
+### 2026-10-08: the Gristle gets a new name and a realistic look
+
+> Rename the Gristle, make it realistic
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:479.1`; also in `art_and_look.md`, `biome_greentide.md`
+
+### 2026-10-08: the sytheclaw does not belong in the Greentide
+
+About: He was speaking of the sytheclaw.
+
+> This should not be in this biome
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:478.1`; also in `biome_greentide.md`
+
+### 2026-10-08: the beldon is drawn in a much more realistic manner
+
+About: He was speaking of the beldon.
+
+> Please realize that in a much more realistic manner
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimStarWars/canon_references/beldon/description.md:41.1`; also in `art_and_look.md`
+
+### 2026-10-08: the purple drawings of the beldon are ignored
+
+About: He was speaking of the beldon.
+
+> Totally ignore the weird purple drawings you currently have as the canon database entry
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimStarWars/canon_references/beldon/description.md:39.1`; also in `art_and_look.md`
+
+### 2026-10-08: canon pictures are realistic, not cartoon versions
+
+About: He was speaking of the reference pictures of Star Wars beasts, the acklay among them.
+
+> That's realistic, not these cartoon versions you keep using. Replace the canon with something more realistic. The web is full of them.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimStarWars/canon_references/acklay/description.md:30.1`; also in `art_and_look.md`
+
+### 2026-10-08: a watcher like a camera stalk that turns, watches and pulls away
+
+> Making a watcher here that looked like a little stalk that rose up like a camera and just watched and rotated to watch, then always pulled away when approached would be hilarious and very Star Wars. How possible is it to make an animation like that of an extending camera stalk, retracting stalk, and player tracking behavior?
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimMandrake/watcher_creatures_pitch.md:335.w1`; also in `biome_rust_cathedral.md`
+
+### 2026-10-08: dried corpses: look-alike families, after the biome art is final
+
+About: Pictures of the dried-out corpses of animals.
+
+> Look alike families but this ticket should be blocked by finalizing the per biome art.
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimMandrake/sprint_art_commissions_2026-10-16.md:77.1`; also in `art_and_look.md`
 
 ### 2026-10-08: male and female art for every herd animal
 
@@ -3471,12 +3822,6 @@ About: Said of the watcher of the Rust Cathedral.
 
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Watchers/WORDS:26.0`; also in `biome_rust_cathedral.md`
 
-### 2026-10-08: a watcher like a camera stalk that pulls away
-
-> Making a watcher here that looked like a little stalk that rose up like a camera and just watched and rotated to watch, then always pulled away when approached would be hilarious and very Star Wars.
-
-as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Watchers/WORDS:25.0`; also in `biome_rust_cathedral.md`
-
 ### 2026-10-08: on ground and water, with their little holes in the art
 
 About: Said of the watchers, creatures that sit and watch.
@@ -3493,19 +3838,35 @@ About: Said of the watchers, creatures that sit and watch.
 
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:SleepingIce/WORDS:18.0`; also in `biomes_overview.md`
 
-### 2026-10-08: realistic, not the cartoon versions
+### 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
 
-About: Said of a picture of the gizka.
+About: He was speaking of the decay drake of the Miasma.
 
-> That's realistic, not these cartoon versions you keep using.
+> Rename the Fermatalis. Keep the mechanic. Rewrite the description. A significant creature for Star Wars Cuisine: it induces fermentation of almost anything and massively accelerates it.
 
-as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Bestiary/WORDS:91.0`; also in `art_and_look.md`
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Cuisine/WORDS:74.w1`; also in `biome_miasma.md`, `trade_fuel_and_water.md`
 
 ### 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
 
 > Make the free tier have its own beasts that get patched by the Star Wars bestiary when active. Same mechanics same mod otherwise.
 
 as the ledger recorded it, on the ticket SHIPVERMIN_FREE_TIER_BEASTS_1, 2026-10-07, 4:17 PM PST, `ledger:OWNER:1791415030533207138:ownerSaid`; also in `the_ship.md`
+
+### 2026-10-07: draw the canon creature again from the current donor picture
+
+About: He was speaking of the female Beldon.
+
+> This is a tricky one. Please regenerate the Canon creature based on the current donor art. I know it's low quality...
+
+as a design page recorded it, 2026-10-07, 1:00 PM PST, `doc:infrastructure/state/items/RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK.md:19.w1`; also in `art_and_look.md`
+
+### 2026-10-07: the Gorrameth is cut from the Fever Wood
+
+About: His sheet note on the Gorrameth, the wandering prey beast of the Fever Wood.
+
+> cut no longer needed
+
+as a design page recorded it, 2026-10-07, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:39.q2`; also in `biome_fever_wood.md`
 
 ### 2026-10-06: the ulkhoss is dropped
 
@@ -3531,6 +3892,62 @@ About: The picture of the ikee on the Contagion sheet.
 
 as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:infrastructure/state/items/closed/ART_RULING_RENAME_CARRY_1.md:3.1`; also in `art_and_look.md`
 
+### 2026-10-05: the scrap-nest bird needs flying frames
+
+About: His note on the art sheet about the scrap-nest bird of the Leaning Scrub.
+
+> Make flying frames
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/concepts/LeaningScrub/rewrite_choices.md:435.q67`; also in `art_and_look.md`, `biome_leaning_scrub.md`
+
+### 2026-10-05: the vaapad follows the small sprite and the donor art
+
+About: He was speaking of the vaapad.
+
+> Try to follow art inspired by the small sprite as well as the MLIE donor art. You can see they seem to agree. Extrapolate from that.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimStarWars/canon_references/vaapad/description.md:46.1`; also in `art_and_look.md`
+
+### 2026-10-05: the Sith wyrm: four eyes, a serpent body, half again larger
+
+About: He was speaking of the Sith wyrm.
+
+> Note the four eyes and extremely serpentine body and unique coloration. Follow the canon art closely. 50% bigger.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimStarWars/canon_references/sith_wyrm/description.md:17.1`; also in `art_and_look.md`
+
+### 2026-10-05: the sando aqua monster is not a giant feline
+
+About: He was speaking of the sando aqua monster.
+
+> look carefully at the canon art. It is NOT a giant feline thing.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimStarWars/canon_references/sandoaquamonster/description.md:54.1`; also in `art_and_look.md`
+
+### 2026-10-05: the greater krayt has a broad head with a ramming bone
+
+About: He was speaking of the greater krayt dragon.
+
+> Broad head with a shelf-like ramming bone top.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimStarWars/canon_references/greaterkraytdragon/description.md:113.1`; also in `art_and_look.md`
+
+### 2026-10-05: the greater krayt has a long neck and many leg pairs
+
+About: He was speaking of the greater krayt dragon.
+
+> Enormously long next and distant head, then a large number of legs far below (7-8 pair).
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `doc:design/RimStarWars/canon_references/greaterkraytdragon/description.md:112.1`; also in `art_and_look.md`
+
+### 2026-10-05: the sump mouse keeps huge paws but looks more alien
+
+About: He was speaking of the art of the sump mouse.
+
+> Great idea and I love the huge paws, but make it less mouse-like and more alien please. Can still call it a sump mouse.
+
+as a design page recorded it, 2026-10-05, 1:00 PM PST, `concept:TheSump/WORDS:35.w1`; also in `biome_the_sump.md`, `art_and_look.md`
+
 ### 2026-10-04: The other vozzik goes into the Warscar
 
 About: The free version of the vozzik, on the Stillsand sheet.
@@ -3555,6 +3972,78 @@ About: Picture B in the vapaad row of the Blue Desert sheet.
 
 as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:infrastructure/state/items/closed/PROPANE_LAKE_HYDROCARBON_TENTACLER_1.md:3.1`; also in `art_and_look.md`, `biome_blue_desert.md`
 
+### 2026-10-04: the vosska swims in the sand of the extreme desert
+
+About: He was speaking of the vosska.
+
+> Move this to RimMandrake, then move to our custom extreme desert biome to swim in the sand
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:543.2`; also in `biome_stillsand.md`
+
+### 2026-10-04: the ulgga is good, twice as big, in the extreme desert
+
+About: He was speaking of the ulgga.
+
+> Good, but make it twice as big. Move to our custom extreme desert biome. RimMandrake level.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:543.1`; also in `biome_stillsand.md`
+
+### 2026-10-04: the longtail gorg has a long tail with a flat spread end
+
+About: He was speaking of the longtail gorg.
+
+> unusually long tails with an odd flat tail spread horizontally
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/longtailgorg/description.md:36.1`; also in `art_and_look.md`
+
+### 2026-10-04: the iriaz has four legs, two horns and is greenish
+
+About: He was speaking of the iriaz.
+
+> Four legs, two horns, greenish
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/iriaz/description.md:55.1`; also in `art_and_look.md`
+
+### 2026-10-04: all gorgs are small
+
+About: He was speaking of the gorg.
+
+> All of them are small.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/gorg/description.md:89.3`; also in `art_and_look.md`
+
+### 2026-10-04: gorgs have two to four eyes, small or large
+
+About: He was speaking of the gorg.
+
+> Eyes can be small or large, numbering two to four.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/gorg/description.md:89.2`; also in `art_and_look.md`
+
+### 2026-10-04: gorgs are amphibious lizards with slick skin, not frogs
+
+About: He was speaking of the gorg.
+
+> They do NOT look like frogs, more like amphibious lizards with smooth slick skin.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/gorg/description.md:89.1`; also in `art_and_look.md`
+
+### 2026-10-04: the dalgo follows picture C in high quality, as in canon
+
+About: He was speaking of the dalgo; picture C is the orange one with a sail crest.
+
+> Canon shows somthing more like C. We need a high quality version of that. Look at Canon please.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/dalgo/description.md:52.2`; also in `art_and_look.md`
+
+### 2026-10-04: the bantha must have the very wide slit mouth
+
+About: He was speaking of the bantha.
+
+> it MUST have that very wide-slit mouth as shown in the canon imagery
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/RimStarWars/canon_references/bantha/description.md:70.1`; also in `art_and_look.md`
+
 ### 2026-10-04: the truffle mole moves to the biome with the Fuzz
 
 About: Said of the truffle mole on the sheet of the Long Shade.
@@ -3562,6 +4051,14 @@ About: Said of the truffle mole on the sheet of the Long Shade.
 > Move this to the biome with all the Fuzz (Leaning?), Rim Mandrake level.
 
 as a design page recorded it, 2026-10-04, 1:00 PM PST, `concept:LeaningScrub/WORDS:33.0`; also in `biome_leaning_scrub.md`
+
+### 2026-10-04: the gulloth worm is a questing life stage of the sarlacc
+
+About: He was speaking of the desert worm now named gulloth.
+
+> It is now a life stage of the Sarlacc (see entry) that quests until it finds rich food and a water source to claim. ... Lives at the RSW level.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `concept:Bestiary/WORDS:53.w1`
 
 ### 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
 
@@ -3691,6 +4188,22 @@ About: The two beasts are the ghorrumak and the zhurrakor of the Abyss.
 
 as the ledger recorded it, on the ticket ABYSS_DONOR_BEASTS_FREED_1, 2026-10-01, 7:35 AM PST, `ledger:OWNER:2026-10-01T14:35:08Z@137:ownerSaid`; also in `biome_abyss.md`, `art_and_look.md`
 
+### 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
+
+About: He was speaking of the Stillsand and the creatures that swim through its sand.
+
+> The listening should focus on wind and sand Noises and then ominous rumbling as things swim through the sand or bury their way to the surface. The sand swimmer mod is. Major player here.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:3.w1`; also in `biome_stillsand.md`, `sound.md`
+
+### 2026-09-30: event creatures that attack, such as the mighty krayt dragon
+
+About: He was speaking of the Stillsand.
+
+> This biome needs event level creatures. Attacks by the mighty krayt dragon. And others.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_EVENT_CREATURES_1.md:8.w1`; also in `biome_stillsand.md`
+
 ### 2026-09-30: these creatures lurk just under the Fine Sand
 
 About: Said of the watchers, creatures that sit and watch.
@@ -3713,6 +4226,20 @@ About: Said of the Middenshell, a creature of the Wastes; what it makes is not r
 
 as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Wastes/WORDS:27.0`; also in `biome_wastes.md`
 
+### 2026-09-29: animals do not vanish; some sign shows what happened to them
+
+> We can't have animals 'disappear spontaneously.' There needs to be SOME kind of indication of what happened to them.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:494.1`; also in `biome_long_shade.md`, `biome_stillsand.md`
+
+### 2026-09-29: too much focus on constant advance warning; players do not want it
+
+About: He was speaking of creatures and plants that serve as warnings.
+
+> Too much focus on constant advanced warning... Players arent that into it.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md:19.w1`; also in `the_game.md`, `biome_leaning_scrub.md`
+
 ### 2026-09-29: many Earth animals leave the Wastes, more diverse palette
 
 About: From his notes on the roster of the Wastes.
@@ -3734,6 +4261,14 @@ About: The vexxiss, which gets no explosion at its death.
 > too many exploding giant beasts
 
 as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/validation_walks/RimMandrake/Cauldron.md:54.1`; also in `biome_cauldron.md`
+
+### 2026-09-28: herds that gather at a launching ship are not needed
+
+About: He was answering two ideas for the Leaning Scrub; the page says that herds converging on a launching ship are cut by these words.
+
+> Yes in 1. 2) not needed.
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/concepts/LeaningScrub/rewrite_choices.md:247.1`; also in `biome_leaning_scrub.md`, `the_ship.md`
 
 ### 2026-09-28: ugly warty animals tough enough to live on waste
 
@@ -3789,6 +4324,68 @@ About: Said of the guts of the dead sarlacc. A design page quotes it as his; the
 
 as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:CampaignQuests/WORDS:77.0`; also in `the_road_to_the_war_lab.md`, `biome_the_scald.md`
 
+### 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> the shadow of the whale-analog leads to eerie booming sounds and little light... animals freak out... and then it starts raining detritus, parasites, barnacle analogs with glowing bits in them like gems. and the whole ecosystem goes into overdrive and starts eating them at great speed.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:307.1`; also in `biome_twilight_sea.md`, `sound.md`
+
+### 2026-09-26: weather on the sea floor is only changing light and great shadows
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:238.1`; also in `biome_twilight_sea.md`, `weather_and_moving_sand.md`
+
+### 2026-09-26: many little creatures cling to the plants, with many fish analogs
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> There should be a lot of little creatures clinging around all those plants, a lot of fish analogs.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:236.1`; also in `biome_twilight_sea.md`
+
+### 2026-09-26: glowing creatures and moving golden shafts light a dim, well populated floor
+
+About: He was speaking of the floor of the Twilight Sea.
+
+> Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:234.1`; also in `biome_twilight_sea.md`, `art_and_look.md`
+
+### 2026-09-26: the Suush floats, feeds on the air and detonates when shot
+
+> floats around the Cauldron feasting on the strange chemistry of its roiling atmosphere and that detonates when you shoot it... Make it both disturbing and beautiful. Size 2 cells. Docile, tamable, bizarre. The Suush
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/Cauldron/rewrite_choices.md:412.1`; also in `biome_cauldron.md`
+
+### 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+
+About: He was speaking of the floor of the Grey Sea.
+
+> Abundant shrimp, clam and mussel equivalents lurk among the formations, picking through what organic matter rains down from the surface.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep.md:134.w1`; also in `biome_grey_sea.md`
+
+### 2026-09-26: brine pool creatures squirt protein that crystallises at once
+
+About: He was speaking of the floor of the Grey Sea.
+
+> Brine pools and the creatures near them have a unique defence: they squirt out a protein shower causing ultra-rapid crystallisation.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/grey_deep_pool_sentinel_2026-09-27.md:3.w1`; also in `biome_grey_sea.md`
+
+### 2026-09-26: the suush floats, feeds on the air and detonates when shot
+
+About: He was speaking of the suush of the Cauldron.
+
+> floats around the Cauldron feasting on the strange chemistry of its roiling atmosphere and... detonates when you shoot it... Make it both disturbing and beautiful... Docile, tamable, bizarre.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `concept:Cauldron/WORDS:12.w1`; also in `biome_cauldron.md`
+
 ### 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
 
 About: The ticket is the brine elders of the Grey Sea.
@@ -3819,6 +4416,18 @@ as the ledger recorded it, on the ticket SARLACC_HABITAT_BUILD_1, 2026-09-25, 8:
 
 as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 4:34 PM PST, `ledger:OWNER:2026-09-25T23:34:07Z@54:ownerSaid`; also in `biome_the_scald.md`, `voice_of_the_texts.md`
 
+### 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+
+> To make clothing out of the Royal Rind would render you immune to heat and cold to extreme levels, yes. Neolithic, yes. Yes, deep water should burn harder. Yes, a native would need a gene, but we don't have any plans for that at this time
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/scald_steam_and_hazards_spec.md:474.w1`; also in `biome_the_scald.md`, `faces_hair_and_clothes.md`, `technology_and_arms.md`, `biome_greentide.md`
+
+### 2026-09-25: Scald water burns all; its own creatures should be immune
+
+> Everything appears to be burning. Is that the boiling water? Likely should make its own creatures immune to that. Do we already have the water's dangerous nature (and the protections available to the player) wired in?
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/scald_steam_and_hazards_spec.md:12.w1`; also in `biome_the_scald.md`
+
 ### 2026-09-25: the shulla vanishes and flickers as he zooms
 
 > I clicked on the Shulla live (screenshot, check both dirs) and its graphic totally disappeared. Appears to flicker in and out as I zoom in and out.
@@ -3831,11 +4440,19 @@ as the ledger recorded it, on the ticket SHULLA_INVISIBLE_RENDER_1, 2026-09-25, 
 
 as the ledger recorded it, on the ticket BARBSLINGER_SCORPION_REDESIGN_1, 2026-09-24, 1:15 PM PST, `ledger:OWNER:2026-09-24T20:15:16Z@2:ownerSaid`; also in `art_and_look.md`
 
-### 2026-09-24: No vanilla beasts in the Utinni scenario; we make our own
+### 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
 
-> No vanilla beasts in Utinni scenario. We make our own.
+About: He was speaking of an idea for fish farming in the Weeping Stones.
 
-as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/VANILLA_BEAST_LEAKS_EXCISE_ESCAPEES_AT_LARGE.md:2.1`; also in `the_game.md`
+> love it. Moisture farmers specializing in fish. Ripe possibilities for rimcuisine stuff too. Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/WEEPING_STONES_FISH_HUSBANDRY_1.md:3.w1`; also in `biome_weeping_stones.md`, `trade_fuel_and_water.md`, `factions.md`
+
+### 2026-09-24: no base game beasts in Utinni, we make our own
+
+> As for the vanilla creatues, we shouldn't be patching them. We should be cutting them. No vanilla beasts in Utinni scenario. We make our own.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/VANILLA_BEAST_EXCISION_1.md:5.w1`; also in `the_game.md`
 
 ### 2026-09-24: Yes to visitors standing on a slime map from the start
 
@@ -3859,11 +4476,19 @@ About: He was speaking of what can be fished in each sea and water.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md:227.1`; also in `biomes_overview.md`
 
-### 2026-09-24: the pools hold nasty active fish and doubtful alien beasts
+### 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
 
-> Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.
+About: He was answering whether the Sump gets a flying creature.
 
-as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WORDS:9.0`; also in `biome_weeping_stones.md`
+> Yes! And let's make it have really long spikey legs so when it lands it can still move through the tar. There should also occasionally be a random event when a tar pit just belches a huge amount of tar out all over the local terrain.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md:265.w1`; also in `biome_the_sump.md`
+
+### 2026-09-24: all slimes have long single names like ahhhz or zoh
+
+> All slimes in the game should have long single names like ahhhz or zoh.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md:73.w1`; also in `voice_of_the_texts.md`
 
 ### 2026-09-24: animals punish anyone who fights near the water
 
@@ -3871,29 +4496,123 @@ as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WO
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WORDS:8.0`; also in `biome_weeping_stones.md`
 
-### 2026-09-23: the young Sekkulaath in tanks are imprisoned, not farmed
+### 2026-09-23: the Illisk is a fast shoal of toothy fish, nearly unkillable
 
-About: He was speaking of the young Sekkulaath that is held in a tank.
+> Illisk should be a shoal of toothy fish (pirahnna essentially) that are crazy fast and nearly unkillable except with explosives.
 
-> it is TOUGH. That's why they're not farmed, they're imprisoned.
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/GREENTIDE_ILLISK_BUILD_1.md:3.w1`; also in `biome_greentide.md`
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:36.1`; also in `biome_fever_wood.md`, `trade_fuel_and_water.md`
+### 2026-09-23: buildable lures of chained prey draw one enemy or both
 
-### 2026-09-23: the tentacles act like different species but are one being
+About: He was speaking of the two raiding enemies of the Fever Wood.
 
-About: He was speaking of the limbs of the Sekkulaath under the Fever Wood pools.
+> I like buildable lures. Both enemies like helpless prey chained down and wounded. Spares you... but using one before they come also increases the likelihood that one or both comes. And if only one comes, that's not so good... they might look around. Shouldn't both come precisely at the same time. One comes, there's tension, then maybe the other arrives too.
 
-> like different species, but they are all connected to the same great elder being.
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_TWO_FRONT_LURE_1.md:7.w1`; also in `biome_fever_wood.md`
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:34.1`; also in `biome_fever_wood.md`
+### 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
 
-### 2026-09-23: the Fever Wood horror is named Sekkulaath
+> we should just make up our own tentacled eldritch horror down there and map it to the Dianoga when Utinni is active.
 
-About: He named the great tentacled creature under the Fever Wood pools.
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:43.w1`; also in `biome_fever_wood.md`, `the_game.md`
 
-> …Let's call it a Sekkulaath.
+### 2026-09-23: many kinds of tentacles, all of one great elder being
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:33.1`; also in `biome_fever_wood.md`
+About: He was speaking of the horror under the Fever Wood.
+
+> different sizes and maybe types of tentacles (act like different species, but they are all connected to the same great elder being)
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:38.w1`; also in `biome_fever_wood.md`
+
+### 2026-09-23: three kinds of sap-suckers, each with a different defense
+
+About: He was speaking of the Fever Wood.
+
+> There should be three kinds of these sap-suckers, each with a different kind of defense above
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_SAP_SUCKER_GUILD_1.md:7.w2`; also in `biome_fever_wood.md`
+
+### 2026-09-23: creatures that drink sugary sap and defend themselves
+
+About: He was speaking of the Fever Wood.
+
+> Perhaps more creatures that sit and drink sugary sap and resist being bothered via various defenses?
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_SAP_SUCKER_GUILD_1.md:7.w1`; also in `biome_fever_wood.md`
+
+### 2026-09-23: it is tough, so it is imprisoned and not farmed
+
+About: He was speaking of the dianoga kept in a tank prison; 1+2+3 means all three uses offered to him.
+
+> 1+2+3 and it is TOUGH. That's why they're not farmed, they're imprisoned.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:9.w1`; also in `biome_fever_wood.md`, `trade_fuel_and_water.md`
+
+### 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
+
+> we need more generic eldritch tentacled horror creatures put in the tank in the vanilla game, similarly related to the big version down in the ground. Let's call it a Sekkulaath.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:62.w1`; also in `biome_fever_wood.md`
+
+### 2026-09-23: train it outside the tank; it may flee, settle or attack
+
+About: He was speaking of the young tentacled horror kept in a tank, the Sekkulaath or dianoga.
+
+> It should have advanced training, but you would have to train it by releasing it from the tanks, letting it calm down, and then trying to train it normally. If there are still pools, it plops down into them and installs itself as a new tentacled horror (small one), so it's no longer trainable. But if it gets out on a map without such pools, it will escape and simply wander wild. Advanced training is fine, but it should have large wildness, be very challenging to tame, and have a high chance of attacking if you fail. It remembers the tank...
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:143.w1`; also in `biome_fever_wood.md`
+
+### 2026-09-23: the Dianoga replaces the Sekkulaath when the Star Wars mod is present
+
+> Swa[p]s the Dianoga in, replacing the Sekkulaath, when RimMandrake.StarWars is present.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:127.w1`; also in `the_game.md`
+
+### 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+
+> It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1`; also in `biome_greentide.md`, `biome_fever_wood.md`
+
+### 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+
+About: He was speaking of the Fever Wood.
+
+> Perhaps dramatic beautiful birds that swoop, shrill, and warble to create the typical 'swamp cacaphony' that replaces the eerie silence the webwork squares already specialize in?
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:8.w1`; also in `biome_fever_wood.md`, `sound.md`
+
+### 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
+
+About: He was speaking of the birds of the Fever Wood.
+
+> And these should be alien birds, not just parrots. Very strange. Membranous, hairy, or weirdly shaped feathers.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:53.w1`; also in `biome_fever_wood.md`, `art_and_look.md`
+
+### 2026-09-23: the game is not long enough to watch a leviathan grow
+
+About: He was refusing the idea to raise the young of the Miasma into a leviathan.
+
+> The game isn't that long to watch it grow.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:442.2`; also in `biome_miasma.md`
+
+### 2026-09-23: the dianoga tank is a high-prize item with many uses
+
+About: He was speaking of the tank that holds a living dianoga.
+
+> a high-prize item with many uses
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:484.1`; also in `homes_and_furniture.md`
+
+### 2026-09-23: the greatbole grubs are nasty to deal with
+
+About: He was speaking of the grubs that guard the best material of the greatbole.
+
+> those grubs are NASTY to deal with.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:161.w1`; also in `biome_greentide.md`
 
 ### 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
 
@@ -3909,13 +4628,21 @@ About: He was speaking of the creature under the Fever Wood pools.
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:32.2`; also in `biome_fever_wood.md`
 
-### 2026-09-23: our own tentacled horror, a Dianoga when Utinni is active
+### 2026-09-23: the beast under the pools is too big for the screen
 
 About: He was speaking of the creature under the Fever Wood pools.
 
-> make up our own tentacled eldritch horror down there and map it to the Dianoga when Utinni is active.
+> It's the classic Star Wars beast that is so big it can't even enter the screen, but it can reach up with tentacles to lash out, grab, pull under.
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:32.1`; also in `biome_fever_wood.md`
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:FeverWood/WORDS:8.w1`; also in `biome_fever_wood.md`
+
+### 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
+
+About: He was speaking of the creature under the Fever Wood pools.
+
+> Perhaps it literally strips loot of its victims and scatters it near the pools to attract you: treasure to lure.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:FeverWood/WORDS:10.w1`; also in `biome_fever_wood.md`
 
 ### 2026-09-22: tiny wasps boil out of hives and their stings add up
 
@@ -3935,6 +4662,84 @@ as the ledger recorded it, on the ticket HOSTILE_MOBILE_PLANTS_1, 2026-09-22, 7:
 
 as the ledger recorded it, on the ticket GREENTIDE_EXOTIC_JUNGLE_FISH_1, 2026-09-22, 7:32 PM PST, `ledger:events:2026-09-23T02:32:52Z@10754:ownerSaid`; also in `biome_greentide.md`
 
+### 2026-09-22: stop the evictions now, there should be no rules here
+
+About: He was speaking of taking creatures off the lists of biomes.
+
+> Let's stop evictions right now... I don't think we should be having rules here. This is a human review process issue.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/SUMP_FAUNA_ROSTER_1.md:34.w1`; also in `biomes_overview.md`
+
+### 2026-09-22: arid biome approved, the art must meet modern standards
+
+About: His note on the animal called the bokka.
+
+> Arid biome approved, make sure our art is up to modern standards.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/STONEBACK_DEFNAME_COLLISION_1.md:88.w2`; also in `art_and_look.md`, `biomes_overview.md`
+
+### 2026-09-22: it goes into any arid biome where it is needed
+
+About: He was speaking of the animal called the bokka.
+
+> goes into any arid biome where it's needed (desert, extreme desert, or other hot arid day-side)
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/STONEBACK_DEFNAME_COLLISION_1.md:88.w1`; also in `biomes_overview.md`
+
+### 2026-09-22: one stench tool repels all the biome's animals, wasps too
+
+About: The option he chose for the stench grenade of the Greentide.
+
+> one tool, all the biome's animals.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/GREENTIDE_GRENADE_WEAPONS_1.md:30.w1`; also in `biome_greentide.md`, `technology_and_arms.md`
+
+### 2026-09-22: The gallowroot wakes when its neighbours wake
+
+About: The gallowroot, a hostile plant.
+
+> activates if others of its own kind activate nearby: swarm
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:480.1`; also in `biomes_overview.md`, `biome_greentide.md`
+
+### 2026-09-22: The gallowroot gives itself away by a leaf twitch
+
+About: The gallowroot, a hostile plant.
+
+> a small animation that one of its leaves occasionally twitches if you watch carefully
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:479.1`; also in `biomes_overview.md`, `biome_greentide.md`
+
+### 2026-09-22: such an animal gets one dry home, not several
+
+About: He was speaking of an animal that had been placed in several dry biomes.
+
+> I meant pick one arid home.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:522.1`; also in `biomes_overview.md`
+
+### 2026-09-22: the hives are dungeons with gross insect symbiosis inside
+
+About: He was speaking of the ant hives of the Fever Wood.
+
+> Their hives should be dungeons in their own right (procedural are fine, not plot based) with all sorts of gross insect symbiotic relationships in there.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:493.1`; also in `biome_fever_wood.md`
+
+### 2026-09-21: each sea fish swims the floor and can be caught ashore
+
+About: He was speaking of the sea biomes: what lives on the sea floor and what you can fish from the shore.
+
+> what you can FISH out of the oceans **on the shore**
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:infrastructure/state/items/SEA_FLOOR_AND_CATCH_PASS_1.md:119.w1`; also in `biomes_overview.md`
+
+### 2026-09-21: there are plenty of creatures left to fill the rosters
+
+> We have plenty of creatures left to fill rosters if there are holes.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:485.1`; also in `biomes_overview.md`
+
 ### 2026-09-21: scrapnest birds steal stored items in flocks, and the game warns you
 
 About: The ticket is about the scrapnest birds that steal from the base.
@@ -3942,6 +4747,26 @@ About: The ticket is about the scrapnest birds that steal from the base.
 > Yes, stored items. And flocks come as events. And game alerts you when theft occurs.
 
 as the ledger recorded it, on the ticket SCRAPNEST_BIRD_BASE_THEFT_1, 2026-09-21, 10:00 AM PST, `ledger:events:2026-09-21T17:00:48Z@10640:ownerSaid`
+
+### 2026-09-20: not part of the biome, met in events and subregions
+
+About: He was speaking of the creatures that come with the Fall Line.
+
+> They are not part of 'the biome' there are simply events and subregions where you can meet them.
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/FALL_LINE_INJECTION_DEAD_BIOME_KEYS_1.md:56.w1`; also in `the_world.md`
+
+### 2026-09-20: the Blue Desert should have strange hydrocarbon life
+
+> Blue desert should have some life. I thought we had commissioned some hydrocarbon based strange life growing there. No?
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/BLUE_DESERT_LIFE_AUTHORING_1.md:5.w1`; also in `biome_blue_desert.md`
+
+### 2026-09-20: giant creatures such as Krayt dragons in the extreme desert
+
+> I feel like there were giant creatures in the extreme desert. Like Krayt dragons etc. … I'm worried a mod retirement or something stripped animals again.
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/BIOME_ROSTER_DEAD_SPECIES_REFS_1.md:5.w1`; also in `biomes_overview.md`
 
 ### 2026-09-20: A creature that gets larger as it eats
 
@@ -3958,6 +4783,20 @@ About: The Rot's cavern animals: chem snail, pillbug, giant slug, giant snail, c
 > Yes cut the 6 fauna
 
 as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:487.2`; also in `biome_the_rot.md`
+
+### 2026-09-20: the puffball hatches an ocular creature when damaged
+
+About: He was speaking of the rust puff, a puffball that he moved from the Rot to the Contagion.
+
+> hatches occular creature when damaged
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/RimUtinni/explosive_plant_growth_roster.md:360.1`; also in `biome_contagion.md`
+
+### 2026-09-20: a titanic green slime that swallows pawns whole
+
+> I am now enchanted by the idea of a titanic green slime... It should have the devoured ability to swallow pawns whole of nearly any size.
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `concept:GelatinousSlime/WORDS:15.w1`; also in `biome_gelatinous_slime.md`
 
 ### 2026-09-20: lost beast abilities such as steel eating are rebuilt by us
 
@@ -3995,6 +4834,22 @@ About: Its north view is drawn about one and a half times taller than the others
 
 as the ledger recorded it, on the ticket MYCOID_COLOSSUS_NORTH_RECOMPOSE_1, 2026-09-20, 1:22 AM PST, `ledger:events:2026-09-20T08:22:19Z@10053:ownerSaid`; also in `art_and_look.md`
 
+### 2026-09-19: make flyers flyers when we can, as a standing rule
+
+About: He was speaking of the mynock.
+
+> if we're going to wait for it as though it's not available, we might as well make it a Flyer while we're here. Standing rule: we make flyers flyers when we can, ok?
+
+as a design page recorded it, 2026-09-19, 1:00 PM PST, `doc:infrastructure/state/items/closed/MYNOCK_FLIGHT_ART_FIRST_1.md:16.w1`; also in `the_game.md`
+
+### 2026-09-19: the moss beetle larva is pale blue hydrocarbon life
+
+About: He was speaking of the picture of the moss beetle larva.
+
+> pale blue hydrocarbon-based life
+
+as a design page recorded it, 2026-09-19, 1:00 PM PST, `doc:infrastructure/state/items/DESERT_FAMILY_PORT_EXECUTION_1.md:256.w1`; also in `biome_lantern_deeps.md`
+
 ### 2026-09-18: the Deeps need truly alien hydrocarbon life unlike anything on the dayside
 
 > Please propose more truly alien hydrocarbon-based life forms that are utterly different than anything on the dayside... we need to repopulate this biome's fauna significantly with surprising life forms.
@@ -4014,6 +4869,12 @@ as the ledger recorded it, on the ticket DEEPS_FAUNA_VERDICTS_1, 2026-09-18, 11:
 > New Orray art is vastly better than old. North and east are good. South needs regen it is 'fat' somehow. Older art is horrible. Discard.
 
 as the ledger recorded it, on the ticket ORRAY_FACING_HEIGHT_REGRESSION_1, 2026-09-18, 10:40 PM PST, `ledger:events:2026-09-19T05:40:16Z@9669:ownerSaid`; also in `art_and_look.md`
+
+### 2026-09-18: the grabber is a pale yellow blob with one crushing pincer arm
+
+> A small room-sized blob of pale yellow substance with a glass-like carapace, many small legs, and one large pincer-ending arm. Truly alien... Hold someone with its pincer and slowly crush them each round.
+
+as a design page recorded it, 2026-09-18, 1:00 PM PST, `doc:design/concepts/LanternDeeps/rewrite_choices.md:411.1`; also in `biome_lantern_deeps.md`
 
 ### 2026-09-18: the antelope picture is accepted
 
@@ -4047,6 +4908,22 @@ as the ledger recorded it, on the ticket BARBSLINGER_SCORPION_REDESIGN_1, 2026-0
 
 as the ledger recorded it, on the ticket PYRELANDS_CREATURE_RERENDER_1, 2026-09-17, 9:13 AM PST, `ledger:events:2026-09-17T16:13:59Z@8687:ownerSaid`; also in `art_and_look.md`
 
+### 2026-09-16: the gizka is not a frog
+
+About: He was speaking of a picture of the gizka.
+
+> You just made a frog. I don't want a frog.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimStarWars/canon_references/gizka/description.md:66.1`; also in `art_and_look.md`
+
+### 2026-09-16: the gizka walks on two legs, not four
+
+About: He was speaking of the gizka.
+
+> I see clear references to bipedal and no mention of four legs.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `doc:design/RimStarWars/canon_references/gizka/description.md:60.1`; also in `art_and_look.md`
+
 ### 2026-09-16: bolotaur too cartoonish, gualaar and fulgurite to be redone
 
 > bolotaur: cartoonish, redo to canon; gualaar: rerender; fulgurite: This can't be right
@@ -4061,6 +4938,12 @@ About: The ticket is about the boomsnake.
 
 as the ledger recorded it, on the ticket BOOMSNAKE_CUT_CONFLICT_1, 2026-09-16, 8:31 AM PST, `ledger:events:2026-09-16T15:31:54Z@8558:ownerSaid`
 
+### 2026-09-15: venom, eggs, hides, blood, sap, tar and slime are ingredients
+
+> Search for ALL venomous creatures, all eggs, some exotic hides, some exotic blood, many fruits, some leaves, some sap, some oils... for ingredients. And tar. And slime.
+
+as a design page recorded it, 2026-09-15, 1:00 PM PST, `concept:Cuisine/WORDS:66.w1`; also in `trade_fuel_and_water.md`
+
 ### 2026-09-14: The bolotaur is liked and done
 
 About: The look of the bolotaur in the game.
@@ -4068,6 +4951,126 @@ About: The look of the bolotaur in the game.
 > I like the Bolotaur... call those done
 
 as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:infrastructure/state/items/closed/PYRELANDS_CREATURE_RERENDER_1.md:110.1`; also in `art_and_look.md`, `biome_pyrelands.md`
+
+### 2026-09-14: the wampa is a giant ape-like predator that can stand upright
+
+About: He was speaking of the wampa.
+
+> Correct. Giant ape-like predator, capable of standing upright.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/wampa/description.md:67.1`; also in `art_and_look.md`
+
+### 2026-09-14: two vornskyr pictures are right, the shaggy one is not canon
+
+About: He was speaking of the vornskyr and its numbered pictures.
+
+> #1 and #3 are compatible and correct, the shaggy #2 is rejected as non-canon.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/vornskyr/description.md:80.1`; also in `art_and_look.md`
+
+### 2026-09-14: the shiro-trap could be its own creature
+
+About: He was speaking of the shiro-trap, a shiro with a plant in its shell.
+
+> could be its own creature
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/shiro/description.md:60.1`
+
+### 2026-09-14: the nuna has thick bird-like legs and is no frog
+
+About: He was speaking of the nuna; E3 is one of the pictures.
+
+> E3 is canon. May need suggestion of thick bird-like legs to avoid making it look like a frog.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/nuna/description.md:61.1`; also in `art_and_look.md`
+
+### 2026-09-14: the kinrath follows the second and third picture
+
+About: He was speaking of the kinrath, the net-casting design of the Clone Wars.
+
+> Same as 2 and 3
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/kinrath/description.md:61.1`; also in `art_and_look.md`
+
+### 2026-09-14: the jerba is shaggy with a huge mouth and long ears
+
+About: He was speaking of the jerba.
+
+> Definitely shaggy, huge mouth, long ears. Confirmed.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/jerba/description.md:37.1`; also in `art_and_look.md`
+
+### 2026-09-14: the hawk-bat has notable hooks on its wing ends and feet
+
+About: He was speaking of the hawk-bat; the quotation is cut before the word feet.
+
+> Notable hooks on end of wings and
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/hawkbat/description.md:101.1`; also in `art_and_look.md`
+
+### 2026-09-14: the fanback is olive green, not just brown
+
+About: He was speaking of the fanback.
+
+> it's supposed to be olive green, not just brown. That's a sepia picture for some reason. Make it Olive colored.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/fanback/description.md:68.1`; also in `art_and_look.md`
+
+### 2026-09-14: the dianoga mixes two pictures, the second dominant
+
+About: He was speaking of the dianoga.
+
+> Mixture of #2 dominant with some hints of #1 is needed on how to Rimworld-ify it.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/dianoga/description.md:56.1`; also in `art_and_look.md`
+
+### 2026-09-14: white shading on the dewback may mean many colours
+
+About: The pale base on the donor mod's picture of the dewback.
+
+> I think the Donor white shading means it can come in a variety of colors or something, Rimworld seems to do this sometimes.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/dewback/description.md:52.q45`; also in `art_and_look.md`
+
+### 2026-09-14: the donor art of the dalgo is not too bad
+
+About: He was speaking of the dalgo.
+
+> But the Donor mod really isn't too bad this time.
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/dalgo/description.md:52.1`; also in `art_and_look.md`
+
+### 2026-09-14: the can-cell follows the realistic film render
+
+About: He was speaking of the can-cell and named one picture file.
+
+> Follow this render: …/Can-cell.png … (same as #3)
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/cancell/description.md:25.1`; also in `art_and_look.md`
+
+### 2026-09-14: the beldon follows this rendition, in RimWorld style
+
+About: He was speaking of a picture of the beldon on which the donor sprite stands.
+
+> I think this is a pretty good rendition of it ... please see that and reproduce it rimworld-style
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/beldon/description.md:40.1`; also in `art_and_look.md`
+
+### 2026-09-14: the acklay shows more of the surface texture of its hide
+
+About: He was speaking of the acklay.
+
+> It would just be nice to get more of that surface texture on it
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/acklay/description.md:59.1`; also in `art_and_look.md`
+
+### 2026-09-14: the acklay is made again after the second picture
+
+About: He was speaking of a stylised profile picture of the acklay.
+
+> let's regenerate to something more like #2
+
+as a design page recorded it, 2026-09-14, 1:00 PM PST, `doc:design/RimStarWars/canon_references/acklay/description.md:57.1`; also in `art_and_look.md`
 
 ### 2026-09-14: yes to the gizka
 
@@ -4151,6 +5154,36 @@ About: He speaks of the furnace beasts.
 
 as the ledger recorded it, on the ticket FURNACEBEAST_THERMAL_CYCLE_1, 2026-09-14, 9:42 AM PST, `ledger:events:2026-09-14T16:42:55Z@8471:ownerSaid`; also in `biome_pyrelands.md`, `biome_stillsand.md`
 
+### 2026-09-13: Star Wars canon creatures must look close to how they are shown
+
+> for the canon creatures I need you to download text descriptions for each creature as well as a few candidate pieces of art. Where the art doesn't agree, a human ruling is required. One of the references can be what was in the donor SW mods... we need to be able to validate that our SW canon creatures are anything close to what they're already shown as, across the board. Please do this in the background as a permanent resource. THEN we regenerate canon creatures with that guidance.
+
+as a design page recorded it, 2026-09-13, 1:00 PM PST, `doc:infrastructure/state/items/closed/CANON_REFERENCE_LIBRARY_1.md:3.w1`; also in `art_and_look.md`
+
+### 2026-09-13: the wyyyschokk is blue-grey with a yellow-orange cross and bristle tufts
+
+About: He was speaking of the wyyyschokk, a giant spider.
+
+> blue-grey body, yellow-orange abdomen cross, spiky bristle tufts, blue-black legs, clustered black eyes
+
+as a design page recorded it, 2026-09-13, 1:00 PM PST, `doc:design/RimStarWars/canon_references/wyyyschokk/description.md:44.1`; also in `art_and_look.md`
+
+### 2026-09-12: keep the riding mods only if worth it and better written
+
+About: He was speaking of the Giddy-Up mods, which let people ride animals.
+
+> These mods seem fun to ride Star Wars animals no doubt. Yet they are a known bug confounder. They easily break at least many years ago this was true. So including them is a risk. Now that you see the scenario evaluate the pros and cons of including them for their content and gameplay features. We shouldn't carry every complexity possible, but if it's worth it and if the mod is now better written then sure let's keep it.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:infrastructure/state/items/closed/GIDDYUP_KEEP_OR_CUT_1.md:3.w1`; also in `the_game.md`
+
+### 2026-09-12: hunting young in open water is not remembered
+
+About: It is his card on what the giants of the Miasma remember.
+
+> Open-water juvenile hunting is not remembered; the fear stays player-learned, not a mechanical fence.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:432.1`; also in `biome_miasma.md`
+
 ### 2026-09-11: the sarlacc design is accepted; the young swimmer follows the Devourer
 
 > It looks really good. I think we should use the Devourer as a model for the young swimmer Sarlacc. If it looks good, let's accept the design and get to work. And this should clearly be a RimMandrake.StarWars level mod
@@ -4169,13 +5202,41 @@ as the ledger recorded it, on the ticket WRECKAGE_VERMIN_SPAWN_1, 2026-09-11, 8:
 
 as the ledger recorded it, on the ticket ART_REGEN_WAVE4_SOURCE_DECISION_1, 2026-09-11, 4:56 PM PST, `ledger:events:2026-09-11T23:56:18Z@7465:ownerSaid`; also in `art_and_look.md`
 
-### 2026-09-11: art and description tell which beast is scary and which harmless
+### 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
 
-About: He was speaking of how hard each animal hits.
+About: He was speaking on the card about the bound bait of the Webwork.
 
-> We need to look at the art and eventual description to deduce whether a beast is particularly scary or harmless. Diversity is good. ... allow huge things to terrify and tiny things to be harmless.
+> The Shokk feels like it's becoming its own MandrakeStarWars level mod, with the rest of the mechanics in this biome party of the Utinni scenario.
 
-as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/judge_prompt.md:3.1`
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/SHOKK_RSW_MOD_1.md:3.w1`; also in `biome_webwork.md`, `the_game.md`
+
+### 2026-09-11: wide tolerances in their own domain, damage by body size
+
+> plotting certain parameters vs. other parameters in canonical graphs... Animals should have wide tolerances that let them survive easily in their domains of choice. And the damages needed significant modification based on bodysize.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/FAUNA_TOLERANCE_NORMALIZATION_1.md:3.w1`
+
+### 2026-09-11: scale beasts by size first, huge terrify and tiny are harmless
+
+> We need to look at the art and eventual description to deduce whether a beast is particularly scary or harmless. Diversity is good. I am less interested in forcing everyone to a scaling and more that we allow huge things to terrify and tiny things to be harmless. So let's scale by size first. Then we can make a later round of diversification decision when we make the beast graphics and lore.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/FAUNA_LORE_DIVERSIFICATION_1.md:3.w1`
+
+### 2026-09-11: cutting border web may spawn an emergent Shokk
+
+About: He was speaking of taking silk from the creeping web at the border of the Webwork.
+
+> (2) but it has a small chance of SPAWNING an emergent Shokk to get you
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/shokkweave_sole_source_spec.md:13.w1`; also in `biome_webwork.md`
+
+### 2026-09-11: enemies hurl brain worm eggs at the ship by catapult
+
+About: He was speaking of brain worm eggs, thrown by a people at war with the Jawa.
+
+> As punishment if they go to war against the Jawa: bring a catapult and hurl eggs at their ship, then leave.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:Bestiary/WORDS:72.w1`; also in `factions.md`
 
 ### 2026-09-11: the brain worm never makes corpse-walkers
 
@@ -4193,6 +5254,28 @@ About: The ticket is the absorption of the BMT fauna; the names of the seven are
 
 as the ledger recorded it, on the ticket BMT_FAUNA_ABSORPTION_1, 2026-09-11, 8:56 AM PST, `ledger:events:2026-09-11T15:56:36Z@7276:ownerSaid`
 
+### 2026-09-10: fire-hawk and furnace beast light fires, others follow or graze ash
+
+About: His ruling by card on the animals of the Pyrelands.
+
+> commission the fire-hawk + furnace-beast (irreplaceable igniters); recast Razorjack as fire-follower, route Barbslinger as ash-grazer; burrower from homeless or third commission.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/PYRELANDS_FIRE_WEB_COMMISSION_1.md:3.w1`; also in `biome_pyrelands.md`
+
+### 2026-09-10: keep the giant ambush frog, with new name and alien art
+
+About: The option he chose for the frog of the Miasma, which came from another mod.
+
+> non-SW: keep the giant-ambush-frog body plan, new name + alienized art
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/MIASMA_AMBUSH_FROG_REMAKE_1.md:6.w1`; also in `biome_miasma.md`, `art_and_look.md`
+
+### 2026-09-10: the Wreck Fields are a region over biomes, not a biome
+
+> The Wreck fields is NOT a biome, it's a region over other biomes where crap falls from orbit. Injection via Inhabited. And it DOES have a roster.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/BIOME_FAUNA_ASSIGNMENT_SITTING_1.md:321.w1`; also in `the_world.md`
+
 ### 2026-09-10: Nightside beasts such as the wampa come only as visitors
 
 About: His yes to the rule that wampa, tauntaun and jakobeast stand on the night side only as visitors or dying beasts, never as natives.
@@ -4200,6 +5283,20 @@ About: His yes to the rule that wampa, tauntaun and jakobeast stand on the night
 > Yes, precisely as you say
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/BIOME_FAUNA_ASSIGNMENT_SITTING_1.md:279.1`
+
+### 2026-09-10: the former horror animals leave the normal biome lists
+
+About: The six creatures of the mod The Horrors.
+
+> I made a mistake assigning any of the formerly 'horror' animals into normal places. They were all supposed to be injected art for the dark side. Please remove them from the biome lists.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/BIOME_FAUNA_ASSIGNMENT_SITTING_1.md:237.w1`; also in `biomes_overview.md`
+
+### 2026-09-10: base game insects and Black Hive stay infestation factions
+
+> I should NOT have allocated any of the base game's insects: they should remain the Insect faction, as should the Black Hive, as those are special 'factions' essentially for infestation events. So please de-select those for all biomes other than themselves.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/BIOME_FAUNA_ASSIGNMENT_SITTING_1.md:216.w1`; also in `biomes_overview.md`, `factions.md`
 
 ### 2026-09-10: only the bug factions control bugs, so infestations do not break
 
@@ -4209,11 +5306,49 @@ About: He was ruling that creatures with the body of a bug are not placed in the
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/review/round2/biome_findings.md:3.1`; also in `factions.md`
 
+### 2026-09-10: the goo boom beast is one big creature
+
+About: The one fleshy beast with sacks of explosive goo in the Assailants' dungeon, which replaces the whole family of exploding animals.
+
+> one big creature
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/goo_boom_commission.md:117.q35`
+
 ### 2026-09-10: little gear-like creatures dance in the Rust Cathedral
 
 > the little gear-like dancing creatures
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md:345.1`; also in `biome_rust_cathedral.md`
+
+### 2026-09-10: the refashioned shock goat has a pale blue aura
+
+About: His note on the shock goat: refashion it for an extreme cold nightside biome and make a pale blue aura around it.
+
+> pale blue aura
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md:263.q33`; also in `biome_sleeping_ice.md`
+
+### 2026-09-10: furnace-beasts and fire-hawks are both tameable, with fires all the time
+
+About: He was speaking of the furnace-beasts and the fire-hawks.
+
+> Make them both tameable... and that's insane. Fires all the time! I love it.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_pyrelands.md:150.w1`; also in `biome_pyrelands.md`, `fire_smoke_and_ash.md`
+
+### 2026-09-10: a plethora of different fish for each biome
+
+> Commission lots of fishes! ... a plethora of different kinds for each biome ... Squid like. Octopus like. Eel like. Crustaceans. Floaters. Jellyfish. Cucumbers. Bring in that Star Wars creature richness.
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/rosters/_fish_assignment_proposal.md:127.w1`; also in `biomes_overview.md`
+
+### 2026-09-10: the small butterflies move to the jungle
+
+About: His note on the swarm of small butterflies; they went to the Greentide and the Fever Wood.
+
+> move to jungle
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md:204.q27`; also in `biome_greentide.md`, `biome_fever_wood.md`
 
 ### 2026-09-10: the behemoth is a huge pack animal of traders
 
@@ -4238,6 +5373,22 @@ About: His note on the nexu.
 > combat pets of the Wildsteam
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `concept:Factions/WORDS:67.0`; also in `factions.md`
+
+### 2026-09-10: the corellian hound is the dog of every people
+
+About: He was speaking of the corellian hound.
+
+> Used as domesticated dog alternative everywhere
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `concept:Factions/WORDS:66.w2`; also in `factions.md`
+
+### 2026-09-10: the animus vox is sold as a pet by the Helix
+
+About: He was speaking of the animus vox.
+
+> sold as a pet by the Helix faction
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `concept:Factions/WORDS:66.w1`; also in `factions.md`
 
 ### 2026-09-10: the blurrg lives in Moisture Farmers territory and is domesticated
 
@@ -4273,6 +5424,14 @@ About: His answer by card on titanic creatures.
 
 as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:infrastructure/state/items/closed/TITAN_ROOF_AVOIDANCE_1.md:6.1`
 
+### 2026-09-09: a titan's corpse becomes a landmark harvested over days
+
+About: His ruling by card on the largest of the titanic creatures.
+
+> The largest tier's corpse becomes a map landmark harvested over days — camps, spoilage, scavenger draw — never an instant meat mountain.
+
+as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:infrastructure/state/items/closed/TITAN_CAMPS_SCAVENGERS_EVENTS_1.md:3.w1`
+
 ### 2026-09-09: A titan smashes through anything built
 
 About: His answer by card on titanic creatures.
@@ -4280,6 +5439,12 @@ About: His answer by card on titanic creatures.
 > a titan … smashes through anything built
 
 as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:infrastructure/state/items/closed/TITAN_BREAKTHROUGH_CLEARING_1.md:6.1`
+
+### 2026-09-09: retire mods that change animal and plant numbers
+
+> Assess our mod stack to see if anything is messing with the numbers we might be about to normalize. Things adjusting animal damage, rarity, appearance, size, or plants and their parameters including growth rates. I'm remembering wild animal spawn, dangerous animals, and other mods. We likely won't need any of those things anymore now that we're just owning our whole loadout. Find all such conflicting influences and make a plan to assess them for retirement so we don't end up including them and then normalizing against their modifications pointlessly.
+
+as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:infrastructure/state/items/closed/STAT_NORMALIZATION_AUDIT_1.md:3.w1`; also in `the_game.md`, `technology_and_arms.md`
 
 ### 2026-09-09: Titans destroy thin roofs and smash built things
 
@@ -4293,11 +5458,29 @@ as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:design/validation_wa
 
 as the ledger recorded it, on the ticket TITANIC_CREATURES_MOD_1, 2026-09-09, 8:21 AM PST, `ledger:events:2026-09-09T15:21:27Z@6336:ownerSaid`
 
+### 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+
+> We need a plot element added to the game. 'The Gaping Doom' at 32.12N 94.76E in the Junker territory. This is the dead sarlacc that they've been dumping severe toxic waste into (and selling that right to anyone who has garbage to haul), causing a world-threatening buildup of dangerous chemical, nuclear, and exotic energies. It needs a special piece of art: the sarlacc image, but with a bright green throat dull at the edges and growing brighter near the center (irregularly, not perfectly circular).
+
+as the ledger recorded it, on the ticket GAPING_DOOM_SITE_1, 2026-09-08, 9:14 PM PST, `ledger:events:2026-09-09T04:14:05Z@6232:ownerSaid`; also in `biome_cracked_lands.md`, `the_story.md`, `factions.md`, `art_and_look.md`
+
 ### 2026-09-08: Eggs that hatch at you when you come near
 
 > Still need to dev a trigger for eggs that hatch at you on proximity.
 
 as a design page recorded it, 2026-09-08, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:434.1`
+
+### 2026-09-07: the blizzarisk is not our canon and leaves the game
+
+> The blizzarisk is from the donor, not our canon. Remove it from the game, it makes no sense here. Resolved.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:415.w1`
+
+### 2026-09-07: some fliers visit multiple biomes
+
+> there will certainly be fliers that visit multiple biomes. We have made that clear many times.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:369.w1`; also in `biomes_overview.md`
 
 ### 2026-09-07: the Fever Wood horror emerges only for the plot
 
@@ -4314,6 +5497,18 @@ About: He was speaking of the tentacled creature under the pools of the Fever Wo
 > absolutely huge, dark, and unspeakable. A tentacled monstrosity … An aquatic equivalent of a sarlacc.
 
 as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:27.1`; also in `biome_fever_wood.md`
+
+### 2026-09-06: sand fishing in pools of deep sand nobody can walk over
+
+> maybe even a new concept of Sand Fishing in certain pools of Deep Sand you can't even walk over, that's really cool! Let's do that! But the sand fish don't look like fish of course, just analogs. Part of the 'sand swimmers' mod we are going to make.
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/SAND_SWIMMERS_MOD_1.md:3.w1`; also in `biomes_overview.md`
+
+### 2026-09-06: dig up fungal soil and sell it, while fungal creatures attack
+
+> the Jawas might be able to make money by going and digging up fungal soil and transporting it to settlements, especially moisture farmers. Normally quite a long haul, but the ship can get it done quickly. An early game way to make money... and a fast way to make the fungal creatures attack you when they sense the distress signals emerging from the fungal whole.
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/FUNGAL_SOIL_TRADE_1.md:3.w1`; also in `trade_fuel_and_water.md`, `jawa_clan.md`
 
 ### 2026-09-06: Fish must be thought about in every fitting biome
 
@@ -4334,6 +5529,20 @@ as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/Jawa/worldbui
 > Revenant and Atispec are separate from the terrestrial three. They should just be dropped and no longer reskinned. Unneeded. My comments are in [on the review sheet]. We shouldn't just reskin terrestrials anymore, it's not productive.
 
 as the ledger recorded it, on the ticket CREATURE_ART_REVIEW_SHEET_1, 2026-09-06, 8:15 AM PST, `ledger:events:2026-09-06T15:15:05Z@5059:ownerSaid`; also in `art_and_look.md`
+
+### 2026-09-05: keep both the sandworm and the Long Hunger, side by side
+
+> keep BOTH chezhou.creature.sandworm AND RUT_LongHunger active side by side
+
+as a design page recorded it, 2026-09-05, 1:00 PM PST, `doc:infrastructure/state/items/closed/MODLIST_INACTIVE_CUSTOM_MODS_SWEEP_1.md:69.w1`; also in `the_game.md`
+
+### 2026-09-05: take what we need from the beast mods, add our jerba
+
+About: He was speaking of creature mods by other makers.
+
+> Agreed mythic ages is gone. Take what we need from beasts of the rim and retire it and free seaswaterline. Drop megafauna after taking what we need and clean up any references. Same for Jurassic… Let's just add our own jerba.
+
+as a design page recorded it, 2026-09-05, 1:00 PM PST, `doc:design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md:3.w1`
 
 ### 2026-09-05: their sandworm and ours are compared side by side
 
@@ -4361,17 +5570,43 @@ as the ledger recorded it, on the ticket ANOMALY_EXCEPTION_ACCESS_1, 2026-09-03,
 
 as the ledger recorded it, on the ticket SW_SEA_MONSTERS_ART_1, 2026-09-02, 10:35 PM PST, `ledger:events:2026-09-03T05:35:58Z@4185:ownerSaid`; also in `art_and_look.md`
 
-### 2026-09-02: Many sarlaccs, the truly huge ones semi-permanent
+### 2026-09-02: it poisons wildlife for free meat; hiding indoors helps
 
-> There should be many Sarlacc's, but they should be semi-permanent when they're really huge. But there are smaller, more mobile ones...
+About: He was speaking of the spore blooms in the weather.
 
-as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:358.1`
+> Yes! Awesome. Also poisons wildlife providing a lot of free meat. Hiding indoors helps a lot.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:43.w1`; also in `weather_and_moving_sand.md`
+
+### 2026-09-02: port the other nuna under a new name, keep both
+
+About: The option he chose by card for the two nunas, one of the base game and one of a mod.
+
+> port Mlie's under a NEW name and keep both
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:infrastructure/state/items/closed/NUNA_ART_REGEN_1.md:10.w1`; also in `the_game.md`
+
+### 2026-09-02: the ceramic is an art material for beautiful bricks and art
+
+About: He was speaking of the ceramic that comes from the livestock animal Onnik.
+
+> The ceramic should be an art material that makes beautiful bricks, art pieces, etc.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:infrastructure/state/items/closed/LIVESTOCK_STARTER_TRIO_1.md:159.w1`; also in `trade_fuel_and_water.md`, `art_and_look.md`
 
 ### 2026-09-02: a huge tar-pit creature excretes tar, also when captured
 
 > a tar pit harbors a huge creature that ... excretes it as a biological outcome. If captured, continues to do so at a very slow rate (not magical, very slow)
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/concepts/TheSump/rewrite_choices.md:432.1`; also in `biome_the_sump.md`
+
+### 2026-09-02: creatures that eat tar run toward the shock
+
+About: He was speaking of the belch, when a tar pit throws tar over the land.
+
+> Superb vile shock. Add creatures that consume tar too and run towards these events/moments.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:TheSump/WORDS:29.w1`; also in `biome_the_sump.md`
 
 ### 2026-09-02: a guest eats a live creature and it honours the Hutt
 
@@ -4380,6 +5615,14 @@ About: His note on a guest who eats a live thing.
 > YES! And a lot more like this. This is deep Star Wars cannon. Grabbing a squealing creature from a fish bowl and eating it live should get a big mood buff and honor especially the Hutt. Gotta be animated somehow.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Inhabited/WORDS:45.0`; also in `factions.md`, `trade_fuel_and_water.md`
+
+### 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+
+About: He was answering the idea of a pantry of hazards for Star Wars Cuisine; his words go on: regularly so much as opportunistically prepared and enjoyed and rolled with. Good, bad, strange, and wonderful effects. Somewhat unreliable as well, to prevent min/maxing.
+
+> YES! I really want there to be many strange pens, pits, aquariums, large bottles, cages, floating tethers... the bestiary for a star wars food culturing area should look absolutely amazing and bizarre. Need to think about how to animate it to look even more amazing. Cuisine should all have mild to major effects too, not necessarily intended to be "farmed
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:35.w1`; also in `trade_fuel_and_water.md`, `homes_and_furniture.md`, `biome_miasma.md`
 
 ### 2026-09-02: the sarlacc's roots reach the caverns
 
@@ -4397,13 +5640,27 @@ About: His note on the material that the sarlacc casts out.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:33.0`
 
-### 2026-09-02: returning from inside the sarlacc changes you for ever
+### 2026-09-02: who returns from the sarlacc is changed for ever
 
-About: His note on the idea that someone climbs out of the sarlacc: returning from that place leaves you permanently changed.
+About: He was speaking of a person who climbs out of the sarlacc; his sentence goes on: leaves you permanently changed. Come up with many such explanations as to how, all disturbing and interesting.
 
-> This must simply be true. Returning from
+> This must simply be true. Returning from "that place
 
-as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:30.0`
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:30.w1`
+
+### 2026-09-02: Anomaly flesh and grab tools for the sarlacc and Assailant dungeon
+
+About: He was answering the idea of using Anomaly's flesh and grab tools for the sarlacc.
+
+> I like it! Might also re-occur for the Assailtant dungeon near the end and their massive bioweapon stuff.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:28.w1`; also in `the_story.md`
+
+### 2026-09-02: noise wakes the sarlacc; you can sneak up on it
+
+> ABSOLUTELY. It must work like this, or else no one would go to the map. You can definitely sneak up on the Sarlacc.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:26.w1`
 
 ### 2026-09-02: throwing evidence to the sarlacc is a rite of offering
 
@@ -4412,6 +5669,22 @@ About: His note on the idea of throwing evidence into the sarlacc.
 > Seems more like a religious ceremony. A rite of offering and forgetting. I like it for that.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:25.0`; also in `nine_gods.md`
+
+### 2026-09-02: no sarlacc mind built from its meals, but dungeons inside
+
+About: He was answering the idea of a sarlacc that builds a mind from what it ate.
+
+> This is actually Star Wars lore, but it's bizarre and unsettling. I don't like it. But yes, within it, there are dungeons and trapped living things. But not like this.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:23.w1`; also in `the_story.md`
+
+### 2026-09-02: many sarlaccs; the huge ones nearly fixed, smaller ones mobile
+
+About: He was answering the idea of one sarlacc pit as one landmark.
+
+> Nope. There should be many Sarlacc's, but they should be semi-permanent when they're really huge. But there are smaller, more mobile ones...
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:21.w1`
 
 ### 2026-09-01: take over all the sounds of the creatures
 
@@ -4425,13 +5698,13 @@ as the ledger recorded it, on the ticket MLIE_FAUNA_ABSORPTION_1, 2026-09-01, 11
 
 as the ledger recorded it, on the ticket SANDWORM_MYTHOS_BUILD_1, 2026-09-01, 10:33 PM PST, `ledger:events:2026-09-02T05:33:32Z@3740:ownerSaid`; also in `the_story.md`
 
-### 2026-09-01: livestock changed in its genes by the Helix
+### 2026-09-01: the Tellurox is Helix-made livestock and follows the Helix
 
-About: Said of one of the creatures of the Forsaken Crags.
+About: He was speaking of the Tellurox.
 
-> Livestock animal genetically modified by the helix faction
+> a livestock animal genetically modified by the Helix faction — origin and biome follow Helix, not 'general'.
 
-as the ledger recorded it, on the ticket FORSAKEN_CRAGS_FAUNA_1, 2026-09-01, 4:13 PM PST, `ledger:events:2026-09-01T23:13:47Z@3634:ownerSaid`; also in `factions.md`
+as a design page recorded it, 2026-09-01, 4:13 PM PST, `doc:infrastructure/state/items/HELIX_TELLUROX_BUILD_1.md:3.w1`; also in `factions.md`
 
 ### 2026-09-01: the chosen looks of onnik, karrask and moornak
 
@@ -4483,6 +5756,32 @@ About: He was speaking of how dangerous a big beast is.
 
 as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/worldbuilding/beast_normalization_spec.md:1.1`
 
+### 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
+
+> perhaps there are creatures that live in even small pools (and propane, and tar) that emerge when disturbed... maybe that's why the stuff is there to begin with.
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/proposals/tar_pits_deep_design.md:12.w2`; also in `biome_the_sump.md`
+
+### 2026-08-31: absolutely ludicrous livestock is wanted
+
+> What kinds of absolutely ludicrous livestock can we imagine?
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/proposals/ludicrous_livestock_deep_design.md:5.w1`; also in `trade_fuel_and_water.md`
+
+### 2026-08-31: creatures, weather and reasons that exist only in the fire
+
+> could there be creatures that emerge IN the fire? Special weather events that only occur during the fire? Unique reasons to BE in that hazardous place?
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:17.w1`; also in `fire_smoke_and_ash.md`, `biome_pyrelands.md`
+
+### 2026-08-31: put what made the titans scary into our own creatures
+
+About: He was speaking of the Titans mod.
+
+> titans were actually scary unlike most rimworld creatures. Read their stats and how they achieved this, record it, and incorporate it into our own Star Wars creatures. Then retire. It's not Star Wars canon.
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/mods/titans_design_extraction.md:4.w1`
+
 ### 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
 
 > Sarlacc spec, Nine Voices cast bible, Research-tree taxonomy, Tier 2 items too, Also include deep sarlacc dungeon experience with wildly animated sarlacc emergence and attack tentacles.
@@ -4521,6 +5820,26 @@ About: Said of the weight that sets off a pit trap.
 
 as the ledger recorded it, on the ticket BEAST_MASS_REALISM_AUDIT_1, 2026-08-30, 4:39 PM PST, `ledger:events:2026-08-30T23:39:45Z@3272:ownerSaid`; also in `digging_water_and_pits.md`
 
+### 2026-08-30: redraw the low-resolution Behemoth as large as the Crags one
+
+> improve the art of the Behemoth that did not come from the Craigs. (it looks like a dinosaur with something coming out of its jaw). It's very low res and should be made as large as the Behemoth that DID come from the Craigs.
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/BEHEMOTH_ART_UPRES_1.md:3.w1`; also in `art_and_look.md`
+
+### 2026-08-29: ion stun is harder on big bodies, likely by size squared
+
+> The ion gun (and I think the sonic weapons) just took down a HUGE behemoth (alpha animals) in a few shots with the Ion building (overloaded) effect. That was WAY too easy. The barrier to doing this should scale with the body size too, likely squared. (and the other way, tiny things are taken out in one shot for sure)
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:infrastructure/state/items/closed/ION_STUN_IGNORES_BODY_SIZE_1.md:3.w1`; also in `technology_and_arms.md`
+
+### 2026-08-29: Anomaly content serves the Assailant, perhaps also the sarlacc
+
+About: He was speaking of where the content of the Anomaly expansion may be used.
+
+> Mostly the assailant exception but may also be some possibilities with the sarlacc too.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:design/Jawa/proposals/sarlacc_deep_design.md:4.w1`; also in `the_story.md`
+
 ### 2026-08-24: scale all attributes of a creature along with its body size
 
 About: He was speaking of creatures that are made bigger.
@@ -4534,6 +5853,30 @@ as a design page recorded it, 2026-08-24, 1:00 PM PST, `doc:design/Jawa/fauna/CR
 > Yes to dropping fake body sizes, close it out completely.
 
 as the ledger recorded it, on the ticket STAR_WARS_BODY_SIZES_FAKE_1, 2026-08-23, 8:05 PM PST, `ledger:events:2026-08-24T03:05:59Z@2029:ownerSaid`; also in `factions.md`
+
+### 2026-08-23: make the Ikee the posterchild of the creepy little Star Wars pet
+
+About: He was speaking of the Ikee.
+
+> What else could we do to make it a posterchild for the creepy little Star Wars pet?
+
+as a design page recorded it, 2026-08-23, 1:00 PM PST, `doc:design/V2_DREAMS.md:2163.w1`
+
+### 2026-08-23: the new sizes of the animals are approved, to be felt in play
+
+About: He was speaking of the list of resized creatures.
+
+> nice job on the animals. I approve for v1. We'll have to meet them and see how it feels during live play.
+
+as a design page recorded it, 2026-08-23, 1:00 PM PST, `doc:design/Jawa/fauna/CREATURE_RESIZE_LIST.md:3.w1`; also in `art_and_look.md`
+
+### 2026-08-23: the brachiosaur becomes very small, unlike Earth
+
+About: He was speaking of the brachiosaurus and its size.
+
+> Shrink a lot. It's familiar outline is also a negative, so make it very small to make it interestingly different than Earth
+
+as a design page recorded it, 2026-08-23, 1:00 PM PST, `doc:design/Jawa/fauna/CREATURE_RESIZE_LIST.md:130.w1`; also in `art_and_look.md`
 
 ### 2026-08-23: the terrestrial animals should already be gone
 
@@ -4570,6 +5913,34 @@ as the ledger recorded it, on the ticket HORROR_WASTES_ON_NIGHTSIDE_1, 2026-08-2
 > HorrorWastes should be on the night-side where the ancient bioweapons have adapted to the extreme cold and produced utterly hostile lifeforms.
 
 as the ledger recorded it, on the ticket HORROR_WASTES_ON_NIGHTSIDE_1, 2026-08-22, 2:52 PM PST, `ledger:events:2026-08-22T21:52:19Z@1484:ownerSaid`; also in `biomes_overview.md`, `the_world.md`
+
+### 2026-08-22: all animals placed in biomes, with new temperatures, names and pictures
+
+> assign all the animals to all the biomes, re-evaluate their temperatures, rename them thematically, and improve their graphics. A VERY big job, but one with huge payoff.
+
+as a design page recorded it, 2026-08-22, 1:00 PM PST, `doc:design/V2_DREAMS.md:2085.w1`; also in `biomes_overview.md`
+
+### 2026-08-16: map features with Star Wars farm animals, not cows and chickens
+
+> Create map mutators that feature Star Wars domestic animals rather than cows, chickens, rats.
+
+as a design page recorded it, 2026-08-16, 1:00 PM PST, `doc:design/V2_DREAMS.md:1461.w1`; also in `the_world.md`
+
+### 2026-08-15: no more art of animals for the drawn vehicles until version 2
+
+About: B62 was the art of desert creatures that pull the animal-drawn vehicles; the eopie sled was done.
+
+> defer adding any additional art to B62 for v2. Leave it just as is and keep deployed.
+
+as a design page recorded it, 2026-08-15, 1:00 PM PST, `doc:design/V2_DREAMS.md:1287.w1`; also in `art_and_look.md`
+
+### 2026-08-15: the eyeling becomes the pet of the starting Jawa clan
+
+About: He was speaking of the animal now named ikee.
+
+> AA_Eyeling MUST be made into a star-wars-style pet for the starting Jawa clan to keep!
+
+as a design page recorded it, 2026-08-15, 1:00 PM PST, `doc:design/Jawa/worldbuilding/SCENARIO_SPEC.md:340.w1`; also in `jawa_clan.md`
 
 ### 2026-08-15: no talking, sapient animals; the mod goes
 
@@ -4630,6 +6001,12 @@ typed, 2026-08-11, 10:30 PM PST, `typed:windows:1786512655729`
 > Oh! Please modify whatever you have to to ensure that huge animals produce STUPID amounts of meat. Like precisely as much as you'd think from their bodysize. If they are x3 as large, that's 3^3=9 times as much meat, and so on. Modify anything needed, this is important. If you DO kill a truly enormous creature, you'll be swimming in perverse quantities of meat. We might even want to look at meat chunks like Anomaly has, just to carry it more efficiently and process it down at the butcher table or something.
 
 typed, 2026-08-11, 10:26 PM PST, `typed:windows:1786512407390`; also in `trade_fuel_and_water.md`
+
+### 2026-08-11: a truly enormous kill leaves you swimming in meat
+
+> a truly enormous kill should leave you swimming in meat
+
+as a design page recorded it, 2026-08-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/beast_normalization_spec.md:174.w1`; also in `trade_fuel_and_water.md`
 
 ### 2026-08-11: leather carries the traits of the creature it came from
 
@@ -4693,13 +6070,13 @@ About: The pictures of the niim, a sea creature of the Twilight Sea.
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/TWILIGHT_ART_REUSE_ELSEWHERE_1.md:11.1`; also in `art_and_look.md`, `biome_twilight_sea.md`
 
-### date not recorded: No more creatures are to be turned out of biomes now
+### date not recorded: the thumper needs moisture, not just the thump
 
-About: The taking of creatures off the lists of biomes.
+About: He was speaking of the thumper that draws the sand swimmers of the Stillsand.
 
-> Let's stop evictions right now.
+> Also thumper needs moisture not just thump.
 
-as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/TERMINALBIOMES_RM_MOD_BUILD_1.md:142.1`; also in `biomes_overview.md`
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:35.w1`; also in `biome_stillsand.md`
 
 ### date not recorded: The giant krayt dragon stays just as it is
 
@@ -4708,6 +6085,52 @@ About: The giant krayt dragon.
 > keep just as it is
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/STARWARS_DONOR_SUNSET_1.md:100.1`
+
+### date not recorded: a huge whale with alligator skin that stares, then snaps
+
+About: He was speaking of the Lockjaw of the Miasma.
+
+> Make it like a huge whale with alligator-like skin sitting and staring... then SNAP.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/LOCKJAW_ART_WIRE_IN_1.md:10.w1`; also in `biome_miasma.md`, `art_and_look.md`
+
+### date not recorded: crystal animals are a bit hokey, rather crystals as creatures
+
+About: He was speaking of the crystal animals of the donor's crystal caverns.
+
+> a bit hokey... I'd rather have crystals AS creatures
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/LANTERN_DEEPS_INJECTION_1.md:8.w1`; also in `biome_lantern_deeps.md`
+
+### date not recorded: yes for the Pyrelands and nowhere else
+
+About: He was ruling where the creature Emberscythe lives.
+
+> YES for Pyrelands and no elsewhere.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/GRASSLANDS_CAST_DEAD_BIOME_1.md:23.w1`; also in `biome_pyrelands.md`
+
+### date not recorded: for all flyers the wings move and the body does not
+
+> This is a general rule for flyers: wings move, body does not, unless explicitly countered for a very unusual flier (can't think of one right now that would do that).
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/FIREHAWK_FLIGHT_BEHAVIOR_1.md:252.w1`; also in `art_and_look.md`
+
+### date not recorded: the head and body stay level while the wings flap
+
+About: He was speaking of the FireHawk in flight.
+
+> The flapping sprite needs to have the head/body held level while the wings flap... producing a flickering wholely unlike actual bird flight.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/FIREHAWK_FLIGHT_BEHAVIOR_1.md:245.w1`; also in `biome_pyrelands.md`, `art_and_look.md`
+
+### date not recorded: the uneven wings on the ground are still there
+
+About: He was speaking of the picture of the FireHawk walking.
+
+> still uses the asymmetric wings (right one extended, left one folded) that I asked to be regenerated.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/FIREHAWK_FLIGHT_BEHAVIOR_1.md:237.w1`; also in `biome_pyrelands.md`, `art_and_look.md`
 
 ### date not recorded: The porter tentacle is more slender and delicate than others
 
@@ -4733,6 +6156,12 @@ About: What a picture of the gorg must show.
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/CANON_ENTRY_BRIEFS_OWED_1.md:6.1`; also in `art_and_look.md`
 
+### date not recorded: the Furnace Beast changes art style as it turns
+
+> The Furnace Beast is showing MANY art styles as it turns
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/ARTPIPE_FACING_COHERENCE_1.md:10.w1`; also in `art_and_look.md`
+
 ### date not recorded: Make our own versions, with other similar functions
 
 About: The mechanics of the Alpha family of mods that are worth having.
@@ -4741,13 +6170,11 @@ About: The mechanics of the Alpha family of mods that are worth having.
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/ALPHA_FAMILY_SOURCE_REVIEW_1.md:22.1`; also in `the_game.md`
 
-### date not recorded: The great slime swallows pawns of nearly any size whole
+### date not recorded: a titanic green slime that swallows pawns whole and grows
 
-About: The titanic slime.
+> a titanic green slime, in the slime biome, that swallows pawns whole and can grow as it eats
 
-> swallow pawns whole of nearly any size
-
-as a design page recorded it, date not recorded, `doc:infrastructure/state/items/TITANOSLIME_SLIME_BIOME_1.md:55.1`; also in `biome_gelatinous_slime.md`
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/TITANOSLIME_SLIME_BIOME_1.md:157.w1`; also in `biome_gelatinous_slime.md`
 
 ### date not recorded: The megapleura is liked, but without eyes
 
@@ -4765,21 +6192,11 @@ About: The dark vandal of the Abyss.
 
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:69.1`; also in `biome_abyss.md`, `art_and_look.md`
 
-### date not recorded: The gallowroot wakes when its neighbours wake
+### date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
 
-About: The gallowroot, a hostile plant.
+> Those new smooth names are for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.
 
-> activates if others of its own kind activate nearby: swarm
-
-as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:480.1`; also in `biomes_overview.md`
-
-### date not recorded: The gallowroot gives itself away by a leaf twitch
-
-About: The gallowroot, a hostile plant.
-
-> a small animation that one of its leaves occasionally twitches if you watch carefully
-
-as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:479.1`; also in `biomes_overview.md`
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:15.w1`; also in `biome_abyss.md`, `voice_of_the_texts.md`
 
 ### date not recorded: The gallowroot waits, rooted and still
 
@@ -4805,14 +6222,6 @@ About: The creatures that nest in wrecks of the deep desert.
 
 as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:313.1`
 
-### date not recorded: A white lab rat falls from a ship
-
-About: What falls to the world from ships.
-
-> actual terrestrial rats might be fun to fall from a ship as a white lab rat. That is all. So keep it.
-
-as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:311.1`; also in `the_world.md`
-
 ### date not recorded: The wyyyschokk must show the cross on its abdomen
 
 About: The art of the wyyyschokk, whose abdomen bears a yellow-orange cross.
@@ -4825,7 +6234,7 @@ as a design page recorded it, date not recorded, `doc:design/validation_walks/_d
 
 About: How the living bolts of the Rust Cathedral move.
 
-> (owner) ... complex, strange, dance-like patterns for no reason
+> ... complex, strange, dance-like patterns for no reason
 
 as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:182.1`; also in `biome_rust_cathedral.md`
 
@@ -4885,6 +6294,114 @@ About: The vhakk of the Weeping Stones, on the art sheet.
 
 as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:353.1`; also in `biome_weeping_stones.md`, `art_and_look.md`
 
+### date not recorded: the opee sea killer is five squares long
+
+About: He was speaking of the opee sea killer.
+
+> make it 5 squares long
+
+as a design page recorded it, date not recorded, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:498.1`; also in `biome_twilight_sea.md`
+
+### date not recorded: yes, with a beam attack that comes from reflections
+
+About: He was speaking of the muurrok, the mirror-crested giant of the Stillsand.
+
+> Yes and use the beam attack style from mechanics due to reflections
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Stillsand/rewrite_choices.md:496.1`; also in `biome_stillsand.md`
+
+### date not recorded: the bolts stay on the ship almost like outer hull pets
+
+About: He was speaking of the small dancing bolts of the Rust Cathedral.
+
+> REMAIN on the ship... almost like external hull pets
+
+as a design page recorded it, date not recorded, `doc:design/concepts/RustCathedral/rewrite_choices.md:311.1`; also in `biome_rust_cathedral.md`, `the_ship.md`
+
+### date not recorded: the young love you but live only in water
+
+About: He was speaking of the young of the giant of the Miasma.
+
+> They love you but can only survive in the water
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:282.1`; also in `biome_miasma.md`
+
+### date not recorded: the young often tame themselves when no one harms them
+
+About: He was speaking of the young of the giant of the Miasma.
+
+> frequently self-tame if there are no hostilities against them
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:281.1`; also in `biome_miasma.md`
+
+### date not recorded: the giant sometimes comes with stranded young
+
+About: He was speaking of the giant of the Miasma.
+
+> When it spawns, so do some stranded young (sometimes)
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:265.1`; also in `biome_miasma.md`
+
+### date not recorded: a not-so-gentle giant is befriended through its stuck young
+
+About: He was speaking of the giant of the Miasma.
+
+> A not-so-gentle giant who can be befriended when its young call out for it and get stuck
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:261.1`; also in `biome_miasma.md`
+
+### date not recorded: dustflutters are tiny and come in great numbers
+
+About: He was speaking of the dustflutters of the Leaning Scrub.
+
+> 0.3 cells wide and in great numbers
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LeaningScrub/rewrite_choices.md:435.1`; also in `biome_leaning_scrub.md`, `art_and_look.md`
+
+### date not recorded: the drinker stores body fluids and dies of warm iron blood
+
+> sacks that it uses to store drained body fluids. Strangely, if it drains any day-side races with normal warm iron blood, it becomes poisoned and rapidly dies.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:415.1`; also in `biome_lantern_deeps.md`
+
+### date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
+
+> builds armor out of crystal shards it collects along the ground. Emits a powerful psychic stun on anyone that gets too close and alarms it. Taming one produces a soothing effect on those around it.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LanternDeeps/rewrite_choices.md:414.1`; also in `biome_lantern_deeps.md`
+
+### date not recorded: the bunker bug is superb for the wreckage of the Fall
+
+About: He was speaking of the bunker bug as a creature that comes with falling wrecks.
+
+> Superb for the Fall wreckage creature
+
+as a design page recorded it, date not recorded, `doc:design/RimUtinni/fall_line_arrival_mechanism_spec.md:44.1`
+
+### date not recorded: ship vermin are a nuisance unless there are many
+
+About: The page gives it as his measure for the vermin that nest in wrecks and ships.
+
+> nuisance unless there are many
+
+as a design page recorded it, date not recorded, `doc:design/RimUtinni/fall_line_arrival_mechanism_spec.md:127.1`; also in `the_ship.md`
+
+### date not recorded: watchers lurk just under the Fine Sand of the deep desert
+
+About: He was speaking of the watcher creatures.
+
+> the Fine Sand of the deep desert … these creatures lurk just under its surface
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/watcher_creatures_kit_design_2026-10-02.md:130.w1`; also in `biome_stillsand.md`
+
+### date not recorded: no pawn ever vanishes without a readable sign
+
+About: A rule for the whole planet, given with his ruling on heat.
+
+> No pawn ever vanishes without a readable sign
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/river_works_mod_design_2026-10-03.md:155.1`; also in `the_game.md`
+
 ### date not recorded: the young grow in the water and then migrate
 
 About: The page gives it as his words on creatures caught young; which creature he named is not recorded there.
@@ -4900,6 +6417,14 @@ About: The page gives it as his words on the small bolt creatures of the Rust Ca
 > pick it up and move it out of the way,
 
 as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md:392.1`; also in `biome_rust_cathedral.md`
+
+### date not recorded: the mecha-rat lives in the Rust Cathedral and mechanoid dungeons
+
+About: Where the small cybernetic mecha-rat belongs.
+
+> rust cathedral and mechanoid dungeons
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md:218.q29`; also in `biome_rust_cathedral.md`
 
 ### date not recorded: the sky eel is an electrostatic flyer over the propane lakes
 
@@ -4925,6 +6450,14 @@ About: He was speaking of the armoured worm called great devourer.
 
 as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:196.1`
 
+### date not recorded: a white lab rat may fall from a ship
+
+About: He was speaking of the Earth rat among the animals of the Fall Line.
+
+> the rat was there because actual terrestrial rats might be fun to fall from a ship as a white lab rat. That is all. So keep it.
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/fall_line.md:218.w1`; also in `the_world.md`
+
 ### date not recorded: a creature with a shell of waste, twenty cells wide
 
 About: Said of the Middenshell of the Wastes.
@@ -4941,6 +6474,14 @@ About: Said of the hunters of the Warscar.
 
 as a design page recorded it, date not recorded, `concept:Warscar/WORDS:14.0`; also in `biome_warscar.md`
 
+### date not recorded: the plated grazer cares about nothing until the madness comes
+
+About: He was speaking of the plated grazer of the Warscar.
+
+> they care little about weapons or much of anything... until the madness inevitably comes.
+
+as a design page recorded it, date not recorded, `concept:Warscar/WORDS:12.w1`; also in `biome_warscar.md`
+
 ### date not recorded: animals like to scratch themselves on the sweetline tree
 
 About: Said of the sweetline tree, on which animals rub off their wool.
@@ -4956,6 +6497,22 @@ About: Said of the birds of the Fever Wood.
 > Each animal literally makes its own noise and just adds together
 
 as a design page recorded it, date not recorded, `concept:FeverWood/WORDS:18.0`; also in `biome_fever_wood.md`, `sound.md`
+
+### date not recorded: finding a gizka aboard is an event, cute then a problem
+
+About: He was speaking of the gizka.
+
+> finding one of these in the ships should be an event... cute at first but then becomes a real problem.
+
+as a design page recorded it, date not recorded, `concept:Bestiary/WORDS:79.w1`; also in `the_ship.md`
+
+### date not recorded: the rooted sarlacc is a cistern of living flesh
+
+About: He was speaking of the full-grown sarlacc.
+
+> a massive deep reservoir of water permanently grown in place like a cistern of living flesh.
+
+as a design page recorded it, date not recorded, `concept:Bestiary/WORDS:35.w1`
 
 ### date not recorded: weird fish live in the Abyss pools
 

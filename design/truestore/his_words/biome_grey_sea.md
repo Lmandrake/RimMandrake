@@ -1,6 +1,38 @@
 # His own words: The Grey Sea
 
-19 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+27 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 37: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
+- line 45: 2026-12-23: Grey shore: salt domes are both a warning and a prize
+- line 55: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 65: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 75: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 85: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 93: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 101: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 109: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
+- line 115: 2026-10-18: the brine crown's retraction is a picture only
+- line 121: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
+- line 127: 2026-10-08: the Grey Sea gets its own watcher that hides in place
+- line 135: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 141: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 147: 2026-09-26: the shore mutator respects the specifics of the grey sea
+- line 153: 2026-09-26: the floor is a wonderland of odd pillars and formations
+- line 161: 2026-09-26: a beautifully useless artifact gains its meaning much later
+- line 169: 2026-09-26: salt crystals fall like snow on the sea floor
+- line 177: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+- line 185: 2026-09-26: brine pool creatures squirt protein that crystallises at once
+- line 193: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
+- line 201: 2026-09-26: there should be fish in the Grey Sea
+- line 209: 2026-09-07: look like ocean, yet let you land underwater
+- line 217: 2026-09-07: the floor of the Grey Sea is a great place to gather
+- line 225: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+- line 231: date not recorded: the boiling Scald is not the biome of the other seas
+- line 239: date not recorded: the pools of the Grey Deep are the center of weirdness
 
 ### 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
 
@@ -72,7 +104,7 @@ About: He was choosing how the seas look on the world map.
 
 > Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.
 
-as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_the_scald.md`
+as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_the_scald.md`, `art_and_look.md`
 
 ### 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
 
@@ -112,6 +144,52 @@ as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8
 
 as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8:14 PM PST, `ledger:OWNER:2026-09-27T03:14:04Z@85:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_scald.md`
 
+### 2026-09-26: the shore mutator respects the specifics of the grey sea
+
+> Make sure the shore mutator respects the specifics of the grey sea.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:infrastructure/state/items/closed/GREYSEA_SHORE_MUTATOR_SPECIFICS_1.md:5.w1`; also in `the_world.md`
+
+### 2026-09-26: the floor is a wonderland of odd pillars and formations
+
+About: He was speaking of the floor of the Grey Sea.
+
+> a wonderland of odd pillars and formations
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:54.1`; also in `art_and_look.md`
+
+### 2026-09-26: a beautifully useless artifact gains its meaning much later
+
+About: He was speaking of one of the treasures of the Elder on the floor of the Grey Sea.
+
+> beautifully useless artifact whose significance only becomes apparent much later
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:621.w1`; also in `the_story.md`
+
+### 2026-09-26: salt crystals fall like snow on the sea floor
+
+About: He was speaking of the floor of the Grey Sea.
+
+> On the sea floor, a special weather event: precipitating salt crystals, like snow.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep.md:278.w1`; also in `weather_and_moving_sand.md`
+
+### 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+
+About: He was speaking of the floor of the Grey Sea.
+
+> Abundant shrimp, clam and mussel equivalents lurk among the formations, picking through what organic matter rains down from the surface.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep.md:134.w1`; also in `creatures.md`
+
+### 2026-09-26: brine pool creatures squirt protein that crystallises at once
+
+About: He was speaking of the floor of the Grey Sea.
+
+> Brine pools and the creatures near them have a unique defence: they squirt out a protein shower causing ultra-rapid crystallisation.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/grey_deep_pool_sentinel_2026-09-27.md:3.w1`; also in `creatures.md`
+
 ### 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
 
 About: The ticket is the brine elders of the Grey Sea.
@@ -128,6 +206,14 @@ About: The ticket is the floor of the Grey Sea.
 
 as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-09-26, 10:20 AM PST, `ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid`
 
+### 2026-09-07: look like ocean, yet let you land underwater
+
+About: He was speaking of the sea biomes.
+
+> make those biomes look like ocean yet allow you to land 'underwater' with that ruleset... It can be a later modification to add underwater biome support.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:infrastructure/state/items/closed/UNDERWATER_BIOME_SUPPORT_1.md:3.w1`; also in `biomes_overview.md`, `biome_twilight_sea.md`, `biome_the_scald.md`
+
 ### 2026-09-07: the floor of the Grey Sea is a great place to gather
 
 About: The page gives it as his words on the soluble minerals of the Grey Deep, the floor of the Grey Sea.
@@ -136,11 +222,19 @@ About: The page gives it as his words on the soluble minerals of the Grey Deep, 
 
 as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep.md:458.1`
 
-### 2026-08-22: brine patches around the Grey Sea, like the Dead Sea
+### 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
 
-> Around the gray sea I would like there to be some small patchy bits of water dotted around as though low-lying regions were still flooded with brine while it slowly dessicates away, like the Dead Sea.
+> I would like to shrink the meridian water bodies to around half their current size. Around the gray sea I would like there to be some small patchy bits of water dotted around as though low-lying regions were still flooded with brine while it slowly dessicates away, like the Dead Sea.
 
-as the ledger recorded it, on the ticket GREY_SEA_BRINE_PATCHES_1, 2026-08-22, 1:06 PM PST, `ledger:events:2026-08-22T20:06:18Z@1433:ownerSaid`
+as a design page recorded it, 2026-08-22, 1:00 PM PST, `doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:279.w1`; also in `biome_twilight_sea.md`, `the_world.md`
+
+### date not recorded: the boiling Scald is not the biome of the other seas
+
+About: He was speaking of the Scald.
+
+> this cannot be the same biome as the Twilight or Grey seas... they are not boiling
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/the_scald.md:17.w1`; also in `biome_the_scald.md`, `biome_twilight_sea.md`
 
 ### date not recorded: the pools of the Grey Deep are the center of weirdness
 

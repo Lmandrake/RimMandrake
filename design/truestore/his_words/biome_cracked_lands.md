@@ -1,6 +1,6 @@
 # His own words: The Cracked Lands
 
-15 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+18 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-23: Cracked Lands: the flood mostly hurts, few die
 
@@ -80,6 +80,22 @@ About: Answers on the floods of the Cracked Lands.
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:12 PM PST, `ledger:OWNER:1794373962606273525:ownerSaid`
 
+### 2026-11-10: the flood warning saves people; goods are a gamble
+
+About: It is his answer by card on what the flood warning lets you save.
+
+> People clear; goods are a gamble.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/CrackedLands/cleanse/ambiguities.md:19.1`
+
+### 2026-10-20: Cracked Lands: a quiet canyon, one day a killing river
+
+About: The experience line of the Cracked Lands.
+
+> Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it leaves.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:190.1`
+
 ### 2026-10-12: the name is shortened to Bloomcrop
 
 About: Said in the round of names for the Cracked Lands.
@@ -104,7 +120,7 @@ as a design page recorded it, 2026-09-10, 1:00 PM PST, `concept:CrackedLands/WOR
 
 > We need a plot element added to the game. 'The Gaping Doom' at 32.12N 94.76E in the Junker territory. This is the dead sarlacc that they've been dumping severe toxic waste into (and selling that right to anyone who has garbage to haul), causing a world-threatening buildup of dangerous chemical, nuclear, and exotic energies. It needs a special piece of art: the sarlacc image, but with a bright green throat dull at the edges and growing brighter near the center (irregularly, not perfectly circular).
 
-as the ledger recorded it, on the ticket GAPING_DOOM_SITE_1, 2026-09-08, 9:14 PM PST, `ledger:events:2026-09-09T04:14:05Z@6232:ownerSaid`; also in `the_story.md`, `factions.md`, `art_and_look.md`
+as the ledger recorded it, on the ticket GAPING_DOOM_SITE_1, 2026-09-08, 9:14 PM PST, `ledger:events:2026-09-09T04:14:05Z@6232:ownerSaid`; also in `the_story.md`, `factions.md`, `art_and_look.md`, `creatures.md`
 
 ### 2026-09-06: the plot shows the player the canyon flood at least once
 
@@ -137,3 +153,11 @@ About: Said of building in a canyon.
 > NEVER the bottom. NEVER.
 
 as a design page recorded it, date not recorded, `concept:CrackedLands/WORDS:16.0`
+
+### date not recorded: floods of hot, crud-laden water bring life and disaster together
+
+About: He was speaking of the flood of the Cracked Lands.
+
+> violent downward floods of hot, crud-laden water that are fertilizer, life, death, disaster and damage all rolled into one
+
+as a design page recorded it, date not recorded, `concept:CrackedLands/WORDS:10.w1`

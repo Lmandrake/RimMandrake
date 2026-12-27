@@ -1,43 +1,55 @@
 # His own words: The Forge
 
-32 messages and card answers of the user, letter for letter, the newest first. `../biome_the_forge.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+44 messages and card answers of the user, letter for letter, the newest first. `../biome_the_forge.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 42: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
-- line 48: 2026-12-24: the Forge tower is the Spire; many ways off the planet
-- line 58: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal
-- line 68: 2026-12-24: the Forge's tower has no guards; the clock is the danger
-- line 78: 2026-12-24: the tower's prize is a hideously powerful magnetic field
-- line 88: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
-- line 96: 2026-12-23: the tower's part could be installed on the Utinni
-- line 104: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
-- line 110: 2026-12-23: the tower's mining report is only an ancient record
-- line 118: 2026-12-23: fit the Forge and its tower into the major plot dungeons
-- line 124: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
-- line 134: 2026-12-23: Forge: a ring of dead red creep at the foot
-- line 144: 2026-12-22: Forge: bring cooling or die, the full extra heat stays
-- line 154: 2026-12-22: Forge: one silent kind of machine wades in the lava
-- line 164: 2026-12-22: Forge: the two rites go
-- line 174: 2026-12-22: Forge: no stone garden study before floatstone, no cooling fungus
-- line 186: 2026-12-22: Forge: giant neither shoves walls nor wears trails; sky hunter hunts anywhere
-- line 200: 2026-12-01: helixien is found only at Junker and wreck sites
-- line 210: 2026-11-10: old works shape journeys; warnings allow retreat; walls stop steam
-- line 216: 2026-10-20: the Forge: the gods' forge is now ruins that unmake you
-- line 224: 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
-- line 232: 2026-10-16: death on shrinking is the price of the swell
-- line 240: 2026-10-16: only attacks make the Dhoggur swell, not rain or fire
-- line 246: 2026-10-16: the angry picture must be very scary
-- line 254: 2026-10-16: a placid Dhoggur swells threefold and spews fire when angered
-- line 260: 2026-10-16: it swells only when hurt, to triple size, once a day
-- line 268: 2026-10-16: a bizarre creature snuffles and digs at fresh volcanic minerals
-- line 276: 2026-10-16: the Dhoggur joins the Forge, the Jobbosh is not alien enough
-- line 282: 2026-10-15: the Fleet Flier must be much more alien, less a bird
-- line 288: 2026-09-12: the Forge's boiling rain is survivable once
-- line 294: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 300: 2026-08-23: the volcano does not need wood
+- line 54: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
+- line 60: 2026-12-24: the Forge tower is the Spire; many ways off the planet
+- line 70: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal
+- line 80: 2026-12-24: the Forge's tower has no guards; the clock is the danger
+- line 90: 2026-12-24: the tower's prize is a hideously powerful magnetic field
+- line 100: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
+- line 108: 2026-12-23: the tower's part could be installed on the Utinni
+- line 116: 2026-12-23: Archon is an unfinished factory mind; another intellect runs the tower
+- line 122: 2026-12-23: the tower's mining report is only an ancient record
+- line 130: 2026-12-23: fit the Forge and its tower into the major plot dungeons
+- line 136: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
+- line 146: 2026-12-23: Forge: a ring of dead red creep at the foot
+- line 156: 2026-12-22: Forge: bring cooling or die, the full extra heat stays
+- line 166: 2026-12-22: Forge: one silent kind of machine wades in the lava
+- line 176: 2026-12-22: Forge: the two rites go
+- line 186: 2026-12-22: Forge: no stone garden study before floatstone, no cooling fungus
+- line 198: 2026-12-22: Forge: giant neither shoves walls nor wears trails; sky hunter hunts anywhere
+- line 212: 2026-12-01: helixien is found only at Junker and wreck sites
+- line 222: 2026-11-10: old works shape journeys; warnings allow retreat; walls stop steam
+- line 228: 2026-11-10: walls stop steam; roofs alone hardly help
+- line 236: 2026-11-10: retreat in order before the crust melts; late rescues stay risky
+- line 244: 2026-10-20: the Forge: the gods' forge is now ruins that unmake you
+- line 252: 2026-10-20: the Forge needs a truly alien, impressive creature
+- line 260: 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
+- line 268: 2026-10-16: death on shrinking is the price of the swell
+- line 276: 2026-10-16: only attacks make the Dhoggur swell, not rain or fire
+- line 282: 2026-10-16: the angry picture must be very scary
+- line 290: 2026-10-16: a placid Dhoggur swells threefold and spews fire when angered
+- line 296: 2026-10-16: it swells only when hurt, to triple size, once a day
+- line 304: 2026-10-16: a bizarre creature snuffles and digs at fresh volcanic minerals
+- line 312: 2026-10-16: the Dhoggur joins the Forge, the Jobbosh is not alien enough
+- line 318: 2026-10-15: the Fleet Flier must be much more alien, less a bird
+- line 324: 2026-10-09: the Forge makes the mineral, asteroids may have it or another
+- line 332: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 340: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
+- line 348: 2026-09-29: vent power stays just an option, as already in game
+- line 354: 2026-09-29: floatstone is light, strong pumice like spun glass
+- line 362: 2026-09-29: the rock crust cracks, glows and melts back into lava
+- line 370: 2026-09-24: make our own red fog without a Star Wars label
+- line 376: 2026-09-12: one large deep floor in each foundry tower in version 1
+- line 384: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
+- line 390: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 396: 2026-09-02: landing the ship on lava is the worst case
+- line 402: 2026-08-23: the volcano does not need wood
 
 ### 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
 
@@ -213,6 +225,22 @@ a card answer, 2026-12-01, 10:52 AM PST, `toolu_011XwMouFBGNh6CB7x9mKw4j#3`; als
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:06 PM PST, `ledger:OWNER:1794377210435236387:byCard`
 
+### 2026-11-10: walls stop steam; roofs alone hardly help
+
+About: He was answering a card on steam in the Forge.
+
+> Walls stop the immediate front; roofs alone offer little protection from sideways steam.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:TheForge/WORDS:22.w1`
+
+### 2026-11-10: retreat in order before the crust melts; late rescues stay risky
+
+About: He was answering a card on the melt in the Forge.
+
+> orderly retreat before melting... loads may be abandoned and delayed rescues remain risky.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:TheForge/WORDS:19.w1`
+
 ### 2026-10-20: the Forge: the gods' forge is now ruins that unmake you
 
 About: The experience line of the Forge, chosen by him.
@@ -220,6 +248,14 @@ About: The experience line of the Forge, chosen by him.
 > Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/concepts/TheForge/rewrite_choices.md:253.1`
+
+### 2026-10-20: the Forge needs a truly alien, impressive creature
+
+About: The lava snail was cut from the Forge and left the place of the slow small grazer empty.
+
+> Create something truly alien and interesting based on the Forge description. Be impressive. Offer three options and ask us what it might be, then do it.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/forge_slowground_concepts_2026-10-20.md:5.w1`; also in `creatures.md`
 
 ### 2026-10-19: the vanilla animals, the Forge's lava snail among them, stay cut
 
@@ -285,17 +321,83 @@ as the ledger recorded it, on the ticket FORGE_SLOT_DECIDE_NEEDS_A_DESCRIPTION, 
 
 as the ledger recorded it, on the ticket FLYER_NORTH_REDRAW_WINGS_LEFT_AT_HOME, 2026-10-15, 9:39 PM PST, `ledger:OWNER:1792125566946444796:ownerSaid`; also in `creatures.md`, `art_and_look.md`
 
-### 2026-09-12: the Forge's boiling rain is survivable once
+### 2026-10-09: the Forge makes the mineral, asteroids may have it or another
 
-> Boiling rain is survivable once
+About: He was speaking of zersium, the ore for durasteel.
 
-as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/concepts/TheForge/rewrite_choices.md:267.1`; also in `weather_and_moving_sand.md`
+> I like the forge makes that mineral. We had also said asteroids. It's ok if it's both or another minerals in space either way.
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:infrastructure/state/items/SHIP_ALLOY_FORGE_1.md:20.w1`; also in `technology_and_arms.md`
+
+### 2026-10-09: acid air wears ships, people and raiders; right materials protect
+
+About: He was speaking of hull materials that stand the acid air.
+
+> the Forge and Cauldron have ambient acidic environments that would constantly damage the ship and even players, but materials like this allow the ship to exist there without such damage... and raids from the empire suffer constant slow damage from that ambient acidity when they raid the players there. Environmental/vacsuits will protect the players of course
+
+as a design page recorded it, 2026-10-09, 1:00 PM PST, `doc:design/concepts/Cauldron/rewrite_choices.md:402.1`; also in `biome_cauldron.md`, `the_ship.md`, `technology_and_arms.md`
+
+### 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
+
+About: He was speaking of the Forge.
+
+> This is a biome of fire and water. The open lava is horrible, hot, deadly. The occasional washes of superheated gas burst ignite much of the map. Then the torrential rains pour down, causing flooding. There should be huge plumes of steam and transformation of the lava vents to temporary basalt shingle and pumice chunk.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:TheForge/WORDS:9.w1`; also in `fire_smoke_and_ash.md`, `weather_and_moving_sand.md`
+
+### 2026-09-29: vent power stays just an option, as already in game
+
+> lets just keep vent-based power as an option (already present in game).
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:TheForge/WORDS:26.w1`; also in `geysers_and_vents.md`
+
+### 2026-09-29: floatstone is light, strong pumice like spun glass
+
+About: He was speaking of floatstone from the Forge.
+
+> Ultra-light pumice made of what looks like spun glass whirled into tangles. Super strong and light building material, not flammable, quite valuable, and the walls it makes look like swirled stone spun sugar made into blocks. Very beautiful.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:TheForge/WORDS:15.w1`; also in `homes_and_furniture.md`, `art_and_look.md`
+
+### 2026-09-29: the rock crust cracks, glows and melts back into lava
+
+About: He was speaking of the end of the cycle of the Forge, and of what stands on the crust.
+
+> Eventually glowing cracks form on the rock covering, and the whole thing melts back into lava again, destroying them.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:TheForge/WORDS:13.w1`
+
+### 2026-09-24: make our own red fog without a Star Wars label
+
+> Just make our own version and drop the SW label. RedFog has nothing to do with Star Wars.... it came from Alpha Biomes, and we're making our own version. Period.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/THEFORGE_RM_MOD_BUILD_1.md:195.w1`; also in `weather_and_moving_sand.md`, `the_game.md`
+
+### 2026-09-12: one large deep floor in each foundry tower in version 1
+
+About: He was speaking of the foundry tower dungeons of the Forge.
+
+> one large deep floor per tower in v1. Portal-chained multi-floor lands later only if a quicktest proves the seam clean
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:infrastructure/state/items/FORGE_MECHANICS_1.md:726.w2`; also in `the_story.md`
+
+### 2026-09-12: the Forge's boiling rain can be survived once, never instant death
+
+> boiling rain is survivable once... never instant death from one burst
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:infrastructure/state/items/FORGE_MECHANICS_1.md:323.w1`; also in `weather_and_moving_sand.md`
 
 ### 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
 
 > it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to speak back
 
 as the ledger recorded it, on the ticket TIBANNA_EMBARGO_PLOT_1, 2026-09-07, 12:31 AM PST, `ledger:events:2026-09-07T07:31:47Z@5495:ownerSaid`; also in `factions.md`, `technology_and_arms.md`, `the_story.md`
+
+### 2026-09-02: landing the ship on lava is the worst case
+
+> Landing on lava should be the worst case causing immediate severe damage (don't do that).
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:TheForge/WORDS:24.w1`; also in `the_ship.md`
 
 ### 2026-08-23: the volcano does not need wood
 

@@ -1,159 +1,174 @@
 # His own words: Droids
 
-148 messages and card answers of the user, letter for letter, the newest first. `../droids.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+163 messages and card answers of the user, letter for letter, the newest first. `../droids.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 158: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
-- line 168: 2026-12-25: Jawas take a found droid apart and carry it back
-- line 174: 2026-12-24: you win Archon's pleasure by helping the free droids, its favoured pets
-- line 182: 2026-12-24: a poor hand in the droid workshop can kill a droid
-- line 192: 2026-12-24: settings decide what doctors and droid fixers do unasked; mending always
-- line 202: 2026-12-24: a Jawa can be wrong about how sure his droid offer is
-- line 212: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
-- line 222: 2026-12-24: a droid never gets a Work tab row; its body decides
-- line 232: 2026-12-24: a trusting droid takes an order only from someone it trusts nearby
-- line 242: 2026-12-24: a new unbolted droid answers an order but does not obey it
-- line 252: 2026-12-24: the bolt's light strains to show the someone still inside
-- line 262: 2026-12-24: a bolted droid does only its own plain work, without gifts
-- line 272: 2026-12-24: a bolted droid can be told to stop, come and post
-- line 282: 2026-12-24: a free droid may act against the clan, without warning
-- line 292: 2026-12-24: C-3PO survived because his head survived, so droid sacrifice is canon
-- line 300: 2026-12-24: a droid may die for its Jawa; its head usually survives
-- line 310: 2026-12-24: one in five sold droids is heard of again, good or bad
-- line 320: 2026-12-24: a named house droid may always be sold, with a scene
-- line 330: 2026-12-24: a droid joins the house when a Jawa names it, or you
-- line 340: 2026-12-24: droids are stock with a soul: sell, work or strip each find
-- line 350: 2026-12-24: bolting a droid with a low powered mind gains almost nothing
-- line 358: 2026-12-24: droids are their personalities; the bolt steals that and makes no colonist
-- line 364: 2026-12-24: a droid has no work tab row; its body decides
-- line 372: 2026-12-24: a trusted droid takes orders through someone it trusts
-- line 380: 2026-12-24: a bolted droid does its own plain work
-- line 388: 2026-12-24: a bolted droid can be told to halt, come or post
-- line 398: 2026-12-24: your Jawas or you decide that a droid is of the house
-- line 406: 2026-12-24: droids are stock with a soul
-- line 414: 2026-12-24: what makes droids not colonists; real Star Wars droids and their feel
-- line 420: 2026-12-24: droid repair as deep as surgery, but intuitive and fun
-- line 426: 2026-12-24: droids are not colonists that look funny; only bolted ones obey
-- line 432: 2026-12-24: a droid spot replaces the work cloth; better benches come later
-- line 438: 2026-12-24: why can't a droid pick up a shovel
-- line 444: 2026-12-24: droids join the grid with GimmeSomeSlack cables
-- line 450: 2026-12-24: a bolted droid shows a bolt that pulses blue and red
-- line 456: 2026-12-24: are the droid images canon Star Wars or placeholders
-- line 462: 2026-12-24: cut buried things irregularly, no blurry sand-colored blob
-- line 470: 2026-12-24: how should he tell the droids apart
-- line 478: 2026-12-24: the Utinni scenario needs the full Star Wars layer
-- line 484: 2026-12-24: Droidworks is Star Wars, with no other version
-- line 490: 2026-12-24: Rust Cathedral: rusted brown steel is nice; droid offerings look modern
-- line 496: 2026-12-24: rolling droids and mechanoids leave tracks, not footprints
-- line 502: 2026-12-23: failing droids go to a sacred place within the Rust Cathedral
-- line 512: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
-- line 522: 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
-- line 530: 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
-- line 538: 2026-12-23: how good the ready deals are depends on the protocol droid
-- line 548: 2026-12-23: finds: sealed crates, droids with secrets, mispriced treasure, and he cheats
-- line 558: 2026-12-23: the last droid line battle is fought where the line stands
-- line 568: 2026-12-23: buy by item, shopkeeper or comms; droids and pipes help
-- line 578: 2026-12-23: Droid hands, actuators and elaborate manipulators, not only skill chips
-- line 586: 2026-12-23: Skills held in installed chips remain after a wipe
-- line 594: 2026-12-23: the visiting free droid asks your droids, not you
-- line 602: 2026-12-23: the last battle is fought where the droid line stands
-- line 610: 2026-12-23: ready deals of a trade droid depend on the droid
-- line 618: 2026-12-23: one component wires a droid to the grid, not autonomous
-- line 628: 2026-12-23: a visiting free droid asks your droids how you treat them
-- line 638: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
-- line 648: 2026-12-23: a droid with intact memory wakes as a full person
-- line 658: 2026-12-22: the first droid you dig up is a labour droid nobody wants
-- line 668: 2026-12-22: a translator earns the words of a beeping droid
-- line 678: 2026-12-22: many dead droids, few wake, plus six legends
-- line 688: 2026-12-22: droid numbers held by machine parts, company and own space
-- line 698: 2026-12-22: a droid obeys through trust or a restraining bolt
-- line 708: 2026-12-22: a found droid's past: orders, locked memory, owners, unique skills, plot hooks
-- line 718: 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
-- line 728: 2026-12-22: Droidworks order: the found droid, working crew, build bench, repair shop
-- line 738: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
-- line 746: 2026-12-22: a droid gives sound, lights and body language until a translator
-- line 754: 2026-12-22: locals bring broken droids; you fix them well or badly
-- line 762: 2026-12-22: the build bench makes a machine from salvaged odd parts
-- line 770: 2026-12-22: droids live aboard as shipmates with moods and bolts
-- line 778: 2026-12-22: the droid you find in a wreck becomes someone
-- line 786: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
-- line 800: 2026-12-19: weapons, beasts, humanlikes, droids, mechs and vehicles share the graph
-- line 812: 2026-12-01: the new R2-D2 sound re-creations are off the charts amazing
-- line 818: 2026-12-01: ancient ruins are Rakatan, but imported droid parts are salvage too
-- line 828: 2026-12-01: Jawas can build the basic repair droid's body; the brain is imported
-- line 838: 2026-12-01: try new sounds like R2D2's, in various states of agitation and mood
-- line 844: 2026-12-01: the droid sound sheets are excellent; strip out the background noise
-- line 852: 2026-12-01: first make sounds like real Star Wars droids, emotions much later
-- line 858: 2026-11-28: droid work orders belong to the droid mod; utility creatures are animals only
-- line 868: 2026-11-27: animals dig with their own bodies and training directs them; droids use modules
-- line 878: 2026-11-26: wrecked machines can be moved by special hauler droids or ride-in machines
-- line 884: 2026-11-25: a large library of realistic Star Wars inspired sounds for every droid model
-- line 890: 2026-11-24: Droidworks is kept in mind, but we are not ready yet
-- line 896: 2026-11-10: crystals defend themselves with remote droid bodies; peace by greeting and curiosity
-- line 904: 2026-11-09: droid voices draw on canon Star Wars sounds and our synthesis
-- line 914: 2026-10-25: No digging without a shovel, for raiders too
-- line 920: 2026-10-21: in Utinni droids and labour mechs dig deep; a dig rig comes in version two
-- line 926: 2026-10-21: colonists dig to 2 m, only machines and droids go deeper
-- line 932: 2026-10-21: droid labour and ridable machines allow digging past 2 m
-- line 938: 2026-10-12: a digging machine, a digger droid, and droids that operate it
-- line 944: 2026-10-10: stealing the droid cores feels like a violation
-- line 952: 2026-10-02: the Worn Bit is a major pain to repair, then rewards
-- line 958: 2026-10-02: Mending Weld, and a rite of repairing a free droid
-- line 964: 2026-10-02: a massive peaceful mining droid that escaped the abandoned mines
-- line 970: 2026-09-30: the droids that ran away and died slowly left strange things inside
-- line 978: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
-- line 984: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
-- line 990: 2026-09-25: the droid voice varies across all of them
-- line 998: 2026-09-25: letters about droids come from the Narrator in third person
-- line 1004: 2026-09-25: dormant droids lie on the sea floor, not in the ship
-- line 1012: 2026-09-20: bargaining gives a poor combat droid like C-3PO a reason to exist
-- line 1020: 2026-09-15: a wide canon library of droid types, since more droids may come
-- line 1026: 2026-09-06: droid modules are loot; made ones are grossly inferior
-- line 1034: 2026-09-06: a wiped droid has seven really bad days
-- line 1042: 2026-09-06: droid heads are only imported; nobody here makes them
-- line 1048: 2026-09-06: no rogue droid faction; how each people uses droids
-- line 1056: 2026-09-03: who may build droids, and why nobody teaches lightsabers
-- line 1062: 2026-09-03: the Jawa keep low repair, reconstruction and maintenance
-- line 1070: 2026-08-31: a strong hauler droid steals whole buildings
-- line 1076: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
-- line 1082: 2026-08-30: seven roles for the droids of the Free Droid Enclave
-- line 1088: 2026-08-29: polluted ground and fouled water at the free droids stay
-- line 1096: 2026-08-29: droid repair is a crafting skill, not surgery
-- line 1104: 2026-08-29: no repair kits for droids
-- line 1112: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
-- line 1120: 2026-08-29: repair takes parts off, mends them, puts them back
-- line 1128: 2026-08-29: droids need maintenance, power, and company if sapient
-- line 1136: 2026-08-29: charging shows sparks, lightning and a pulsing glow
-- line 1144: 2026-08-29: droid charging is minimal but necessary
-- line 1150: 2026-08-29: droids recharge and do not eat
-- line 1156: 2026-08-29: data spikes are used up close and made per faction
-- line 1164: 2026-08-29: who thinks a droid wipe is murder
-- line 1172: 2026-08-29: a wipe randomizes traits and clears relations
-- line 1180: 2026-08-29: the restraining bolt is slavery and builds resentment
-- line 1188: 2026-08-29: the five states of a droid, from whole to blown up
-- line 1196: 2026-08-29: no skill disks; experience is woven into the body
-- line 1204: 2026-08-29: a salvaged odd part changes a droid's abilities and personality
-- line 1210: 2026-08-29: the head carries a droid's life and experience
-- line 1218: 2026-08-29: sapient droids have moods, friendships, gifts and rebellion
-- line 1226: 2026-08-29: a wild droid works for itself
-- line 1234: 2026-08-29: a droid's behaviour has three sources: birth, parts, experience
-- line 1240: 2026-08-29: first play with all three droid systems as they are
-- line 1246: 2026-08-29: take in and embrace all the droid complexity now
-- line 1252: 2026-08-23: droid raids work again, and only pure Star Wars peoples
-- line 1258: 2026-08-13: each restraining bolt costs goodwill with the free droids
-- line 1264: 2026-08-12: power density explodes, not the fact it is a machine
-- line 1270: 2026-08-11: droids break like machines and get repaired, never medically tended
-- line 1276: 2026-08-11: no droid factory that simply prints droids
-- line 1282: 2026-08-11: the ship gives Jawas production; droids are repaired, never built
-- line 1290: 2026-08-10: shields stop bolts but not slow weapons; machines blow up
-- line 1300: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
-- line 1308: 2026-08-02: no mass production of drones even when we could
-- line 1316: date not recorded: restoring its true children may cost the droids its love
-- line 1324: date not recorded: droids, mechanoids and the new crystal minds are three things
-- line 1332: date not recorded: people bring their broken droids to the clan for repair
+- line 173: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
+- line 183: 2026-12-25: Jawas take a found droid apart and carry it back
+- line 189: 2026-12-24: you win Archon's pleasure by helping the free droids, its favoured pets
+- line 197: 2026-12-24: a poor hand in the droid workshop can kill a droid
+- line 207: 2026-12-24: settings decide what doctors and droid fixers do unasked; mending always
+- line 217: 2026-12-24: a Jawa can be wrong about how sure his droid offer is
+- line 227: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+- line 237: 2026-12-24: a droid never gets a Work tab row; its body decides
+- line 247: 2026-12-24: a trusting droid takes an order only from someone it trusts nearby
+- line 257: 2026-12-24: a new unbolted droid answers an order but does not obey it
+- line 267: 2026-12-24: the bolt's light strains to show the someone still inside
+- line 277: 2026-12-24: a bolted droid does only its own plain work, without gifts
+- line 287: 2026-12-24: a bolted droid can be told to stop, come and post
+- line 297: 2026-12-24: a free droid may act against the clan, without warning
+- line 307: 2026-12-24: C-3PO survived because his head survived, so droid sacrifice is canon
+- line 315: 2026-12-24: a droid may die for its Jawa; its head usually survives
+- line 325: 2026-12-24: one in five sold droids is heard of again, good or bad
+- line 335: 2026-12-24: a named house droid may always be sold, with a scene
+- line 345: 2026-12-24: a droid joins the house when a Jawa names it, or you
+- line 355: 2026-12-24: droids are stock with a soul: sell, work or strip each find
+- line 365: 2026-12-24: bolting a droid with a low powered mind gains almost nothing
+- line 373: 2026-12-24: droids are their personalities; the bolt steals that and makes no colonist
+- line 379: 2026-12-24: a droid has no work tab row; its body decides
+- line 387: 2026-12-24: a trusted droid takes orders through someone it trusts
+- line 395: 2026-12-24: a bolted droid does its own plain work
+- line 403: 2026-12-24: a bolted droid can be told to halt, come or post
+- line 413: 2026-12-24: your Jawas or you decide that a droid is of the house
+- line 421: 2026-12-24: droids are stock with a soul
+- line 429: 2026-12-24: what makes droids not colonists; real Star Wars droids and their feel
+- line 435: 2026-12-24: droid repair as deep as surgery, but intuitive and fun
+- line 441: 2026-12-24: droids are not colonists that look funny; only bolted ones obey
+- line 447: 2026-12-24: a droid spot replaces the work cloth; better benches come later
+- line 453: 2026-12-24: why can't a droid pick up a shovel
+- line 459: 2026-12-24: droids join the grid with GimmeSomeSlack cables
+- line 465: 2026-12-24: a bolted droid shows a bolt that pulses blue and red
+- line 471: 2026-12-24: are the droid images canon Star Wars or placeholders
+- line 477: 2026-12-24: cut buried things irregularly, no blurry sand-colored blob
+- line 485: 2026-12-24: how should he tell the droids apart
+- line 493: 2026-12-24: the Utinni scenario needs the full Star Wars layer
+- line 499: 2026-12-24: Droidworks is Star Wars, with no other version
+- line 505: 2026-12-24: Rust Cathedral: rusted brown steel is nice; droid offerings look modern
+- line 511: 2026-12-24: rolling droids and mechanoids leave tracks, not footprints
+- line 517: 2026-12-23: failing droids go to a sacred place within the Rust Cathedral
+- line 527: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
+- line 537: 2026-12-23: Rust Cathedral: an ancient abandoned city with sacred geometry and dread
+- line 545: 2026-12-23: Rust Cathedral walk: blowing rust, the Keeper, landing pads, acid sump
+- line 553: 2026-12-23: how good the ready deals are depends on the protocol droid
+- line 563: 2026-12-23: finds: sealed crates, droids with secrets, mispriced treasure, and he cheats
+- line 573: 2026-12-23: the last droid line battle is fought where the line stands
+- line 583: 2026-12-23: buy by item, shopkeeper or comms; droids and pipes help
+- line 593: 2026-12-23: Droid hands, actuators and elaborate manipulators, not only skill chips
+- line 601: 2026-12-23: Skills held in installed chips remain after a wipe
+- line 609: 2026-12-23: the visiting free droid asks your droids, not you
+- line 617: 2026-12-23: the last battle is fought where the droid line stands
+- line 625: 2026-12-23: ready deals of a trade droid depend on the droid
+- line 633: 2026-12-23: one component wires a droid to the grid, not autonomous
+- line 643: 2026-12-23: a visiting free droid asks your droids how you treat them
+- line 653: 2026-12-23: droid and mechanoid lamps vary by style; explore many live
+- line 663: 2026-12-23: a droid with intact memory wakes as a full person
+- line 673: 2026-12-22: the first droid you dig up is a labour droid nobody wants
+- line 683: 2026-12-22: a translator earns the words of a beeping droid
+- line 693: 2026-12-22: many dead droids, few wake, plus six legends
+- line 703: 2026-12-22: droid numbers held by machine parts, company and own space
+- line 713: 2026-12-22: a droid obeys through trust or a restraining bolt
+- line 723: 2026-12-22: a found droid's past: orders, locked memory, owners, unique skills, plot hooks
+- line 733: 2026-12-22: living faces: first test one human, Jawa, Gungan, droid and mechanoid
+- line 743: 2026-12-22: Droidworks order: the found droid, working crew, build bench, repair shop
+- line 753: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+- line 761: 2026-12-22: a droid gives sound, lights and body language until a translator
+- line 769: 2026-12-22: locals bring broken droids; you fix them well or badly
+- line 777: 2026-12-22: the build bench makes a machine from salvaged odd parts
+- line 785: 2026-12-22: droids live aboard as shipmates with moods and bolts
+- line 793: 2026-12-22: the droid you find in a wreck becomes someone
+- line 801: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
+- line 815: 2026-12-19: weapons, beasts, humanlikes, droids, mechs and vehicles share the graph
+- line 827: 2026-12-01: the new R2-D2 sound re-creations are off the charts amazing
+- line 833: 2026-12-01: ancient ruins are Rakatan, but imported droid parts are salvage too
+- line 843: 2026-12-01: Jawas can build the basic repair droid's body; the brain is imported
+- line 853: 2026-12-01: try new sounds like R2D2's, in various states of agitation and mood
+- line 859: 2026-12-01: the droid sound sheets are excellent; strip out the background noise
+- line 867: 2026-12-01: first make sounds like real Star Wars droids, emotions much later
+- line 873: 2026-11-28: droid work orders belong to the droid mod; utility creatures are animals only
+- line 883: 2026-11-27: animals dig with their own bodies and training directs them; droids use modules
+- line 893: 2026-11-26: wrecked machines can be moved by special hauler droids or ride-in machines
+- line 899: 2026-11-25: a large library of realistic Star Wars inspired sounds for every droid model
+- line 905: 2026-11-24: Droidworks is kept in mind, but we are not ready yet
+- line 911: 2026-11-10: crystals defend themselves with remote droid bodies; peace by greeting and curiosity
+- line 919: 2026-11-10: the crystals defend themselves with remote-controlled droid bodies
+- line 927: 2026-11-09: droid voices draw on canon Star Wars sounds and our synthesis
+- line 937: 2026-10-25: No digging without a shovel, for raiders too
+- line 943: 2026-10-22: the second version has the dig rig; Utinni has droids that dig
+- line 951: 2026-10-21: colonists dig to 2 m, only machines and droids go deeper
+- line 957: 2026-10-21: droid labour and ridable machines allow digging past 2 m
+- line 963: 2026-10-21: colonists dig to 2 m, droids and ridable machines dig deeper
+- line 969: 2026-10-12: a digging machine, a digger droid, and droids that operate it
+- line 975: 2026-10-10: stealing the droid cores feels like a violation
+- line 983: 2026-10-03: the Hive's secret is stolen by the Jawa, hardly bartered
+- line 991: 2026-10-02: the Worn Bit is a major pain to repair, then rewards
+- line 997: 2026-10-02: Mending Weld, and a rite of repairing a free droid
+- line 1003: 2026-10-02: a massive peaceful mining droid that escaped the abandoned mines
+- line 1009: 2026-09-30: the droids that ran away and died slowly left strange things inside
+- line 1017: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
+- line 1023: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
+- line 1029: 2026-09-25: the droid voice varies across all of them
+- line 1037: 2026-09-25: letters about droids come from the Narrator in third person
+- line 1043: 2026-09-25: dormant droids lie on the sea floor, not in the ship
+- line 1051: 2026-09-21: wild droids come with the wreckage, not the biome's random animals
+- line 1059: 2026-09-20: bargaining gives a poor combat droid like C-3PO a reason to exist
+- line 1067: 2026-09-20: protocol droids speak the language of trade droids
+- line 1073: 2026-09-15: a wide canon library of droid types, since more droids may come
+- line 1079: 2026-09-06: droid modules are loot; made ones are grossly inferior
+- line 1087: 2026-09-06: a wiped droid has seven really bad days
+- line 1095: 2026-09-06: droid heads are only imported; nobody here makes them
+- line 1101: 2026-09-06: no rogue droid faction; how each people uses droids
+- line 1109: 2026-09-03: who may build droids, and why nobody teaches lightsabers
+- line 1115: 2026-09-03: the Jawa keep low repair, reconstruction and maintenance
+- line 1123: 2026-09-02: it adds battery power and makes droids eccentric faster
+- line 1131: 2026-08-31: a strong hauler droid steals whole buildings
+- line 1137: 2026-08-30: droids who fled into the night side burn strange materials
+- line 1143: 2026-08-30: free droids of the Cathedral and the nightside, fuel for Junkers
+- line 1151: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
+- line 1157: 2026-08-30: seven roles for the droids of the Free Droid Enclave
+- line 1163: 2026-08-29: polluted ground and fouled water at the free droids stay
+- line 1171: 2026-08-29: our own droid platform that borrows from the packs
+- line 1177: 2026-08-29: all droids on one platform of our own
+- line 1183: 2026-08-29: data spikes are consumables, one kind for each faction's droids
+- line 1189: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
+- line 1197: 2026-08-29: droid repair is a crafting skill, not surgery
+- line 1205: 2026-08-29: no repair kits for droids
+- line 1213: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
+- line 1221: 2026-08-29: repair takes parts off, mends them, puts them back
+- line 1229: 2026-08-29: droids need maintenance, power, and company if sapient
+- line 1237: 2026-08-29: charging shows sparks, lightning and a pulsing glow
+- line 1245: 2026-08-29: droid charging is minimal but necessary
+- line 1251: 2026-08-29: droids recharge and do not eat
+- line 1257: 2026-08-29: data spikes are used up close and made per faction
+- line 1265: 2026-08-29: who thinks a droid wipe is murder
+- line 1273: 2026-08-29: a wipe randomizes traits and clears relations
+- line 1281: 2026-08-29: the restraining bolt is slavery and builds resentment
+- line 1289: 2026-08-29: the five states of a droid, from whole to blown up
+- line 1297: 2026-08-29: no skill disks; experience is woven into the body
+- line 1305: 2026-08-29: a salvaged odd part changes a droid's abilities and personality
+- line 1311: 2026-08-29: the head carries a droid's life and experience
+- line 1319: 2026-08-29: sapient droids have moods, friendships, gifts and rebellion
+- line 1327: 2026-08-29: a wild droid works for itself
+- line 1335: 2026-08-29: a droid's behaviour has three sources: birth, parts, experience
+- line 1341: 2026-08-29: first play with all three droid systems as they are
+- line 1347: 2026-08-29: take in and embrace all the droid complexity now
+- line 1353: 2026-08-23: droid raids work again, and only pure Star Wars peoples
+- line 1359: 2026-08-19: the free droids were hostile and are now neutral to the clan
+- line 1367: 2026-08-13: each restraining bolt costs goodwill with the free droids
+- line 1373: 2026-08-12: power density explodes, not the fact it is a machine
+- line 1379: 2026-08-11: droids break like machines and get repaired, never medically tended
+- line 1385: 2026-08-11: no droid factory that simply prints droids
+- line 1391: 2026-08-11: the ship gives Jawas production; droids are repaired, never built
+- line 1399: 2026-08-10: shields stop bolts but not slow weapons; machines blow up
+- line 1409: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
+- line 1417: 2026-08-02: no mass production of drones even when we could
+- line 1425: date not recorded: a droid's inner life goes by its tier
+- line 1433: date not recorded: the borehulk is a massive but peaceful mining droid
+- line 1439: date not recorded: restoring its true children may cost the droids its love
+- line 1447: date not recorded: droids, mechanoids and the new crystal minds are three things
+- line 1455: date not recorded: people bring their broken droids to the clan for repair
 
 ### 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
 
@@ -901,6 +916,14 @@ About: Answers on the Lantern Deeps; the last pick means that a deeper giant mak
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:30 PM PST, `ledger:OWNER:1794375005355305543:ownerSaid`; also in `biome_lantern_deeps.md`
 
+### 2026-11-10: the crystals defend themselves with remote-controlled droid bodies
+
+About: He was speaking of the gallery in the Lantern Deeps.
+
+> Recognition changes the relationship, especially as the crystals start to defend themselves with droid bodies remote controlled.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:LanternDeeps/WORDS:16.w1`; also in `biome_lantern_deeps.md`
+
 ### 2026-11-09: droid voices draw on canon Star Wars sounds and our synthesis
 
 Asked: Mon Nov 9, 9:07 PM PST. AUDIO SOURCES. The repo already ships ~600 creature sounds plus ~300 KOTOR-game sounds (blasters, ship engines, droid beeps) extracted from those games into the RimStarWars tier. For NEW droid voices of every make (astromech, protocol, probe, power, mouse...), where may the generators learn 'authentic' from?
@@ -917,11 +940,13 @@ a card answer, 2026-11-09, 9:11 PM PST, `toolu_01VNfWD1zRsv6hB12Xdmh4TW#1`; also
 
 as the ledger recorded it, on the ticket SHOVELS_BUILD_NO_DIGGING_BARE_HANDED, 2026-10-25, 7:56 AM PST, `ledger:OWNER:1792940187103947618:ownerSaid`; also in `digging_water_and_pits.md`, `creatures.md`
 
-### 2026-10-21: in Utinni droids and labour mechs dig deep; a dig rig comes in version two
+### 2026-10-22: the second version has the dig rig; Utinni has droids that dig
+
+About: He was speaking of deep digging.
 
 > v2 has the buildable dig rig, for Utinni it's droids and labour mechs
 
-as the ledger recorded it, on the ticket DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL, 2026-10-21, 11:06 PM PST, `ledger:OWNER:1792649216327168525:ownerSaid`; also in `digging_water_and_pits.md`
+as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/concepts/FlowWorks/version/next_version/README.md:108.1`; also in `digging_water_and_pits.md`
 
 ### 2026-10-21: colonists dig to 2 m, only machines and droids go deeper
 
@@ -934,6 +959,12 @@ as the ledger recorded it, on the ticket DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL, 
 > Merge them. Droid labor / ridable machines allow digging past 2 meters.
 
 as the ledger recorded it, on the ticket DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL, 2026-10-21, 8:39 PM PST, `ledger:OWNER:1792640381007036845:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-10-21: colonists dig to 2 m, droids and ridable machines dig deeper
+
+> COLONISTS go back to a 2 m dig limit; droids / ridable machines dig deeper
+
+as a design page recorded it, 2026-10-21, 1:00 PM PST, `doc:design/RimMandrake/flowworks_composite_review_scenarios_2026-10-21.md:59.w1`; also in `digging_water_and_pits.md`
 
 ### 2026-10-12: a digging machine, a digger droid, and droids that operate it
 
@@ -948,6 +979,14 @@ About: The option he picked on how the theft of droid cores from the Hive should
 > a violation: the clan takes what it cannot give back
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:CampaignQuests/WORDS:63.0`; also in `the_story.md`
+
+### 2026-10-03: the Hive's secret is stolen by the Jawa, hardly bartered
+
+About: He was speaking of what the Geonosian Hive holds in the quest chain for the mass production of droids.
+
+> Either it must be somehow bartered from the Hive (unlikely) or stolen from the Hive by the Jawa (likely).
+
+as a design page recorded it, 2026-10-03, 1:00 PM PST, `concept:CampaignQuests/WORDS:59.w1`; also in `factions.md`
 
 ### 2026-10-02: the Worn Bit is a major pain to repair, then rewards
 
@@ -1009,6 +1048,14 @@ About: The ticket is the dive maps of the seas.
 
 as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 3:41 PM PST, `ledger:OWNER:2026-09-25T22:41:50Z@50:ownerSaid`; also in `biome_the_scald.md`
 
+### 2026-09-21: wild droids come with the wreckage, not the biome's random animals
+
+About: He was speaking of seven droids that stood among the desert animals.
+
+> they get injected by the wreckage thing, not the random spawn of the biome
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:infrastructure/state/items/DESERT_FAMILY_PORT_EXECUTION_1.md:267.w1`; also in `the_world.md`
+
 ### 2026-09-20: bargaining gives a poor combat droid like C-3PO a reason to exist
 
 About: It is quoted in the design of the bazaar trade window.
@@ -1016,6 +1063,12 @@ About: It is quoted in the design of the bazaar trade window.
 > This is why you bother with a flaked combat droid like C-3PO and gives him a reason to exist.
 
 as a design page recorded it, 2026-09-20, 1:00 PM PST, `concept:Droidworks/WORDS:92.0`; also in `trade_fuel_and_water.md`
+
+### 2026-09-20: protocol droids speak the language of trade droids
+
+> Protocol droids know how to 'speak' the language of trade droids (how Star Wars seems to handle databases and data formats).
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `concept:Bazaar/WORDS:26.w1`; also in `trade_fuel_and_water.md`
 
 ### 2026-09-15: a wide canon library of droid types, since more droids may come
 
@@ -1051,7 +1104,7 @@ About: His ruling that there is no rogue droid faction, ever.
 
 > The Empire will use Droids in their attacks. Stormtroopers + Attack Droids working together (and the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility droids also trying to fight alongside (badly). The Hutts mostly rely on muscle but could easily have some military droids they purchased. Junkers might have one or two atrocious, clumsy droids spewing fire and able to blow themselves up against the enemy or their structures. Many traders will come with protocol droids to help them with communication and trade advantage (there should be real trade advantage to having a protocol droid with you, dangerous not to). Then there's the free droid enclave. They won't raid you unless you're in their territory and have already made them enemies. And of course the Trade Moot loves droids of all kinds and buys/sells them, just like you. I think there should be regular events where various local friendlies come to have you repair or upgrade their droids for profit... it's just what everyone knows Jawa are supposed to do. And there should be real opportunities to use superior or inferior parts, get rid of problematic droids or parts, and otherwise be... Jawa. ... Oh, and there's the wild droids that have gone crazy from being left out in the desert after crashing. And those trapped in the torture chambers of the Hutts for displeasing them.
 
-as a design page recorded it, 2026-09-06, 1:00 PM PST, `concept:Droidworks/WORDS:29.0`; also in `factions.md`, `jawa_clan.md`
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `concept:Droidworks/WORDS:29.0`; also in `factions.md`, `jawa_clan.md`, `trade_fuel_and_water.md`
 
 ### 2026-09-03: who may build droids, and why nobody teaches lightsabers
 
@@ -1067,11 +1120,33 @@ About: He was speaking of what the Jawa can do with droids.
 
 as a design page recorded it, 2026-09-03, 1:00 PM PST, `doc:design/Jawa/worldbuilding/faction_tech_alignment.md:217.1`; also in `jawa_clan.md`
 
+### 2026-09-02: it adds battery power and makes droids eccentric faster
+
+About: He was speaking of the seasons of static in the weather.
+
+> ...this should add battery power while doing all the other things you said. Accelerates the rate at which droids become... eccentric.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:29.w1`; also in `weather_and_moving_sand.md`
+
 ### 2026-08-31: a strong hauler droid steals whole buildings
 
 > Maybe they steal big things from colonies to have them using powerful, strong droids to do so. A hauler droid that can steal buildings is a fantastic idea! Use that too.
 
 as the ledger recorded it, on the ticket BUILDING_THEFT_HAULER_1, 2026-08-31, 10:56 PM PST, `ledger:events:2026-09-01T05:56:01Z@3490:ownerSaid`; also in `factions.md`
+
+### 2026-08-30: droids who fled into the night side burn strange materials
+
+> there are the droids who fled deep into the cold dark of the nightside. I believe there are two settlements already there. They suffer from very low power... burn the strange materials around them for dirty power... so cold that it can freeze their servo's... generate fuel they sell to the Junkers via long-distance pipes.
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/FDE_NIGHTSIDE_VERIFY_1.md:1.w1`; also in `factions.md`, `trade_fuel_and_water.md`
+
+### 2026-08-30: free droids of the Cathedral and the nightside, fuel for Junkers
+
+About: He was speaking of the free droid enclaves.
+
+> Those in the Rust Cathedral poisoning it, worshiping it, building more, and learning ancient tech from the whispered voices deep in the old machinery [...] Then there are the droids who fled deep into the cold dark of the nightside. [...] Not a great existence, but they have learned to generate fuel they sell to the Junkers via long-distance pipes they keep running... at the cost of their customers becoming their slave masters if they are sloppy, and it feels like they have a master again (emotionally displeasing).
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `concept:Factions/WORDS:150.w1`; also in `factions.md`, `biome_rust_cathedral.md`, `trade_fuel_and_water.md`
 
 ### 2026-08-30: Jawas love traps, droids lay them, and things go wrong
 
@@ -1092,6 +1167,32 @@ About: Asked whether the older idea of soured land around the Free Droid Enclave
 > Alive - Droidworks-era behavior
 
 as the ledger recorded it, on the ticket DROID_TILES_SOURED_TERRAIN_1, 2026-08-29, 10:58 PM PST, `ledger:events:2026-08-30T05:58:35Z@3026:ownerSaid`; also in `factions.md`
+
+### 2026-08-29: our own droid platform that borrows from the packs
+
+> We've fallen in love with the full droid item and would like you to fully work it out into a buildable spec. The idea is that we will not build on any one of the packs, they all have too many flaws. Rather, we will borrow from them and make our own... We would want to port all the droids in the game to that one platform, whether we make it or not.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:infrastructure/state/items/closed/DROID_SYSTEM_BUILD_1.md:3.w1`
+
+### 2026-08-29: all droids on one platform of our own
+
+> We've fallen in love with the full droid item... fully work it out into a buildable spec... we will not build on any one of the packs... borrow from them and make our own... port all the droids in the game to that one platform
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:design/Jawa/droid_system_build_spec.md:1.w1`
+
+### 2026-08-29: data spikes are consumables, one kind for each faction's droids
+
+> Data spikes should be consumables, but they should be faction-oriented: a data spike for Hutt-owned droids, Imperial droids, etc.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:Factions/WORDS:64.w1`; also in `factions.md`
+
+### 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
+
+About: He was speaking of the auto charge blaster turret.
+
+> Reclaimed tech by the Free Droids they've rediscovered in the great Machine ruints they dwell in. Something's... down there. Talking to them.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:Factions/WORDS:158.w1`; also in `technology_and_arms.md`, `biome_rust_cathedral.md`
 
 ### 2026-08-29: droid repair is a crafting skill, not surgery
 
@@ -1255,6 +1356,14 @@ as the ledger recorded it, on the ticket DROID_SYSTEM_EMBRACE_1, 2026-08-29, 7:1
 
 as the ledger recorded it, on the ticket DROID_RAIDS_HARMONY_RELATIONS_1, 2026-08-23, 10:15 AM PST, `ledger:events:2026-08-23T17:15:10Z@1825:ownerSaid`; also in `factions.md`, `creatures.md`
 
+### 2026-08-19: the free droids were hostile and are now neutral to the clan
+
+About: He was speaking of the droid Enclaves and the Jawa.
+
+> They were hostile due to Jawa tendency to enslave and sell droids, but then they stole the ship and angered the Hutts… so now it's up to neutral.
+
+as a design page recorded it, 2026-08-19, 1:00 PM PST, `doc:design/concepts/RustCathedral/rewrite_choices.md:403.1`; also in `factions.md`
+
 ### 2026-08-13: each restraining bolt costs goodwill with the free droids
 
 > We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether it's on one of their droids or not. It's slavery to them.
@@ -1312,6 +1421,20 @@ About: He was speaking of the drones that the Drone Factory quest unlocks.
 > OK not mass-producing even when able,
 
 as a design page recorded it, 2026-08-02, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:439.1`; also in `technology_and_arms.md`
+
+### date not recorded: a droid's inner life goes by its tier
+
+About: He was ruling on the needs of droids by format tier.
+
+> Inner life by tier: SAPIENT gets everything; PROGRAMMABLE gets Mood but not Joy/Beauty/Comfort; MINDLESS and BLANK have no needs.
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/DROIDWORKS_FORMAT_TIERS_1.md:3.w1`
+
+### date not recorded: the borehulk is a massive but peaceful mining droid
+
+> a massive mining droid... Fortunately it is also peaceful
+
+as a design page recorded it, date not recorded, `doc:design/concepts/RustCathedral/rewrite_choices.md:302.1`; also in `biome_rust_cathedral.md`
 
 ### date not recorded: restoring its true children may cost the droids its love
 

@@ -1,6 +1,6 @@
 # His own words: The Blue Desert
 
-12 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+20 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: the sister ship's computer must be fought and overcome
 
@@ -78,6 +78,38 @@ About: Answers on the Blue Desert; the numbers picked: containment, time to rest
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 8:52 PM PST, `ledger:OWNER:1794372742106744680:ownerSaid`; also in `trade_fuel_and_water.md`
 
+### 2026-11-10: an ice reserve buys time to repair the cooling
+
+About: It is his answer by card on what emergency ice buys in the Blue Desert.
+
+> Time to restore cooling: reduce traffic and repair powered cooling
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/BlueDesert/rewrite_choices.md:460.1`
+
+### 2026-11-10: contain dangerous growth and secure escape before digging
+
+About: He was answering a card on digging in the Blue Desert.
+
+> Prepare containment: separate dangerous growth and secure escape routes before digging
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:BlueDesert/WORDS:10.w1`
+
+### 2026-10-20: Blue Desert: mine slowly, or your heat makes a bomb
+
+About: The experience line of the Blue Desert, typed by him.
+
+> An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or risk your own passion's heat turning everything into a bomb.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:93.1`
+
+### 2026-10-20: mine the Blue Desert slowly and carefully
+
+About: From his sentence on the Blue Desert: mine slowly and carefully or risk the heat turning everything into a bomb.
+
+> mine slowly and carefully
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:103.q145`
+
 ### 2026-10-04: The false vapaad moves to the Propane Lakes
 
 About: Picture B in the vapaad row of the Blue Desert sheet.
@@ -85,6 +117,20 @@ About: Picture B in the vapaad row of the Blue Desert sheet.
 > Option B is a FANTASTIC creature to move to the Propane Lakes biome, but it's simply not a vapaad (canon creature)... keep Option B in the Propane Lakes.
 
 as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:infrastructure/state/items/closed/PROPANE_LAKE_HYDROCARBON_TENTACLER_1.md:3.1`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-09-29: the Blue Desert needs more plant-like members
+
+About: He was speaking of the Blue Desert.
+
+> Need more plant-like members of this biome
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/bluedesert_carbon_garden_2026-09-30.md:3.w1`
+
+### 2026-09-20: the Blue Desert should have strange hydrocarbon life
+
+> Blue desert should have some life. I thought we had commissioned some hydrocarbon based strange life growing there. No?
+
+as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state/items/closed/BLUE_DESERT_LIFE_AUTHORING_1.md:5.w1`; also in `creatures.md`
 
 ### 2026-09-20: all desert creatures stay, as our own version with our own art
 
@@ -99,6 +145,22 @@ About: The ticket is BLUE_PROPANE_RING_RULING_1; the ruling text itself is not r
 > Soften the ruling text
 
 as the ledger recorded it, on the ticket BLUE_PROPANE_RING_RULING_1, 2026-09-08, 8:57 AM PST, `ledger:events:2026-09-08T15:57:12Z@5885:ownerSaid`
+
+### date not recorded: beautiful blue locks ancient secrets, and heat makes it a bomb
+
+About: It is his line on the experience of the Blue Desert.
+
+> An alien expanse of beautiful blue locking ancient secrets... risk your own passion's heat turning everything into a bomb
+
+as a design page recorded it, date not recorded, `doc:design/concepts/BlueDesert/rewrite_choices.md:215.1`
+
+### date not recorded: the weapon still slowly operates on the frozen darkside
+
+About: He was speaking of the Assailants on the night side.
+
+> A semi-live version of the weapon slowly operating on the frozen darkside, showing its complex, alien, weaponized behavior far from the dayside
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md:25.w1`; also in `deep_history.md`
 
 ### date not recorded: the drift of the Blue Desert must go deep
 

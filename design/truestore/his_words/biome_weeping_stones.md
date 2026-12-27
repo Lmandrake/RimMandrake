@@ -1,38 +1,39 @@
 # His own words: The Weeping Stones
 
-27 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+28 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 37: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
-- line 47: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
-- line 61: 2026-12-22: Weeping Stones: eels do not escape the fish pen
-- line 71: 2026-11-20: the Weeping Stones' signature is the truce at the water
-- line 81: 2026-11-10: use the existing animal tools, no new screens
-- line 89: 2026-11-10: the sheltering crab must leave a usable exit and water
-- line 97: 2026-11-10: the walking oasis spares only buildings and built floors
-- line 105: 2026-11-10: pen animals are cared for automatically and harvested only on orders
-- line 111: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
-- line 117: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
-- line 125: 2026-10-07: whether the net hits depends on how fast they are
-- line 133: 2026-10-02: the second idea is cool and must be done
-- line 141: 2026-10-02: none of these ideas, close misses
-- line 149: 2026-10-02: capture it for the Hutts, or keep it free with farmers
-- line 157: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
-- line 165: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 171: 2026-09-24: a large slow gourd gives much food and keeps long
-- line 179: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
-- line 187: 2026-09-24: the pools hold nasty active fish and doubtful alien beasts
-- line 193: 2026-09-24: animals punish anyone who fights near the water
-- line 199: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 207: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 215: date not recorded: the loomu sits in water and sings out what it hears
-- line 223: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 231: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 239: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 247: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 38: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 48: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 62: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 72: 2026-11-20: the Weeping Stones' signature is the truce at the water
+- line 82: 2026-11-10: use the existing animal tools, no new screens
+- line 90: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 98: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 106: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 112: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
+- line 118: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 126: 2026-10-07: whether the net hits depends on how fast they are
+- line 134: 2026-10-02: the second idea is cool and must be done
+- line 142: 2026-10-02: none of these ideas, close misses
+- line 150: 2026-10-02: capture it for the Hutts, or keep it free with farmers
+- line 158: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it
+- line 166: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 174: 2026-09-24: ancient machines that slowly make oases near shaded rocks
+- line 180: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 186: 2026-09-24: a large slow gourd gives much food and keeps long
+- line 194: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 202: 2026-09-24: animals punish anyone who fights near the water
+- line 208: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 216: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 224: date not recorded: the loomu sits in water and sings out what it hears
+- line 232: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 240: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 248: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 256: date not recorded: the vhakk: low water lurker, flounder crossed with badger
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 
@@ -162,6 +163,20 @@ About: The rite of the Refused Toll, for the god of debt and trade, at the Weepi
 
 as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/concepts/WeepingStones/design.md:431.1`; also in `nine_gods.md`
 
+### 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+
+About: He was speaking of an idea for fish farming in the Weeping Stones.
+
+> love it. Moisture farmers specializing in fish. Ripe possibilities for rimcuisine stuff too. Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/WEEPING_STONES_FISH_HUSBANDRY_1.md:3.w1`; also in `trade_fuel_and_water.md`, `creatures.md`, `factions.md`
+
+### 2026-09-24: ancient machines that slowly make oases near shaded rocks
+
+> machines that create oases slowly when placed near shaded terrain near rocks. Placement is key. We should guide it with green red area selections. Like placing water based generators. I know there was a mod that used to grow terraforming slowly so we could base it on that. Makes obtaining the ancient machines a treasure type. Unfortunately it's not very important for the Jawa utinni scenario but it's a nice mod component. We would need to weave it into some quests to obtain or sabotage them.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/OASIS_MAKER_MACHINES_1.md:3.w1`; also in `technology_and_arms.md`, `the_story.md`
+
 ### 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
 
 > Summit crab should be adapted into the weeping stones as a whole canyon filling crab
@@ -183,12 +198,6 @@ About: He was speaking of a tree of the Weeping Stones, the rockfinger.
 > long terrible shadows from the rims of tall rocks… very scraggly and hardy.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:116.1`; also in `art_and_look.md`
-
-### 2026-09-24: the pools hold nasty active fish and doubtful alien beasts
-
-> Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.
-
-as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WORDS:9.0`; also in `creatures.md`
 
 ### 2026-09-24: animals punish anyone who fights near the water
 

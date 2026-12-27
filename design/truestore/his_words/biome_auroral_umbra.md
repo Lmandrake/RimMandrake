@@ -1,6 +1,6 @@
 # His own words: The Auroral Umbra
 
-8 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+9 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: ice hunters must rise and sink; the aurora must be truly wavy
 
@@ -33,6 +33,12 @@ as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026
 > How should this frozen biome be settled? → Back to Umbra, dark: totally dark except for the aurora; call it the Auroral Umbra; precipitation from the original concept sheet's phase ruling
 
 as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026-10-19, 9:14 PM PST, `ledger:OWNER:1792469659376786222:byCard`
+
+### 2026-10-19: the Auroral Umbra: totally dark but for a wild, beautiful aurora
+
+> (2) it's totally dark except for the utterly beautiful and wildly active aurora. Let's call it the Auroral Umbra then. And look back at the original concept sheet to find out about precipitation. It ruled what's solid, liquid, gas at various temperatures.
+
+as a design page recorded it, 2026-10-19, 1:00 PM PST, `doc:infrastructure/state/items/AURORAL_UMBRA_RENAME_BACK_TO_DARK.md:5.w1`
 
 ### 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
 

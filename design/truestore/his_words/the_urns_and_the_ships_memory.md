@@ -18,6 +18,22 @@ The options that he saw: (1) A trace early, true healing late; (2) Nothing heals
 
 a card answer, 2026-12-26, 12:23 AM PST, `toolu_01Jx7ornHzg1jE2pSDUSXptE#1`; also in `the_ship.md`, `technology_and_arms.md`
 
+### 2026-09-15: the urns feed Antiquities, the artifacts do not
+
+About: He was speaking of the Rakatan relics beside the Antiquities research.
+
+> The Urns feed antiquities, not the artifacts.
+
+as a design page recorded it, 2026-09-15, 1:00 PM PST, `doc:infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md:199.w1`; also in `technology_and_arms.md`
+
+### 2026-09-04: ancient lore returning mends the gods' broken Knowing
+
+About: He gave it as the model of a line spoken when old lore returns.
+
+> As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw. What is left is less cracked, less fragmented, and the patterns restored find yet other places where relevance guides. To remember one thing is to remember others too, or at least recognize their absence.
+
+as a design page recorded it, 2026-09-04, 1:00 PM PST, `concept:ShipStory/WORDS:58.w1`; also in `nine_gods.md`, `voice_of_the_texts.md`
+
 ### 2026-09-03: the memory core of the ship reveals the containment buildings
 
 About: Asked how the player comes to the buildings that hold dangerous creatures, now that their research is cut.
@@ -25,19 +41,3 @@ About: Asked how the player comes to the buildings that hold dangerous creatures
 > Yes the memory core event.
 
 as the ledger recorded it, on the ticket ANOMALY_EXCEPTION_ACCESS_1, 2026-09-03, 6:55 PM PST, `ledger:events:2026-09-04T01:55:49Z@4335:ownerSaid`; also in `technology_and_arms.md`
-
-### date not recorded: To remember one thing is to remember others
-
-About: The end of his model for the Narrator's line when a piece of memory returns.
-
-> To remember one thing is to remember others too, or at least recognize their absence.
-
-as a design page recorded it, date not recorded, `doc:design/truestore/the_urns_and_the_ships_memory.md:58.2`; also in `voice_of_the_texts.md`
-
-### date not recorded: Ancient lore enters the collective Knowing of the gods
-
-About: His model for the Narrator's line when a piece of memory returns.
-
-> As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw.
-
-as a design page recorded it, date not recorded, `doc:design/truestore/the_urns_and_the_ships_memory.md:58.1`; also in `nine_gods.md`, `voice_of_the_texts.md`

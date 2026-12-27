@@ -1,39 +1,52 @@
 # His own words: The Chill, the sea of fuel
 
-28 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+41 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 38: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
-- line 48: 2026-12-26: all three gentle ways to open the Chill stay
-- line 58: 2026-12-26: one bomb only; the other ways to open the Chill remain
-- line 68: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
-- line 78: 2026-12-22: Chill: no food vats, happy drug or aurora power
-- line 92: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
-- line 98: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
-- line 106: 2026-11-22: the underwater river comes to the Twilight first, other seas later
-- line 116: 2026-11-20: rivers under every ocean, and each sea gets its own special
-- line 124: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 132: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
-- line 138: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
-- line 144: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 152: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 160: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 168: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
-- line 174: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 182: 2026-10-06: the ulkhoss is dropped
-- line 190: 2026-09-27: The cask holds the guts of the dead sarlacc
-- line 196: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
-- line 204: 2026-09-27: the biome is named the Chill
-- line 210: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
-- line 218: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
-- line 226: 2026-09-27: the Compact does not sell light
-- line 232: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
-- line 240: 2026-09-08: two things of the propane lakes are dropped
-- line 248: 2026-09-07: the War Lab lies beneath the propane lake on the night side
-- line 254: date not recorded: the young grow in the water and then migrate
+- line 51: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
+- line 61: 2026-12-26: all three gentle ways to open the Chill stay
+- line 71: 2026-12-26: one bomb only; the other ways to open the Chill remain
+- line 81: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
+- line 91: 2026-12-22: Chill: no food vats, happy drug or aurora power
+- line 105: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+- line 111: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 119: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 129: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 137: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 145: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
+- line 151: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
+- line 157: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 165: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 173: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 181: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
+- line 187: 2026-10-18: no hydrocarbon life has the bursting mechanisms
+- line 195: 2026-10-10: the war lab was built over the impact crater, then excavated
+- line 203: 2026-10-10: the War Lab stands over the Assailants' impact site
+- line 211: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 219: 2026-10-06: the ulkhoss is dropped
+- line 227: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor
+- line 233: 2026-09-27: the hot ship boils the propane and needs massive heating
+- line 239: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
+- line 247: 2026-09-27: The cask holds the guts of the dead sarlacc
+- line 253: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
+- line 261: 2026-09-27: the Chill's plants may be harvested for fuel, very late
+- line 269: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
+- line 277: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 285: 2026-09-27: the garden's beauty makes blowing it up a felt choice
+- line 293: 2026-09-27: the propane lakes get the name the Chill
+- line 301: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
+- line 309: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
+- line 317: 2026-09-27: the Compact does not sell light
+- line 323: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 331: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+- line 339: 2026-09-22: different trees hum at slightly different frequencies
+- line 347: 2026-09-08: two things of the propane lakes are dropped
+- line 355: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 361: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
+- line 367: date not recorded: the young grow in the water and then migrate
 
 ### 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
 
@@ -163,13 +176,37 @@ About: He was choosing how the seas look on the world map.
 
 > Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.
 
-as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`, `biome_the_scald.md`
+as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`, `biome_the_scald.md`, `art_and_look.md`
 
 ### 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
 
 > A frigid alien sea with unspeakable beauty and strangeness. All is fuel yet nothing burns.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/WORDS:8.0`
+
+### 2026-10-18: no hydrocarbon life has the bursting mechanisms
+
+About: The Thalquith, a plant that grew fast and burst; it was moved to the seabed of the Chill.
+
+> NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS
+
+as a design page recorded it, 2026-10-18, 1:00 PM PST, `doc:design/RimMandrake/tree_burst_design_2026-10-17.md:251.1`
+
+### 2026-10-10: the war lab was built over the impact crater, then excavated
+
+About: He was speaking of the place where the Assailant struck and the ancient war lab.
+
+> It's the same location … built the war lab over it, and eventually excavated a huge site around the impact crater
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/ASSAILANT_DUNGEON_BUILD_1.md:4.w1`; also in `the_road_to_the_war_lab.md`, `deep_history.md`
+
+### 2026-10-10: the War Lab stands over the Assailants' impact site
+
+About: He was speaking of the place where the Assailants came down, under the Chill.
+
+> It's the same location. It landed, secretly, and unfortunately immediately sent out some scouts that infected other regions. The Rakata thought they came and contained it immediately, built the war lab over it, and eventually excavated a huge site around the impact crater in their efforts to study, control, and contain it. But before that could ever succeed or fail it became clear the original scouts were replicating all over the planet and the war was on. Eventually containment breach in the War Lab triggered emergency statis systems that froze them there, and they waited out armageddon in suspended animation. Eventually the Chill propane liquid body filled in over the War Lab and forgot their story from the world... until now.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_propane_lakes.md:203.w1`; also in `deep_history.md`, `the_road_to_the_war_lab.md`
 
 ### 2026-10-09: The throat cask gives off terrible radiation and harms the ship
 
@@ -187,11 +224,47 @@ About: The ticket is about the hydrocarbon tentacled creature of the propane lak
 
 as the ledger recorded it, on the ticket PROPANE_LAKE_HYDROCARBON_TENTACLER_1, 2026-10-06, 6:24 AM PST, `ledger:OWNER:1791293097782089398:ownerSaid`; also in `creatures.md`
 
+### 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor
+
+> Two items. A cryoponics growing objects for these plants that's fully enclosed. And a normal growing bed that can only be placed on the floor of the Chill.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/CHILL_CRYOPONICS_GROWER_1.md:3.w1`; also in `homes_and_furniture.md`
+
+### 2026-09-27: the hot ship boils the propane and needs massive heating
+
+> There should be bubbling animations surrounding the hot ship boiling the propane simply by being normal temperature. There should be a MASSIVE cooling load on the ship down there requiring extensive ship heating.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:infrastructure/state/items/closed/CHILL_THERMAL_ENGINE_1.md:5.w1`; also in `the_ship.md`
+
+### 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
+
+About: He was speaking of the suits for the Chill.
+
+> Definitely hypothermia risk with wearable heaters to keep you alive (that's the appropriate suit type).
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:infrastructure/state/items/closed/CHILL_HEATED_SUIT_1.md:5.w1`; also in `faces_hair_and_clothes.md`
+
 ### 2026-09-27: The cask holds the guts of the dead sarlacc
 
 > the cask holds the guts of the dead sarlacc
 
 as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/truestore/OPEN_CONFLICTS.md:113.1`; also in `the_road_to_the_war_lab.md`, `the_story.md`
+
+### 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
+
+About: He was speaking of the plants on the floor of the Chill.
+
+> Just have it result at the harvest bench (hydrocarbon flesh) that can then be converted at the refinery.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md:350.w2`; also in `trade_fuel_and_water.md`
+
+### 2026-09-27: the Chill's plants may be harvested for fuel, very late
+
+About: He was speaking of the plants on the floor of the Chill.
+
+> it's ok to harvest them for fuel. This is very late gme
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md:350.w1`; also in `trade_fuel_and_water.md`
 
 ### 2026-09-27: the ice bones serve cooking and, with power, are a real water source
 
@@ -201,11 +274,29 @@ About: He was speaking of a plant of the propane lake floor whose skeleton is wa
 
 as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md:239.1`; also in `trade_fuel_and_water.md`
 
-### 2026-09-27: the biome is named the Chill
+### 2026-09-27: the Empire can bomb open the War Lab and be overrun
 
-> Let's call it the Chill.
+About: He was speaking of the War Lab under the Chill.
 
-as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biome_name_candidates_2026-09-26.md:26.1`
+> If the Empire finds out about the place, they bomb their way into it and then get overrun, exposing the War Lab for player entrance without action. Most violent and escalates the Empire maximally against the player too.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md:555.w1`; also in `the_road_to_the_war_lab.md`, `factions.md`, `the_story.md`
+
+### 2026-09-27: the garden's beauty makes blowing it up a felt choice
+
+About: He was speaking of the garden on the floor of the Chill.
+
+> so that the player really feels the choice later to blow it up or not to get to the ancient war lab.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md:47.w1`; also in `the_road_to_the_war_lab.md`
+
+### 2026-09-27: the propane lakes get the name the Chill
+
+About: He was speaking of the propane lakes.
+
+> And it needs a new name. Let's call it the Chill.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biome_name_candidates_2026-09-26.md:185.w1`
 
 ### 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
 
@@ -229,6 +320,14 @@ as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:TerminalBiomes/W
 
 as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:TerminalBiomes/WORDS:30.0`; also in `factions.md`
 
+### 2026-09-26: no single person dives or returns; it is ship or nothing
+
+About: He was speaking of how one gets to a sea floor.
+
+> You can't 'dive' as an individual pawn nor return as one. It's ship or nothing.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TheChill_design.md:17.1`; also in `the_ship.md`, `digging_water_and_pits.md`, `the_story.md`
+
 ### 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
 
 About: He was answering whether the propane country has a two-biome structure.
@@ -236,6 +335,14 @@ About: He was answering whether the propane country has a two-biome structure.
 > No. There is body of liquid called the propane lake. Then there was an alpha biome called propane lakes that we are redoing. That's not. No change. Just confusing words.
 
 as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md:9.1`; also in `biome_auroral_umbra.md`
+
+### 2026-09-22: different trees hum at slightly different frequencies
+
+About: He was speaking of a grove of humming trees, first thought of for the Greentide.
+
+> Would it be mechanically possible... to have different trees hum at slightly different frequencies... that's pretty magical...
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:493.1`; also in `sound.md`
 
 ### 2026-09-08: two things of the propane lakes are dropped
 
@@ -250,6 +357,12 @@ as the ledger recorded it, on the ticket PROPANE_LAKES_SELF_CONTAINED_BIOME_1, 2
 > The War Lab refers to the antipodal site beneath the propane lake on the night side, that's where the live assailants being studied trapped in the frozen wastes will happen.
 
 as the ledger recorded it, on the ticket ANCIENT_WAR_LAB_1, 2026-09-07, 9:12 PM PST, `ledger:events:2026-09-08T04:12:26Z@5615:ownerSaid`; also in `the_road_to_the_war_lab.md`, `deep_history.md`
+
+### 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
+
+> Explosive propane lakes and gas vents? ... Pipes of flowing propane on a map that, if ruptured, spew burning fuel and simply won't stop (pump is very far away). Or leaking propane pipes that fill a whole map with the stuff, making weapons fire too dangerous to entertain.
+
+as a design page recorded it, 2026-08-31, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:18.w1`; also in `trade_fuel_and_water.md`, `fire_smoke_and_ash.md`
 
 ### date not recorded: the young grow in the water and then migrate
 

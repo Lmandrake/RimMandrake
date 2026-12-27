@@ -1,43 +1,62 @@
 # His own words: The Stillsand
 
-32 messages and card answers of the user, letter for letter, the newest first. `../biome_stillsand.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+51 messages and card answers of the user, letter for letter, the newest first. `../biome_stillsand.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 42: 2026-12-25: the new soorrak flight pictures look great
-- line 48: 2026-12-24: the Stillsand's white shade plant becomes twice as large, for more shade
-- line 54: 2026-12-24: wrecks and skeletons look better with an irregular line on the sand
-- line 62: 2026-12-24: Stillsand is the bone plain he pictured; very pleased
-- line 70: 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
-- line 76: 2026-12-24: the bones are beautiful, but their sand is the wrong shade
-- line 82: 2026-12-24: the white shade plant: selectable, with a proper shadow
-- line 88: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
-- line 94: 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
-- line 102: 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
-- line 110: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
-- line 120: 2026-12-23: Stillsand: caves give shelter first, a real cache sometimes
-- line 130: 2026-12-23: Stillsand: the sun downs non-Jawas in half a day
-- line 140: 2026-12-23: Jawas are at home in the sun while robed
-- line 150: 2026-12-22: Stillsand: the three rites go
-- line 160: 2026-12-22: Stillsand: no secret water debt, brine boiling or listening spike
-- line 174: 2026-12-22: Stillsand: the grazer that sheds armor goes
-- line 184: 2026-12-20: the start is on tile 17011 with firm camp ground
-- line 194: 2026-12-19: the Stillsand has no completed modern definition yet
-- line 200: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
-- line 210: 2026-11-10: fortunes scattered through emptiness; only a prepared harbour is dependable
-- line 216: 2026-10-20: roads go where they were before, for now
-- line 222: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
-- line 228: 2026-10-09: transparisteel instead of glass, sifted from fine desert sand
-- line 234: 2026-09-30: these creatures lurk just under the Fine Sand
-- line 242: 2026-09-30: slaves might need protection from glare, the Jawa do not
-- line 250: 2026-09-27: the Stillsand roster needs more
-- line 258: 2026-09-27: the Dune Sea is a region, not a biome
-- line 264: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 272: 2026-09-20: all desert creatures stay, as our own version with our own art
-- line 278: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
-- line 286: date not recorded: Huge skeletons on the sand
+- line 61: 2026-12-25: the new soorrak flight pictures look great
+- line 67: 2026-12-24: the Stillsand's white shade plant becomes twice as large, for more shade
+- line 73: 2026-12-24: wrecks and skeletons look better with an irregular line on the sand
+- line 81: 2026-12-24: Stillsand is the bone plain he pictured; very pleased
+- line 89: 2026-12-24: geysers only where geothermal heat meets water, not in Stillsand
+- line 95: 2026-12-24: the bones are beautiful, but their sand is the wrong shade
+- line 101: 2026-12-24: the white shade plant: selectable, with a proper shadow
+- line 107: 2026-12-24: Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction
+- line 113: 2026-12-24: Stillsand walk: vanishing under sand frightens; dome eyes must really look
+- line 121: 2026-12-24: Stillsand walk: Soorrak wings, swirling grains, sand wakes, boot prints
+- line 129: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
+- line 139: 2026-12-23: Stillsand: caves give shelter first, a real cache sometimes
+- line 149: 2026-12-23: Stillsand: the sun downs non-Jawas in half a day
+- line 159: 2026-12-23: Jawas are at home in the sun while robed
+- line 169: 2026-12-22: Stillsand: the three rites go
+- line 179: 2026-12-22: Stillsand: no secret water debt, brine boiling or listening spike
+- line 193: 2026-12-22: Stillsand: the grazer that sheds armor goes
+- line 203: 2026-12-20: the start is on tile 17011 with firm camp ground
+- line 213: 2026-12-19: the Stillsand has no completed modern definition yet
+- line 219: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
+- line 229: 2026-11-10: fortunes scattered through emptiness; only a prepared harbour is dependable
+- line 235: 2026-11-10: a cave fortune may include useful lens production
+- line 243: 2026-10-20: Stillsand: an ocean of nothing, crossed by giants
+- line 251: 2026-10-20: roads go where they were before, for now
+- line 257: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
+- line 263: 2026-10-09: transparisteel instead of glass, sifted from fine desert sand
+- line 269: 2026-10-04: the Ultriss Pad belongs in the most extreme desert
+- line 277: 2026-10-04: the vosska swims in the sand of the extreme desert
+- line 285: 2026-10-04: the ulgga is good, twice as big, in the extreme desert
+- line 293: 2026-09-30: overheating is easy here and hard to avoid
+- line 301: 2026-09-30: the sun angle comes from the latitude on the planet
+- line 309: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
+- line 317: 2026-09-30: the rare rock almost always holds a precious cave
+- line 325: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
+- line 331: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens
+- line 339: 2026-09-30: eye protection from the sun, which the Jawa do not need
+- line 345: 2026-09-30: event creatures that attack, such as the mighty krayt dragon
+- line 353: 2026-09-30: these creatures lurk just under the Fine Sand
+- line 361: 2026-09-30: the Stillsand is the old Tatooine: huge skeletons, barren sand
+- line 369: 2026-09-29: animals do not vanish; some sign shows what happened to them
+- line 375: 2026-09-27: the Stillsand roster needs more
+- line 383: 2026-09-27: the Dune Sea is a region, not a biome
+- line 389: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 397: 2026-09-20: all desert creatures stay, as our own version with our own art
+- line 403: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
+- line 411: date not recorded: the thumper needs moisture, not just the thump
+- line 419: date not recorded: draw fulgurites from real ones, not as a simple tube
+- line 427: date not recorded: yes, with a beam attack that comes from reflections
+- line 435: date not recorded: deep sand pools are walkable but very slow, their own terrain
+- line 441: date not recorded: he likes the religious implication of a ritual here
+- line 449: date not recorded: watchers lurk just under the Fine Sand of the deep desert
 
 ### 2026-12-25: the new soorrak flight pictures look great
 
@@ -213,6 +232,22 @@ a card answer, 2026-11-21, 2:35 PM PST, `toolu_01Gc3BU1eEi8HJYX4cSR2bo8#4`; also
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:03 PM PST, `ledger:OWNER:1794377002766121379:byCard`
 
+### 2026-11-10: a cave fortune may include useful lens production
+
+About: It is his answer by card on what makes a cave discovery in the Stillsand a fortune.
+
+> potentially including useful lens production
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:509.1`; also in `trade_fuel_and_water.md`
+
+### 2026-10-20: Stillsand: an ocean of nothing, crossed by giants
+
+About: The experience line of the Stillsand, picked by card.
+
+> An ocean of nothing under a sun that never sets, crossed by giants. Rock islands are your harbours, and their caves are your fortune.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:581.1`
+
 ### 2026-10-20: roads go where they were before, for now
 
 > For now just replicate where we had roads before.
@@ -231,6 +266,90 @@ as the ledger recorded it, on the ticket PYRELANDS_STRUCK_GLASS_RITE_BUILD_1, 20
 
 as the ledger recorded it, on the ticket CANON_MATERIALS_BUILD_1, 2026-10-09, 1:02 PM PST, `ledger:OWNER:1791576156615419243:ownerSaid`; also in `technology_and_arms.md`
 
+### 2026-10-04: the Ultriss Pad belongs in the most extreme desert
+
+About: He was speaking of a desert plant that he renamed Ultriss Pad.
+
+> This is supposed to be in the most extreme desert ... Rename this to Ultriss Pad. RimMandrake tier.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:543.3`
+
+### 2026-10-04: the vosska swims in the sand of the extreme desert
+
+About: He was speaking of the vosska.
+
+> Move this to RimMandrake, then move to our custom extreme desert biome to swim in the sand
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:543.2`; also in `creatures.md`
+
+### 2026-10-04: the ulgga is good, twice as big, in the extreme desert
+
+About: He was speaking of the ulgga.
+
+> Good, but make it twice as big. Move to our custom extreme desert biome. RimMandrake level.
+
+as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:543.1`; also in `creatures.md`
+
+### 2026-09-30: overheating is easy here and hard to avoid
+
+About: He was speaking of the Stillsand.
+
+> Overheating here should be trivial and difficult to avoid.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_SUN_FROM_LATITUDE_1.md:9.w2`
+
+### 2026-09-30: the sun angle comes from the latitude on the planet
+
+About: He was speaking of the Stillsand.
+
+> The biome takes its sun angle from its latitude ok the planet not a region description.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_SUN_FROM_LATITUDE_1.md:9.w1`; also in `the_world.md`
+
+### 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
+
+About: He was speaking of the Stillsand and the creatures that swim through its sand.
+
+> The listening should focus on wind and sand Noises and then ominous rumbling as things swim through the sand or bury their way to the surface. The sand swimmer mod is. Major player here.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:3.w1`; also in `sound.md`, `creatures.md`
+
+### 2026-09-30: the rare rock almost always holds a precious cave
+
+About: He was speaking of the Stillsand.
+
+> The rare rock should be celebrated and almost always featuring a precious cave.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_PRECIOUS_CAVES_1.md:9.w1`
+
+### 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
+
+> It's not just Lens Sand, it's simply Fine Sand, and one of the things it's good for is high quality glass. It's a trade commodity. Can we make pawns get the sand sieve and do it as a chore? If not, the sand sieve becomes just a recipe at a new processing building called the Sand Sieve. Could be a shared piece of furniture with the Cuisine mod: a sifter.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_GLASS_LENS_CHAIN_1.md:35.w1`; also in `trade_fuel_and_water.md`, `homes_and_furniture.md`
+
+### 2026-09-30: fine sand smelts into lens glass for solar stills and ovens
+
+About: He was speaking of the Stillsand.
+
+> the very fine sand of this region is extremely high quality and can be smelted into a fine glass fit for lenses. The lenses can be made into high performance solar stills and ovens.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_GLASS_LENS_CHAIN_1.md:3.w1`; also in `technology_and_arms.md`
+
+### 2026-09-30: eye protection from the sun, which the Jawa do not need
+
+> the sun protection for the eyes is great for races that need it, but the Jawa won't need it, but the slaves might
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_GLARE_BLIND_GOGGLES_1.md:9.w1`; also in `jawa_clan.md`, `faces_hair_and_clothes.md`
+
+### 2026-09-30: event creatures that attack, such as the mighty krayt dragon
+
+About: He was speaking of the Stillsand.
+
+> This biome needs event level creatures. Attacks by the mighty krayt dragon. And others.
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_EVENT_CREATURES_1.md:8.w1`; also in `creatures.md`
+
 ### 2026-09-30: these creatures lurk just under the Fine Sand
 
 About: Said of the watchers, creatures that sit and watch.
@@ -239,13 +358,19 @@ About: Said of the watchers, creatures that sit and watch.
 
 as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Watchers/WORDS:21.0`; also in `creatures.md`
 
-### 2026-09-30: slaves might need protection from glare, the Jawa do not
+### 2026-09-30: the Stillsand is the old Tatooine: huge skeletons, barren sand
 
-About: Said of the glare in the Stillsand.
+About: He was speaking of the Stillsand.
 
-> the Jawa won't need it, but the slaves might
+> This is THE poster biome of the old tattoine. Huge skeletons on the sand. Barren tracks of apparent nothingness.
 
-as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Stillsand/WORDS:8.0`; also in `jawa_clan.md`
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `concept:Stillsand/WORDS:5.w1`
+
+### 2026-09-29: animals do not vanish; some sign shows what happened to them
+
+> We can't have animals 'disappear spontaneously.' There needs to be SOME kind of indication of what happened to them.
+
+as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:design/concepts/Stillsand/rewrite_choices.md:494.1`; also in `biome_long_shade.md`, `creatures.md`
 
 ### 2026-09-27: the Stillsand roster needs more
 
@@ -283,10 +408,48 @@ About: He speaks of the furnace beasts.
 
 as the ledger recorded it, on the ticket FURNACEBEAST_THERMAL_CYCLE_1, 2026-09-14, 9:42 AM PST, `ledger:events:2026-09-14T16:42:55Z@8471:ownerSaid`; also in `creatures.md`, `biome_pyrelands.md`
 
-### date not recorded: Huge skeletons on the sand
+### date not recorded: the thumper needs moisture, not just the thump
 
-About: The look of the Stillsand.
+About: He was speaking of the thumper that draws the sand swimmers of the Stillsand.
 
-> Huge skeletons on the sand.
+> Also thumper needs moisture not just thump.
 
-as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:50.1`
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:35.w1`; also in `creatures.md`
+
+### date not recorded: draw fulgurites from real ones, not as a simple tube
+
+About: He was speaking of the pictures of fulgurites; full rights is how the voice typing wrote the word.
+
+> the full rights should be looked up so you get realistic images of full rights, not some crazy simple tube or other fantasy image, actual lightning, striking actual sand
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/closed/STILLSAND_GLASS_LENS_CHAIN_1.md:78.w1`; also in `art_and_look.md`
+
+### date not recorded: yes, with a beam attack that comes from reflections
+
+About: He was speaking of the muurrok, the mirror-crested giant of the Stillsand.
+
+> Yes and use the beam attack style from mechanics due to reflections
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Stillsand/rewrite_choices.md:496.1`; also in `creatures.md`
+
+### date not recorded: deep sand pools are walkable but very slow, their own terrain
+
+> Deep sand pools are NOT unwalkable, just very slowly. And they should be an entire terrain type... Muchly in the Stillsand.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Stillsand/rewrite_choices.md:476.1`; also in `weather_and_moving_sand.md`
+
+### date not recorded: he likes the religious implication of a ritual here
+
+About: He was speaking of the Return, where believers pour water into the sand of the Stillsand.
+
+> I like your religious implication of a ritual here.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/Stillsand/rewrite_choices.md:145.1`; also in `nine_gods.md`
+
+### date not recorded: watchers lurk just under the Fine Sand of the deep desert
+
+About: He was speaking of the watcher creatures.
+
+> the Fine Sand of the deep desert … these creatures lurk just under its surface
+
+as a design page recorded it, date not recorded, `doc:design/RimMandrake/watcher_creatures_kit_design_2026-10-02.md:130.w1`; also in `creatures.md`

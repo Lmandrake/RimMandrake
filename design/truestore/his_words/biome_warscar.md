@@ -1,52 +1,57 @@
 # His own words: Warscar
 
-41 messages and card answers of the user, letter for letter, the newest first. `../biome_warscar.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+46 messages and card answers of the user, letter for letter, the newest first. `../biome_warscar.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 51: 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
-- line 57: 2026-12-25: wrecks may hold the special components that restore a salvaged machine
-- line 65: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
-- line 79: 2026-12-25: the new Warscar design is superb compared to the previous one
-- line 85: 2026-12-25: glass takes the colour of what melted in it
-- line 93: 2026-12-25: the war machine is slabs that hover round a sphere
-- line 101: 2026-12-25: strong sun kills the small flesh beasts in about a minute
-- line 111: 2026-12-25: the Warscar's glass takes its colour from what melted
-- line 121: 2026-12-25: every Warscar wall carries a tally that shows its number
-- line 131: 2026-12-25: Rakatan war machines are hovering slabs round a sphere, like small warships
-- line 141: 2026-12-25: every inner Warscar tile shows ground burned to glass
-- line 151: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
-- line 161: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
-- line 171: 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
-- line 181: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
-- line 187: 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
-- line 197: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
-- line 207: 2026-12-24: enrich the bleak Warscar, perhaps by question cards
-- line 213: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
-- line 227: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
-- line 237: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war
-- line 247: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
-- line 257: 2026-12-23: electric ticks stay tiny, and the swarm sparks and crackles
-- line 267: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
-- line 273: 2026-12-23: Warscar: mint green may stay in the pools, nothing green grows
-- line 283: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
-- line 293: 2026-12-22: Warscar: the crew is safe below the sealed hatch
-- line 303: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
-- line 317: 2026-12-22: Warscar: no reading of the old wall panels
-- line 327: 2026-12-22: Warscar: no war dust sweeping, pool liquids or poison-proof wall panels
-- line 341: 2026-11-20: the Warscar's signature is the mark, the lasting curse on a person
-- line 351: 2026-11-10: radiation seeps in, but fabulous technology too; etchant must be reviewed
-- line 359: 2026-11-10: a Warscar ambush may begin without a warning message
-- line 367: 2026-11-10: the Warscar's curse: real cost, unsettling finds, broken confidence
-- line 375: 2026-11-10: in the Warscar lone travel risks an ambush; companions and clues protect
-- line 381: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 387: 2026-10-16: wonderfully grotesque; it joins the Warscar with a new name
-- line 395: 2026-10-04: The other vozzik goes into the Warscar
-- line 403: 2026-09-30: the droids that ran away and died slowly left strange things inside
-- line 411: date not recorded: invisible hunters are wanted in the Warscar
-- line 419: date not recorded: the pools' colour is acid and reaction, not life
+- line 56: 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
+- line 62: 2026-12-25: wrecks may hold the special components that restore a salvaged machine
+- line 70: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+- line 84: 2026-12-25: the new Warscar design is superb compared to the previous one
+- line 90: 2026-12-25: glass takes the colour of what melted in it
+- line 98: 2026-12-25: the war machine is slabs that hover round a sphere
+- line 106: 2026-12-25: strong sun kills the small flesh beasts in about a minute
+- line 116: 2026-12-25: the Warscar's glass takes its colour from what melted
+- line 126: 2026-12-25: every Warscar wall carries a tally that shows its number
+- line 136: 2026-12-25: Rakatan war machines are hovering slabs round a sphere, like small warships
+- line 146: 2026-12-25: every inner Warscar tile shows ground burned to glass
+- line 156: 2026-12-25: no living Assailant in the Warscar, only other dangers and flesh remnants
+- line 166: 2026-12-25: the enemy infested and lobotomized the machines but never fused with them
+- line 176: 2026-12-25: every Warscar tile holds a wall, raised behind where the last fell
+- line 186: 2026-12-25: the Warscar's dead are bones and armour of twisted demons, not machine-like
+- line 192: 2026-12-24: the Warscar is a biome, not a place; the enemy was Assailants
+- line 202: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines
+- line 212: 2026-12-24: enrich the bleak Warscar, perhaps by question cards
+- line 218: 2026-12-24: Warscar walk aborted: a concrete slab that needs total redesign
+- line 232: 2026-12-23: Warscar's defenders never point guns at the Cathedral they still serve
+- line 242: 2026-12-23: the Rust Cathedral is the great factory mind, grieving a lost war
+- line 252: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
+- line 262: 2026-12-23: electric ticks stay tiny, and the swarm sparks and crackles
+- line 272: 2026-12-23: mechanoids are war machines the Rust Cathedral's mind made
+- line 278: 2026-12-23: Warscar: mint green may stay in the pools, nothing green grows
+- line 288: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
+- line 298: 2026-12-22: Warscar: the crew is safe below the sealed hatch
+- line 308: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
+- line 322: 2026-12-22: Warscar: no reading of the old wall panels
+- line 332: 2026-12-22: Warscar: no war dust sweeping, pool liquids or poison-proof wall panels
+- line 346: 2026-11-20: the Warscar's signature is the mark, the lasting curse on a person
+- line 356: 2026-11-10: radiation seeps in, but fabulous technology too; etchant must be reviewed
+- line 364: 2026-11-10: a Warscar ambush may begin without a warning message
+- line 372: 2026-11-10: the Warscar's curse: real cost, unsettling finds, broken confidence
+- line 380: 2026-11-10: in the Warscar lone travel risks an ambush; companions and clues protect
+- line 386: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 392: 2026-10-16: wonderfully grotesque; it joins the Warscar with a new name
+- line 400: 2026-10-04: The other vozzik goes into the Warscar
+- line 408: 2026-09-30: he likes powerful tech such as the aerosol shield
+- line 416: 2026-09-30: the droids that ran away and died slowly left strange things inside
+- line 424: date not recorded: permanent mood hit and nightmares; leaving ends nightmares, never the mark
+- line 432: date not recorded: good ideas may be broadly useful and powerful tech
+- line 440: date not recorded: working shield generators of the Warscar are salvage
+- line 448: date not recorded: invisible hunters are wanted in the Warscar
+- line 456: date not recorded: the plated grazer cares about nothing until the madness comes
+- line 464: date not recorded: the pools' colour is acid and reaction, not life
 
 ### 2026-12-25: Rust Cathedral and Warscar suit sunken ground; pits need floors and walls
 
@@ -400,6 +405,14 @@ About: The free version of the vozzik, on the Stillsand sheet.
 
 as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:infrastructure/state/items/closed/SWB_TWINS_DEDUPE_STILLSAND.md:4.2`; also in `creatures.md`
 
+### 2026-09-30: he likes powerful tech such as the aerosol shield
+
+About: The aerosol screen, a projected dome that blocks toxic fallout, dust and ash; he refused to narrow it.
+
+> I like powerful tech ... the aerosol shield
+
+as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:660.q147`; also in `technology_and_arms.md`
+
 ### 2026-09-30: the droids that ran away and died slowly left strange things inside
 
 About: He was speaking of the dead droids of the hospice in the Warscar.
@@ -408,6 +421,30 @@ About: He was speaking of the dead droids of the hospice in the Warscar.
 
 as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/warscar_bedazzle_cast_2026-09-30.md:27.1`; also in `droids.md`
 
+### date not recorded: permanent mood hit and nightmares; leaving ends nightmares, never the mark
+
+About: His ruling on the mark that the Scarlands, now the Warscar, leaves on people.
+
+> both — permanent mood hit AND nightmares... leaving the map ends the nightmares, never the mark
+
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/SCARLANDS_MECHANICS_2.md:259.w1`
+
+### date not recorded: good ideas may be broadly useful and powerful tech
+
+About: He was speaking of the aerosol screen of the Warscar.
+
+> I like powerful tech. Don't be afraid of making good ideas broadly useful and powerful.
+
+as a design page recorded it, date not recorded, `concept:Warscar/WORDS:21.w1`; also in `technology_and_arms.md`
+
+### date not recorded: working shield generators of the Warscar are salvage
+
+About: He was speaking of the live rings of the Warscar.
+
+> We're going to have to evaluate those shield generators if they're present and working. That's salvage man!
+
+as a design page recorded it, date not recorded, `concept:Warscar/WORDS:19.w1`; also in `technology_and_arms.md`
+
 ### date not recorded: invisible hunters are wanted in the Warscar
 
 About: Said of the hunters of the Warscar.
@@ -415,6 +452,14 @@ About: Said of the hunters of the Warscar.
 > Gotta make some invisible hunters now... tricky in this genre.
 
 as a design page recorded it, date not recorded, `concept:Warscar/WORDS:14.0`; also in `creatures.md`
+
+### date not recorded: the plated grazer cares about nothing until the madness comes
+
+About: He was speaking of the plated grazer of the Warscar.
+
+> they care little about weapons or much of anything... until the madness inevitably comes.
+
+as a design page recorded it, date not recorded, `concept:Warscar/WORDS:12.w1`; also in `creatures.md`
 
 ### date not recorded: the pools' colour is acid and reaction, not life
 

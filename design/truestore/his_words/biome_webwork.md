@@ -1,6 +1,6 @@
 # His own words: The Webwork
 
-16 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+22 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
 
@@ -52,14 +52,6 @@ About: Answers on the Webwork: a prepared escape route is essential, a windfall 
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:28 PM PST, `ledger:OWNER:1794378539292101822:ownerSaid`; also in `creatures.md`
 
-### 2026-11-10: in the Webwork a prepared escape route is essential
-
-About: Escape from the giant spiders of the Webwork.
-
-> A prepared escape route is essential...
-
-as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Webwork/rewrite_choices.md:273.1`
-
 ### 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
 
 About: Whether giant kills in the Webwork need another creature than the ollathrix.
@@ -68,11 +60,41 @@ About: Whether giant kills in the Webwork need another creature than the ollathr
 
 as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/Webwork/rewrite_choices.md:259.1`; also in `creatures.md`
 
+### 2026-11-10: surviving the Webwork pays a major windfall
+
+About: He was speaking of the pay of the Webwork.
+
+> A major windfall: surviving the jungle should finance substantial progress and earn a memorable reward for serious danger.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:Webwork/WORDS:21.w1`; also in `trade_fuel_and_water.md`
+
+### 2026-11-10: prepare and guard an escape route in the Webwork
+
+About: He was speaking of getting away from the Webwork.
+
+> A prepared escape route is essential. Clearing and guarding the return path matters; improvised retreat is unreliable once noticed.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:Webwork/WORDS:19.w1`
+
+### 2026-11-10: elephant-wide ollathrix hunt together, with convincing coordination
+
+About: He was speaking of the hunters of the Webwork.
+
+> The existing ollathrix are enough. Ordinary elephant-wide spiders hunting together ... coordination must be convincing.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:Webwork/WORDS:17.w1`; also in `creatures.md`
+
 ### 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
 
 > Biome card 5 → port egg market and caravan, then cut Shokkweave
 
 as the ledger recorded it, on the ticket SHOKKWEAVE_RETIRE_EGGS_MOVE_TO_HUTTS, 2026-10-22, 5:57 PM PST, `ledger:OWNER:1792717021580674543:byCard`; also in `trade_fuel_and_water.md`
+
+### 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
+
+> Landing a ship into a webwork will surely get a response it's only quiet if you walk into it. Mostly about soundscape.
+
+as a design page recorded it, 2026-10-22, 1:00 PM PST, `doc:design/RimMandrake/webworks_open_questions_2026-10-22.md:232.1`; also in `sound.md`, `the_ship.md`
 
 ### 2026-10-22: webs do not creep; spiders make them
 
@@ -133,3 +155,27 @@ About: Said in the round of ideas for the Webwork.
 > That traction lance was just suggested in another biome too. So now there are two places to get it from I guess. Lasso relative.
 
 as the ledger recorded it, on the ticket WEBWORK_SCORING_SITTING_1, 2026-10-02, 7:25 AM PST, `ledger:OWNER:1790951134668711918:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
+
+About: He was speaking on the card about the bound bait of the Webwork.
+
+> The Shokk feels like it's becoming its own MandrakeStarWars level mod, with the rest of the mechanics in this biome party of the Utinni scenario.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/SHOKK_RSW_MOD_1.md:3.w1`; also in `creatures.md`, `the_game.md`
+
+### 2026-09-11: cutting border web may spawn an emergent Shokk
+
+About: He was speaking of taking silk from the creeping web at the border of the Webwork.
+
+> (2) but it has a small chance of SPAWNING an emergent Shokk to get you
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/shokkweave_sole_source_spec.md:13.w1`; also in `creatures.md`
+
+### 2026-09-11: no lamp has the effect of this planet's terrible sun
+
+About: He was speaking of lamps in the Webwork.
+
+> There is no night here, and no light a player can make has the effect of this planet's terrible sun.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:Webwork/WORDS:15.w1`; also in `the_world.md`

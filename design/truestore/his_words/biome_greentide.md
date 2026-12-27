@@ -1,73 +1,98 @@
 # His own words: The Greentide
 
-62 messages and card answers of the user, letter for letter, the newest first. `../biome_greentide.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+87 messages and card answers of the user, letter for letter, the newest first. `../biome_greentide.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 72: 2026-12-26: roots slowly close every dark room on bare soil
-- line 82: 2026-12-26: the Greentide's mud is a thick liquid that creeps
-- line 92: 2026-12-26: no more dungeons now under the great tree
-- line 100: 2026-12-26: sunk things stay near the top of the mud
-- line 110: 2026-12-25: a map may have more than one Greatbole, or rarely none
-- line 116: 2026-12-25: animals wear trails through the Greentide, with dangers on them
-- line 126: 2026-12-25: under the great crown: dense growth mixed with low, soft growth
-- line 136: 2026-12-25: Greentide bays are leaf mounds; the giant trees stand on firm ground
-- line 146: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
-- line 152: 2026-12-25: the new Greentide plant drawings are much better
-- line 158: 2026-12-25: so much fruit and wood lying around seems weird
-- line 164: 2026-12-25: stench grenades work great but should look like greenish bladders only
-- line 170: 2026-12-25: glitches where plants are drawn with interlacing lines
-- line 176: 2026-12-25: pulling a stuck friend out of the mud works
-- line 182: 2026-12-25: loves the sheer density of plants and slow passage through the jungle
-- line 188: 2026-12-25: root causeways should be huge single Greatbole roots, walkable above the jungle
-- line 194: 2026-12-25: big trees draw wrongly beside a mountain that conceals the map
-- line 200: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
-- line 206: 2026-12-25: should Churnmud be a kind of FlowWorks liquid?
-- line 212: 2026-12-25: loves the dhollock: creepy, determined from the water, predictable but tense
-- line 218: 2026-12-25: a dead Gristle's text does not say what a Gristle is
-- line 224: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
-- line 232: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
-- line 238: 2026-12-25: the toxin-sealed floor marks where the Greatbole is safe
-- line 244: 2026-12-25: loves the Greatbole's aggressive regrowth, but it reads like a growing zone
-- line 250: 2026-12-25: dark artifacts on the north outside of the Greatbole
-- line 256: 2026-12-25: the cut wood of the Greatbole should look smoother, less square
-- line 264: 2026-12-25: the Greatbole is a great first pass; its outside needs more texture
-- line 270: 2026-12-25: redraw the cartoonish Kaddrath and all plants with black edges; Illurin varies
-- line 276: 2026-12-25: buried goods show only disturbed mud, no box beside it
-- line 282: 2026-12-25: Greentide's plants need Huge Things for clicking; their click box is misaligned
-- line 288: 2026-12-24: the Greentide's giant tree stands still, round, as built
-- line 298: 2026-12-24: what would a walking giant tree look like from the ground
-- line 308: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
-- line 318: 2026-12-23: Greentide: shade is enough on the milder half
-- line 328: 2026-12-22: Greentide: ground steam stays thin threads
-- line 338: 2026-12-22: Greentide: mud stays half hidden, with bare banks as the clue
-- line 348: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
-- line 358: 2026-12-22: Greentide: keep the full heat; shade saves you, with Direct Sun
-- line 368: 2026-12-22: the jungle keeps its heat; the shade of trees saves you
-- line 376: 2026-12-22: Greentide: the two rites go
-- line 386: 2026-12-22: Greentide: no lifelong mark of the fever
-- line 396: 2026-12-22: Greentide: no giant ant raids
-- line 406: 2026-12-06: the crown shade experiment is dropped until the whole Greatbole is built
-- line 414: 2026-12-06: the Great Arbole is a region of wood under one vast shade
-- line 420: 2026-11-10: defend an inhabited foothold; recover from neglect; rescue ends on firm ground
-- line 426: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
-- line 432: 2026-10-20: Greentide: abundance with teeth, everything grows and everything sinks
-- line 438: 2026-10-12: the yearning fruit keeps its name
-- line 444: 2026-10-02: one is built outside the ship and taken; another elsewhere
-- line 452: 2026-09-25: Royal Rind clothing is immune to extreme heat and cold
-- line 460: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
-- line 466: 2026-09-22: tiny wasps boil out of hives and their stings add up
-- line 472: 2026-09-22: trees that hum at different pitches as you walk through the grove
-- line 478: 2026-09-22: the jungle is choked with foliage and extremely hard to cross
-- line 484: 2026-09-22: some animals are hostile plants that move
-- line 490: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
-- line 496: 2026-09-22: ten or more wild jungle trees with bizarre names, plus the giant
-- line 502: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
-- line 508: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
-- line 514: 2026-09-06: the Greentide is no oasis but an open free-for-all
-- line 520: date not recorded: You see the Greentide map and decide to go around
+- line 97: 2026-12-26: roots slowly close every dark room on bare soil
+- line 107: 2026-12-26: the Greentide's mud is a thick liquid that creeps
+- line 117: 2026-12-26: no more dungeons now under the great tree
+- line 125: 2026-12-26: sunk things stay near the top of the mud
+- line 135: 2026-12-25: a map may have more than one Greatbole, or rarely none
+- line 141: 2026-12-25: animals wear trails through the Greentide, with dangers on them
+- line 151: 2026-12-25: under the great crown: dense growth mixed with low, soft growth
+- line 161: 2026-12-25: Greentide bays are leaf mounds; the giant trees stand on firm ground
+- line 171: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
+- line 177: 2026-12-25: the new Greentide plant drawings are much better
+- line 183: 2026-12-25: so much fruit and wood lying around seems weird
+- line 189: 2026-12-25: stench grenades work great but should look like greenish bladders only
+- line 195: 2026-12-25: glitches where plants are drawn with interlacing lines
+- line 201: 2026-12-25: pulling a stuck friend out of the mud works
+- line 207: 2026-12-25: loves the sheer density of plants and slow passage through the jungle
+- line 213: 2026-12-25: root causeways should be huge single Greatbole roots, walkable above the jungle
+- line 219: 2026-12-25: big trees draw wrongly beside a mountain that conceals the map
+- line 225: 2026-12-25: the canopy view is loved; every map gets it, Greatbole massive
+- line 231: 2026-12-25: should Churnmud be a kind of FlowWorks liquid?
+- line 237: 2026-12-25: loves the dhollock: creepy, determined from the water, predictable but tense
+- line 243: 2026-12-25: a dead Gristle's text does not say what a Gristle is
+- line 249: 2026-12-25: the strange square follows only the sulleth, not colonists among plants
+- line 257: 2026-12-25: a strange square follows the sulleth as they walk through the jungle
+- line 263: 2026-12-25: the toxin-sealed floor marks where the Greatbole is safe
+- line 269: 2026-12-25: loves the Greatbole's aggressive regrowth, but it reads like a growing zone
+- line 275: 2026-12-25: dark artifacts on the north outside of the Greatbole
+- line 281: 2026-12-25: the cut wood of the Greatbole should look smoother, less square
+- line 289: 2026-12-25: the Greatbole is a great first pass; its outside needs more texture
+- line 295: 2026-12-25: redraw the cartoonish Kaddrath and all plants with black edges; Illurin varies
+- line 301: 2026-12-25: buried goods show only disturbed mud, no box beside it
+- line 307: 2026-12-25: Greentide's plants need Huge Things for clicking; their click box is misaligned
+- line 313: 2026-12-24: the Greentide's giant tree stands still, round, as built
+- line 323: 2026-12-24: what would a walking giant tree look like from the ground
+- line 333: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
+- line 343: 2026-12-23: Greentide: shade is enough on the milder half
+- line 353: 2026-12-22: Greentide: ground steam stays thin threads
+- line 363: 2026-12-22: Greentide: mud stays half hidden, with bare banks as the clue
+- line 373: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
+- line 383: 2026-12-22: Greentide: keep the full heat; shade saves you, with Direct Sun
+- line 393: 2026-12-22: the jungle keeps its heat; the shade of trees saves you
+- line 401: 2026-12-22: Greentide: the two rites go
+- line 411: 2026-12-22: Greentide: no lifelong mark of the fever
+- line 421: 2026-12-22: Greentide: no giant ant raids
+- line 431: 2026-12-06: the crown shade experiment is dropped until the whole Greatbole is built
+- line 439: 2026-12-06: the Great Arbole is a region of wood under one vast shade
+- line 445: 2026-11-10: defend an inhabited foothold; recover from neglect; rescue ends on firm ground
+- line 451: 2026-10-22: the giant ants belong to the free Greentide mod, under our own name
+- line 457: 2026-10-20: Greentide: abundance with teeth, everything grows and everything sinks
+- line 463: 2026-10-12: the yearning fruit keeps its name
+- line 469: 2026-10-08: the Gristle gets a new name and a realistic look
+- line 475: 2026-10-08: the sytheclaw does not belong in the Greentide
+- line 483: 2026-10-08: the blower is a special room cooler, not a heater
+- line 491: 2026-10-02: one is built outside the ship and taken; another elsewhere
+- line 499: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 505: 2026-09-23: the Illisk is a fast shoal of toothy fish, nearly unkillable
+- line 511: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+- line 517: 2026-09-23: two greatbole options are settings, both off in Utinni
+- line 525: 2026-09-23: pilgrims go from tree to tree to learn their songs
+- line 533: 2026-09-23: the greatbole grubs are nasty to deal with
+- line 541: 2026-09-23: sealant closes some areas; the rest of the tree lives
+- line 549: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
+- line 557: 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
+- line 563: 2026-09-22: tiny wasps boil out of hives and their stings add up
+- line 569: 2026-09-22: trees that hum at different pitches as you walk through the grove
+- line 575: 2026-09-22: the jungle is choked with foliage and extremely hard to cross
+- line 581: 2026-09-22: some animals are hostile plants that move
+- line 587: 2026-09-22: jungle water gives weird worms, eels and toothy tadpoles, no base-game fish
+- line 593: 2026-09-22: ten or more wild jungle trees with bizarre names, plus the giant
+- line 599: 2026-09-22: plants so tall and broad that a colonist cannot see past
+- line 607: 2026-09-22: one stench tool repels all the biome's animals, wasps too
+- line 615: 2026-09-22: The gallowroot wakes when its neighbours wake
+- line 623: 2026-09-22: The gallowroot gives itself away by a leaf twitch
+- line 631: 2026-09-22: the Frenzy can be given to someone on purpose
+- line 639: 2026-09-22: the frenzy kills untreated, but heals in coma after rapid work
+- line 647: 2026-09-22: grenades of stench, of jungle seeds, and toxins for darts and water
+- line 655: 2026-09-22: the plants are really huge, with bold sizes
+- line 663: 2026-09-22: most plants are useful, many are dangerous
+- line 671: 2026-09-22: Star Wars trees may inspire our own trees
+- line 679: 2026-09-22: Greentide trees take fire damage but do not catch fire
+- line 687: 2026-09-21: a dry plant in the Greentide can burst
+- line 695: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
+- line 701: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod
+- line 709: 2026-09-10: the small butterflies move to the jungle
+- line 717: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
+- line 723: 2026-09-06: he really likes how the Greentide turned out
+- line 731: 2026-09-06: the Greentide is no oasis but an open free-for-all
+- line 737: date not recorded: You see the Greentide map and decide to go around
 
 ### 2026-12-26: roots slowly close every dark room on bare soil
 
@@ -441,6 +466,28 @@ as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:Greentide/WORDS:
 
 as the ledger recorded it, on the ticket GREENTIDE_SHIPPING_NAMES_1, 2026-10-12, 8:31 AM PST, `ledger:OWNER:1791819098107341940:byCard`
 
+### 2026-10-08: the Gristle gets a new name and a realistic look
+
+> Rename the Gristle, make it realistic
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:479.1`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-10-08: the sytheclaw does not belong in the Greentide
+
+About: He was speaking of the sytheclaw.
+
+> This should not be in this biome
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:478.1`; also in `creatures.md`
+
+### 2026-10-08: the blower is a special room cooler, not a heater
+
+About: He was speaking of the blower of the Greentide.
+
+> Just add this as a special kind of room cooler. No one wants a room heater in that biome...
+
+as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:476.1`; also in `homes_and_furniture.md`
+
 ### 2026-10-02: one is built outside the ship and taken; another elsewhere
 
 About: Said of ideas for the Greentide, it seems rites or shrines for a god; the ideas are not recorded here.
@@ -449,13 +496,63 @@ About: Said of ideas for the Greentide, it seems rites or shrines for a god; the
 
 as the ledger recorded it, on the ticket GREENTIDE_SCORING_SITTING_1, 2026-10-02, 9:11 AM PST, `ledger:OWNER:1790957500105216898:ownerSaid`; also in `nine_gods.md`
 
-### 2026-09-25: Royal Rind clothing is immune to extreme heat and cold
+### 2026-09-25: Royal Rind clothing guards against extreme heat and cold
 
-About: The Royal Rind, a material from the fruit of the greatbole tree.
+> To make clothing out of the Royal Rind would render you immune to heat and cold to extreme levels, yes. Neolithic, yes. Yes, deep water should burn harder. Yes, a native would need a gene, but we don't have any plans for that at this time
 
-> immune to heat and cold to extreme levels
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/scald_steam_and_hazards_spec.md:474.w1`; also in `biome_the_scald.md`, `faces_hair_and_clothes.md`, `creatures.md`, `technology_and_arms.md`
 
-as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/exposure_gear_matrix_spec.md:30.1`; also in `technology_and_arms.md`
+### 2026-09-23: the Illisk is a fast shoal of toothy fish, nearly unkillable
+
+> Illisk should be a shoal of toothy fish (pirahnna essentially) that are crazy fast and nearly unkillable except with explosives.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/GREENTIDE_ILLISK_BUILD_1.md:3.w1`; also in `creatures.md`
+
+### 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+
+> It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1`; also in `biome_fever_wood.md`, `creatures.md`
+
+### 2026-09-23: two greatbole options are settings, both off in Utinni
+
+About: He was speaking of the greatbole as an anima focus and of tree servants.
+
+> I had only meant that the player could switch either or both on in the mod settings should they wish to include it in their campaign in that way. For Utinni, both will be switched off of course.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:362.w1`; also in `the_game.md`
+
+### 2026-09-23: pilgrims go from tree to tree to learn their songs
+
+About: He was speaking of the pilgrims who visit the greatboles.
+
+> from one to another to learn the wisdom each teaches in its song.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:324.w1`; also in `factions.md`
+
+### 2026-09-23: the greatbole grubs are nasty to deal with
+
+About: He was speaking of the grubs that guard the best material of the greatbole.
+
+> those grubs are NASTY to deal with.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:161.w1`; also in `creatures.md`
+
+### 2026-09-23: sealant closes some areas; the rest of the tree lives
+
+About: He was speaking of the greatbole, the giant tree.
+
+> The sealant only seals SOME areas, while the rest of the tree heals and remains alive and harvestable. Once dead, it's dead.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:104.w1`
+
+### 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
+
+About: He was speaking of the death of a great tree of the Wildsteam's harvest.
+
+> An ultra-violent catastrophe, with huge logs smashing down destroying everything in its wake. Buildings, animals, anything gets crushed by all the falling debris.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:Wildsteam/WORDS:45.w1`; also in `factions.md`, `biomes_overview.md`
 
 ### 2026-09-23: the greatbole is a wood trunk with healing bark, can be tunnelled
 
@@ -499,17 +596,137 @@ as the ledger recorded it, on the ticket GREENTIDE_EXOTIC_JUNGLE_FISH_1, 2026-09
 
 as the ledger recorded it, on the ticket GREENTIDE_JUNGLE_TREE_ROSTER_1, 2026-09-22, 7:32 PM PST, `ledger:events:2026-09-23T02:32:46Z@10753:ownerSaid`
 
+### 2026-09-22: plants so tall and broad that a colonist cannot see past
+
+About: He was speaking of the understory plants of the Greentide.
+
+> tall and broad enough that a colonist cannot see over or past them,
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/GREENTIDE_PLANT_SIGHT_BLOCK_ENGINE_1.md:74.w1`; also in `art_and_look.md`
+
+### 2026-09-22: one stench tool repels all the biome's animals, wasps too
+
+About: The option he chose for the stench grenade of the Greentide.
+
+> one tool, all the biome's animals.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:infrastructure/state/items/closed/GREENTIDE_GRENADE_WEAPONS_1.md:30.w1`; also in `technology_and_arms.md`, `creatures.md`
+
+### 2026-09-22: The gallowroot wakes when its neighbours wake
+
+About: The gallowroot, a hostile plant.
+
+> activates if others of its own kind activate nearby: swarm
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:480.1`; also in `creatures.md`, `biomes_overview.md`
+
+### 2026-09-22: The gallowroot gives itself away by a leaf twitch
+
+About: The gallowroot, a hostile plant.
+
+> a small animation that one of its leaves occasionally twitches if you watch carefully
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:479.1`; also in `creatures.md`, `biomes_overview.md`
+
+### 2026-09-22: the Frenzy can be given to someone on purpose
+
+About: The Frenzy, the Greentide's sickness that brings rapid work and then a coma.
+
+> Can purposely infect someone.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:465.q63`
+
+### 2026-09-22: the frenzy kills untreated, but heals in coma after rapid work
+
+About: He was speaking of the Frenzy, a sickness of the Greentide.
+
+> It will kill you if not treated, but you can treat it in the coma stage after benefiting from the rapid work.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:465.1`
+
+### 2026-09-22: grenades of stench, of jungle seeds, and toxins for darts and water
+
+About: He was speaking of grenades made from the plants of the Greentide.
+
+> Special smoke that makes beasts flee from the stench, or that plant jungle plants in the ground near a water source... or powerful toxins that can fuel blow darts or taint water sources and anyone wading in them.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:463.1`; also in `technology_and_arms.md`
+
+### 2026-09-22: the plants are really huge, with bold sizes
+
+About: He was speaking of the trees and plants of the Greentide.
+
+> I would like to review the plants and their sizes before you generate art. I really want these to be huge, and want to make sure you were sufficiently bold.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:446.1`; also in `art_and_look.md`
+
+### 2026-09-22: most plants are useful, many are dangerous
+
+About: He was speaking of the plants of the Greentide; 2 and 3 are the offered choices.
+
+> 2+3, most are useful, many are dangerous.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:443.1`
+
+### 2026-09-22: Star Wars trees may inspire our own trees
+
+About: He was speaking of the trees of the Greentide.
+
+> You may get inspired by the star wars versions you found.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/greentide_tree_roster_2026-09-22.md:607.w1`; also in `art_and_look.md`
+
+### 2026-09-22: Greentide trees take fire damage but do not catch fire
+
+About: He was speaking of the trees of the Greentide.
+
+> Fire will harm and burn things, but no they do not catch fire themselves, just take damage.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/greentide_tree_roster_2026-09-22.md:119.w1`; also in `fire_smoke_and_ash.md`
+
+### 2026-09-21: a dry plant in the Greentide can burst
+
+About: He was speaking of the hubba gourd and the plants that burst.
+
+> A dry plant in the greentide can burst.
+
+as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/RimUtinni/explosive_plant_growth_roster.md:125.1`
+
 ### 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
 
 > For the greatbole the mod should have options to enable the various special contents (such as the greatbole and sinking mud) in other biomes as well once installed even if the player doesn't want the whole biome inserted. Lots of mod options. In fact, all of our mods should have superb mod options support to tailor behavior and turn certain options on and off. Please write a ticket for that across all mods so far and make it a requirement on all future mods too.
 
 as the ledger recorded it, on the ticket MOD_OPTIONS_RETROFIT_1, 2026-09-11, 7:49 PM PST, `ledger:events:2026-09-12T02:49:56Z@7564:ownerSaid`; also in `the_game.md`, `biomes_overview.md`
 
+### 2026-09-11: a really cool mechanic; the Greentide becomes its own mod
+
+About: He was speaking of a mechanic of the Greentide; the page does not name it.
+
+> This is a really cool mechanic and suggests making the Biome Greentide its own RimMandrake level mod too.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:475.1`; also in `the_game.md`
+
+### 2026-09-10: the small butterflies move to the jungle
+
+About: His note on the swarm of small butterflies; they went to the Greentide and the Fever Wood.
+
+> move to jungle
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md:204.q27`; also in `creatures.md`, `biome_fever_wood.md`
+
 ### 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
 
 > explosively growing plants are an amazing idea here and we should use it everywhere. The jungles should visibly grow. Not like animal movement, but actually visibly getting bigger to the player. That is so cool and intimidating. OMG, what's going to happen? should be the feeling near any water-soaked plant. It can't just get big forever... so what DOES happen? That's a great moment again and again, and we should have custom mod actions to help them experience and play with it
 
 as the ledger recorded it, on the ticket EXPLOSIVE_PLANT_GROWTH_1, 2026-09-06, 6:32 PM PST, `ledger:events:2026-09-07T01:32:11Z@5359:ownerSaid`; also in `biomes_overview.md`
+
+### 2026-09-06: he really likes how the Greentide turned out
+
+About: The Greentide's design after its four rounds.
+
+> I really like how this one turned out
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md:159.q22`
 
 ### 2026-09-06: the Greentide is no oasis but an open free-for-all
 

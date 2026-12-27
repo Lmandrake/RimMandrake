@@ -1,6 +1,6 @@
 # His own words: The Sleeping Ice
 
-10 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+14 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: why a crack in the ice shows a timer of 18 hours
 
@@ -86,6 +86,20 @@ About: Answers on the night side ice: crossing leads and settling is rare, the s
 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:40 PM PST, `ledger:OWNER:1794375612539425835:ownerSaid`; also in `creatures.md`
 
+### 2026-11-10: the shivven leaves heat it cannot reach for warmth it can
+
+> an inaccessible heat source loses its appeal, and the shivven redirects toward warmth it can reach.
+
+as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:SleepingIce/WORDS:11.w1`; also in `creatures.md`
+
+### 2026-10-20: Sleeping Ice: a frozen highway that nobody stays on
+
+About: The experience line of the Sleeping Ice, picked by card.
+
+> A frozen highway that nobody stays on. You cross it, dig into it, or go under it.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:429.1`
+
 ### 2026-10-01: none of the ideas for the night side ice please him
 
 About: Said of ideas for the ice of the night side; the ideas are not recorded here.
@@ -93,3 +107,19 @@ About: Said of ideas for the ice of the night side; the ideas are not recorded h
 > I don’t like any of these. We should likely just pass this. Home for now.
 
 as the ledger recorded it, on the ticket NIGHTSIDEICE_BEDAZZLE_SITTING_1, 2026-10-01, 2:16 PM PST, `ledger:OWNER:2026-10-01T21:16:58Z@160:ownerSaid`
+
+### 2026-09-24: an ice burst never comes through built floor or hull
+
+About: He was speaking of the creatures that tunnel in the ice of the Sleeping Ice.
+
+> A burst can NEVER come through constructed floor or the gravship hull.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/concepts/SleepingIce/design.md:141.1`; also in `the_ship.md`
+
+### 2026-09-10: the refashioned shock goat has a pale blue aura
+
+About: His note on the shock goat: refashion it for an extreme cold nightside biome and make a pale blue aura around it.
+
+> pale blue aura
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md:263.q33`; also in `creatures.md`

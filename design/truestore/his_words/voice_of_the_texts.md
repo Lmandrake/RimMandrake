@@ -1,90 +1,110 @@
 # His own words: voice of the texts
 
-79 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+99 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 89: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
-- line 99: 2026-12-26: an expert's offer has a button to silence it
-- line 107: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
-- line 117: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
-- line 123: 2026-12-25: voices A, B and C corrected, with model lines for each
-- line 131: 2026-12-25: each biome's texts get the voice rewrite; present ones are painful
-- line 137: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
-- line 143: 2026-12-25: a dead Gristle's text does not say what a Gristle is
-- line 149: 2026-12-25: no oracular language on the signs of a walk
-- line 155: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
-- line 163: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
-- line 173: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
-- line 179: 2026-12-24: cleanse the snide, oracular, cryptic texts; creatures need plain descriptions
-- line 185: 2026-12-24: why a crack in the ice shows a timer of 18 hours
-- line 191: 2026-12-24: the ship is not she; use the Narrator and nine gods
-- line 201: 2026-12-24: creature texts say what you sense, not what it is
-- line 207: 2026-12-24: creature descriptions: atmosphere first, rules behind the information key
-- line 213: 2026-12-24: Drazzik drums under the sand, yet sits on top
-- line 219: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
-- line 229: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
-- line 239: 2026-12-23: the gods still speak as I and You, unlike the Narrator
-- line 245: 2026-12-23: the Narrator varies what he calls the Jawas
-- line 251: 2026-12-23: rewrite all Narrator lines without the word you
-- line 261: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
-- line 271: 2026-12-22: a draining pool also called itself a hot tub
-- line 279: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
-- line 285: 2026-12-01: graphics tell the story of a dangerous fire; no letters needed
-- line 295: 2026-11-29: a grated bridge lets liquid drain and fire rise; describe it so
-- line 301: 2026-11-20: the bridge tool should say to start on the landing
-- line 307: 2026-11-16: take out the claim of far from buildings; no physics supports it
-- line 315: 2026-11-13: the crestfeather is named for the Firehawk, not the Emberhawk
-- line 323: 2026-11-13: a letter tells of the Firehawk's embers when first seen
-- line 331: 2026-11-12: the label shows the exact depth; pit and canal are the same
-- line 337: 2026-11-05: Pyrelands text: engineered grass savanna; black rain adds to the burn benefit
-- line 343: 2026-10-25: Only our own biome names everywhere, always
-- line 351: 2026-10-25: The heavy bridge is called heavy truss bridge
-- line 357: 2026-10-24: Fleshsops are weapon systems, not sad zombies
-- line 365: 2026-10-22: the liquid tap is renamed, since it is not a faucet
-- line 371: 2026-10-21: call the covered pit a Concealed Pit
-- line 377: 2026-10-20: an endless water body simply says Endless
-- line 385: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 393: 2026-10-01: the Narrator is closer to the gods than to the crew
-- line 399: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 407: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
-- line 413: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
-- line 419: 2026-09-26: it is just called waveglass
-- line 427: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
-- line 433: 2026-09-25: the droid voice varies across all of them
-- line 441: 2026-09-25: letters about droids come from the Narrator in third person
-- line 447: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
-- line 453: 2026-09-25: the name Crowncarpet
-- line 461: 2026-09-21: one thing of the scrub is named Yanker
-- line 469: 2026-09-20: beasts outside canon get new names in Star Wars style
-- line 475: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
-- line 481: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
-- line 487: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
-- line 493: 2026-09-11: the vault texts are good for now and may change
-- line 501: 2026-09-02: town talk is written first, enriched by a language model
-- line 509: 2026-09-01: all the drafted texts about people are approved
-- line 515: 2026-08-31: a language model makes the gods really come alive
-- line 521: 2026-08-23: funny, lore-true Star Wars names for pets
-- line 527: 2026-08-22: nine faiths get a full paragraph each
-- line 535: 2026-08-22: the species is called Human again
-- line 543: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
-- line 551: 2026-08-20: the people of the Hutts fit a cutthroat place
-- line 557: 2026-08-12: Jawa English is short and clipped, with few articles
-- line 563: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
-- line 569: 2026-08-11: terrible Jawaese insults, in character
-- line 575: 2026-08-11: the races look pretty good, with more Jawaese wanted
-- line 581: 2026-08-11: the Jawas are described, not really talking
-- line 589: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
-- line 595: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 601: 2026-08-11: Jawaese dominates in the speech of the Jawas
-- line 607: 2026-08-08: he loves all eight ideas for rites and visible conditions
-- line 615: date not recorded: To remember one thing is to remember others
-- line 623: date not recorded: Ancient lore enters the collective Knowing of the gods
-- line 631: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 639: date not recorded: people are theatrically interesting, like the traditional Star Wars films
-- line 647: date not recorded: all the people are documented deeply
+- line 109: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 119: 2026-12-26: an expert's offer has a button to silence it
+- line 127: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
+- line 137: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
+- line 143: 2026-12-25: voices A, B and C corrected, with model lines for each
+- line 151: 2026-12-25: each biome's texts get the voice rewrite; present ones are painful
+- line 157: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
+- line 163: 2026-12-25: a dead Gristle's text does not say what a Gristle is
+- line 169: 2026-12-25: no oracular language on the signs of a walk
+- line 175: 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
+- line 183: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
+- line 193: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
+- line 199: 2026-12-24: cleanse the snide, oracular, cryptic texts; creatures need plain descriptions
+- line 205: 2026-12-24: why a crack in the ice shows a timer of 18 hours
+- line 211: 2026-12-24: the ship is not she; use the Narrator and nine gods
+- line 221: 2026-12-24: creature texts say what you sense, not what it is
+- line 227: 2026-12-24: creature descriptions: atmosphere first, rules behind the information key
+- line 233: 2026-12-24: Drazzik drums under the sand, yet sits on top
+- line 239: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+- line 249: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+- line 259: 2026-12-23: the gods still speak as I and You, unlike the Narrator
+- line 265: 2026-12-23: the Narrator varies what he calls the Jawas
+- line 271: 2026-12-23: rewrite all Narrator lines without the word you
+- line 281: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
+- line 291: 2026-12-22: a draining pool also called itself a hot tub
+- line 299: 2026-12-07: the names are Ignition: Fire & Air and FlowWorks: Earth & Water
+- line 305: 2026-12-01: graphics tell the story of a dangerous fire; no letters needed
+- line 315: 2026-11-29: a grated bridge lets liquid drain and fire rise; describe it so
+- line 321: 2026-11-20: the bridge tool should say to start on the landing
+- line 327: 2026-11-16: take out the claim of far from buildings; no physics supports it
+- line 335: 2026-11-13: the crestfeather is named for the Firehawk, not the Emberhawk
+- line 343: 2026-11-13: a letter tells of the Firehawk's embers when first seen
+- line 351: 2026-11-12: the label shows the exact depth; pit and canal are the same
+- line 357: 2026-11-05: Pyrelands text: engineered grass savanna; black rain adds to the burn benefit
+- line 363: 2026-10-25: Only our own biome names everywhere, always
+- line 371: 2026-10-25: The heavy bridge is called heavy truss bridge
+- line 377: 2026-10-24: Fleshsops are weapon systems, not sad zombies
+- line 385: 2026-10-22: the liquid tap is renamed, since it is not a faucet
+- line 391: 2026-10-21: call the covered pit a Concealed Pit
+- line 397: 2026-10-20: an endless water body simply says Endless
+- line 405: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 413: 2026-10-02: unlocked lore is optional, spoiler-free and never in the way
+- line 421: 2026-10-01: the Narrator is closer to the gods than to the crew
+- line 427: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 435: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 441: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 447: 2026-09-26: it is just called waveglass
+- line 455: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
+- line 461: 2026-09-25: the droid voice varies across all of them
+- line 469: 2026-09-25: letters about droids come from the Narrator in third person
+- line 475: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 481: 2026-09-25: the name Crowncarpet
+- line 489: 2026-09-25: plasteel gets a name that is more Utinni
+- line 497: 2026-09-24: some names have one syllable and some three
+- line 505: 2026-09-24: all slimes have long single names like ahhhz or zoh
+- line 511: 2026-09-24: the Narrator may announce each biome with hints at landing
+- line 517: 2026-09-21: one thing of the scrub is named Yanker
+- line 525: 2026-09-20: beasts outside canon get new names in Star Wars style
+- line 531: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
+- line 537: 2026-09-18: new names in the style of Star Wars, no nova
+- line 545: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
+- line 551: 2026-09-12: name sites as scientists and Star Wars races would
+- line 559: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
+- line 565: 2026-09-11: list all places where text belongs and rename to our lore
+- line 571: 2026-09-11: prefer ages past, do not keep quoting thousands of years
+- line 577: 2026-09-11: the gods watch events that others dominate, but do not speak
+- line 585: 2026-09-11: game facts are direct and factual, with no atmosphere
+- line 591: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa
+- line 597: 2026-09-11: the vault texts are good for now and may change
+- line 605: 2026-09-07: no superlatives; do not crown things for the planet
+- line 611: 2026-09-06: terrain descriptions that change as the lore is revealed
+- line 617: 2026-09-04: ancient lore returning mends the gods' broken Knowing
+- line 625: 2026-09-02: town talk is written first, enriched by a language model
+- line 633: 2026-09-01: all the drafted texts about people are approved
+- line 639: 2026-08-31: a language model makes the gods really come alive
+- line 645: 2026-08-30: the Narrator calls the Jawa the short ones
+- line 653: 2026-08-30: the hidden Narrator is what is left of the ship-mind
+- line 661: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
+- line 667: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
+- line 675: 2026-08-29: the roster of traits and backstories stands as it is
+- line 683: 2026-08-23: funny, lore-true Star Wars names for pets
+- line 689: 2026-08-22: nine faiths get a full paragraph each
+- line 697: 2026-08-22: the species is called Human again
+- line 705: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
+- line 713: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
+- line 719: 2026-08-12: Jawa English is short and clipped, with few articles
+- line 725: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
+- line 731: 2026-08-11: terrible Jawaese insults, in character
+- line 737: 2026-08-11: the races look pretty good, with more Jawaese wanted
+- line 743: 2026-08-11: the Jawas are described, not really talking
+- line 751: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
+- line 757: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 763: 2026-08-11: Jawaese dominates in the speech of the Jawas
+- line 769: 2026-08-08: he loves all eight ideas for rites and visible conditions
+- line 777: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+- line 783: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
+- line 791: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 799: date not recorded: people are theatrically interesting, like the traditional Star Wars films
+- line 807: date not recorded: all the people are documented deeply
 
 ### 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
 
@@ -390,6 +410,14 @@ About: Said of the frethik of the Wastes.
 
 as a design page recorded it, 2026-10-09, 1:00 PM PST, `concept:Wastes/WORDS:29.0`; also in `biome_wastes.md`, `creatures.md`
 
+### 2026-10-02: unlocked lore is optional, spoiler-free and never in the way
+
+About: The lore behind the entries of the discovery achievements.
+
+> It's all optional lore, no spoilers, and you can "click" through to it once you unlock it. Nothing gets in your way, ignorable if undesired.
+
+as a design page recorded it, 2026-10-02, 1:00 PM PST, `doc:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md:316.q149`; also in `the_game.md`
+
 ### 2026-10-01: the Narrator is closer to the gods than to the crew
 
 > The Narrator speaks of the gods with full living color. He seems closer to them than to the "strange creatures that dwell within the vessel now."
@@ -458,6 +486,34 @@ About: The ticket is the glowing pigment Deepfire; which thing he names is not r
 
 as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 4:19 PM PST, `ledger:OWNER:2026-09-25T23:19:48Z@53:ownerSaid`; also in `biome_the_scald.md`
 
+### 2026-09-25: plasteel gets a name that is more Utinni
+
+About: Plasteel, which he said should absolutely be renamed.
+
+> more Utinni
+
+as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/RimMandrake/minerals_census_2026-09-25.md:160.q112`; also in `technology_and_arms.md`
+
+### 2026-09-24: some names have one syllable and some three
+
+About: He was speaking of the invented names of plants and creatures.
+
+> Please change some of them to one syllable and some to theee syllable. Too many two syllable names sound all the same.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:644.1`
+
+### 2026-09-24: all slimes have long single names like ahhhz or zoh
+
+> All slimes in the game should have long single names like ahhhz or zoh.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md:73.w1`; also in `creatures.md`
+
+### 2026-09-24: the Narrator may announce each biome with hints at landing
+
+> I'm wondering if the narrator should announce each biome when the ship lands to give some hints.
+
+as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:TheSump/WORDS:14.w1`; also in `nine_gods.md`, `biomes_overview.md`
+
 ### 2026-09-21: one thing of the scrub is named Yanker
 
 About: The ticket gives the final names for the arid shrubland; which thing gets this name is not recorded here.
@@ -478,17 +534,65 @@ as the ledger recorded it, on the ticket NONCANON_BEAST_RENAME_1, 2026-09-20, 9:
 
 as the ledger recorded it, on the ticket DEEP_FLORA_RENAME_1, 2026-09-18, 6:39 PM PST, `ledger:events:2026-09-19T01:39:50Z@9532:ownerSaid`; also in `biome_lantern_deeps.md`
 
+### 2026-09-18: new names in the style of Star Wars, no nova
+
+About: He was speaking of the names of the plants of the Lantern Deeps.
+
+> New names please just in the style of Star Wars. No nova please.
+
+as a design page recorded it, 2026-09-18, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md:46.w1`; also in `biome_lantern_deeps.md`
+
 ### 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
 
 > Jawa is fine in RSW
 
 as the ledger recorded it, on the ticket JAWA_PHRASING_RSW_TIER_CARD_1, 2026-09-18, 12:04 PM PST, `ledger:events:2026-09-18T19:04:43Z@9352:ownerSaid`
 
+### 2026-09-12: name sites as scientists and Star Wars races would
+
+About: He was refusing names for places on the world map.
+
+> Think about what scientists would actually name their sites. Better still what do those races in Star Wars call things?
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/world_rename_proposals.md:4.w1`; also in `the_world.md`
+
 ### 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
 
 > we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused. that's a big ticket: first scan for what it all IS anyway, and specifically scan through donor mods set for removal like urban ruins just to get ideas. Then decide on the roster we actually want spawning, and finally re-graphic and re-text them to make the world come alive by... being dead, in the right flavor. Lots to do here. Call that ticket FASCINATING_WORLD_JUNK because that's what it should be! This is a scavving game: so what ARE all the kinds of junk out there already? They are like flavors of ice cream to a Jawa. Let's get creative!
 
 as the ledger recorded it, on the ticket FASCINATING_WORLD_JUNK_1, 2026-09-12, 10:12 AM PST, `ledger:events:2026-09-12T17:12:06Z@7864:ownerSaid`; also in `art_and_look.md`, `the_world.md`
+
+### 2026-09-11: list all places where text belongs and rename to our lore
+
+> Item descriptions. Secrets obtained from inside dungeons. Situational reaction text. Event descriptions. Character descriptions. Biome descriptions. Scenario welcome. God statements and reactions. Faction descriptions. Conversation text. Search the game and look for all the places text belong and we probably need to own it. Renaming to our lore. Expand until you have a complete inventory then store this as a report.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/TEXT_LORE_LOAD_CENSUS_1.md:3.w1`; also in `the_story.md`
+
+### 2026-09-11: prefer ages past, do not keep quoting thousands of years
+
+> It is acceptable to include that it is believed to be around 10,000 years ago but that it is in fact little known. That is ok and even encouraged. But constantly quoting 1000, 10,000, or 'millennia' are unnecessary. Prefer 'ages past' or 'a previous era' etc.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/SCENARIO_DURATION_CUT_1.md:7.w1`; also in `deep_history.md`
+
+### 2026-09-11: the gods watch events that others dominate, but do not speak
+
+About: He asked for the Narrator's descriptions of each god, pleased and displeased.
+
+> as they look on the events dominated by others but do not speak.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:design/RimMandrake/nine_voices_v1_lines.md:107.w1`; also in `nine_gods.md`
+
+### 2026-09-11: game facts are direct and factual, with no atmosphere
+
+> When you are speaking facts to the players simply as the game keep it direct and factual, no atmosphere: 'there is a socket. You have seen its shape before: The ancient power cores and mind cores.'
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:ShipStory/WORDS:30.w1`
+
+### 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa
+
+> The narrator is a real voice from the ship speakers and comms only: 'As the gods looked onward, the strange little creatures ventured forth into the lair of an ancient evil. Could they possibly understand the evil before them?' The narrator is the place for your prosaic comments, not simple description. The narrator is Not a Jawa. Imagine him to be a somewhat mournful but bemused butler ghost narrating the odd little aliens that have moved into his home.
+
+as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:ShipStory/WORDS:25.w1`; also in `nine_gods.md`
 
 ### 2026-09-11: the vault texts are good for now and may change
 
@@ -497,6 +601,26 @@ About: He speaks of the texts of the Forsaken Vaults.
 > That is good for now. This will likely change in the future and that's ok.
 
 as a design page recorded it, 2026-09-11, 1:00 PM PST, `concept:ForsakenVaults/WORDS:35.0`; also in `deep_history.md`
+
+### 2026-09-07: no superlatives; do not crown things for the planet
+
+> We don't need any of these superlatives... We don't need to go around crowning things for the planet.
+
+as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:202.w1`; also in `the_world.md`
+
+### 2026-09-06: terrain descriptions that change as the lore is revealed
+
+> I wonder if the scenario could actually change its own terrain descriptions as Lore is revealed, wouldn't that be amazing, depending on where they were in the story?
+
+as a design page recorded it, 2026-09-06, 1:00 PM PST, `doc:infrastructure/state/items/closed/STAGED_LORE_DESCRIPTIONS_1.md:3.w1`; also in `the_story.md`, `the_world.md`
+
+### 2026-09-04: ancient lore returning mends the gods' broken Knowing
+
+About: He gave it as the model of a line spoken when old lore returns.
+
+> As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw. What is left is less cracked, less fragmented, and the patterns restored find yet other places where relevance guides. To remember one thing is to remember others too, or at least recognize their absence.
+
+as a design page recorded it, 2026-09-04, 1:00 PM PST, `concept:ShipStory/WORDS:58.w1`; also in `the_urns_and_the_ships_memory.md`, `nine_gods.md`
 
 ### 2026-09-02: town talk is written first, enriched by a language model
 
@@ -517,6 +641,44 @@ as the ledger recorded it, on the ticket PAWN_FLAVOR_PHASE2_PROSE_1, 2026-09-01,
 > actually wiring an llm into the game as was always the intent so that small calls out could make the gods really come alive with more than prescribed dialog, create truly interesting raids, and provide real in game content specialization on an infrequent cadence (event triggered).
 
 as the ledger recorded it, on the ticket LLM_INGAME_WIRING_1, 2026-08-31, 10:43 AM PST, `ledger:events:2026-08-31T17:43:17Z@3390:ownerSaid`; also in `nine_gods.md`
+
+### 2026-08-30: the Narrator calls the Jawa the short ones
+
+About: He was speaking of the humour of the Narrator.
+
+> referring often to the Jawa as 'the short ones' or 'the surprisingly hairy creatures.'
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `concept:ShipStory/WORDS:23.w1`; also in `nine_gods.md`
+
+### 2026-08-30: the hidden Narrator is what is left of the ship-mind
+
+About: His card of 2026-12-23 ended the second person that he speaks of here.
+
+> There IS a hidden, non-egoic narrator present (the original ship-mind), because when the gods speak it will be in the second person. 'The Hooded One looks down upon the ship with an unseen frown, eyes burning, and with a wave the ship launches of its own accord yet again, out of pilot control.' That is what is left of the original ship-mind: the narrator speaking of and to both the Jawa crew and their nine gods. The Narrator will occasionally reference lore the player doesn't even know yet. 'Unlike the old masters of the vessel, when it was once known as the Cradle (Kolyska in their long dead tongue), these young upstarts seek profit above proliferation of life.' That sort of thing, like the Narrator in Stephen Sondheim's Into the Woods, who seems to be both within the world and beyond it at the same time.
+
+as a design page recorded it, 2026-08-30, 1:00 PM PST, `concept:ShipStory/WORDS:15.w1`; also in `nine_gods.md`, `the_ship.md`
+
+### 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
+
+> assess and make star wars compliant all backgrounds, childhoods, traits, etc. Make them robust, interesting, and star wars themes where appropriate. Work with the user to define this richly.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:design/Jawa/pawn_flavor_design.md:4.w1`; also in `the_game.md`, `factions.md`
+
+### 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
+
+About: He was speaking of backstories and traits that other mods bring.
+
+> Cut all except ISEKAI... can we put ours in for its? I assume it wires up its leveling system into what it's got somehow? Investigate.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:design/Jawa/pawn_flavor_design.md:27.w1`; also in `the_game.md`
+
+### 2026-08-29: the roster of traits and backstories stands as it is
+
+About: He was speaking of the 401-row register of traits and backstories.
+
+> I'm going to go with them as is for now. No further review for now.
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `doc:design/Jawa/pawn_flavor_design.md:126.w1`; also in `the_game.md`
 
 ### 2026-08-23: funny, lore-true Star Wars names for pets
 
@@ -548,11 +710,11 @@ About: The style he asked for in one person of the Hutt cast.
 
 as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:Inhabited/WORDS:27.0`; also in `factions.md`
 
-### 2026-08-20: the people of the Hutts fit a cutthroat place
+### 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
 
-> Do consider the different faction personalities. Folks in the Hutt org should make sense in a pretty terrible, cutthroat place.
+> Do consider the different faction personalities. Folks in the Hutt org should make sense in a pretty terrible, cutthroat place. The moisture farmers are libertarian and generally pretty decent. Things like that.
 
-as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:Inhabited/WORDS:23.0`; also in `factions.md`
+as a design page recorded it, 2026-08-20, 1:00 PM PST, `concept:Factions/WORDS:15.w1`; also in `factions.md`
 
 ### 2026-08-12: Jawa English is short and clipped, with few articles
 
@@ -612,21 +774,19 @@ About: He was speaking of eight ideas: rites that end in stories, and conditions
 
 as a design page recorded it, 2026-08-08, 1:00 PM PST, `doc:design/Jawa/worldbuilding/enrichment_agents.md:229.1`; also in `nine_gods.md`
 
-### date not recorded: To remember one thing is to remember others
+### date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
 
-About: The end of his model for the Narrator's line when a piece of memory returns.
+> Those new smooth names are for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.
 
-> To remember one thing is to remember others too, or at least recognize their absence.
+as a design page recorded it, date not recorded, `doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:15.w1`; also in `biome_abyss.md`, `creatures.md`
 
-as a design page recorded it, date not recorded, `doc:design/truestore/the_urns_and_the_ships_memory.md:58.2`; also in `the_urns_and_the_ships_memory.md`
+### date not recorded: contradictory ethics side by side, ridiculous yet entrancing
 
-### date not recorded: Ancient lore enters the collective Knowing of the gods
+About: He was speaking of the named people of the Inhabited settlements.
 
-About: His model for the Narrator's line when a piece of memory returns.
+> contradictory ethics living side by side, ridiculous and yet entrancing
 
-> As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw.
-
-as a design page recorded it, date not recorded, `doc:design/truestore/the_urns_and_the_ships_memory.md:58.1`; also in `the_urns_and_the_ships_memory.md`, `nine_gods.md`
+as a design page recorded it, date not recorded, `doc:design/Jawa/bridge/INHABITED_CAST_DROIDS.md:8.w1`; also in `factions.md`
 
 ### date not recorded: the plant is called Maidenbloom, not Middenbloom
 

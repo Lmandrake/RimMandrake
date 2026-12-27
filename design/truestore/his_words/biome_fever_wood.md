@@ -1,36 +1,56 @@
 # His own words: The Fever Wood
 
-25 messages and card answers of the user, letter for letter, the newest first. `../biome_fever_wood.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+45 messages and card answers of the user, letter for letter, the newest first. `../biome_fever_wood.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 35: 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
-- line 45: 2026-12-22: the new Fever Wood trunks are approved
-- line 53: 2026-12-22: Fever Wood: a pool ripple warns, a paper keeps each pool's record
-- line 63: 2026-12-22: Fever Wood: no world anger over captive young
-- line 73: 2026-12-22: Fever Wood: the whole ant hive and all ant parts go
-- line 89: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 99: 2026-11-10: branch routes and tentacles shape life; only pool poison stops young
-- line 107: 2026-10-20: the Fever Wood: life in treetops above a black remembering mirror
-- line 115: 2026-10-12: the rising sekkulaath changes only its region, permanently
-- line 121: 2026-10-10: the Fever Wood horror stays a mystery for most of the game
-- line 129: 2026-10-02: none of the ideas for the Fever Wood
-- line 137: 2026-09-25: dianoga are just that hard to take, not special
-- line 145: 2026-09-23: the young Sekkulaath in tanks are imprisoned, not farmed
-- line 153: 2026-09-23: the tentacles act like different species but are one being
-- line 161: 2026-09-23: the Fever Wood horror is named Sekkulaath
-- line 169: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
-- line 175: 2026-09-23: too big for the screen; it can be driven off, never killed
-- line 183: 2026-09-23: our own tentacled horror, a Dianoga when Utinni is active
-- line 191: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
-- line 197: 2026-09-07: the Fever Wood horror emerges only for the plot
-- line 205: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
-- line 213: date not recorded: The porter tentacle is more slender and delicate than others
-- line 221: date not recorded: Some birds of the Fever Wood steal items
-- line 229: date not recorded: A rare tentacle comes up and places an item
-- line 237: date not recorded: each bird of the Fever Wood makes its own noise
+- line 55: 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
+- line 65: 2026-12-22: the new Fever Wood trunks are approved
+- line 73: 2026-12-22: Fever Wood: a pool ripple warns, a paper keeps each pool's record
+- line 83: 2026-12-22: Fever Wood: no world anger over captive young
+- line 93: 2026-12-22: Fever Wood: the whole ant hive and all ant parts go
+- line 109: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 119: 2026-11-10: branch routes and tentacles shape life; only pool poison stops young
+- line 127: 2026-10-20: the Fever Wood: life in treetops above a black remembering mirror
+- line 135: 2026-10-12: the rising sekkulaath changes only its region, permanently
+- line 141: 2026-10-10: the beast rises in rage, harms Wildsteam sites and closes world sites
+- line 149: 2026-10-10: the creature beneath stays a mystery for most of the game
+- line 157: 2026-10-07: the Gorrameth is cut from the Fever Wood
+- line 165: 2026-10-02: none of the ideas for the Fever Wood
+- line 173: 2026-09-25: dianoga are just that hard to take, not special
+- line 181: 2026-09-23: buildable lures of chained prey draw one enemy or both
+- line 189: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
+- line 195: 2026-09-23: many kinds of tentacles, all of one great elder being
+- line 203: 2026-09-23: three kinds of sap-suckers, each with a different defense
+- line 211: 2026-09-23: creatures that drink sugary sap and defend themselves
+- line 219: 2026-09-23: the trees hold each other up and cannot fall
+- line 227: 2026-09-23: no Star Wars thing put in only because it might fit
+- line 235: 2026-09-23: it is tough, so it is imprisoned and not farmed
+- line 243: 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
+- line 249: 2026-09-23: train it outside the tank; it may flee, settle or attack
+- line 257: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+- line 263: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+- line 271: 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
+- line 279: 2026-09-23: first a complete roster of our own, then Star Wars additions
+- line 287: 2026-09-23: the radioactive charge can be made from uranium
+- line 295: 2026-09-23: poison or radioactive matter in the water suppresses it for days
+- line 303: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
+- line 309: 2026-09-23: too big for the screen; it can be driven off, never killed
+- line 317: 2026-09-23: the beast under the pools is too big for the screen
+- line 325: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
+- line 333: 2026-09-22: the hives are dungeons with gross insect symbiosis inside
+- line 341: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
+- line 347: 2026-09-10: the small butterflies move to the jungle
+- line 355: 2026-09-07: the Fever Wood horror emerges only for the plot
+- line 363: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
+- line 371: date not recorded: The porter tentacle is more slender and delicate than others
+- line 379: date not recorded: Some birds of the Fever Wood steal items
+- line 387: date not recorded: A rare tentacle comes up and places an item
+- line 395: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
+- line 403: date not recorded: each bird of the Fever Wood makes its own noise
+- line 411: date not recorded: a nearby companion has a fair chance to save the grabbed
 
 ### 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
 
@@ -118,13 +138,29 @@ as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/d
 
 as the ledger recorded it, on the ticket SEKKULAATH_RISING_DESIGN_CRATER_EVENT, 2026-10-12, 8:26 AM PST, `ledger:OWNER:1791818811551483425:byCard`; also in `creatures.md`
 
-### 2026-10-10: the Fever Wood horror stays a mystery for most of the game
+### 2026-10-10: the beast rises in rage, harms Wildsteam sites and closes world sites
 
-About: He was speaking of the creature under the Fever Wood pools, on a story card.
+About: He was speaking of the rising of the whole animal under the Fever Wood.
 
-> not an unknown mystery, but a mystery still for most of the game.
+> appears rageful and dangerous, harms local Wildsteam sites, makes certain world sites no longer accessible
 
-as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:40.1`; also in `creatures.md`, `the_story.md`
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:508.1`; also in `the_story.md`
+
+### 2026-10-10: the creature beneath stays a mystery for most of the game
+
+About: He was speaking of the creature under the Fever Wood.
+
+> Look deeper into that Biome. There is much written now about the creature beneath. It is not an unknown mystery, but a mystery still for most of the game.
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:3.w1`; also in `creatures.md`, `the_story.md`
+
+### 2026-10-07: the Gorrameth is cut from the Fever Wood
+
+About: His sheet note on the Gorrameth, the wandering prey beast of the Fever Wood.
+
+> cut no longer needed
+
+as a design page recorded it, 2026-10-07, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:39.q2`; also in `creatures.md`
 
 ### 2026-10-02: none of the ideas for the Fever Wood
 
@@ -142,29 +178,127 @@ About: The ticket is the imprisoned dianoga of the Fever Wood.
 
 as the ledger recorded it, on the ticket FEVERWOOD_DIANOGA_PRISON_1, 2026-09-25, 8:46 PM PST, `ledger:OWNER:2026-09-26T03:46:29Z@67:ownerSaid`; also in `creatures.md`
 
-### 2026-09-23: the young Sekkulaath in tanks are imprisoned, not farmed
+### 2026-09-23: buildable lures of chained prey draw one enemy or both
 
-About: He was speaking of the young Sekkulaath that is held in a tank.
+About: He was speaking of the two raiding enemies of the Fever Wood.
 
-> it is TOUGH. That's why they're not farmed, they're imprisoned.
+> I like buildable lures. Both enemies like helpless prey chained down and wounded. Spares you... but using one before they come also increases the likelihood that one or both comes. And if only one comes, that's not so good... they might look around. Shouldn't both come precisely at the same time. One comes, there's tension, then maybe the other arrives too.
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:36.1`; also in `creatures.md`, `trade_fuel_and_water.md`
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_TWO_FRONT_LURE_1.md:7.w1`; also in `creatures.md`
 
-### 2026-09-23: the tentacles act like different species but are one being
+### 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
 
-About: He was speaking of the limbs of the Sekkulaath under the Fever Wood pools.
+> we should just make up our own tentacled eldritch horror down there and map it to the Dianoga when Utinni is active.
 
-> like different species, but they are all connected to the same great elder being.
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:43.w1`; also in `creatures.md`, `the_game.md`
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:34.1`; also in `creatures.md`
+### 2026-09-23: many kinds of tentacles, all of one great elder being
 
-### 2026-09-23: the Fever Wood horror is named Sekkulaath
+About: He was speaking of the horror under the Fever Wood.
 
-About: He named the great tentacled creature under the Fever Wood pools.
+> different sizes and maybe types of tentacles (act like different species, but they are all connected to the same great elder being)
 
-> …Let's call it a Sekkulaath.
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:38.w1`; also in `creatures.md`
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:33.1`; also in `creatures.md`
+### 2026-09-23: three kinds of sap-suckers, each with a different defense
+
+About: He was speaking of the Fever Wood.
+
+> There should be three kinds of these sap-suckers, each with a different kind of defense above
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_SAP_SUCKER_GUILD_1.md:7.w2`; also in `creatures.md`
+
+### 2026-09-23: creatures that drink sugary sap and defend themselves
+
+About: He was speaking of the Fever Wood.
+
+> Perhaps more creatures that sit and drink sugary sap and resist being bothered via various defenses?
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_SAP_SUCKER_GUILD_1.md:7.w1`; also in `creatures.md`
+
+### 2026-09-23: the trees hold each other up and cannot fall
+
+About: He was speaking of the great trees of the Fever Wood.
+
+> You can destroy them, but they are so interconnected above you that they can no longer fall. So you can just mine right through one.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_FLORA_ROSTER_1.md:40.w1`
+
+### 2026-09-23: no Star Wars thing put in only because it might fit
+
+About: He was speaking of the plants of the Fever Wood.
+
+> not trying to inject any-old-thing just because it's not obviously wrong.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_FLORA_ROSTER_1.md:10.w1`; also in `the_game.md`
+
+### 2026-09-23: it is tough, so it is imprisoned and not farmed
+
+About: He was speaking of the dianoga kept in a tank prison; 1+2+3 means all three uses offered to him.
+
+> 1+2+3 and it is TOUGH. That's why they're not farmed, they're imprisoned.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:9.w1`; also in `creatures.md`, `trade_fuel_and_water.md`
+
+### 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
+
+> we need more generic eldritch tentacled horror creatures put in the tank in the vanilla game, similarly related to the big version down in the ground. Let's call it a Sekkulaath.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:62.w1`; also in `creatures.md`
+
+### 2026-09-23: train it outside the tank; it may flee, settle or attack
+
+About: He was speaking of the young tentacled horror kept in a tank, the Sekkulaath or dianoga.
+
+> It should have advanced training, but you would have to train it by releasing it from the tanks, letting it calm down, and then trying to train it normally. If there are still pools, it plops down into them and installs itself as a new tentacled horror (small one), so it's no longer trainable. But if it gets out on a map without such pools, it will escape and simply wander wild. Advanced training is fine, but it should have large wildness, be very challenging to tame, and have a high chance of attacking if you fail. It remembers the tank...
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:143.w1`; also in `creatures.md`
+
+### 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+
+> It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1`; also in `biome_greentide.md`, `creatures.md`
+
+### 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+
+About: He was speaking of the Fever Wood.
+
+> Perhaps dramatic beautiful birds that swoop, shrill, and warble to create the typical 'swamp cacaphony' that replaces the eerie silence the webwork squares already specialize in?
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:8.w1`; also in `creatures.md`, `sound.md`
+
+### 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
+
+About: He was speaking of the birds of the Fever Wood.
+
+> And these should be alien birds, not just parrots. Very strange. Membranous, hairy, or weirdly shaped feathers.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:53.w1`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-09-23: first a complete roster of our own, then Star Wars additions
+
+About: He was speaking of the plants of the Fever Wood.
+
+> invent our own complete roster... THEN look for Star Wars specific injection opportunistically
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:451.1`; also in `biomes_overview.md`
+
+### 2026-09-23: the radioactive charge can be made from uranium
+
+About: He was speaking of the charge that fouls a pool of the Fever Wood.
+
+> can be crafted from Uranium
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/FeverWood/design.md:315.1`; also in `technology_and_arms.md`
+
+### 2026-09-23: poison or radioactive matter in the water suppresses it for days
+
+About: He was speaking of the thing in the pools of the Fever Wood.
+
+> Fouling the water with specific poisons or radioactive material will cause it to be supressed for several days as the material diffuses away.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/concepts/FeverWood/cleanse/ambiguities.md:151.1`
 
 ### 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
 
@@ -180,19 +314,43 @@ About: He was speaking of the creature under the Fever Wood pools.
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:32.2`; also in `creatures.md`
 
-### 2026-09-23: our own tentacled horror, a Dianoga when Utinni is active
+### 2026-09-23: the beast under the pools is too big for the screen
 
 About: He was speaking of the creature under the Fever Wood pools.
 
-> make up our own tentacled eldritch horror down there and map it to the Dianoga when Utinni is active.
+> It's the classic Star Wars beast that is so big it can't even enter the screen, but it can reach up with tentacles to lash out, grab, pull under.
 
-as a design page recorded it, 2026-09-23, 1:00 PM PST, `doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:32.1`; also in `creatures.md`
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:FeverWood/WORDS:8.w1`; also in `creatures.md`
+
+### 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
+
+About: He was speaking of the creature under the Fever Wood pools.
+
+> Perhaps it literally strips loot of its victims and scatters it near the pools to attract you: treasure to lure.
+
+as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:FeverWood/WORDS:10.w1`; also in `creatures.md`
+
+### 2026-09-22: the hives are dungeons with gross insect symbiosis inside
+
+About: He was speaking of the ant hives of the Fever Wood.
+
+> Their hives should be dungeons in their own right (procedural are fine, not plot based) with all sorts of gross insect symbiotic relationships in there.
+
+as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:493.1`; also in `creatures.md`
 
 ### 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
 
 > For the mirror pools: 3-6 small pools per map, scattered, minimum spacing between them - unpredictable and eerie, not a landmark.
 
 as the ledger recorded it, on the ticket FEVER_WOOD_MECHANICS_1, 2026-09-18, 3:00 PM PST, `ledger:events:2026-09-18T22:00:43Z@9436:ownerSaid`
+
+### 2026-09-10: the small butterflies move to the jungle
+
+About: His note on the swarm of small butterflies; they went to the Greentide and the Fever Wood.
+
+> move to jungle
+
+as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md:204.q27`; also in `creatures.md`, `biome_greentide.md`
 
 ### 2026-09-07: the Fever Wood horror emerges only for the plot
 
@@ -234,6 +392,14 @@ About: The Fever Wood.
 
 as a design page recorded it, date not recorded, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:83.1`
 
+### date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
+
+About: He was speaking of the Fever Wood.
+
+> a brief moment of giant stillness, giant tree parasites sharing the space with the other races in ambivalent harmony
+
+as a design page recorded it, date not recorded, `doc:design/concepts/FeverWood/rewrite_choices.md:427.1`
+
 ### date not recorded: each bird of the Fever Wood makes its own noise
 
 About: Said of the birds of the Fever Wood.
@@ -241,3 +407,11 @@ About: Said of the birds of the Fever Wood.
 > Each animal literally makes its own noise and just adds together
 
 as a design page recorded it, date not recorded, `concept:FeverWood/WORDS:18.0`; also in `sound.md`, `creatures.md`
+
+### date not recorded: a nearby companion has a fair chance to save the grabbed
+
+About: He was speaking of the rescue of a person seized at the pools of the Fever Wood.
+
+> A nearby companion should have a fair chance. Shore work rewards bringing help; someone across the settlement may arrive too late.
+
+as a design page recorded it, date not recorded, `concept:FeverWood/WORDS:14.w1`
