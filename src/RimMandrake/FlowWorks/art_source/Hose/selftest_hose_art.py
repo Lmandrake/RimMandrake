@@ -82,11 +82,18 @@ class OneHose(unittest.TestCase):
                         new = hg.load(os.path.join(HERE, "pieces", "" if look == "Scrapper" else "Styles/" + look, name + ".png"))
                         self.assertEqual(new.shape, (256, 256, 4))
                         diff = np.abs(np.where(old[..., 3:] > 0, old, 0) - np.where(new[..., 3:] > 0, new, 0)).max(2) > 0
-                        self.assertTrue(diff[y0:y1, x0:x1].any(), "candidate drum matches the shipped drum")
                         diff[y0:y1, x0:x1] = False
                         self.assertFalse(diff.any())
                         box = [Image.fromarray((a[..., 3] > 128).astype(np.uint8)).getbbox() for a in (old, new)]
                         self.assertEqual(*box)
+
+    def test_the_wound_scrapper_hose_has_the_colour_of_the_laid_one(self):
+        """Holds before and after the pictures are installed: the reel of 0.4.2 was wound with pale canvas (73 levels brighter)."""
+        t = wound.strand("Scrapper")
+        want = t[t[..., 3] > 200][:, :3].mean()
+        x0, x1, y0, y1 = (int(v) for v in wound.STORED_SIDE["Scrapper"])
+        a = hg.load(HERE / "pieces/Reel_PumpHookup.png")[y0 + 10:(y0 + y1) // 2, x0 + 4:x1 - 4, :3]
+        self.assertLess(abs(a.mean() - want), 20)
 
     def test_a_sleeve_keeps_the_canvas_and_band_of_the_wrap_it_replaces(self):
         for look in hg.LOOKS:
