@@ -27,7 +27,9 @@ namespace RimMandrake.PaintedClothes
                     ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(s[0]);
                     if (d == null || !d.IsApparel) { said += "no garment " + s[0] + "; "; continue; }
                     ThingDef stuff = !d.MadeFromStuff ? null : DefDatabase<ThingDef>.GetNamedSilentFail(s[1]) ?? GenStuff.DefaultStuffFor(d);
+                    Rand.PushState(Gen.HashCombineInt(d.shortHash, n / 3));          // a colour that chance gives is the same in every film of this person
                     var a = (Apparel)ThingMaker.MakeThing(d, stuff);
+                    Rand.PopState();
                     if (s[2] != "")
                     {
                         float[] c = s[2].Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture) / 255f).ToArray();
@@ -55,7 +57,7 @@ namespace RimMandrake.PaintedClothes
                 Pawn p = map.mapPawns.AllPawnsSpawned.FirstOrDefault(q => q.ThingID == id.Trim());
                 if (p?.jobs == null) continue;
                 if (p.drafter != null) p.drafter.Drafted = false;
-                p.jobs.StopAll(); p.Position = new IntVec3(x + Rand.Range(0, w), 0, z + Rand.Range(0, h)); p.Notify_Teleported();
+                p.debugRotLocked = false; p.jobs.StopAll(); p.Position = new IntVec3(x + Rand.Range(0, w), 0, z + Rand.Range(0, h)); p.Notify_Teleported();
                 for (int i = 0; i < 24; i++)
                 {
                     Job j = JobMaker.MakeJob(JobDefOf.Goto, new IntVec3(x + Rand.Range(0, w), 0, z + Rand.Range(0, h)));

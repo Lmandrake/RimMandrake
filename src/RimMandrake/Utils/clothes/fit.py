@@ -256,7 +256,7 @@ def forward(side, front, sy):
     if on[at[285:305], 250:262].mean() < .5: return None
     face = np.max([right(Image.open(Path(__file__).parent / "people" / f"{w}_bald_east.png")) for w in ("man", "woman")], 0)
     g = right(side)[at]; rows = np.arange(246, 346); rows = rows[g[rows] > 300]
-    if not len(rows): return None
+    if not len(rows) or g[320] < 300: return None             # a band over the eyes alone goes round the head
     y = rows[np.argmax(face[rows] - g[rows])]; d = float(np.clip(face[y] + 5 - g[y], 0, 30)); x = np.arange(S, dtype=float)
     return None if d < 2 else np.where(x > 230, 230 + (x - 230) * (g[y] - 230) / (g[y] + d - 230), x)
 
@@ -280,7 +280,7 @@ def lift(front, top):
 
 def painted_people(slug, out, g=None):
     """The fitted pictures of a look once more: a garment row by row as much narrower as the torso is, a hat higher."""
-    r = (g or garments())[LOOKS[slug]["name"]]; n = 0
+    look = LOOKS[slug]; r = (g or garments())[look["name"]]; n = 0
     def put(f, sy, sx):
         for file in (f, f.with_name(f.stem + "m.png")):
             if not file.exists(): continue
@@ -291,10 +291,13 @@ def painted_people(slug, out, g=None):
         ims = {v: Image.open(f) for v in VIEWS if (f := Path(out) / f"{r['path']}_{v}.png").exists()}
         tops = [int(np.where(right(im) >= 0)[0][0]) for im in ims.values() if (right(im) >= 0).any()]
         sy = lift(ims["south"], min(tops)) if "south" in ims else None
+        if look.get("on_eyes"): rows = np.where(right(ims["south"]) >= 0)[0]; sy = np.clip(np.arange(S) + rows.mean() - EYES, 0, S - 1)
         sx = forward(ims["east"], ims["south"], sy) if "south" in ims and "east" in ims else None
         for facing in ims:                   # all three views or none
-            f = Path(out) / f"{r['path']}_{facing}.png"; q = sx if facing == "east" else None
-            if sy is not None or sx is not None: put(f, y if sy is None else np.broadcast_to(sy[:, None], (S, S)), x if q is None else np.broadcast_to(q[None], (S, S)))
+            f = Path(out) / f"{r['path']}_{facing}.png"; q = sx if facing == "east" else None; one = sy
+            if look.get("nape") and facing == "north":                       # a hood closes the back of the head down to the collar
+                mid = np.asarray(ims[facing].convert("RGBA").resize((S, S), Image.LANCZOS))[np.clip(sy, 0, S - 1).astype(int), 256, 3]; end = np.where(mid > 128)[0][-1]; one = np.interp(np.arange(S), [0, 200, max(end, 372), S - 1], [sy[0], sy[200], sy[end], S - 1])
+            if sy is not None or sx is not None: put(f, y if one is None else np.broadcast_to(one[:, None], (S, S)), x if q is None else np.broadcast_to(q[None], (S, S)))
             else:
                 for o in (Path(out) / SLIM / f.relative_to(out), Path(out) / SLIM / f.with_name(f.stem + "m.png").relative_to(out)): o.unlink(missing_ok=True)
     for body in ADULT:
@@ -306,7 +309,7 @@ def painted_people(slug, out, g=None):
             a, b = wide(t0, a), wide(n0, b); half = lambda e: (e[:, 1] - e[:, 0]) / 2
             sh = n0 + int(np.argmax(np.diff(N.gaussian_filter1d(2 * half(b)[n0:n0 + (n1 - n0) // 2], 4)))) + 22      # under the neck: where the shoulders have their width
             row = np.arange(S, dtype=float)
-            if body in DOWN: row = np.interp(row, [0, sh - 22, n1, S - 1], [DOWN[body], sh - 22 - DOWN[body], t1, S - 1 + t1 - n1])       # shoulders that sit lower: the cloth above the waist goes down with them
+            if body in DOWN and not (right(Image.open(f))[:90] >= 0).any(): row = np.interp(row, [0, sh - 22, n1, S - 1], [DOWN[body], sh - 22 - DOWN[body], t1, S - 1 + t1 - n1])       # shoulders that sit lower: the cloth above the waist goes down with them
             at = np.clip(row, 0, S - 1).astype(int); a = a[at]
             k = half(b) / half(a); c0, c1 = a.mean(1), b.mean(1)
             for q in (k, c1, c0): q[:sh] = q[sh]; q[n1 - 18:] = q[n1 - 18]        # a round end is no waist

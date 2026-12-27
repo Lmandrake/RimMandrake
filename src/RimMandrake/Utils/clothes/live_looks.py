@@ -82,7 +82,7 @@ def film(wearfile, tools, out, passes):
                 t = face("Three", "|".join(("Colonist", sex, head, hair, beard, body, skin, "-", str(12 + 8 * w), str(z)))); say("three", body, t)
                 ids.append(re.search(r"ids=(\S+)", t)[1])
         say(mine("ClothesStage", "Child", ",".join(ids[5:7]))); (out / "people.json").write_text(json.dumps(ids))
-    ids = json.loads((out / "people.json").read_text()); say(face("Clean", "film"))
+    ids = json.loads((out / "people.json").read_text()); say(face("Clean", "film")); face("Noon", "27|10|11.25"); face("Go"); time.sleep(3)      # the camera is slow the first time
     for p in passes:
         which, paint, close = (p.split(":") + [""])[:3]; sc("RM_Faces.RM_FacesMod", "Set", "enabled|" + ("false" if paint == "plain" else "true"))
         say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|true", "plain": "true|true", "own": "false|false", "program": "false|true"}[paint]))
@@ -92,6 +92,8 @@ def film(wearfile, tools, out, passes):
             say(face("Floor", "Soil"), face("Clear", "8|50|44|24")); time.sleep(4)
             for tag, size, field in (("near", 4.6, "21|57|14|8"), ("play", 11.25, "14|52|28|18")):
                 face("Noon", f"28|61|{size}"); face("Go"); say(mine("ClothesStage", "Walk", ",".join(ids[:5]) + "|" + field)); time.sleep(1.5); frames(f"walk_{paint}_{tag}", 200)
+            for i in ids[:5]:
+                for one, side in zip(i.split(","), (2, 1, 0)): face("Turn", f"{one}|{side}")      # back to front, side, back for the next pass
             continue
         names = [s for s in rows if rows[s]["set"] == which or which == "all" and rows[s]["set"] in ("first", "rest")] or which.split(",")
         for s in names:
