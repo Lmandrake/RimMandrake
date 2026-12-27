@@ -24,6 +24,8 @@ sys.path.insert(0, HERE)
 
 FAILS = []
 ITEM = "RIMMANDRAKE_PROBE_CLOCK_TIMES_FIXTURE"
+UNMARKED_TIMES = ("at about 9:05 PM PST", "around 9:30 PM PST")
+TWO_TIME_NOTE = "told him %s, then followed up %s" % UNMARKED_TIMES
 HELPER_UNIT = "rm-detached-bench-selftest-clock-times-1.service"     # a launched run: never a principal
 
 
@@ -76,21 +78,20 @@ def _scratch_with_item():
 
 
 def t_estimate_returned_with_repair():
-    """The planted note 'told him at about 9:05 PM PST' is refused, names `date` in a REPAIR: line, and writes nothing."""
+    """The planted note is refused with both times and a REPAIR: line naming `date`, and writes nothing."""
     s, rc0, out0 = _scratch_with_item()
     if rc0 != 0:
         check("estimate-returned: the fixture item files", False, out0)
         return
     from clock_times import DATE_CMD
 
-    planted = "told him at about 9:05 PM PST"
     before = s.written()
-    for form, text_args in (("flagged", ("--text", planted)), ("positional", (planted,))):
+    for form, text_args in (("flagged", ("--text", TWO_TIME_NOTE)), ("positional", (TWO_TIME_NOTE,))):
         rc, out = s.cli("note", ITEM, *text_args, "--why", "selftest")
         label = "estimate-returned (%s): " % form
         check(label + "the planted note exits 2", rc == 2, out)
-        check(label + "the form refusal quotes the time",
-              any(line.startswith("REFUSED (form):") and "at about 9:05 PM PST" in line
+        check(label + "the form refusal quotes both times",
+              any(line.startswith("REFUSED (form):") and all(time in line for time in UNMARKED_TIMES)
                   for line in out.splitlines()), out)
         check(label + "the repair line names date and the markers",
               any(line.startswith("REPAIR: ") and all(term in line for term in
@@ -135,25 +136,25 @@ def t_file_title_and_why_checked():
 
 
 def t_principal_noted_not_refused():
-    """The Conductor window's note with an unmarked time is written, and its event carries the finding in form_notes."""
-    planted = "told him at about 9:05 PM PST"
+    """The Conductor window's note with two unmarked times is written, and its event carries both findings in form_notes."""
     for seat, caller in (("BENCH", "Conductor"), ("OWNER", "owner")):
         s, rc0, out0 = _scratch_with_item()
         label = "principal-noted (%s): " % seat
         if rc0 != 0:
             check(label + "the fixture item files", False, out0)
             continue
-        rc, stdout, stderr = s.cli_output("note", ITEM, "--text", planted, "--why", "selftest",
+        rc, stdout, stderr = s.cli_output("note", ITEM, "--text", TWO_TIME_NOTE, "--why", "selftest",
                                          unit=None, seat=seat)
         events = [json.loads(line) for line in s.written().splitlines() if line.strip()]
-        notes = [event for event in events if event.get("event") == "note" and event.get("text") == planted]
+        notes = [event for event in events if event.get("event") == "note" and event.get("text") == TWO_TIME_NOTE]
         check(label + "the note is written (exit 0)", rc == 0 and len(notes) == 1, stdout + stderr)
-        check(label + "its event names the unmarked time",
-              bool(notes) and any("9:05 PM PST" in n for n in notes[0].get("form_notes", [])), notes)
+        form_notes = notes[0].get("form_notes", []) if notes else []
+        check(label + "its event names both unmarked times",
+              all(any(time in note for note in form_notes) for time in UNMARKED_TIMES), notes)
         waiver = [line for line in stderr.splitlines() if line.startswith("NOTE (form, waived for the ")]
-        check(label + "stderr contains one waiver naming the time",
+        check(label + "stderr contains one waiver naming both times",
               len(waiver) == 1 and waiver[0].startswith("NOTE (form, waived for the %s):" % caller)
-              and "9:05 PM PST" in waiver[0], stderr)
+              and all(time in waiver[0] for time in UNMARKED_TIMES), stderr)
 
 
 def t_forms_read():
