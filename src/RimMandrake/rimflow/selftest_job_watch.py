@@ -150,6 +150,8 @@ def t_a_call_whose_answer_was_lost_is_closed(self):
     self.assertEqual(still(lost, line(NOW - 600, "s1", "toolu_agent", bash("sub"))), ["lost", "sub"])
     self.assertEqual(still(lost, line(NOW - 700, "s1", "toolu_agent", bash("sub")), line(NOW - 600, "m2", None, bash("next"))),
                      ["sub", "next"])
+    self.assertEqual(still(lost, line(NOW - 700, "s1", "toolu_agent", bash("sub")),
+                           line(NOW - 600, "s2", "toolu_agent", {"type": "text", "text": "The disk filled."})), ["lost"])
 
 
 def t_a_wait_for_another_jobs_game_passes(self):
