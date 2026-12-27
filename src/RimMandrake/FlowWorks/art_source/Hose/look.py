@@ -3,9 +3,9 @@
     python3 look.py OUT.png [--full] [--one LOOK today|new]      --one draws one scene with no words on it (for a judge);
     --faces draws the six reel pictures of a look beside a run of its hose
 """
+import argparse
 import os
 import re
-import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -65,11 +65,9 @@ def draw(job):
     return scene(*job)
 
 
-def main(argv):
-    full = "--full" in argv
-    if "--one" in argv:
-        k = argv.index("--one")
-        (faces if "--faces" in argv else scene)(argv[k + 1], argv[k + 2] == "new", 128, full).save(argv[0])
+def main(out, one, face, full):
+    if one:
+        (faces if face else scene)(one[0], one[1] == "new", 128, full).save(out)
         return
     from concurrent.futures import ProcessPoolExecutor
     big, small, gap, head = 128, 32, 20, 56
@@ -90,8 +88,14 @@ def main(argv):
             W.paste(ims[look, new, small, full], (gap + 2 * (w + gap), y + 40 + j * (ROWS * small + 60)))
             d.text((gap + 2 * (w + gap), y + 6 + j * (ROWS * small + 60)), "new" if new else "today", fill="white", font=f)
     d.text((gap + 2 * (w + gap), 12), "playing zoom", fill="white", font=f)
-    W.save(argv[0])
+    W.save(out)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("out", help="the picture to write")
+    ap.add_argument("--full", action="store_true", help="the hose is full, not empty")
+    ap.add_argument("--one", nargs=2, metavar=("LOOK", "WHEN"), help="one scene: a look, and today or new")
+    ap.add_argument("--faces", action="store_true", help="with --one: the six reel pictures beside a run of hose")
+    o = ap.parse_args()
+    main(o.out, o.one, o.faces, o.full)

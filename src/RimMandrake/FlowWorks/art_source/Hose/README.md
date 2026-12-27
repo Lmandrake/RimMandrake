@@ -59,7 +59,7 @@ of all four Modern north and south pictures turns from red to grey at its lower 
 
 ```
 FW_MOD=<mod> python3 wound.py pieces
-FW_MOD=<mod> python3 wound.py strand scrapper_empty_hose
+FW_MOD=<mod> python3 wound.py scrapper_empty_hose --strand
 FW_MOD=<mod> WOUND_STRAND=scrapper_empty_hose python3 wound.py scrapper_empty_hose --look Scrapper
 FW_MOD=<mod> python3 look.py look.png          [--full]  [--one LOOK today|new [--faces]]
 python3 selftest_hose_art.py

@@ -1,13 +1,13 @@
 """wound.py: put the laid hose (Strand_Flat of the look) on the drum of every reel picture, at the laid hose's drawn width.
 
-    python3 wound.py strand DIR                   writes DIR/Strand_Flat.png, the Scrapper hose drawn empty
+    python3 wound.py DIR --strand                 writes DIR/Strand_Flat.png, the Scrapper hose drawn empty
     python3 wound.py OUT_DIR [--look LOOK]        WOUND_STRAND=DIR winds the Strand_Flat.png of DIR instead of the shipped one
 
 Only the pixels of the drum between the two flanges change; every other pixel is the shipped picture's own. The widths come from
 HoseMath.cs through hose_game.py: a turn of an empty hose is FlatVisible (0.18 cell) wide, 21.4 px of the 256 px reel picture.
 """
+import argparse
 import os
-import sys
 
 import numpy as np
 from PIL import Image
@@ -295,6 +295,12 @@ def main(out, looks=hg.LOOKS):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "strand":
-        sys.exit(empty_strand(sys.argv[2]))
-    main(sys.argv[1], (sys.argv[sys.argv.index("--look") + 1],) if "--look" in sys.argv else hg.LOOKS)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("out", help="the folder to write")
+    ap.add_argument("--look", choices=hg.LOOKS, help="only this look")
+    ap.add_argument("--strand", action="store_true", help="write only Strand_Flat.png, the Scrapper hose drawn empty")
+    o = ap.parse_args()
+    if o.strand:
+        empty_strand(o.out)
+    else:
+        main(o.out, (o.look,) if o.look else hg.LOOKS)
