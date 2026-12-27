@@ -12,6 +12,8 @@ import shutil
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.dirname(HERE)
@@ -226,18 +228,34 @@ def t_a_folded_dependency_still_moves_the_version():
     """A kit that a mod depends on is hashed under its own id although the composed list names only its composed mod."""
     import gate as G
     d = R.find_mod_dir("LeaningScrub")
-    kits = {"mandrake.rm.environmentalhazards", "mandrake.rm.creaturebehaviors"}
+    creature_behaviors = "mandrake.rm.creaturebehaviors"
+    kits = {"mandrake.rm.environmentalhazards", creature_behaviors}
 
-    class Suite(object):
-        chains, chain_inputs = [], {}
+    class Suite:
+        chains, chain_inputs = [("edge_fixes", None)], {}
+
     listed = G.package_ids_for("LeaningScrub")
-    real, G._hash_files = G._hash_files, lambda *a, **k: "harness"     # the harness's own files are not under test here
-    try:
-        hashed = G.Gate(Suite(), "LeaningScrub", d, listed, {}, environ={}, index=[]).profile["repo_runtime"]
-    finally:
-        G._hash_files = real
+    chain_code = {"code": "chain", "version_code": "chain", "unresolved": [], "reads": [], "files": []}
+    # Keep the chain code and harness fixed. Only the folded kit's runtime data changes.
+    with tempfile.TemporaryDirectory(prefix="folded_kit_") as tmp:
+        defs = Path(tmp) / "Defs"
+        defs.mkdir()
+        fixture = defs / "Kit.xml"
+        repo = dict(G.repo_mods(), **{creature_behaviors: tmp})
+        with patch.object(G, "repo_mods", return_value=repo), patch.object(G, "_hash_files", return_value="harness"), \
+                patch.object(G, "code_slice", return_value=chain_code):
+            fixture.write_text("<Defs/>", encoding="utf-8")
+            before = G.Gate(Suite(), "LeaningScrub", d, listed, {}, environ={}, index=[])
+            version_before = before.versions()["edge_fixes"]
+            fixture.write_text("<Defs><!-- revised kit data --></Defs>", encoding="utf-8")
+            after = G.Gate(Suite(), "LeaningScrub", d, listed, {}, environ={}, index=[])
+            version_after = after.versions()["edge_fixes"]
+
+    hashed = before.profile["repo_runtime"]
     check(not kits & set(listed) and kits <= set(hashed),
           "LeaningScrub's version hashes its folded kits %s: hashed %s" % (sorted(kits), sorted(hashed)))
+    check(version_before is not None and version_after is not None and version_before != version_after,
+          "editing CreatureBehaviors runtime data changes LeaningScrub's edge_fixes code version")
 
 
 def main():
