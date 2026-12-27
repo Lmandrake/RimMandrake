@@ -25,5 +25,16 @@ if [ ! -d "$dir" ]; then
   mv "$part" "$dir"
   chmod -R a-w "$dir"
 fi
+before=$(readlink -f "$root/biomes-main" || true)
 ln -sfn "$dir" "$root/biomes-main"
+# Each export is about 1 GB. Every reader names biomes-main, so only two exports stay: the newest, and the one before it,
+# which a run may still be copying from. A folder with a KEEP file stays too.
+if [ "$before" != "$dir" ]; then
+  for old in "$root"/biomes-*; do
+    if [ -L "$old" ] || [ "$old" = "$dir" ] || [ "$old" = "$before" ] || [ -e "$old/KEEP" ]; then continue; fi
+    chmod -R u+w "$old"
+    rm -rf "$old"
+    echo "removed the replaced export $old"
+  done
+fi
 echo "biomes-main -> $dir ($(git -C "$clone" log -1 --format='%cI %s' "$sha"))"
