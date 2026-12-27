@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1798409862.344657,
+ "last_act_at": 1798410643.411261,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -98,10 +98,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1392,
+ "rev": 1393,
  "schema": 1,
- "sent_at": 1798410567.8119907,
- "sent_at_utc": "2026-12-27T22:29:27Z",
+ "sent_at": 1798411468.2093406,
+ "sent_at_utc": "2026-12-27T22:44:28Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1192,17 +1192,6 @@
    "scope": "game:a",
    "until": 1798496262.344657,
    "why": "the user walks FlowWorks wall paving on it"
-  },
-  {
-   "act": "ct_001391",
-   "at_pacific": "2026-12-27 02:03:33 PM PST",
-   "date": "2026-12-27",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user walks Ignition on it\", \"expected_end\": \"the walks end\", \"expected_end_at\": null, \"ages_out_at\": 1798495413.960131, \"started_at\": 1798409013.960131, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": null,
-   "scope": "game:b",
-   "until": 1798495413.960131,
-   "why": "the user walks Ignition on it"
   },
   {
    "act": "ct_001172",
