@@ -134,6 +134,21 @@ def t_a_branch_of_a_closed_ticket_keeps_its_route():
     assert r["to"] == "list_dispatch", "a branch of a closed ticket was silenced"
 
 
+def t_a_role_alarm_on_a_closed_ticket_still_reaches_the_conductor():
+    """2026-12-26: the ledger ticket of the role Operations was closed, so each alarm that Operations was down went to
+    nobody for 25 h. An alarm about a thing that ends with its ticket still goes to nobody."""
+    import dispatcher as DISP
+    real, path = H.shadow_write, jpath("closed_role")
+    H.shadow_write = lambda raw, **k: real(raw, path=path, state_of=lambda _: "done", **k)
+    try:
+        said = {k: DISP._shadow_escalation({"kind": k, "ticket": "T_ROLE_NOTES"}, "down", T0)["to"]
+                for k in ("role:Operations:stop_failed", "role:Operations:not_running", "helper_lost:abc")}
+    finally:
+        H.shadow_write = real
+    assert said == {"role:Operations:stop_failed": "Conductor", "role:Operations:not_running": "Conductor",
+                    "helper_lost:abc": "nobody"}, said
+
+
 def t_a_repeat_on_a_closed_ticket_leaves_the_receiver_inbox():
     p = jpath("closed_repeat")
     t = live_table("list_dispatch")
@@ -781,6 +796,7 @@ def main():
             t_a_missing_field_is_repaired_or_refused_by_name,
             t_a_closed_ticket_routes_to_nobody,
             t_a_branch_of_a_closed_ticket_keeps_its_route,
+            t_a_role_alarm_on_a_closed_ticket_still_reaches_the_conductor,
             t_a_repeat_on_a_closed_ticket_leaves_the_receiver_inbox,
             t_a_repeat_of_an_unsettled_record_adds_to_repeats,
             t_two_subjects_are_two_cases,
