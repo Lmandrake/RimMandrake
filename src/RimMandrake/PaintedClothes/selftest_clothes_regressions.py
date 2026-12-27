@@ -131,6 +131,7 @@ class ClothesRegressions(unittest.TestCase):
         dressed = {p for m, a in calls if m == "Dress" for p in a.split("|")[0].split(",")}
         self.assertTrue(dressed)
         self.assertLessEqual(dressed, stock & children)
+        self.assertEqual({a.partition("|")[2] for m, a in calls if m == "Dress"}, {"Apparel_KidShirt"})
 
 
 if __name__ == "__main__":
