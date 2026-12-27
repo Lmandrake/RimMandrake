@@ -340,6 +340,38 @@ def t_old_codex_files_do_not_fill_the_work_disk():
            "a new file, the mounted folders and every other folder stay")
 
 
+def t_the_index_keeps_no_row_of_a_deleted_session():
+    def thread(ago):
+        h = "%012x" % int((time.time() - ago) * 1000)
+        return "%s-%s-7000-8000-000000000001" % (h[:8], h[8:])
+    old, new = thread(awaydraw.KEEP_S + 60), thread(60)
+
+    def fill(folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, table, col in (("state_5", "threads", "id"), ("thread_history_1", "thread_items", "thread_id")):
+            with contextlib.closing(sqlite3.connect(folder / (name + ".sqlite"))) as db:
+                db.execute("create table %s (%s text primary key, words text)" % (table, col))
+                db.executemany("insert into %s values (?, 'x')" % table, [(old,), (new,), ("no-codex-id",)])
+                db.commit()
+
+    def ids(folder):
+        with contextlib.closing(sqlite3.connect(folder / "state_5.sqlite", timeout=30)) as a, \
+                contextlib.closing(sqlite3.connect(folder / "thread_history_1.sqlite", timeout=30)) as b:
+            return ([r[0] for r in a.execute("select id from threads order by 1")],
+                    [r[0] for r in b.execute("select thread_id from thread_items order by 1")])
+    both, kept = sorted([old, new, "no-codex-id"]), sorted([new, "no-codex-id"])
+    with scene() as q:
+        fast = q.root / "fast" / "sqlite"
+        fill(fast)
+        fill(q.away_home)
+        q.env["CODEX_SQLITE_HOME"] = str(fast)
+        q.serve(1, "--codex-files", str(q.root / "codex"))
+        wait(lambda: ids(fast) == (kept, kept), "the index still holds a session older than KEEP_S: %r" % (ids(fast),))
+        eq(ids(q.away_home), (both, both), "the sign-in folder's own index stays whole")
+        awaydraw.prune_index(q.away_home, time.time() - awaydraw.KEEP_S, q.away_home)
+        eq(ids(q.away_home), (both, both), "also when a unit names the sign-in folder as the index")
+
+
 def t_the_unit_draws_on_the_work_disk_and_comes_back():
     unit = (HERE.parent / "systemd/stevedesktop/rm-art-away.service").read_text()
     for want in ("Restart=always", "WantedBy=default.target", "KillMode=mixed", "--work-dir /home/mandrake/rmbig/",
@@ -413,7 +445,7 @@ def main() -> int:
              t_a_dropped_drawing_goes_back_to_pending, t_a_lost_caller_ends_its_drawing,
              t_a_machine_that_does_not_answer_holds_nothing, t_a_picture_drawn_away_arrives_like_one_drawn_here,
              t_a_slow_machine_away_does_not_slow_this_one, t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing, t_old_codex_files_do_not_fill_the_work_disk,
-             t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
+             t_the_index_keeps_no_row_of_a_deleted_session, t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
     tests = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
 
     def one(t):

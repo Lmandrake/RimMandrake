@@ -8,6 +8,7 @@ each way. A connection that ends early ends its drawing. Page: design/specs/2026
 
     awaydraw.py serve --offers N      the service: it tells the daemon to use N slots; SIGTERM finishes what is being drawn
     awaydraw.py ready HOST            what HOST offers now
+    awaydraw.py prune-index HOME      the service runs it each hour on its own thread index ($CODEX_SQLITE_HOME), never on HOME's
 """
 from __future__ import annotations
 
@@ -154,18 +155,43 @@ def prune(folder: Path, older_than: float) -> None:
                     os.rmdir(at)
 
 
+def prune_index(folder: Path, older_than: float, home: Path) -> int:
+    """Delete the rows of the sessions begun before `older_than` from the thread index in `folder`, one session at a time, so
+    that a drawing waits for no long write. Their files are gone (`prune`). `home` is the sign-in folder: its index is the
+    user's and stays whole. A thread id is a UUID of version 7: it begins with the milliseconds of its start. -> rows deleted"""
+    if folder.resolve() == home.resolve():
+        return 0
+    ms = "%012x" % int(older_than * 1000)
+    gone = 0
+    for f in sorted([*folder.glob("state_*.sqlite"), *folder.glob("thread_history_*.sqlite")]):
+        with contextlib.closing(sqlite3.connect(f, timeout=60, isolation_level=None)) as db:
+            db.execute("pragma foreign_keys=on")
+            tables = [t for (t,) in db.execute("select name from sqlite_master where type='table'")]
+            for t in tables:
+                col = "id" if t == "threads" else "thread_id"
+                if col not in [r[1] for r in db.execute('pragma table_info("%s")' % t)]:
+                    continue
+                for (i,) in db.execute('select distinct %s from "%s" where %s < ? and %s glob ?' % (col, t, col, col),
+                                       (ms[:8] + "-" + ms[8:], "????????-????-7*")).fetchall():
+                    gone += db.execute('delete from "%s" where %s = ?' % (t, col), (i,)).rowcount
+    return gone
+
+
 class Service(socketserver.ForkingTCPServer):
     allow_reuse_address = True
     block_on_close = True       # a stop waits for the pictures being drawn
     max_children = 4 * MAX_OFFER
     request_queue_size = MAX_OFFER
     pruned = float("-inf")
+    pruning = None              # the last run of prune-index; the next one reaps it
 
     def service_actions(self):
         super().service_actions()
         if self.args.codex_files and time.monotonic() - self.pruned > KEEP_S / 6:
             self.pruned = time.monotonic()
             prune(self.args.codex_files, time.time() - KEEP_S)
+            if os.environ.get("CODEX_SQLITE_HOME"):     # beside the service: 4 GB of old rows took 52 s (2026-12-27)
+                self.pruning = subprocess.Popen([sys.executable, __file__, "prune-index", str(imagecall.home(self.args.codex_home))])
 
 
 class Handler(socketserver.StreamRequestHandler):
@@ -312,11 +338,17 @@ def main(argv=None) -> int:
     s.add_argument("--port", type=int, default=PORT)
     s.add_argument("--worker-script", type=Path, default=image_skills.CODEX_IMAGE)
     s.add_argument("--codex-home", type=Path, default=None, help="tests only")
+    x = sub.add_parser("prune-index")
+    x.add_argument("home", type=Path)
     r = sub.add_parser("ready")
     r.add_argument("host")
     a = ap.parse_args(argv)
     if a.cmd == "serve":
         return serve(a)
+    if a.cmd == "prune-index":
+        print("awaydraw: %d old rows left the thread index" % prune_index(
+            Path(os.environ["CODEX_SQLITE_HOME"]), time.time() - KEEP_S, a.home), flush=True)
+        return 0
     n, why = ready(a.host)
     print("%s offers %d: %s" % (a.host, n, why))
     return 0 if n else 1

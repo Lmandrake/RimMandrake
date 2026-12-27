@@ -42,6 +42,10 @@ Offline simulation: yes. The tests run the real daemon and the real service on o
   thread index are on `~/rmbig` (from the slow disk each start read the index for minutes); systemd starts it again. The unit mounts
   folders of `~/rmbig/artaway/codex` over the ones of `~/.codex` that Codex writes for each picture, so the sign-in file stays the one.
 - **old_codex_files_do_not_fill_the_work_disk.** Files older than `KEEP_S` go from the folder that `--codex-files` names, and from no other.
+- **the_index_keeps_no_row_of_a_deleted_session.** Each hour a side process takes the sessions older than `KEEP_S` out of the service's own
+  thread index (`$CODEX_SQLITE_HOME`), one session at a time. The index of the sign-in folder stays whole. Evidence: on 2026-12-27 the
+  index held 4,050 sessions, 327 of them with a file, and had grown to 4.4 GB in two days; one Codex start read 377 MB, and 21 MB
+  without the old rows.
 
 ## LIMITS
 
