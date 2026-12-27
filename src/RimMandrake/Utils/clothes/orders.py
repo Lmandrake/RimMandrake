@@ -57,10 +57,11 @@ def plain(im, size):
     a = upscale(im, size).astype("uint8"); return Image.fromarray(a, "RGBA")
 
 
-def vest(body, facing):
+def vest(name, facing):
     """An outline of our own for the flak vest, from the outline of the body: the game's is a bib on two straps. It covers the trunk from the shoulders
-    to under the waist and closes round the flanks; the shoulders and the belly's end stay bare."""
-    y, x = np.mgrid[0:512, 0:512]; ys = np.where(body.any(1))[0]; y0, h = ys[0], ys[-1] - ys[0]; u = (y - y0) / h
+    to under the waist and closes round the flanks; the shoulders and the belly's end stay bare. On a fat
+    body it narrows less to the neck, or its straps are behind the head."""
+    body = body_mask(name, facing); slope = .40 if name == "Fat" else .60; y, x = np.mgrid[0:512, 0:512]; ys = np.where(body.any(1))[0]; y0, h = ys[0], ys[-1] - ys[0]; u = (y - y0) / h
     left = np.array([np.argmax(r) if r.any() else 256 for r in body]); wide = np.maximum(body.sum(1), 1)
     t = (x - left[:, None]) / wide[:, None]; side = np.abs(2 * t - 1)
     low = .80 - .05 * side ** 3                                                  # the lower edge is round
@@ -68,7 +69,7 @@ def vest(body, facing):
     if facing == "east": on &= ((t - .5) / .30) ** 2 + ((u - .24) / .24) ** 2 > 1    # the arm
     else:
         up = np.clip((.52 - u) / .45, 0, 1)
-        on &= (side < 1.12 - .60 * up ** .6) & ~((side < .30) & (u < (.30 if facing == "south" else .17) - .16 * (side / .30) ** 2))
+        on &= (side < 1.12 - slope * up ** .6) & ~((side < .30) & (u < (.30 if facing == "south" else .17) - .16 * (side / .30) ** 2))
     return N.binary_opening(N.gaussian_filter(on.astype(np.float32), 2.5) > .5, iterations=3)
 
 
@@ -78,7 +79,7 @@ def body_mask(body, facing, faces=False):
 
 
 def own_cut(body, facing):
-    m = vest(body_mask(body, facing), facing); a = np.zeros((512, 512, 4), np.uint8); a[..., :3] = (196, 190, 172); a[..., 3] = m * 255
+    m = vest(body, facing); a = np.zeros((512, 512, 4), np.uint8); a[..., :3] = (196, 190, 172); a[..., 3] = m * 255
     return Image.fromarray(a, "RGBA")
 
 

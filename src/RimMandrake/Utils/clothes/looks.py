@@ -144,5 +144,5 @@ LOOKS = {
 FIRST = ["shirt", "collarshirt", "duster", "parka", "flakvest", "tribal", "robe", "cape", "marine", "cowboyhat", "marinehelmet"]
 
 VERSION = dict(flakvest="v1", cape="v1", marine="v1", cowboyhat="v1", marinehelmet="v1", shirt_bare="v1", mechlordhelmet="v4", totemic_cataphract="v3", controlpack="v3", bandwidthpack="v3", hunterpack="v3", tribal="v3", tribalheaddress="v3")
-VERSION.update(flakvest="v4", smokepack="v3", flophat="v4", eltexskullcap="v3", visagemask_a="v3", visagemask_b="v3", visagemask_c="v3", eltexhelmet="v3")      # the painting that is used; all others: v2
+VERSION.update(flakvest="v4", **{"flakvest@Fat": "v5"}, smokepack="v3", flophat="v4", eltexskullcap="v3", visagemask_a="v3", visagemask_b="v3", visagemask_c="v3", eltexhelmet="v3")      # the painting that is used; all others: v2
 def version(key): return VERSION.get(key) or VERSION.get(key.split("@")[0], "v2")          # a garment, or garment@Body

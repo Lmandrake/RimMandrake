@@ -190,7 +190,7 @@ def hollow(q):
 
 def outline(look, pics, body, facing):
     """The shape that a painting is fitted to: the game's own picture without its line, or our own cut."""
-    if look.get("own_cut"): return vest(body_mask(body, facing), facing)
+    if look.get("own_cut"): return vest(body, facing)
     return np.asarray(unline(Image.open(pics[facing]["file"]), S)[0])[..., 3] > 127
 
 
