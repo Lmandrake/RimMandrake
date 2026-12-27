@@ -1700,6 +1700,10 @@ def find_borrowers() -> list[dict]:
 # budget: danger=a repack that never returns holds rm-pool-room.service active, so no later room reading fires and its live
 # budget: promise goes stale; longest=16 s (runner_b, 1.26 GB of its own packs, SteveDesktop 2026-11-26); 900 s is over 10x
 DEDUPE_TIMEOUT_S = 900
+# A borrower is repacked again when it grew this much since its last repack. Before 2026-12-27 each hour repacked every
+# borrower and read the whole store first: 133 to 376 s an hour on Guardian to free 0.1 to 0.5 GB. Danger of a larger
+# number: the copies fill the disk; at most this much for each borrower, and an hour's growth, can wait.
+DEDUPE_GROWTH_MB = 500
 ALT_DEPTH = 5       # git's own limit on chained alternates
 
 
@@ -1777,10 +1781,23 @@ def dedupe(repos: list | None = None) -> dict:
     objects no alternate holds). The store's own objects get their refs first (anchor_store). A clone that fetched while the store was a day behind origin kept its own copy of
     that day's objects: 1.27, 1.25 and 0.83 GB in SteveDesktop's runner, runner_b and bench (2026-11-26). The store
     never prunes (STORE_CONFIG), so a dropped copy stays readable there. A repo whose alternates do not reach the store
-    is skipped. -> the record, also appended to dedupe.jsonl."""
+    is skipped. With no `repos` named, a borrower that grew by less than DEDUPE_GROWTH_MB since its last repack waits
+    (`waits` in the record), and the store is not read when each one waits. -> the record, also appended to
+    dedupe.jsonl."""
     t0 = time.time()
-    done, skipped, failed = [], [], []
-    repos = dedupe_targets() if repos is None else [Path(r) for r in repos]
+    done, skipped, failed, waits = [], [], [], []
+    if repos is None:
+        last = {d["repo"]: d["after_mb"] for rec in read_jsonl("dedupe.jsonl") for d in rec.get("done") or []}
+        repos = []
+        for repo in dedupe_targets():
+            o = objects_dir(repo) if str(repo) in last else None
+            grew = sum(own_bytes(o)) / 1e6 - last[str(repo)] if o else None
+            if grew is None or grew >= DEDUPE_GROWTH_MB:
+                repos.append(repo)
+            else:
+                waits.append({"repo": str(repo), "grew_mb": round(grew, 1)})
+    else:
+        repos = [Path(r) for r in repos]
     try:
         anchored = anchor_store() if any(reaches_store(r) for r in repos) else 0
     except (OSError, RuntimeError, subprocess.SubprocessError) as e:
@@ -1804,7 +1821,7 @@ def dedupe(repos: list | None = None) -> dict:
         done.append({"repo": str(repo), "before_mb": round(before / 1e6, 1), "after_mb": round(after / 1e6, 1)})
     rec = {"ts": now_iso(), "dedupe_s": round(time.time() - t0, 1),
            "freed_gb": round(sum(d["before_mb"] - d["after_mb"] for d in done) / 1e3, 2),
-           "done": done, "skipped": skipped, "failed": failed, "anchored": anchored}
+           "done": done, "waits": waits, "skipped": skipped, "failed": failed, "anchored": anchored}
     append("dedupe.jsonl", rec)
     return rec
 

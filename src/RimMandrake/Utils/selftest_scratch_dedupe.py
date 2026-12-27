@@ -115,13 +115,37 @@ def t_borrowers_keep_no_copy_of_the_store():
     broken = BASE / "pool" / "BROKEN.det"
     (broken / ".git" / "objects" / "info").mkdir(parents=True)
     (broken / ".git" / "objects" / "info" / "alternates").write_text(str(store_objects) + "\n")
-    rec = sc.dedupe()
+    rec = sc.dedupe([broken, seat])
     check(any(f["repo"] == str(broken) for f in rec["failed"]) and str(seat) in {d["repo"] for d in rec["done"]},
           "borrowers-keep-no-copy-of-the-store: a repo git cannot repack is reported failed, and the others are "
           "still done (%s)" % [f["repo"] for f in rec["failed"]])
     check(sc.main(["dedupe"]) == 1, "borrowers-keep-no-copy-of-the-store: the command exits 1 when one failed")
     shutil.rmtree(broken)
     check(sc.main(["dedupe"]) == 0, "borrowers-keep-no-copy-of-the-store: and 0 when none failed")
+
+
+def t_a_borrower_waits_until_it_grew():
+    """Uses the clones and the record of the test before it."""
+    seat, pooled = BASE / "seats" / "runner", BASE / "pool" / "SOME_ITEM.det"
+    calls, real, limit = [], sc.anchor_store, sc.DEDUPE_GROWTH_MB
+    sc.anchor_store = lambda: calls.append(1) or real()
+    try:
+        rec = sc.dedupe()
+        check(not calls and not rec["done"] and not rec["failed"]
+              and {str(seat), str(pooled)} <= {w["repo"] for w in rec["waits"]},
+              "a-borrower-waits-until-it-grew: no borrower grew, so none is repacked and the store is not read "
+              "(done %s, store reads %d)" % ([d["repo"] for d in rec["done"]], len(calls)))
+        sc.DEDUPE_GROWTH_MB = 1
+        (seat / "new.bin").write_text(os.urandom(1500000).hex())
+        blob = g("-C", str(seat), "hash-object", "-w", "new.bin")
+        rec = sc.dedupe()
+        check([d["repo"] for d in rec["done"]] == [str(seat)] and len(calls) == 1
+              and str(pooled) in {w["repo"] for w in rec["waits"]}
+              and g("-C", str(seat), "cat-file", "-t", blob) == "blob",
+              "a-borrower-waits-until-it-grew: the one that grew past the limit is repacked after one read of the store, "
+              "and it keeps its own object (done %s, store reads %d)" % ([d["repo"] for d in rec["done"]], len(calls)))
+    finally:
+        sc.anchor_store, sc.DEDUPE_GROWTH_MB = real, limit
 
 
 def t_the_store_keeps_every_object_in_few_packs():
@@ -337,7 +361,8 @@ def t_no_copy_goes_when_the_store_cannot_be_read():
 
 def main():
     try:
-        for t in (t_borrowers_keep_no_copy_of_the_store, t_the_store_keeps_every_object_in_few_packs,   # in this order:
+        for t in (t_borrowers_keep_no_copy_of_the_store, t_a_borrower_waits_until_it_grew,
+                  t_the_store_keeps_every_object_in_few_packs,   # in this order:
                   t_a_durable_clone_shares_the_store_and_loses_nothing,         # the later ones use the first one's store
                   t_a_share_that_would_lose_an_object_is_put_back, t_a_share_leaves_alone_what_it_may_not_touch,
                   t_every_durable_clone_borrows_and_is_checked, t_no_copy_goes_when_the_store_cannot_be_read):
