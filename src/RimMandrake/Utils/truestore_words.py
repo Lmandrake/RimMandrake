@@ -42,6 +42,7 @@ SUBJECTS = os.path.join(HERE, "truestore_subjects.json")
 LEDGER_SINCE = "2026-12-27T05:00:00Z"       # what the ledger recorded before this moment was brought in by hand
 LINE_ID = "RIMMANDRAKE_PLACE_HIS_NEW_WORDS_IN_THE_TRUESTORE"
 NAMED = 25      # of the owed words, how many the one log line names; `owed` prints all
+LISTED_FROM = 25      # a subject with this many texts begins with the list of them, so that a worker reads the ones it needs
 PACIFIC = ZoneInfo("America/Los_Angeles")
 # a text that a program wrote into his window: these heads are never typed by him
 NOT_HIS = re.compile(r"\s*(?:<(?:cross-session-message|command-|local-command|task-notification|system-reminder|bash-)|"
@@ -252,6 +253,20 @@ def _entry(row, subject, by_id):
     return out
 
 
+def _listed(rows, subject, by_id, above):
+    """-> the lines of the texts; many texts get a list in front that gives the line where each one begins."""
+    texts = [_entry(r, subject, by_id) for r in rows]
+    if len(rows) < LISTED_FROM:
+        return [x for t in texts for x in t]
+    front = ["## The list", "", "Read this list, then each text that concerns your job, at its line.", ""]
+    at, lines = above + len(front) + len(rows) + 1, []
+    for row, t in zip(rows, texts):
+        # `_entry` gives lines, but one of his may still hold a line end
+        lines.append("- line %d: %s%s" % (at + 1, t[0][4:], " (REPLACED)" if row.get("replaced_by") else ""))
+        at += "\n".join(t).count("\n") + 1
+    return front + lines + [""] + [x for t in texts for x in t]
+
+
 def files(root=REPO):
     """-> {file name: text} of every file that the store gives."""
     rows = placed(root)
@@ -269,7 +284,7 @@ def files(root=REPO):
                 "%d messages and card answers of the user, letter for letter, the newest first. %s Where two differ, the newer "
                 "one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that "
                 "he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand." % (len(mine), page), ""]
-        out[subject + ".md"] = "\n".join(head + [x for r in mine for x in _entry(r, subject, by_id)])
+        out[subject + ".md"] = "\n".join(head + _listed(mine, subject, by_id, len(head)))
     long = [r for r in sorted(rows, key=lambda r: (r["at"], r["id"]), reverse=True) if r.get("passages")]
     if long:
         out["whole_messages.md"] = "\n".join(
@@ -405,7 +420,8 @@ def brief_lines(title, brief="", root=REPO):
     got = files_for(title, brief, root)
     return "" if not got else (
         "HIS OWN WORDS ON THIS SUBJECT, whole and dated, the newest first. Read them with the facts; when a page or a plan\n"
-        "says otherwise than his newest words, his words hold and you correct the page:\n%s\n" % "\n".join("- `%s`" % p for p in got))
+        "says otherwise than his newest words, his words hold and you correct the page. A long file begins with a list: read the\n"
+        "list whole, then each text in it that concerns your job:\n%s\n" % "\n".join("- `%s`" % p for p in got))
 
 
 def _tell(row):

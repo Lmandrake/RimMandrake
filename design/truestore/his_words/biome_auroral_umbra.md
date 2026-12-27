@@ -1,0 +1,29 @@
+# His own words: The Auroral Umbra
+
+4 messages and card answers of the user, letter for letter, the newest first. `../biome_auroral_umbra.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
+
+About: He was answering a check of which biomes belong in the table of minerals.
+
+> Umbra: Why have I had to rule ok this multiple times? Look at the painted worldmap please. | Twins: Looks the painted worldmap. Why have I had to rule on this multiple times? Look for the auroral baroque biomes there. | Seas: There is only the sea floor. Of course. That's all they ever was. | Cauldron: It is absolutely ok the sheets. Toxic pools. Near the terminator. Yes it's there. Look harder.
+
+as the ledger recorded it, on the ticket BIOME_AUDIT_TRIAGE_NINE_REPAIRS_WAITING, 2026-10-28, 10:18 PM PST, `ledger:OWNER:1793251119194850898:ownerSaid`; also in `biome_cauldron.md`, `the_world.md`
+
+### 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
+
+> Roads hidden on Umbra and Slime -> Allow roads on both
+
+as the ledger recorded it, on the ticket UMBRA_SLIME_ROADS_VERIFY_FINALLY_DRAWN, 2026-10-20, 6:00 PM PST, `ledger:OWNER:1792544409019968917:byCard`; also in `the_world.md`, `biome_gelatinous_slime.md`
+
+### 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
+
+> Yes, there should be a perpetual Auroral activity in that biome. Put that in its def now. Auroral Umbra is the new name, better than Rimefall. And yes, it should NOT snow, it should rain propane (equivalent with chemfuel).
+
+as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026-10-19, 9:14 PM PST, `ledger:OWNER:1792469660589024766:ownerSaid`; also in `weather_and_moving_sand.md`
+
+### 2026-10-19: the Auroral Umbra is totally dark except for the aurora
+
+> How should this frozen biome be settled? → Back to Umbra, dark: totally dark except for the aurora; call it the Auroral Umbra; precipitation from the original concept sheet's phase ruling
+
+as the ledger recorded it, on the ticket AURORAL_UMBRA_RENAME_BACK_TO_DARK, 2026-10-19, 9:14 PM PST, `ledger:OWNER:1792469659376786222:byCard`

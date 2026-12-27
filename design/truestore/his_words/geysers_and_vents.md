@@ -1,0 +1,131 @@
+# His own words: Geysers and vents: where the ground breathes, and why
+
+18 messages and card answers of the user, letter for letter, the newest first. `../geysers_and_vents.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-11-22: geysers no longer have the white ring
+
+> Geysers no longer have the white ring around them.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_TRACE_PALE_BLOCKS_IN_PIT_HE_DOUBTS_THE_FORGE_HAZE, 2026-11-22, 1:16 PM PST, `ledger:OWNER:1795382167617075088:ownerSaid`
+
+### 2026-11-21: geysers keep the swirling steam but lose the constant pale marked region
+
+Asked: The pale region around steam geysers comes from our Forge mod: a haze marking a six-square circle around each geyser. Last night's fix confined it to the Forge biome, citing the old rule that mechanics stay in their biome. Under your ruling, confining is the wrong repair. What should happen to that haze?
+
+> Be careful. There is a swirling "steam" effect around Geysers occasionally, and there is a perpetual "marked region" with a pale radius and a brighter edge. Two effects. I don't mind the swirling steam effect, it's the constant pale region-selection-looking mask I object to.
+
+a card answer, 2026-11-21, 1:09 PM PST, `toolu_01KUxoLKywvUDhNeDq3Acq2j#4`; also in `art_and_look.md`
+
+### 2026-11-21: biome mechanics are universal; the home biome depends on or showcases them
+
+> the white hazy blocks inside the pit I do not think were "TheForge" but yes the geysers were. I didn't mind the steam so much, but the meaningless pale region around steamgeysers I definitely did.
+
+(A piece of a longer message; the whole stands in `whole_messages.md` under ledger:OWNER:1795293953410606974:ownerSaid.)
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_RULE_MECHANICS_ARE_UNIVERSAL_THE_BIOME_ONLY_SHOWCASES, 2026-11-21, 12:45 PM PST, `ledger:OWNER:1795293953410606974:ownerSaid`; also in `the_game.md`, `the_world.md`, `biome_the_rot.md`
+
+### 2026-11-20: the white squares around geysers may be a map overlay
+
+> The geyser white squares surrounding it may be some kind of overlay option on the map (lower right clickable layers). I couldn't identify any, but could be.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_TRACE_FLOWWORKS_GEYSER_PALE_RING_NOT_STEAM, 2026-11-20, 7:21 AM PST, `ledger:OWNER:1795188071331345652:ownerSaid`; also in `art_and_look.md`
+
+### 2026-11-20: the pale area around steam geysers is ugly
+
+> Why do steam geysers have this pale area surrounding them? It's ugly.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_TRACE_FLOWWORKS_GEYSER_PALE_RING_NOT_STEAM, 2026-11-20, 7:01 AM PST, `ledger:OWNER:1795186896950736453:ownerSaid`; also in `art_and_look.md`
+
+### 2026-11-14: pit faults: slow walking, furniture over edges, flesh above water
+
+> Why is the pit walk speed 4.2%? It should be full speed while walking on the floor of the pit. It should not let you install furniture that overlaps with a pit edge. There is no water in the triangular array of pits of depth + water depth anymore. The human bodies still show some flesh above the water while their clothing is not. But it does not say Hot Tub currently even though it should. Provide that same fill example for all the different options. Define instead how full a single tile would be in terms of meters. Where the Sluice Gate stands, it kept it at water level 0.0 nonsensically. In the pit, it does not say Lanternstone floor; inside the pit the lanternstone floor is destroyed.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE, 2026-11-14, 12:04 PM PST, `ledger:OWNER:1794686661239685450:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-11-13: geyser bubbles are too large and faint; the vent looks above water
+
+About: He was looking at a geyser under pit water.
+
+> Bubbles are centered on vent itself, yes. They are too large and too transparent. It should be bubbling water, not faint ghost bubbles rising up. No, the vent does not appear to be under water. The blue seems to fade away, and the vent looks on top of the water. But you could see that for yourself.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE, 2026-11-13, 10:54 PM PST, `ledger:OWNER:1794639277043723062:ownerSaid`; also in `digging_water_and_pits.md`, `art_and_look.md`
+
+### 2026-11-13: no pit exposure thought when the colonist entered willingly by ladder
+
+> Also, the colonist now only said "pit exposure" even though they willingly entered, the ladder is down. I can soak in the hot blood pool while also getting pit exposure, oddly.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_FIX_PIT_EXPOSURE_THOUGHT_ON_LADDER_ENTRY, 2026-11-13, 11:15 AM PST, `ledger:OWNER:1794597358247504121:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-11-13: the geyser cannot be seen in its pit; the bubbles are misplaced
+
+> [Image #3] Here is another geyser pit where I can no longer see the geyser, the bubbles are in the southern area.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_SHOW_VENT_UNDER_ONE_METRE_BUBBLES_ON_IT, 2026-11-13, 11:14 AM PST, `ledger:OWNER:1794597263556572972:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-11-13: a geyser heats pit water only when it lies beneath that water
+
+> Appears that any Pit water within the radius of a Geyser becomes a hot tub. [Image #6] I had intended that the Geyser must itself be beneath the pit water itself, not just adjacent as shown here. There's no way for the heat to get from the hole into the pit water in this configuration.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_RESTRICT_HEAT_TO_GEYSER_BENEATH_PIT_WATER_ONLY, 2026-11-13, 11:14 AM PST, `ledger:OWNER:1794597245450573996:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-11-13: hot tub geyser, bubbles and dark blue square sit in three places
+
+About: His remark on a walk of the geyser hot tub scene.
+
+> It is located in an existing lake interestingly, and the geyser itself is outside the hot tub dark blue region. Not sure about that. [Image #1] you can see the dark geyser beneath, the bubbles north of that, and the hot tub dark blue square north of that too.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_ALIGN_HOT_TUB_VENT_BUBBLES_AND_WATER_SQUARE, 2026-11-13, 11:13 AM PST, `ledger:OWNER:1794597225130301891:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-11-12: an unwelcome dark square around the geyser in a pit
+
+> In geyser_pit.png you can see a strange darker square around the geyser image that isn't welcome.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_REMOVE_DARK_SQUARE_AROUND_SUNK_GEYSER_UNWELCOME_BOX, 2026-11-12, 8:54 PM PST, `ledger:OWNER:1794545666455636764:ownerSaid`; also in `digging_water_and_pits.md`, `art_and_look.md`
+
+### 2026-11-12: a soak at the geyser gives the small hot spring mood
+
+Asked: A "memory" is a timed entry in a pawn's mood list. On top of the recreation, comfort and healing benefits above, should a soak also give a mood bonus?
+
+> He picked: Vanilla's small bonus
+
+The option "Vanilla's small bonus" said: Why: it should show in the mood list like a real hot spring. Uses the Odyssey expansion's own hot-spring memory: +2 mood for about 2.4 hours. Buys: familiar, nothing new to balance. Costs: small enough that some players will not notice it. Recommended as the safe default; a setting can raise it.
+
+a card answer, 2026-11-12, 7:51 PM PST, `toolu_014VZH3ekTWzgwED8qx12sWq#3`; also in `digging_water_and_pits.md`
+
+### 2026-11-12: a generator in a dry pit caps the sunken geyser
+
+Asked: A geothermal generator is vanilla's power plant that sits on a steam geyser and stops it spraying. What should happen when the geyser has been sunk into a pit?
+
+> He picked: Allowed in a dry pit; caps it
+
+The option "Allowed in a dry pit; caps it" said: Why: keeps vanilla's rule that the generator takes the steam. Built on the dry pit floor it makes power, but then no bubbles and no tub even if the pit is filled later. Buys: a clear power-or-tub choice. Costs: one small rule change so it can stand on a dug floor. Recommended as the least surprising.
+
+a card answer, 2026-11-12, 7:51 PM PST, `toolu_014VZH3ekTWzgwED8qx12sWq#2`; also in `digging_water_and_pits.md`
+
+### 2026-11-12: pawns bathe in tar, oil, blood and slime, each at a cost
+
+Asked: Thu Nov 12, 7:45 PM PST. Geyser in a pit, your ruling tonight: the geyser sinks to the pit floor, a filled pit bubbles over it, and pawns nearby use it as a hot tub. The design is written; every liquid will bubble in its own colour. I read "the Hot Springs mod" as Standalone Hot Spring (the one built on a steam geyser; a guess, about 85%): soaking is meditative recreation for up to 6, comfortable in extreme cold or heat, faster healing and blood filtration for about a day after, rest while soaking. First choice: which liquids can pawns actually bathe in?
+
+> He picked: Water plus harmless liquids
+
+The option "Water plus harmless liquids" said: Why: strange stories, like a tar bath. Tar, oil, blood and slimes are bathable, each with a cost (filth, slipping, a mood hit for blood). Buys: more fun. Costs: a designed and tested downside per liquid, and fuel next to a geyser raises fire questions.
+
+a card answer, 2026-11-12, 7:51 PM PST, `toolu_014VZH3ekTWzgwED8qx12sWq#1`; also in `digging_water_and_pits.md`
+
+### 2026-11-12: a geyser sinks into the pit and bubbles as a hot tub
+
+> Digging a pit on a Geyser allows the Geyser to descend to the bottom of the pit (it remains and descends). Filling the pit with water or any fluid still works and generates distinctive bubbles where the geyser is. When pawns are near those bubbles, they will treat it like a hot tub and gain benefits like the Hot Springs mod currently supports (see mod).
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_SINK_GEYSER_INTO_PIT_BUBBLING_HOT_TUB, 2026-11-12, 6:56 PM PST, `ledger:OWNER:1794538579652924494:ownerSaid`; also in `digging_water_and_pits.md`
+
+### 2026-10-22: the deadlife vents are dropped
+
+> Deadlife vents: drop, harmless port, or port as-is? -> Drop them
+
+as the ledger recorded it, on the ticket VEE_DEADLIFE_VENTS_ASK_ZOMBIES_AGAIN, 2026-10-22, 10:00 PM PST, `ledger:OWNER:1792731621384636100:byCard`; also in `the_world.md`
+
+### 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
+
+> The closer the players get to any mountain ranges or overt vulcanism, the more frequently they encounter steam geysers. They are NOT uniformly distributed around the planet. They should radially decay away from mountains until they stop completely before you get to the terminator. We also need to think about the different other vent types out there and where they go... that's a whole review for the worldmap, make a ticket for all vapor/smoke/gas emitters on the map
+
+as the ledger recorded it, on the ticket VAPOR_EMITTER_PLACEMENT_1, 2026-09-06, 5:20 PM PST, `ledger:events:2026-09-07T00:20:23Z@5327:ownerSaid`; also in `the_world.md`

@@ -1,0 +1,289 @@
+# His own words: The Scald, the boiling sea
+
+35 messages and card answers of the user, letter for letter, the newest first. `../biome_the_scald.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 45: 2026-12-23: what the shore of each sea holds
+- line 53: 2026-11-22: the underwater river comes to the Twilight first, other seas later
+- line 63: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
+- line 69: 2026-11-21: hot water scalds anywhere; the Scald is no exception
+- line 79: 2026-11-20: keep the steam clock on the Scald's beach, not the hot water
+- line 89: 2026-11-20: the Scald's signature is the herd, not the vent cycle
+- line 99: 2026-11-20: rivers under every ocean, and each sea gets its own special
+- line 107: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+- line 113: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
+- line 119: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
+- line 125: 2026-11-01: Bubbles belong to the underwater experience
+- line 133: 2026-11-01: Alien macro life does live in the boil of the Scald
+- line 139: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+- line 145: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 153: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+- line 159: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
+- line 165: 2026-10-22: the Scald must be where it originally was
+- line 171: 2026-10-20: the Scald is the boiling kettle where every river starts
+- line 177: 2026-09-27: the dead sarlacc's guts can blow up the lake
+- line 185: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 191: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+- line 199: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 205: 2026-09-25: the name Crowncarpet
+- line 213: 2026-09-25: dormant droids lie on the sea floor, not in the ship
+- line 221: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
+- line 229: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
+- line 235: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
+- line 241: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+- line 247: 2026-09-25: the shulla vanishes and flickers as he zooms
+- line 253: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+- line 259: 2026-09-25: Scald art must be lush, with a few variants for each item
+- line 265: 2026-09-11: diving gets its interaction and its first content now
+- line 271: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+- line 277: 2026-09-07: the dark tower in the volcanic lake near the Scald
+- line 283: date not recorded: the Spire is a thin black needle above the Scald
+
+### 2026-12-23: what the shore of each sea holds
+
+About: His picks for the shores: at the Scald the steam sets the clock and the pools are the prize; at the Twilight Sea the wind brings gifts and the tide glows; at the Grey Sea salt grows on everything and the domes hold things; the Chill keeps its pump and its listener.
+
+> (the steam sets the clock; the pools are the prize); the Twilight shore
+
+as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.0`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`, `biome_the_chill.md`
+
+### 2026-11-22: the underwater river comes to the Twilight first, other seas later
+
+Asked: You ruled that underwater rivers are commonplace in all four seas and are no sea's signature. The river is a channel on the sea floor whose current carries a worker away to a low point, where friends must fetch them out. It is built and works only on the Twilight floor today. Each other sea (Grey Sea, Chill, Scald) needs a small code change, its own river look, and a proof in the game on a sea floor the ship cannot yet reach. 0.1.0 is a biome's first version; 0.2.0 is the next. Which version brings the river to the other three seas?
+
+> He picked: Twilight now, others 0.2.0
+
+The option "Twilight now, others 0.2.0" said: Keeps the first version smallest without throwing away built work: the river is shown and proven once, where it exists. Costs: for one version, three seas lack something you called commonplace.
+
+a card answer, 2026-11-22, 2:19 AM PST, `toolu_01Se1pmtzUd9DE6fpDUuba8i#2`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`, `biome_the_chill.md`
+
+### 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
+
+> For example, if for some reason we put the Rot near the Scald, I would expect the Direct overhead sun to mercilessly overheat characters, burn out the fungus mats on the ground, and the plants would likely all die due to their intolerance of the ambient local heat. But all the mechanics would remain on, just a very different outcome.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_RULE_MECHANICS_ARE_UNIVERSAL_THE_BIOME_ONLY_SHOWCASES, 2026-11-21, 2:37 PM PST, `ledger:OWNER:1795300638034984707:ownerSaid`; also in `biome_the_rot.md`, `the_world.md`
+
+### 2026-11-21: hot water scalds anywhere; the Scald is no exception
+
+Asked: The Scald is the hot-spring biome. Today it is our one written heat exception: it keeps its own steam clock, and its water harms faster than its steam. Every other biome uses one sun-heat rule. Under 'conditions, never the place', is the Scald's hot water still an exception?
+
+> He picked: Physics: hot water scalds anywhere
+
+The option "Physics: hot water scalds anywhere" said: Why: the harm comes from the water's heat, not the map. Any water that hot, on any map, harms the same way; the Scald is simply where it is common. Buys a rule with no exception. Costs a rewrite of the Scald's clock at its next version. Recommended: it removes the last named exception.
+
+a card answer, 2026-11-21, 2:35 PM PST, `toolu_01Gc3BU1eEi8HJYX4cSR2bo8#3`; also in `the_world.md`
+
+### 2026-11-20: keep the steam clock on the Scald's beach, not the hot water
+
+Asked: The Scald's beach has a 'steam clock': a timer that harms anyone in the steam without heat armour, already built. Two of your acts disagree. On 2026-10-19 you ruled one kind of heat, calling steam heat "Hotter air on the thermometer". But on 2026-09-25 you asked for steam "deadly without protective gear", and on 2026-11-06, after the one-heat ruling, you tuned a coat against the steam. Only keep or remove exist here. Is the steam clock still wanted on the beach?
+
+> (1) yes keep the clock, AND it should be even worse in the Scald water itself (hot water is not the same as hot air... but why did you go down there without protection anyway?
+
+The option "Yes: keep the clock" said: Why: steam stays "deadly without protective gear". Buys: it is built, and ordinary heat armour already protects against it. Costs: one exception to your one-kind-of-heat ruling. Recommended: your newest act, the coat tuning, assumes the clock exists.
+
+a card answer, 2026-11-20, 6:02 AM PST, `toolu_01Qw6TfrinX9HsWrp2U1b97U#4`
+
+### 2026-11-20: the Scald's signature is the herd, not the vent cycle
+
+Asked: This question counts only if each sea gets its own signature. The Scald is the hot sea. Your answers of 2026-11-10 left two candidates, and a stop is sure to see both. The 'herd' is grazing animals that bare the pigment mat, a job of following behind them to gather it, and a trample with a warning. The 'vent cycle' is vents that discharge on a rhythm, with sail creatures gathering as the warning, so the crew can time work and retreat. Which is the Scald's own signature?
+
+> He picked: The herd
+
+The option "The herd" said: Why: it ties straight to the Scald's unique take-away, the pigment mat gathered behind the herd. Buys: the signature and the reason to visit are one thing. Costs: the vent cycle becomes plain land behaviour, with less to learn.
+
+a card answer, 2026-11-20, 6:02 AM PST, `toolu_01Qw6TfrinX9HsWrp2U1b97U#2`
+
+### 2026-11-20: rivers under every ocean, and each sea gets its own special
+
+Asked: Second and last card: the seas, then two open questions. The four seas (Twilight, Grey Sea, Chill, Scald) are one mod. On 2026-11-17 you approved ONE signature for the whole mod: the Twilight Sea's river (bank, current, surge, sink). Two days later your first-version rule asked for a signature "a normal stop must see". A stop at the Grey Sea, the Chill or the Scald never sees the Twilight's river. So the two rulings disagree for those three seas, and there are only these two readings. How many signatures does the four-sea mod get?
+
+> Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special. Perhaps the Twilight should be the falling shards of the ocean's colorful cover
+
+a card answer, 2026-11-20, 6:02 AM PST, `toolu_01Qw6TfrinX9HsWrp2U1b97U#1`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`, `biome_the_chill.md`
+
+### 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+
+> The Scald sea floor: Worth visiting -> 1, A thriving world inside the heat; Vent warning -> 3, Prepared crews finish a short job; Ship stay -> 1, A useful working visit
+
+as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:55 PM PST, `ledger:OWNER:1794380121352613442:byCard`; also in `the_ship.md`
+
+### 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
+
+> Royal Rind coat vs. the Scald's steam: what should the rind coat do against steam? → Near-immune: tiny floor
+
+as the ledger recorded it, on the ticket RINDCOAT_TUNE_NEAR_IMMUNE_AFTER_ALL, 2026-11-05, 10:15 PM PST, `ledger:OWNER:1793945758194963699:byCard`; also in `technology_and_arms.md`
+
+### 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
+
+> Walker surfacing event: keep as beach sighting plus the pawn appears at the deep-water edge for a while, leaves unless harassed
+
+as the ledger recorded it, on the ticket SCALD_WALKER_BUILD_PAWN_AT_DEEP_EDGE, 2026-11-01, 8:16 AM PST, `ledger:OWNER:1793549802587369082:byCard`; also in `creatures.md`
+
+### 2026-11-01: Bubbles belong to the underwater experience
+
+About: The ticket is about the seafloor under the boiling water of the Scald.
+
+> File the bubble design too for underwater experience.
+
+as the ledger recorded it, on the ticket SCALD_SEAFLOOR_BUBBLES_DESIGN_UNDER_BOIL, 2026-11-01, 6:08 AM PST, `ledger:OWNER:1793542117117823236:ownerSaid`
+
+### 2026-11-01: Alien macro life does live in the boil of the Scald
+
+> The no macro-life in the boil itself is wrong. There is now alien macro life down there
+
+as the ledger recorded it, on the ticket SCALD_DOCS_CORRECT_MACRO_LIFE_BAN_WITHDRAWN, 2026-11-01, 6:08 AM PST, `ledger:OWNER:1793542109152930619:ownerSaid`; also in `creatures.md`
+
+### 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+
+> There's no "on the surface of the Scald." ... "on the seafloor" experiences where bubbles would be appropriate (you're under boiling water), or on the beach next to the Scald.
+
+as the ledger recorded it, on the ticket SCALD_WEATHER_AUDIT_NOBODY_STANDS_ON_BOIL, 2026-11-01, 6:03 AM PST, `ledger:OWNER:1793541807035921549:ownerSaid`; also in `weather_and_moving_sand.md`
+
+### 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+
+About: He was choosing how the seas look on the world map.
+
+> Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.
+
+as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_grey_sea.md`
+
+### 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+
+> Which Scald map carries the steam lock and Scald weather? → Surface map only
+
+as the ledger recorded it, on the ticket SCALD_MECHANICS_1, 2026-10-23, 3:31 AM PST, `ledger:OWNER:1792751486266773249:byCard`; also in `weather_and_moving_sand.md`
+
+### 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
+
+> Scald placement: move tiles to arc 0-30, warm them, or amend the sheet? -> after investigation: leave tiles at ~35 deg, fix sheet and temperature (owner: yes)
+
+as the ledger recorded it, on the ticket SCALD_PLACEMENT_DECIDE_ARC_OR_THERMOMETER, 2026-10-22, 9:48 PM PST, `ledger:OWNER:1792730909330421318:byCard`; also in `the_world.md`
+
+### 2026-10-22: the Scald must be where it originally was
+
+> Yes of course the Scald must be where it originally was.
+
+as the ledger recorded it, on the ticket SCALD_PLACEMENT_DECIDE_ARC_OR_THERMOMETER, 2026-10-22, 9:34 PM PST, `ledger:OWNER:1792730090290997475:ownerSaid`; also in `the_world.md`
+
+### 2026-10-20: the Scald is the boiling kettle where every river starts
+
+> The kettle at the centre of the world: every river starts here, boiling. Life here is cooked and proud of it.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/WORDS:11.0`
+
+### 2026-09-27: the dead sarlacc's guts can blow up the lake
+
+About: Said of the guts of the dead sarlacc. A design page quotes it as his; the ledger has no record of it.
+
+> can be carried there to trigger a massive explosion with the lake
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:CampaignQuests/WORDS:77.0`; also in `creatures.md`, `the_road_to_the_war_lab.md`
+
+### 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+
+> Actually attacking light makes more sense in the Grey and Scald (dark on the bottom) than it does on the beautiful lighted Twilight floor with lots of lighted everything.
+
+as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8:14 PM PST, `ledger:OWNER:2026-09-27T03:14:04Z@85:ownerSaid`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`
+
+### 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+
+About: The ticket is the dive maps of the seas.
+
+> There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space suits are well known. Locals make their own. Vary them along that axis. Cheap tier, moderate tier, then delux set (all the way to space).
+
+as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 4:47 PM PST, `ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid`; also in `technology_and_arms.md`, `faces_hair_and_clothes.md`
+
+### 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+
+> bottom walkers: The Mighty Vu'uul. The glowing swirl: Ullium. The guardians: Askirath. The scalding swarm: Feen.
+
+as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 4:34 PM PST, `ledger:OWNER:2026-09-25T23:34:07Z@54:ownerSaid`; also in `creatures.md`, `voice_of_the_texts.md`
+
+### 2026-09-25: the name Crowncarpet
+
+About: The ticket is the glowing pigment Deepfire; which thing he names is not recorded here.
+
+> Crowncarpet
+
+as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 4:19 PM PST, `ledger:OWNER:2026-09-25T23:19:48Z@53:ownerSaid`; also in `voice_of_the_texts.md`
+
+### 2026-09-25: dormant droids lie on the sea floor, not in the ship
+
+About: The ticket is the dive maps of the seas.
+
+> The dormant droids are a great idea, but it's just on the sea floor, NOT in the ship.
+
+as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 3:41 PM PST, `ledger:OWNER:2026-09-25T22:41:50Z@50:ownerSaid`; also in `droids.md`
+
+### 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
+
+About: The ticket is the dive maps of the seas.
+
+> I love the idea of a crashed ancient Rakatan vessel, encrusted in minerals, with a few goodies still left.
+
+as the ledger recorded it, on the ticket SEA_DIVE_MAPS_BUILD_1, 2026-09-25, 3:27 PM PST, `ledger:OWNER:2026-09-25T22:27:26Z@49:ownerSaid`; also in `deep_history.md`
+
+### 2026-09-25: the glowing pigment is its own mod, which the Scald needs
+
+> It's its own RimMandrake mod: LuminousPigment. Required by the Scald mod.
+
+as the ledger recorded it, on the ticket DEEPFIRE_PIGMENT_MOD_1, 2026-09-25, 2:32 PM PST, `ledger:OWNER:2026-09-25T21:32:38Z@39:ownerSaid`; also in `art_and_look.md`
+
+### 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
+
+> What do you want me to say about (2)? Yes, they look a bit odd. Are you saying you can fix that? If so yes, you should to better match the sprite that's generating it. There is a difference in the margin vs shallow, though it's faint. Anything else we could do to make the boiling Scald water look a little more... boiling? Perhaps some rippling animation from bubles emerging from the surface? I notice that when people walk through the water they emit little ripples of disturbance, so perhaps we could just trigger those all over with a little bubble animation? Or just the disturbances themselves would be welcome to show how agitated the water is. That could be used to distinguish margin vs shallow vs deep as well: margin is calm, shallow has a bit of agitation, and deep has constant agitation.
+
+as the ledger recorded it, on the ticket SCALD_WATER_AGITATION_FLECKS_1, 2026-09-25, 12:16 PM PST, `ledger:OWNER:2026-09-25T19:16:03Z@36:ownerSaid`; also in `art_and_look.md`
+
+### 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+
+> Industrial research for a boil-suit, but advanced vacsuit-types should be able to handle it too. And then there's the Royal Rind from the fruit of the great Bole.
+
+as the ledger recorded it, on the ticket SCALD_STEAM_WEATHER_DESIGN_1, 2026-09-25, 10:32 AM PST, `ledger:OWNER:2026-09-25T17:32:00Z@33:ownerSaid`; also in `technology_and_arms.md`, `faces_hair_and_clothes.md`
+
+### 2026-09-25: the shulla vanishes and flickers as he zooms
+
+> I clicked on the Shulla live (screenshot, check both dirs) and its graphic totally disappeared. Appears to flicker in and out as I zoom in and out.
+
+as the ledger recorded it, on the ticket SHULLA_INVISIBLE_RENDER_1, 2026-09-25, 10:16 AM PST, `ledger:OWNER:2026-09-25T17:16:23Z@30:ownerSaid`; also in `creatures.md`
+
+### 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+
+> It's worth talking about how we can make the Scald steam weather really beautiful and interesting (and deadly without protective gear).
+
+as the ledger recorded it, on the ticket SCALD_STEAM_WEATHER_DESIGN_1, 2026-09-25, 10:16 AM PST, `ledger:OWNER:2026-09-25T17:16:22Z@29:ownerSaid`; also in `weather_and_moving_sand.md`
+
+### 2026-09-25: Scald art must be lush, with a few variants for each item
+
+> the art looks very simple compared to our other lucious high-res art. We should improve it. It would be superb for everything to have a few variants where possible too, so that the players have a superb experience in their stockpiles.
+
+as the ledger recorded it, on the ticket SCALD_ART_UPGRADE_WAVE_1, 2026-09-25, 10:16 AM PST, `ledger:OWNER:2026-09-25T17:16:22Z@28:ownerSaid`; also in `art_and_look.md`
+
+### 2026-09-11: diving gets its interaction and its first content now
+
+> Diving interaction, and make the diving mod v1 content now!!
+
+as the ledger recorded it, on the ticket SCALD_DIVING_MOD_1, 2026-09-11, 11:10 PM PST, `ledger:events:2026-09-12T06:10:01Z@7623:ownerSaid`
+
+### 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+
+> We did brief you with a coolant leak flowing into the scald. That has been retired. Rather the scald occurred and was built into the cathedral as a coolant access after the collapse of their civilization, while it still had some ability to modify and repair itself. An adaptation. But it is a river.
+
+as the ledger recorded it, on the ticket RUST_CATHEDRAL_SCALD_HISTORY_1, 2026-09-10, 9:22 AM PST, `ledger:events:2026-09-10T16:22:51Z@6961:ownerSaid`; also in `biome_rust_cathedral.md`, `deep_history.md`
+
+### 2026-09-07: the dark tower in the volcanic lake near the Scald
+
+> the nearby lab concept has been reborn as the dark tower that rises from the volcanic lake near the Scald. That was the ground-based high command of the Rakatan and has control systems for the Rust Cathedral in it as well as fierce defenses... as well as ocular warped assailants that have pressed their way inside. A different dungeon with similar theme.
+
+as the ledger recorded it, on the ticket SCALD_DARK_TOWER_1, 2026-09-07, 9:12 PM PST, `ledger:events:2026-09-08T04:12:26Z@5614:ownerSaid`; also in `the_story.md`, `deep_history.md`, `biome_rust_cathedral.md`
+
+### date not recorded: the Spire is a thin black needle above the Scald
+
+About: Said of the Spire.
+
+> The Spire, a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains. That's the local name for it.
+
+as a design page recorded it, date not recorded, `concept:SpireAndWarLab/WORDS:22.1`; also in `the_road_to_the_war_lab.md`

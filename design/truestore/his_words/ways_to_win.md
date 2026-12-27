@@ -1,6 +1,6 @@
 # His own words: The ways to win, and the ways off the planet
 
-3 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+4 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
 
@@ -31,3 +31,11 @@ The options that he saw: (1) Archon forbids it; (2) Yes, if the lab dies after; 
 > Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.
 
 a card answer, 2026-12-26, 7:52 PM PST, `toolu_01K2GZKnzc3VjmsV6jpchCbz#1`; also in `the_road_to_the_war_lab.md`
+
+### 2026-12-24: no text says where the gate leads
+
+About: His pick on whether an answer about the Gate is written down.
+
+> No answer exists anywhere
+
+as a design page recorded it, 2026-12-24, 12:00 PM PST, `concept:TheGate/ANSWERS:14.0`

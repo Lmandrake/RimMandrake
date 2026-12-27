@@ -1,0 +1,85 @@
+# His own words: The Grey Sea
+
+11 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-23: what the shore of each sea holds
+
+About: His picks for the shores: at the Scald the steam sets the clock and the pools are the prize; at the Twilight Sea the wind brings gifts and the tide glows; at the Grey Sea salt grows on everything and the domes hold things; the Chill keeps its pump and its listener.
+
+> (the steam sets the clock; the pools are the prize); the Twilight shore
+
+as a design page recorded it, 2026-12-23, 12:00 PM PST, `concept:TerminalBiomes/ANSWERS:8.0`; also in `biome_the_scald.md`, `biome_twilight_sea.md`, `biome_the_chill.md`
+
+### 2026-11-22: the underwater river comes to the Twilight first, other seas later
+
+Asked: You ruled that underwater rivers are commonplace in all four seas and are no sea's signature. The river is a channel on the sea floor whose current carries a worker away to a low point, where friends must fetch them out. It is built and works only on the Twilight floor today. Each other sea (Grey Sea, Chill, Scald) needs a small code change, its own river look, and a proof in the game on a sea floor the ship cannot yet reach. 0.1.0 is a biome's first version; 0.2.0 is the next. Which version brings the river to the other three seas?
+
+> He picked: Twilight now, others 0.2.0
+
+The option "Twilight now, others 0.2.0" said: Keeps the first version smallest without throwing away built work: the river is shown and proven once, where it exists. Costs: for one version, three seas lack something you called commonplace.
+
+a card answer, 2026-11-22, 2:19 AM PST, `toolu_01Se1pmtzUd9DE6fpDUuba8i#2`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_the_scald.md`
+
+### 2026-11-20: rivers under every ocean, and each sea gets its own special
+
+Asked: Second and last card: the seas, then two open questions. The four seas (Twilight, Grey Sea, Chill, Scald) are one mod. On 2026-11-17 you approved ONE signature for the whole mod: the Twilight Sea's river (bank, current, surge, sink). Two days later your first-version rule asked for a signature "a normal stop must see". A stop at the Grey Sea, the Chill or the Scald never sees the Twilight's river. So the two rulings disagree for those three seas, and there are only these two readings. How many signatures does the four-sea mod get?
+
+> Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special. Perhaps the Twilight should be the falling shards of the ocean's colorful cover
+
+a card answer, 2026-11-20, 6:02 AM PST, `toolu_01Qw6TfrinX9HsWrp2U1b97U#1`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_the_scald.md`
+
+### 2026-11-01: Seas have a sea floor and a beach, never a surface place
+
+About: He had just ruled the same for the Scald.
+
+> Please perform the same modification to The Chill, the Twilight Sea, and the Grey Sea. You are either on their sea floor, or you are on their beach. There is no 'on their surface' location.
+
+as the ledger recorded it, on the ticket CHILL_SURFACE_SITTING_1, 2026-11-01, 6:24 AM PST, `ledger:OWNER:1793543088250924824:ownerSaid`; also in `biome_the_chill.md`, `biome_twilight_sea.md`, `the_world.md`
+
+### 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+
+About: He was choosing how the seas look on the world map.
+
+> Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.
+
+as the ledger recorded it, on the ticket WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP, 2026-10-24, 9:10 AM PST, `ledger:OWNER:1792858227619006201:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_chill.md`, `biome_the_scald.md`
+
+### 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
+
+> It looks and smells like it's dying. Yet in the crusted remains bold new life remains and emerges older than what dies.
+
+as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:TerminalBiomes/WORDS:10.0`
+
+### 2026-10-18: the brine crown's retraction is a picture only
+
+> brine crown retraction → picture only
+
+as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-10-18, 5:24 PM PST, `ledger:OWNER:1792369466608368498:byCard`
+
+### 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+
+> Yes. The grey sea should crystallize the hull, freeze doors shut. twilight drops sky panes on the ship that need to be cleared off.
+
+as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8:14 PM PST, `ledger:OWNER:2026-09-27T03:14:12Z@86:ownerSaid`; also in `biome_twilight_sea.md`, `the_ship.md`
+
+### 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+
+> Actually attacking light makes more sense in the Grey and Scald (dark on the bottom) than it does on the beautiful lighted Twilight floor with lots of lighted everything.
+
+as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8:14 PM PST, `ledger:OWNER:2026-09-27T03:14:04Z@85:ownerSaid`; also in `biome_twilight_sea.md`, `biome_the_scald.md`
+
+### 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
+
+About: The ticket is the brine elders of the Grey Sea.
+
+> ONLY grey sea, but there's one per grey sea tile
+
+as the ledger recorded it, on the ticket GREYSEA_BRINE_ELDERS_1, 2026-09-26, 12:09 PM PST, `ledger:OWNER:2026-09-26T19:09:27Z@82:ownerSaid`; also in `creatures.md`
+
+### 2026-09-26: there should be fish in the Grey Sea
+
+About: The ticket is the floor of the Grey Sea.
+
+> There should be fish
+
+as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-09-26, 10:20 AM PST, `ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid`

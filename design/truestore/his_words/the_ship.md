@@ -1,6 +1,71 @@
 # His own words: The ship: The Utinni, born Kolyska
 
-17 messages and card answers of the user, letter for letter, the newest first. `../the_ship.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+60 messages and card answers of the user, letter for letter, the newest first. `../the_ship.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 70: 2026-12-26: no ghosts aboard at all
+- line 80: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
+- line 90: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
+- line 100: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
+- line 110: 2026-12-26: great parts kept: the Shaping, the Silver Cast, the Heavy Hour
+- line 124: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
+- line 134: 2026-12-26: three great parts fit; more make the ship bigger
+- line 144: 2026-12-26: the Slow Room: a closed room where no time moves for anything
+- line 156: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
+- line 166: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
+- line 176: 2026-12-26: walker legs, party deck, magnet crane, second sandcrawler: none taken as great parts
+- line 186: 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
+- line 196: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 206: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 216: 2026-12-26: two kinds of great parts: modern ones taken, ancient ones earned and restored
+- line 226: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
+- line 236: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 246: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
+- line 252: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
+- line 258: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
+- line 264: 2026-11-24: a wire from the ship to the ground snaps at take-off
+- line 270: 2026-11-23: one gravship should carry every test, and break a ground wire
+- line 278: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
+- line 288: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
+- line 298: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
+- line 308: 2026-11-19: each cover slows the Empire's search one step, and covers add up
+- line 318: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+- line 324: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
+- line 332: 2026-11-18: every biome must be uniquely worth visiting for something
+- line 340: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
+- line 348: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome
+- line 358: 2026-11-18: the assumed stay lengths are the outer edge for each biome
+- line 366: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 372: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+- line 378: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+- line 386: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+- line 394: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
+- line 400: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
+- line 406: 2026-09-28: no downwind lee around the ship
+- line 412: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 418: 2026-09-26: it is ship or nothing
+- line 426: 2026-09-17: the gods clearly show anger when lights fall below the minimum
+- line 432: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
+- line 438: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
+- line 444: 2026-09-16: the ship's lights are dramatic, unmissable signals
+- line 450: 2026-09-16: a button lets the mod take over a light
+- line 458: 2026-09-16: landing is a moment of reset and contemplation
+- line 466: 2026-09-16: the mod of the lights also carries background sounds
+- line 474: 2026-09-16: the lights may go black with a small writhing
+- line 482: 2026-09-16: the gods act on raids directly, not through the lights
+- line 490: 2026-09-16: the lights speak by colour, motion, brightness and speed
+- line 498: 2026-09-16: other mods can hook the lights; players have settings
+- line 506: 2026-09-16: aboard the Utinni the gods change the lights, not players
+- line 514: 2026-09-16: patterns swirl over the lights that the player placed
+- line 522: 2026-09-16: the ship's lights are dramatic and impossible to miss
+- line 530: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+- line 536: 2026-09-12: he had to land blind under fog and crashed
+- line 542: 2026-09-12: the flying Utinni gets its own picture on the world map
+- line 548: 2026-08-29: a room where holograms of the gods give messages
+- line 556: date not recorded: the ship is restored, never scaled beyond the ship
 
 ### 2026-12-26: no ghosts aboard at all
 
@@ -177,3 +242,321 @@ The options that he saw: (1) They can try, the ship refuses it [Why: the choice 
 > (1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.
 
 a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#3`; also in `the_road_to_the_war_lab.md`, `nine_gods.md`
+
+### 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
+
+> Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST, 2026-11-26, 7:19 PM PST, `ledger:OWNER:1795749568058023416:ownerSaid`; also in `technology_and_arms.md`, `jawa_clan.md`
+
+### 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
+
+> There are no 'hull sockets,' they are just buildings that get installed on the gravship like any other.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST, 2026-11-26, 7:18 PM PST, `ledger:OWNER:1795749492693617246:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
+
+> introduce the concept that refurbishment requires Ancient Components, a truly scarce and valuable resource as well as the tech to do so (from the ship). At first manual refurbishing is all that's possible, but eventually the ship's auto-repair systems will turn back on that slowly repair ship structure and refurbish ever-larger machines onboard automatically.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST, 2026-11-26, 7:17 PM PST, `ledger:OWNER:1795749476635482102:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-11-24: a wire from the ship to the ground snaps at take-off
+
+> Yes, the wire should snap ship-to-ground. Of course it would.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_SNAP_SLACK_GROUND_CORD_AT_TAKEOFF_IT_COILS_TODAY, 2026-11-24, 12:58 AM PST, `ledger:OWNER:1795510680855123236:ownerSaid`; also in `cords_pipes_and_hoses.md`
+
+### 2026-11-23: one gravship should carry every test, and break a ground wire
+
+About: He was speaking of live tests that fly the gravship again and again.
+
+> That seems like one of those "can't we consolidate this into a single gravship test?" I'm very concerned that our tests are inefficient in many ways, including this one. Couldn't we just have a gravship with literally every single thing we want to test on it, then just fly it and show them all at once? Including a wire connected from gravship to ground and watch it break?
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_CENSUS_COSTLY_TEST_ACTS_REPEATED_HE_SAW_SHIP_FLY, 2026-11-23, 11:43 PM PST, `ledger:OWNER:1795506235597787063:ownerSaid`; also in `cords_pipes_and_hoses.md`
+
+### 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
+
+Asked: Your cover card counts full darkness as one step of hiding the ship from orbit, measured by the sun's angle, and says anything that lights the ship takes the dark away. Each step multiplies how long the ship can stay by about 1.4. The Rot is on the night side, so it is dark by the sun's angle, but its floor glows. It already has two steps: canopy and fog. Does the Rot's darkness count as a third hiding step?
+
+> He picked: It counts: three steps
+
+The option "It counts: three steps" said: Follows your card's measure, the sun's angle; the glow is on the ground under the caps, not the ship's own lights. Buys: one consistent rule. Costs: the Rot becomes one of the best hideouts on land, about 2.7 times the open-ground wait (my arithmetic, ~80% sure).
+
+a card answer, 2026-11-22, 2:24 AM PST, `toolu_01PR8nLCn5np5qzhnweZtmjH#3`; also in `biome_the_rot.md`
+
+### 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
+
+Asked: Contagion is the spore biome; its main danger is the Bloom settling on anyone in the open. The ship's 'particulate screen' is a light shield. Your 2026-09-02 words say the screen handles spores "completely". The shield design document, not your words, adds that it protects "the ship and a bubble around it". As built, a crew member standing beside the ship under a raised screen still takes the Bloom. Only yes and no exist here. Does a raised screen protect crew standing inside its bubble?
+
+> He picked: Yes: inside the bubble too
+
+The option "Yes: inside the bubble too" said: Why: it makes the screen worth raising and gives the crew a safe yard by the ramp. Buys: the trip away from the ship becomes the whole risk, a clear rule. Costs: a code change to a built default, and anyone who stays by the ramp is never in danger.
+
+a card answer, 2026-11-20, 6:02 AM PST, `toolu_01Qw6TfrinX9HsWrp2U1b97U#3`; also in `biome_contagion.md`
+
+### 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
+
+Asked: Biome question 4 of 5. Before 2026-11-18, review cards offered about twenty ideas where a biome acts on the landed ship: roots that split a doorframe, a tentacle that holds a hull edge, a mould film that rides the hull to the next landing. You said no to about six in typed words, for example 'No, we dont need a downwind lee around the ship.' About fourteen were passed over with no words. Then you put hull wear into the first version and said to keep old version decisions 'a LITTLE open'. One precedent: you passed over the Greentide's hull rasp on 2026-10-02, then said yes to it by name on 2026-11-18. What should happen to the ship ideas you turned down before the ship lens?
+
+> He picked: They stay turned down
+
+The option "They stay turned down" said: Why: a decision is a decision. Buys: no work now, and you can bring any one back by name. Costs: a good idea stays down unless you happen to remember it.
+
+a card answer, 2026-11-19, 11:20 PM PST, `toolu_01QjpgLSQMm1u2SHmPn4nvxM#4`; also in `biomes_overview.md`
+
+### 2026-11-19: each cover slows the Empire's search one step, and covers add up
+
+Asked: Biome question 1 of 5. After each landing the Empire searches for the ship from orbit, up a ladder: probe droid, scouts, strike team. The game has five levels of how hidden a crew is; one level more makes each wait about 1.4 times longer. On 2026-11-18 you ruled that canopy, steam and fog each slow the search one step, and that the Abyss's Dark and the sea floor are 'VERY concealed. But nowhere pauses it indefinitely.' Two things are open: what ordinary full darkness is worth on the side where the sun never rises, and whether two kinds of cover add up. I then apply one reading to every case: cover is what is on the tile at that moment. Which cover scale do you want?
+
+> He picked: One step each, they add up
+
+The option "One step each, they add up" said: Why: each place earns what it has. Full dark is one step, like fog; canopy, steam, fog and rock walls one step each, added. Buys: where you land is a real choice everywhere. Costs: the plain night side is only a little safer than day; a stop there runs about six weeks. Recommended: it keeps your 'no biome a free hideout'.
+
+a card answer, 2026-11-19, 11:20 PM PST, `toolu_01QjpgLSQMm1u2SHmPn4nvxM#1`; also in `biomes_overview.md`, `factions.md`
+
+### 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+
+> Ok, Wrecked Machines it is. It has a generic possible implementation and then the Utinni-specific weaving it into the god-ship concept. First decision would be whether we even bother with the generic version. I suspect it's a good, strong concept save for the much larger lift in terms of art generation, but we're pretty good at that. Then the Utinni specialization would bring in the holy aspects of repairing the work. Could even be extended to ship components and things. Needs a LOT of work using our modern Design passes of course, we didn't have anything like that before.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST, 2026-11-19, 8:44 AM PST, `ledger:OWNER:1795106694655684530:ownerSaid`; also in `technology_and_arms.md`, `nine_gods.md`
+
+### 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
+
+About: He was speaking of the Empire's search from orbit for the ship.
+
+> Going under the ocean is like the Dark... VERY concealed. But nowhere pauses it indefinitely.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_ENACT_SEARCH_NEVER_PAUSES_SEA_FLOOR_VERY_CONCEALED, 2026-11-18, 4:09 PM PST, `ledger:OWNER:1795046974982606248:ownerSaid`; also in `factions.md`, `biomes_overview.md`
+
+### 2026-11-18: every biome must be uniquely worth visiting for something
+
+About: He was answering what counts as full dark when the landed ship hides from the Empire's search.
+
+> You can measure what counts as full dark (not supernatural dark like the Abyss, just dark) using the Tidally locked planet + canonical map of course. But maybe you're referring to how hidden something is, not just how night-time it is? You raise a good point though. We should force each biome to be worth it to uniquely visit it for SOMETHING, or some will just kind of suck compared to others... something to keep in mind.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_GROUP_BIOME_QUESTIONS_BY_THEME_FOR_ONE_SITTING, 2026-11-18, 4:02 PM PST, `ledger:OWNER:1795046570358002786:ownerSaid`; also in `biomes_overview.md`, `the_world.md`
+
+### 2026-11-18: biomes wear on the ship's hull already in 0.1.0
+
+Asked: Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?
+
+> Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.
+
+a card answer, 2026-11-18, 3:15 PM PST, `toolu_01WvsQ9uYect4NZkqnuASgvp#4`; also in `biomes_overview.md`
+
+### 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome
+
+Asked: The same question came up in all three pilot biomes: does natural cover hide the landed ship from the Empire's search from orbit? Your 2026-08-05 ruling pauses the orbital clock on dark or covered tiles, but only the Abyss (permanent dark) is on the built list. Jungle canopy, steam and fog do not count today. What should count as cover?
+
+> He picked: Partial cover, by biome
+
+The option "Partial cover, by biome" said: Why: makes where you land a real choice without making any biome a free hideout. Canopy, steam and fog slow the search by one step; full dark still pauses it. Costs a small build per covered biome and one more thing each design must state. Recommended: it answers your 'what helps them stay and hide' question in every biome.
+
+a card answer, 2026-11-18, 3:15 PM PST, `toolu_01WvsQ9uYect4NZkqnuASgvp#2`; also in `biomes_overview.md`, `factions.md`
+
+### 2026-11-18: the assumed stay lengths are the outer edge for each biome
+
+Asked: How long should a biome design assume the ship stays? The pursuit documents give a probe droid 5 to 8 days after landing, then scouts, a strike team, a cordon, an assault and a bombardment; a loud crew halves each wait and a hidden one doubles it. No document states a stop's length. The pilot assumed about a week free, a first fight in week two or three, and nothing past a month. What should the other twenty be designed for?
+
+> The numbers you're generating are likely the outer edge allowable for each biome, and that's just fine. Go with that.
+
+a card answer, 2026-11-18, 3:15 PM PST, `toolu_01WvsQ9uYect4NZkqnuASgvp#1`; also in `biomes_overview.md`
+
+### 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+
+> PLEASE see them through the lens of Utinni. We're not optimizing these things for long-term play in a normal Rimworld game. They are going to be visited by a huge ship on the run descending from the sky crewed by hilarious, bizarre Jawa way in over their head. ESPECIALLY for 0.1.0 and even 0.2.0 this should be the overriding priority. And that ship is LEAVING soon... it has to. They are Empire-pursued by scenario design, so anything that takes seasons to observe will simply be missed. We need to FIX THE ONES WE HAVE. That even includes the old definition docs we originally wrote for the biomes. Let's rewrite them all and let git be provenance. I would say keep the DROP/1/2 decision a LITTLE open.
+
+as the ledger recorded it, on the ticket RIMMANDRAKE_REWRITE_BIOME_DESIGNS_UTINNI_LENS_SHIP_LEAVES_SOON, 2026-11-18, 2:21 PM PST, `ledger:OWNER:1795040517444137312:ownerSaid`; also in `biomes_overview.md`, `jawa_clan.md`, `the_story.md`
+
+### 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+
+> The Scald sea floor: Worth visiting -> 1, A thriving world inside the heat; Vent warning -> 3, Prepared crews finish a short job; Ship stay -> 1, A useful working visit
+
+as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 10:55 PM PST, `ledger:OWNER:1794380121352613442:byCard`; also in `biome_the_scald.md`
+
+### 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+
+About: He was answering cards on the light patterns of the gods in AtmosphericBase.
+
+> god-patterns cards 2026-10-23: Nine only on Utinni gravships (lore; off-Utinni = neutral player-selectable patterns, no gods); Sh'kaar stays visibly gold, Rekko bronze; Full is Full for dark gods, Gentle keeps floor; boundary = authored canon pairings, leader's shape elsewhere
+
+as the ledger recorded it, on the ticket ATMOSPHERIC_BASE_BUILD_PROGRAM_1, 2026-10-23, 9:43 PM PST, `ledger:OWNER:1792817025990070835:byCard`; also in `nine_gods.md`, `art_and_look.md`
+
+### 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+
+About: He was answering cards on AtmosphericBase, the mod of coloured light patterns.
+
+> AtmosphericBase review cards 2026-10-23: install=settings button hand-over-all; territory=per-god patterns, player settings off Utinni; palette=widen; drawn layer=embers+Narrator only; white=one reserved token; hand-switched-off lamp=silent; order=live first then engine B then Phase 5; hear lines=playtest notes; external edit=release (angers gods aboard Utinni); reload=restart gently
+
+as the ledger recorded it, on the ticket ATMOSPHERIC_BASE_BUILD_PROGRAM_1, 2026-10-23, 9:15 PM PST, `ledger:OWNER:1792815316954720401:byCard`; also in `nine_gods.md`, `art_and_look.md`
+
+### 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
+
+> Make it work anywhere but it not naturally occurs in the rot. Can be installed on the gravship to help with heating in cold places as a reward. Needs food. Would grow in other biomes if tended with food. Rot doesn't require feeding due to sharing lore.
+
+as the ledger recorded it, on the ticket ROT_WARM_MAT_BUILD_WORKS_FOR_FOOD, 2026-10-22, 10:49 AM PST, `ledger:OWNER:1792691344764566303:ownerSaid`; also in `biome_the_rot.md`
+
+### 2026-10-22: everything that can stand on a gravship must turn when the ship turns
+
+> the player should defintely be able to rotate Reels or they can't go on a gravship. All art installable on a gravship MUST be able to rotate when the ship does. File a ticket at this time to scan through all objects we've created to ensure they can be rotated as per the needs of a Gravship, then based on the results ticket out Foundry items to fix anything wrong. Foundry does the scan too.
+
+as the ledger recorded it, on the ticket GRAVSHIP_ROTATION_AUDIT_EVERY_BUILDING_TURNS, 2026-10-22, 12:25 AM PST, `ledger:OWNER:1792653952581772344:ownerSaid`; also in `art_and_look.md`, `cords_pipes_and_hoses.md`
+
+### 2026-09-28: no downwind lee around the ship
+
+> No, we dont need a downwind lee around the ship.
+
+as a design page recorded it, 2026-09-28, 1:00 PM PST, `concept:LeaningScrub/WORDS:14.0`; also in `biome_leaning_scrub.md`
+
+### 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+
+> Yes. The grey sea should crystallize the hull, freeze doors shut. twilight drops sky panes on the ship that need to be cleared off.
+
+as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8:14 PM PST, `ledger:OWNER:2026-09-27T03:14:12Z@86:ownerSaid`; also in `biome_grey_sea.md`, `biome_twilight_sea.md`
+
+### 2026-09-26: it is ship or nothing
+
+About: It stands on the design page about the first landing; the question is not recorded here.
+
+> It's ship or nothing.
+
+as a design page recorded it, 2026-09-26, 1:00 PM PST, `concept:FirstLanding/WORDS:10.0`; also in `the_story.md`
+
+### 2026-09-17: the gods clearly show anger when lights fall below the minimum
+
+> we will be manually adding more lights to the ship, and removing lights below this minimum level makes the gods angry and they clearly indicate so... so this is not a major threat to track for the mod, it's handled in-game
+
+as the ledger recorded it, on the ticket ATMOSPHERIC_BASE_CANVAS_1, 2026-09-17, 7:57 AM PST, `ledger:events:2026-09-17T14:57:51Z@8683:ownerSaid`; also in `nine_gods.md`
+
+### 2026-09-17: the gods hate blackouts and appear as holograms that need no power
+
+> The blackout IS the thing referred to. The gods REALLY don't like blackouts. Fix that right now! It becomes absolutely witnessed and referencable once resolved. And the gods will also be holograms that work by themselves, without power.
+
+as the ledger recorded it, on the ticket ATMOSPHERIC_BASE_LAW_CONFLICTS_1, 2026-09-17, 4:56 AM PST, `ledger:events:2026-09-17T11:56:22Z@8668:ownerSaid`; also in `nine_gods.md`
+
+### 2026-09-17: the ship's lights are irregular; too few lights anger the gods
+
+> We will add some lights for sure, and they will be irregular. The player can add more lights. Removing lights below a threshold will anger the gods.
+
+as the ledger recorded it, on the ticket ATMOSPHERIC_BASE_CANVAS_1, 2026-09-17, 4:55 AM PST, `ledger:events:2026-09-17T11:55:38Z@8665:ownerSaid`; also in `nine_gods.md`
+
+### 2026-09-16: the ship's lights are dramatic, unmissable signals
+
+> Cut the line, but then we dedicate ourselves to making the ship lights truly dramatic in indication... unmissable.
+
+as the ledger recorded it, on the ticket REACTIVE_SHIP_LIGHTING_1, 2026-09-16, 6:33 PM PST, `ledger:events:2026-09-17T01:33:01Z@8613:ownerSaid`
+
+### 2026-09-16: a button lets the mod take over a light
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> no, it should be an opt-in clickable button on anything glowing that allows the mod to take over its glow. That's only if the scenario allows it, otherwise the scenario decides for itself. For the Utinni, it will take over nearly any wall light, lighting furniture, floor lighting... the obvious ones. It won't touch glowing animals or worn equipment, plants, holograms, etc.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:75.0`; also in `the_game.md`
+
+### 2026-09-16: landing is a moment of reset and contemplation
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> landing is a moment of RESET and contemplation of how/what was left and where they are now
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:74.0`
+
+### 2026-09-16: the mod of the lights also carries background sounds
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> You're right. Include the hooks for different background sound effects (hum, ambient noise) as part of this, and now it should be called DynamicAmbients (maybe suggest a better name?)
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:73.0`; also in `sound.md`
+
+### 2026-09-16: the lights may go black with a small writhing
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> Let it go absolutely black, but there will almost be a little motion, a little flickering, a writhing that lets you know that it's not a power outage. It's there for a reason. Figure it out. There will be other sources of light that aren't similarly controlled (holograms, lights that aren't recognized by the mod)
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:72.0`; also in `art_and_look.md`
+
+### 2026-09-16: the gods act on raids directly, not through the lights
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> ...as far as this mod's concerned, but the gods that would scream and attract attention WILL affect raids directly independent of these lights (don't act through the lights, act directly on the world)
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:71.0`; also in `nine_gods.md`
+
+### 2026-09-16: the lights speak by colour, motion, brightness and speed
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> There are color(s), movements/patterns, brightness levels, speed of movement... a rich tapestry to paint with for meaning. The narrator, I was imagining now, might suddenly bring up the brightness of the lights to a bright white... the user speaks... and then slowly dim back to whatever was going on.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:70.0`; also in `nine_gods.md`
+
+### 2026-09-16: other mods can hook the lights; players have settings
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> A mod can hook however it wishes (Utinni will have distinct Shrine, Rooms, internal, external lights). Without external hook, the player can set in the mod settings a few selections (individual rooms, whole ship, halls vs rooms, etc)
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:69.0`; also in `the_game.md`
+
+### 2026-09-16: aboard the Utinni the gods change the lights, not players
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> Onboard the Utinni, the players don't change the color of the lights, the gods do.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:68.0`; also in `nine_gods.md`
+
+### 2026-09-16: patterns swirl over the lights that the player placed
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> It treats the grid of player lights as a tapestry to swirl patterns around creatively.
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:67.0`; also in `art_and_look.md`
+
+### 2026-09-16: the ship's lights are dramatic and impossible to miss
+
+About: His words on the mod that moves the lights and sounds of a ship.
+
+> Cut the line, but then we dedicate ourselves to making the ship lights truly dramatic in indication... unmissable. Speaking of, I'm not sure we have established the mod responsible for mood lighting and reactive light pulses and dancing/swirling lights acting alive, have we?
+
+as a design page recorded it, 2026-09-16, 1:00 PM PST, `concept:Shipworks/WORDS:66.0`; also in `art_and_look.md`
+
+### 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+
+> Add a task after this one extending Wrecked Machines. It becomes a core Rakatan tech trait: it's ROBUST. It SURVIVES. It degrades gracefully whenever possible. Their ships are ancient and still somewhat functional. Their batteries just slowly lose capacity over millenia yet still work. And if we could refurbish them, they would exceed modern technology even in a still kludged manner. The existing mod is about repairing big machines in place, and that's excellent. Hopefully we can structure it to actually have you study the MACHINE itself as part of the research. I would now formally like to add that other mobile structures should also be included into the mod. The famous Rimworld archotech battery can now be explained. Defunct, weakly functional, or semi-functional versions will be found in the game and added to the ship by the player as a form of sacred loot. The ship LOVES these, and as it slowly gains the ability to auto-heal itself, so too will they become better over time. Archotech in the game now officially means Rakatan Ancient technology. So cool.
+
+as the ledger recorded it, on the ticket RAKATAN_ARCHOTECH_MACHINES_1, 2026-09-15, 5:00 AM PST, `ledger:events:2026-09-15T12:00:48Z@8527:ownerSaid`; also in `technology_and_arms.md`, `deep_history.md`
+
+### 2026-09-12: he had to land blind under fog and crashed
+
+> when I tried to land my gravship in the right spot, fog of war and/or CAI were obscuring the whole map except for one tiny room in a large complex... so I was forced to land blind and crashed.
+
+as the ledger recorded it, on the ticket GRAVSHIP_LANDING_FOG_REVEAL_1, 2026-09-12, 9:08 AM PST, `ledger:events:2026-09-12T16:08:03Z@7846:ownerSaid`
+
+### 2026-09-12: the flying Utinni gets its own picture on the world map
+
+> Make a ticket to change the graphic of the Utinni as it flies on the worldmap
+
+as the ledger recorded it, on the ticket UTINNI_WORLDMAP_FLIGHT_ICON_1, 2026-09-12, 8:49 AM PST, `ledger:events:2026-09-12T15:49:43Z@7843:ownerSaid`; also in `art_and_look.md`
+
+### 2026-08-29: a room where holograms of the gods give messages
+
+About: His sketch of a room on the ship, kept as a near-verbatim record and marked not yet canon.
+
+> A room exists where holograms of the gods manifest to deliver messages
+
+as a design page recorded it, 2026-08-29, 1:00 PM PST, `concept:ShipStory/WORDS:95.0`; also in `nine_gods.md`
+
+### date not recorded: the ship is restored, never scaled beyond the ship
+
+About: His words on what returns to the ship.
+
+> Can't scale beyond ship... just restore it.
+
+as a design page recorded it, date not recorded, `concept:AncientDangers/WORDS:54.0`

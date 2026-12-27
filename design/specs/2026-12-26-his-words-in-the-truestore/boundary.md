@@ -56,5 +56,8 @@ Tests: `src/RimMandrake/Utils/selftest_truestore_words.py`.
 - **a-source-that-cannot-be-read-is-never-green.** When the said store, the card store or the ledger cannot be read, `owed`
   and the daily check say "could not look" and end with 2.
 - **the-files-say-what-the-store-says.** `check` is red when a file of a subject differs from what the store gives.
+- **a-long-file-starts-with-its-list.** A file with 25 texts or more begins with one line for each text: the line where it
+  begins, its date and what it is about, and a mark when it is replaced. The brief tells the worker to read the list whole
+  and then the texts that concern its job. A shorter file has no list.
 - **the-kept-words-are-whole-today.** The store of this repo passes `check` for its own form: each subject exists, each id
   stands once, each passage is a piece of its text, each file is the one that the store gives.

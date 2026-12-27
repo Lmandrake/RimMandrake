@@ -1,6 +1,37 @@
 # His own words: The road to the War Lab: Archon's offer, the Spire, the key, the bomb and the crater
 
-14 messages and card answers of the user, letter for letter, the newest first. `../the_road_to_the_war_lab.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+26 messages and card answers of the user, letter for letter, the newest first. `../the_road_to_the_war_lab.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+## The list
+
+Read this list, then each text that concerns your job, at its line.
+
+- line 36: 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
+- line 46: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
+- line 56: 2026-12-26: all three gentle ways to open the Chill stay
+- line 66: 2026-12-26: the scan that finds the star drive comes just before the drop of the bomb
+- line 76: 2026-12-26: a crew that refuses Archon goes free, and the offer stands
+- line 86: 2026-12-26: the bomb destroys the War Lab completely; the ship's own scan finds the star drive later
+- line 96: 2026-12-26: three ends: take the star drive and wake the enemy, blow it up and stay, or the portal in the asteroids
+- line 106: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
+- line 116: 2026-12-26: how the world answers a settlement that the crew wiped out
+- line 126: 2026-12-26: one bomb only; the other ways to open the Chill remain
+- line 136: 2026-12-26: the bomb is Archon's own self-destruct device, a huge offer of trust
+- line 146: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 156: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb
+- line 166: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 176: 2026-12-26: Archon lets a crew that refuses go, and the offer stands
+- line 184: 2026-11-02: the Cradle strike can be called until the wake, gate 4
+- line 190: 2026-11-02: the War Lab dive keeps its shape and is fixed
+- line 196: 2026-11-02: the Cradle strike ends it, with no breakout
+- line 202: 2026-11-02: blowing the lake does not light Route 6; heat and garrison only
+- line 208: 2026-11-02: ban eight holds for the biome map only, not the lab site
+- line 214: 2026-10-10: the Cathedral's trust opens the Spire that holds the codes
+- line 220: 2026-09-27: no player act bypasses the door, but the Empire fallback does
+- line 226: 2026-09-27: the dead sarlacc's guts can blow up the lake
+- line 234: 2026-09-12: the Cathedral cannot grant the command codes; the dark spire holds them
+- line 240: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 246: date not recorded: the Spire is a thin black needle above the Scald
 
 ### 2026-12-26: Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy
 
@@ -141,3 +172,81 @@ The options that he saw: (1) They can try, the ship refuses it [Why: the choice 
 > (1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.
 
 a card answer, 2026-12-26, 6:08 PM PST, `toolu_01TtcQg6L4WfpJyVAqNHf4DS#3`; also in `the_ship.md`, `nine_gods.md`
+
+### 2026-12-26: Archon lets a crew that refuses go, and the offer stands
+
+About: What Archon says when the crew refuses its offer; he picked it on a card.
+
+> You will come back.
+
+as a design page recorded it, 2026-12-26, 12:00 PM PST, `concept:CathedralVoice/ANSWERS:22.0`; also in `biome_rust_cathedral.md`
+
+### 2026-11-02: the Cradle strike can be called until the wake, gate 4
+
+> Up to what point can the player still call the Cradle strike? → At the wake, gate 4
+
+as the ledger recorded it, on the ticket WARLAB_DIVE_DECIDE_JUDGES_STUCK_AT_THREE, 2026-11-02, 5:36 PM PST, `ledger:OWNER:1793669817798514623:byCard`
+
+### 2026-11-02: the War Lab dive keeps its shape and is fixed
+
+> What should happen to the dive design? → Keep shape, fix, 4th judge
+
+as the ledger recorded it, on the ticket WARLAB_DIVE_DECIDE_JUDGES_STUCK_AT_THREE, 2026-11-02, 5:12 PM PST, `ledger:OWNER:1793668334973140055:byCard`
+
+### 2026-11-02: the Cradle strike ends it, with no breakout
+
+> Does the Cradle strike skip the breakout? → Strike ends it, no breakout
+
+as the ledger recorded it, on the ticket WARLAB_STRIKE_DECIDE_JUDGES_SPLIT_TWO_ONE, 2026-11-02, 5:12 PM PST, `ledger:OWNER:1793668332368561630:byCard`
+
+### 2026-11-02: blowing the lake does not light Route 6; heat and garrison only
+
+> Does blowing the lake light Route 6? → No: heat and garrison only
+
+as the ledger recorded it, on the ticket WARLAB_ROUTE6_ASK_DOES_LAKE_LIGHT_FUSE, 2026-11-02, 5:12 PM PST, `ledger:OWNER:1793668329708385434:byCard`
+
+### 2026-11-02: ban eight holds for the biome map only, not the lab site
+
+> Does ban #8 bind the lab site too? → Biome map only
+
+as the ledger recorded it, on the ticket WARLAB_GATES_DECIDE_BAN_EIGHT_ONE_READ, 2026-11-02, 5:12 PM PST, `ledger:OWNER:1793668326705737153:byCard`
+
+### 2026-10-10: the Cathedral's trust opens the Spire that holds the codes
+
+> Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab
+
+as a design page recorded it, 2026-10-10, 1:00 PM PST, `concept:CampaignQuests/WORDS:28.0`; also in `biome_rust_cathedral.md`
+
+### 2026-09-27: no player act bypasses the door, but the Empire fallback does
+
+> Nothing the player does bypasses the door, but the Empire fallback does.
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:35.0`
+
+### 2026-09-27: the dead sarlacc's guts can blow up the lake
+
+About: Said of the guts of the dead sarlacc. A design page quotes it as his; the ledger has no record of it.
+
+> can be carried there to trigger a massive explosion with the lake
+
+as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:CampaignQuests/WORDS:77.0`; also in `creatures.md`, `biome_the_scald.md`
+
+### 2026-09-12: the Cathedral cannot grant the command codes; the dark spire holds them
+
+> The command codes CANNOT be granted by the cathedral. They are on an isolated system within the command center (dark spire) and were never ceeded to the cathedral.
+
+as a design page recorded it, 2026-09-12, 1:00 PM PST, `concept:SpireAndWarLab/WORDS:24.0`; also in `biome_rust_cathedral.md`
+
+### 2026-09-07: the War Lab lies beneath the propane lake on the night side
+
+> The War Lab refers to the antipodal site beneath the propane lake on the night side, that's where the live assailants being studied trapped in the frozen wastes will happen.
+
+as the ledger recorded it, on the ticket ANCIENT_WAR_LAB_1, 2026-09-07, 9:12 PM PST, `ledger:events:2026-09-08T04:12:26Z@5615:ownerSaid`; also in `biome_the_chill.md`, `deep_history.md`
+
+### date not recorded: the Spire is a thin black needle above the Scald
+
+About: Said of the Spire.
+
+> The Spire, a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains. That's the local name for it.
+
+as a design page recorded it, date not recorded, `concept:SpireAndWarLab/WORDS:22.1`; also in `biome_the_scald.md`

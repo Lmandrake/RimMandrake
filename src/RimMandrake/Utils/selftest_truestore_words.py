@@ -8,6 +8,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 from unittest.mock import patch
@@ -231,6 +232,22 @@ def t_the_files_say_what_the_store_says():
     chk(any("the_ship.md" in f for f in TW.check(root, store)), "a file that the store does not give is red")
 
 
+def t_a_long_file_starts_with_its_list():
+    root, store = tree()
+    place_all(root, store)
+    chk("## The list" not in text(root), "a short file has no list")
+    with patch.object(TW, "LISTED_FROM", 4):
+        TW.render(root)
+        got = text(root).split("\n")
+        listed = [re.match(r"- line (\d+): (.*)", x) for x in got]
+        listed = [m for m in listed if m]
+        chk(len(listed) == 4 and all(got[int(m[1]) - 1] == "### " + m[2].replace(" (REPLACED)", "") for m in listed),
+            "each text stands in the list with the line where it begins: %s" % [m[0] for m in listed])
+        chk([m[2] for m in listed if "(REPLACED)" in m[2]] == ["2026-12-01: when the Jawa eat (REPLACED)"],
+            "the list marks a replaced text")
+        chk("begins with a list" in TS.brief_text(IT, "", "", root), "the brief says how to read a long file")
+
+
 def t_the_kept_words_are_whole_today():
     faults = TW.faults_of_form(REPO)
     chk(TW.placed(REPO) != [] and faults == [], "the store of this repo is whole: %s" % "; ".join(faults[:5]))
@@ -241,6 +258,7 @@ def main():
                t_words_that_only_the_ledger_holds_are_told, t_the_program_never_places_by_itself,
                t_the_daily_check_opens_one_line_of_work, t_an_older_word_stays_and_names_what_replaced_it,
                t_a_source_that_cannot_be_read_is_never_green, t_the_files_say_what_the_store_says,
+               t_a_long_file_starts_with_its_list,
                t_the_kept_words_are_whole_today):
         print("--", fn.__name__)
         try:
