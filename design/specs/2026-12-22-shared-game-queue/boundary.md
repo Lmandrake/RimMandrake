@@ -113,6 +113,9 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
   tools/.game is the target game; settings name a snapshot that exists there; STOP removed; an inbox note says what
   moved and why.
 - **a-move-that-fails-before-the-copy-leaves-the-source-as-it-was.** Keep dropped, STOP removed, loop not touched.
+- **a-move-cut-from-outside-ends-with-the-run-on-the-target.** From the stop of the source on, TERM, INT, HUP or a closed
+  output does not end the move. Without this, a move under `timeout 110` left Ignition stopped on both machines for an hour
+  (2026-12-26, 7:25 PM PST). SIGKILL or a machine that goes down still cuts it: start the source again with `start_run.sh`.
 - **tick-moves-at-most-one-run-per-call.**
 - **a-closed-target-machine-takes-no-move.**
 

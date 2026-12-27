@@ -73,4 +73,5 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
 - Guardian's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
 - 2026-12-23: a run drives only its own machine's games. `harness/shared_queue.py look` reads both queues; `move
-  <run> --to <Game> --apply` moves a starved run (README). No timer.
+  <run> --to <Game> --apply` moves a starved run (README). No timer. It takes minutes: put no `timeout` in front of it,
+  and read `MOVED` and `START` in its output before you call the run moved.
