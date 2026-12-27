@@ -1081,12 +1081,12 @@ class RangeTests(unittest.TestCase):
     def test_each_source_file_is_parsed_once_in_a_process(self):
         """`range_live.py check Ignition` walked the imports of 13 scenes twice and parsed the same 120 files 3,018 times:
         27 s a check, at every beat of two timers (2026-12-27). An edited file is parsed again."""
-        import ast, scene
+        import ast, os, scene
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as root:
             mod = Path(root, 'src', 'Mod')
             mod.mkdir(parents=True)
-            for name, text in (('shared', 'X = 1\n'), ('one', 'import shared\n'), ('two', 'import shared\n'), ('late', '')):
+            for name, text in (('shared', 'X = 1\n'), ('one', 'import shared\n'), ('two', 'import shared\n'), ('late', ''), ('next', '')):
                 (mod / (name + '.py')).write_text(text)
             names = lambda got: sorted(Path(p).stem for p in got[0])
             with patch.object(scene.ast, 'parse', wraps=ast.parse) as parse:
@@ -1095,7 +1095,12 @@ class RangeTests(unittest.TestCase):
                 self.assertEqual(parse.call_count, 3)
                 (mod / 'shared.py').write_text('import late\n')
                 self.assertEqual(names(scene.scene_imports(str(mod / 'one.py'), root)), ['late', 'one', 'shared'])
-                (mod / 'shared.py').write_text('import (\n')
+                shared = mod / 'shared.py'
+                before = shared.stat()
+                shared.write_text('import next\n')
+                os.utime(shared, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
+                self.assertEqual(names(scene.scene_imports(str(mod / 'one.py'), root)), ['next', 'one', 'shared'])
+                shared.write_text('import (\n')
                 self.assertEqual(len(scene.scene_imports(str(mod / 'one.py'), root)[2]), 1)
 
     def test_need_reader_releases_only_its_own_bay(self):
