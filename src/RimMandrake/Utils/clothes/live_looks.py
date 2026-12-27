@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""live_looks.py: the painted clothes on people in a running game, look by look, front, side and back.
+
+    live_looks.py wear OUT.json                     what each look wears (def, stuff, dye, style); here, with the garment list
+    live_looks.py film WEAR.json TOOLS OUT PASS...  in the game that TOOLS (a HanSolo run's tools/ folder) holds; the pictures go to OUT
+
+A PASS is <set>:<paint>. set: first | rest | all | kids | other, or looks with a comma between. paint: painted (the mod as it ships),
+own (both parts off: the game's own pictures), program (the painting off, the program on).
+The people are RM_FaceDebug.Three of the Faces mod: one person three times, facing south, east and north. Five persons stand in a
+row, one of each body: Male, Female, Hulk, Fat, Thin. For a look the camera takes the whole row at play zoom (48 pixels a cell),
+then two persons at a time, near. A garment that the game refuses to put on is written to OUT/said.txt."""
+from __future__ import annotations
+import json, os, re, shutil, sys, time
+from pathlib import Path
+
+FIRST = ["shirt", "collarshirt", "duster", "parka", "flakvest", "tribal", "robe", "cape", "marine", "cowboyhat", "marinehelmet", "simplehelmet"]
+DYES = ["150,120,90", "120,130,110", "170,150,120", "140,90,70", "110,120,140"]
+BASE = {"SimpleHelmet": "Apparel_SimpleHelmet", "AdvancedHelmet": "Apparel_AdvancedHelmet", "ReconHelmet": "Apparel_ArmorHelmetRecon",
+        "PowerArmorHelmet": "Apparel_PowerArmorHelmet", "CataphractHelmet": "Apparel_ArmorHelmetCataphract", "FlakJacket": "Apparel_FlakJacket",
+        "Duster": "Apparel_Duster", "Jacket": "Apparel_Jacket", "Parka": "Apparel_Parka", "WarMask": "Apparel_WarMask"}
+OTHER = {"vae_suit": "VAE_Apparel_SuitJacket", "vae_poncho": "VAE_Apparel_TribalPoncho", "vae_overalls": "VAE_Apparel_Overalls", "vae_military": "VAE_Apparel_MilitaryJacket",
+         "vae_tunic": "VAE_Apparel_Tunic", "app_poncho": "Apparello_PonPon", "app_longcoat": "Apparello_Longlylonglong", "app_raider": "Apparello_Skull",
+         "app_brocade": "Apparello_Brocade", "app_steamhull": "Apparello_Steamhull"}
+PALE, DARK = "0.93;0.76;0.62", "0.42;0.28;0.20"
+PEOPLE = [("Male", "RM_Head_ManB", "RM_Hair_Swept;0.36;0.23;0.14", "RM_Beard_Boxed", "Male", PALE), ("Female", "RM_Head_WomanB", "RM_Hair_Loose;0.52;0.27;0.13", "NoBeard", "Female", PALE),
+          ("Male", "RM_Head_ManB", "RM_Hair_Swept;0.13;0.11;0.10", "RM_Beard_Full", "Hulk", DARK), ("Male", "RM_Head_ManE", "RM_Hair_Tousled;0.72;0.56;0.33", "NoBeard", "Fat", PALE),
+          ("Female", "RM_Head_WomanF", "RM_Hair_Long;0.12;0.10;0.09", "NoBeard", "Thin", "0.86;0.68;0.53")]
+
+
+def wear(out):
+    from looks import LOOKS
+    from orders import garments
+    g, rows = garments(), {}
+    for i, s in enumerate(LOOKS):
+        if s == "shirt_bare": continue
+        r = g[LOOKS[s]["name"]]; name, style = r["name"], ""
+        if r["kind"] == "style":
+            style = name; item = r.get("item", "").split("/")[-1]
+            name = "Apparel_CeremonialCultistMask" if style.startswith("Ceremonial") else "Apparel_CultistMask" if style.startswith("Cultist") else BASE.get(item, "Apparel_ArmorMarineHelmetPrestige")
+        cloth = bool({"Fabric", "Leathery"} & set(r.get("stuff") or []))
+        spec = f"{name}::{DYES[i % 5] if cloth else ''}:{style}"
+        kid = r.get("stages") == "Child"; under = not kid and (LOOKS[s].get("head") or r["kind"] == "style" and "Shell" not in (r.get("layers") or []) or "" in r["pictures"])
+        rows[s] = dict(wear=("Apparel_BasicShirt::130,120,105+" if under else "") + spec, set="kids" if kid else "first" if s in FIRST else "rest")
+    for s, d in OTHER.items(): rows[s] = dict(wear=f"{d}::{DYES[len(rows) % 5]}", set="other")
+    Path(out).write_text(json.dumps(rows, indent=1)); print(len(rows), "looks")
+
+
+def film(wearfile, tools, out, passes):
+    sys.path.insert(0, tools)
+    from rbpy import call, sc
+    rows = json.loads(Path(wearfile).read_text()); out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    wg, gd = os.environ["WG"], os.environ["GD"]; said = open(out / "said.txt", "a")
+    def say(*a): t = time.strftime("%H:%M:%S ") + " ".join(str(x)[:400] for x in a); print(t, flush=True); said.write(t + "\n"); said.flush()
+    def face(m, a=" "): return str(sc("RM_Faces.RM_FaceDebug", m, a))
+    def mine(c, m, a): return str(sc("RimMandrake.PaintedClothes." + c, m, a))
+    def shot(name):
+        src = Path(gd) / "Mods/Faces/_cap" / name; shutil.rmtree(src, ignore_errors=True)
+        call("jawa/frame_burst", frames=1, w=1920, h=1080, folder=f"{wg}\\Mods\\Faces\\_cap\\{name}", timeoutMs=60000)
+        got = sorted(src.glob("*.png"))
+        if got: shutil.move(got[0], out / f"{name}.png"); shutil.rmtree(src, ignore_errors=True)
+        else: say("NO PICTURE", name)
+    call("jawa/calm_profile", action="arm", driver="hansolo")
+    for sw in ("showStyles", "showLanguages", "lampShow"): sc("RM_Faces.RM_FacesMod", "Set", sw + "|false")
+    call("jawa/set_fog", action="unfogAll"); call("jawa/fixed_sun", action="mode", mode="all")
+    if not (out / "people.json").exists():
+        face("Clear", "4|4|72|72"); ids = []
+        for row, z in ((PEOPLE, 10), (PEOPLE[:2], 24)):
+            for w, (sex, head, hair, beard, body, skin) in enumerate(row):
+                t = face("Three", "|".join(("Colonist", sex, head, hair, beard, body, skin, "-", str(12 + 8 * w), str(z)))); say("three", body, t)
+                ids.append(re.search(r"ids=(\S+)", t)[1])
+        say(mine("ClothesStage", "Child", ",".join(ids[5:]))); (out / "people.json").write_text(json.dumps(ids))
+    ids = json.loads((out / "people.json").read_text()); say(face("Clean", "film"))
+    for p in passes:
+        which, paint = p.split(":"); say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|true", "own": "false|false", "program": "false|true"}[paint]))
+        names = [s for s in rows if rows[s]["set"] == which or which == "all" and rows[s]["set"] in ("first", "rest")] or which.split(",")
+        for s in names:
+            kid = rows[s]["set"] == "kids"; z = 24 if kid else 10
+            t = mine("ClothesStage", "Dress", ",".join(ids[5:] if kid else ids[:5]) + "|" + rows[s]["wear"])
+            if t.strip() != "dressed;": say(s, t)
+            if paint != "own": time.sleep(.5 if paint == "painted" and rows[s]["set"] != "other" else 2.5)      # the program works on a second thread
+            for tag, x, size in ([("near0", 18, 4.6)] if kid else [("play", 30, 11.25), ("near0", 18, 4.6), ("near1", 34, 4.6)]):
+                face("Noon", f"{x}|{z}|{size}"); face("Go"); time.sleep(.25); shot(f"{s}_{paint}_{tag}")
+        say(mine("Wardrobe", "Looks", " "))
+    say("END")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["wear"] and len(a) == 2: wear(a[1])
+    elif a[:1] == ["film"] and len(a) > 4: film(a[1], a[2], a[3], a[4:])
+    else: sys.exit(__doc__)

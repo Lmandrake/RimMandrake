@@ -17,6 +17,28 @@ namespace RimMandrake.PaintedClothes
         static PaintedClothesStartup() => Wardrobe.Install();
     }
 
+    // The mod Faces gives the woman and the Hulk a painted torso that is slimmer than the game's. Does this person wear one now?
+    // Asked by name, so neither mod needs the other. No Faces, or a Faces without these doors: no.
+    internal static class PaintedTorso
+    {
+        private static readonly MethodInfo gene = Door("RM_FaceLookup", "ByGene"), head = Door("RM_FaceLookup", "ByHead"), own = Door("RM_PawnRenderNode_Body", "Own");
+
+        private static MethodInfo Door(string type, string method)
+        {
+            Type t = AccessTools.TypeByName("RM_Faces." + type);
+            MethodInfo m = t == null ? null : AccessTools.Method(t, method);
+            if (t != null && m == null) Log.Warning(Wardrobe.LogTag + " the mod Faces has no " + type + "." + method + "; clothes on its painted women and Hulks keep the game's width.");
+            return m;
+        }
+
+        public static bool On(Pawn p)
+        {
+            if (own == null || head == null || gene == null || p == null) return false;
+            object def = gene.Invoke(null, new object[] { p }) ?? head.Invoke(null, new object[] { p });
+            return def != null && own.Invoke(null, new[] { p, def }) != null;
+        }
+    }
+
     // Which picture a worn garment gets. The game builds one graphic for a garment and a body in
     // ApparelGraphicRecordGetter.TryGetGraphicApparel; after it (and after every other mod's patch) this swaps the graphic:
     //   * the pictures at that path are the game's own, and we have painted them -> our painting (Textures/RM_PaintedClothes/<path>);
@@ -27,7 +49,7 @@ namespace RimMandrake.PaintedClothes
     {
         public const string HarmonyId = "mandrake.rm.paintedclothes";
         public const string LogTag = "[RimMandrake Painted Clothes]";
-        private const string Ours = "RM_PaintedClothes/", Made = "RM_LinesOff";
+        private const string Ours = "RM_PaintedClothes/", Slim = Ours + "OnPaintedBodies/", Made = "RM_LinesOff";
         private static readonly string[] Sides = { "_north", "_east", "_south", "_west" };
 
         private enum State { AsDrawn, Painted, Waiting, LinesOff }
@@ -37,6 +59,7 @@ namespace RimMandrake.PaintedClothes
             public State State;
             public string Path;                                        // where the pictures to use are
             public bool Mask;                                          // painted: a mask says which parts the dye leaves alone
+            public string Slim;                                        // painted: the same garment for the slimmer painted torso, or null
             public List<Pawn> Wearers;                                 // who is to be drawn anew when the worker is ready
         }
 
@@ -90,7 +113,8 @@ namespace RimMandrake.PaintedClothes
                 if (g.State != State.Painted && g.State != State.LinesOff) return;
                 Shader shader = rec.graphic.Shader;
                 if (g.State == State.Painted && !forStatue) shader = g.Mask ? ShaderDatabase.CutoutComplex : ShaderDatabase.Cutout;
-                rec = new ApparelGraphicRecord(GraphicDatabase.Get<Graphic_Multi>(g.Path, shader, rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo), rec.sourceApparel);
+                string own = g.Slim != null && !forStatue && PaintedTorso.On(apparel?.Wearer) ? g.Slim : g.Path;
+                rec = new ApparelGraphicRecord(GraphicDatabase.Get<Graphic_Multi>(own, shader, rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo), rec.sourceApparel);
             }
             catch (Exception e)
             {
@@ -108,7 +132,8 @@ namespace RimMandrake.PaintedClothes
             }
             ModContentPack owner = Owner(path);
             if (PaintedClothesSettings.painted && owner == null && Sides.Any(s => Tex(Ours + path + s) != null))
-                g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null) };
+                g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null),
+                    Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
             else if (PaintedClothesSettings.takeLinesOff && (owner == null || !PaintedClothesSettings.leftAlone.Contains(owner.PackageId)))
                 g = Start(path, shader, wearer);
             else g = new Garment { State = State.AsDrawn };

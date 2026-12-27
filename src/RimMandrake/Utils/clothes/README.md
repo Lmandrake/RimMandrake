@@ -11,6 +11,7 @@ bodies and heads, and take the thick black line off all other garments by a prog
 | fit | `fit.py <look>... --v v2` | the sheet cut, fitted to each body, with its colour mask |
 | look | `dress.py out.png man/Male:shirt=150,120,90` | painted people that wear the fitted clothes, without a game |
 | into the mod | `fit.py --install` | the fitted pictures and masks go to `PaintedClothes/Textures/RM_PaintedClothes` |
+| in the game | `live_looks.py` | each look on five people of five bodies in a running game, near and at play zoom |
 | other mods | `unline.py` | the Python twin of the program in the mod that takes the black line off |
 
 What the first set taught:
@@ -18,6 +19,8 @@ What the first set taught:
 - Paint the garment for the Male body and fit the other four by program. A garment of stiff plates, a slanting hem or a
   drape over one shoulder does not stretch well to the Fat and Hulk bodies: order that body on its own with
   `orders.py file <look>@Fat`. `fit.py` then takes the body's own sheet.
+- `people/bodies_faces` holds the woman's and the Hulk's torso of the mod Faces. When that mod changes them, copy the new ones
+  here and run `fit.py` for every look: it writes the second set, `OnPaintedBodies`.
 - `looks.py` holds the version of each sheet that is in use (`VERSION`).
 - Empty cuffs in the picture read as cut-off arms, and a coat with no sleeves reads as a sack. The order asks for sleeves
   that are only hinted at the shoulder (`v2`).

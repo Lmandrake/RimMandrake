@@ -220,6 +220,36 @@ def fit(slug, v, out, g=None):
     return said
 
 
+SLIM = "OnPaintedBodies"                    # the garments for the woman's and the Hulk's torso of the mod Faces, which are slimmer than the game's
+
+
+def slim(slug, out, g=None):
+    """The fitted pictures of a look once more, row by row as much narrower as that torso is."""
+    r = (g or garments())[LOOKS[slug]["name"]]; n = 0
+    for body in ("Female", "Hulk"):
+        for facing in VIEWS:
+            f = Path(out) / f"{r['path']}_{body}_{facing}.png"
+            if body not in r["pictures"] or not f.exists(): continue
+            to = np.asarray(Image.open(Path(__file__).parent / "people/bodies_faces" / f"{body}_{facing}.png").convert("RGBA"))[..., 3] > 90
+            (t0, t1, a), (n0, n1, b) = spans(body_mask(body, facing), 3), spans(to, 3)
+            wide = lambda y0, e: np.stack([np.interp(np.arange(S), np.arange(len(e)) + y0, e[:, i]) for i in (0, 1)], 1)
+            a, b = wide(t0, a), wide(n0, b); y = np.arange(S)
+            sh = n0 + int(np.argmax(np.diff(N.gaussian_filter1d(b[n0:n0 + (n1 - n0) // 2, 1] - b[n0:n0 + (n1 - n0) // 2, 0], 4)))) + 22      # under the neck: where the shoulders have their width
+            half = lambda e: (e[:, 1] - e[:, 0]) / 2
+            k = half(b) / half(a); c0, c1 = a.mean(1), b.mean(1)
+            for q in (k, c1, c0): q[:sh] = q[sh]
+            k = N.gaussian_filter1d(np.clip(k, .66, 1.06), 14, mode="nearest"); c0, c1 = (N.gaussian_filter1d(q, 14, mode="nearest") for q in (c0, c1))
+            sx = c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None]; sy = np.broadcast_to(y[:, None], (S, S))
+            for file in (f, f.with_name(f.stem + "m.png")):
+                if not file.exists(): continue
+                im = Image.open(file); p = np.asarray(im.convert("RGBA").resize((S, S), Image.LANCZOS)).astype(np.float32); al = p[..., 3:] / 255
+                if im.mode == "RGB": al = np.ones_like(al)
+                q = np.dstack([N.map_coordinates(ch, (sy, sx), order=1, mode="nearest") for ch in np.moveaxis(np.dstack([p[..., :3], al * 255]), 2, 0)])
+                o = Path(out) / SLIM / file.relative_to(out); o.parent.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA").convert(im.mode).save(o, optimize=True); n += 1
+    return n
+
+
 def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "PaintedClothes/Textures/RM_PaintedClothes"):
     """Through the art ledger. A picture whose pixels did not change keeps its bytes; one that the game never asks for goes."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
@@ -239,4 +269,4 @@ if __name__ == "__main__":
     a = ap.parse_args(); g = garments()
     if a.install: print(install()); sys.exit()
     for s in a.slug:
-        print(s, " ".join(fit(s, a.v or version(s), a.out, g)))
+        print(s, " ".join(fit(s, a.v or version(s), a.out, g)), "slim", slim(s, a.out, g))

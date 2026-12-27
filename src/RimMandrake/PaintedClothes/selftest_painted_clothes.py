@@ -43,6 +43,7 @@ def check(name, ok, detail=""):
 def pictures():
     looks = json.loads((HERE / "worn_looks.json").read_text()); root = HERE / "Textures" / "RM_PaintedClothes"
     want = {f"{path}{'_' + body if body else ''}_{side}" for path, bodies in looks.items() for body, sides in bodies.items() for side in sides}
+    want |= {"OnPaintedBodies/" + w for w in want if w.rsplit("_", 2)[-2:-1] in (["Female"], ["Hulk"])}      # the slimmer torsos of the mod Faces
     have = {str(f.relative_to(root))[:-4] for f in root.rglob("*.png")}
     pics = {h for h in have if not h.endswith("m") or h in want}; masks = have - pics
     check("every worn look is painted (%d pictures, %d looks)" % (len(want), len(looks)), want <= pics, sorted(want - pics)[:8])
