@@ -2282,3 +2282,4 @@
 {"at": "2026-12-27T21:38:21Z", "by": "BENCH", "eid": "S20261227T213707Z-607e-a", "ev": "answered", "key": "S20261227T213707Z-607e", "why": ""}
 {"at": "2026-12-27T21:38:25Z", "by": "BENCH", "eid": "S20261227T213747Z-ed08-n", "ev": "noted", "key": "S20261227T213747Z-ed08", "why": "A message of the HESTIA session, not typed by him"}
 {"at": "2026-12-27T21:40:30Z", "by": "detached_helper launch --said", "eid": "S20261227T205652Z-f1a8-b-fa634e", "ev": "bind", "key": "S20261227T205652Z-f1a8", "to": ["unit:rm-detached-bench-rimmandrake-draw-the-work-tools-painted-1798407573", "item:RIMMANDRAKE_DRAW_THE_WORK_TOOLS_PAINTED_NOT_CARTOON"]}
+{"at": "2026-12-27T21:44:12Z", "by": "detached_helper launch --said", "eid": "S20261227T205652Z-f1a8-b-5ab5e3", "ev": "bind", "key": "S20261227T205652Z-f1a8", "to": ["unit:rm-detached-bench-rimmandrake-draw-liquid-containers-of-th-1798407688", "item:RIMMANDRAKE_DRAW_LIQUID_CONTAINERS_OF_THEIR_OWN_MATERIAL"]}
