@@ -41,6 +41,11 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
   check, so a timer's shell finds `python.exe`. The beat's own PATH is not changed, a dir already on PATH is not added
   twice, and a program found nowhere still reads `unmeasured` (exit 127). `list_dispatch.py` runs its checks through
   `run`, so it holds no ready ticket for a `python.exe` that its shell cannot find.
+- **a-cmd-check-that-names-this-machine-over-ssh-runs-here.** In a `cmd:` check, a plain `ssh <target> <command>` whose
+  target is this machine (`live_line.HOSTS`) runs the command here, in the login shell and from the home folder, with
+  its own exit code. Tailscale SSH refuses a machine's connection to itself, so a check that asks Archmagi read
+  unmeasured on every tick there. A target that is another machine, and an ssh with no command, go to the real ssh. An
+  ssh that another program starts (`timeout 10 ssh ...`) is not covered. Item OPS_DISK_DRAIN_XPPR_XYMP.
 - **a-cmd-check-leaves-no-temp-files.** `run` gives each `cmd:` check its own TMPDIR (also TMP and TEMP) under the
   per-run tmp root (`run_tmp.py`), and deletes that dir when the command ends: on holds, fails, unmeasured and a
   deadline. A check that makes temp files or git repos through `tempfile` leaves nothing in /tmp. A check that writes

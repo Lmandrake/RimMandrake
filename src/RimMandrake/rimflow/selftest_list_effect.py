@@ -199,6 +199,32 @@ def t_a_cmd_check_finds_a_windows_program_off_a_bare_path():
         chk(lambda: seen.split(":").count(win) == 1, "a Windows dir already on PATH is not added twice")
 
 
+def t_a_cmd_check_that_names_this_machine_over_ssh_runs_here():
+    # OPS_DISK_DRAIN_XPPR_XYMP: its check is `ssh mandrake@archmagi-wsl '...'`; the lane runs on Archmagi, whose
+    # Tailscale SSH refuses a connection to itself, so the check read unmeasured (exit 255) on every tick.
+    L = LE()
+    r = X["root"]
+    d = os.path.join(X["root"], "sshbin")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "ssh"), "w", encoding="utf-8") as f:
+        f.write("#!/bin/sh\necho REAL-SSH \"$@\"\nexit 255\n")
+    os.chmod(os.path.join(d, "ssh"), 0o755)
+    me = "ssh -o BatchMode=yes -o ConnectTimeout=5 mandrake@archmagi-wsl "
+    with patch.dict(os.environ, {"PATH": d + ":" + os.environ["PATH"], "RM_LIVE_HOSTNAME": "Archmagi"}):
+        chk(lambda: L.run("cmd:ssh mandrake@archmagi-wsl 'test $(echo a7 | tr -dc 0-9) -ge 7'", r)[0] == "holds",
+            "on Archmagi, a check that asks Archmagi over ssh runs here and holds")
+        chk(lambda: L.run("cmd:" + me + "'test 1 -ge 7'", r)[0] == "fails", "its exit 1 reads fails, ssh options or not")
+        chk(lambda: L.run("cmd:ssh archmagi-wsl exit 3", r)[0] == "unmeasured", "its exit 3 reads unmeasured")
+        v, out = L.run("cmd:ssh mandrake@archmagi-wsl pwd", r)
+        chk(lambda: v == "holds" and out == os.path.expanduser("~"), "it runs from the home folder, as ssh does (%s)" % out)
+        chk(lambda: "REAL-SSH mandrake@stevedesktop-wsl" in L.run("cmd:ssh mandrake@stevedesktop-wsl hostname", r)[1],
+            "a check that asks the other machine still goes over ssh")
+        chk(lambda: L.run("cmd:ssh mandrake@archmagi-wsl", r)[0] == "unmeasured", "an ssh with no command never holds")
+    with patch.dict(os.environ, {"PATH": d + ":" + os.environ["PATH"], "RM_LIVE_HOSTNAME": "SteveDesktop"}):
+        chk(lambda: "REAL-SSH mandrake@archmagi-wsl" in L.run("cmd:ssh mandrake@archmagi-wsl hostname", r)[1],
+            "off Archmagi, the same check goes over ssh")
+
+
 def t_a_check_read_from_an_unpublished_file_is_refused_at_attach():
     # RIMMANDRAKE_BOUND_SCRATCH_REAP_RUN_THAT_GREW_FOUR_MIN_TO_TWO_HOURS: the check named an existing selftest that the
     # shaper had edited in its clone. It failed there, held on origin's copy, and list_dispatch closed the item 19 min
@@ -1048,6 +1074,7 @@ def main():
         for t in (t_parse_reads_three_forms_and_never_raises,
                   t_holds_keeps_could_not_look_apart_from_fails,
                   t_a_cmd_check_leaves_no_temp_files,
+                  t_a_cmd_check_that_names_this_machine_over_ssh_runs_here,
                   t_a_check_read_from_an_unpublished_file_is_refused_at_attach,
                   t_a_cmd_check_finds_a_windows_program_off_a_bare_path,
                   t_decide_closes_only_on_holds_and_leaves_an_item_with_no_check_alone,

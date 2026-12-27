@@ -1,4 +1,4 @@
-# BOUNDARY: git packs the timer clones in its own unit, never inside a timer's run, Design Version 0.1.0
+# BOUNDARY: git packs the timer clones in its own unit, never inside a timer's run, Design Version 0.2.0
 
 Code: `src/RimMandrake/Utils/clone_pack.py`, run by `rm-clone-pack.timer` (`src/RimMandrake/Utils/systemd/`), and the
 call of `clone_pack.hold` at the top of `sync_clone` in `src/RimMandrake/rimflow/maturation_dispatch.py`. Tests:
@@ -41,6 +41,10 @@ call of `clone_pack.hold` at the top of `sync_clone` in `src/RimMandrake/rimflow
   is `git repack -d -q --geometric=2` with `pack.threads=4` and `pack.windowMemory=256m`: it packs the loose objects
   and rolls the small packs into one, and it leaves the large pack as it is. It prunes nothing: an object that the
   clone holds stays readable.
+- **Bytes are their own line (0.2.0).** `run` also packs a clone that holds 512 MB or more of loose objects
+  (`LOOSE_KB_AT`). Each commit of a ledger shard leaves a whole new loose copy, so the bytes grow long before the count:
+  on 2026-12-26 pulse-deploy held 4.8 GB in 5317 loose objects, bench 3.0 GB in 4273, and Archmagi's root disk was
+  under its 210 GB line (OPS_DISK_DRAIN_XPPR_XYMP). A pack takes every loose object, so the line clears itself.
 - **Dead temporary files.** A `tmp_pack_*` in `objects/pack/` or a `tmp_obj_*` in `objects/??/` that nobody wrote for
   6 hours is the leftover of a killed git process, and `run` deletes it. A git process that writes such a file writes
   it without a pause, so a file that has not changed for 6 hours has no writer.
@@ -53,6 +57,8 @@ call of `clone_pack.hold` at the top of `sync_clone` in `src/RimMandrake/rimflow
   (OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF). When a seat clone is over git's own thresholds (above), `run` takes git's
   maintenance lock itself, packs the clone the same way, and gives the lock back. When a maintenance holds a younger
   lock, the clone is left to that maintenance.
+- **Clones beside the seats (0.2.0).** A clone directly under `/home/mandrake/rm/` that no unit file names (reds-proof,
+  archrunner) gets the upkeep of a seat clone (`upkeep_clones()`): no config is written, git's lock is taken.
 - **Reading.** Each `run` writes `reading.json` in `$RM_CLONE_PACK_STATE` (default
   `~/.local/state/rimmandrake/clone_pack/`): for each clone, the hold, the counts before and after, the files deleted,
   whether it packed, the seconds it took, and any failure. The command exits 1 when a clone failed. The other clones
@@ -84,6 +90,10 @@ the temporary files and lowered pack thresholds; nothing in the design needs the
   one that is younger, and keeps every real pack.
 - **pack-when-git-would-have.** `run` packs a clone over the loose-object or pack-count threshold, leaves a clone
   under both thresholds unpacked, and a packed clone still reads its whole history (`git fsck --connectivity-only`).
+- **loose-bytes-pack-before-the-count.** A clone with few loose objects but more loose bytes than the line is packed, a
+  clone under the line is left alone, and the next run packs nothing again.
+- **clones-beside-the-seats-are-kept-up.** `upkeep_clones` names the seat clones and each clone directly in the root
+  that is no timer clone. It names no bare repository and no clone deeper in the root.
 - **seat-clones-lose-dead-temps-only.** A dir under `roles/` with a `.git` directory is a seat clone. A plan deletes
   nothing. `--apply` deletes a dead `tmp_pack_*` and keeps a live one, and writes no seat config.
 - **stuck-seat-maintenance-unstuck.** A seat clone's `maintenance.lock` held 13 hours is removed, and the clone, over

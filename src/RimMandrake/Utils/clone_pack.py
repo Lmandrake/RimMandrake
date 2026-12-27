@@ -9,8 +9,8 @@ Inside the Maturation Pipeline tick's 1 GB unit that packing swapped 7.1 GB and 
     clone_pack.py show              the timer clones that the unit files name, with their counts; writes nothing
     clone_pack.py hold [ROOT ...]   write gc.auto=0 and maintenance.auto=false into each clone (none = every timer clone)
     clone_pack.py run [--apply]     each timer clone: hold, delete dead tmp_* files, pack when git itself would have;
-                                    each seat clone (roles/*): delete dead tmp_* files and a dead maintenance.lock,
-                                    pack under git's lock when over git's thresholds; write reading.json. Plan unless --apply. Exit 0 all done, 1 a clone failed,
+                                    each seat clone (roles/*, and each clone in the root that no unit names): delete
+                                    dead tmp_* files and a dead maintenance.lock, pack under git's lock at the same lines; write reading.json. Plan unless --apply. Exit 0 all done, 1 a clone failed,
                                     3 no unit file named a clone (could not look at any)
 """
 import json
@@ -33,6 +33,11 @@ HOLD = (("gc.auto", "0"), ("maintenance.auto", "false"), ("maintenance.geometric
 # (measured 2026-11-27), and git estimates the loose count from objects/17. run may pack one pack earlier; no harm.
 LOOSE_AT = 6700
 PACKS_AT = 50
+# Loose KiB that also starts a pack. Each commit of a ledger shard or a def dump leaves a whole new loose copy, so bytes
+# grow long before the count: pulse-deploy held 4.8 GB in 5317 loose objects, bench 3.0 GB in 4273, and Archmagi's root
+# was under its 210 GB line (2026-12-26, OPS_DISK_DRAIN_XPPR_XYMP). A pack takes every loose object, so the line clears
+# itself. Ends no work.
+LOOSE_KB_AT = 512 * 1024
 # The delta search of one pack: memory per thread (pack.windowMemory) times threads. Ends no work. Measured with these
 # on 2026-11-27: the dispatch clone 172 s, peak 5 G with page cache, swap 78.6 M; bench 765 s and pulse-deploy 463 s in
 # one run, peak 15.8 G with page cache (anon about 1.7 G sampled mid-pack), swap 373 M.
@@ -151,7 +156,7 @@ def counts(root):
 
 
 def needs_pack(c, loose_at=LOOSE_AT, packs_at=PACKS_AT):
-    return c.get("count", 0) >= loose_at or c.get("packs", 0) >= packs_at
+    return c.get("count", 0) >= loose_at or c.get("packs", 0) >= packs_at or c.get("size", 0) >= LOOSE_KB_AT
 
 
 def pack(root):
@@ -194,6 +199,14 @@ def role_clones(root=None):
     the root disk under the 210 GB pool floor (ops_watch disk.root_free_gb)."""
     base = Path(root or ROOT) / "roles"
     return sorted(d for d in base.glob("*") if (d / ".git").is_dir()) if base.is_dir() else []
+
+
+def upkeep_clones(root=None, timers=()):
+    """-> the seat clones, and each clone directly in the root that is no timer clone (reds-proof, archrunner: no unit file
+    names them, and a dead 0.9 GB tmp_pack_* lay in one on 2026-12-26). They get the seats' upkeep: no config is written."""
+    base = Path(root or ROOT)
+    beside = [d for d in base.glob("*") if (d / ".git").is_dir() and d not in {Path(t) for t in timers}]
+    return sorted(beside + role_clones(base))
 
 
 def lock_age_s(objects, now):
@@ -329,7 +342,8 @@ def main(argv):
                 print("%s: FAILED %s" % (c, e))
         return 3 if not clones else (1 if bad else 0)
     if cmd == "run":
-        reading = run(timer_clones(), apply="--apply" in argv, seat_clones=role_clones())
+        timers = timer_clones()
+        reading = run(timers, apply="--apply" in argv, seat_clones=upkeep_clones(timers=timers))
         for r in reading["clones"]:
             print(line(r))
         for r in reading["seat_clones"]:

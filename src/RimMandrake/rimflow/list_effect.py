@@ -151,6 +151,32 @@ def _check_tmp():
         return None
 
 
+# A check names a machine by its ssh target, and the lanes run on that machine too. Tailscale SSH refuses a machine's
+# connection to itself, so the check read unmeasured (exit 255) for good (OPS_DISK_DRAIN_XPPR_XYMP, 2026-12-26). This shell
+# function runs the command here, as ssh would: the login shell, from the home folder. No command given: the real ssh.
+OWN_SSH = """ssh() {
+  local a=("$@") i=0
+  while [ "$i" -lt "${#a[@]}" ]; do case "${a[i]}" in
+    -[BbcDEeFIiJLlmOoPpQRSWw]) i=$((i+2));; -*) i=$((i+1));; *) break;; esac; done
+  case "${a[i]}" in
+    %s) if [ "$((i+1))" -lt "${#a[@]}" ]; then
+          local sh; sh=$(getent passwd "$(id -u)" | cut -d: -f7)
+          ( cd ~ && exec "${sh:-/bin/bash}" -c "${a[*]:i+1}" ); return; fi;;
+  esac
+  command ssh "$@"
+}
+"""
+
+
+def own_ssh():
+    """-> OWN_SSH for this machine's ssh target (live_line.HOSTS), or "" on a machine that HOSTS does not name."""
+    import live_line
+    for name, target in live_line.HOSTS.values():
+        if name == live_line._here():
+            return OWN_SSH % ("%s|%s" % (target, target.split("@")[-1]))
+    return ""
+
+
 def run(text, root, timeout=None, env_extra=None):
     """-> (verdict, output): verdict holds | fails | unmeasured. Never raises. A cmd: check gets its own TMPDIR, deleted
     when the command ends, whatever its verdict. env_extra (check_once.py: the read recorder) is added to its env.
@@ -167,7 +193,7 @@ def run(text, root, timeout=None, env_extra=None):
         try:    # in a scope of its own from a user service (own_cgroup): a check's memory is never the beat's or the
             # list tick's, whose 2G group four check children filled at every tick of 2026-11-27 and 11-28
             import own_cgroup
-            r = own_cgroup.run(["bash", "-c", p["cmd"]], cwd=root, capture_output=True, text=True, errors="replace",
+            r = own_cgroup.run(["bash", "-c", own_ssh() + p["cmd"]], cwd=root, capture_output=True, text=True, errors="replace",
                                timeout=CMD_TIMEOUT_S if timeout is None else timeout, stdin=subprocess.DEVNULL, env=env)
         except subprocess.TimeoutExpired:
             return "unmeasured", "the command ran past its %gs deadline" % (CMD_TIMEOUT_S if timeout is None else timeout)

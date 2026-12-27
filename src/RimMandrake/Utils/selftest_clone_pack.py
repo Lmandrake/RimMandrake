@@ -209,6 +209,43 @@ def t_pack_when_git_would_have(tmp):
        "pack_when_git_would_have: run --apply writes the hold into each clone's own config")
 
 
+def t_loose_bytes_pack_before_the_count(tmp):
+    """OPS_DISK_DRAIN_XPPR_XYMP: pulse-deploy held 4.8 GB in 5317 loose objects and bench 3.0 GB in 4273 (2026-12-26),
+    both under the 6700-object line, so nothing packed them. Bytes are their own line."""
+    big = make_repo(tmp / "bytes_big")
+    small = make_repo(tmp / "bytes_small")
+    (big / "blob.bin").write_bytes(os.urandom(300 * 1024))
+    git(big, "hash-object", "-w", "blob.bin")
+    before = counts(big)
+    with patch.object(CP, "LOOSE_KB_AT", 256):
+        plan = CP.run([big, small], apply=False, state=tmp / "state_bytes_plan")
+        reading = CP.run([big, small], apply=True, state=tmp / "state_bytes")
+        again = CP.run([big, small], apply=True, state=tmp / "state_bytes")
+    rows = {Path(r["clone"]).name: r for r in reading["clones"]}
+    ok(before["count"] < 20 and before["size"] >= 256 and plan["clones"][0].get("would_pack"),
+       "loose_bytes_pack_before_the_count: fixture: few loose objects, many bytes (%s), and a plan names the pack" % before)
+    ok(rows["bytes_big"]["packed"] and counts(big)["size"] < 256,
+       "loose_bytes_pack_before_the_count: a clone over the byte line is packed, far under the count line")
+    ok(not rows["bytes_small"]["packed"], "loose_bytes_pack_before_the_count: a clone under the byte line is left alone")
+    ok(not any(r["packed"] for r in again["clones"]),
+       "loose_bytes_pack_before_the_count: the next run packs nothing again")
+    ok(CP.LOOSE_KB_AT == 512 * 1024, "loose_bytes_pack_before_the_count: the shipped line is 512 MB")
+
+
+def t_clones_beside_the_seats_are_kept_up(tmp):
+    """reds-proof (37 packs, a dead 0.9 GB tmp_pack_*) and archrunner sit in the root, and no unit file names them."""
+    root = tmp / "beside"
+    timer = make_repo(root / "dispatch", 1)
+    beside = make_repo(root / "reds-proof", 1)
+    seat = make_repo(root / "roles" / "SeatA", 1)
+    subprocess.run(["git", "init", "-q", "--bare", str(root / "store.git")], check=True, timeout=TB.CALL_S)
+    make_repo(root / "scratch" / "BENCH" / "throwaway", 1)
+    (root / "work").mkdir()
+    got = CP.upkeep_clones(root, timers=[timer])
+    ok(got == sorted([beside, seat]), "clones_beside_the_seats_are_kept_up: the seats and each clone directly in the "
+       "root that no timer names; no bare store, no scratch clone (got %s)" % [str(p) for p in got])
+
+
 def t_one_failure_does_not_stop_the_rest(tmp):
     broken = tmp / "broken"
     broken.mkdir()
@@ -352,7 +389,8 @@ def main():
     try:
         for t in (t_hold_stops_auto_packing, t_timer_clones_from_unit_files, t_dead_temp_files_go_live_ones_stay,
                   t_seat_clones_lose_dead_temps_only, t_stuck_seat_maintenance_unstuck,
-                  t_pack_when_git_would_have, t_one_failure_does_not_stop_the_rest,
+                  t_pack_when_git_would_have, t_loose_bytes_pack_before_the_count,
+                  t_clones_beside_the_seats_are_kept_up, t_one_failure_does_not_stop_the_rest,
                   t_unit_named_seat_stays_under_seat_maintenance, t_seat_pack_failure_fails_run):
             try:
                 t(tmp)
