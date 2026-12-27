@@ -797,6 +797,32 @@ def t_a_tree_left_in_the_default_root_is_removed():
 
 
 
+def t_a_kept_tree_that_no_lane_uses_is_removed():
+    """Guardian ran the tip check until 2026-12-15; its 7.1 GB tree stood until ~/rmbig read 0 MB free on 2026-12-27."""
+    root = Path(BASE, "machine-idle-kept")
+    saved = os.environ.get(KN_ENV)
+    os.environ[KN_ENV] = "1"
+
+    def tree(name, days):
+        d = root / (P.CHECKTREE_PREFIX + name)
+        (d / ".git").mkdir(parents=True)
+        os.utime(d / ".git", (time.time() - days * 86400,) * 2)
+    for name, days in (("tip", 12), ("refresh", 6), ("kept-0", 0), ("recovery", 12)):
+        tree(name, days)
+    (root / (P.CHECKTREE_PREFIX + "half")).mkdir()          # being made: no .git yet, so its last use is not known
+    (root / "other").mkdir()
+    held = os.open(str(root / (P.RECOVERY_LANE + ".lock")), os.O_CREAT | os.O_RDWR)
+    try:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        P._drop_extra_kept(str(root))
+    finally:
+        os.close(held)
+        os.environ.pop(KN_ENV) if saved is None else os.environ.__setitem__(KN_ENV, saved)
+    have = sorted(n for n in os.listdir(root) if not n.endswith(".lock"))
+    check(have == sorted(["other"] + [P.CHECKTREE_PREFIX + n for n in ("refresh", "kept-0", "recovery", "half")]),
+          "a-kept-tree-that-no-lane-uses-is-removed: 12 days unused goes; 6 days, held, half made or not ours stays (%s)" % have)
+
+
 def t_a_clone_keeps_no_kept_tree_of_its_own():
     top, a, b = repo("legacy")
     old = os.path.join(top, ".git", KEPT)
@@ -854,6 +880,7 @@ MUTANTS = [
     ("the old per-clone tree stays", "    dropped = _drop_clone_kept(gitdir) if", "    dropped = None if"),
     ("a temp repo writes the machine's trees", '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return None',
      '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return os.path.join(RM_ROOT, "treecheck-kept")'),
+    ("a tree that nothing uses stays", "st_mtime > KEPT_IDLE_S", "st_mtime > 1e12"),
     ("a tree left in the default root stays", "    _drop_extra_kept(old, keep_none=True)\n", "    pass\n"),
     ("a held tree in the default root is removed",
      "        try:\n            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        except BlockingIOError:\n            os.close(fd)\n            continue\n",
@@ -940,7 +967,7 @@ def main():
              t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir,
              t_the_machine_kept_root_serves_only_its_clones, t_a_clone_on_the_large_volume_gets_the_machine_kept_root,
              t_a_fresh_tree_goes_to_the_machine_kept_root,
-             t_a_tree_left_in_the_default_root_is_removed]
+             t_a_tree_left_in_the_default_root_is_removed, t_a_kept_tree_that_no_lane_uses_is_removed]
     for t in tests:
         try:
             t()

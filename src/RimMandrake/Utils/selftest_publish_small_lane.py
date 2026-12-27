@@ -197,27 +197,6 @@ def t_extra_independent_trees_are_removed():
         assert have == sorted([names[0], names[1], names[3]]), have
 
 
-def t_a_kept_tree_that_no_lane_uses_is_removed():
-    """Guardian ran the tip check until 2026-12-15; its 7.1 GB tree stood until ~/rmbig read 0 MB free on 2026-12-27."""
-    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, dict(QUIET, PUBLISH_TEXT_TREES="1")):
-        def tree(name, days, git=True):
-            d = Path(tmp) / (P.CHECKTREE_PREFIX + name)
-            (d / ".git" if git else d).mkdir(parents=True)
-            if git:
-                os.utime(d / ".git", (time.time() - days * 86400,) * 2)
-        for name, days in (("tip", 12), ("refresh", 6), ("kept-0", 0), ("recovery", 12)):
-            tree(name, days)
-        tree("half", 0, git=False)              # being made: no .git yet, so its last use is not known
-        (Path(tmp) / "other").mkdir()
-        held = os.open(str(Path(tmp) / (P.RECOVERY_LANE + ".lock")), os.O_CREAT | os.O_RDWR)
-        import fcntl
-        fcntl.flock(held, fcntl.LOCK_EX)
-        P._drop_extra_kept(tmp)
-        os.close(held)
-        have = sorted(n for n in os.listdir(tmp) if not n.endswith(".lock"))
-        assert have == sorted(["other"] + [P.CHECKTREE_PREFIX + n for n in ("refresh", "kept-0", "recovery", "half")]), have
-
-
 def read_record(path):
     return [json.loads(ln) for ln in Path(path).read_text().splitlines() if ln.strip()]
 
@@ -758,7 +737,7 @@ def t_refresh_yields_to_a_waiting_tip_check():
 
 TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_one_tree_machine_keeps_the_wide_slot,
          t_independent_trees_never_shared, t_small_publishes_check_in_distinct_trees,
-         t_extra_independent_trees_are_removed, t_a_kept_tree_that_no_lane_uses_is_removed, t_door_keeps_a_timing_record,
+         t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
          t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
          t_the_storage_root_is_read_once_per_process,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
@@ -794,7 +773,6 @@ def mutants():
         (t_one_tree_machine_keeps_the_wide_slot, patch.object(P, "text_in_slot", lambda: False)),
         (t_independent_trees_never_shared, patch.object(P, "_take_kept_lock", lock_ignored)),
         (t_extra_independent_trees_are_removed, patch.object(P, "text_n", lambda: 4)),
-        (t_a_kept_tree_that_no_lane_uses_is_removed, patch.object(P, "_kept_idle", lambda tree: False)),
         (t_door_keeps_a_timing_record, patch.object(door_timing, "_append", lambda path, line: None)),
         (t_a_refused_publish_is_recorded, patch.object(door_timing, "result_of_refusal", lambda e: "PUBLISHED ?")),
         (t_record_failure_never_stops_a_publish, patch.object(door_timing, "SWALLOW", ())),

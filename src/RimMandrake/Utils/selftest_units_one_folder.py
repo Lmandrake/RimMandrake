@@ -184,15 +184,6 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
                   and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
                   "the SteveDesktop service uses the runner and archives unlanded clones on the mounted D: (a kept "
                   "clone filled the work disk, 2026-12-02)", service)
-            env = dict(e.split("=", 1) for e in service["Environment"])
-            check("%h/rmbig/runs/hansolo_idle_clones" in env["SCRATCH_REAP_ROOTS"].split(":")
-                  and env["SCRATCH_REAP_MIRRORS"].split(":")[0] == "%h/rm/runner" and "%h/hansolo" in env["SCRATCH_REAP_MIRRORS"].split(":")
-                  and "%h/rmbig/cdr_old" in env.get("SCRATCH_REAP_CLONES", "").split(":"),
-                  "Guardian's idle HanSolo clones expire, proved against HanSolo's own main, with RimMandrake's mirror still first "
-                  "(51 GB of them stood on ~/rmbig when it read 0 MB free, 2026-12-27)", env)
-            check(not any(r == "%h/rmbig" or "%h/rmbig/runs/clones".startswith(r) or r.startswith("%h/rmbig/hansolo")
-                          for r in env["SCRATCH_REAP_ROOTS"].split(":")),
-                  "no root holds the live pool clones or the HanSolo runs", env["SCRATCH_REAP_ROOTS"])
             startup = service.get("ExecStartPre", [])
             check(startup[:2] == [
                 "/usr/bin/mountpoint -q /mnt/d",
@@ -212,6 +203,18 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
         check(arch_rc == 0 and (arch_dest / "rm-scratch-reap.service").is_file()
               and not (arch_dest / "rm-scratch-reap.service.d/90-stevedesktop.conf").exists(),
               "Archmagi installs the base rm-scratch-reap service without SteveDesktop's drop-in")
+
+
+def t_an_idle_hansolo_clone_expires():
+    text = (OC.UNIT_DIR / "stevedesktop/rm-scratch-reap.service.d/90-stevedesktop.conf").read_text()
+    env = dict(e.split("=", 1) for e in OC.effective(text)["Environment"])
+    roots, mirrors = env["SCRATCH_REAP_ROOTS"].split(":"), env["SCRATCH_REAP_MIRRORS"].split(":")
+    check("%h/rmbig/runs/hansolo_idle_clones" in roots and "%h/hansolo" in mirrors and mirrors[0] == "%h/rm/runner"
+          and "%h/rmbig/cdr_old" in env.get("SCRATCH_REAP_CLONES", "").split(":"),
+          "an-idle-hansolo-clone-expires: proved against HanSolo's own main, with RimMandrake's mirror still first "
+          "(51 GB stood on ~/rmbig when it read 0 MB free, 2026-12-27)", env)
+    check(not any("%h/rmbig/runs/clones".startswith(r) or r.startswith("%h/rmbig/hansolo") for r in roots),
+          "an-idle-hansolo-clone-expires: no root holds the live pool clones or the HanSolo runs", roots)
 
 
 def _gb(v):
@@ -389,6 +392,7 @@ def main():
     t_test_throwaway_units_are_not_judged()
     t_deadman_rechecks_units_every_pass()
     t_a_just_landed_unit_text_waits_one_deployer_cycle()
+    t_an_idle_hansolo_clone_expires()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

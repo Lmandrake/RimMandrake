@@ -17,13 +17,13 @@ pool floor also selects the reaper's largest-first order under pressure. On 2026
   put, and `~/hansolo` is the last mirror, so a commit is proved pushed against HanSolo's own `main`. A commit on another branch only is
   bundled to `D:` first. Every check stays (24 hours, borrowers, live processes, mentions). `~/rmbig/runs` is no root: `runs/clones` is
   the live pool. Evidence: 51 GB of such clones stood there when `~/rmbig` read 0 MB free on 2026-12-27.
-- **a-named-clone-expires.** `SCRATCH_REAP_CLONES` names single clones that stand beside live work, in a folder that can be no root.
-  Each is judged as any clone; one beside it that nobody named is not (`selftest_scratch_reap_named_clone.py`).
-- **the-conductor-hears-before-the-disk-is-full.** `ops_watch.py` reads the free room of `~/rmbig` in its one ssh to Guardian
-  (`steve.work_disk_free_gb`) and tells the Conductor's log under 25 GB: the free room fell 5.7 GB an hour for 9 hours before
-  2026-12-27 4:26 AM PST, and 20.9 GB in the worst hour. No number reads UNMEASURED, never 0 (`selftest_ops_watch.py`).
 ## Reaper and deadman checks
 
+- `SCRATCH_REAP_CLONES` names single clones that stand beside live work, in a folder that can be no root.
+  Each is judged as any clone; one beside it that nobody named is not (`selftest_scratch_reap_named_clone.py`).
+- `ops_watch.py` reads the free room of `~/rmbig` in its one ssh to Guardian
+  (`steve.work_disk_free_gb`) and tells the Conductor's log under 25 GB: the free room fell 5.7 GB an hour for 9 hours before
+  2026-12-27 4:26 AM PST, and 20.9 GB in the worst hour. No number reads UNMEASURED, never 0 (`selftest_ops_watch.py`).
 - SteveDesktop's service does not set `SCRATCH_REAP_KEEP_UNLANDED`. An old clone with unique commits, stashes or local
   changes is bundled to `D:` and then deleted, as on Archmagi (`selftest_units_one_folder.py`). Kept, such clones of
   finished Codex jobs filled the work disk on 2026-12-02 (item
