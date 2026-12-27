@@ -291,6 +291,92 @@ def test_solo_picks_this_machines_run(tmp):
           % fallback_runs)
 
 
+def test_solo_reads_a_finished_run_once(tmp):
+    """solo_reads_a_finished_run_once: every pass read all 264 runs of both machines, each with now.py and a git log, while
+    nearly every one of them was finished (2026-12-27). A run whose loop is not alive is read again only when one of its
+    own files changed; a live run, and a run that needs a walk, are read at every pass."""
+    h, state = tmp / "harness", tmp / "state"
+    h.mkdir()
+    state.mkdir()
+    (h / "now.py").write_text(
+        "import json,os,sys\n"
+        "name=os.path.basename(sys.argv[-1])\n"
+        "open('reads.txt','a').write(name+'\\n')\n"
+        "print(json.dumps({'run':{'name':name,'dir':sys.argv[-1]},'state':{'key':'done'},'commit':{'time':1797619000},\n"
+        "  'sessions':{'rows':[]},'bars':{'rows':[{'state':'passing'}]},'walk':{'needed':name.startswith('Walk')},\n"
+        "  'now':1797620000}))\n")
+    child = subprocess.Popen(["sleep", "60"])
+    host = socket.gethostname()
+
+    def add(name, **loop):
+        m = tmp / "runs" / name / "metrics"
+        m.mkdir(parents=True)
+        (m / "loop.json").write_text(json.dumps(dict(loop, host=host)))
+
+    def reads():
+        got = (tmp / "reads.txt").read_text().split()
+        (tmp / "reads.txt").write_text("")
+        return sorted(got)
+
+    def solo(now):
+        return PM.gather_solo(now, str(state))["rows"]
+    try:
+        add("Live", at=9, state="running", pid=child.pid)
+        add("Done1", at=2, state="stopped", pid=99999999)
+        add("Done2", at=1, state="stopped", pid=99999999)
+        add("WalkOwed", at=3, state="stopped", pid=99999999)
+        with patch.dict(os.environ, {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}):
+            first = solo(1797620000.0)
+            check(reads() == ["Done1", "Done2", "Live", "WalkOwed"], "the first pass reads every run")
+            second = solo(1797620100.0)
+            got = reads()
+            check(got == ["Live", "WalkOwed"], "the next pass reads only the live run and the run that owes a walk: %r" % got)
+            check([r["run"] for r in second] == [r["run"] for r in first] and
+                  [r["bars"] for r in second] == [r["bars"] for r in first], "and it still lists every run, in the same order")
+            check(second[2]["last_commit"] == 1100, "a kept run's age is counted at this pass: %r" % second[2]["last_commit"])
+            (tmp / "runs" / "Done1" / "BAR_STATUS.md").write_text("1. passing")
+            solo(1797620200.0)
+            got = reads()
+            check(got == ["Done1", "Live", "WalkOwed"], "a finished run whose bar file changed is read again: %r" % got)
+            (h / "now.py").write_text((h / "now.py").read_text() + "# newer\n")
+            solo(1797620300.0)
+            check(len(reads()) == 4, "a changed now.py reads every run again")
+    finally:
+        child.kill()
+        child.wait()
+
+
+def test_mods_takes_the_page_units_own_reading(tmp):
+    """mods_takes_the_page_units_own_reading: rm-maturation-page writes the facts of its build beside the page, and the
+    mods page takes them while they are younger than MODS_FILE_S, so one gather serves both; older or absent, it gathers."""
+    (tmp / "conductor").mkdir()
+    state = tmp / "state"
+    state.mkdir()
+    ran = []
+
+    def run_json(argv, timeout, cwd=None):
+        ran.append(argv)
+        return {"now": NOW_M, "mods": [{"name": "Gathered"}]}, None
+    NOW_M = 1797620000.0
+    f = tmp / "conductor" / "MATURATION_NOW.json"
+    with patch.dict(os.environ, {"RM_DATA_ROOT": str(tmp)}), patch.object(PM, "run_json", run_json):
+        f.write_text(json.dumps({"now": NOW_M - 800, "mods": [{"name": "FromFile", "bars_met": 1, "bars_total": 2}]}))
+        d = PM.gather_mods(NOW_M, str(state))
+        check(not ran and d["rows"][0]["mod"] == "FromFile" and d["_at"] == NOW_M - 800,
+              "a page reading of 800 s ago is taken, with its own time: %r" % d)
+        f.write_text(json.dumps({"now": NOW_M - 9000, "mods": []}))
+        d = PM.gather_mods(NOW_M + 700, str(state))
+        check(len(ran) == 1 and d["rows"][0]["mod"] == "Gathered", "an old page reading is not taken: %r" % d)
+
+
+def t_mods_takes_the_page_units_own_reading():
+    _in_tmp(test_mods_takes_the_page_units_own_reading)
+
+
+def t_solo_reads_a_finished_run_once():
+    _in_tmp(test_solo_reads_a_finished_run_once)
+
+
 def t_solo_shows_every_run_with_its_account():
     """Solo Now lists the finished runs beside the running ones (the owner's order of 2026-12-19: "shows the running
     status of all Solo runs as well as the finished ones"), in the MATURATION_NOW look, and each run names in small type
@@ -749,6 +835,8 @@ def main():
     t_untracked_projects_are_never_named()
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
+    t_solo_reads_a_finished_run_once()
+    t_mods_takes_the_page_units_own_reading()
     t_solo_shows_every_run_with_its_account()
     t_solo_names_each_walk_ready_now()
     t_label_comes_from_now_or_the_run_label_file()

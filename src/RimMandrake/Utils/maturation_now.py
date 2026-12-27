@@ -3600,7 +3600,8 @@ def main(argv=None):
             md, page = build(d, now)
             dmd, dpage = build_detail(d, now)
     os.makedirs(a.out, exist_ok=True)
-    for name, text in (("MATURATION_NOW.md", md), ("MATURATION_NOW.html", page),
+    # the facts of this build, for the readers that need no gather of their own (public_monitors.gather_mods)
+    for name, text in (("MATURATION_NOW.json", json.dumps(d, default=str)), ("MATURATION_NOW.md", md), ("MATURATION_NOW.html", page),
                        (DETAIL + ".md", dmd), (DETAIL + ".html", dpage)):
         p = os.path.join(a.out, name)
         tmp = "%s.%d.tmp" % (p, os.getpid())     # its own name: a hand `tick --page` and the page timer can overlap

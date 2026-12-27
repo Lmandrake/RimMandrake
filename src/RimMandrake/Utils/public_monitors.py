@@ -14,7 +14,8 @@ What it reads (each a source; one that cannot be read shows COULD NOT LOOK with 
     solo   $HANSOLO_HOME/harness/now.py --json for the run THIS machine runs (its loop.json names the host), here and on
            each RM_PUBLIC_MONITORS_SOLO_REMOTES host (Name=sshtarget,...)
     code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own page (codebase_now.render)
-    mods   maturation_now.py --json (kept for MODS_EVERY_S, because one gather costs about 25 s)
+    mods   $RM_DATA_ROOT/conductor/MATURATION_NOW.json, the facts of the page unit's last build, up to MODS_FILE_S old; else
+           maturation_now.py --json (kept for MODS_EVERY_S, because one gather costs about 25 s)
     ops    $RM_DATA_ROOT/ops_watch/digest.json
     roadmap  mod_roadmap.py: every HanSolo run of both machines, by mod (a page with its own look and its own check)
 What it writes: $RM_DATA_ROOT/public_monitors/site/ (index.html, one page per monitor, status.json, robots.txt,
@@ -43,6 +44,7 @@ PT = ZoneInfo("America/Los_Angeles")
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CADENCE_S = 120          # the timer's period; every page states it and reloads at it
+MODS_FILE_S = 1200       # rm-maturation-page's own reading is taken up to this age: its timer builds it every 15 min
 MODS_EVERY_S = 600       # maturation_now.py --json costs ~25 s [measured 2026-12-18: 24.1 s]; its own page is 15 min
 STALE_CADENCES = 3       # a page older than 3 cadences reads STALE (the order of 2026-12-18)
 PAGES = [("fleet", "Fleet Now", "what is running on each machine, the games, the model pools"),
@@ -190,7 +192,24 @@ def gather_fleet(now):
 # Pyrelands run, "remote", 0 of 25, and hid its own FlowWorks run). Every such run is listed, live loops first, then the
 # rest newest first: the owner's order of 2026-12-19 ("shows the running status of all Solo runs as well as the
 # finished ones"). A folder with no loop.json never started and is not a run of any machine.
-PICK_RUN = r"""import json,os,socket
+# A finished run's files stand still, so its reading is kept (gather_solo): RUN_SIG is one run's signature, the names, sizes
+# and times of the files that a reading is made of. The picker prints "=<run>" for a run that is not alive and whose
+# signature the caller still holds (argv[1]: {run: signature}); each other run is read, with its new signature.
+RUN_SIG = r"""import hashlib,os
+def run_sig(rd):
+    out=[]
+    ps=[os.path.join("harness","now.py")]+[os.path.join(rd,p) for p in ("","metrics","metrics/loop.json","BAR_STATUS.md","DONE","LABEL","run.env","PROGRESS.md","mod")]
+    for d in ("outbox","inbox","walks"):
+        try:ps+=[os.path.join(rd,d,n) for n in sorted(os.listdir(os.path.join(rd,d)))]
+        except OSError:out.append("no "+d)
+    for p in ps:
+        try:
+            s=os.stat(p);out.append("%s %d %d"%(p,s.st_mtime_ns,s.st_size))
+        except OSError:out.append(p+" absent")
+    return hashlib.sha1("\n".join(out).encode()).hexdigest()
+"""
+PICK_RUN = RUN_SIG + r"""import json,socket,sys
+held=json.loads(sys.argv[1]) if len(sys.argv)>1 else {}
 h=socket.gethostname();live=[];rest=[]
 for n in os.listdir("runs"):
     try:d=json.load(open(os.path.join("runs",n,"metrics","loop.json")))
@@ -205,7 +224,10 @@ for n in os.listdir("runs"):
     if alive:live.append((at,n))
     else:rest.append((at,n))
 pick=sorted(live)+sorted(rest,reverse=True)
-print("\n".join(os.path.join("runs",n) for _,n in pick))"""
+dead={n for _,n in rest}
+for _,n in pick:
+    r=os.path.join("runs",n)
+    print("="+r if n in dead and held.get(r) and held[r]==run_sig(r) else r)"""
 
 
 # now.py counts a session's tokens only when the session ends ("s1 counts when it ends"), so a live job would show
@@ -215,7 +237,8 @@ print("\n".join(os.path.join("runs",n) for _,n in pick))"""
 # wrapper takes that directory from the loop's own process environment first. A Gemini (agy) session has no store and
 # no price: {"counts": {input, output, cache_read}} from its own stream file (now._agy_usage; a floor while it runs).
 # A read that fails says why ({"why": ...}); it never becomes 0.
-LIVE_TOKENS = r"""import glob,json,os,subprocess,sys
+LIVE_TOKENS = RUN_SIG + r"""import glob,json,subprocess,sys
+_sig=run_sig(sys.argv[1])     # before the reading: a file that changes during it is read again at the next pass
 p=subprocess.run([sys.executable,"harness/now.py","--json",sys.argv[1]],capture_output=True,text=True)
 if p.returncode:
     sys.stderr.write(p.stderr);sys.exit(p.returncode)
@@ -360,14 +383,28 @@ try:
     d["questions_open"]=len([ln for ln in q if "ANSWERED" not in ln[:40].upper()])
 except OSError:
     d["questions_open"]=0
+d["_run"]=sys.argv[1];d["_sig"]=_sig
 print(json.dumps(d))"""
 
 
-def solo_cmd(home):
-    """-> a shell line that prints one JSON list: now.py --json of every run of this machine, live loops first."""
-    return ("cd %s && python3 -c %s | { printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
-            "python3 -c %s \"$r\" || printf 'null'; s=','; done; printf ']'; }"
-            % (home, shlex.quote(PICK_RUN), shlex.quote(LIVE_TOKENS)))
+def solo_cmd(home, held=None):
+    """-> a shell line that prints one JSON list: now.py --json of every run of this machine, live loops first; a run that
+    HELD ({run: signature}) still describes comes back as {"_held": run}, unread."""
+    return ("cd %s && python3 -c %s %s | { printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
+            "case \"$r\" in =*) printf '{\"_held\":\"%%s\"}' \"${r#=}\";; *) python3 -c %s \"$r\" || printf 'null';; esac; "
+            "s=','; done; printf ']'; }"
+            % (home, shlex.quote(PICK_RUN), shlex.quote(json.dumps(held or {})), shlex.quote(LIVE_TOKENS)))
+
+
+def keepable(d):
+    """The part of one run's reading that its row is made of, or None when the row turns on more than the run's own files:
+    a session of it runs, or it owes a walk (its game's lock is read at each pass)."""
+    st, walk = d.get("state") or {}, d.get("walk") or {}
+    if not d.get("_sig") or st.get("key") in ("running", "between") or walk.get("needed"):
+        return None
+    acts = [a for a in ((d.get("activity") or {}).get("actions") or []) if isinstance(a, dict) and a.get("text")]
+    return dict({k: v for k, v in d.items() if k not in ("activity", "commands", "owner", "progress", "games", "disk")},
+                activity={"actions": acts[-1:]})
 
 
 def tok_text(n):
@@ -424,24 +461,37 @@ def solo_spend(d):
     return text
 
 
-def gather_solo(now):
+def gather_solo(now, state_dir=None):
+    """STATE_DIR: where the finished runs' readings are kept between passes; None keeps none."""
     rows = []
     home = env_path("HANSOLO_HOME")
-    targets = [("Archmagi", ["bash", "-c", solo_cmd(shlex.quote(home))])]
+    cache = os.path.join(state_dir, "solo_cache.json") if state_dir else None
+    kept = (read_json(cache)[0] if cache else None) or {}
+    fresh = {}
+    held = lambda name: {r: d.get("_sig") for r, d in (kept.get(name) or {}).items()}
+    targets = [("Archmagi", ["bash", "-c", solo_cmd(shlex.quote(home), held("Archmagi"))])]
     for pair in [p for p in os.environ.get("RM_PUBLIC_MONITORS_SOLO_REMOTES", "").split(",") if "=" in p]:
         name, target = pair.split("=", 1)
         targets.append((name.strip(), ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", target.strip(),
-                                       solo_cmd("~/hansolo")]))
+                                       solo_cmd("~/hansolo", held(name.strip()))]))
     for name, argv in targets:
         got, why = run_json(argv, 300)
         if got is None or not isinstance(got, list) or not got:
             rows.append({"machine": name, "could_not": why or "no run of this machine found"})
+            fresh[name] = kept.get(name) or {}
             continue
         for d in got:
+            if d is not None and d.get("_held"):
+                d = kept[name][d["_held"]]
+            keep = keepable(d) if d is not None else None
+            if keep:
+                fresh.setdefault(name, {})[d["_run"]] = keep
             if d is None:
                 rows.append({"machine": name, "could_not": "now.py failed on one of its runs"})
                 continue
             rows.append(solo_row(name, d, now))
+    if cache and fresh != kept:
+        write_atomic(cache, json.dumps(fresh))
     # each account's room, so the page can say how much is left on the account each run draws from
     root = os.environ.get("RM_DATA_ROOT", "").strip()
     acc, why = read_json(os.path.join(root, "account_usage", "latest.json")) if root else (None, "RM_DATA_ROOT is not set")
@@ -540,16 +590,20 @@ def bars_word(met, total):
 def gather_mods(now, state_dir):
     cache = os.path.join(state_dir, "mods_cache.json")
     d, _ = read_json(cache)
-    if not d or now - (d.get("_at") or 0) > MODS_EVERY_S:
-        fresh, why = run_json([sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/maturation_now.py"), "--json"],
-                              600, cwd=REPO)
+    root = os.environ.get("RM_DATA_ROOT", "").strip()
+    made = read_json(os.path.join(root, "conductor", "MATURATION_NOW.json"))[0] if root else None
+    if not (isinstance(made, dict) and isinstance(made.get("now"), (int, float)) and 0 <= now - made["now"] <= MODS_FILE_S):
+        made = None
+    if made or not d or now - (d.get("_at") or 0) > MODS_EVERY_S:
+        fresh, why = (made, None) if made else run_json(
+            [sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/maturation_now.py"), "--json"], 600, cwd=REPO)
         if fresh is None:
             return {"could_not": "maturation_now.py --json: %s" % why}
         rows = [{"mod": m.get("label") or m.get("name"), "version": m.get("version"), "column": m.get("column"),
                  "stage": m.get("stage_text"), "status": m.get("status"), "bars": bars_word(m.get("bars_met"), m.get("bars_total")),
                  "held": bool(m.get("held")), "last_move": m.get("last_move")}
                 for m in fresh.get("mods") or []]
-        d = {"_at": now, "rows": rows}
+        d = {"_at": made["now"] if made else now, "rows": rows}
         tmp = cache + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(d, fh)
@@ -1097,7 +1151,7 @@ def refresh_roadmap(now, state_dir, site):
 
 def build(now, state_dir, site, extra=None):
     data, gathered, results, pages_out = {}, {}, dict(extra or {}), {}
-    gatherers = {"fleet": gather_fleet, "solo": gather_solo, "code": lambda t: gather_code(t, state_dir),
+    gatherers = {"fleet": gather_fleet, "solo": lambda t: gather_solo(t, state_dir), "code": lambda t: gather_code(t, state_dir),
                  "mods": lambda t: gather_mods(t, state_dir), "ops": gather_ops}
     renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "mods": render_mods, "ops": render_ops}
     for key, fn in gatherers.items():
