@@ -2113,6 +2113,11 @@ def red_launch_checks(pt):
                                    + " ".join(shlex.quote(str(t)) for t in tests))
 
 
+# budget: danger=a hung git call holds rm-ops-reds until its unit limit of 1800 s; evidence=at 90 s a pull of a day's commits was
+# killed in its checkout (2026-12-25 10:18 PM) and left the clone unusable
+PROOF_PULL_S = 300
+
+
 def rerun_at_main(tests, timeout, root=None, *, fix=None):
     """NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING: one plain rerun (run_selftests --only, no LLM) of a red group's tests in
     the proof clone (proof_root(), made on first use; never the dispatch clone, whose ledger commits move its HEAD
@@ -2124,10 +2129,16 @@ def rerun_at_main(tests, timeout, root=None, *, fix=None):
     the arena trial's selftest_arena_prompt_rewrites.py, deleted by owner card, refiled because the old check ran
     before the pull and read the missing file as unmeasured). For a closed fix, require that commit and every test,
     and force a fresh run."""
+    own = root is None
     root = Path(root) if root else proof_root()
     try:
         ensure_proof_clone(root)
-        _git(root, "pull", "-q", "--ff-only", "origin", "main", timeout=90)
+        if own and rerun_tree_dirty(root):
+            # Only a killed pull writes here (proof_root). Its half-written tree refused every later pull for two days
+            # (2026-12-25 to 12-27), and the fixed reds stayed open. A clone that a caller names is never set back.
+            _git(root, "reset", "-q", "--hard", "HEAD", timeout=PROOF_PULL_S)
+            _git(root, "clean", "-fdq", timeout=PROOF_PULL_S)
+        _git(root, "pull", "-q", "--ff-only", "origin", "main", timeout=PROOF_PULL_S)
         head, main = _git(root, "rev-parse", "HEAD"), _git(root, "rev-parse", "origin/main")
         if fix:
             _git(root, "merge-base", "--is-ancestor", fix, head)

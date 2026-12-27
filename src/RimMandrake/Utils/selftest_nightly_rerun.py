@@ -324,6 +324,18 @@ with patch.dict(os.environ, {"RM_OPS_PROOF_ROOT": str(proof), "RM_OPS_RERUN_ROOT
           and OW._git(proof, "remote", "get-url", "origin") == OW._git(seedc, "remote", "get-url", "origin"),
           (v, said, sha, _org_main))
     check("proof root: the dispatch clone is not moved by a rerun", OW._git(seedc, "rev-parse", "HEAD") == seed_head)
+    # 2026-12-25 10:18 PM: a pull killed at its limit left origin/main's files in the tree with HEAD two days behind, and every
+    # rerun until 2026-12-27 was unmeasured, so four fixed reds stayed open
+    (other / "f3.txt").write_text("new")
+    (other / "f.txt").write_text("changed")
+    for a in (("add", "f3.txt", "f.txt"), ("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "v"), ("push", "-q", "origin", "main")):
+        sh("git", *a, cwd=other)
+    (proof / "f3.txt").write_text("new")
+    (proof / "f.txt").write_text("changed")
+    (proof / "src" / "left_over.py").write_text("x = 1\n")
+    v, said, sha = OW.rerun_at_main([U_ + "selftest_ok.py"], 20)
+    check("proof root: the half-written tree of a killed pull is set back, then brought to origin/main, and the rerun counts",
+          v == "green" and sha == OW._git(other, "rev-parse", "HEAD") and not (proof / "src" / "left_over.py").exists(), (v, said, sha))
 
 print("RESULT: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)
