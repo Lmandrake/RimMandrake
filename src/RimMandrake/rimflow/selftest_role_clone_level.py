@@ -565,14 +565,18 @@ def t_a_fetch_that_timed_out_gives_the_launch_back():
     rs = end()
     check(rs["done"] == {} and rs.get("run_now") == ask, "a-fetch-that-timed-out-gives-the-launch-back",
           "done=%s run_now=%s" % (rs["done"], rs.get("run_now")))
+    # Replay the consumed launch with the counter written by the previous reap.
+    rs = end(sync_backs=rs.get("sync_backs"))
+    check(rs["done"] == {} and rs.get("run_now") == ask,
+          "a-fetch-that-timed-out-gives-the-launch-back (the second same-day timeout gives the launch back)",
+          "done=%s run_now=%s" % (rs["done"], rs.get("run_now")))
+    rs = end(sync_backs=rs.get("sync_backs"))
+    check(rs["done"] == marks and not rs.get("run_now"),
+          "a-fetch-that-timed-out-gives-the-launch-back (a fetch that hangs all day cannot loop)", "done=%s" % rs["done"])
     newer = dict(ask, ids=["tip-2"])
     rs = end(run_now=newer)
     check(rs["done"] == {} and rs.get("run_now") == newer,
           "a-fetch-that-timed-out-gives-the-launch-back (an ask that came later is kept)", "run_now=%s" % rs.get("run_now"))
-    day = RL.day_of(1795500000.0)
-    rs = end(sync_backs={"day": day, "n": RL.AUTH_BACKS_PER_DAY})
-    check(rs["done"] == marks and not rs.get("run_now"),
-          "a-fetch-that-timed-out-gives-the-launch-back (a fetch that hangs all day cannot loop)", "done=%s" % rs["done"])
     rs = end("REFUSED: local commit abc is NOT on origin/main\n")
     check(rs["done"] == marks and not rs.get("run_now"),
           "a-fetch-that-timed-out-gives-the-launch-back (a refusal that stands gives nothing back)", "done=%s" % rs["done"])
