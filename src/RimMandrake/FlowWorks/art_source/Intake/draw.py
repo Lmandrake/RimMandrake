@@ -31,7 +31,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("look", choices=LOOK); ap.add_argument("out"); ap.add_argument("--dry-run", action="store_true", help="draw nothing")
     a = ap.parse_args(); look, out = a.look, a.out
-    p = prompt(look); open(os.path.join(HERE, look, "prompt.txt"), "w").write(p + "\n")
-    sys.exit(subprocess.run([sys.executable, TOOL, "edit", "--image", os.path.join(HERE, look, "guide.png"), "--image",
-                             os.path.join(HERE, "Scrapper/RM_PoolIntake.png"), "--prompt", p, "--out", out, "--force",
-                             "--job-name", f"Art: water intake, {look}"] + ["--dry-run"] * a.dry_run).returncode)
+    p = prompt(look)
+    result = subprocess.run([
+        sys.executable, TOOL, "edit",
+        "--image", os.path.join(HERE, look, "guide.png"),
+        "--image", os.path.join(HERE, "Scrapper/RM_PoolIntake.png"),
+        "--prompt", p, "--out", out, "--force",
+        "--job-name", f"Art: water intake, {look}",
+    ] + (["--dry-run"] if a.dry_run else []))
+    if result.returncode == 0 and not a.dry_run:
+        with open(os.path.join(HERE, look, "prompt.txt"), "w", encoding="utf-8") as record:
+            record.write(p + "\n")
+    sys.exit(result.returncode)
