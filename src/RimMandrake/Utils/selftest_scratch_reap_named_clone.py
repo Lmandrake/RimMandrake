@@ -42,6 +42,33 @@ def cases(td: Path, origin: Path):
     check(young.exists() and "young_named" not in rows, "with no name set, nothing outside the roots is judged")
 
 
+def own_unit_line(td: Path, origin: Path):
+    """The list itself stands in the reaper's own drop-in, and the reaper reads the units for clones in use. Guardian's first
+    real run (2026-12-27 6:22 AM PST) refused all six named clones: "90-stevedesktop.conf names 'runs/reclamation_hs'"."""
+    disk, home = td / "disk2", td / "home"
+    (disk / "scratch").mkdir(parents=True)
+    listed, worked_in = clone(origin, disk / "idle_listed"), clone(origin, disk / "listed_but_worked_in")
+    age(listed)
+    age(worked_in)
+    units = home / ".config/systemd/user"
+    (units / "rm-scratch-reap.service.d").mkdir(parents=True)
+    names = os.pathsep.join(map(str, (listed, worked_in)))
+    (units / "rm-scratch-reap.service.d/90-host.conf").write_text(f"[Service]\nEnvironment=SCRATCH_REAP_CLONES={names}\n")
+    (units / "rm-other.service").write_text(f"[Service]\nWorkingDirectory={worked_in}\n")
+    os.environ.update(SCRATCH_REAP_ROOTS=str(disk / "scratch"), SCRATCH_REAP_SCAN=str(disk), SCRATCH_REAP_CLONES=names)
+    corpus, was = os.environ.pop("SCRATCH_REAP_CORPUS"), (R.HOME, R.DEFAULT_CORPUS)
+    R.HOME, R.DEFAULT_CORPUS = home, [Path(corpus)]          # no SCRATCH_REAP_CORPUS: the run reads the units, as the timer does
+    try:
+        rc, rows = run_reaper("--apply")
+    finally:
+        (R.HOME, R.DEFAULT_CORPUS), os.environ["SCRATCH_REAP_CORPUS"] = was, corpus
+    v = {k: (r["verdict"], r["why"]) for k, r in rows.items()}
+    check(rc == 0 and v.get("idle_listed", ("",))[0] == "DELETED" and not listed.exists(),
+          f"the reaper's own SCRATCH_REAP_CLONES line is no use of the clone (rc={rc}, {v.get('idle_listed')})")
+    check(v.get("listed_but_worked_in", ("",))[0] == "REFUSE" and worked_in.exists(),
+          f"a clone that a unit works in stays, listed or not ({v.get('listed_but_worked_in')})")
+
+
 def main() -> int:
     lock = None if os.environ.get("SCRATCH_REAP_SELFTEST_ONCE") else T.serial_lock()   # noqa: F841 (held for the run)
     with own_dir("scratch_reap_named_clone", dir="/tmp") as tds:
@@ -64,6 +91,7 @@ def main() -> int:
                           SCRATCH_REAP_PROTECTED=str(td / "protected"))
         R.Ctx.global_holds = lambda self: []
         cases(td, origin)
+        own_unit_line(td, origin)
     print(f"{len(T.FAILS)} failed" + (": " + "; ".join(T.FAILS) if T.FAILS else " (ALL PASS)"))
     return 1 if T.FAILS else 0
 

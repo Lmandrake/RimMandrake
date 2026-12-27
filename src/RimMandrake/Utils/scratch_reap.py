@@ -2503,6 +2503,10 @@ def ended_items() -> set[str]:
     return _ENDED[1]
 
 
+# The reaper's own list of clones that may go, in its unit's text: no use of them. One assignment alone on the line.
+OWN_LIST = re.compile(r'Environment="?SCRATCH_REAP_CLONES=[^\s"]*"?')
+
+
 def mention_pattern(needle: str) -> re.Pattern:
     return re.compile(r"(?<![A-Za-z0-9_.-])" + re.escape(needle) + r"(?![A-Za-z0-9_-])")
 
@@ -2540,7 +2544,7 @@ def mention_blocks(f: str, line: str, now: float, needle: str | None = None, kin
     delete (a done item's note kept a 1.4 GB clone three days, 2026-12-04). A session keeps the 7 days: the reaper reads
     a session's loose files, not its commits."""
     limit = MENTION_DAYS * 86400
-    if kind == "clone" and "/items/closed/" in f:
+    if kind == "clone" and ("/items/closed/" in f or OWN_LIST.fullmatch(line.strip())):
         return False
     if f.endswith(".jsonl"):
         try:
