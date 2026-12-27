@@ -18405,3 +18405,5 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-27T03:37:47Z","tsn":1798342667739918509}
 {"seat":"RUNNER","event":"live","id":"OPS_DISK_DRAIN_XPPR_XYMP","result":"broken","detail":"Ops alarm DISK_LOW: disk.root_free_gb = 201.8 GB free on / (MEASURED), line < 210","ts":"2026-12-27T03:37:56Z","tsn":1798342676911757892}
 {"seat":"RUNNER","event":"raise","id":"OPS_DISK_DRAIN_XPPR_XYMP","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-27T03:38:07Z","tsn":1798342687541433450}
+{"seat":"RUNNER","event":"live","id":"OPS_DISK_DRAIN_XPPR_XYMP","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-27T03:48:51Z","tsn":1798343331339034986}
+{"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-27T03:49:02Z","tsn":1798343342297339903}
