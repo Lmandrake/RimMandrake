@@ -720,6 +720,17 @@
    }
   },
   {
+   "statement": "If that crew then bombs the lab, Archon is fooled as they are, and warns the planet only \"When the first survivor is seen\"; if no bomb falls, it \"speaks at once\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4062]",
+   "sources": {
+    "HISWORDS:4062": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#2\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"When the first survivor is seen (Recommended)\", \"question\": \"WHEN ARCHON WARNS THE PLANET. You ruled that once the enemy is loose, Archon turns its forces on it and tells the whole planet. You also ruled that a crew that takes the star drive and then bombs the lab should believe that all is well, until it slowly shows that something escaped. When does Archon speak in that case?\", \"picked\": [[\"When the first survivor is seen (Recommended)\", \"Why: the false peace stays whole, then breaks in one moment. If no bomb falls, Archon speaks at once. Gives: the strongest turn in the story. Costs: Archon must have been fooled too. Recommended because it keeps both of your answers true.\"]], \"options\": [[\"When the first survivor is seen (Recommended)\", \"Why: the false peace stays whole, then breaks in one moment. If no bomb falls, Archon speaks at once. Gives: the strongest turn in the story. Costs: Archon must have been fooled too. Recommended because it keeps both of your answers true.\"], [\"It suspects, and tells only you\", \"Why: it counts everything, and the count is wrong. It says one cold line to the crew, and the planet hears nothing yet. Gives: slow dread. Costs: the player is no longer sure that all is well.\"], [\"At once, bomb or not\", \"Why: it hates the enemy too much to wait. Gives: the simplest rule, and war from the first day. Costs: your quiet false victory is lost.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"biome_rust_cathedral\"], \"about\": \"Archon warns the planet when the first survivor is seen\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Aboard the ship Archon stays a guest. It may use the ship's old guns \"For one fight, when it asks\", and a crew can refuse its voice; in the battle for the ship it then speaks once all the same (his cards of 2026-12-27; `the_ship.md`). [VOICE:62-63]",
    "sources": {
     "VOICE:62-63": {

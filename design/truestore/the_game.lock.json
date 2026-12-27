@@ -24,6 +24,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/01_campaign.md"
    ]
+  },
+  {
+   "at": "2026-12-27T09:31:44Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/01_campaign.md"
+   ]
   }
  ],
  "statements": [
@@ -55,7 +61,7 @@
      "text": [
       "on its flank and the machine has never once answered to it. The campaign opens",
       "with the alarm ringing [owner 2026-12-20]; the clan came only to strip the ship, and \"the ship woke by itself\" [owner 2026-12-26, by card]. The",
-      "founders have a few hours to take fuel from nearby husks, fix wiring and launch."
+      "founders have a few hours to take fuel from nearby husks, fix wiring and launch. (Why they plugged in a mind core at all: \"To see what still works\", owner card 2026-12-27.)"
      ]
     },
     "OWNER:13246": {

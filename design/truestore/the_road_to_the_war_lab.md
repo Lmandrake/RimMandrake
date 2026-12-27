@@ -46,7 +46,7 @@ He named them in one answer: "Going for the star drive also starts the walking c
 - PROPOSED: inside, the seals and the five choices at the console decide how many of the enemy get out and how long the crew has, and no longer whether, once the drive is lifted. His card of 2026-10-12 said that the choice "sets how bad". [DESTROY:151-152] [OWNER:411]
 - What the release does: the infection spreads from the lake across the world over seasons, and the game goes on, harder (2026-10-12, by card, said of a breakout that is not contained). [OWNER:411]
 - DELEGATED (the shape was kept by him on 2026-11-02, the numbers are provisional): inside, one choice at the console sets how bad the breakout is: burn the cells, hold them, loose the frozen experiments on them, take a sample, or leave them. [DUNGEONS:374] [DUNGEONS:415-425]
-- OPEN: when Archon warns the planet, if the bomb after the drive has made it seem that all is well. His two answers of 2026-12-26 pull apart here. PROPOSED until he answers: at once if no bomb falls, and otherwise when the first survivor shows. [LAB:89-90] [DESTROY:148-149]
+- When Archon warns the planet, if the bomb after the drive has made it seem that all is well: "When the first survivor is seen". "the false peace stays whole, then breaks in one moment. If no bomb falls, Archon speaks at once." So Archon was fooled too, and hints at nothing before. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4062]
 - OPEN: whether the strike of the ship's own great weapon stays (2026-10-10, by card; its rules of 2026-10-12 and 2026-11-02). Asked, he answered with the bomb and did not name the weapon. PROPOSED until he answers: the bomb takes its place and no strike is built. [LAB:70] [CARDS:264] [OWNER:4950]
 - OPEN: whether "stay trapped" also closes the other ways off the planet in `ways_to_win.md`. PROPOSED until he answers: it does not. [LAB:69] [DESTROY:221]
 - A frozen sample does not leave. The crew "Can try, but the ship would actually refuse it at a distance", and the Narrator says that the vessel itself rebels against it and shuns the traitors who help it escape (2026-12-26). [LAB:35]
@@ -78,7 +78,7 @@ He named them in one answer: "Going for the star drive also starts the walking c
 ## What he left open
 
 - OPEN: who the first Helix is that a crew can bring out of the Spire alive (his cards of 2026-12-24). Those cards told him that the Helix lived in the tower, and on 2026-12-26 he said that they do not. PROPOSED until he answers: nobody is built there. [LAB:104] [HISWORDS:3771] [HISWORDS:4041]
-- OPEN: what happens if the military mind gives the key to the Helix. PROPOSED until he answers: they take it to their camp on the Forge, the crew must win it back there, and no road is closed for good. [LAB:108-109] [DESTROY:222-223]
+- If the military mind gives the key to the Helix, "They carry it to their camp": "The camp stands on the same burning mountain, and the crew must rob or fight them for the key." No crew gets stuck. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4061]
 - OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab, beside fighting it: "We need to do design about this." Settled on 2026-12-26: such a one is "ridiculously strong" and not invulnerable, and Archon neither obeys nor hates them. [OWNER:13405] [LAB:80-81]
 - OPEN: whether the Helix may still leave with a living sample. His card of 2026-09-27 let them; on 2026-12-26 the crew's own ship refuses one. [ROUTES:565-567] [LAB:35]
 

@@ -20,6 +20,13 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md"
    ]
+  },
+  {
+   "at": "2026-12-27T09:31:44Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md"
+   ]
   }
  ],
  "statements": [
@@ -571,20 +578,12 @@
    }
   },
   {
-   "statement": "OPEN: when Archon warns the planet, if the bomb after the drive has made it seem that all is well. His two answers of 2026-12-26 pull apart here. PROPOSED until he answers: at once if no bomb falls, and otherwise when the first survivor shows. [LAB:89-90] [DESTROY:148-149]",
+   "statement": "When Archon warns the planet, if the bomb after the drive has made it seem that all is well: \"When the first survivor is seen\". \"the false peace stays whole, then breaks in one moment. If no bomb falls, Archon speaks at once.\" So Archon was fooled too, and hints at nothing before. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4062]",
    "sources": {
-    "LAB:89-90": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+    "HISWORDS:4062": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- Asked what happens when a crew takes the star drive, flies up, and then drops Archon's bomb on the lab: \"They should do PRECISELY that. And it will seem like it ends the enemy and all is well. The players will need to prepare leaving anyway, the star drive doesn't let them simply leave right away... but it will slowly be revealed that something has survived and escaped\"",
-      "- Asked what Archon does to a crew that goes into the lab for the star drive: \"Turns it's forces on the enemy, broadcasts to the rest of the planet that the enemy has arrived. The Empire starts to fight it too, and that helps make an exit possible for the players. But Archon never trusts the Utinni again and tells them so.\""
-     ]
-    },
-    "DESTROY:148-149": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
-     "text": [
-      "- GUESS, how Archon's warning and the quiet fit together. The bomb falls soon after the drive is lifted: then Archon warns the planet when the first survivor shows, and not",
-      "  before; until then all seems well. With no bomb, the originals come out in plain sight and Archon warns at once. OPEN, see the end."
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#2\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"When the first survivor is seen (Recommended)\", \"question\": \"WHEN ARCHON WARNS THE PLANET. You ruled that once the enemy is loose, Archon turns its forces on it and tells the whole planet. You also ruled that a crew that takes the star drive and then bombs the lab should believe that all is well, until it slowly shows that something escaped. When does Archon speak in that case?\", \"picked\": [[\"When the first survivor is seen (Recommended)\", \"Why: the false peace stays whole, then breaks in one moment. If no bomb falls, Archon speaks at once. Gives: the strongest turn in the story. Costs: Archon must have been fooled too. Recommended because it keeps both of your answers true.\"]], \"options\": [[\"When the first survivor is seen (Recommended)\", \"Why: the false peace stays whole, then breaks in one moment. If no bomb falls, Archon speaks at once. Gives: the strongest turn in the story. Costs: Archon must have been fooled too. Recommended because it keeps both of your answers true.\"], [\"It suspects, and tells only you\", \"Why: it counts everything, and the count is wrong. It says one cold line to the crew, and the planet hears nothing yet. Gives: slow dread. Costs: the player is no longer sure that all is well.\"], [\"At once, bomb or not\", \"Why: it hates the enemy too much to wait. Gives: the simplest rule, and war from the first day. Costs: your quiet false victory is lost.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"biome_rust_cathedral\"], \"about\": \"Archon warns the planet when the first survivor is seen\"}"
      ]
     }
    }
@@ -1152,20 +1151,12 @@
    }
   },
   {
-   "statement": "OPEN: what happens if the military mind gives the key to the Helix. PROPOSED until he answers: they take it to their camp on the Forge, the crew must win it back there, and no road is closed for good. [LAB:108-109] [DESTROY:222-223]",
+   "statement": "If the military mind gives the key to the Helix, \"They carry it to their camp\": \"The camp stands on the same burning mountain, and the crew must rob or fight them for the key.\" No crew gets stuck. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4061]",
    "sources": {
-    "LAB:108-109": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+    "HISWORDS:4061": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- Asked what the Helix do once they are inside, after the crew. Picked: \"They race for the military mind\". The card said: they want the same key; if they reach the mind first, it judges them too; it is a contest of words with a rival in the room, the hardest scene to build and to make clear. He passed over \"They close the way out\", \"They offer a bargain\" and \"The tower kills most of them\".",
-      "- What follows (an agent's reading): the Helix are rivals in the argument and no trap at the crew's back. Open: what happens if the mind gives the key to them. GUESS until he answers: the key then leaves the tower with the Helix, and the crew must win it back from their camp on the Forge; no road is closed for good."
-     ]
-    },
-    "DESTROY:222-223": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md",
-     "text": [
-      "5. **What if the Helix win the argument, and the mind gives the key to them?** He picked the race (Dec 27) and not its other outcome. GUESS: the key goes to their camp on the Forge, and the",
-      "   crew must win it back there; no road is closed for good."
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#1\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"They carry it to their camp (Recommended)\", \"question\": \"THE HELIX WIN THE RACE. [revision: your answer of Dec 27, 12:08 AM opens this one] You ruled that the Helix race the crew to the military mind in the Spire, and that it judges them too. Its key opens the War Lab, where the ancient enemy lies frozen.  What happens if it gives the key to the Helix?\", \"picked\": [[\"They carry it to their camp (Recommended)\", \"Why: losing the race should hurt and not end the road. The camp stands on the same burning mountain, and the crew must rob or fight them for the key. Gives: a heist after a defeat. Costs: a camp to build that some players never raid. Recommended because no crew gets stuck.\"]], \"options\": [[\"They carry it to their camp (Recommended)\", \"Why: losing the race should hurt and not end the road. The camp stands on the same burning mountain, and the crew must rob or fight them for the key. Gives: a heist after a defeat. Costs: a camp to build that some players never raid. Recommended because no crew gets stuck.\"], [\"They go straight to the War Lab\", \"Why: they want the enemy's flesh. A clock starts: stop them, bomb the lab, or watch them open it. Gives: great pressure. Costs: a slow crew can lose the world through one lost argument.\"], [\"You can take it from them at once\", \"Why: both are still in the burning tower. The key changes hands by force on the way out. Gives: a wild chase through the fire. Costs: talking matters less if shooting settles it.\"], [\"The mind never picks them\", \"Why: it sees the stolen blood. They can delay the crew, but only the crew can win. Gives: no way to lose the key. Costs: the race is then only for show.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"biome_the_forge\", \"factions\"], \"about\": \"the Helix who win the key carry it to their camp on the Forge\"}"
      ]
     }
    }

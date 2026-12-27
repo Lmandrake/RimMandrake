@@ -23,6 +23,7 @@ What is true now, on 2026-12-27. The page was begun again after his words of 202
 ## The mind
 
 - The founders imprinted a Jawa mind on "a truly ancient persona core" and installed it aboard. [SWORDS:48-52]
+- They brought it "To see what still works": "working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers." (Card of 2026-12-27; the words are the card's.) PROPOSED (an agent's guess): it was cheap to them because they did not know what they held. [HISWORDS:4063]
 - "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1957-1963]
 - The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]
 - There are no ghosts aboard. A dead crew member stays gone. (His pick of a card option, 2026-12-26) [HISWORDS:4028]
@@ -106,7 +107,8 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 ## What marks the ship
 
 - The clan may raise the ship's mast. The mast is the magnetic device won in the Spire, which is the Forge's Tall Tower, and with it the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
-- The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map, the clan's own too unless shielded; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. "Every use lets the empire know exactly where you are." (Cards of 2026-12-24) [HISWORDS:3689]
+- The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map outside the ship's hull; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. "Every use lets the empire know exactly where you are." (Cards of 2026-12-24) [HISWORDS:3689]
+- The clan's own things and the pulse: "Ship safe, droids and camp not". "the old hull protects what is inside it. Droids and machines left outside go dark." The rule to learn is "get everybody aboard". It replaces "yours too unless shielded" of 2026-12-24. (Card of 2026-12-27; the words are the card's.) [HISWORDS:4064]
 - What its pulse leaves, on this map or at a far base: "Droids stop, grids burn out". Droids and small machines fall still, whole, and can be carried home; power lines and big machines are ruined. (Card of 2026-12-26) [HISWORDS:4043]
 - What holds the engine back over a long game, beside its four days of rest: "The Empire learns once". After it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns, and the engine does not wear out. (Card of 2026-12-26) [HISWORDS:4044]
 - Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]

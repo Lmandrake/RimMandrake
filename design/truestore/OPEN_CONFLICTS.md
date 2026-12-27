@@ -7,15 +7,14 @@ The cases stand in rank: those that change what a player sees come first. Each r
 | rank | case | what a player sees | state |
 |---|---|---|---|
 | 1 | Do the ship's guns spoil the drive inside the Rot's giant | whether the greatest prize of the Rot survives the easy way | picked by the run that recorded his words, 2026-12-26 |
-| 2 | Does a pulse of the magnetic engine also strike the clan's own ship | whether each pulse darkens the clan's own rooms | picked by the run that recorded his cards, 2026-12-27 |
-| 3 | Does a haboob drop its sand behind a wall | whether a wall keeps a yard clear | picked by the run that recorded his words, 2026-12-26 |
-| 4 | Do the war machines of the Rakata have legs | the look of the Warscar and of the opened walls | picked by the run that recorded his words, 2026-12-26 |
-| 5 | Does a crew that puts out the tribes' fire break the truce | a fight or a peace in the Pyrelands | picked by the run that recorded his words, 2026-12-26 |
-| 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
-| 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
-| 8 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
-| 9 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
-| 10 | The name of the Director of the Helix | which name and which person leads the Helix | picked by the run that recorded his cards, 2026-12-27 |
+| 2 | Does a haboob drop its sand behind a wall | whether a wall keeps a yard clear | picked by the run that recorded his words, 2026-12-26 |
+| 3 | Do the war machines of the Rakata have legs | the look of the Warscar and of the opened walls | picked by the run that recorded his words, 2026-12-26 |
+| 4 | Does a crew that puts out the tribes' fire break the truce | a fight or a peace in the Pyrelands | picked by the run that recorded his words, 2026-12-26 |
+| 5 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
+| 6 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
+| 7 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
+| 8 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
+| 9 | The name of the Director of the Helix | which name and which person leads the Helix | picked by the run that recorded his cards, 2026-12-27 |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -66,13 +65,6 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** His words of 2026-12-26 on the haboob: things "get stuck in the vortices and lees, gathering in piles that way. The same way the sand should get "dropped" in the vortices and anywhere the wind is forced to bend." (`design/truestore/his_words/words.jsonl`, S20261226T182237Z-9fd7).
 - **Pick** (picked by the run that recorded his words, 2026-12-26). The later words rule for a haboob: it drops sand and loose things in the lee and at every bend of the wind. In ordinary wind the sheltered side stays clear, for sand and for ash.
 - **The question for him.** Does a wall stop protecting the yard behind it only in a haboob, or in every storm?
-
-## Does a pulse of the magnetic engine also strike the clan's own ship
-
-- **One side.** His card of 2026-12-24, 1:37 AM PST. The question described the pulse as "kill everything electrical on the map, yours too unless shielded", and he picked all the powers (`design/truestore/his_words/words.jsonl`, toolu_01Re267yzZqerw5rLbHbjMgW#2).
-- **The other side.** His card of 2026-12-26, 11:56 PM PST, on what else holds the engine back. One option was "It also hits your own ship": the clan's own lights and droids go dark too, unless it prepares. He passed it over and picked "The Empire learns once" (`design/truestore/his_words/words.jsonl`, toolu_01EFJxgnbRNB8CPu3FLyCnJ1#4).
-- **Pick** (picked by the run that recorded his cards, 2026-12-27). The earlier card stands: the pulse strikes everything on the map that is not shielded, the clan's own things too. The later card asked which one thing more should hold the engine back, and it did not say that this rule ends.
-- **The question for him.** Do the clan's own lights and droids go dark at each pulse, unless they stand in a shielded room?
 
 ## Do the war machines of the Rakata have legs
 
@@ -146,3 +138,5 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - `technology_and_arms.md`, `creature_normalization_doctrine.md` and the plan of the arms had health follow mass (his ruling of 2026-09-05). His card of 2026-12-27, 1:12 AM PST ("1+3"), sets it aside for how tough a beast is: "Twice the size is about three times the fight". The hide decides beside it. The pages now say so.
 - `technology_and_arms.md` held Yayo's Combat as his open card C14. His card of 2026-12-27, 1:12 AM PST: "It goes, we rebuild its animations". It also said that no words of his were found for the five shots against advanced armour. They are his words of 2026-08-11, and the page now quotes them.
 - `factions.md` had the clan see feuds at its door and did not say whether every meeting is a fight; it had paid raiders leave and did not say whether the clan may shoot at them. His cards of 2026-12-27, 12:32 AM PST: "Yes, always", and "A truce you can break by order".
+- "Does a pulse of the magnetic engine also strike the clan's own ship" was an open case: "yours too unless shielded" (his card of 2026-12-24) stood against an option that he passed over on 2026-12-26. His card of 2026-12-27, 1:21 AM PST, settles it: "Ship safe, droids and camp not". `the_ship.md` and `biome_the_forge.md` state it.
+- Three points were open on their pages since the night of 2026-12-26: when Archon warns the planet, what happens when the Helix win the key, and why the founders brought a mind core. His cards of 2026-12-27, 1:21 AM PST, settle them. `the_road_to_the_war_lab.md`, `biome_rust_cathedral.md`, `the_story.md` and `the_ship.md` state them.

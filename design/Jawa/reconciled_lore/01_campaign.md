@@ -16,7 +16,7 @@ its ancient core. The ship is a factory ship of Rakatan technology, a wreck
 it with the wrecked pieces of its machine factory; the clan paints **The Utinni**
 on its flank and the machine has never once answered to it. The campaign opens
 with the alarm ringing [owner 2026-12-20]; the clan came only to strip the ship, and "the ship woke by itself" [owner 2026-12-26, by card]. The
-founders have a few hours to take fuel from nearby husks, fix wiring and launch.
+founders have a few hours to take fuel from nearby husks, fix wiring and launch. (Why they plugged in a mind core at all: "To see what still works", owner card 2026-12-27.)
 From then on the ship is home, the Hutts are furious and the Empire watches
 from orbit. **Keeping it flying is the campaign.**
 

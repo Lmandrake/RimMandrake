@@ -426,7 +426,18 @@
    }
   },
   {
-   "statement": "OPEN: what the camp of the Helix on the Forge looks like, how it lives through the turns of the mountain, and what a crew can do there. No design has it. [LAB:95]",
+   "statement": "When the Helix win the key of the War Lab in the tower, they carry it to their camp on this mountain, \"and the crew must rob or fight them for the key\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4061]",
+   "sources": {
+    "HISWORDS:4061": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#1\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"They carry it to their camp (Recommended)\", \"question\": \"THE HELIX WIN THE RACE. [revision: your answer of Dec 27, 12:08 AM opens this one] You ruled that the Helix race the crew to the military mind in the Spire, and that it judges them too. Its key opens the War Lab, where the ancient enemy lies frozen.  What happens if it gives the key to the Helix?\", \"picked\": [[\"They carry it to their camp (Recommended)\", \"Why: losing the race should hurt and not end the road. The camp stands on the same burning mountain, and the crew must rob or fight them for the key. Gives: a heist after a defeat. Costs: a camp to build that some players never raid. Recommended because no crew gets stuck.\"]], \"options\": [[\"They carry it to their camp (Recommended)\", \"Why: losing the race should hurt and not end the road. The camp stands on the same burning mountain, and the crew must rob or fight them for the key. Gives: a heist after a defeat. Costs: a camp to build that some players never raid. Recommended because no crew gets stuck.\"], [\"They go straight to the War Lab\", \"Why: they want the enemy's flesh. A clock starts: stop them, bomb the lab, or watch them open it. Gives: great pressure. Costs: a slow crew can lose the world through one lost argument.\"], [\"You can take it from them at once\", \"Why: both are still in the burning tower. The key changes hands by force on the way out. Gives: a wild chase through the fire. Costs: talking matters less if shooting settles it.\"], [\"The mind never picks them\", \"Why: it sees the stolen blood. They can delay the crew, but only the crew can win. Gives: no way to lose the key. Costs: the race is then only for show.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"biome_the_forge\", \"factions\"], \"about\": \"the Helix who win the key carry it to their camp on the Forge\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: what the camp of the Helix on the Forge looks like, how it lives through the turns of the mountain, and what else a crew can do there. No design has it. [LAB:95]",
    "sources": {
     "LAB:95": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
@@ -471,6 +482,17 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#3\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"Droids stop, grids burn out (Recommended)\", \"question\": \"THE ENGINE'S PULSE. The magnetic engine can send out a pulse against enemy machines, on this map or at a far base. You said that it can \\\"blow out enemy electrical grids\\\". What does the pulse leave behind?\", \"picked\": [[\"Droids stop, grids burn out (Recommended)\", \"Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.\"]], \"options\": [[\"Droids stop, grids burn out (Recommended)\", \"Why: it does what you said and still leaves loot. Small machines and droids fall still and can be carried home; power lines and big machines are ruined. Costs: the result is harder to foresee. Recommended because the droids are left for Jawa hands.\"], [\"Everything stops, nothing breaks\", \"Why: it is a scavenger's dream. All machines stand still until somebody repairs them. Gives: the most loot. Costs: an enemy base can run again within days, and nothing is blown out.\"], [\"Everything burns out\", \"Why: raw power. Gives: the hardest blow, the closest to your words. Costs: only scrap is left to take.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\", \"biome_the_forge\", \"droids\"], \"about\": \"the engine's pulse stops droids and small machines whole; power lines and big machines burn out\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pulse on the crew's own map: \"Ship safe, droids and camp not\". \"the old hull protects what is inside it. Droids and machines left outside go dark.\" (His card of 2026-12-27; the words are the card's.) [HISWORDS:4064]",
+   "sources": {
+    "HISWORDS:4064": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#4\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"Ship safe, droids and camp not\", \"question\": \"THE PULSE AND YOUR OWN SHIP. The magnetic engine sends out a pulse that stops droids and burns out power grids. On December 24 you picked a pulse that also strikes your own things unless they are shielded. Tonight you chose that only the Empire's shielded rooms hold it back, and passed over the option that it hits your own ship. Which one holds?\", \"picked\": [[\"Ship safe, droids and camp not\", \"Why: the old hull protects what is inside it. Droids and machines left outside go dark. Gives: a simple rule you can see: get everybody aboard. Costs: a camp on the ground suffers each time.\"]], \"options\": [[\"It hits yours too, unless shielded (Recommended)\", \"Why: great power should be a little frightening. Before a pulse near home the crew shields its best machines or switches them off. Costs: a careless click can ruin a day. Recommended because it is your clearest earlier word, and your pages say it now.\"], [\"Your own ship is safe\", \"Why: the engine is part of the ship and knows it. Gives: a weapon you can enjoy without fear. Costs: no reason to think before you use it near home.\"], [\"Ship safe, droids and camp not\", \"Why: the old hull protects what is inside it. Droids and machines left outside go dark. Gives: a simple rule you can see: get everybody aboard. Costs: a camp on the ground suffers each time.\"]], \"subjects\": [\"the_ship\", \"biome_the_forge\"], \"about\": \"the engine's pulse spares what is inside the ship; droids and a camp outside go dark\"}"
      ]
     }
    }

@@ -1,6 +1,6 @@
 # The Rust Cathedral: the place and the mind in it
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
 
 ## The place
 
@@ -60,6 +60,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - In that hall Archon does more than reveal: it presses the crew "to Destroy the War Lab", and a crew that agrees gets the access codes of the Spire; one that refuses is let go, and the offer stands (his words of 2026-12-26). The road from there is in `the_road_to_the_war_lab.md`. [LAB:34] [LAB:71]
 - Archon has kept "a self destruct device ... to ensure it is not ever taken captive and studied". To hand it to the crew, for the War Lab, is "a huge offer of trust" and shows "its hatred of the enemy" (2026-12-26). [LAB:65]
 - To a crew that takes the star drive out of the War Lab, and so lets the enemy out, Archon does no harm. It turns its forces on the enemy and warns the whole planet, "But Archon never trusts the Utinni again and tells them so" (2026-12-26). [LAB:90]
+- If that crew then bombs the lab, Archon is fooled as they are, and warns the planet only "When the first survivor is seen"; if no bomb falls, it "speaks at once" (his card of 2026-12-27; the words are the card's). [HISWORDS:4062]
 - Aboard the ship Archon stays a guest. It may use the ship's old guns "For one fight, when it asks", and a crew can refuse its voice; in the battle for the ship it then speaks once all the same (his cards of 2026-12-27; `the_ship.md`). [VOICE:62-63]
 - Archon saw itself as the Rakatan Empire and not as its slave. It obeys no maker who wakes, codes or no codes. It is "disdainfully neutral" about the lives of the Rakata, and all that it feels now is "utter hatred of the ancient enemy" (2026-12-26). [LAB:80]
 - Before that meeting it speaks once aboard the ship, to the ship and not to the crew: an invitation, which the Narrator explains (his words of 2026-12-26). [VOICE:5]

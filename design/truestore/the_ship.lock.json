@@ -20,6 +20,12 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_EmitterField.cs",
     "src/RimMandrake/RustCathedral/Defs/ThingDefs_Buildings/RM_PatternHull.xml"
    ]
+  },
+  {
+   "at": "2026-12-27T09:31:45Z",
+   "changed": [
+    "design/truestore/his_words/words.jsonl"
+   ]
   }
  ],
  "statements": [
@@ -281,6 +287,17 @@
       "  up engines and systems thought long since dead and loudly announcing its pre-flight sequence. All of this in a Hutt",
       "  junkyard, and the squeals of angry Gamorreans can already be heard running to investigate. Time to get out of",
       "  here!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They brought it \"To see what still works\": \"working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers.\" (Card of 2026-12-27; the words are the card's.) PROPOSED (an agent's guess): it was cheap to them because they did not know what they held. [HISWORDS:4063]",
+   "sources": {
+    "HISWORDS:4063": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#3\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"To see what still works (Recommended)\", \"question\": \"THE MIND CORE. You ruled that the Jawa came only to strip the old ship, and that it woke by itself. In the opening they also bring a mind core, the thinking part of a machine, and put it into the ship. Why would thieves who only want scrap do that?\", \"picked\": [[\"To see what still works (Recommended)\", \"Why: working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers. Gives: a small greedy act with a huge result. Costs: nothing new to build. Recommended because it is very Jawa, and the accident stays theirs.\"]], \"options\": [[\"To see what still works (Recommended)\", \"Why: working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers. Gives: a small greedy act with a huge result. Costs: nothing new to build. Recommended because it is very Jawa, and the accident stays theirs.\"], [\"To open the locked doors\", \"Why: the best loot is behind sealed doors, and only a core can talk to them. Gives: a clear job in the first minutes. Costs: the ship waking looks like a lock going wrong, which is less grand.\"], [\"They did not bring one\", \"Why: the ship needs no help. One Jawa touches something old, and it wakes. Gives: pure wonder and mystery. Costs: the opening as built must lose the core.\"], [\"A voice had told one of them to\", \"Why: someone wanted the ship awake. One of the six cannot say why the core was packed. Gives: a thread that leads to Archon later. Costs: it is then not quite an accident.\"]], \"subjects\": [\"the_story\", \"the_ship\"], \"about\": \"the founders brought a mind core to see what still works\"}"
      ]
     }
    }
@@ -1186,12 +1203,23 @@
    }
   },
   {
-   "statement": "The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map, the clan's own too unless shielded; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. \"Every use lets the empire know exactly where you are.\" (Cards of 2026-12-24) [HISWORDS:3689]",
+   "statement": "The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map outside the ship's hull; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. \"Every use lets the empire know exactly where you are.\" (Cards of 2026-12-24) [HISWORDS:3689]",
    "sources": {
     "HISWORDS:3689": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"toolu_01Re267yzZqerw5rLbHbjMgW#2\", \"at\": \"2026-12-24T09:37:18Z\", \"kind\": \"card\", \"words\": \"All three, plus pulling up buried metal\", \"subjects\": [\"the_ship\", \"biome_the_forge\", \"technology_and_arms\"], \"about\": \"the magnetic engine: pulse, reach, twist, and pulling up buried metal\", \"question\": \"[revision: since your card answer of Dec 24, 12:37 AM, your magnetic idea has been worked into three powers] The part won from the Forge's Tall Tower becomes a magnetic engine. PULSE: kill everything electrical on the map, yours too unless shielded. REACH: burn out one enemy settlement's power from far away before a raid. TWIST: drag and throw loose metal, wrecks and anyone in metal armour, while Jawas in cloth walk through. Which powers should it have?\", \"picked\": [[\"All three, plus pulling up buried metal\", \"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"]], \"options\": [[\"All three, slow and costly (Recommended)\", \"Why: it is the whole of what you described. Each firing takes days to recharge and scars your own ship, so it stays an event. Costs the most building and balancing. Pick: the price keeps it clear of your rule against an arms race.\"], [\"All three, plus pulling up buried metal\", \"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"], [\"Pulse and Twist only\", \"Why: everything happens on the map in front of you, where the player sees it. Loses your idea of blacking out an enemy at a distance, but needs no work on faraway settlements.\"], [\"All three, fired freely\", \"Why: raw power fantasy, with a short recharge and no harm to the ship. Costs balance: it would win most fights against machines, and enemies would need to grow to match it.\"]]}"
+      "{\"id\": \"toolu_01Re267yzZqerw5rLbHbjMgW#2\", \"at\": \"2026-12-24T09:37:18Z\", \"kind\": \"card\", \"words\": \"All three, plus pulling up buried metal\", \"subjects\": [\"the_ship\", \"biome_the_forge\", \"technology_and_arms\"], \"about\": \"the magnetic engine: pulse, reach, twist, and pulling up buried metal\", \"question\": \"[revision: since your card answer of Dec 24, 12:37 AM, your magnetic idea has been worked into three powers] The part won from the Forge's Tall Tower becomes a magnetic engine. PULSE: kill everything electrical on the map, yours too unless shielded. REACH: burn out one enemy settlement's power from far away before a raid. TWIST: drag and throw loose metal, wrecks and anyone in metal armour, while Jawas in cloth walk through. Which powers should it have?\", \"picked\": [[\"All three, plus pulling up buried metal\", \"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"]], \"options\": [[\"All three, slow and costly (Recommended)\", \"Why: it is the whole of what you described. Each firing takes days to recharge and scars your own ship, so it stays an event. Costs the most building and balancing. Pick: the price keeps it clear of your rule against an arms race.\"], [\"All three, plus pulling up buried metal\", \"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"], [\"Pulse and Twist only\", \"Why: everything happens on the map in front of you, where the player sees it. Loses your idea of blacking out an enemy at a distance, but needs no work on faraway settlements.\"], [\"All three, fired freely\", \"Why: raw power fantasy, with a short recharge and no harm to the ship. Costs balance: it would win most fights against machines, and enemies would need to grow to match it.\"]], \"replaced_by\": [{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#4\", \"part\": \"that the pulse strikes the clan's own things unless they are shielded; the ship is safe, and droids and a camp outside it are not\"}]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan's own things and the pulse: \"Ship safe, droids and camp not\". \"the old hull protects what is inside it. Droids and machines left outside go dark.\" The rule to learn is \"get everybody aboard\". It replaces \"yours too unless shielded\" of 2026-12-24. (Card of 2026-12-27; the words are the card's.) [HISWORDS:4064]",
+   "sources": {
+    "HISWORDS:4064": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#4\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"Ship safe, droids and camp not\", \"question\": \"THE PULSE AND YOUR OWN SHIP. The magnetic engine sends out a pulse that stops droids and burns out power grids. On December 24 you picked a pulse that also strikes your own things unless they are shielded. Tonight you chose that only the Empire's shielded rooms hold it back, and passed over the option that it hits your own ship. Which one holds?\", \"picked\": [[\"Ship safe, droids and camp not\", \"Why: the old hull protects what is inside it. Droids and machines left outside go dark. Gives: a simple rule you can see: get everybody aboard. Costs: a camp on the ground suffers each time.\"]], \"options\": [[\"It hits yours too, unless shielded (Recommended)\", \"Why: great power should be a little frightening. Before a pulse near home the crew shields its best machines or switches them off. Costs: a careless click can ruin a day. Recommended because it is your clearest earlier word, and your pages say it now.\"], [\"Your own ship is safe\", \"Why: the engine is part of the ship and knows it. Gives: a weapon you can enjoy without fear. Costs: no reason to think before you use it near home.\"], [\"Ship safe, droids and camp not\", \"Why: the old hull protects what is inside it. Droids and machines left outside go dark. Gives: a simple rule you can see: get everybody aboard. Costs: a camp on the ground suffers each time.\"]], \"subjects\": [\"the_ship\", \"biome_the_forge\"], \"about\": \"the engine's pulse spares what is inside the ship; droids and a camp outside go dark\"}"
      ]
     }
    }
