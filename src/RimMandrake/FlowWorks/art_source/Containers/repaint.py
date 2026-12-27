@@ -41,14 +41,24 @@ if __name__ == "__main__":
     ap.add_argument("what", nargs="+", help=f"<pair>[:<column>,...]; a pair is one of {', '.join(CHANGES)}")
     for arg in ap.parse_args().what:                               # `bottle_glass:0,3` takes over columns 0 and 3 alone
         pair, _, cols = arg.partition(":")
-        only = [c for c in cols.split(",") if c]
+        if pair not in CHANGES:
+            ap.error(f"unknown pair: {pair}")
+        changes = CHANGES[pair]
+        if cols:
+            available = {str(column): column for column in changes}
+            try:
+                selected = [available[column] for column in cols.split(",")]
+            except KeyError as e:
+                ap.error(f"{pair} has no replacement for column {e.args[0]!r}")
+        else:
+            selected = list(changes)
         sheet, new = HERE / "paint" / f"{pair}.png", Path(tempfile.mkdtemp()) / f"{pair}.png"
         r = subprocess.run([sys.executable, str(CODEX), "edit", "--force", "--job-name", f"Art: FlowWorks containers, {pair}, columns",
-                            "--image", str(sheet), "--out", str(new), "--prompt", KEEP + "\n".join(t for c, t in CHANGES[pair].items() if not only or str(c) in only)],
+                            "--image", str(sheet), "--out", str(new), "--prompt", KEEP + "\n".join(changes[c] for c in selected)],
                            capture_output=True, text=True)
         print(pair, "exit", r.returncode, new, (r.stdout + r.stderr).strip()[-120:])
         if r.returncode == 0:
             a, b = np.array(Image.open(sheet).convert("RGBA")), np.array(Image.open(new).convert("RGBA"))
-            for c in (int(x) for x in only) if only else CHANGES[pair]:
+            for c in selected:
                 a[:, c * 512:(c + 1) * 512] = b[:, c * 512:(c + 1) * 512]
             Image.fromarray(a, "RGBA").save(sheet, optimize=True)

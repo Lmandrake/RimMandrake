@@ -120,6 +120,7 @@ if __name__ == "__main__":
     ap.add_argument("pairs", nargs="+", choices=list(PAIRS), help="each one is a paid picture and replaces its sheet in paint/")
     ap.add_argument("--print", action="store_true", help="print the prompt and paint nothing")
     args = ap.parse_args()
+    failed = False
     for n in args.pairs:
         if args.print:
             print(f"=== {n}\n{prompt(n)}\n"); continue
@@ -128,3 +129,5 @@ if __name__ == "__main__":
                             "--image", str(HERE / "ref" / f"{n.split('_')[0]}_today.png"), "--out", str(out), "--prompt", prompt(n)],
                            capture_output=True, text=True)
         print(n, "exit", r.returncode, (r.stdout + r.stderr).strip()[-400:])
+        failed |= r.returncode != 0
+    sys.exit(int(failed))

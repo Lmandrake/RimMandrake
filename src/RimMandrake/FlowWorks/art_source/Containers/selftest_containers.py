@@ -30,23 +30,27 @@ def faults(pair, look, got):
         share[st] = ((m[..., 0] > 0.5) & solid).sum() / solid.sum()
         if st == "Empty" and (m[..., 1][solid] > 0.2).mean() < 0.2:      # Full glass is mostly liquid
             say(f"{st} takes the material's colour on under a fifth of its body")
-    if material in ("metal", "leather") and size == "bottle":
-        if share["Full"] > 0:
-            say("a flask with no window shows a liquid")
-    elif share["Full"] < 0.02:
-        say("Full shows no liquid")
-    if share["Empty"] > 0:
+    if "Full" in share:
+        if material in ("metal", "leather") and size == "bottle":
+            if share["Full"] > 0:
+                say("a flask with no window shows a liquid")
+        elif share["Full"] < 0.02:
+            say("Full shows no liquid")
+    if share.get("Empty", 0) > 0:
         say("Empty shows a liquid or dirt")
-    if not 0.004 < share["Dirty"] < 0.13:
-        say(f"dirt covers {share['Dirty']:.1%}: it is absent or reads as a level")
-    if share["Full"]:
-        level = got["Full"][1][..., 0] > 0.5
-        if (got["Dirty"][1][..., 0] > 0.5)[level].mean() > 0.60:
-            say("the dirt covers most of where the liquid stands")
-    (e, em), (d, dm) = got["Empty"], got["Dirty"]
-    clean = dm[..., 0] < 0.002
-    if np.abs(e - d)[clean].max() > 0.02:
-        say("Dirty differs from Empty where there is no dirt")
+    if "Dirty" in share:
+        if not 0.004 < share["Dirty"] < 0.13:
+            say(f"dirt covers {share['Dirty']:.1%}: it is absent or reads as a level")
+        if share.get("Full", 0):
+            level = got["Full"][1][..., 0] > 0.5
+            if (got["Dirty"][1][..., 0] > 0.5)[level].mean() > 0.60:
+                say("the dirt covers most of where the liquid stands")
+        if "Empty" in share:
+            e, _ = got["Empty"]
+            d, dm = got["Dirty"]
+            clean = dm[..., 0] < 0.002
+            if np.abs(e - d)[clean].max() > 0.02:
+                say("Dirty differs from Empty where there is no dirt")
     return out
 
 

@@ -216,7 +216,15 @@ def cut(pair):
         cx = (xs.min() + xs.max() + 1) / 2
         ey, ex = np.where(empty[..., 3] > 0.5)                      # keep a hanging cap on the canvas
         cx = max(cx, ex.max() + 1 - side * 0.485)
-        box = (cx - side / 2, ys.max() + 1 - side * 246 / OUT, side)
+        bottom = ys.max() + 1
+        uy, ux = np.where((full[..., 3] > 0) | (empty[..., 3] > 0))
+        left, right = ux.min(), ux.max() + 1
+        top, foot = uy.min(), uy.max() + 1
+        side = max(side, max(right - left, foot - top) * OUT / (OUT - 4))
+        margin = side * 2 / OUT
+        x = np.clip(cx - side / 2, right + margin - side, left - margin)
+        y = np.clip(bottom - side * 246 / OUT, foot + margin - side, top - margin)
+        box = (x, y, side)
         pad = CELL // 4
         box = (box[0] + pad, box[1] + pad, side)
         P = lambda p: np.pad(p, [(pad, pad), (pad, pad)] + [(0, 0)] * (p.ndim - 2))
