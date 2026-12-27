@@ -32,6 +32,7 @@ RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
 for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import time_budget  # noqa: E402
 import truestore_page as TP  # noqa: E402
 
 FOLDER = TP.PAGES + "/his_words"
@@ -425,8 +426,7 @@ def open_line(root, now):
             "--id", iid, "--seat", "BENCH", "--why", "truestore_words.py daily: words of his have no place in the Truestore",
             "--publish"]
     try:
-        # budget: danger=a hung publish holds the sweep's timer; a ledger landing is measured under 60 s
-        r = subprocess.run(argv, cwd=root, capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)
+        r = subprocess.run(argv, cwd=root, capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         return "%s: %s" % (type(e).__name__, e)
     return "" if r.returncode == 0 else "exit %d: %s" % (r.returncode, (r.stdout + r.stderr).strip()[-400:])  # cut-ok: the end of the error names its cause
