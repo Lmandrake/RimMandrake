@@ -67,7 +67,10 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
   refuses the rest with the field's name and what it takes: a missing writer, kind or outcome, a `failed` or `refused`
   record with no reason, an unknown reason, neither ticket nor about. An alarm with no reason is written with `-`.
 - **a-closed-ticket-routes-to-nobody.** A record whose `ticket_state` is closed goes to `nobody`, unless its `about` is
-  a `clone:` or a `branch:`.
+  a `clone:`, a `branch:` or a `role:`.
+- **a-role-alarm-on-a-closed-ticket-still-reaches-the-conductor.** A Dispatcher escalation of kind `role:<Name>:...` has
+  the subject `role:<Name>`. A role runs on after its ledger ticket closes (2026-12-26: the ticket of Operations was
+  closed, so each alarm that Operations was down went to `nobody` for 25 hours).
 - **a-repeat-of-an-unsettled-record-adds-to-repeats.** A record with the subject, kind and reason of an unsettled record
   adds one to its `repeats`, writes no new record, and its newer evidence and act replace the old ones.
 - **two-subjects-are-two-cases.** Two records of one ticket with two different `about` values are two records.

@@ -172,8 +172,8 @@ Rules that come before the table:
 
 - **A closed ticket goes to nobody.** When `ticket_state` is `done`, `dropped` or `superseded`, `to` is `nobody`. The
   record is kept in the journal. Nobody is told. (This is the repair of §5.1.) One exception: a record whose `about` is
-  a resource that outlives the ticket (`clone:` or `branch:`) is routed by the table. A kept clone holds disk after its
-  ticket closes.
+  a resource that outlives the ticket (`clone:`, `branch:` or `role:`) is routed by the table. A kept clone holds disk
+  after its ticket closes, and a role runs on after its ledger ticket closes.
 - **One record for each case.** When a writer writes a record with the same subject (ticket and `about`), `kind` and
   `reason` as a record that is not settled yet, the router adds one to that record's `repeats` and writes no new
   record. Nobody is told again. The repeat's evidence and next act replace the record's old ones, so a refusal whose
@@ -264,7 +264,7 @@ route says so. Each "Replay" line is a check of `handoff_record.py replay --chec
   tells the Conductor about a close that worked. Since 2026-11-24, `list_effect.py` reads "is already done" as a close,
   not as a refusal (commit `b8d87fe51b8`). The other two writers do not read the ticket's state.
 - **After:** each writer reads the ticket's state just before it writes, and puts it in `ticket_state`. The router sends
-  a record about a closed ticket to `nobody`, unless its subject is a clone or a branch (§4). The outcome checker writes
+  a record about a closed ticket to `nobody`, unless its subject is a clone, a branch or a role (§4). The outcome checker writes
   a close that worked as `outcome: done`, so the router sends it to `nobody` too.
 - **Check:** Replay: of the 91 Conductor-bound lines about a ticket that was closed when the line was written, 0 make a
   record to the Conductor [measured]. (The replay counts 91, not 72: it reads every Conductor-bound line, §8, and it

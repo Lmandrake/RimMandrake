@@ -224,6 +224,25 @@ def t_dispatcher_and_seat_restart_shadow_and_match_census():
     assert got_d["old"] == 5 and len(recs_d) == 5, (got_d, len(recs_d))
 
 
+def t_a_role_alarm_on_a_closed_ticket_still_reaches_the_conductor():
+    """2026-12-26: the ledger ticket of the role Operations was closed, so each alarm that Operations was down went to
+    nobody for 25 h. An alarm about a thing that ends with its ticket still goes to nobody."""
+    import dispatcher as DISP
+    d, log_p, j_p = _env_ctx("role_closed")
+    shadow_write = HR.shadow_write
+    got = {}
+
+    def go():
+        with patch.object(HR, "shadow_write", side_effect=lambda r, **k: shadow_write(r, state_of=lambda _: "done", **k)):
+            for kind in ("role:Operations:stop_failed", "role:Operations:not_running", "helper_lost:abc"):
+                got[kind] = DISP._shadow_escalation({"kind": kind, "ticket": "RIMMANDRAKE_FAKE_ROLE_ITEM"}, "down", TS)
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    said = {k: (r["ticket_state"], r["to"]) for k, r in got.items()}
+    assert said == {"role:Operations:stop_failed": ("done", "Conductor"),
+                    "role:Operations:not_running": ("done", "Conductor"),
+                    "helper_lost:abc": ("done", "nobody")}, said
+
+
 def t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census():
     import hunt_open as HO
     import maturation_autonomy as MA
@@ -537,6 +556,7 @@ def main():
             t_small_table1_writers_shadow_and_match_census,
             t_run_alive_lane_lines_shadow_and_match_census,
             t_zero_router_gaps_across_all_measure_rules,
+            t_a_role_alarm_on_a_closed_ticket_still_reaches_the_conductor,
             t_a_line_that_measure_leaves_unclassified_counts_by_its_tag,
     ):
         run(fn)

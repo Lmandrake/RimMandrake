@@ -1660,7 +1660,8 @@ def _shadow_escalation(a, first, now):
             kind, outcome, reason = "seat restart: other", "alarm", "-"
     else:
         writer = "dispatcher"
-        about = ("seat:%s" % a["seat"]) if a.get("seat") else "run:dispatcher"
+        role = re.match(r"^role:([^:]+)", k)      # a role outlives its ledger ticket: a close never silences it
+        about = "role:%s" % role.group(1) if role else "seat:%s" % a["seat"] if a.get("seat") else "run:dispatcher"
         kind, outcome, reason = "other escalation", "alarm", "-"
         for rx, rk, oc, rs in _SHADOW_DISP_RULES:
             if re.match(rx, k):

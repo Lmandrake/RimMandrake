@@ -54,11 +54,11 @@ KEEPS_OLD_LINE = ("Conductor", "owner")     # a live writer still writes its old
 CLOSED = ("done", "dropped", "superseded")
 OUTCOMES = ("done", "refused", "failed", "alarm", "info")
 NEEDS_REASON = ("refused", "failed")          # these outcomes name why the writer could not finish
-ABOUT_KINDS = ("incident", "run", "clone", "seat", "mod", "branch")
+ABOUT_KINDS = ("incident", "run", "clone", "seat", "mod", "branch", "role")
 FIELDS = ("writer", "ticket", "kind", "to", "next_act", "outcome", "reason", "about", "ticket_state", "try", "repeats",
           "at", "evidence", "text")
 SPECIAL_RECEIVERS = ("Conductor", "owner", "nobody")
-RESOURCE_ABOUT = ("clone", "branch")         # a subject that outlives its ticket: a closed ticket does not silence it
+RESOURCE_ABOUT = ("clone", "branch", "role") # a subject that outlives its ticket: a closed ticket does not silence it
 WRITER_ITSELF = "writer"                      # a route row whose receiver is the record's own writer
 CLONE_KEEP_KIND = "clone kept, not returned"
 
@@ -142,7 +142,7 @@ def route(rec, table=None):
     """-> (to, act, row id) for a record. The record is not changed and nothing is written.
 
     Before the table: a record about a closed ticket goes to `nobody` (row id `closed-ticket`), unless its subject is a
-    resource that outlives the ticket (`about` clone: or branch:, RESOURCE_ABOUT). Then the first row of the table that
+    resource that outlives the ticket (`about` clone:, branch: or role:, RESOURCE_ABOUT). Then the first row of the table that
     matches gives the receiver and the start of the next act. A record that matches no row goes to the Conductor as a
     gap in the table (row id `gap`)."""
     table = table or load_routes()
