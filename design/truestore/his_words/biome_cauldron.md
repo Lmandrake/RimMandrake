@@ -38,10 +38,10 @@ Read this list, then each text that concerns your job, at its line.
 - line 290: 2026-09-07: the poison forest vents by chemistry, not by heat
 - line 298: date not recorded: trees infused with metal are slow to harvest
 - line 304: date not recorded: Oomo dislikes the Cauldron but will go
-- line 312: date not recorded: the technology to find turns one fluid into another by filtering
-- line 320: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
-- line 328: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
-- line 336: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
+- line 312: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
+- line 322: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
+- line 330: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
+- line 338: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
 
 ### 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
 
@@ -310,6 +310,8 @@ About: He was speaking of the god Oomo and the Cauldron.
 as a design page recorded it, date not recorded, `doc:infrastructure/state/items/CAULDRON_MECHANICS_BUILD_1.md:55.w1`; also in `nine_gods.md`
 
 ### date not recorded: the technology to find turns one fluid into another by filtering
+
+**REPLACED** by his words of 2026-12-22, 8:01 AM PST, "Cauldron: the water filter factory goes".
 
 About: He was speaking of the old works of the Cauldron.
 

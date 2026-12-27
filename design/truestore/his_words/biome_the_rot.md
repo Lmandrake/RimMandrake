@@ -62,21 +62,21 @@ Read this list, then each text that concerns your job, at its line.
 - line 505: 2026-09-17: the symbiont is a conscience and punishes selling the Rot's treasures
 - line 513: 2026-09-17: gear only slows the sheen; nothing can be totally sterilised
 - line 521: 2026-09-17: the Rot's warm mat gives warmth free forever
-- line 529: 2026-09-17: the pale tree is capped at level 2
-- line 537: 2026-09-17: five years the first time, only once a year, hard to obtain
-- line 545: 2026-09-17: the Rot's Force gift should make you seek a teacher
-- line 553: 2026-09-17: the Rot's Force gift is a real minor kit
-- line 561: 2026-09-17: selling the Rot's treasures feels like selling part of yourself
-- line 569: 2026-09-17: the Rot's age-reversing tea is a rate-limited pilgrimage, never routine
-- line 577: 2026-09-17: the Rot's warm mat makes the night side bearable without heating power
-- line 585: 2026-09-17: the Rot's warm floor just helps a lot
-- line 593: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
-- line 601: 2026-09-06: raid this biome for its contents, merge it with its neighbours
-- line 609: 2026-09-06: an energy-rich fungus may give chemfuel if it is harvested
-- line 617: 2026-09-02: spores are not magical, just particles
-- line 623: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes (REPLACED)
-- line 631: 2026-08-22: the fungus drinks from the air; no rivers on the terminator
-- line 639: date not recorded: the solvent pit grows full of slime, then is cleaned
+- line 529: 2026-09-17: the pale tree is capped at level 2 (REPLACED)
+- line 539: 2026-09-17: five years the first time, only once a year, hard to obtain
+- line 547: 2026-09-17: the Rot's Force gift should make you seek a teacher (REPLACED)
+- line 557: 2026-09-17: the Rot's Force gift is a real minor kit (REPLACED)
+- line 567: 2026-09-17: selling the Rot's treasures feels like selling part of yourself
+- line 575: 2026-09-17: the Rot's age-reversing tea is a rate-limited pilgrimage, never routine
+- line 583: 2026-09-17: the Rot's warm mat makes the night side bearable without heating power
+- line 591: 2026-09-17: the Rot's warm floor just helps a lot
+- line 599: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+- line 607: 2026-09-06: raid this biome for its contents, merge it with its neighbours
+- line 615: 2026-09-06: an energy-rich fungus may give chemfuel if it is harvested
+- line 623: 2026-09-02: spores are not magical, just particles
+- line 629: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes (REPLACED)
+- line 637: 2026-08-22: the fungus drinks from the air; no rivers on the terminator
+- line 645: date not recorded: the solvent pit grows full of slime, then is cleaned
 
 ### 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
 
@@ -528,6 +528,8 @@ as the ledger recorded it, on the ticket ROT_WARM_MAT_1, 2026-09-17, 7:29 PM PST
 
 ### 2026-09-17: the pale tree is capped at level 2
 
+**REPLACED (that the pale tree gives Force ability in the first version; it gives none there)** by his words of 2026-12-01, 11:57 AM PST, "the pale tree gives no Force ability in the first version".
+
 About: The ticket is the pale tree of the Rot.
 
 > Cap at level 2
@@ -544,6 +546,8 @@ as the ledger recorded it, on the ticket ROT_LIVE_PREPARATIONS_1, 2026-09-17, 7:
 
 ### 2026-09-17: the Rot's Force gift should make you seek a teacher
 
+**REPLACED (that the pale tree gives Force ability in the first version; it gives none there)** by his words of 2026-12-01, 11:57 AM PST, "the pale tree gives no Force ability in the first version".
+
 About: The Force abilities given by the pale tree of the Rot; replaced on 2026-12-01 by no Force in version one.
 
 > that you really should find someone to train you
@@ -551,6 +555,8 @@ About: The Force abilities given by the pale tree of the Rot; replaced on 2026-1
 as a design page recorded it, 2026-09-17, 1:00 PM PST, `doc:design/concepts/TheRot/rewrite_choices.md:410.2`
 
 ### 2026-09-17: the Rot's Force gift is a real minor kit
+
+**REPLACED (that the pale tree gives Force ability in the first version; it gives none there)** by his words of 2026-12-01, 11:57 AM PST, "the pale tree gives no Force ability in the first version".
 
 About: The Force abilities given by the pale tree of the Rot; replaced on 2026-12-01 by no Force in version one.
 

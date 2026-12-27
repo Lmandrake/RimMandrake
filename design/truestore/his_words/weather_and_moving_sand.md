@@ -81,68 +81,68 @@ Read this list, then each text that concerns your job, at its line.
 - line 743: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
 - line 751: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
 - line 759: 2026-11-26: black rain fills a moat exactly as any heavy rain does
-- line 767: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
-- line 773: 2026-11-20: wires swing great in the wind, ground cords stay still
-- line 779: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
-- line 785: 2026-11-17: smoke weather in the Pyrelands waits for the next version
-- line 795: 2026-11-17: harvesting black rain into moats and tanks waits for next version (REPLACED)
-- line 807: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
-- line 815: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
-- line 823: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
-- line 833: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
-- line 841: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
-- line 849: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
-- line 861: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
-- line 867: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
-- line 873: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
-- line 879: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
-- line 887: 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
-- line 893: 2026-10-19: weather sensing technology and weather on the planet map are deferred (REPLACED)
-- line 901: 2026-10-19: maps dense with trees will be mostly shade
-- line 909: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
-- line 917: 2026-10-19: the storms and aurora of the weather suite must be on
-- line 923: 2026-10-19: the weather instrument mast is deleted, and its higher tiers are cut for good
-- line 929: 2026-10-18: the Sump has no precipitation at all
-- line 935: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
-- line 941: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
-- line 947: 2026-10-16: blowing snow melts like water; it does not snow fuel
-- line 953: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 959: 2026-10-16: rain counts for a few hours, shown by puddles
-- line 967: 2026-10-16: the Twilight Sea is a sea floor without rain
-- line 973: 2026-10-15: fulgurite and lightning breaker: everywhere with sand or drop it
-- line 979: 2026-10-12: a jungle with thick cables of web and big shade patches
-- line 985: 2026-10-03: Dust drifts in live play and in ruins
-- line 991: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
-- line 999: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 1007: 2026-09-26: weather on the sea floor is only changing light and great shadows
-- line 1015: 2026-09-26: salt crystals fall like snow on the sea floor
-- line 1023: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
-- line 1029: 2026-09-24: make our own red fog without a Star Wars label
-- line 1035: 2026-09-24: poison rain is built into the mod but not used in the campaign
-- line 1043: 2026-09-24: boiling rain falls in the Contagion
-- line 1051: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
-- line 1057: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
-- line 1063: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
-- line 1069: 2026-09-08: real moving dunes of any particle type on a map
-- line 1075: 2026-09-08: piled-up deposits could grow into moving dunes
-- line 1081: 2026-09-02: it poisons wildlife for free meat; hiding indoors helps
-- line 1089: 2026-09-02: it adds battery power and makes droids eccentric faster
-- line 1097: 2026-09-02: he loves the violent weather
-- line 1105: 2026-09-02: The standing storm front stays; its turbulence is real
-- line 1113: 2026-09-02: The nightside aurora at greatest brightness and colour
-- line 1121: 2026-09-02: ash blows in vortices around structures, mountains and vehicles
-- line 1129: 2026-09-02: what the light shield of the ship keeps out
-- line 1135: 2026-09-01: animated steam rises from the river
-- line 1141: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 1147: 2026-08-19: no rain in the first version, except perhaps on high mountains (REPLACED)
-- line 1155: 2026-08-16: no rain but in high mountains, and there violent and bizarre (REPLACED)
-- line 1163: 2026-08-15: boiling rain and boiling surface water are worth keeping
-- line 1171: date not recorded: Rung 6 of the wind is the Haboob
-- line 1179: date not recorded: deep sand pools are walkable but very slow, their own terrain
-- line 1185: date not recorded: the heat of the sun is no new kind of heat
-- line 1193: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
-- line 1203: date not recorded: moving dunes in any color, anywhere, with particle mass
-- line 1211: date not recorded: the drift of the Blue Desert must go deep
+- line 767: 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version (REPLACED)
+- line 775: 2026-11-20: wires swing great in the wind, ground cords stay still
+- line 781: 2026-11-17: wind-driven fire becomes a general biome rule in the next version
+- line 787: 2026-11-17: smoke weather in the Pyrelands waits for the next version
+- line 797: 2026-11-17: harvesting black rain into moats and tanks waits for next version (REPLACED)
+- line 809: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
+- line 817: 2026-11-16: only power pole wires sway in the wind, never conduit wiring
+- line 825: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 835: 2026-11-12: lakes start at the seasonal level; drought lowers the groundwater
+- line 843: 2026-11-12: evaporation shrinks water by biome, temperature and direct sunlight
+- line 851: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
+- line 863: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+- line 869: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+- line 875: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
+- line 881: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
+- line 889: 2026-10-19: the Auroral Umbra has a perpetual aurora and rains propane, never snow
+- line 895: 2026-10-19: weather sensing technology and weather on the planet map are deferred (REPLACED)
+- line 903: 2026-10-19: maps dense with trees will be mostly shade
+- line 911: 2026-10-19: no death pall and no zombies in Utinni; freezing vents are fine
+- line 919: 2026-10-19: the storms and aurora of the weather suite must be on
+- line 925: 2026-10-19: the weather instrument mast is deleted, and its higher tiers are cut for good
+- line 931: 2026-10-18: the Sump has no precipitation at all
+- line 937: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 943: 2026-10-18: the Sump biome can have tar rain, but the campaign does not (REPLACED)
+- line 951: 2026-10-16: blowing snow melts like water; it does not snow fuel
+- line 957: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 963: 2026-10-16: rain counts for a few hours, shown by puddles
+- line 971: 2026-10-16: the Twilight Sea is a sea floor without rain
+- line 977: 2026-10-15: fulgurite and lightning breaker: everywhere with sand or drop it
+- line 983: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 989: 2026-10-03: Dust drifts in live play and in ruins
+- line 995: 2026-09-29: the Forge cycles from lava and burning gas to rain and steam
+- line 1003: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 1011: 2026-09-26: weather on the sea floor is only changing light and great shadows
+- line 1019: 2026-09-26: salt crystals fall like snow on the sea floor
+- line 1027: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+- line 1033: 2026-09-24: make our own red fog without a Star Wars label
+- line 1039: 2026-09-24: poison rain is built into the mod but not used in the campaign
+- line 1047: 2026-09-24: boiling rain falls in the Contagion
+- line 1055: 2026-09-18: it rains only rarely, in select biomes, where there is an excuse
+- line 1061: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
+- line 1067: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
+- line 1073: 2026-09-08: real moving dunes of any particle type on a map
+- line 1079: 2026-09-08: piled-up deposits could grow into moving dunes
+- line 1085: 2026-09-02: it poisons wildlife for free meat; hiding indoors helps
+- line 1093: 2026-09-02: it adds battery power and makes droids eccentric faster
+- line 1101: 2026-09-02: he loves the violent weather
+- line 1109: 2026-09-02: The standing storm front stays; its turbulence is real
+- line 1117: 2026-09-02: The nightside aurora at greatest brightness and colour
+- line 1125: 2026-09-02: ash blows in vortices around structures, mountains and vehicles
+- line 1133: 2026-09-02: what the light shield of the ship keeps out
+- line 1139: 2026-09-01: animated steam rises from the river
+- line 1145: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 1151: 2026-08-19: no rain in the first version, except perhaps on high mountains (REPLACED)
+- line 1159: 2026-08-16: no rain but in high mountains, and there violent and bizarre (REPLACED)
+- line 1167: 2026-08-15: boiling rain and boiling surface water are worth keeping
+- line 1175: date not recorded: Rung 6 of the wind is the Haboob
+- line 1183: date not recorded: deep sand pools are walkable but very slow, their own terrain
+- line 1189: date not recorded: the heat of the sun is no new kind of heat
+- line 1197: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
+- line 1207: date not recorded: moving dunes in any color, anywhere, with particle mass
+- line 1215: date not recorded: the drift of the Blue Desert must go deep
 
 ### 2026-12-26: the wind always blows north; shifting it did nothing
 
@@ -766,6 +766,8 @@ a card answer, 2026-11-26, 11:52 AM PST, `toolu_01RyAQawyNL6YUCAKBrYbqxd#3`; als
 
 ### 2026-11-25: burning tar makes choking smoke on the wind; gases that flow come next version
 
+**REPLACED (that the smoke of burning tar comes in the next FlowWorks version; it comes in the third, with Ignition)** by his words of 2026-12-05, 9:50 PM PST, "FlowWorks takes Ignition in with its third version".
+
 > It should also make horrible smoke (burning tar produces choking smoke that should blow with the wind). That's a big area likely for the next version of FlowWorks: gas flows in the air with and without wind, sealed in rooms, and the effects they have. What a beast of a mod.
 
 as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND, 2026-11-25, 7:27 PM PST, `ledger:OWNER:1795663623175345989:ownerSaid`; also in `fire_smoke_and_ash.md`, `digging_water_and_pits.md`
@@ -939,6 +941,8 @@ as the ledger recorded it, on the ticket SUMP_TAR_LIVING_SYSTEMS_1, 2026-10-18, 
 as the ledger recorded it, on the ticket CAULDRON_BIOME_FIX_DRY_STORM_LEFTOVER, 2026-10-18, 5:47 PM PST, `ledger:OWNER:1792370870264139349:ownerSaid`; also in `biome_cauldron.md`
 
 ### 2026-10-18: the Sump biome can have tar rain, but the campaign does not
+
+**REPLACED (that the Sump itself has tar rain outside the campaign)** by his words of 2026-10-18, 11:27 PM PST, "the Sump has no precipitation at all".
 
 > Flowworks supports tar rain but campaign does not. The biome itself does except for the campaign. Correct.
 

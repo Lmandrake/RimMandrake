@@ -41,14 +41,14 @@ Read this list, then each text that concerns your job, at its line.
 - line 289: 2026-10-15: drifting gas clouds plus the gas system of the base game
 - line 297: 2026-09-29: vent power stays just an option, as already in game
 - line 303: 2026-09-26: salt chimneys shoot out murky white super-brine
-- line 311: 2026-09-24: Green gas geysers stand near the terminator, by the Sump
-- line 319: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
-- line 327: 2026-09-12: the poison forest has toxic gases and green gas
-- line 333: 2026-09-07: the poison forest vents by chemistry, not by heat
-- line 341: 2026-09-07: geysers thin out away from dayside mountains, none on the terminator
-- line 347: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
-- line 353: 2026-08-12: a boring new map becomes amazing and fascinating to explore
-- line 361: 2026-08-10: the Helixian geyser is a find, not an infinite source
+- line 311: 2026-09-24: Green gas geysers stand near the terminator, by the Sump (REPLACED)
+- line 321: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+- line 329: 2026-09-12: the poison forest has toxic gases and green gas
+- line 335: 2026-09-07: the poison forest vents by chemistry, not by heat
+- line 343: 2026-09-07: geysers thin out away from dayside mountains, none on the terminator
+- line 349: 2026-09-06: steam geysers crowd near mountains and thin out before the terminator
+- line 355: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 363: 2026-08-10: the Helixian geyser is a find, not an infinite source
 
 ### 2026-12-24: geyser and vent facts go in the single-source canon pages
 
@@ -309,6 +309,8 @@ About: He was speaking of the floor of the Grey Sea.
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/GreySea_design.md:53.w2`; also in `biome_grey_sea.md`
 
 ### 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+
+**REPLACED** by his words of 2026-12-01, 10:52 AM PST, "helixien is found only at Junker and wreck sites".
 
 About: Where the green gas geysers stand.
 

@@ -45,11 +45,11 @@ Read this list, then each text that concerns your job, at its line.
 - line 354: 2026-09-29: floatstone is light, strong pumice like spun glass
 - line 362: 2026-09-29: the rock crust cracks, glows and melts back into lava
 - line 370: 2026-09-24: make our own red fog without a Star Wars label
-- line 376: 2026-09-12: one large deep floor in each foundry tower in version 1
-- line 384: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
-- line 390: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 396: 2026-09-02: landing the ship on lava is the worst case
-- line 402: 2026-08-23: the volcano does not need wood
+- line 376: 2026-09-12: one large deep floor in each foundry tower in version 1 (REPLACED)
+- line 386: 2026-09-12: the Forge's boiling rain can be survived once, never instant death
+- line 392: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 398: 2026-09-02: landing the ship on lava is the worst case
+- line 404: 2026-08-23: the volcano does not need wood
 
 ### 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
 
@@ -374,6 +374,8 @@ as a design page recorded it, 2026-09-29, 1:00 PM PST, `concept:TheForge/WORDS:1
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/THEFORGE_RM_MOD_BUILD_1.md:195.w1`; also in `weather_and_moving_sand.md`, `the_game.md`
 
 ### 2026-09-12: one large deep floor in each foundry tower in version 1
+
+**REPLACED (that more floors wait for a later version; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
 
 About: He was speaking of the foundry tower dungeons of the Forge.
 

@@ -28,9 +28,9 @@ Read this list, then each text that concerns your job, at its line.
 - line 191: 2026-09-23: black-market spider eggs, and quests to kill with an egg
 - line 199: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
 - line 205: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
-- line 213: 2026-09-11: cutting border web may spawn an emergent Shokk
-- line 221: 2026-09-11: no lamp has the effect of this planet's terrible sun
-- line 229: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+- line 213: 2026-09-11: cutting border web may spawn an emergent Shokk (REPLACED)
+- line 223: 2026-09-11: no lamp has the effect of this planet's terrible sun
+- line 231: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
 
 ### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
 
@@ -211,6 +211,8 @@ About: He was speaking on the card about the bound bait of the Webwork.
 as a design page recorded it, 2026-09-11, 1:00 PM PST, `doc:infrastructure/state/items/closed/SHOKK_RSW_MOD_1.md:3.w1`; also in `creatures.md`, `the_game.md`
 
 ### 2026-09-11: cutting border web may spawn an emergent Shokk
+
+**REPLACED (that a web creeps over the border and silk is taken from it; there is no creeping web any more)** by his words of 2026-10-22, 9:31 AM PST, "the creeping web front of the Webwork is deleted".
 
 About: He was speaking of taking silk from the creeping web at the border of the Webwork.
 

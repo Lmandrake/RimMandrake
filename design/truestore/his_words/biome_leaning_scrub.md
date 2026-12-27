@@ -1,72 +1,71 @@
 # His own words: The Leaning Scrub
 
-61 messages and card answers of the user, letter for letter, the newest first. `../biome_leaning_scrub.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+60 messages and card answers of the user, letter for letter, the newest first. `../biome_leaning_scrub.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 71: 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
-- line 81: 2026-12-23: Leaning Scrub: one Stall and one Gale each week
-- line 91: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
-- line 101: 2026-12-23: Leaning Scrub: a Jawa goes through thorn vine slowly, barely marked
-- line 111: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
-- line 121: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
-- line 133: 2026-12-22: Leaning Scrub: no better numbers for cane and felt
-- line 143: 2026-12-22: Leaning Scrub: no smells carried by the wind
-- line 153: 2026-11-16: no single flagship scene for Leaning Scrub, all are important
-- line 161: 2026-11-16: working settings and saves are owed by all mods; no old-save work
-- line 169: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version
-- line 179: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version
-- line 189: 2026-11-16: Leaning Scrub animals appear naturally and each one's trick really works
-- line 199: 2026-11-16: animals rub the sweetline trees because it heals parasites and disease
-- line 209: 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms
-- line 219: 2026-11-16: routine work keeps to safe paths; only ordered trips enter the vines
-- line 229: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
-- line 239: 2026-11-10: giants find the fire lighter by witness and trail
-- line 247: 2026-11-10: workers take the clear detour; only ordered trips cross the thorns
-- line 257: 2026-11-10: home and kept routes are safe by the first season's end
-- line 267: 2026-10-26: The Rollbug takes any corpse in reach
-- line 273: 2026-10-26: The Thornhold stands its ground at its den
-- line 279: 2026-10-26: The Shirrel truly glides, as a flyer
-- line 285: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
-- line 291: 2026-10-20: the kybuck is the dark brown one with a facial bone plate
-- line 299: 2026-10-20: Leaning Scrub: endless grass, motion and venomvine; free power, poor footing
-- line 305: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
-- line 313: 2026-10-20: no Tallmere Combs, Sacrilege Hunters or Space Exchange among the factions
-- line 319: 2026-10-16: all forms of venomvine stay, as rooms inside islands
-- line 325: 2026-10-16: venomvine creeps slowly downwind, outside explosive growth
-- line 331: 2026-10-16: venomvine is as tall as a tree
-- line 337: 2026-10-16: venomvine stands in heavy islands at about 15 percent
-- line 343: 2026-10-16: Venomvine is integral: abundant, tall, dangerous, with many variants
-- line 349: 2026-10-15: the vaporator people trade first and can be angered
-- line 355: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
-- line 363: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
-- line 371: 2026-10-15: scavengers, and new vapor farming people
-- line 379: 2026-10-15: ruins plus living camps in the Leaning Scrub
-- line 385: 2026-10-15: the ripple hides with a faint shimmer
-- line 393: 2026-10-15: a plain vaporator that leaves no scar
-- line 399: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
-- line 407: 2026-10-11: The skorra is cut from one place, not from the game
-- line 415: 2026-10-08: the shared plant picture goes; venomvine gets its own
-- line 423: 2026-10-05: the scrap-nest bird needs flying frames
-- line 431: 2026-10-04: the truffle mole moves to the biome with the Fuzz
-- line 439: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
-- line 447: 2026-09-30: he likes the kinds of venom vine, maybe even more
-- line 453: 2026-09-29: too much focus on constant advance warning; players do not want it
-- line 461: 2026-09-29: the colour palette of each biome needs more variety
-- line 467: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
-- line 473: 2026-09-28: herds that gather at a launching ship are not needed
-- line 481: 2026-09-28: many inhabited places in the Leaning Scrub, ruins to living folk
-- line 487: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
-- line 493: 2026-09-28: no downwind lee around the ship
-- line 499: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
-- line 505: 2026-09-21: scrub covers only small things, but venomvine is man-height or more
-- line 511: 2026-09-21: one thing of the scrub is named Yanker
-- line 519: date not recorded: scrub bushes big as a man, low fuzz everywhere else
-- line 527: date not recorded: dustflutters are tiny and come in great numbers
-- line 535: date not recorded: all art is made again as our own
-- line 543: date not recorded: animals like to scratch themselves on the sweetline tree
+- line 70: 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
+- line 80: 2026-12-23: Leaning Scrub: one Stall and one Gale each week
+- line 90: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
+- line 100: 2026-12-23: Leaning Scrub: a Jawa goes through thorn vine slowly, barely marked
+- line 110: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
+- line 120: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
+- line 132: 2026-12-22: Leaning Scrub: no better numbers for cane and felt
+- line 142: 2026-12-22: Leaning Scrub: no smells carried by the wind
+- line 152: 2026-11-16: no single flagship scene for Leaning Scrub, all are important
+- line 160: 2026-11-16: working settings and saves are owed by all mods; no old-save work
+- line 168: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version (REPLACED)
+- line 180: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
+- line 192: 2026-11-16: Leaning Scrub animals appear naturally and each one's trick really works
+- line 202: 2026-11-16: animals rub the sweetline trees because it heals parasites and disease (REPLACED)
+- line 216: 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms (REPLACED)
+- line 230: 2026-11-16: routine work keeps to safe paths; only ordered trips enter the vines
+- line 240: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 250: 2026-11-10: giants find the fire lighter by witness and trail
+- line 258: 2026-11-10: workers take the clear detour; only ordered trips cross the thorns
+- line 268: 2026-11-10: home and kept routes are safe by the first season's end
+- line 278: 2026-10-26: The Rollbug takes any corpse in reach
+- line 284: 2026-10-26: The Thornhold stands its ground at its den
+- line 290: 2026-10-26: The Shirrel truly glides, as a flyer
+- line 296: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
+- line 302: 2026-10-20: the kybuck is the dark brown one with a facial bone plate
+- line 310: 2026-10-20: Leaning Scrub: endless grass, motion and venomvine; free power, poor footing
+- line 316: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
+- line 324: 2026-10-16: all forms of venomvine stay, as rooms inside islands
+- line 330: 2026-10-16: venomvine creeps slowly downwind, outside explosive growth
+- line 336: 2026-10-16: venomvine is as tall as a tree
+- line 342: 2026-10-16: venomvine stands in heavy islands at about 15 percent
+- line 348: 2026-10-16: Venomvine is integral: abundant, tall, dangerous, with many variants
+- line 354: 2026-10-15: the vaporator people trade first and can be angered
+- line 360: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
+- line 368: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
+- line 376: 2026-10-15: scavengers, and new vapor farming people
+- line 384: 2026-10-15: ruins plus living camps in the Leaning Scrub
+- line 390: 2026-10-15: the ripple hides with a faint shimmer
+- line 398: 2026-10-15: a plain vaporator that leaves no scar
+- line 404: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
+- line 412: 2026-10-11: The skorra is cut from one place, not from the game
+- line 420: 2026-10-08: the shared plant picture goes; venomvine gets its own
+- line 428: 2026-10-05: the scrap-nest bird needs flying frames
+- line 436: 2026-10-04: the truffle mole moves to the biome with the Fuzz
+- line 444: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
+- line 452: 2026-09-30: he likes the kinds of venom vine, maybe even more
+- line 458: 2026-09-29: too much focus on constant advance warning; players do not want it
+- line 466: 2026-09-29: the colour palette of each biome needs more variety
+- line 472: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
+- line 478: 2026-09-28: herds that gather at a launching ship are not needed
+- line 486: 2026-09-28: many inhabited places in the Leaning Scrub, ruins to living folk
+- line 492: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
+- line 498: 2026-09-28: no downwind lee around the ship
+- line 504: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
+- line 510: 2026-09-21: scrub covers only small things, but venomvine is man-height or more
+- line 516: 2026-09-21: one thing of the scrub is named Yanker
+- line 524: date not recorded: scrub bushes big as a man, low fuzz everywhere else
+- line 532: date not recorded: dustflutters are tiny and come in great numbers
+- line 540: date not recorded: all art is made again as our own
+- line 548: date not recorded: animals like to scratch themselves on the sweetline tree
 
 ### 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
 
@@ -168,6 +167,8 @@ a card answer, 2026-11-16, 5:21 AM PST, `toolu_01XNxRJzM8DVnQyf2h7o3USi#4`; also
 
 ### 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version
 
+**REPLACED (that the pyre beliefs and their ritual come in the next version; the rites are off, and any big fire still calls the giants)** by his words of 2026-12-22, 8:13 AM PST, "Leaning Scrub: no two rites, no pilgrims at the rubbing tree".
+
 Asked: Promise 7, fire and belief: giant 'thundersteps' walk up to open fires and stamp them out, and this works with no Star Wars content loaded; they work out WHO lit the fire only through a witness who saw it or a fresh physical trail, and can lose the trail (your Nov 10 words: 'Witness and trail ... a robust witness violator relationship tracking system', also wanted later for the ownership mod); and the three 'calling pyre' beliefs and their ritual (lighting fields to call a herd) each have their own real consequence. Should promise 7 become a binding bar?
 
 > He picked: Giants now, beliefs later
@@ -177,6 +178,8 @@ The option "Giants now, beliefs later" said: Why: the giants and witness trackin
 a card answer, 2026-11-16, 5:21 AM PST, `toolu_01XNxRJzM8DVnQyf2h7o3USi#3`; also in `creatures.md`, `fire_smoke_and_ash.md`
 
 ### 2026-11-16: ruins, the water machine and scavenger camps wait for a later version
+
+**REPLACED (that ruins, the water machine and scavenger camps wait for a next version; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
 
 Asked: Promise 6, technology: home maps contain real ruins; from them you recover plans, research them, build, and power a machine that makes water from the air; scavenger camps on the map really switch between peace and war with you and back; and two things you cut earlier (farmer camps and the 'drying scar') must not come back. Should promise 6 become a binding bar?
 
@@ -198,6 +201,10 @@ a card answer, 2026-11-16, 5:21 AM PST, `toolu_01XNxRJzM8DVnQyf2h7o3USi#1`; also
 
 ### 2026-11-16: animals rub the sweetline trees because it heals parasites and disease
 
+**REPLACED (that felt makes furniture more comfortable; it is a plain good)** by his words of 2026-12-22, 8:13 AM PST, "Leaning Scrub: no better numbers for cane and felt".
+
+**REPLACED (the history of visitors at the tree; only animals come)** by his words of 2026-12-22, 8:13 AM PST, "Leaning Scrub: no two rites, no pilgrims at the rubbing tree".
+
 Asked: Promise 4, the tree economy: rare, ancient, individually named 'sweetline' trees stand as landmarks with canopies and keep a history; after you harvest one it sheds freely; wild animals come by themselves to rub their coats on the trunk; that rubbing banks 'felt', which you harvest exactly once per banked amount and which makes furniture more comfortable; and the 'visitors came by' history is honest about being a trace, not a claim real travellers arrived. Should promise 4 become a binding bar?
 
 > (1) and the animals do it because they receive a health/healing bonus (Hediff) when they scratch their hide against it. Removes parasites and disease over time.
@@ -207,6 +214,10 @@ The option "Yes, binding" said: Why: it gives the plain a reason to protect some
 a card answer, 2026-11-16, 5:14 AM PST, `toolu_01Uc9eaiGQU2J1VdM7n4yEJo#4`; also in `creatures.md`
 
 ### 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms
+
+**REPLACED (that dead cane is a premium fuel; it is a plain good)** by his words of 2026-12-22, 8:13 AM PST, "Leaning Scrub: no better numbers for cane and felt".
+
+**REPLACED (that a vine blanket smothers a vine patch over years of game time; it takes 120 days)** by his words of 2026-12-23, 12:01 PM PST, "Leaning Scrub: smother-blanket takes 120 days; old covered fields exist".
 
 Asked: Promise 3, venomvine is integral (your words, Oct 16: 'the one plant that grows abundantly tall and dangerous ... many variants'): maps generate with many tall, varied vine islands yet still leave a usable place to start; every vine form you ruled in behaves in its own readable way and shares the same hazard rules; a vine blanket can smother a vine patch over years of game time; and dead cane is a premium fuel worth harvesting. Should promise 3 become a binding bar?
 
@@ -309,12 +320,6 @@ About: The ticket is about the wind and the lean of the Leaning Scrub.
 > Biome bars 1-3 → keep lean+build draw; driven dust and fuzz; give calm days the Scrub's wind
 
 as the ledger recorded it, on the ticket SCRUB_WIND_BUILD_LEAN_ON_PURPOSE, 2026-10-20, 12:36 PM PST, `ledger:OWNER:1792525009391726212:byCard`; also in `weather_and_moving_sand.md`
-
-### 2026-10-20: no Tallmere Combs, Sacrilege Hunters or Space Exchange among the factions
-
-> So long as we retain knowledge of these mods for when we wish to re-rule them, rebuild them, or dismiss them later, I am ok cutting all the cut ones for now. Also cutting the ones that were only used for initial world creation. I notice in factions there are Tallmere Combs and Sacrileg Hunters however. We don't want those... same with the Space Exchange.
-
-as the ledger recorded it, on the ticket WAVE4_LIST_DEPLOY_FIFTY_FEWER_PASSENGERS, 2026-10-20, 7:43 AM PST, `ledger:OWNER:1792507406835947308:ownerSaid`; also in `factions.md`, `the_game.md`
 
 ### 2026-10-16: all forms of venomvine stay, as rooms inside islands
 

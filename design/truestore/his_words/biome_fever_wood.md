@@ -41,18 +41,18 @@ Read this list, then each text that concerns your job, at its line.
 - line 321: 2026-09-23: too big for the screen; it can be driven off, never killed
 - line 329: 2026-09-23: the beast under the pools is too big for the screen
 - line 337: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
-- line 345: 2026-09-22: the hives are dungeons with gross insect symbiosis inside
-- line 353: 2026-09-21: plants of the wet biomes always grow ten times faster
-- line 361: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
-- line 367: 2026-09-10: the small butterflies move to the jungle
-- line 375: 2026-09-07: the Fever Wood horror emerges only for the plot
-- line 383: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
-- line 391: date not recorded: The porter tentacle is more slender and delicate than others
-- line 399: date not recorded: Some birds of the Fever Wood steal items
-- line 407: date not recorded: A rare tentacle comes up and places an item
-- line 415: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
-- line 423: date not recorded: each bird of the Fever Wood makes its own noise
-- line 431: date not recorded: a nearby companion has a fair chance to save the grabbed
+- line 345: 2026-09-22: the hives are dungeons with gross insect symbiosis inside (REPLACED)
+- line 355: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
+- line 365: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
+- line 371: 2026-09-10: the small butterflies move to the jungle
+- line 379: 2026-09-07: the Fever Wood horror emerges only for the plot
+- line 387: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
+- line 395: date not recorded: The porter tentacle is more slender and delicate than others
+- line 403: date not recorded: Some birds of the Fever Wood steal items
+- line 411: date not recorded: A rare tentacle comes up and places an item
+- line 419: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
+- line 427: date not recorded: each bird of the Fever Wood makes its own noise
+- line 435: date not recorded: a nearby companion has a fair chance to save the grabbed
 
 ### 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
 
@@ -344,6 +344,8 @@ as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:FeverWood/WORDS:
 
 ### 2026-09-22: the hives are dungeons with gross insect symbiosis inside
 
+**REPLACED** by his words of 2026-12-22, 6:34 AM PST, "Fever Wood: the whole ant hive and all ant parts go".
+
 About: He was speaking of the ant hives of the Fever Wood.
 
 > Their hives should be dungeons in their own right (procedural are fine, not plot based) with all sorts of gross insect symbiotic relationships in there.
@@ -351,6 +353,8 @@ About: He was speaking of the ant hives of the Fever Wood.
 as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/FeverWood/rewrite_choices.md:493.1`; also in `creatures.md`
 
 ### 2026-09-21: plants of the wet biomes always grow ten times faster
+
+**REPLACED (that plants of the wet biomes grow ten times faster; he later described a reduced growth factor for the places that are always wet, with fruit instead of the burst)** by his words of 2026-10-16, 9:21 AM PST, "what explosive growth meant: ten times faster once water comes".
 
 About: He was speaking of plant growth in the Greentide, the Miasma and the Fever Wood.
 

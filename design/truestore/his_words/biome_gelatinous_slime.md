@@ -21,21 +21,21 @@ Read this list, then each text that concerns your job, at its line.
 - line 146: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
 - line 154: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
 - line 162: 2026-10-17: people drink slime under the same rules as eating rotten food
-- line 170: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
-- line 176: 2026-10-16: natural slime is also slippery
-- line 182: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
-- line 190: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
-- line 196: 2026-10-02: raise someone from the last time they touched the slime
-- line 202: 2026-09-24: Yes to visitors standing on a slime map from the start
-- line 210: 2026-09-24: the slime biome has no patched donor things; we remake them
-- line 218: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
-- line 224: 2026-09-20: A creature that gets larger as it eats
-- line 232: 2026-09-20: a titanic green slime that swallows pawns whole
-- line 238: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
-- line 244: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
-- line 252: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 260: date not recorded: a titanic green slime that swallows pawns whole and grows
-- line 266: date not recorded: a thrown piece of slime is a terrible bomb
+- line 170: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water (REPLACED)
+- line 178: 2026-10-16: natural slime is also slippery
+- line 184: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
+- line 192: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 198: 2026-10-02: raise someone from the last time they touched the slime
+- line 204: 2026-09-24: Yes to visitors standing on a slime map from the start
+- line 212: 2026-09-24: the slime biome has no patched donor things; we remake them
+- line 220: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 226: 2026-09-20: A creature that gets larger as it eats
+- line 234: 2026-09-20: a titanic green slime that swallows pawns whole
+- line 240: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
+- line 246: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
+- line 254: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 262: date not recorded: a titanic green slime that swallows pawns whole and grows
+- line 268: date not recorded: a thrown piece of slime is a terrible bomb
 
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 
@@ -168,6 +168,8 @@ About: He was answering when thirsty people are allowed to drink slime.
 as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT, 2026-10-17, 10:14 AM PST, `ledger:OWNER:1792257250094824009:ownerSaid`; also in `trade_fuel_and_water.md`
 
 ### 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water
+
+**REPLACED (Q11 only: that our rules read the thirst of the Dubs mod)** by his words of 2026-10-31, 9:42 AM PST, "Our thirst drops its link to the Dubs mods".
 
 > Q2 ponds/rivers penalty-free → yes, free; Q3 hardy → Ascetic, Tough, Undergrounder; Q4 uncivilized → wild people, animals, tribals; Q5 sub → Slime biome's living slime drinkable by the same rules; Q7 slime bottling → yes, by order only; Q8 salt break → thirst plus low mood, brine = salt break only, toxic water a last resort like slime with toxic buildup; Q9 machine bill counts as the order → yes; Q10 drinking reserve → yes; Q11 Dubs → yes, read Dubs' thirst, salt-break and slime rules apply; Q12 smaller defaults → hold
 

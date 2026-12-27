@@ -50,6 +50,8 @@ as a design page recorded it, 2026-09-25, 1:00 PM PST, `doc:design/Jawa/worldbui
 
 ### 2026-09-21: Umbra is a region; the propane lake is an ocean biome
 
+**REPLACED (that the Umbra is a region and not a biome; that the Propane Lake is an ocean biome of its own still holds)** by his words of 2026-10-19, 9:14 PM PST, "the Auroral Umbra has a perpetual aurora and rains propane, never snow".
+
 > Umbra is a region not a biome. The Propane Lake is an ocean-biome made of propane, definitely its own biome.
 
 as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TheChill_design.md:15.w1`; also in `biome_the_chill.md`

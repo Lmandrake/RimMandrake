@@ -18,25 +18,25 @@ Read this list, then each text that concerns your job, at its line.
 - line 121: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
 - line 127: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
 - line 135: 2026-10-07: whether the net hits depends on how fast they are
-- line 143: 2026-10-02: the second idea is cool and must be done
-- line 151: 2026-10-02: none of these ideas, close misses
-- line 159: 2026-10-02: capture it for the Hutts, or keep it free with farmers
-- line 167: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
-- line 177: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
-- line 185: 2026-09-24: ancient machines that slowly make oases near shaded rocks
-- line 191: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 197: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
-- line 205: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
-- line 213: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
-- line 221: 2026-09-24: animals punish anyone who fights near the water
-- line 227: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 235: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 243: date not recorded: the loomu sits in water and sings out what it hears
-- line 251: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 259: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 267: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 275: date not recorded: the vhakk: low water lurker, flounder crossed with badger
-- line 283: date not recorded: at the water the truce holds completely, even for the Jawa
+- line 143: 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones. (REPLACED)
+- line 153: 2026-10-02: none of these ideas, close misses
+- line 161: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
+- line 169: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
+- line 179: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 187: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
+- line 195: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 201: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
+- line 209: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 217: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
+- line 225: 2026-09-24: animals punish anyone who fights near the water
+- line 231: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 239: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 247: date not recorded: the loomu sits in water and sings out what it hears
+- line 255: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 263: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 271: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 279: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 287: date not recorded: at the water the truce holds completely, even for the Jawa
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 
@@ -140,7 +140,9 @@ About: Said of the net and a target that flees in the Weeping Stones.
 
 as the ledger recorded it, on the ticket WEEPINGSTONES_NET_TARGET_FLEES_1, 2026-10-07, 6:39 AM PST, `ledger:OWNER:1791380355976654559:ownerSaid`
 
-### 2026-10-02: the second idea is cool and must be done
+### 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones.
+
+**REPLACED** by his words of 2026-12-22, 8:05 AM PST, "Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine".
 
 About: Said of ideas for the Weeping Stones; the idea is not recorded here.
 
@@ -156,7 +158,7 @@ About: Said of ideas for the Weeping Stones; the ideas are not recorded here.
 
 as the ledger recorded it, on the ticket WEEPINGSTONES_SCORING_SITTING_1, 2026-10-02, 1:13 PM PST, `ledger:OWNER:1790972008544599819:ownerSaid`
 
-### 2026-10-02: capture it for the Hutts, or keep it free with farmers
+### 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
 
 About: Said of the first of some ideas for the Weeping Stones, a creature; its name is not recorded here.
 
@@ -183,6 +185,8 @@ About: He was speaking of an idea for fish farming in the Weeping Stones.
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/WEEPING_STONES_FISH_HUSBANDRY_1.md:3.w1`; also in `trade_fuel_and_water.md`, `creatures.md`, `factions.md`
 
 ### 2026-09-24: ancient machines that slowly make oases near shaded rocks
+
+**REPLACED** by his words of 2026-12-22, 8:05 AM PST, "Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine".
 
 > machines that create oases slowly when placed near shaded terrain near rocks. Placement is key. We should guide it with green red area selections. Like placing water based generators. I know there was a mod that used to grow terraforming slowly so we could base it on that. Makes obtaining the ancient machines a treasure type. Unfortunately it's not very important for the Jawa utinni scenario but it's a nice mod component. We would need to weave it into some quests to obtain or sabotage them.
 

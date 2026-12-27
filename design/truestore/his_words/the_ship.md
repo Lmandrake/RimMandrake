@@ -1720,7 +1720,7 @@ About: He was speaking of how often the Empire's pursuit catches up with the shi
 
 > Matching the initial fast timeline... it takes them that long to 'relocate' the ship on the dayside. But any area that's poorly surveyed (e.g. forsaken crags, or possibly some others, and even in distant v2 maybe on the ocean floor for a sealed ship) it's more like 20-30 days
 
-as a design page recorded it, 2026-08-28, 1:00 PM PST, `doc:infrastructure/state/items/closed/EMPIRE_PURSUIT_SURVEY_SHADOW_1.md:3.w1`; also in `factions.md`, `digging_water_and_pits.md`
+as a design page recorded it, 2026-08-28, 1:00 PM PST, `doc:infrastructure/state/items/closed/EMPIRE_PURSUIT_SURVEY_SHADOW_1.md:3.w1`; also in `factions.md`
 
 ### 2026-08-28: the pursuit comes about every five to eight days
 

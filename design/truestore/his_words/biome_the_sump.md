@@ -13,54 +13,54 @@ Read this list, then each text that concerns your job, at its line.
 - line 107: 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
 - line 121: 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
 - line 131: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 137: 2026-11-20: the Sump's signature is the tar burden, not the dig
-- line 147: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 157: 2026-11-10: from the tar beast you save people and chosen goods
-- line 167: 2026-11-10: a nearby skilled miner can reach the trap in time
-- line 177: 2026-11-10: routine tar work is automatic; the big choices stay yours
-- line 187: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
-- line 195: 2026-11-10: a clicking trap leaves time to clear workers and fetch a miner
-- line 203: 2026-11-10: workers clean on their own, yet the Sump colony stays dirty
-- line 211: 2026-10-18: the Sump has no precipitation at all
-- line 217: 2026-10-18: the Sump biome can have tar rain, but the campaign does not
-- line 223: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 229: 2026-10-05: the Sump's wick-plant is cut, no longer needed
-- line 237: 2026-10-05: the sump mouse keeps huge paws but looks more alien
-- line 245: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
-- line 255: 2026-10-02: solvent thrown into the pit wakes the beast in rage
-- line 263: 2026-10-02: the forgetting vault should work for almost anything you own
-- line 271: 2026-10-01: the tar rite must matter to a player on this map
-- line 279: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
-- line 289: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
-- line 297: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
-- line 307: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
-- line 313: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
-- line 319: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
-- line 329: 2026-09-24: how tar flows where oceans and rivers are made of tar
-- line 335: 2026-09-24: advanced walkways that resist tar but are slippery
-- line 341: 2026-09-24: replacing the road is not part of this ship campaign
-- line 349: 2026-09-24: Green gas geysers stand near the terminator, by the Sump
-- line 357: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
-- line 365: 2026-09-24: the tar-bed crop grows slowly because the sun is low
-- line 373: 2026-09-24: only ancient machines or assailants come alive out of the tar
-- line 381: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
-- line 389: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
-- line 397: 2026-09-24: Jawa are immune to messes; the others suffer them
-- line 403: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
-- line 409: 2026-09-12: a lit tar moat sets natural tar pools beside it alight
-- line 417: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
-- line 425: 2026-09-07: the tar entombs all who fall in and preserves them
-- line 433: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
-- line 439: 2026-09-02: the tar also holds grenades and bombs put there with malice
-- line 447: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
-- line 453: 2026-09-02: burning tar burns like normal fire, with thick toxic smoke
-- line 461: 2026-09-02: creatures that eat tar run toward the shock
-- line 469: 2026-09-02: tar makes chemfuel, but slowly, with oozing pipes
-- line 475: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
-- line 481: 2026-08-31: dig canals for tar, then light it on fire
-- line 487: date not recorded: tar defends twice: none crosses it, and it burns horribly
-- line 495: date not recorded: one hive raid gives plenty of tar solvent, no starvation
-- line 503: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+- line 137: 2026-11-20: the Sump's signature is the tar burden, not the dig (REPLACED)
+- line 149: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 159: 2026-11-10: from the tar beast you save people and chosen goods
+- line 169: 2026-11-10: a nearby skilled miner can reach the trap in time
+- line 179: 2026-11-10: routine tar work is automatic; the big choices stay yours
+- line 189: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
+- line 197: 2026-11-10: a clicking trap leaves time to clear workers and fetch a miner
+- line 205: 2026-11-10: workers clean on their own, yet the Sump colony stays dirty
+- line 213: 2026-10-18: the Sump has no precipitation at all
+- line 219: 2026-10-18: the Sump biome can have tar rain, but the campaign does not (REPLACED)
+- line 227: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 233: 2026-10-05: the Sump's wick-plant is cut, no longer needed
+- line 241: 2026-10-05: the sump mouse keeps huge paws but looks more alien
+- line 249: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
+- line 259: 2026-10-02: solvent thrown into the pit wakes the beast in rage
+- line 267: 2026-10-02: the forgetting vault should work for almost anything you own
+- line 275: 2026-10-01: the tar rite must matter to a player on this map
+- line 283: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
+- line 293: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
+- line 301: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
+- line 311: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
+- line 317: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
+- line 323: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
+- line 333: 2026-09-24: how tar flows where oceans and rivers are made of tar
+- line 339: 2026-09-24: advanced walkways that resist tar but are slippery
+- line 345: 2026-09-24: replacing the road is not part of this ship campaign
+- line 353: 2026-09-24: Green gas geysers stand near the terminator, by the Sump (REPLACED)
+- line 363: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
+- line 371: 2026-09-24: the tar-bed crop grows slowly because the sun is low
+- line 379: 2026-09-24: only ancient machines or assailants come alive out of the tar
+- line 387: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
+- line 395: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
+- line 403: 2026-09-24: Jawa are immune to messes; the others suffer them
+- line 409: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
+- line 415: 2026-09-12: a lit tar moat sets natural tar pools beside it alight
+- line 423: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
+- line 431: 2026-09-07: the tar entombs all who fall in and preserves them
+- line 439: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
+- line 445: 2026-09-02: the tar also holds grenades and bombs put there with malice
+- line 453: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
+- line 459: 2026-09-02: burning tar burns like normal fire, with thick toxic smoke
+- line 467: 2026-09-02: creatures that eat tar run toward the shock
+- line 475: 2026-09-02: tar makes chemfuel, but slowly, with oozing pipes
+- line 481: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
+- line 487: 2026-08-31: dig canals for tar, then light it on fire
+- line 493: date not recorded: tar defends twice: none crosses it, and it burns horribly
+- line 501: date not recorded: one hive raid gives plenty of tar solvent, no starvation
+- line 509: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
 
 ### 2026-12-23: Sump: no wick plant candles, light is only what you bring
 
@@ -135,6 +135,8 @@ a card answer, 2026-12-22, 7:16 AM PST, `toolu_01XmLUgcMvv72ExRcd9KfYWF#1`
 as the ledger recorded it, 2026-11-20, 5:54 AM PST, `ledger:OWNER:1795182897774510770:byCard`; also in `biomes_overview.md`, `biome_gelatinous_slime.md`, `biome_warscar.md`, `biome_weeping_stones.md`
 
 ### 2026-11-20: the Sump's signature is the tar burden, not the dig
+
+**REPLACED (that the dig waits for 0.2.0; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
 
 Asked: The Sump is the tar biome. Your line: "The sump hides all and makes you fight it for every action." The 'tar burden' is tar that slows and dirties walkers and travels onto floors and decks, answered by solvent, scrubbing and glass walkways. The 'dig' is sinking a shaft into the tar to find what it hides, with a lottery of layers. Fuel cracked from tar stays in 0.1.0 under either choice. Which is the Sump's signature?
 
@@ -215,6 +217,8 @@ as a design page recorded it, 2026-11-10, 12:00 PM PST, `doc:design/concepts/The
 as the ledger recorded it, on the ticket SUMP_TAR_LIVING_SYSTEMS_1, 2026-10-18, 11:27 PM PST, `ledger:OWNER:1792391256078801116:byCard`; also in `weather_and_moving_sand.md`
 
 ### 2026-10-18: the Sump biome can have tar rain, but the campaign does not
+
+**REPLACED (that the Sump itself has tar rain outside the campaign)** by his words of 2026-10-18, 11:27 PM PST, "the Sump has no precipitation at all".
 
 > Flowworks supports tar rain but campaign does not. The biome itself does except for the campaign. Correct.
 
@@ -347,6 +351,8 @@ About: He was speaking of paving roads anew with the bitumen of the Sump walkway
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/SUMP_WALKWAYS_1.md:21.w1`; also in `the_game.md`
 
 ### 2026-09-24: Green gas geysers stand near the terminator, by the Sump
+
+**REPLACED** by his words of 2026-12-01, 10:52 AM PST, "helixien is found only at Junker and wreck sites".
 
 About: Where the green gas geysers stand.
 

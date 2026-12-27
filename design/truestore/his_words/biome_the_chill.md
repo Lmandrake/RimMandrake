@@ -13,44 +13,44 @@ Read this list, then each text that concerns your job, at its line.
 - line 99: 2026-12-22: Chill: no food vats, happy drug or aurora power
 - line 113: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
 - line 119: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
-- line 127: 2026-11-22: the underwater river comes to the Twilight first, other seas later
-- line 137: 2026-11-20: rivers under every ocean, and each sea gets its own special
-- line 145: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 153: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
-- line 159: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
-- line 165: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 173: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 181: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 189: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
-- line 195: 2026-10-18: no hydrocarbon life has the bursting mechanisms
-- line 203: 2026-10-10: the war lab was built over the impact crater, then excavated
-- line 211: 2026-10-10: the War Lab stands over the Assailants' impact site
-- line 219: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 227: 2026-10-06: the ulkhoss is dropped
-- line 235: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
-- line 243: 2026-09-27: the hot ship boils the propane and needs massive heating
-- line 249: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
-- line 257: 2026-09-27: no oxygen on the Chill's floor, so nothing explodes there
-- line 265: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
-- line 273: 2026-09-27: the Chill's plants may be harvested for fuel, very late
-- line 281: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
-- line 289: 2026-09-27: the Empire can bomb open the War Lab and be overrun
-- line 297: 2026-09-27: the garden's beauty makes blowing it up a felt choice
-- line 305: 2026-09-27: the propane lakes get the name the Chill
-- line 313: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
-- line 321: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
-- line 329: 2026-09-26: no single person dives or returns; it is ship or nothing
-- line 337: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
-- line 345: 2026-09-22: different trees hum at slightly different frequencies
-- line 353: 2026-09-21: Umbra is a region; the propane lake is an ocean biome
-- line 359: 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
-- line 365: 2026-09-08: two things of the propane lakes are dropped
-- line 373: 2026-09-07: the War Lab lies beneath the propane lake on the night side
-- line 379: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
-- line 385: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
-- line 393: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
-- line 399: date not recorded: sparkling solid ice meets hydrocarbon life on the Chill's floor
-- line 407: date not recorded: the young grow in the water and then migrate
+- line 127: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 139: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 149: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 157: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
+- line 163: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
+- line 169: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 177: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 185: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 193: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
+- line 199: 2026-10-18: no hydrocarbon life has the bursting mechanisms
+- line 207: 2026-10-10: the war lab was built over the impact crater, then excavated
+- line 215: 2026-10-10: the War Lab stands over the Assailants' impact site
+- line 223: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 231: 2026-10-06: the ulkhoss is dropped
+- line 239: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
+- line 247: 2026-09-27: the hot ship boils the propane and needs massive heating
+- line 253: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
+- line 261: 2026-09-27: no oxygen on the Chill's floor, so nothing explodes there
+- line 269: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
+- line 277: 2026-09-27: the Chill's plants may be harvested for fuel, very late
+- line 285: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
+- line 293: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 301: 2026-09-27: the garden's beauty makes blowing it up a felt choice
+- line 309: 2026-09-27: the propane lakes get the name the Chill
+- line 317: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
+- line 325: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
+- line 333: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 341: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+- line 349: 2026-09-22: different trees hum at slightly different frequencies
+- line 357: 2026-09-21: Umbra is a region; the propane lake is an ocean biome (REPLACED)
+- line 365: 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
+- line 371: 2026-09-08: two things of the propane lakes are dropped
+- line 379: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 385: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
+- line 391: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
+- line 399: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
+- line 405: date not recorded: sparkling solid ice meets hydrocarbon life on the Chill's floor
+- line 413: date not recorded: the young grow in the water and then migrate
 
 ### 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
 
@@ -126,6 +126,8 @@ typed, 2026-12-05, 10:11 AM PST, `typed:a8332525:1591`; also in `creatures.md`, 
 
 ### 2026-11-22: the underwater river comes to the Twilight first, other seas later
 
+**REPLACED (that the river of the Grey Sea, the Chill and the Scald waits for 0.2.0; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
+
 Asked: You ruled that underwater rivers are commonplace in all four seas and are no sea's signature. The river is a channel on the sea floor whose current carries a worker away to a low point, where friends must fetch them out. It is built and works only on the Twilight floor today. Each other sea (Grey Sea, Chill, Scald) needs a small code change, its own river look, and a proof in the game on a sea floor the ship cannot yet reach. 0.1.0 is a biome's first version; 0.2.0 is the next. Which version brings the river to the other three seas?
 
 > He picked: Twilight now, others 0.2.0
@@ -135,6 +137,8 @@ The option "Twilight now, others 0.2.0" said: Keeps the first version smallest w
 a card answer, 2026-11-22, 2:19 AM PST, `toolu_01Se1pmtzUd9DE6fpDUuba8i#2`; also in `biome_twilight_sea.md`, `biome_grey_sea.md`, `biome_the_scald.md`
 
 ### 2026-11-20: rivers under every ocean, and each sea gets its own special
+
+**REPLACED (that the falling shards of the lid are the Twilight Sea's special thing; it is the light well)** by his words of 2026-11-22, 2:19 AM PST, "the Twilight Sea's signature: light wells far brighter than the coloured gloom".
 
 Asked: Second and last card: the seas, then two open questions. The four seas (Twilight, Grey Sea, Chill, Scald) are one mod. On 2026-11-17 you approved ONE signature for the whole mod: the Twilight Sea's river (bank, current, surge, sink). Two days later your first-version rule asked for a signature "a normal stop must see". A stop at the Grey Sea, the Chill or the Scald never sees the Twilight's river. So the two rulings disagree for those three seas, and there are only these two readings. How many signatures does the four-sea mod get?
 
@@ -351,6 +355,8 @@ About: He was speaking of a grove of humming trees, first thought of for the Gre
 as a design page recorded it, 2026-09-22, 1:00 PM PST, `doc:design/concepts/Greentide/rewrite_choices.md:493.1`; also in `sound.md`
 
 ### 2026-09-21: Umbra is a region; the propane lake is an ocean biome
+
+**REPLACED (that the Umbra is a region and not a biome; that the Propane Lake is an ocean biome of its own still holds)** by his words of 2026-10-19, 9:14 PM PST, "the Auroral Umbra has a perpetual aurora and rains propane, never snow".
 
 > Umbra is a region not a biome. The Propane Lake is an ocean-biome made of propane, definitely its own biome.
 

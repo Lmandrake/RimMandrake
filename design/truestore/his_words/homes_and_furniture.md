@@ -48,47 +48,47 @@ Read this list, then each text that concerns your job, at its line.
 - line 417: 2026-11-27: two workers may both stand in a shared work spot (REPLACED)
 - line 429: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
 - line 441: 2026-11-26: he still likes utility creatures and the shared work spot
-- line 447: 2026-11-23: a gun locker must not show its guns; what shows goes flying
-- line 455: 2026-11-14: shared interaction spots go into the small tweaks mod (REPLACED)
-- line 467: 2026-11-14: two pieces of furniture should be able to overlap interaction spots
-- line 473: 2026-11-14: a floor laid in a pit keeps its name and survives water
-- line 479: 2026-11-12: a shelf is open, period; blasts blow items off it
-- line 487: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
-- line 493: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
-- line 499: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
-- line 509: 2026-11-11: only closed containers protect goods; they may be shoved a bit
-- line 519: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis
-- line 525: 2026-10-19: different stones should build differently
-- line 531: 2026-10-16: deepfire lacquer goes on by order or right click at the press
-- line 537: 2026-10-08: the blower is a special room cooler, not a heater
-- line 545: 2026-10-03: A broken door leaves a broken doorway
-- line 551: 2026-10-03: Welded plates mark a plain repair
-- line 557: 2026-10-03: Blaster scars that remain on a wall after repair
-- line 565: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
-- line 571: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
-- line 579: 2026-09-29: floatstone is light, strong pumice like spun glass
-- line 587: 2026-09-26: luminous vines that the players can lay around
-- line 595: 2026-09-26: picked underwater plants stay alive and serve as living decoration
-- line 601: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
-- line 609: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
-- line 617: 2026-09-25: Deepfire things show at night like normal lights
-- line 625: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
-- line 633: 2026-09-23: the dianoga tank is a high-prize item with many uses
-- line 641: 2026-09-05: the rooms are pretty horrible, accept none and try much harder
-- line 649: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
-- line 657: 2026-09-02: drop the electric torches
-- line 663: 2026-09-02: take in the tiny electric torches mod, then retire it (REPLACED)
-- line 671: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 679: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 687: 2026-08-21: the tribal furniture stays
-- line 695: 2026-08-08: eggs from a frog-thing in a jar are exotic food
-- line 701: 2026-08-08: the brain in a jar: take the item and remake it
-- line 709: date not recorded: Fixed hoists come with sites; players do not build them
-- line 715: date not recorded: barrels stay in the game, very scavenger
-- line 721: date not recorded: buildings can be shifted a little with a button
-- line 729: date not recorded: the ship knows where things are, the Jawa rarely do
-- line 737: date not recorded: no rebuilding until a target quality is reached
-- line 745: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+- line 447: 2026-11-23: a gun locker must not show its guns; what shows goes flying (REPLACED)
+- line 457: 2026-11-14: shared interaction spots go into the small tweaks mod (REPLACED)
+- line 469: 2026-11-14: two pieces of furniture should be able to overlap interaction spots
+- line 475: 2026-11-14: a floor laid in a pit keeps its name and survives water
+- line 481: 2026-11-12: a shelf is open, period; blasts blow items off it
+- line 489: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
+- line 495: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
+- line 501: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
+- line 511: 2026-11-11: only closed containers protect goods; they may be shoved a bit
+- line 521: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis (REPLACED)
+- line 529: 2026-10-19: different stones should build differently
+- line 535: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 541: 2026-10-08: the blower is a special room cooler, not a heater
+- line 549: 2026-10-03: A broken door leaves a broken doorway
+- line 555: 2026-10-03: Welded plates mark a plain repair
+- line 561: 2026-10-03: Blaster scars that remain on a wall after repair
+- line 569: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass (REPLACED)
+- line 577: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
+- line 585: 2026-09-29: floatstone is light, strong pumice like spun glass
+- line 593: 2026-09-26: luminous vines that the players can lay around
+- line 601: 2026-09-26: picked underwater plants stay alive and serve as living decoration
+- line 607: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
+- line 615: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
+- line 623: 2026-09-25: Deepfire things show at night like normal lights
+- line 631: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
+- line 639: 2026-09-23: the dianoga tank is a high-prize item with many uses
+- line 647: 2026-09-05: the rooms are pretty horrible, accept none and try much harder
+- line 655: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
+- line 663: 2026-09-02: drop the electric torches
+- line 669: 2026-09-02: take in the tiny electric torches mod, then retire it (REPLACED)
+- line 677: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 685: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 693: 2026-08-21: the tribal furniture stays
+- line 701: 2026-08-08: eggs from a frog-thing in a jar are exotic food
+- line 707: 2026-08-08: the brain in a jar: take the item and remake it
+- line 715: date not recorded: Fixed hoists come with sites; players do not build them
+- line 721: date not recorded: barrels stay in the game, very scavenger
+- line 727: date not recorded: buildings can be shifted a little with a button
+- line 735: date not recorded: the ship knows where things are, the Jawa rarely do
+- line 743: date not recorded: no rebuilding until a target quality is reached
+- line 751: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
 
 ### 2026-12-26: tall people stay unhappy in a home built for Jawa
 
@@ -446,6 +446,8 @@ as the ledger recorded it, on the ticket UTILITY_CREATURES_DESIGN_DIG_THIS_PIT_B
 
 ### 2026-11-23: a gun locker must not show its guns; what shows goes flying
 
+**REPLACED (that the gun lockers are patched to hide their guns; he then said to ignore the gun lockers. The rule that what is seen goes flying still holds.)** by his words of 2026-11-24, 4:16 PM PST, "next Explosive Knockback: our own realistic blasts, and bruises by size".
+
 > For the Explosive Knockback, on station 8, I see the gun lockers. They are showing their weapons on the screen. Terrible behavior for a locker... and I note you ruled to keep the guns safe within the locker [confirm this]. If so, we should patch them to not show their contents for consistency with our rule that if you can see it, it goes flying.
 
 (A piece of a longer message; the whole stands in `whole_messages.md` under ledger:OWNER:1795466128899661715:ownerSaid.)
@@ -518,6 +520,8 @@ a card answer, 2026-11-11, 11:28 PM PST, `toolu_018XnyCCoYD3vpgEy7Ln6ZUg#3`; als
 
 ### 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis
 
+**REPLACED (that the ancient Rakatan stasis device is a storage unit for food; it is a room-sized region where no time moves for anything put inside)** by his words of 2026-12-26, 8:13 PM PST, "the Slow Room: a closed room where no time moves for anything".
+
 > We would need to skin this anyway, and it's just one thing, so let's just make our own Starwars-type freezer unit with our own properties. Commission it, and drop RimFridge, as long as there's no strange amazing code they have we need (doubt it). Do some research to figure out what Star Wars uses as Fridges anyway. Let's make them in a few sizes and tech levels. Rakatan would be full Stasis Chambers (what you unlock through the ship or loot from their ancient tech dungeons/experiences) and the local Star Wars one would be cruder devices that work based on cold temperature as expected (fridge-like) and of course then there are the stranger versions like the one that seals things in tar, canning-type options from/through VFE. this is a critical interaction with Star Wars Cuisine of course. Sealing in sap as well. some of them would not only be food preservation but required to impart particularly wonderful tastes.
 
 as the ledger recorded it, on the ticket COLD_STORAGE_BUILD_OWN_LINE_DROP_RIMFRIDGE, 2026-10-26, 7:57 AM PST, `ledger:OWNER:1793026672373747924:ownerSaid`; also in `trade_fuel_and_water.md`, `technology_and_arms.md`
@@ -563,6 +567,8 @@ About: Blaster scars that remain on a wall after its repair.
 as a design page recorded it, 2026-10-03, 1:00 PM PST, `doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:403.1`; also in `art_and_look.md`
 
 ### 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
+
+**REPLACED (that the fine sand is for glass; what is made of it is transparisteel)** by his words of 2026-10-09, 1:02 PM PST, "transparisteel instead of glass, sifted from fine desert sand".
 
 > It's not just Lens Sand, it's simply Fine Sand, and one of the things it's good for is high quality glass. It's a trade commodity. Can we make pawns get the sand sieve and do it as a chore? If not, the sand sieve becomes just a recipe at a new processing building called the Sand Sieve. Could be a shared piece of furniture with the Cuisine mod: a sifter.
 

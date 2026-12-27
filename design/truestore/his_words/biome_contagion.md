@@ -33,37 +33,37 @@ Read this list, then each text that concerns your job, at its line.
 - line 280: 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
 - line 292: 2026-12-22: Contagion: corpses do not become prints
 - line 302: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
-- line 312: 2026-11-16: Coalescence, Grown Limbs and Helix trade wait for later
-- line 318: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version
-- line 324: 2026-11-15: the Contagion return trip gives other useful tissue
-- line 330: 2026-11-15: the grown limb work moves to the next version
-- line 338: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
-- line 348: 2026-11-10: under the clear sky one dash is possible, at a cost
-- line 358: 2026-11-10: weather and body changes lead; expeditions are reasons to risk them
-- line 368: 2026-10-24: Fleshsops are weapon systems, not sad zombies
-- line 376: 2026-10-24: Contagion-stained mountains are drawn as makers of water
-- line 382: 2026-10-24: Contagion-stained mountains weep, for now only in look
-- line 388: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
-- line 394: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 402: 2026-10-15: at bloom time, stronger in burn, and by contact
-- line 410: 2026-10-15: things visibly sink and shake before a Burn
-- line 418: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
-- line 424: 2026-10-15: mulch from the Contagion is plain fertilizer only
-- line 430: 2026-10-15: it stops current mutations but does not protect later
-- line 438: 2026-10-15: the Contagion's zhool is rebuilt in our own code
-- line 446: 2026-10-08: the Contagion gets another creature
-- line 454: 2026-10-05: the shambles belong in the Rot, not the Contagion
-- line 462: 2026-09-30: the Helix buys strange scans of the Contagion's beasts
-- line 468: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
-- line 474: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
-- line 480: 2026-09-24: boiling rain falls in the Contagion
-- line 488: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
-- line 494: 2026-09-22: growing back limbs could be adapted for the Contagion
-- line 502: 2026-09-20: the puffball hatches an ocular creature when damaged
-- line 510: 2026-09-12: the Contagion's effect on a body varies; half the time all bad
-- line 516: 2026-09-06: other mutations than genes too, not only genetic shuffling
-- line 524: date not recorded: The Contagion gives a plethora of organs and limbs
-- line 532: date not recorded: the Contagion never just upgrades you; you do not want it
+- line 312: 2026-11-16: Coalescence, Grown Limbs and Helix trade wait for later (REPLACED)
+- line 320: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version (REPLACED)
+- line 328: 2026-11-15: the Contagion return trip gives other useful tissue
+- line 334: 2026-11-15: the grown limb work moves to the next version (REPLACED)
+- line 344: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
+- line 354: 2026-11-10: under the clear sky one dash is possible, at a cost
+- line 364: 2026-11-10: weather and body changes lead; expeditions are reasons to risk them
+- line 374: 2026-10-24: Fleshsops are weapon systems, not sad zombies
+- line 382: 2026-10-24: Contagion-stained mountains are drawn as makers of water
+- line 388: 2026-10-24: Contagion-stained mountains weep, for now only in look
+- line 394: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
+- line 400: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 408: 2026-10-15: at bloom time, stronger in burn, and by contact (REPLACED)
+- line 418: 2026-10-15: things visibly sink and shake before a Burn
+- line 426: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
+- line 432: 2026-10-15: mulch from the Contagion is plain fertilizer only (REPLACED)
+- line 440: 2026-10-15: it stops current mutations but does not protect later
+- line 448: 2026-10-15: the Contagion's zhool is rebuilt in our own code
+- line 456: 2026-10-08: the Contagion gets another creature
+- line 464: 2026-10-05: the shambles belong in the Rot, not the Contagion
+- line 472: 2026-09-30: the Helix buys strange scans of the Contagion's beasts
+- line 478: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 484: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 490: 2026-09-24: boiling rain falls in the Contagion
+- line 498: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 504: 2026-09-22: growing back limbs could be adapted for the Contagion
+- line 512: 2026-09-20: the puffball hatches an ocular creature when damaged
+- line 520: 2026-09-12: the Contagion's effect on a body varies; half the time all bad
+- line 526: 2026-09-06: other mutations than genes too, not only genetic shuffling
+- line 534: date not recorded: The Contagion gives a plethora of organs and limbs
+- line 542: date not recorded: the Contagion never just upgrades you; you do not want it
 
 ### 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
 
@@ -311,11 +311,15 @@ a card answer, 2026-11-20, 6:02 AM PST, `toolu_01Qw6TfrinX9HsWrp2U1b97U#3`; also
 
 ### 2026-11-16: Coalescence, Grown Limbs and Helix trade wait for later
 
+**REPLACED (that these things wait for a next version; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
+
 > Everything about the Coalescence is next version. Everything about the Grown Limbs is next version. ... Defer Helix trade to next version.
 
 as a design page recorded it, 2026-11-16, 12:00 PM PST, `doc:design/concepts/Contagion/later_version.md:3.w1`
 
 ### 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version
+
+**REPLACED (that the Coalescence, the Grown Limbs and the Helix trade wait for a next version; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
 
 > Official ruling: Everything about the Coalescence is next version. Everything about the Grown Limbs is next version. The mod passing bars should not specify flora and fauna yield rates! That would mean every time we renormalize every mod must repass its bars... drop that! How do we get the Judges to not demand pendantic stuff like this? Who cares the halfmade tree has more than one graphic? There's variants all the time. Defer Helix trade to next version.
 
@@ -328,6 +332,8 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_APPLY_CONTAGION_JUDGE_FIXES
 as the ledger recorded it, on the ticket RIMMANDRAKE_SHOW_CONTAGION_BATCH_ODDS_BEFORE_THE_STAB, 2026-11-15, 12:39 PM PST, `ledger:OWNER:1794775178054255737:byCard`
 
 ### 2026-11-15: the grown limb work moves to the next version
+
+**REPLACED (that the grown limb work moves to a next version; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
 
 About: He was certifying the design decisions of the Contagion.
 
@@ -401,6 +407,8 @@ as the ledger recorded it, on the ticket THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT,
 
 ### 2026-10-15: at bloom time, stronger in burn, and by contact
 
+**REPLACED ("stronger in burn"; strong sunlight burns it out)** by his words of 2026-12-25, 7:30 AM PST, "strong sunlight, not only the Helix sunbeam, burns the Contagion out".
+
 About: Said in the round for the Cauldron, the Contagion and the Leaning Scrub; it is not recorded what he was answering, a Burn belongs to the Contagion.
 
 > Bloom time, stronger in burn, and contact.
@@ -422,6 +430,8 @@ as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 202
 as the ledger recorded it, on the ticket BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, 2026-10-15, 5:44 PM PST, `ledger:OWNER:1792111465613572070:byCard`; also in `factions.md`, `technology_and_arms.md`
 
 ### 2026-10-15: mulch from the Contagion is plain fertilizer only
+
+**REPLACED** by his words of 2026-12-22, 7:47 AM PST, "Contagion: no flesh fertilizer, no tapping water from animals".
 
 > Contagion mulch scope → Plain fertilizer only
 

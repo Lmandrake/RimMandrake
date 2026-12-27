@@ -11,59 +11,59 @@ Read this list, then each text that concerns your job, at its line.
 - line 88: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
 - line 104: 2026-11-22: dark between the wells may be pitch, with glowing coloured shafts
 - line 112: 2026-11-22: the light well is in the Twilight Sea's first version
-- line 120: 2026-11-22: the underwater river comes to the Twilight first, other seas later
-- line 130: 2026-11-22: the Twilight Sea's signature: light wells far brighter than the coloured gloom
-- line 138: 2026-11-20: rivers under every ocean, and each sea gets its own special
-- line 146: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 154: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
-- line 160: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 168: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 176: 2026-10-20: the Twilight Sea: a ceiling of living glass and big, hungry, quick creatures
-- line 182: 2026-10-16: the Twilight Sea is a sea floor without rain
-- line 188: 2026-10-05: the elder sandos becomes the Gripping Terror of the Twilight Sea
-- line 196: 2026-10-05: the sandos belongs in the Twilight Sea, not the Scald
-- line 204: 2026-10-02: the mee and the faa go to the Twilight Sea
-- line 212: 2026-09-27: keep the light plants and the lore of their commerce, no mechanic
-- line 220: 2026-09-27: the Compact does not sell light
-- line 226: 2026-09-26: fishing is on the shore, not at the bottom of the ocean
-- line 232: 2026-09-26: the channel current breaches by default, and rivers get it too
-- line 240: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 246: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 252: 2026-09-26: light on the Twilight floor moves over a week; grown lights too
-- line 260: 2026-09-26: it is just called waveglass
-- line 268: 2026-09-26: showcase technology for the Deepwater faction
-- line 276: 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
-- line 284: 2026-09-26: luminous vines that the players can lay around
-- line 292: 2026-09-26: picked underwater plants stay alive and serve as living decoration
-- line 298: 2026-09-26: spheres of microorganisms shine like sunlight and grow plants
-- line 306: 2026-09-26: floating farms use no floor space because they float above you
-- line 314: 2026-09-26: rich farming on the sea floor, in cages on tethers
-- line 322: 2026-09-26: the Twilight Sea definitely wants kelp analogs
-- line 330: 2026-09-26: a big panel sometimes floats down and can be harvested
-- line 338: 2026-09-26: there could be Deepwater faction houses here with the fitting races (REPLACED)
-- line 348: 2026-09-26: wealth lies in plants and animals; the Deepwater faction took the scavenge
-- line 356: 2026-09-26: weather on the sea floor is only changing light and great shadows
-- line 364: 2026-09-26: fishing is prolific and unlimited
-- line 372: 2026-09-26: many little creatures cling to the plants, with many fish analogs
-- line 380: 2026-09-26: glowing creatures and moving golden shafts light a dim, well populated floor
-- line 388: 2026-09-26: skylights are golden shafts of light that reach the sea floor
-- line 394: 2026-09-26: bring fantastic ideas to bedazzle the Twilight Sea like other oceans
-- line 402: 2026-09-26: a huge variety for Star Wars cooking
-- line 410: 2026-09-20: only the surface of the Twilight Sea is made fishable
-- line 418: 2026-09-12: no random ports, smokestacks or beaches in the open sea
-- line 426: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
-- line 432: 2026-09-07: look like ocean, yet let you land underwater
-- line 440: 2026-09-07: the bottom of the Twilight Sea is as rich as the land
-- line 448: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
-- line 454: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
-- line 460: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 466: date not recorded: The niim: picture B here, the old one for elsewhere
-- line 474: date not recorded: the opee sea killer is five squares long
-- line 482: date not recorded: the terminator is solitary and not lush
-- line 490: date not recorded: the Deepwater faction may have settlements beneath the waves
-- line 496: date not recorded: something interesting to grow as a plant on the sea floor
-- line 504: date not recorded: the boiling Scald is not the biome of the other seas
-- line 512: date not recorded: the Twilight Sea is lustrous green and blue-green
+- line 120: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 132: 2026-11-22: the Twilight Sea's signature: light wells far brighter than the coloured gloom (REPLACED)
+- line 142: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 152: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 160: 2026-10-31: The cast of the Twilight Sea floor is blessed as recommended
+- line 166: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 174: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 182: 2026-10-20: the Twilight Sea: a ceiling of living glass and big, hungry, quick creatures
+- line 188: 2026-10-16: the Twilight Sea is a sea floor without rain
+- line 194: 2026-10-05: the elder sandos becomes the Gripping Terror of the Twilight Sea
+- line 202: 2026-10-05: the sandos belongs in the Twilight Sea, not the Scald
+- line 210: 2026-10-02: the mee and the faa go to the Twilight Sea
+- line 218: 2026-09-27: keep the light plants and the lore of their commerce, no mechanic
+- line 226: 2026-09-27: the Compact does not sell light
+- line 232: 2026-09-26: fishing is on the shore, not at the bottom of the ocean
+- line 238: 2026-09-26: the channel current breaches by default, and rivers get it too
+- line 246: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 252: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 258: 2026-09-26: light on the Twilight floor moves over a week; grown lights too (REPLACED)
+- line 268: 2026-09-26: it is just called waveglass
+- line 276: 2026-09-26: showcase technology for the Deepwater faction
+- line 284: 2026-09-26: the whale's shadow booms, detritus rains, and the ecosystem eats in overdrive
+- line 292: 2026-09-26: luminous vines that the players can lay around
+- line 300: 2026-09-26: picked underwater plants stay alive and serve as living decoration
+- line 306: 2026-09-26: spheres of microorganisms shine like sunlight and grow plants (REPLACED)
+- line 316: 2026-09-26: floating farms use no floor space because they float above you
+- line 324: 2026-09-26: rich farming on the sea floor, in cages on tethers
+- line 332: 2026-09-26: the Twilight Sea definitely wants kelp analogs
+- line 340: 2026-09-26: a big panel sometimes floats down and can be harvested
+- line 348: 2026-09-26: there could be Deepwater faction houses here with the fitting races (REPLACED)
+- line 358: 2026-09-26: wealth lies in plants and animals; the Deepwater faction took the scavenge
+- line 366: 2026-09-26: weather on the sea floor is only changing light and great shadows
+- line 374: 2026-09-26: fishing is prolific and unlimited
+- line 382: 2026-09-26: many little creatures cling to the plants, with many fish analogs
+- line 390: 2026-09-26: glowing creatures and moving golden shafts light a dim, well populated floor
+- line 398: 2026-09-26: skylights are golden shafts of light that reach the sea floor
+- line 404: 2026-09-26: bring fantastic ideas to bedazzle the Twilight Sea like other oceans
+- line 412: 2026-09-26: a huge variety for Star Wars cooking
+- line 420: 2026-09-20: only the surface of the Twilight Sea is made fishable
+- line 428: 2026-09-12: no random ports, smokestacks or beaches in the open sea
+- line 436: 2026-09-12: no crowd of ports and smokestacks in the middle of the sea
+- line 442: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
+- line 452: 2026-09-07: the bottom of the Twilight Sea is as rich as the land
+- line 460: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
+- line 466: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+- line 472: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 478: date not recorded: The niim: picture B here, the old one for elsewhere
+- line 486: date not recorded: the opee sea killer is five squares long
+- line 494: date not recorded: the terminator is solitary and not lush
+- line 502: date not recorded: the Deepwater faction may have settlements beneath the waves
+- line 508: date not recorded: something interesting to grow as a plant on the sea floor
+- line 516: date not recorded: the boiling Scald is not the biome of the other seas
+- line 524: date not recorded: the Twilight Sea is lustrous green and blue-green
 
 ### 2026-12-23: Twilight shore: the wind brings gifts, and a glowing tide
 
@@ -119,6 +119,8 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_REWORD_TWILIGHT_BAR_DARK_BE
 
 ### 2026-11-22: the underwater river comes to the Twilight first, other seas later
 
+**REPLACED (that the river of the Grey Sea, the Chill and the Scald waits for 0.2.0; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
+
 Asked: You ruled that underwater rivers are commonplace in all four seas and are no sea's signature. The river is a channel on the sea floor whose current carries a worker away to a low point, where friends must fetch them out. It is built and works only on the Twilight floor today. Each other sea (Grey Sea, Chill, Scald) needs a small code change, its own river look, and a proof in the game on a sea floor the ship cannot yet reach. 0.1.0 is a biome's first version; 0.2.0 is the next. Which version brings the river to the other three seas?
 
 > He picked: Twilight now, others 0.2.0
@@ -129,6 +131,8 @@ a card answer, 2026-11-22, 2:19 AM PST, `toolu_01Se1pmtzUd9DE6fpDUuba8i#2`; also
 
 ### 2026-11-22: the Twilight Sea's signature: light wells far brighter than the coloured gloom
 
+**REPLACED (that coloured light falls on the floor between the wells; the dark there may be pitch, and the coloured shafts do not quite reach the floor)** by his words of 2026-11-22, 3:04 AM PST, "dark between the wells may be pitch, with glowing coloured shafts".
+
 Asked: No cards were open, but five biome design questions have waited since your picks of 2026-11-20, and they suit a phone. Here are the first two. You took the underwater river away from the Twilight Sea and wrote: "Perhaps the Twilight should be the falling shards of the ocean's colorful cover". A signature is the one mechanic a normal stop of the ship is sure to see. The Twilight is a sea floor under one living lid of coloured glass, with holes where gold columns of light reach the floor (light-wells). All three candidates below are already built. Which is the Twilight Sea's signature?
 
 > The light well but in the places away from the light well there are regions of colored ambiance from the colored panes above.  It the bare spots are so much brighter! That.
@@ -136,6 +140,8 @@ Asked: No cards were open, but five biome design questions have waited since you
 a card answer, 2026-11-22, 2:19 AM PST, `toolu_01Se1pmtzUd9DE6fpDUuba8i#1`
 
 ### 2026-11-20: rivers under every ocean, and each sea gets its own special
+
+**REPLACED (that the falling shards of the lid are the Twilight Sea's special thing; it is the light well)** by his words of 2026-11-22, 2:19 AM PST, "the Twilight Sea's signature: light wells far brighter than the coloured gloom".
 
 Asked: Second and last card: the seas, then two open questions. The four seas (Twilight, Grey Sea, Chill, Scald) are one mod. On 2026-11-17 you approved ONE signature for the whole mod: the Twilight Sea's river (bank, current, surge, sink). Two days later your first-version rule asked for a signature "a normal stop must see". A stop at the Grey Sea, the Chill or the Scald never sees the Twilight's river. So the two rulings disagree for those three seas, and there are only these two readings. How many signatures does the four-sea mod get?
 
@@ -251,6 +257,8 @@ as the ledger recorded it, on the ticket TWILIGHTSEA_FLOOR_PASS_1, 2026-09-26, 8
 
 ### 2026-09-26: light on the Twilight floor moves over a week; grown lights too
 
+**REPLACED (that there are other lights that a crew slowly grows itself; the slow moving of the light over a week still holds)** by his words of 2026-12-22, 7:54 AM PST, "Twilight Sea: no lamplight eater, current riding, grown sun lamp or town".
+
 About: The ticket is the floor of the Twilight Sea.
 
 > no we need to vary this. the light can move around slowly over a week. but there are other lights you can grow slowly yourself. and this explains the movable chained floating fields. lets explore the others more dynamically
@@ -296,6 +304,8 @@ as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/Term
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:305.1`; also in `homes_and_furniture.md`
 
 ### 2026-09-26: spheres of microorganisms shine like sunlight and grow plants
+
+**REPLACED (that a crew grows plants under spheres of glowing microorganisms; the home-grown sun lamp is switched off)** by his words of 2026-12-22, 7:54 AM PST, "Twilight Sea: no lamplight eater, current riding, grown sun lamp or town".
 
 About: He was speaking of farming on the floor of the Twilight Sea.
 
@@ -430,6 +440,8 @@ as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/worldbui
 as the ledger recorded it, on the ticket SEA_LANDMARK_CLEANUP_REPLAY_1, 2026-09-12, 8:35 AM PST, `ledger:events:2026-09-12T15:35:50Z@7842:ownerSaid`; also in `the_world.md`
 
 ### 2026-09-07: look like ocean, yet let you land underwater
+
+**REPLACED (that underwater support can be a later modification; diving is first content now)** by his words of 2026-09-11, 11:10 PM PST, "diving gets its interaction and its first content now".
 
 About: He was speaking of the sea biomes.
 

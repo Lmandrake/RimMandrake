@@ -45,74 +45,74 @@ Read this list, then each text that concerns your job, at its line.
 - line 385: 2026-10-24: Fleshsops are weapon systems, not sad zombies
 - line 393: 2026-10-22: the liquid tap is renamed, since it is not a faucet
 - line 399: 2026-10-21: call the covered pit a Concealed Pit
-- line 405: 2026-10-20: an endless water body simply says Endless
-- line 413: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 421: 2026-10-02: unlocked lore is optional, spoiler-free and never in the way
-- line 429: 2026-10-01: the Narrator is closer to the gods than to the crew
-- line 435: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 443: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
-- line 449: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
-- line 455: 2026-09-26: it is just called waveglass
-- line 463: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
-- line 469: 2026-09-25: the droid voice varies across all of them
-- line 477: 2026-09-25: letters about droids come from the Narrator in third person
-- line 483: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
-- line 489: 2026-09-25: the name Crowncarpet
-- line 497: 2026-09-25: plasteel gets a name that is more Utinni
-- line 505: 2026-09-24: some names have one syllable and some three
-- line 513: 2026-09-24: all slimes have long single names like ahhhz or zoh
-- line 519: 2026-09-24: the Narrator may announce each biome with hints at landing
-- line 525: 2026-09-21: one thing of the scrub is named Yanker
-- line 533: 2026-09-20: beasts outside canon get new names in Star Wars style (REPLACED)
-- line 541: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
-- line 547: 2026-09-18: new names in the style of Star Wars, no nova
-- line 555: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
-- line 561: 2026-09-12: name sites as scientists and Star Wars races would
-- line 569: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
-- line 575: 2026-09-11: list all places where text belongs and rename to our lore
-- line 581: 2026-09-11: prefer ages past, do not keep quoting thousands of years
-- line 587: 2026-09-11: the gods watch events that others dominate, but do not speak
-- line 595: 2026-09-11: a legend takes the voice of whoever tells it
-- line 603: 2026-09-11: legends speak like a traveler
-- line 611: 2026-09-11: the mindstone head needs big, thick, rich lore
-- line 619: 2026-09-11: Forgotten Sentinels is the official name; variants mean the same
-- line 627: 2026-09-11: game facts are direct and factual, with no atmosphere
-- line 633: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa (REPLACED)
-- line 641: 2026-09-11: the vault texts are good for now and may change
-- line 649: 2026-09-07: no superlatives; do not crown things for the planet
-- line 655: 2026-09-06: terrain descriptions that change as the lore is revealed
-- line 661: 2026-09-04: ancient lore returning mends the gods' broken Knowing
-- line 669: 2026-09-02: town talk is written first, enriched by a language model
-- line 677: 2026-09-01: all the drafted texts about people are approved
-- line 683: 2026-08-31: a language model makes the gods really come alive
-- line 689: 2026-08-30: the Narrator calls the Jawa the short ones
-- line 697: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
-- line 707: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
-- line 713: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
-- line 721: 2026-08-29: the roster of traits and backstories stands as it is
-- line 729: 2026-08-23: funny, lore-true Star Wars names for pets
-- line 735: 2026-08-22: Star Wars-style animal names in place of Latin dinosaur names
-- line 743: 2026-08-22: nine faiths get a full paragraph each
-- line 751: 2026-08-22: the species is called Human again
-- line 759: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
-- line 767: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
-- line 773: 2026-08-19: two texts of one faction's belief are exceptional and agree
-- line 781: 2026-08-14: belief rules are decoration; the text is what matters
-- line 789: 2026-08-12: Jawa English is short and clipped, with few articles
-- line 795: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
-- line 801: 2026-08-11: terrible Jawaese insults, in character
-- line 807: 2026-08-11: the races look pretty good, with more Jawaese wanted
-- line 813: 2026-08-11: the Jawas are described, not really talking
-- line 821: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
-- line 827: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
-- line 833: 2026-08-11: Jawaese dominates in the speech of the Jawas
-- line 839: 2026-08-08: he loves all eight ideas for rites and visible conditions
-- line 847: 2026-08-08: the ship-voice speaks of the health conditions of the colony
-- line 855: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
-- line 861: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
-- line 869: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 877: date not recorded: people are theatrically interesting, like the traditional Star Wars films
-- line 885: date not recorded: all the people are documented deeply
+- line 405: 2026-10-20: an endless water body simply says Endless (REPLACED)
+- line 415: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 423: 2026-10-02: unlocked lore is optional, spoiler-free and never in the way
+- line 431: 2026-10-01: the Narrator is closer to the gods than to the crew
+- line 437: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 445: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 451: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 457: 2026-09-26: it is just called waveglass
+- line 465: 2026-09-26: each droid family has its character; battle droids eager and short-tempered
+- line 471: 2026-09-25: the droid voice varies across all of them
+- line 479: 2026-09-25: letters about droids come from the Narrator in third person
+- line 485: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 491: 2026-09-25: the name Crowncarpet
+- line 499: 2026-09-25: plasteel gets a name that is more Utinni
+- line 507: 2026-09-24: some names have one syllable and some three
+- line 515: 2026-09-24: all slimes have long single names like ahhhz or zoh
+- line 521: 2026-09-24: the Narrator may announce each biome with hints at landing
+- line 527: 2026-09-21: one thing of the scrub is named Yanker
+- line 535: 2026-09-20: beasts outside canon get new names in Star Wars style (REPLACED)
+- line 543: 2026-09-18: mushrooms and edibles get new Star Wars style names; lantern names stay
+- line 549: 2026-09-18: new names in the style of Star Wars, no nova
+- line 557: 2026-09-18: Jawa phrasing is fine in the general Star Wars mods
+- line 563: 2026-09-12: name sites as scientists and Star Wars races would
+- line 571: 2026-09-12: old junk becomes fascinating Star Wars wreckage, like ice cream flavours
+- line 577: 2026-09-11: list all places where text belongs and rename to our lore
+- line 583: 2026-09-11: prefer ages past, do not keep quoting thousands of years
+- line 589: 2026-09-11: the gods watch events that others dominate, but do not speak
+- line 597: 2026-09-11: a legend takes the voice of whoever tells it
+- line 605: 2026-09-11: legends speak like a traveler
+- line 613: 2026-09-11: the mindstone head needs big, thick, rich lore
+- line 621: 2026-09-11: Forgotten Sentinels is the official name; variants mean the same
+- line 629: 2026-09-11: game facts are direct and factual, with no atmosphere
+- line 635: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa (REPLACED)
+- line 643: 2026-09-11: the vault texts are good for now and may change
+- line 651: 2026-09-07: no superlatives; do not crown things for the planet
+- line 657: 2026-09-06: terrain descriptions that change as the lore is revealed
+- line 663: 2026-09-04: ancient lore returning mends the gods' broken Knowing
+- line 671: 2026-09-02: town talk is written first, enriched by a language model
+- line 679: 2026-09-01: all the drafted texts about people are approved
+- line 685: 2026-08-31: a language model makes the gods really come alive
+- line 691: 2026-08-30: the Narrator calls the Jawa the short ones
+- line 699: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
+- line 709: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
+- line 715: 2026-08-29: cut the wrong-fiction backgrounds, perhaps put ours into Isekai
+- line 723: 2026-08-29: the roster of traits and backstories stands as it is
+- line 731: 2026-08-23: funny, lore-true Star Wars names for pets
+- line 737: 2026-08-22: Star Wars-style animal names in place of Latin dinosaur names
+- line 745: 2026-08-22: nine faiths get a full paragraph each
+- line 753: 2026-08-22: the species is called Human again
+- line 761: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
+- line 769: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
+- line 775: 2026-08-19: two texts of one faction's belief are exceptional and agree
+- line 783: 2026-08-14: belief rules are decoration; the text is what matters
+- line 791: 2026-08-12: Jawa English is short and clipped, with few articles
+- line 797: 2026-08-12: Jawa voices should be more artistic, humorous and Jawa
+- line 803: 2026-08-11: terrible Jawaese insults, in character
+- line 809: 2026-08-11: the races look pretty good, with more Jawaese wanted
+- line 815: 2026-08-11: the Jawas are described, not really talking
+- line 823: 2026-08-11: the Jawas talk again, in Jawaese and sadly also English
+- line 829: 2026-08-11: the Jawas look great; freeze their eyes and Jawaese speech
+- line 835: 2026-08-11: Jawaese dominates in the speech of the Jawas
+- line 841: 2026-08-08: he loves all eight ideas for rites and visible conditions
+- line 849: 2026-08-08: the ship-voice speaks of the health conditions of the colony
+- line 857: date not recorded: smooth names only for the black, many-eyed creatures of the Abyss
+- line 863: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
+- line 871: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 879: date not recorded: people are theatrically interesting, like the traditional Star Wars films
+- line 887: date not recorded: all the people are documented deeply
 
 ### 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
 
@@ -403,6 +403,8 @@ as the ledger recorded it, on the ticket LIQUID_TAP_RENAME_NOT_A_FAUCET, 2026-10
 as the ledger recorded it, on the ticket PIT_COVER_FIX_PLANKS_DRAWN_AS_DIRT, 2026-10-21, 11:55 PM PST, `ledger:OWNER:1792652124919550522:ownerSaid`; also in `digging_water_and_pits.md`
 
 ### 2026-10-20: an endless water body simply says Endless
+
+**REPLACED (that the readout says only Endless; it gives the depth too)** by his words of 2026-10-20, 8:32 PM PST, "the readout of limitless water says Endless and still gives its depth".
 
 About: The mark on a limitless body of water in FlowWorks.
 

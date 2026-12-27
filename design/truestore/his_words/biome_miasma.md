@@ -13,36 +13,36 @@ Read this list, then each text that concerns your job, at its line.
 - line 87: 2026-12-22: Miasma: no power from rotting food
 - line 97: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies (REPLACED)
 - line 113: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 123: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
-- line 131: 2026-11-10: extra power comes when chance allows, from waste at hand
-- line 139: 2026-11-10: abundance forces choices between competing worthwhile opportunities
-- line 147: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
-- line 155: 2026-10-16: the salt line of the Miasma stays a water source
-- line 161: 2026-10-16: the braskeen is awesome
-- line 167: 2026-10-16: more pictures like E, the others are too symmetric
-- line 175: 2026-10-08: the silk moth is ours and is named Liliana
-- line 183: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
-- line 191: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
-- line 197: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
-- line 203: 2026-09-23: the game is not long enough to watch a leviathan grow
-- line 211: 2026-09-23: the rainbow blooms are very beautiful and hopeful
-- line 219: 2026-09-23: Miasma plants are strangely beautiful but a little sick
-- line 227: 2026-09-21: plants of the wet biomes always grow ten times faster
-- line 235: 2026-09-18: the island seat is a prison colony for violent offenders
-- line 243: 2026-09-12: hunting young in open water is not remembered
-- line 251: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
-- line 259: 2026-09-10: keep the giant ambush frog, with new name and alien art
-- line 267: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 275: date not recorded: an expensive oil that restores beauty, a glaze and a balm
-- line 283: date not recorded: a huge whale with alligator skin that stares, then snaps
-- line 291: date not recorded: another gain of similar theme replaces the tide sense
-- line 299: date not recorded: the tide sense is useless for most of the game and goes
-- line 307: date not recorded: plants inspired by real meat-eating plants are added
-- line 315: date not recorded: the young love you but live only in water
-- line 323: date not recorded: the young often tame themselves when no one harms them
-- line 331: date not recorded: the giant sometimes comes with stranded young
-- line 339: date not recorded: a not-so-gentle giant is befriended through its stuck young
-- line 347: date not recorded: out of muck and stink, rebirth, maybe
+- line 123: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients (REPLACED)
+- line 133: 2026-11-10: extra power comes when chance allows, from waste at hand (REPLACED)
+- line 143: 2026-11-10: abundance forces choices between competing worthwhile opportunities
+- line 151: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
+- line 159: 2026-10-16: the salt line of the Miasma stays a water source
+- line 165: 2026-10-16: the braskeen is awesome
+- line 171: 2026-10-16: more pictures like E, the others are too symmetric
+- line 179: 2026-10-08: the silk moth is ours and is named Liliana
+- line 187: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+- line 195: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
+- line 201: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+- line 207: 2026-09-23: the game is not long enough to watch a leviathan grow
+- line 215: 2026-09-23: the rainbow blooms are very beautiful and hopeful
+- line 223: 2026-09-23: Miasma plants are strangely beautiful but a little sick
+- line 231: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
+- line 241: 2026-09-18: the island seat is a prison colony for violent offenders
+- line 249: 2026-09-12: hunting young in open water is not remembered
+- line 257: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
+- line 265: 2026-09-10: keep the giant ambush frog, with new name and alien art
+- line 273: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 281: date not recorded: an expensive oil that restores beauty, a glaze and a balm
+- line 289: date not recorded: a huge whale with alligator skin that stares, then snaps
+- line 297: date not recorded: another gain of similar theme replaces the tide sense
+- line 305: date not recorded: the tide sense is useless for most of the game and goes
+- line 313: date not recorded: plants inspired by real meat-eating plants are added
+- line 321: date not recorded: the young love you but live only in water
+- line 329: date not recorded: the young often tame themselves when no one harms them
+- line 337: date not recorded: the giant sometimes comes with stranded young
+- line 345: date not recorded: a not-so-gentle giant is befriended through its stuck young
+- line 353: date not recorded: out of muck and stink, rebirth, maybe
 
 ### 2026-12-22: Miasma: the sea surges on every map, inland too
 
@@ -122,6 +122,8 @@ a card answer, 2026-12-01, 10:52 AM PST, `toolu_011XwMouFBGNh6CB7x9mKw4j#1`; als
 
 ### 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients
 
+**REPLACED (that decay cells give extra power; that the great mother and the young come only sometimes still holds)** by his words of 2026-12-22, 6:46 AM PST, "Miasma: no power from rotting food".
+
 About: Answers on the Miasma; the numbers picked: competing opportunities lead, rescue as an event, and decay cells as extra power.
 
 > 1:3 And no every map should not have a great mother and babies everywhere, only sometimes. And babies can be swept in without the mother present as well. 2:3 and the colony doesn't HAVE to rescue them, this was supposed to just be an event, not the center of the whole biome. 3:3 and also be useful for Star Wars Cruisine for bizarre ingredients.
@@ -129,6 +131,8 @@ About: Answers on the Miasma; the numbers picked: competing opportunities lead, 
 as the ledger recorded it, on the ticket RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS, 2026-11-10, 9:36 PM PST, `ledger:OWNER:1794375405825046409:ownerSaid`; also in `creatures.md`, `trade_fuel_and_water.md`
 
 ### 2026-11-10: extra power comes when chance allows, from waste at hand
+
+**REPLACED** by his words of 2026-12-22, 6:46 AM PST, "Miasma: no power from rotting food".
 
 About: It is his answer by card on power in the Miasma.
 
@@ -225,6 +229,8 @@ About: He was speaking of the plants of the Miasma.
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:Miasma/WORDS:10.w1`; also in `art_and_look.md`
 
 ### 2026-09-21: plants of the wet biomes always grow ten times faster
+
+**REPLACED (that plants of the wet biomes grow ten times faster; he later described a reduced growth factor for the places that are always wet, with fruit instead of the burst)** by his words of 2026-10-16, 9:21 AM PST, "what explosive growth meant: ten times faster once water comes".
 
 About: He was speaking of plant growth in the Greentide, the Miasma and the Fever Wood.
 

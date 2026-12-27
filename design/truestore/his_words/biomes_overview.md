@@ -187,52 +187,52 @@ Read this list, then each text that concerns your job, at its line.
 - line 1561: 2026-09-10: a plethora of different fish for each biome
 - line 1567: 2026-09-10: a plethora of different fish and sea creatures for each biome
 - line 1573: 2026-09-09: we make our own version of every biome on the planet (REPLACED)
-- line 1581: 2026-09-07: look like ocean, yet let you land underwater
-- line 1589: 2026-09-07: Cypre Jungle still stands on the map, all should be renamed
-- line 1597: 2026-09-07: all of our biomes allow roads
-- line 1603: 2026-09-07: some fliers visit multiple biomes
-- line 1609: 2026-09-06: a mod for many kinds of liquid, also on the world map
-- line 1615: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
-- line 1621: 2026-09-06: sand fishing in pools of deep sand nobody can walk over
-- line 1627: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
-- line 1635: 2026-09-06: four liquid biomes: boiling ocean, two brine seas, a propane lake
-- line 1641: 2026-09-06: raid this biome for its contents, merge it with its neighbours
-- line 1649: 2026-09-06: Fish must be thought about in every fitting biome
-- line 1655: 2026-09-06: be inspired by the alpha biome mods and broaden them
-- line 1661: 2026-09-05: we make our own tree graphics at the scales we want
-- line 1667: 2026-09-05: clean up the outliers by switching desert with deep desert
-- line 1675: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
-- line 1681: 2026-09-05: no new biome for the Fall Line; inject wrecks and people
-- line 1689: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 1697: 2026-09-02: some food making works better in the right biome or latitude
-- line 1705: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
-- line 1711: 2026-09-01: only the chosen animals live in each biome
-- line 1719: 2026-08-31: ship shields against the elements open some maps late
-- line 1725: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 1731: 2026-08-23: no rocky crags where it is still above freezing (REPLACED)
-- line 1741: 2026-08-23: each biome gets its own plants, with little sharing
-- line 1747: 2026-08-23: varied deserts, scrub at the sea, no straight ice edge
-- line 1755: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes (REPLACED)
-- line 1763: 2026-08-23: raspberries stay under another name, and three trees go
-- line 1769: 2026-08-23: each biome gets its own plants
-- line 1777: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
-- line 1783: 2026-08-23: only the plants that affect volcanoes are cut
-- line 1789: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing (REPLACED)
-- line 1797: 2026-08-23: the volcano does not need wood
-- line 1803: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest (REPLACED)
-- line 1811: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons (REPLACED)
-- line 1819: 2026-08-22: all animals placed in biomes, with new temperatures, names and pictures
-- line 1825: 2026-08-22: jungle belongs on a desert world only beside steaming rivers
-- line 1833: 2026-08-19: less grassland, more desert and more extreme desert
-- line 1841: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
-- line 1847: 2026-08-16: no rain but in high mountains, and there violent and bizarre (REPLACED)
-- line 1855: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 1861: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
-- line 1869: 2026-08-07: special trees must make sense per biome, not print resources
-- line 1877: date not recorded: The gallowroot waits, rooted and still
-- line 1885: date not recorded: weird cryotubes on the night side lead into the deep
-- line 1893: date not recorded: biomes teach rites as well as technology
-- line 1899: date not recorded: a plant that hatches an eye creature when damaged
+- line 1581: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
+- line 1591: 2026-09-07: Cypre Jungle still stands on the map, all should be renamed
+- line 1599: 2026-09-07: all of our biomes allow roads
+- line 1605: 2026-09-07: some fliers visit multiple biomes
+- line 1611: 2026-09-06: a mod for many kinds of liquid, also on the world map
+- line 1617: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
+- line 1623: 2026-09-06: sand fishing in pools of deep sand nobody can walk over
+- line 1629: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
+- line 1637: 2026-09-06: four liquid biomes: boiling ocean, two brine seas, a propane lake
+- line 1643: 2026-09-06: raid this biome for its contents, merge it with its neighbours
+- line 1651: 2026-09-06: Fish must be thought about in every fitting biome
+- line 1657: 2026-09-06: be inspired by the alpha biome mods and broaden them
+- line 1663: 2026-09-05: we make our own tree graphics at the scales we want
+- line 1669: 2026-09-05: clean up the outliers by switching desert with deep desert
+- line 1677: 2026-09-05: the terminator is solitary and not lush; lush exists elsewhere
+- line 1683: 2026-09-05: no new biome for the Fall Line; inject wrecks and people
+- line 1691: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 1699: 2026-09-02: some food making works better in the right biome or latitude
+- line 1707: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
+- line 1713: 2026-09-01: only the chosen animals live in each biome
+- line 1721: 2026-08-31: ship shields against the elements open some maps late
+- line 1727: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 1733: 2026-08-23: no rocky crags where it is still above freezing (REPLACED)
+- line 1743: 2026-08-23: each biome gets its own plants, with little sharing
+- line 1749: 2026-08-23: varied deserts, scrub at the sea, no straight ice edge
+- line 1757: 2026-08-23: from hot to cold, the mycoid layer, then the horror wastes (REPLACED)
+- line 1765: 2026-08-23: raspberries stay under another name, and three trees go
+- line 1771: 2026-08-23: each biome gets its own plants
+- line 1779: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
+- line 1785: 2026-08-23: only the plants that affect volcanoes are cut
+- line 1791: 2026-08-23: Horror Wastes replace Rocky Crags wherever it is above freezing (REPLACED)
+- line 1799: 2026-08-23: the volcano does not need wood
+- line 1805: 2026-08-22: Horror Wastes near the frozen terminator, only alien life in the coldest (REPLACED)
+- line 1813: 2026-08-22: the Horror Wastes lie on the night side with adapted bioweapons (REPLACED)
+- line 1821: 2026-08-22: all animals placed in biomes, with new temperatures, names and pictures
+- line 1827: 2026-08-22: jungle belongs on a desert world only beside steaming rivers
+- line 1835: 2026-08-19: less grassland, more desert and more extreme desert
+- line 1843: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
+- line 1849: 2026-08-16: no rain but in high mountains, and there violent and bizarre (REPLACED)
+- line 1857: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 1863: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
+- line 1871: 2026-08-07: special trees must make sense per biome, not print resources
+- line 1879: date not recorded: The gallowroot waits, rooted and still
+- line 1887: date not recorded: weird cryotubes on the night side lead into the deep
+- line 1895: date not recorded: biomes teach rites as well as technology
+- line 1901: date not recorded: a plant that hatches an eye creature when damaged
 
 ### 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
 
@@ -1579,6 +1579,8 @@ as the ledger recorded it, on the ticket FISH_BESTIARY_COMMISSION_1, 2026-09-10,
 as the ledger recorded it, on the ticket BIOME_OWNERSHIP_WAVE_1, 2026-09-09, 7:53 AM PST, `ledger:events:2026-09-09T14:53:31Z@6318:ownerSaid`
 
 ### 2026-09-07: look like ocean, yet let you land underwater
+
+**REPLACED (that underwater support can be a later modification; diving is first content now)** by his words of 2026-09-11, 11:10 PM PST, "diving gets its interaction and its first content now".
 
 About: He was speaking of the sea biomes.
 

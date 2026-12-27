@@ -49,15 +49,15 @@ Read this list, then each text that concerns your job, at its line.
 - line 392: 2026-09-11: the Kindled are a new concept, never yet made
 - line 400: 2026-09-02: our light makes us blazing beacons in the Deeps
 - line 406: 2026-09-02: the sarlacc's roots reach the caverns
-- line 414: 2026-08-30: the glow is mineral, geological, not alive
-- line 422: date not recorded: crystal animals are a bit hokey, rather crystals as creatures
-- line 430: date not recorded: the drinker stores body fluids and dies of warm iron blood
-- line 436: date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
-- line 442: date not recorded: two kinds of entrance are probably enough for now
-- line 450: date not recorded: weird cryotubes on the night side lead into the deep
-- line 458: date not recorded: the caverns do not regenerate between visits
-- line 466: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
-- line 472: date not recorded: only a rare Junker with a death wish mines the Deeps
+- line 414: 2026-08-30: the glow is mineral, geological, not alive (REPLACED)
+- line 424: date not recorded: crystal animals are a bit hokey, rather crystals as creatures
+- line 432: date not recorded: the drinker stores body fluids and dies of warm iron blood
+- line 438: date not recorded: the soulchime builds crystal armor, stuns minds, and soothes when tame
+- line 444: date not recorded: two kinds of entrance are probably enough for now
+- line 452: date not recorded: weird cryotubes on the night side lead into the deep
+- line 460: date not recorded: the caverns do not regenerate between visits
+- line 468: date not recorded: caverns grumble and moan, and trailing dust warns of collapse
+- line 474: date not recorded: only a rare Junker with a death wish mines the Deeps
 
 ### 2026-12-24: the voice file plan is approved; the Lantern Deeps cold waits
 
@@ -412,6 +412,8 @@ About: His note on the idea that the roots of the sarlacc reach the caverns.
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Bestiary/WORDS:34.0`; also in `creatures.md`
 
 ### 2026-08-30: the glow is mineral, geological, not alive
+
+**REPLACED (that the crystals are not alive; they are mineral and not biological, but sentient)** by his words of 2026-12-01, 11:58 AM PST, "the living crystals are sentient minerals, not biological life".
 
 About: He was speaking of glowing crystals; the page says that a ruling of 2026-12-01 replaced this one: the living crystals give mineral light and are sentient.
 

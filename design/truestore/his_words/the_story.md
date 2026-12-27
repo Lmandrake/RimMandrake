@@ -81,66 +81,66 @@ Read this list, then each text that concerns your job, at its line.
 - line 773: 2026-09-26: no single person dives or returns; it is ship or nothing
 - line 781: 2026-09-26: a beautifully useless artifact gains its meaning much later
 - line 789: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
-- line 795: 2026-09-24: ancient machines that slowly make oases near shaded rocks
-- line 801: 2026-09-20: the player did not fall from space
-- line 809: 2026-09-20: the player did not fall from space
-- line 817: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
-- line 823: 2026-09-12: the start site is the first and most important map
-- line 831: 2026-09-12: Knit the story together without a whole new game
-- line 839: 2026-09-12: one large deep floor in each foundry tower in version 1
-- line 847: 2026-09-12: a scene that first told only aliveness and scale (REPLACED)
-- line 857: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
-- line 863: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
-- line 869: 2026-09-11: list all places where text belongs and rename to our lore
-- line 875: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
-- line 883: 2026-09-10: the scavenger events ship without the rescue event
-- line 891: 2026-09-10: the splice monsters guard dungeons and are not wild animals
-- line 899: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
-- line 907: 2026-09-10: the Cathedral has power but slowly declines, so it waits
-- line 915: 2026-09-10: the ancients look like Rakata so the standard behaviour serves us (REPLACED)
-- line 925: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
-- line 933: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
-- line 939: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
-- line 949: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
-- line 955: 2026-09-06: the ancient ruins mod with its mall maps likely goes
-- line 961: 2026-09-06: the plot shows the player the canyon flood at least once
-- line 969: 2026-09-06: terrain descriptions that change as the lore is revealed
-- line 975: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
-- line 983: 2026-09-04: the Empire destroys the Geonosian settlements, who misread politics
-- line 991: 2026-09-04: each faction can earn you a semi-permanent base for your stuff
-- line 997: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
-- line 1003: 2026-09-02: a bad rumour must still lead to something fun
-- line 1011: 2026-09-02: Jawas walk into a town; guards watch and locals react (REPLACED)
-- line 1021: 2026-09-02: dry towns send messages offering high barter for water
-- line 1027: 2026-09-02: Anomaly flesh and grab tools for the sarlacc and Assailant dungeon
-- line 1035: 2026-09-02: no sarlacc mind built from its meals, but dungeons inside
-- line 1043: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
-- line 1049: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 1057: 2026-09-01: only in key places like dungeons, never random or by timeclock
-- line 1065: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
-- line 1071: 2026-08-30: the vault maps are large and impressive
-- line 1079: 2026-08-30: yes to the frozen flesh dungeon of the Assailants (REPLACED)
-- line 1089: 2026-08-30: lightsabers and the Force are peripheral to this story
-- line 1095: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
-- line 1101: 2026-08-29: dungeons in the old vaults
-- line 1109: 2026-08-29: Anomaly content serves the Assailant, perhaps also the sarlacc
-- line 1117: 2026-08-24: there is no canon start colony for the player yet (REPLACED)
-- line 1125: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
-- line 1131: 2026-08-20: people who die while you are away are forgotten
-- line 1139: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
-- line 1147: 2026-08-13: ancient dangers are wanted, perhaps under the name Secret Compound
-- line 1153: 2026-08-13: hiding the ship from pursuit is a big deal
-- line 1159: 2026-08-11: the Curse of the Blind is an excellent, profound change
-- line 1167: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
-- line 1175: date not recorded: the vault maps should be large in area
-- line 1183: date not recorded: The Rebellion lost here and cannot be helped
-- line 1191: date not recorded: it has nearly nothing to do and lacks its full mind
-- line 1199: date not recorded: most places hold a small mystery, resource or abundance
-- line 1207: date not recorded: calling other Jawa for news of a region is cool
-- line 1215: date not recorded: wandering caravans and quests for nomads sound awesome
-- line 1223: date not recorded: ruins full of malls are not Star Wars; learn their map making
-- line 1231: date not recorded: bring back custom raids in proportion to settlements
-- line 1239: date not recorded: some of the kyber is donated to the cause
+- line 795: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
+- line 803: 2026-09-20: the player did not fall from space
+- line 811: 2026-09-20: the player did not fall from space
+- line 819: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
+- line 825: 2026-09-12: the start site is the first and most important map
+- line 833: 2026-09-12: Knit the story together without a whole new game
+- line 841: 2026-09-12: one large deep floor in each foundry tower in version 1 (REPLACED)
+- line 851: 2026-09-12: a scene that first told only aliveness and scale (REPLACED)
+- line 861: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
+- line 867: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
+- line 873: 2026-09-11: list all places where text belongs and rename to our lore
+- line 879: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
+- line 887: 2026-09-10: the scavenger events ship without the rescue event
+- line 895: 2026-09-10: the splice monsters guard dungeons and are not wild animals
+- line 903: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
+- line 911: 2026-09-10: the Cathedral has power but slowly declines, so it waits
+- line 919: 2026-09-10: the ancients look like Rakata so the standard behaviour serves us (REPLACED)
+- line 929: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
+- line 937: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 943: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
+- line 953: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
+- line 959: 2026-09-06: the ancient ruins mod with its mall maps likely goes
+- line 965: 2026-09-06: the plot shows the player the canyon flood at least once
+- line 973: 2026-09-06: terrain descriptions that change as the lore is revealed
+- line 979: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
+- line 987: 2026-09-04: the Empire destroys the Geonosian settlements, who misread politics
+- line 995: 2026-09-04: each faction can earn you a semi-permanent base for your stuff
+- line 1001: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 1007: 2026-09-02: a bad rumour must still lead to something fun
+- line 1015: 2026-09-02: Jawas walk into a town; guards watch and locals react (REPLACED)
+- line 1025: 2026-09-02: dry towns send messages offering high barter for water
+- line 1031: 2026-09-02: Anomaly flesh and grab tools for the sarlacc and Assailant dungeon
+- line 1039: 2026-09-02: no sarlacc mind built from its meals, but dungeons inside
+- line 1047: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
+- line 1053: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 1061: 2026-09-01: only in key places like dungeons, never random or by timeclock
+- line 1069: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
+- line 1075: 2026-08-30: the vault maps are large and impressive
+- line 1083: 2026-08-30: yes to the frozen flesh dungeon of the Assailants (REPLACED)
+- line 1093: 2026-08-30: lightsabers and the Force are peripheral to this story
+- line 1099: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+- line 1105: 2026-08-29: dungeons in the old vaults
+- line 1113: 2026-08-29: Anomaly content serves the Assailant, perhaps also the sarlacc
+- line 1121: 2026-08-24: there is no canon start colony for the player yet (REPLACED)
+- line 1129: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
+- line 1135: 2026-08-20: people who die while you are away are forgotten
+- line 1143: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
+- line 1151: 2026-08-13: ancient dangers are wanted, perhaps under the name Secret Compound
+- line 1157: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 1163: 2026-08-11: the Curse of the Blind is an excellent, profound change
+- line 1171: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+- line 1179: date not recorded: the vault maps should be large in area
+- line 1187: date not recorded: The Rebellion lost here and cannot be helped
+- line 1195: date not recorded: it has nearly nothing to do and lacks its full mind
+- line 1203: date not recorded: most places hold a small mystery, resource or abundance
+- line 1211: date not recorded: calling other Jawa for news of a region is cool
+- line 1219: date not recorded: wandering caravans and quests for nomads sound awesome
+- line 1227: date not recorded: ruins full of malls are not Star Wars; learn their map making
+- line 1235: date not recorded: bring back custom raids in proportion to settlements
+- line 1243: date not recorded: some of the kyber is donated to the cause
 
 ### 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
 
@@ -794,6 +794,8 @@ as the ledger recorded it, on the ticket DROID_MASS_PRODUCTION_QUEST_CHAIN_1, 20
 
 ### 2026-09-24: ancient machines that slowly make oases near shaded rocks
 
+**REPLACED** by his words of 2026-12-22, 8:05 AM PST, "Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine".
+
 > machines that create oases slowly when placed near shaded terrain near rocks. Placement is key. We should guide it with green red area selections. Like placing water based generators. I know there was a mod that used to grow terraforming slowly so we could base it on that. Makes obtaining the ancient machines a treasure type. Unfortunately it's not very important for the Jawa utinni scenario but it's a nice mod component. We would need to weave it into some quests to obtain or sabotage them.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:infrastructure/state/items/closed/OASIS_MAKER_MACHINES_1.md:3.w1`; also in `technology_and_arms.md`, `biome_weeping_stones.md`
@@ -837,6 +839,8 @@ About: How the pieces of the campaign story should be stitched together.
 as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:infrastructure/state/items/closed/CAMPAIGN_STORY_SITTING_1.md:146.1`
 
 ### 2026-09-12: one large deep floor in each foundry tower in version 1
+
+**REPLACED (that more floors wait for a later version; version no longer matters)** by his words of 2026-12-21, 4:06 PM PST, "what counts is what each biome element adds to the experience".
 
 About: He was speaking of the foundry tower dungeons of the Forge.
 

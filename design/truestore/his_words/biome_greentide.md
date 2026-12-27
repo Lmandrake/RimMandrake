@@ -89,16 +89,16 @@ Read this list, then each text that concerns your job, at its line.
 - line 705: 2026-09-22: Star Wars trees may inspire our own trees
 - line 713: 2026-09-22: Greentide trees take fire damage but do not catch fire
 - line 721: 2026-09-21: a dry plant in the Greentide can burst
-- line 729: 2026-09-21: plants of the wet biomes always grow ten times faster
-- line 737: 2026-09-21: jungle growth is alien and almost frightening, just not explosive
-- line 745: 2026-09-21: overgrown plants burst with fruit, die and sow sprouts, endless churn
-- line 753: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
-- line 759: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod (REPLACED)
-- line 769: 2026-09-10: the small butterflies move to the jungle
-- line 777: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
-- line 783: 2026-09-06: he really likes how the Greentide turned out
-- line 791: 2026-09-06: the Greentide is no oasis but an open free-for-all
-- line 797: date not recorded: You see the Greentide map and decide to go around
+- line 729: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
+- line 739: 2026-09-21: jungle growth is alien and almost frightening, just not explosive
+- line 747: 2026-09-21: overgrown plants burst with fruit, die and sow sprouts, endless churn
+- line 755: 2026-09-11: every mod has rich options; greatbole and sinking mud in other biomes
+- line 761: 2026-09-11: a really cool mechanic; the Greentide becomes its own mod (REPLACED)
+- line 771: 2026-09-10: the small butterflies move to the jungle
+- line 779: 2026-09-06: water-soaked plants grow visibly and intimidate, with a great end moment
+- line 785: 2026-09-06: he really likes how the Greentide turned out
+- line 793: 2026-09-06: the Greentide is no oasis but an open free-for-all
+- line 799: date not recorded: You see the Greentide map and decide to go around
 
 ### 2026-12-26: roots slowly close every dark room on bare soil
 
@@ -727,6 +727,8 @@ About: He was speaking of the hubba gourd and the plants that burst.
 as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/RimUtinni/explosive_plant_growth_roster.md:125.1`
 
 ### 2026-09-21: plants of the wet biomes always grow ten times faster
+
+**REPLACED (that plants of the wet biomes grow ten times faster; he later described a reduced growth factor for the places that are always wet, with fruit instead of the burst)** by his words of 2026-10-16, 9:21 AM PST, "what explosive growth meant: ten times faster once water comes".
 
 About: He was speaking of plant growth in the Greentide, the Miasma and the Fever Wood.
 

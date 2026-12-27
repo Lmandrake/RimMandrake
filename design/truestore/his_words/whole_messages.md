@@ -280,6 +280,8 @@ typed, 2026-11-29, 2:14 PM PST, `typed:08b26d36:951`
 
 ### 2026-11-28: a ladder breaks with a crunch under a creature that is too heavy
 
+**REPLACED (that every ladder breaks under too much weight; a steel ladder never breaks from weight, only the wooden one does)** by his words of 2026-11-28, 12:47 PM PST, "steel ladders never break from weight; wooden ones break under a giant".
+
 > To help avoid absurdities ladders should have max weight supported. Any creature attempting to use a ladder above this weight destroys the ladder with a letter and a crunching noise. This should include guant humanoids in heavy armor and gear as well as your elephant example. It's also hilarious so it's a good add. "Omg my stupid mercenary tried to use the ladder and broke it!" Or another way for raiders to accidentally strand themselves in a pit. It's all good. Implement that right now. No waiting. Just design that appropriate weight parameter, create a pass tail test for it, and go ahead and file the ticket and work it now by modify game code to achieve this in a detached worker. Then insert it as a current flow works item to be included on the human walk through. Fast add mode. Let's develop this capability for simple tickets like this to not clog the whole pipeline up for a single idea.
 
 typed, 2026-11-28, 8:59 AM PST, `typed:52fa5ef9:1452`
@@ -331,6 +333,8 @@ as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_BRIDGE_TWO_PYTHON_TE
 as the ledger recorded it, on the ticket RIMMANDRAKE_DESIGN_BRIDGE_TWO_PYTHON_TESTS_FEW_RICH_ENTRY_POINTS, 2026-11-23, 5:14 PM PST, `ledger:OWNER:1795482878685718066:ownerSaid`
 
 ### 2026-11-23: a gun locker must not show its guns; what shows goes flying
+
+**REPLACED (that the gun lockers are patched to hide their guns; he then said to ignore the gun lockers. The rule that what is seen goes flying still holds.)** by his words of 2026-11-24, 4:16 PM PST, "next Explosive Knockback: our own realistic blasts, and bruises by size".
 
 > For the Explosive Knockback, on station 8, I see the gun lockers. They are showing their weapons on the screen. Terrible behavior for a locker... and I note you ruled to keep the guns safe within the locker [confirm this]. If so, we should patch them to not show their contents for consistency with our rule that if you can see it, it goes flying. Station ten generated Tox Gas... might not be explosive/flammable gas if that's what you were hoping for. Pit covers definitely broken (if they were there before, can't tell) Colonists are IN the pit, correctly. [I must say these are hard tests to evaluate given I can't see their initial states. It might be useful to replicate their frozen initial states beside them so I can see before / after when I review.] Station 14 says goods were knocked around, but I see lots of items still on shelves, I can't evaluate if that's ok or not without initial state. Ok, done with informal walkthrough. I don't think I was too helpful here, but thanks for the opportunity. Release walkthrough.
 

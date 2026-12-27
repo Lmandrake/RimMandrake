@@ -40,23 +40,23 @@ Read this list, then each text that concerns your job, at its line.
 - line 309: 2026-09-30: the thumper needs moisture, not just the thump
 - line 317: 2026-09-30: listening: wind, sand, then ominous rumbling of things that swim
 - line 325: 2026-09-30: the rare rock almost always holds a precious cave
-- line 333: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
-- line 339: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens
-- line 347: 2026-09-30: eye protection from the sun, which the Jawa do not need
-- line 353: 2026-09-30: event creatures that attack, such as the mighty krayt dragon
-- line 361: 2026-09-30: these creatures lurk just under the Fine Sand
-- line 369: 2026-09-30: the Stillsand is the old Tatooine: huge skeletons, barren sand
-- line 377: 2026-09-29: animals do not vanish; some sign shows what happened to them
-- line 383: 2026-09-28: the Dune Sea is a region, not a biome
-- line 389: 2026-09-27: the Stillsand roster needs more
-- line 397: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 405: 2026-09-20: all desert creatures stay, as our own version with our own art
-- line 411: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
-- line 419: date not recorded: draw fulgurites from real ones, not as a simple tube
-- line 427: date not recorded: yes, with a beam attack that comes from reflections
-- line 435: date not recorded: deep sand pools are walkable but very slow, their own terrain
-- line 441: date not recorded: he likes the religious implication of a ritual here (REPLACED)
-- line 451: date not recorded: watchers lurk just under the Fine Sand of the deep desert
+- line 333: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass (REPLACED)
+- line 341: 2026-09-30: fine sand smelts into lens glass for solar stills and ovens (REPLACED)
+- line 351: 2026-09-30: eye protection from the sun, which the Jawa do not need
+- line 357: 2026-09-30: event creatures that attack, such as the mighty krayt dragon
+- line 365: 2026-09-30: these creatures lurk just under the Fine Sand
+- line 373: 2026-09-30: the Stillsand is the old Tatooine: huge skeletons, barren sand
+- line 381: 2026-09-29: animals do not vanish; some sign shows what happened to them
+- line 387: 2026-09-28: the Dune Sea is a region, not a biome
+- line 393: 2026-09-27: the Stillsand roster needs more
+- line 401: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 409: 2026-09-20: all desert creatures stay, as our own version with our own art
+- line 415: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
+- line 423: date not recorded: draw fulgurites from real ones, not as a simple tube
+- line 431: date not recorded: yes, with a beam attack that comes from reflections
+- line 439: date not recorded: deep sand pools are walkable but very slow, their own terrain
+- line 445: date not recorded: he likes the religious implication of a ritual here (REPLACED)
+- line 455: date not recorded: watchers lurk just under the Fine Sand of the deep desert
 
 ### 2026-12-25: the new soorrak flight pictures look great
 
@@ -332,11 +332,15 @@ as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state
 
 ### 2026-09-30: Fine Sand is a trade commodity, good for high quality glass
 
+**REPLACED (that the fine sand is for glass; what is made of it is transparisteel)** by his words of 2026-10-09, 1:02 PM PST, "transparisteel instead of glass, sifted from fine desert sand".
+
 > It's not just Lens Sand, it's simply Fine Sand, and one of the things it's good for is high quality glass. It's a trade commodity. Can we make pawns get the sand sieve and do it as a chore? If not, the sand sieve becomes just a recipe at a new processing building called the Sand Sieve. Could be a shared piece of furniture with the Cuisine mod: a sifter.
 
 as a design page recorded it, 2026-09-30, 1:00 PM PST, `doc:infrastructure/state/items/closed/STILLSAND_GLASS_LENS_CHAIN_1.md:35.w1`; also in `trade_fuel_and_water.md`, `homes_and_furniture.md`
 
 ### 2026-09-30: fine sand smelts into lens glass for solar stills and ovens
+
+**REPLACED (that the fine sand gives glass; it gives transparisteel, and the lenses are made of that)** by his words of 2026-10-09, 1:02 PM PST, "transparisteel instead of glass, sifted from fine desert sand".
 
 About: He was speaking of the Stillsand.
 
