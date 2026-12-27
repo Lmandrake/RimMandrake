@@ -48,12 +48,14 @@ def own_unit_line(td: Path, origin: Path):
     disk, home = td / "disk2", td / "home"
     (disk / "scratch").mkdir(parents=True)
     listed, worked_in = clone(origin, disk / "idle_listed"), clone(origin, disk / "listed_but_worked_in")
-    age(listed)
-    age(worked_in)
+    own_workdir = clone(origin, disk / "listed_but_own_workdir")
+    for c in (listed, worked_in, own_workdir):
+        age(c)
     units = home / ".config/systemd/user"
     (units / "rm-scratch-reap.service.d").mkdir(parents=True)
-    names = os.pathsep.join(map(str, (listed, worked_in)))
-    (units / "rm-scratch-reap.service.d/90-host.conf").write_text(f"[Service]\nEnvironment=SCRATCH_REAP_CLONES={names}\n")
+    names = os.pathsep.join(map(str, (listed, worked_in, own_workdir)))
+    (units / "rm-scratch-reap.service.d/90-host.conf").write_text(
+        f"[Service]\nEnvironment=SCRATCH_REAP_CLONES={names}\nWorkingDirectory={own_workdir}\n")
     (units / "rm-other.service").write_text(f"[Service]\nWorkingDirectory={worked_in}\n")
     os.environ.update(SCRATCH_REAP_ROOTS=str(disk / "scratch"), SCRATCH_REAP_SCAN=str(disk), SCRATCH_REAP_CLONES=names)
     corpus, was = os.environ.pop("SCRATCH_REAP_CORPUS"), (R.HOME, R.DEFAULT_CORPUS)
@@ -67,6 +69,8 @@ def own_unit_line(td: Path, origin: Path):
           f"the reaper's own SCRATCH_REAP_CLONES line is no use of the clone (rc={rc}, {v.get('idle_listed')})")
     check(v.get("listed_but_worked_in", ("",))[0] == "REFUSE" and worked_in.exists(),
           f"a clone that a unit works in stays, listed or not ({v.get('listed_but_worked_in')})")
+    check(v.get(own_workdir.name, ("",))[0] == "REFUSE" and own_workdir.exists(),
+          f"the reaper still honors WorkingDirectory in its own drop-in ({v.get(own_workdir.name)})")
 
 
 def main() -> int:
