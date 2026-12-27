@@ -23,6 +23,7 @@ What the first set taught:
   `looks.py`, the shape in `orders.py vest`.
 - `people/bodies_faces` holds the torsos of the woman, the thin and the Hulk of the mod Faces. When that mod changes them, copy the new ones
   here and run `fit.py all`: it writes the second set, `OnPaintedBodies`.
+- A strip of skin a few pixels wide at the outside of a body reads as a tear. `fit.py rim` runs the cloth on over it.
 - `looks.py` holds the version of each sheet that is in use (`VERSION`).
 - Empty cuffs in the picture read as cut-off arms, and a coat with no sleeves reads as a sack. The order asks for sleeves
   that are only hinted at the shoulder (`v2`).

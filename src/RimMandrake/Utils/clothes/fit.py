@@ -239,7 +239,8 @@ def rim(pics, body):
     if (g & body).sum() < .55 * body.sum(): return pics
     bare = body & ~g; y, x = np.mgrid[-5:6, -5:6]; wide = N.binary_opening(bare, x * x + y * y <= 25)
     rows = np.where(body.any(1))[0]; down = (np.arange(S)[:, None] - rows[0]) / (rows[-1] - rows[0])
-    lab, n = N.label(N.binary_opening(bare & ~wide & (N.distance_transform_edt(~g) < 12) & (down > .25)), np.ones((3, 3)))
+    strip = bare & ~wide & (N.distance_transform_edt(~g) < 12) & (down > .25)
+    lab, n = N.label(N.binary_propagation(N.binary_opening(strip), mask=strip), np.ones((3, 3)))        # a hair's width alone is none; beside a strip it is its end
     if not n: return pics
     belly = lab[N.binary_dilation(wide, iterations=2) & (down > .7)]
     thin = np.isin(lab, np.setdiff1d(lab[N.binary_dilation(~body, iterations=2)], np.append(belly, 0)))

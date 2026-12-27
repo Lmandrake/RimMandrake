@@ -66,7 +66,7 @@ def vest(name, facing):
     t = (x - left[:, None]) / wide[:, None]; side = np.abs(2 * t - 1)
     low = .80 - .05 * side ** 3                                                  # the lower edge is round
     on = N.binary_dilation(body, iterations=5) & (u > .07) & (u < low)
-    if facing == "east": on &= ((t - .5) / .30) ** 2 + ((u - .24) / .24) ** 2 > 1    # the arm
+    if facing == "east": on &= ((t - .5) / .25) ** 2 + ((u - .19) / .21) ** 2 > 1    # the arm
     else:
         up = np.clip((.52 - u) / .45, 0, 1)
         on &= (side < 1.12 - slope * up ** .6) & ~((side < .30) & (u < (.30 if facing == "south" else .17) - .16 * (side / .30) ** 2))
