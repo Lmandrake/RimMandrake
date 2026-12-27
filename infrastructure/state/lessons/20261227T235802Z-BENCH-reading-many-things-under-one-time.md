@@ -1,0 +1,3 @@
+A reading of many things under one time limit must keep what it has read when the limit cuts it. The public monitors read SteveDesktop's 134 runs in one ssh call under a 300 s hang guard; the reading needed 575 s, so each pass was cut, kept nothing, and the next pass read all of them again. The cure: the reader itself stops starting reads before the guard, returns what it has with the names of the rest, and the next pass goes on. Check a new cache live for each machine: the cache file held 108 runs of one machine and 0 of the other, while the tests were green.
+item: RIMMANDRAKE_SCAN_FOR_WHOLE_COPIES_WHERE_A_DELTA_WILL_DO
+home: NONE
