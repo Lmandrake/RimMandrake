@@ -33,6 +33,32 @@ EXISTING = ["WarLabCraterMutation", "GameComponent_WarLabCrater", "CompIgniteCra
             "RM_LordJob_ScrubCamp", "RM_MapComponent_ScrubCamps"]
 
 
+# New types and defs assigned to the build item in the note's §8.
+DESIGN_ONLY_TYPES = ("WarLabGarrisonKernel", "RUT_Site_WarLab", "GameComponent_WarLabGarrison")
+DESIGN_ONLY_DEFS = ("RUT_WarLabRevealedSite", "RUT_WarLabGarrisonCamp", "RUT_GarrisonColdSealed")
+
+
+def design_only_defects() -> list[str]:
+    bad = []
+    searches = (
+        (DESIGN_ONLY_TYPES, r"^[[:space:]]*([[:alpha:]_]+[[:space:]]+)*class[[:space:]]+{}([^[:alnum:]_]|$)",
+         ":(glob)src/**/*.cs"),
+        (DESIGN_ONLY_DEFS, r"<defName>[[:space:]]*{}[[:space:]]*</defName>",
+         ":(glob)src/**/*.xml"),
+    )
+    for names, pattern, pathspec in searches:
+        for name in names:
+            hit = subprocess.run(
+                ["git", "-C", str(ROOT), "grep", "-q", "-E", pattern.format(name), "--", pathspec],
+                timeout=60,
+            )
+            if hit.returncode == 0:
+                bad.append(f"design-only definition: {name}")
+            elif hit.returncode != 1:
+                bad.append(f"could not check design-only definition: {name}")
+    return bad
+
+
 def ruling_defects(text: str) -> list[str]:
     """The record is honest about the ruling. A KEEP on file is one way. The other leaves it to the blind check, whose
     own verdict rules (contract step 2): this script cannot rule, so it passes only with rounds 1 and 2 and that route on file."""
@@ -65,6 +91,7 @@ def main() -> int:
             bad.append(f"cited symbol resolves nowhere: {sym}")
     for path, phrases in GONE.items():
         bad += [f"{path.name} still says: {p}" for p in phrases if p in path.read_text(encoding="utf-8")]
+    bad += design_only_defects()
     bad += ruling_defects(text)
     print("\n".join(bad) if bad else f"OK {len(EXISTING)} symbols, {len(SECTIONS + PHRASES)} sections; the ruling is contract step 2")
     return 1 if bad else 0
