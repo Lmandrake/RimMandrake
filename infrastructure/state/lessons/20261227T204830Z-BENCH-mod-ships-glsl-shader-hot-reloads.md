@@ -1,0 +1,3 @@
+A RimWorld 1.7 mod can ship its own GLSL 450 shader with no asset bundle: put the .glsl files in <mod>/Shaders/, name them in a ShaderDef, load with ShaderDatabase.LoadShader("Map/<defName>"). To try a change in the running game, copy the .glsl into the installed mod and call by reflection Waylith.Rendering.ShaderHotReloader.Current.RequestReload(); no launch argument and no reload of the game is needed. The same GLSL runs offline in Python with moderngl when the set= layouts are rewritten, so a look can be judged before a game starts. RimWorld 1.6 has no ShaderDef.
+item: RIMMANDRAKE_THIN_WATER_ON_THE_GROUND_LOOKS_LIKE_WATER_NOT
+home: skills/rimworld-modding/references/project-engine-facts.md
