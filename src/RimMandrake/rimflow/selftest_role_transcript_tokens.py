@@ -77,7 +77,10 @@ def main():
         seen["argv"] = argv
         return R()
     with tempfile.TemporaryDirectory() as root:
-        ok, _, rec = RL.launch(role, "rm-role-operations-9", "M", root, "/bin/claude", runner=runner)
+        bounded = os.path.join(root, "src", "RimMandrake", "Utils", "claude_bounded.sh")
+        write(bounded, ["#!/bin/sh"])       # a launch refuses a clone whose claude_bounded.sh is absent
+        os.chmod(bounded, 0o755)
+        ok, _, rec = RL.launch(dict(role, clone=root), "rm-role-operations-9", "M", root, "/bin/claude", runner=runner)
         sid = rec.get("session")
         check(ok and sid and seen["argv"][seen["argv"].index("--session-id") + 1] == sid,
               "T1 launch makes a session id, passes it and returns it (%r)" % sid)

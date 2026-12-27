@@ -1590,6 +1590,9 @@ def ended(run, ustate, obs):
       - no process may still carry the run's RM_ROLE_UNIT=<unit> marker (procs_of: claude and every child inherit
         it), which also covers a clone whose claude_bounded.sh predates CLAUDE_SCOPE_UNIT and named the scope by
         PID. The scan UNMEASURED is busy, never a finish.
+    A reboot settles the second point with no scan: no process outlives the boot it started on (`boot`, recorded at the
+    launch). The scan cannot: after a reboot systemd --user, (sd-pam) and ssh-agent are younger than the run and
+    unreadable, so it is blind for good. The boot id decides, never the boot time: a WSL clock that jumps moves btime.
     A run recorded before markers existed has only its scope; with no scope resolved it is never retired by the
     clock any more (the old run_max_s "UNCONFIRMED" retirement let a surviving claude overlap the next run)."""
     scope = run.get("scope")
@@ -1599,6 +1602,9 @@ def ended(run, ustate, obs):
     sstate = obs["unit_state"](scope)
     if sstate not in TERMINAL:
         return "unit %s but scope %s %s" % (ustate, scope, sstate)
+    boot = obs["boot"]() if run.get("boot") and obs.get("boot") else None
+    if boot and boot != run["boot"]:
+        return ustate
     if run.get("marker"):
         n = obs["procs"](run["marker"], since=run.get("at")) if obs.get("procs") else None
         n = len(n) if isinstance(n, list) else n

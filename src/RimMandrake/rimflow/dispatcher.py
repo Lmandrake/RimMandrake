@@ -92,6 +92,7 @@ if os.path.dirname(HERE) not in sys.path:
 from contracts import blind_core as BC, compat as CC, jsonl as CJ  # noqa: E402
 import session_match as SM  # noqa: E402
 import doorbell  # noqa: E402
+import driver_lock  # noqa: E402  (this machine's boot id)
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
 import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 import role_launch as RL  # noqa: E402
@@ -2162,6 +2163,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                             seat = a.get("seat") or role.get("seat")
                             run = dict(out=out_p, err=err_p, scope=RL.role_scope(seat, a["unit"]), marker=a["unit"],
                                        unit=a["unit"], at=now, day=RL.day_of(now),
+                                       boot=driver_lock.current_boot_id(),     # a reboot ends the run: RL.ended
                                        mode=a["mode"], budget=a["budget"], slot=a["slot"],
                                        item=a["ticket"], seat=seat, runner=role.get("runner", "claude"),
                                        run_max_s=a.get("run_max_s"), state="running", tokens=None,
@@ -2509,6 +2511,7 @@ def role_obs(sch):
         "off": RL.off_switch,
         "scope": RL.scope_of,
         "procs": RL.procs_of,
+        "boot": driver_lock.current_boot_id,
         "lent": lambda: AP.load_lent(sch.get("account_pick") or {}),
         "window_live": window_live,
     }

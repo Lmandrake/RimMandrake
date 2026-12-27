@@ -59,6 +59,16 @@ def fake_claude(d):
     return p
 
 
+def clone_with_bounded(d):
+    """A fixture clone that holds an executable claude_bounded.sh: a launch refuses an absent one (absent_executables)."""
+    p = os.path.join(d, "src", "RimMandrake", "Utils", "claude_bounded.sh")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as f:
+        f.write("#!/bin/sh\n")
+    os.chmod(p, 0o755)
+    return d
+
+
 def run_unit_cmd(argv, d):
     """Run the unit's command (after "--") as systemd would: cwd the clone, stdin the StandardInput file."""
     cmd = argv[argv.index("--") + 1:]
@@ -140,8 +150,7 @@ def t_no_file_long_is_refused():
 
 def t_launch_writes_the_file():
     """launch() names the prompt file beside the run's out/err, writes it, and the unit reads it."""
-    d = os.path.join(SD.TMP, "c4")
-    os.makedirs(d, exist_ok=True)
+    d = clone_with_bounded(os.path.join(SD.TMP, "c4"))
     seen = []
     msg = long_msg()
     ok, out, rec = RL.launch(role(d), "rm-role-designer-9", msg, SD.TMP, "/usr/bin/claude",

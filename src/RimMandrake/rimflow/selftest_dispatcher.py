@@ -1306,6 +1306,9 @@ def test_role_execute_and_dry():
     run = st["roles"]["Conductor"]["runs"][0]
     check(run["state"] == "running" and run["budget"] == 30000 and run["scope"] == "claude-seat-BENCH-U1.scope"
           and run["marker"] == "U1", "execute: the run is recorded with the scope and marker named at creation")
+    import driver_lock
+    check(run.get("boot") and run["boot"] == driver_lock.current_boot_id(),
+          "execute: the run is recorded with the boot it started on (role_launch.ended reads it after a reboot)")
     check(noted and noted[0] == ("ROLES_ITEM_X", "dispatcher: Conductor quick run: launched"),
           "execute: the launch is noted on the ledger, the fixed outcome")
     st = fresh()

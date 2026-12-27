@@ -13,6 +13,11 @@ Cases (faked systemctl runner and obs; no systemd, no process, no state file):
   unchanged   a normal ActiveState is passed through
   retire      unit not-found + scope not-found + marker scan [] -> the run leaves `running`, role not busy
   guarded     not-found but scope still active / marker scan sees a pid / scan blind / query failure -> kept busy
+  rebooted    the run's boot is not this boot -> retired though the scan is blind: a process never outlives its boot.
+              2026-12-25 6:53 PM PST the machine rebooted under an Operations run; systemd --user, (sd-pam) and
+              ssh-agent were then younger than the run and unreadable, so every scan was blind, 529 stops changed
+              nothing and no Operations run started for 24 h (OPS_ROLE_DIAGNOSE_STARVED_AT_FOUR_RUNS)
+  same boot   the same boot, a boot that cannot be read, or a run with no boot on record -> the scan still decides
 """
 import os
 import subprocess
@@ -77,12 +82,14 @@ def test_unchanged():
     check("not-found" in RL.TERMINAL, "not-found is terminal")
 
 
-def run_state(unit_states, procs):
+def run_state(unit_states, procs, boot=None, now_boot=None):
     st = {"roles": {"Operations": {"runs": [{
         "state": "running", "unit": "rm-role-ops-1", "scope": "claude-seat-OPS-rm-role-ops-1.scope",
-        "marker": "rm-role-ops-1", "at": 1000, "mode": "slot", "budget": 100, "out": "/nonexistent/out.json"}]}}}
+        "marker": "rm-role-ops-1", "at": 1000, "mode": "slot", "budget": 100, "out": "/nonexistent/out.json",
+        **({"boot": boot} if boot else {})}]}}}
     acts = []
-    obs = {"unit_state": lambda u: unit_states[u], "procs": procs, "result": lambda run: None}
+    obs = {"unit_state": lambda u: unit_states[u], "procs": procs, "result": lambda run: None,
+           "boot": lambda: now_boot}
     busy = RL.supervise_roles({"roles": []}, st, obs, 1100, lambda **a: acts.append(a))
     return busy, st["roles"]["Operations"]["runs"][0]["state"], acts
 
@@ -105,10 +112,34 @@ def test_retire_and_guarded():
               "%s -> kept busy and running" % label)
 
 
+def test_rebooted():
+    U, S = "rm-role-ops-1", "claude-seat-OPS-rm-role-ops-1.scope"
+    gone = {U: "not-found", S: "not-found"}
+
+    def blind(m, **k):
+        return None
+    busy, state, acts = run_state(gone, blind, boot="boot-a", now_boot="boot-b")
+    check("Operations" not in busy and state != "running" and any(a.get("do") == "role_done" for a in acts),
+          "rebooted under the run, scan blind -> retired (%s, busy=%s)" % (state, sorted(busy)))
+    for label, us, boot, now_boot in (
+            ("same boot, scan blind", gone, "boot-a", "boot-a"),
+            ("this boot unreadable, scan blind", gone, "boot-a", None),
+            ("no boot on record, scan blind", gone, None, "boot-b"),
+            ("another boot but the scope is active", {U: "not-found", S: "active"}, "boot-a", "boot-b")):
+        busy, state, _ = run_state(us, blind, boot=boot, now_boot=now_boot)
+        check("Operations" in busy and state == "running", "%s -> kept busy and running" % label)
+    import dispatcher
+    import driver_lock
+    boot = driver_lock.current_boot_id()
+    look = dispatcher.role_obs({}).get("boot")
+    check(bool(boot) and look is not None and look() == boot, "the live observer reads this machine's boot id")
+
+
 if __name__ == "__main__":
     test_probe()
     test_failure()
     test_unchanged()
     test_retire_and_guarded()
+    test_rebooted()
     print("FAIL %d" % len(FAILS) if FAILS else "ALL PASS")
     sys.exit(1 if FAILS else 0)
