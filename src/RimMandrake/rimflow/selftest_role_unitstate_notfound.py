@@ -125,9 +125,10 @@ def test_rebooted():
             ("same boot, scan blind", gone, "boot-a", "boot-a"),
             ("this boot unreadable, scan blind", gone, "boot-a", None),
             ("no boot on record, scan blind", gone, None, "boot-b"),
+            ("another boot but the unit is active", {U: "active", S: "not-found"}, "boot-a", "boot-b"),
             ("another boot but the scope is active", {U: "not-found", S: "active"}, "boot-a", "boot-b")):
-        busy, state, _ = run_state(us, blind, boot=boot, now_boot=now_boot)
-        check("Operations" in busy and state == "running", "%s -> kept busy and running" % label)
+        busy, state, acts = run_state(us, blind, boot=boot, now_boot=now_boot)
+        check("Operations" in busy and state == "running" and not any(a.get("do") == "role_done" for a in acts), "%s -> kept busy and running" % label)
     import dispatcher
     import driver_lock
     boot = driver_lock.current_boot_id()

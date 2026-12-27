@@ -107,11 +107,14 @@ def t_pre_steps_do_not_eat_stdin():
     os.makedirs(d, exist_ok=True)
     msg = long_msg()
     pf = os.path.join(SD.TMP, "u2.prompt.md")
-    argv = RL.launch_argv(role(d, pre_launch=[["cat"], ["sh", "-c", "read x; true"]]), "u2", msg,
+    argv = RL.launch_argv(role(d, pre_launch=[["sh", "-c", "cat && touch pre-cat-ran"],
+                                                  ["sh", "-c", "read x; touch pre-read-ran"]]), "u2", msg,
                           os.path.join(SD.TMP, "u2.json"), os.path.join(SD.TMP, "u2.err"), "/usr/bin/claude",
                           prompt_file=pf)
     got = run_unit_cmd(argv, d)
-    check(got is not None and got.startswith("HEAD-MARKER") and "TAIL-MARKER" in got,
+    check(all(os.path.isfile(os.path.join(d, marker)) for marker in ("pre-cat-ran", "pre-read-ran")),
+          "both stdin-reading pre-launch steps ran")
+    check(got == msg.rstrip() + "\n\n" + FF.BRIEF_LINE,
           "a pre-launch step that reads stdin leaves the whole prompt to claude")
 
 
@@ -122,19 +125,22 @@ def t_sync_step_does_not_eat_stdin():
     d = os.path.join(SD.TMP, "c6")
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "sync"), "w") as f:
-        f.write("#!/bin/sh\ncat > /dev/null\n")
+        f.write("#!/bin/sh\ncat > /dev/null && touch sync-ran\n")
     os.chmod(os.path.join(d, "sync"), 0o755)
+    msg = long_msg()
     real = RL.role_clones.is_role_clone
     RL.role_clones.is_role_clone = lambda p: os.path.normpath(str(p)) == os.path.normpath(d)
     try:
-        argv = RL.launch_argv(role(d, pre_launch=["true"]), "u6", long_msg(), os.path.join(SD.TMP, "u6.json"),
+        argv = RL.launch_argv(role(d, pre_launch=["touch", "pre-ran"]), "u6", msg, os.path.join(SD.TMP, "u6.json"),
                               os.path.join(SD.TMP, "u6.err"), "/usr/bin/claude", prompt_file=os.path.join(SD.TMP,
                                                                                                          "u6.prompt.md"))
     finally:
         RL.role_clones.is_role_clone = real
     check("role-sync" in argv, "the role-sync layer is in the unit's command")
     got = run_unit_cmd(argv, d)
-    check(got is not None and got.startswith("HEAD-MARKER") and "TAIL-MARKER" in got,
+    check(all(os.path.isfile(os.path.join(d, marker)) for marker in ("sync-ran", "pre-ran")),
+          "both the sync and pre-launch layers ran")
+    check(got == msg.rstrip() + "\n\n" + FF.BRIEF_LINE,
           "a role clone's ./sync that reads stdin leaves the whole prompt to claude")
 
 

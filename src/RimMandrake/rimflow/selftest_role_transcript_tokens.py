@@ -125,7 +125,7 @@ def main():
             if transcript is not None:
                 obs["transcript"] = transcript
             rs = {"runs": [{"state": "running", "unit": "rm-role-x-5", "at": 0, "scope": "S.scope", "marker": "M",
-                            "item": "I", "budget": 450000, "mode": "alarm", "session": sid, "day": "2026-11-02"}]}
+                            "item": "I", "budget": 450000, "mode": "alarm", "session": sid, "day": RL.day_of(50)}]}
             RL._supervise_one("Operations", rs, {"run_max_s": 100, "seat": "S"}, obs, 50,
                               lambda **kw: acts.append(kw), set())
             return acts, rs["runs"][0]
@@ -136,7 +136,7 @@ def main():
                   {k: run.get(k) for k in ("state", "tokens", "token_source")},))
         check(done and "from its transcript" in done[0]["why"] and "UNMEASURED" not in done[0]["why"],
               "T5 role_done says where the count came from")
-        check(RL.spent_today({"runs": [run]}, 0) == run["tokens"] or run.get("day") != RL.day_of(0),
+        check(RL.spent_today({"runs": [run]}, 50) == 3590,
               "T5 the day's spend reads the measured tokens")
         acts, run = supervise(lambda r: None)
         check(run["tokens"] is None and "UNMEASURED (counted at its budget)" in
