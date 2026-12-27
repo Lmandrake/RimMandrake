@@ -393,6 +393,7 @@ def runway(left_pct, rate_pct_h, hours_to_reset):
 FRESH_WEEK_H = 6.0  # a week younger than this has its age floored here when its average burn is the rate
 FLAT_H = 3.0        # a Codex meter unmoved this long up to now is flat: a real pause, not a gap between jobs
 RECENT_H = 6        # a flat meter's burn is its slope over this many hours ending now
+METER_STEP = 1.0    # the Codex meter counts whole points: a rise this small inside FLAT_H is still flat
 
 
 def week_avg_rate(used_pct, hours_to_reset, week_h=168.0):
@@ -411,14 +412,17 @@ def week_avg_rate(used_pct, hours_to_reset, week_h=168.0):
 
 
 def flat_rate(readings, now, flat_h=FLAT_H, recent_h=RECENT_H):
-    """The burn while the meter is flat, or None if it moved inside flat_h. `readings` are (epoch, used %) of one
+    """The burn while the meter is flat, or None if it moved inside flat_h. Flat is within ONE point under today's value:
+    the meter counts whole points and concurrent sessions report it a point apart, so one tick is no resumed burn
+    (2026-12-27: one point after 7 h quiet put the refill burst's 24 h slope back, runway 10.0 -> 0.51, a false
+    RUNWAY_LOW). Two points inside flat_h is a move. `readings` are (epoch, used %) of one
     weekly window, oldest first. Codex writes a reading only when used, so silence up to `now` counts as flatness;
     a slope over the readings alone ends at the last one and would keep the last burst's rate through the quiet.
-    -> (% per h over the last recent_h ending now, time the meter reached today's value) | None."""
+    -> (% per h over the last recent_h ending now, time the meter came within a point of today's value) | None."""
     t, used = readings[-1]
     since = t
     for a, b in reversed(readings):
-        if b != used:
+        if not 0 <= used - b <= METER_STEP:
             break
         since = a
     if (now - since) / HOUR < flat_h:
@@ -918,7 +922,7 @@ def c_codex(now, rules, ctx):
     flat = None if newer else flat_rate(window, now)
     if flat and (rate is None or flat[0] <= rate):
         seen = bool(server) and now - server[-1][0] <= SERVER_SEEN_H * HOUR
-        rate, how = flat[0], "the last %d h to now: the meter is flat since %s; %s" % (
+        rate, how = flat[0], "the last %d h to now: the meter is flat since %s (within one point); %s" % (
             RECENT_H, iso(flat[1]), "the server counts every machine" if seen else "spend elsewhere is unseen")
     else:
         flat, seen = None, False

@@ -1550,6 +1550,11 @@ check("codex: a spent quota stays 0 however flat", _cspent["v"] == 0.0, _cspent)
 check("codex: a falling meter is no burn, never negative", _cdrop["x"]["rate_pct_h"] == 0, _cdrop)
 check("codex: a meter gone quiet never reads a higher burn than its 24 h slope (2026-12-21: 1.43 -> 0.64 false RUNWAY_LOW)",
       _cquiet["x"]["rate_pct_h"] == round(10 / 19, 3) and _cquiet["v"] > 1, _cquiet)
+_ctick = _cxrun((19, 1.0), (15, 16.0), (11, 19.0), (7.3, 20.0), (0.6, 21.0), (0.59, 20.0), (0.3, 21.0))  # burst, quiet, one point (and its jitter)
+check("codex: a one-point tick after a quiet spell keeps the recent burn, not the burst (2026-12-27: 10.0 -> 0.51 false RUNWAY_LOW)",
+      _ctick["x"]["rate_from"] == "flat" and _ctick["x"]["rate_pct_h"] == round(1 / 6, 3) and "flat since" in _ctick["why"], _ctick)
+_ctwo = _cxrun((19, 1.0), (15, 16.0), (11, 19.0), (7.3, 20.0), (0.3, 22.0))
+check("codex: two points inside flat_h are a burn again, the 24 h slope", _ctwo["x"]["rate_from"] != "flat", _ctwo)
 check("flat_rate: moved inside flat_h -> None", OW.flat_rate([(NOW - 7200, 5.0), (NOW - 60, 6.0)], NOW, 3, 6) is None)
 check("flat_rate: no reading before the window: span runs from the first reading to now",
       OW.flat_rate([(NOW - 5 * 3600, 5.0), (NOW - 4 * 3600, 15.0)], NOW, 3, 6) == (2.0, NOW - 4 * 3600))
