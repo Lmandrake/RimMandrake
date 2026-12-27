@@ -195,7 +195,9 @@ def t_a_dropped_drawing_goes_back_to_pending():
         os.killpg(os.getpgid([r["pid"] for r in q.rows() if r["id"] == lost[0]][0]), signal.SIGKILL)
         eq(d.wait(300), 0, (q.root / "daemon.log").read_text()[-1500:])
         eq((q.names(q.done), q.names(q.failed)), (["a", "b"], []))
-        eq(json.loads((q.done / (lost[0] + ".manifest.json")).read_text())["drawn_on"], None, "drawn here after the drop")
+        manifest = json.loads((q.done / (lost[0] + ".manifest.json")).read_text())
+        eq(manifest["drawn_on"], None, "drawn here after the drop")
+        eq(manifest["daemon_attempts"], 1, "only the successful local drawing spends an attempt")
 
 
 def t_a_machine_that_does_not_answer_holds_nothing():
