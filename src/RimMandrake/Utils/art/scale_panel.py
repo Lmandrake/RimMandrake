@@ -700,8 +700,8 @@ def _scene(art, size, ppc, f, rat_on=True):
         sc.alpha_composite(rat, (round((1.5 - RAT_DRAW / 2) * ppc), Y(0.5 + RAT_DRAW / 2)))
     for im, x, t in quads:
         sc.alpha_composite(im, (round((sx0 + x) * ppc), Y(t)))
-    if size.get("kind") == "thing":     # the footprint the thing occupies, outlined on the grid
-        fx, fz = size.get("footprint") or (1, 1)
+    fx, fz = size.get("footprint") or (1, 1)
+    if size.get("kind") == "thing" and fx and fz:     # the footprint the thing occupies, outlined on the grid ([0, 0]: it has none)
         d.rectangle([round(sx0 * ppc), Y(fz), round((sx0 + fx) * ppc), Y(0)], outline=(232, 182, 76, 255),
                     width=max(1, ppc // 64))
     d.rectangle([0, base, W, H], fill=(18, 16, 13, 255))

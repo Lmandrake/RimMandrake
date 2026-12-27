@@ -112,5 +112,48 @@ check(not A.purgeable_col(cc) and A.purgeable_col({"kind": "artpipe"}) and not A
       "a candidate has no store-delete button; a render keeps it")
 _l3, _why3, _ = A.prefill_for({"cols": [dict(cc, letter="A")]}, [])
 check(_l3 == "A" and "no earlier" not in _why3, "a candidate-only row prefills its candidate: " + _why3)
+# an `ideas` manifest: one question for each row ("do we want one of our own?"), its groups and suggestions kept in order
+_row = lambda k, sec, pre: {"key": k, "label": k.lower(), "section": sec, "description": f"what {k} is", "prefill": pre, "why": f"why {k}",
+                            "resources": [f"Ideas/{k}"], "size": {"drawSize": [4.5, 2], "footprint": [1, 1], "source": "a portrait"},
+                            "reference_textures": [f"{k}.png"]}
+_ideas = {"ideas": {"options": [{"key": "paint", "label": "we paint our own"}, {"key": "leave", "label": "leave it out"}],
+                    "criterion": "c", "invented": []},
+          "rows": [_row("HAT", "Farmers", "paint"), _row("COAT", "Hutt court", "leave"), _row("MASK", "Farmers", "paint")]}
+
+
+def _ideas_census(m):
+    with tempfile.TemporaryDirectory() as td4:
+        (Path(td4) / "m.json").write_text(json.dumps(m))
+        was, A.BIOME_OUT = A.BIOME_OUT, Path(td4)
+        try:
+            p4, k4 = A.textures_census("selftest_ideas", Path(td4) / "m.json", "I")
+            return json.loads(p4.read_text())["biomes"][k4]
+        finally:
+            A.BIOME_OUT = was
+
+
+_b = _ideas_census(_ideas)
+check(_b.get("ideas") == _ideas["ideas"] and "ideas" not in b, "ideas carried to the census; a plain manifest has none")
+check(all(not r["twins"] for r in _b["rows"]), "ideas with no part are not linked to each other as one part")
+_its = [{"id": k, "flags": ["NO ART YET", "KEPT"], "prefill": "A", "band": "x", "contested": True} for k in ("COAT", "MASK", "HAT")]
+_out = A.idea_rows(_its, _b["rows"]) if hasattr(A, "idea_rows") else []
+check([(i["id"], i["group"], i["prefill"], i["prefillWhy"], i["effect"]) for i in _out]
+      == [("HAT", "Farmers", "paint", "why HAT", "what HAT is"), ("COAT", "Hutt court", "leave", "why COAT", "what COAT is"),
+          ("MASK", "Farmers", "paint", "why MASK", "what MASK is")], "each idea keeps the manifest's order, group, suggestion and sentence")
+check(all(i["flags"] == ["KEPT"] and not i["contested"] for i in _out) and _out, "an idea never reads NO ART YET")
+
+
+def _refused(change):
+    m = json.loads(json.dumps(_ideas))
+    change(m["rows"][1])
+    try:
+        _ideas_census(m)
+    except SystemExit as e:
+        return "COAT" in str(e)
+    return False
+
+
+check(_refused(lambda r: r.pop("why")), "an idea with no reason is refused by name")
+check(_refused(lambda r: r.update(prefill="maybe")), "a suggestion that is no option is refused by name")
 print("ALL PASS" if not fails else f"{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

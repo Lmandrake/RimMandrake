@@ -94,7 +94,7 @@ def with_items(ctx, items):
 
 
 def failing(ctx, req):
-    cs = G.run_gate(ctx)
+    cs = G.run_gate(ctx if req == "15" else dict(ctx, skip_fresh=True))   # req 15 re-reads the whole art ledger: 15 s a call
     return [c for c in cs if c.req == req and not c.ok]
 
 
@@ -161,6 +161,15 @@ def main():
         check(failing(mut(lambda it, c2: c2.update(ground=None)), "2"), "req 2 FAILS UNMEASURED: no ground record at all")
         def zero_html(it, c2): c2["html"] = html_of(it, c2["sheet_id"]).replace("bs-scale", "x")
         check(failing(dict(mut(lambda it, c2: None), html=html_of(items, ctx["sheet_id"]).replace("bs-scale", "zz")), "2"), "req 2 FAILS: page has no scale-panel renderer")
+        # req 2 on a sheet of ideas (CONFIG.ideas): no art of its own, so its reference pictures are what stands beside the human
+        def ideas(refs):
+            sc = scale("idea", ctx["sheet_dir"])
+            it = [{"id": "HAT", "graphics": [], "scale": {"status": "measured", "source": "a portrait",
+                   "refs": [{"path": "h.png", **{k: sc[k] for k in ("img", "full")}} if r else {"path": "h.png", "missing": True} for r in refs]}}]
+            return failing(dict(mut(lambda i, c2: None), items=it, html=html_of(it, ctx["sheet_id"]).replace('"sheetId"', '"ideas": true, "sheetId"', 1)), "2")
+        check(not ideas([True]), "req 2 passes: an idea with its picture beside the human")
+        check(ideas([]) and ideas([False]) and ideas([True, False]),
+              "req 2 FAILS: an idea with no picture, an idea with a picture that is not on disk")
         # req 3
         def donor_only(it, c2): it.append(dict(copy.deepcopy(it[2]), id="RM_NoJob"))
         c = mut(donor_only); c["census_rows"] = ctx["census_rows"] + [{"key": "RM_NoJob", "donors": [], "defNames": ["RM_NoJob"], "canon": {"entry": None}}]

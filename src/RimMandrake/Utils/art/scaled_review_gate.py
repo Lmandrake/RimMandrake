@@ -262,6 +262,8 @@ def check_scale(ctx, items) -> Check:
         p.append("ground colour has no source")
     if "bs-scale" not in ctx["html"]:
         p.append("the page has no scale-panel renderer")
+    if (_json_block(ctx["html"], "CONFIG") or {}).get("ideas"):
+        return Check("2", "every idea's picture beside the human at true size", p + _ideas_unscaled(ctx, items), f"{len(items)} ideas")
     n_img, art_rows, n_none = 0, 0, 0
     for it in items:
         if not any(g.get("cols") for g in it.get("graphics", [])):
@@ -324,6 +326,22 @@ def check_scale(ctx, items) -> Check:
         p.append("zero scale panels on the sheet")
     return Check("2", "scale panel + size source + measured ground on every row with art", p,
                  f"{n_img}/{art_rows} rows" + (f", {n_none} with no world size (resolver)" if n_none else ""))
+
+
+def _ideas_unscaled(ctx, items) -> list:
+    """A sheet of ideas (art_sheet.load_ideas) has no art of its own: its pictures are the references, and each one must
+    stand beside the human at a size that names its source."""
+    p = []
+    for it in items:
+        s = it.get("scale") or {}
+        refs = s.get("refs") or []
+        if not refs:
+            p.append(f"{it['id']}: an idea with no picture")
+        if not (s.get("source") or "").strip():
+            p.append(f"{it['id']}: size has no source")
+        p += [f"{it['id']}: scale {k} image missing on disk ({r.get(k) or r.get('path')})" for r in refs for k in ("img", "full")
+              if "scale_" not in str(r.get(k) or "") or not (ctx["sheet_dir"] / r[k]).is_file()]
+    return p
 
 
 def _none_confirmed(ctx, s) -> str:

@@ -2104,7 +2104,12 @@ SLX.conflicts = (it, rec) => {
   }
   return out;
 };
+/* a sheet of ideas (manifest `ideas`): the picture beside the human, what it is, the reason of the suggestion. The choice is
+   the template's own row of buttons. */
+const _ideaBody = it => `<div class="id-row">${(it.scale.refs || []).map(r => `<div class="id-pic" data-zoom="${r.full}" data-cap="${esc(it.label)}"><img src="${r.img}" alt="${esc(it.label)}"></div>`).join('')}
+  <div class="id-text"><p>${esc(it.effect)}</p><p class="sub"><b>${esc((CFG.options.find(o => o.key === it.prefill) || {}).label)}</b> is my suggestion: ${esc(it.prefillWhy)}</p></div></div>`;
 const _itemBody = it => {
+  if (CFG.ideas) return _ideaBody(it);
   const d = (typeof DEC !== 'undefined' && DEC[it.id]) || {};
   const purge = new Set(d.purge || []);
   const legacy = new Set(d.legacyVariants || []);
@@ -2393,6 +2398,7 @@ window.itemBody = it => { try { return _itemBody(it); } catch (e) { return `<div
 """
 
 BIOME_STYLE = """<style>
+.id-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.id-pic{cursor:zoom-in}.id-pic img{display:block;max-width:100%}.id-text{flex:1 1 260px;font-size:15px;max-width:60ch}.id-text p{margin:0 0 8px}
 .bs-fresh-banner{font-size:12.5px;padding:6px 10px;margin:4px 0;border:1px solid #6b5a3a;border-radius:6px;background:#2a2116;color:#e9dcc0;max-height:30vh;overflow:auto}
 .bs-fresh{font-size:12px;padding:2px 6px;border-radius:4px;margin:2px 0;display:inline-block}
 .bs-fresh-reflected,.bs-fresh-redrawn{background:#1f3a24;color:#9fe0a8}
@@ -3696,6 +3702,10 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         [dict(it, group="Already ruled on another sheet", band=None) for it in ordered if it.get("ruledElsewhere")]
     n_collapsed = sum(1 for it in ordered if it.get("ruledElsewhere"))
     ordered = tag_state_sets(ordered)
+    ideas = b.get("ideas")
+    if ideas:
+        ordered = idea_rows(ordered, rows)
+        prefills = {it["id"]: (it["prefill"], {}) for it in ordered}
 
     snap = {"sheetId": sheet_id, "built": L.now(), "loadOrder": fp, "census": _rel(Path(census_path)),
             "census_git_head": census.get("git_head"), "biome": biome, "rows": snap_rows,
@@ -3759,6 +3769,10 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         cfg["criterion"] = "Rows group the four coexisting grades of each machine. Each row reviews its currently installed set."
         cfg["invented"] = ["Current installed pictures are agent suggestions. Your notes and redraw requests ask for revisions; returning an untouched row accepts it."]
         cfg["posture"]["explain"] = "Review each installed appearance and request changes in notes or with redraw. All four grades ship together. Returning an untouched row accepts it."
+    if ideas:
+        cfg.update(ideas=True, options=ideas["options"], groupLabel="wearer", briefHtml=b.get("lead_html", ""), subtitle=f"{len(ordered)} ideas",
+                   criterion=ideas["criterion"], invented=ideas["invented"],
+                   posture={"mode": "pick-one", "explain": "One choice for each row. A row that you leave alone goes by the suggestion."})
     if Q:
         cfg["question"] = {"key": Q["key"], "label": Q["label"], "explain": Q.get("explain", ""),
                            "options": [[str(v), t] for v, t in Q["options"]]}
@@ -4027,12 +4041,14 @@ def textures_census(name: str, manifest: Path, label: str | None = None) -> tupl
     {res, label, source, faces: {facing: png}} — the picture the game draws today when the row's texture is an
     engine/vanilla one no ledger holds (Core's resources.assets): shown as that resource's IN GAME column. ground_terrain is the
     TerrainDef the panels sit on (default vanilla Soil) — the biome ground where the art will be seen. Each row's size is the one its code sets
-    (scale_panel honours runtimeSize); rows of the same part are linked across looks so they band together."""
+    (scale_panel honours runtimeSize); rows of the same part are linked across looks so they band together.
+    ideas: the sheet asks whether we want such a thing at all, not which picture to use (load_ideas)."""
     if not NAME_RE.match(name or ""):
         raise SystemExit(f"--name {name!r}: lower-case letters, digits and _ only")
     m = json.loads(Path(manifest).read_text())
+    ideas = {"ideas": load_ideas(m)} if m.get("ideas") else {}
     by_part = defaultdict(list)
-    for mr in m["rows"]:
+    for mr in () if ideas else m["rows"]:
         by_part[(mr.get("section"), mr.get("part"))].append(mr["key"])
     rows = []
     for mr in m["rows"]:
@@ -4052,6 +4068,7 @@ def textures_census(name: str, manifest: Path, label: str | None = None) -> tupl
                      # sheet asks him about a staged redraw (its reference_textures) that no ledger column holds
                      "reopen": bool(mr.get("reopen")),
                      "reference_textures": mr.get("reference_textures") or [],
+                     **({"idea": {k: mr[k] for k in ("section", "prefill", "why")}} if ideas else {}),
                      "runtimeSize": sz,
                      "runtimeDesc": {"def": mr["key"], "label": mr["label"],
                                      "description": mr.get("description") or f"{mr.get('part')} · look {mr.get('look')} · texture "
@@ -4066,10 +4083,26 @@ def textures_census(name: str, manifest: Path, label: str | None = None) -> tupl
     census = {"schema": 1, "generated": L.now(), "git_head": None, "biome_order": [key],
               "biomes": {key: {"label": lab, "slug": name, "subjects": True,
                                "ground_terrain": m.get("ground_terrain") or SUBJECT_GROUND,
-                               "title": f"{lab} — game art", "lead_html": m.get("lead_html", ""), "rows": rows,
-                               "textures_manifest": str(Path(manifest).resolve())}}}
+                               "title": lab if ideas else f"{lab} — game art", "lead_html": m.get("lead_html", ""), "rows": rows,
+                               "textures_manifest": str(Path(manifest).resolve()),
+                               **ideas}}}
     path.write_text(json.dumps(census, indent=1))
     return path, key
+
+
+def load_ideas(manifest: dict) -> dict:
+    """The `ideas` of a texture manifest: the sheet asks one thing about each row, "do we want one of our own?", and no
+    picture on it is for use. {"options": [{key, label, hotkey, color, counts}], "criterion", "invented": [..]}; each row
+    then has section (its group on the page), reference_textures (the picture that gives the idea), prefill (an option) and
+    why (one line). The page shows only the picture beside the human, the row's sentence, the choice and the reason."""
+    ideas = manifest["ideas"]
+    keys = {o["key"] for o in ideas.get("options") or []}
+    for mr in manifest["rows"]:
+        lacks = [k for k in ("section", "prefill", "why", "description", "reference_textures") if not mr.get(k)]
+        if lacks or mr["prefill"] not in keys:
+            raise SystemExit(f"ideas row {mr.get('key')}: " + (f"has no {', '.join(lacks)}" if lacks else
+                             f"prefill {mr['prefill']!r} is not an option {sorted(keys)}"))
+    return ideas
 
 
 def subjects_with_textures(name: str, manifest: Path, defs, jobs=(), label=None, lead_html="", reopen=(), question=None,
@@ -4086,6 +4119,20 @@ def subjects_with_textures(name: str, manifest: Path, defs, jobs=(), label=None,
     cen["biomes"][key]["textures_manifest"] = str(Path(manifest).resolve())
     Path(cpath).write_text(json.dumps(cen, indent=1))
     return cpath, key
+
+
+def idea_rows(items: list, rows: list) -> list:
+    """The items of an `ideas` sheet in the order of its manifest, a group for each section, with its own suggestion."""
+    by_id = {it["id"]: it for it in items}
+    out = []
+    for r in rows:
+        it, idea = by_id.get(r["key"]), r["idea"]
+        if it is None:
+            raise SystemExit(f"ideas row {r['key']} did not reach the sheet")
+        out.append(dict(it, group=idea["section"], band=None, prefill=idea["prefill"], prefillWhy=idea["why"], prefillShort=idea["why"],
+                        prefillSource="idea", contested=False, inferred=False, noArt=False, noArtWhy="",
+                        effect=r["runtimeDesc"]["description"], flags=[f for f in it["flags"] if f != "NO ART YET"]))
+    return out
 
 
 def tag_state_sets(ordered: list) -> list:

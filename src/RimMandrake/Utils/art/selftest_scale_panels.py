@@ -75,6 +75,10 @@ def runtime_offset_axes():
     two = SP.runtime_size("K", dict(base, offset=[0.5, 1.0]))["offset"]
     three = SP.runtime_size("K", dict(base, offset=[0.5, 9.0, 1.0]))["offset"]
     check(two == [0.5, 1.0] and three == [0.5, 1.0], f"runtime offset (x,z) and (x,y,z) both give x,z: {two} {three}")
+    from PIL import Image
+    gold = [(232, 182, 76, 255) in Image.Image.getdata(SP._scene(Image.new("RGBA", (8, 8)), SP.runtime_size("K", dict(base, footprint=fp)), 32, None))
+            for fp in ([1, 1], [0, 0])]
+    check(gold == [True, False], f"a footprint is outlined; [0, 0] says the thing has none: {gold}")
     try:
         SP.runtime_size("K", dict(base, offset=[1.0]))
         check(False, "a 1-value offset is refused")
