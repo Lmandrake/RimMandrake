@@ -553,6 +553,12 @@
         <li>FullHead</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_SwoopCowl/RSW_SwoopCowl</wornGraphicPath>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+        <li>Eyes</li>
+        <li>RSW_Ears</li>
+      </renderSkipFlags>
       <layers>
         <li>Overhead</li>
         <li>EyeCover</li>
@@ -709,6 +715,12 @@
         <li>FullHead</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_BrainLinkHelmet/RSW_BrainLinkHelmet</wornGraphicPath>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+        <li>Eyes</li>
+        <li>RSW_Ears</li>
+      </renderSkipFlags>
       <layers>
         <li>Overhead</li>
         <li>EyeCover</li>

@@ -84,8 +84,21 @@ namespace RimMandrake.StarWars.Garments
                 if (d.GetModExtension<NeedsPlainHead>() is NeedsPlainHead rule) closed[d.apparel] = rule;
                 if (d.modContentPack == GarmentsMod.Pack) tags[d] = d.apparel.tags;
             }
+            HideEars();
             Dress();
             new Harmony("mandrake.rsw.garments").PatchAll();
+        }
+
+        // The ears of a gene get the flag that our closed helmets hide. On any other head nothing changes.
+        private static void HideEars()
+        {
+            RenderSkipFlagDef ears = DefDatabase<RenderSkipFlagDef>.GetNamed("RSW_Ears");
+            foreach (GeneDef gene in DefDatabase<GeneDef>.AllDefsListForReading)
+            {
+                if (gene.renderNodeProperties == null || !gene.exclusionTags.NotNullAndContains("Ears")) continue;
+                foreach (PawnRenderNodeProperties part in gene.renderNodeProperties)
+                    if (part.skipFlag == null || part.skipFlag == RenderSkipFlagDefOf.None) part.skipFlag = ears;
+            }
         }
 
         // The generator of people matches the tags of a garment with those of a kind. No tag, no stranger in it.

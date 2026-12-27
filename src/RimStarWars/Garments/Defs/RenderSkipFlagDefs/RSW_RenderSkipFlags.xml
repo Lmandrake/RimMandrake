@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Ears that a gene gives. The closed helmets hide them; the game itself has no flag for ears and draws them through any helmet. -->
+  <RenderSkipFlagDef>
+    <defName>RSW_Ears</defName>
+  </RenderSkipFlagDef>
+
+</Defs>

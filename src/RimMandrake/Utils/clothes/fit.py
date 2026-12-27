@@ -282,7 +282,7 @@ def fit_own(slug, v, out, path):
                 got = np.asarray(im)[..., 3] > 127
                 if not faces: said.append(f"{facing[0]}{body[:1]} {(got & t).sum() / (got | t).sum():.2f}")
     for m, mask in done:
-        if any(x for _, x in done): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
+        if any(x for _, x in done) or not look.get("colour"): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
         elif m.exists(): m.unlink()
     return said
 

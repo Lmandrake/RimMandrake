@@ -40,8 +40,9 @@ for n, d in defs.items():
             files = [root / f"{path}{b}_{s}.png" for s in ("south", "east", "north")]
             missing += [str(f.relative_to(TEX)) for f in files if not f.exists()]
             if len({f.with_name(f.stem + "m.png").exists() for f in files}) > 1: masks.append(path + b)
+            if d.find("costStuffCount") is not None and not files[0].with_name(files[0].stem + "m.png").exists(): dye.append(f"{n}{b} worn")
     if d.find("costStuffCount") is not None and not (TEX / (d.findtext("graphicData/texPath") + "_m.png")).exists(): dye.append(n)
-check("every picture is there", not missing, missing[:8]); check("a mask for every side or for none", not masks, masks[:8]); check("what the stuff dyes has a mask on the ground", not dye, dye)
+check("every picture is there", not missing, missing[:8]); check("a mask for every side or for none", not masks, masks[:8]); check("what the stuff dyes has a mask, on the ground and worn", not dye, dye)
 
 closed = {n for n, d in defs.items() if groups[n] == {"FullHead"}}
 hats = {n for n in defs if layers[n] == {"Overhead"}}; faces = {n for n in defs if layers[n] == {"EyeCover"}}
@@ -60,5 +61,6 @@ rule = {n: [li.text for li in d.iter("headsThatDoNotFit") for li in li] for n, d
 ours = set(re.findall(r"<defName>(\w+)</defName>", "".join(f.read_text() for f in (HERE.parent / "StarWarsRaces/Defs/GeneDefs").rglob("*.xml")))) | {"Headbone_Human", "Headbone_MiniHorns", "Headbone_CenterHorn"}
 lists = list(rule.values())
 check("the closed helmets have one list of heads", set(rule) == closed and lists[0] == lists[1] and len(set(lists[0])) == len(lists[0]))
+check("a closed helmet hides hair, beard, eyes and ears", all(of(defs[n], "renderSkipFlags") == {"Hair", "Beard", "Eyes", "RSW_Ears"} for n in closed))
 check("each gene of the list exists", not set(lists[0]) - ours, sorted(set(lists[0]) - ours))
 print("%d fault(s)" % len(fails)); sys.exit(1 if fails else 0)
