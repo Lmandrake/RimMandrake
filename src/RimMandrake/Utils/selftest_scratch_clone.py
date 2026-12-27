@@ -238,6 +238,15 @@ def t_clone_unlanded_batches_mirror_blob_checks(work: Path, scr: Path, plant) ->
     check(len(calls) == 2,
           f"clone_unlanded uses 2 batched cat-file calls across 21 dirty paths incl. 3 shards (got {len(calls)}: {calls})")
 
+    # A false clear and a false hold can cancel in the mixed count above.
+    tip = sr.mirror_tips()[0]
+    symlink = "bsame_11.txt"
+    check(sc._filter_noise_on_mirror(c, [symlink], tip) == [symlink],
+          "a symlink is held even when its target has the mirror's bytes")
+    for rel, _, _, _ in shards[:2]:
+        check(sc._filter_noise_on_mirror(c, [rel], tip) == [],
+              f"a covered shard is excused on its own: {rel}")
+
 
 def t_clone_unlanded_skips_unchecked_and_creating_clones(work: Path, scr: Path, plant) -> None:
     """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md (OPS_SEATS_READING_RESTORE_IMJA_SQKP).

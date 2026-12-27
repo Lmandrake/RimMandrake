@@ -97,6 +97,20 @@ def t_borrowers_keep_no_copy_of_the_store():
           "borrowers-keep-no-copy-of-the-store: a seat clone, a pool clone and a clone that borrows the store through "
           "another repo drop the objects the store holds (MB before %s, after %s)"
           % ({p.name: round(before[p], 1) for p in before}, {p.name: round(after[p], 1) for p in after}))
+    store_ids = sc._object_ids(sc.store_path())
+    for repo in (seat, pooled, chained):
+        objects = sc.objects_dir(repo)
+        object_format = g("-C", str(repo), "rev-parse", "--show-object-format")
+        packed = set()
+        for index in (objects / "pack").glob("*.idx"):
+            with index.open("rb") as contents:
+                entries = subprocess.check_output(["git", "show-index", f"--object-format={object_format}"],
+                                                  stdin=contents)
+            packed.update(line.split()[1] for line in entries.splitlines())
+        loose = {oid for oid in store_ids if (objects / oid[:2].decode() / oid[2:].decode()).is_file()}
+        duplicates = (packed & store_ids) | loose
+        check(not duplicates, f"borrowers-keep-no-copy-of-the-store: {repo.name} retains no store objects "
+                              f"({len(duplicates)} duplicates)")
     ok = True
     for repo, sha in ((seat, mine), (pooled, pmine), (chained, cmine)):
         r = subprocess.run(["git", "-C", str(repo), "fsck", "--connectivity-only", "--no-dangling"],
