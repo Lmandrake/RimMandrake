@@ -912,8 +912,14 @@
    }
   },
   {
-   "statement": "**The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab, a dungeon of `the_story.md`. The great parts come home in any order: \"Works in order, great parts free\". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]",
+   "statement": "**The great parts** are of two kinds: \"Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored.\" The ancient ones are one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab, a dungeon of `the_story.md`. The great parts come home in any order: \"Works in order, great parts free\". (Cards of 2026-12-26) [ANSWERS:19] [ANSWERS:11] [OWNER:410]",
    "sources": {
+    "ANSWERS:19": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "5. **Do the Crucible and the shroud join the great parts?** \"I cannot accept either of the two proposed, but I am open to having a big design brainstorm with you on what might be possible. There should be two kinds. Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored.\""
+     ]
+    },
     "ANSWERS:11": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [

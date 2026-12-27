@@ -509,6 +509,30 @@
    }
   },
   {
+   "statement": "A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: \"Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either.\" So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]",
+   "sources": {
+    "DIGMUD:2": {
+     "file": "/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md",
+     "text": [
+      "\"Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"There isn't just one mud essentially.\" (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]",
+   "sources": {
+    "DIGMUD:3-5": {
+     "file": "/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md",
+     "text": [
+      "What it asks: mud can be dug, except the very soft kinds that the game does not let you build on; use that same test (what the ground bears), never a list of names. Shored walls (planks, stone) also open sand and soft ground. This corrects the older reading \"sand and mud cannot be dug\" in the mod, the bars and the Truestore. Test on generated maps: from a normal lake shore a canal reaches the water.",
+      "",
+      "He added at 7:22 PM: \"There isn't just one mud essentially.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Freakish growth, no rain and dry thunderstorms make a standing burn that crosses the savanna for ever. That savanna is the Pyrelands. [WORLD:39-42]",
    "sources": {
     "WORLD:39-42": {

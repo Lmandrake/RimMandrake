@@ -640,6 +640,40 @@
    }
   },
   {
+   "statement": "There are two kinds of great part: \"Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored.\" The furnace and the hiding device that an agent proposed are out: \"I cannot accept either of the two proposed\". (Card of the evening of 2026-12-26) [ANSWERS:19]",
+   "sources": {
+    "ANSWERS:19": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "5. **Do the Crucible and the shroud join the great parts?** \"I cannot accept either of the two proposed, but I am open to having a big design brainstorm with you on what might be possible. There should be two kinds. Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Old hull is treasure: \"finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\" Until then \"the ship's repair can be crafted at first as a make-shift stop-gap\". (The same evening) [ANSWERS:17]",
+   "sources": {
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN, his to design: which great parts there are beyond the mast, the drive, an old shield and a great gun. A design talk is owed; fourteen ideas for it are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_TALK.md`. [ANSWERS:19-20]",
+   "sources": {
+    "ANSWERS:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "5. **Do the Crucible and the shroud join the great parts?** \"I cannot accept either of the two proposed, but I am open to having a big design brainstorm with you on what might be possible. There should be two kinds. Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored.\"",
+      "   **What follows.** The furnace named Crucible and the hiding device named shroud are out of every page. There are two kinds of great part: **big modern things taken from the peoples of today**, and **big ancient things earned and restored**. What they are waits for a design talk with him; `/mnt/d/ClaudeWork/rimmandrake/cards/answers_2026-12-26/great_parts_talk.md` is the page for that talk. Until then only his own great parts stand: the mast, the drive, an old shield, a great gun, all four ancient."
+     ]
+    }
+   }
+  },
+  {
    "statement": "OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]",
    "sources": {
     "OWNER:13403": {
@@ -699,7 +733,7 @@
    }
   },
   {
-   "statement": "His newer words of the evening of 2026-12-26 say where an emitter comes from: \"The emitters become one of the Wrecked Machines to study and reclaim.\" So the clan finds emitters wrecked in ancient ruins and restores them; the ship does not build them. At first the field is small and mends only \"ancient inert tech like hull walls and floor plates\"; technology makes it wider and adds kinds of ancient machines. [ANSWERS:17]",
+   "statement": "His newer words of the evening of 2026-12-26 say where an emitter comes from: \"The emitters become one of the Wrecked Machines to study and reclaim.\" So the clan finds emitters wrecked in ancient ruins and restores them; the ship does not build them. At first the field is small and mends only \"ancient inert tech like hull walls and floor plates\"; technology makes it wider and adds kinds of ancient machines. One emitter serves only so many cells: \"You need one per (x) number of cells\". [ANSWERS:17]",
    "sources": {
     "ANSWERS:17": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -739,7 +773,7 @@
    }
   },
   {
-   "statement": "The ship's own repair is a thing of the late game: \"this self-repair capability comes late, it's not an early part of the experience.\" [ARCHO:267-268]",
+   "statement": "The ship's own repair is a thing of the late game: \"this self-repair capability comes late, it's not an early part of the experience.\" The first small emitter may come sooner, \"just to get the player used to it\". [ARCHO:267-268] [ANSWERS:17]",
    "sources": {
     "ARCHO:267-268": {
      "file": "infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md",
@@ -747,11 +781,17 @@
       "Verbatim: *\"yes, the ship's floor can get to refurbished in late game. But this",
       "self-repair capability comes late, it's not an early part of the experience.\"*"
      ]
+    },
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
     }
    }
   },
   {
-   "statement": "The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: \"It can heal rakatan tech only not modern stuff.\" Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13]",
+   "statement": "The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: \"It can heal rakatan tech only not modern stuff.\" And that evening: \"Never works on \"modern\" technology or base elements like stone or wooden walls.\" Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13] [ANSWERS:17]",
    "sources": {
     "ANSWERS:12-13": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -759,11 +799,17 @@
       "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
       "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
      ]
+    },
+    "ANSWERS:17": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
+     ]
     }
    }
   },
   {
-   "statement": "BUILT: the one rule \"am I inside an emitter's field\" stands in shared code (Creature Behaviors), and it answers no, because no emitter is built. The pattern hull of the Rust Cathedral mod asks it, so that hull does not heal. The copy in the mod's running build still heals until that build takes the change. [FIELD:8-10] [HULL:7-10]",
+   "statement": "BUILT: the one rule \"am I inside an emitter's field\" stands in shared code (Creature Behaviors), and it answers no, because no emitter is built. The pattern hull of the Rust Cathedral mod asks it, so that hull does not heal. The copy in the mod's run folder has the same rule since the evening of 2026-12-26; the build that waits for his walk is older and still heals. [FIELD:8-10] [HULL:7-10]",
    "sources": {
     "FIELD:8-10": {
      "file": "src/RimMandrake/CreatureBehaviors/Source/RM_EmitterField.cs",
@@ -785,7 +831,7 @@
    }
   },
   {
-   "statement": "OPEN, his to design: what an emitter looks like, how far its field reaches at each step, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
+   "statement": "OPEN, his to design: how many cells one emitter fills (he wrote \"(x)\"), what it looks like, how far its field reaches at each step, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
    "sources": {
     "ANSWERS:3-6": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -850,8 +896,15 @@
    }
   },
   {
-   "statement": "OPEN, his to design: what the ship or the Narrator remembers when a factory piece comes home. [OWNER:13403]",
+   "statement": "When an old piece comes aboard, the Narrator gives \"A feeling, a habit, the facts of what this is, and warnings of how it might go wrong.\" (Card of the evening of 2026-12-26) Nobody writes an event of the ship's past for it. [ANSWERS:21-22] [OWNER:13403]",
    "sources": {
+    "ANSWERS:21-22": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "6. **What does the Narrator say when an old piece comes aboard?** \"A feeling, a habit, the facts of what this is, and warnings of how it might go wrong.\"",
+      "   **What follows.** Every such speech has four parts. A feeling and a habit invent no history. The facts say plainly what the thing is and what it does. The warning says how it might go wrong. `DEEP_PASS.md`, \"The Narrator\", has the form and three examples."
+     ]
+    },
     "OWNER:13403": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
@@ -925,20 +978,37 @@
    }
   },
   {
-   "statement": "Some living bolts of the Rust Cathedral may stay on the ship, where its Rakatan systems keep them alive: \"almost like external hull pets\", proof against all weather and many kinds of damage. In secret the Cathedral hears through them, and the ship realizes it. One of the gods in time tells the Jawa, who then have a dilemma: \"remove it (and anger the Cathedral) or leave it (and be spied upon).\" [OWNER:192]",
+   "statement": "Some living bolts of the Rust Cathedral may stay on the ship, where its Rakatan systems keep them alive: \"almost like external hull pets\", proof against all weather and many kinds of damage. In secret the Cathedral hears through them, and the ship realizes it. One of the gods, Ishko, in time tells the Jawa that \"the Hum\" hears through them, and they then have a dilemma: \"remove it (and anger the Cathedral) or leave it (and be spied upon).\" [OWNER:192] [CVOICE:6]",
    "sources": {
     "OWNER:192": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RUSTCATHEDRAL_SCORING_SITTING_1\",\"text\":\"New mark: stowaway bolts that REMAIN on the ship, kept alive by its Rakatan internals: hull pets, resistant to weather and many damage types, secretly the Cathedral's listening posts; the ship knows; a god eventually reveals it; dilemma remove (anger the Cathedral) vs keep (be spied on). Remnant rebuilding and sun bars NOT chosen.\",\"ownerSaid\":\"Would it be possible for some stowaway bolts to REMAIN on the ship and continue to function due to the internal systems of the Rakatan nature of the ship? These would be almost like external hull pets. Resistant to all weather and many damage types. Would also secretly be spies for the Cathedral to hear through, and the ship would realize that. One of the gods would eventually reveal this to the Jawa, and then they have a dilemma: remove it (and anger the Cathedral) or leave it (and be spied upon).\",\"ts\":\"2026-10-02T17:02:41Z\",\"tsn\":1790960561901719816}"
      ]
+    },
+    "CVOICE:6": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked which god tells the crew that the bolts are spies. Picked: Ishko, and he says that \"the Hum\" hears through them. (He names a place that listens, and not a mind.)"
+     ]
     }
    }
   },
   {
-   "statement": "PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:132-134]",
+   "statement": "Archon, the mind under the Cathedral, speaks aboard once before the crew has met it: to the ship, and not to the crew. The Narrator then tells the player, amused, what has happened: \"An invitation has come, one ancient being to another, and has already been accepted.\" That sentence is his own, \"not a quote\" for the game. The crew still steers. (Card of the evening of 2026-12-26) [CVOICE:5]",
    "sources": {
-    "SHIP:132-134": {
+    "CVOICE:5": {
+     "file": "/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md",
+     "text": [
+      "- Asked if Archon speaks aboard the ship before the crew has met it. Picked: once before, as an invitation, to the ship and not to the crew. His words: \"(1) and then the Narrator decodes what has just happened for the player, amused, third person as always. Something like (not a quote) Shocked, the little hooded ones realize that they are not the only presence on their own vessel. An invitation has come, one ancient being to another, and has already been accepted. And while they are yet in control of the vessel's trajectory, will they really ignore what must now come to pass?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:137-139]",
+   "sources": {
+    "SHIP:137-139": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "Carbonite reliquary heart — the honored dead frozen and enshrined around the",
@@ -949,9 +1019,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:134]",
+   "statement": "PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:139]",
    "sources": {
-    "SHIP:134": {
+    "SHIP:139": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
@@ -960,9 +1030,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:135-136]",
+   "statement": "PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:140-141]",
    "sources": {
-    "SHIP:135-136": {
+    "SHIP:140-141": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "asymmetry as identity — the mandible arm visibly from a different wreck ·",
@@ -972,9 +1042,9 @@
    }
   },
   {
-   "statement": "PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:137-138]",
+   "statement": "PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:142-143]",
    "sources": {
-    "SHIP:137-138": {
+    "SHIP:142-143": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "· **running lights as the repair progress bar** — only restored wings glow;",
@@ -984,9 +1054,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:138-140]",
+   "statement": "PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:143-145]",
    "sources": {
-    "SHIP:138-140": {
+    "SHIP:143-145": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull",
@@ -1233,9 +1303,9 @@
    }
   },
   {
-   "statement": "BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:150-151]",
+   "statement": "BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]",
    "sources": {
-    "SHIP:150-151": {
+    "SHIP:155-156": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "[owner 2026-10-10, card 14b]. Range is entirely thrusters",

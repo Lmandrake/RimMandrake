@@ -47,6 +47,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Water counts for as long as it is there: "It's continuous." Nobody irrigates a field on this world: "You share some water, they grow, you leave it there. A rare flood or rainstorm is transformative and crisis-driving." [EGROW:30] [EGROW:22]
 - Plants grow like this only while there is light, and on this world that is always or never true for a place. [EGROW:36]
 - The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
+- A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]
+- "There isn't just one mud essentially." (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]
 
 ## Fire
 
@@ -104,4 +106,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | FALL | `design/Jawa/worldbuilding/biomes/fall_line.md` |
 | FALLLABEL | `design/Jawa/worldbuilding/fall_line_major_region_label.md` |
 | EGROW | `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
+| DIGMUD | `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md` |
 | ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
