@@ -2110,3 +2110,4 @@
 {"at": "2026-12-27T06:29:50Z", "eid": "S20261227T062950Z-bc4a", "ev": "said", "host": "Archmagi", "key": "S20261227T062950Z-bc4a", "session": "1abe6c10-3d85-4024-962b-11f034adb85a", "source": "typed", "words": "You may resume asking me question cards"}
 {"at": "2026-12-27T06:29:55Z", "by": "BENCH", "eid": "S20261227T062950Z-bc4a-a", "ev": "answered", "key": "S20261227T062950Z-bc4a", "why": ""}
 {"at": "2026-12-27T09:12:13Z", "eid": "S20261227T091213Z-58e7", "ev": "said", "host": "Archmagi", "key": "S20261227T091213Z-58e7", "session": "1abe6c10-3d85-4024-962b-11f034adb85a", "source": "typed", "words": "afk"}
+{"at": "2026-12-27T09:12:30Z", "by": "BENCH", "eid": "S20261227T091213Z-58e7-n", "ev": "noted", "key": "S20261227T091213Z-58e7", "why": "he is away"}
