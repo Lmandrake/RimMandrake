@@ -30,8 +30,10 @@ def _lines():
 
 def _passed(name):
     out = _lines()
-    assert ("PASS %s " % name) in out, "HanSolo's %s did not PASS: %s" % (name, next(
-        (ln for ln in out.splitlines() if ln.startswith("FAIL %s" % name)), "no line for it"))
+    if ("PASS %s " % name) not in out:
+        detail = next(
+            (ln for ln in out.splitlines() if ln.startswith("FAIL %s" % name)), "no line for it")
+        raise AssertionError("HanSolo's %s did not PASS: %s" % (name, detail))
 
 
 def t_look_reads_both_machines_own_queues():
