@@ -6,9 +6,49 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md"
    ]
+  },
+  {
+   "at": "2026-12-28T23:18:03Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+    "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md"
+   ]
   }
  ],
  "statements": [
+  {
+   "statement": "**The Spire is the Forge.** They are one works and never two places. \"The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it\", which forms its own \"volcano-like\" biome (2026-12-28). [HISWORDS:4096]",
+   "sources": {
+    "HISWORDS:4096": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody ever goes below the surface: \"you can never go down below the surface in this game. One could in principle, but not here, not now.\" (2026-12-28) [HISWORDS:4096]",
+   "sources": {
+    "HISWORDS:4096": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mountain is \"Impact ring, then drilled\": \"The strike cracked the crust and raised the ring; the makers bored where the mantle was already near.\" The strike is the asteroid that made the Scald. Some natural, crooked rock stays beside the straight-edged works. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4094]",
+   "sources": {
+    "HISWORDS:4094": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#1\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"Impact ring, then drilled (Recommended)\", \"question\": \"You said the asteroid made the Scald basin and raised its mountains. I measured the world save: every Forge tile lies within about 5 degrees of the Scald's shore, so the Forge stands on or beside that ring. My new design page said something else: that the Forge mountain is a heap of rock dug out of the makers' great shaft into the mantle.  What is the Forge mountain?\", \"picked\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"]], \"options\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"], [\"A heap of dug-out rock\", \"Why: nothing on the mountain is natural, so its size shows how deep the makers dug. You get the strangest place. You pay: the Forge has its own origin, apart from the Scald's ring next to it.\"], [\"The asteroid itself\", \"Why: the mountain is a piece of the asteroid that they threw, and the works eat it as ore. You get a reason for the rare metals. You pay: it weakens your line that the metals are refined out of the mantle.\"]], \"subjects\": [\"biome_the_forge\", \"biome_the_scald\", \"deep_history\"], \"about\": \"the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there\"}"
+     ]
+    }
+   }
+  },
   {
    "statement": "The user's line for it: \"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence.\" [DESIGN:37-38]",
    "sources": {
@@ -44,12 +84,35 @@
    }
   },
   {
-   "statement": "The builders were stopped \"simply, by the coming of the Assailant bioweapon\". The War Mind in the Spire put the factory in standby, because all effort went to the fight, \"and there it remains\" (2026-12-28). `deep_history.md` has the war. [HISWORDS:4093]",
+   "statement": "The builders were stopped \"simply, by the coming of the Assailant bioweapon\". The war mind of the Spire put the factory in standby, because all effort went to the fight, \"and there it remains\" (2026-12-28). `deep_history.md` has the war, and the three minds that must never be confused. [HISWORDS:4093]",
    "sources": {
     "HISWORDS:4093": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "That the factory could wake is \"A fear, never an event\": \"the crew, the Helix and the Empire all know it could wake, and that drives them.\" Nothing and nobody wakes it in the campaign. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4097]",
+   "sources": {
+    "HISWORDS:4097": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#4\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"A fear, never an event (Recommended)\", \"question\": \"You said the War Mind put the factory in standby, and that the deep machinery may still work. Can anyone wake it during the campaign?\", \"picked\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"]], \"options\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"], [\"It stirs once\", \"Why: one moment proves that it is alive, such as one hill-sized machine finishing one movement. You get a sight nobody forgets. You pay: special art and code for one scene.\"], [\"The crew can wake it\", \"Why: it becomes a choice with the largest stakes on the planet. You get a new way for the campaign to turn. You pay: a whole new story branch to design and balance against the present endings.\"], [\"An enemy tries to wake it\", \"Why: the Empire or the Helix want an endless factory, and the crew can stop them. You get a mission with a clear villain. You pay: a new late quest, and that faction's plans must change.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\", \"deep_history\"], \"about\": \"everybody fears that the factory could wake, and it never does\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-12-28): the standby is the reason for the weekly cycle of the mountain. The war mind of the Spire holds the works at their lowest setting, one batch a week. [NEWDEEP:72-73]",
+   "sources": {
+    "NEWDEEP:72-73": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+     "text": [
+      "out of stupidity. The works are in standby: the war mind of the Spire keeps the Well and the lines at their lowest",
+      "setting, one batch a week. That is the reason for the clock of the mountain. Also still running: the tenders, which keep the pans"
      ]
     }
    }
@@ -369,7 +432,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28]",
+   "statement": "PROPOSED (the design of 2026-11-18): it is a mountain with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28]",
    "sources": {
     "DESIGN:30-33": {
      "file": "old-designs:design/concepts/TheForge/design.md",
@@ -421,20 +484,16 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; tibanna, the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:117-120] [NEWDEEP:122]",
+   "statement": "PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; tibanna, the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:135-140]",
    "sources": {
-    "NEWDEEP:117-120": {
+    "NEWDEEP:135-140": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
       "| **Floatstone** (yours) | pale clumps on the crust of every live pan, in the days of the gardens | cut it and carry it off before the melt (as built) | light walls, the door, the hull (as built) |",
       "| **Zersium** (https://starwars.fandom.com/wiki/Zersium: an ore \"essential in the production of durasteel\") | blue beads in the white scale of drains and basin, on every map | chip it while the drain is dry | durasteel, as the campaign has it today. You ruled the Forge its home |",
       "| **Doonium** (https://starwars.fandom.com/wiki/Doonium: a heavy metal for warship hulls, among the hardest, dear because the Empire wants it; https://starwars.fandom.com/wiki/Meleenium: laid down by hot vents) | blue-grey sinkers in the crust at **the fall**, where the melt enters a pan; most in a great pan | dig them out in the days of the crust. The fall melts first: the richest place has the least time | the strongest plate that a crew can make, for hull and guns; no emitter mends it. It sells high, to the wrong people |",
-      "| **Cortosis** (https://starwars.fandom.com/wiki/Cortosis: soaks up blaster fire and the heat of a blast; \"porous and brittle\" in its natural state) | a brown crust round each live burner, on the gloss | pick it between two gas washes; a blast or a rough hand leaves dust | woven into armour: sheds bolts, fire and the heat of this mountain; breaks under a club |"
-     ]
-    },
-    "NEWDEEP:122": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
-     "text": [
+      "| **Cortosis** (https://starwars.fandom.com/wiki/Cortosis: soaks up blaster fire and the heat of a blast; \"porous and brittle\" in its natural state) | a brown crust round each live burner, on the gloss | pick it between two gas washes; a blast or a rough hand leaves dust | woven into armour: sheds bolts, fire and the heat of this mountain; breaks under a club |",
+      "| **Tibanna**, the burning gas (yours, Dec 28) | the works make it into tanks, and it leaks to the surface in a few places. It is the burning gas of the clock | suck the gas aboard into tanks at a leak, between two gas washes | to sell, \"for certain... profit!\" It is \"mostly a world oddity\": not fuel and not ammunition. Some of the floaters need it for their life cycle (yours, Dec 28) |",
       "| **Orichalc**, one of the most prized (yours) | **bright**: a plate growing in a loom, inside the ring of an emitter that still runs. **Ancient**: every fallen arm | take the plate, and another grows in some weeks. Or take the Power Cube: the richer prize, once, and that loom is dead for ever | bright plate is hull of the makers that needs no restoring. To make it morph on command needs an emitter that obeys: none here does, and the ship's own are `../ShipRestoration/EMITTERS.md`. Fallen arms: scrap by the hold-full |"
      ]
     }
@@ -489,19 +548,19 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-28): the machine was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:21-25] [NEWDEEP:80-85]",
+   "statement": "PROPOSED (the deep pass of 2026-12-28): the machine was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:26-30] [NEWDEEP:98-103]",
    "sources": {
-    "NEWDEEP:21-25": {
+    "NEWDEEP:26-30": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
       "The Forge is a machine that was making itself, and it was stopped at its first doubling. So every map shows the",
       "same thing twice: once finished and still running, and once only begun. A refinery line glows and works through its",
       "weekly batch. Beside it the same line goes on in outline: a pan with its floor laid and never filled, then a pan",
-      "with half a rim and its pipes bare, then a ring of bronze stakes in the spoil. Between the two stands a machine as",
+      "with half a rim and its pipes bare, then a ring of bronze stakes in the bare rock. Between the two stands a machine as",
       "big as a hill, on most maps with an arm still on the piece that it was setting."
      ]
     },
-    "NEWDEEP:80-85": {
+    "NEWDEEP:98-103": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
       "**Where the ship lands.** Every ordinary map has one **dry pan**: a great pan of 104 by 96 cells whose floor is finished and",
@@ -515,9 +574,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the same pass): the \"lava\" is melt, mantle rock that the plant has stripped of its metals and filled with gas; floatstone is what it sets into. The week of the mountain is one batch of that plant. [NEWDEEP:103-105]",
+   "statement": "PROPOSED (the same pass): the \"lava\" is melt, mantle rock that the plant has stripped of its metals and filled with gas; floatstone is what it sets into. The week of the mountain is one batch of that plant. [NEWDEEP:121-123]",
    "sources": {
-    "NEWDEEP:103-105": {
+    "NEWDEEP:121-123": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
       "It is not lava. It is **melt**: mantle rock that the plant has stripped of its metals and filled with gas, kept",
@@ -595,8 +654,25 @@
    }
   },
   {
-   "statement": "The tower has no guards, and no old guard machine. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]",
+   "statement": "Outside, the Spire has \"no visible guard\": \"Instead it is impenetrable, unknowable, and immune. Only Archon can provide access.\" (2026-12-28) [HISWORDS:4095]",
    "sources": {
+    "HISWORDS:4095": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Inside, \"almost every combat capability the place had was drained long ago\" for the war, \"So it's mostly empty and left intact. However, some turrets remain that still track and menace\", and the great machines stand \"under the warmind's watchful eye\" (2026-12-28). The clock of the mountain is the danger too, and then the Helix who come in after the crew. [HISWORDS:4095] [OWNER:13386] [LAB:95]",
+   "sources": {
+    "HISWORDS:4095": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
+     ]
+    },
     "OWNER:13386": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
@@ -612,18 +688,12 @@
    }
   },
   {
-   "statement": "OPEN: what the \"internal security capabilities\" of his words of 2026-12-28 are, and whether any of them works inside the tower, which has no guards. [HISWORDS:4093] [OWNER:13386]",
+   "statement": "OPEN: how the inside of the Spire plays as a dungeon: \"I still don't yet know how we turn this into a dungeon itself\". His first idea is that its war mind \"at first is not \"connected\" to these earlier threats\", so that a crew may destroy them, and that the war mind is \"a bit of a surprise to the player\". The Conductor is settling it with him. [HISWORDS:4095]",
    "sources": {
-    "HISWORDS:4093": {
+    "HISWORDS:4095": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
-     ]
-    },
-    "OWNER:13386": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
-     "text": [
-      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
      ]
     }
    }
@@ -657,7 +727,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-28; OPEN until he rules): the camp of the Helix stands under the raised arm of a builder that stopped, behind two screens of floatstone that overlap, with its strongroom in a bay of the machine. The Helix study a loom that still grows orichalc. [LAB:95] [NEWDEEP:202-210]",
+   "statement": "PROPOSED (the deep pass of 2026-12-28; OPEN until he rules): the camp of the Helix stands under the raised arm of a builder that stopped, behind two screens of floatstone that overlap, with its strongroom in a bay of the machine. The Helix study a loom that still grows orichalc. [LAB:95] [NEWDEEP:221-229]",
    "sources": {
     "LAB:95": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
@@ -665,7 +735,7 @@
       "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
      ]
     },
-    "NEWDEEP:202-210": {
+    "NEWDEEP:221-229": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
       "**What they study.** The Helix forged their descent from the makers, and old machines let them pass. So they try",
@@ -721,18 +791,18 @@
    }
   },
   {
-   "statement": "OPEN: what the mountain does after the magnetic spire is taken. He was asked on 2026-12-28 and did not answer it. [FANSWERS:30] [FANSWERS:33]",
+   "statement": "When the magnetic spire leaves the tower, nothing changes in the works: it is \"TINY compared to anything the mountain/refinery cares about\", and the factory never wakes (2026-12-28). So the Forge stays a place to harvest for the whole campaign. [HISWORDS:4093] [HISWORDS:4097]",
    "sources": {
-    "FANSWERS:30": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "3. Asked what happens to the Forge when the engine part leaves the tower: \"No... the interstellar engine is in the War Lab I thought? This place had the entry codes for the War Lab (key) as well as a magnetic spire intended for interstellar communication and that can be conneceted to your ship as a most unusual magnetic weapon.\""
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
     },
-    "FANSWERS:33": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+    "HISWORDS:4097": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "The tower holds two things: the key of the War Lab, and the magnetic spire. The interstellar engine is in the War Lab. Any text that calls the spire \"the engine\" is wrong. The question of what the mountain does after the spire is taken was not answered and is asked again later."
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#4\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"A fear, never an event (Recommended)\", \"question\": \"You said the War Mind put the factory in standby, and that the deep machinery may still work. Can anyone wake it during the campaign?\", \"picked\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"]], \"options\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"], [\"It stirs once\", \"Why: one moment proves that it is alive, such as one hill-sized machine finishing one movement. You get a sight nobody forgets. You pay: special art and code for one scene.\"], [\"The crew can wake it\", \"Why: it becomes a choice with the largest stakes on the planet. You get a new way for the campaign to turn. You pay: a whole new story branch to design and balance against the present endings.\"], [\"An enemy tries to wake it\", \"Why: the Empire or the Helix want an endless factory, and the crew can stop them. You get a mission with a clear villain. You pay: a new late quest, and that faction's plans must change.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\", \"deep_history\"], \"about\": \"everybody fears that the factory could wake, and it never does\"}"
      ]
     }
    }
@@ -827,7 +897,7 @@
    }
   },
   {
-   "statement": "Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower: a military mind, which holds the key of the War Lab and which the crew must confront: it judges them while the fire climbs (his words and card of 2026-12-26; `the_road_to_the_war_lab.md`). [SAID:1359] [LAB:34] [LAB:68]",
+   "statement": "Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect runs the tower: the war mind of the Spire, which he also called the military mind. It holds the key of the War Lab, and the crew must confront it: it judges them while the fire climbs (his words and card of 2026-12-26; `the_road_to_the_war_lab.md`). [SAID:1359] [LAB:34] [LAB:68]",
    "sources": {
     "SAID:1359": {
      "file": "infrastructure/state/said/said.jsonl",

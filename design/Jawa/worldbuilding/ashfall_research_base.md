@@ -216,7 +216,7 @@ inside the Spire. Since 2026-12-26 that is wrong: no Helix and no garrison machi
   reading can lower it (a fresh Cathedral map starts at WARY and has not been told).
   A Mod Setting removes the gate.
 - **The codes** (the key to the War Lab) are taken from the isolated room, and nothing else hands them out. The
-  military mind that holds the key (his words of 2026-12-26) is not built; the texts of the console and the item
+  war mind of the Spire, which holds the key (his words of 2026-12-26), is not built; the texts of the console and the item
   no longer say that nobody notices.
 - **Open:** the ocular warped Assailants are still only the breach trail (the strain
   question has not been put to the owner); the stage's live source is the GM blackboard,

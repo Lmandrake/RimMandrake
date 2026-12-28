@@ -1,6 +1,6 @@
 # The Scald, the boiling sea
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -34,6 +34,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The mountains above it hold the Spire, and the needle can sometimes be seen from the water; see `the_story.md`. [DESIGN:316-318]
 - "The scald is a crater ocean": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]
 - "The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began" (2026-12-28). [HISWORDS:4093]
+- The Forge stands on that ring of mountains. The strike "cracked the crust and raised the ring", and the makers bored their works "where the mantle was already near" (his card of 2026-12-28; the words are the card's). `biome_the_forge.md` has the place. [HISWORDS:4094]
 
 ## What lives here
 

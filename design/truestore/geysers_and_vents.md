@@ -33,7 +33,7 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 
 | biome | steam geysers | sulfur spouts | magma vents | hot springs | green gas | smoke, toxic and other ancient vents | why |
 |---|---|---|---|---|---|---|---|
-| The Forge `RM_TheForge` | yes R | rare P | yes R | rare P | never R | ruin R | One live volcano, and rain that floods it: the densest steam on the planet |
+| The Forge `RM_TheForge` | yes R | rare P | yes R | rare P | never R | ruin R | A mountain that the makers bored to the mantle, like a volcano, and rain that floods it: the densest steam on the planet |
 | The Scald `RM_TheScald` `RM_SeabedFloor_TheScald` | yes R | rare P | never R | rare P | never R | ruin R | A crater sea with volcanic heat under it: vents on the floor, geysers along the beach |
 | The Weeping Stones `RM_WeepingStones` | rare R | never P | never R | yes R | never R | ruin R | Only at a hot seep oasis, where springs warmed below come up through open flat ground |
 | The Greentide `RM_Greentide` | rare P | never P | never R | rare P | never R | ruin R | Rivers at the foot of the volcanic ranges: at the river, where the range is near |

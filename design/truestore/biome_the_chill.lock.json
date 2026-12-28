@@ -97,6 +97,17 @@
    }
   },
   {
+   "statement": "The War Lab has a war mind of its own, and that one \"is literally frozen and sleeping at the moment\". It is not the war mind of the Spire (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4098]",
+   "sources": {
+    "HISWORDS:4098": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T223343Z-0d0c\", \"at\": \"2026-12-28T22:33:43Z\", \"kind\": \"typed\", \"words\": \"(there is another war mind in the War Lab of course... different yet again... let's not get confused on that. But that one is literally frozen and sleeping at the moment)\", \"subjects\": [\"deep_history\", \"the_road_to_the_war_lab\", \"the_story\", \"biome_the_chill\"], \"about\": \"another war mind, a different one, lies frozen and asleep in the War Lab\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Archon asks the crew to scout the bottom of the Chill before it speaks of its bomb. The bomb leaves \"a huge crater where the Chill used to rest\" and destroys \"the beautiful ecosystem beneath it, tragically\" (his words of 2026-12-26). [LAB:34]",
    "sources": {
     "LAB:34": {

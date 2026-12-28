@@ -12,6 +12,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The garden is beautiful so that the player truly feels the choice, later, to blow it up or not in order to reach the ancient war lab. [DESIGN:71-72]
 - Wonder comes before extraction. [DESIGN:75-77]
 - The crater with its war lab is part of the Chill. [OFF:95]
+- The War Lab has a war mind of its own, and that one "is literally frozen and sleeping at the moment". It is not the war mind of the Spire (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4098]
 - Archon asks the crew to scout the bottom of the Chill before it speaks of its bomb. The bomb leaves "a huge crater where the Chill used to rest" and destroys "the beautiful ecosystem beneath it, tragically" (his words of 2026-12-26). [LAB:34]
 - Archon warns of it without caring: it counts the living things and adds "Not relevant." Three ways that spare the garden stay in the game: a shaft of the Junkers, a shaft of the Deepwater people, and a small bomb of the Helix that scars one part (his cards of 2026-12-26). [LAB:73-74]
 - Its life is hydrocarbon life: nothing of ours can eat it. [RULES:104]

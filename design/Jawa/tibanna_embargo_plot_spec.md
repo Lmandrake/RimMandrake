@@ -1,5 +1,10 @@
 # The tibanna embargo — the Empire's quietest weapon, and the clock it winds
 
+> 🔴 **Do not build this until he rules** (`design/truestore/OPEN_CONFLICTS.md`). His words of 2026-12-28 take away its
+> reason: "We have not developed ammunition for blasters in this game... I'm not excited about making players run out of
+> cartridges for their blasters... So this is mostly a world oddity rather than a refueling or reammo opportunity". The works of
+> the Forge make the gas, so the beldon herds are not its only source.
+
 **Item:** `TIBANNA_EMBARGO_PLOT_1`. **Source of intent:** owner, ratified in
 `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §8 ("The Imperial gas operation").
 **Sibling precedent:** `design/Jawa/kyber_trade_plot_spec.md` (KYBER_TRADE_PLOT_1) —

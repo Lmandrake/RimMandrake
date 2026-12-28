@@ -99,11 +99,11 @@
   crater event reveals it. If the Empire breaks in first, the crew can enter
   through the breach without the codes. The Spire IS the
   Scald's dark tower, in the mountains, visible from the Scald's lake, and IS
-  the Forge's Tall Tower: one building [owner 2026-12-24]. No guards and no old machines stand in
-  it, the clock is the danger, the Helix come in after the crew [owner 2026-12-26], there is one door, and the ship's mast is won there [owner
+  the Forge's Tall Tower: one building [owner 2026-12-24]. The Spire IS the Forge, high over it. No guard stands
+  outside; inside, "some turrets remain that still track and menace" [owner 2026-12-28]; the clock is the danger, the Helix come in after the crew [owner 2026-12-26], there is one door, and the ship's mast is won there [owner
   2026-12-24]; the
   Cathedral's trust grants ENTRY to the Spire, never the codes of the War Lab,
-  which a second, military mind in the Spire holds [owner 2026-12-26;
+  which the war mind of the Spire holds (not the frozen war mind of the War Lab) [owner 2026-12-26, 2026-12-28;
   `design/truestore/the_road_to_the_war_lab.md`] [owner
   2026-10-10, cards 6–7; canon.yml `rust_cathedral.spire_entry_src`]. Design:
   `worldbuilding/ashfall_research_base.md` §6.

@@ -13,7 +13,7 @@ tier grammar and rename with `CHILL_RENAME_FULL_1` like everything else.
 > beautiful ecosystem beneath it, tragically)."* So Archon's bomb is not surgical. **Later that evening he said more: "The bomb should destroy the place completely". So Archon's bomb is no route into the lab: it ends the lab.** It leaves the crater and it kills the
 > garden, as the sarlacc's core does. It comes only after the crew has scouted the bottom of the Chill. The same bomb can
 > wipe out a settlement. Archon holds the bomb: it is its own self-destruct device. The gentle ways all stay: the Junkers' shaft, the Deepwater's shaft and the small bomb of the Helix. The key to the lab's door is
-> held by the military mind in the Spire. The whole road, with every word and its date: `design/truestore/the_road_to_the_war_lab.md`.
+> held by the war mind of the Spire (another mind than the frozen war mind of the War Lab). The whole road, with every word and its date: `design/truestore/the_road_to_the_war_lab.md`.
 
 ## The commission
 

@@ -35,8 +35,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - It attacks with stormtroopers and attack droids together, and now and then a Sith with a lightsaber. [FWORDS:20-21]
 - It pays no ransom: it retrieves or erases. [FACTIONS:40]
 - Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]
-- In the Tibanna plot the Empire comes to hold the tibanna harvest over everyone. [FWORDS:76-78]
-- Blasters need no ammunition in this game, and he is "not excited about making players run out of cartridges for their blasters" (2026-12-28). OPEN: what the Empire's hold on tibanna then costs anyone. [HISWORDS:4093]
+- Blasters need no ammunition in this game, and he is "not excited about making players run out of cartridges for their blasters" (2026-12-28). [HISWORDS:4093]
+- OPEN: the Tibanna plot of 2026-09-07, in which the Empire holds the harvest over everyone and watches "their ammunition slowly run out". Its reason is gone with his words of 2026-12-28, so nothing of it is built until he rules. `OPEN_CONFLICTS.md` has the case. [HISWORDS:703] [HISWORDS:4093]
 
 ## The Hutt Cartel
 
@@ -117,7 +117,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Refused by the woken Rakata in the battle for the ship, they threaten to turn to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." The Rakatans open fire on them for it, and the alliance is over (2026-12-26; `deep_history.md`, "The Reclamation"). [FACTIONS:150-153] [RECL:7]
 - Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
-- They are on the Forge, "studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players" (2026-12-26). Inside they race the crew to the military mind, because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]
+- They are on the Forge, "studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players" (2026-12-26). Inside they race the crew to the war mind of the Spire (his word was "the military mind"), because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]
 - PROPOSED: at that base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. The older pages put it inside the Spire. [FACTIONS:156-161]
 - If the clan protected them in the battle for the ship, they leave it with living war children, for their experiments (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]
 - They have no interest in droids but as research assistants to throw away. They sell the animus vox as a pet. [FWORDS:194-195] [FWORDS:67-68]

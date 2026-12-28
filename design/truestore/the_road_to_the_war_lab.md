@@ -13,10 +13,12 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The codes. If the crew agrees, Archon gives it "the access codes to allow them to enter the Spire" (2026-12-26). [LAB:34]
 - The trust comes first: "Earning the Cathedral's trust allows you to enter the Spire" (2026-10-10). [CARDS:257]
 - One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic spire that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]
-- The Spire and the military mind. In the tower the crew "must confront the military-mind that remains there with the access key needed for the War Lab itself" (2026-12-26). [LAB:34]
+- The Spire and its war mind, which he first called the military mind. In the tower the crew "must confront the military-mind that remains there with the access key needed for the War Lab itself" (2026-12-26). [LAB:34]
 - The Helix are not in the Spire. "They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." (2026-12-26) [LAB:95] [HISWORDS:4041]
-- How it is confronted: it judges them while the fire climbs. There are no guards, and no old guard machine either. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68] [LAB:95]
-- The Helix inside: "They race for the military mind". They want the same key, and if they reach the mind first, it judges them too. It is a contest of words with a rival in the room (2026-12-27, by card). [LAB:108] [HISWORDS:4045]
+- How it is confronted: it judges them while the fire climbs. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68]
+- What fights there: no guard outside, and "Only Archon can provide access". Inside, "some turrets remain that still track and menace" (2026-12-28). How the inside plays is open (`the_story.md`). [HISWORDS:4095]
+- The War Lab has another war mind of its own, and "that one is literally frozen and sleeping at the moment". It holds no key, and it is not the one that judges the crew (2026-12-28). [HISWORDS:4098]
+- The Helix inside: "They race for the military mind", the war mind of the Spire. They want the same key, and if they reach the mind first, it judges them too. It is a contest of words with a rival in the room (2026-12-27, by card). [LAB:108] [HISWORDS:4045]
 - Why Archon wants the key: "So nobody else can open it". While the lab stands, the Empire or the Helix could take the key and let the enemy out. After a clean bombing the key is a keepsake (2026-12-26, by card). [LAB:88] [HISWORDS:4029]
 - The key was never Archon's to give. "The rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower" (2026-12-23). [SAID:1359] [HISWORDS:3681]
 - The scouting. Archon asks the crew "to scout the bottom of the Chill first before revealing the bomb" (2026-12-26). [LAB:34]
@@ -78,7 +80,7 @@ He named them in one answer: "Going for the star drive also starts the walking c
 ## What he left open
 
 - OPEN: who the first Helix is that a crew can bring out of the Spire alive (his cards of 2026-12-24). Those cards told him that the Helix lived in the tower, and on 2026-12-26 he said that they do not. PROPOSED until he answers: nobody is built there. [LAB:104] [HISWORDS:3771] [HISWORDS:4041]
-- If the military mind gives the key to the Helix, "They carry it to their camp": "The camp stands on the same burning mountain, and the crew must rob or fight them for the key." No crew gets stuck. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4061]
+- If the war mind of the Spire gives the key to the Helix, "They carry it to their camp": "The camp stands on the same burning mountain, and the crew must rob or fight them for the key." No crew gets stuck. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4061]
 - OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab, beside fighting it: "We need to do design about this." Settled on 2026-12-26: such a one is "ridiculously strong" and not invulnerable, and Archon neither obeys nor hates them. [OWNER:13405] [LAB:80-81]
 - OPEN: whether the Helix may still leave with a living sample. His card of 2026-09-27 let them; on 2026-12-26 the crew's own ship refuses one. [ROUTES:565-567] [LAB:35]
 
@@ -93,8 +95,8 @@ Every question card on this road that was put to him on 2026-12-26 has an answer
 - The bomb's size. 2026-09-27, by card: Archon's bomb is surgical, one clean wound. 2026-12-26: "a huge crater where the Chill used to rest". The newer holds. [ROUTES:34-38] [LAB:34]
 - What the bomb does to the lab. 2026-12-26, about 6:42 PM: it reveals the entrance to the War Lab. Later the same evening: "The bomb should destroy the place completely". The later holds; the Sarlacc's core and the gentle ways uncover the entrance. [LAB:34] [LAB:70] [LAB:72]
 - Codes and key. 2026-09-12: "The command codes CANNOT be granted by the cathedral." 2026-12-26: Archon gives "the access codes" of the Spire. Both hold, for two doors: Archon opens the Spire, and never the War Lab. What the older words call the command codes is the key. [CANON:2250-2252] [LAB:34]
-- Who holds the key. 2026-10-10, by card: a machine that does not care who holds it. 2026-12-26: a military mind that must be confronted. The newer holds. [CARDS:263] [LAB:34]
-- The tower's danger. 2026-12-24, by card: "No guards, the clock is the danger". 2026-12-26: a mind to confront, and Helix who come in after the crew. All hold: the mind is no guard, and it judges them while the fire climbs. [OWNER:13386] [LAB:68] [LAB:95]
+- Who holds the key. 2026-10-10, by card: a machine that does not care who holds it. 2026-12-26: a military mind that must be confronted; since 2026-12-28 its name is the war mind of the Spire. The newer holds. [CARDS:263] [LAB:34] [HISWORDS:4093]
+- The tower's danger. 2026-12-24, by card: "No guards, the clock is the danger". 2026-12-26: a mind to confront, and Helix who come in after the crew. 2026-12-28: none outside, but inside a few old turrets still track. The newest holds where they differ: the clock and the mind stay, and "No guards" is true of the outside only. [OWNER:13386] [LAB:68] [LAB:95] [HISWORDS:4095]
 - The Helix in the tower. The older pages, and the cards of 2026-12-24 that he answered, put the study of the Helix inside the Spire. 2026-12-26: "I was in error. The Helix is not already in the Spire." The newer holds. [HISWORDS:3771] [LAB:95]
 - Strike or go in. 2026-10-12: the strike with Archon's full trust, or going in to defy it. 2026-12-26: Archon's wish is that its bomb destroys the lab from outside, and to go in is to go for the drive and let the enemy out. The newer holds. [OWNER:410] [LAB:69] [LAB:70]
 - Recover or fail. 2026-10-10: after the breakout "a chance to recover or fail". 2026-12-26: to take the drive causes "the release on the world", and no bomb afterwards undoes it. A crew that leaves the drive alone can still win cleanly, with the bomb planted by hand. The newer holds. [CARDS:248] [LAB:69] [LAB:89] [LAB:91]
@@ -102,7 +104,7 @@ Every question card on this road that was put to him on 2026-12-26 has an answer
 
 ## Found nowhere before 2026-12-26
 
-- The settlement, the scouting before the bomb is named, the question of who has the bomb, and the military mind with the key: no older record of his words, no design page, no closed item and no saved talk holds them. The first written record is his answer of that day. The talks before November 2026 are not saved, so they could hold more. [LAB:34]
+- The settlement, the scouting before the bomb is named, the question of who has the bomb, and the mind in the Spire with the key: no older record of his words, no design page, no closed item and no saved talk holds them. The first written record is his answer of that day. The talks before November 2026 are not saved, so they could hold more. [LAB:34]
 
 ## Keys
 

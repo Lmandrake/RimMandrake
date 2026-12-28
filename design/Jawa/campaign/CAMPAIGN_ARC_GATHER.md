@@ -52,7 +52,7 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 > "The war lab is a two-key dungeon: the lake's ending opens the ground; the Spire's codes open the door." — `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` §8 amendment
 > 2026-10-10: Cathedral trust grants ENTRY to the Spire, where the codes are taken: *"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab"* (card 7, typed). After an early blast, an Imperial garrison outside the lab must be beaten first (card 8; `WARLAB_GARRISON_DESIGN_EARLY_BLAST`). — `design/Jawa/story_sitting_cards_2026-10-10.md` RULINGS round 2
 
-> 2026-12-26 (by card): Archon gives a crew that agrees to destroy the lab the access codes of the Spire; a military mind in the Spire holds the key to the War Lab; the crew scouts the bottom of the Chill; then Archon speaks of the bomb that leaves a huge crater where the Chill was. Later that evening: the bomb destroys the lab completely, the ship finds the old star drive just before the drop, and there are three ends (the clean end, the drive with the enemy loose, the portal). That night: one door into the Spire; no Helix in it (they are on the Forge and come in after the crew); the bomb after the drive only seems to end the enemy. This replaces the cold access of card 10 (G21, G62) and the surgical bomb of 2026-09-27. — `design/truestore/the_road_to_the_war_lab.md`
+> 2026-12-26 (by card): Archon gives a crew that agrees to destroy the lab the access codes of the Spire; the war mind of the Spire holds the key to the War Lab; the crew scouts the bottom of the Chill; then Archon speaks of the bomb that leaves a huge crater where the Chill was. Later that evening: the bomb destroys the lab completely, the ship finds the old star drive just before the drop, and there are three ends (the clean end, the drive with the enemy loose, the portal). That night: one door into the Spire; no Helix in it (they are on the Forge and come in after the crew); the bomb after the drive only seems to end the enemy. This replaces the cold access of card 10 (G21, G62) and the surgical bomb of 2026-09-27. — `design/truestore/the_road_to_the_war_lab.md`
 
 **G11 — the dungeons arc (Assailant complex + six vaults) and its learning chain.** `RULED (2026-08-30 + 2026-09-01 cards; strike target and Spire order 2026-10-10)`
 > "earn droid trust → earn Cathedral trust → Cathedral reveals 'Where the infection started... and remains to this day' … → the Cathedral wants the Cradle as its pyrrhic surgical strike against the Assailant → releasing that knowledge to the Hutts requires a deal protecting the Cathedral's 'beautiful young children,' the droids." — `design/Jawa/worldbuilding/dungeons_arc_spec.md` §2.6 (canon.yml `assailant_reveal_arc`)
@@ -62,7 +62,7 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 > "late game, one concentrated event: every ancient the player ever woke, united, tries to take the Utinni back — in local collaboration with the Helix, who turn hostile (ending the Ascendant Ladder boon economy: a price the player should see coming). Survive it and the ancients become permanently neutral — dominated." — `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` §2b
 > 2026-10-10: the Reclamation starts when enough ancients are woken (a count; the number owed tuning) — card 13, decision taken by question card. The built 45-day chain delay is owed a change: `RECLAMATION_TRIGGER_REWIRE_WOKEN_COUNT`. — `design/Jawa/story_sitting_cards_2026-10-10.md` RULINGS round 4
 
-**G13 — the tibanna embargo clock (the Forge, both ends ruled).** `RULED (CARD T2, 2026-09-12)`
+**G13 — the tibanna embargo clock (the Forge, both ends ruled; 🔴 its reason is gone since his words of 2026-12-28: no blaster runs out of anything. Not built until he rules: `design/truestore/OPEN_CONFLICTS.md`).** `RULED (CARD T2, 2026-09-12)`
 > "The player can BREAK THE METER (assault/heist chain on the station; monopoly ends, gas floods, Heat maxes, Act III early — the garrison must be beatable), and if the player never intervenes THE EMPIRE WINS THE CLOCK (the drought completes; resistance factions go quiet …)." — `design/Jawa/tibanna_embargo_plot_spec.md` Cards
 
 **G14 — victory: v1 is open-ended.** `RULED (owner 2026-08-30)`
@@ -213,7 +213,7 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 
 **G62 — reveal moments: trigger/place/tone.** `RULED in part (2026-10-10)`
 - What the war lab holds (fact + tone): RULED 2026-10-10 (G22).
-- The Spire's codes seizure as a MOMENT: RULED 2026-10-10 — "cold access", a machine that does not care who holds it (card 10). Replaced 2026-12-26: the crew must confront the military mind that holds the key (G10).
+- The Spire's codes seizure as a MOMENT: RULED 2026-10-10 — "cold access", a machine that does not care who holds it (card 10). Replaced 2026-12-26: the crew must confront the war mind of the Spire, which holds the key (G10).
 - How the player learns the crater event opened something: RULED 2026-10-10 (G59, card 9).
 - The Narrator's lore-reveal channel exists (canon.yml `narrator` — "free to reference history the player has not yet learned"), but which spine beats get narrator reveals is unstated beyond card 9: `GAP`.
 

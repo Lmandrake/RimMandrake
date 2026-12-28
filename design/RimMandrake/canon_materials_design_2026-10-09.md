@@ -217,7 +217,7 @@ greaves, shields, droid bodies, treads, doors, bone sleeves. Canon never makes e
 | **quadanium** | Death Star hull plates, TIE wing frames | folds into durasteel; no def |
 | **kyber** | Force-attuned living crystal; lightsabers; superweapon cores | *Force focus* (built: Lantern Deeps only) |
 | **stygium** | crystals that power cloaking devices (TIE Phantom, Scimitar) | *ship and device cloaking*; trade + the Lantern Deeps formation |
-| **tibanna** | reactive gas: hyperdrives, coolant, fuel, **supercharges blaster bolts** | *weapon gas / coolant*; beldon herds only (ruled 2026-09-12) |
+| **tibanna** | reactive gas: hyperdrives, coolant, fuel, **supercharges blaster bolts** | an oddity to sell, never ammunition and never fuel; the works of the Forge make it and it leaks there (his words of 2026-12-28, over "beldon herds only" of 2026-09-12) |
 | **coaxium** | hyperfuel, rare hypermatter; raw form explodes if not kept cold | *long-range gravship fuel*; trade-only |
 | **rhydonium** | volatile starship fuel, explosive, toxic fumes, an addictive high | *dirty fuel* + drug (already modelled) |
 | **zersium** | mineral ore essential to durasteel (canon only locale: Nag Ubdur) | the mineral that turns steel into durasteel (§3.2) |
@@ -267,7 +267,7 @@ supply must never block the first gravship: every first-ship material has a grou
 | beskar | **Protect** — apex personal armor; heirloom | S only; reforged only by the Mandalorian armorer (§3.7) | existing Armoury / Outer Rim defs |
 | cortosis | **Disrupt** — energy absorption: shields, Force-dampening helmets, saber-shorting weave | S, T | `KOTOR_IngotCortosis` |
 | kyber | **Focus** — lightsabers, superweapon cores | L Lantern Deeps only | built |
-| tibanna | **Charge** — blaster supercharge, coolant | H beldons only | one def (§3.10) |
+| tibanna | a good to sell (2026-12-28; before: **Charge** — blaster supercharge, coolant) | the Forge, where it leaks (2026-12-28; before: H beldons only) | one def (§3.10) |
 | rhydonium | dirty fuel + drug | as modelled today | built |
 | phrik | **Parry** — lightsaber-resistant staffs and blades | T, L rare desert phrikite smelted aboard (§3.5) | `RSW_Phrik` (new) |
 | transparisteel | **Observe** — windows, canopies, domes, bottles, lenses: all glass | L+F sifted desert fine sand (§3.8), T | `RSW_Transparisteel` (new) |
@@ -406,7 +406,7 @@ onto it:
   `RM_SaltAmber`) kept as the premium curing set. The other coarse salts (raw, delta, seep, kettlewick, brine,
   brine plates) become biome sources of the one common salt.
 - **Plasteel slag:** `ChunkSlagPlasteel_GT` folds into `KotORChunk_plasteel`.
-- **Tibanna:** `KOTOR_Tibanna` and `RUT_TibannaGas` become one def; beldon herds are the only source and the
+- **Tibanna:** `KOTOR_Tibanna` and `RUT_TibannaGas` become one def; beldon herds were ruled the only source (2026-09-12; since 2026-12-28 the works of the Forge make it, `design/truestore/technology_and_arms.md`) and the
   pipe network is a consumer.
 
 Every removal is save-checked first (§5). Built in `MATERIAL_MERGES_CLEANUP_1`.

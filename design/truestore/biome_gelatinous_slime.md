@@ -69,7 +69,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design): the look is a wet, shining plain under a permanent low amber light, in translucent greens and ambers, with membrane pinks in the rich ground. It is quiet but for a faint sound of movement underfoot. Nothing here hides a ship from orbit. [DESIGN:84-87] [DESIGN:102-106]
 - PROPOSED (the design): other people's farms turned to slime within a few harvests, and their fences and lost gear stand half sunk in the slime-grass. [DESIGN:95] [DESIGN:180-181]
 - PROPOSED (the design): the Helix sold the machine and lost interest. A few people live at the edge, who render the pits or fit out those who come for the machine. The Wildsteam keep away, and their routes bend round the place. [DESIGN:240-244]
-- He approved the nine slime animals on 2026-12-22. [NINE:1-6]
+- He approved the nine slime animals on 2026-12-22: "approve nine slime animals". [HISWORDS:3491]
 - PROPOSED (the design): the animals are the gelatid herds; the scoop-mouthed gappo and the spiked, litter-eating oomb, each in three sizes; the dwommo, an amber bladder that truly flies; the wuum, which buds copies of itself; and the fubbum, which hunts only the herds. None is hostile to people. The oomb and the wuum burst when they die, and what bursts out burns like acid. [DESIGN:139-145]
 - PROPOSED (the design): the plants are slime-grass, bellows, thumbstalk and the readerbloom. [DESIGN:146-148]
 - PROPOSED (the deep pass of 2026-12-23): firm amber ground lies only where something once stood. The body keeps the outline of a guest's camp and builds it again; by a third landing the crew finds the outline of its own ship and beds. [DEEP:24-41] [DEEP:62-87]
@@ -89,4 +89,3 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | GENES | `old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md` |
 | QDEEP | `/home/mandrake/hansolo/concepts/GelatinousSlime/QUESTIONS_DEEP.md` |
-| NINE | `/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261223T034928Z_owner_approves_nine_animals.md` |

@@ -388,6 +388,17 @@
    }
   },
   {
+   "statement": "The Forge stands on that ring of mountains. The strike \"cracked the crust and raised the ring\", and the makers bored their works \"where the mantle was already near\" (his card of 2026-12-28; the words are the card's). `biome_the_forge.md` has the place. [HISWORDS:4094]",
+   "sources": {
+    "HISWORDS:4094": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#1\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"Impact ring, then drilled (Recommended)\", \"question\": \"You said the asteroid made the Scald basin and raised its mountains. I measured the world save: every Forge tile lies within about 5 degrees of the Scald's shore, so the Forge stands on or beside that ring. My new design page said something else: that the Forge mountain is a heap of rock dug out of the makers' great shaft into the mantle.  What is the Forge mountain?\", \"picked\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"]], \"options\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"], [\"A heap of dug-out rock\", \"Why: nothing on the mountain is natural, so its size shows how deep the makers dug. You get the strangest place. You pay: the Forge has its own origin, apart from the Scald's ring next to it.\"], [\"The asteroid itself\", \"Why: the mountain is a piece of the asteroid that they threw, and the works eat it as ore. You get a reason for the rare metals. You pay: it weakens your line that the metals are refined out of the mantle.\"]], \"subjects\": [\"biome_the_forge\", \"biome_the_scald\", \"deep_history\"], \"about\": \"the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Mighty Vu'uul is a domed giant like a sea urchin, very alien, that walks slowly on a hundred short thick legs and lives off extremes of heat. It never attacks anybody. [DIVE:377-382] [DESIGN:132-136]",
    "sources": {
     "DIVE:377-382": {

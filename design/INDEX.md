@@ -91,7 +91,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `story_sitting_cards_2026-10-10.md` | Campaign story sitting — card deck for the morning (2026-10-10) |  |
 | `sw_ownership_survey.md` | Star Wars mod ownership survey — measured facts only | — |
 | `text_lore_load_report.md` | The Text Lore Load — complete inventory and estimate (2026-09-11) | — |
-| `tibanna_embargo_plot_spec.md` | The tibanna embargo — the Empire's quietest weapon, and the clock it winds | — |
+| `tibanna_embargo_plot_spec.md` | The tibanna embargo (not to be built until he rules: his words of 2026-12-28 took its reason away) | — |
 | `trap_renaissance_spec.md` | The Trap Renaissance — Jawa trapcraft made FUN | ? live — shape ratified by the owner 2026-08-30 ("yes to all you propose") |
 | `waking_mind_ai_deep_dive.md` | The Waking Mind — what "AI" is on this planet, and where it should live | ? analysis for owner review (bench/fable fork, 2026-09-04), ordered
      by the owner during the canon-reintegration g6 ruling |

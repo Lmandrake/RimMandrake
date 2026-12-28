@@ -1,6 +1,13 @@
 {
  "page": "biome_gelatinous_slime.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T23:18:40Z",
+   "changed": [
+    "/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261223T034928Z_owner_approves_nine_animals.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are.\" [DESIGN:41-42]",
@@ -800,17 +807,12 @@
    }
   },
   {
-   "statement": "He approved the nine slime animals on 2026-12-22. [NINE:1-6]",
+   "statement": "He approved the nine slime animals on 2026-12-22: \"approve nine slime animals\". [HISWORDS:3491]",
    "sources": {
-    "NINE:1-6": {
-     "file": "/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261223T034928Z_owner_approves_nine_animals.md",
+    "HISWORDS:3491": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "# The owner approves the nine redrawn slime animals",
-      "",
-      "His words, 7:45 PM PST Dec 22 2026, on `outbox/art/redraw_nine_slime_animals_old_beside_new.jpg`: \"approve nine slime animals\"",
-      "All nine go in as drawn. No further redraw is asked. He saw the drawings, not a game capture: check them in the game at true",
-      "size, and tell him only if one looks different there. The Conductor had told him, before he approved, that the greater oomb looks nearly",
-      "the same from side and front and that most of them read as hide or shell; he approved them as they are."
+      "{\"id\": \"S20261223T034537Z-f80a\", \"at\": \"2026-12-23T03:45:37Z\", \"kind\": \"typed\", \"words\": \"approve nine slime animals\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\", \"art_and_look\"], \"about\": \"the nine slime animals are approved\", \"context\": \"He was approving new pictures sent to him that evening.\"}"
      ]
     }
    }

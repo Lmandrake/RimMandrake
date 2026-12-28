@@ -6,7 +6,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says "Rakata"; a Jawa, a Hutt or an Imperial clerk says "the Forsaken". All written text of the game follows this. [HIST:5-8]
 - "They were terraformers and mega builders." The ship is their technology. [HIST:13-15] [OWNER:13403]
-- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Last came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". [HISWORDS:4093]
+- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Then came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". Then the Assailant came and stopped the builders, and the great factory of the Forge went into standby, "and there it remains". [HISWORDS:4093]
+- The makers bored the Forge into the ring of mountains that the asteroid had raised, "where the mantle was already near" (his card of 2026-12-28; the words are the card's). [HISWORDS:4094]
 - They were often called "masters" and "makers", and the modern Empire "pales in comparison" with them (2026-12-28). [HISWORDS:4093]
 - "Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
@@ -18,10 +19,22 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - "The giant metal combat cockroaches are unlikely to have been used": a Rakatan machine of war is never an insect and never a body of soft round segments. [SAID:1828] [LOOK:9]
 - PROPOSED (the Conductor's reading of the five pictures; no words of his say it): a Rakatan ship is two or three long flat-sided slabs set round one sphere, with a lit band of windows round the sphere; a Rakatan building is chamfered bronze blocks with stepped edges, ribbed drums held in square frames, and a tall slit of cyan light in a six-sided block. The one round thing is a sphere or a drum, held inside straight slabs. [LOOK:17-21]
 
+## The three minds of the makers
+
+- Three minds of the makers are left, and a text that names one says which: Archon, the war mind of the Spire, and "another war mind in the War Lab of course... different yet again... let's not get confused on that" (2026-12-28). "The war mind" or "the military mind" alone is not enough. [HISWORDS:4098] [SAID:1359]
+
+| The mind | Where | What it is | Now |
+|---|---|---|---|
+| **Archon** | the Rust Cathedral | "the factory mind as yet unfinished", never a war mind; the masters did not trust it with the codes of the War Lab (`biome_rust_cathedral.md`) | awake; it alone gives access to the Spire |
+| **The war mind of the Spire** (his older word: the military mind) | the Spire, over the Forge | it put the factory in standby when the Assailant came; it holds the key of the War Lab and judges who asks for it (`the_story.md`) | awake and watching |
+| **The war mind of the War Lab** | the War Lab, under the Chill | another one, "different yet again"; nothing more is written of it | "literally frozen and sleeping at the moment" |
+
+- The war mind of the Spire is functional and has a "watchful eye", and only Archon can give access to the Spire. The one of the War Lab "is literally frozen and sleeping at the moment" (2026-12-28). [HISWORDS:4095] [HISWORDS:4098]
+
 ## The Assailant
 
 - The Assailant was "a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral)". It was never a weapon, a tool or a stock of the Rakata. [CONTAGION:28]
-- Its coming stopped the builders. The War Mind put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). `biome_the_forge.md` has the place. [HISWORDS:4093]
+- Its coming stopped the builders. The war mind of the Spire put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). That it could wake is "A fear, never an event" (his card of the same day). `biome_the_forge.md` has the place. [HISWORDS:4093] [HISWORDS:4097]
 - The red slime is not the original. It is "a mutated descendent of the Assailant". [CONTAGION:28]
 - No jar, vessel or vault of the original is left: "there are no jars of the original left here, or the world would be doomed right now." The one place that still holds the originals is the War Lab, frozen: "The War Lab is that jar writ large later in the story, not from here." [CONTAGION:28] [WORDS:55] [CANON:1622-1632]
 - What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]
