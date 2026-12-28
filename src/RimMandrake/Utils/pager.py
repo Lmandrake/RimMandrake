@@ -272,7 +272,9 @@ def pushover_verdict(status, body, err):
     if status is None:
         return False, None, "Pushover unreachable: %s" % err
     errs = j.get("errors") if isinstance(j, dict) else None
-    detail = "; ".join(str(x) for x in errs) if isinstance(errs, list) and errs else (err or "no receipt")
+    info = j.get("info") if isinstance(j, dict) else None   # "no active devices": a 200, status 1, no receipt
+    detail = "; ".join(str(x) for x in errs) if isinstance(errs, list) and errs else (
+        err or (str(info)[:200] if info else "no receipt"))
     if status == 200:
         return False, None, "Pushover answered 200 without status 1 and a receipt: %s" % detail
     return False, None, "Pushover refused the request (HTTP %s): %s" % (status, detail)

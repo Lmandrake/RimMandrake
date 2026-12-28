@@ -318,6 +318,15 @@ def t_four_outcomes_apart():
     check(out == P.DRY_RUN and "REPEAT" in rec["detail"], "a dry run of a repeat says it would not ring")
 
 
+def t_no_receipt_names_pushovers_info():
+    # 2026-12-28: a fatal drive page did not leave; Pushover said why in `info` and the cause read only "no receipt"
+    fresh()
+    f = Fake((200, json.dumps({"status": 1, "info": "no active devices to send message to.", "request": "r"}), None))
+    out, rec = hw(f)
+    check(out == P.COULD_NOT_SEND and "no active devices" in rec["detail"] and "no active devices" in clog(),
+          "a 200 with no receipt names Pushover's info in the verdict and the Conductor log: %s" % rec.get("detail"))
+
+
 def t_could_not_send_is_visible():
     fresh()
     f = Fake((None, "", "URLError: down"), (None, "", "URLError: down"))
@@ -452,6 +461,7 @@ def main():
     for t in (t_only_two_senders, t_refusal_is_logged, t_closed_class_list, t_fixed_template_text,
               t_emergency_priority, t_goal_must_be_stated, t_one_fault_pages_once, t_failed_send_stays_pending,
               t_four_outcomes_apart, t_could_not_send_is_visible, t_secrets_never_printed,
+              t_no_receipt_names_pushovers_info,
               t_torn_state_not_read_as_empty, t_page_survives_a_bad_pager_dir, t_check_credentials_rings_nothing):
         try:
             t()
