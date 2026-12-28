@@ -1,0 +1,3 @@
+A pipeline test whose child process door_reads.py cannot classify gets a blind read record, and a blind test runs at every pipeline landing and every refresh. One unknown child is enough: 'waypoint machine' (Lodestar's machine.py asks it for the machine's name) made selftest_seat_restart.py run 577 times in a week for 6.9 hours. When a test runs at landings that do not touch it, read its record's reason first (the unknown child's command) and classify that command in door_reads._reads_state_only, with a test for the arguments that must stay unknown.
+item: RIMMANDRAKE_RUN_WEEKLY_CRYSTALLIZE_2026W53
+home: design/specs/2026-11-26-door-reads/boundary.md
