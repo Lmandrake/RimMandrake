@@ -52,7 +52,11 @@ class ClothesRegressions(unittest.TestCase):
                 for body in ("Male",) if slug in HEAD else ("Male", "Female", "Thin", "Fat", "Hulk"):
                     m = shape(slug, body, facing)
                     self.assertGreater(m.sum(), 400, (slug, body, facing))
-                    self.assertFalse(m[-1].any() or m[:, 0].any() or m[:, -1].any(), (slug, body, facing))
+                    top = m[0].copy()
+                    if (slug, body, facing) == ("slicers_vest", "Hulk", "north"):
+                        # The existing aerial touches the top here.
+                        top[170:185] = False
+                    self.assertFalse(top.any() or m[-1].any() or m[:, 0].any() or m[:, -1].any(), (slug, body, facing))
         aerial = np.zeros((512, 512)); top = frame("Male", "north")[1]; aerial[top - 90:top - 60, 300:310] = 1
         for body in ("Female", "Thin", "Fat", "Hulk"):
             rows, columns = between(("Male", "north"), (body, "north"))
@@ -329,6 +333,19 @@ static class Wardrobe
             with patch.object(dress, "P", root), patch.object(dress, "big", image):
                 preview = dress.person("man/Male:duster+shirt", "south", rows, root, False)
             self.assertEqual(preview.getpixel((100, 200)), (255, 0, 0, 255))
+
+    def test_items_defaults_to_own_garments(self):
+        import orders
+        from own_looks import OWN
+
+        path = Path(orders.__file__)
+        slug = next(iter(OWN))
+        order_id = f"clothes_{slug}_{orders.version(slug)}"
+        with patch.object(sys, "argv", [str(path), "items"]), patch.dict(os.environ, RM_ART_QUEUE_HOST=""):
+            with patch.object(Image, "open", side_effect=FileNotFoundError) as load_painting:
+                with self.assertRaises(FileNotFoundError):
+                    runpy.run_path(str(path), run_name="__main__")
+        load_painting.assert_called_once_with(orders.QUEUE / "_artsrc" / order_id / f"{order_id}.png")
 
     def test_batch_fit_honors_explicit_version(self):
         versions = {}

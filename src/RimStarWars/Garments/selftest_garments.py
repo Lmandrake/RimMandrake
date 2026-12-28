@@ -24,7 +24,9 @@ def check(name, ok, detail=""):
     if not ok: fails.append(name)
 
 
-defs = {d.findtext("defName"): d for f in (HERE / "Defs/ThingDefs_Apparel").glob("*.xml") for d in ET.parse(f).getroot()}
+entries = [d for f in (HERE / "Defs/ThingDefs_Apparel").glob("*.xml") for d in ET.parse(f).getroot()]
+defs = {d.findtext("defName"): d for d in entries}
+check("each garment has a unique defName", len(defs) == len(entries))
 of = lambda d, tag: {li.text for li in d.find("apparel/" + tag)}
 layers, groups = ({n: of(d, t) for n, d in defs.items()} for t in ("layers", "bodyPartGroups"))
 table = set(re.findall(r"^\| [^|]+\| `(RSW_\w+)` \|", (HERE / "DESIGN.md").read_text(), re.M))

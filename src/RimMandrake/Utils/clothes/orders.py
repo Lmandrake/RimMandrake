@@ -210,7 +210,7 @@ def state(slugs, v):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("do", choices=("file", "items", "state", "prompt")); ap.add_argument("slug", nargs="*"); ap.add_argument("--v"); ap.add_argument("--priority", type=int, default=15)
-    a = ap.parse_args(); sl = a.slug or list(LOOKS); sl = list(OWN) if sl == ["own"] else sl
+    a = ap.parse_args(); sl = a.slug or list(OWN if a.do == "items" else LOOKS); sl = list(OWN) if sl == ["own"] else sl
     if a.do == "file": sys.exit(file(sl, a.v, a.priority))
     if a.do == "items": sys.exit(items(sl, a.v or "v1", a.priority))
     if a.do == "prompt": print("\n\n".join(prompt(s) for s in sl))
