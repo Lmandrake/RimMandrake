@@ -32,6 +32,7 @@
 - **A sea IS its floor:** give each sea one row in a table of biomes with the sea floor's minerals in that row. `RM_SeabedFloor_*` defs are internal plumbing, not biomes.
 - **What is true of `RM_Cauldron` is in `design/truestore/biome_cauldron.md`** (toxic pools in the terminator band; key in `_freeze_matrix.csv`: `poison_forest`).
 - Never ask the user about a biome's existence, home or sheet before reading the painted tiles file, its render report, `the_propane_lakes.md`, and `design/truestore/biome_cauldron.md`.
+- Enforcement: none, which page an agent reads before it asks is not visible to a program; `src/RimMandrake/Utils/truestore.py` puts the page of a biome in the brief of each job about it.
 
 ## Design process and biome/roster rulings
 
