@@ -58,7 +58,11 @@ def files():
     if not os.path.isfile(letters):
         bad.append("no letter def at %s" % letters)
     else:
-        for d in ET.parse(letters).getroot():
+        defs = ET.parse(letters).getroot()
+        ask = [d for d in defs.findall("LetterDef") if d.findtext("defName") == "RUT_CrewAsk"]
+        if len(ask) != 1 or ask[0].findtext("letterClass") != "RimMandrake.Utinni.Doctrine.ChoiceLetter_CrewAsk":
+            bad.append("RUT_CrewAsk must name RimMandrake.Utinni.Doctrine.ChoiceLetter_CrewAsk")
+        for d in defs:
             cls = (d.findtext("letterClass") or "").rsplit(".", 1)[-1]
             if not re.search(r"class %s\b" % re.escape(cls or "?"), gate):
                 bad.append("letter def %s names class %r, which the DLL does not have" % (d.findtext("defName"), cls))

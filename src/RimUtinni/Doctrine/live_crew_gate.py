@@ -11,13 +11,13 @@ itself is not played here. One scene saves the game, and the last one reads the 
 """
 import os
 import sys
+from uuid import uuid4
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "RimMandrake", "Utils"))
 import scene  # noqa: E402
 
 PROOF = "RimMandrake.Utinni.Doctrine.CrewGateProof"
-SAVE = "RUT_CrewGateProof"
 NO_STOCK = "off: nobody of this proof lives long enough to eat, and stocking the map took four minutes"
 SCENES = ["Setup", "Prisoner", "FreedSlave", "WandererAccepted", "FallenStranger", "WildMan", "QuestPeople", "QuestVisitor",
           "Droid", "Trade", "MadeIntoTheClan", "BabyGrows", "BackDoor", "SwitchOff"]
@@ -34,6 +34,7 @@ def call(session, method, args=""):
 
 def main(game):
     lines = []
+    save_name = "RUT_CrewGateProof_" + uuid4().hex
     with scene.open(game, needs={"map": "fresh:quicktest", "provision": NO_STOCK}) as s:
         lines += [call(s, m) for m in SCENES]
         for _ in range(8):  # the freed slave walks to the edge of the map, and may stop to eat or sleep on the way
@@ -43,9 +44,13 @@ def main(game):
                 break
         lines.append(left)
         lines.append(call(s, "BeforeSave"))
-        s.raw("rimworld/save_game", saveName=SAVE)
-    with scene.open(game, needs={"map": SAVE, "provision": NO_STOCK}) as s:
-        lines.append(call(s, "ReadSaved"))
+        saved = s.raw("rimworld/save_game", saveName=save_name)
+    if saved.get("success") is True:
+        with scene.open(game, needs={"map": save_name, "provision": NO_STOCK}) as s:
+            lines.append(call(s, "ReadSaved"))
+    else:
+        print("COULD NOT LOOK ReadSaved: %s" % (saved.get("message") or saved), flush=True)
+        lines.append(None)
     blind = [x for x in lines if not x]
     fails = [x for x in lines if x and not x.startswith("PASS ")]
     print("%d scenes: %d passed, %d failed, %d could not look" % (len(lines), len(lines) - len(blind) - len(fails), len(fails), len(blind)))

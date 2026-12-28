@@ -27,7 +27,7 @@ namespace RimMandrake.Utinni.Doctrine
                 prefix: nameof(QuestSignal_Prefix), finalizer: nameof(QuestSignal_Finalizer));
             Patch(harmony, "Pawn_GuestTracker.SetGuestStatus", AccessTools.Method(typeof(Pawn_GuestTracker), nameof(Pawn_GuestTracker.SetGuestStatus)),
                 prefix: nameof(SetGuestStatus_Prefix), finalizer: nameof(SetGuestStatus_Finalizer));
-            Patch(harmony, "Pawn.PreTraded", AccessTools.Method(typeof(Pawn), nameof(Pawn.PreTraded)), prefix: nameof(PreTraded_Prefix));
+            Patch(harmony, "Pawn.PreTraded", AccessTools.Method(typeof(Pawn), nameof(Pawn.PreTraded)), prefix: nameof(PreTraded_Prefix), finalizer: nameof(RestoreTradeStatus));
 
             // the gate
             Patch(harmony, "Pawn.SetFaction", AccessTools.Method(typeof(Pawn), nameof(Pawn.SetFaction)),
@@ -59,8 +59,10 @@ namespace RimMandrake.Utinni.Doctrine
                 postfix: nameof(ChildChoices_Postfix));
             Patch(harmony, "QuestGen.Generate", AccessTools.Method(typeof(QuestGen), nameof(QuestGen.Generate),
                 new[] { typeof(QuestScriptDef), typeof(Slate) }), postfix: nameof(QuestGenerated_Postfix));
-            Patch(harmony, "TradeSession.SetupWith", AccessTools.Method(typeof(TradeSession), nameof(TradeSession.SetupWith)),
-                prefix: nameof(SetupTrade_Prefix));
+            Patch(harmony, "TransferableUIUtility.DrawCaptiveTradeInfo", AccessTools.Method(typeof(TransferableUIUtility), nameof(TransferableUIUtility.DrawCaptiveTradeInfo)),
+                prefix: nameof(PreviewTrade_Prefix), finalizer: nameof(RestoreTradeStatus));
+            Patch(harmony, "Tradeable.InitPriceDataIfNeeded", AccessTools.Method(typeof(Tradeable), "InitPriceDataIfNeeded"),
+                prefix: nameof(PriceTrade_Prefix), finalizer: nameof(RestoreTradeStatus));
         }
 
         private static void Patch(Harmony harmony, string what, MethodBase target, string prefix = null, string postfix = null, string finalizer = null)
@@ -235,21 +237,33 @@ namespace RimMandrake.Utinni.Doctrine
 
         // ---- trade ----------------------------------------------------------------------------------------------
 
-        public static void SetupTrade_Prefix(ITrader newTrader)
+        public static void PreviewTrade_Prefix(Transferable trad, out (Pawn_GuestTracker guest, JoinStatus original) __state)
         {
-            if (newTrader == null || !CrewGate.Holds) return;
-            foreach (Thing good in newTrader.Goods.ToList())
-                if (good is Pawn pawn) SoldAsSlave(pawn);
+            __state = OverrideTradeStatus((trad as Tradeable)?.FirstThingTrader as Pawn);
         }
 
-        public static void PreTraded_Prefix(Pawn __instance, TradeAction action)
+        public static void PriceTrade_Prefix(Tradeable __instance, out (Pawn_GuestTracker guest, JoinStatus original) __state)
         {
-            if (action == TradeAction.PlayerBuys) SoldAsSlave(__instance);
+            __state = OverrideTradeStatus(__instance.FirstThingTrader as Pawn);
         }
 
-        private static void SoldAsSlave(Pawn pawn)
+        public static void PreTraded_Prefix(Pawn __instance, TradeAction action, out (Pawn_GuestTracker guest, JoinStatus original) __state)
         {
-            if (CrewGate.IsPerson(pawn) && !CrewGate.MayBeCrew(pawn, forGood: true)) pawn.guest.joinStatus = JoinStatus.JoinAsSlave;
+            __state = action == TradeAction.PlayerBuys ? OverrideTradeStatus(__instance) : default;
+        }
+
+        private static (Pawn_GuestTracker guest, JoinStatus original) OverrideTradeStatus(Pawn pawn)
+        {
+            if (!CrewGate.Holds || !CrewGate.IsPerson(pawn) || CrewGate.MayBeCrew(pawn, forGood: true)
+                || pawn.guest.joinStatus == JoinStatus.JoinAsSlave) return default;
+            JoinStatus original = pawn.guest.joinStatus;
+            pawn.guest.joinStatus = JoinStatus.JoinAsSlave;
+            return (pawn.guest, original);
+        }
+
+        public static void RestoreTradeStatus((Pawn_GuestTracker guest, JoinStatus original) __state)
+        {
+            if (__state.guest != null) __state.guest.joinStatus = __state.original;
         }
 
         // ---- the words ------------------------------------------------------------------------------------------

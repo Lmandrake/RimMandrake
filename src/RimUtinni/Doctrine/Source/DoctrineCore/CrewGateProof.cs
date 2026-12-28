@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.QuestGen;
@@ -128,13 +130,16 @@ namespace RimMandrake.Utinni.Doctrine
                 Want(p.IsPrisonerOfColony && p.Faction != Clan, "a recruited prisoner stays a prisoner");
                 Want(p.guest.ExclusiveInteractionMode == PrisonerInteractionModeDefOf.MaintainOnly, "the wardens stop recruiting");
                 read.Add("shows: " + LastMessage());
-                var allowed = new List<string>();
-                foreach (PrisonerInteractionModeDef mode in DefDatabase<PrisonerInteractionModeDef>.AllDefs)
-                {
-                    bool shown = true;
-                    CrewGatePatches.CanUseMode_Postfix(p, mode, ref shown);
-                    if (shown) allowed.Add(mode.defName);
-                }
+                MethodInfo filter = PrisonerTabFilter();
+                Want(FilterHasCrewGate(filter), "the prisoner tab's actual filter has the gate patch");
+                var tab = new ITab_Pawn_Prisoner();
+                object filterOwner = filter.DeclaringType == typeof(ITab_Pawn_Visitor)
+                    ? (object)tab : Activator.CreateInstance(filter.DeclaringType, nonPublic: true);
+                AccessTools.Field(filter.DeclaringType, "<>4__this")?.SetValue(filterOwner, tab);
+                AccessTools.Field(typeof(Pawn_GuestTracker), "recruitable").SetValue(p.guest, true);
+                List<string> allowed = DefDatabase<PrisonerInteractionModeDef>.AllDefs
+                    .Where(mode => (bool)filter.Invoke(filterOwner, new object[] { p, mode }))
+                    .Select(mode => mode.defName).ToList();
                 Want(!allowed.Contains("AttemptRecruit") && !allowed.Contains("ReduceResistance") && allowed.Contains("Release") && allowed.Contains("Enslave"),
                     "the prisoner tab offers " + string.Join(",", allowed));
                 Want(GenGuest.TryEnslavePrisoner(Warden(), p) && IsClanSlave(p), "the prisoner can be enslaved");
@@ -143,6 +148,26 @@ namespace RimMandrake.Utinni.Doctrine
                 InteractionWorker_RecruitAttempt.DoRecruit(Warden(), jawa);
                 Want(IsCrew(jawa), "a Jawa prisoner is recruited");
             });
+        }
+
+        // Follow the delegates DoPrisonerTab actually passes to its mode queries.
+        private static MethodInfo PrisonerTabFilter()
+        {
+            MethodInfo tab = AccessTools.Method(typeof(ITab_Pawn_Visitor), "DoPrisonerTab");
+            return PatchProcessor.GetOriginalInstructions(tab)
+                .Where(i => i.opcode == OpCodes.Ldftn)
+                .Select(i => i.operand).OfType<MethodInfo>()
+                .Where(m => m.ReturnType == typeof(bool))
+                .SelectMany(m => PatchProcessor.GetOriginalInstructions(m))
+                .Select(i => i.operand).OfType<MethodInfo>()
+                .Where(m => m.Name.Contains("CanUsePrisonerInteractionMode"))
+                .Distinct().Single();
+        }
+
+        private static bool FilterHasCrewGate(MethodInfo filter)
+        {
+            MethodInfo postfix = AccessTools.Method(typeof(CrewGatePatches), nameof(CrewGatePatches.CanUseMode_Postfix));
+            return Harmony.GetPatchInfo(filter)?.Postfixes.Any(p => p.PatchMethod == postfix) == true;
         }
 
         public static string FreedSlave()
@@ -405,7 +430,7 @@ namespace RimMandrake.Utinni.Doctrine
         {
             return Do("switch_off", () =>
             {
-                DoctrineMod.Settings.onlyJawasAreCrew = false;
+                CrewGate.SetEnabled(false);
                 try
                 {
                     Pawn p = Make(Stranger);
@@ -414,12 +439,11 @@ namespace RimMandrake.Utinni.Doctrine
                     Want(IsCrew(p), "switch off: a prisoner is recruited as in the base game");
                     Pawn q = Rescued(Stranger);
                     Want(IsCrew(q) && LettersAbout(q).Count == 1, "switch off: a healed stranger joins, with the base game's letter");
-                    Gate.Sweep();
-                    DoctrineMod.Settings.onlyJawasAreCrew = true;
+                    CrewGate.SetEnabled(true);
                     Gate.Sweep();
                     Want(IsCrew(p) && IsCrew(q), "switch on again: who joined meanwhile stays crew");
                 }
-                finally { DoctrineMod.Settings.onlyJawasAreCrew = true; }
+                finally { if (!DoctrineMod.Settings.onlyJawasAreCrew) CrewGate.SetEnabled(true); }
             });
         }
 

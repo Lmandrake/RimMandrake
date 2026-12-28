@@ -51,6 +51,7 @@ internal static class Program
         // babies: no crew and no slave until they grow
         var baby = new CrewPerson { isPerson = true, isBaby = true };
         Eq(CrewAnswer.Allow, CrewRule.Join(true, baby, CrewRoute.Other, false, true), "a baby is taken in");
+        Eq(CrewAnswer.Allow, CrewRule.JoinForGood(true, baby, CrewRoute.Quest, false, true), "a quest can hand over a baby without making it a slave");
         Eq(false, CrewRule.MayBeCrew(true, Wookiee()), "the same child, grown, is no crew");
 
         // people that the game makes straight into the clan

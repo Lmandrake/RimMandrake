@@ -62,7 +62,9 @@ namespace RimMandrake.Utinni.Doctrine
         {
             var list = new Listing_Standard();
             list.Begin(inRect);
-            list.CheckboxLabeled("RUT_Doctrine_Crew_Switch".Translate(), ref Settings.onlyJawasAreCrew, "RUT_Doctrine_Crew_Switch_Desc".Translate());
+            bool enabled = Settings.onlyJawasAreCrew;
+            list.CheckboxLabeled("RUT_Doctrine_Crew_Switch".Translate(), ref enabled, "RUT_Doctrine_Crew_Switch_Desc".Translate());
+            if (enabled != Settings.onlyJawasAreCrew) CrewGate.SetEnabled(enabled);
             list.Label(CrewStateText());
             list.GapLine();
             list.CheckboxLabeled("RUT_Doctrine_OilWorksFoundNotBuilt".Translate(), ref Settings.oilWorksFoundNotBuilt,

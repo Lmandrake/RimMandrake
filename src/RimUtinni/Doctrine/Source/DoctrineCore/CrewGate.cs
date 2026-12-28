@@ -84,6 +84,15 @@ namespace RimMandrake.Utinni.Doctrine
 
         public static bool Holds => State == CrewRuleState.Holds;
 
+        public static void SetEnabled(bool enabled)
+        {
+            DoctrineMod.Settings.onlyJawasAreCrew = enabled;
+            CrewGate gate = Instance;
+            if (gate == null) return;
+            gate.crewIsCounted = false;
+            if (Holds) gate.CountCrew();
+        }
+
         private static XenotypeDef JawaDef => DefDatabase<XenotypeDef>.GetNamedSilentFail(ClanPeople);
 
         private static bool IsCampaign(Scenario active)
