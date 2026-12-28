@@ -49,9 +49,17 @@ def t_a_row_the_sender_does_not_declare_is_sent():
     p = store("undeclared")
     want = stored(p, NAME)
     other_want = stored(p, OTHER)
+    future_name = "future_lane.admission"
+    future_value = {"accounts": ["one", "two"]}
+    with C.txn(p) as conn:
+        conn.execute("INSERT INTO settings (name, value, rev, act) "
+                     "SELECT ?, ?, rev, act FROM settings WHERE name = ?",
+                     (future_name, json.dumps(future_value), NAME))
     older = {k: v for k, v in S.DECLARATIONS.items() if k != NAME}
     with patch.dict(S.DECLARATIONS, older, clear=True):
         doc = SNAP.build(p=p)
+    check(doc["settings"].get(future_name) == future_value,
+          "an undeclared namespace reaches the copy as stored", doc["settings"].get(future_name))
     got = doc["settings"].get(NAME, "ABSENT")
     check(got == want, "a row whose declaration the sender's code lacks reaches the copy as stored", got)
     check(SNAP.snapshot_settings([NAME], doc=doc) == {NAME: want},

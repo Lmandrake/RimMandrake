@@ -210,7 +210,8 @@ def t_a_declared_hostile_is_excused_and_nothing_else():
     check("a declared hostile excuses only itself: an undeclared one beside it is SITE",
           row["verdict"] == "UNMEASURED" and row.get("class") == "SITE" and any("Mech_Lancer9" in b for b in row["site"]["breaches"]),
           row["site"])
-    check("a declaration with no why is refused", SW.check_declared([{"kind": "hostile", "why": "needed"}]) != []
+    check("a declaration with no why is refused", SW.check_declared([{"kind": "hostile", "def": "Mech_Cyclops"}]) != []
+          and SW.check_declared([{"kind": "hostile", "why": "needed"}]) != []
           and SW.check_declared([{"kind": "goblin", "why": "a goblin is needed here"}]) != [])
 
 

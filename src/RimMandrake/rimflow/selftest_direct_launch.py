@@ -207,14 +207,12 @@ def t_a_second_launch_of_an_open_job_uses_its_line():
 
 
 
-def t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run():
+def t_a_direct_retry_refuses_while_the_line_has_a_live_run():
     import run_host
 
     it = model.Item(LINE_ID, 0)
     it.title, it.kind, it.state = "fix the smoke sign", "direct", "proposed"
     it.direct = ("2026-12-28T08:20:38Z", it.title, "mine", None)
-    unit = "rm-detached-bench-remote-smoke-1800000010"
-    DH.write_record({"unit": unit, "item": LINE_ID, "host": "SteveDesktop", "at": T0, "status": "running"})
     utils = os.path.join(CLONE, "src", "RimMandrake", "Utils")
     os.makedirs(utils, exist_ok=True)
     open(os.path.join(utils, "claude_bounded.sh"), "a").close()
@@ -229,6 +227,8 @@ def t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run():
         if argv[:2] == ["git", "grep"]:
             needle = argv[argv.index("-e") + 1]
             return R(0, filed) if needle in filed else R(1)
+        if argv[:3] == ["systemctl", "--user", "show"]:
+            return R(0, "active")
         if argv[0] == "systemd-run":
             starts.append(argv)
         return R()
@@ -236,18 +236,27 @@ def t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run():
     def launch(*a, **kw):
         return real_launch(*a, now=T0 + 11, runner=run, known={LINE_ID}, **kw)
 
-    try:
-        with patch.object(run_host, "remote_status", return_value=("running", None)):
-            rc, out, calls, _ = _main(
-                BASE + ["--direct", it.title, "--clone", CLONE, "--skip-launch-checks", "offline fixture"],
-                items=lambda: {it.id: it}, launcher=launch,
-            )
-    finally:
-        os.unlink(DH.record_path(unit))
-
-    check(rc == 2 and DH.ONE_RUN in out and unit in out and LINE_ID in out and not calls and not starts,
-          "a direct retry meets the live remote run and writes no ledger event or unit start",
-          (rc, calls, len(starts), out[-300:]))
+    for host in (None, "SteveDesktop"):
+        label = "remote" if host else "local"
+        unit = "rm-detached-bench-%s-smoke-1800000010" % label
+        dest = os.path.join(TMP, LINE_ID + ".det")
+        DH.write_record({"unit": unit, "item": LINE_ID, "host": host, "clone": dest if not host else None,
+                         "at": T0, "status": "running"})
+        starts.clear()
+        args = BASE + ["--direct", it.title, "--skip-launch-checks", "offline fixture"]
+        if host:
+            args += ["--clone", CLONE]
+        try:
+            with patch.object(run_host, "remote_status", return_value=("running", None)), \
+                    patch.object(DH, "clone_dest", return_value=dest), \
+                    patch.object(DH, "take_clone", return_value=(CLONE, "fixture")):
+                rc, out, calls, _ = _main(args, items=lambda: {it.id: it}, launcher=launch)
+        finally:
+            os.unlink(DH.record_path(unit))
+        reason = DH.ONE_RUN if host else "refused: clone"
+        check(rc == 2 and reason in out and unit in out and LINE_ID in out and not calls and not starts,
+              "a direct retry meets the live %s run and writes no ledger event or unit start" % label,
+              (rc, calls, len(starts), out[-300:]))
 
 
 def t_a_worker_never_launches_it_opens_an_open_line():
@@ -374,7 +383,7 @@ def main():
         t_the_conductor_opens_a_mine_line_and_launches_it,
         t_an_id_or_a_filed_ticket_is_taken,
         t_a_second_launch_of_an_open_job_uses_its_line,
-        t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run,
+        t_a_direct_retry_refuses_while_the_line_has_a_live_run,
         t_a_worker_never_launches_it_opens_an_open_line,
         t_the_wording_check_prints_notes_only_on_a_direct_line,
         t_a_failed_open_starts_nothing,

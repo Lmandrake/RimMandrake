@@ -284,7 +284,8 @@ def t_overlay_imports_grep_reads_only_python_callers():
         callee = "src/RimMandrake/rimflow/callee.py"
         # Without literal pathspecs this caller also selects the excluded selftest below.
         caller = "src/RimMandrake/rimflow/self[t]est_unused.py"
-        ignored = ["src/RimMandrake/rimflow/asset.bin", "src/RimMandrake/rimflow/selftest_unused.py"]
+        ignored = ["src/RimMandrake/rimflow/asset.bin", "src/RimMandrake/rimflow/selftest_unused.py",
+                   "src/RimMandrake/ExampleMod/Defs/Asset.xml"]
         head = land({callee: "stable = 1\n", caller: "from callee import missing\n",
                      **{"src/RimMandrake/rimflow/unused_%d.py" % n: "pass\n" for n in range(1200)},
                      **{p: "from callee import decoy\n" for p in ignored}}, "import search fixture")

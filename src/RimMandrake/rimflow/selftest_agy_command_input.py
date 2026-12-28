@@ -147,8 +147,17 @@ def remote_scripts(tmp):
     for name, script in zip(("picture_judge over ssh", "fresh_read_gemini over ssh"), seen):
         check("%s: the script sets the variables on the agy call" % name, want + " agy " in script, script)
     check("remote doors: two scripts were read", len(seen) == 2, seen)
+    def repair_runner(argv, **kw):
+        seen.append(argv[-1])
+        reply = ok_reply(argv).stdout
+        return subprocess.CompletedProcess(
+            argv, 0, stdout=f"===REPLY===\n{reply}\n===ERR===\n===RC 0===\n===PATCH===\n", stderr="")
+    with patch.object(FG, "agy_clone", return_value=clone), patch.object(FG, "agy_host", return_value="u@h"), \
+            patch.object(FG.beside, "repair_prompt", return_value="repair the fixture"):
+        FG.patch_back(tmp, tmp / "store", {"session": "fixture", "reader": {"model": "gemini-4-neon-high"}},
+                      {}, "a" * 40, None, runner=repair_runner)
     check("fresh_read_gemini repair over ssh: the script sets the variables on the agy call",
-          "%(env)s agy " in FG.REMOTE_REPAIR)
+          len(seen) == 3 and want + " agy " in seen[-1], seen[-1])
     # the assignment that the remote shell runs, run by a real shell in front of a program that starts a command
     for shell in SHELLS:
         probe = "%s %s -c %s" % (want, shlex.quote(sys.executable), shlex.quote(

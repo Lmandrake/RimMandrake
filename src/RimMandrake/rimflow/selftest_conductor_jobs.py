@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -112,10 +113,16 @@ def t_an_owned_clone_returns_with_its_work_saved():
             (clone / "tracked").unlink()
             binary = b"\x00\x01untracked"
             (clone / "new").write_bytes(binary)
+            (clone / ".git/info/exclude").write_text("ignored.bin\n")
+            ignored = b"\x00work ignored by git"
+            (clone / "ignored.bin").write_bytes(ignored)
+            assert git(clone, "check-ignore", "ignored.bin") == "ignored.bin"
             returned = run_job(runner, job, clone)["clone_return"]
             assert returned["status"] == "freed" and not clone.exists(), returned
             bundle = Path(returned["bundle"])
             assert "staged only" in (bundle / "index.patch").read_text()
+            with tarfile.open(bundle / "ignored.tar") as archive:
+                assert archive.extractfile("ignored.bin").read() == ignored
             recovered = remote.parent / "recovered"
             git(remote.parent, "clone", str(remote), str(recovered))
             git(recovered, "fetch", str(bundle / "commits.bundle"), "HEAD")

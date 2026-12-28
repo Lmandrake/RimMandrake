@@ -855,7 +855,8 @@ def t_hooks_keep_their_own_glob_pathspecs(a, b):
     globs `*.html`), or the guard silently sees nothing and passes."""
     hooks = os.path.join(os.path.dirname(a), "hooks")
     for h in ("pre-commit", "pre-push"):
-        write(hooks, h, "#!/bin/sh\ntest -n \"$(git ls-files -- '*.txt')\" || { echo GLOB_BLIND >&2; exit 1; }\n")
+        write(hooks, h, "#!/bin/sh\ntest -n \"$(git ls-files -- '*.txt')\" || { echo GLOB_BLIND >&2; exit 1; }\n"
+              f'printf "%s\\n" "{h}" > "$0.ran"\n')
         os.chmod(os.path.join(hooks, h), 0o755)
     sh(a, "config", "core.hooksPath", hooks)
     write(a, "h.txt", "mine\n")
@@ -865,6 +866,8 @@ def t_hooks_keep_their_own_glob_pathspecs(a, b):
     finally:
         P.MAX_TRIES = old_tries
     assert sha == sh(a, "rev-parse", "origin/main")
+    for h in ("pre-commit", "pre-push"):
+        assert open(os.path.join(hooks, h + ".ran")).read().strip() == h
 
 
 def t_hook_refusal_stops_at_once_with_its_reason(a, b):

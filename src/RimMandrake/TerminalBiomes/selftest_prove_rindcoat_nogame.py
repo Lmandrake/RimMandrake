@@ -50,7 +50,7 @@ for reply in ({"success": True, "status": "no_game"}, {"success": False}, None):
         rc = P.main(["--max-seconds", "600"])
     text = out.getvalue()
     check("no game (%r) -> exit 2, 'UNMEASURED: no game loaded', nothing staged" % (reply,),
-          rc == 2 and "UNMEASURED: no game loaded" in text and "setup" not in calls and "run" not in calls
+          rc == 2 and "UNMEASURED: no game loaded" in text and calls == ["rimworld/get_game_info"]
           and "KeyError" not in text and "bridge: 'ticksGame'" not in text)
 
 # the lane stages the game the proof needs: RINDCOAT's live_proofs file carries the --game site line, accepted by the lane
