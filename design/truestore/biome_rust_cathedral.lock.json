@@ -31,7 +31,7 @@
    "statement": "The user's line for it: \"A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper.\" [DESIGN:41-42]",
    "sources": {
     "DESIGN:41-42": {
-     "file": "design/concepts/RustCathedral/design.md",
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
      "text": [
       "> *\"A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper.\"*",
       "> (owner, by card, 2026-10-20)"
@@ -88,7 +88,7 @@
    "statement": "Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]",
    "sources": {
     "DESIGN:46-47": {
-     "file": "design/concepts/RustCathedral/design.md",
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
      "text": [
       "> *\"Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory",
       "> complexes, which have now ground to a rusty halt.\"* (owner, 2026-08-15)"
@@ -109,9 +109,87 @@
    "statement": "It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]",
    "sources": {
     "DESIGN:55": {
-     "file": "design/concepts/RustCathedral/design.md",
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
      "text": [
       "It is *\"not a place that contains metal. It is built of it — the whole map is the reward\"* (owner, 2026-08-15),"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is \"a complex, almost circuit-board maze of walls, structures and designs that scream of meaningful complexity and intention\" (his words). [HISWORDS:23]",
+   "sources": {
+    "HISWORDS:23": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:RustCathedral/WORDS:11.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"a complex, almost circuit-board maze of walls, structures and designs that scream of meaningful complexity and intention\", \"subjects\": [\"biome_rust_cathedral\", \"art_and_look\"], \"about\": \"the Cathedral is a circuit-board maze that screams of intention\", \"context\": \"He was speaking of the maze of the Rust Cathedral.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no cover from orbit: the sky is empty and white, and only the walls break a line of sight. There is nothing to eat that the crew did not bring. Almost nothing can be rendered into fuel, so fuel is bought from the Free Droid Enclaves. [DESIGN:95-101] [DESIGN:298-309]",
+   "sources": {
+    "DESIGN:95-101": {
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
+     "text": [
+      "nothing past about a month. In practice less, for reasons that are the place's own: there is nothing to eat that",
+      "the crew did not bring, the noon is hard on people and hull alike, and the hum keeps its own account of how the",
+      "crew behaves.",
+      "",
+      "**What cover this place gives, and which kind (same card: canopy, steam and fog slow the search by one step).**",
+      "**None from orbit.** *\"The whitest, emptiest sky on the planet over the fullest ground.\"* No canopy, no steam, no",
+      "fog, no dark. On the ground the maze's walls break sight lines, so a probe or spotter has to come round a corner"
+     ]
+    },
+    "DESIGN:298-309": {
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
+     "text": [
+      "",
+      "**Fuel: the thin slow route, and buying from the Enclaves.** (Owner's ruling of 2026-11-18: *\"Every biome has a",
+      "fuel source, but for most its the hideously slow route of rendering biomass into chemfuel. Uselessly slow, only",
+      "for emergencies. A few biomes have richer sources. You can also buy it\"*.) Here there is almost no biomass to",
+      "render: no plants at all, a handful of animals, the eels. So the slow route is thinner here than anywhere, and",
+      "buying is the real route. This design does not invent a source (`Answered on 2026-11-19` 1). One lead exists in",
+      "the sources: a measured note",
+      "of 2026-08-19 found that the game's own ancient chemfuel refinery landmark is allowed on the donor biome this one",
+      "was made from. Whether it can occur on our definition is `UNMEASURED`. A dead refinery on a factory plateau would",
+      "be the least invented fuel there could be. A crew arrives with most of the fuel it means to leave on.",
+      "Buying: the Enclaves deal on standing, so standing with the droids is worth fuel; the Junkers have no trader caravans at all (*\"a loot source, not a",
+      "market\"*), so their truce yard is for one work order and not a shop. Fuel is bought from the Enclaves; how"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The river that the map calls Rustwave flows out of the Scald, runs through the city as its coolant canals, and is a river again below the plate, where the Jawa will not drink it. \"But it is a river\" (his words of 2026-09-10). [HISWORDS:758] [SHEET:247-252]",
+   "sources": {
+    "HISWORDS:758": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-10T16:22:51Z@6961:ownerSaid\", \"at\": \"2026-09-10T16:22:51Z\", \"kind\": \"ledger\", \"words\": \"We did brief you with a coolant leak flowing into the scald. That has been retired. Rather the scald occurred and was built into the cathedral as a coolant access after the collapse of their civilization, while it still had some ability to modify and repair itself. An adaptation. But it is a river.\", \"subjects\": [\"biome_the_scald\", \"biome_rust_cathedral\", \"deep_history\"], \"about\": \"the Rust Cathedral took the Scald as coolant; it is a river\", \"ticket\": \"RUST_CATHEDRAL_SCALD_HISTORY_1\"}"
+     ]
+    },
+    "SHEET:247-252": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **Rustwave (R03) is a captured river.** A natural outflow of the perched",
+      "  Scald (`data/river_ledger.md` rulings 1 and 3) that the Cathedral",
+      "  **captured and re-cut into its coolant canals — part river, part",
+      "  aqueduct.** Upstream of the plate it is water; through the eight canal",
+      "  tiles it is the machine's (coolant, eels, the hum — ruled); below the plate",
+      "  it is a river again that the Jawa will not drink. The eels' closed loop (§4)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "High above it hangs a station on repulsorlifts with a tapering tower under it, \"an old research station turned into a cargo redistribution center\". The Empire has taken it over. An armed ship there can shoot at whoever leaves the planet, but it cannot enter the air, so the Utinni stays out of its reach (his words of 2026-09-02). [HISWORDS:606]",
+   "sources": {
+    "HISWORDS:606": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/proposals/skyhook_deep_design.md:6.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Skyhooks in this context can no longer be traditional space elevator type geostationary objects due to the tidally locked nature. So instead these are going to have to be very high altitude stations with a tapering tower beneath them, Bespin style technology using repulsorlifts. This one should likely actually be over the Rust Cathedral, an old research station turned into a cargo redistribution center. High above the scorching temperature, the rare gases emitted from the planet are being harvested industrially. But the stations automated manufacturing has been taken over by the Empire. Each one has a ship handed upon it with weapons capable of shooting anyone leaving the planet or approaching. They cannot go into the atmosphere either, hence why the Utinni remains outside their attack range.\", \"subjects\": [\"the_world\", \"factions\", \"the_ship\", \"technology_and_arms\", \"biome_rust_cathedral\"], \"about\": \"the skyhook is a high repulsor station the Empire has taken\"}"
      ]
     }
    }
@@ -220,6 +298,23 @@
    }
   },
   {
+   "statement": "A thin layer of rust powder gathers on the ground, and its depth differs from map to map (his words of 2026-12-24). The power cells are \"dead but still a little warm at the bottom\", which hints at what still works in them. [HISWORDS:3718] [HISWORDS:3711]",
+   "sources": {
+    "HISWORDS:3718": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T183335Z-dbca\", \"at\": \"2026-12-24T18:33:35Z\", \"kind\": \"typed\", \"words\": \"I like the blowing rust moving as the wind, but I don't see any actual thin-layer rust powder accumulating as per the moving dunes mod. I'd like some of that please, varying in its depth per map.\", \"subjects\": [\"biome_rust_cathedral\", \"weather_and_moving_sand\"], \"about\": \"thin rust powder should pile up, in varying depth\"}"
+     ]
+    },
+    "HISWORDS:3711": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T181935Z-b488\", \"at\": \"2026-12-24T18:19:35Z\", \"kind\": \"typed\", \"words\": \"Power cells that are dead but still a little warm at the bottom. NICE TOUCH. Hints at residual functionality, hints at what they used to do, excellent! I love that you made the bronze wall extremely tough. We should come up with something better than Bronze Wall, though. This is Star Wars (or an alternate similar setting), so Bronzium or something akin (check cannon to see if that's already a thing please). Something that says \\\"you can't readily build this out of steel, ok?\\\" (still walking)\", \"subjects\": [\"biome_rust_cathedral\", \"technology_and_arms\"], \"about\": \"Rust Cathedral: warm dead power cells; Bronze Wall needs a better name\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The still sump looks like liquid and acts like liquid; its crust is crusty, not slimy. [WALK:17] [WALK:23]",
    "sources": {
     "WALK:17": {
@@ -323,6 +418,32 @@
    }
   },
   {
+   "statement": "It is the holy city of the free droids: eight of their twelve enclaves stand on it, and only No Master kept a road out. No organic people lives there. [SHEET:143-144] [SHEET:166] [SHEET:386-388]",
+   "sources": {
+    "SHEET:143-144": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- Eight of the twelve Free Droid enclaves stand on Cathedral ground; it is",
+      "  their holy city, and \"remote from organics\" is what its remoteness means."
+     ]
+    },
+    "SHEET:166": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "4. 🔴 **No organic settlement or faction presence but road traffic** — the"
+     ]
+    },
+    "SHEET:386-388": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **The enclave holy city** — eight of twelve seats (*Cell Seven, No Master,",
+      "  Vent Forty, Vent Twelve, The Cracking Yard, No Owner, Second Speaker* and",
+      "  kin); only *No Master* kept a road out."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The recent offerings of the droids look \"more like Star Wars-level tech that's rusted rather than ancient stuff\" (his words of 2026-12-24). [HISWORDS:3715]",
    "sources": {
     "HISWORDS:3715": {
@@ -348,7 +469,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]",
    "sources": {
     "DESIGN:49-53": {
-     "file": "design/concepts/RustCathedral/design.md",
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
      "text": [
       "*\"A metal country.\"* A dead-flat plateau of deck plate at the foot of the eternal noon, cut by *\"a complex, almost",
       "circuit-board maze of walls, structures and designs that scream of meaningful complexity and intention\"* (owner),",
@@ -358,7 +479,7 @@
      ]
     },
     "DESIGN:56-62": {
-     "file": "design/concepts/RustCathedral/design.md",
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
      "text": [
       "so *\"the only thing regulating the reward is how hard it is to survive standing on it.\"* The ground is saturated",
       "with old industrial poison as well as heat: *\"the droids are immune to the heat and the poison, which is exactly",
@@ -411,9 +532,9 @@
    }
   },
   {
-   "statement": "Orichalc acts and heals only inside the field of special emitters. The sentence in the older notes that living orichalc \"still mends itself\" is void where no emitter stands. [WARWORDS:82]",
+   "statement": "Orichalc, living orichalc too, acts and heals only inside the field of special emitters. Where no emitter stands it does not mend itself. [WARWORDS:86]",
    "sources": {
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -422,17 +543,17 @@
    }
   },
   {
-   "statement": "The older lore: the metal was smart metal, which assembled itself through flowing micromachines, \"the technology long defunct\"; the city lost it and went on \"assembling itself the slow way\", with its machines as hands. [SHEET:193-194] [SHEET:259-260]",
+   "statement": "The metal was made to assemble itself through flowing micromachines, \"the technology long defunct\". The city has lost that, and it goes on \"assembling itself the slow way\", with its machines as hands. [SHEET:193-194] [SHEET:259-260]",
    "sources": {
     "SHEET:193-194": {
-     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
      "text": [
       "- **The metal was smart metal** — self-assembling through flowing",
       "  micromachines, the technology long defunct. The whole Cathedral was a"
      ]
     },
     "SHEET:259-260": {
-     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
      "text": [
       "  walls, stacks and channels with Sentinels as hands — a self-assembling",
       "  factory that lost its smart metal and kept assembling itself the slow way."
@@ -444,7 +565,7 @@
    "statement": "OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal, unlike the scrap of the city, is not dead metal. [SHEET:193-194] [LIVE:55]",
    "sources": {
     "SHEET:193-194": {
-     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
      "text": [
       "- **The metal was smart metal** — self-assembling through flowing",
       "  micromachines, the technology long defunct. The whole Cathedral was a"
@@ -459,9 +580,9 @@
    }
   },
   {
-   "statement": "A bar of orichalc from a wreck elsewhere would not anger the hum: \"its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit.\" So no such bar is built. [WARWORDS:82]",
+   "statement": "A bar of orichalc from a wreck elsewhere would not anger the hum: \"its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit.\" So no such bar is built. [WARWORDS:86]",
    "sources": {
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -505,6 +626,31 @@
    }
   },
   {
+   "statement": "The bolts are tiny droid mechanisms, left from the technology that built the Cathedral. Their dances follow the mood of the mind. No text of the game says so. [SHEET:117-123] [SHEET:157-159]",
+   "sources": {
+    "SHEET:117-123": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- ⭐ **The living bolts** (owner) — component-looking creatures the player",
+      "  tries to pick up and simply move out of the way; they move in **complex,",
+      "  strange, dance-like patterns for no reason**, baffling everyone — and",
+      "  **their little dances resonate with the mood of the greater mind**, a nod",
+      "  toward how great it actually is. (§GM: they are teeny-tiny droid",
+      "  mechanisms left from the auto-growing technology the Cathedral once owned",
+      "  to build itself — now left simply to drift in its thoughts, endlessly.)"
+     ]
+    },
+    "SHEET:157-159": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "1. 🔴 **No §GM truth in player-facing text** — the mind's nature, the smart",
+      "   metal, the plasma fountain, the bolts' origin, the eels' meaning: plot",
+      "   only, gate-kept."
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"living bolts tend to gravitate around what they don't like.\" So a crew can read from the bolts what offends the place. A bolt that stays on the ship is an ear of the Cathedral (`the_ship.md`, \"What marks the ship\"). [OWNER:7358]",
    "sources": {
     "OWNER:7358": {
@@ -529,6 +675,136 @@
      "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
      "text": [
       "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It has escaped the abandoned mines to this place. Its drill is worn. To repair it is \"a MAJOR pain\": the drill comes off, goes to the Junkers, and comes back with other unusual parts. A crew that keeps the droid has one that mines wherever it is told. A crew that leaves it free earns major favour elsewhere, and it will not mine the Cathedral for them (his words of 2026-10-02). [HISWORDS:1429] [HISWORDS:1432]",
+   "sources": {
+    "HISWORDS:1429": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1790960561263316118:ownerSaid\", \"at\": \"2026-10-02T17:02:41Z\", \"kind\": \"ledger\", \"words\": \"1: A massive mining droid, more like a digging tank with drill and scoop, having escaped the abandoned mines to this place. Not very intelligent but ridiculously armored and strong. Fortunately it is also peaceful. Needs a plot hook (feel free to share some ideas)\", \"subjects\": [\"biome_rust_cathedral\", \"droids\"], \"about\": \"a massive peaceful mining droid that escaped the abandoned mines\", \"ticket\": \"RUSTCATHEDRAL_SCORING_SITTING_1\"}"
+     ]
+    },
+    "HISWORDS:1432": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1790960810527723568:ownerSaid\", \"at\": \"2026-10-02T17:06:50Z\", \"kind\": \"ledger\", \"words\": \"I like the Worn Bit. This should be a MAJOR pain to repair. Gotta take its drill off, bring it to the Junkers for refurbishment, then bring it back to restore it along with a bunch of other unusual components. Taking the droid for yourself earns the droid that mines wherever you tell it to (and this should be very cool, because it's expensive materially and politically). Leaving it free earns major favor elsewhere as stated, but it will not mine the Rust Cathedral where you point of course.\", \"subjects\": [\"biome_rust_cathedral\", \"droids\", \"factions\"], \"about\": \"the Worn Bit is a major pain to repair, then rewards\", \"ticket\": \"RUSTCATHEDRAL_SCORING_SITTING_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The guardians hold their ground and walk their lines of patrol. They hunt nobody and they never raid. Sometimes the great ones can be seen, slowly on patrol. [SHEET:50-51] [SHEET:163-165]",
+   "sources": {
+    "SHEET:50-51": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "and sometimes **the really powerful ones can be seen, slowly on patrol,",
+      "terrifying in their destructive capacity against any biological they spot.**"
+     ]
+    },
+    "SHEET:163-165": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "3. 🔴 **No hunting Sentinels** — perimeter defense only; a Sentinel raid or",
+      "   pursuit story is a violation (faction 13 stays in the raid roster as",
+      "   ruled — vault and perimeter emphasis, not manhunts)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A deep drill brings many machines, which go when the drill stops. No text of the game says why. [SHEET:149-150]",
+   "sources": {
+    "SHEET:149-150": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- Dig deep enough and **very bad things happen. No one's quite sure what.**",
+      "  (Massive mechanoid movement — and that is all anything will ever say.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The machines pass over the droids that come here with reverence. The droids do not know why, and nothing in the game ever explains it. [SHEET:140-142] [SHEET:160-162]",
+   "sources": {
+    "SHEET:140-142": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **Even the droids don't know why they are spared here.** Everywhere else",
+      "  they are targeted; here, arriving with reverence, they are passed over —",
+      "  **the first of many sacred moments.** No text explains it (§6)."
+     ]
+    },
+    "SHEET:160-162": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "2. 🔴 **No explanation of the droids' mercy, anywhere, in any register** —",
+      "   not even the droids know; a def or dialog that explains it violates the",
+      "   sheet."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The coolant eels are blind and pale. They live in the canals because the mind lets them: they are the one living thing that it keeps. The hum changes when a line goes into the water. [SHEET:109-116]",
+   "sources": {
+    "SHEET:109-116": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- ⭐ **The coolant eels** (owner: \"why not?\") — blind, pale things circling",
+      "  the closed loop for uncounted generations, eating the microfouling: dead",
+      "  micromachines, scale, silt. The filters were reconfigured, once, to let",
+      "  them pass — **\"not that the machine cares\" has exactly one exception.** The",
+      "  Cathedral keeps them: living maintenance for a cooling system whose purpose",
+      "  died unfinished, tended anyway. Grief with a biology (§GM rung). Fishing",
+      "  the canals is possible and deeply inadvisable — the hum changes the moment",
+      "  a line goes in."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Mynocks are the one grazer that belongs here. Other animals that stray in die. [SHEET:106-107] [SHEET:126-128]",
+   "sources": {
+    "SHEET:106-107": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **Mynock flocks** — the one grazer that belongs, working the dead conduit;",
+      "  the Cathedral tolerates them, or grooms them, like a man brushing flies off"
+     ]
+    },
+    "SHEET:126-128": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **Scaria-mad strays** — they wander in off the Scarlands and the Scorch,",
+      "  and the sun and the Sentinels finish them; the desiccated dead are map",
+      "  dressing, not spawns."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Star Wars version of the vozzik lives here (his word of 2026-10-04). [HISWORDS:1512]",
+   "sources": {
+    "HISWORDS:1512": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/SWB_TWINS_DEDUPE_STILLSAND.md:4.1\", \"at\": \"2026-10-04T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This should be moved to the Rust Cathedral Biome.\", \"subjects\": [\"creatures\", \"biome_rust_cathedral\"], \"about\": \"One vozzik moves to the Rust Cathedral\", \"context\": \"The Star Wars version of the vozzik, on the Stillsand sheet.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The auto charge blaster turret of the Free Droids is \"Reclaimed tech\" that they found in the great ruins they live in (his words of 2026-08-29). [HISWORDS:472]",
+   "sources": {
+    "HISWORDS:472": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Factions/WORDS:158.w1\", \"at\": \"2026-08-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Reclaimed tech by the Free Droids they've rediscovered in the great Machine ruints they dwell in. Something's... down there. Talking to them.\", \"subjects\": [\"technology_and_arms\", \"droids\", \"biome_rust_cathedral\"], \"about\": \"the auto charge blaster turret is tech reclaimed by Free Droids\", \"context\": \"He was speaking of the auto charge blaster turret.\"}"
      ]
     }
    }
@@ -565,7 +841,7 @@
    }
   },
   {
-   "statement": "It was to run the factory of the whole planet. It no longer grieves for the war that was lost: \"All it feels now is utter hatred of the ancient enemy\" (2026-12-26). Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]",
+   "statement": "It was to run the factory of the whole planet. It does not grieve: \"All it feels now is utter hatred of the ancient enemy\" (2026-12-26). Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]",
    "sources": {
     "HISTORY:212-215": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -574,6 +850,49 @@
       "to run the whole planetary factory. \"All it feels now is utter hatred of the ancient enemy\" (owner, 2026-12-26; it replaces his card of 2026-12-23,",
       "by which it grieved for the war that was lost). The Warscar is the last stand that defended it; what",
       "remains there still serves it and its Rakatan masters (owner, 2026-12-23)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is an engineered mind of kyber crystal, of one nature with the minds of its mechanoids and far more powerful. \"Now it has nearly nothing to do — and not even all of its own intelligence to do it with\" (his words). [SHEET:188-192] [HISWORDS:130]",
+   "sources": {
+    "SHEET:188-192": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **It is a kyber-crystal engineered mind** (owner, this sitting) — the same",
+      "  nature as the mechanoids' minds, but vastly more powerful. It was going to",
+      "  manage and coordinate **the entire planetary factory and surrounding",
+      "  area**. Now it has nearly nothing to do — **and not even all of its own",
+      "  intelligence to do it with.** So depressing."
+     ]
+    },
+    "HISWORDS:130": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/RustCathedral/rewrite_choices.md:441.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Now it has nearly nothing to do — and not even all of its own intelligence to do it with. So depressing.\", \"subjects\": [\"biome_rust_cathedral\", \"the_story\"], \"about\": \"it has nearly nothing to do and lacks its full mind\", \"context\": \"He was speaking of the mind of the Rust Cathedral.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mechanoids are its own tech, made to fight the war; so they differ from the droids of today (his words of 2026-12-23; `biome_warscar.md`). [HISWORDS:3605]",
+   "sources": {
+    "HISWORDS:3605": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Warscar/WORDS:76.0\", \"at\": \"2026-12-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The mechanoids were always intended to have been the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech (that's why they are distinct and different than droids of today). So it sounds to me like you're saying the same thing in both options. They are both the old line items AND old mechanoids, warspiders, warwalkers, etc.\", \"subjects\": [\"biome_warscar\", \"biome_rust_cathedral\", \"technology_and_arms\", \"deep_history\"], \"about\": \"mechanoids are war machines the Rust Cathedral's mind made\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"It remains myopically obsessed with looking for opportunities to destroy the assailants. They did this. They ruined everything. They must pay.\" That is hatred of its own together with real orders of the last of the Rakatan command (his words of 2026-09-10). [HISWORDS:776]",
+   "sources": {
+    "HISWORDS:776": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md:273.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It remains myopically obsessed with looking for opportunities to destroy the assailants. They did this. They ruined everything. They must pay. A mixture of emergent hatred and real programming and orders given to the last of the Rakatan command.\", \"subjects\": [\"biome_rust_cathedral\", \"deep_history\", \"the_story\"], \"about\": \"the Cathedral is obsessed with destroying the Assailants\", \"context\": \"He was speaking of the Rust Cathedral.\"}"
      ]
     }
    }
@@ -648,6 +967,24 @@
    }
   },
   {
+   "statement": "It cut that second circuit after its civilization fell, while it could still change and repair itself: \"an easy way to covertly dump heat to avoid detection\". It used many of its mechanoids \"to reshape itself to bring cooling\", because the sun has scoured it for centuries (his words of 2026-09-10). [HISWORDS:758] [HISWORDS:773-774]",
+   "sources": {
+    "HISWORDS:758": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-10T16:22:51Z@6961:ownerSaid\", \"at\": \"2026-09-10T16:22:51Z\", \"kind\": \"ledger\", \"words\": \"We did brief you with a coolant leak flowing into the scald. That has been retired. Rather the scald occurred and was built into the cathedral as a coolant access after the collapse of their civilization, while it still had some ability to modify and repair itself. An adaptation. But it is a river.\", \"subjects\": [\"biome_the_scald\", \"biome_rust_cathedral\", \"deep_history\"], \"about\": \"the Rust Cathedral took the Scald as coolant; it is a river\", \"ticket\": \"RUST_CATHEDRAL_SCALD_HISTORY_1\"}"
+     ]
+    },
+    "HISWORDS:773-774": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md:236.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Opportunistically reflowing the scald over and into itself was clever and helped reduce resource usage overall. But more importantly it's an easy way to covertly dump heat to avoid detection.\", \"subjects\": [\"biome_rust_cathedral\", \"biome_the_scald\"], \"about\": \"the Cathedral hides its heat in the waters of the Scald\", \"context\": \"He was speaking of the Rust Cathedral.\"}",
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md:254.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It used many mechanoids in the arsenal to reshape itself to bring cooling as the relentless solar bombardment scoured it over the centuries.\", \"subjects\": [\"biome_rust_cathedral\", \"deep_history\"], \"about\": \"the Cathedral reshaped itself with its mechanoids to keep cool\", \"context\": \"He was speaking of the Rust Cathedral.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:169-172] [HISTORY:197-199]",
    "sources": {
     "HISTORY:169-172": {
@@ -696,6 +1033,34 @@
       "lore and its bond with the ship: `06_the_ship.md` §The mind);",
       "it mistrusts even the ship (\"what is WRONG with you?\") but cannot deny that it is of",
       "the empire it once served — so the clan may run its missions against the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It dislikes the crew at first, because a Rakatan ship that stirs up the Empire is exactly the danger that it fears. [DESIGN:102-105]",
+   "sources": {
+    "DESIGN:102-105": {
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
+     "text": [
+      "to see anything; that is all.",
+      "",
+      "*(Not player-facing.)* The sheet's plot canon makes this the one biome with an opinion about the pursuit: the mind",
+      "under the plate survives by *\"looking exceptionally dull\"*, *\"the Empire's modern presence is the top threat\"*, and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To sell its curiosities in bulk draws eyes to it, whoever buys. An occasional sale is safe with any buyer (his ruling of 2026-09-12). [CONCEAL:294-297]",
+   "sources": {
+    "CONCEAL:294-297": {
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
+     "text": [
+      "- **A5 — RULED (2026-09-12): volume, not identity.** Occasional curiosities are",
+      "  safe with any buyer; selling IN BULK is what draws eyes, whoever buys.",
+      "  Exposure pricing keys off a running sales-volume counter, not the buyer's",
+      "  faction."
      ]
     }
    }
@@ -921,10 +1286,32 @@
    }
   },
   {
+   "statement": "The deck plating can be a lure: that a crew pries it up for its ship \"would surely make the hum angry... I think I might like that\" (his words of 2026-12-24). [HISWORDS:3713]",
+   "sources": {
+    "HISWORDS:3713": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T182153Z-cb48\", \"at\": \"2026-12-24T18:21:53Z\", \"kind\": \"typed\", \"words\": \"I love that you used deck plating. Does that mean the players will be able to pry it up and add it to their ship? That's a powerful lure, and would surely make the hum angry... I think I might like that. But it also means if the players land here their ship might auto-attach to it thinking it's already part of their ship.\", \"subjects\": [\"biome_rust_cathedral\", \"the_ship\"], \"about\": \"prying up the Cathedral's deck plating would anger the hum\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Later, not in the present build: ancient factories as Wrecked Machines, \"rare valuables that can be taken and installed, at the risk of angering the Hum\" (his words of 2026-12-23). [HISWORDS:3661]",
+   "sources": {
+    "HISWORDS:3661": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T014819Z-8488\", \"at\": \"2026-12-24T01:48:19Z\", \"kind\": \"typed\", \"words\": \"And we're going to need YET MORE content just like this... each tile should not be able to exhaustively show \\\"one of each idea\\\" somewhere on the map. There should be enough content that multiple landings would be required to see them all. Let's make this fantastic! We will later include Wrecked Machine versions of ancient factories that could be put on the player ship too as rare valuables that can be taken and installed, at the risk of angering the Hum.\", \"subjects\": [\"biome_rust_cathedral\", \"the_ship\"], \"about\": \"Rust Cathedral needs more content than one landing can show\", \"context\": \"He goes on from his praise of the Rust Cathedral redesign one minute earlier.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design): salvage from the wrecks; eels to sell; roach shell; hull bolts, which come unchosen and do not leave; and a standing with the Free Droid Enclaves that goes with the ship to every other stop. [DESIGN:286-291]",
    "sources": {
     "DESIGN:286-291": {
-     "file": "design/concepts/RustCathedral/design.md",
+     "file": "old-designs:design/concepts/RustCathedral/design.md",
      "text": [
       "- **Wreck salvage** from the derelicts.",
       "- **Eel catch,** *\"salable\"* and *\"watched\"*.",
@@ -948,7 +1335,7 @@
    }
   },
   {
-   "statement": "Stays: drains at the worst mood; silver paid for sacrilege; coolant in the blood of the eel eater; shock from the canal; interlock doors; the politics of keeping or freeing the giant; the Junker yard step; servicing the giant; the giant's freeze at the worst hum; the mood bonus for hull bolts; bolts that spy on sales; prying them off; cold blue marks on the hull. [OFF:19-20]",
+   "statement": "Stays: drains at the worst mood; payment for sacrilege, made in goods and never shown as a number (see \"The shape of the city\"); coolant in the blood of the eel eater; shock from the canal; interlock doors; the politics of keeping or freeing the giant; the Junker yard step; servicing the giant; the giant's freeze at the worst hum; the mood bonus for hull bolts; bolts that spy on sales; prying them off; cold blue marks on the hull. [OFF:19-20] [ANSWERS2:15]",
    "sources": {
     "OFF:19-20": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -960,8 +1347,14 @@
    }
   },
   {
-   "statement": "PROPOSED (the second design pass of 2026-12-23): from the air the place is a wheel. Great ring avenues bend round one far point and straight ways run to it like spokes; between them stand buildings with open ground round them, the red-brown of iron that has rusted for thousands of years, veined with the green of old bronze. It is a city that was never for people: its houses are stalls, cradles and turntables sized for machines. The player is given rules to learn and never a reason. [SECOND:16-20] [SECOND:23-25] [SECOND:36-37]",
+   "statement": "\"Agree to all of your deicisions, and make it denser, yes\" (his words of 2026-12-23 on the second design pass, which he called \"AMAZING\"). From the air the place is a wheel. Great ring avenues bend round one far point and straight ways run to it like spokes; between them stand buildings with open ground round them, the red-brown of iron that has rusted for thousands of years, veined with the green of old bronze. It is a city that was never for people: its houses are stalls, cradles and turntables sized for machines. The player is given rules to learn and never a reason. [HISWORDS:3660] [SECOND:16-20] [SECOND:23-25] [SECOND:36-37]",
    "sources": {
+    "HISWORDS:3660": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T014704Z-0c2e\", \"at\": \"2026-12-24T01:47:04Z\", \"kind\": \"typed\", \"words\": \"I just looked at your proposition for the rust cathedral. AMAZING! This is a quantum jump up in quality and rightness. Yes, we need a generator (there are many rust cathedral tiles), and we will use it not just for random tiles but to inspire special tiles later with focused plot purposes too. This is also an example of Inhabited vs. Mutator. Mutators produce maps with high quality perturbations of terrain and contents and we should use them as much as possible. Inhabited puts everything a mutator can't on it. The difference between the two and how they interplay is yours to explore and decide, the strengths and weaknesses. Likely a design pass AFTER we deeply learn what's eaasy and hard for each method, not just guessing beforehand.Agree to all of your deicisions, and make it denser, yes. Question card me though. This is SO GOOD! More like this! Was that Fable or Opus 5.6 that did that redesign?\", \"subjects\": [\"biome_rust_cathedral\", \"biomes_overview\"], \"about\": \"Rust Cathedral redesign approved: a map generator, and make it denser\", \"passages\": {\"biome_rust_cathedral\": [\"I just looked at your proposition for the rust cathedral. AMAZING! This is a quantum jump up in quality and rightness. Yes, we need a generator (there are many rust cathedral tiles), and we will use it not just for random tiles but to inspire special tiles later with focused plot purposes too.\", \"Agree to all of your deicisions, and make it denser, yes.\", \"This is SO GOOD! More like this!\"], \"biomes_overview\": [\"This is also an example of Inhabited vs. Mutator. Mutators produce maps with high quality perturbations of terrain and contents and we should use them as much as possible. Inhabited puts everything a mutator can't on it.\"]}}"
+     ]
+    },
     "SECOND:16-20": {
      "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
      "text": [
@@ -990,8 +1383,105 @@
    }
   },
   {
-   "statement": "PROPOSED (the third design pass of 2026-12-23): a deep pool of places is dealt across tiles, so that no two landings show the same things. [THIRD:7-10]",
+   "statement": "One tile in the world is the hub of the wheel, and a crew may land on it from the start. [SECOND:70-78] [ANSWERS2:15]",
    "sources": {
+    "SECOND:70-78": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "- **The hub is a real place on the world.** The world is painted once by hand, so each Cathedral tile can take its",
+      "  hub direction and its bend from its true bearing and distance to one hub tile. A player who notes the spokes on two",
+      "  or three maps can find the hub on the world map without being told. This is the idea I would least like to lose.",
+      "  On a world that nobody painted, the hub is the middle of the largest patch of Cathedral tiles.",
+      "",
+      "### The berth",
+      "",
+      "Every map has one berth: a ring court about 100 cells across (105 in the close-up) with an outer double ring, an",
+      "inner ring, an eight-sided hub socket, and one triple spoke that runs hubward and joins the nearest avenue. Eight"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No debt is ever shown as a number. The hum shows it. A crew that owes the place lays goods on an empty square beside a wreck, and the bolts carry off exactly what is owed. [ANSWERS2:15] [SECOND:268-269] [SECOND:303-306]",
+   "sources": {
+    "SECOND:268-269": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "**Amends.** The price list and the offering plate go. A crew that owes the place makes amends at a wreck (below). The",
+      "debt is never shown as a number: the hum shows it, and the bolts take exactly what is owed."
+     ]
+    },
+    "SECOND:303-306": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "- **The offering.** Next to the squared piles lie older gifts in the same order, and a few squares swept clean and",
+      "  empty. A crew that owes the place lays goods on an empty square. Within the day a line of bolts comes and carries",
+      "  off, piece by piece, exactly what is owed, into a slot in the deck. What they leave is change. When they stop",
+      "  coming, the crew is square, and the hum says so. Nothing vanishes without being seen to go."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dead of a wreck and their gear lie sorted into squared piles that follow the lines of the city, and nobody sees it done. [ANSWERS2:15] [SECOND:298-301]",
+   "sources": {
+    "SECOND:298-301": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "- **The tidy.** Beside the wreck the dead and their gear lie sorted into squared piles, bones with bones and tools",
+      "  with tools, on a swept floor. The piles follow the lines of the city, not the wreck's. Nobody sees it done. It is",
+      "  the work of the roach that tidies, shown at its worst.",
+      "- **Their camp** stands nearby, crooked, and it shows what they were doing: a deep drill still in the plate, a cutter"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The shrines face the hub. They show the faith of the droids, and no text says what the droids believe. [ANSWERS2:15] [SECOND:282-289]",
+   "sources": {
+    "SECOND:282-289": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "- **It faces the hub.** The open side looks away from the hub, so whoever prays there faces it. The droids got that",
+      "  one thing exactly right.",
+      "- **It stands at thresholds**: at the foot of a mount (no droid climbs one), beside the first frame of a way, at the",
+      "  edge of kept ground, near a wreck. A shrine is a warning that droids wrote: past here it matters.",
+      "- **Pilgrims.** Sometimes one or two droids stand at a shrine without moving. They are the enclaves' people.",
+      "- **In play.** Robbing a shrine costs standing with the droids and does not move the hum at all: the place does not",
+      "  care about shrines. A gift left at a shrine earns a little standing with the droids.",
+      "- No shrine text says what the droids believe. Their lines say what they feel there."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The more whole a building is, the more it matters and the more it costs to touch. Rusted iron is the bulk and is always free. What is lit, swept and bright is kept by something. [SECOND:46-54]",
+   "sources": {
+    "SECOND:46-54": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "2. **Red is free, green is theirs, gold is kept.** Rusted iron is the bulk and is always free to take. Green bronze",
+      "   is the builders' own metal, the same as the ship's hull, and the place minds it. Bronze that is bright and clean",
+      "   is being kept by something, and is the most dangerous metal on the map.",
+      "3. **Whole is dark; a ruin is open.** A whole building has its roof, so it is dark inside, with one shaft of noon. A",
+      "   ruin is open to the sky. The more whole a place is, the more it matters and the more it costs to touch.",
+      "4. **Rust lies on the dead.** Flakes heap on everything that does not move and that nothing tends. A frame with rust",
+      "   on its feet is dead. A frame on clean ground may be a keeper. A floor with no rust on it is swept by something.",
+      "5. **Light runs where the place still works.** A lit trace in a street leads to a building that still has power.",
+      "   Dark traces lead to dead ones."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the third design pass of 2026-12-23, made on his wish for \"YET MORE content\"): the pool of places that is dealt across the tiles, so that no two landings show the same things. [HISWORDS:3661] [THIRD:7-10]",
+   "sources": {
+    "HISWORDS:3661": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T014819Z-8488\", \"at\": \"2026-12-24T01:48:19Z\", \"kind\": \"typed\", \"words\": \"And we're going to need YET MORE content just like this... each tile should not be able to exhaustively show \\\"one of each idea\\\" somewhere on the map. There should be enough content that multiple landings would be required to see them all. Let's make this fantastic! We will later include Wrecked Machine versions of ancient factories that could be put on the player ship too as rare valuables that can be taken and installed, at the risk of angering the Hum.\", \"subjects\": [\"biome_rust_cathedral\", \"the_ship\"], \"about\": \"Rust Cathedral needs more content than one landing can show\", \"context\": \"He goes on from his praise of the Rust Cathedral redesign one minute earlier.\"}"
+     ]
+    },
     "THIRD:7-10": {
      "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md",
      "text": [

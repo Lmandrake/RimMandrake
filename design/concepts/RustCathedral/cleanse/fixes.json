@@ -1,9 +1,0 @@
-{
-  "fixes": [
-    {
-      "id": "G1.1",
-      "changed": "Clarified that free wall mass joins no routes and opens no held ground when removed; every route-opening wall is a marked divider visible before designation. Added a reject picture for an unmarked costless shortcut and the corresponding topology/depletion and mutant arms to the range. Counts are unchanged.",
-      "where": "bars.json bars/B2: meant.figurative[word=most of the metal in sight].stands_for, reject, range.varies"
-    }
-  ]
-}
