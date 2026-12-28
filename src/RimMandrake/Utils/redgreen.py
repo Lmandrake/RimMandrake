@@ -317,6 +317,26 @@ def _apply_overlay(root, dest_dir, overlay):
     return missing
 
 
+def _run_work_snapshot(root, tree_label, command, reads_build, deadline_s, patch=None):
+    """Run a work or fault leg against a private copy of the caller's files."""
+    with tempfile.TemporaryDirectory(prefix="redgreen_work_") as tree:
+        try:
+            shutil.copytree(root, tree, symlinks=True, dirs_exist_ok=True,
+                            ignore=lambda directory, names: {".git"} if directory == root else ())
+        except (OSError, shutil.Error) as exc:
+            return {"verdict": "could_not_look", "rc": None, "tree": tree_label,
+                    "build": _read_builds(root, reads_build), "lines": [],
+                    "why": "could not copy working tree: %s" % exc}
+        if patch is None:
+            return _run_leg(tree, tree_label, command, reads_build, deadline_s)
+        planted = plant_and_run(tree, patch, lambda: _run_leg(tree, tree_label, command, reads_build, deadline_s),
+                                mod="redgreen", test_id=os.path.basename(patch))
+        if planted["applied"]:
+            return planted["result"]
+        return {"verdict": "could_not_look", "rc": None, "tree": tree_label,
+                "build": _read_builds(tree, reads_build), "lines": [], "why": planted["apply_err"]}
+
+
 def redgreen(root, command, parent="HEAD", overlay=(), faults=(), reads_build=(), deadline_s=DEFAULT_DEADLINE_S, live_check=False):
     """Run `command` on `parent` (clean export + `overlay`), on `root` (work), and on each patch in `faults`.
     Returns {"answer", "why", "parent": leg, "work": leg, "faults": [leg + "patch"]}."""
@@ -398,7 +418,7 @@ def redgreen(root, command, parent="HEAD", overlay=(), faults=(), reads_build=()
 
     # 2. Run on working tree.
     work_label = "work:%s" % abs_root
-    work_leg = _run_leg(abs_root, work_label, command, builds_list, deadline_s)
+    work_leg = _run_work_snapshot(abs_root, work_label, command, builds_list, deadline_s)
 
     # 3. Run each planted fault on the working tree with plant_and_run.
     fault_legs = []
@@ -429,27 +449,9 @@ def redgreen(root, command, parent="HEAD", overlay=(), faults=(), reads_build=()
                 })
                 continue
 
-        planted = plant_and_run(
-            abs_root,
-            patch_path,
-            lambda: _run_leg(abs_root, "fault:%s" % os.path.basename(patch_path), command, builds_list, deadline_s),
-            mod="redgreen",
-            test_id=os.path.basename(patch_path),
-        )
-        if not planted["applied"]:
-            fault_legs.append({
-                "patch": patch_path,
-                "verdict": "could_not_look",
-                "rc": None,
-                "tree": "fault:%s" % os.path.basename(patch_path),
-                "build": _read_builds(abs_root, builds_list),
-                "lines": [],
-                "why": planted["apply_err"],
-            })
-        else:
-            leg = dict(planted["result"])
-            leg["patch"] = patch_path
-            fault_legs.append(leg)
+        leg = _run_work_snapshot(abs_root, "fault:%s" % os.path.basename(patch_path),
+                                 command, builds_list, deadline_s, patch=os.path.abspath(patch_path))
+        fault_legs.append(dict(leg, patch=patch_path))
 
     # 4. Compute overall answer and why.
     cnl_reasons = []

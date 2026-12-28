@@ -94,6 +94,13 @@ def t_the_tree_is_as_it_was():
     r = RG.redgreen(d, CMD, faults=[p_good, p_stale])
     assert r["answer"] == "COULD_NOT_LOOK", r
     assert _snap(d) == before, "tree or index changed after redgreen"
+    # An offline check can write reports and update an unrelated tracked file.
+    d_writes = _make_repo(test="from pathlib import Path\n"
+                          "Path('report.json').write_text('{}')\n"
+                          "Path('notes.txt').write_text('test output')\n")
+    before_writes = _snap(d_writes)
+    RG.redgreen(d_writes, CMD, faults=[p_good])
+    assert _snap(d_writes) == before_writes, "test outputs escaped the disposable tree"
     # Also after a hung fault leg, the fault must be reversed cleanly.
     d2 = _make_repo(test="import sys, time\nsys.path.insert(0, '.')\nimport a\nif a.f() == 9:\n    time.sleep(20)\nsys.exit(0 if a.f() == 2 else 1)\n")
     before2 = _snap(d2)

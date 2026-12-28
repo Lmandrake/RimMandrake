@@ -98,11 +98,18 @@ def t_a_missing_folder_or_failed_reload_fails_loudly():
         check("a missing unit folder raises", False, "no raise")
     except RuntimeError as e:
         check("a missing unit folder raises, naming it", "gone" in str(e), e)
+    folder, dest = tree({"rm-x.timer": TIMER}), tree({})
     try:
-        DU.install_units(folder_dir=tree({"rm-x.timer": TIMER}), dest=tree({}), sc=FakeSC(rc=1))
+        DU.install_units(folder_dir=folder, dest=dest, sc=FakeSC(rc=1))
         check("a failed daemon-reload raises", False, "no raise")
     except RuntimeError as e:
         check("a failed daemon-reload raises", "daemon-reload" in str(e), e)
+
+    sc = FakeSC()
+    DU.install_units(folder_dir=folder, dest=dest, sc=sc)
+    check("the next pass retries the failed reload", sc.calls == [("daemon-reload",)], sc.calls)
+    DU.install_units(folder_dir=folder, dest=dest, sc=sc)
+    check("a successful retry clears the pending reload", sc.calls == [("daemon-reload",)], sc.calls)
 
 
 def t_main_installs_after_a_good_pull_and_not_after_a_skip():

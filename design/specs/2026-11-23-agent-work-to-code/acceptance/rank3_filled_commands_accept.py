@@ -52,7 +52,7 @@ def parses(verb):
             and not set(a.option_strings) & set(opts)]
     if bad or owed:
         raise RuntimeError("%s: not a flag %s; required and absent %s" % (verb, bad, owed))
-    return IT in words and "--seat" in opts and "--publish" in opts
+    return IT in words and "--seat" in opts and words[words.index("--seat") + 1] == "BENCH" and "--publish" in opts
 
 
 def fake(drop=None, extra=None):

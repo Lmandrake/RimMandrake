@@ -204,17 +204,24 @@ def install_units(folder_dir=None, dest=None, sc=None) -> dict:
     folder_dir = Path(folder_dir or ROOT / "src/RimMandrake/Utils/systemd")
     if not folder_dir.is_dir():
         raise RuntimeError(f"unit folder {folder_dir} is missing (is it in SPARSE_DIRS?), so no unit text was installed")
-    folder = OC.folder_units(folder_dir)
+    folder = OC.host_folder_units(folder_dir)
     dest = Path(dest or OC.install_dir())
     inst = OC.installed_units(dest, globs=("*",)) or {}
     masked = sorted(n for n in folder if inst.get(n) is OC.MASK)
     todo = sorted(n for n in folder if inst.get(n) != folder[n] and n not in masked)
-    if not todo:
-        return {"wrote": [], "masked": masked}
-    lines = []
-    rc = OC.install(todo, apply=True, enable=False, folder_dir=folder_dir, dest=dest, sc=sc, out=lines.append)
-    if rc:
-        raise RuntimeError("ops_clocks install: exit %d: %s" % (rc, " | ".join(lines)[-400:]))
+    pending = dest / ".rm-deploy-reload-pending"
+    if todo:
+        dest.mkdir(parents=True, exist_ok=True)
+        pending.touch()
+        lines = []
+        rc = OC.install(todo, apply=True, enable=False, folder_dir=folder_dir, dest=dest, sc=sc, out=lines.append)
+        if rc:
+            raise RuntimeError("ops_clocks install: exit %d: %s" % (rc, " | ".join(lines)[-400:]))
+    elif pending.is_file():
+        result = (sc or OC._sc)("daemon-reload")
+        if result.returncode:
+            raise RuntimeError(f"systemctl daemon-reload: exit {result.returncode}: {result.stderr}")
+    pending.unlink(missing_ok=True)
     return {"wrote": todo, "masked": masked}
 
 

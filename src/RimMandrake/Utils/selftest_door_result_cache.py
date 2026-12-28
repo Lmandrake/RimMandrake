@@ -140,6 +140,15 @@ print("ok")
         check(st_corrupt == "miss" and rec_corrupt is None,
               f"corrupt cache record reads as miss ({st_corrupt})")
 
+        # A syntactically valid record may still have a damaged manifest.
+        clean = cache.run_with_cache("chk.py", (), tree, env, _make_runner(tree, "chk.py"))
+        assert clean.status == "recorded", clean
+        bucket = cache._bucket_path("chk.py", (), C.platform_fingerprint())
+        record, = cache._load_bucket(bucket)
+        record["manifest"]["files"] = None
+        C._atomic_write_json(bucket, [record])
+        assert cache.lookup("chk.py", (), tree, env)[0] == "miss"
+
         # Shadow dependency disagreement: record a clean run, then shadow re-run observes an extra file read
         _write(os.path.join(tree, "extra_dep.txt"), "extra\n")
         _write(os.path.join(tree, "chk_extra.py"), """with open("data.txt") as f:

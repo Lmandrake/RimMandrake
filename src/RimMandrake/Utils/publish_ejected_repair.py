@@ -109,8 +109,14 @@ def validate(P, top, head, up, requested=None):
         for revert in restores:
             row = record(P, top, revert, up)
             paths, why = E.revert_paths(top, row['commit'])
-            if why or not P.run(top, 'diff', '--quiet', revert + '^', head, '--', *paths, check=False).returncode:
+            if why:
+                raise P.Refuse(why)
+            diff = P.run(top, 'diff', '--quiet', revert + '^', head, '--', *paths, check=False)
+            if diff.returncode == 0:
                 raise P.Refuse('restoring the ejected unit requires a real repair to that unit')
+            if diff.returncode != 1:
+                raise P.Refuse('could not compare the restored unit with its repair: ' +
+                               ((diff.stderr or '').strip() or 'git diff exit %s' % diff.returncode))
             with P.selection_tree(top, row.get('tip') or row['commit']) as old:
                 old_checks = door_list(P, old)
             for check in dict.fromkeys(row.get('checks') or [row['check']]):

@@ -83,7 +83,7 @@ def messages(since, until, files=None):
     out, seen = [], set()
     files = transcript_files(since) if files is None else files
     for f in files:
-        for e in entries(f):
+        for position, e in enumerate(entries(f)):
             if e.get("type") != "user" or e.get("isMeta") or e.get("isSidechain"):
                 continue
             t = e.get("timestamp", "")
@@ -104,7 +104,7 @@ def messages(since, until, files=None):
             w = norm(c)
             if not w:
                 continue
-            key = " ".join(w)
+            key = e.get("uuid") or (os.path.realpath(f), position)
             if key in seen:
                 continue
             seen.add(key)

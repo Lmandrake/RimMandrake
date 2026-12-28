@@ -70,7 +70,7 @@ def controls():
     count = 0
     for fault in ('no-record', 'human-tree', 'foreign', 'no-repair', 'still-red', 'changed-check',
                   'unregistered-check', 'changed-check-args', 'overlap', 'unrelated-peer', 'marker-replay', 'land',
-                  'prepared-red', 'human-later-revert', 'foreign-common-base'):
+                  'prepared-red', 'diff-error', 'human-later-revert', 'foreign-common-base'):
         d, a, b, original, revert = fixture()
         try:
             if fault == 'no-record':
@@ -155,6 +155,17 @@ def controls():
                             return broken
                         refuse(lambda: P.land(a, prepare=break_prepared))
                         assert S.sh(a, 'ls-remote', 'origin', 'refs/heads/main').split()[0] == revert
+                elif fault == 'diff-error':
+                    tip, _ = P.replay(a, up, S.sh(a, 'rev-parse', 'HEAD'), say=lambda _: None)
+                    real_run = P.run
+
+                    def fail_diff(top, *args, **kwargs):
+                        if args[:2] == ('diff', '--quiet'):
+                            return P.subprocess.CompletedProcess(args, 128, '', 'comparison failed')
+                        return real_run(top, *args, **kwargs)
+
+                    with patch.object(P, 'run', side_effect=fail_diff):
+                        refuse(lambda: P.validate_ejected_repair(a, tip, up))
                 elif fault in ('unrelated-peer', 'marker-replay'):
                     tip = run()
                     if fault == 'unrelated-peer':

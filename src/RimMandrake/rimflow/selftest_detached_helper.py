@@ -1306,8 +1306,8 @@ def t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod():
     def home(kind="mod:FlowWorks", at=T0 + 100):
         return {"home": kind, "group": "flowworks-tick-cost", "flag": "CANNOT TELL", "reason": "one mod's work", "at": DH.iso(at)}
 
-    def ended(state="doing", hm=None, wait=None, notes=(), env=None, fail=()):
-        w = {"state": state, "wait_until": wait, "notes": list(notes), "home": hm, "rest": {}}
+    def ended(state="doing", hm=None, wait=None, notes=(), env=None, fail=(), wait_reason=None):
+        w = {"state": state, "wait_until": wait, "notes": list(notes), "home": hm, "rest": {}, "wait_reason": wait_reason}
         verbs, woke = [], []
         unit, _ = det_clone(item, status="running", path=CLONE)
         with open(os.path.join(TMP, unit + ".out"), "w") as fh:
@@ -1357,9 +1357,13 @@ def t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod():
         w, verbs, woke, rec = ended(**kw)
         check("wait" not in verbs and "reclaim" not in verbs and not w["notes"], "park: %s parks nothing (%s)" % (what, verbs))
     w, verbs, woke, rec = ended(hm=home(), notes=[{"event": "note", "id": item, "ts": DH.iso(T0 + 300), "text": "LEFT OPEN: by hand"}],
-                                wait=DH.iso(T0 + 86400 * 9))
+                                wait=DH.iso(T0 + 86400 * 9), wait_reason="wait for FlowWorks (Design Version 0.1.0 (locked))")
     check(verbs == ["reclaim"] and w["state"] == "ready",
           "park: a hand-parked item (note and wait there) only leaves doing (%s)" % verbs)
+    w, verbs, woke, rec = ended(hm=home(), wait=DH.iso(T0 + 86400 * 9),
+                                wait_reason="wait for an unrelated review")
+    check("wait" in verbs and "FlowWorks" in w["wait_reason"],
+          "park: an unrelated wait is replaced with a wait on the mod")
     w, verbs, woke, rec = ended(hm=home(), fail=("wait",))
     check(any("wait FAILED" in x for x in rec["steps"]) and w["notes"] and w["state"] == "ready",
           "park: a failed wait is said in the record and the other steps still run (%s)" % rec["steps"])

@@ -59,7 +59,7 @@ def left_open_since(notes, item, since):
     return False
 
 
-def plan(item, state, home, wait_until, notes, since, now):
+def plan(item, state, home, wait_until, notes, since, now, *, wait_reason=None, vline=None):
     """-> (steps, why). steps: the subset of ["note", "wait", "reclaim"] still needed, in order; why: words when it is
     empty. A home written before `since` is an older act, not this run's. Pure over its inputs."""
     mod = mod_of(home)
@@ -72,7 +72,9 @@ def plan(item, state, home, wait_until, notes, since, now):
         return [], "its mod home is older than this run"
     if state not in ("ready", "doing"):
         return [], "it is %s: only ready or doing work waits" % state
-    waiting = _epoch(wait_until) is not None and _epoch(wait_until) > now
+    deadline = _epoch(wait_until)
+    waiting = (deadline is not None and deadline > now and vline
+               and f"{mod} ({vline})" in (wait_reason or ""))
     steps = []
     if not left_open_since(notes, item, at):
         steps.append("note")
@@ -155,11 +157,13 @@ def sweep(apply=False, repo=REPO, seat_of=None):
             rows.append((iid, mod, [], ["skipped: owned by seat %s, which alone may reclaim it" % it.owner]))
             continue
         notes = [e for e in evs if e.get("id") == iid and e.get("event") == "note"]
-        steps, why = plan(iid, it.state, it.home, it.wait_until, notes, None, time.time())
+        vline = version_line(mod, repo)
+        steps, why = plan(iid, it.state, it.home, it.wait_until, notes, None, time.time(),
+                          wait_reason=it.wait_reason, vline=vline)
         # a hand-parked item (wait + note present) still needs the reclaim: plan says so, it keeps `doing` out
         lines = [why] if not steps else []
         if steps and apply:
-            lines = park(repo, (seat_of or (lambda i: "BENCH"))(it), iid, steps, mod, it.home, "the sweep of mod_park.py")
+            lines = park(repo, (seat_of or (lambda i: "BENCH"))(it), iid, steps, mod, it.home, "the sweep of mod_park.py", vline=vline)
         rows.append((iid, mod, steps, lines))
     return rows
 

@@ -857,7 +857,22 @@ class DoorResultCache:
             if _clean_env_val(env, k) != want:
                 return False, "env_mismatch:" + k
 
-        for k, want in manifest.get("files", {}).items():
+        for field in ("files", "probes", "dirs", "import_dirs", "artifacts"):
+            rows = manifest.get(field)
+            if not isinstance(rows, dict) or any(not isinstance(row, dict) for row in rows.values()):
+                return False, "corrupt_" + field
+        for field in ("absent", "imports"):
+            names = manifest.get(field)
+            if not isinstance(names, list) or any(not isinstance(name, str) for name in names):
+                return False, "corrupt_" + field
+        if any(not isinstance(art.get("fingerprint"), dict) for art in manifest["artifacts"].values()):
+            return False, "corrupt_artifacts"
+        if any(art.get("captured") and not re.fullmatch(
+                r"[0-9a-f]{64}", str(art["fingerprint"].get("sha256", "")))
+                for art in manifest["artifacts"].values()):
+            return False, "corrupt_artifact_digest"
+
+        for k, want in manifest["files"].items():
             if seen("file", _abs_path(k, repo), file_fingerprint) != want:
                 return False, "file_mismatch:" + k
 
@@ -1009,7 +1024,7 @@ class DoorResultCache:
         first_why = "no_matching_record"
         memo = {}                       # one reading of each input path serves every record of the bucket
         for rec in recs:
-            if rec.get("rc") != 0:
+            if rec.get("rc") != 0 or not isinstance(rec.get("id"), str):
                 continue
             ok, why = self._validate_manifest(rec["manifest"], test, args, tree, env, interp, plat, memo)
             if ok:

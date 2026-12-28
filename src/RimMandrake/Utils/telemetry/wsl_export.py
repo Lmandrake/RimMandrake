@@ -46,31 +46,32 @@ MAX_READ = 4 << 20
 def tail(path: str, st: dict, key: str) -> list[dict]:
     """Rows appended since last time; follows rename rotation via inode (path and path.1)."""
     out = []
+    visited = set()
     for p in (path + ".1", path):
         try:
-            s = os.stat(p)
-        except OSError:
+            stream = open(p, "rb")
+        except FileNotFoundError:
             continue
-        k = f"{key}:{s.st_ino}"
-        off = st.get(k)
-        midfile = False
-        if off is None:
-            # first sight of this file: read from 0, except on install (key never seen), where an
-            # existing big file contributes only its last 1 MB so the inbox does not balloon
-            off = 0
-            if not st.get("_seen_" + key) and s.st_size > (1 << 20):
-                off, midfile = s.st_size - (1 << 20), True
-        if s.st_size < off:
-            off = 0
-        if s.st_size == off:
-            st[k] = off
-            continue
-        with open(p, "rb") as f:
-            if off > 0:     # a cursor off a line start was left by an oversized-row skip: drop that row's tail
+        with stream as f:
+            stat = os.fstat(f.fileno())
+            k = f"{key}:{stat.st_ino}"
+            if k in visited:
+                continue
+            visited.add(k)
+            off = st.get(k, 0)
+            if k not in st and not st.get("_seen_" + key) and stat.st_size > (1 << 20):
+                off = stat.st_size - (1 << 20)
+            if stat.st_size < off:
+                off = 0
+            if stat.st_size == off:
+                st[k] = off
+                continue
+            midfile = False
+            if off > 0:
                 f.seek(off - 1)
-                midfile = midfile or f.read(1) != b"\n"
+                midfile = f.read(1) != b"\n"
             f.seek(off)
-            data = f.read(min(MAX_READ, s.st_size - off))
+            data = f.read(min(MAX_READ, stat.st_size - off))
         end = data.rfind(b"\n")
         if end < 0:
             if len(data) == MAX_READ:   # one row longer than a whole read: move past it, never stall the file

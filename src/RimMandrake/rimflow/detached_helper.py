@@ -2889,7 +2889,7 @@ try:
 except Exception as e:
     start = {"unreadable": "%s: %s" % (type(e).__name__, e)}
 print(json.dumps({"state": getattr(it, "state", None), "wait_until": getattr(it, "wait_until", None), "rest": rest,
-                  "home": getattr(it, "home", None), "needs": getattr(it, "needs", None), "start": start,
+                  "wait_reason": getattr(it, "wait_reason", None), "home": getattr(it, "home", None), "needs": getattr(it, "needs", None), "start": start,
                   "notes": [e for e in evs if e.get("id") == item and e.get("event") == "note"]}))
 """
 
@@ -3150,12 +3150,14 @@ def park_to_mod(rec, got, runner, reader, now):
     try:
         import mod_park
         item = rec["item"]
+        mod = mod_park.mod_of(got.get("home"))
+        vline = mod_park.version_line(mod, rec["clone"]) if mod else None
         todo, why = mod_park.plan(item, got.get("state"), got.get("home"), got.get("wait_until"), got.get("notes"),
-                                  rec.get("at") or 0, now)
+                                  rec.get("at") or 0, now, wait_reason=got.get("wait_reason"), vline=vline)
         if not todo:
             return got, []
-        mod = mod_park.mod_of(got["home"])
-        lines = mod_park.park(rec["clone"], rec["seat"], item, todo, mod, got["home"], rec["unit"], now=now, runner=runner)
+        lines = mod_park.park(rec["clone"], rec["seat"], item, todo, mod, got["home"], rec["unit"],
+                              vline=vline, now=now, runner=runner)
         again = reader(rec["clone"], item)
         steps = ["parked on mod %s: %s" % (mod, ", ".join(lines))]
         if not isinstance(again, dict):
