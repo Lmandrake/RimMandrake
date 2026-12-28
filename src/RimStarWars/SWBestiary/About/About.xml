@@ -71,6 +71,15 @@ AA_JOE_DESERT_PORT_BATCH_1 (2026-09-20) — `RSW_GreatDevourer` (retired 2026-10
     <li>brrainz.harmony</li>
     <li>mandrake.rm.proximityhatch</li>  <!-- Patches/ProximityHatch - supplies CompProperties_ProximityHatch, EGG_PROXIMITY_HATCH_TRIGGER_1 -->
     <li>mandrake.rm.biomes</li>  <!-- supplies RM_CompProperties_FluidSacs/ProximityPsychicStun/ShardArmor/TameSootheAura + RM_Grappled/RM_Drained hediffs, DEEPS_FAUNA_MECHANICS_1 (mandrake.rm.creaturebehaviors folded in here 2026-09-28) -->
+    <!-- The biome folders whose plants and giant skeletons this mod copies (ParentName). In the joined Baroque Biomes the line above
+         covers them. As separate builds they load by their own ids, and a def that loads before its parent gets no thingClass: on
+         2026-12-27, with all finished mods on one list, RSW_Plant_Bloddle did so and no new game could start. -->
+    <li>mandrake.rm.stillsand</li>
+    <li>mandrake.rm.feverwood</li>
+    <li>mandrake.rm.webwork</li>
+    <li>mandrake.rm.leaningscrub</li>
+    <li>mandrake.rm.longshade</li>
+    <li>mandrake.rm.longshadesecond</li>
     <li>biomesteam.biomespollutedlands</li>  <!-- carried from SeasWaterline fold 2026-09-09 -->
     <li>Ludeon.RimWorld</li>
     <li>Ludeon.RimWorld.Odyssey</li>
