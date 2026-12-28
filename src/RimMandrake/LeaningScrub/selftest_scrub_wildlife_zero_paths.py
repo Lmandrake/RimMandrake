@@ -220,6 +220,27 @@ def band_value_bad(val, xpath):
     return bad
 
 
+GEN_LISTS = ("preventGenSteps", "extraGenSteps")
+
+
+def gen_list_add(cls, xpath, val):
+    """An Add that only makes or fills a biome's gen step list, naming no Animals step: it cannot reach the wildlife."""
+    if cls != "PatchOperationAdd" or val is None or not len(val) or "Animals" in ET.tostring(val, encoding="unicode"):
+        return False
+    if xpath.rsplit("/", 1)[-1] in GEN_LISTS:
+        return all(el.tag == "li" for el in val)
+    return all(el.tag in GEN_LISTS for el in val)
+
+
+_W = '/Defs/BiomeDef[defName="RM_LeaningScrub" or defName="AridShrubland"]'
+_g = lambda body: ET.fromstring("<value>%s</value>" % body)
+for _x, _body in ((_W + "[not(preventGenSteps)]", "<preventGenSteps />"), (_W + "/preventGenSteps", "<li>ScatterShrines</li>"),
+                  (_W + "/extraGenSteps", "<li>RUT_ScatterShrinesRare</li>")):
+    check("Z4 gen list add is safe: %s" % _body, gen_list_add("PatchOperationAdd", _x, _g(_body)), _x)
+for _x, _body in ((_W + "/preventGenSteps", "<li>Animals</li>"), (_W, "<preventGenSteps><li>Animals</li></preventGenSteps>"),
+                  (_W, "<animalDensity>0</animalDensity>"), (_W + "/wildAnimals", "<li>x</li>")):
+    check("Z4 gen list add stays judged: %s" % _body, not gen_list_add("PatchOperationAdd", _x, _g(_body)), _x)
+
 _B = '/Defs/ThingDef[defName="RM_Vurra"]/statBases/ComfyTemperatureMax'
 check("Z4 form strips widen-only", band_scope(_B + "[number(.) < 61.9]") == _B, band_scope(_B + "[number(.) < 61.9]"))
 for _x in (_B + "[number(.) < 61.9 or true()]", _B + "[. < 61.9]",
@@ -260,7 +281,7 @@ for path in glob.glob(os.path.join(SRC, "**", "Patches", "**", "*.xml"), recursi
             continue
         rel = os.path.relpath(path, ROOT)
         patch_seen += BIOME in text
-        if cls in GUARDS or (cls == "PatchOperationRemove" and text in HEAT_LEAF_REMOVALS):
+        if cls in GUARDS or (cls == "PatchOperationRemove" and text in HEAT_LEAF_REMOVALS) or gen_list_add(cls, text, _val):
             continue
         names = EQ_RX.findall(text)
         # Safe scope = exactly one defName equality and nothing that widens it (or, |, comparisons, functions).

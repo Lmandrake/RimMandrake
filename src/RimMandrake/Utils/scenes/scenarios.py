@@ -15,7 +15,7 @@ def glow_tank_fed(*liquids):
         with S.Scene("glow_tank_" + liquid, 40, 40, 14, 8) as sc:
             pid = sc.colonist(1, 1)
             sc.put("RM_GlowTank", 4, 3); sc.put("RM_LiquidTank", 6, 3)
-            sc.put("RM_CrowncarpetFresh", 1, 2); sc.put("RM_Bottle_%s" % liquid, 2, 2)
+            sc.put("RM_CrowncarpetFresh", 1, 2); sc.put("RM_Bottle_%s" % liquid, 2, 2, stuff="Steel")
             gt, lt = sc.find("RM_GlowTank"), sc.find("RM_LiquidTank")
             sc.power_on(gt["id"], True)
             mat, bot = sc.find("RM_CrowncarpetFresh"), sc.find("RM_Bottle_%s" % liquid)

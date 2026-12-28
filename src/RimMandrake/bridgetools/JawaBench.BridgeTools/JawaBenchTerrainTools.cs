@@ -589,7 +589,8 @@ namespace JawaBench.BridgeTools
             string defName = null,
             [ToolParameter(Description =
                 "Stuff (material) defName for things made from stuff, e.g. Steel. " +
-                "Ignored by filth and by defs that take no stuff.",
+                "Ignored by filth and by defs that take no stuff. A def made from stuff " +
+                "with none named gets its default stuff.",
                 DefaultValue = null)]
             string stuff = null,
             [ToolParameter(Description =
@@ -785,7 +786,9 @@ namespace JawaBench.BridgeTools
                         }
                         else
                         {
-                            var thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuffDef : null);
+                            // A null stuff on a stuffed def makes ThingMaker log a red "MakeThing error"
+                            // and substitute the default anyway; name the default here, as build_batch does.
+                            var thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuffDef ?? GenStuff.DefaultStuffFor(def) : null);
                             // `count` is a STACK SIZE. Only a stackable def can
                             // honour it, and this used to leave stackCount at 1
                             // for everything else while still counting the OP as

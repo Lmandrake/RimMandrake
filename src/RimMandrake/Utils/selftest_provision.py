@@ -6,8 +6,12 @@ morning, one in a psychotic break. Red before the fix: a staged map with thirsty
 Green after: provide() leaves meals and water on free cells near them and every need full. The opt-out stays bare and
 says why. Offline: an in-memory game answering the bridge tools provision.py calls. Also the wiring: scene.open runs the
 provision phase by default and passes the opt-out; walk_stage._stage provisions and refuses a short map."""
+import contextlib
+import glob
+import io
 import os
 import sys
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +19,31 @@ sys.path.insert(0, HERE)
 import provision as P  # noqa: E402
 
 FAILS = []
+
+
+def made_from_stuff():
+    """-> the defNames of our ThingDefs that are made from stuff (stuffCategories, own or inherited), read from the XML."""
+    named, things = {}, []
+    for f in glob.glob(os.path.join(HERE, "..", "..", "**", "Defs", "**", "*.xml"), recursive=True):
+        try:
+            root = ET.parse(f).getroot()
+        except ET.ParseError:
+            continue
+        for d in root.findall("ThingDef"):
+            if d.get("Name"):
+                named[d.get("Name")] = d
+            if d.findtext("defName"):
+                things.append(d)
+
+    def stuffed(d, seen=()):
+        if d.find("stuffCategories") is not None:
+            return True
+        up = d.get("ParentName")
+        return up in named and up not in seen and stuffed(named[up], seen + (up,))
+    return {d.findtext("defName") for d in things if stuffed(d)}
+
+
+STUFFED = made_from_stuff()
 
 
 def check(name, ok, detail=""):
@@ -44,6 +73,7 @@ class Game(object):
             self.pawns.append({"id": "Jawa%d" % i, "x": x, "z": z, "needs": needs})
         self.log, self.defs, self.serial = [], {P.MEAL, P.WATER, "Wall"}, 0
         self.fail = set()
+        self.errors = []                # the game's "MakeThing error" lines: a thing made from stuff, spawned without it
 
     def call(self, tool, **kw):
         self.log.append((tool, kw))
@@ -81,6 +111,8 @@ class Game(object):
             for op in kw["ops"].split(";"):
                 d, rest = op.split(":")
                 x, z, n = [int(v) for v in rest.split(",")]
+                if d in STUFFED and not kw.get("stuff"):
+                    self.errors.append("MakeThing error: %s is madeFromStuff but stuff=null" % d)
                 self.serial += 1
                 self.things.append({"id": "%s%d" % (d, self.serial), "def": d, "x": x, "z": z, "stackCount": n, "kind": "item"})
             return {"success": True}
@@ -121,6 +153,51 @@ def t_placed_where_a_pawn_can_take_it():
     check("stacks_within_the_stack_limit", all(t["stackCount"] <= P.STACK[t["def"]] for t in g.spawned()), g.spawned())
     near = max(abs(x - 21) + abs(z - 20) for x, z in cells) if cells else None
     check("stacks_lie_near_the_crew", near is not None and near <= 12, near)
+
+
+def t_a_stuffed_thing_names_its_stuff():
+    """The walk of 2026-12-28 on ArchBig logged 67 "MakeThing error" lines: a bottle spawned with no material."""
+    check("the_water_bottle_reads_as_made_from_stuff", P.WATER in STUFFED and P.MEAL not in STUFFED, sorted(STUFFED)[:20])
+    g = Game()
+    P.provide(g.call)
+    check("provision_never_spawns_a_stuffed_thing_without_stuff", g.spawned() and not g.errors, g.errors[:3])
+    from scenes import scenarios, scenelib
+    puts = []
+
+    class Fake(object):
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def put(self, defName, dx, dz, n=None, stuff=None, rot=None):
+            puts.append((defName, stuff))
+
+        def find(self, defName):
+            return {"id": defName}
+
+        def inspect(self, tid):
+            return ""
+
+        def colonist(self, dx, dz):
+            return "Colonist1"
+
+        def power_on(self, *a):
+            return {}
+
+        def order(self, *a, **kw):
+            return {}
+
+    with patch.object(scenelib, "Scene", Fake), patch.object(scenelib, "run", lambda *a, **kw: None), \
+            patch.object(scenelib, "setting", lambda *a, **kw: contextlib.nullcontext()), \
+            contextlib.redirect_stdout(io.StringIO()):
+        scenarios.glow_tank_fed()
+    bottles = [(d, st) for d, st in puts if d in STUFFED]
+    check("a_scene_never_puts_a_stuffed_thing_without_stuff", bottles and all(st for _, st in bottles), bottles)
 
 
 def t_idempotent():
@@ -277,7 +354,7 @@ def t_walk_stage_provisions_and_refuses_short():
 
 def main():
     for fn in (t_provisioned_by_default, t_idempotent, t_placed_where_a_pawn_can_take_it, t_opt_out_is_stated,
-               t_four_answers, t_no_thirst_no_water, t_scene_open_provisions, t_walk_stage_provisions_and_refuses_short):
+               t_four_answers, t_no_thirst_no_water, t_scene_open_provisions, t_walk_stage_provisions_and_refuses_short, t_a_stuffed_thing_names_its_stuff):
         fn()
     print("%d failed" % len(FAILS) if FAILS else "all passed")
     return 1 if FAILS else 0
