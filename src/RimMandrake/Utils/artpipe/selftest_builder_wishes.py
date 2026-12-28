@@ -261,6 +261,13 @@ def t_a_changed_picture_that_drifted_is_put_back_in_its_place():
     box = Image.open(files[0]).getbbox() if files else None
     check("the drawing that the queue refused for its drift is judged, and lies where the old one lay", box == (40, 60, 200, 220),
           f"{box} {r}")
+    small, suit = Image.new("RGBA", (256, 256), (0, 0, 0, 0)), Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    small.paste((40, 0, 60, 255), (87, 74, 169, 205))      # the north view of the Cauldron's suit, as it was drawn on 2026-12-28
+    suit.paste((255, 255, 255, 255), (36, 35, 92, 114))
+    check("a body drawn a third too narrow gets the old one's size", B.put_back(small, suit).getbbox() == (72, 70, 184, 228))
+    grown = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    grown.paste((90, 90, 90, 255), (10, 20, 250, 250))
+    check("a drawing that is much bigger than the old one was meant so", B.put_back(grown, old).getbbox() == (10, 20, 250, 250))
     check("a drawing of another shape is left as it was drawn", B.put_back(Image.new("RGBA", (60, 160), (1, 1, 1, 255)), old).size == (60, 160))
 
 

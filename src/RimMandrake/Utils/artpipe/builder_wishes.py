@@ -319,7 +319,8 @@ def put_back(new, old):
     g = new.width / old.width
     b = [round(v * g) for v in b]
     wide, high = (b[2] - b[0]) / (a[2] - a[0]), (b[3] - b[1]) / (a[3] - a[1])
-    if abs(wide / high - 1) > 0.12 or abs(wide - 1) > 0.25:
+    # The painter draws a small subject up to a third too small (three rounds of one suit, 2026-12-28); nobody drew one much too big.
+    if abs(wide / high - 1) > 0.2 or not 0.75 < wide < 1.5:
         return new
     from PIL import Image
     out = Image.new("RGBA", new.size, (0, 0, 0, 0))
