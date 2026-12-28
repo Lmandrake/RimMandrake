@@ -132,7 +132,7 @@ def powershell(script: str) -> tuple[str | None, str]:
     except (OSError, subprocess.TimeoutExpired) as e:
         return None, "powershell.exe: %s: %s" % (type(e).__name__, e)
     if r.returncode != 0:
-        return None, "powershell.exe rc=%d: %s" % (r.returncode, (r.stderr or r.stdout).strip()[-300:])
+        return None, "powershell.exe rc=%d: %s" % (r.returncode, (r.stderr or r.stdout).strip()[-300:])  # cut-ok: the end of an error for one journal line
     return r.stdout, ""
 
 
@@ -145,7 +145,7 @@ def read_processes() -> tuple[dict | None, str]:
         int(reading["now"])
         assert isinstance(reading["rows"], list)
     except (ValueError, KeyError, TypeError, AssertionError):
-        return None, "the process list did not read: %r" % text.strip()[:200]
+        return None, "the process list did not read: %r" % text.strip()[:200]  # cut-ok: a sample of unreadable output for one journal line
     return reading, ""
 
 
@@ -166,7 +166,7 @@ def end_process(row: dict) -> tuple[str, str]:
         return "FAILED", why
     said = text.strip().splitlines()[-1:] or [""]
     if said[0] not in ("ENDED", "GONE", "CHANGED"):
-        return "FAILED", "answered %r" % text.strip()[:200]
+        return "FAILED", "answered %r" % text.strip()[:200]  # cut-ok: a sample of an odd answer for one journal line
     return said[0], ""
 
 
