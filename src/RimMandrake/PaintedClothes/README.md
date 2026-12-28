@@ -8,7 +8,7 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 | Black lines off, an offer | the worn garments of a mod to which the player said yes lose their black outline; inner lines become folds and the flat colour gets a round shade. It ships off for every mod | `Source/RM_Unline.cs`; Python twin `../Utils/clothes/unline.py`; the question `Source/RM_OutlineOffer.cs`; the answers `Source/RM_OutlineAnswers.cs` |
 
 - `Textures/RM_PaintedClothes/OnPaintedBodies` holds clothes once more for the painted people of the mod Faces: the garments of
-  the woman, the thin and the Hulk for their slimmer torsos, and each hat, helmet and mask that would cover the painted eyes or
+  the woman and the thin for their slimmer torsos, those of the average man by the measure of the Hulk's body (he has a neck and low shoulders), and each hat, helmet and mask that would cover the painted eyes or
   leave the nose out, higher and further forward.
   `PaintedPeople` in `Source/RM_Wardrobe.cs` asks that mod by name who is one. Another mod of ours with painted clothes
   (RimStarWars: Garments) ships the same folder with its own paths; its garments then fit the painted people too.
@@ -22,9 +22,3 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 
 Tests: `selftest_painted_clothes.py` (the program), `selftest_painted_clothes.py --pictures` (every picture and mask).
 `Source/RM_ClothesStage.cs` dresses people for a live test through the bridge.
-
-## Open
-
-- The painted Hulk of the mod Faces has a neck; the clothes of the second set are only narrowed for that body, so shirts, coats and armour
-  (38 garments) stand up beside his neck like a hump. A blind judge named it on 2026-12-27. A shift by `DOWN["Hulk"]` in `../Utils/clothes/fit.py` was
-  tried at 60 and at 85: hoods, collars and armour become cones. The garments need a fit by the measure of the body (`own_cuts.between`), then a judge.

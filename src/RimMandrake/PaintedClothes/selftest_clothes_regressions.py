@@ -73,8 +73,84 @@ class ClothesRegressions(unittest.TestCase):
             for body, faces in (("Male", False), ("Female", False), ("Thin", False), ("Fat", False), ("Hulk", False), ("Female", True), ("Thin", True), ("Hulk", True)):
                 _, y0, h, _, _ = frame(body, facing, faces, "skin"); wide = body_mask(body, facing, faces).sum(1)
                 self.assertGreater(wide[int(y0 + .2 * h)], .62 * wide.max(), (body, facing, faces))
-            self.assertTrue(frame("Hulk", facing, True)[1] < frame("Hulk", facing, True, "shirt")[1] < frame("Hulk", facing, True, "skin")[1])
+            self.assertLess(frame("Hulk", facing, True)[1] + 60, frame("Hulk", facing, True, "skin")[1])       # under his neck
+            self.assertEqual(frame("Hulk", facing, True, "shirt")[1:3], frame("Hulk", facing, True, "skin")[1:3])       # his shirts lie there too
         self.assertEqual(frame("Male", "south")[1:3], frame("Male", "south", False, "skin")[1:3])        # the painted one: his measure stays
+
+    def test_clothes_lie_on_the_shoulders_of_the_painted_hulk(self):
+        """A shirt, coat or armour stands no higher over the shoulders of the painted Hulk than it stands over those of the average man: it never goes up beside his neck.
+        A hood belongs to the head, and heads have one place on every body: its upper edge stays where the average man has it."""
+        import numpy as np
+        from looks import LOOKS
+        from orders import VIEWS
+        from own_cuts import frame
+        def rise(file, body, facing, painted):
+            """How far the cloth stands over the trunk without its neck, at places between the neck and the edge of the shoulders; None where there is no cloth."""
+            mask, y0, h = frame(body, facing, painted, "skin")[:3]; trunk = mask.copy(); trunk[:int(y0)] = False
+            cloth = np.asarray(Image.open(file).convert("RGBA"))[..., 3] > 128; x = np.where(trunk.any(0))[0]; out = []
+            for t in np.r_[np.linspace(.10, .32, 8), np.linspace(.68, .90, 8)]:
+                c = int(x[0] + t * (x[-1] - x[0])); top = np.argmax(cloth[:, c]); out.append(np.argmax(trunk[:, c]) - top if cloth[:int(y0 + .4 * h), c].any() else np.nan)
+            return np.array(out, float), int(np.argmax(cloth.any(1)))
+        root = selftest.HERE / "Textures/RM_PaintedClothes"; hoods = {v["name"] for v in LOOKS.values() if v.get("hood")}; looks = json.loads((selftest.HERE / "worn_looks.json").read_text()); wrong, seen = [], 0
+        for path, bodies in looks.items():
+            if "Hulk" not in bodies: continue
+            seen += 1
+            for facing in bodies["Hulk"]:
+                if facing not in VIEWS: continue
+                (hulk, top), (man, his) = rise(root / f"OnPaintedBodies/{path}_Hulk_{facing}.png", "Hulk", facing, True), rise(root / f"{path}_Male_{facing}.png", "Male", facing, False)
+                d = (hulk - man)[~np.isnan(hulk - man)]
+                if "Apparel_" + Path(path).name in hoods: bad = abs(top - his) > 8
+                else: bad = len(d) and np.median(d) > 25 and np.nanmedian(hulk) > 10         # a corset reaches no shoulder
+                if bad: wrong.append((Path(path).name, facing, int(np.median(d)) if len(d) else top - his))
+        self.assertGreater(seen, 30)
+        self.assertEqual(wrong, [], f"{len({w[0] for w in wrong})} of {seen} garments")
+
+    def test_clothes_reach_the_edges_of_the_painted_hulk(self):
+        """What covers the average man to the end of his trunk covers the painted Hulk to its end; sleeved clothes and vests leave no skin beside his shoulders and none at his chest from the side;
+        the shoulder pieces of the vest go up to the edge of his shoulders."""
+        import numpy as np
+        from looks import LOOKS
+        from own_cuts import body_mask, frame
+        root = selftest.HERE / "Textures/RM_PaintedClothes"; looks = json.loads((selftest.HERE / "worn_looks.json").read_text()); garments = dress.garments(); by_path = {garments[v["name"]]["path"]: v for k, v in LOOKS.items() if v["name"] in garments and not v.get("head")}
+        last = lambda m: 511 - np.argmax(m[::-1].any(1)); wrong, seen = [], 0
+        for path, bodies in looks.items():
+            look = by_path.get(path)
+            if "Hulk" not in bodies or look is None: continue
+            seen += 1; name = Path(path).name
+            for facing in ("south", "east", "north"):
+                if facing not in bodies["Hulk"]: continue
+                hulk, man = (np.asarray(Image.open(root / f).convert("RGBA"))[..., 3] > 128 for f in (f"OnPaintedBodies/{path}_Hulk_{facing}.png", f"{path}_Male_{facing}.png"))
+                body, y0, h = frame("Hulk", facing, True, "skin")[:3]; rows = slice(int(y0 + .2 * h), int(y0 + .75 * h)); skin = body & ~hulk
+                if last(man) >= last(body_mask("Male", facing)) - 6 and last(hulk) < last(body) - 6: wrong.append((name, facing, "hem", int(last(body) - last(hulk))))
+                if not (look.get("sleeves") or look.get("vest")): continue
+                front = np.array([np.argmax(hulk[y, ::-1]) - np.argmax(body[y, ::-1]) for y in range(rows.start, rows.stop)]); back = np.array([np.argmax(hulk[y]) - np.argmax(body[y]) for y in range(rows.start, rows.stop)])
+                for side, bare in (("right", front),) + ((("left", back),) if facing != "east" else ()):
+                    if np.percentile(bare, 75) > 4: wrong.append((name, facing, side, int(np.percentile(bare, 75))))
+            if look.get("straps"):
+                for facing in ("south", "north"):
+                    body, y0 = frame("Hulk", facing, True, "skin")[:2]; body = body.copy(); body[:int(y0)] = False; hulk = np.asarray(Image.open(root / f"OnPaintedBodies/{path}_Hulk_{facing}.png").convert("RGBA"))[..., 3] > 128
+                    at = [x for d in range(48, 62, 2) for x in (254 - d, 254 + d)]; low = np.median([np.argmax(hulk[:, x]) - np.argmax(body[:, x]) for x in at])
+                    if low > 12: wrong.append((name, facing, "strap", int(low)))
+        self.assertGreater(seen, 30)
+        self.assertEqual(wrong, [])
+
+    def test_the_neck_of_the_painted_hulk_stands_in_his_collars(self):
+        """The far rim of a deep collar lies behind his neck, the near rim before it; a low neckline goes up to his neck from the side and nothing hangs over the edge that it had."""
+        import numpy as np
+        import fit
+        _, top, l, r = fit.trunk("south"); base = int(top[(l + r) // 2]); mid = int((l + r) / 2)
+        coat = Image.new("RGBA", (512, 512)); d = ImageDraw.Draw(coat)
+        d.rectangle((120, base - 20, 390, 480), fill=(200, 200, 200, 255)); d.ellipse((mid - 70, base - 5, mid + 70, base + 50), fill=(30, 30, 30, 255))
+        a = np.asarray(fit.show_neck(coat))[..., 3]
+        self.assertEqual((a[base - 12, mid], a[base + 25, mid], a[base + 80, mid], a[base + 25, l - 15], a[base - 12, l - 15]), (0, 0, 255, 255, 255))
+        plain = Image.new("RGBA", (512, 512)); ImageDraw.Draw(plain).rectangle((120, base + 5, 390, 480), fill=(200, 200, 200, 255))
+        self.assertTrue((np.asarray(fit.show_neck(plain)) == np.asarray(plain)).all())                # no hole, nothing goes
+        body, top, l, r = fit.trunk("east"); cloth = body & (np.arange(512)[:, None] > top[None] + 50 * np.clip((np.arange(512)[None] - l) / 60, 0, 1))
+        shirt = Image.fromarray(np.dstack([np.full((512, 512, 3), 200, np.uint8), cloth.astype(np.uint8) * 255]), "RGBA")
+        rows, cut = fit.raise_neckline(shirt, "east"); done = fit.remap(shirt, rows, np.mgrid[0:512, 0:512][1]); on = (np.asarray(done)[..., 3] > 128) & ~cut; x = r + 40
+        self.assertGreater(np.argmax(cloth[:, x]) - np.argmax(on[:, x]), 25)
+        self.assertGreaterEqual(np.argmax(on[:, x]), int(top[x]) - 8)
+        self.assertTrue((rows[470] == 470).all())                                                     # the hem stays
 
     def test_outline_answers_are_asked_once_and_kept_per_mod(self):
         run = run_csharp("""

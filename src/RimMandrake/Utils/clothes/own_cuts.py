@@ -33,9 +33,10 @@ def frame(body, facing, faces=False, shoulders=""):
     """The measure of a body: its mask, its upper edge and height, and for each row its middle and half its width. Above the shoulders stands a head
     of one size for all bodies, so nothing there is narrower than the head; below the neck that goes over into the width of the shoulders.
     shoulders: for a garment with pieces on the shoulders (SHOULDERS). A big body has a high neck, so its measure begins as far above its shoulders as the Male's does.
-    "skin": the shoulders of the body itself. "shirt": those of the game's body, for the painted Hulk still wears his shirts cut for that one."""
+    "skin": the shoulders of the body itself. "shirt": those of the shirt under it: the painted woman and
+    the thin still wear shirts with the shoulders of the game's body, the painted Hulk wears shirts that lie on his own (fit.py hulk)."""
     mask = body_mask(body, facing, faces); ys = np.where(mask.any(1))[0]; y0, h = ys[0], min(ys[-1] - ys[0], (505 - ys[0]) / 1.06)      # the hem of a coat, at u 1.05, ends above the edge of the canvas: a Hulk's trunk reaches it
-    if shoulders and body != "Male": down = max(0, _shoulders(mask if shoulders == "skin" else body_mask(body, facing)) - _shoulders(body_mask("Male", facing))); y0, h = y0 + down, h - down
+    if shoulders and body != "Male": down = max(0, _shoulders(mask if shoulders == "skin" or body == "Hulk" else body_mask(body, facing)) - _shoulders(body_mask("Male", facing))); y0, h = y0 + down, h - down
     row = np.clip(np.arange(512), y0 + .2 * h, y0 + .9 * h).astype(int)
     lo, hi = np.argmax(mask, 1)[row], 511 - np.argmax(mask[:, ::-1], 1)[row]
     mid, half = (N.gaussian_filter1d(v, 6., mode="nearest") for v in ((lo + hi) / 2., (hi - lo) / 2.))
