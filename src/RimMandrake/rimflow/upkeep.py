@@ -93,7 +93,7 @@ def guardian_games(now, d=None, ssh=_ssh):
         rc, text = ssh(GAMES_CMD)
         rec["games"] = json.loads(text.splitlines()[-1])["games"]
     except Exception as e:      # noqa: BLE001  the look failed: said in the record, and the alarm reads UNMEASURED
-        rec["error"] = "%s: %s; %s" % (type(e).__name__, e, text[-300:] or "no answer")
+        rec["error"] = "%s: %s; %s" % (type(e).__name__, e, text or "no answer")
     _write(path, rec)
     return ["%s: %s (%.1f GB, free %s min)" % (g["game"], g["act"], g["private_gb"], g.get("free_min"))
             for g in rec.get("games") or [] if g.get("act") in ("stopped", "stop failed")], rec.get("error")
