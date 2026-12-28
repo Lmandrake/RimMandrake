@@ -92,17 +92,6 @@ def r_disk(name):
     return read
 
 
-def r_steve(root, now):
-    d = _load(os.path.join(root, "testq", "fault_state.json"))
-    ph = d.get("phase") if isinstance(d, dict) else None
-    if not isinstance(ph, str):
-        raise CannotLook("fault_state.json has no phase")
-    _fresh(d.get("at"), now, "fault_state.json")
-    if ph == "PASSIVE":     # fault_monitor.step returns at once while it is passive: STUCK cannot be reached
-        raise CannotLook("the fault monitor is PASSIVE (advisory), so it never sets STUCK")
-    return (FIRES if ph == "STUCK" else CLEAR), "steve.fault_stuck", "Guardian fault phase = %s" % ph
-
-
 def r_switch_failed(root, now):
     md = os.path.join(root, "switching_plan", "markers")
     if not os.path.isdir(md):
@@ -145,7 +134,6 @@ def r_fleet_stop(root, now):
 # name -> (class, reader, why)
 TRIGGERS = {
     "whea_severe": ("HARDWARE_FAILURE", r_whea, "a fatal hardware error is data at risk now"),
-    "steve_stuck": ("HARDWARE_FAILURE", r_steve, "a reboot no longer clears the Guardian fault"),
     "disk_root": ("HARDWARE_FAILURE", r_disk("root"), "a write fails soon on a disk this full"),
     "disk_c": ("HARDWARE_FAILURE", r_disk("c"), "a write fails soon on a disk this full"),
     "disk_d": ("HARDWARE_FAILURE", r_disk("d"), "a write fails soon on a disk this full"),

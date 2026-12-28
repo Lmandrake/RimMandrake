@@ -74,8 +74,7 @@ def window(session):
     put(handoff, "previous_handoff", lambda **kw: (None, None))
     put(handoff, "ledger_state_line", lambda **kw: "")
     put(owed, "wake_lines", lambda repo, *a, **k: ["", owed.WAKE_HEAD, OWED])
-    put(WW, "read_holds", lambda: ({}, None))
-    for quiet in ("_wake_conductor", "_wake_helpers", "_wake_receipts", "_wake_designer_turns"):
+    for quiet in ("_wake_conductor", "_wake_helpers", "_wake_receipts"):
         put(SR, quiet, lambda *a, **k: None)
     try:
         yield
@@ -306,27 +305,22 @@ def t_wake_prints_conductor_log_lines_since_goodbye():
             "2026-12-05T23:06:00Z — DETACHED RUN ENDED: rm-detached-x ended success\n"
             "2026-12-05T23:07:00Z — DISPATCHER ESCALATION (restart:BENCH): IGNORE_SELF_RESTART\n"
         )
-        f.write("2026-12-05T23:08:00Z — DISPATCHER ESCALATION (worker): WORKER_ALERT\n"
-                "2026-12-05T23:09:00Z — HUNT OPENED: HUNT_ALERT\n"
-                "2026-12-05T23:10:00Z — SHORT OF X OF Y: SHORT_ALERT\n"
-                "2026-12-05T23:11:00Z — LONG ON ONE CHECK: LONG_ALERT\n"
-                "2026-12-05T23:12:00Z — CEILING SPENT: CEILING_ALERT\n")
-    markers = ("AFTER_GOODBYE_LINE", "rm-detached-x", "WORKER_ALERT", "HUNT_ALERT",
-               "SHORT_ALERT", "LONG_ALERT", "CEILING_ALERT")
+        f.write("2026-12-05T23:08:00Z — DISPATCHER ESCALATION (worker): WORKER_ALERT\n")
+    markers = ("AFTER_GOODBYE_LINE", "rm-detached-x", "WORKER_ALERT")
     saved_log = os.environ.get("RM_CONDUCTOR_LOG")
     os.environ["RM_CONDUCTOR_LOG"] = flog
     try:
         with window("W-log-with-lines"), patch.object(SR, "_read_json", return_value=rec):
             out = restart_wake()
-        check("CONDUCTOR LOG (7 line(s)" in out and all(marker in out for marker in markers)
+        check("CONDUCTOR LOG (3 line(s)" in out and all(marker in out for marker in markers)
               and "BEFORE_GOODBYE_LINE" not in out and "IGNORE_SELF_RESTART" not in out
               and "(+" in out and flog in out,
-              "wake prints all seven watched tags after goodbye (clipped, excluding pre-goodbye and restart:BENCH)", out)
+              "wake prints every watched tag after goodbye (clipped, excluding pre-goodbye and restart:BENCH)", out)
 
         # Full wake also prints the matching Conductor log lines since goodbye
         with window("W-log-full"), patch.object(SR, "_read_json", return_value=rec):
             out_full = restart_wake(full=True)
-        check("CONDUCTOR LOG (7 line(s)" in out_full and all(marker in out_full for marker in markers)
+        check("CONDUCTOR LOG (3 line(s)" in out_full and all(marker in out_full for marker in markers)
               and "BEFORE_GOODBYE_LINE" not in out_full and "IGNORE_SELF_RESTART" not in out_full,
               "full wake prints matching Conductor log lines since goodbye", out_full)
 

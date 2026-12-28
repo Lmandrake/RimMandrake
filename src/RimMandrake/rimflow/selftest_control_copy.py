@@ -62,7 +62,7 @@ def t_copy_reads_whole():
     v = CC.view(CC.parse(snap, acts))
     top = json.loads(acts.rstrip("\n").rsplit("\n", 1)[-1])["rev"]
     check(v["rev"] == top and v["held_mods"] == ["Cauldron", "Graffiti"] and v["owner_holds"] == ["Graffiti"]
-          and v["off"] == ["item:SOME_ITEM"] and v["stops"] == [] and isinstance(v["advancing"], list),
+          and v["off"] == ["item:SOME_ITEM"] and v["stops"] == [],
           "a copy at the acts revision reads whole: owner hold and mod OFF held, the item OFF listed", v)
 
 
@@ -99,7 +99,6 @@ def t_refuses_a_malformed_copy():
         "an owner hold with no owner row": json.dumps(dict(doc, switches=[r for r in doc["switches"]
                                                                           if r["layer"] != "owner"])),
         "a malformed switch row": json.dumps(dict(doc, switches=doc["switches"] + [{"scope": 3}])),
-        "no advancing list": json.dumps(dict(doc, advancing=None)),
         "an empty acts file": None,
     }
     for name, text in cases.items():

@@ -70,19 +70,6 @@ def ok_reply(argv, **kw):
     return subprocess.CompletedProcess(argv, 0, stdout=out, stderr="")
 
 
-def door_gemini_lane(tmp):
-    import gemini_lane as GL
-    seen = {}
-
-    def runner(argv, **kw):
-        seen.update(kw)
-        return subprocess.CompletedProcess(argv, 0, stdout="answer", stderr="")
-
-    GL.run(str(tmp), "say x", "gemini-4-neon-high", str(tmp), None, runner=runner)
-    return seen.get("env")
-
-
-# A fake agy for the doors that start a process of their own: it records the environment that the door gave it.
 FAKE = """#!%s
 import json, os
 json.dump(dict(os.environ), open(os.environ["FAKE_ENV_OUT"], "w"))
@@ -109,23 +96,6 @@ def door_run_gemini_job(tmp):
     return json.loads(out.read_text(encoding="utf-8"))
 
 
-def door_gemini_worker(tmp):
-    import gemini_worker as GW
-    out = tmp / "env.json"
-    with patch.dict(os.environ, bare_env(FAKE_ENV_OUT=str(out)), clear=True):
-        GW.invoke_agy_session("say x", "gemini-4-neon-high", str(tmp), str(tmp / "s"), agy_bin=fake_agy(tmp))
-    return json.loads(out.read_text(encoding="utf-8"))
-
-
-def door_judge_provider(tmp):
-    import agy_transport as AT
-    import judge_provider as JP
-    with patch.object(AT, "local_agy", return_value="/x/agy"):
-        _argv, env = JP.native_command("gemini", "gemini-4-neon-high", "high", tmp / "brief.md",
-                                       env={"PATH": os.environ["PATH"]})
-    return env
-
-
 def door_picture_judge(tmp):
     import agy_transport as AT
     import picture_judge as PJ
@@ -148,7 +118,7 @@ def door_fresh_read(tmp):
         seen.update(kw)
         return ok_reply(argv)
 
-    with patch.object(FG, "local_agy", return_value="/x/agy"), patch.object(FG, "carried_host", return_value=None), \
+    with patch.object(FG, "local_agy", return_value="/x/agy"), \
             patch.object(FG, "verdict_of", return_value="x"):
         FG.read_with_gemini(tmp / "store", {"requested": []}, model="gemini-4-neon-high", runner=runner)
     return seen.get("env")
@@ -171,7 +141,7 @@ def remote_scripts(tmp):
     with patch.object(FG, "agy_clone", return_value=clone), patch.object(FG, "agy_host", return_value="u@h"):
         with patch.object(AT, "local_agy", return_value=None):
             PJ.ask_gemini("say x", [], name="selftest", model="gemini-4-neon-high", runner=runner)
-        with patch.object(FG, "local_agy", return_value=None), patch.object(FG, "carried_host", return_value=None), \
+        with patch.object(FG, "local_agy", return_value=None), \
                 patch.object(FG, "verdict_of", return_value="x"):
             FG.read_with_gemini(tmp / "store", {"requested": []}, model="gemini-4-neon-high", runner=runner)
     for name, script in zip(("picture_judge over ssh", "fresh_read_gemini over ssh"), seen):
@@ -258,8 +228,7 @@ def main():
     back, _rc, _out = as_agy(bare_env(), HANGS, "bash")
     check("the stand-in: without the repair the command stands still", not back)
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, bare_env(), clear=True):
-        for door in (door_gemini_lane, door_run_gemini_job, door_gemini_worker, door_judge_provider,
-                     door_picture_judge, door_fresh_read):
+        for door in (door_run_gemini_job, door_picture_judge, door_fresh_read):
             tmp = Path(folder, door.__name__)
             tmp.mkdir()
             name = door.__name__[len("door_"):]

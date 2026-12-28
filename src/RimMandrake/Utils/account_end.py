@@ -300,11 +300,10 @@ def ledger_events(texts):
     """Each text as one note event on ITEM, by the RUNNER seat from the dispatch clone, published (the road of
     deadman_check.live_filer). -> the texts not written."""
     import fcntl
-    import importlib.util
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import ledger_publish as ing
     q = Path(os.environ.get("TESTQ_QUEUE", "/mnt/d/ClaudeWork/rimmandrake/testq"))
-    spec = importlib.util.spec_from_file_location("account_end_ingest", str(HERE / "testq" / "ingest.py"))
-    ing = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ing)
     left = list(texts)
     with open(q / "ingest.lock", "w") as lk:
         try:

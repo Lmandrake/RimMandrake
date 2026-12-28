@@ -4,9 +4,8 @@
 
 The failure: ~/.seat-tmp/BENCH held about 2.0 M entries on 2026-11-27, 1.13 M of them in 279 folders named
 publish_check_* (98) and wrong_check_* (181). ./publish makes a publish_check_ tree for each check and removed it in a
-`finally`, which a SIGKILL or a SIGHUP skips. selftest_wrong_check_fixed_in_sitting.py makes its wrong_check_ tree at
-import and removed it only at the end of its own main(), so each of the four selftests that import it left one on every
-run. The scratch reap's fixture sweep knew neither name. Its borrower `find` walked them all: 129 s of 327 s.
+`finally`, which a SIGKILL or a SIGHUP skips. A selftest that made its wrong_check_ tree at import removed it only at the
+end of its own main(), so each selftest that imported it left one on every run. The scratch reap's fixture sweep knew neither name. Its borrower `find` walked them all: 129 s of 327 s.
 
 Each test has the name of its promise on design/specs/2026-11-27-check-tree-owner/boundary.md. Pure: temp dirs, child
 processes of its own, a fake reaper context; it never reads the real ~/.seat-tmp or the real owner registry."""
@@ -158,11 +157,11 @@ def t_a_killed_publish_tree_goes_at_the_next_run():
 
 IMPORTER = """import sys, time
 sys.path.insert(0, %r)
-import selftest_wrong_check_fixed_in_sitting as S
-print(S.TMP, flush=True)
+import selftest_own_dirs
+print(selftest_own_dirs.own_dir_for_run("wrong_check", redirect_tmp=False), flush=True)
 if sys.argv[1:] == ["sleep"]:
     time.sleep(600)
-""" % str(RIMFLOW)
+""" % str(HERE)
 
 
 def importer(*args):
@@ -174,8 +173,8 @@ def t_an_imported_wrong_check_tree_goes_at_exit():
     p = importer()
     out, _ = p.communicate(timeout=WAIT_S)
     tmp = Path(out.strip().splitlines()[-1]) if out.strip() else None
-    ck(tmp is not None and not tmp.exists(), "an-imported-wrong-check-tree-goes-at-exit: a selftest that imports "
-       "selftest_wrong_check_fixed_in_sitting leaves no tree when it exits (%s exists: %s)"
+    ck(tmp is not None and not tmp.exists(), "an-imported-wrong-check-tree-goes-at-exit: a selftest whose tree is "
+       "made at import leaves no tree when it exits (%s exists: %s)"
        % (tmp, tmp is not None and tmp.exists()))
 
 
@@ -365,8 +364,8 @@ def t_force_rm_removes_chmodded_root():
 
 
 def t_a_suite_leaves_nothing_in_its_tmpdir():
-    """Each run left 31 units_* folders and a live_kinds_world_* in the seat's TMPDIR (Guardian, 2026-12-23)."""
-    for rel in ("Utils/selftest_units_one_folder.py", "rimflow/selftest_live_kinds.py"):
+    """Each run left 31 units_* folders in the seat's TMPDIR (Guardian, 2026-12-23)."""
+    for rel in ("Utils/selftest_units_one_folder.py",):
         d = Path(tempfile.mkdtemp(prefix="leaves_nothing_", dir=str(PUB_TMP)))
         r = subprocess.run([sys.executable, str(HERE.parent / rel)], env=dict(os.environ, TMPDIR=str(d)),
                            capture_output=True, text=True)

@@ -31,8 +31,7 @@ STEWARD_RULE = (
     "Conductor sets, or the Conductor decides: head the line in your note `FOR THE CONDUCTOR:`. For a scene with `x_of_y`, "
     "its scene contract marks `x_of_y_mark` as `needed` (a shortfall reads MOD FAILURE) or `guard` (the shortfall is "
     "recorded and the scene's other readings decide). Only a shortfall with no `x_of_y_mark` waits for the Conductor's "
-    "call: the tick has asked, so open no visit only for that scene, and never edit its `x_of_y` (the Conductor's command "
-    "is `shortfall.py call`). When the call is that the mod needs X of Y, the "
+    "call: never edit its `x_of_y` (the call is recorded in the scene's `x_of_y_calls`). When the call is that the mod needs X of Y, the "
     "line reads MOD FAILURE: route it as any mod wrong line. An UNRESOLVED run is classed by whoever reads "
     "its evidence: add to that row `classed`: `{\"outcome\": <one of the other outcomes>, \"why\": <six words at least>, "
     "\"by\": <your unit>}` (and `spoiled_by` for an ENVIRONMENT FAULT); class it only on evidence. A `refused` or `tag` "
@@ -78,7 +77,7 @@ def x_of_y_mark(spec):
 
 
 def call_of(spec):
-    """-> the Conductor's standing call that the mod needs this scene's X of Y (shortfall.py writes it), or None. The last
+    """-> the Conductor's standing call that the mod needs this scene's X of Y (`x_of_y_calls`), or None. The last
     usable entry on the scene's present [X, Y] speaks."""
     xy, v = x_of_y(spec), (spec or {}).get("x_of_y_calls")
     mine = [c for c in v if isinstance(c, dict) and xy and list(c.get("x_of_y") or []) == list(xy)
@@ -349,5 +348,4 @@ def _short(spec, pool, out, short, said):
         return
     out.update(count="inconclusive", rows="INCONCLUSIVE", passes=False)
     out["why"].append("INCONCLUSIVE (%s; %d of %d budgeted run(s) spent): never PASS and never FAIL; escalated, and held "
-                      "until the Conductor's call is recorded: does the mod's function need X of Y, or was X a guess "
-                      "(shortfall.py call)" % (said, short["spent"], short["budget"]))
+                      "until the Conductor's call is recorded: does the mod's function need X of Y, or was X a guess" % (said, short["spent"], short["budget"]))

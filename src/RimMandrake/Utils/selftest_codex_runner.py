@@ -18,8 +18,6 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
 import agent_runner as AR
 import account_plan as AP
 import role_launch as RL
-import designer_stage as DS
-import maturation_autonomy as MA
 
 
 def meter(used=50):
@@ -227,21 +225,6 @@ class CodexRunnerTests(unittest.TestCase):
         self.assertEqual(AR.event_usage(""), "UNMEASURED")
         self.assertEqual(AR.event_usage(ev(1, True)), "UNMEASURED")
 
-    def test_no_fallback(self):
-        with tempfile.TemporaryDirectory() as d:
-            calls = []
-            def fail(prompt, cwd, **kw):
-                calls.append(prompt)
-                return self.result("ALLOWANCE", detail="usage limit", rc=1)
-            res = AR.run(d, "injected", Path(d)/"last", Path(d)/"events", Path(d)/"spend", call=fail, meter=meter())
-            self.assertTrue(res["is_error"])
-            self.assertEqual(calls, ["injected"])
-            self.assertEqual(json.loads((Path(d)/"spend").read_text())["usage"], "UNMEASURED")
-            self.assertEqual(res["runner"], "codex")
-            cfg = {"chain_stages":True, "ledger_item":"fixture", "chain_max_per_day":8}
-            rows = lambda: [("concept", {"status":"ready", "stage":1, "runner":"codex"}, 0)]
-            requested = RL.chain_sweep("Designer", {}, cfg, 10000, lambda **kw: None, rows)
-            self.assertEqual(requested[0]["runner"], "codex")
 
     def test_unreadable_does_not_launch(self):
         with tempfile.TemporaryDirectory() as d:
@@ -270,26 +253,6 @@ class CodexRunnerTests(unittest.TestCase):
         self.assertIn("from-config", cmd)
         self.assertEqual(RL.launch_role(role, {"run_now":{"runner":"codex"}})["runner"], "codex")
 
-    def test_result_validation(self):
-        with tempfile.TemporaryDirectory() as d:
-            concept = str(Path(d)/"concept")
-            DS.init(concept, "RunnerSmoke")
-            DS.open_run(concept, "invalid", repo=d)
-            RL.stage_runner(concept, "invalid", "codex")
-            DS.open_run(concept, "invalid", repo=d)  # simulate an interrupted run before testing its result
-            self.assertEqual(DS.load_state(concept)["budget"]["spent"], 0)
-            self.assertEqual(DS.load_state(concept)["runner_spend"][-1]["usage"], "UNMEASURED")
-            (Path(concept)/"result.json").write_text(json.dumps({"run":"invalid", "stage":0, "outcome":"done"}))
-            ok, errs = DS.close_run(concept, "invalid", repo=d, runner="codex", usage="UNMEASURED")
-            self.assertFalse(ok)
-            self.assertTrue(any("inventory" in e for e in errs))
-            self.assertEqual(DS.load_state(concept)["budget"]["spent"], 0)
-            DS.open_run(concept, "valid", repo=d)
-            (Path(concept)/"result.json").write_text(json.dumps({"run":"valid", "stage":0, "outcome":"blocked", "on":"smoke fixture has no source"}))
-            self.assertTrue(DS.close_run(concept, "valid", repo=d, runner="codex", usage={"input_tokens":1,"output_tokens":2})[0])
-            st = DS.load_state(concept)
-            self.assertEqual(st["runner_spend"][-1]["runner"], "codex")
-            self.assertEqual(st["budget"]["spent"], 0)
 
     def test_spend_separation(self):
         self.assertEqual(RL.spent_today({"runs":[{"day":RL.day_of(1),"runner":"codex","tokens":100}]}, 1), 0)
@@ -318,81 +281,6 @@ class CodexRunnerTests(unittest.TestCase):
             self.assertEqual(RL.codex_usage(run, {"codex_usage": {"input_tokens": 5, "output_tokens": 6}}),
                              {"input_tokens": 5, "output_tokens": 6})
             self.assertEqual(RL.codex_usage({"runner": "codex"}, {"codex_usage": "UNMEASURED"}), "UNMEASURED")
-
-
-    def test_concept_runner_and_lanes(self):
-        """A concept init'ed --runner codex is launched on Codex by the tick's own sweep, on the Codex lane only;
-        the Claude lane leaves it alone, and an unset runner stays the Claude lane's."""
-        with tempfile.TemporaryDirectory() as d:
-            st = DS.init(os.path.join(d, "M"), "M", runner="codex")
-            self.assertEqual(DS.load_state(os.path.join(d, "M"))["runner"], "codex")
-            with self.assertRaises(DS.Refused):
-                DS.init(os.path.join(d, "N"), "N", runner="gpt")
-        # an opened concept (its `open` row): a never-opened one is not swept at all (never_opened, ad38a70a3d)
-        rows = lambda: [("/c/M", {"status": "ready", "stage": 0, "runner": "codex", "history": [{"what": "open"}]}, 0),
-                        ("/c/G", {"status": "ready", "stage": 1}, 0)]
-        base = {"chain_stages": True, "ledger_item": "fixture", "chain_max_per_day": 8}
-        codex = RL.chain_sweep("DesignerCodex", {}, dict(base, runner="codex", sweeps_runner="codex"), 10000,
-                               lambda **kw: None, rows)
-        self.assertEqual([(q["concept"], q["runner"]) for q in codex], [("/c/M", "codex")])
-        claude = RL.chain_sweep("Designer", {}, dict(base, sweeps_runner="claude"), 10000, lambda **kw: None, rows)
-        self.assertEqual([q["concept"] for q in claude], ["/c/G"])
-        self.assertEqual(len(RL.chain_sweep("Designer", {}, base, 10000, lambda **kw: None, rows)), 2)
-
-
-    def test_draft_is_input_to_verify(self):
-        """RIMMANDRAKE_SEED_DESIGNER_WITH_A_DRAFT_TO_VERIFY: a concept seeded with another model's draft names it in the
-        stage 0-3 packets as input to verify, sha-checked; a changed draft is said, stage 4 does not carry it."""
-        with tempfile.TemporaryDirectory() as d:
-            dr = os.path.join(d, "M.designer_draft.md")
-            Path(dr).write_text("draft")
-            c = os.path.join(d, "M")
-            st = DS.init(c, "M", runner="codex", draft=dr, draft_by="Codex lane E")
-            self.assertEqual(st["draft_input"]["path"], dr)
-            line = DS.draft_line(st)
-            self.assertIn("DRAFT TO VERIFY", line)
-            self.assertIn(dr, line)
-            self.assertIn("unchanged since init", line)
-            self.assertIn("DRAFT TO VERIFY", DS.packet(c, dict(st, stage=3), {}, 1000))
-            self.assertIsNone(DS.draft_line(dict(st, stage=4)))
-            Path(dr).write_text("edited")
-            self.assertIn("CHANGED since init", DS.draft_line(st))
-            os.remove(dr)
-            self.assertIn("UNREADABLE", DS.draft_line(st))
-            self.assertIsNone(DS.draft_line(DS.init(os.path.join(d, "N"), "N")))
-            with self.assertRaises(DS.Refused):
-                DS.init(os.path.join(d, "P"), "P", draft=os.path.join(d, "missing.md"))
-
-
-    def test_codex_exam_helpers_on_claude(self):
-        """RIMMANDRAKE_START_CODEX_DESIGNER_EXAMINERS_ON_CLAUDE: a Codex concept's stage 4 packet starts its helpers on
-        Claude; a Claude concept's, or a Codex concept at another stage, carries no such line."""
-        with tempfile.TemporaryDirectory() as d:
-            c = os.path.join(d, "M")
-            st = DS.init(c, "M", runner="codex")
-            text = DS.packet(c, dict(st, stage=4), {}, 1000)
-            self.assertIn("claude_bounded.sh -p --model opus", text)
-            self.assertIn("Never play a helper yourself", text)
-            self.assertIsNone(DS.helper_line(dict(st, stage=3)))
-            self.assertIsNone(DS.helper_line(dict(st, stage=4, runner="claude")))
-            self.assertIsNone(DS.helper_line({"stage": 4}))
-
-
-    def test_maturation_sees_the_codex_lane(self):
-        """The pipeline's Designer reading sees a DesignerCodex run live on its concept (it read only the Claude lane
-        and called LeaningScrub's live Codex run 'waiting on nothing running', 2026-11-15 17:14 PST)."""
-        import doorbell
-        with tempfile.TemporaryDirectory() as d:
-            line = lambda role, unit, mod: json.dumps({"blind": {"outcome": "launched", "role": role, "unit": unit},
-                                                       "concept": "/x/design/concepts/" + mod, "do": "role_launch"})
-            Path(d, "journal.jsonl").write_text("\n".join([line("Designer", "u-claude", "Other"),
-                                                           line("DesignerCodex", "u-codex", "M"),
-                                                           line("Designerish", "u-bad", "Z")]) + "\n")
-            active = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "active\ninactive\n", "")
-            with patch.object(doorbell, "state_dir", return_value=d), patch.object(MA.subprocess, "run", side_effect=active):
-                self.assertEqual(MA.designer_unit("M"), "u-codex")
-                self.assertNotEqual(MA.designer_unit("Z"), "u-bad")      # not a Designer lane
-                self.assertIn("the Designer slot", MA.designer_unit("Nobody"))
 
 
     def test_rollout_usage_of_an_unfinished_turn(self):
@@ -436,8 +324,6 @@ class CodexRunnerTests(unittest.TestCase):
             self.assertEqual(RL.codex_reading()["state"], "UNMEASURED")
         path = FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"   # tests read the named fixture, never the live store
         sch = json.load(open(path))
-        dc = [r for r in sch["roles"] if r.get("name") == "DesignerCodex"][0]
-        self.assertEqual((dc["runner"], dc["sweeps_runner"]), ("codex", "codex"))
         self.assertFalse([k for r in sch["roles"] for k in r if "week_left" in k], path)
 
     def test_quota_uses_newest_account_reading_from_either_home(self):

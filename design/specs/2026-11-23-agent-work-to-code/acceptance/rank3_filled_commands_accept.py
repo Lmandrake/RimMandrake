@@ -5,7 +5,7 @@ Contract: a new module src/RimMandrake/rimflow/brief_commands.py
   filled(item, seat, parsers=None) -> {"text": str, "could_not_look": [str]}
       One command line per verb, filled in with the item and the seat, made from the tool's own argparse parser at call
       time. `parsers` is {"rimflow": an ArgumentParser} for a test; None means cli.build_parser().
-      Verbs at least: note, wait, close, verify, file, plus lines for maturation.py red-seen, lessons.py add, ./publish.
+      Verbs at least: note, wait, close, verify, file, plus lines for lessons.py add, ./publish.
       A verb that the parser does not have, or a parser that cannot be read, is named in could_not_look AND in the text.
   detached_helper.brief_message(brief, item, seat, clone, max_s=None) -> the whole text the run is given; it holds
       filled()["text"]. _launch_locked builds its message with it (if the item-history item built it first, use it).
@@ -79,8 +79,8 @@ class Broken:
 for v in VERBS:
     H.check("the %s line parses: every flag exists, every required flag is there, item and seat are filled in" % v,
             lambda v=v: parses(v))
-H.check("publish, red-seen and lessons lines are there",
-        lambda: all(s in text() for s in ("./publish -m", "maturation.py red-seen", "lessons.py add")))
+H.check("publish and lessons lines are there",
+        lambda: all(s in text() for s in ("./publish -m", "lessons.py add")))
 H.check("stale: a new required flag in the parser shows in the text with no edit of the module",
         lambda: "--zz-new" in text(parsers={"rimflow": fake(extra="--zz-new")}))
 H.check("missing: a verb the parser lost is named as could not look, not left out in silence", lambda: (

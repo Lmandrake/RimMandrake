@@ -297,11 +297,6 @@
           {
             "type": "command",
             "timeout": 60,
-            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/role_result_before_stop.py\""
-          },
-          {
-            "type": "command",
-            "timeout": 60,
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/filing_refusal_before_stop.py\""
           },
           {
@@ -384,16 +379,6 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/capture_card_answer.py\" 2>/dev/null || true",
             "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/declaration_names_part.py\"",
-            "timeout": 60
           }
         ]
       }

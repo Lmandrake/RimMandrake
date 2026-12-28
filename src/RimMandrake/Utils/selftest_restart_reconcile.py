@@ -296,6 +296,14 @@ check(rc == 0 and json.loads((sp / "restart_reconcile.json").read_text())["open"
       "cli: the owning generation's run files and writes the deadman's reading")
 check(json.loads((sp / "restart_reconcile_state.json").read_text(encoding="utf-8"))["open"].get("BENCH"),
       "cli: the owning generation's run saves its state")
+# ---- a machine crash leaves the state full of NUL bytes (real, 2026-12-25: every pass refused for 2.5 days, told nobody)
+(sp / "restart_reconcile_state.json").write_bytes(b"\0" * 2620)
+(sp / "restart_reconcile.json").unlink()
+rc = RR.main(["run", "--metronome-gen", "10"], filer=Filer())
+check(rc == 0 and (sp / "restart_reconcile.json").exists()
+      and isinstance(json.loads((sp / "restart_reconcile_state.json").read_text(encoding="utf-8")), dict)
+      and [p.read_bytes() for p in sp.glob("restart_reconcile_state.json.unreadable-*")] == [b"\0" * 2620],
+      "crash: a state full of NUL bytes is kept aside and the pass goes on")
 
 shutil.rmtree(TMP, ignore_errors=True)
 print("selftest_restart_reconcile: %s" % ("FAIL " + "; ".join(FAILS) if FAILS else "OK"))

@@ -474,11 +474,12 @@ def cmd_queue(args, seat):
     if getattr(args, "owed", False):    # the owed view: short, read first at every wake (owed.py)
         evs, w = load()
         try:
-            from . import conductor_stops as _cs
+            import owner_queue as _oq
         except ImportError:
-            import conductor_stops as _cs
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+            import owner_queue as _oq
         holds = _owed().read_holds()        # the store's holds: a wait or block naming one it lacks reads STALE HOLD
-        print("\n".join(_owed().view(w, which, show_all=args.all, stops=_cs.load(), asks=_cs.asks(evs, w), holds=holds,
+        print("\n".join(_owed().view(w, which, show_all=args.all, asks=_oq.unvetted(evs, w), holds=holds,
                                       mods=_owed().known_mods(None, holds[0]))))
         if _owed().open_direct(w, which):       # the Conductor's own promises (mine lines): listed until each is closed
             print("\n".join(_owed().direct_block(w, which, runs=_owed().read_live_runs(),
@@ -1294,7 +1295,7 @@ def _take_lease(it, seat, now):
 
 def _print_lease(held):
     """The lease lines. A launched run (RM_ROLE_UNIT) never renews, and needs not: the lanes leave its item while its run
-    record lives, and on another machine until its end note (work_bundle.lease_hold, run_holds). So it gets one true line,
+    record lives, and on another machine until its end note. So it gets one true line,
     not the renew instruction that a window follows."""
     if not held:
         return
@@ -1564,28 +1565,6 @@ def _describe(ev):
     if prov:
         tail = (tail + "  | " if tail else "| ") + " | ".join(prov)
     return "%s  %-6s %-9s %s" % (ev.get("ts", "?"), ev.get("seat", "?"), verb, tail)
-
-
-def cmd_preflight(args, seat):
-    """Run filing diagnostics or read recorded timings. The old pickup command is accepted silently."""
-    if args.id and args.trigger == "pickup" and not (args.timing or args.build_index or args.sweep):
-        return 0
-    import ticket_preflight
-    if args.timing:
-        t = ticket_preflight.timing(last=args.last)
-        print(json.dumps(t, indent=1) if args.json else ticket_preflight.render_timing(t))
-        return
-    if not args.id and not (args.build_index or args.sweep):
-        die("rimflow preflight: name an item id, or pass --timing, --sweep or --build-index")
-    if args.build_index:
-        print("installed-mod scan cached: %d mods" % ticket_preflight.build_installed())
-        return
-    if args.sweep:
-        sw = ticket_preflight.sweep()
-        print(json.dumps(sw, indent=1) if args.json else ticket_preflight.render_sweep(sw))
-        return
-    rep = ticket_preflight.run_item(args.id, trigger=args.trigger)
-    print(json.dumps(rep, indent=1) if args.json else ticket_preflight.render(rep))
 
 
 def cmd_pilot(args, seat):
@@ -2001,102 +1980,6 @@ def cmd_incidents(args, seat):
                 print("    " + incident.answered_line(x, hit))
 
 
-def prooflint(iid, it=None, root=None, rules_path=None):
-    """PROOFLINT_WIRE_AT_FILING_NOT_AT_RUN: what the live lane would refuse in `iid`'s proof lines, asked where they are
-    written instead of at a game slot (146 REFUSED rows in 3.5 days, one cut criterion refused 72 times): every
-    `live-proof` line of live_proofs/<ID>.txt through proof_lint.lint_item (cut criterion, `$`/backtick/eval/brace,
-    a load or mutation, flyer wording, his ledger, a script the tree lacks). -> ["<cid>: why"]. Reads files only."""
-    import run_store
-    import proof_lines
-    import proof_lint
-    root = root or model.ROOT
-    lr = proof_lint.live_rules(run_store.rules(rules_path))
-    text, prose = "", []
-    for rel in ("infrastructure/state/live_proofs/%s.txt" % iid, "infrastructure/state/items/%s.md" % iid,
-                "infrastructure/state/items/closed/%s.md" % iid, "infrastructure/state/live_proofs/%s.criteria" % iid):
-        try:
-            with open(os.path.join(root, rel), encoding="utf-8", errors="replace") as f:
-                body = f.read()
-        except OSError:
-            continue
-        if rel.endswith(".txt"):
-            text = body
-        else:
-            prose.append(body)
-    lines = proof_lines.proof_lines(text)
-    crit = {"criteria": [{"id": c["id"], "level": c["level"], "text": c.get("text") or ""}
-                         for c in (getattr(it, "criteria", None) or [])],
-            "outstanding": list(getattr(it, "outstanding", None) or [])} if it is not None else None
-    return ["%s: %s" % (cid, why) for cid, why in proof_lint.lint_item(
-        lr, crit, getattr(it, "title", "") or "", lines, lambda rel: os.path.isfile(os.path.join(root, rel)),
-        "\n".join(prose))]
-
-
-def _prooflint_say(iid, it=None, when="filed"):
-    """A prompt, never a gate (the lane and `finish` refuse): a script not yet written at filing is ordinary."""
-    try:
-        bad = prooflint(iid, it)
-    except Exception as e:      # noqa: BLE001  a lint that cannot read is said, and the verb's own work stands
-        print("proof-line lint could not run (%s: %s)" % (type(e).__name__, e))
-        return None
-    if bad:
-        print("⚠️  %s, but the live lane would refuse these proof lines as they stand "
-              "(infrastructure/state/live_proofs/%s.txt):\n  - %s" % (when, iid, "\n  - ".join(bad)))
-    return bad
-
-
-class _NoShadow(object):
-    """The stand-in when ticket_preflight cannot even be imported: every gate runs exactly as before."""
-
-    def __init__(self, why):
-        self.why = why
-
-    def run(self, **kw):
-        return self
-
-    def gate(self, gid, fn, *a, **kw):
-        kw.pop("judge", None)
-        return fn(*a, **kw)
-
-    def fields(self):
-        return {}
-
-    def finish(self):
-        return "preflight did not run (%s); the door carries on" % self.why
-
-
-def _preflight(door, iid, seat):
-    """The door's ticket preflight (spec design/specs/2026-11-12-ticket-preflight-before-any-token.md section 7 tickets 3
-    and 4): filing observes its existing gates through `.gate`, with their authority unchanged. A preflight that cannot
-    load or run never shuts a door."""
-    try:
-        import ticket_preflight
-        return ticket_preflight.Shadow(door, iid, seat)
-    except Exception as e:      # noqa: BLE001  a preflight that cannot load never shuts a door
-        return _NoShadow("%s: %s" % (type(e).__name__, e))
-
-
-def _pf_items(w):
-    try:
-        import ticket_preflight
-        return ticket_preflight.items_of(w)
-    except Exception:           # noqa: BLE001  B10 then reads the ledger itself, or says UNMEASURED
-        return None
-
-
-def _judge_list(what):
-    return lambda got: ("FAIL", "%s: %s" % (what, ", ".join(got))) if got else ("PASS", "")
-
-
-def _say_shadow(pf, door=None, iid=None):
-    """Print filing observations before any final refusal."""
-    try:
-        print(pf.finish())
-    except Exception as e:      # noqa: BLE001
-        print("preflight did not run (%s: %s); the door carries on" % (type(e).__name__, e))
-    _say_refusal(door, iid)
-
-
 def _say_refusal(door, iid):
     """Give stdout-only callers a final refusal line while SystemExit is in flight."""
     exc = sys.exc_info()[1]
@@ -2151,28 +2034,13 @@ def _filing_door(door, iid, title, kind, args):
                             program=os.environ.get("RM_FILING_PROGRAM", ""), not_now=getattr(args, "not_now", None),
                             did_it=getattr(args, "did_it", None), not_worth_it=getattr(args, "not_worth_it", None),
                             state_dir=filing_gate.state_dir(), facts_fn=lambda: filing_gate.facts(str(model.ROOT), unit),
-                            look_sha=_did_it_look, judge_fn=_set_down_judge(), binds=_set_down_binds)
+                            look_sha=_did_it_look)
     if d.err:
         sys.stderr.write(d.err + "\n")
     if not d.go:
         print(d.text)
         sys.exit(d.rc)
     return d
-
-
-def _set_down_judge():
-    """The set-down judge (set_down_judge.door_judge), or None when it cannot be loaded: the door then files unjudged."""
-    try:
-        import set_down_judge
-        return set_down_judge.door_judge
-    except Exception as e:  # noqa: BLE001 - a dead judge never stops filing (filing gate page)
-        sys.stderr.write("filing_gate: note: the set-down judge could not be loaded (%s: %s)\n" % (type(e).__name__, e))
-        return None
-
-
-def _set_down_binds():
-    import set_down_judge
-    return set_down_judge.binding()
 
 
 def _filed_through_door(iid, d):
@@ -2186,8 +2054,8 @@ def _filed_through_door(iid, d):
 def _test_scope(ev, title, effect, kind):
     """A filing whose acceptance test names a whole suite, or no test at all, is filed anyway (the owner 2026-11-20: never
     refuse a filing for its form). The fault and its narrow form print, and the filing event carries it as `test_scope`,
-    which the item packet shows: the work run that first reads the ticket records the narrow check with `rimflow shape`
-    before the work (roles/list_shape.md; design/specs/2026-12-04-tests-name-their-part/boundary.md). -> the fault or
+    which the item packet shows: the run that first reads the ticket records the narrow check with `rimflow shape`
+    before the work (design/specs/2026-12-04-tests-name-their-part/boundary.md). -> the fault or
     None."""
     import tests_name_their_part
     fault = tests_name_their_part.ticket_fault(title, effect, kind)
@@ -2199,36 +2067,20 @@ def _test_scope(ev, title, effect, kind):
 
 def cmd_file(args, seat):
     evs, w = load()
-    pf = _preflight("file", args.id, seat)
     try:
-        return _file(args, seat, w, pf, evs)
-    finally:            # every attempt is a line, a refused one too; the lines print after the door's own output
-        _say_shadow(pf, "file", args.id)
+        return _file(args, seat, w, evs)
+    except SystemExit:
+        _say_refusal("file", args.id)
+        raise
 
 
-def _file_shape_handoff(ev):
-    import handoff_record as HR
-    import list_shape as LS
-
-    if os.environ.get("RIMFLOW_LEDGER") and not os.environ.get(HR.ENV_JOURNAL):
-        return  # a redirected ledger needs its own journal
-    if LS.filer_owns(ev) or not LS.needs_shape_run(ev):
-        return
-    try:
-        HR.write({"writer": "rimflow_file", "ticket": ev["id"], "ticket_state": "open",
-                  "kind": "no outcome check and no route", "outcome": "refused", "reason": "no-check"})
-    except (OSError, HR.Refused) as e:
-        print("file %s: could not write the Shape hand-off: %s. The filing stands and the lane can read it from the ledger."
-              % (ev["id"], e), file=sys.stderr)
-
-
-def _file(args, seat, w, pf, evs=()):
+def _file(args, seat, w, evs=()):
     fg = _filing_door("file", args.id, args.title, args.kind, args)   # before any write (filing_gate.py)
     if args.id in w.items:
         # a-refusal-on-an-id-already-filed-resolves-with-evidence: the door passed and the work already has this item, so
         # an open refusal of this id is resolved as filed; the name gate below still refuses the existing id
         _filed_through_door(args.id, fg)
-    name_note = pf.gate("A1", _mint_or_die, args.id, w)
+    name_note = _mint_or_die(args.id, w)
     args.for_ = _unretire(args.for_)
     _reader_or_die(args.for_)
     ev = {"seat": seat, "event": "file", "id": args.id, "title": args.title,
@@ -2257,8 +2109,6 @@ def _file(args, seat, w, pf, evs=()):
                 "them. Nothing was written.")
         ev["independent"] = independent
     suspect = [] if order or independent else _order_suspected(args, seat, w, evs, ev)
-    pf.run(kind=args.kind or "task", needs=args.needs or "offline", items=_pf_items(w))
-    ev.update(pf.fields())
     _test_scope(ev, args.title, getattr(args, "effect", None), args.kind)
     if order:               # the model's own refusal of the order (a seat that may not block this item) writes nothing
         try:
@@ -2279,21 +2129,14 @@ def _file(args, seat, w, pf, evs=()):
         _emit({"seat": seat, "event": "note", "id": args.id, "text": order_signals.note_text(suspect)}, w, quiet=True)
         print(order_signals.note_text(suspect))
     _filed_through_door(args.id, fg)
-    _file_shape_handoff(ev)
     print("%s filed for %s, state proposed%s." % (args.id, args.for_, "".join(
         ", blocked on %s" % ", ".join([o["on"]] + (o.get("also_on") or [])) if o["event"] == "block" else
         ", waiting until %s" % o["until"] for o in order)))
     _say_order(w, args.id, order)
-    pf.gate("F3", _prooflint_say, args.id, None, "filed",
-            judge=lambda bad: ("UNMEASURED", "the lint could not run") if bad is None else _judge_list("proof lines the lane refuses")(bad))
     _replaces(args, seat, w)
     have = {n.lower() for n, _ in read_prose(args.id)}
-    # CHARTER §The expensive list: "Only items on this list get spec/verify prose" (card 2, 2026-12-05). A ticket the
-    # preflight read as off the list is asked for no prose; one it could not read (None) is asked as before.
-    miss = None
-    if getattr(pf, "expensive", None) is not False:
-        miss = pf.gate("E1", lambda: [s for s in ("spec", "verify", "criteria") if s not in have],
-                       judge=_judge_list("missing ##"))
+    # CHARTER §The expensive list: "Only items on this list get spec/verify prose": an offline ticket is asked for none.
+    miss = [s for s in ("spec", "verify", "criteria") if s not in have] if (args.needs or "offline") != "offline" else []
     if miss:
         print("items/%s.md has no %s yet — worth adding, but it IS offered and can be "
               "claimed and started exactly as it stands."
@@ -2432,7 +2275,7 @@ def _order_suspected(args, seat, w, evs, ev):
 
 def _owed_trigger_gate(args, seat, ev):
     """An owed line names a trigger a program reads (a dated wait, an outcome check, a timer) or a class (SHOW, HIS):
-    no program works an owed line (list_shape.filer_owns), so on 2026-12-10 34 lines sat, 19 of them 7 to 24 days late
+    no program works an owed line, so on 2026-12-10 34 lines sat, 19 of them 7 to 24 days late
     (RIMMANDRAKE_CLASS_EACH_OWED_LINE_OR_NAME_ITS_WAKING_PROGRAM). A launched run is refused with the REPAIR line; the
     owner and the Conductor window go on with a form note (principal.py), and the owed view marks the line NO TRIGGER."""
     import principal
@@ -2490,7 +2333,7 @@ def _effect_gate(check, holds_why, filed_ts):
 
 def cmd_effect(args, seat):
     """`rimflow effect <ID> --check "<check>" [--holds-why ...] | --clear`: give an item its outcome check (the
-    list_effect tick closes it when the check holds), or remove it."""
+    ticket_close.py pass closes it when the check holds), or remove it."""
     _, w = load()
     it = w.items.get(args.id)
     if it is None:
@@ -2509,17 +2352,16 @@ def cmd_effect(args, seat):
         print("%s: outcome check removed." % args.id)
     else:
         seen = ev["seen"]
-        print("%s: outcome check %s (seen %s%s). The list_effect tick closes it when the check holds."
+        print("%s: outcome check %s (seen %s%s). ticket_close.py closes it when the check holds."
               % (args.id, ev["check"], seen["verdict"], (" at " + seen["rev"]) if seen.get("rev") else
                  (": " + seen["why"]) if seen.get("why") else " now"))
     return 0
 
 
 def cmd_shape(args, seat):
-    """`rimflow shape <ID> --parts '<json>' [--size small|large]` | `--enter` | `--leave`: the ticket split and its naming for intake.
-    --parts writes the split, each part a check with its fooled_by line or a route, and the item's one outcome check
-    derived from them; an unshaped split writes nothing and names the repair. --enter names an item for Work intake, --leave takes the naming
-    off (list_shape.py)."""
+    """`rimflow shape <ID> --parts '<json>' [--size small|large]`: the ticket split. It writes the split, each part a check
+    with its fooled_by line or a route, and the item's one outcome check derived from them; an unshaped split writes
+    nothing and names the repair (list_shape.py)."""
     import list_effect
     import list_shape
     _, w = load()
@@ -2528,39 +2370,12 @@ def cmd_shape(args, seat):
         die("shape: %s has never been filed." % args.id)
     if it.state in model.TERMINAL:
         die("shape: %s is %s already; a closed item is not shaped." % (args.id, it.state))
-    if bool(args.enter) + bool(args.leave) + bool(args.parts) != 1:
-        die("shape: give --parts '<json list>', --enter or --leave (one of them).")
+    if not args.parts:
+        die("shape: give --parts '<json list>'.")
     ev = {"seat": seat, "event": "shape", "id": args.id}
-    if args.leave:
-        if not it.shape_named:
-            print("%s: not named for intake. Nothing was written." % args.id)
-            return 0
-        ev["leave"] = True
-        _emit(ev, w, quiet=True)
-        print("%s: its naming for intake is taken off. It is due again only by its age or a new --enter." % args.id)
-        return 0
-    if args.enter:
-        f = list_shape.facts(it)
-        checked = bool(f.get("effect")) and not list_shape.route_ok(f.get("route"))
-        if not list_shape.needs_shape_run(f) and not checked:
-            print("%s: not named; it needs no intake (%s). Nothing was written."
-                  % (args.id, list_shape.due(f, {}, 0)[1]))
-            return 0
-        ev["enter"] = True
-        _emit(ev, w, quiet=True)
-        if checked:     # the lane's `reshape` advice: an old item with a check gets one Work run when its wait passes
-            print("%s: named for its second look: it carries an outcome check; when its dated "
-                  "wait has passed and the check still fails, the Workshop Pipeline gives it one Work run." % args.id)
-            return 0
-        print("%s: named for intake. Its Workshop work run records the shape." % args.id)
-        return 0
     parts, why = list_shape.read_parts(args.parts)
     if why:
         die("shape refused: %s.\nNothing was written." % why)
-    why = list_shape.home_first(args.id, (it.home or {}).get("home") if isinstance(it.home, dict) else None,
-                                unit=(os.environ.get("RM_ROLE_UNIT") or "").strip())
-    if why:
-        die("shape refused: %s\nNothing was written." % why)
     filed = model.epoch(it.created_at)
     root = list_effect.check_root()
     fields, said = list_shape.write_fields(
@@ -2574,52 +2389,6 @@ def cmd_shape(args, seat):
         args.id, len(fields["parts"]), fields["size"], fields.get("check") or "none (every part is routed)"))
     for n in said:
         print("NOTE: " + n)
-    return 0
-
-
-def cmd_home(args, seat):
-    """`rimflow home <ID> --home H --group G --flag F [--reason R]` | `--from rows.tsv`: the home of a list ticket
-    (list_home.py). One bad row writes nothing. A row that the ledger already carries, or of a closed item, is skipped."""
-    import list_home
-    _, w = load()
-    if bool(args.from_file) == bool(args.id):
-        die("home refused: give one ID, or --from <rows file>. Nothing was written.")
-    if args.from_file:
-        try:
-            with open(args.from_file, encoding="utf-8") as f:
-                rows, bad = list_home.read_rows(f.read(), lambda i: i in w.items)
-        except OSError as e:
-            rows, bad = [], ["the rows file cannot be read: %s" % e]
-    else:
-        got, why = list_home.fields(args.home, args.group, args.flag, args.reason)
-        if args.id not in w.items:
-            why = "it has never been filed"
-        rows, bad = [(args.id, got)], ["%s: %s" % (args.id, why)] if why else []
-    if bad:
-        die("home refused: %s\nNothing was written. Repair and run the same command again." % "\n".join(bad))
-    n = kept = 0
-    for iid, got in rows:
-        it = w.items[iid]
-        if it.state in model.TERMINAL:
-            print("%s: %s already; a closed item takes no home. Skipped." % (iid, it.state))
-        elif list_home.same(it.home, got):
-            kept += 1
-        else:
-            # the verb moves no state, so one replay above covers every row: a replay for each row is about 5 s each
-            ev = {"seat": seat, "event": "home", "id": iid}
-            ev.update({k: v for k, v in got.items() if v})
-            _stamp_role_unit(ev)
-            _stamp_session(ev)
-            del model.OVERRIDE_NOTICES[:]       # the replay above left old events' notices; this write crosses no boundary
-            _stamp_owner_and_override(ev)
-            try:
-                model.append(ev)
-            except model.LedgerError as e:
-                die(str(e))
-            n += 1
-    if n:
-        _rerender_queue_views()
-    print("home: %d written, %d already so, of %d row(s)" % (n, kept, len(rows)))
     return 0
 
 
@@ -2705,7 +2474,7 @@ def _start_door(w, it, seat, now, verb, args):
     names the blocker and the two ways to pass. A launched run never passes --despite-park."""
     import principal
     import start_check as SC
-    pk = SC.check(w.items, it, now, SC.route_of(it.id) if it is not None else None)
+    pk = SC.check(w.items, it, now)
     if pk is None:
         return {}
     if pk.kind == "ordered":        # an order is changed by its own verb; no flag and no carried pass passes it
@@ -3830,7 +3599,7 @@ def _close(args, seat, evs, w):
         ev["form_notes"] = form_notes
     ev.update(rest[0])
     if no_code and it is not None and it.open and os.environ.get("RM_ROLE_UNIT") in (
-            "rm-list-dispatch.service", "rm-list-effect.service", "rm-ticket-close.service"):
+            "rm-ticket-close.service",):
         line, pending, refusal = _check_close_live(args, it, evs, seat)
         if pending is not None:
             if refusal:
@@ -3877,7 +3646,6 @@ def _close(args, seat, evs, w):
                  (": " + args.reason) if args.reason else ""))
     else:
         print("%s closed at %s." % (args.id, at))
-    _prooflint_say(args.id, it, "closed")
     _announce_unblocks(args.id)
     moved = _move_prose_to_closed(args.id)
     if moved:
@@ -4104,7 +3872,6 @@ def cmd_implemented(args, seat):
     print("  owes %s; cheapest %s -> needs %s"
           % (", ".join("%s %s" % (c["id"], c["level"]) for c in owed),
              after.next_level(), after.needs))
-    _prooflint_say(args.id, after, "implemented")
     _announce_unblocks(args.id)                 # a `block --until built` has ended
     print("  never offered as build work again; listed by `rimflow next --acceptance`.")
     return 0
@@ -5042,7 +4809,7 @@ def _bridge_other_host(args, seat, w, hk):
     """`bridge take|release|who --host <machine>` for a game other than Archmagi's (BRIDGE_LOCK_WIDEN_ONE_PER_HOST).
 
     The ledger records the take (host field) so it is attributable; the ENFORCING lock is that machine's own driver
-    lock - the same file its testq worker, modcheck and rw_game.sh take through host_guard - so a window and the batch
+    lock - the same file modcheck and rw_game.sh take through host_guard - so a window and the batch
     lane can never both drive it. Taken from another machine, the lock holds this window's identity, which the far
     side cannot inspect: it lives on its heartbeat (driver_lock.STALE_HEARTBEAT_S, 45 min). Run `take` again to refresh it; `release` when done.
     """
@@ -5550,15 +5317,8 @@ def cmd_artifact(args, seat):
 # lint — read-only checks over the repo, never a ledger write
 # ---------------------------------------------------------------------------
 def cmd_lint(args, seat):
-    if getattr(args, "proofs", None):
-        w = model.replay(model.read())
-        bad = prooflint(args.proofs, w.items.get(args.proofs))
-        for b in bad:
-            print("REFUSED %s %s" % (args.proofs, b))
-        print("%s: %d proof line%s the live lane would refuse" % (args.proofs, len(bad), "" if len(bad) == 1 else "s"))
-        return 1 if bad else 0
     if not args.citations:
-        die("`lint` needs --citations or --proofs <ID>.")
+        die("`lint` needs --citations.")
     import citations_lint
     return citations_lint.main()
 
@@ -5930,15 +5690,6 @@ def build_parser():
     s.add_argument("--host", type=lambda t: game_lock.game_names.machine_key(t) or t, choices=("auto",) + testpilot_route.HOSTS,
                    default="auto", help="Archmagi or Guardian (key stevedesktop); auto: the first free one")
 
-    s = add("preflight", "report ticket filing facts with --trigger create, or read the recorded timings", cmd_preflight)
-    s.add_argument("id", nargs="?")
-    s.add_argument("--build-index", action="store_true", help="prepare the installed-mod scan (outside any door)")
-    s.add_argument("--sweep", action="store_true", help="every open ticket once, inside a 40 s hang guard, one timing line each")
-    s.add_argument("--timing", action="store_true", help="the recorded run time per door: count, p50, p95, max, refusals")
-    s.add_argument("--last", type=int, default=200, help="with --timing: the last N runs (0 = all)")
-    s.add_argument("--json", action="store_true")
-    s.add_argument("--trigger", choices=("create", "pickup"), default="pickup")
-
     s = add("why", "why is this item not being offered", cmd_why)
     s.add_argument("id")
 
@@ -5988,8 +5739,7 @@ def build_parser():
     s.add_argument("--provider", choices=model.PROVIDERS,
                    help="the mark 'this runs on <provider>': every other starter leaves the ticket (start_check.py). The mark is the "
                         "user's ORDER only when the act carries the user's words; without the user's words the mark is a "
-                        "preference that the router leaves when that provider has been out of room for over a day "
-                        "(work_router.stale_order)")
+                        "preference")
     s.add_argument("--spec", help="path to a draft spec, recorded as provenance")
     s.add_argument("--caused-by", dest="caused_by")
     _filing_flags(s)
@@ -6003,7 +5753,7 @@ def build_parser():
                         "so the parent closes and names its successor")
     s.add_argument("--effect", metavar="CHECK",
                    help="an outcome check a program runs: path-has:<repo path>::<text>, path-lacks:<repo path>::<text> "
-                        "or cmd:<command> (exit 0 holds, 1 fails). The check must fail now; the list_effect tick closes the "
+                        "or cmd:<command> (exit 0 holds, 1 fails). The check must fail now; ticket_close.py closes the "
                         "item when the check holds (list_effect.py)")
     s.add_argument("--holds-why", dest="holds_why", metavar="WHY",
                    help="the check holds already: why it cannot be seen failing (recorded beside it)")
@@ -6032,7 +5782,7 @@ def build_parser():
                    '"independent": "<why>", and kind, needs, effect, holds_why, spec, caused_by, not_now, '
                    'block_reason}], "caused_by", "not_now", "set"}')
 
-    s = add("effect", "give an item its outcome check (the list_effect tick closes it when the check holds), or "
+    s = add("effect", "give an item its outcome check (ticket_close.py closes it when the check holds), or "
             "--clear it", cmd_effect)
     s.add_argument("id")
     s.add_argument("--check", help="path-has:<repo path>::<text> | path-lacks:<repo path>::<text> | cmd:<command>")
@@ -6041,7 +5791,7 @@ def build_parser():
     s.add_argument("--clear", action="store_true", help="remove the item's outcome check")
 
     s = add("shape", "record the ticket split (each a check with its fooled_by line, "
-            "or a route), or --enter to name it for Work intake (list_shape.py)", cmd_shape)
+            "or a route) (list_shape.py)", cmd_shape)
     s.add_argument("id")
     s.add_argument("--parts", help="a JSON list of parts, or @<path> to a file of one: [{\"name\", \"effect\": "
                                    "\"<check>\" or null, \"fooled_by\": \"what would pass this check and leave the need "
@@ -6049,16 +5799,6 @@ def build_parser():
                                    "\"resumes\"}, \"holds_why\": optional}]")
     s.add_argument("--size", choices=("small", "large"), default="small",
                    help="size label kept on the ledger (default: small)")
-    s.add_argument("--enter", action="store_true", help="make the unshaped item due for Work")
-    s.add_argument("--leave", action="store_true", help="take that naming off")
-
-    s = add("home", "the home, group and flag of a list ticket, kept on the ledger (list_home.py prints the list)", cmd_home)
-    s.add_argument("id", nargs="?")
-    s.add_argument("--home", help="mod:<folder> | pipeline:<part> | game:<need> | machine:<name> | unplaced")
-    s.add_argument("--group", help="a lower-case slug: tickets that one run could read together")
-    s.add_argument("--flag", default="CANNOT TELL", help="LOOKS CURRENT | LOOKS OVERTAKEN | CANNOT TELL (default)")
-    s.add_argument("--reason", help="what overtook it (LOOKS OVERTAKEN), or why no home fits (unplaced)")
-    s.add_argument("--from", dest="from_file", metavar="ROWS", help="a file of rows: ID, HOME, GROUP, FLAG, REASON, tabs between")
 
     s = add("claim", "take it under a LEASE and start it (-> doing); never re-offers it",
             cmd_claim)
@@ -6092,11 +5832,11 @@ def build_parser():
                         "takes the death, this item only reopens")
     s.add_argument("--by", choices=(model.SWEEP_RING,),
                    help="the writer of the reading: `sweep` for the live sweep (deadman_check.py), whose `kept` is the "
-                        "clear reading of its own ring (list_dispatch.alarm_facts)")
+                        "clear reading of its own ring")
     s = add("guard", "show a class guard test failing on this instance, and record it; a fix that died closes only with one",
             cmd_guard)
     s.add_argument("id")
-    s.add_argument("--test", required=True, help="repo-relative selftest*.py the nightly sweep runs; it must fail now, not crash")
+    s.add_argument("--test", required=True, help="repo-relative selftest*.py under the suite's roots; it must fail now, not crash")
     s.add_argument("--instance", metavar="\"<args>\"", help="arguments that replay the instance, when the fix is already in")
     s = add("direct", "a known job in one line each way (design/specs/2026-12-05-direct-line): open [mine|open] "
             "\"<the job>\" | mark <ID> [mine|open] [why] | release <ID> [why] | close <ID> <sha | \"<evidence>\"> | "
@@ -6189,8 +5929,7 @@ def build_parser():
     s.add_argument("--provider", choices=model.PROVIDERS,
                    help="the mark 'this runs on <provider>': every other starter leaves the ticket (start_check.py). The mark is the "
                         "user's ORDER only when the act carries the user's words; without the user's words the mark is a "
-                        "preference that the router leaves when that provider has been out of room for over a day "
-                        "(work_router.stale_order)")
+                        "preference")
     s.add_argument("--spec")
     s.add_argument("--title", help="one line for the board (default: the name)")
     _filing_flags(s)
@@ -6351,9 +6090,6 @@ def build_parser():
     s.add_argument("--citations", action="store_true",
                    help="a doc may not cite a closed/dropped/superseded item "
                         "as still live (DETERMINISM_ASSESSMENT.md SS8, C6)")
-    s.add_argument("--proofs", metavar="ID",
-                   help="the item's live-proof lines the live lane would refuse (cut criterion, `$`, a load, "
-                        "his ledger, a missing script); exit 1 on any (PROOFLINT_WIRE_AT_FILING_NOT_AT_RUN)")
 
     s = add("artifact", "accept a new game artifact. DRY RUN unless --apply",
             cmd_artifact)
@@ -6390,27 +6126,11 @@ def build_parser():
             _delegate("reindex"))
     s.add_argument("rest", nargs=argparse.REMAINDER,
                    help="passed straight through to render.py")
-    s = add("pipeline", "the Maturation Pipeline's pause switch and forecast: pipeline pause|resume|next|status "
-                        "(owned by maturation_dispatch.py; RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED)",
-            _pipeline)
-    s.add_argument("rest", nargs=argparse.REMAINDER,
-                   help="passed straight through to maturation_dispatch.py (pause [MOD] --why ... [--until T], "
-                        "resume [MOD] --why ..., next [--within 30m], status)")
     return p
 
 
-def _pipeline(args, seat):
-    """`rimflow pipeline ...` -> maturation_dispatch.py's own verbs (one code path, none copied here)."""
-    rest = list(args.rest or [])
-    if not rest or rest[0] not in ("pause", "resume", "next", "status"):
-        print("usage: rimflow pipeline pause|resume|next|status ... (maturation_dispatch.py <verb> --help)")
-        return 2
-    import maturation_dispatch as MD
-    return MD.main(rest)
-
-
-READ_ONLY = ("show", "why", "sweep", "lint", "render", "reindex", "queue", "pilot", "preflight", "incidents",
-             "namecheck", "pipeline")  # namecheck: a pure read the seatless nightly calls (NIGHTLY_COP_FIX_RED_MTJJIN_ODMC)
+READ_ONLY = ("show", "why", "sweep", "lint", "render", "reindex", "queue", "pilot", "incidents",
+             "namecheck")  # namecheck: a pure read the seatless nightly calls (NIGHTLY_COP_FIX_RED_MTJJIN_ODMC)
 
 
 # \u26d4 Bare assent is not an instruction. These are the words that mean "I agree

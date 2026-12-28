@@ -510,28 +510,6 @@ def test_publish_failing_half_stuck_goes_first():
           "early_publish_due: half of publish_stuck_s exactly, not before; no clock or a non-number is never due")
 
 
-def test_designer_launch_fetches_once():
-    # decide's preview (stage_open) fetched origin seconds ago; execute's commit must not fetch again (2 git fetches)
-    sch, root = sched(), os.path.join(TMP, "designer_once")
-    os.makedirs(root, exist_ok=True)
-    sch["roles"] = [{"name": "Designer", "enabled": True, "seat": "BENCH", "model": "opus"}]
-    st = {"seats": {}, "alarms": {}, "roles": {"Designer": {"pending_launch": {"unit": "u1"}, "done": {}}}}
-    opened = []
-    fx = {"lock": Lock, "note": lambda i, t: (True, "ok"), "publish": lambda n: "pushed", "off": lambda p: None,
-          "paused": lambda: None, "stage_open": lambda *a, **k: opened.append(k),
-          "role_launch": lambda role, unit, msg, root, exe: (True, "unit u1", {}), "stage_abort": lambda *a: None}
-    a = {"do": "role_launch", "role": "Designer", "unit": "u1", "budget": 1, "slot": "s", "mode": "slot",
-         "concept": "/nonexistent/concept", "message": "m", "why": "w", "ticket": None}
-    saved = D.claude_exe
-    D.claude_exe = lambda: "claude"
-    try:
-        D.execute([a], sch, st, root, True, 100.0, fx, deadline=time.time() + 30)
-    finally:
-        D.claude_exe = saved
-    check(opened and opened[0].get("commit") is True and opened[0].get("sync") is False,
-          "execute's stage_open commits without a second fetch (decide's preview fetched this tick): %s" % opened)
-
-
 def test_cut_harvest_acts_are_carried():
     """RIMMANDRAKE_TRACE_ROLE_RUN_LOST_DONE_STRANDING_NOW_CAUGHT: the beat cut the observe step (which holds decide, and
     decide harvests runs first) after a run was harvested: its state effects were saved (the run done, stage.json
@@ -686,7 +664,6 @@ def main():
               test_killed_publish_leaves_the_helper_budget_its_slot, test_note_that_cannot_fit_is_not_started,
               test_note_child_is_bounded_by_the_deadline, test_note_and_publish_costs_are_measured,
               test_starved_publish_keeps_its_floor, test_publish_failing_half_stuck_goes_first,
-              test_designer_launch_fetches_once,
               test_cut_harvest_acts_are_carried):
         try:
             t()

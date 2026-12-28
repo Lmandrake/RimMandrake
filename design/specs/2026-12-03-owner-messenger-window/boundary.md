@@ -67,8 +67,8 @@ session. That is the first live session, which the Conductor opens after it show
   `date`, `wslpath` (only for a path outside `/mnt/<drive>` with no `WSL_DISTRO_NAME`) and that one PowerShell. The
   answer starts with `READ AT <time>`, as the status verbs do, names the Windows path that it opened, and says IN FRONT;
   an opening that is NOT IN FRONT or COULD NOT LOOK exits 1 and says which.
-- **messenger-open-names-from-their-owners.** Each page name reads its path from the code that owns it: `maturation`,
-  `fleet` and the other pages of `pages_index.KEPT` from that list; `digest` the newest
+- **messenger-open-names-from-their-owners.** Each page name reads its path from the code that owns it: `fleet`
+  and the other pages of `pages_index.KEPT` from that list; `digest` the newest
   `delegated_digest_<date>.md` in `delegated_digest.OUT_DIR` (the `Transient/` of the Conductor's clone); `log` from
   `detached_helper.conductor_log_path()`. No path of a name is written in `messenger.py`.
 - **messenger-open-never-opens-under-test.** In a test process (`test_process.under_test`), an `open` with no fake

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """A fresh read of a fix goes to Claude (`claude -p`) when Codex and Gemini cannot look.
 Boundary page: design/specs/2026-12-01-fresh-read-beside-run/boundary.md (§when-codex-and-gemini-cannot-look-claude-reads,
-§the-claude-reader-keeps-the-read-blind, §the-claude-reader-runs-on-the-machine-the-router-names,
+§the-claude-reader-keeps-the-read-blind,
 §the-claude-repair-resumes-the-claude-session). Item RIMMANDRAKE_ADD_CLAUDE_AS_THE_THIRD_FRESH_READER_SO_A.
-Offline: a fixture git repo, fake readers, a fake `claude` runner. The real work router decides two cases.
+Offline: a fixture git repo, fake readers, a fake `claude` runner.
 
 The cases of the item:
   1. Codex and Gemini closed  -> the Claude route is asked and its verdict is sealed with provider Claude.
   2. Codex or Gemini open     -> Claude is never asked.
   3. all three closed         -> COULD NOT LOOK names the three causes, and nothing is sealed.
   4. the reader's call holds none of the maker's session text (a planted marker never appears in argv, env, room or prompt).
-Beside them: the router may name SteveDesktop, a remote read goes through judge_remote, the repair resumes the Claude session.
+Beside them: the repair resumes the Claude session.
 """
 import contextlib
 import hashlib
@@ -48,11 +48,6 @@ def launch_model(model):
     return RL.launch_model(model)
 
 
-def open_route(provider, model, machine="Host"):
-    return {"provider": provider, "model": model, "machine": machine, "account": provider.lower(), "effort": None,
-            "session": None, "bound": True}
-
-
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -73,8 +68,7 @@ class Fixture(unittest.TestCase):
             p = patch.object(B, name, return_value=value)
             p.start()
             self.addCleanup(p.stop)
-        for target, name, value in ((B, "page_inputs", {"code.py": []}), (FR, "flag_kind", None),
-                                    (FR, "covered_elsewhere", False)):
+        for target, name, value in ((B, "page_inputs", {"code.py": []}), (FR, "flag_kind", None)):
             p = patch.object(target, name, return_value=value)
             p.start()
             self.addCleanup(p.stop)
@@ -88,20 +82,17 @@ class Fixture(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
-    def read(self, closed=(), reader_errors=None):
-        """Run the real read_published. `closed`: providers whose router route is closed (value = why). `reader_errors`:
-        providers whose reader raises CouldNotLook when called. -> (rc or the CouldNotLook, [providers asked of the
-        router], [providers whose reader ran])."""
-        asked, ran = [], []
-        closed, reader_errors = dict(closed), dict(reader_errors or {})
-        models = {"codex": B.READER_MODEL, "gemini": "gemini-4-neon-high", "claude": CLAUDE_MODEL}
 
-        def router(req):
-            who = req["provider_order"]
+    def read(self, closed=None, reader_errors=None):
+        """The real read_published. closed {provider: why}: the account plan reads NO; reader_errors {provider: why}: its
+        call could not look. -> (rc or the CouldNotLook, accounts asked of the plan, providers that ran)."""
+        import account_plan as AP
+        closed, reader_errors, asked, ran = dict(closed or {}), dict(reader_errors or {}), [], []
+
+        def plan(account):
+            who = {"agy": "gemini"}.get(account, account)
             asked.append(who)
-            if who in closed:
-                return {"provider": None, "why": closed[who], "bound": True}
-            return open_route(who.capitalize(), req.get("model") or models[who])
+            return (AP.NO, closed[who]) if who in closed else (AP.OK, "open")
 
         def reader(packet, route):
             who = route["provider"].lower()
@@ -110,11 +101,11 @@ class Fixture(unittest.TestCase):
                 raise B.CouldNotLook(reader_errors[who])
             return who + "-reader-session", {p: {"decision": "PASS"} for p in packet["requested"]}
 
-        fx = {"router_binds": True, "router_route": router, "skip_git_makers": True, "reader": reader}
         with patch.object(B, "published_sha", side_effect=lambda root, sha: sha), \
                 contextlib.redirect_stdout(io.StringIO()):
             try:
-                out = FR.read_published(self.root, self.sha, self.paths, router_fx=fx)
+                out = FR.read_published(self.root, self.sha, self.paths, router_fx={
+                    "plan_answer": plan, "skip_git_makers": True, "reader": reader})
             except B.CouldNotLook as error:
                 out = error
         return out, asked, ran
@@ -129,7 +120,7 @@ class RouteCases(Fixture):
         out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT})
         self.assertEqual(out, 0)
         self.assertEqual(ran, ["claude"], "the read must run on Claude, and only on Claude")
-        self.assertEqual(asked, ["codex", "gemini", "claude"], "the order of asking is Codex, Gemini, Claude")
+        self.assertEqual(asked, ["codex", "gemini"], "the order of asking is Codex, Gemini, then Claude")
         self.assertTrue(B.completed(self.store, self.sha, self.paths), "a Claude result must close the fix")
         record, = self.sealed()
         self.assertEqual(record["reader"], {"provider": "Claude", "model": CLAUDE_MODEL})
@@ -138,12 +129,12 @@ class RouteCases(Fixture):
     def test_with_codex_open_claude_is_not_asked(self):
         out, asked, ran = self.read()
         self.assertEqual((out, ran), (0, ["codex"]))
-        self.assertNotIn("claude", asked, "Claude is asked only when Codex and Gemini cannot read")
+        self.assertNotIn("claude", ran, "Claude is asked only when Codex and Gemini cannot read")
 
     def test_with_gemini_open_and_codex_closed_claude_is_not_asked(self):
         out, asked, ran = self.read(closed={"codex": CODEX_SPENT})
         self.assertEqual((out, ran), (0, ["gemini"]))
-        self.assertNotIn("claude", asked)
+        self.assertNotIn("claude", ran)
 
     def test_a_gemini_call_that_cannot_look_after_a_closed_codex_hands_the_read_to_claude(self):
         out, asked, ran = self.read(closed={"codex": CODEX_SPENT}, reader_errors={"gemini": "agy signed out"})
@@ -153,12 +144,13 @@ class RouteCases(Fixture):
         self.assertEqual(record["reader"]["provider"], "Claude")
 
     def test_with_all_three_closed_the_read_is_could_not_look_and_names_the_three_causes(self):
-        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT, "claude": CLAUDE_SPENT})
+        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT},
+                                    reader_errors={"claude": CLAUDE_SPENT})
         self.assertIsInstance(out, B.CouldNotLook)
         text = str(out)
         for cause in (CODEX_SPENT, GEMINI_SPENT, CLAUDE_SPENT):
             self.assertIn(cause, text)
-        self.assertEqual(ran, [])
+        self.assertEqual(ran, ["claude"])
         self.assertEqual(self.sealed(), [])
         self.assertFalse(B.completed(self.store, self.sha, self.paths))
 
@@ -170,18 +162,6 @@ class RouteCases(Fixture):
             self.assertIn(cause, str(out))
         self.assertEqual(self.sealed(), [])
 
-    def test_a_route_naming_the_makers_session_is_never_a_claude_reader(self):
-        bad = {"provider": "Claude", "model": CLAUDE_MODEL, "session": "maker-1"}
-        with self.assertRaises(B.CouldNotLook):
-            FR.route_fresh_read(self.root, self.sha, self.paths, provider="claude", maker_sessions=["maker-1"],
-                                router_fx={"router_binds": True, "skip_git_makers": True,
-                                           "router_route": lambda req: dict(bad)})
-
-    def test_a_route_of_another_provider_than_claude_is_refused_for_the_claude_ask(self):
-        with self.assertRaises(B.CouldNotLook):
-            FR.route_fresh_read(self.root, self.sha, self.paths, provider="claude",
-                                router_fx={"router_binds": True, "skip_git_makers": True,
-                                           "router_route": lambda req: open_route("Codex", B.READER_MODEL)})
 
     def test_an_unbound_route_still_obeys_the_accounts_leave_line(self):
         """The danger (SteveDesktop, 2026-12-13, 1:08 to 5:08 AM PST): the router does not bind there, the unbound route
@@ -194,7 +174,7 @@ class RouteCases(Fixture):
             import account_plan as AP
             return {"codex": (AP.NO, "NO: codex has 1% left, at or under its 25% line"),
                     "agy": (AP.OK, "OK: agy has room")}.get(account, (AP.COULD_NOT_LOOK, "COULD NOT LOOK: no plan"))
-        fx = {"router_binds": False, "plan_answer": plan}
+        fx = {"plan_answer": plan}
         with self.assertRaises(B.CouldNotLook) as cm:
             FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex", router_fx=fx)
         self.assertIn("25% line", str(cm.exception))
@@ -203,67 +183,21 @@ class RouteCases(Fixture):
         self.assertFalse(got["bound"])
         self.assertEqual(asked, ["codex", "agy"])
         # a plan that cannot be read is no verdict: the route stays open (codex_advice.gate's rule for Codex callers)
-        fx2 = {"router_binds": False, "plan_answer": lambda account: (2, "COULD NOT LOOK: no plan file")}
+        fx2 = {"plan_answer": lambda account: (2, "COULD NOT LOOK: no plan file")}
         self.assertFalse(FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex", router_fx=fx2)["bound"])
 
-    def test_with_the_router_off_the_unbound_order_is_codex_gemini_claude(self):
-        fx = {"router_binds": False, "plan_answer": lambda account: (0, "OK")}
+    def test_the_order_is_codex_gemini_claude(self):
+        fx = {"plan_answer": lambda account: (0, "OK")}
         got = [FR.route_fresh_read(self.root, self.sha, self.paths, provider=p, router_fx=fx) for p in FR.PROVIDERS]
         self.assertEqual([r["provider"] for r in got], ["Codex", "Gemini", "Claude"])
         self.assertEqual(got[2]["model"], CLAUDE_MODEL)
         self.assertTrue(all(r["blind"] for r in got))
 
-    def test_the_claude_request_to_the_router_asks_for_claude_and_a_blind_read_only_reader(self):
-        seen = {}
-        FR.route_fresh_read(self.root, self.sha, self.paths, provider="claude",
-                            router_fx={"router_binds": True, "skip_git_makers": True,
-                                       "router_route": lambda req: seen.update(req) or open_route("Claude", req["model"])})
-        self.assertEqual(seen["provider_order"], "claude")
-        self.assertEqual(seen["model"], CLAUDE_MODEL)
-        self.assertEqual(seen["needs"], "offline", "SteveDesktop is a permitted host only for offline work")
-        for key in ("blind_judge", "fresh_reader", "read_only", "keep_model"):
-            self.assertTrue(seen[key], key)
-        self.assertEqual(seen["kind"], "fresh_reader")
-
-
-class RealRouter(Fixture):
-    """The real work router, on a fixture snapshot of selftest_step_three: no host or account is named in this code."""
-
-    def route(self, **snap):
-        import selftest_step_three as S3
-        import work_router as WR
-        out = {}
-
-        def router(req):
-            out["req"] = req
-            return WR.route_start(req, snapshot=S3._snapshot(**snap), binds=True, holds=lambda mod: None,
-                                  stops=lambda spec: None)
-
-        try:
-            out["route"] = FR.route_fresh_read(self.root, self.sha, self.paths, provider="claude",
-                                               router_fx={"router_binds": True, "skip_git_makers": True,
-                                                          "router_route": router})
-        except B.CouldNotLook as error:
-            out["error"] = error
-        return out
-
-    def test_archmagi_over_its_load_line_the_claude_reader_runs_on_steve_desktop(self):
-        got = self.route(arch_load_open=False)
-        self.assertEqual(got["route"]["provider"], "Claude", got)
-        self.assertEqual(got["route"]["machine"], "SteveDesktop")
-        self.assertEqual(got["route"]["account"], "lukas", "the account is the plan account the router names")
-        self.assertTrue(got["route"]["blind"])
-
-    def test_both_machines_over_their_load_line_close_the_claude_route_with_the_cause(self):
-        got = self.route(arch_load_open=False, steve_load_open=False)
-        self.assertIsInstance(got.get("error"), B.CouldNotLook, got)
-        self.assertIn("load", str(got["error"]).lower())
-
 
 class ClaudeTransport(Fixture):
     PACKET = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
 
-    def run_read(self, stdout, rc=0, stderr="", machine=None, packet=None, env=None):
+    def run_read(self, stdout, rc=0, stderr="", packet=None, env=None):
         import fresh_read_claude as C
         seen = {}
 
@@ -273,11 +207,9 @@ class ClaudeTransport(Fixture):
             seen["room"] = sorted(os.listdir(cwd)) if cwd else None
             return subprocess.CompletedProcess(argv, rc, stdout, stderr)
 
-        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"), \
-                patch.dict(os.environ, env or {}):
+        with tempfile.TemporaryDirectory() as t, patch.dict(os.environ, env or {}):
             try:
-                out = C.read_with_claude(Path(t), packet or self.PACKET, runner=runner, model=CLAUDE_MODEL,
-                                         machine=machine)
+                out = C.read_with_claude(Path(t), packet or self.PACKET, runner=runner, model=CLAUDE_MODEL)
             except B.CouldNotLook as error:
                 out = error
         return out, seen
@@ -359,60 +291,10 @@ class ClaudeTransport(Fixture):
             raise FileNotFoundError("no claude")
 
         for runner, word in ((hang, "did not answer"), (missing, "could not start")):
-            with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"):
+            with tempfile.TemporaryDirectory() as t:
                 with self.assertRaisesRegex(B.CouldNotLook, word):
                     C.read_with_claude(Path(t), self.PACKET, runner=runner, model=CLAUDE_MODEL)
 
-    def test_a_read_on_the_other_machine_goes_through_judge_remote_with_the_packet_on_stdin(self):
-        import fresh_read_claude as C
-        seen = {}
-        answer = json.dumps({"code.py": {"decision": "PASS"}})
-        packet = B.build_packet(self.root, self.sha, self.paths)
-        env = dict({v: MARKER + "-" + v for v in MAKER_VARS}, CLAUDE_SESSION_ID=MARKER + "-session")
-
-        def runner(argv, **kw):
-            seen.update(argv=argv, kw=kw, room_files=sorted(os.listdir(kw["cwd"])))
-            return subprocess.CompletedProcess(argv, 0, self.reply(answer, "22222222-2222-2222-2222-222222222222"), "")
-
-        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"), \
-                patch.dict(os.environ, env):
-            out = C.read_with_claude(Path(t), packet, runner=runner, model=CLAUDE_MODEL, machine="SteveDesktop")
-            store = t
-        argv = seen["argv"]
-        self.assertEqual(out[0], "22222222-2222-2222-2222-222222222222")
-        self.assertTrue(argv[1].endswith("judge_remote.py"))
-        self.assertEqual(argv[argv.index("--machine") + 1], "SteveDesktop")
-        self.assertTrue(argv[argv.index("--room") + 1].startswith(store), "the room lies under the fresh-read store")
-        self.assertEqual(argv[argv.index("--store") + 1], store)
-        rest = argv[argv.index("--") + 1:]
-        self.assertEqual(rest[:2], ["claude", "-p"], "the other machine's own claude")
-        self.assertEqual(rest[rest.index("--tools") + 1], "")
-        self.assertIn("--session-id", rest)
-        self.assertEqual(seen["room_files"], [])
-        self.assertIn("independent fresh reader", seen["kw"]["input"])
-        self.assertNotIn(MARKER, json.dumps([argv, seen["kw"].get("input"), seen["kw"]["env"]]))
-        for key in env:
-            self.assertNotIn(key, seen["kw"]["env"], key + " must not reach the remote reader")
-
-    def test_this_machine_named_by_the_router_is_a_local_call(self):
-        import fresh_read_claude as C
-        seen = {}
-        answer = json.dumps({"code.py": {"decision": "PASS"}})
-
-        def runner(argv, **kw):
-            seen["argv"] = argv
-            return subprocess.CompletedProcess(argv, 0, self.reply(answer), "")
-
-        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="SteveDesktop"):
-            C.read_with_claude(Path(t), self.PACKET, runner=runner, model=CLAUDE_MODEL, machine="SteveDesktop")
-        self.assertEqual(seen["argv"][:2], ["/x/claude", "-p"])
-
-    def test_a_remote_read_that_failed_to_carry_is_could_not_look_with_the_cause(self):
-        import fresh_read_claude as C
-        runner = lambda argv, **kw: subprocess.CompletedProcess(argv, 255, "", "judge_remote: the room could not be carried")
-        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"):
-            with self.assertRaisesRegex(B.CouldNotLook, "could not be carried"):
-                C.read_with_claude(Path(t), self.PACKET, runner=runner, model=CLAUDE_MODEL, machine="SteveDesktop")
 
     def test_the_reader_model_is_a_sonnet_class_role_of_the_store_never_a_name_in_code(self):
         import fresh_read_claude as C
@@ -425,25 +307,6 @@ class ClaudeTransport(Fixture):
         src = Path(C.__file__).read_text()
         for named in ("lukas", "steven", "CLAUDE_CONFIG_DIR", "ANTHROPIC_"):
             self.assertNotIn(named, src.lower() if named.islower() else src, "no account or login is named in code: " + named)
-
-    def test_fresh_reader_and_beside_forward_claude_route_and_machine(self):
-        import fresh_read_claude as C
-        seen = {}
-        answer = json.dumps({"code.py": {"decision": "PASS"}})
-
-        def runner(argv, **kw):
-            seen["argv"], seen["kw"] = argv, kw
-            return subprocess.CompletedProcess(argv, 0, self.reply(answer, "44444444-4444-4444-4444-444444444444"), "")
-
-        route = {"model": CLAUDE_MODEL, "machine": "SteveDesktop"}
-        with tempfile.TemporaryDirectory() as t, patch.object(C, "local_machine", return_value="Local"), \
-                patch.object(C, "run_claude", side_effect=lambda _r, argv, _who, **kw: runner(argv, **kw)):
-            out = FR.reader_call("claude", self.PACKET, route, Path(t), "Fresh read: code.py")
-        self.assertEqual(out, ("44444444-4444-4444-4444-444444444444", {"code.py": {"decision": "PASS"}}))
-        argv = seen["argv"]
-        self.assertTrue(argv[1].endswith("judge_remote.py"), "reader_call must forward the routed machine to judge_remote")
-        self.assertEqual(argv[argv.index("--machine") + 1], "SteveDesktop")
-        self.assertEqual(seen["kw"]["env"]["AUGUR_JOB_NAME"], "Fresh read: code.py")
 
 
 class ClaudeRepair(Fixture):
@@ -564,20 +427,6 @@ class ClaudeRepair(Fixture):
         self.assertEqual(hands, ["owner ordered"])
         self.assertIsInstance(out, B.Withdrawn)
         self.assertIn("boundary promises the opposite", out.reason)
-
-
-class TweakKeepsItsOwnClaudeReader(unittest.TestCase):
-    def test_tweak_sends_only_codex_and_gemini_through_the_sealed_reader(self):
-        import tweak
-        calls = []
-        with patch.object(tweak.FRB, "read_sealed", side_effect=lambda *a, **k: calls.append(k["provider"])
-                          or ("s", {"decision": "pass"})), \
-                patch.object(tweak, "reader_process",
-                             return_value=subprocess.CompletedProcess([], 0, '{"decision": "pass"}', "")) as proc:
-            tweak.provider_read("claude", {"requested": ["a.py"], "files": {}})
-            tweak.provider_read("codex", {"requested": ["a.py"], "files": {}})
-        self.assertEqual(calls, ["codex"], "Tweak's Claude reader stays its own call (role tweak-reader)")
-        self.assertEqual(proc.call_count, 1)
 
 
 if __name__ == "__main__":

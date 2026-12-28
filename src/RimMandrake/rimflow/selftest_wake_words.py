@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """selftest_wake_words.py: the promises of design/specs/2026-11-23-wake-his-words/boundary.md, one test each.
 
-All in a temp dir: a throwaway clone (ledger shards, stage records), a throwaway ~/.claude (transcripts) and a throwaway
+All in a temp dir: a throwaway clone (ledger shards), a throwaway ~/.claude (transcripts) and a throwaway
 dispatcher state. No window is read, killed or launched. Exit 0 all pass, 1 a promise broke.
 """
 import contextlib
@@ -43,7 +43,7 @@ def iso(t):
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
 
 
-def clone(name, owner=(), bench=(), mods=None):
+def clone(name, owner=(), bench=()):
     c = os.path.join(TMP, name)
     ev = os.path.join(c, WW.SHARDS)
     os.makedirs(ev, exist_ok=True)
@@ -51,11 +51,6 @@ def clone(name, owner=(), bench=(), mods=None):
         with open(os.path.join(ev, shard + ".jsonl"), "w") as f:
             for r in rows:
                 f.write((r if isinstance(r, str) else json.dumps(r)) + "\n")
-    for m, rec in (mods or {}).items():
-        d = os.path.join(c, WW.CONCEPTS, m, "version")
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "stage_record.json"), "w") as f:
-            json.dump(rec, f)
     return c
 
 
@@ -66,10 +61,6 @@ def said(t, item, words, ev="note", card=None):
     if card:
         e["byCard"] = card
     return e
-
-
-def stage(mod, st, version="0.1.0", moves=()):
-    return {"mod": mod, "version": version, "stage": st, "since": "2026-11-22T00:00:00-08:00", "moves": list(moves)}
 
 
 def cfg_for(c):
@@ -94,59 +85,16 @@ def transcript(c, sid, recs, raw_tail=""):
     return p
 
 
-def wake(c, rec=None, me=None, old_tx=None, holds=None, now=None):
-    h = dict(holds or {})
-    WW.read_holds = lambda: (h, None)       # the fixture's holds, for this Wake's sections too (never the live list)
+def wake(c, rec=None, me=None, old_tx=None, now=None):
     return WW.Wake("BENCH", cfg_for(c), rec or {}, me or {}, root=os.path.join(TMP, "state_" + os.path.basename(c)),
                    old_tx=old_tx, now=now)
 
 
 def text(w):
-    return "\n".join(w.first() + w.sections())
+    return "\n".join(w.sections())
 
 
 # ---- promises ---------------------------------------------------------------------------------------------------------
-
-def t_pass_is_the_first_line():
-    c = clone("pass", owner=[said(T0 + 600, "ITEM_GSS", "GSS walk full pass. Looks great!")],
-              mods={"GimmeSomeSlack": stage("GimmeSomeSlack", "passed", "0.1.1", [
-                  {"from": "his_walk", "to": "passed", "at": "2026-11-22T22:00:00-08:00", "by": "CONDUCTOR",
-                   "why": "his walk passed"}]),
-                    "Older": stage("Older", "passed", "0.1.0", [
-                        {"from": "his_walk", "to": "passed", "at": "2026-11-01T10:00:00-08:00", "by": "CONDUCTOR",
-                         "why": "old pass"}])})
-    old = transcript(c, "old-pass", [u(T0, "hello")])
-    w = wake(c, old_tx=old)
-    first = w.first()
-    check(first and first[0].startswith("== PASSED SINCE THE PREVIOUS WAKE: GimmeSomeSlack 0.1.1"),
-          "pass-is-the-first-line: a pass since the previous wake is line 1", first)
-    passed_at = "2026-11-22 10:00 PM PST" if WW.PAC else "2026-11-23 6:00 AM UTC"
-    check(first and passed_at in first[0] and "his walk passed" in first[0],
-          "pass-is-the-first-line: line 1 includes the move time and reason", first)
-    check(not any("Older" in x for x in first), "pass-is-the-first-line: a pass before the previous wake is not", first)
-    c2 = clone("nopass", mods={"Pyrelands": stage("Pyrelands", "in_game")})
-    w2 = wake(c2, old_tx=transcript(c2, "old-np", [u(T0, "hi")]))
-    check(w2.first()[0].startswith("== PASSES SINCE THE PREVIOUS WAKE") and "looked: none" in w2.first()[0],
-          "pass-is-the-first-line: no pass reads looked: none", w2.first())
-    w3 = wake(c2)                                   # no stamp, no old transcript
-    check("UNMEASURED" in w3.first()[0], "pass-is-the-first-line: no previous-wake time reads UNMEASURED", w3.first())
-
-
-def t_his_walk_words_on_top():
-    c = clone("walk", owner=[said(T0 + 600, "RIMMANDRAKE_STAGE_SLACK_LOOK", "GSS walk full pass. Looks great!"),
-                             said(T0 - 3600 * 5, "RIMMANDRAKE_STAGE_SLACK_LOOK", "old words before the wake")],
-              mods={"GimmeSomeSlack": stage("GimmeSomeSlack", "his_walk", "0.1.1")})
-    w = wake(c, old_tx=transcript(c, "old-walk", [u(T0, "hi")]))
-    top = "\n".join(w.first())
-    check("GSS walk full pass. Looks great!" in top and "AT HIS WALK" in top,
-          "his-walk-words-on-top: his words on a Stage 8 mod are at the top, word for word", top)
-    check("old words before the wake" not in top, "his-walk-words-on-top: words before the previous wake are not", top)
-    c2 = clone("walk2", owner=[said(T0 + 600, "ITEM_X", "Pyrelands looks fine")],
-               mods={"Pyrelands": stage("Pyrelands", "in_game")})
-    w2 = wake(c2, old_tx=transcript(c2, "old-walk2", [u(T0, "hi")]))
-    check(not any("AT HIS WALK" in x for x in w2.first()), "his-walk-words-on-top: a mod not at Stage 8 is not raised",
-          w2.first())
-
 
 def t_every_word_since_the_wake():
     owner = [said(T0 - 7200, "ITEM_OLD", "BEFORE_THE_WAKE words"),
@@ -169,23 +117,6 @@ def t_every_word_since_the_wake():
     s2 = "\n".join(wake(c2, old_tx=transcript(c2, "old-m", [u(T0, "hi")]))._his_words())
     check(all('"word number %d"' % i in s2 for i in range(WW.GROUP_AT + 5)) and "- ITEM_0 (" in s2,
           "every-word-since-the-wake: above %d it groups by item and prints every one" % WW.GROUP_AT, s2[:500])
-
-
-def t_each_unheld_mod_with_his_newest_words():
-    c = clone("mods", owner=[said(T0 - 86400, "RIMMANDRAKE_FIX_FLOW_WORKS_PIPE", "older flow words"),
-                             said(T0 + 60, "RIMMANDRAKE_FIX_FLOW_WORKS_PIPE", "newest flow words"),
-                             said(T0 + 90, "RIMMANDRAKE_GRAFFITI_IDEA", "held mod words")],
-              mods={"FlowWorks": stage("FlowWorks", "in_game"), "Graffiti": stage("Graffiti", "blind_challenge"),
-                    "Stillsand": stage("Stillsand", "designer")})
-    w = wake(c, old_tx=transcript(c, "old-mods", [u(T0, "hi")]), holds={"Graffiti": {"mod": "Graffiti"}})
-    s = "\n".join(w._mods_now())
-    line = [x for x in s.splitlines() if x.startswith("- FlowWorks")]
-    check(line and "Stage 6, in-game acceptance" in line[0] and "NEW since the previous wake" in line[0]
-          and "newest flow words" in s and "older flow words" not in s,
-          "each-unheld-mod-with-his-newest-words: stage and newest words, marked NEW", s)
-    check("Graffiti" not in s, "each-unheld-mod-with-his-newest-words: a held mod is not listed", s)
-    check("- Stillsand 0.1.0: Stage 1, the Designer" in s and "looked: none" in s,
-          "each-unheld-mod-with-his-newest-words: a mod with no words of his says looked: none", s)
 
 
 def t_homeless_message_printed_whole():
@@ -256,13 +187,13 @@ def t_four_answers_apart():
     w3 = wake(c3, old_tx=transcript(c3, "old-z", [u(T0, "hello")]))
     s3 = "\n".join(w3._his_words())
     check("looked: none" in s3, "four-answers-apart: nothing since the wake is looked: none", s3)
-    real = w3._mods_now
-    w3._mods_now = lambda: 1 / 0
+    real = w3._his_words
+    w3._his_words = lambda: 1 / 0
     try:
         s4 = "\n".join(w3.sections())
     finally:
-        w3._mods_now = real
-    check("FAILED (ZeroDivisionError" in s4 and "HIS WORDS SINCE" in s4 and "HIS TYPED MESSAGES" in s4,
+        w3._his_words = real
+    check("FAILED (ZeroDivisionError" in s4 and "HIS TYPED MESSAGES" in s4,
           "four-answers-apart: a section that raises is FAILED and the others still print", s4)
 
 
@@ -333,8 +264,7 @@ def t_sections_once_per_window():
           "sections-once-per-window: the fleet-launch wake (last-reply) and `words` print the sections", got[:1500])
 
 
-TESTS = [t_pass_is_the_first_line, t_his_walk_words_on_top, t_every_word_since_the_wake,
-         t_each_unheld_mod_with_his_newest_words, t_homeless_message_printed_whole, t_four_answers_apart,
+TESTS = [ t_every_word_since_the_wake, t_homeless_message_printed_whole, t_four_answers_apart,
          t_since_is_the_previous_wake, t_sections_once_per_window]
 
 
@@ -347,21 +277,6 @@ def _norm_counter():
         return real(x)
     WW.norm = counted
     return calls, lambda: setattr(WW, "norm", real)
-
-
-def t_mods_now_normalises_each_event_once():
-    owner = [said(T0 + i, "RIMMANDRAKE_ITEM_%d" % i, "EVWORDS%d about the walk" % i) for i in range(6)]
-    mods = {m: stage(m, "in_game") for m in ("AlphaMod", "BetaMod", "GammaMod", "DeltaMod")}
-    c = clone("normonce", owner=owner, mods=mods)
-    w = wake(c, old_tx=transcript(c, "old-normonce", [u(T0, "hi")]))
-    calls, restore = _norm_counter()
-    try:
-        s = "\n".join(w._mods_now())
-    finally:
-        restore()
-    per = [sum(1 for a in calls if "EVWORDS%d " % i in str(a)) for i in range(6)]
-    check(per == [1] * 6 and s.count("looked: none on the OWNER shard") == 4,
-          "mods-now-normalises-each-event-once: 4 mods, each event's words normalised once", (per, s))
 
 
 def t_homeless_normalises_each_event_once():
@@ -381,16 +296,12 @@ def t_homeless_normalises_each_event_once():
 
 
 def main(argv=None):
-    t_pass_is_the_first_line()
-    t_his_walk_words_on_top()
     t_every_word_since_the_wake()
-    t_each_unheld_mod_with_his_newest_words()
     t_homeless_message_printed_whole()
     t_a_launched_run_is_not_him()
     t_four_answers_apart()
     t_since_is_the_previous_wake()
     t_sections_once_per_window()
-    t_mods_now_normalises_each_event_once()
     t_homeless_normalises_each_event_once()
     print("\n%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))
     return 1 if FAILS else 0

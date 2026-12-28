@@ -7,7 +7,6 @@
 
 | card | read it when |
 |---|---|
-| `troubleshooter.md` | the user switched the Troubleshooter mode on: read it first in each new window |
 | `hansolo.md` | every wake: HanSolo runs, their reviews, fix passes and walks |
 | `hansolo_steward.md` | chaining a HanSolo review or fix pass |
 | `walk.md` | the user walks a mod, or the agent stages a look |
@@ -16,9 +15,8 @@
 | `diagnosis.md` | a run ends badly, an exception or a log line reaches the agent, or the agent peeks at live runs |
 | `card_for_owner.md` | a question, a card, a status or the daily digest goes to the user |
 | `account_switch.md` | an account switch, a reset, a timer stop, an account question or more capacity |
-| `pipeline.md` | `./pipe`, a hold, the goals, a cut, an act the Conductor does by hand outside `./pipe`, a sweep after a major event |
+| `pipeline.md` | `./pipe`, a hold, the goals, a cut, a sweep after a major event |
 | `brief.md` | the Conductor launches a worker by hand, or the Conductor has an act it must carry out for the user |
-| `router.md` | each launch, and a hand change of a limit, slot count, account line or provider mark |
 | `restart.md` | a goodbye, a held or refused restart, the reset switch, HANDOFF READY, the wake |
 | `scheduled_check.md` | the headless run |
 

@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""temporary_stop.py — the Temporary Stop, the standing hold, and the count of mods the pipeline works at once.
+"""temporary_stop.py — the Temporary Stop and the standing hold.
 
 The user's ruling of 8:27 AM PST 2026-12-15: a ban or a limitation that he states is a Temporary Stop with four parts:
 WHAT it bans, WHY (the intention), the EXPECTED END (an event or a date), and when it AGES OUT no matter what (default:
 1 day from its start). A temporary pause is never mixed with a long-standing rule: a hold under a long-standing rule is
-a standing hold, which never ages out. His words of 8:28 AM PST 2026-12-15: the count of mods at once is a control
-parameter, never a stop; a mod that waits under it reads WAITING, never OFF.
+a standing hold, which never ages out.
 
 Page: design/specs/2026-12-15-temporary-stop/boundary.md. The record lives in the switch row's `extra` JSON of the one
 control store (control.py): `{"temporary_stop": {...}}` or `{"standing": {"rule": ...}}`; a Temporary Stop's row has
-`until` = its age-out, so every admission reader stops binding at the age-out by itself, and `sweep` (each Maturation
-tick) lifts the row as a control act and writes one Conductor log line.
+`until` = its age-out, so every admission reader stops binding at the age-out by itself, and `sweep` (each upkeep
+pass) lifts the row as a control act and writes one Conductor log line.
 
     python3 src/RimMandrake/rimflow/temporary_stop.py show              the two lists (and UNCLASSED)
     python3 src/RimMandrake/rimflow/temporary_stop.py sweep [--apply]   lift the stops past their age-out
-    python3 src/RimMandrake/rimflow/temporary_stop.py migrate [--apply] class today's unclassed switch rows
     python3 src/RimMandrake/rimflow/temporary_stop.py scan              exit 1 when code writes an unclassed row
 """
 import datetime as dt
@@ -37,22 +35,17 @@ DEFAULT_AGE_OUT_S = 86400
 NOT_STATED = "not stated"
 MISSING_MARK = "MISSING: ask him once"
 RULING = "RIMMANDRAKE_BUILD_THE_TEMPORARY_STOP_AS_AN_OFFICIAL_OBJECT"
-COUNT_SETTING = "mod_pipeline.mods_at_once"
 LOG_HEAD = "TEMPORARY STOP AGED OUT"
 PACIFIC = "America/Los_Angeles"
 # The writers of a switch row that classify it (control._switch through temporary_stop.repair; control.stop's `book`;
 # the restore of an undo and of a settings import, which put back a row with its own extra; the import of his
-# owner-layer holds, standing by their layer; design allowances on those holds; migration and act replay). Any other site that writes
+# owner-layer holds, standing by their layer; act replay). Any other site that writes
 # a switch row is refused by `publish_scan` (promise an-unclassed-switch-off-is-refused-at-publish).
 UNCLASSED_WRITERS_ALLOWED = {
-    "src/RimMandrake/rimflow/control.py": ("_switch", "book", "_undo", "allow_design_owner"),
+    "src/RimMandrake/rimflow/control.py": ("_switch", "book", "_undo"),
     "src/RimMandrake/rimflow/control_settings.py": ("_put_switch", "_import_owner_in_txn", "_replay_switch"),
-    "src/RimMandrake/rimflow/temporary_stop.py": ("migrate",),
 }
 _WRITE_RX = re.compile(r"\b(?:(?:INSERT|REPLACE)\s+(?:OR\s+\w+\s+)?INTO|UPDATE(?:\s+OR\s+\w+)?)\s+switches\b", re.I)
-_PARTS_RX = re.compile(r"(WHAT|WHY|EXPECTED END|AGES OUT):\s*")
-
-
 def _tz():
     from zoneinfo import ZoneInfo
     return ZoneInfo(PACIFIC)
@@ -240,8 +233,8 @@ def lists(rows, now):
     out.append("STANDING HOLDS (%d):" % len(stand))
     out += ["  %s: RULE: %s" % (r["scope"], rule_of(r)) for r in stand]
     if other:
-        out.append("UNCLASSED (%d): neither a Temporary Stop nor a standing hold; class each (temporary_stop.py "
-                   "migrate), and ./publish refuses code that writes a new one:" % len(other))
+        out.append("UNCLASSED (%d): neither a Temporary Stop nor a standing hold; lift each and put it again with its "
+                   "class, and ./publish refuses code that writes a new one:" % len(other))
         out += ["  %s: %s" % (r["scope"], str(r["why"])[:200]) for r in other]  # cut-ok: terminal display
     return out
 
@@ -258,40 +251,6 @@ def mod_label(rows, now):
         if kind(r) == "standing":
             return "STANDING HOLD: %s" % rule_of(r)
     return "UNCLASSED: %s" % (rows[0]["why"] if rows else "")
-
-
-def count_order(advancing, stopped, n, *, stages=None):
-    """-> {mod: ('worked' | 'waiting', place)} over the advancing order, skipping every stopped or held mod: the
-    first `n` unfinished mods are worked; the rest wait, numbered in line. Passed mods take no place; a missing
-    stage still counts. n None (the count not yet set) works every unfinished mod."""
-    stages = stages or {}
-    out, worked, waiting = {}, 0, 0
-    for m in advancing:
-        if m in stopped or m in out or stages.get(m) == "passed":
-            continue
-        if n is None or worked < int(n):
-            worked += 1
-            out[m] = ("worked", worked)
-        else:
-            waiting += 1
-            out[m] = ("waiting", waiting)
-    return out
-
-
-def count_label(state, n):
-    s, place = state
-    if s == "worked":
-        return "WORKED (%d of the count %s)" % (place, "not set" if n is None else n)
-    return "WAITING (place %d in line; the count of mods at once is %s)" % (place, n)
-
-
-def read_count(p=None):
-    """-> (count or None, cause). None with a cause: the setting is missing (before its migration) or unreadable."""
-    try:
-        import control_settings as S
-        return int(S.setting(COUNT_SETTING, p=p)), None
-    except Exception as e:      # noqa: BLE001  SettingMissing / SettingUnreadable: the count reads UNMEASURED
-        return None, "%s: %s" % (type(e).__name__, e)
 
 
 def sweep(apply=True, now=None, p=None, log=None):
@@ -337,99 +296,6 @@ def safe_sweep(apply, now=None):
         return sweep(apply, now), None
     except Exception as e:      # noqa: BLE001  one step's fault never costs the tick; the next tick reads again
         return None, "%s: %s" % (type(e).__name__, e)
-
-
-# ------------------------------------------------------------------ the migration of the rows of 2026-12-15
-_STEP_THROUGH = ("the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of "
-                 "11:12 AM PST 2026-12-14)")
-_BIOME = ("CLAUDE.md §Biome mods on hold; Pyrelands is the only biome mod that advances "
-          "(design/RimMandrake/standing_rulings.md §Owner hold)")
-_FACTION = ("CLAUDE.md §No faction work starts until the user says so; the Deep Desert Tribes mod is held "
-            "(design/RimMandrake/delegation_policy.md §2.5)")
-_DESIGN = "the mod needs an interactive design pass with the user (his words of 8:43 AM PST 2026-12-15)"
-MIGRATION = {
-    **{"mod:%s" % m: {"standing": _BIOME} for m in ("Cauldron", "Contagion", "FeverWood", "GelatinousSlime",
-                                                     "Stillsand")},
-    "mod:PyrelandsMechanics": {"standing": _FACTION},
-    **{"mod:%s" % m: {"what": "every new start on %s (builder, judge, live driver, fixer)" % m, "why": _STEP_THROUGH,
-                      "expected_end": "the step-through sitting finds why the live tests fail; on again by his word or "
-                                      "the Conductor's after that sitting"}
-       for m in ("DirectSun", "ExplosiveKnockback", "FlowWorks", "GimmeSomeSlack", "Ignition", "LeaningScrub",
-                 "Pyrelands")},
-    **{"mod:%s" % m: {"what": "every new start on %s" % m, "why": _DESIGN, "expected_end": NOT_STATED}
-       for m in ("ColdStorage", "MachineLooks")},
-}
-
-
-def parts_of_text(why):
-    """-> {what, why, expected_end, ages_out} read from a reason written as `TEMPORARY STOP ... WHAT: .. WHY: ..
-    EXPECTED END: .. AGES OUT: ..`, or {} when the reason is not in that form."""
-    if "WHAT:" not in why:
-        return {}
-    bits = _PARTS_RX.split(why)
-    out = {}
-    for i in range(1, len(bits) - 1, 2):
-        out[{"WHAT": "what", "WHY": "why", "EXPECTED END": "expected_end", "AGES OUT": "ages_out"}[bits[i]]] = \
-            bits[i + 1].strip()
-    return out
-
-
-def migrate(apply=False, now=None, p=None, table=None):
-    """Class every live unclassed control row (MIGRATION names today's; any other row is a Temporary Stop from its
-    reason). Writes only `extra` and `until` (a stop of his ages out 1 day after the migration), never the on or off
-    state. -> [{scope, kind, record, missing}]."""
-    import control as C
-    now = time.time() if now is None else float(now)
-    table = MIGRATION if table is None else table
-    c = C.read(p)
-    try:
-        rows = [dict(r) for r in c.execute("SELECT * FROM switches WHERE layer='control'").fetchall()
-                if r["until"] is None or r["until"] > now]
-    finally:
-        c.close()
-    out = []
-    for r in rows:
-        if kind(r) != "unclassed":
-            continue
-        spec = table.get(r["scope"], {})
-        x = _extra(r)
-        if spec.get("standing"):
-            x["standing"] = {"rule": spec["standing"], "migrated_at": now}
-            until, rec, missing = None, None, []
-        else:
-            text = parts_of_text(r["why"] or "")
-            # His stops get a full day from migration. A stale date in prose cannot lift a live switch.
-            deadline = parse_when(spec.get("ages_out") or text.get("ages_out") or r["until"], now)
-            if r["said"] or (deadline is not None and deadline <= now):
-                deadline = None
-            rec, missing = record([r["scope"]], what=spec.get("what") or text.get("what"),
-                                  why=spec.get("why") or text.get("why") or r["why"],
-                                  expected_end=spec.get("expected_end") or text.get("expected_end"),
-                                  ages_out=deadline,
-                                  stated_by="user" if r["said"] else "conductor", owner_words=r["said"], now=now)
-            rec["migrated"] = True
-            if spec.get("expected_end") == NOT_STATED and "expected_end" not in missing:
-                missing.append("expected_end")
-                rec["missing"] = missing
-            x["temporary_stop"] = rec
-            until = rec["ages_out_at"]
-        out.append({"scope": r["scope"], "kind": "standing" if spec.get("standing") else "temporary", "record": rec,
-                    "rule": spec.get("standing"), "missing": missing})
-        if apply:
-            with C.txn(p) as tc:
-                a = C._act(tc, "classify", r["scope"], r, {"extra": x, "until": until},
-                           "class the switch as a %s (his ruling of 8:27 AM PST 2026-12-15)" % out[-1]["kind"],
-                           None, RULING, now=now)
-                tc.execute("UPDATE switches SET extra=?, until=? WHERE scope=? AND layer='control' AND act IS ?",
-                           (json.dumps(x, sort_keys=True), until, r["scope"], r["act"]))   # as its act holds it
-                out[-1]["act"] = a["id"]
-    if apply and out:
-        try:
-            import control_snapshot as SNAP
-            SNAP.notify_act(p)
-        except Exception:       # noqa: BLE001  the copy follows at its own next send
-            pass
-    return out
 
 
 # ------------------------------------------------------------------ the publish scan
@@ -485,8 +351,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="temporary_stop.py", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="verb", required=True)
     sub.add_parser("show")
-    for v in ("sweep", "migrate"):
-        sub.add_parser(v).add_argument("--apply", action="store_true")
+    sub.add_parser("sweep").add_argument("--apply", action="store_true")
     sub.add_parser("scan")
     o = ap.parse_args(argv)
     import control as C
@@ -497,18 +362,6 @@ def main(argv=None):
     if o.verb == "sweep":
         for r in sweep(o.apply, now):
             print(("LIFTED %s act %s: " % (r["scope"], r["act"]) if o.apply else "DUE %s: " % r["scope"]) + r["why"])
-        return 0
-    if o.verb == "migrate":
-        done = migrate(o.apply, now)
-        for d in done:
-            if d["kind"] == "standing":
-                print("%s STANDING HOLD: RULE: %s%s" % (d["scope"], d["rule"], " (act %s)" % d["act"] if d.get("act")
-                                                         else ""))
-            else:
-                print("%s TEMPORARY STOP: %s%s%s" % (d["scope"], four_parts(d["record"]),
-                                                     "; NOT STATED: %s" % ", ".join(d["missing"]) if d["missing"]
-                                                     else "", " (act %s)" % d["act"] if d.get("act") else ""))
-        print("%d row(s) %s" % (len(done), "classed" if o.apply else "would be classed (dry run; --apply writes)"))
         return 0
     hits = publish_scan()
     print("\n".join(hits) if hits else "every writer of a switch row classifies it")

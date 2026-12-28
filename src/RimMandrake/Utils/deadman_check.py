@@ -277,6 +277,8 @@ def item_id(line):
     p = live_line.parse(line)
     name = {"unit": lambda: p["unit"].rsplit(".", 1)[0], "hook": lambda: p["hook"].rsplit(".", 1)[0],
             "role": lambda: p["role"]}[p["kind"]]()
+    if (p.get("reading") or "").endswith("control/temporary_stop_sweep"):   # the beat's second promise: its own ticket
+        name = "temporary_stop_sweep"
     return "LIVE_RESTORE_" + re.sub(r"\W+", "_", name).upper()
 
 
@@ -441,11 +443,6 @@ MOVED_READINGS = {
     # metronome beat each minute (LIVE_RESTORE_RM_METRONOME, 2026-11-27). tick_steps.jsonl gets one line every tick
     # (longest gap 767 s from 2026-11-14 to 2026-11-27).
     "/mnt/d/ClaudeWork/rimmandrake/dispatcher/journal.jsonl": "/mnt/d/ClaudeWork/rimmandrake/dispatcher/tick_steps.jsonl",
-    # testq's tick.log is its event log: quiet 6.3 h (9:30 PM to 3:48 AM PST, 2026-12-02) while testq-tick.timer ran each
-    # minute with game work paused, and RIMMANDRAKE_ADMIT_LIVE_MOD_TESTS_STEVEDESKTOP_GAMES_SAT_IDLE rang twice for it.
-    # steward.json is written once per tick (`testq.py steward`, a step of testq-tick.service); the longest gap between
-    # two tick ends was 2037 s (user journal, 2026-11-19 to 2026-12-03).
-    "/mnt/d/ClaudeWork/rimmandrake/testq/tick.log": "/mnt/d/ClaudeWork/rimmandrake/testq/steward.json",
     # The run store moved to ~/rm/runs and its old link was removed (21f6576f92); two closed items promise the guard's
     # reading at the old path (LIVE_RESTORE_TIMER_GUARD). The new home is timers_guard.reading_file()'s default.
     "/home/mandrake/rm/relentless/store/timer_guard_reading": "/home/mandrake/rm/runs/store/timer_guard_reading",
@@ -457,8 +454,6 @@ MOVED_READINGS = {
 CADENCE_FLOORS = {
     # rm-codebase-now.timer moved from OnUnitActiveSec=15min (max_age=1h) to daily OnCalendar=*-*-* 06:00:00 (STALE_S=36h)
     "rm-codebase-now.timer": ("36h", 36 * 3600),
-    # rm-maturation-page.timer moved from OnUnitInactiveSec=60s (max_age=5m, 30m) to on-change + OnUnitInactiveSec=15min
-    "rm-maturation-page.timer": ("45m", 45 * 60),
 }
 
 
@@ -715,9 +710,11 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     repeats = {r["item"]: getattr(items.get(r["item"]), "live_repeats", 0) for r in rows}
     just = {t["item"] for t in todo if t["result"] == "broken" and not errors.get(t["item"])}
     fold = sorted(i for i, n in repeats.items() if n + (i in just) >= FOLD_AT)
+    since = {b["item"]: b.get("since", prior.get("t", now)) for b in prior.get("broken") or []}
     report = {"t": now, "promises": len(rows) + excused_n + len(pending),
               "failure_streaks": streaks, "pending": pending, "kept": len(rows) - len(broken), "excused": excused_n,
-              "broken": [{"item": r["item"], "why": r["why"]} for r in broken], "fold": fold,
+              "broken": [{"item": r["item"], "why": r["why"], "since": since.get(r["item"], now)} for r in broken],
+              "fold": fold,
               "held": len(held), "errors": {k: v for k, v in errors.items() if v and not k.startswith("_")},
               "unpublished": unpushed(errors, prior), "raise_failed": errors.get("_raise") or {},
               "line": "%d promises, %d kept, %d broken%s%s%s" % (
@@ -801,12 +798,8 @@ def live_filer(todo, conf):
     """Spawn-if-new then record the reading, as RUNNER from the dispatch clone under QHOME/ingest.lock, published: the
     same road as ops_watch.real_filer. -> {item: None | error}."""
     import fcntl
-    import importlib.util
     import ops_watch as OW
-    path = Path(conf["clone"]) / "src/RimMandrake/Utils/testq/ingest.py"
-    spec = importlib.util.spec_from_file_location("deadman_ingest", str(path))
-    ing = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ing)
+    ing = OW.ledger_publisher(conf["clone"])
     res = {}
     wait = SWEEP_LOCK_WAIT_S
     with open(OW.qhome() / "ingest.lock", "w") as lk:
@@ -832,7 +825,7 @@ def live_filer(todo, conf):
             if rc == 0:
                 rc, out = ing.rimflow("live", t["item"], "--result", t["result"], "--detail", t["detail"],
                                       *(("--shared-with", t["sharedWith"]) if t.get("sharedWith") else ()),
-                                      "--by", "sweep")      # its kept clears its own ring (list_dispatch.alarm_facts)
+                                      "--by", "sweep")      # its kept clears its own ring
             if rc == 0 and t["result"] == "broken":    # a broken promise is raised, first in the BENCH queue
                 rrc, rout = ing.rimflow("raise", t["item"], "--reason", OW.RAISE_REASON)
                 if rrc != 0:

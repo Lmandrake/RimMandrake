@@ -463,20 +463,6 @@ def t_the_hook_and_the_beat_key_a_path_alike():
         "alike: each kept key equals the beat's key now (%s)" % [reads.get(p) for p in want])
 
 
-def t_the_ticks_run_their_checks_through_one_batch():
-    """Both ticks call check_once.run_many (one batch per beat), not list_effect.run one by one."""
-    for f in ("list_effect.py", "list_dispatch.py"):
-        with open(os.path.join(HERE, f), encoding="utf-8") as fh:
-            src = fh.read()
-        tick_part = src.split("def _tick(")[1] if f == "list_effect.py" else src.split("def gather(")[1].split("\ndef ")[0]
-        if f == "list_dispatch.py":
-            chk('"checks": facts.get("checks")' in src, "ticks: list_dispatch's reading carries the batch's counts")
-        else:
-            chk('"checks": cstats' in src, "ticks: list_effect's reading carries the batch's counts")
-        chk("check_once.run_many" in tick_part and "LE.run(d[\"effect\"]" not in tick_part and "verdict, out = run(eff" not in
-            tick_part, "ticks: %s runs its checks in one batch" % f)
-
-
 def main():
     top = os.path.realpath(tempfile.mkdtemp(prefix="selftest_check_once_"))
     X.update(top=top, root=os.path.join(top, "root"))
@@ -492,8 +478,7 @@ def main():
         for t in (t_both_timers_in_one_window_run_each_check_once, t_checks_run_in_parallel_under_a_bound,
                   t_a_result_is_kept_until_a_read_file_changes, t_a_check_whose_reads_cannot_be_named_runs_every_time,
                   t_a_slow_check_with_no_named_reads_is_kept_while_the_code_stands, t_unmeasured_stays_unmeasured, t_the_hook_and_the_beat_key_a_path_alike,
-                  t_a_shape_check_is_answered_in_the_beat_with_its_parts_in_the_batch,
-                  t_the_ticks_run_their_checks_through_one_batch):
+                  t_a_shape_check_is_answered_in_the_beat_with_its_parts_in_the_batch):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

@@ -40,7 +40,7 @@ VERDICT_ONLY_BRIEFS = {"src/RimMandrake/rimflow/roles/set_down_judge.md"}
 FILES += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "src/RimMandrake/rimflow/roles").glob("*.md")
                 if str(p.relative_to(ROOT)) not in VERDICT_ONLY_BRIEFS)
 FILES += sorted(str(p.relative_to(ROOT)) for p in (ROOT / ".claude/agents").glob("rm-*.md"))
-check(len(FILES) >= 17, "the census sees the role and agent files (%d)" % len(FILES))
+check(len(FILES) >= 12, "the census sees the role and agent files (%d)" % len(FILES))
 for f in FILES:
     check(CA.RULING in (ROOT / f).read_text(encoding="utf-8"), f + " names the ruling")
 for f in POINTER_FILES:
@@ -86,11 +86,6 @@ with tempfile.TemporaryDirectory() as tmp:
 # takes his words (--owner-said, --said, a HIS_WORDS metavar) must offer --per-ruling beside it, and a refusal that
 # demands his words must name the route. EXEMPT is the only way out, each with the reason it is not a gate.
 EXEMPT = {
-    "src/RimMandrake/rimflow/maturation.py": "owner-pass records his pass at his walk, one of his acts. "
-                                            "The Conductor can cite or transcribe it.",
-    "src/RimMandrake/Utils/look_notes.py": "`pin --said` records his pass at his walk, one of his acts "
-                                           "(CLAUDE.md §Only the user's acts stay his); the Conductor cannot give that pass",
-    "src/RimMandrake/rimflow/red_dispatch.py": "builder_start only excludes OWNER start events from a builder count; it grants nothing",
     "src/RimMandrake/rimflow/held_idle.py": "_kind only labels a game his (HIS) in a read-only report of held games; "
                                            "it refuses and grants nothing",
     "src/RimMandrake/rimflow/detached_helper.py": "`launch --said KEY` is optional: it names an entry of his recorded words "
@@ -105,11 +100,6 @@ EXEMPT = {
                                                  "lift also takes the Conductor's lift by its own ruling (owner "
                                                  "2026-11-19, \"Conductor should also be able to lift a Hold.\")",
     # optional provenance beside a required --why: nothing is refused for want of his words
-    "src/RimMandrake/rimflow/maturation_dispatch.py": "void/unvoid: --why is required, --owner-said is optional "
-                                                      "provenance; nothing is refused without it",
-    "src/RimMandrake/rimflow/pipeline_control.py": "pipe: --why is required, --owner-said is optional provenance "
-                                                   "(act records it); the grant gate's route is control.py's",
-    "src/RimMandrake/rimflow/run_void.py": "void/unvoid record --owner-said when given; --why is what they require",
 }
 # One function, not its whole file: a file-wide EXEMPT would hide a later real gate in the same file (control.py is
 # 4,600 lines). A function here only LABELS who stated a thing from his words; it refuses and grants nothing.
@@ -371,8 +361,6 @@ OWNER_ONLY = {
                                        "seat; it gates no act of his or of the Conductor, who has its own seat key",
     "src/RimMandrake/rimflow/owner_interaction.py": "measures HIS activity clock, authorizes nothing",
     "src/RimMandrake/rimflow/incident.py": "routes a needs=owner alarm to the OWNER seat, authorizes nothing",
-    "src/RimMandrake/rimflow/bundle_replay.py": "replays recorded OWNER-seat stamps (a --per-ruling act resolves seat "
-                                                "OWNER) to rebuild past bundles, authorizes nothing",
     "src/RimMandrake/Utils/broadcast.py": "OWNER ONLY broadcast skill: announce to every window is his",
     "src/RimMandrake/Utils/mod_completion.py": "reads ledger history for evidence, authorizes nothing",
     "src/RimMandrake/Utils/look_changed_labels.py": "reads stage records to date his last look (his moves out of his_walk), authorizes nothing",
@@ -388,8 +376,6 @@ OWNER_ONLY = {
     "src/RimMandrake/Utils/art/backfill.py": "reads a decisions doc's provenance, authorizes nothing",
     "src/RimMandrake/rimflow/delegated_digest.py": "lists the open items he owns, with age and waiters, for his daily "
                                                    "digest (OWNER_ASKS_MEASURE_AGE_IN_DIGEST); authorizes nothing",
-    "src/RimMandrake/rimflow/modledger_backfill.py": "counts OWNER-seat bulk `implemented` stamps in the ledger shards "
-                                                     "(evidence for a backfill), authorizes nothing",
     "src/RimMandrake/Utils/modcheck/northstar.py": "record_validation only persists the words its caller (modcheck/cli, "
                                                    "via CA.words) already gated",
     "src/RimMandrake/bridgetools/build.py": "reads the game's driver lock holder (his OWNER hold) to refuse a deploy; "

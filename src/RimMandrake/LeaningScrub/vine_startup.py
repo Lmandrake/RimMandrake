@@ -26,14 +26,6 @@ def digest(path):
  return h.hexdigest()
 
 
-def gate():
- import report_cards
- # makes_save: the restart is a step of range_live's run, whose door already applied the standing-save reason; it builds no map
- value=report_cards.live_gate(str(ROOT),'LeaningScrub',makes_save=True)
- need(value['state']=='OPEN','live gate closed before actual Dripping restart')
- return value
-
-
 def stop_order():
  import control
  code,text=control.hook()
@@ -71,7 +63,7 @@ def startup_faults(packet,enabled,pid,mvid):
 
 def restart(session,name,path,ops=None):
  """Restart exactly the current process, then load unchanged saved originals."""
- gate();stop_order();local_host(session)
+ stop_order();local_host(session)
  required=('_end_hand','_identify','_load','_settle','_arm','_receipt','range_restore_scene')
  need(all(callable(getattr(session,k,None)) for k in required) and session._insession is True and not session.closed,'actual active Scene lifecycle unavailable')
  need(not session._calmed,'Dripping restart refuses a borrowed calm; saved range must use its explicit actor fixtures')

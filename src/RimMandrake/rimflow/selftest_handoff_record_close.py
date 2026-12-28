@@ -37,7 +37,8 @@ class CloseFixture:
         return list(handoff.state(handoff.read_events(self.journal)).values())
 
     def inbox(self):
-        return handoff.inbox("list_dispatch", path=self.journal)
+        """The unsettled refusals: a refusal calls nobody, for the closer reads it, and a close settles it."""
+        return [r for r in self.records() if r["outcome"] == "refused" and not r["settled"] and r["ticket_state"] == "open"]
 
 
 @contextlib.contextmanager
@@ -57,43 +58,6 @@ def scratch_close():
                            "--needs", "offline", "--effect", "cmd:false"])
         assert rc == 0
         yield fixture
-
-
-def t_each_close_refusal_names_its_repair():
-    with scratch_close() as fixture:
-        with patch.object(card_capture, "item_cards", return_value=[{}]), \
-                patch.object(card_capture, "close_missing", return_value=["needs fixture work"]):
-            readings = [fixture.close(*NO_CODE)]
-        readings += [
-            fixture.close(*NO_CODE, "--live", "invalid-fixture-line"),
-            fixture.close(*NO_CODE, "--remainder", "MISSING_FIXTURE_ITEM"),
-            fixture.close(),
-        ]
-        with patch.object(cli.model, "guard_owed", return_value=True), \
-                patch.object(cli.model, "guard_why", return_value="guard this fix died 2 time(s)"):
-            readings.append(fixture.close(*NO_CODE))
-        with patch.object(cli.model, "close_refusals", return_value=[("owed", "still owes C1 L1")]):
-            readings.append(fixture.close(*NO_CODE))
-
-        causes = [cause for cause, *_ in list_effect.CLOSE_CAUSES]
-        actual = [list_effect.run_can_repair(list_effect.refusal_line(said)) for _, said in readings]
-        assert actual == causes, actual
-        assert all(rc != 0 for rc, _ in readings), readings
-        records = fixture.records()
-        assert len(records) == len(causes), records
-        for record, (_, said), (cause, _, _, repair) in zip(records, readings, list_effect.CLOSE_CAUSES):
-            assert record["writer"] == "rimflow_close", record
-            assert record["ticket"] == ITEM, record
-            assert record["outcome"] == "refused" and record["reason"] == "close-refused", record
-            assert record["evidence"] == said.strip(), record
-            expected = repair.format(item=ITEM)
-            if cause == "an operational item needs its live line":
-                expected = f"rimflow close {ITEM} --no-code '<evidence>' --live invalid-fixture-line"
-                assert expected in said, said
-            assert expected in record["next_act"], record
-            assert record["route_row"] == "close-refused-first", record
-        assert len(fixture.inbox()) == len(causes)
-        assert not fixture.conductor_log.exists()
 
 
 def t_a_close_writes_one_done_record():
@@ -157,7 +121,7 @@ def t_a_close_after_reopening_starts_a_new_episode():
 
 
 def main():
-    for test in (t_each_close_refusal_names_its_repair, t_a_close_writes_one_done_record,
+    for test in (t_a_close_writes_one_done_record,
                  t_a_journal_failure_is_reported_and_the_close_stays_recorded,
                  t_a_pending_live_promise_records_its_repair, t_a_close_after_reopening_starts_a_new_episode):
         test()

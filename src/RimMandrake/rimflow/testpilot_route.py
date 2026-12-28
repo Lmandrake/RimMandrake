@@ -137,18 +137,17 @@ def _last_note(evs, item, marker):
 
 
 def voids():
-    """-> (the standing hand voids (run_void.active), None), or ({}, why) when the void file cannot be read: every run
-    then counts, as the books had it, and the verdict says the voids are UNMEASURED. A verify run is voided by its run
-    name, `<ID>/run-N@<config>` (RIMMANDRAKE_EXTEND_VOID_TO_JUDGE_DESIGNER_AND_PILOT_COUNTERS: a fail recorded because
-    of a harness fault)."""
+    """-> (the voided run names of the control store, None), or (set(), why) when it cannot be read: every run then
+    counts, and the verdict says the voids are UNMEASURED. A verify run is voided by its run name, `<ID>/run-N@<config>`
+    (RIMMANDRAKE_EXTEND_VOID_TO_JUDGE_DESIGNER_AND_PILOT_COUNTERS: a fail recorded because of a harness fault)."""
     try:
-        import run_void
-        return run_void.active(), None
+        import control as C
+        return C.voided(), None
     except Exception as e:  # noqa: BLE001 - could not look: nothing is voided, and that is said
-        return {}, "%s: %s" % (type(e).__name__, e)
+        return set(), "%s: %s" % (type(e).__name__, e)
 
 
-DEFAULT_RULE = "the streak is %d non-pass runs in a row (`pipe limit <ITEM> pilot_streak N` moves one item's)" % STREAK
+DEFAULT_RULE = "the streak is %d non-pass runs in a row" % STREAK
 
 
 def _runs(item, evs, void):
@@ -158,41 +157,26 @@ def _runs(item, evs, void):
 
 def streak_count(item, evs, void):
     """-> (the item's streak: the worse of its whole-item and one criterion or config non-pass runs in a row since its
-    last sitting, voided runs out; whole; worst; worst's name). The pipeline's own count of the `pilot_streak`
-    account (pipeline_control.m_pilot_streak reads it too)."""
+    last sitting, voided runs out; whole; worst; worst's name)."""
     runs = _runs(item, evs, void)
     whole, worst, key = streaks(runs)
     return max(whole, worst), whole, worst, key
 
 
-def judge(item, evs, void=None, unread=None, adjusted=None):
+def judge(item, evs, void=None, unread=None):
     """-> None, or {"id", "kind": streak|wanted|diagnose, "why"} for an item that goes to a Test Pilot. Pure given
-    `void` ({run name: void line}; None reads the standing voids): a voided run is in no streak. The streak is the
-    item's `pilot_streak` account (RIMMANDRAKE_TYPE_PILOT_STREAK_AS_ITEM_ACCOUNT_ALREADY_ORDERED): its count and limit
-    are read through the control store, so `pipe add|limit <ITEM> pilot_streak` moves the verdict. `adjusted`: the
-    item ids holding a live adjustment (pipeline_control.subjects, read once by `routed`), or None to ask the store
-    for this item; a string is the store's read error. An unreadable store routes by the derived count and the
-    default limit, nothing new, and the verdict says so."""
+    `void` (the voided run names; None reads the standing voids): a voided run is in no streak."""
     if item.state not in OPEN_STATES or item.blocked or item.needs == "owner" or "_JUDGE_" in item.id:
         return None
     if void is None:
         void, unread = voids()
     n, whole, worst, key = streak_count(item, evs, void)
-    u, lim, blind = n, STREAK, adjusted if isinstance(adjusted, str) else None
-    if blind is None and (adjusted is None or item.id in adjusted):
-        try:
-            import pipeline_control as PC
-            u, lim = PC.used(item.id, "pilot_streak", n), PC.limit(item.id, "pilot_streak", STREAK)
-        except Exception as e:  # noqa: BLE001 - could not look: the derived count and default stand, and that is said
-            u, lim, blind = n, STREAK, "%s: %s" % (type(e).__name__, e)
-    if u >= lim:
+    if n >= STREAK:
         where = "in a row" if whole >= worst else "in a row on %s" % key
         out = FC.named(left_out(_runs(item, evs, void)))
-        return {"id": item.id, "kind": "streak", "why": "%d non-pass runs %s%s%s%s%s" % (
-            n, where, "; not counted: %s" % out if out else "", "" if (u, lim) == (n, STREAK) else " (account %d of limit %d, pipe pilot_streak)" % (u, lim),
-            "; the void ledger is UNMEASURED (%s): no run was taken out" % unread if unread else "",
-            "; the control store is UNMEASURED (%s): the derived count and limit %d stood" % (blind, STREAK)
-            if blind else "")}
+        return {"id": item.id, "kind": "streak", "why": "%d non-pass runs %s%s%s" % (
+            n, where, "; not counted: %s" % out if out else "",
+            "; the void ledger is UNMEASURED (%s): no run was taken out" % unread if unread else "")}
     sat = _last_note(evs, item, SAT)
     if _last_note(evs, item, WANTED) > sat:
         return {"id": item.id, "kind": "wanted", "why": "a seat asked for live observation"}
@@ -202,15 +186,9 @@ def judge(item, evs, void=None, unread=None, adjusted=None):
 
 
 def routed(world, evs):
-    """-> every judge() verdict, in no promised order. The control store is read once for the items holding a
-    `pilot_streak` adjustment; an unreadable store is said in each streak verdict."""
+    """-> every judge() verdict, in no promised order."""
     void, unread = voids()
-    try:
-        import pipeline_control as PC
-        adjusted = PC.subjects("pilot_streak")
-    except Exception as e:  # noqa: BLE001 - could not look: judge() says so on each verdict it gives
-        adjusted = "%s: %s" % (type(e).__name__, e)
-    return [v for v in (judge(item, evs, void, unread, adjusted) for item in world.items.values()) if v]
+    return [v for v in (judge(item, evs, void, unread) for item in world.items.values()) if v]
 
 
 def route_line(verdict):
@@ -241,13 +219,13 @@ def read_statuses(host_guard):
 
 
 HOST_NOTES = {
-    "stevedesktop": "Every live call runs on Guardian: ssh \"$STEVE_WSL\" 'cd ~/rm/runner && ...'. That clone is "
-                    "read-only to you; code and deploys go by remote_modcheck.sh --sync --no-run from your own clone. "
-                    "A running testq job holds the guard: a refused take means pick the other host, never --force.",
+    "stevedesktop": "Every live call runs on Guardian, from a run's own clone there: claim its game with game_lock.py, "
+                    "deploy with deploy_custom_mods.py --mod <Mod> --apply from that clone. A refused claim means pick "
+                    "another game, never --force.",
     "archmagi": "Archmagi: never restore the owner's mod list (leave ModsConfig.xml on the tier that serves your "
                 "work). Take with --idle-ok; his OWNER hold still refuses, and then you pick the other host.",
 }
-# a detached run that IS the sitting (the Maturation tick's Test Pilot step, RIMMANDRAKE_ROUTE_SPENT_LIVE_FIXER_PILOT_BY_HAND)
+# a detached run that IS the sitting (RIMMANDRAKE_ROUTE_SPENT_LIVE_FIXER_PILOT_BY_HAND)
 SIT = ("You are this sitting: a RimMandrake builder in the Sitting setting (the Test Pilot, rm-testpilot). Read "
        "`src/RimMandrake/rimflow/roles/builder.md` in full first, as your role file, and load the `test-pilot-sitting` "
        "skill: it is your method. Do not spawn a subagent: you sit. One sitting, one item.")

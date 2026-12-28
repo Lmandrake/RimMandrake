@@ -6,19 +6,17 @@ blocker (`blocked`), or by a dated wait (`rimflow wait`) whose date is ahead or 
 block holds is priority.block_holds, the one rule of blocks; this module adds no rule of its own. A block takes
 precedence over a wait.
 
-A ticket marked to a provider (`rimflow provider <ID> --to codex`, `rimflow file ... --provider codex`; an ORDER when its
-event carries his words, else a preference that work_router.stale_order lifts when the provider is out over a day) is parked
-(`ordered`) for every starter that is not that provider, before any other park. A starter is "claude" unless it says
-otherwise: the Codex lane asks with starter="codex", and a Claude run that acts on a provider's route for one ticket (the
-Codex lane's lander) carries ROUTE_ENV. `--despite-park` never passes an order: the order is changed by its own verb.
+A ticket the user ORDERED to a provider (`rimflow provider <ID> --to codex` with his words on the act) is parked
+(`ordered`) for every starter that is not that provider, before any other park. A mark with no words of his is a
+preference and parks nothing. A starter is "claude" unless it says otherwise. `--despite-park` never passes an order: the
+order is changed by its own verb.
 
 Every program and ledger verb that starts, claims, continues or bundles work on a ticket asks this module: `rimflow
-claim` and `rimflow start`, a hand launch (detached_helper.py), the ticket lane (list_dispatch.py), the Codex lane, the
-list offer (list_home.py), the work bundle, the red fixer launch and the continuation of a LEFT OPEN run. The census of
+claim` and `rimflow start`, a hand launch (detached_helper.py) and the continuation of a LEFT OPEN run. The census of
 selftest_start_check.py fails when one of them reads a park by its own code.
 
 Two forms of one answer: `check(items, it, now)` over ledger Items, and `check_facts(d, now)` over the facts dict
-that `facts()` writes (the form of the ticket lane's tick facts, which the Codex lane and the red fixer read).
+that `facts()` writes (the form a launcher keeps).
 
 Page: design/specs/2026-11-30-one-start-check/boundary.md. Item:
 RIMMANDRAKE_SHARE_ONE_START_CHECK_EACH_LAUNCHER_READS_BLOCKS_ALONE.
@@ -38,7 +36,6 @@ Park = collections.namedtuple("Park", "kind why on reason until")
 
 FLAG = "--despite-park"
 ENV = "RM_START_DESPITE_PARK"       # "<ID>: <why>": the Conductor's --despite-park at a hand launch, for that ticket
-ROUTE_ENV = "RM_START_ROUTE"        # "<ID>: <provider>": this run acts on that provider's route for that one ticket
 CLAUDE = "claude"                   # the starter of every launcher that does not name another
 
 
@@ -88,61 +85,6 @@ def block_facts(world, it, now):
     return waits, not waits
 
 
-def dependency_reading(world, it, now, *, block_end_fn=None):
-    """Read an open item's block and dated-wait state against the present ledger (`world`, `now`).
-
-    Returns a dict with `kind`:
-    - `clear`: an item-block whose predecessors all reached the requested level (or dropped with --release-dependents).
-    - `dropped`: an item-block whose predecessor (directly or via supersession) was dropped without releasing dependents.
-    - `no_end_wait`: a holding block with no open predecessor and no end event (`block_end_fn` returns None), or a
-      dated wait whose date cannot be read.
-    - `parked`: a holding block or dated wait that names a valid end event.
-    - `none`: neither blocked nor waiting.
-    """
-    PR = _priority()
-    w = _World(_items(world))
-    if it is None or not getattr(it, "open", True):
-        return {"kind": "none"}
-    if getattr(it, "blocked", False):
-        bkind = PR.block_kind(it)
-        ons = list(PR.block_ons(it))
-        until = getattr(it, "blocked_until", None) or "done"
-        if bkind == "item" and ons:
-            fe = PR.frontier_entry(w, it)
-            if fe is not None and fe[0] == "satisfied":
-                rel = PR.release_reason(w, it, now) or ("blocker reached %s: %s" % (until, ", ".join(ons)))
-                blockers = []
-                for on in ons:
-                    b, _ = PR.follow(w, on)
-                    blockers.append({"on": on, "resolved": b.id if b else on, "state": b.state if b else "unknown"})
-                return {"kind": "clear", "ons": ons, "until": until, "reason": rel, "blockers": blockers}
-            if fe is not None and fe[0] == "confirm":
-                b = fe[1]
-                if b is not None and getattr(b, "state", None) == "dropped" and not PR.ended_by_drop(b):
-                    return {"kind": "dropped", "blocker": b.id, "blocker_state": "dropped",
-                            "ons": ons, "until": until}
-        waits, blocked_no_open = block_facts(w, it, now)
-        if waits:
-            return {"kind": "parked", "wait_kind": "waits_on", "waits_on": waits}
-        if blocked_no_open:
-            end = block_end_fn(it) if block_end_fn is not None else None
-            if block_end_fn is not None and end is None:
-                return {"kind": "no_end_wait", "wait_kind": "block",
-                        "blocked_kind": getattr(it, "blocked_kind", None) or "none",
-                        "reason": getattr(it, "blocked_reason", None) or "no reason given"}
-            return {"kind": "parked", "wait_kind": "block", "end": end}
-    wu = getattr(it, "wait_until", None)
-    if wu not in (None, ""):
-        e = _epoch(wu)
-        if e is None:
-            return {"kind": "no_end_wait", "wait_kind": "wait",
-                    "bad_date": wu, "wait_at": getattr(it, "wait_at", None),
-                    "reason": getattr(it, "wait_reason", None) or "no reason given"}
-        if e > now:
-            return {"kind": "parked", "wait_kind": "wait", "until": e}
-    return {"kind": "none"}
-
-
 def facts(items, it, now):
     """-> the facts of a park, in the form of the ticket lane's tick facts: waits_on, blocked, blocked_reason,
     wait_until (epoch seconds or None), wait_reason, wait_unreadable (why the wait date cannot be read, or None),
@@ -175,12 +117,12 @@ def _when(t):
 
 
 def ordered_park(d, starter=None):
-    """-> the `ordered` Park when the facts dict `d` orders its ticket to a provider that is not `starter` (default
-    claude), else None."""
+    """-> the `ordered` Park when the facts dict `d` carries his order to a provider that is not `starter` (default
+    claude), else None. A mark without his words (provider_user False) is a preference and parks nothing."""
     d = d or {}
     want = str(d.get("provider") or "").strip().lower()
     who = str(starter or CLAUDE).strip().lower()
-    if not want or want == who:
+    if not want or want == who or not d.get("provider_user"):
         return None
     r = d.get("provider_reason")
     return Park("ordered", "it is ordered to %s%s: a %s starter never takes it; it waits for %s" % (
@@ -216,37 +158,10 @@ def check_facts(d, now, starter=None):
     return None
 
 
-def passed_wait(d, now):
-    """-> the date (epoch seconds) of a wait that has passed in the facts dict `d` (the form of facts()), else None. A
-    wait still ahead, a date that cannot be read and an absent wait all read None. For a launcher that acts on a
-    passed wait (a take run, a second look, a reshape): such a ticket is not parked, and this is its date. A launcher
-    never reads the wait field by its own code."""
-    wu = (d or {}).get("wait_until")
-    if wu in (None, ""):
-        return None
-    e = _epoch(wu)
-    return e if e is not None and e <= now else None
-
-
 def check(items, it, now, starter=None):
     """-> a Park when `starter` (default claude) may not start work on `it` now, else None. `items`: a world or its
     items ({id: Item}); `it`: an Item of it, or None (an item not in the ledger: nothing parks it)."""
     return check_facts(facts(items, it, now), now, starter)
-
-
-def may_start(items, it, now, starter=None):
-    """-> (True, None) or (False, why)."""
-    p = check(items, it, now, starter)
-    return (True, None) if p is None else (False, p.why)
-
-
-def route_of(iid, env=None):
-    """-> the provider whose route this process acts on for ticket `iid` (ROUTE_ENV, "<ID>: <provider>"), else claude."""
-    v = str((os.environ if env is None else env).get(ROUTE_ENV) or "")
-    head, sep, prov = v.partition(":")
-    if sep and head.strip() == iid and prov.strip():
-        return prov.strip().lower()
-    return CLAUDE
 
 
 def refusal(iid, park, verb):

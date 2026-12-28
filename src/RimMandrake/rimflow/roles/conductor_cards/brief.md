@@ -5,9 +5,10 @@ launch a worker for an act that costs less than its brief.
 
 ## The launch
 - `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F>
-  --budget-usd <cap>`; no `--model` and no `--host` unless the work needs one (card `router.md`). It survives your restart; its end wakes this window. Start no in-window
-  subagent, unless the user orders it in the sitting.
-- Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
+  --budget-usd <cap> --model <opus|sonnet|fable>`; with no `--model` it runs on Sonnet. It survives your restart; its end
+  wakes this window. Start no in-window subagent, unless the user orders it in the sitting.
+- With no `--host` the run starts on this machine. `--host SteveDesktop` starts it on Guardian. Read both loads first (`./now`).
+- Tickets of one mod or one file set go in one brief.
 - A worker for the user's typed words: add `--said <key>`. The brief then carries his words whole, and you copy none
   by hand (`design/specs/2026-12-14-his-words-stay-open/boundary.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the earlier cap. Never tell
@@ -16,11 +17,7 @@ launch a worker for an act that costs less than its brief.
   in the brief or the launch note. Else leave it off.
 - A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. Ladder:
   `infrastructure/agents/Agent_Policy.md`.
-- A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
-- A ticket that records the user's order for Codex or Gemini: file it with `--provider codex|gemini` and his words
-  (`--owner-said` or `--by-card`), or a Claude run starts on it within minutes. A `--provider` without his words is only a
-  preference: the router leaves it when that provider is out of room for over a day (a code ticket that nobody ordered to
-  Codex files with no `--provider`).
+- No program starts a ticket by itself: an open ticket waits until you launch it.
 - A load hold on a hand launch is a machine brake, no gate to repair: use `--host` for a machine under its line, or
   wait. `--despite-load` is only for a run that lowers the load or works on another machine. The user's order is no
   such reason; a subagent is no way past it.
@@ -35,8 +32,6 @@ launch a worker for an act that costs less than its brief.
   RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: rimflow refuses it for a launched run.
 - That the worker starts no workers, and which stop mode applies to any run it can stop.
 - For a by-card item, the picked description word for word (`card_for_owner.md`).
-- For an exam, re-certify or coverage-judge item filed by hand: the gate preview from `launch_checks.block_for(...)` as
-  its `## launch-checks` block. Exit 1 refuses the launch; exit 126 means the gate did not run.
 
 ## A brief that reviews, judges or audits
 - It states the level that is enough, when to stop looking, and the polish route that files no ticket. A judge refuses

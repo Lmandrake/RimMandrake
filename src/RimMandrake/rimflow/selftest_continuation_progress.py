@@ -242,76 +242,6 @@ def t_the_briefs_require_a_progress_note():
         check("progress note asked in " + name, ok)
 
 
-def t_the_token_estimate_is_the_measured_ratio():
-    import modledger as ML
-    check("tokens: 18 chars = 10", ML.tokens("a" * 18) == 10, str(ML.tokens("a" * 18)))
-    check("tokens: 19 chars = 11 (rounded up)", ML.tokens("a" * 19) == 11, str(ML.tokens("a" * 19)))
-    check("tokens: counts characters, not bytes", ML.tokens("é" * 18) == 10, str(ML.tokens("é" * 18)))
-    cfg = ML.config()
-    v = cfg.pop("chars_per_token", None)
-    try:
-        ML.tokens("abc")
-        check("tokens: a config without chars_per_token fails by name", False, "no error")
-    except Exception as e:  # noqa: BLE001
-        check("tokens: a config without chars_per_token fails by name", "chars_per_token" in str(e), str(e))
-    finally:
-        if v is not None:
-            cfg["chars_per_token"] = v
-
-
-def t_the_packet_bound_counts_real_tokens():
-    import modledger as ML
-    ev = []
-    for i in range(400):        # a ledger of closed findings, far past any budget
-        ev.append({"kind": "finding.open", "subject": "finding:F%03d" % i, "writer": "JUDGE.r1", "mod": "FlowWorks",
-                   "ts": "2026-11-21T00:00:%02dZ" % (i % 60), "id": "e%d" % i,
-                   "body": {"class": "problem", "bars": ["b1"], "text": "x" * 200, "proposed_fix": "y" * 100,
-                            "accept": "python3 t.py"}})
-    try:
-        text, info = ML.packet_from("FlowWorks", ev, budget=15000)
-        check("packet: at budget 15000 it holds at most 27,000 characters (or says OVER BUDGET)",
-              len(text) <= 27000 or info["over_budget"], "%d chars, %s" % (len(text), info))
-    except Exception as e:  # noqa: BLE001
-        check("packet: built", False, "%s: %s" % (type(e).__name__, e))
-    real = [m for m in ML.mods_with_ledgers(REPO)]
-    for m in real:
-        t, i = ML.packet_from(m, ML.read(REPO, m), budget=15000)
-        check("packet %s: at most 27,000 chars at 15000, or OVER BUDGET" % m, len(t) <= 27000 or i["over_budget"],
-              "%d chars" % len(t))
-
-
-def t_a_pilot_sitting_launches_with_its_agent():
-    import testpilot_route as TR
-    import maturation_autonomy as MA
-    sit = TR.brief({"id": "X_ITEM_FOR_A_SIT", "why": "w"}, None, detached=True, agent=True)
-    check("agent brief: says the role file is the system prompt", "system prompt" in sit, sit[:300])
-    check("agent brief: asks for no Read of the agent file", "Read `.claude/agents/rm-testpilot.md` in full" not in sit)
-    check("agent brief: names the one builder role and its setting", "src/RimMandrake/rimflow/roles/builder.md" in sit
-          and "Sitting" in sit, sit[:300])
-    check("tick pilot brief uses the agent text", "system prompt" in MA.pilot_brief(REPO, "X_ITEM", "FlowWorks", "w"))
-    check("tick pilot env names the agent", MA.pilot_env({"RM_CONTROL_MOD": "FlowWorks"}).get(DH.AGENT_ENV)
-          == "rm-testpilot", str(MA.pilot_env({})))
-    rec = {"clone": REPO, "unit": "u1", "seat": "BENCH", "item": "X_ITEM", "model": "opus", "max_s": None,
-           "budget_usd": 0.0, "out": "/tmp/o", "err": "/tmp/e", "state": B.STATE, "env": {DH.AGENT_ENV: "rm-testpilot"}}
-    argv = DH.launch_argv(rec, "brief", "/usr/bin/claude")
-    check("launch_argv passes --agent rm-testpilot", "--agent" in argv and argv[argv.index("--agent") + 1]
-          == "rm-testpilot", " ".join(argv)[-400:])
-    rec2 = dict(rec, env={})
-    check("launch_argv without an agent passes none", "--agent" not in DH.launch_argv(rec2, "b", "/usr/bin/claude"))
-    fake, saved = FakeLaunch(), DH.launch
-    DH.launch = fake
-    try:
-        import io
-        import contextlib
-        with contextlib.redirect_stdout(io.StringIO()):
-            DH.main(["launch", "--seat", "BENCH", "--item", "X_ITEM", "--brief", "b", "--budget-usd", "0", "--agent",
-                     "rm-testpilot"])
-    finally:
-        DH.launch = saved
-    check("launch --agent sets the env", fake.calls and (fake.calls[-1].get("env") or {}).get(DH.AGENT_ENV)
-          == "rm-testpilot", str(fake.calls)[:300])
-
-
 def t_a_missing_agent_file_is_repaired_not_refused():
     import tempfile
     clone = tempfile.mkdtemp(prefix="agentless_clone_")
@@ -335,41 +265,12 @@ def t_a_continuation_keeps_the_agent():
           str(L.get("env")))
 
 
-def t_a_holder_resume_is_not_turned_fresh():
-    item, sid = "RIMMANDRAKE_HOLDER_RESUME_CASE", "33333333-4444-5555-6666-777777777777"
-    B.plant_session(sid=sid, context=BIG)
-    B.make_run(item=item, at=T0, session=sid, brief="# Holder run")
-    argv = ["launch", "--seat", "BENCH", "--item", item, "--brief", "You are the holder, resumed.", "--budget-usd",
-            "30", "--resume", sid, "--planned-resume"]
-    rc, out, L = conductor_main(argv, [pnote(PROG, T0 + 100, item)])
-    check("holder (--planned-resume) large+progress: still resumed", L.get("resume_session") == sid and
-          L.get("brief") == "You are the holder, resumed.", str(L)[:300])
-    import maturation_autonomy as MA
-    seen = {}
-
-    def runner(a, **kw):
-        seen["argv"] = a
-
-        class R(object):
-            returncode, stdout, stderr = 0, "DETACHED rm-detached-bench-x\n", ""
-        return R()
-    MA.launch_brief("X_ITEM", "brief", "opus", 5, runner=runner, session=sid)
-    a = seen.get("argv") or []
-    check("holder launch_brief passes --planned-resume with --resume", "--resume" in a and "--planned-resume" in a,
-          str(a[-6:]))
-    MA.launch_brief("X_ITEM", "brief", "opus", 5, runner=runner)
-    check("a launch_brief without a session passes neither", "--planned-resume" not in (seen.get("argv") or []))
-
-
 def main():
     for t in (t_a_small_session_resumes, t_a_large_session_with_a_progress_record_starts_fresh,
               t_a_large_session_without_a_progress_record_resumes, t_an_unmeasured_context_counts_as_large,
               t_a_lost_session_starts_fresh, t_a_progress_record_is_a_progress_or_left_open_note_since_the_chain_began,
               t_a_capped_continuation_follows_the_same_rule, t_the_conductors_resume_follows_the_same_rule,
-              t_the_briefs_require_a_progress_note, t_the_token_estimate_is_the_measured_ratio,
-              t_the_packet_bound_counts_real_tokens, t_a_pilot_sitting_launches_with_its_agent,
-              t_a_missing_agent_file_is_repaired_not_refused, t_a_continuation_keeps_the_agent,
-              t_a_holder_resume_is_not_turned_fresh):
+              t_the_briefs_require_a_progress_note, t_a_missing_agent_file_is_repaired_not_refused, t_a_continuation_keeps_the_agent):
         try:
             t()
         except Exception as e:  # noqa: BLE001

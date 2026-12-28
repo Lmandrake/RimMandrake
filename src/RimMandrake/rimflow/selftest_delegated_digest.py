@@ -222,7 +222,7 @@ def test_blind_counts_body_malformed():
                                    "before": None, "after": {"off": True}, "who": "BENCH"}),
         ])
         reads = D.gather(events(), tmp, ddir, lp, added={}, commits=COMMITS, art_events=ART,
-                         releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=store_acts)
+                      store_acts=store_acts)
         cut = max(tm(20), dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1))   # verdict files carry mtime
         text, seen = D.build("2026-10-27", None, cut, reads, ids=_ids({"OPS_ACCOUNT_DRAIN_C01D"}),
                              resolve=RESOLVE)
@@ -265,7 +265,7 @@ def _reads(evs=None, commit=None, verdict_added=None, tmp=None, ddir=None):
     return D.gather(evs if evs is not None else [], tmp, ddir or os.path.join(tmp, "none"),
                     os.path.join(tmp, "none.jsonl"), added=verdict_added or {},
                     commits=commit if commit is not None else [], art_events=[],
-                    releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=D._read())
+                      store_acts=D._read())
 
 
 def test_window_fail_force_pending():
@@ -328,14 +328,14 @@ def test_identity():
     with tempfile.TemporaryDirectory() as tmp:
         ddir, _recs = verdicts(tmp)
         r1 = D.gather([], tmp, ddir, os.path.join(tmp, "x"), added={}, commits=[], art_events=[],
-                      releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=D._read())
+                      store_acts=D._read())
         t1 = max(t for _i, t, _r in r1["verdict"]["items"])
         D.main(args(tmp, "2026-10-27", cut=D.iso(t1 + dt.timedelta(seconds=5))), sources=(r1, IDS, RESOLVE))
         check("RM_Chittik" in page_of(tmp, "2026-10-27"), "identity: an untracked verdict shows (mtime)")
         rel = os.path.relpath(os.path.join(ddir, "2026-10-27", "RM_Chittik_n__r1.json"), tmp).replace(os.sep, "/")
         later = t1 + dt.timedelta(hours=2)
         r2 = D.gather([], tmp, ddir, os.path.join(tmp, "x"), added={rel: later}, commits=[], art_events=[],
-                      releases=os.path.join(tmp, "none.jsonl"), deletions={"flagged": []}, store_acts=D._read())
+                      store_acts=D._read())
         D.main(args(tmp, "2026-10-28", cut=D.iso(later + dt.timedelta(hours=1))), sources=(r2, IDS, RESOLVE))
         check("RM_Chittik_n" not in page_of(tmp, "2026-10-28"),
               "identity: once committed (a new git time) it is not shown again")
@@ -395,37 +395,6 @@ def test_refusals_prelaunch():
               "prelaunch: a later success writes the digest and removes the stale FAILED page")
 
 
-def test_deletion_read():
-    """The mod-ledger deletion source: only FLAGGED rows, no entry or commit text, and its failure is UNMEASURED
-    (RIMMANDRAKE_LIST_MODLEDGER_DELETIONS_ON_DAILY_DIGEST); the whole path is acceptance/modledger_deletion_digest_accept.py."""
-    row = {"mod": "FlowWorks", "shard": "JUDGE.J1", "id": "e1", "kind": "finding.open", "subject": "finding:SECRET_SUBJECT",
-           "was_open": True, "commit": "c" * 40, "time": 1763400000, "commit_subject": "SECRET COMMIT", "flag": True}
-    unflagged = dict(row, id="e2", flag=False)
-    bad = dict(row, id="e3", time=0)
-    delet = {"deleted": [row, unflagged, bad], "flagged": [row, bad], "counts": {}}
-    r = D.deletion_read(deletions=delet)
-    rec = r["items"][0][2] if r["items"] else {}
-    check(r["state"] == "measured" and len(r["items"]) == 1 and r["malformed"] == 1 and rec.get("shard_class") == "JUDGE"
-          and "SECRET" not in json.dumps(rec, default=str),
-          "deletion: one flagged row, an unflagged one skipped, a row with no time counted malformed (%s)" % r)
-    e = D.deletion_read(deletions={"deleted": [], "flagged": [], "counts": {}})
-    check(e["state"] == "measured" and e["items"] == [], "deletion: none flagged is measured and empty, not unmeasured")
-    u = D.deletion_read(root="/nonexistent/not/a/repo")
-    check(u["state"] == "unmeasured" and u["fault"] == "git_failed",
-          "deletion: a monitor that could not read git is UNMEASURED git_failed, never empty (%s)" % u)
-    # RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST: a floor reaches the monitor's git read, so a bounded
-    # read walks only the commits after it (the full history read is what grows with the repo)
-    from unittest.mock import patch
-    import modledger
-    got = []
-    with patch.object(modledger, "deletions", lambda root, since=None, mod=None: got.append(since) or delet):
-        b = D.deletion_read(since="2026-12-01T00:00:00Z")
-        D.gather([], "/nonexistent", "/nonexistent/d", "/nonexistent/x.jsonl", added={}, commits=[], art_events=[],
-                 store_acts=D._read(), deletions_since="2026-12-02T00:00:00Z")
-    check(got == ["2026-12-01T00:00:00Z", "2026-12-02T00:00:00Z"] and len(b["items"]) == 1,
-          "deletion: deletion_read(since=) and gather(deletions_since=) pass the floor to modledger.deletions (%s)" % got)
-
-
 def test_store_act_large_count():
     row = "| store acts | measured | 0 | 0 | 0 | 0 | 17832 |"
     found = leaks(row)
@@ -439,19 +408,16 @@ REAL_LIMIT_S = 60       # measured 2026-12-15 on the Work Desktop: 3.8 s bounded
 
 def test_real():
     """A dry run over the real records, as one production digest reads them: the whole ledger (its all-time count is
-    the instrument sanity), but a one-day window, and the deletion monitor's git read bounded to that window
+    the instrument sanity), but a one-day window
     (RIMMANDRAKE_READ_WHY_SRC_RIMMANDRAKE_RIMFLOW_SELFTEST: an unbounded window put every record of all time through
-    the blind projection, and the monitor walked the whole history with -p; both grow with the repo)."""
+    the blind projection, which grows with the repo)."""
     import time
-    from unittest.mock import patch
     cut = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     since = D.iso(cut - dt.timedelta(hours=REAL_WINDOW_H))
-    real_gather = D.gather
     with tempfile.TemporaryDirectory() as tmp:
         t0 = time.monotonic()
-        with patch.object(D, "gather", lambda events: real_gather(events, deletions_since=since)):
-            rc = D.main(["--dry-run", "--date", "2026-10-27", "--since", since, "--cut", D.iso(cut), "--state",
-                         os.path.join(tmp, "s.json"), "--out-dir", os.path.join(tmp, "dry")])
+        rc = D.main(["--dry-run", "--date", "2026-10-27", "--since", since, "--cut", D.iso(cut), "--state",
+                     os.path.join(tmp, "s.json"), "--out-dir", os.path.join(tmp, "dry")])
         took = time.monotonic() - t0
         check(took < REAL_LIMIT_S, "real: the bounded real read took %.1f s, limit %d s" % (took, REAL_LIMIT_S))
         p = page_of(tmp, "2026-10-27", "dry")
@@ -498,7 +464,7 @@ def test_store_act_production_owner_dir():
     with tempfile.TemporaryDirectory() as tmp:
         owner, state = os.path.join(tmp, "ops_watch", "owner"), os.path.join(tmp, "prod_state.json")
         r = D.gather([], tmp, os.path.join(tmp, "none"), os.path.join(tmp, "none.jsonl"), added={}, commits=[],
-                     art_events=[], deletions={"flagged": []}, store_acts=D._read())
+                     art_events=[], store_acts=D._read())
         with patch.object(D, "STATE", state), patch.object(D, "OWNER_DIR", owner), \
                 patch.object(D, "_DEFAULT_OWNER_DIR", owner):
             rc = D.main(["--date", "2026-10-27", "--state", state, "--out-dir", os.path.join(tmp, "seat_transient"),
@@ -516,7 +482,7 @@ def test_store_act_isolated():
     <out-dir>/owner (never production OWNER_DIR), and gather(store_acts=...) is injectable like every other source."""
     with tempfile.TemporaryDirectory() as tmp:
         r = D.gather([], tmp, os.path.join(tmp, "none"), os.path.join(tmp, "none.jsonl"), added={}, commits=[],
-                     art_events=[], deletions={"flagged": []}, store_acts=D._read())
+                     art_events=[], store_acts=D._read())
         check(r["store_act"]["state"] == "measured" and r["store_act"]["items"] == [],
               "store_act: gather() accepts injectable store_acts")
         rc = D.main(args(tmp, "2026-10-27", cut=ts(20)), sources=(r, IDS, RESOLVE))
@@ -532,7 +498,7 @@ def main():
     global IDS
     IDS = _ids()
     for t in (test_triage_and_bridge_free_classed, test_blind_counts_body_malformed, test_window_fail_force_pending, test_identity,
-              test_refusals_prelaunch, test_deletion_read, test_store_act_isolated, test_store_act_production_owner_dir,
+              test_refusals_prelaunch, test_store_act_isolated, test_store_act_production_owner_dir,
               test_store_act_large_count, test_real):
         try:
             t()

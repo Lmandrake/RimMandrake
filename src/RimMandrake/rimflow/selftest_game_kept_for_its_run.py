@@ -156,53 +156,6 @@ def t_a_keep_never_overwrites_another():
     check("a deploy's standing keep for another mod is not overwritten", not ok, why)
 
 
-def t_every_reading_agrees_with_the_take():
-    import game_lock as GL
-    import maturation as M
-    path = fresh_lock()
-    DL.keep_for_run(path, "attemptJ", "Pyrelands visit 6", mod="Pyrelands", keeper=ident())
-    with Env(RM_ATTEMPT_ID=None):
-        q = GL.query("a", pipe=False, path=path)
-        go, line = M.bridge_idle("another visit", game="a", lock=lambda g, pipe, path=None: q)
-    check("game_lock.query names the run the free game is kept for", q["state"] == "FREE" and q.get("kept_for_run")
-          and "kept for run" in q["line"], q.get("line"))
-    check("the tick's bridge reading reads a game kept for another run NOT TAKEABLE", not go, line)
-    with Env(RM_ATTEMPT_ID="attemptJ"):
-        q2 = GL.query("a", pipe=False, path=path)
-        go2, _ = M.bridge_idle("its own visit", game="a", lock=lambda g, pipe, path=None: q2)
-    check("the run it is kept for reads it TAKEABLE", go2 and q2.get("kept_mine"), q2)
-
-    with Env(RM_ATTEMPT_ID=None):
-        go2_arg, line2_arg = M.bridge_idle("its own visit", game="a", lock=lambda g, pipe, path=None: q, attempt="attemptJ")
-    check("bridge_idle reads a local game TAKEABLE when its own attempt is passed (as launch_mod calls it from the tick)",
-          go2_arg, line2_arg)
-
-    class R:
-        returncode = 0
-        stderr = ""
-        stdout = json.dumps(dict(q, line=q["line"])) + "\n"
-    import run_host
-    fwas, dwas = M._far_game, run_host.door
-    try:
-        M._far_game = lambda g: ("stevedesktop", "b")
-        run_host.door = lambda m: "x@y"
-        with Env(RM_ATTEMPT_ID=None):
-            go3, line3 = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R())
-            go3_mine, line3_mine = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R(), attempt="attemptJ")
-            go3_other, line3_other = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R(), attempt="attemptOTHER")
-        with Env(RM_ATTEMPT_ID="attemptJ"):
-            go3_env, line3_env = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R())
-    finally:
-        M._far_game, run_host.door = fwas, dwas
-    check("another machine's game kept for a run reads NOT TAKEABLE over its door", not go3, line3)
-    check("another machine's game kept for its own attempt reads TAKEABLE over its door (by attempt arg)",
-          go3_mine, line3_mine)
-    check("another machine's game kept for its own attempt reads TAKEABLE over its door (by RM_ATTEMPT_ID env)",
-          go3_env, line3_env)
-    check("another machine's game kept for another attempt still reads NOT TAKEABLE over its door",
-          not go3_other, line3_other)
-
-
 def t_the_run_waits_for_its_kept_game():
     sys.path.insert(0, os.path.dirname(HERE))
     from rimflow import cli
@@ -277,119 +230,12 @@ def t_each_launch_that_names_a_game_keeps_it():
     check("a launch with no game keeps nothing", kept3 is None and "RM_ATTEMPT_ID" not in env3)
 
 
-def t_the_keep_comes_first_of_the_launch():
-    """2026-12-14 9:50:28 to 9:50:46 AM PST: a continuation's launch read the ledger, passed the origin gate and waited
-    for its clone before it kept Steve2, and a testq job took the game at 9:50:41. The keep comes before all of it."""
-    import subprocess
-    import types
-    import detached_helper as DH
-    order, seen_env = [], {}
-
-    class Shadow:
-        def __init__(self, *a, **k):
-            pass
-
-        def finish(self):
-            return ""
-    saved = (DH.keep_chosen_game, DH._launch, sys.modules.get("ticket_preflight"))
-    try:
-        sys.modules["ticket_preflight"] = types.SimpleNamespace(Shadow=Shadow)
-        DH.keep_chosen_game = lambda env, item, notes: (order.append("keep") or (
-            dict(env, RM_ATTEMPT_ID="a1"), {"unkeep": lambda: order.append("unkeep")}))
-
-        def fake_launch(*a, **k):
-            order.append("launch")
-            seen_env.update(a[14] if len(a) > 14 else k.get("env") or {})
-            return fake_launch.rc, "refused: a stand-in"
-        DH._launch = fake_launch
-        fake_launch.rc = 2
-        DH.launch("BENCH", "ITEM_Z", "a brief", "opus", None, 0, runner=subprocess.run,
-                  env={"RM_GAME_INSTANCE": "b"})
-        refused = list(order)
-        order.clear()
-        fake_launch.rc = 0
-        DH.launch("BENCH", "ITEM_Z", "a brief", "opus", None, 0, runner=subprocess.run,
-                  env={"RM_GAME_INSTANCE": "b"})
-    finally:
-        DH.keep_chosen_game, DH._launch = saved[0], saved[1]
-        if saved[2] is None:
-            sys.modules.pop("ticket_preflight", None)
-        else:
-            sys.modules["ticket_preflight"] = saved[2]
-    check("the launch keeps its game before any other step, and a refused launch drops the keep",
-          refused == ["keep", "launch", "unkeep"], refused)
-    check("a launch that started keeps it, and its steps get the attempt the unit carries",
-          order == ["keep", "launch"] and seen_env.get("RM_ATTEMPT_ID") == "a1", (order, seen_env))
-
-    import maturation_dispatch as MD
-    seen = []
-    row = {"game": "stevedesktop.b"}
-    att = MD.keep_chosen_game(row, "Pyrelands", "Pyrelands visit 6", lambda g, a, p, m: seen.append((g, a, m)) or (True, "KEPT"))
-    check("the Dispatch step keeps the game it chose before the item is filed",
-          att and seen == [("stevedesktop.b", att, "Pyrelands")] and row["game_kept"] == "KEPT", (att, seen))
-    check("a launch stand-in keeps nothing live", MD.keep_chosen_game(row, "M", "p", None) is None
-          and not MD.real_launcher({"launch": 1}))
-
-
-def t_the_dispatch_step_keeps_before_it_files():
-    """The in-game launch passes RM_ATTEMPT_ID to the run and drops the keep when the launch fails."""
-    import maturation_dispatch as MD
-    events = []
-    mod, game = "Pyrelands", "b"
-
-    def keep(chosen, attempt, purpose, for_mod):
-        events.append(("keep", chosen, attempt, for_mod))
-        return True, "KEPT"
-
-    def file_item(item, title, why, needs):
-        events.append(("file", item))
-        return True, "filed"
-
-    def launch(chosen_mod, cap, item, *, game, env):
-        events.append(("launch", item, game, env.get("RM_ATTEMPT_ID")))
-        return 1, "systemd-run refused the launch", None
-
-    def unkeep(chosen, attempt):
-        events.append(("unkeep", chosen, attempt))
-        return True
-
-    row = {"mod": mod, "stage": "in_game", "visit": 6, "cap": 1000, "game": game}
-    fx = {"keep": keep, "unkeep": unkeep, "file": file_item, "launch": launch, "known": set}
-    with tempfile.TemporaryDirectory(prefix="dispatch_keep_") as root:
-        MD.execute(root, {"stage_hosts": False}, {"mods": {mod: {}}}, [row], [mod], 100, fx=fx)
-    attempt = events[0][2] if events and events[0][0] == "keep" else None
-    item = events[1][1] if len(events) > 1 and events[1][0] == "file" else None
-    check("Dispatch keeps before filing, passes the attempt, and unkeeps when the launch fails",
-          attempt and item and row.get("decision") == "launch_failed" and events == [
-              ("keep", game, attempt, mod), ("file", item),
-              ("launch", item, game, attempt), ("unkeep", game, attempt),
-          ], (row, events))
-    import maturation as M
-    seen_attempt = []
-    bwas, gwas = M.brief_text, M.bridge_idle
-    try:
-        M.brief_text = lambda root, mod, budget_usd, bars=None: ("# brief\n", {"stage": "in_game", "owed": "run", "visit": 6})
-        def spy_bridge(purpose, seat="BENCH", runner=None, game=None, lock=None, attempt=None):
-            seen_attempt.append((game, attempt))
-            return False, "STOP_HERE"
-        M.bridge_idle = spy_bridge
-        with Env(RM_ATTEMPT_ID=None):
-            rc, txt, _u = M.launch_mod(".", "Pyrelands", 5.0, "ITEM_X", model="opus", game="a",
-                                       env={"RM_ATTEMPT_ID": "attemptL"})
-    finally:
-        M.brief_text, M.bridge_idle = bwas, gwas
-    check("launch_mod passes its env RM_ATTEMPT_ID to bridge_idle so a tick never self-refuses its own keep",
-          seen_attempt == [("a", "attemptL")], (seen_attempt, rc, txt))
-
-
 def main():
     import shutil
     if os.environ.get("PLANT") == "no_keep":
         DL.run_keep = lambda path, now=None, unit_state=None, rec=False: None
     try:
-        for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_every_reading_agrees_with_the_take,
-                  t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it,
-                  t_the_keep_comes_first_of_the_launch, t_the_dispatch_step_keeps_before_it_files):
+        for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

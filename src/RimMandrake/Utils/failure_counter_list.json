@@ -13,14 +13,6 @@
    "n": 1,
    "why": "counts new games that a mod's own exception stopped, never a fault of the machine (that raises Fault); no work item is judged or spent by it, and the row keeps each exception"
   },
-  "src/RimMandrake/rimflow/walk_look.py::cut_again::for k in range(CUT_TRIES)": {
-   "n": 1,
-   "why": "retries one picture cut on a machine's want of memory (ENOMEM or MemoryError); the last try reads COULD NOT LOOK for its station, which spends no walk attempt"
-  },
-  "src/RimMandrake/rimflow/walk_look.py::cut_again::k + 1 >= CUT_TRIES": {
-   "n": 1,
-   "why": "retries one picture cut on a machine's want of memory (ENOMEM or MemoryError); the last try reads COULD NOT LOOK for its station, which spends no walk attempt"
-  },
   "src/RimMandrake/Utils/art/facing_regen_batch.py::run_one::for _ in range(GEN_TRIES)": {
    "n": 1,
    "why": "retries one generator call; exhaustion records an apparatus fault, which spends no whole-picture attempt"
@@ -61,42 +53,6 @@
    "n": 1,
    "why": "throwing frames of a running game; a broken reading refuses a scene start or is confirmed for a stop, and spends no outcome of the work"
   },
-  "src/RimMandrake/Utils/maturation_now.py::boxes_html::x['cycled'] > 1": {
-   "n": 2,
-   "why": "the page shows every run of the stage; nothing is escalated by it"
-  },
-  "src/RimMandrake/Utils/maturation_now.py::conductor_needs::len(ran) >= CYCLE_ALARM": {
-   "n": 1,
-   "why": "`ran` holds the runs that are not void and whose run_view `died` (failure_class.of_run) is false"
-  },
-  "src/RimMandrake/Utils/maturation_now.py::mod_row::x['cycled'] > 1": {
-   "n": 3,
-   "why": "the page shows every run of the stage; nothing is escalated by it"
-  },
-  "src/RimMandrake/Utils/maturation_now.py::mod_row::x['cycled'] >= CYCLE_ALARM": {
-   "n": 1,
-   "why": "the colour of the shown run count; the escalation (conductor_needs) leaves killed and void runs out"
-  },
-  "src/RimMandrake/Utils/maturation_now.py::phone_overview::x['cycled'] > 1": {
-   "n": 1,
-   "why": "the page shows every run of the stage; nothing is escalated by it"
-  },
-  "src/RimMandrake/Utils/maturation_now.py::strip::x_['cycled'] > 1": {
-   "n": 1,
-   "why": "the page shows every run of the stage; nothing is escalated by it"
-  },
-  "src/RimMandrake/Utils/maturation_now.py::top_chips::x['cycled'] > 1": {
-   "n": 1,
-   "why": "the page shows every run of the stage; nothing is escalated by it"
-  },
-  "src/RimMandrake/Utils/nightly_catchup.py::decide::tries >= cap": {
-   "n": 1,
-   "why": "machine brake: starts of the nightly sweep itself; no test or mod is charged"
-  },
-  "src/RimMandrake/Utils/nightly_catchup.py::one_pass::for _ in range(SETTLE_TRIES)": {
-   "n": 1,
-   "why": "polls a unit's state after a start"
-  },
   "src/RimMandrake/Utils/publish.py::_fetch::attempt < 2": {
    "n": 1,
    "why": "the last-try test of the same git fetch ref-lock race loop; no work trial is charged"
@@ -117,10 +73,6 @@
    "n": 1,
    "why": "ledger push rejections with no observed remote move. The ordinary publish route takes over and no work trial is charged"
   },
-  "src/RimMandrake/Utils/run_selftests.py::_run_one::for attempt in range(INTEROP_RERUNS + 1)": {
-   "n": 1,
-   "why": "counts WSL interop drops (UtilAcceptVsock), a machine fault that measured nothing, to run the test again whole; no outcome of the work is spent: only a real PASS turns it green, and a real FAIL returns at once"
-  },
   "src/RimMandrake/Utils/scene_compare.py::one::attempt < 3": {
    "n": 1,
    "why": "asks scene.open again only after a refusal in its lock phase, which changed nothing (the WSL lock child of a Windows driver died with exit -1, 2026-11-24): a machine fault, so no run of the work is spent; the third such refusal is recorded as a COULD_NOT_LOOK sample, never as a mod or arm result. Danger of no bound: a lock that never answers loops for ever"
@@ -133,77 +85,9 @@
    "n": 1,
    "why": "counts 250-tick reads of the stage map's sky until it reads clear and dry, not failures; a sky that never dries stops the stage make (exit 1), an apparatus stop that spends no outcome of a mod's work"
   },
-  "src/RimMandrake/Utils/testq/archmagi_switch.py::decide::(inp.get('arch_invalid_streak') or 0) >= LATCH_STREAK": {
-   "n": 1,
-   "why": "machine brake: INVALID runs latch the Archmagi lane itself; no chain is charged"
-  },
-  "src/RimMandrake/Utils/testq/archmagi_switch.py::s1_reason::share >= INVALID_SHARE_MAX": {
-   "n": 1,
-   "why": "machine brake: Steve's INVALID share opens the second lane; no chain is charged"
-  },
-  "src/RimMandrake/Utils/testq/fault_monitor.py::step::a['clean_cycles'] >= CLEAN_TO_RESUME": {
-   "n": 1,
-   "why": "counts CLEAN canary cycles, not failures"
-  },
-  "src/RimMandrake/Utils/testq/gaps.py::chain_state::{'PASS', 'FAIL'} <= s.pop('seen')": {
-   "n": 1,
-   "why": "a set test, not a count"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::finding_names::sum((1 for r in fails if r['row'] == row['row'])) > 1": {
-   "n": 1,
-   "why": "twins of one row id, for a unique name"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::git_index::for i in range(INDEX_LOCK_TRIES)": {
-   "n": 1,
-   "why": "waits for another process's index.lock; the commit stays owed to the next ingest"
-  },
-  "src/RimMandrake/Utils/testq/steve_lane_sweep.py::after_pass::gap < LS.RETRY_S": {
-   "n": 1,
-   "why": "an offline sweep's check (REPEAT): it reports a third equal refusal sooner than lane_stop.RETRY_S; it stops and escalates nothing"
-  },
-  "src/RimMandrake/Utils/testq/testq.py::reconcile::rec.get('auto_retries', 0) < 1": {
-   "n": 1,
-   "why": "one automatic retry of a crashed attempt; the job then ends INTERRUPTED, which ingest notes with no verdict and no counter counts"
-  },
-  "src/RimMandrake/rimflow/acceptance/modledger_cutover_accept.py::<module>::len(mods[m]['never_ran']) > 4": {
-   "n": 1,
-   "why": "words of a list"
-  },
-  "src/RimMandrake/rimflow/build_match.py::_digest_file::for attempt in range(READ_TRIES)": {
-   "n": 1,
-   "why": "reads of one file again after a transient drvfs errno; no outcome of the work is counted or spent"
-  },
   "src/RimMandrake/rimflow/build_match.py::_retry_read::for attempt in range(READ_TRIES)": {
    "n": 1,
    "why": "reads of one file or folder again after a transient drvfs errno; no outcome of the work is counted or spent"
-  },
-  "src/RimMandrake/rimflow/codex_lane.py::after_gemini::int(rec.get('gemini_failed') or 0) >= CS.setting('ticket_lane.gemini_tries')": {
-   "n": 1,
-   "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
-  },
-  "src/RimMandrake/rimflow/codex_lane.py::gemini_order_fit::int(rec.get('gemini_failed') or 0) < CS.setting('ticket_lane.gemini_tries')": {
-   "n": 1,
-   "why": "counts Gemini whole-job tries on a ticket ordered to Gemini with no check that left the ticket open: a check read that fails on the published result, or no check to read where Gemini was to write it; both are outcomes of the work. A void, a quota refusal or a check that could not look is never counted (codex_lane.plan)"
-  },
-  "src/RimMandrake/rimflow/codex_lane.py::gemini_list_fit::int(rec.get('gemini_failed') or 0) < CS.setting('ticket_lane.gemini_tries')": {
-   "n": 1,
-   "why": "counts Gemini whole-job tries on a list ticket (MOD_BUILDS_ONLY) that left the ticket open: a check read that fails on the published result, or no check to read where Gemini was to write it; both are outcomes of the work. A void, a quota refusal or a check that could not look is never counted (codex_lane.plan)"
-  },
-  "src/RimMandrake/rimflow/codex_lane.py::gemini_fit::int(rec.get('gemini_failed') or 0) < CS.setting('ticket_lane.gemini_tries')": {
-   "n": 1,
-   "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
-  },
-  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('gemini_failed') or 0) >= _gemini_tries()": {
-   "n": 1,
-   "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
-  },
-  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('voids') or 0) >= max_voids": {
-   "n": 1,
-   "why": "counts system failures only (a unit gone, no answer from the door, no clone, no diff): none is the work's, so no try of the ticket is spent; at the bound the Claude lane takes the ticket, and a refusal at his leave line is no strike"
-  },
-  "src/RimMandrake/rimflow/control.py::_fault_alarm::n >= FAULT_LIMIT": {
-   "n": 1,
-   "why": "the system-fault meter itself: it counts machine faults by design and charges nothing"
   },
   "src/RimMandrake/rimflow/control_acts_export.py::_fetch::for n in range(1, FETCH_TRIES + 1)": {
    "n": 1,
@@ -216,22 +100,6 @@
   "src/RimMandrake/rimflow/control_acts_export.py::run::for attempt in range(1, TRIES + 1)": {
    "n": 1,
    "why": "git push races of the control export; FAILED is said, the next tick tries again"
-  },
-  "src/RimMandrake/rimflow/coverage_judge.py::stop_reason::len(dead) >= fault_limit": {
-   "n": 1,
-   "why": "the judge's system-fault meter: run_void rounds only, no look is spent"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::main::DEFAULT_CAP < 6 * med": {
-   "n": 1,
-   "why": "a spend figure"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::main::DEFAULT_CAP <= stages[-1]": {
-   "n": 1,
-   "why": "a spend figure"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::result_errors::len([x for x in lst((rec or {}).get('failure_modes')) if CT.txt(x)]) < 3": {
-   "n": 1,
-   "why": "counts failure modes the design lists, not failures"
   },
   "src/RimMandrake/rimflow/detached_helper.py::finish::steps[0].count('FAILED') >= 2": {
    "n": 1,
@@ -253,46 +121,6 @@
    "n": 2,
    "why": "rings a seat did not take: an alarm about the seat, no item is charged and the ring goes on"
   },
-  "src/RimMandrake/rimflow/gemini_worker.py::select_marked_tickets::cstate['stalled_streak'].get(it.id, 0) >= STALL_STREAK_COUNT": {
-   "n": 1,
-   "why": "hands a marked ticket back to the Conductor (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance per plan.md"
-  },
-  "src/RimMandrake/rimflow/gemini_worker.py::select_unmarked_checked_tickets::cstate['stalled_streak'].get(it.id, 0) >= STALL_STREAK_COUNT": {
-   "n": 1,
-   "why": "skips an unmarked ticket (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance"
-  },
-  "src/RimMandrake/rimflow/gemini_worker.py::select_whole_jobs::cstate['stalled_streak'].get(ckey, 0) >= STALL_STREAK_COUNT": {
-   "n": 1,
-   "why": "hands a committed whole job back to the Conductor (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance"
-  },
-  "src/RimMandrake/rimflow/list_dispatch.py::_decide::tail >= max_never": {
-   "n": 1,
-   "why": "reads the count that park_gate made with failure_class (it asks which launches count: never.counts) only to look for a repeat refusal of the same candidate route; it spends no outcome of the work"
-  },
-  "src/RimMandrake/rimflow/maturation_autonomy.py::tries_left::PC.used(mod, 'launch_tries', int(tries or 1)) < PC.limit(mod, 'launch_tries', int((cfg or {}).get('launch_tries', 3)))": {
-   "n": 1,
-   "why": "launches that never started; past the limit run_void classes the entry void_system, no trial is spent"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::decide_blind::PC.used(mod, 'blind_cycles_visit', len([x for x in ours if x is not retry and (not stopped_launch(look_end(f, x)))])) >= per": {
-   "n": 1,
-   "why": "run_void takes killed, timed out and never started runs out of `ours` first; stopped_launch then drops a look that ended on a wait with no look made (a launch that never looked)"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::decide_ingame::PC.used(mod, 'ingame_runs_visit', len([x for x in ours if x is not retry])) >= per": {
-   "n": 1,
-   "why": "run_void takes killed, timed out and never started runs out of `ours` first"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::fault_repair_step::len(reps) >= CS.setting('mod_pipeline.fault_repairs_most')": {
-   "n": 1,
-   "why": "`reps` leaves out the void repair runs (form_fault.sync_repairs asks failure_class)"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::form_repair_step::int(rep.get('repair_tries') or 0) >= CS.setting('mod_pipeline.repair_launch_most')": {
-   "n": 1,
-   "why": "refused launches of the repair run: past the limit the Conductor is named, the mod is not charged; a wait refusal spends none (form_fault.fault_class)"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::land_ledger::for n in range(LAND_VIEW_TRIES + 1)": {
-   "n": 1,
-   "why": "re-reads of the data clone's view after a landing"
-  },
   "src/RimMandrake/rimflow/model.py::_apply_live::str(ev['ts']) < DEATHS_FROM": {
    "n": 1,
    "why": "a date"
@@ -304,22 +132,6 @@
   "src/RimMandrake/rimflow/model.py::guard_owed::n > max(guarded, getattr(item, 'settled_deaths', 0) or 0)": {
    "n": 1,
    "why": "deaths of a settled fix read by the promise sweep; a shared outage charges its host only (shared_outage), and a true-reading close takes back its rings (_take_back_true_rings)"
-  },
-  "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' · '.join((sents[j] for j in sorted(trial)))) <= cap": {
-   "n": 1,
-   "why": "length of a text"
-  },
-  "src/RimMandrake/rimflow/outside_review_lander.py::tick::for attempt in range(2)": {
-   "n": 1,
-   "why": "re-plans once when origin/main moves while leveling the review plan; on a second move tick returns COULD_NOT_LOOK without charging any review branch or trial, and the next tick runs again"
-  },
-  "src/RimMandrake/rimflow/judge_calibration_watch.py::tick::b['tries'] >= TRIES": {
-   "n": 1,
-   "why": "counts calibration units started at one brief hash; a unit killed before its result, or whose clone read another hash, is given back once (the result check just above it; CLAUDE.md: a system failure spends no trial); a FAILED row is read apart as the brief's fault"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::decide::fails >= CS.setting('mod_pipeline.whole_job_max_fails')": {
-   "n": 1,
-   "why": "counts Stage 3 whole-job build failures on the same AUTOBUILD ticket (explicitly voided runs are spared via void_why); two failures stop the mod and post for the Conductor without falling back to Claude (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING)"
   },
   "src/RimMandrake/rimflow/refusal_contract.py::submit::n_refused >= most": {
    "n": 1,
@@ -333,14 +145,6 @@
    "n": 1,
    "why": "re-reads of a process list"
   },
-  "src/RimMandrake/rimflow/role_launch.py::void_held::len(voids) < RV.SYSTEM_FAULT_LIMIT": {
-   "n": 1,
-   "why": "the system-fault meter of a Designer chain, by design"
-  },
-  "src/RimMandrake/rimflow/role_launch.py::void_route::n >= RV.SYSTEM_FAULT_LIMIT": {
-   "n": 1,
-   "why": "the system-fault meter of a Designer chain, by design"
-  },
   "src/RimMandrake/rimflow/signal_watch.py::_files_step::tries >= cfg['file_tries']": {
    "n": 1,
    "why": "an alarm that the filer itself is broken; the filing is tried again each pass"
@@ -352,22 +156,6 @@
   "src/RimMandrake/rimflow/stop_resume.py::classify::n >= MAX_TRIES": {
    "n": 1,
    "why": "counts launch refusals of a resume, which spend nothing: past MAX_TRIES the refusal is said once and the resume is tried again every REFUSED_WAIT_S; nothing gives up"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::look_cal_said::tries >= CS.setting('mod_pipeline.look_cal_tries')": {
-   "n": 1,
-   "why": "counts calibration units on one brief that did not start or ended with a result and no CALIBRATED row; a unit killed before its result spends no try (look_cal_launch), and a FAILED row is read apart as the brief's fault"
-  },
-  "src/RimMandrake/rimflow/judge_beside.py::fold_room_files::len(entries) > limit": {
-   "n": 1,
-   "why": "the count of file entries in a look packet, folded into directories until it fits the packet's size limit; it counts files, not bad outcomes, and spends no outcome of the work"
-  },
-  "src/RimMandrake/rimflow/gemini_worker.py::slot_worker::for try_no in range(1, SLOT_SYNC_TRIES + 1)": {
-   "n": 1,
-   "why": "tries of one machine call (the slot's git sync); a take that ends on them ran no session and spends no stalled-session count (replay_claims, SYNC_END_PREFIX)"
-  },
-  "src/RimMandrake/rimflow/gemini_worker.py::slot_worker::try_no < SLOT_SYNC_TRIES": {
-   "n": 1,
-   "why": "tries of one machine call (the slot's git sync); a take that ends on them ran no session and spends no stalled-session count (replay_claims, SYNC_END_PREFIX)"
   },
   "src/RimMandrake/rimflow/job_result.py::_fetch::attempt < 2": {
    "n": 1,
@@ -384,6 +172,10 @@
   "src/RimMandrake/rimflow/said.py::land::attempt >= LAND_TRIES": {
    "n": 1,
    "why": "retries one git push of the said record against a moving origin; exhaustion keeps every spool line for the next hook, and no work item, trial or verdict is spent"
+  },
+  "src/RimMandrake/Utils/run_selftests.py::run_one::for attempt in range(INTEROP_RERUNS + 1)": {
+   "n": 1,
+   "why": "counts WSL interop drops (UtilAcceptVsock), a machine fault that measured nothing, to run the test again whole; no outcome of the work is spent: only a real PASS turns it green, and a real FAIL returns at once"
   }
  }
 }

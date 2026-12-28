@@ -7,9 +7,7 @@ stamp and the flag checks are the ones of fresh_read_beside.py; this module only
     read_with_gemini(store, packet)          -> (conversation id, verdict dict): one blind turn, in an empty room
     repair_with_gemini(root, store, records) -> Withdrawn | Repaired: the same conversation, with tools, in the clone
 
-Where agy runs: on the machine that the router names when that is the other one of Archmagi and Guardian (`carried_host`;
-the sealed record names it, so the repair resumes the conversation there); else here when `agy` is installed here
-(`local_agy`), else on the host that holds it, over ssh
+Where agy runs: here when `agy` is installed here (`local_agy`), else on the host that holds it, over ssh
 (`agy_host`: RM_FRESH_READER_AGY_HOST, else the Archmagi target of live_line.HOSTS). The remote read sends the packet
 on stdin into a throwaway room. The repair edits a clone: where agy is local it works in the caller's clone and publishes;
 otherwise it works in a throwaway checkout of the sealed sha on the agy host and hands the repair back as a patch,
@@ -71,14 +69,6 @@ def agy_host():
     return live_line.HOSTS["archmagi"][1]
 
 
-def carried_host(machine):
-    """-> the ssh target of `machine` when it is the other one of Archmagi and Guardian, else None (the call runs here, or
-    on agy_host: a route on the Work Desktop, an unknown name and no name)."""
-    import machine_route as MR
-    name = MR.canonical_machine(machine) if machine else None
-    return MR.PROBE_TARGET[name] if name in MR.PROBE_TARGET and name != MR.this_machine() else None
-
-
 def room_base(host):
     """-> the folder of the rooms on the ssh target `host`."""
     import machine_route as MR
@@ -137,10 +127,9 @@ def _room(path):
         shutil.rmtree(path, ignore_errors=True)
 
 
-def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run, machine=None):
+def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run):
     """One blind turn on Gemini. The prompt is the reader brief and one rule; the packet is the one file of an empty
-    room (an agy argument cannot hold a packet of a megabyte, and agy reads no prompt from stdin). `machine`: the router's
-    machine for the read (carried_host)."""
+    room (an agy argument cannot hold a packet of a megabyte, and agy reads no prompt from stdin)."""
     model = model or reader_model()
     titled = functools.partial(JT.titled, intention=beside.READ_TITLE, detail=JT.files_detail(packet.get("requested") or ()))
     prompt = titled((brief or beside.BRIEF) + "\n" + READ_RULE)
@@ -153,8 +142,7 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
                         "Follow those instructions using the packet field as the blind packet.")
     env = judge.clean_env()
     env["AUGUR_JOB_NAME"] = name or "Fresh reader: Gemini call"
-    carried = carried_host(machine)
-    exe = None if carried else local_agy()
+    exe = local_agy()
     digest = beside.digest(packet)
     if exe:
         store.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -163,7 +151,7 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
             result = run_agy(runner, [exe, *agy_args(prompt, model)], "Gemini reader (agy)", cwd=room, env=command_env(env),
                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=time_budget.JUDGE_S)
     else:
-        host = carried or agy_host()
+        host = agy_host()
         if not host:
             raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
         # the room starts empty (a blind read), and goes when the read ends
@@ -198,13 +186,8 @@ git diff --cached --binary %(sha)s
 
 
 def agy_clone():
-    """-> the path of a clone on the agy host to copy the sealed sha from: RM_FRESH_READER_AGY_CLONE, else the repo root
-    of the Gemini door's script (gemini_worker.DEFAULT_DOOR_CMD names it)."""
-    named = (os.environ.get("RM_FRESH_READER_AGY_CLONE") or "").strip()
-    if named:
-        return named
-    import gemini_worker as GW
-    return str(Path(GW.DEFAULT_DOOR_CMD[-1]).parents[3])
+    """-> the path of a clone on the agy host to copy the sealed sha from: RM_FRESH_READER_AGY_CLONE, else its seat clone."""
+    return (os.environ.get("RM_FRESH_READER_AGY_CLONE") or "").strip() or "/home/mandrake/rm/bench"
 
 
 def split_remote(text):
@@ -312,7 +295,7 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
     """The repair of a read that ran on another machine: agy resumes the sealed conversation in a throwaway checkout of `sha` on the
     agy host; its patch comes back, and the caller applies and publishes it as the reader. -> (session, answer): the
     answer is the published sha (and any `WITHDRAWN <path>:` lines), as the Codex repair's answer is."""
-    host = carried_host((record.get("reader") or {}).get("machine")) or agy_host()
+    host = agy_host()
     if not host:
         raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
     model = (record.get("reader") or {}).get("model") or reader_model()
@@ -350,15 +333,14 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
 
 def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
     """Continue the sealed reader conversation with tools. With agy local, in the caller's clone, which the reader
-    publishes from; with none, or when the read ran on the other machine (the record's `machine`), on that host in a
-    throwaway checkout, its patch landed by the caller (`patch_back`).
+    publishes from; with none, on the host that holds agy in a throwaway checkout, its patch landed by the caller (`patch_back`).
     The repair prompt, the stamp check and the flag checks are those of the Codex repair (beside.repair_prompt,
     beside.finish_repair)."""
     record, = records
     findings = beside.repair_findings(record)
     sha = record["commit"]
     stops = beside.check_stops(findings, hand=hand)
-    exe = None if carried_host((record.get("reader") or {}).get("machine")) else local_agy()
+    exe = local_agy()
     branch, head = beside.git(root, "rev-parse", "--abbrev-ref", "HEAD"), beside.git(root, "rev-parse", "HEAD")
     if not exe:
         session, answer = patch_back(root, store, record, findings, sha, stops, runner=runner)

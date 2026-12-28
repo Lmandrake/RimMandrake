@@ -5,7 +5,7 @@ Design idea 5 (design/RimMandrake/build_system_practices_2026-11-03.md): a twice
 guard test that fails on the whole class and is shown failing on the instance before the fix lands. `rimflow guard` runs the
 test here and records the red; `rimflow close` reruns it green. The state half (is one owed?) is model.guard_owed.
 
-A guard is a selftest*.py under the suite's roots, so the nightly sweep keeps running it: a test nothing runs guards nothing.
+A guard is a selftest*.py under the suite's roots, so ./publish runs it when a change touches it: a test nothing runs guards nothing.
 A crash is not a red: a test that cannot import shows nothing about the instance.
 """
 import ast
@@ -26,7 +26,7 @@ def test_problem(root, test):
     if os.path.isabs(test) or ".." in test.split("/"):
         return "%s: name it relative to the repo root" % test
     if not re.match(r"selftest.*\.py$", os.path.basename(test)) or not test.startswith(ROOTS):
-        return "%s: a guard is a selftest*.py under %s, so the nightly sweep runs it" % (test, ", ".join(ROOTS))
+        return "%s: a guard is a selftest*.py under %s" % (test, ", ".join(ROOTS))
     if not os.path.isfile(os.path.join(root, test)):
         return "%s: no such file" % test
     return None

@@ -77,14 +77,6 @@ PST. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_ro
   again. The dispatcher runs it before it records the run, so a beat cut there tracks no run and gives the slot back
   (`selftest_dispatcher_beat.py`, `test_cut_in_clone_prep_tracks_no_run`).
 
-- **a-run-now-on-a-concept-the-clone-lacks-levels-it-first.** `role_launch.py run-now --concept <c> --apply` on a
-  concept whose `stage.json` is not in the role's clone syncs that clone first (`role_clones.sync`, `./sync` there),
-  then reads it again; the concept a clone already holds is never levelled; a sync that fails, or a run of the role
-  live in the clone, refuses with its words; a concept on origin nowhere is still refused "no stage.json". A dry run
-  moves nothing. Test file `selftest_run_now_levels_role_clone.py` (its five tests). Version 0.2.0 (item
-  `RIMMANDRAKE_READY_PIPELINE_FOR_WRECKED_MACHINES_HE_HOLDS_GO`, 2026-11-26: WreckedMachines' first run-now was refused
-  because the Designer's clone stood at a commit of 2026-11-21).
-
 - **a-sync-refused-run-is-charged-nothing-and-told-by-name.** A role run (not a concept run) whose unit ended at its
   own `./sync` refusal (no claude result; the first line of its stderr starts `REFUSED:`) is recorded `failed` with 0
   tokens (`by` `sync_refused`), so no daily cap counts it at its budget. It raises the alarm `role:<name>:not_running`

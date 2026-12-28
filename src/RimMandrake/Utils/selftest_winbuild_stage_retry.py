@@ -39,7 +39,7 @@ def stage_with(results, td):
         return 0
     stubs = {"BUILD_ROOT": os.path.join(td, "build"), "LOCK_DIR": os.path.join(td, "locks"), "RSYNC_ENOMEM_WAIT_S": 0,
              "needed_dirs": lambda csproj, seen=None: {os.path.dirname(csproj)}, "win": lambda p: p,
-             "_ce_snapshot": lambda scope=None: None, "source_sha": lambda paths: ("0" * 40, False),
+             "source_sha": lambda paths: ("0" * 40, False),
              "built_outputs": lambda tree, since: [], "_copy_back": lambda outs, stage, record, staged_in=None: None,
              "rsync_stage": rsync, "run_dotnet": dotnet}
     saved = {k: getattr(WB, k) for k in stubs}

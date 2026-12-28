@@ -4,8 +4,6 @@
   "run_max_s": 3600,
   "_warm_clones": "Released clones kept warm (reset to origin/main) for the next item instead of deleted and re-cloned at 3.6 GB each; counted in the pool cap (run_store.py through clone_park.py, DISK_CHURN_MEASURE_CLONES_EAT_THE_VHDX).",
   "warm_clones": 3,
-  "_pilot_after_live_fails": "TEST_PILOT_WIRE_INTO_THE_PIPELINE_EARLY (owner 2026-11-04: \"We may need Test Pilots to be able to be called in the Pipeline too, not just Relentless.\"): this many live endings since the last sitting make the next worker a Test Pilot sitting (maturation_autonomy.py). 0 turns the step off.",
-  "pilot_after_live_fails": 2,
   "model": "opus",
   "seat": "BENCH",
   "_live": "The live tier's proof rules (proof_lint.live_rules over proof_lint.DEFAULTS). forbid_re refuses a proof that would load, restart, swap or mutate the game. Seconds: proof_max_s for the proof, plan_max_s for deploy_custom_mods.py's plan, gate_plan_max_s for a gate's plan.",

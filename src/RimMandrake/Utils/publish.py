@@ -105,29 +105,6 @@ class ReplayConflict(Refuse):
                          % (commit[:12], ", ".join(paths)))
 
 
-_VIEW_REPAIR = re.compile(r"^FAIL\s+VIEW_(?:STALE|MISSING)\s.*modledger\.py views --mod (\S+)\s*$", re.M)
-
-
-def stale_view_mods(output):
-    """-> the mods whose ledger views selftest_modledger_tree found missing or stale (never a hand-edited view: its
-    fact must be appended first), sorted."""
-    return sorted(set(_VIEW_REPAIR.findall(output or "")))
-
-
-def _repair_views(top, output):
-    """Rebuild each stale or missing view; -> the view paths the repair changed or added."""
-    changed = []
-    for mod in stale_view_mods(output):
-        r = subprocess.run([sys.executable, os.path.join(top, "src", "RimMandrake", "rimflow", "modledger.py"), "views",
-                            "--mod", mod], cwd=top, capture_output=True, text=True, timeout=GIT_TIMEOUT_S)
-        if r.returncode == 0:
-            # run(), not out(): out() strips the whole output, and the first line's status column (" M") lost its space, so p[3:]
-            # cut a letter off its path (selftest_publish_view_paths.py)
-            changed += [p for p in run(top, "status", "--porcelain", "--untracked-files=all").stdout.splitlines()
-                        if "/views/" in p]
-    return sorted({p[3:] for p in changed})
-
-
 def _repair_canonical_saves(top, _output):
     generator = os.path.join(top, "src", "RimMandrake", "Utils", "canonical_saves.py")
     result = subprocess.run([sys.executable, generator, "write"], cwd=top, capture_output=True,
@@ -137,26 +114,8 @@ def _repair_canonical_saves(top, _output):
     return ["src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCanonicalSaves.cs"]
 
 
-def _repair_calibration(top, output):
-    directory = os.path.join(top, "infrastructure", "state", "judge_calibration")
-    changed = []
-    for family in re.findall(r"^FAIL\s+([\w-]+)'s file carries no generated field", output, re.M):
-        path = os.path.join(directory, family + ".json")
-        with open(path, encoding="utf-8") as source:
-            row = json.load(source)
-        for field in ("status", "hash", "last_run"):
-            row.pop(field, None)
-        with open(path, "w", encoding="utf-8") as target:
-            json.dump(row, target, indent=2, ensure_ascii=False)
-            target.write("\n")
-        changed.append(os.path.relpath(path, top))
-    return changed
-
-
 MECHANICAL = {
-    "selftest_modledger_tree.py": _repair_views,
     "selftest_canonical_saves_current.py": _repair_canonical_saves,
-    "selftest_calibration_rows_current.py": _repair_calibration,
 }
 
 
@@ -1215,8 +1174,7 @@ def land_ledger(top, named, msg, *, priority=False):
                     os.unlink(f)
         if before_push:
             before_push(attempt)
-        with judge_file_publication(named):
-            r = run(top, "push", "-q", REMOTE, "%s:%s" % (tip, dest), check=False)
+        r = run(top, "push", "-q", REMOTE, "%s:%s" % (tip, dest), check=False)
         if r.returncode:                                 # a push that exited 0 moved the tracking ref itself (as in land())
             _fetch(top, check=False)
         if not r.returncode or (ref_exists(top, track) and is_ancestor(top, tip, track)):
@@ -1307,31 +1265,6 @@ def _level_if_free(top, landed_sha=None):
         os.close(fd)
 
 
-def judge_room(cwd):
-    room = os.environ.get("RM_JUDGE_ROOM")
-    if room:
-        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rimflow"))
-        import judge_beside as JB
-        try:
-            JB.refuse_room_publish(cwd, room)
-        except JB.Refused as exc:
-            raise Refuse(str(exc)) from exc
-
-
-@contextlib.contextmanager
-def judge_file_publication(paths):
-    rf = os.path.join(os.path.dirname(__file__), "..", "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import judge_beside as JB
-    store = os.path.join(JB.look_store(), "file_holds")
-    try:
-        with JB.FileHold(store).publication(paths, fixer=os.environ.get("RM_JUDGE_FIXER")):
-            yield
-    except JB.Refused as exc:
-        raise Refuse(str(exc)) from exc
-
-
 def _verify_recovery(recovery):
     """Verify a --recovery incident claim against told.jsonl, raising Refuse with its path to pass when invalid."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1385,7 +1318,6 @@ def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recover
 
 
 def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None, pinned=None):
-    judge_room(cwd or top)
     guard_mnt(top)
     recovery_verified = False
     if recovery is not None:
@@ -1395,8 +1327,6 @@ def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, r
         _door_timing().note(recovery_incident=recovery)
         print("publish: recovery route claimed for open publish incident %s (cause %s)"
               % (recovery, inc.get("cause")), flush=True)
-    with judge_file_publication(rel_paths(top, paths, cwd or top)):
-        pass
     if ledger and paths and msg and msg.strip() and not door_skips():
         named = rel_paths(top, paths, cwd or top)
         if all(p.startswith(LEDGER_SHARDS) and p.endswith(".jsonl") for p in named) and not carried_prose_moves(top, named):
@@ -1406,15 +1336,7 @@ def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, r
                 print("PUBLISHED %s" % sha)
                 return sha
 
-    @contextlib.contextmanager
-    def fence(head, up):
-        cmd = ("diff", "--name-only", "--no-renames", "-z", up, head) if up else (
-            "ls-tree", "-r", "--name-only", "-z", head)
-        changed = run(top, *cmd).stdout.split("\0")
-        with judge_file_publication([p for p in changed if p]), \
-             push_fence(head, up) if push_fence else contextlib.nullcontext():
-            yield
-    return _publish(top, paths, msg, cwd, push_fence=fence, recovery=recovery,
+    return _publish(top, paths, msg, cwd, push_fence=push_fence, recovery=recovery,
                     _recovery_verified=recovery_verified, pinned=pinned)
 
 
@@ -1441,19 +1363,14 @@ TREE_CHECKS = os.path.join("src", "RimMandrake", "Utils", "publish_tree_checks.j
 
 
 def tree_selection(top, changed, cfg, *, missing=(), modes=None):
-    """Select whole-tree checks from declared inputs and the local Python import graph, less the Maturation tests that
-    maturation_tests_off.json switches off (a skip line says how many)."""
-    kept, skipped = _maturation_off().split(_tree_selection(top, changed, cfg, missing=missing, modes=modes), top)
-    _maturation_off().say(len(skipped), "tree checks", "check")
-    return kept
+    """Select whole-tree checks from declared inputs and the local Python import graph."""
+    return _tree_selection(top, changed, cfg, missing=missing, modes=modes)
 
 
 def _tree_selection(top, changed, cfg, *, missing=(), modes=None):
-    # the_could_not_look_lint_reports_and_does_not_block: a `nightly_only` row runs in the nightly alone, never at the door
-    # or the tip check (tree_selection is their one selection of whole-tree rows)
-    checks = [c for c in cfg.get("checks", ()) if not c.get("nightly_only")]
+    checks = list(cfg.get("checks", ()))
     if changed is None or TREE_CHECKS in changed:
-        return list(checks)
+        return checks
     if not changed:
         return []
     changes = set(changed)
@@ -1609,14 +1526,7 @@ def pipeline_cfg(tree):
     file per row), or None when the tree has none. Raises shared_lists.Unreadable (a ValueError) when a row is bad."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import shared_lists
-    return _maturation_off().apply_to_cfg(shared_lists.read_pipeline_tests(tree), tree)
-
-
-def _maturation_off():
-    """The one switch that leaves the Maturation Pipeline's tests out (maturation_tests_off.py, his order 2026-12-20)."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import maturation_tests_off
-    return maturation_tests_off
+    return shared_lists.read_pipeline_tests(tree)
 
 
 # Where the selection and style trees are made: this folder when set (SteveDesktop: /dev/shm/rm-publish, RAM; the same tree
@@ -1664,7 +1574,7 @@ STYLE_DOOR = "src/RimMandrake/Utils/style_door.py"
 STYLE_TREE = ("/src/RimMandrake/Utils/", "/src/RimMandrake/rimflow/", "/infrastructure/stevedesktop/",
               "/design/specs/*/*.md")
 STYLE_SUFFIXES = (".py", ".json", ".sh", ".service", ".timer", ".conf", ".slice", ".path", ".md")
-# the door's own reading of its style door, for its own selection only (a tip check or nightly never sets it):
+# the door's own reading of its style door, for its own selection only (a tip check never sets it):
 # judged = the whole-tree lint rows that the style door read green on the change (the door does not run them again);
 # whole = the rows owed a whole-tree reading (the change edits the lint or its list): never deferred at the door
 _STYLE = {"judged": frozenset(), "whole": frozenset()}
@@ -2080,7 +1990,7 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     names = list(dict.fromkeys([c["test"] for c in tree_sel] + [c["test"] for c in selected]))
     # EVER RED OR CHEAP (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 5): of today's selection the
     # door runs a test with a recorded red, a median of CHEAP_S or less, an edited test or row, or a door_first row; the
-    # tip check reads the same range with the same rule, and the rest run in the nightly
+    # tip check reads the same range with the same rule; the rest never went red and are dear, so no landing runs them
     rows = {}
     for c in tree_sel:
         rows.setdefault(c["test"], ("tree check", c))
@@ -2098,11 +2008,11 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
         print("door budget: %d selected check(s) near the change go first: %s"
               % (len(near), ", ".join("%s (%s)" % (t, w) for t, w in sorted(near.items()))))
         _door_timing().note(near=sorted(near))
-    earned, _why, to_nightly = TB.landing_selection(rows, budget["rec"], changed, keep=_STYLE["whole"], near=near)
-    if to_nightly:
-        print("door budget: %d of %d selected check(s) earn a place at a landing (ever red or cheap); %d go to the "
-              "nightly: %s" % (len(earned), len(names), len(to_nightly), ", ".join(to_nightly)))
-        _door_timing().note(to_nightly=sorted(to_nightly))
+    earned, _why, unearned = TB.landing_selection(rows, budget["rec"], changed, keep=_STYLE["whole"], near=near)
+    if unearned:
+        print("door budget: %d of %d selected check(s) earn a place at a landing (ever red or cheap); not run: "
+              "%s" % (len(earned), len(names), ", ".join(unearned)))
+        _door_timing().note(unearned=sorted(unearned))
         names = [t for t in names if t in set(earned)]
     # style_lints_are_never_deferred: a lint row owed a whole-tree reading (the change edits the lint or its list) runs as
     # an edited check does, red on main or not
@@ -2114,7 +2024,7 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     guards = {c["test"] for c in list(tree_sel) + list(selected) if str(c.get("door_first") or "").strip()}
     edited = [t for t in rest if t in set(changed or ()) or t in _STYLE["whole"]]
     # door_fits_the_shortest_first: after the edited checks and the guards, the shortest median first, so the door
-    # runs the most selected checks inside its time (the score order stays for the tip check and the nightly)
+    # runs the most selected checks inside its time (the score order stays for the tip check)
     kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(edited) or t in guards],
                         workers=workers, by=TB.SHORTEST, near=near)
     over = [t for t in left if t in set(edited)]
@@ -2200,7 +2110,7 @@ def polish_door_check(top, rev="HEAD"):
 def door_inputs(top, test, missing=(), *, strict=False):
     """-> repo-relative paths a pipeline test's verdict is taken to depend on: the test, the repo .py files it imports or
     names (transitively; run_selftests' reader, without its whole-directory sweep, which would tie every rimflow test to
-    every rimflow file), and each one's same-stem .json beside it (red_dispatch.json, maturation_dispatch.json)."""
+    every rimflow file), and each one's same-stem .json beside it."""
     from pathlib import Path
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import run_selftests as RS
@@ -2257,8 +2167,8 @@ def _any_change_hit(changed, cfg):
 
 
 def pipeline_checks(top, changed, gate=None):
-    """The Maturation Pipeline's tests at the door (pipeline_tests.d, one file per row; owner by card 2026-11-15,
-    nightly is the wrong phase for fluid code): a change touching a pipeline file runs the pipeline tests whose inputs
+    """The pipeline tests at the door (pipeline_tests.d, one file per row; owner by card 2026-11-15,
+    fluid code is checked when it lands): a change touching a pipeline file runs the pipeline tests whose inputs
     it touches and refuses on a red. -> seconds added (0.0 when nothing ran), or raises Refuse."""
     if not os.path.isdir(os.path.join(top, PIPELINE_TESTS)) or changed == []:
         return 0.0
@@ -2456,16 +2366,12 @@ def on_this_platform(selected, platform=None):
 
 def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
     sel = style_judged_out(on_this_platform(_selected_pipeline(top, changed, cfg, base, rev)))
-    off = (cfg or {}).get("switched_off")
-    if off:      # what this change would have selected among the switched-off rows: the skip line's count
-        would = pipeline_selection(top, changed, dict(cfg, tests=off))
-        _maturation_off().say(len(would), "pipeline checks")
     return sel
 
 
 def style_judged_out(checks):
     """the_door_does_not_run_a_lint_row_twice: the door's selection less the whole-tree lint rows that its style door read
-    green on the change (_STYLE["judged"]; empty outside a door, so a tip check or a nightly keeps every row)."""
+    green on the change (_STYLE["judged"]; empty outside a door, so a tip check keeps every row)."""
     if not _STYLE["judged"]:
         return checks
     kept = [c for c in checks if c["test"] not in _STYLE["judged"]]
@@ -3317,7 +3223,7 @@ LEDGER_IDENTITY = ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN")
 GAME_CHOICE = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "GABP_SERVER_PORT", "GABP_TOKEN",
                "RIMFLOW_DRIVER_LOCK")
 # RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_ONE_BARS_LEFT: the same for the publisher's control store. A judge-look unit carries
-# RM_CONTROL_DB=<the live store> (maturation_dispatch.launch_card_look), control.db_path() takes it before a test's own
+# RM_CONTROL_DB=<the live store>, control.db_path() takes it before a test's own
 # store, and four door tests then opened the live store under the guard: the WreckedMachines blind look of 2026-12-06 could
 # not publish its verdict.
 LIVE_STORE = ("RM_CONTROL_DB",)
@@ -3434,113 +3340,8 @@ def form_line(check, output):
         check["test"], " ".join(detail), check.get("fix", "run the check for the full diagnostic")))
 
 
-def nightly_red_alarm(top, sha, red, env, left=None):
-    """File one alarm for the checked main commit on the existing offline queue. left: {test: {"base", "tip"}} of the
-    reds that the day's landings left to the nightly (EVER RED OR CHEAP): each also files the tip check's alarm (the
-    incident and the check's one fix ticket), with the day's range and the revert it offers."""
-    if env.get("RM_UNDER_SELFTEST"):
-        return
-    landing_left_alarms(top, left or {})
-    item = "RIMMANDRAKE_FIX_NIGHTLY_DOOR_C" + sha[:12].upper()
-    cli = os.path.join(top, "src", "RimMandrake", "rimflow", "cli.py")
-    title = "Nightly publish door red on main %s (%d checks)" % (sha, len(red))
-    detail = "Red checks: %s. Full readings: Transient/selftests_nightly.last." % ", ".join(red)
-    env = dict(env, RIMFLOW_SEAT="RUNNER", RM_FILING_PROGRAM="nightly_scope")
-    try:
-        # RUNNER may not `file` (model.RUNNER_VERBS): like an ops_watch alarm it spawns from the ops alarm parent
-        with open(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json")) as fh:
-            parent = json.load(fh)["alarm"]["parent"]
-        result = subprocess.run([sys.executable, cli, "spawn", "--from", parent, "--name", item, "--for", "BENCH",
-                                 "--kind", "alarm", "--needs", "offline", "--title", title, "--why", detail,
-                                 "--publish"],
-                                cwd=top, env=env, capture_output=True, text=True, timeout=GIT_TIMEOUT_S)
-        print(result.stdout + result.stderr, end="", flush=True)
-        if result.returncode:
-            print("Nightly door alarm %s filing returned %d on main %s" % (item, result.returncode, sha), flush=True)
-    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as exc:
-        print("Nightly door could not file its alarm on main %s: %s" % (sha, exc), flush=True)
-
-
-def landing_left_alarms(top, left, alarm=None):
-    """tests-earn-their-place part 5: a nightly red of a check that a landing left to the nightly files the same alarm as
-    a tip check red (tip_check.alarm), naming the day's range base..tip and offering its revert. -> {test: why it was
-    not recorded, or None}."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import tip_check as TC
-    alarm = alarm or TC.alarm
-    rows = {c["test"]: c for c in nightly_door_list(top).values()} if left else {}
-    said = {}
-    for test, e in sorted(left.items()):
-        base, tip = e.get("base"), e.get("tip")
-        d = run(top, "diff", "--name-only", "--no-renames", "-z", base, tip, check=False) if base and tip else None
-        changed = sorted(x for x in d.stdout.split("\0") if x) if d is not None and d.returncode == 0 else []
-        try:
-            revert, _touched = TC.revert_offer(top, base, tip, rows.get(test, {"test": test}), changed) if tip \
-                else (None, [])
-        except (OSError, ValueError) as exc:
-            revert = None
-            print("Nightly: no revert offer for %s: %s" % (test, exc), flush=True)
-        why = ("nightly red of %s, a check the landings left to the nightly (EVER RED OR CHEAP) since %s; the day's "
-               "range %s..%s" % (test, e.get("since"), (base or "?")[:12], (tip or "?")[:12]))
-        said[test] = alarm(top, test, why, revert, tip=tip)
-        print("Nightly: %s%s" % (why, "" if not said[test] else " (not recorded: %s)" % said[test]), flush=True)
-    return said
-
-
-def nightly_door_list(top):
-    """-> every door check the nightly runs, keyed by (test, args): the pipeline tests but the live-excluded, and the
-    whole-tree checks."""
-    tree = _committed(top, TREE_CHECKS) or {}
-    pipeline = pipeline_cfg(top) or {}
-    checks = {(c["test"], tuple(c.get("args") or ())): dict(c, nightly_pipeline=True)
-              for c in pipeline.get("tests", ()) if c["test"] not in pipeline.get("live_excluded", ())}
-    tree_rows, tree_off = _maturation_off().split(tree.get("checks", ()), top)
-    checks.update(((c["test"], tuple(c.get("args") or ())), c) for c in tree_rows)
-    # the nightly's pipeline rows run only when pipeline_tests.d says nightly: true; the skip line counts what the switch
-    # removed from the rows, so nobody reads the nightly's silence on them as a pass
-    _maturation_off().say(len(tree_off) + len(pipeline.get("switched_off", ())), "the nightly door")
-    return checks
-
-
-def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=None):
-    """Run all configured door checks once on the clean main checkout. Return the alarm to file after the mod sweep.
-    only: None, or the set of check names the nightly's budget keeps (nightly_fits_one_hour); deadline: the
-    time.monotonic() at which the nightly's hour ends; estimate: None, or test -> its recorded seconds (a check that
-    cannot finish by the deadline does not start). results: a dict that gets {test: (state, seconds)}."""
-    sha = out(top, "rev-parse", "HEAD")
-    if not ref_exists(top, "refs/remotes/origin/main") or sha != out(top, "rev-parse", "refs/remotes/origin/main"):
-        print("Nightly door needs a checkout of origin/main.", flush=True)
-        return 1, None
-    if run(top, "diff", "--quiet", "HEAD", "--", check=False).returncode:
-        print("Nightly door needs a clean checkout of origin/main.", flush=True)
-        return 1, None
-    checks = nightly_door_list(top)
-    if only is not None:
-        checks = {k: c for k, c in checks.items() if c["test"] in only}
-    print("Nightly door on main %s: %d checks" % (sha, len(checks)), flush=True)
-    DT = _door_timing()
-    rec = DT.begin(top)
-    unmeasured = set()
-    try:
-        _run_tree_checks(top, {"checks": list(checks.values())}, what="nightly door check", nightly=True,
-                         deadline=deadline, unmeasured=unmeasured, estimate=estimate)
-    except Refuse as error:
-        reds = [t for t in (error.reds or ()) if t not in unmeasured]
-        if reds:
-            print(str(error), flush=True)
-            return 1, (sha, reds)
-    finally:
-        if rec in DT._STACK:
-            DT._STACK.remove(rec)
-        if results is not None:
-            for c in rec["checks"]:
-                results[c["test"]] = ("PASS" if c["rc"] == 0 else "UNMEASURED" if c["test"] in unmeasured and
-                                      c["rc"] is not None else "FAIL", c["s"])
-    return 0, None
-
-
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=None,
+                     unmeasured=None, deadline=None, estimate=None, max_workers=None,
                      allow_mechanical=True, recovery=False):
     """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
     at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
@@ -3564,7 +3365,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                   % (door_cgroup.target_slice(), cgroup_why), file=sys.stderr, flush=True)
     result_cache = None
     reused = set()
-    if what == "tree check" and not nightly and not recovery:
+    if what == "tree check" and not recovery:
         import door_result_cache
         cmode = door_result_cache.cache_mode(os.environ)
         if cmode != "off":
@@ -3593,23 +3394,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         s = estimate(c["test"])
         return s is not None and time.monotonic() + s > end
 
-    room = None
-    if nightly:                         # nightly_yields_to_the_machine_line: one check always, more under the line
-        import nightly_room
-        room = nightly_room.shared()
-
     def one(c, tree=top, budgeted=True, bypass_cache=False):
-        if room is None:
-            return _one_slotted(c, tree, budgeted, bypass_cache)
-        if not room.enter(deadline if budgeted and not c.get(NEVER_DEFERRED) else None):
-            deferred.add(c["test"])
-            return c, None, "deferred: the machine stayed at its line until the budget ended", 0.0
-        try:
-            return _one_slotted(c, tree, budgeted, bypass_cache)
-        finally:
-            room.leave()
-
-    def _one_slotted(c, tree=top, budgeted=True, bypass_cache=False):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
         end = deadline if budgeted and not c.get(NEVER_DEFERRED) else None    # door_never_defers_an_edited_check
@@ -3682,7 +3467,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                 base_env = extra_env if extra_env is not None else env
                 extra = {treecheck_slots.CHECK_HELD_ENV: str(os.getpid()), "RM_DOOR_NO_LIVE_READS": "1"}
                 settings_report = None
-                if tree == top and (c.get("nightly_pipeline") or what == "pipeline check"
+                if tree == top and (what == "pipeline check"
                                     or os.path.basename(c["test"]).startswith("selftest")):
                     settings_report = os.path.join(tdir, "live_settings_reads")
                     extra["RM_UNDER_SELFTEST"] = "1"
@@ -3709,13 +3494,13 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     with concurrent.futures.ThreadPoolExecutor(max_workers=pool_n) as ex:
         res = list(ex.map(one, cfg["checks"]))
     for i, (c, rc, o, _t) in enumerate(res):   # again once, alone (the six at a time are over); its second reading stands
-        if not nightly and died_on_enomem(rc, o):
+        if died_on_enomem(rc, o):
             print("%s %s died on out of memory (it measured nothing): ran again, alone" % (what, c["test"]))
             res[i] = one(c, bypass_cache=True)
     wall = time.monotonic() - t0
     if deferred:
         print("%ss DEFERRED to the tip check (the budget ended): %s" % (what, ", ".join(sorted(deferred))))
-        rec = _door_timing().current()      # None: no publish record is open (a nightly, a tip check): nothing to note
+        rec = _door_timing().current()      # None: no publish record is open (a tip check): nothing to note
         if rec is not None:
             _door_timing().note(deferred=sorted(set(rec.get("deferred", ())) | deferred))
     slow = [(c["test"], o) for c, rc, o, _t in res if rc is None and c["test"] not in deferred]
@@ -3732,15 +3517,11 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         shown = "; ".join(said)[:300]   # cut-ok: a one-line display of the check's own words, never stored
         print("WARNING: %s %s could not look: UNMEASURED, not refused (%s)" % (what, t, shown))
     for c, _rc, o, _t in res:   # a shadow check is shown, never refused
-        if c.get("shadow") and not nightly:
+        if c.get("shadow"):
             print("shadow %s %s: %s" % (what, c["test"], (o.strip().splitlines() or ["(no output)"])[-1]))
     red, form_cand, form_count = [], [], 0
     for c, rc, output, _ in res:
         if c["test"] in blind:
-            continue
-        if nightly:
-            if rc != 0:
-                red.append((c, output, rc))
             continue
         if rc in (0, None) or c.get("shadow"):
             continue
@@ -3757,7 +3538,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                     forms[c["test"]] = c, form
         if substantive:
             red.append((c, substantive_output(c, output), rc))
-    for t, why in slow if not nightly else ():
+    for t, why in slow:
         print("WARNING: %s %s was ended (%s): UNMEASURED, not refused" % (what, t, why))
     notes, pre, flaky = {}, [], []
     if red and base is not None:
@@ -3844,7 +3625,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                             c.get("fix", "see the test's FAIL line"), c["test"]))
         raise Refuse("%d %s(s) red%s:\n%s"
                      % (len(red), "whole-tree check" if what == "tree check" else what,
-                        "" if nightly else " after your commit", "\n".join(lines)),
+                        " after your commit", "\n".join(lines)),
                      reds=[c["test"] for c, _o in red], outputs={c["test"]: o for c, o in red})
     if form_red:
         lines = []
@@ -3856,7 +3637,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                             c.get("fix", "see the test's FAIL line"), c["test"]))
         raise Refuse("%d %s(s) red (form)%s:\n%s"
                      % (len(form_red), "whole-tree check" if what == "tree check" else what,
-                        "" if nightly else " after your commit", "\n".join(lines)),
+                        " after your commit", "\n".join(lines)),
                      reds=[c["test"] for c, _o in form_red], outputs={c["test"]: o for c, o in form_red},
                      form_only=True)
     print("%ss: %d green%s%s%s%s in %.1f s" % (what, len(res) - len(slow) - len(deferred) - len(pre) - len(flaky) - form_count,
@@ -4192,9 +3973,8 @@ def _publish_body(top, paths, msg, cwd, *, push_fence, recovery, _recovery_verif
             if carried:
                 print("carried with the ledger shard (rimflow close moved the prose): %s" % ", ".join(carried))
                 named = sorted(set(named) | set(carried))
-            with judge_file_publication(named):
-                made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
-                    top, msg if msg.endswith("\n") else msg + "\n", skips)))
+            made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
+                top, msg if msg.endswith("\n") else msg + "\n", skips)))
             if not made:
                 print("no change in the named paths; pushing any local commits")
             warn_owner_shard(top, named)
@@ -4468,7 +4248,6 @@ def main(argv=None):
     if a.file:
         msg = sys.stdin.read() if a.file == "-" else open(a.file).read()
     try:
-        judge_room(os.getcwd())
         sha = publish(toplevel(), a.paths, msg, os.getcwd(), ledger=a.ledger, recovery=a.recovery)
         if sha:
             print("close with: rimflow close <ID> --sha %s" % sha[:12])

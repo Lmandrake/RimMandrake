@@ -116,43 +116,6 @@ def test_fallback_finds_claude_without_rm_real_claude():
           (r.returncode, r.stdout, r.stderr))
 
 
-def test_control_agent_drill_puts_real_claude_on_unit_path():
-    """control_agent_drill.launch() runs claude_bounded.sh (which sources claude_routed.sh), so the unit's PATH must
-    include the real claude binary's directory (~/.local/bin when not on PATH), not Utils/."""
-    fake_home = TMP / "drill_home"
-    local_bin = fake_home / ".local" / "bin"
-    local_bin.mkdir(parents=True, exist_ok=True)
-    fake_claude = local_bin / "claude"
-    fake_claude.write_text("#!/bin/sh\necho ok\n")
-    fake_claude.chmod(0o755)
-    probe = (
-        "import os, shutil, sys, types\n"
-        "sys.path.insert(0, %r)\n"
-        "import control_agent_drill as D\n"
-        "seen = []\n"
-        "def fake_launch(argv, spec, **kw):\n"
-        "    seen.append(argv)\n"
-        "    return types.SimpleNamespace(returncode=0, refused=False, why='', stderr='')\n"
-        "D.C.launch_unit = fake_launch\n"
-        "D.state = lambda u: 'started'\n"
-        "try:\n"
-        "    D.launch('easy', hooked=False)\n"
-        "finally:\n"
-        "    shutil.rmtree(D.TMP, ignore_errors=True)\n"
-        "for i, a in enumerate(seen[0]):\n"
-        "    if a == '--setenv' and seen[0][i + 1].startswith('PATH='):\n"
-        "        print(seen[0][i + 1][5:])\n"
-        "        break\n"
-    ) % str(REPO / "src" / "RimMandrake" / "rimflow")
-    env = dict(os.environ, HOME=str(fake_home), PATH="/usr/bin:/bin")
-    r = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, env=env, timeout=60)
-    unit_path = r.stdout.strip()
-    found = shutil.which("claude", path=unit_path) if unit_path else None
-    check("control-agent-drill-puts-real-claude-on-unit-path",
-          r.returncode == 0 and found == str(fake_claude),
-          (r.returncode, found, unit_path, r.stderr.strip()))
-
-
 def test_claude_bounded_routes_by_the_same_glue():
     src = (HERE / "claude_bounded.sh").read_text()
     check("claude-bounded-sources-the-one-glue",
@@ -163,8 +126,6 @@ def test_claude_bounded_routes_by_the_same_glue():
 # Lines that name the claude program but launch no model: each names why it needs no route.
 NOT_A_LAUNCH = {      # file -> (why, substrings of its lines that launch no model)
     "src/RimMandrake/rimflow/run_host.py": ("claude --version only (the host facts)", ("--version",)),
-    "src/RimMandrake/rimflow/control_agent_drill.py": ("preflight existence check and unit PATH for claude_bounded.sh",
-                                                       ("exists(", "no claude binary", "claude_bin = ")),
     "src/RimMandrake/rimflow/detached_helper.py": ("claude_bin() itself, the binary's place", ("RM_DISPATCHER_CLAUDE",)),
     "src/RimMandrake/rimflow/dispatcher.py": ("claude_exe(), the binary's place for its unit PATH and its probe",
                                               ("RM_DISPATCHER_CLAUDE",)),

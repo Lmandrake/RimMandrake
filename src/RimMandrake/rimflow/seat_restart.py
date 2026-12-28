@@ -3899,18 +3899,6 @@ def _wake_said_lines(full=True):
         return ["== HIS WORDS STILL OPEN: the reader did not run (%s: %s): run `rimflow said list`" % (type(e).__name__, e)]
 
 
-def _wake_idle():
-    """One line: the idle assets check's last reading (idle_assets_check.wake_line), so a fresh window starts with what
-    waits beside idle assets or on its act (design/specs/2026-12-05-idle-assets-wake/boundary.md). It never stops the
-    wake."""
-    try:
-        import idle_assets_check as IA
-        print(IA.wake_line())
-    except Exception as e:                                     # noqa: BLE001 - the wake must reach its last line
-        print("== IDLE ASSETS: the line did not run (%s: %s): run `python3 src/RimMandrake/rimflow/idle_assets_check.py "
-              "read`" % (type(e).__name__, e))
-
-
 def _wake_log_tail(seat, cfg, lines=40):
     p = seat_log_path(seat, cfg)
     print("== seat log tail: %s" % p)
@@ -3940,7 +3928,6 @@ def cmd_last_reply(args):
         ww = _wake_words(seat, cfg, rec)     # a window no restart made (a boot, crash or account switch) wakes here only
         if ww is not None:
             ww.repeat = None                 # --again: the sections whole too
-            print("\n".join(ww.first()))
         pid = doorbell.claude_ancestor()
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
@@ -3948,8 +3935,6 @@ def cmd_last_reply(args):
         if said_lines:                   # none when the binding switch is OFF
             print("\n" + "\n".join(said_lines))
         _wake_owed()
-        _wake_idle()
-        print()
         _wake_log_tail(seat, cfg, getattr(args, "lines", None) or 40)
         _stamp_words(ww)
     return 0
@@ -4208,29 +4193,9 @@ def _short_receipts(seat, cfg, rec):
         return ["== RECEIPTS UNMEASURED (%r): dead windows of this seat were not read" % e], []
 
 
-def _wake_designer_turns():
-    """Designer turns that closed waiting_owner and no OWNER event has answered (DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP):
-    every wake says them, so a fresh Conductor brings them to him as question cards before anything else he is owed."""
-    try:
-        import designer_stage as DS
-        turns, bad = DS.pending_turns()
-    except Exception as e:               # noqa: BLE001 - the wake must reach its last line
-        print("\n== DESIGNER TURNS UNMEASURED (%r): run designer_stage.py turns yourself" % e)
-        return
-    if not turns and not bad:
-        print("\n== Designer turns waiting on him: none")
-        return
-    print("\n== DESIGNER TURNS WAITING ON HIM (%d): put each ask to him as a question card; record his answer with "
-          "`rimflow note <item> --owner-said` (or --by-card), which takes it off every list" % len(turns))
-    for t in turns:
-        print("- " + DS.turn_line(t))
-    for b in bad:
-        print("- UNMEASURED " + b)
-
-
 def _wake_words(seat, cfg, rec, report=print):
     """The Conductor's reading of his words (wake_words.py; RIMMANDRAKE_SHOW_HIS_WORDS_AT_WAKE_FRESH_WINDOW_DENIED_A_
-    MOD_PASS): built by a program from the OWNER shard, the stage records and the window transcripts, never by the dying
+    MOD_PASS): built by a program from the OWNER shard and the window transcripts, never by the dying
     window. -> a Wake, or None with the cause printed. Nothing here may stop the wake."""
     try:
         import wake_words as WW
@@ -4242,19 +4207,19 @@ def _wake_words(seat, cfg, rec, report=print):
             old_tx = None
         return WW.Wake(seat, cfg, rec, me, old_tx=old_tx)
     except Exception as e:                                     # noqa: BLE001 - said, never silent
-        report("== HIS WORDS, EACH MOD NOW, HIS MESSAGES WITH NO HOME: FAILED (%s: %s). Read the OWNER shard "
+        report("== HIS WORDS, HIS MESSAGES WITH NO HOME: FAILED (%s: %s). Read the OWNER shard "
               "(infrastructure/state/ledger/events/OWNER.jsonl) yourself before you tell him he has not said a thing."
               % (type(e).__name__, e))
         return None
 
 
 def _print_words(ww):
-    """The three sections, once per window: a window that already printed them (handoff.py --wake runs last-reply, the
+    """His words, once per window: a window that already printed them (handoff.py --wake runs last-reply, the
     restart prompt runs wake) gets one line that names the command to print them again."""
     if ww is None:
         return
     if ww.repeat:
-        print("\n== HIS WORDS, EACH MOD NOW, HIS MESSAGES WITH NO HOME: printed in full by this window's wake at %s, "
+        print("\n== HIS WORDS, HIS MESSAGES WITH NO HOME: printed in full by this window's wake at %s, "
               "from %s. To print them again: python3 src/RimMandrake/rimflow/seat_restart.py words --seat %s"
               % (ww.repeat, ww.since_text(), ww.seat))
         return
@@ -4287,7 +4252,6 @@ def cmd_words(args):
     if ww is None:
         return 1
     ww.repeat = None
-    print("\n".join(ww.first()))
     _print_words(ww)
     return 0
 
@@ -4340,23 +4304,18 @@ def _act_line(text):
 
 
 def _compact_owed(seat):
-    """-> [the count line] + one line for each stop no program ends and each lane ask nobody has read: the owed acts that
-    are due now. The command on the count line prints the whole owed view."""
+    """-> [the count line] + one line for each ask to him that nobody has read: the owed acts that are due now. The command on the count line prints the whole owed view."""
     try:
-        import conductor_stops
+        import owner_queue
         import owed
         from rimflow import model
         events = model.read()
         world = model.replay(events)
         counts, acts = [owed.banner(world, seat)], []
-        for name, (rows, _) in (("stops", conductor_stops.load()), ("asks", conductor_stops.asks(events, world))):
-            counts.append("%s: %s" % (name, len(rows) if rows is not None else "could not look"))
-            for r in rows or []:
-                if name == "stops":
-                    acts.append(_act_line("STOP, you decide: %s %s%s: %s" % (
-                        r["age"], r["items"][0], " (+%d)" % (len(r["items"]) - 1) if len(r["items"]) > 1 else "", r["why"])))
-                else:
-                    acts.append(_act_line("ASK TO READ: %s %s: %s" % (r.get("age") or "age?", r["item"], r["q"])))
+        rows, _ = owner_queue.unvetted(events, world)
+        counts.append("asks: %s" % (len(rows) if rows is not None else "could not look"))
+        for r in rows or []:
+            acts.append(_act_line("ASK TO READ: %s %s: %s" % (r.get("age") or "age?", r["item"], r["q"])))
         return [" | ".join(counts) + " | whole view: python3 src/RimMandrake/rimflow/cli.py queue CONDUCTOR --owed"] + acts
     except Exception as e:  # a failed ledger reading must remain visible in the wake
         return ["OWED could not be read (%s)" % type(e).__name__]
@@ -4633,7 +4592,6 @@ def cmd_wake(args):
     ww = _wake_words(seat, cfg, rec) if conductor else None
     if ww is not None:
         ww.repeat = None
-        print("\n".join(ww.first()))       # a version passed since the previous wake is the first line of the wake
     reason = hard_stop_reason()
     if reason:
         print("Account status: " + reason)
@@ -4656,7 +4614,6 @@ def cmd_wake(args):
         print("\n== scratch clone(s) with UNLANDED work at the restart (kept)")
         print("\n".join("- " + row for row in clone_rows))
     _wake_receipts(seat, cfg, rec)
-    _wake_designer_turns()
     if conductor:
         pid = doorbell.claude_ancestor()
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
@@ -4665,7 +4622,6 @@ def cmd_wake(args):
         if said_lines:                   # none when the binding switch is OFF
             print("\n" + "\n".join(said_lines))
         _wake_owed()
-        _wake_idle()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)
         print("\n" + "\n".join(_wake_records()))
         log_head, log_lines, log_cursor_meta = _wake_conductor_log_lines(seat, cfg, rec)

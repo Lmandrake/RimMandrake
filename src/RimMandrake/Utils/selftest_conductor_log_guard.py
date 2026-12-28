@@ -82,7 +82,7 @@ def runner_marks_children():
     (root / "src" / "selftest_probe.py").write_text(
         "import os, pathlib\npathlib.Path(%r).write_text(os.environ.get(%r, 'unset'))\n" % (str(said), MARK), encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if k != MARK}
-    env.update(RM_SELFTEST_REPO_ROOT=str(root), RM_SELFTEST_STATE_DIR=str(TMP / "state"), RM_SELFTEST_LOCK=str(TMP / "lock"),
+    env.update(RM_SELFTEST_REPO_ROOT=str(root),
                RM_SELFTEST_CACHE_DIR=str(TMP / "cache"), RM_SELFTEST_SKIP_DISK_GUARD="1", RM_SELFTEST_NO_HARNESS="1")
     env.pop("RM_SELFTEST_NESTED", None)
     r = subprocess.run([sys.executable, str(HERE / "run_selftests.py"), "--only", "src/selftest_probe.py"],
@@ -119,20 +119,14 @@ def ops_watch_writer(path):
         if t.get("conductor_log"):
             t["conductor_log"] = path
     (TMP / "ops" / "alarms.json").unlink(missing_ok=True)
-    line = next(t["value"] for t in rules["targets"] if t.get("key") == "testing.nightly_reds_overdue")   # the owner tunes it
-    pt = {"testing.nightly_reds_overdue": {"t": 0, "v": line + 1, "m": "MEASURED", "x": {"said": "src/x/selftest_b.py red"}}}
+    line = next(t["value"] for t in rules["targets"] if t.get("key") == "steve.seats_absent_min")   # the owner tunes it
+    pt = {"steve.seats_absent_min": {"t": 0, "v": line + 1, "m": "MEASURED", "x": {"said": "planted"}}}
     OW.conductor_line_owed = lambda key, said: True     # the told ledger is its own test's; here the line is always owed
     OW.run_alarms(pt, rules, 1.0, set(), lambda todo, conf: {a["name"]: None for a in todo}, set())
 
 
 import dispatcher as D  # noqa: E402
 import detached_helper as DH  # noqa: E402
-
-
-def steward_writer(path):
-    import steward as S
-    os.environ["TESTQ_CONDUCTOR_LOG"] = path
-    S.conductor_raise("why", "first", 1.0)
 
 
 def dispatcher_writer(path):
@@ -151,7 +145,7 @@ def detached_writer(path):
         os.environ["RM_DISPATCHER_STATE"] = str(TMP / "dispatcher")
 
 
-WRITERS = [("ops_watch", ops_watch_writer), ("steward", steward_writer), ("dispatcher", dispatcher_writer), ("detached_helper", detached_writer)]
+WRITERS = [("ops_watch", ops_watch_writer), ("dispatcher", dispatcher_writer), ("detached_helper", detached_writer)]
 for label, w in WRITERS:
     stays_absent(label, w)
     writes_elsewhere(label, w)

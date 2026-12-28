@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """pages_open.py: open the standing status pages as tabs of ONE Chrome window (./pages).
 
-Tabs, in order: CODEBASE_NOW.html, MATURATION_NOW.html, from the conductor
-folder that rmpaths names. A missing page is named and the rest still open. Promises: design/specs/2026-11-19-standing-status-tabs/boundary.md.
+Tabs, in order: the public Solo Now page, then CODEBASE_NOW.html from the conductor folder that rmpaths names. A missing page is named and the rest still open. Promises: design/specs/2026-11-19-standing-status-tabs/boundary.md.
 
     ./pages [--dry-run] [--show]
 exit 0 all opened, 2 a page missing (others opened), 3 the launch failed, 4 --show opened it but did not see it in front
@@ -20,8 +19,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rmpaths  # noqa: E402
 import open_front  # noqa: E402
+import pages_index  # noqa: E402
 
-PAGES = ["CODEBASE_NOW.html", "MATURATION_NOW.html"]
+SOLO = pages_index.PUBLIC["solo"]
+PAGES = ["CODEBASE_NOW.html"]
 
 
 def url_of(win_path):
@@ -36,7 +37,7 @@ def plan(show=False):
     present, missing = [], []
     for n in PAGES:
         (present if os.path.isfile(os.path.join(here, n)) else missing).append(n)
-    urls = [url_of(win.rstrip("\\/") + "\\" + n) for n in present]
+    urls = [SOLO] + [url_of(win.rstrip("\\/") + "\\" + n) for n in present]
     cmd = ["cmd.exe", "/c", "start", ""] + ([] if show else ["/min"]) + ["chrome", "--new-window"] + urls
     return cmd, urls, missing
 
@@ -55,7 +56,7 @@ def front_plan(urls):
 
 def launch_front(cmd, urls=None):
     """--show: one Chrome window brought to the front. -> 0 in front; open_front's exit otherwise (its line printed)."""
-    rc, line = open_front.open_planned(front_plan(urls or [c for c in cmd if c.startswith("file:")]))
+    rc, line = open_front.open_planned(front_plan(urls or [c for c in cmd if c.startswith(("file:", "https:"))]))
     print(line)
     return rc
 
@@ -75,9 +76,6 @@ def main(argv=None, launcher=None):
         print("MISSING: %s (not opened)" % n)
     if dry:
         return 2 if missing else 0
-    if not urls:
-        print("nothing to open")
-        return 2
     try:
         rc = launcher(cmd)
     except (OSError, subprocess.SubprocessError) as e:

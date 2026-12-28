@@ -263,13 +263,11 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
     _timeout_with_child_holding_pipes()
     import control
     import detached_helper as DH
-    import gemini_lane as GL
     import machine_route
     import run_host
     import run_codex_job as RCJ
     import run_gemini_job as RGJ
     import scratch_reap
-    import ticket_preflight
 
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -409,7 +407,7 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                       and RC._read(RC.alarms_path()).get(f"stop_hold_canary:TestHost:{harness}", {}).get("open") is False,
                       (res, SH.read_routes_down(route_book), RC._read(RC.alarms_path())))
 
-            # 3. Launcher blocking: crashing hook prevents run_codex_job, run_gemini_job, gemini_lane, detached_helper from starting
+            # 3. Launcher blocking: crashing hook prevents run_codex_job, run_gemini_job, detached_helper from starting
             crash_script = base / "launcher_crash.py"
             crash_script.write_text("#!/usr/bin/env python3\nimport sys; sys.exit(1)\n", encoding="utf-8")
 
@@ -450,30 +448,7 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
             check("run_gemini_job: crashing hook fails canary and does NOT start agy",
                   res["ok"] is False and not started and "canary" in str(res.get("state", "")).lower(), (res, started))
 
-            # 3c. gemini_lane.run (keep default runner=subprocess.run and canary=None so the real default canary path runs)
-            gl_dir = base / "launcher_gl"
-            gl_dir.mkdir()
-            (gl_dir / ".agents").mkdir()
-            (gl_dir / ".agents" / "hooks.json").write_text(json.dumps({
-                "stop_hold": {"Stop": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}
-            }), encoding="utf-8")
-            gl_started = gl_dir / "agy_started"
-            fake_agy = gl_dir / "fake_agy.py"
-            fake_agy.write_text(
-                f"#!/usr/bin/env python3\nfrom pathlib import Path\nPath({str(gl_started)!r}).write_text('started', encoding='utf-8')\n",
-                encoding="utf-8",
-            )
-            fake_agy.chmod(0o755)
-            gl_db = str(base / "gl_control.db")
-            control.init(gl_db, seed_owner_holds=True)
-            with patch.object(GL, "agy_exe", return_value=str(fake_agy)):
-                res = GL.run(str(gl_dir), "prompt", GL.DEFAULT_MODEL, str(gl_dir), None,
-                             machine="TestHost", control_db=gl_db)
-            check("gemini_lane.run: crashing hook fails canary and does NOT start agy",
-                  res["state"] == "void" and not gl_started.exists() and "canary" in res.get("why", "").lower(),
-                  (res, gl_started.exists()))
-
-            # 3d. detached_helper.launch must refuse before handing off to control.
+            # 3c. detached_helper.launch must refuse before handing off to control.
             cl_dir = base / "launcher_claude"
             cl_dir.mkdir()
             (cl_dir / ".claude").mkdir()
@@ -488,10 +463,8 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
             # live services and intercept the provider handoff itself.
             with contextlib.ExitStack() as stack:
                 for name in ("drain_refusal", "origin_gate", "hold_until_returned", "clone_holders",
-                             "item_held", "router_claim_refusal", "account_warning", "_journal_detached_start"):
+                             "item_held", "account_warning"):
                     stack.enter_context(patch.object(DH, name, return_value=None))
-                stack.enter_context(patch.object(ticket_preflight, "Shadow",
-                                                 return_value=DH._NoShadow("isolated Stop hold test")))
                 stack.enter_context(patch.object(run_host, "bind_account", return_value=(None, None)))
                 stack.enter_context(patch.object(machine_route, "launch_text", return_value={
                     "text": "", "printed": "", "answer": machine_route.OPEN,
@@ -819,7 +792,7 @@ def t_agy_hook_runs_from_its_hooks_folder():
 
 
 def t_a_test_that_patches_under_test_rings_no_live_alarm():
-    """selftest_gemini_lane.t_run_finds_agy_outside_the_path patches under_test to False and runs the real canary. When
+    """A test patched under_test to False and ran the real canary. When
     that canary failed, it wrote the live alarm row stop_hold_canary:Archmagi:agy, and the open row (2026-12-07 to
     2026-12-24) would have hidden the first real failure."""
     import test_process

@@ -110,21 +110,5 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   check holds and whose newest ring has no clear reading, gets no close from `list_dispatch` or `list_effect`: the row
   reads `alarm_clear_wait`, with no run and no Needs Conductor line (`settled_ring_waits`; the alarm's own incident tells
   a reader). Once the alarm reads clear, `list_dispatch` closes it `--ring-class true-reading`.
-- **the-lane-closes-a-no-check-alarm-once-it-reads-clear.** An open alarm item with no outcome check whose alarm read
-  clear since its newest ring gets a lane row (`listed`), past any route left on it. When no run holds it, the lane
-  closes it `--ring-class true-reading` once, with the clear reading in its `--no-code` evidence, and with the live line
-  `ALARM_ONCE_LINE` when the item holds none. A live run or a live claim on it owns its close; a run that cannot be seen
-  holds it too. A true-reading close of the same ring that `rimflow close` refused is not sent again: the row reads
-  `stopped` and tells the Conductor once. An alarm item whose ring has no clear reading gets no close.
-- **cleared-alarm-closes-past-a-walk-wait.** An open alarm item homed on a mod whose alarm read clear since its newest
-  ring, and that has no outcome check or whose check holds, is closed by the lane `--ring-class true-reading`, past the
-  mod's walk (`walk_wait`), the mod's own pipeline (`mod_work`) and a stop on the mod (a stop holds new starts, and the
-  close starts nothing). The lane's own switches still hold it (its family, the item, the pause). The lane launches no
-  run on it: a refused true-reading close reads `stopped` and tells the Conductor once. With no clear reading, or a check
-  that fails or could not be read, the item stays the mod's.
-- **a-sweep-ring-clears-on-the-sweeps-kept.** The live sweep writes `--by sweep` on each reading. When every ring of an
-  outage came from the live sweep, the sweep's `kept` since the newest ring is the clear reading the lane reads
-  (`alarm_facts`), and the lane's close carries it as evidence. A ring from another writer in the same outage, not yet
-  cleared by an ops_watch note, keeps the sweep's `kept` from counting; a ring of a done item starts a new outage.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

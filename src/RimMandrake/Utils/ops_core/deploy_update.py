@@ -20,15 +20,14 @@ import ops_ledger as pc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[4]   # the checkout this code runs from
 # what the sparse deploy checkout holds: ops_core itself, rimflow's fold, and art/ for prereview.py (the "to look at"
-# gate). Files directly in a parent dir (Utils/rmpaths.py, Utils/close_evidence.py) come free. Every dir the deploy's
+# gate). Files directly in a parent dir (Utils/rmpaths.py) come free. Every dir the deploy's
 # units reach must be here: selftest_deploy_sparse_dirs.py walks their imports (PULSEDEPLOY_FIX_SPARSE_LIST_FORGOT_CONTRACTS).
 SPARSE_DIRS = ("src/RimMandrake/Utils/ops_core", "src/RimMandrake/rimflow", "src/RimMandrake/Utils/art",
                "src/RimMandrake/Utils/modcheck",    # modcheck/metrics.py: testing_metrics.py's owner-day + sheet loader
                "src/RimMandrake/Utils/northstar_driver",  # modcheck/test_site_saves.py imports its session
                "src/RimMandrake/Utils/rimdrive",    # northstar_driver/session.py and modcheck import it
                "src/RimMandrake/Utils/sim",         # sim/csuite_codex_limits.py: ops_watch.py's Codex reading
-               "src/RimMandrake/contracts",         # close_evidence.py path-loads contracts/jsonl.py; rimflow imports it
-               "src/RimMandrake/Utils/testq",       # ops_watch.py's brake reading; rimflow/dispatcher.py
+               "src/RimMandrake/contracts",         # rimflow/dispatcher.py imports it
                "src/RimMandrake/Utils/artpipe",     # art/enact.py's fill_queue
                "src/RimMandrake/Utils/systemd")     # the unit texts install_units writes (data, not imports)
 

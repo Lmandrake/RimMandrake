@@ -18,9 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(TOP, "src", "RimMandrake", "rimflow"))
-import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
+import model as _model  # noqa: E402
 WORLD = tempfile.mkdtemp(prefix="gprose_world_")
-_SM.own_world(WORLD)
+_model.EVENTS = os.path.join(WORLD, "ledger", "events.jsonl")       # a ledger and run records of its own: no live state
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(WORLD, "dispatcher")
 import guiding_prose as G  # noqa: E402
 
 FAILS = []
@@ -474,8 +475,7 @@ def t_a_brief_a_program_wrote_is_never_returned():
     check(rc == 5 and started == [] and "RETURNED BEFORE THE START" in out,
           "by program: a brief the Conductor wrote by hand is still returned (rc %s: %s)" % (rc, out))
     rf = os.path.join(os.path.dirname(HERE), "rimflow")
-    for path in ("work_bundle.py", "maturation.py", "list_dispatch.py", "red_dispatch.py", "quiet_scan.py",
-                 os.path.join("..", "Utils", "follow_through.py")):
+    for path in (os.path.join("..", "Utils", "follow_through.py"),):
         src = open(os.path.join(rf, path), encoding="utf-8").read()
         check('"--by-program"' in src, "by program: %s names its launches --by-program" % path)
 
@@ -577,27 +577,6 @@ def t_the_recheck_sees_a_dead_check():
 PLANT_BRIEF = G.PLANT
 
 
-def t_the_launch_recheck_reads_no_live_router():
-    """The planted launch starts nothing, so no account line, closed machine or router refusal is part of the recheck
-    (2026-12-08 06:41 PST: the recheck read 'account gate closed' as a dead door and left rm-guiding-prose.service failed)."""
-    import detached_helper as DH
-    import work_router as WR
-    saved = (DH.launch, DH.OWN_LAUNCH, DH.LOAD_READER, DH.HAND_ROUTER_FX, WR.router_binds_on, WR.route_start)
-    try:
-        # the stand-in router is on unless the caller's own reading says off (the recheck's stand-ins say off)
-        WR.router_binds_on = lambda fx=None, *a, **k: (bool(fx["router_binds"]()) if fx and "router_binds" in fx else True, "stand-in")
-        WR.route_start = lambda *a, **k: {"why": "stand-in: account steven gate closed (at its line)"}
-        DH.HAND_ROUTER_FX = None
-        ns = {"sys": sys, "D": DH}
-        exec(G.LAUNCH_STAND_INS, ns)          # the same stand-ins that the recheck's child process runs
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = DH.main(["launch", "--seat", "BENCH", "--item", "PLANT_A_LAUNCH_RECHECK", "--budget-usd", "0", "--brief", PLANT_BRIEF])
-        check(rc == 0 and "started" in buf.getvalue(), "recheck: a refusing router does not turn the planted launch away (exit %s: %s)" % (rc, buf.getvalue()[:200]))
-    finally:
-        DH.launch, DH.OWN_LAUNCH, DH.LOAD_READER, DH.HAND_ROUTER_FX, WR.router_binds_on, WR.route_start = saved
-
-
 def t_the_lint_is_found_in_its_home_repo():
     import time_budget
     with tempfile.TemporaryDirectory() as home:
@@ -679,7 +658,6 @@ def main():
     t_one_list_for_a_meaning_nobody_finds()
     t_an_item_exists_only_when_filed()
     t_the_recheck_sees_a_dead_check()
-    t_the_launch_recheck_reads_no_live_router()
     t_the_lint_is_found_in_its_home_repo()
     t_old_texts_are_parsed_once_for_a_landing()
     t_a_section_is_masked_once_for_its_sentences()

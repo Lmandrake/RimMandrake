@@ -157,49 +157,6 @@ def t_a_run_names_a_game_only_when_it_drives_one(X):
     _hold(X, "a", False, "walk over")
 
 
-def t_a_held_game_is_never_picked_and_game_b_takes_the_run(X):
-    import maturation_dispatch as MD
-    cfg = {"game_instances": ["a", "b"], "seat": "BENCH"}
-    go = lambda p, game="a": (True, "TAKEABLE  free")  # noqa: E731
-    _hold(X, "a", True, "his walk")
-    chk(lambda: MD.pick_game(cfg, go, "visit")[0] == "b", "pick: game a held by `pipe off game:a` -> game b")
-    _hold(X, "a", False, "walk over")
-    got = _safe(lambda: MD.pick_game(cfg, go, "visit", hold=lambda g: None), (None, []))
-    chk(lambda: got[0] == "a", "pick: no hold -> game a first, as before")
-    bad_db = os.path.join(X.top, "corrupt_control.db")
-    with open(bad_db, "w", encoding="utf-8") as fh:
-        fh.write("not a sqlite database\n")
-    with mock.patch.dict(os.environ, RM_CONTROL_DB=bad_db):
-        g, whys = _safe(lambda: MD.pick_game(cfg, go, "visit"), ("x", []))
-    chk(lambda: g is None and len(whys) == 2 and all("could not be read" in w for w in whys),
-        "pick: a control store that cannot be read holds every game (got %r, %r)" % (g, whys))
-
-
-def t_a_full_list_only_visit_waits_for_game_a_and_says_so_by_name(X):
-    import maturation_dispatch as MD
-    cfg = {"game_instances": ["a", "b"], "seat": "BENCH"}
-    go = lambda p, game="a": (True, "TAKEABLE  free")  # noqa: E731
-    chk(lambda: MD.full_list_only({"checks": ["sc_walk"], "full_list": ["sc_walk"]}) == ["sc_walk"],
-        "pick: a visit whose every check is full-list needs game a")
-    chk(lambda: MD.full_list_only({"checks": ["sc_x", "sc_walk"], "full_list": ["sc_walk"]}) == [],
-        "pick: a visit with a tier check may use game b")
-    # the checks a visit OWES decide, not every check of the table (Pyrelands visit 6, 2026-11-23: 32 of 38 owed, one of
-    # them full-list; a later visit owing sc_walk alone must wait for game a, or it runs on b and leaves it UNMEASURED)
-    chk(lambda: MD.full_list_only({"checks": ["sc_x", "sc_walk"], "to_run": ["sc_walk"], "full_list": ["sc_walk"]})
-        == ["sc_walk"], "pick: a visit that owes only full-list checks needs game a, whatever else the table holds")
-    chk(lambda: MD.full_list_only({"checks": ["sc_x", "sc_walk"], "to_run": ["sc_x", "sc_walk"],
-                                   "full_list": ["sc_walk"]}) == [],
-        "pick: a visit that owes a tier check may use game b (must stay green)")
-    chk(lambda: MD.full_list_only({"checks": ["sc_x", "sc_walk"], "to_run": [], "full_list": ["sc_walk"]}) == [],
-        "pick: a visit that owes nothing is not full-list-only (must stay green)")
-    _hold(X, "a", True, "his walk")
-    g, whys = _safe(lambda: MD.pick_game(cfg, go, "visit", only={"b": "every check needs his full list (sc_walk)"}),
-                    ("x", []))
-    chk(lambda: g is None and any("sc_walk" in w for w in whys) and any("his walk" in w for w in whys),
-        "pick: a full-list-only visit with game a held waits, and says why by name")
-    _hold(X, "a", False, "walk over")
-
-
 def t_the_askers_own_hold_is_a_hold_for_a_new_run(X):
     import driver_lock
     import host_guard
@@ -395,34 +352,6 @@ def t_a_companion_build_for_game_b_writes_only_under_game_b(X):
         and not under(ra[1], os.path.join(X.top, "instances")), "build: game a keeps Steam's BridgeTools")
 
 
-def t_the_in_game_gate_reads_the_runs_own_game(X):
-    import maturation as M
-    import companion_identity as CI
-    seen = []
-    v_was, d_was = CI.verdict, CI.describe
-    CI.verdict = lambda dll, *a, **k: seen.append(dll) or {"state": "FRESH"}
-    CI.describe = lambda v: "stand-in"
-    env_was = os.environ.pop(M.COMPANION_ENV, None)
-    try:
-        M.companion_current(game="b")
-        chk(lambda: seen and under(seen[-1], os.path.join(X.b_dir, "game", "BridgeTools")),
-            "verify: companion_current(game=b) reads b's own companion (%s)" % (seen[-1:] or ["none"])[0])
-    finally:
-        CI.verdict, CI.describe = v_was, d_was
-        if env_was is not None:
-            os.environ[M.COMPANION_ENV] = env_was
-    argv_seen = []
-    runner = lambda argv, **k: argv_seen.append(argv) or subprocess.CompletedProcess(argv, 0, "Everything in sync.", "")  # noqa: E731
-    plan_was = os.environ.pop(M.DEPLOY_PLAN_ENV, None)
-    try:
-        _safe(lambda: M.mod_deployed(REPO, "FlowWorks", runner=runner, game="b"), None)
-    finally:
-        if plan_was is not None:
-            os.environ[M.DEPLOY_PLAN_ENV] = plan_was
-    chk(lambda: argv_seen and argv_seen[-1][-2:] == ["--instance", "b"],
-        "verify: mod_deployed(game=b) plans with --instance b")
-
-
 def t_install_writes_only_under_the_named_game(X):
     import game_instance as GI
     os.environ["RM_INSTANCES_ROOT"] = os.path.join(X.top, "inst2")
@@ -581,8 +510,6 @@ def main():
         driver_lock.acquire(X.lock, "CONDUCTOR", "his walk", driver_lock.my_identity())
         for t in (t_a_game_hold_is_a_scope_that_refuses_runs_on_that_game_only,
                   t_a_run_names_a_game_only_when_it_drives_one,
-                  t_a_held_game_is_never_picked_and_game_b_takes_the_run,
-                  t_a_full_list_only_visit_waits_for_game_a_and_says_so_by_name,
                   t_the_askers_own_hold_is_a_hold_for_a_new_run,
                   t_leftovers_never_offers_a_held_game,
                   t_stop_of_a_held_game_refuses_unless_despite_hold,
@@ -590,7 +517,6 @@ def main():
                   t_a_deploy_for_game_b_writes_only_under_game_b,
                   t_a_deploy_into_a_held_game_refuses_and_writes_nothing,
                   t_a_companion_build_for_game_b_writes_only_under_game_b,
-                  t_the_in_game_gate_reads_the_runs_own_game,
                   t_install_writes_only_under_the_named_game,
                   t_a_named_games_list_swap_is_its_own,
                   t_game_bs_brief_names_its_own_install_and_its_unmeasured_full_list_checks,

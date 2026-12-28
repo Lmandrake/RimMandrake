@@ -111,11 +111,6 @@ def parse(snapshot_text, acts_text):
     # both come from the owner rows of one read; a timed owner row past its `until` leaves `owner_holds` alone
     if not isinstance(owner, dict) or not set(owner) <= {h["mod"] for h in holds}:
         raise CopyRefused("the copy's owner holds disagree with its setting owner_holds.mods")
-    adv = doc.get("advancing")
-    if not isinstance(adv, list) or not all(isinstance(m, str) and m for m in adv):
-        raise CopyRefused("the copy's advancing list is missing or malformed")
-    if not isinstance(settings.get("mod_pipeline.advancing"), list):
-        raise CopyRefused("the copy's setting mod_pipeline.advancing is missing")
     rows = switch_rows(doc)
     owner_rows = {r["scope"][4:] for r in rows if r["scope"].startswith("mod:") and r["layer"] == "owner"}
     if not set(owner) <= owner_rows:
@@ -132,7 +127,7 @@ def live(row, now):
 def view(doc, now=None):
     """-> what binds a starter of work, read from a parsed copy at `now` (default: this clock):
     held_mods (every mod with a live switch of any layer: owner holds and `./pipe off <Mod>`), owner_holds, stops
-    (live `all` switches), off (every other live switch scope), advancing, rev, exported_at, last_act_at."""
+    (live `all` switches), off (every other live switch scope), rev, exported_at, last_act_at."""
     now = time.time() if now is None else now
     rows = [r for r in switch_rows(doc) if live(r, now)]
     return {
@@ -143,7 +138,6 @@ def view(doc, now=None):
         "owner_holds": sorted(doc["owner_holds"]),
         "stops": [r for r in rows if r["scope"] == "all"],
         "off": sorted({r["scope"] for r in rows if r["scope"] != "all" and not r["scope"].startswith("mod:")}),
-        "advancing": list(doc["advancing"]),
     }
 
 
@@ -179,9 +173,9 @@ def read_commit(commit, repo=REPO):
 
 def line(v):
     stops = ", ".join("%s (%s layer, act %s)" % (s["scope"], s["layer"], s.get("act")) for s in v["stops"]) or "none"
-    return ("COPY rev %d exported %s: held=%s; stops=%s; advancing=%s"
+    return ("COPY rev %d exported %s: held=%s; stops=%s"
             % (v["rev"], time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(v["exported_at"])),
-               ",".join(v["held_mods"]) or "none", stops, ",".join(v["advancing"]) or "none"))
+               ",".join(v["held_mods"]) or "none", stops))
 
 
 def main(argv=None):

@@ -1,7 +1,7 @@
 """The Claude reader of a fix: the third equal of the Codex and Gemini readers of fresh_read_beside.py, asked last.
 
 Page: design/specs/2026-12-01-fresh-read-beside-run/boundary.md (§when-codex-and-gemini-cannot-look-claude-reads,
-§the-claude-reader-keeps-the-read-blind, §the-claude-reader-runs-on-the-machine-the-router-names,
+§the-claude-reader-keeps-the-read-blind,
 §the-claude-repair-resumes-the-claude-session). Item RIMMANDRAKE_ADD_CLAUDE_AS_THE_THIRD_FRESH_READER_SO_A. The packet, the
 sealed record, the repair prompt, the maker stamp and the flag checks are the ones of fresh_read_beside.py; this module only
 runs `claude -p` (the Claude Code CLI, never an HTTP API).
@@ -9,9 +9,7 @@ runs `claude -p` (the Claude Code CLI, never an HTTP API).
     read_with_claude(store, packet)          -> (session id, verdict dict): one blind, tool-free turn, in an empty room
     repair_with_claude(root, store, records) -> Withdrawn | Repaired: the same session, with tools, in the clone
 
-Where it runs: on the machine the work router names. That is this machine, or the other one through `judge_remote.py` (the
-empty room and the packet on stdin go over ssh; the session's transcript comes back here, so the repair resumes it here). The
-account is the one the machine is signed in with (the router names it from the account plan); this code names none.
+It runs on this machine, on the account that the machine is signed in with; this code names none.
 """
 import json
 import os
@@ -56,11 +54,6 @@ def claude_exe():
     return DH.claude_routed()
 
 
-def local_machine():
-    """-> the work router's name of this machine."""
-    return judge._local_machine()
-
-
 def launch_model(model):
     import role_launch as RL
     return RL.launch_model(model)
@@ -103,11 +96,10 @@ def parse_reply(result, who="Claude reader"):
     return session, answer
 
 
-def read_with_claude(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run, machine=None):
+def read_with_claude(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run):
     """One blind turn on Claude. No tool at all (the packet is the whole input, on stdin), an empty room, a new session, no
     project or user settings, no MCP server, no memory and no git instructions, and the clean environment of the judges. The
-    maker's variables never reach the call. `machine`: the router's machine; when it is not this one the call goes through
-    judge_remote.py, which carries the room, runs claude there and carries the transcript back."""
+    maker's variables never reach the call."""
     model = model or reader_model()
     prompt = ((brief or beside.BRIEF) + "\nRead the following snapshot. Return only the JSON verdict requested in your brief.\n"
               + json.dumps(packet))
@@ -120,15 +112,9 @@ def read_with_claude(store, packet, *, brief=None, name=None, model=None, runner
             *effort_args(model)]
     store = Path(store)
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
+    who = "Claude reader (claude)"
     with tempfile.TemporaryDirectory(prefix="claude-room-", dir=str(store)) as room:
-        if machine and machine != local_machine():
-            argv[0] = "claude"        # the other machine's own claude, on its login PATH
-            call = [sys.executable, os.path.join(HERE, "judge_remote.py"), "--machine", machine, "--room", room,
-                    "--store", str(store), "--kind", "fresh_read", "--", *argv]
-            who = "Claude reader (claude over judge_remote to %s)" % machine
-        else:
-            call, who = argv, "Claude reader (claude)"
-        result = run_claude(runner, call, who, cwd=room, env=env, input=prompt, capture_output=True, text=True,
+        result = run_claude(runner, argv, who, cwd=room, env=env, input=prompt, capture_output=True, text=True,
                             timeout=time_budget.JUDGE_S)
     session, answer = parse_reply(result, who)
     return session, gemini.verdict_of(answer, "the Claude reader")

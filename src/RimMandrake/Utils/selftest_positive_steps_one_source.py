@@ -15,8 +15,7 @@ SOURCE = os.path.join(".claude", "rm_positive_steps.md")
 FILES = [os.path.join("src", "RimMandrake", "rimflow", "roles", "builder.md"),     # the one builder role
          os.path.join(".claude", "agents", "rm-builder.md"),
          os.path.join(".claude", "agents", "rm-fixer.md")]
-PY = [("maturation.HOW_A_BAR_HOLDS", "maturation", "HOW_A_BAR_HOLDS"),
-      ("testpilot_route.HOLDS_LINES", "testpilot_route", "HOLDS_LINES")]
+PY = [("testpilot_route.HOLDS_LINES", "testpilot_route", "HOLDS_LINES")]
 FAILS = []
 
 

@@ -31,11 +31,6 @@ def _rimflow():
     return cli.build_parser()
 
 
-def _maturation():
-    import maturation
-    return maturation.build_parser()
-
-
 def _lessons():
     import lessons
     return lessons.build_parser()
@@ -58,7 +53,6 @@ def _redgreen():
 
 # tool -> (the command as a run types it, its parser)
 TOOLS = {"rimflow": ("python3 src/RimMandrake/rimflow/cli.py", _rimflow),
-         "maturation": ("python3 src/RimMandrake/rimflow/maturation.py", _maturation),
          "lessons": ("python3 src/RimMandrake/Utils/lessons.py", _lessons),
          "publish": ("./publish", _publish),
          "finish": ("python3 src/RimMandrake/Utils/finish.py", _finish),
@@ -86,8 +80,6 @@ SPEC = (
      {"id": "<NEW ITEM: RIMMANDRAKE_<VERB>_<INTENTION>_<TWIST>>"},
      [("--for", SEAT), ("--title", "<title>"), ("--caused-by", IT),
       ("--effect", "<outcome check that fails now; none exists: drop --effect>"), ("--seat", SEAT), ("--why", "<your reason>"), ("--publish", None)]),
-    ("maturation", "red-seen", "record that a deciding test was seen red on a planted fault",
-     {"mod": "<Mod>", "test": "<test id>"}, [("--patch", "<the planted fault's patch>")]),
     ("redgreen", None, "see a test red on the parent commit, green on your work and red on a planted fault, in one call "
      "(put the test's own command words after --)", {"command": "<the test command>"},
      [("--fault", "<path of the planted fault's patch>")]),

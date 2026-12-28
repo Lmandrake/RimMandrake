@@ -69,7 +69,6 @@ _NON_HOLD_STOP_COMMANDS = (
     "agy_status_tap.sh",
     "run_end_wake.py",
     "conductor_goodbye.py",
-    "role_result_before_stop.py",
     "handoff_restart.py",
 )
 

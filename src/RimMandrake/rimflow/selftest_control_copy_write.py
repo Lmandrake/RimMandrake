@@ -49,8 +49,7 @@ def t_a_copy_machine_refuses_a_shared_scope_write():
     try:
         before = acts()
         for argv in (("on", "Graffiti", "--why", "lift it"), ("off", "Graffiti", "--why", "x"),
-                     ("grant", "Graffiti", "look", "1", "--why", "x"), ("void", "run1", "--why", "x"),
-                     ("queue", "top", "Graffiti", "--why", "x"), ("model", "Graffiti", "opus", "--why", "x")):
+                     ("void", "run1", "--why", "x"), ("model", "Graffiti", "opus", "--why", "x")):
             code, out = pipe(*argv)
             check(code == C.REFUSED and "archmagi-wsl" in out and "./pipe " + argv[0] in out and "REFUSED" in out,
                   "pipe %s on a copy machine refuses and names the ssh command" % argv[0], (code, out))
@@ -80,8 +79,6 @@ def t_a_copy_machine_keeps_its_own_scopes_and_reads():
               "a unit: stop succeeds and records one local off act for that unit", (code, out, before, after))
         code, out = pipe("model")
         check("archmagi-wsl" not in out, "a read (pipe model listing) is not refused", out)
-        code, out = pipe("queue", "list")
-        check("archmagi-wsl" not in out, "pipe queue list is not refused", out)
     finally:
         os.environ.pop("RM_CONTROL_SNAPSHOT", None)
 

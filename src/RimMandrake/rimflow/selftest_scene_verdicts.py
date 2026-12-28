@@ -200,7 +200,7 @@ def t_a_serious_unresolved_opens_a_hunt_notice():
     again = v(B, run(LK.UNRESOLVED, symptom="lifted out"), run(LK.UNRESOLVED, symptom="lifted out"))
     n = s["hunts"][0] if s["hunts"] else {}
     return (len(s["hunts"]) == 1 and all(n.get(k) == parts[k] for k in SV.HUNT_PARTS) and n["missing"] == []
-            and n["text"].startswith("FOR THE CONDUCTOR:") and "hunt_open.py" in n["command"][1] and quiet["hunts"] == []
+            and n["text"].startswith("FOR THE CONDUCTOR:") and quiet["hunts"] == []
             and len(again["hunts"]) == 1 and set(again["hunts"][0]["missing"]) == set(SV.HUNT_PARTS)), (s, quiet, again)
 
 
@@ -243,31 +243,6 @@ def t_a_line_without_identity_is_refused():
     except SV.Refused:
         twice = True
     return refused and twice and len(SV.read(r, MOD)[0]) == 1, SV.read(r, MOD)
-
-
-def t_exit_holds_a_pass_the_ledger_refuses():
-    """The Stage 6 exit (maturation.read_ingame_exit) counts c1 `pass` from its visit rows; a tuned run in the ledger
-    takes that pass away, an UNRESOLVED run holds it, a clean SUCCESS leaves it, and a check with no ledger line is not
-    touched."""
-    import selftest_wrong_check_fixed_in_sitting as S
-    M = S.M
-    M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}}
-    out = {}
-    for name, lines in (("clean", [run(LK.SUCCESS, build=S.SHA)]),
-                        ("tuned", [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")]),
-                        ("tainted", [run(LK.SUCCESS, build=S.SHA, tainted=True)]),
-                        ("held", [run(LK.UNRESOLVED, build=S.SHA), run(LK.SUCCESS, build=S.SHA)]),
-                        ("none", None)):
-        N[0] += 1
-        r = S.visit("sv%d" % N[0], S.ALL_PASS)
-        if lines is not None:
-            S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines(lines))
-        ex = M.read_ingame_exit(r, S.MOD, 1)
-        out[name] = (ex["state"], ex["lines"]["c1"]["count"], ex["lines"]["c2"]["count"])
-    return (out["clean"] == out["none"] == ("met", "pass", "pass") and out["tuned"][:2] == ("not_met", "spoiled")
-            and out["tainted"][:2] == ("not_met", "spoiled") and out["held"][:2] == ("not_met", "unresolved")
-            and all(o[2] == "pass" for o in out.values())), out
-
 
 
 def t_exit_reads_the_scene_its_command_runs():
@@ -321,101 +296,6 @@ def t_a_claimed_overlay_counts_for_its_own_check():
     refused = (other, prefix, rehashed, unclaimed, explored, planted, plain)
     return (own["verdict"] == "PASS" and named["verdict"] == "PASS" and all(x["state"] == SV.ZERO for x in refused)
             and "claims overlay all_off" in plain["runs"][0]["reads"]), (own, named) + refused
-
-
-def t_exit_reads_a_repaired_scene_at_its_repair_commit():
-    """A check whose last row reruns a repaired scene (the row's `repair` names its commit; the row keeps the deployed
-    build's mod_sha) reads its ledger at the repair commit: the rerun on the repaired scene counts, and the run the repair
-    made wrong (an APPARATUS FAULT on the old scene) reads OTHER BUILD. Ignition visit 3, 2026-12-05: sc_breathing's rerun
-    at bc6367fed8d read OTHER BUILD against the rows' mod_sha d51d4b67e6e, so the exit read NO VALID RUN."""
-    import selftest_wrong_check_fixed_in_sitting as S
-    M = S.M
-    real = M.BM.RR.relate
-    real_summary = SV.summary
-    summaries = {}
-
-    def relate(root, mod, tests, last, new=None, **k):  # a change between two commits touches the scene, as a repair does
-        return {"rows": {t: {"state": "untouched" if (last.get(t) or {}).get("mod_sha") == new else "touched"}
-                         for t in tests}}
-
-    def record_summary(*args, **kwargs):
-        result = real_summary(*args, **kwargs)
-        summaries[kwargs["check"]] = result
-        return result
-
-    M.BM.RR.relate = relate
-    SV.summary = record_summary
-    out = {}
-    try:
-        for name, rows, lines in (
-                ("repaired", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
-                 [run(LK.APPARATUS, build=S.SHA), run(LK.SUCCESS, build="ced1234abc")]),
-                ("plain", S.ALL_PASS, [run(LK.SUCCESS, build=S.SHA)]),
-                ("only the old run", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
-                 [run(LK.APPARATUS, build=S.SHA)])):
-            N[0] += 1
-            r = S.visit("svr%d" % N[0], rows)
-            S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines([dict(x, scene="c1") for x in lines]))
-            summaries.clear()
-            ex = M.read_ingame_exit(r, S.MOD, 1)
-            ledger = summaries["c1"]
-            reads = {row["run"]: row["reads"] for row in ledger["runs"]}
-            out[name] = (ex["state"], ex["lines"]["c1"]["count"], ledger["counted"], [reads[x["run"]] for x in lines])
-    finally:
-        SV.summary = real_summary
-        M.BM.RR.relate = real
-    repaired = out["repaired"]
-    return (repaired[:3] == ("met", "pass", 1) and repaired[3][0].startswith("OTHER BUILD ")
-            and repaired[3][1] == LK.SUCCESS and out["plain"][:2] == ("met", "pass")
-            and out["only the old run"][:2] == ("not_met", "spoiled")), out
-
-
-def t_visit_plan_reowes_a_check_the_ledger_refuses():
-    """The next visit's check list (maturation.ingame_to_run) agrees with read_ingame_exit on the scene verdict ledger:
-    a check whose earlier PASS is refused by scene_verdicts.exit_veto goes into to_run (with the ledger's refusal as
-    its reason), not counted. A clean ledger PASS, a check with no ledger line, a Conductor-asserted check, and a
-    repaired check whose rerun at its repair commit reads PASS stay in counted."""
-    import selftest_wrong_check_fixed_in_sitting as S
-    M = S.M
-    real_relate = M.BM.RR.relate
-
-    def relate(root, mod, tests, last, new=None, **k):
-        def state(t):
-            old = (last.get(t) or {}).get("mod_sha")
-            return "touched" if new is not None and old != new and "ced1234abc" in (old, new) else "untouched"
-        return {"rows": {t: {"state": state(t)} for t in tests}}
-
-    M.BM.RR.relate = relate
-    out = {}
-    try:
-        for name, rows, lines in (
-                ("clean", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA)]),
-                ("tuned", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")]),
-                ("tainted", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA, tainted=True)]),
-                ("held", [S.row("c1"), S.row("c2"), S.row("c3")], [run(LK.UNRESOLVED, build=S.SHA), run(LK.SUCCESS, build=S.SHA)]),
-                ("none", [S.row("c1"), S.row("c2"), S.row("c3")], None),
-                ("asserted", [dict(S.row("c1"), asserted={"by": M.CA.BY, "at": "2026-12-13T00:00:00Z", "why": "test"}),
-                              S.row("c2"), S.row("c3")], [run(LK.SUCCESS, build=S.SHA, overlay="tune:FlowRate=3")]),
-                ("repaired", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
-                 [run(LK.MOD_FAILURE, build=S.SHA), run(LK.SUCCESS, build="ced1234abc")]),
-                ("repaired old only", S.repaired("c1", "SITE", commit="ced1234abc") + [S.row("c2"), S.row("c3")],
-                 [run(LK.SUCCESS, build=S.SHA)])):
-            N[0] += 1
-            r = S.visit("svp%d" % N[0], rows)
-            if lines is not None:
-                S.put(r, "design/concepts/%s/%s" % (S.MOD, SV.FILE), S.lines(lines))
-            why = {}
-            to_run, counted = M.ingame_to_run(r, S.MOD, 2, S.TT6, reasons=why)
-            out[name] = (to_run, counted, why.get("c1", ""))
-    finally:
-        M.BM.RR.relate = real_relate
-    return (out["clean"][:2] == out["none"][:2] == out["asserted"][:2] == out["repaired"][:2] == ([], ["c1", "c2", "c3"])
-            and out["tuned"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads ZERO" in out["tuned"][2]
-            and out["tainted"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads ZERO" in out["tainted"][2]
-            and out["held"][:2] == (["c1"], ["c2", "c3"]) and "scene verdict ledger reads HELD" in out["held"][2]
-            and out["repaired old only"][:2] == (["c1"], ["c2", "c3"])
-            and "scene verdict ledger reads ZERO" in out["repaired old only"][2]), out
-
 
 
 def t_exit_gives_one_hunt_notice_per_run():
@@ -525,9 +405,7 @@ def main(argv):
              t_the_taint_mark_counts_for_nothing, t_an_uncompared_arm_counts_for_nothing,
              t_a_proof_build_or_a_map_the_bar_refuses_counts_for_nothing, t_an_untouched_change_keeps_the_verdict,
              t_a_serious_unresolved_opens_a_hunt_notice, t_zero_none_could_not_look_and_failed_are_four_answers,
-             t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_holds_a_pass_the_ledger_refuses,
-             t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check,
-             t_exit_reads_a_repaired_scene_at_its_repair_commit, t_visit_plan_reowes_a_check_the_ledger_refuses,
+             t_a_rejudged_run_shows_both_outcomes, t_a_line_without_identity_is_refused, t_exit_reads_the_scene_its_command_runs, t_a_claimed_overlay_counts_for_its_own_check,
              t_exit_gives_one_hunt_notice_per_run]
     names = {a.replace("-", "_") for a in argv}
     tests = [t for t in TESTS if not names or t.__name__[2:] in names]

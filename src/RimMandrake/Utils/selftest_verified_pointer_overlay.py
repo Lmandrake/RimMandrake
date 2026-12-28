@@ -212,91 +212,6 @@ def t_verified_pointer_show_names_overlaid_paths():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def t_stale_clone_names_sync_cause():
-    """The tick's stale_clone line (in needs_conductor and the mod row why) names the import mismatch / sync refusal
-    as its cause, and stays clean when clone_sync is absent."""
-    import maturation_dispatch as MD
-    clone = {"measured": True, "behind": 5, "ahead": 0, "behind_min": 36.2, "level_pac": "2:50 PM"}
-    mismatch = (
-        "sync: REFUSED: overlay files do not import together (1 mismatch(es)): "
-        "src/RimMandrake/rimflow/fresh_read_gemini.py -> src/RimMandrake/rimflow/fresh_read_beside.py: "
-        "cannot import name 'finish_repair'"
-    )
-    fn = getattr(MD, "stale_clone_line", None)
-    ok(callable(fn), "maturation_dispatch.stale_clone_line exists")
-    if callable(fn):
-        line = fn(clone, mismatch)
-        ok(line.startswith("stale_clone:") and "overlay files do not import together" in line
-           and "fresh_read_gemini.py" in line and "fresh_read_beside.py" in line,
-           "stale_clone_line names the import mismatch as its cause: %s" % line)
-        plain = fn(clone, None)
-        ok(plain.startswith("stale_clone:") and "cause:" not in plain,
-           "stale_clone_line omits cause clause when clone_sync is absent: %s" % plain)
-
-    # Full tick() check: both needs_conductor's stale_clone line and FlowWorks's stale_clone why carry the mismatch.
-    tmp = tempfile.mkdtemp(prefix="vp_stale_tick_")
-    try:
-        import control as C
-        sd = os.path.join(tmp, "state")
-        clog = os.path.join(tmp, "conductor.log")
-        cdb = os.path.join(tmp, "control.db")
-        os.makedirs(sd, exist_ok=True)
-        C.init(cdb)
-        clock = 1796858000.0
-        with open(os.path.join(sd, "state.json"), "w", encoding="utf-8") as fh:
-            json.dump({"clone": {"behind_since": clock - 600}}, fh)
-        cfg = {
-            "enabled": True, "advancing": ["FlowWorks"], "max_live": 2,
-            "idle_alarm_min": 60, "settle_s": 180, "stalled_min": 10,
-            "cap_tokens": 15000000, "stage_ceiling_tokens": 30000000,
-            "blind_cap_tokens": 20000000, "ingame_cap_tokens": 30000000,
-            "steward_cap_tokens": 8000000, "fix_cap_tokens": 10000000,
-            "blind_auto_cycles_per_visit": 3, "ingame_auto_runs_per_visit": 1,
-            "steward_max_per_version": 12, "build_batch_bars": 6, "launch_tries": 3,
-            "model": "sonnet", "seat": "BENCH",
-        }
-        fx = {
-            "autonomy": False,
-            "convergence": lambda r, rd: rd,
-            "conductor_log": clog,
-            "rescue": {"conductor_log": clog},
-            "shortfall": {"conductor_log": clog},
-            "account": lambda: (True, "test KEEP"),
-            "known": lambda: set(),
-            "clone": lambda: (5, 0),
-            "clone_head": lambda: "a" * 40,
-            "sync_clone": lambda: mismatch,
-            "holds": lambda r: {},
-            "pause": lambda n: {},
-            "facts": lambda: {"FlowWorks": {"stage": "3", "klass": "build", "live_units": [],
-                                            "last_end": None, "stage_runs": {}, "run_tokens": {}}},
-            "record_spend": lambda r, f: "ok",
-            "ledger_runs": lambda r, s, f, n: "ok",
-        }
-        env = {
-            "RM_MATURATION_DISPATCH_DIR": sd,
-            "RM_CONDUCTOR_LOG": clog,
-            "RM_CONTROL_DB": cdb,
-            "RM_OPS_WATCH_DIR": os.path.join(tmp, "ops_watch"),
-            "RM_UNDER_SELFTEST": "1",
-        }
-        with mock.patch.dict(os.environ, env), \
-                mock.patch.object(MD, "decide", lambda *a, **kw: (
-                    [{"mod": "FlowWorks", "klass": "build", "stage": "3", "decision": "launch", "why": "ready"}],
-                    ["FlowWorks"],
-                )):
-            rd = MD.tick(tmp, cfg, True, fx=fx, now=clock, page=False)
-        nc = [x for x in rd.get("needs_conductor") or [] if x.startswith("stale_clone")]
-        ok(len(nc) == 1 and "overlay files do not import together" in nc[0]
-           and "fresh_read_gemini.py" in nc[0],
-           "tick needs_conductor stale_clone line names the import mismatch: %r" % (nc,))
-        fw = (rd.get("mods") or {}).get("FlowWorks") or {}
-        ok(fw.get("decision") == "stale_clone" and "overlay files do not import together" in (fw.get("why") or ""),
-           "tick mod row stale_clone why names the import mismatch: %r" % (fw,))
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-
-
 def t_park_hand_batches_tree_reads():
     """Steady overlays need no tree reads; new hand bytes are parked and restored with bounded reads."""
     with tempfile.TemporaryDirectory(prefix="vp_park_batch_") as tmp:
@@ -619,7 +534,6 @@ def main():
     t_park_hand_batches_tree_reads()
     t_new_file_held_out_of_overlay()
     t_verified_pointer_show_names_overlaid_paths()
-    t_stale_clone_names_sync_cause()
     print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 

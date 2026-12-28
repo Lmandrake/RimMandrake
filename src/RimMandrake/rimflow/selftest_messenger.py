@@ -175,13 +175,13 @@ def t_messenger_open_shows_it():
         return rc, text, r.calls
 
     # a known page name, from the code that owns its path; any letter case
-    rc, text, calls = one("maturation", exists=lambda p: True)
+    rc, text, calls = one("fleet", exists=lambda p: True)
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
-    win = "D:\\ClaudeWork\\rimmandrake\\conductor\\MATURATION_NOW.md"
+    win = "D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md"
     check(rc == 0 and sc is not None and _ps_quoted("C:\\Program Files\\Typora\\Typora.exe") in sc
           and _ps_quoted('"%s"' % win) in sc
           and "Start-Process" in sc and text.startswith("READ AT 2026-12-03 10:15:00 PST") and win in text,
-          "messenger-open-shows-it (maturation opens MATURATION_NOW.md in Typora)", (rc, text, sc))
+          "messenger-open-shows-it (fleet opens FLEET_NOW.md in Typora)", (rc, text, sc))
     rc, text, calls = one("FLEET", exists=lambda p: True)
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
     check(rc == 0 and sc is not None and "D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md" in sc and M.TYPORA in sc,
@@ -196,10 +196,10 @@ def t_messenger_open_shows_it():
     p = os.path.join(d, "page one.md")
     # a Windows path: read as its /mnt form, opened by its Windows form
     seen = []
-    rc, text, calls = one("D:/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md",
+    rc, text, calls = one("D:/ClaudeWork/augur/dashboard/FLEET_NOW.md",
                           exists=lambda q: seen.append(q) or True)
     sc = _ps_script(calls[0]) if len(calls) == 1 else None
-    check(rc == 0 and seen and seen[0] == "/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md"
+    check(rc == 0 and seen and seen[0] == "/mnt/d/ClaudeWork/augur/dashboard/FLEET_NOW.md"
           and sc is not None and win in sc,
           "messenger-open-shows-it (a Windows path)", (seen, sc))
     # a path relative to the clone of messenger.py
@@ -265,7 +265,7 @@ def t_messenger_open_shows_it():
     # the command line
     r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open"],
                         capture_output=True, text=True, env=dict(os.environ), timeout=60)
-    check(r3.returncode == M.REFUSED and "maturation" in r3.stdout,
+    check(r3.returncode == M.REFUSED and "fleet" in r3.stdout,
           "messenger-open-shows-it (open with no target is refused and names the pages)", r3.stdout)
 
 
@@ -300,9 +300,9 @@ def t_messenger_open_names_from_their_owners():
     finally:
         delegated_digest.OUT_DIR = old
     src = open(os.path.join(HERE, "messenger.py"), encoding="utf-8").read()
-    check(not any(w in src for w in ("MATURATION_NOW", "FLEET_NOW", "conductor/log.md", "delegated_digest_2")),
+    check(not any(w in src for w in ("CODEBASE_NOW", "FLEET_NOW", "conductor/log.md", "delegated_digest_2")),
           "messenger-open-names-from-their-owners (messenger.py writes no path of a name)")
-    check(all(k in M.PAGES for k in ("maturation", "fleet", "digest", "log")),
+    check(all(k in M.PAGES for k in ("codebase", "fleet", "digest", "log")),
           "messenger-open-names-from-their-owners (the four names of the brief)", sorted(M.PAGES))
 
 
@@ -315,7 +315,7 @@ def t_messenger_open_could_not_find():
         r = Runner()
         rc, text = M.open_target(target, run=r)
         check(rc == 1 and r.calls == [] and text.startswith("READ AT 2026-12-03 10:15:00 PST")
-              and "COULD NOT FIND" in text and all(k in text for k in ("maturation", "fleet", "digest", "log"))
+              and "COULD NOT FIND" in text and all(k in text for k in ("codebase", "fleet", "digest", "log"))
               and (target in text or M.to_wsl(target) in text),
               "messenger-open-could-not-find (%s)" % target, text)
     r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open", "/mnt/d/no/such/x.md"],
@@ -370,9 +370,9 @@ def t_messenger_guard_allows_only_its_tool():
     check(g("Bash", ok_cmd)[0], "messenger-guard-allows-only-its-tool (its own call)")
     check(g("Bash", "python3 %s door --said 'stop; now && then'" % me)[0],
           "messenger-guard-allows-only-its-tool (his words may hold any text, quoted)")
-    check(g("Bash", "python3 %s open maturation" % me)[0] and g("Bash", "python3 %s open 'D:\\x (y)\\a b.md'" % me)[0],
+    check(g("Bash", "python3 %s open fleet" % me)[0] and g("Bash", "python3 %s open 'D:\\x (y)\\a b.md'" % me)[0],
           "messenger-guard-allows-only-its-tool (its open verb, a path in single quotes)")
-    for bad in ("python3 %s open maturation; calc.exe" % me, "python3 %s open maturation && explorer.exe" % me,
+    for bad in ("python3 %s open fleet; calc.exe" % me, "python3 %s open fleet && explorer.exe" % me,
                 "powershell.exe Start-Process notepad.exe", "/mnt/c/Program\\ Files/Typora/Typora.exe x.md",
                 "ls -la", ok_cmd + "; rm -rf /", ok_cmd + " && ./pipe on all", "python3 /tmp/messenger.py status games",
                 "python3 %s status games > /tmp/x" % me, "bash -c '%s'" % ok_cmd, "python3 %s $(whoami)" % me):

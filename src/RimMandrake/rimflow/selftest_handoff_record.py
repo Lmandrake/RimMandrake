@@ -20,10 +20,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import handoff_record as H  # noqa: E402
 
-TABLE = H.load_routes()
+SHIPPED = H.load_routes()
 T0 = dt.datetime(2026, 12, 7, 10, 0, tzinfo=dt.timezone.utc)
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="selftest_handoff_record_")
+# The tests of the journal need a receiver that is a program with an inbox. The shipped table sends a run that ended short
+# to the Conductor, so this fixture table sends it to `list_dispatch`, a name that no live program holds.
+TABLE = copy.deepcopy(SHIPPED)
+TABLE["receivers"].append("list_dispatch")
+for _r in TABLE["rows"]:
+    if _r["id"].startswith("fix-unknown") or _r["id"] in ("no-check", "close-refused-first", "independent", "killed-system", "killed-by-stop"):
+        _r["to"] = "list_dispatch"
+    if _r["id"] == "killed-by-stop":
+        _r["limit_h"] = None
+H.ROUTES = os.path.join(TMP, "handoff_routes.json")
+with open(H.ROUTES, "w", encoding="utf-8") as _f:
+    json.dump(TABLE, _f)
 
 
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor_log.md")   # the bridge's lines, never the real log
@@ -298,46 +310,46 @@ def t_every_reason_in_the_list_has_a_row():
 
 
 def t_the_table_is_whole():
-    ids = [r["id"] for r in TABLE["rows"]]
+    ids = [r["id"] for r in SHIPPED["rows"]]
     assert len(ids) == len(set(ids)), "two rows share an id"
-    for r in TABLE["rows"]:
-        assert r["to"] in TABLE["receivers"] + [H.WRITER_ITSELF], "row %s sends to %r, not a receiver" % (r["id"], r["to"])
+    for r in SHIPPED["rows"]:
+        assert r["to"] in SHIPPED["receivers"] + [H.WRITER_ITSELF], "row %s sends to %r, not a receiver" % (r["id"], r["to"])
         for k in r["match"].get("kind", []):
-            assert k in TABLE["kinds"], "row %s names kind %r that is not in the kind list" % (r["id"], k)
+            assert k in SHIPPED["kinds"], "row %s names kind %r that is not in the kind list" % (r["id"], k)
         for k in r["match"].get("reason", []):
-            assert k in TABLE["reasons"], "row %s names reason %r that is not in the reason list" % (r["id"], k)
+            assert k in SHIPPED["reasons"], "row %s names reason %r that is not in the reason list" % (r["id"], k)
         for k in r["match"].get("writer", []):
-            assert k in TABLE["writers"], "row %s names writer %r that is not in the writer list" % (r["id"], k)
-    assert all(v in ("shadow", "live") for v in TABLE["writers"].values())
+            assert k in SHIPPED["writers"], "row %s names writer %r that is not in the writer list" % (r["id"], k)
+    assert all(v in ("shadow", "live") for v in SHIPPED["writers"].values())
 
 
 def t_each_example_of_section_3_routes_as_written():
     # (record, to) - the twenty examples of design.md §3, with the fields the page gives them
     ex = [
-        (dict(writer="work_bundle", kind="bundle refused or stopped", outcome="refused", reason="fix-unknown"), "list_dispatch"),
+        (dict(writer="work_bundle", kind="bundle refused or stopped", outcome="refused", reason="fix-unknown"), "Conductor"),
         (dict(writer="detached_helper", kind="clone kept, not returned", outcome="failed", reason="clone-kept",
               about="clone:/c/T"), "detached_helper"),
         (dict(writer="detached_helper", kind="run ended: killed by a pipe stop", outcome="failed",
-              reason="killed-by-stop"), "list_dispatch"),
+              reason="killed-by-stop"), "nobody"),
         (dict(writer="list_dispatch", kind="shape run ended, still no check and no route", outcome="failed",
-              reason="fix-unknown"), "list_dispatch"),
+              reason="fix-unknown"), "Conductor"),
         (dict(writer="detached_helper", kind="run ended: outcome unknown (no exit read)", outcome="failed",
               reason="no-result"), "run_end_class"),
         (dict(writer="list_effect", kind="check holds, close refused: nothing to publish (already closed)",
               outcome="refused", reason="already-closed", ticket_state="done"), "nobody"),
         (dict(writer="list_dispatch", kind="run ended with no LEFT OPEN note, check fails", outcome="failed",
-              reason="fix-unknown"), "list_dispatch"),
+              reason="fix-unknown"), "Conductor"),
         (dict(writer="whole_jobs", kind="job ended: done", outcome="done", reason=None), "nobody"),
         (dict(writer="list_effect", kind="check holds, close refused: owed criterion", outcome="refused",
-              reason="close-refused"), "list_dispatch"),
+              reason="close-refused"), "nobody"),
         (dict(writer="list_dispatch", kind="work runs ended, check still fails", outcome="failed",
-              reason="fix-unknown", **{"try": 2}), "list_dispatch"),
+              reason="fix-unknown", **{"try": 2}), "Conductor"),
         (dict(writer="list_dispatch", kind="no outcome check and no route", outcome="refused",
-              reason="launch-failed"), "work_router"),
+              reason="launch-failed"), "Conductor"),
         (dict(writer="list_dispatch", kind="close-fix run ended, close still refused (guard)", outcome="refused",
               reason="close-refused"), "Conductor"),
         (dict(writer="detached_helper", kind="run ended: killed, cause unknown, no result", outcome="failed",
-              reason="killed-system"), "list_dispatch"),
+              reason="killed-system"), "Conductor"),
         (dict(writer="maturation_dispatch", kind="a run long on one check", outcome="alarm", reason=None), "Conductor"),
         (dict(writer="incident", ticket=None, about="incident:work_belt-20261122081203",
               kind="incident unacked: disk.pool or seat dirt", outcome="alarm", reason="unacked"), "Operations"),
@@ -346,7 +358,7 @@ def t_each_example_of_section_3_routes_as_written():
         (dict(writer="incident", ticket=None, about="incident:timers-20261120004117",
               kind="incident unacked: timers failed", outcome="alarm", reason="unacked"), "Operations"),
         (dict(writer="outside_review_lander", kind="outside-review branch not landed", outcome="refused",
-              reason="independent", about="branch:outside-review/X"), "list_dispatch"),
+              reason="independent", about="branch:outside-review/X"), "Conductor"),
         (dict(writer="seat_restart", ticket=None, about="seat:BENCH",
               kind="seat restart held: background command running", outcome="refused", reason="files-held"),
          "seat_restart"),
@@ -356,18 +368,18 @@ def t_each_example_of_section_3_routes_as_written():
     for n, (fields, want) in enumerate(ex, 1):
         r = {"ticket": "T_EXAMPLE", "ticket_state": "open", "try": 1}
         r.update(fields)
-        norm, _ = H.normalise(r, TABLE, now=T0, state_of=no_ledger)
+        norm, _ = H.normalise(r, SHIPPED, now=T0, state_of=no_ledger)
         norm["try"] = r.get("try", 1)
-        to, act, row = H.route(norm, TABLE)
+        to, act, row = H.route(norm, SHIPPED)
         assert to == want, "example %d routes to %s (row %s), the page says %s" % (n, to, row, want)
     # the narrow cases the page names beside the examples
     for t, want in ((3, "Operations"), (1, "detached_helper")):
         r = {"writer": "detached_helper", "ticket": "T", "ticket_state": "open", "kind": "clone kept, not returned",
              "outcome": "failed", "reason": "clone-kept", "about": "clone:/c/T", "try": t}
-        assert H.route(r, TABLE)[0] == want
+        assert H.route(r, SHIPPED)[0] == want
     r = {"writer": "Operations", "ticket": "T_OPERATIONS", "ticket_state": "open",
          "about": "incident:timers-1", "try": 1, "kind": "incident read", "outcome": "refused", "reason": "no-tool"}
-    to, _, row = H.route(r, TABLE)
+    to, _, row = H.route(r, SHIPPED)
     assert (to, row) == ("Conductor", "operations-refused"), (to, row)
 
 
@@ -453,62 +465,6 @@ def t_a_line_that_does_not_parse_is_could_not_look():
     assert H.read_events(jpath("absent")) == [], "an absent journal did not read as empty"
 
 
-def t_the_census_reads_each_writer():
-    p = jpath("census")
-    old = [{"writer": "outside_review_lander", "first": "outside-review/X is not landed", "ts": T0},
-           {"writer": "outside_review_lander", "first": "outside-review/X is not landed, again", "ts": T0},
-           {"writer": "list_effect", "first": "an old line with no record", "ts": T0}]
-    w(p, writer="outside_review_lander", kind="outside-review branch not landed", outcome="refused",
-      reason="independent", text="outside-review/X is not landed")
-    w(p, 1, writer="outside_review_lander", kind="outside-review branch not landed", outcome="refused",
-      reason="independent", text="outside-review/X is not landed, again")
-    w(p, writer="maturation_rescue", ticket=None, about="mod:Pyrelands", kind="rescue proposed", outcome="alarm",
-      reason=None, text="RESCUE PROPOSED: Pyrelands")
-    w(p, writer="whole_jobs", kind="job ended: done", outcome="done", reason=None)
-    c = H.census(days=7, path=p, now=T0 + dt.timedelta(hours=1), table=no_since(),
-                 lines=old + [{"writer": "maturation_rescue", "first": "RESCUE PROPOSED: Pyrelands", "ts": T0}])
-    got = {k: c[k]["verdict"] for k in ("outside_review_lander", "list_effect", "maturation_rescue", "whole_jobs", "pager")}
-    want = {"outside_review_lander": "both", "list_effect": "old", "maturation_rescue": "cutover", "whole_jobs": "form",
-            "pager": "none"}
-    assert got == want, "census verdicts %r, want %r" % (got, want)
-    # --check: a verdict outside form/cutover/none, or a writer still in shadow, keeps it from holding (ticket 9)
-    bad = H.census_check(c)
-    assert "outside_review_lander (both, shadow)" in bad and "pager (shadow)" in bad, bad
-    assert not [b for b in bad if b.startswith(("rimflow_close", "incident"))], bad
-
-
-def t_the_census_matches_a_repeat_inside_its_window():
-    p = jpath("census_repeat_window")
-    w(p, at_min=-8 * 24 * 60, text="outside the window")
-    _, what = w(p, text="failure reported again")
-    assert what == "repeat"
-    lines = [{"writer": "list_dispatch", "first": "failure reported again", "ts": T0}]
-    got = H.census(days=7, path=p, now=T0 + dt.timedelta(hours=1), table=no_since(), lines=lines)["list_dispatch"]
-    assert got["verdict"] == "both" and got["matched"] == 1, got
-
-
-def t_the_replay_checks_hold():
-    # replay_check reads the counts of replay_counts: written rows, one planted fault each, then a clean set
-    def row(kind, origin, to, ticket, state="open", what="new"):
-        return ({"kind": kind, "origin": origin}, {"ticket": ticket, "to": to, "ticket_state": state}, what)
-    clean = [row("job ended: done", "x", "nobody", "T1", "done"),
-             row("bundle refused or stopped", "work bundle", "list_dispatch", "T2"),
-             row("check holds, close refused: owed criterion", "rimflow close", "list_dispatch", "T3"),
-             row("close-fix run ended, close still refused (guard)", "rimflow close", "Conductor", "T3"),
-             row("no outcome check and no route", "ticket lane", "list_dispatch", "T4")]
-    assert H.replay_check(H.replay_counts(clean)) == [], H.replay_check(H.replay_counts(clean))
-    planted = [
-        (row("job ended: done", "x", "Conductor", "T9", "done"), "5.1"),
-        (row("bundle refused or stopped", "work bundle", "Conductor", "T9"), "5.2"),
-        (row("check holds, close refused: owed criterion", "rimflow close", "Conductor", "T9"), "5.3"),
-        (row("shape run ended, still no check and no route", "shape run", "Conductor", "T9"), "5.5"),
-    ]
-    for r, sec in planted:
-        bad = H.replay_check(H.replay_counts(clean + [r]))
-        assert any(b.startswith(sec) for b in bad), "a planted %s fault passed the replay check: %r" % (sec, bad)
-    assert "--check" in open(H.__file__).read() and "replay_check(cnt)" in open(H.__file__).read()
-
-
 def t_shadow_write_records_or_skips_safely():
     p = jpath("shadow_write")
     rec_out, what = H.shadow_write(
@@ -569,202 +525,7 @@ def ld_rec(p, at, text, **kw):
     return H.write(rec(**r), path=p, table=TABLE, now=at, state_of=no_ledger)
 
 
-def t_the_census_counts_each_writer_from_its_own_start():
-    p = jpath("census_start")
-    lines = [ld_line(S0 - dt.timedelta(hours=2), "a line written before the shadow commit landed"),
-             ld_line(S0 + dt.timedelta(hours=1), "a line with its record")]
-    ld_rec(p, S0 + dt.timedelta(hours=1), "a line with its record")
-    v = H.census(path=p, now=S0 + dt.timedelta(hours=2), table=TABLE, lines=lines, states={"writers": {}})["list_dispatch"]
-    assert v["verdict"] == "both" and v["old"] == 1 and v["start"] == H.iso(S0), v
-    # a switch since starts the count again: the line with its record is now before the start
-    st = {"writers": {"list_dispatch": {"state": "shadow", "since": H.iso(S0 + dt.timedelta(hours=1, minutes=30))}}}
-    v2 = H.census(path=p, now=S0 + dt.timedelta(hours=2), table=TABLE, lines=lines, states=st)["list_dispatch"]
-    assert v2["verdict"] == "none" and v2["events"] == 0, v2
-
-
 REPAIRS = []
-
-
-def fake_repair(writer, why):
-    """file_repair's stand-in: no ledger is touched; the call is recorded."""
-    REPAIRS.append(writer)
-    return H.REPAIR_STEM % writer.upper(), "filed"
-
-
-def _assess(p, now, lines, evidence=no_evidence, apply=True, repair=fake_repair):
-    return {r["writer"]: r for r in H.assess(now=now, path=p, table=TABLE, lines=lines, apply=apply, evidence=evidence,
-                                             repair=repair)}
-
-
-def t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it():
-    p = jpath("assess_switch")
-    lines = []
-    for n in range(3):
-        at = S0 + dt.timedelta(hours=n + 1)
-        text = "NEEDS CONDUCTOR (list_dispatch): T_%d: work runs ended and the check still fails" % n
-        lines.append(ld_line(at, text))
-        ld_rec(p, at, text, ticket="T_ONE_TWO_%d" % n)
-    at = S0 + dt.timedelta(hours=1)
-    lines.append({"writer": "pager", "first": "PAGER: SENT critical:disk", "ts": at})          # no record: unmatched
-    lines.append({"writer": "overmeasure", "first": "NEEDS CONDUCTOR (overmeasure): x", "ts": at})
-    H.write({"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
-             "about": "run:overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): x"}, path=p, table=TABLE, now=at,
-            state_of=no_ledger)
-    rows = _assess(p, S0 + dt.timedelta(hours=5), lines)
-    assert rows["list_dispatch"]["verdict"] == "switch" and rows["list_dispatch"]["acted"] == "switched to live", \
-        rows["list_dispatch"]
-    assert rows["pager"]["verdict"] == "hold" and "PAGER: SENT" in rows["pager"]["why"], rows["pager"]
-    assert rows["overmeasure"]["verdict"] == "wait", rows["overmeasure"]
-    held = [r for r in rows.values() if r["verdict"] == "hold"]
-    assert [r["writer"] for r in held] == ["pager"], held
-    tb = H.load_routes()
-    assert H.live(tb, "list_dispatch", journal=p) and not H.live(tb, "pager", journal=p)
-    recs = [r for r in H.state(H.read_events(p)).values() if r["writer"] == H.ASSESS_WRITER]
-    kinds = sorted((r["about"], r["kind"], r["to"]) for r in recs)
-    assert kinds == [("run:handoff_assess/list_dispatch", "writer switched to live", "nobody"),
-                     ("run:handoff_assess/pager", "writer held in shadow, repair filed", "nobody")], kinds
-
-
-def t_a_line_that_measure_leaves_unclassified_counts_by_its_tag():
-    p = jpath("unclassified_tag")
-    at = S0 + dt.timedelta(hours=1)
-    now = at + dt.timedelta(hours=1)
-    line = "NEEDS CONDUCTOR (list_dispatch): fixture message"
-    measure = H._measure()
-    log = os.path.join(TMP, "unclassified.log")
-    incidents = os.path.join(TMP, "unclassified_incidents.jsonl")
-    with open(log, "w", encoding="utf-8") as f:
-        f.write("%s — %s\n" % (H.iso(at), line))
-    with open(incidents, "w", encoding="utf-8"):
-        pass
-    with patch.dict(measure.SRC, conductor_log=log, incident_store=incidents, ledger=os.path.dirname(p)), \
-            patch.object(H, "_measure", return_value=measure):
-        classified, = measure.classify_log(measure.log_entries(S0, now))
-        assert classified["component"] == "unclassified", classified
-        census = H.census(path=p, now=now, table=TABLE)["list_dispatch"]
-        assert census["old"] == 1 and any(line in entry for entry in census["unmatched"]), census
-        rows = _assess(p, now, lines=None, apply=False)
-        assert rows["list_dispatch"]["verdict"] == "hold" and line in rows["list_dispatch"]["why"], rows["list_dispatch"]
-        assert H.replay(p, since=S0, until=now, table=TABLE) == []
-
-
-def t_a_held_writer_starts_its_own_repair():
-    # file_repair: a new writer files its ticket; an open one is noted; after a close the next number is filed
-    calls = []
-
-    def rf_of(ledger):
-        def rf(*a):
-            calls.append(a)
-            if a[0] == "show":
-                st = ledger.get(a[1])
-                return (True, "%s   %s  row -" % (a[1], st)) if st else (False, "%s has never been filed." % a[1])
-            if a[0] == "file":
-                ok = ledger.get("_file_ok", True)
-                return ok, "filed" if ok else "REFUSED: the ledger could not be written"
-            return True, "noted"
-        return rf
-    base = H.REPAIR_STEM % "PAGER"
-    assert H.file_repair("pager", "x", rf=rf_of({})) == (base, "filed"), calls
-    filed = [c for c in calls if c[0] == "file"][0]
-    assert "--effect" in filed and filed[filed.index("--effect") + 1].endswith("assess --writer pager --check"), filed
-    assert "--publish" in filed and "--independent" in filed, filed
-    assert H.file_repair("pager", "x", rf=rf_of({base: "open"})) == (base, "noted")
-    assert H.file_repair("pager", "x", rf=rf_of({base: "done", base + "_2": "dropped"})) == (base + "_3", "filed")
-    item, what = H.file_repair("pager", "x", rf=rf_of({"_file_ok": False}))
-    assert item is None and what.startswith("could not file"), (item, what)
-    # under test, the real rimflow is never called
-    item, what = H.file_repair("pager", "x")
-    assert item is None and "test" in what, (item, what)
-    # assess: a hold whose ticket could not be filed goes to the Conductor
-    p = jpath("assess_repair")
-    lines = [{"writer": "pager", "first": "PAGER: SENT critical:disk", "ts": S0 + dt.timedelta(hours=1)}]
-    rows = _assess(p, S0 + dt.timedelta(hours=2), lines, repair=lambda w_, y: (None, "could not file: no ledger"))
-    assert rows["pager"]["acted"] == "hold recorded", rows["pager"]
-    recs = [r for r in H.state(H.read_events(p)).values() if r["writer"] == H.ASSESS_WRITER]
-    assert [(r["kind"], r["to"], r["ticket"]) for r in recs] == [(H.HOLD_KIND, "Conductor", "none")], recs
-    # the repair ticket's check: 1 while the writer is held, 0 when it is not
-    held = [{"writer": "pager", "verdict": "hold", "why": "x"}, {"writer": "hand", "verdict": "wait", "why": "y"}]
-    with patch.object(H, "assess", lambda **k: held), contextlib.redirect_stdout(io.StringIO()):
-        assert H.main(["assess", "--writer", "pager", "--check"]) == 1
-        assert H.main(["assess", "--writer", "hand", "--check"]) == 0
-        assert H.main(["assess", "--writer", "pager", "--check", "--apply"]) == 2
-
-
-def t_a_rare_writer_and_a_silent_writer_switch_after_three_days():
-    p = jpath("assess_rare")
-    at = S0 + dt.timedelta(hours=1)
-    text = "NEEDS CONDUCTOR (red_dispatch): T_RED_ONE: fix attempt ended, item still ready"
-    lines = [{"writer": "red_dispatch", "first": text, "ts": at}]
-    H.write({"writer": "red_dispatch", "kind": "fix attempt ended, red item still ready", "outcome": "failed",
-             "reason": "fix-unknown", "ticket": "T_RED_ONE", "ticket_state": "open", "text": text},
-            path=p, table=TABLE, now=at, state_of=no_ledger)
-    asked = []
-
-    def ev(writer):
-        asked.append(writer)
-        return (writer != "hand"), "the replay %s" % ("holds" if writer != "hand" else "routed a kind to a gap")
-    early = _assess(p, S0 + dt.timedelta(days=2), lines, apply=False)
-    assert early["red_dispatch"]["verdict"] == "wait" and early["pager"]["verdict"] == "wait", (early["red_dispatch"],
-                                                                                               early["pager"])
-    rows = _assess(p, S0 + dt.timedelta(days=3, minutes=1), lines, evidence=ev)
-    assert rows["red_dispatch"]["verdict"] == "switch" and "rare" in rows["red_dispatch"]["why"], rows["red_dispatch"]
-    assert rows["pager"]["verdict"] == "switch" and "silent" in rows["pager"]["why"], rows["pager"]
-    assert rows["hand"]["verdict"] == "hold" and "gap" in rows["hand"]["why"], rows["hand"]
-    assert "red_dispatch" not in asked and "pager" in asked, asked
-
-
-def t_a_live_writer_whose_record_fails_goes_back_to_shadow():
-    p = jpath("assess_back")
-    tb = live_table()
-    H.set_writer("list_dispatch", "live", "test: live", "selftest", now=S0, table=tb, journal=p)
-    H.set_writer("work_bundle", "live", "test: live", "selftest", now=S0, table=tb, journal=p)
-    H.set_writer("ops_watch", "live", "test: live", "selftest", now=S0, table=tb, journal=p)
-    at = S0 + dt.timedelta(hours=1)
-    r, _ = ld_rec(p, at, None, ticket="T_REFUSED_ONE")
-    H.settle(r["key"], "list_dispatch", H.REFUSED_ACT + " the ticket names no unit", path=p, now=at)
-    # work_bundle: a record that the table cannot route (a gap)
-    t2 = copy.deepcopy(TABLE)
-    t2["kinds"].append("a kind with no row")
-    H.write({"writer": "work_bundle", "kind": "a kind with no row", "outcome": "alarm", "about": "run:work_bundle"},
-            path=p, table=t2, now=at, state_of=no_ledger)
-    lines = [{"writer": "ops_watch", "first": "ops_watch ALARM OPS_X: an old line whose record was not written",
-              "ts": at}]
-    del REPAIRS[:]
-    rows = _assess(p, S0 + dt.timedelta(hours=3), lines)
-    for w_ in ("list_dispatch", "work_bundle", "ops_watch"):
-        assert rows[w_]["verdict"] == "back" and rows[w_]["acted"].startswith("switched to shadow; repair filed"), rows[w_]
-        assert not H.live(TABLE, w_, journal=p), w_
-    # a back starts the writer's repair, as a hold does (incident went back on 2026-12-08 and no ticket was filed)
-    assert sorted(REPAIRS) == ["list_dispatch", "ops_watch", "work_bundle"], REPAIRS
-    assert "refused by its receiver" in rows["list_dispatch"]["why"] and "gap" in rows["work_bundle"]["why"] \
-        and "old line with no record" in rows["ops_watch"]["why"], rows
-    assert rows["rimflow_close"]["verdict"] == "live", rows["rimflow_close"]
-    # the one command: back to shadow by hand, then live again
-    changed, rr = H.set_writer("list_dispatch", "live", "repaired", "selftest", now=S0 + dt.timedelta(hours=4),
-                               journal=p)
-    assert changed and H.live(TABLE, "list_dispatch", journal=p) and rr["kind"] == "writer switched to live"
-    changed, rr = H.set_writer("list_dispatch", "shadow", "by hand", "selftest", now=S0 + dt.timedelta(hours=5),
-                               journal=p)
-    assert changed and not H.live(TABLE, "list_dispatch", journal=p) and rr["to"] == "Conductor", rr
-
-
-def t_the_daily_assessment_run_twice_changes_nothing_the_second_time():
-    p = jpath("assess_twice")
-    lines = [{"writer": "pager", "first": "PAGER: SENT critical:disk", "ts": S0 + dt.timedelta(hours=1)}]
-    for n in range(3):
-        at = S0 + dt.timedelta(hours=n + 1)
-        text = "NEEDS CONDUCTOR (list_dispatch): T_%d: work runs ended and the check still fails" % n
-        lines.append(ld_line(at, text))
-        ld_rec(p, at, text, ticket="T_ONE_TWO_%d" % n)
-    now = S0 + dt.timedelta(days=3, hours=1)
-    ev = lambda w_: (True, "the replay holds")                                                # noqa: E731
-    first = _assess(p, now, lines, evidence=ev)
-    sp = H.writers_path(journal=p)
-    j1, s1 = open(p).read(), open(sp).read()
-    second = _assess(p, now + dt.timedelta(hours=1), lines, evidence=ev)
-    assert open(p).read() == j1 and open(sp).read() == s1, "the second run changed the journal or the writer states"
-    assert not any(r["acted"] for r in second.values()), [r for r in second.values() if r["acted"]]
-    assert first["pager"]["acted"] == "hold recorded" and first["list_dispatch"]["acted"], first
 
 
 def t_a_switch_is_data_and_delivers_only_what_it_wrote_live():
@@ -791,14 +552,28 @@ def t_a_machine_failure_with_no_ticket_goes_to_the_conductor():
     # ticket another machine" has no ticket to move and no program reads them
     for reason, kind, writer in (("no-tool", "provider job failed, no fallback", "whole_jobs"),
                                  ("launch-failed", "seat has no window", "dispatcher")):
-        to, _act, row = H.route(dict(writer=writer, kind=kind, outcome="failed", reason=reason, ticket="none"), TABLE)
+        to, _act, row = H.route(dict(writer=writer, kind=kind, outcome="failed", reason=reason, ticket="none"), SHIPPED)
         assert (to, row) == ("Conductor", "elsewhere-no-ticket"), (reason, to, row)
         to, _act, row = H.route(dict(writer=writer, kind=kind, outcome="failed", reason=reason,
-                                     ticket="RIMMANDRAKE_X_Y_Z", ticket_state="open"), TABLE)
-        assert (to, row) == ("work_router", "elsewhere"), (reason, to, row)
+                                     ticket="RIMMANDRAKE_X_Y_Z", ticket_state="open"), SHIPPED)
+        assert (to, row) == ("Conductor", "elsewhere"), (reason, to, row)
+
+
+def t_a_receiver_that_is_gone_leaves_no_call_to_repair_it():
+    # the ticket launcher left the repository on 2026-12-28 with 92 of its records unsettled
+    p = jpath("gone")
+    t = live_table("detached_helper")
+    w(p, table=t, writer="detached_helper")
+    late = T0 + dt.timedelta(days=30)
+    assert len(H.inbox("Conductor", path=p, now=late, table=t)) == 1, "a live receiver's late record is not named"
+    gone = copy.deepcopy(SHIPPED)
+    gone["writers"]["detached_helper"] = "live"
+    assert H.inbox("Conductor", path=p, now=late, table=gone) == [], "a gone receiver still asks for its repair"
+
 
 def main():
     for fn in (
+            t_a_receiver_that_is_gone_leaves_no_call_to_repair_it,
             t_a_missing_field_is_repaired_or_refused_by_name,
             t_a_closed_ticket_routes_to_nobody,
             t_a_branch_of_a_closed_ticket_keeps_its_route,
@@ -823,17 +598,7 @@ def main():
             t_the_bridge_writes_a_conductor_line,
             t_a_test_never_writes_the_live_journal,
             t_a_line_that_does_not_parse_is_could_not_look,
-            t_the_census_reads_each_writer,
-            t_the_census_matches_a_repeat_inside_its_window,
-            t_the_replay_checks_hold,
             t_shadow_write_records_or_skips_safely,
-            t_the_census_counts_each_writer_from_its_own_start,
-            t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it,
-            t_a_line_that_measure_leaves_unclassified_counts_by_its_tag,
-            t_a_held_writer_starts_its_own_repair,
-            t_a_rare_writer_and_a_silent_writer_switch_after_three_days,
-            t_a_live_writer_whose_record_fails_goes_back_to_shadow,
-            t_the_daily_assessment_run_twice_changes_nothing_the_second_time,
             t_a_switch_is_data_and_delivers_only_what_it_wrote_live,
     ):
         run(fn)

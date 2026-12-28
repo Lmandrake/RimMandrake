@@ -379,34 +379,6 @@ def t_each_pass_sweeps_the_other_machine_s_killed_runs():
           and ("loc", "/plan/there") in seen and "stop_resume" in str(ans.get("said")), (seen, ans))
 
 
-def t_stop_resume_leaves_the_tick_s_own_runs_to_the_tick():
-    """stop_resume's skip of the tick's runs read design/concepts/*/version/stage_record.json, which has named no driver
-    or judge unit since the tick's books moved to <state>/maturation/state.json: a killed driver of the tick's books on
-    this machine could be resumed by stop_resume and relaunched by the tick's retry (retriable) both."""
-    item = "RIMMANDRAKE_DRIVE_MODX_IN_GAME_VISIT_ONE"
-    write(os.path.join(REPO, "infrastructure/state/items/%s.md" % item), "## spec\nD\n")
-    unit = record("tickdriver", item, status="finished", ended=T_SWITCH - 30, returned=T_SWITCH + 20,
-                  result="killed: exit-code (exited 143)")
-    mdir = os.path.join(TMP, "maturation_state")
-    write(os.path.join(mdir, "state.json"), json.dumps({"mods": {"ModX": {"ingame_auto": [
-        {"visit_id": "0.1.0#1", "visit": 1, "unit": unit, "item": item, "tries": 1}],
-        "cleared": [{"why": "a note naming rm-detached-bench-prose-only-1"}]}}}))
-    plan([{"acted": True, "at": DH.iso(T_SWITCH), "do": "switch", "live": "lukas", "to": "steven",
-           "result": {"use": [0, "archmagi now on steven"]}},
-          {"acted": False, "at": DH.iso(T_SWITCH + 100), "do": "normal", "live": "steven"}])
-    os.environ["RM_MATURATION_DISPATCH_DIR"] = mdir
-    try:
-        found = SR.scan(now=T_SWITCH + 200, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO,
-                        projects=PROJECTS, runner=lambda *a, **k: R(0, "inactive\n"), cutoff=T_SWITCH - 86400, only=unit)
-        books = SR.maturation_units(REPO)
-    finally:
-        os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
-    check("stop-resume-leaves-the-tick-s-own-runs-to-the-tick: a killed driver in the tick's book is skipped (red: "
-          "resume)", [x.get("act") for x in found] == ["skip"], found)
-    check("stop-resume-leaves-the-tick-s-own-runs-to-the-tick: a unit named only in the book's prose is not a book "
-          "entry", "rm-detached-bench-prose-only-1" not in books, sorted(books) if not isinstance(books, str) else "text")
-
-
 def main():
     os.makedirs(DH.runs_dir(STATE), exist_ok=True)
     unit = t_finish_says_an_account_kill_is_carried_on()
@@ -419,7 +391,6 @@ def main():
     t_an_end_killed_after_its_result_is_a_success()
     t_an_account_end_kill_is_its_own_stop()
     t_each_pass_sweeps_the_other_machine_s_killed_runs()
-    t_stop_resume_leaves_the_tick_s_own_runs_to_the_tick()
     print("%s: %d failed" % ("FAIL" if FAILS else "OK", len(FAILS)))
     return 1 if FAILS else 0
 

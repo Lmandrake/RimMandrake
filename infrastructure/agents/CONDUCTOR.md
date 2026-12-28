@@ -48,17 +48,15 @@ BENCH is your seat's alias; pass `--seat CONDUCTOR`.
 
 ## Cards
 Read a card when its work starts, from `src/RimMandrake/rimflow/roles/conductor_cards/`:
-- `troubleshooter.md`: off until the user switches it on.
 - `hansolo.md`: every wake; the HanSolo and WholeGame runs (`~/hansolo/runs`).
 - `hansolo_steward.md`: chaining HanSolo runs.
-- `walk.md`: a Maturation walk or early look.
+- `walk.md`: a staged look or walk outside HanSolo.
 - `art_review.md`: the user judges pictures.
 - `design_talk.md`: a design talk.
 - `diagnosis.md`: an exception, a failed run or a log line.
 - `card_for_owner.md`: a question, card, status or digest for the user.
 - `account_switch.md`: an account switch, reset or timer stop.
-- `pipeline.md`: `./pipe`, holds, goals, cuts, hand acts.
+- `pipeline.md`: `./pipe`, holds, goals, cuts.
 - `brief.md`: a worker's brief.
-- `router.md`: each launch; a hand change of a limit.
 - `restart.md`: a goodbye, restart or reset switch.
 - `scheduled_check.md`: the headless Conductor run.

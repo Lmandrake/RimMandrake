@@ -5,7 +5,7 @@ Page: design/specs/2026-12-04-test-time-budgets/boundary.md. Item RIMMANDRAKE_BU
 A check holds a place inside a budget by its record: real catches per second of cost.
 
     test_budget.py show            the setting, whether the budget is on now and why, and the record's size
-    test_budget.py on | off        write the one setting (off: the door, the tip check's guard and the nightly as before)
+    test_budget.py on | off        write the one setting (off: the door and the tip check's guard as before)
     test_budget.py rank [N]        the record, best score first (N rows, default 30)
 """
 import argparse
@@ -30,8 +30,6 @@ DOOR_BUDGET_S = 120
 # 570 s, 41 in 579 s, 44 in 597 s), 25 to 60 minutes a landing. One run now takes the whole selection.
 # budget: danger=a tip check that never ends holds the verifier lock and the pointer; longest=786s (254 checks in one run, rm-tip-check.service journal 2026-12-11 03:06 PST; a whole pass of 326 checks took 719 s on 2026-12-06); the unit's TimeoutStartSec (10800 s) is above this number, the lock wait and the sync together
 TIP_BUDGET_S = 7860
-# budget: danger=a nightly that never ends and holds the machine into the day; longest=3903s (mod sweep 2026-11-30); stays=the owner's limit of 2026-12-04
-NIGHTLY_BUDGET_S = 3600
 # budget: danger=a dead tip check or runner sync lets landed work go unchecked; ends no work: past it the door gives back its full checks
 POINTER_FRESH_S = 3600
 WORKERS = 6           # the door's own pool (_run_tree_checks): an estimate of the fit, not a limit
@@ -44,21 +42,13 @@ WORKERS = 6           # the door's own pool (_run_tree_checks): an estimate of t
 # median 23 s, 90th percentile 47 s; budget-on publishes ran a median 146 s total with 120 s of checks
 DOOR_TAIL_S = 30
 TAIL_SAMPLE = 50
-# budget: danger=the nightly passes its hour by the start and the landing outside its planned checks (3,637 s on
-# 2026-12-05 and 3,660 s on 2026-12-06, rm-selftests-nightly.service against 3,600 s); ends no work: a reserve inside
-# the hour, twice the worst measured overrun
-NIGHTLY_TAIL_S = 120
-
 # EVER RED OR CHEAP (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 5): a test runs at a landing (the
 # door and the tip check) when it has a recorded red, or its median is CHEAP_S or less (or it has no record), or the
-# change edits it or its row, or its row carries door_first; every other test runs in the nightly. The replay of the
+# change edits it or its row, or its row carries door_first; no landing runs any other test. The replay of the
 # week (replay.md beside the page): 74 of 83 real reds kept at their landing, 171.7 of 278.3 check-hours.
 # budget: danger=none: a selection line, not a limit on any work; ends no work; stays=the Conductor's rule of 2026-12-11 (EVER RED OR CHEAP, median 5 s or less)
 CHEAP_S = 5.0
-LANDING_LEFT_REL = os.path.join("test-budgets", "landing_left.json")
 SETTING_REL = os.path.join("test-budgets", "setting.json")
-NIGHTLY_RECORD_REL = os.path.join("test-budgets", "nightly_record.jsonl")
-NIGHTLY_LEFT_OUT_REL = os.path.join("test-budgets", "nightly_left_out.json")
 TIP_RECORD_REL = os.path.join("tip-check", "record.jsonl")
 
 
@@ -142,7 +132,7 @@ class Record:
 
     def __init__(self):
         self.runs, self.catches, self.seconds = {}, {}, {}
-        self.reds = set()       # every check with a recorded red: tip check rc red, door red of a REFUSED publish, nightly FAIL
+        self.reds = set()       # every check with a recorded red: tip check rc red, door red of a REFUSED publish
         self.skipped, self.sources = 0, {}
         self.tails = []         # the door's landing tails, oldest first (door_counts_from_the_publish_start)
 
@@ -245,29 +235,6 @@ def read_tip(path, rec):
             rec.add_run(c["test"], s if isinstance(s, (int, float)) else None, 1.0 if c["test"] in new else 0.0)
 
 
-def read_nightly(path, rec):
-    """The nightly's record, one line a night ({"at", "tests": {test: [state, seconds]}}): a FAIL after a PASS the night
-    before is a catch."""
-    last = {}
-    for doc in _lines(path, rec):
-        tests = doc.get("tests")
-        if not isinstance(tests, dict):
-            rec.skipped += 1
-            continue
-        this_night = {}
-        for t, row in tests.items():
-            if not (isinstance(row, list) and len(row) == 2):
-                rec.skipped += 1
-                continue
-            state, s = row
-            if state == "FAIL":
-                rec.reds.add(t)
-            catch = 1.0 if (state == "FAIL" and last.get(t) == "PASS") else 0.0
-            rec.add_run(t, s if isinstance(s, (int, float)) else None, catch)
-            this_night[t] = state
-        last = this_night
-
-
 def door_log_path(top):
     """The door's timing record for `top` (door_timing.log_path), or None."""
     import door_timing
@@ -278,14 +245,13 @@ def door_log_path(top):
 
 
 def record(top=None, root=None, door_log=None):
-    """-> Record from the door's, the tip check's and the nightly's logs."""
+    """-> Record from the door's and the tip check's logs."""
     root = root or rm_root()
     rec = Record()
     dl = door_log if door_log is not None else (door_log_path(top) if top else None)
     if dl:
         read_door(dl, rec)
     read_tip(os.path.join(root, TIP_RECORD_REL), rec)
-    read_nightly(os.path.join(root, NIGHTLY_RECORD_REL), rec)
     return rec
 
 
@@ -362,7 +328,7 @@ def door_time_line(top=None, root=None, door_log=None):
 
 # ---- the fit ------------------------------------------------------------------------------------------------------
 
-SCORE = "score"            # the tip check's and the nightly's order: catches per second, highest first
+SCORE = "score"            # the tip check's order: catches per second, highest first
 SHORTEST = "shortest"      # the door's order (door_fits_the_shortest_first): shortest median first
 
 
@@ -425,7 +391,7 @@ def row_file(test, kind):
 
 def earns_a_place(test, rec, changed, row=None, kind="pipeline check", near=False):
     """-> why `test` runs at this landing (edited, door_first, near the change, red before, cheap, no record), or None:
-    the nightly runs it. `changed` is the landing's changed paths (a set); `near`: near_the_change names the test."""
+    it does not run. `changed` is the landing's changed paths (a set); `near`: near_the_change names the test."""
     if test in changed or (row_file(test, kind) or "\0") in changed:
         return "edited"
     if str((row or {}).get("door_first") or "").strip():
@@ -444,7 +410,7 @@ def landing_selection(rows, rec, changed, keep=(), near=()):
     """EVER RED OR CHEAP on a landing's selection (a filter of today's read rule, never a widening). rows: {test: (kind,
     row)}; keep: tests that run whatever the rule says (an alarmed check, a held red, a deadline-cut check); near: the
     tests near_the_change names (the door's alone). With the changed paths unknown (None) every test runs. -> (kept
-    tests in order, {test: why} kept, [tests left to the nightly])."""
+    tests in order, {test: why} kept, [tests left out])."""
     if changed is None:
         return list(rows), {t: "the change is unknown" for t in rows}, []
     ch, why, left, near = set(changed), {}, [], set(near)
@@ -524,112 +490,6 @@ def near_the_change(tree, rows, changed):
     return out
 
 
-def note_landing_left(tests, base, tip, root=None):
-    """Add the tests a landing left to the nightly to the day's list (`landing_left.json`): per test the earliest base
-    and the newest tip, so a nightly red names the day's range. -> None, or why it was not written."""
-    doc, _why = read_landing_left(root)
-    left = doc.get("tests") if isinstance(doc.get("tests"), dict) else {}
-    at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    for t in tests:
-        e = left.get(t) if isinstance(left.get(t), dict) else {}
-        left[t] = {"base": e.get("base") or base, "tip": tip, "since": e.get("since") or at, "last": at}
-    try:
-        _write_json(os.path.join(root or rm_root(), LANDING_LEFT_REL), {"at": at, "tests": left})
-        return None
-    except OSError as e:
-        return str(e)
-
-
-def read_landing_left(root=None):
-    """-> (doc, None) or ({}, why): the day's list of tests the landings left to the nightly."""
-    path = os.path.join(root or rm_root(), LANDING_LEFT_REL)
-    try:
-        with open(path, encoding="utf-8") as f:
-            doc = json.load(f)
-        return (doc, None) if isinstance(doc, dict) else ({}, "unreadable: not an object")
-    except FileNotFoundError:
-        return {}, "none yet"
-    except (OSError, ValueError) as e:
-        return {}, "unreadable: %s" % e
-
-
-def settle_landing_left(ran, reds, root=None):
-    """After the nightly: drop every test it ran from the day's list. -> {test: {base, tip}} of the reds that the list
-    held (each is alarmed as a tip check red, with the day's range)."""
-    doc, _why = read_landing_left(root)
-    left = doc.get("tests") if isinstance(doc.get("tests"), dict) else {}
-    fired = {t: left[t] for t in reds if isinstance(left.get(t), dict)}
-    rest = {t: e for t, e in left.items() if t not in set(ran)}
-    if rest != left:
-        try:
-            _write_json(os.path.join(root or rm_root(), LANDING_LEFT_REL), dict(doc, tests=rest))
-        except OSError as e:
-            print("WARNING: the landing-left list was not settled (%s)" % e, flush=True)
-    return fired
-
-
-# ---- the nightly ----------------------------------------------------------------------------------------------------
-
-def write_nightly_record(results, root=None):
-    """Append one night: results is {test: (state, seconds)}. Never raises for a record that cannot be written."""
-    path = os.path.join(root or rm_root(), NIGHTLY_RECORD_REL)
-    try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                "tests": {t: [st, round(float(s), 2)] for t, (st, s) in results.items()}},
-                               sort_keys=True) + "\n")
-        return None
-    except (OSError, ValueError, TypeError) as e:
-        print("WARNING: the nightly record was not written (%s)" % e, flush=True)
-        return str(e)
-
-
-def write_left_out(door, mods, why, root=None):
-    _write_json(os.path.join(root or rm_root(), NIGHTLY_LEFT_OUT_REL),
-                {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "door": sorted(door), "mods": sorted(mods),
-                 "why": why})
-
-
-def read_left_out(root=None):
-    """-> (doc, None) or ({}, why)."""
-    path = os.path.join(root or rm_root(), NIGHTLY_LEFT_OUT_REL)
-    try:
-        with open(path, encoding="utf-8") as f:
-            doc = json.load(f)
-        if not isinstance(doc, dict):
-            return {}, "unreadable: not an object"
-        return doc, None
-    except FileNotFoundError:
-        return {}, "none yet"
-    except (OSError, ValueError) as e:
-        return {}, "unreadable: %s" % e
-
-
-def nightly_plan(door_tests, mod_tests, rec, budget_s=NIGHTLY_BUDGET_S, door_workers=WORKERS, mod_workers=WORKERS,
-                 first=()):
-    """-> (door_kept, mod_kept, door_left, mod_left): one order over both kinds, fit into the nightly's hour. The door
-    checks run first, on the machine's check line (door_workers, workers_now at the start), then the mod tests on the
-    runner's own pool (mod_workers): a test is kept while the door part's wall plus the mod part's wall, each placed on
-    its least-loaded worker by its median seconds, still fits `budget_s`. first: the tests the day's landings left to the
-    nightly (EVER RED OR CHEAP), placed before the record order."""
-    typical = rec.typical_s()
-    d, m = set(door_tests), set(mod_tests) - set(door_tests)
-    door_load, mod_load = [0.0] * max(1, door_workers), [0.0] * max(1, mod_workers)
-    kept, left = [], []
-    for t in order(list(dict.fromkeys(list(door_tests) + list(mod_tests))), rec, first=first):
-        s = rec.median_s(t, typical)
-        load = door_load if t in d else mod_load
-        i = min(range(len(load)), key=load.__getitem__)
-        load[i] += s
-        if max(door_load) + max(mod_load) <= budget_s:
-            kept.append(t)
-        else:
-            load[i] -= s
-            left.append(t)
-    return ([t for t in kept if t in d], [t for t in kept if t in m],
-            [t for t in left if t in d], [t for t in left if t in m])
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -652,7 +512,7 @@ def main(argv=None):
         rec = record(top)
         print("setting: %s (%s)" % ("on" if on else "off", why))
         print("budget now: %s (%s)" % ("ON" if live else "OFF: today's full checks", lwhy))
-        print("budgets: door %d s, tip check %d s, nightly %d s" % (DOOR_BUDGET_S, TIP_BUDGET_S, NIGHTLY_BUDGET_S))
+        print("budgets: door %d s, tip check %d s" % (DOOR_BUDGET_S, TIP_BUDGET_S))
         print("record: %d checks, %d lines skipped; sources: %s" % (len(rec.runs), rec.skipped, rec.sources))
         return 0
     rec = record(top)

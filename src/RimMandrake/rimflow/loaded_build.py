@@ -21,14 +21,9 @@ import subprocess
 import sys
 import uuid
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 MATCH, WRONG_BUILD, NOT_LOADED, FOREIGN, WRONG_LIST, WRONG_GAME, NO_ASM, BLIND = (
     "MATCH", "WRONG_BUILD", "NOT_LOADED", "FOREIGN_COPY", "WRONG_LIST", "WRONG_GAME", "NO_ASSEMBLY", "COULD_NOT_LOOK")
 FAULTS = (WRONG_GAME, WRONG_BUILD, FOREIGN, NOT_LOADED, WRONG_LIST)
-EXIT = {MATCH: 0, BLIND: 2, NO_ASM: 4}
-CALL = {"details": False, "assembly": "", "loadedOf": "ours"}
-
-
 def norm(p):
     p = str(p or "").strip().lower()
     return p[:-len("_steam")] if p.endswith("_steam") else p
@@ -174,92 +169,3 @@ def judge(reply, pid, deployed, source, expected_ids=None, expected_game=None, p
         found.append((BLIND, "%s reads %s in the game: %s" % (pid, row.get("state"), row.get("why"))))
     return out()
 
-
-def unwrap(reply):
-    """The tool's own reply out of the bridge's content envelope."""
-    if isinstance(reply, dict) and isinstance(reply.get("content"), list) and reply["content"]:
-        try:
-            return json.loads(reply["content"][0]["text"])
-        except (ValueError, KeyError, IndexError, TypeError):
-            return {"success": False, "message": "the bridge's content could not be read"}
-    return reply
-
-
-def fetch(utils):
-    """Read the receipt from the game this shell means, over the bridge (Windows python.exe: the bridge is on Windows
-    loopback). -> the reply, or {"success": False, "message": cause}."""
-    client = os.path.join(utils, "rimbridge_client.py")
-    py = sys.executable if os.name == "nt" else "python.exe"
-    try:
-        if os.name != "nt":
-            client = subprocess.run(["wslpath", "-w", client], capture_output=True, text=True, timeout=60).stdout.strip()
-        # 300 s: a hang guard on a call that answers in under a second; a game on a stalled frame can hold it
-        p = subprocess.run([py, client, "--call", "jawa/running_mods", "--json", json.dumps(CALL)],
-                           capture_output=True, text=True, errors="replace", timeout=300)
-        return unwrap(json.loads(p.stdout)) if p.stdout.strip() else {"success": False, "message": (p.stderr or "no answer").strip()}
-    except (OSError, subprocess.SubprocessError, ValueError) as e:
-        return {"success": False, "message": "%s: %s" % (type(e).__name__, e)}
-
-
-def loaded(root, mod, reply, mods_dir=None, config=None, scan=None, expected_game=None):
-    """The whole reading for one mod: build_match's own folders and list readers, then judge()."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import build_match as B
-    if None in (mods_dir, config):
-        m, c, _v = B._paths()
-        mods_dir, config = mods_dir or m, config or c
-    ids = _expected_ids(config,mods_dir,scan)
-    homes = B.home_folders(root, mod, mods_dir)
-    if homes is not None:
-        out = _judge_homes(reply, root, mod, homes, ids, expected_game, mods_dir)
-    else:
-        pid, folder, member = B.member_folder(root, mod, mods_dir)
-        out = judge(reply, pid, dlls(folder), dlls(B._mod_src_dir(root, mod)), ids, expected_game, mod if member else None)
-    out["mod"] = mod
-    return out
-
-
-def _expected_ids(config,mods_dir,scan=None):
-    import build_match as B
-    am,ids = B.active_mods(config),None
-    if am:
-        here,_absent,bad = B._installed_only(am,mods_dir,scan)
-        ids = here if not bad else None
-    return ids
-
-
-def loaded_host(root,pid,reply,deployed_folder,source_folder,*,mods_dir,config,scan=None,expected_game=None):
-    """A complete generated carrier: every host DLL participates in the same native receipt judge."""
-    return judge(reply,pid,dlls(deployed_folder),dlls(source_folder),
-                 _expected_ids(config,mods_dir,scan),expected_game)
-
-
-def _has_project(folder):
-    for dp, dirs, names in os.walk(folder):
-        dirs[:] = [d for d in dirs if d.lower() not in ("bin", "obj", ".git")]
-        if any(n.lower().endswith(".csproj") for n in names):
-            return True
-    return False
-
-
-def _judge_homes(reply, root, mod, homes, ids, expected_game, mods_dir):
-    """A mod built inside other mods' folders (code_home.json): its DLLs are the DLLs of each home that has a C# project,
-    judged in the package that carries that home (a member of Baroque Biomes in its own part of that folder); the first
-    fault, else could-not-look, else no-assembly, outranks a match, as in judge(). No home with a project: NO_ASSEMBLY
-    (item RIMMANDRAKE_READ_HOMED_MOD_IN_JUDGE_ROOM_DEPLOY)."""
-    reads = []
-    for h in sorted(homes, key=lambda h: str(h["pid"])):
-        src = os.path.join(root, *h["folder"].split("/"))
-        if not _has_project(src):
-            continue
-        dep = h["deployed"]
-        home_path = os.path.relpath(dep, mods_dir) if dep and h["member"] else None
-        reads.append(judge(reply, h["pid"], dlls(dep), dlls(src), ids, expected_game,
-                           mod if h["member"] else None, home_path))
-    if not reads:
-        return judge(reply, homes[0]["pid"], {}, {}, ids, expected_game, mod)
-    out = dict(reads[0])
-    out["verdict"] = next((v for v in FAULTS + (BLIND, NO_ASM) if any(r["verdict"] == v for r in reads)), MATCH)
-    out["why"] = list(dict.fromkeys(w for r in reads for w in r["why"]))
-    out["assemblies"] = [a for r in reads for a in r["assemblies"]]
-    return out

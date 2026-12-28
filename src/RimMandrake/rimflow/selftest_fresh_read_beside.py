@@ -204,8 +204,7 @@ class ReaderTests(unittest.TestCase):
                     patch.object(self.module, "record_store", return_value=self.store), \
                     patch.object(self.module, "check_stops"), \
                     patch.object(self.module, "read_fix", side_effect=lambda *a, **k: seen.append("read")), \
-                    patch.object(FR, "flag_kind", return_value=None), \
-                    patch.object(FR, "reader_tickets", side_effect=AssertionError("a fresh read touched the queue")):
+                    patch.object(FR, "flag_kind", return_value=None):
                 with contextlib.redirect_stdout(io.StringIO()):
                     command = "file" if maker == "claude" else "read"
                     self.assertEqual(FR.main([command, "--fix", self.sha, *self.paths]), 0)
@@ -261,13 +260,11 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(result.wasSuccessful(), "; ".join(str(f[0]) for f in result.failures + result.errors))
 
     def test_when_codex_and_gemini_cannot_look_claude_reads(self):
-        self._claude_route_cases("RouteCases", "RealRouter", "TweakKeepsItsOwnClaudeReader")
+        self._claude_route_cases("RouteCases")
 
     def test_the_claude_reader_keeps_the_read_blind(self):
         self._claude_route_cases("ClaudeTransport")
 
-    def test_the_claude_reader_runs_on_the_machine_the_router_names(self):
-        self._claude_route_cases("RealRouter", "ClaudeTransport")
 
     def test_the_claude_repair_resumes_the_claude_session(self):
         self._claude_route_cases("ClaudeRepair")
@@ -315,24 +312,6 @@ class ReaderTests(unittest.TestCase):
                     check_stops.assert_not_called()
                     read_fix.assert_not_called()
 
-    def test_the_order_check_stops_resolved_reaches_the_router(self):
-        # A launched run carries its ordered fix from its launch (no --ordered): check_stops resolves it, and the router
-        # must see the same order, or it refuses the read as held by the mod's pipe off (item
-        # RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD).
-        order = {"why": "the owner ordered it", "by": "conductor", "mods": ["Pyrelands"], "unit": "rm-x"}
-        for gate, hand, want in (({"order": order, "passed": ["mod:Pyrelands"], "act": "ct_9"}, None, order),
-                                 ({"order": order, "passed": [], "act": None}, None, order),
-                                 (None, None, None), (None, "a hand why", None)):
-            with self.subTest(gate=gate, hand=hand), \
-                    patch.object(FR, "flag_kind", return_value=None), \
-                    patch.object(self.module, "record_store", return_value=self.store), \
-                    patch.object(self.module, "check_stops", return_value=gate), \
-                    patch.object(FR, "route_fresh_read", return_value={"provider": "Codex"}) as route, \
-                    patch.object(self.module, "read_fix"), \
-                    contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(FR.read_published(self.root, self.sha, self.paths, hand=hand), 0)
-                self.assertEqual(route.call_args.kwargs.get("order"), want)
-                self.assertEqual(route.call_args.kwargs.get("hand"), hand)
 
     def test_a_fix_cannot_be_read_in_its_maker_session(self):
         self.git("commit", "--allow-empty", "-qm", "Fix", "-m", "Made-in-session: writer")
@@ -1151,7 +1130,6 @@ class ReaderTests(unittest.TestCase):
         directory=self.module.read_fix(self.root,self.store,snapshot,self.paths,
             lambda _:('independent-snapshot-reader',{p:{'decision':'PASS'} for p in self.paths}))
         with patch.object(self.module,'record_store',return_value=self.store), \
-                patch.object(FR,'covered_elsewhere',return_value=False), \
                 patch.object(FR,'flag_kind',return_value=False):
             unrelated = self.store / self.sha / "unrelated.json"
             self.module.write_record(unrelated, {
@@ -1168,16 +1146,12 @@ class ReaderTests(unittest.TestCase):
                 [index_entry, decision],
             )
             self.assertEqual(FR._paths_to_read(self.root,self.store,first,['code.py']),[])
-            self.assertEqual(FR.unread_fix_commands(self.root,self.store,'snapshot-maker'),[])
             # Historical records can be backfilled by their known snapshot,
             # without a second judgment or a scan of all sealed records.
             shutil.rmtree(self.store/'by-blob')
             with patch.object(FR,'route_fresh_read',side_effect=AssertionError('duplicate inspection')):
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(FR.read_published(self.root,snapshot,self.paths),0)
-            self.assertTrue(FR.current_completed(self.root,'code.py'))
-            shutil.rmtree(self.store/'by-blob')
-            self.assertEqual(FR.unread_fix_commands(self.root,self.store,'snapshot-maker'),[])
             self.assertTrue(FR.current_completed(self.root,'code.py'))
             self.assertFalse(self.module.blob_read_complete(self.root, self.store, self.sha, "selftest_example.py"))
             # Identical content under an unread path proves nothing about it.
@@ -1208,7 +1182,6 @@ class ReaderTests(unittest.TestCase):
             lambda _:('independent-reader',{'code.py':{'decision':'FIX','case':'wrong result','repair':'fix result'}}),
             repair=repair)
         with patch.object(self.module,'record_store',return_value=self.store), \
-                patch.object(FR,'covered_elsewhere',return_value=False), \
                 patch.object(FR,'flag_kind',return_value=False):
             self.assertTrue(FR.current_completed(self.root,'code.py'))
             (self.root/'code.py').write_bytes(original)
@@ -1237,7 +1210,6 @@ class ReaderTests(unittest.TestCase):
             repair=lambda _: self.module.Withdrawn("promise states the opposite"),
         )
         with patch.object(self.module, "record_store", return_value=store_w), \
-                patch.object(FR, "covered_elsewhere", return_value=False), \
                 patch.object(FR, "flag_kind", return_value=False):
             self.assertTrue(FR.current_completed(self.root, "code.py"))
             self.assertEqual(FR._paths_to_read(self.root, store_w, first_w, ["code.py"]), [])
@@ -1272,7 +1244,6 @@ class ReaderTests(unittest.TestCase):
             repair=repair_only_test,
         )
         with patch.object(self.module, "record_store", return_value=store_r), \
-                patch.object(FR, "covered_elsewhere", return_value=False), \
                 patch.object(FR, "flag_kind", return_value=False):
             self.assertTrue(FR.current_completed(self.root, "code.py"))
             self.assertEqual(FR._paths_to_read(self.root, store_r, first_r, ["code.py"]), [])
@@ -1282,25 +1253,6 @@ class ReaderTests(unittest.TestCase):
             receipt_r.write_text(json.dumps(tampered_r))
             self.assertFalse(FR.current_completed(self.root, "code.py"))
 
-    def test_the_stop_guard_reports_only_unread_fixes_made_here(self):
-        check = "design/concepts/Example/checks/selftest_behavior.py"
-        assembly = "src/RimMandrake/Example/Assemblies/Example.dll"
-        for rel, data in (("code.py", b"second fix"), (check, b"assert True"), (assembly, b"MZ\0")):
-            path = self.root / rel
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
-        self.git("add", "code.py", check, assembly)
-        self.git("commit", "-qm", "Fix it", "-m", "Made-in-session: test-session")
-        sha = self.git("rev-parse", "HEAD")
-        self.git("update-ref", "refs/remotes/origin/main", sha)
-        self.assertEqual(FR.unread_fix_commands(self.root, self.store, "other-session"), [])
-        with patch.object(FR, "covered_elsewhere", return_value=False), \
-                patch.object(FR, "flag_kind", side_effect={"code.py": "older"}.get):
-            commands = FR.unread_fix_commands(self.root, self.store, "test-session")
-            self.assertEqual(commands, [f"python3 src/RimMandrake/rimflow/fresh_reader.py read --fix {sha} {check}"])
-            self.module.read_fix(self.root, self.store, sha, [check],
-                                 lambda _: ("new-reader", {check: {"decision": "PASS"}}))
-            self.assertEqual(FR.unread_fix_commands(self.root, self.store, "test-session"), [])
 
     def test_a_homed_mods_files_read_as_that_mod(self):
         # A mod built inside other mods' folders (design/concepts/<Mod>/code_home.json) owns the files of its homes: a
@@ -1480,8 +1432,8 @@ class ReaderTests(unittest.TestCase):
         self.assertNotIn(self.module.ORDER_HEAD, prompts[0])
         self.assertIn("Respect owner holds and pipe stops", prompts[0])
 
-    def _off_the_advancing_list(self):
-        """A control store whose advancing list does not name FlowWorks, no switch and no hold. -> (db, env, path)."""
+    def _control_store(self):
+        """A control store with no switch and no hold. -> (db, env, path)."""
         db = str(Path(self.temp.name, "control.db"))
         holds = Path(self.temp.name, "holds.json")
         holds.write_text('{"holds": []}')
@@ -1490,22 +1442,15 @@ class ReaderTests(unittest.TestCase):
                "RIMFLOW_SEAT": "", "AGENT_SEAT": "", "RM_CONTROL_SNAPSHOT_NO_AUTO": "1"}
         return db, env, "src/RimMandrake/FlowWorks/Source/Swimming/RM_Swim.cs"
 
-    def _seed_advancing(self, db):
-        import control as C
-        import control_settings as CS
-        C.init(db)
-        CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
-        CS.set_values({"mod_pipeline.advancing": ["Ignition"]}, "test: FlowWorks waits", p=db)
-
     def test_a_run_order_is_kept_when_no_switch_stands(self):
         # 2026-12-25: run 1798222959 was launched --ordered-fix on SouthDrawsFront, which no pipe off held. check_stops
-        # passed no switch, so it dropped the order, and the router refused the read NOT ADVANCING on all three readers.
+        # passed no switch, so it dropped the order.
         import control as C
-        db, env, path = self._off_the_advancing_list()
+        db, env, path = self._control_store()
         unit = "rm-detached-bench-fixer-1"
         order = {"why": "Conductor order: repair of a visible fault", "by": "conductor"}
         with patch.dict(os.environ, env):
-            self._seed_advancing(db)
+            C.init(db)
             self.assertTrue(C.admit({"family": "detached", "unit": unit, "mod": "FlowWorks", "ordered_fix": order},
                                     p=db)["ok"])
             with patch.dict(os.environ, {"RM_DETACHED_UNIT": unit}):
@@ -1520,64 +1465,43 @@ class ReaderTests(unittest.TestCase):
             self.assertNotIn(self.module.ORDER_HEAD, prompt)     # nothing was passed: no order line with no stop
             self.assertIn("Respect owner holds and pipe stops", prompt)
 
-    def test_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse(self):
-        # The one-mod rule stops game work of a waiting mod. A read of a commit that is on origin/main starts none.
+    def test_a_published_fix_is_read_and_offs_still_refuse(self):
         import control as C
-        import work_router as WR
-        db, env, path = self._off_the_advancing_list()
+        import control_settings as CS
+        db, env, path = self._control_store()
         (self.root / path).parent.mkdir(parents=True)
         (self.root / path).write_text("class Swim {}\n")
         self.git("add", path)
         self.git("commit", "-qm", "the published fix")
         sha = self.git("rev-parse", "HEAD")
         self.git("update-ref", "refs/remotes/origin/main", sha)
-
-        def offered(offer, snap, **kw):
-            stop = offer.get("owner_hold") or offer.get("pipe_stop")
-            return {"provider": None, "why": stop} if stop else {
-                "provider": "Codex", "model": FR.provider_model("codex"), "why": "open", "machine": None}
-
-        fx = {"router_binds": True, "router_snapshot": {"waiting_policy": {"enabled": False}},
+        fx = {"plan_answer": lambda account: (0, "open"),
               "reader": lambda packet, route: ("new-reader", {path: {"decision": "PASS"}})}
         store = Path(self.temp.name, "sealed")
 
         def read(records=store):
-            with patch.object(WR, "_route_offer", offered), \
-                    patch.object(FR, "flag_kind", return_value=None), \
-                    patch.object(FR, "covered_elsewhere", return_value=False), \
+            with patch.object(FR, "flag_kind", return_value=None), \
                     patch.object(self.module, "record_store", return_value=records), \
                     patch.object(self.module, "page_inputs", return_value={}), \
                     contextlib.redirect_stdout(io.StringIO()):
                 return FR.read_published(self.root, sha, [path], router_fx=fx)
 
-        def router():
-            with patch.object(WR, "_route_offer", offered):
-                return FR.route_fresh_read(self.root, sha, [path], router_fx=fx)
-
         with patch.dict(os.environ, env):
-            self._seed_advancing(db)
-            # planted: game work of the waiting mod is still refused, a judge's role too
-            for spec in ({"family": "detached", "mod": "FlowWorks"}, {"family": "role", "role": "judge",
-                                                                       "mods": ["FlowWorks"]}):
-                self.assertIn("NOT ADVANCING", C.blocked(spec, p=db) or "", spec)
+            C.init(db)
+            CS.seed_fixture_store(db, steps=("role-models",))
             self.assertEqual(read(), 0)
             self.assertTrue(self.module.completed(store, sha, [path]))
-            self.assertIn("NOT ADVANCING", self.module.repair_prompt(self.root, sha, {}, None))
             C.switch("mod:FlowWorks", True, "FlowWorks off", p=db)
             with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
                 read(Path(self.temp.name, "off"))
-            with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
-                router()                                    # the router's own check refuses too
             C.switch("mod:FlowWorks", False, "FlowWorks on", p=db)
             C.switch("role:fresh_reader", True, "no reads", p=db)
             with self.assertRaisesRegex(self.module.CouldNotLook, "role:fresh_reader"):
-                router()
+                read(Path(self.temp.name, "role"))
             C.switch("role:fresh_reader", False, "reads on", p=db)
             C.switch("mod:FlowWorks", True, "his hold", layer="owner", said="hold FlowWorks", p=db)
             with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
                 read(Path(self.temp.name, "held"))
-            with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
-                router()
 
     def test_check_stops_and_completed_normalize_dot_slash_and_abs_paths(self):
         import mod_owner_hold
@@ -1591,7 +1515,6 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(self.module.completed(self.store, self.sha, ["./code.py"]))
         abs_code = str(self.root / "code.py")
         with patch.object(self.module, "record_store", return_value=self.store), \
-                patch.object(FR, "covered_elsewhere", return_value=False), \
                 patch.object(self.module, "check_stops"), \
                 patch.object(self.module, "read_fix", side_effect=AssertionError("already sealed")):
             self.assertTrue(FR.completed_paths(self.root, self.sha, ["./code.py", abs_code]))
@@ -1641,26 +1564,6 @@ class ReaderTests(unittest.TestCase):
             self.assertEqual(FR.read_published(self.root, self.sha, ["code.py"]), 0)
             check_stops.assert_not_called()
             read_fix.assert_not_called()
-
-    def test_stop_guard_deduplicates_session_commits_and_skips_deleted_files(self):
-        (self.root / "code.py").write_text("print('v1')\n")
-        (self.root / "temp_gone.py").write_text("print('temp')\n")
-        self.git("add", "code.py", "temp_gone.py")
-        self.git("commit", "-qm", "fix code", "-m", "Made-in-session: polish-session")
-        c1 = self.git("rev-parse", "HEAD")
-        (self.root / "code.py").write_text("print('v2')\n")
-        self.git("rm", "-q", "temp_gone.py")
-        self.git("add", "code.py")
-        self.git("commit", "-qm", "polish: tidy code", "-m", "Made-in-session: polish-session")
-        c2 = self.git("rev-parse", "HEAD")
-        self.git("update-ref", "refs/remotes/origin/main", c2)
-        self.assertNotEqual(c1, c2)
-        with patch.object(FR, "covered_elsewhere", return_value=False):
-            commands = FR.unread_fix_commands(self.root, self.store, "polish-session")
-            self.assertEqual(commands, [f"python3 src/RimMandrake/rimflow/fresh_reader.py read --fix {c2} code.py"])
-            self.module.read_fix(self.root, self.store, c2, ["code.py"],
-                                 lambda _: ("new-reader", {"code.py": {"decision": "PASS"}}))
-            self.assertEqual(FR.unread_fix_commands(self.root, self.store, "polish-session"), [])
 
 
 def t_a_sealed_snapshot_covers_unchanged_file_bytes():
@@ -1732,10 +1635,6 @@ def t_a_later_flag_receipt_links_a_repair_landed_after_the_read():
     return ReaderTests("test_a_later_flag_receipt_links_a_repair_landed_after_the_read")
 
 
-def t_the_stop_guard_reports_only_unread_fixes_made_here():
-    return ReaderTests("test_the_stop_guard_reports_only_unread_fixes_made_here")
-
-
 def t_the_read_goes_to_the_other_reader_with_no_wait():
     return ReaderTests("test_the_read_goes_to_the_other_reader_with_no_wait")
 
@@ -1763,20 +1662,6 @@ def t_the_gemini_repair_resumes_in_the_read_room():
     return unittest.defaultTestLoader.loadTestsFromTestCase(GR.GeminiRepairResumesWhereTheReadRan)
 
 
-def t_the_gemini_reader_runs_on_the_machine_the_router_names():
-    """The cases live beside the Gemini route's tests: the read, the sealed record's machine, the repair."""
-    import sys
-    utils = str(Path(__file__).resolve().parent.parent / "Utils")
-    if utils not in sys.path:
-        sys.path.insert(0, utils)
-    import selftest_fresh_reader_gemini_route as GR
-    return unittest.TestSuite((
-        GR.GeminiTransport("test_a_read_routed_to_the_other_machine_runs_there_though_agy_is_here"),
-        GR.RouteCases("test_the_sealed_record_names_the_other_machine_that_read"),
-        GR.GeminiPatchBack("test_a_read_that_ran_on_the_other_machine_is_repaired_there_though_agy_is_here"),
-    ))
-
-
 def t_the_gemini_read_and_the_repair_begin_with_a_title():
     return ReaderTests("test_the_gemini_read_and_the_repair_begin_with_a_title")
 
@@ -1791,10 +1676,6 @@ def t_when_codex_and_gemini_cannot_look_claude_reads():
 
 def t_the_claude_reader_keeps_the_read_blind():
     return ReaderTests("test_the_claude_reader_keeps_the_read_blind")
-
-
-def t_the_claude_reader_runs_on_the_machine_the_router_names():
-    return ReaderTests("test_the_claude_reader_runs_on_the_machine_the_router_names")
 
 
 def t_the_claude_repair_resumes_the_claude_session():
@@ -1837,8 +1718,8 @@ def t_a_run_order_is_kept_when_no_switch_stands():
     return ReaderTests("test_a_run_order_is_kept_when_no_switch_stands")
 
 
-def t_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse():
-    return ReaderTests("test_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse")
+def t_a_published_fix_is_read_and_offs_still_refuse():
+    return ReaderTests("test_a_published_fix_is_read_and_offs_still_refuse")
 
 
 def t_packet_reuses_its_page_reads():
@@ -1855,7 +1736,6 @@ def main():
         t_the_mod_packet_contains_no_result_or_lock_history(),
         t_the_command_reads_beside_any_provider(),
         t_flagged_files_are_skipped(),
-        ReaderTests("test_the_order_check_stops_resolved_reaches_the_router"),
         t_only_a_sealed_decision_counts(),
         ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
         t_a_second_fix_ends_the_read(),
@@ -1877,18 +1757,15 @@ def main():
         ReaderTests("test_a_hand_committed_repair_with_no_stamp_is_unstamped_repair"),
         ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
-        t_the_stop_guard_reports_only_unread_fixes_made_here(),
         t_the_read_goes_to_the_other_reader_with_no_wait(),
         t_a_sealed_record_names_the_provider_and_model_that_read(),
         t_the_repair_goes_back_to_the_reader_that_sealed(),
         t_the_gemini_reader_runs_where_agy_is(),
         t_the_gemini_repair_resumes_in_the_read_room(),
-        t_the_gemini_reader_runs_on_the_machine_the_router_names(),
         t_the_gemini_read_and_the_repair_begin_with_a_title(),
         t_every_sealed_caller_gets_the_gemini_route(),
         t_when_codex_and_gemini_cannot_look_claude_reads(),
         t_the_claude_reader_keeps_the_read_blind(),
-        t_the_claude_reader_runs_on_the_machine_the_router_names(),
         t_the_claude_repair_resumes_the_claude_session(),
         t_a_withdrawn_finding_ends_the_read(),
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
@@ -1902,11 +1779,10 @@ def main():
         t_an_ordered_read_carries_its_order_into_the_repair_session(),
         t_packet_reuses_its_page_reads(),
         t_a_run_order_is_kept_when_no_switch_stands(),
-        t_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse(),
+        t_a_published_fix_is_read_and_offs_still_refuse(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
         t_a_case_and_repair_given_as_lists_are_read_as_one_text(),
-        ReaderTests("test_stop_guard_deduplicates_session_commits_and_skips_deleted_files"),
     ))
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 

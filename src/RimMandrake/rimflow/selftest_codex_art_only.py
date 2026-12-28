@@ -10,13 +10,11 @@ art job:
   reader   codex_art_only.refusal: a job that makes or changes a picture goes; design/pipeline/other, a job that names no
            kind, and every question (door `ask`), kind art included, are refused (his order of 2026-12-22,
            S20261222T175228Z-733c: "PleasE ONLY use Codex for art, ok?")
-  judging  a title or id that asks for a judgement makes no picture: refused at the launch and no graphics in the lane
+  judging  a title or id that asks for a judgement makes no picture: refused at the launch
   launch   control.blocked: a Codex launch of work "art" passes the stop; any other Codex launch is refused; Claude and
            Gemini launches are never held by it
-  door     codex_advice.advice/gate (gpt_consult, fresh reads, the lane), account_plan.meter_answer (`./acct
-           can-use codex`, the fresh reader's and ./tweak's route choice), agent_runner.stop_gate (role workers)
-  routes   the router leaves a Codex order and picks another provider for a non-art offer; launch_providers.resolve falls
-           from codex to claude; the Codex lane's per-ticket read is art for graphics and other for the rest
+  door     codex_advice.advice/gate (gpt_consult, fresh reads), account_plan.meter_answer (`./acct
+           can-use codex`, the fresh reader's route choice), agent_runner.stop_gate (role workers)
   lift     `pipe on all` ends it: every kind goes again
   mutants  each decision above is mutated in a shadow copy of its file, and this test run against the copy goes red
 
@@ -59,14 +57,10 @@ if SHADOW:       # a mutant run: the mutated file is loaded by its path first, s
 
 import agent_runner as AR  # noqa: E402
 import fresh_read_beside as FB  # noqa: E402
-import tweak as TW  # noqa: E402
 import control as C  # noqa: E402
 import codex_art_only as CAO  # noqa: E402
 import codex_advice as CA  # noqa: E402
 import account_plan as AP  # noqa: E402
-import launch_providers as LP  # noqa: E402
-import work_router as WR  # noqa: E402
-import codex_lane as CL  # noqa: E402
 import gpt_consult as GC  # noqa: E402
 
 FAILS = []
@@ -170,49 +164,14 @@ def run():
     check(not AR_held("art"), "agent_runner.stop_gate lets an art job through")
     check(AR_held("other"), "agent_runner.stop_gate holds a non-art role worker")
 
-    # routes
-    stop = CAO.stop_row()
-    snap = {"codex_stop": stop}
-    check(WR.codex_stop_for({"item": "X"}, snap) is not None, "router: a non-art offer meets the stop")
-    check(WR.codex_stop_for({"item": "X", "picture": True}, snap) is None, "router: a picture offer does not")
-    check(WR.codex_stop_for({"item": "X", "work": "design"}, snap) is not None, "router: a design offer meets the stop")
-    check("art" in WR.codex_block({"stopped": "Codex is held for art jobs only"}, {}, 1, True),
-          "router: codex_block names the stop for a stopped Codex meter")
-    check(WR.codex_stop_for({"item": "X"}, {"codex_stop": None}) is None, "router: a snapshot with no stop holds nothing")
-    cfg = {"build_provider": "codex"}
-    check(LP.resolve("maturation.stage3_build", cfg) == "claude", "launch_providers.resolve: codex falls to claude",
-          LP.resolve("maturation.stage3_build", cfg))
-    check(CL.item_kind({"home": "game:art-sprites"}) == "art" and CL.item_kind({"title": "fix a parser"}) == "other",
-          "codex lane: a graphics ticket is art, any other ticket is other")
-    for t in ({"home": "game:art-sprites", "title": "Judge the sprites of the tank"},
-              {"group": "art", "item": "RIMMANDRAKE_GRADE_RENDERS_OF_THE_TANK"},
-              {"title": "Repair the grader", "effect": "cmd:python3 src/RimMandrake/Utils/artpipe/selftest_canon_check.py"}):
-        check(CL.item_kind(t) == "other", "codex lane: %r makes no picture" % (t.get("title") or t.get("item")))
-    check(CL.item_kind({"title": "x", "effect": "cmd:python3 check.py src/RimMandrake/Tank/Textures/tank.png"}) == "art",
-          "codex lane: a ticket whose check reads a texture is art")
-    ok, why = CL.share({"state": "STOP", "why": "held"})
-    check(not ok and "held" in why, "codex lane: share() reads STOP as no room", (ok, why))
-
     # the gates that decide whether work may run at all read a one-provider stop as no stop of theirs
     check(FB.check_stops(["src/RimMandrake/Utils/codex_advice.py"]) is None,
           "fresh reader gate: a Codex-only stop does not refuse the read (it goes to another provider)")
     check(all(C.provider_scoped(r) for r in C.blocking(C.read(), ["all"])), "control.provider_scoped reads the row as one provider's")
-    import sqlite3
-    c = C.read()
-    try:
-        try:
-            got = TW.control_read(".", "Graffiti", "offline_build", c, art_only=True)
-        except Exception as e:  # noqa: BLE001
-            got = "refused: %s" % e
-    finally:
-        c.close()
-    check("OFF (all" not in str(got), "tweak gate: a Codex-only stop does not refuse the Tweak", got)
-
     # lift
     rc, out = pipe("on", "all", "--why", "selftest lift")
     check(rc == 0 and CAO.refusal("other") is None, "pipe on all ends the stop: a non-art job goes again", (rc, out[:160]))
     check(CA.advice(kind="other")["state"] != "STOP", "after the lift the door's answer is no STOP")
-    check(LP.resolve("maturation.stage3_build", cfg) == "codex", "after the lift resolve picks codex again")
     shutil.rmtree(TMP, ignore_errors=True)
 
 
@@ -259,14 +218,8 @@ MUTANTS = [
     ("can-use codex reads no stop", P_UT + "account_plan.py", "    held = codex_stop_answer(a, kind, door) if stop else None\n    if held:",
      "    held = None\n    if held:"),
     ("the role worker gate reads no stop", P_UT + "agent_runner.py", "    if why:\n        raise Held(why)", "    if False:\n        raise Held(why)"),
-    ("resolve keeps codex", P_RF + "launch_providers.py", 'if codex_art_only.refusal("other"):', "if False:"),
-    ("the router offers Codex to a non-art job", P_RF + "work_router.py",
-     "return stop if stop and offer_kind(offer) not in (stop.get(\"except_kind\") or ()) else None",
-     "return None"),
     ("the fresh reader gate reads a Codex-only stop as a full stop", P_RF + "fresh_read_beside.py",
      "if not control.provider_scoped(r)]", "if True]"),
-    ("the Tweak gate reads a Codex-only stop as a full stop", P_RF + "tweak.py",
-     "        if C.provider_scoped(row):      #", "        if False:      #"),
 ]
 
 

@@ -244,10 +244,6 @@ def main() -> int:
               and "no accepted body master" in lone[0]["style_notes"])
         history(tmp)
         owner_history(tmp, body, fl)
-    import auto_judge as AJ
-    v = AJ.veto_record({"subject": FLYER, "decision": "ACCEPT", "master_job": "m_east", "reasons": []},
-                       {"verdict": "worse", "reason": "drifted"}, "a strill", 0)
-    check("VETO drops master_job", v["decision"] == "REGEN" and "master_job" not in v)
     print(f"{'FAIL' if fails else 'PASS'} selftest_flyer_master_record ({len(fails)} failed)")
     return 1 if fails else 0
 

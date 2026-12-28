@@ -72,7 +72,7 @@ POLL_S = 0.2        # budget: ends no work: how often a waiter looks at the line
 CHECKS_ENV = "RM_PUBLISH_CHECK_SLOTS"
 CHECK_HELD_ENV = "RM_PUBLISH_CHECK_SLOT_HELD"   # in a check's env: its own door checks (a fixture publish) pass at once
 LOAD_GATE_ENV = "RM_PUBLISH_LOAD_GATE"          # "0": this machine's check line does not read the load
-_LANE_CFG = []                                  # list_dispatch.json, read once per process
+_LANE_CFG = []                                  # the two load lines, read once per process
 
 RECOVERY_DIR = "recovery"                       # subfolder under each gate root: counted apart from ordinary slots
 # budget: danger=unbounded concurrent recovery publishes recreate six-at-once disk saturation (2026-11-24, load 47,

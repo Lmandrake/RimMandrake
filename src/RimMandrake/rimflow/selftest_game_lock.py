@@ -739,34 +739,6 @@ def t_the_335_am_ledger_free_while_the_lock_was_held():
     kill(s2)
 
 
-def t_the_tick_line_that_named_a_dead_run_as_live():
-    """The tick's status line named a dead run as live on FlowWorks and on Gimme Some Slack. Now its words about a game
-    carry the lock, read at the moment they are written, and its free-game reading is the lock's."""
-    import maturation_dispatch as MD
-    import maturation as M
-    bx = Box()
-    saved = dict(os.environ)
-    try:
-        os.environ.update(bx.env)
-        os.environ.pop("MATURATION_BRIDGE_IDLE", None)
-        _g, whys = MD.pick_game({"game_instances": ["a"]}, lambda p, game="a": (True, "TAKEABLE"), "visit",
-                                held={"a": "rm-role-dead-run"})
-        check(whys and "the lock now: %s: FREE" % MD._GN.show("a") in whys[0],
-              "a game a run record names is shown with the lock's reading of now", whys)
-        s = sleeper()
-        write_lock(bx.a, "BENCH", s.pid, "a live visit")
-        go, why = M.bridge_idle("visit", game="a")
-        check(not go and "a live visit" in why, "the tick's free-game reading is the lock's: held", why)
-        kill(s)
-        go, why = M.bridge_idle("visit", game="a")
-        check(go and "FREE" in why, "its holder gone, the tick reads game a free at once", why)
-        go, why = M.bridge_idle("fly the hawk", game="a")
-        check(go and "FREE" in why, "a flyer's flight is a free game for the tick like any other work", why)
-    finally:
-        os.environ.clear()
-        os.environ.update(saved)
-
-
 def t_the_old_shared_file_is_neither_written_nor_read():
     """Every other reader of game a's holder reads the lock (model.game_a_lock_record); a take or a release writes no
     BRIDGE_SHARED.json, and a planted one names no holder anywhere."""
@@ -782,15 +754,14 @@ def t_the_old_shared_file_is_neither_written_nor_read():
     check(r.returncode == 0, "a take through rimflow", r.stdout + r.stderr)
     with open(planted) as f:
         check(json.load(f) == rec, "the take wrote nothing over the planted old file")
-    probe = ("import sys, json; sys.path[:0] = [%r, %r, %r]\n"
+    probe = ("import sys, json; sys.path[:0] = [%r, %r]\n"
              "from rimflow import model as M, seat_restart as SR, wrapup as W\n"
-             "import testq\n"
              "rec = M.game_a_lock_record() or {}\n"
              "print(json.dumps({'rec': [rec.get('holder'), rec.get('role_unit'), rec.get('clone')],\n"
              " 'gate_bench': M.bridge_gate('BENCH'), 'gate_foundry': M.bridge_gate('FOUNDRY'),\n"
-             " 'testq': testq.bridge_holder(), 'wrapup': (W.World().game_a_hold() or {}).get('holder'),\n"
+             " 'wrapup': (W.World().game_a_hold() or {}).get('holder'),\n"
              " 'seat_restart': SR.bridge_reading('BENCH').get('bridge')}))"
-             % (os.path.dirname(HERE), HERE, os.path.join(os.path.dirname(HERE), "Utils", "testq")))
+             % (os.path.dirname(HERE), HERE))
 
     def readers():
         p = subprocess.run([sys.executable, "-c", probe], env=dict(bx.env, RIMFLOW_SHARED_BRIDGE=planted),
@@ -805,11 +776,11 @@ def t_the_old_shared_file_is_neither_written_nor_read():
           "game_a_lock_record names the lock's holder, its unit and its clone", got)
     check(got.get("gate_bench") is None and "BENCH" in (got.get("gate_foundry") or ""),
           "model.bridge_gate decides from the lock: the holder passes, another seat is refused naming it", got)
-    check("BENCH" in (got.get("testq") or "") and got.get("wrapup") == "BENCH" and got.get("seat_restart") == ["BENCH"],
-          "testq, wrapup and seat_restart name the lock's holder, never the planted FOUNDRY", got)
+    check(got.get("wrapup") == "BENCH" and got.get("seat_restart") == ["BENCH"],
+          "wrapup and seat_restart name the lock's holder, never the planted FOUNDRY", got)
     kill(s)
     got = readers()
-    check(got.get("rec") == [None, None, None] and got.get("testq") is None and got.get("wrapup") is None
+    check(got.get("rec") == [None, None, None] and got.get("wrapup") is None
           and got.get("seat_restart") == [] and "nobody" in (got.get("gate_bench") or ""),
           "its holder gone, every reader reads game a free at once (the planted file names FOUNDRY still)", got)
     r = bx.rf("bridge", "release", RIMFLOW_SHARED_BRIDGE=planted)
@@ -837,40 +808,6 @@ def t_a_windows_python_client_checks_the_lock_in_under_50_ms():
         print("UNMEASURED a-windows-python-client-checks-the-lock-in-under-50-ms: %s" % p.stdout.strip()[-200:])
         return
     check(p.returncode == 0, "a Windows python.exe client checks the lock in under 50 ms a call", p.stdout[-900:])
-
-
-_READERS = []
-
-
-def _readers_run():
-    """The equivalence run on its fixture cases (selftest_game_driver_readers.py), run once for the two promises."""
-    if not _READERS:
-        _READERS.append(subprocess.run([sys.executable, os.path.join(HERE, "selftest_game_driver_readers.py")],
-                                       capture_output=True, text=True, timeout=600))
-    return _READERS[0]
-
-
-def _readers_ok(p, words):
-    """-> the run's verdict on the cases whose line names `words`: each such line is ok, and at least one exists."""
-    lines = [ln for ln in p.stdout.splitlines() if ln.startswith(("ok ", "FAIL ")) and any(w in ln for w in words)]
-    return bool(lines) and all(ln.startswith("ok ") for ln in lines) and "\n0 failed" in p.stdout
-
-
-def t_the_two_last_glance_file_readers_read_every_game_from_the_lock():
-    """The equivalence run on its fixture cases: the old readers (frozen) and the new on the same locks, every
-    difference classed; the new readers equal `game_lock.py query all` (selftest_game_driver_readers.py)."""
-    p = _readers_run()
-    check(p.returncode == 0 and _readers_ok(p, ("query_all", "preflight")),
-          "preflight_bridge and query_all read every game from its lock, never the glance file",
-          p.stdout[-900:] + p.stderr[-300:])
-
-
-def t_the_handoff_and_flowworks_p_b1_read_the_lock_and_nothing_prints_a_glance_file():
-    """The same run: the handoff's Bridge lines are `query all`'s, P-B1 reads its own game's lock, neither opens a
-    glance file, and rimflow has no printer of one."""
-    p = _readers_run()
-    check(p.returncode == 0 and _readers_ok(p, ("handoff", "P-B1", "printer is gone")),
-          "the handoff and P-B1 read the lock; no glance file is printed or read", p.stdout[-900:] + p.stderr[-300:])
 
 
 def t_mine_says_whether_this_process_drives_the_game():
@@ -1161,12 +1098,9 @@ def main():
     t_the_225_am_release_that_left_bridge_who_saying_held()
     t_the_243_am_game_b_record_that_named_the_ended_run()
     t_the_335_am_ledger_free_while_the_lock_was_held()
-    t_the_tick_line_that_named_a_dead_run_as_live()
     t_the_old_shared_file_is_neither_written_nor_read()
     t_a_windows_python_client_obeys_the_lock()
     t_a_windows_python_client_checks_the_lock_in_under_50_ms()
-    t_the_two_last_glance_file_readers_read_every_game_from_the_lock()
-    t_the_handoff_and_flowworks_p_b1_read_the_lock_and_nothing_prints_a_glance_file()
     t_each_hold_leaves_a_history_line()
     t_a_span_of_the_hold_history_is_read_or_said_unread()
     t_bridge_gate_reads_each_local_games_lock()

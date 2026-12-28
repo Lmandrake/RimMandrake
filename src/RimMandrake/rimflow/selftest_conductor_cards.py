@@ -39,14 +39,6 @@ IDENTITY_MAX = 4000
 # the tip check red and cost a rescue run (red at least 8 times from 2026-12-05 to 2026-12-11, ticket
 # RIMMANDRAKE_FIX_TIP_CHECK_RED_691F2E98). The identity keeps 4000: every window reads it at every wake.
 CARD_MAX = 5000
-# The danger a card's size limit guards: a card that the window reads at each use grows without bound and fills the
-# window's context (the Conductor window met its 400,000-token limit several times on 2026-12-11). The Troubleshooter
-# card is the standing role's whole definition and is read once in each new window, so its limit is higher: the user
-# ordered it written in clear language for future agents (2026-12-11), and 4000 characters held only cut-down rules.
-# 24000 since 2026-12-12: the user ordered the card to grow from each day's experience ("make them to the definition
-# file, so that you inherit them from now on"), and 12000 was the writing size, the same fault as the comment above
-# names. Read once in a window, 24000 characters are about 6,000 tokens of the window's 400,000.
-CARD_MAX_BY = {"troubleshooter.md": 24000}
 INDEX_MAX = 6000
 FAILS = []
 
@@ -115,8 +107,7 @@ def test_sizes():
     check(len(files) >= 10, "the cards folder holds the ten cards (%d found in %s)" % (len(files), CARD_DIR_REL))
     for f in files:
         n = len(read(os.path.join(CARDS, f)))
-        most = CARD_MAX_BY.get(f, CARD_MAX)
-        check(n < most, "card %s is under %d characters (%d)" % (f, most, n))
+        check(n < CARD_MAX, "card %s is under %d characters (%d)" % (f, CARD_MAX, n))
     idx = read(INDEX)
     check(len(idx) < INDEX_MAX, "roles/conductor.md is under %d characters (%d)" % (INDEX_MAX, len(idx)))
 

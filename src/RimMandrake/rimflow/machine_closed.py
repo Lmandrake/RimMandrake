@@ -2,11 +2,10 @@
 """machine_closed.py - the one switch that closes a machine to NEW launches (the user's hold).
 
 The user ordered on 2026-12-12: "do NOT launch anything else on SteveDesktop" until its disks are reconfigured
-(item RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A). `./pipe off` has no machine target and the work router
-closed a machine only for load, slots or an account gate, so no switch carried the order. This one does:
+(item RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A). `./pipe off` has no machine target. This switch has one:
 the control-store setting `machine_closed.machines` is a list of rows (machine, reason, ends_when, date, and who said it).
-The work router (`work_router._route_offer`, `workshop_host`) reads it: a closed machine takes no new launch of any
-provider or class, pinned or not, from a program or a hand; `--despite-load` and `--despite-off` do not pass it; runs
+Every launch reads it (detached_helper.switch_refusal, on Archmagi for a --host launch and on the machine itself), and so
+does a new claim of a game (game_lock.py): a closed machine takes neither; `--despite-load` and `--despite-off` do not pass it; runs
 already live there are not touched. Page: design/specs/2026-12-12-machine-closed/boundary.md.
 
   python3 src/RimMandrake/rimflow/machine_closed.py show
@@ -32,7 +31,7 @@ NAME = "machine_closed.machines"
 STEP = "machine-closed"
 MACHINE = "SteveDesktop"                # the stored name (a row's `machine`)
 SHOWN = GN.show_machine(MACHINE)        # the name a line prints
-# The words that make a refusal read as a wait (maturation_autonomy.WAIT_REFUSAL carries the same words).
+# The words of the refusal that a reader matches.
 CLOSED_MARK = "is closed to new launches by"
 LIFT = "python3 src/RimMandrake/rimflow/machine_closed.py open %s --said \"<his words>\""
 
@@ -76,43 +75,17 @@ def closed_texts(p=None):
     return {r["machine"]: text(r) for r in got}
 
 
-# The closure has one door. ticket_lane.steve_slots is the count of new Claude runs that SteveDesktop takes; at 0 the
-# count closes the machine to them with no word of the closure anywhere. `close` keeps the count that it found,
-# `open` puts the count back when the count stands at 0, and the status lines name a 0 on an open machine.
-SLOTS = "ticket_lane.steve_slots"
-SLOTS_STEP = "ticket-lane-steering"
-SLOTS_USUAL = 6          # the declared usual count (control_settings: "Its documented usual limit was six")
-
-
-def slots(p=None):
-    """-> the Claude slot count of SteveDesktop, or None when the row is absent or cannot be read (never a guess)."""
-    import control as C
-    import control_settings as S
-    try:
-        got = S.setting(SLOTS, p=p)
-    except (C.Unreadable, C.Refused, OSError, ValueError, KeyError):
+def launch_refusal(host=None, p=None):
+    """-> why a launch on `host` (None: this machine) is refused because the machine is closed, or None."""
+    here = HWS.host_key(host or GN.machine())
+    if here != HWS.host_key(MACHINE):
         return None
-    return got if isinstance(got, int) and not isinstance(got, bool) else None
-
-
-def slots_line(p=None):
-    """-> the line for an OPEN SteveDesktop whose slot count stands at 0, or None."""
-    if slots(p) != 0:
-        return None
-    return ("%s takes no new Claude run: %s is 0 while the machine is not closed (a closure by hand that the lift did "
-            "not undo); put it back: ./pipe set %s %d --why \"...\"" % (SHOWN, SLOTS, SLOTS, SLOTS_USUAL))
+    return closed_texts(p).get(MACHINE)
 
 
 def show_lines(p=None):
-    """-> one line per closed machine, for `./pipe show` and `./now`; none when none is closed. An open SteveDesktop
-    whose Claude slot count stands at 0 gets its own line."""
-    texts = closed_texts(p)
-    out = list(texts.values())
-    if MACHINE not in texts:
-        line = slots_line(p)
-        if line:
-            out.append(line)
-    return out
+    """-> one line per closed machine, for `./pipe show`; none when none is closed."""
+    return list(closed_texts(p).values())
 
 
 def _set(nxt, said, why, p, now_text):
@@ -130,7 +103,7 @@ def _current(p):
 
 def _machine(name):
     if HWS.host_key(name) != "stevedesktop":
-        raise ValueError("only %s can be closed (the Workshop lane starts its Archmagi tickets without the router)" % SHOWN)
+        raise ValueError("only %s can be closed" % SHOWN)
     return MACHINE
 
 
@@ -143,9 +116,6 @@ def close(machine, reason, ends_when, said=None, per_ruling=None, why=None, p=No
         raise ValueError("give --reason (why it is closed) and --ends-when (what ends it)")
     row = {"machine": m, "reason": reason.strip(), "ends_when": ends_when.strip(),
            "date": today or datetime.date.today().isoformat()}
-    before = slots(p)
-    if before:                      # the count to put back at the lift; a 0 or an unread count is not kept
-        row["slots_before"] = before
     row.update({"said": said.strip()} if his else {"per_ruling": HWS.CONDUCTOR_ACT, "why": why.strip()})
     nxt = [r for r in _current(p) if r["machine"] != m] + [row]
     _set(nxt, said, why or "", p, "machine_closed close %s: %s" % (m, (said or "").strip()))
@@ -162,14 +132,6 @@ def lift(machine, said=None, per_ruling=None, why=None, p=None, env=None):
         raise KeyError("%s is not closed" % GN.show_machine(m))
     _set([r for r in cur if r["machine"] != m], said, why or "", p,
          "machine_closed open %s: %s" % (m, (said or "").strip()))
-    if slots(p) == 0:               # the second switch of the same closure: the lift opens it too
-        import control_settings as S
-        back = gone[0].get("slots_before") or SLOTS_USUAL
-        text = "machine_closed open %s: %s back to %d (it stood at 0 under the closure)" % (m, SLOTS, back)
-        his = said.strip() if isinstance(said, str) and said.strip() else None
-        S.set_values({SLOTS: back}, text if his else "%s; %s" % ((why or "").strip(), text), owner_said=his,
-                     per_ruling=None if his else HWS.CONDUCTOR_ACT, p=p)
-        gone[0]["slots_put_back"] = back
     return gone[0]
 
 

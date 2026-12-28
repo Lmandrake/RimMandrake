@@ -10,7 +10,6 @@ E:\\telemetry\\inbox\\wsl\\wsl_<utc-day>.jsonl, each row tagged `src`:
   objstore                           ~/.local/state/rm-objstore/samples.jsonl
   ledger                             both seat clones' ledger shards; deduped by line hash (`_h`),
                                      because union-merge pulls reorder and duplicate lines
-  selftests                          ~/.local/state/rm-selftests/last_run.json when it changes
   wsl_host                           /proc/meminfo, / disk usage, load — every run
 
 Cursors: ~/.local/state/rm-telemetry/export_state.json. Inbox files older than 7 days are
@@ -161,19 +160,6 @@ def collect(st: dict) -> list[dict]:
         rows.append({**r, "src": "objstore", "ts": r.get("ts") or r.get("at") or time.time()})
     for r in ledger_rows(st):
         rows.append({**r, "src": "ledger"})
-    lr = os.path.join(S, "rm-selftests", "last_run.json")
-    try:
-        m = os.path.getmtime(lr)
-        if st.get("selftests_mtime") != m:
-            st["selftests_mtime"] = m
-            d = read_json(lr, {}) or {}
-            counts: dict = {}
-            for x in d.get("results") or []:
-                counts[x.get("state", "?")] = counts.get(x.get("state", "?"), 0) + 1
-            rows.append({"src": "selftests", "ts": m, "wall": d.get("wall"), "counts": counts,
-                         "failed": [x.get("path") for x in d.get("results") or [] if x.get("state") == "FAIL"][:30]})
-    except OSError:
-        pass
     rows.append(wsl_host())
     return rows
 

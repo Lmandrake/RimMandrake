@@ -12,7 +12,6 @@ The acts, each guarded by itself so that one fault never costs the others:
                     repair of a stale or deleted file, then seat_sync)
   temporary stops   a stop of the user's at its age-out is lifted (temporary_stop.safe_sweep)
   pipe off          an off whose end condition reads true is lifted (pipe_off_end.safe_sweep)
-  pauses            a pipeline pause at its end is closed (pipeline_pause.expire)
   Guardian's games  each GAMES_EVERY_S, a Guardian game that nobody holds is stopped when it is swollen or was free for
                     IDLE_MIN (game_instance.py sizes, run there); <folder>/guardian_games.json feeds the alarm
                     steve.game_private_max_gb for a swollen game that a run still holds
@@ -159,7 +158,6 @@ def live_acts(root):
     """-> [(name, call(now) -> (what it did or None, cause of a failure or None))], the real ones."""
     import clone_level as CL
     import pipe_off_end as POE
-    import pipeline_pause as PP
     import temporary_stop as TS
 
     def sync(now):
@@ -174,7 +172,7 @@ def live_acts(root):
         rows, cause = POE.safe_sweep(True, now)
         return ["%s: %s; %s" % (r["scope"], r["reading"], r["undo"]) for r in rows or [] if r.get("lifted")], cause
     return [("clone_sync", sync), ("temporary_stops_lifted", stops), ("pipe_offs_lifted", offs),
-            ("pauses_ended", lambda now: (PP.expire(now), None)), ("guardian_games", guardian_games),
+            ("guardian_games", guardian_games),
             ("queued_launches", queued_launches), ("finished_tickets", finished_tickets)]
 
 
@@ -215,7 +213,7 @@ def _clone(st, now, root):
 def lines(rd):
     import clone_level as CL
     out = [CL.clone_line(rd.get("clone") or {}), "sync: %s" % rd.get("clone_sync")]
-    for k in ("temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games", "queued_launches",
+    for k in ("temporary_stops_lifted", "pipe_offs_lifted", "guardian_games", "queued_launches",
               "finished_tickets"):
         if rd.get(k):
             out.append("%s: %s" % (k, "; ".join(str(x) for x in rd[k])))

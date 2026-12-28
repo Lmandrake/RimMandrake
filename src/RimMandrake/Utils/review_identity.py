@@ -5,15 +5,15 @@ A code-review clean mark used to carry only the seat whose shard it landed in: t
 that as the reviewer, so a BENCH helper recording a GPT review, or a FOUNDRY seat recording its own work, looked the
 same. A mark-clean record now carries two things, kept apart:
 
-  recorder  close_evidence.whoami() of the process that ran mark-clean (seat, where the seat came from, sessions)
+  recorder  close_evidenwhoami() of the process that ran mark-clean (seat, where the seat came from, sessions)
   reviewer  {"kind": "self"}                       the recorder reviewed it (the default)
             {"kind": "agent", seat, session, agent} another agent reviewed it -- the recorder's word only
             {"kind": "external", "tool": "gpt_consult", "job", "model"}
                                                    a gpt_consult job reviewed it; mark-clean refuses unless the job's
                                                    receipt exists, was answered, and inlined these exact bytes
 
-and `review_mac`, an HMAC under the close_evidence key over (path, sha256, reviewer, recorder), so a block edited or
-transplanted by hand reads "unknown" (same key, same threat model as close_evidence lines: it stops hand edits, not a
+and `review_mac`, an HMAC under the review key over (path, sha256, reviewer, recorder), so a block edited or
+transplanted by hand reads "unknown" (it stops hand edits, not a
 process that holds the user's key -- gpt_review_isolated_evidence_2026-10-27.md).
 
 gpt_consult writes one receipt per job (`receipts.jsonl`, append-only, mac'd): job id, model, whether it answered,
@@ -33,18 +33,110 @@ import hmac
 import json
 import os
 import re
+import secrets
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import close_evidence as ce  # noqa: E402
 import shared_append  # noqa: E402
 
 RECEIPTS_ENV = "RM_CONSULT_RECEIPTS"
 #: whoami() seat sources that name a seat the process itself read
 SEAT_SOURCES = ("RIMFLOW_SEAT", "AGENT_SEAT", "session role file")
 KINDS = ("unknown", "self", "asserted", "external")
+
+
+KEY_ENV = "RM_CLOSE_EVIDENCE_KEY"            # path of the mac key file (selftests); default DEFAULT_KEY
+#: the name is of the retired close-evidence store: every review mark on record verifies with this key, so it stays
+DEFAULT_KEY = Path.home() / ".config" / "rimmandrake" / "close_evidence.key"
+_RIMFLOW = Path(__file__).resolve().parents[1] / "rimflow"
+_SEATS_FALLBACK = ("BENCH", "FOUNDRY", "OWNER", "DECIDE", "BUILD", "CHECK", "REP", "RUNNER", "DISPATCHER")
+
+
+def _seats_and_root():
+    try:
+        sys.path.insert(0, str(_RIMFLOW.parent))
+        from rimflow import model
+        return tuple(model.SEATS), model.ROOT
+    except Exception:  # noqa: BLE001
+        return _SEATS_FALLBACK, str(Path(__file__).resolve().parents[3])
+    finally:
+        if sys.path and sys.path[0] == str(_RIMFLOW.parent):
+            sys.path.pop(0)
+
+
+def whoami() -> dict:
+    """WHO ran a tool, in rimflow's own seat order (rimflow/cli.py resolve_seat, minus --seat): RIMFLOW_SEAT, AGENT_SEAT,
+    then `.claude/session_roles/<this session id>` -- this session's file only, never the newest. A value that is not a
+    rimflow seat is kept as `seat_raw` and the seat stays None: a wrong seat is worse than none. Never raises.
+    bridge_session is the id a commit's `Claude-Session:` trailer names, so a judge can tell a run made by the
+    session that made the commit. -> {seat, seat_from, seat_raw, session, bridge_session, agent}"""
+    seats, root = _seats_and_root()
+    sid = os.environ.get("CLAUDE_SESSION_ID") or os.environ.get("CLAUDE_CODE_SESSION_ID") or None
+    out = {"seat": None, "seat_from": None, "seat_raw": None, "session": sid,
+           "bridge_session": os.environ.get("CLAUDE_CODE_BRIDGE_SESSION_ID") or None,
+           "agent": os.environ.get("AI_AGENT") or None}
+    cands = [("RIMFLOW_SEAT", os.environ.get("RIMFLOW_SEAT")), ("AGENT_SEAT", os.environ.get("AGENT_SEAT"))]
+    if sid:
+        try:
+            words = (Path(root) / ".claude" / "session_roles" / sid).read_text(encoding="utf-8").replace("-", " ").split()
+            cands.append(("session role file", next((w for w in words if w.upper() in seats), None)))
+        except OSError:
+            pass
+    for src, val in cands:
+        if not val or not val.strip():
+            continue
+        v = val.strip().upper()
+        if v in seats:
+            out.update(seat=v, seat_from=src)
+        else:
+            out.update(seat_raw=val.strip(), seat_from=src)
+        break
+    return out
+
+
+def publish_once(path, content: str, mode=0o600) -> bool:
+    """Publish `content` at `path` only if nothing is there, never exposing a partial file (review AB7/AB9): the text
+    goes into a create-exclusive tmp file with a unique name, is fsynced, then hard-linked into place -- a link is a
+    rename that refuses to replace, so of N racing initialisers exactly one wins and the rest read the winner's
+    complete file. A reader can never see an empty or half-written key/salt. True when this call published it."""
+    p = Path(path)
+    if p.exists():
+        return False
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.parent / (".%s.%d.%s.tmp" % (p.name, os.getpid(), secrets.token_hex(6)))
+    fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(content)
+            fh.flush()
+            os.fsync(fh.fileno())
+        try:
+            os.link(str(tmp), str(p))
+            return True
+        except FileExistsError:
+            return False
+    finally:
+        try:
+            os.unlink(str(tmp))
+        except OSError:
+            pass
+
+
+def _key(create=False) -> bytes:
+    """The mac key. Reading: a missing key raises (nothing could be verified -- that is UNMEASURED, not 'no
+    review'). Writing: created once, 0600, published atomically by publish_once() (review AB7: a writer racing the
+    initialiser read an empty file and dropped its FAIL)."""
+    p = Path(os.environ.get(KEY_ENV, "").strip() or DEFAULT_KEY)
+    if not p.is_file():
+        if not create:
+            raise RuntimeError("review key %s missing: no line can be verified" % p)
+        publish_once(p, secrets.token_hex(32))
+    k = p.read_text(encoding="utf-8").strip()
+    if len(k) < 32:
+        raise RuntimeError("review key %s is empty or short" % p)
+    return k.encode()
 
 
 def receipts_path() -> Path:
@@ -65,10 +157,10 @@ def _mac(body: dict, key: bytes) -> str:
 
 def write_receipt(job, model, answered, files, rc=None, key=None):
     """Append one receipt. files: [(repo-relative path or absolute path, bytes inlined)]. Returns the receipt."""
-    key = key or ce._key(create=True)
+    key = key or _key(create=True)
     rec = {"job": str(job), "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": model, "rc": rc,
            "answered": bool(answered), "files": [{"path": p, "sha256": sha256_bytes(b)} for p, b in files],
-           "who": ce.whoami()}
+           "who": whoami()}
     rec = json.loads(json.dumps(rec, default=str))
     rec["mac"] = _mac(rec, key)
     p = receipts_path()
@@ -87,7 +179,7 @@ def find_receipt(job, key=None):
     damaged line, no key)."""
     job = job_name(job)
     try:
-        key = key or ce._key()
+        key = key or _key()
         lines = receipts_path().read_text(encoding="utf-8").splitlines()
     except (OSError, RuntimeError):
         return None
@@ -124,10 +216,10 @@ def review_mac(path, sha256, reviewer, recorder, key) -> str:
 def review_block(path, sha256, reviewer, recorder=None, key=None) -> dict:
     """The fields a clean record carries: reviewer, recorder (whoami() when not given), review_mac (absent when no key
     can be had: the record then reads 'unknown')."""
-    recorder = ce.whoami() if recorder is None else recorder
+    recorder = whoami() if recorder is None else recorder
     out = json.loads(json.dumps({"reviewer": reviewer, "recorder": recorder}, default=str))
     try:
-        key = key or ce._key(create=True)
+        key = key or _key(create=True)
     except (OSError, RuntimeError):
         return out
     out["review_mac"] = review_mac(path, sha256, out["reviewer"], out["recorder"], key)

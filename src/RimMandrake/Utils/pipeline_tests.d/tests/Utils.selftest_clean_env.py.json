@@ -8,8 +8,7 @@
     "src/RimMandrake/Utils/publish.py",
     "src/RimMandrake/Utils/publish_ejected_repair.py",
     "src/RimMandrake/Utils/tip_check.py",
-    "src/RimMandrake/Utils/door_result_cache.py",
-    "src/RimMandrake/Utils/known_results.py"
+    "src/RimMandrake/Utils/door_result_cache.py"
   ],
   "_why": "RIMMANDRAKE_ISOLATE_EVERY_SELFTEST_FROM_ALL_LIVE_STORES: every selftest starts with a clean environment in all three runners"
 }

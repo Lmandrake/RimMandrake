@@ -131,7 +131,6 @@ def t_a_rebuild_runs_on_the_named_game():
             patch.object(W, "userdata", return_value=directory),
             patch.object(W, "_win", side_effect=str),
             patch.object(W, "guard_off", return_value="offline guard"),
-            patch.object(W.Run, "look", return_value="look READY (offline: selftest_walk_look.py tests the look)"),
             patch.object(W.Run, "phase", return_value={"ok": True, "save": "WALK_REBUILT"}) as phase,
         ):
             why = "the user's walk"
@@ -579,8 +578,9 @@ LB_CFG = {"save": "S", "stations": [
     {"name": "Ladder", "rect": [50, 10, 6, 4], "bars": ["bar_a"], "look": "one mark per craft"}]}
 
 
-def _lb_read(mod):
-    return LB_TT, LB_CARRIED, None
+QUIET_CENSUS = {"success": True, "ticksGame": 100, "storyteller": True, "queued": 0, "calm": False, "readErrors": [],
+                "maps": [{"id": 0, "index": 0, "current": True, "hostiles": [], "hostilesTotal": 0, "lords": [],
+                          "threats": [], "colonists": [], "fires": 0, "fireCells": [], "conditions": []}]}
 
 
 def _fake_label_game(placed, sizes, sidecar, stop_at="jawa/clear_ui", map_size=60):
@@ -629,12 +629,14 @@ def _fake_label_game(placed, sizes, sidecar, stop_at="jawa/clear_ui", map_size=6
             if act == "save_sidecar":
                 sidecar.append(kw.get("saveName"))
                 return {"success": True, "installed": True, "added": len(placed)}
+        if tool == "jawa/site_census":
+            return QUIET_CENSUS
         return {"success": True}
     return call
 
 
 def t_each_station_gets_a_label():
-    labels, notes = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    labels, notes = W.walk_labels([("M", LB_CFG)])
     check("each_station_gets_a_label_offline", [(l["mod"], l["n"], l["name"]) for l in labels] ==
           [("M", 1, "Wall"), ("M", 2, "Pair"), ("M", 3, "Ladder")], str(labels))
     check("the_title_is_station_n_name", labels and labels[0]["title"] == "STATION 1: WALL", str(labels[:1]))
@@ -663,7 +665,7 @@ def t_each_station_gets_a_label():
 
 
 def t_an_older_sign_restating_a_station_is_replaced():
-    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    labels, _ = W.walk_labels([("M", LB_CFG)])
     old = [{"x": 11, "z": 20, "text": "SIGN C1 [NEW SINCE YOUR LAST LOOK] Wall - DO: look", "sub": "C1 Wall", "tag": None},
            {"x": 31, "z": 20, "text": "SIGN C2 Pair", "sub": "", "tag": None},
            {"x": 5, "z": 5, "text": "Removed since your last look", "sub": "a note about walls", "tag": None}]
@@ -685,7 +687,7 @@ def t_an_older_sign_restating_a_station_is_replaced():
 
 def t_a_label_can_be_put_where_it_does_not_cover_a_neighbour():
     cfg = {"save": "S", "stations": [dict(LB_CFG["stations"][0], label_at=[12, 40]), LB_CFG["stations"][1]]}
-    labels, _ = W.walk_labels([("M", cfg)], read=_lb_read)
+    labels, _ = W.walk_labels([("M", cfg)])
     check("label_at_moves_the_label", (labels[0]["x"], labels[0]["z"]) == (12, 40) and
           (labels[1]["x"], labels[1]["z"]) == (33, 16), str([(l["x"], l["z"]) for l in labels]))
     with tempfile.TemporaryDirectory() as d:
@@ -698,7 +700,7 @@ def t_a_label_can_be_put_where_it_does_not_cover_a_neighbour():
 
 
 def t_a_label_holds_look_test_now_and_open():
-    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    labels, _ = W.walk_labels([("M", LB_CFG)])
     sub = labels[1]["sub"].replace(W.SIGN_BREAK, " ")
     check("a_label_holds_look_test_now_and_open",
           "LOOK: scrawl beside tally" in sub and "TEST NOW: the scrawl inspects uglier" in sub and "OPEN:" in sub,
@@ -706,35 +708,11 @@ def t_a_label_holds_look_test_now_and_open():
     md = W.grid_key_md(W.grid_key([("M", LB_CFG)]), "S", labels)
     check("the_grid_key_shows_the_three_parts",
           all(t in md for t in ("STATION 2: PAIR", "scrawl beside tally", "the scrawl inspects uglier",
-                                "four marks are lost at play zoom", "sc_b FAIL")), md)
-
-
-def t_an_open_line_comes_from_a_row_not_passed():
-    pair = LB_CFG["stations"][1]
-    lines = W.open_lines(pair, LB_TT, LB_CARRIED)
-    check("an_open_line_comes_from_a_fail_row", any(l.startswith("sc_b FAIL") for l in lines), str(lines))
-    check("an_unrun_row_gives_an_open_line", any(l.startswith("sc_c UNRUN") for l in lines), str(lines))
-    check("the_station_open_field_adds_lines", "four marks are lost at play zoom" in lines, str(lines))
-    wall = W.open_lines(LB_CFG["stations"][0], LB_TT, LB_CARRIED)
-    check("a_pass_row_and_the_walk_row_give_none", wall == [], str(wall))
-    um = W.open_lines(pair, LB_TT, dict(LB_CARRIED, sc_c={"verdict": "UNMEASURED"}))
-    check("an_unmeasured_row_gives_an_open_line", any(l.startswith("sc_c UNMEASURED") for l in um), str(um))
-    labels, notes = W.walk_labels([("M", LB_CFG)], read=lambda m: (None, {}, "no file at test_table.json"))
-    check("an_unread_table_says_so", all(any("UNMEASURED" in o and "test_table" in o for o in l["open"]) for l in labels),
-          str([l["open"] for l in labels]))
-    # an offline row speaks through its `runs_today`: FAIL and never run each give an OPEN line
-    off = dict(LB_TT, tests=dict(LB_TT["tests"], T_RED={"kind": "offline", "observes": "red offline",
-                                                        "runs_today": {"result": "FAIL"}},
-                                 T_NEVER={"kind": "offline", "observes": "never run offline"}),
-               bars=[dict(b, decides=b["decides"] + ["T_RED", "T_NEVER"]) if b["id"] == "bar_b" else b
-                     for b in LB_TT["bars"]])
-    offl = W.open_lines(pair, off, LB_CARRIED)
-    check("a_failed_offline_row_gives_an_open_line", any(l.startswith("T_RED FAIL") for l in offl), str(offl))
-    check("an_unrun_offline_row_gives_an_open_line", any(l.startswith("T_NEVER UNRUN") for l in offl), str(offl))
+                                "four marks are lost at play zoom")), md)
 
 
 def t_a_label_size_is_tiny_small_or_medium():
-    labels, notes = W.walk_labels([("M", dict(LB_CFG, label_size="huge"))], read=_lb_read)
+    labels, notes = W.walk_labels([("M", dict(LB_CFG, label_size="huge"))])
     check("a_bad_label_size_is_a_note", any("label_size" in n for n in notes) and
           all(l["size"] in W.LABEL_SIZES for l in labels), "%s %s" % (notes, [l["size"] for l in labels]))
     ops = W.label_ops([dict(l, size="large") for l in labels], 60, 60)
@@ -744,12 +722,12 @@ def t_a_label_size_is_tiny_small_or_medium():
            "labels": [dict(l, size="huge") for l in labels]}
     _run_stage(job, _fake_label_game(placed, sizes, side))
     check("no_size_outside_the_three_is_sent", sizes and all(z in W.LABEL_SIZES for z in sizes), str(sizes))
-    small, _ = W.walk_labels([("M", dict(LB_CFG, label_size="small"))], read=_lb_read)
+    small, _ = W.walk_labels([("M", dict(LB_CFG, label_size="small"))])
     check("an_allowed_size_is_kept", all(l["size"] == "small" for l in small))
 
 
 def t_a_station_with_no_test_now_still_gets_a_label():
-    labels, notes = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    labels, notes = W.walk_labels([("M", LB_CFG)])
     ladder = labels[2]
     check("a_station_with_no_test_now_still_gets_a_label",
           ladder["title"] == "STATION 3: LADDER" and "TEST NOW" not in ladder["sub"] and "LOOK: one mark" in
@@ -759,7 +737,7 @@ def t_a_station_with_no_test_now_still_gets_a_label():
 
 
 def t_the_labels_go_in_the_save_sidecar():
-    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    labels, _ = W.walk_labels([("M", LB_CFG)])
     placed, sizes, side = [], [], []
     job = {"do": "stage", "action": "load", "save": "S", "stations": LB_CFG["stations"], "mod": "M", "labels": labels}
     res = _run_stage(job, _fake_label_game(placed, sizes, side))
@@ -779,14 +757,11 @@ def t_the_labels_go_in_the_save_sidecar():
 
 def t_a_joint_walk_labels_each_mod():
     other = {"save": "T", "stations": [{"name": "Far", "rect": [100, 100, 4, 4], "bars": ["bar_x"], "look": "far",
-                                        "test_now": "x"}]}
-    tts = {"M": (LB_TT, LB_CARRIED, None),
-           "O": ({"tests": {"sc_x": {"kind": "live_minimal", "observes": "far thing"}},
-                  "bars": [{"id": "bar_x", "decides": ["sc_x"]}]}, {"sc_x": {"verdict": "FAIL"}}, None)}
-    labels, notes = W.walk_labels([("M", LB_CFG), ("O", other)], read=lambda m: tts[m], joint=True)
+                                        "test_now": "x", "open": ["far thing is unseen"]}]}
+    labels, notes = W.walk_labels([("M", LB_CFG), ("O", other)], joint=True)
     check("a_joint_walk_labels_each_mod", [(l["mod"], l["n"]) for l in labels] == [("M", 1), ("M", 2), ("M", 3), ("O", 1)]
-          and labels[3]["title"] == "STATION 1: FAR (O)" and any(o.startswith("sc_x FAIL") for o in labels[3]["open"])
-          and not any(o.startswith("sc_x") for l in labels[:3] for o in l["open"]), str(labels))
+          and labels[3]["title"] == "STATION 1: FAR (O)" and labels[3]["open"] == ["far thing is unseen"]
+          and not any("far thing" in o for l in labels[:3] for o in l["open"]), str(labels))
 
 
 def t_a_stale_test_now_is_named():
@@ -1306,7 +1281,7 @@ def t_captures_hide_labels_and_restore_them():
     # text into judge pictures. Captures must hide labels before shooting and restore them right after.
     edge = {"name": "Edge", "rect": [221, 225, 30, 26]}
     stations = LB_CFG["stations"] + [edge]
-    labels, _ = W.walk_labels([("M", dict(LB_CFG, stations=stations))], read=_lb_read)
+    labels, _ = W.walk_labels([("M", dict(LB_CFG, stations=stations))])
     with tempfile.TemporaryDirectory() as d:
         pic = os.path.join(d, "shot.png")
         with open(pic, "wb") as f:
@@ -1330,7 +1305,7 @@ def t_captures_hide_labels_and_restore_them():
             return base(tool, **kw)
 
         job = {"do": "stage", "action": "load", "save": "S", "out": d,
-               "stations": stations, "mod": "M", "labels": labels, "look": []}
+               "stations": stations, "mod": "M", "labels": labels}
         res = {"ok": False, "steps": []}
         W._stage(job, call, res, lambda s, w: res["steps"].append((s, w)))
         check("captures_hide_labels_while_shooting",
@@ -1365,7 +1340,7 @@ def t_a_load_exception_stops_before_captures():
                 return base(tool, **kw)
 
             job = {"do": "stage", "action": "load", "save": "S", "out": d,
-                   "stations": LB_CFG["stations"], "mod": "M", "labels": [], "look": []}
+                   "stations": LB_CFG["stations"], "mod": "M", "labels": []}
             res = {"ok": False, "steps": []}
             W._stage(job, call, res, lambda s, w: res["steps"].append((s, w)))
             if state == "SEEN":
@@ -1660,13 +1635,12 @@ def t_a_walk_restart_does_not_wait_for_a_graceful_close():
     check("down_walk_game_is_not_stopped", not gi.called)
 
 
-def t_walk_config_declared_interferers_reach_look_stations():
+def t_walk_config_declared_interferers_are_excused():
     """A mod's walk_stage.json may declare intentional walk-site elements (e.g. Ignition's staged fires and RM_SmokySky).
     load_config validates them via site_watch.check_declared, joint_config merges them, stage_job forwards them, and
-    _stage writes WALK_DECLARED + job['declared'] into look_stations.json so walk_look.site_check excuses only what was
+    _stage judges the quiet reading with site_watch.WALK_DECLARED + job['declared'], so it excuses only what was
     declared while still refusing undeclared interferers."""
     import site_watch as SW
-    import walk_look as WL
     decl = [
         {"kind": "fire", "why": "the walk stages active burning grass stations"},
         {"kind": "condition", "def": "RM_SmokySky", "why": "the walk's red sky station raises smoky sky"},
@@ -1693,7 +1667,7 @@ def t_walk_config_declared_interferers_reach_look_stations():
     job = W.stage_job(cfg, "load", "WALK_S", "M")
     check("stage_job_forwards_declared", job.get("declared") == decl, repr(job.get("declared")))
 
-    # Run _stage offline with a fake bridge returning fires + RM_SmokySky and verify look_stations.json["declared"].
+    # Run _stage offline with a fake bridge returning fires + RM_SmokySky and read its site verdict.
     with tempfile.TemporaryDirectory() as out:
         from PIL import Image
         shot_png = os.path.join(out, "raw.png")
@@ -1728,29 +1702,18 @@ def t_walk_config_declared_interferers_reach_look_stations():
             if tool == "jawa/site_census":
                 return census_reply
             return {"success": True}
-        j = dict(job, out=out, labels=[], look=W.look_entries(cfg, []))
-        res = {"ok": False, "steps": []}
-        import modcheck.play_zoom as PZ
-        with patch.object(W.time, "sleep", lambda _s: None), \
-             patch.object(W, "answer_load_windows", return_value=([], [])), \
-             patch.object(PZ, "calibrate", lambda *a, **k: None), \
-             patch.object(PZ, "fit", return_value=(12, 9)), \
-             patch.object(PZ, "shoot", return_value=shot_png), \
-             patch.object(PZ, "local_path", lambda p: p):
-            W._stage(j, fake_call, res, lambda *a: None)
-        st_path = os.path.join(out, WL.STATIONS_FILE)
-        doc = json.load(open(st_path, encoding="utf-8"))
-        site = WL.site_check(doc)
-        check("stage_writes_declared_and_site_check_reads_quiet",
-              res.get("ok") is True and site["state"] == SW.QUIET and len(site["excused"]) >= 3,
-              repr((res.get("ok"), res.get("why"), site)))
-        # Guard: an undeclared WeatherController in the same reading still breaches.
-        bad_doc = json.loads(json.dumps(doc))
-        bad_doc["site"]["maps"][1]["conditions"].append({"def": "WeatherController", "forcedWeather": False})
-        bad_site = WL.site_check(bad_doc)
+        def staged():
+            res = {"ok": False, "steps": []}
+            with patch.object(W.time, "sleep", lambda _s: None), \
+                 patch.object(W, "answer_load_windows", return_value=([], [])):
+                W._stage(dict(job, out=out, labels=[]), fake_call, res, lambda *a: None)
+            return res
+        res = staged()
+        check("the_declared_walk_site_reads_quiet", res.get("ok") is True and res["site"]["state"] == SW.QUIET, repr(res))
+        census_reply["maps"][1]["conditions"].append({"def": "WeatherController", "forcedWeather": False})
+        res = staged()
         check("undeclared_weather_controller_still_breaches",
-              bad_site["state"] == SW.BREACH and any("WeatherController" in b for b in bad_site["breaches"]),
-              repr(bad_site))
+              res.get("ok") is False and res["site"]["state"] == SW.BREACH and "WeatherController" in res["why"], repr(res))
 
 
 def t_a_rebuild_failure_shows_the_refusal_not_telemetry():
@@ -1825,7 +1788,7 @@ def main():
               t_each_station_gets_a_label, t_an_older_sign_restating_a_station_is_replaced,
               t_a_load_window_is_answered_before_the_captures,
               t_a_label_can_be_put_where_it_does_not_cover_a_neighbour, t_a_label_holds_look_test_now_and_open,
-              t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
+              t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
@@ -1833,7 +1796,7 @@ def main():
               t_captures_hide_labels_and_restore_them, t_a_load_exception_stops_before_captures, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
               t_a_rebuild_child_shares_the_bridge_lineage,
               t_a_save_built_before_a_rebuild_script_edit_is_rebuilt,
-              t_walk_config_declared_interferers_reach_look_stations,
+              t_walk_config_declared_interferers_are_excused,
               t_a_rebuild_failure_shows_the_refusal_not_telemetry):
         try:
             t()

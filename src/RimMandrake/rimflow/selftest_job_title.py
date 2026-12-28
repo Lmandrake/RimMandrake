@@ -212,8 +212,8 @@ def t_every_start_in_this_tree_is_titled():
     # the tree is read by the style door on each change and by the row `launch_permissions.py launches` (whole when the
     # reader or a FOLLOWED module changes, and in the nightly); here the reader reads the starts the brief named
     known = {"src/RimMandrake/" + x for x in ("Utils/guiding_prose.py", "rimflow/detached_helper.py",
-                                             "rimflow/role_launch.py", "rimflow/judge_beside.py",
-                                             "Utils/account_usage.py", "Utils/findings_judge.sh")}
+                                             "rimflow/role_launch.py",
+                                             "Utils/account_usage.py")}
     if not ROWS:
         ROWS.extend(LP.title_scan(LP.ROOT, sorted(known)))
     bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (Y, W, LP.EXCEPTION)]

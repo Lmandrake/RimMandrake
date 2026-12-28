@@ -10,10 +10,10 @@ else:
 SOURCE = Path(__file__).resolve().parent.parent
 PIPELINE_FIXTURE = SOURCE / "rimflow/fixtures/settings"
 SETTINGS = frozenset({
-    "rimflow/dispatcher_schedule.json", "rimflow/list_dispatch.json", "rimflow/maturation_dispatch.json",
+    "rimflow/dispatcher_schedule.json",
     "rimflow/mod_owner_hold.json", "rimflow/alarm_routes.json", "rimflow/raid_pause.json",
-    "rimflow/red_dispatch.json", "rimflow/host_work_switch.json", "rimflow/quiet_scan.json",
-    "rimflow/run_rules.json", "rimflow/testing_policy.json", "rimflow/owner_pause.json",
+    "rimflow/host_work_switch.json",
+    "rimflow/run_rules.json", "rimflow/owner_pause.json",
     "Utils/ops_watch_rules.json", "Utils/slot_rules.json",
 })
 SETTINGS_NAMES = frozenset(Path(path).name for path in SETTINGS)
