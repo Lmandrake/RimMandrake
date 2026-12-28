@@ -135,6 +135,7 @@
         <li>KotORRoyaltyTag_AnyCharacterApparel</li>
       </tags>
       <wornGraphicPath>SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/Malak/apparel</wornGraphicPath>
+      <shellRenderedBehindHead>true</shellRenderedBehindHead>
     </apparel>
     <tradeTags>
       <li>guy762TT_KotORCharacterItem</li>
@@ -388,6 +389,7 @@
         <li>KotORRoyaltyTag_AnyCharacterApparel</li>
       </tags>
       <wornGraphicPath>SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/Revan/apparel</wornGraphicPath>
+      <shellRenderedBehindHead>true</shellRenderedBehindHead>
     </apparel>
   </ThingDef>
 
@@ -579,6 +581,7 @@
         <li>KotORRoyaltyTag_AnyCharacterApparel</li>
       </tags>
       <wornGraphicPath>SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/Nihilus/apparel</wornGraphicPath>
+      <shellRenderedBehindHead>true</shellRenderedBehindHead>
     </apparel>
   </ThingDef>
 
@@ -730,6 +733,7 @@
         <li>KotORRoyaltyTag_AnyCharacterApparel</li>
       </tags>
       <wornGraphicPath>SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/JediRevan/apparel</wornGraphicPath>
+      <shellRenderedBehindHead>true</shellRenderedBehindHead>
     </apparel>
   </ThingDef>
 

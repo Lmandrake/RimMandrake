@@ -43,7 +43,9 @@ OPEN = ("Helmets/MilitaryHelmet", "Helmets/TotJMilHelmet/MilitaryHelmet",
 LOW = "Rebel/PaoHat/PaoHat",                                               # its brim lies over the brows of a painted man too
 FRONT = {"Headbands/bandana": (322, .25), "Helmets/MilitaryHelmet": (322, .62), "Helmets/TotJMilHelmet/MilitaryHelmet": (322, .62), "Helmets/RepPilotHelmet/MilitaryHelmet": (322, .55)}
 #   from the side the front end stood far out before the brow: what lies beyond the first number comes back to that part
-CHINCLOTH = {"RebelEngineer/hat": 16, "headwrap/openheadwrap": 16}          # from the side the cloth at the chin goes down by so much, under the chin and off the mouth
+CHINCLOTH = {"RebelEngineer/hat": 0, "headwrap/openheadwrap": 16}           # from the side the cloth at the chin goes down by so much, under the chin and off the mouth
+BROAD = {"GenericMilitaryFatigues/hat": (1.16, 20), "Headbands/bandana": (1.12, 10), "Republic/officer/hat": (1.08, 0), "Sith/uniform/hat": (1.08, 0), "Sith/uniform/ensign/hat": (1.08, 0)}
+#   a head with the highest brow is broad too: there the cap is wider by the first number, and from behind it sits lower by the second
 PEAKS = {"Republic/officer/hat": 36, "Sith/uniform/hat": 20}             # from the side the peak hung before the eye: its tip goes up by so much more
 
 
@@ -132,19 +134,44 @@ def profile(path, im):
     return remap(im, y - down, np.where(x > far, far + (x - far) / k, x)) if far or down.any() else im
 
 
+def broad(path, ims):
+    wide, low = BROAD.get(path, (1, 0)); y, x = grid(); mid = dict(south=256, east=250, north=256)
+    return ims if wide == 1 else {v: remap(im, np.clip(y - (low if v == "north" else 0), 0, S - 1), np.clip(mid[v] + (x - mid[v]) / wide, 0, S - 1)) for v, im in ims.items()}
+
+
+def under_the_chin(ims):
+    """The engineer's cap: its cloth lay over the mouth like a bandage and left the chin bare, and from behind two holes looked out like eyes. The cloth goes under
+    the chin and leaves the mouth free; from behind the cap reaches down to it."""
+    out = {}; y, x = grid()
+    for v, im in ims.items():
+        a = np.asarray(im).astype(np.float32)
+        if v == "south":                                                       # the hanging ends at the sides stay; the cloth between them goes down and gets thinner
+            mid = np.clip((78 - np.abs(x - 256)) / 34, 0, 1); mid = mid * mid * (3 - 2 * mid); at = np.where(y > 282, np.where(y < 331, y - 31, 300 + (y - 331) * 1.55), y); at = np.where((y > 251) & (y <= 313), 268, at)
+            im = remap(im, np.clip(y + (at - y) * mid * (y > 250), 0, S - 1), x)
+        elif v == "east":
+            t = np.clip((x - 235) / 110, 0, 1); t = t * t * (3 - 2 * t); down = 40 * t; low = np.clip((y - 270) / 1, 0, 1); im = remap(im, np.where(y > 270, np.clip(y - down, 268, S - 1), y), np.where((y > 270) & (x > 262), 262 + (x - 262) / (1 - .16 * t), x))
+        else:
+            fill = np.asarray(remap(im, np.clip(158 + (y - 236) * .55, 0, 206), np.clip(256 + (x - 256) / .93, 0, S - 1))).astype(np.float32).copy(); fill[..., :3] *= (.86 - .22 * np.exp(-((y - 246) / 9).clip(0)))[..., None]
+            fill[(y < 232) | (y > 318)] = 0; under = Image.fromarray(fill.clip(0, 255).astype(np.uint8), "RGBA"); under.alpha_composite(im); im = under
+        out[v] = im
+    return out
+
+
 def sets(get):
     """(picture path without its side) -> pictures, for every open hat. get(path, side): the picture in the mod."""
     out = {}
     def fitted(path, ims, lifted=True):
         p = f"SWApparel/{path}"
         if lifted and (got := up_to(ims, fit.EYES, fit.BROWS, path)): out[OURS + SLIM + "/" + p] = got[0]
-        if got := up_to(ims, HIGH_EYES, HIGH_BROWS, path): out[OURS + HIGH + p] = got[0]
+        if got := up_to(ims, HIGH_EYES, HIGH_BROWS, path): out[OURS + HIGH + p] = broad(path, got[0])
     plain = shell(); out[f"SWApparel/{STRAP}"] = plain; fitted(STRAP, plain); out[f"{OURS}{CHINS}SWApparel/{STRAP}"] = strapped(plain, 0)
     high, up = up_to(plain, fit.EYES, fit.BROWS); out[f"{OURS}{CHINS}{SLIM}/SWApparel/{STRAP}"] = strapped(high, up)
     for path, (name, front, side) in BARS.items():
         jaw = open_jaw(name, front, side); out[f"SWApparel/{path}"] = jaw; fitted(path, jaw, False); out[f"{OURS}{CHINS}SWApparel/{path}"] = {v: source(name, v) for v in VIEWS}
     for path in CAPS + OPEN:
-        ims = {v: get(f"SWApparel/{path}_{v}") for v in VIEWS}; ims["east"] = profile(path, ims["east"]); fitted(path, ims, path in CAPS + LOW)
+        ims = {v: get(f"SWApparel/{path}_{v}") for v in VIEWS}; ims["east"] = profile(path, ims["east"])
+        if path == "RebelEngineer/hat": ims = under_the_chin(ims)
+        fitted(path, ims, path in CAPS + LOW)
         if path in {**FRONT, **CHINCLOTH}: out.setdefault(f"{OURS}{SLIM}/SWApparel/{path}", ims)      # the plain path keeps the first painting, which this reads again
     return out
 

@@ -66,6 +66,11 @@ class WornPictures(unittest.TestCase):
 
 
 class Items(unittest.TestCase):
+    def test_a_cloak_hangs_behind_the_head(self):
+        """The game draws an outer garment over the head from behind; a cloak then hid the neck and half the skull of everybody with a low head."""
+        found = [d for _, d in defs("Armoury") if "/Capes/" in (d.findtext("apparel/wornGraphicPath") or "")]; self.assertGreaterEqual(len(found), 4)
+        self.assertEqual([d.findtext("defName") for d in found if d.findtext("apparel/shellRenderedBehindHead") != "true"], [])
+
     def test_closed_helmets_say_so_and_cover_the_whole_head(self):
         found = {}
         for mod in ("Armoury", "Garments"):

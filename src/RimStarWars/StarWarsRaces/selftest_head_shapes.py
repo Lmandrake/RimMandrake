@@ -87,6 +87,13 @@ class Hats(unittest.TestCase):
             self.assertEqual(front[290:344, 230:283].sum(), 0, where); self.assertGreater(front[352:372, 250:262].sum(), 60, where)
             self.assertEqual(side[290:344, 290:].sum(), 0, where); self.assertGreater(side[350:372, 292:306].sum(), 40, where)
 
+    def test_the_cloth_of_the_engineers_cap_goes_under_the_chin(self):
+        """It lay over the mouth and left the chin bare; from behind two holes in it looked out like eyes."""
+        front, side, back = (hat("OnPaintedBodies/", "RebelEngineer/hat", v) for v in VIEWS)
+        self.assertEqual(front[300:328, 230:283].sum(), 0); self.assertGreater(front[352:366, 236:276].sum(), 300)
+        self.assertEqual(side[300:325, 320:].sum(), 0); self.assertGreater(side[352:372, 300:336].sum(), 300)
+        self.assertGreater(back[200:320, 200:312].mean(), .99)
+
     def test_no_strap_shows_from_behind(self):
         for where in CHINS: self.assertEqual(hat(where, hats.STRAP, "north")[310:].sum(), 0, where)
 
