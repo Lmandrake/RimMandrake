@@ -162,6 +162,10 @@ A check holds a place inside a budget by its record: real catches per second of 
   deferred before starting never join it. Incident: on 2026-12-08 02:08 PST, 166 checks sat in `deadline_cut` and
   each run ran 1 check alone for hours, holding the pointer 160 commits behind origin/main
   (`RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN`).
+- **tip_check_waits_for_code.** When each path that differs between the pointer and the newest tip is under
+  `infrastructure/state/` (records: the ledger, items, lessons, facts), no check runs and the pointer stays. The pass of
+  the next code commit reads those commits too, so no check is lost. Evidence: 338 of 488 passes of 2026-12-26 and 27 on
+  Archmagi were for records alone. Test: `selftest_test_budgets.py t_tip_check_waits_for_code`.
 - **tip_check_moves_the_pointer_on_green.** The tip check selects, on the newest tip, the checks that the range
   from the pointer to that tip touches (the door's own selection, which EVER RED OR CHEAP filters at both places
   since 2026-12-11: `design/specs/2026-12-11-tests-earn-their-place/boundary.md`). It runs them in record order inside

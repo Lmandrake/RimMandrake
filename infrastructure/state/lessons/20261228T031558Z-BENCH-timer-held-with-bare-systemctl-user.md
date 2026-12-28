@@ -1,0 +1,1 @@
+A timer held with a bare systemctl --user stop starts again at the next reboot, because it stays enabled: hold it with disable --now (timers_guard.py hold does this), or the held timer runs unseen while the guard prints it held (Dec 20 hold, Dec 25 reboot, 2026).

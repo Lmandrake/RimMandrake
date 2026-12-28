@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_upkeep.py",
+  "seconds": 10,
+  "inputs": [
+    "design/specs/2026-12-27-stop-idle-machinery/boundary.md",
+    "src/RimMandrake/rimflow/upkeep.py",
+    "src/RimMandrake/rimflow/clone_level.py",
+    "src/RimMandrake/Utils/systemd/metronome_phases.json"
+  ],
+  "_why": "the live acts of the retired ticks: the timers' clone level, stops ended, idle Guardian games stopped"
+}

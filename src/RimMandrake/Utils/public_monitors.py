@@ -14,8 +14,7 @@ What it reads (each a source; one that cannot be read shows COULD NOT LOOK with 
     solo   $HANSOLO_HOME/harness/now.py --json for the run THIS machine runs (its loop.json names the host), here and on
            each RM_PUBLIC_MONITORS_SOLO_REMOTES host (Name=sshtarget,...)
     code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own page (codebase_now.render)
-    mods   $RM_DATA_ROOT/conductor/MATURATION_NOW.json, the facts of the page unit's last build, up to MODS_FILE_S old; else
-           maturation_now.py --json (kept for MODS_EVERY_S, because one gather costs about 25 s)
+    mods   nothing: the old address of the Maturation Pipeline's page sends its reader to the mod roadmap
     ops    $RM_DATA_ROOT/ops_watch/digest.json
     roadmap  mod_roadmap.py: every HanSolo run of both machines, by mod (a page with its own look and its own check)
 What it writes: $RM_DATA_ROOT/public_monitors/site/ (index.html, one page per monitor, status.json, robots.txt,
@@ -44,13 +43,11 @@ PT = ZoneInfo("America/Los_Angeles")
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CADENCE_S = 120          # the timer's period; every page states it and reloads at it
-MODS_FILE_S = 1200       # rm-maturation-page's own reading is taken up to this age: its timer builds it every 15 min
-MODS_EVERY_S = 600       # maturation_now.py --json costs ~25 s [measured 2026-12-18: 24.1 s]; its own page is 15 min
 STALE_CADENCES = 3       # a page older than 3 cadences reads STALE (the order of 2026-12-18)
 PAGES = [("fleet", "Fleet Now", "what is running on each machine, the games, the model pools"),
          ("solo", "Solo Now", "every HanSolo run, running and finished: its state, bars, account and spend"),
          ("code", "Code Status Now", "how much of the RimMandrake code is read clean"),
-         ("mods", "Mods Now", "each RimMandrake mod in the Maturation Pipeline: stage, bars met"),
+         ("mods", "Mods Now", "the old address of the mod pages: it opens the mod roadmap"),
          ("ops", "Ops Now", "open alarms and flags of the pipeline's health watch")]
 
 
@@ -127,7 +124,7 @@ def read_json(path):
 
 def run_json(argv, timeout, cwd=None):
     # A hang guard, not a speed bar: a dead ssh or drvfs read must not hold the timer forever.
-    # budget: danger=a hung read stops every page from refreshing; longest=24.1s (maturation_now.py --json, 2026-12-18)
+    # budget: danger=a hung read stops every page from refreshing; longest=63 s for a whole pass (2026-12-27)
     try:
         r = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, cwd=cwd, stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired:
@@ -208,7 +205,26 @@ def run_sig(rd):
         except OSError:out.append(p+" absent")
     return hashlib.sha1("\n".join(out).encode()).hexdigest()
 """
-PICK_RUN = RUN_SIG + r"""import json,socket,sys
+# A finished run that owes a walk also shows whether its game is free, so its signature carries a second part: its game,
+# the state of that game's lock (LOCKS, read once a pass; without the minutes that a line counts) and the hour, because its
+# row says how old the request is. A game with no lock reading gives no second part, and the run is read at each pass
+# (keepable).
+LOCKS = r"""import glob,json,os,sys,time
+sys.path.insert(0,"harness");import now
+for r in sorted(glob.glob("runs/*/"),key=os.path.getmtime,reverse=True):
+    if os.environ.get("HANSOLO_RM_TOOLS") or now.run_tools(r):
+        print(json.dumps({g:"%s %s %s %d"%(g,l["code"],l["line"].split("(")[0].strip(),time.time()//3600) for g,l in now.gather_games(r,[])["locks"].items()}))
+        break
+"""
+LOCK_PART = r"""import json,os
+def lock_part(game):
+    try:return json.loads(os.environ.get("HS_LOCKS") or "{}").get(str(game).lower(),"")
+    except ValueError:return ""
+"""
+PICK_RUN = RUN_SIG + LOCK_PART + r"""import json,socket,sys
+def same(kept,r):
+    files,_,lock=(kept or "").partition(":")
+    return files==run_sig(r) and (not lock or lock==lock_part(lock.split(" ")[0]))
 held=json.loads(sys.argv[1]) if len(sys.argv)>1 else {}
 h=socket.gethostname();live=[];rest=[]
 for n in os.listdir("runs"):
@@ -227,7 +243,7 @@ pick=sorted(live)+sorted(rest,reverse=True)
 dead={n for _,n in rest}
 for _,n in pick:
     r=os.path.join("runs",n)
-    print("="+r if n in dead and held.get(r) and held[r]==run_sig(r) else r)"""
+    print("="+r if n in dead and held.get(r) and same(held[r],r) else r)"""
 
 
 # now.py counts a session's tokens only when the session ends ("s1 counts when it ends"), so a live job would show
@@ -237,7 +253,7 @@ for _,n in pick:
 # wrapper takes that directory from the loop's own process environment first. A Gemini (agy) session has no store and
 # no price: {"counts": {input, output, cache_read}} from its own stream file (now._agy_usage; a floor while it runs).
 # A read that fails says why ({"why": ...}); it never becomes 0.
-LIVE_TOKENS = RUN_SIG + r"""import glob,json,subprocess,sys
+LIVE_TOKENS = RUN_SIG + LOCK_PART + r"""import glob,json,subprocess,sys
 _sig=run_sig(sys.argv[1])     # before the reading: a file that changes during it is read again at the next pass
 # no page shows whether the game runs, and now.py asks Windows for it at about 1.2 s a run: NO_PID leaves that out
 p=subprocess.run([sys.executable,"harness/now.py","--json",sys.argv[1]],capture_output=True,text=True,env=dict(os.environ,HANSOLO_NOW_NO_PID="1"))
@@ -384,7 +400,7 @@ try:
     d["questions_open"]=len([ln for ln in q if "ANSWERED" not in ln[:40].upper()])
 except OSError:
     d["questions_open"]=0
-d["_run"]=sys.argv[1];d["_sig"]=_sig
+d["_run"]=sys.argv[1];_w=d.get("walk") or {};d["_sig"]=_sig+(":"+lock_part(_w.get("game")) if _w.get("needed") else "")
 print(json.dumps(d))"""
 
 
@@ -398,19 +414,20 @@ def solo_cmd(home, held=None):
     """-> a shell line that prints one JSON list: now.py --json of every run of this machine, live loops first; a run that
     HELD ({run: signature}) still describes comes back as {"_held": run}, unread, and a run the pass has no time for
     (SOLO_READ_S) as {"_later": run}."""
-    return ("cd %s && python3 -c %s %s | { t0=$(date +%%s%%3N); printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
+    return ("cd %s && export HS_LOCKS=\"$(python3 -c %s 2>/dev/null)\"; python3 -c %s %s | { t0=$(date +%%s%%3N); printf '['; s=''; while read -r r; do printf '%%s' \"$s\"; "
             "case \"$r\" in =*) printf '{\"_held\":\"%%s\"}' \"${r#=}\";; "
             "*) if [ $(($(date +%%s%%3N)-t0)) -ge %d ]; then printf '{\"_later\":\"%%s\"}' \"$r\"; "
             "else python3 -c %s \"$r\" || printf 'null'; fi;; esac; "
             "s=','; done; printf ']'; }"
-            % (home, shlex.quote(PICK_RUN), shlex.quote(json.dumps(held or {})), SOLO_READ_S * 1000, shlex.quote(LIVE_TOKENS)))
+            % (home, shlex.quote(LOCKS), shlex.quote(PICK_RUN), shlex.quote(json.dumps(held or {})), SOLO_READ_S * 1000, shlex.quote(LIVE_TOKENS)))
 
 
 def keepable(d):
     """The part of one run's reading that its row is made of, or None when the row turns on more than the run's own files:
-    a session of it runs, or it owes a walk (its game's lock is read at each pass)."""
+    a session of it runs, or it owes a walk and its signature carries no game lock state (LOCKS)."""
     st, walk = d.get("state") or {}, d.get("walk") or {}
-    if not d.get("_sig") or st.get("key") in ("running", "between") or walk.get("needed"):
+    if not d.get("_sig") or st.get("key") in ("running", "between") or (
+            walk.get("needed") and not d["_sig"].partition(":")[2]):
         return None
     acts = [a for a in ((d.get("activity") or {}).get("actions") or []) if isinstance(a, dict) and a.get("text")]
     return dict({k: v for k, v in d.items() if k not in ("activity", "commands", "owner", "progress", "games", "disk")},
@@ -600,36 +617,6 @@ def gather_code(now, state_dir=None):
     return out
 
 
-def bars_word(met, total):
-    if not isinstance(total, int):
-        return "no bars yet"
-    return ("%d of %d" % (met, total)) if isinstance(met, int) else "%d bars, met count not measured" % total
-
-
-def gather_mods(now, state_dir):
-    cache = os.path.join(state_dir, "mods_cache.json")
-    d, _ = read_json(cache)
-    root = os.environ.get("RM_DATA_ROOT", "").strip()
-    made = read_json(os.path.join(root, "conductor", "MATURATION_NOW.json"))[0] if root else None
-    if not (isinstance(made, dict) and isinstance(made.get("now"), (int, float)) and 0 <= now - made["now"] <= MODS_FILE_S):
-        made = None
-    if made or not d or now - (d.get("_at") or 0) > MODS_EVERY_S:
-        fresh, why = (made, None) if made else run_json(
-            [sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/maturation_now.py"), "--json"], 600, cwd=REPO)
-        if fresh is None:
-            return {"could_not": "maturation_now.py --json: %s" % why}
-        rows = [{"mod": m.get("label") or m.get("name"), "version": m.get("version"), "column": m.get("column"),
-                 "stage": m.get("stage_text"), "status": m.get("status"), "bars": bars_word(m.get("bars_met"), m.get("bars_total")),
-                 "held": bool(m.get("held")), "last_move": m.get("last_move")}
-                for m in fresh.get("mods") or []]
-        d = {"_at": made["now"] if made else now, "rows": rows}
-        tmp = cache + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump(d, fh)
-        os.replace(tmp, cache)
-    return d
-
-
 def gather_ops(now):
     d, why = read_json(os.path.join(env_path("RM_DATA_ROOT"), "ops_watch", "digest.json"))
     if d is None:
@@ -711,7 +698,7 @@ def render_fleet(f, now):
 
 # Solo Now in the look of the MATURATION_NOW page (the owner's order of 2026-12-19: "emulate the MATURATION_NOW page's
 # style but with content from the SOLO runs only"): its palette, its count boxes, one chain row per mod with a chip per
-# run, then every run on one line. Colours are maturation_now.py's own (BG, CARD, EDGE, TEXT, DIM, STATUS), copied
+# run, then every run on one line. Colours are that page's own (BG, CARD, EDGE, TEXT, DIM, STATUS), copied
 # here so this public page never imports the pipeline's page code.
 SN_GOLD, SN_CARD, SN_EDGE, SN_DIM, SN_FAINT, SN_INK = "#e6be7e", "#211b16", "#4a3d2e", "#b5a993", "#8f8470", "#14100c"
 SN_STATE = {   # loop state (HanSolo now.py state.key): (chip fill, chip ink, word)
@@ -1103,14 +1090,10 @@ CODE_DOC = ""   # marks a body that is a whole document (build() publishes it as
 
 
 def render_mods(m, now):
-    if m.get("could_not"):
-        return cnl("the mods' pipeline state", m["could_not"])
-    parts = ['<p class="m">Source: the Maturation Pipeline page\'s facts, gathered %s (%s ago; gathered every %d min).'
-             '</p>' % (T(pac(m.get("_at"))), T(age(now - (m.get("_at") or now))), MODS_EVERY_S // 60)]
-    parts.append(table(["mod", "version", "stage", "status", "bars met", "held", "last move"], [
-        [T(r["mod"]), T(r["version"]), T(r["column"]), T(r["status"]), T(r["bars"]), "held" if r["held"] else "",
-         T(r["last_move"])] for r in m.get("rows") or []]))
-    return "\n".join(parts)
+    """The old address of the retired pipeline's page: it sends a reader to the mod roadmap."""
+    return ('<p>This page showed the stage of each mod in the Maturation Pipeline, which was retired on December 27, 2026. '
+            'The <a href="roadmap.html">mod roadmap</a> shows every mod now.</p>'
+            '<script>location.replace("roadmap.html")</script>')
 
 
 def render_ops(o, now):
@@ -1171,7 +1154,7 @@ def refresh_roadmap(now, state_dir, site):
 def build(now, state_dir, site, extra=None):
     data, gathered, results, pages_out = {}, {}, dict(extra or {}), {}
     gatherers = {"fleet": gather_fleet, "solo": lambda t: gather_solo(t, state_dir), "code": lambda t: gather_code(t, state_dir),
-                 "mods": lambda t: gather_mods(t, state_dir), "ops": gather_ops}
+                 "mods": lambda t: {}, "ops": gather_ops}
     renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "mods": render_mods, "ops": render_ops}
     for key, fn in gatherers.items():
         try:

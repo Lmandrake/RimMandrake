@@ -12,6 +12,7 @@ and when a planted value reaches a built page.
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -130,9 +131,6 @@ SOLO = {"state": {"key": "running", "model": "claude-fable-5-2"},
         "owner": {"inbox": [{"title": "Lukas private note owner@example.com"}, {"title": "plain inbox sentinel"}]},
         "progress": {"lines": ["Zebracornia notes at /home/mandrake/secret", "plain progress sentinel"]},
         "now": 1797620000}
-MATS = {"mods": [{"label": "Graffiti Framework", "version": "0.1.0", "column": "passed", "status": "waiting",
-                  "stage_text": "x", "bars_met": 47, "bars_total": 47, "held": False, "last_move": "Sun Dec 6",
-                  "questions": "plain question sentinel\nhis words: plant me", "tokens": 9223164}]}
 GAMES = {"games": [{"game": "a", "state": "FREE", "line": "ArchBig: FREE", "path": "/mnt/d/ClaudeWork/x"}]}
 
 
@@ -159,8 +157,6 @@ def fake_run_json(argv, timeout, cwd=None):
     joined = " ".join(argv)
     if "game_lock.py" in joined:
         return GAMES, None
-    if "maturation_now.py" in joined:
-        return MATS, None
     if "now.py" in joined and "ssh" not in joined:
         return [dict(SOLO, tokens=SPEND_LIVE, live_tokens={"weighted": 250000}),
                 dict(SOLO, run={"name": "Graffiti-20261219T000000Z", "label": "SOLO: Graffiti review"}, tokens=SPEND_DONE),
@@ -294,17 +290,22 @@ def test_solo_picks_this_machines_run(tmp):
 def test_solo_reads_a_finished_run_once(tmp):
     """solo_reads_a_finished_run_once: every pass read all 264 runs of both machines, each with now.py and a git log, while
     nearly every one of them was finished (2026-12-27). A run whose loop is not alive is read again only when one of its
-    own files changed; a live run, and a run that needs a walk, are read at every pass."""
+    own files changed; a live run is read at every pass. A run that owes a walk is read again when the lock of its
+    game changed (16 such runs were read at each pass, 2026-12-27)."""
     h, state = tmp / "harness", tmp / "state"
     h.mkdir()
     state.mkdir()
     (h / "now.py").write_text(
         "import json,os,sys\n"
-        "name=os.path.basename(sys.argv[-1])\n"
-        "open('reads.txt','a').write(name+('' if os.environ.get('HANSOLO_NOW_NO_PID') else '+askedWindows')+'\\n')\n"
-        "print(json.dumps({'run':{'name':name,'dir':sys.argv[-1]},'state':{'key':'done'},'commit':{'time':1797619000},\n"
-        "  'sessions':{'rows':[]},'bars':{'rows':[{'state':'passing'}]},'walk':{'needed':name.startswith('Walk')},\n"
-        "  'now':1797620000}))\n")
+        "def run_tools(r): return 'tools'\n"
+        "def gather_games(r,unm): return {'locks':{'archbig':{'code':75,'line':open('lock.txt').read()}}}\n"
+        "if __name__=='__main__':\n"
+        "  name=os.path.basename(sys.argv[-1])\n"
+        "  open('reads.txt','a').write(name+('' if os.environ.get('HANSOLO_NOW_NO_PID') else '+askedWindows')+'\\n')\n"
+        "  print(json.dumps({'run':{'name':name,'dir':sys.argv[-1]},'state':{'key':'done'},'commit':{'time':1797619000},\n"
+        "  'sessions':{'rows':[]},'bars':{'rows':[{'state':'passing'}]},\n"
+        "  'walk':{'needed':name.startswith('Walk'),'game':'ArchBig' if name=='WalkGame' else None},'now':1797620000}))\n")
+    (tmp / "lock.txt").write_text("HELD by A since 18:14 PST (4 min)")
     child = subprocess.Popen(["sleep", "60"])
     host = socket.gethostname()
 
@@ -326,6 +327,20 @@ def test_solo_reads_a_finished_run_once(tmp):
         add("Done2", at=1, state="stopped", pid=99999999)
         add("WalkOwed", at=3, state="stopped", pid=99999999)
         with patch.dict(os.environ, {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}):
+            add("WalkGame", at=4, state="stopped", pid=99999999)
+            solo(1797619990.0)
+            reads()
+            (tmp / "lock.txt").write_text("HELD by A since 18:14 PST (6 min)")
+            rows = solo(1797619991.0)
+            got = reads()
+            check("WalkGame" not in got and "WalkOwed" in got and [r["walk"] for r in rows if r["run"] == "WalkGame"] == ["needed"],
+                  "a run that owes a walk is kept while its game's lock stands; one with no lock reading is read: %r" % got)
+            (tmp / "lock.txt").write_text("HELD by B since 19:02 PST (0 min)")
+            solo(1797619992.0)
+            got = reads()
+            check("WalkGame" in got and "Done1" not in got, "its game's lock changed hands, so it is read again: %r" % got)
+            shutil.rmtree(tmp / "runs" / "WalkGame")
+            (state / "solo_cache.json").unlink()
             first = solo(1797620000.0)
             check(reads() == ["Done1", "Done2", "Live", "WalkOwed"], "the first pass reads every run")
             second = solo(1797620100.0)
@@ -355,7 +370,7 @@ def test_solo_reads_a_finished_run_once(tmp):
                   ["1 of its 4 runs not read yet; the next pass goes on"],
                   "only the run without a cached reading counts as unread: %r" % warm_cut)
             (state / "solo_cache.json").unlink()
-            (h / "now.py").write_text((h / "now.py").read_text() + "import time;time.sleep(0 if name=='Live' else 2.1)\n")
+            (h / "now.py").write_text((h / "now.py").read_text() + "  import time;time.sleep(0 if name=='Live' else 2.1)\n")
             with patch.object(PM, "SOLO_READ_S", 2):
                 cut = solo(1797620400.0)
                 got = reads()
@@ -372,35 +387,11 @@ def test_solo_reads_a_finished_run_once(tmp):
         child.wait()
 
 
-def test_mods_takes_the_page_units_own_reading(tmp):
-    """mods_takes_the_page_units_own_reading: rm-maturation-page writes the facts of its build beside the page, and the
-    mods page takes them while they are at most 20 minutes old, so one gather serves both; older or absent, it gathers."""
-    (tmp / "conductor").mkdir()
-    fresh_state = tmp / "fresh_state"
-    stale_state = tmp / "stale_state"
-    fresh_state.mkdir()
-    stale_state.mkdir()
-    ran = []
-
-    def run_json(argv, timeout, cwd=None):
-        ran.append(argv)
-        return {"now": NOW_M, "mods": [{"name": "Gathered"}]}, None
-    NOW_M = 1797620000.0
-    f = tmp / "conductor" / "MATURATION_NOW.json"
-    with patch.dict(os.environ, {"RM_DATA_ROOT": str(tmp)}), patch.object(PM, "run_json", run_json):
-        f.write_text(json.dumps({"now": NOW_M - 1200, "mods": [{"name": "FromFile", "bars_met": 1, "bars_total": 2}]}))
-        d = PM.gather_mods(NOW_M, str(fresh_state))
-        check(not ran and d["rows"][0]["mod"] == "FromFile" and d["_at"] == NOW_M - 1200,
-              "a page reading of exactly 1200 s ago is taken, with its own time: %r" % d)
-        f.write_text(json.dumps({"now": NOW_M - 1201, "mods": [{"name": "StaleFile"}]}))
-        calls_before_stale = len(ran)
-        d = PM.gather_mods(NOW_M, str(stale_state))
-        check(len(ran) == calls_before_stale + 1 and d["rows"][0]["mod"] == "Gathered",
-              "a page reading of 1201 s ago triggers a gather: %r" % d)
-
-
-def t_mods_takes_the_page_units_own_reading():
-    _in_tmp(test_mods_takes_the_page_units_own_reading)
+def t_mods_opens_the_roadmap():
+    """mods_opens_the_roadmap: the page has no program behind it and points at roadmap.html."""
+    check('href="roadmap.html"' in PM.render_mods({}, 0) and 'location.replace("roadmap.html")' in PM.render_mods({}, 0)
+          and "maturation_now" not in open(PM.__file__, encoding="utf-8").read(),
+          "Mods Now sends its reader to the roadmap and runs no Maturation program")
 
 
 def t_solo_reads_a_finished_run_once():
@@ -866,7 +857,7 @@ def main():
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
     t_solo_reads_a_finished_run_once()
-    t_mods_takes_the_page_units_own_reading()
+    t_mods_opens_the_roadmap()
     t_solo_shows_every_run_with_its_account()
     t_solo_names_each_walk_ready_now()
     t_label_comes_from_now_or_the_run_label_file()

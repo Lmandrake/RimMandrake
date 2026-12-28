@@ -159,6 +159,7 @@ def main():
 
     stop_condition()
     concurrent_hold()
+    keeps_held_timers_off()
     try:
         available = (shutil.which("systemctl") and shutil.which("systemd-run")
                      and SP.run(["systemctl", "--user", "show", "-p", "Version"],
@@ -229,6 +230,37 @@ def concurrent_hold():
     check(TG.resume_due(runner=ok, conds=conds) == ["rm-b.timer"], "the new timer resumes when its own hold lifts")
 
 
+def keeps_held_timers_off():
+    """keep_held: a timer of the held list stays off while its condition waits, whatever started it (a reboot on
+    2026-12-25 started four timers that a plain `systemctl stop` had held since 2026-12-20)."""
+    states, waits, calls = {}, {"w": True}, []
+
+    def runner(argv, **kw):
+        a = argv[2:]
+        if a[0] == "show":
+            load, enabled, active = states.get(a[1], ("not-found", "", "inactive"))
+            return SP.CompletedProcess(argv, 0, "LoadState=%s\nUnitFileState=%s\nActiveState=%s\n" % (load, enabled, active), "")
+        calls.append(a)
+        for t in a[2:]:
+            states[t] = ("loaded", "disabled", "inactive") if a[0] == "disable" else ("loaded", "enabled", "active")
+        return SP.CompletedProcess(argv, 0, "", "")
+    conds = {"w": lambda: waits["w"]}
+    row = {"until": "w", "per_ruling": "R", "why": "why"}
+    TG.held_file().parent.mkdir(parents=True, exist_ok=True)
+    TG.held_file().write_text(json.dumps({"rm-k.timer": row, "rm-gone.timer": row}), encoding="utf-8")
+    states["rm-k.timer"] = ("loaded", "enabled", "active")
+    keep = lambda: TG.keep_held(runner=runner, conds=conds)
+    check(keep() == ["rm-k.timer"] and calls[-1] == ["disable", "--now", "rm-k.timer"]
+          and "rm-k.timer" in TG.held_covered(conds), "keep_held: a held timer that runs is put off; one this machine lacks is left out")
+    n = len(calls)
+    check(keep() == [] and len(calls) == n, "keep_held: a timer that is off already costs no act")
+    states["rm-k.timer"] = ("loaded", "disabled", "active")
+    check(keep() == ["rm-k.timer"], "keep_held: a held timer that something started is put off again")
+    waits["w"] = False
+    check("rm-k.timer" in TG.resume_due(runner=runner, conds=conds) and keep() == []
+          and states["rm-k.timer"][1:] == ("enabled", "active"), "keep_held: the condition ended, so the timer runs and stays on")
+
+
 def stop_condition():
     """A hold on stop:<kind>:<name> waits while the control store stops it and is started again when the stop lifts;
     an unreadable store covers nothing; a malformed condition is refused (RIMMANDRAKE_RETUNE_CONDUCTOR_AND_MACHINERY_FOR_SOLO_RUNS)."""
@@ -247,7 +279,7 @@ def stop_condition():
     held = TG.held_file()
     held.unlink(missing_ok=True)
     TG.hold(["rm-quiet-scan.timer"], "stop:family:quiet_scan", "R", "why", runner=runner, conds=conds)
-    check(calls and calls[-1][-2:] == ["stop", "rm-quiet-scan.timer"], "stop hold: recorded, then the timer stopped")
+    check(calls and calls[-1][-3:] == ["disable", "--now", "rm-quiet-scan.timer"], "stop hold: recorded, then the timer stopped and disabled (a reboot starts an enabled one)")
     check(TG.held_covered(conds) == {"rm-quiet-scan.timer"}, "stop hold: covered while the stop stands")
     check(TG.resume_due(runner=runner, conds=conds) == [], "stop hold: nothing resumes while the stop stands")
     for bad in ("stop:family:", "stop:colour:x", "stop:quiet_scan", "nonsense"):
@@ -266,7 +298,7 @@ def stop_condition():
     check(TG.resume_due(runner=runner, conds=conds) == [], "stop hold: an unreadable store starts nothing")
     stopped = {}
     got = TG.resume_due(runner=runner, conds=conds)
-    check(got == ["rm-quiet-scan.timer"] and calls[-1][-2:] == ["start", "rm-quiet-scan.timer"]
+    check(got == ["rm-quiet-scan.timer"] and calls[-1][-3:] == ["enable", "--now", "rm-quiet-scan.timer"]
           and "rm-quiet-scan.timer" not in TG.load_held(), "stop hold: the stop lifted, the timer starts and the record goes")
     held.unlink(missing_ok=True)
     del saved

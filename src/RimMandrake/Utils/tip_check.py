@@ -5,7 +5,7 @@ or, when it cannot be, the red holds the pointer, raises the alarm, files the on
 
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
 tip_check_red_holds_the_pointer, tip_check_does_not_reopen_for_stale_tip, tip_check_starts_the_pointer,
-tip_check_fits_its_budget, tip_check_drains_a_large_cut_set_in_budget,
+tip_check_fits_its_budget, tip_check_drains_a_large_cut_set_in_budget, tip_check_waits_for_code,
 tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_discards_a_fallback_without_held_reds,
 tip_check_rescues_a_held_pointer_at_once, tip_check_holds_the_pointer_on_a_check_that_could_not_look,
 tip_check_confirms_every_red_of_a_pass, tip_check_holds_no_pointer_for_a_red_with_no_break,
@@ -965,6 +965,20 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         os.close(lock)
 
 
+RECORDS = "infrastructure/state/"      # the ledger, the items, the lessons and the facts: no code
+
+
+def _only_records(top, pointer, newest):
+    """tip_check_waits_for_code: -> how many paths differ between the pointer and the newest tip when every one is a
+    record (RECORDS), else 0. The pointer stays, so the pass of the next code commit still reads these commits: no
+    check is lost. 338 of 488 passes were for records alone (2026-12-26 to 12-27, Archmagi)."""
+    if not pointer or pointer == newest:
+        return 0
+    d = P.run(top, "diff", "--name-only", "--no-renames", "-z", pointer, newest, check=False)
+    paths = [p for p in (d.stdout or "").split("\0") if p] if not d.returncode else []
+    return len(paths) if paths and all(p.startswith(RECORDS) for p in paths) else 0
+
+
 def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn, ticket_fn=None, hooks=None):
     ticket_fn = ticket_fn or ticket
     if fetch:
@@ -979,6 +993,12 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         return
     reading["newest"] = newest
     pointer = VP.sha(root)
+    only_records = _only_records(top, pointer, newest)
+    if only_records:
+        reading["tip"] = newest
+        reading["waits_for_code"] = "%d path(s) changed since the pointer, all under %s" % (only_records, RECORDS)
+        say("tip_check: %s: no check runs, and the pointer waits for the next code commit" % reading["waits_for_code"])
+        return
     pinned = state.get("tip")
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest

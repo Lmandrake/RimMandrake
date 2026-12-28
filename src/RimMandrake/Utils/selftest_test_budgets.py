@@ -747,6 +747,28 @@ def t_tip_check_starts_the_pointer():
     ok("check_a.py" in TB.tip_reds(ROOT) and not alarms, "a red of the first pass is red on main, no alarm")
 
 
+def t_tip_check_waits_for_code():
+    """Records alone run no check and leave the pointer; the next code commit reads the whole range from the pointer."""
+    fresh_root()
+    origin, clone = tip_fixture()
+    alarms = []
+    run_tip(clone, alarms)
+    pointer = VP.sha(ROOT)
+    os.makedirs(os.path.join(clone, "infrastructure/state/ledger"))
+    write(os.path.join(clone, "infrastructure/state/ledger/BENCH.jsonl"), "{}\n")
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "ledger line"), git(clone, "push", "-q", "origin", "main")
+    with mock.patch.object(P, "_tree_selected", side_effect=AssertionError("a check was selected")):
+        reading, out = run_tip(clone, alarms)
+    ok(reading.get("waits_for_code") and not reading["ran"] and not reading["could_not_look"]
+       and VP.sha(ROOT) == pointer, "a record-only range runs nothing and leaves the pointer: %s" % out[-300:])
+    ok(VP._read_json(os.path.join(ROOT, VP.READING_REL))[0].get("at") == reading["at"],
+       "the skipped pass still writes its reading, so the pointer keeps its guard")
+    tip = land(clone, "good again", "code after the record")
+    reading, out = run_tip(clone, alarms)
+    ok("check_a.py" in reading["green"] and VP.sha(ROOT) == tip,
+       "the next code commit reads the range and moves the pointer: %s" % out[-300:])
+
+
 def t_tip_check_red_on_main_files_its_fix_ticket():
     """A red already red on main holds no pointer and raises no alarm, but it files the one fix ticket, once, with the
     failing output (selftest_start_check was red on main from 2026-12-08 03:37Z and nobody saw it)."""
@@ -3965,7 +3987,7 @@ def main():
              t_tip_check_retries_failed_ticket_commands, t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once, t_tip_check_refreshes_timing_after_append,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
-             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_waits_for_code, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,
              t_runner_reset_worktree_rolls_back_on_mixed_reset_failure,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,

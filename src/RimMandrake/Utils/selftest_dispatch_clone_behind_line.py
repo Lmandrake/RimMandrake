@@ -49,7 +49,7 @@ def main(argv):
             "at": now, "clone_sync": refusal,
             "clone": {"measured": True, "behind": 52, "ahead": 0, "behind_min": 40.0, "level_pac": "12:02 PM"},
             "hand_acts": {"overdue": 0}}), encoding="utf-8")
-        with patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": td}):
+        with patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": td, "RM_UPKEEP_DIR": td}):
             got = OW.c_maturation(now, {}, {})["maturation.clone_behind_min"]
     check(got.get("v") == 40.0 and (got.get("x") or {}).get("sync") == refusal,
           "the clone alarm's reading carries the complete refusal: %r" % (got.get("x"),))

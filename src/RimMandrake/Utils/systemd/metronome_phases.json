@@ -23,7 +23,9 @@
                  "env": {"GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "gc.autoDetach", "GIT_CONFIG_VALUE_0": "false", "GIT_CONFIG_KEY_1": "maintenance.autoDetach", "GIT_CONFIG_VALUE_1": "false"},
                  "argv": ["{python}", "src/RimMandrake/rimflow/dispatcher.py", "tick", "--apply", "--json", "--metronome-gen", "{gen}"],
                  "critical": true, "max_ok_age_s": 600},
-    "chores": {"reason": "no command: costs 0.0 s per beat (256 no_command lines, no budget used); kept only because metronome.ORDER and the slot selftests require the name; the four old timers still own the chores.", "every": 5, "_limit_s": "danger=a hung chores holds the one beat lock, so no later phase and no later beat runs; longest=UNMEASURED (no command runs)", "_limit_s": "danger=the beat's reserve sum needs a number for each phase; ends no work: no command runs in this phase", "limit_s": 100,  "_cleanup_s": "danger=a phase that ignores SIGTERM holds the one beat lock; SIGKILL follows; its reach leaves no record; no record of its run", "cleanup_s": 2, "argv": null,
-               "why_no_command": "scratch pressure, account plan and usage keep their own timers until cutover"}
+    "chores": {"reason": "the live acts that sat inside the old pipeline's ticks: the dispatch clone level with origin/main, stops, offs and pauses closed at their end, and Guardian's idle and swollen games stopped (upkeep.py; design/specs/2026-12-27-stop-idle-machinery/boundary.md); every 2nd beat, 0.5 s of processor a pass, 2.2 s wall, 5.6 s with the look at Guardian (Archmagi, 2026-12-27)", "every": 2, "offset": 1,
+               "_limit_s": "danger=a hung chores holds the one beat lock, so no later beat runs; longest=5.6 s; its one remote call ends at 60 s; an ended pass leaves no act half done: the next pass syncs and sweeps again", "limit_s": 100,
+               "_cleanup_s": "danger=a phase that ignores SIGTERM holds the one beat lock; SIGKILL follows; its reach leaves no record; no record of its run", "cleanup_s": 2,
+               "argv": ["{python}", "src/RimMandrake/rimflow/upkeep.py", "run"]}
   }
 }

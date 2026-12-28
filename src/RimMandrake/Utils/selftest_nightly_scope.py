@@ -156,8 +156,8 @@ TG.hold(list(NS.HELD_TIMERS), "finished-mod", NS.ITEM, "test",
         runner=lambda argv, **kw: (order.append((list(argv), os.path.exists(TG.held_file()))),
                                    subprocess.CompletedProcess(argv, 0, "", ""))[1])
 check("4 the hold is recorded BEFORE the stop, one stop for all four timers",
-      len(order) == 1 and order[0][0][:3] == ["systemctl", "--user", "stop"] and order[0][1]
-      and sorted(order[0][0][3:]) == sorted(NS.HELD_TIMERS), order)
+      len(order) == 1 and order[0][0][:4] == ["systemctl", "--user", "disable", "--now"] and order[0][1]
+      and sorted(order[0][0][4:]) == sorted(NS.HELD_TIMERS), order)
 rec = TG.load_held()
 check("4 each record names its ruling and condition",
       all(rec[n]["per_ruling"] == NS.ITEM and rec[n]["until"] == "finished-mod" for n in NS.HELD_TIMERS), rec)
@@ -229,7 +229,7 @@ WAITS[0] = False
 SC.clear()
 started = TG.resume_due(runner=fake)
 check("4 once a mod has passed, resume_due starts every held timer and drops the records",
-      sorted(started) == sorted(NS.HELD_TIMERS) and SC and SC[0][:3] == ["systemctl", "--user", "start"]
+      sorted(started) == sorted(NS.HELD_TIMERS) and SC and SC[0][:4] == ["systemctl", "--user", "enable", "--now"]
       and TG.load_held() == {}, (started, SC, TG.load_held()))
 check("5 after the resume the gates open", not OW.nightly_held() and not RD.nightly_held() and not NC.nightly_held())
 

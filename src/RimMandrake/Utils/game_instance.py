@@ -21,7 +21,7 @@ process means, and game_paths, rimbridge_client and driver_lock follow that name
     python3 src/RimMandrake/Utils/game_instance.py status
     python3 src/RimMandrake/Utils/game_instance.py free [--busy a] [--for "why"]   the first game a run may take, else 3
     python3 src/RimMandrake/Utils/game_instance.py leftovers        games up with nobody holding them (may be stopped)
-    python3 src/RimMandrake/Utils/game_instance.py sizes [--over GB [--stop-free]]   private memory of each game, as JSON; a
+    python3 src/RimMandrake/Utils/game_instance.py sizes [--over GB] [--idle-min M] [--stop-free]   private memory of each game, as JSON; a
                                                                     swollen game nobody holds is stopped, a held one never
 
 Exit 0 ok; 1 confirmed stop failed; 2 BLIND (could not look); 3 REFUSED, with the reason.
@@ -1673,31 +1673,62 @@ def private_gb(pids_):
     return {int(m.group(1)): int(m.group(2)) / 2.0 ** 30 for m in (re.match(r"(\d+)\|(\d+)$", x.strip()) for x in lines) if m}
 
 
-def sizes(over=None, stop_free=False, seat=None, sizer=None, holder=None, stopper=None):
+def free_minutes(rows, holder, path=None, now=None):
+    """-> ({instance: why it is held or None}, {instance: minutes that nobody has held this process}). The start of each
+    free time is kept in free_since.json, by process: a holder, or a new process, starts the time again."""
+    path, now = path or os.path.join(root(), "free_since.json"), time.time() if now is None else now
+    try:
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}                        # no record: the time starts now, so a lost file only stops a game later
+    held, new = {g["instance"]: holder(g["instance"]) for g in rows}, {}
+    for g in rows:
+        k, who = g["instance"], [g["pid"], g["start"]]
+        if not held[k]:
+            was = old.get(k) or {}
+            new[k] = {"who": who, "since": was["since"] if was.get("who") == who else now}
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(new, f)
+    os.replace(tmp, path)
+    return held, {k: (now - r["since"]) / 60.0 for k, r in new.items()}
+
+
+def sizes(over=None, stop_free=False, seat=None, sizer=None, holder=None, stopper=None, idle_min=None, free_path=None,
+          now=None):
     """-> [{game, pid, private_gb, over, holder, act}] for each game up on this machine, by its name. Danger it guards: one
     swollen game takes the memory of the others (Steve1's session of 2026-12-14 grew to 23.9 GB private while a normal game
     held 3.5 GB; design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md). `over`: the private size in GB past which a
     game is swollen. A swollen game that a run or the owner holds is only reported (act "held"), never ended. With
     stop_free a swollen game that nobody holds is stopped (act "stopped"), through stop() and its own bridge check, pinned
-    to the process that was measured. The next holder starts it again."""
+    to the process that was measured. The next holder starts it again.
+    `idle_min`: a game that nobody has held for so long is stopped too (his order of 2026-11-25: "If you're not running the
+    live game, kill them for the memory and simplicity."); each row then says who holds it and its free minutes."""
     rows = games()
     if any(g["instance"] is None for g in rows):
         raise Blind("cannot read a game's command line, so no size can be given to a game")
     got = (sizer or private_gb)([g["pid"] for g in rows])
     holder, stopper, out = holder or held_by_anyone, stopper or stop, []
+    held, free_for = free_minutes(rows, holder, free_path, now) if idle_min is not None else ({}, {})
     for g in sorted(rows, key=lambda g: (g["instance"], g["pid"])):
         size = got.get(g["pid"])
         if size is None:
             continue                    # it closed between the two reads
         row = {"game": _n(g["instance"]), "pid": g["pid"], "private_gb": round(size, 2),
                "over": over is not None and size > over, "holder": None, "act": None}
-        if row["over"]:
+        idle = free_for.get(g["instance"])
+        if idle_min is not None:
+            row["holder"], row["free_min"] = held[g["instance"]], None if idle is None else round(idle, 1)
+        idle = idle is not None and idle >= idle_min
+        if row["over"] or idle:
             row["holder"] = holder(g["instance"])
             row["act"] = "held" if row["holder"] else "free"
             if stop_free and not row["holder"]:
+                why = ("swollen: %.1f GB private, over %g GB" % (size, over) if row["over"] else
+                       "nobody has held it for %d min" % free_for[g["instance"]])
                 try:
-                    rc, text = stopper(g["pid"], name=g["instance"], purpose="swollen: %.1f GB private, over %g GB" % (
-                        size, over), seat=seat, expected_start=g["start"])
+                    rc, text = stopper(g["pid"], name=g["instance"], purpose=why, seat=seat, expected_start=g["start"])
                     row["act"], row["said"] = "stopped" if rc == 0 else "stop failed", text
                 except Refused as e:    # a run took it between the two reads: it is that run's game now
                     row["act"], row["said"] = "held", str(e)
@@ -1821,7 +1852,8 @@ def main(argv=None):
     sub.add_parser("leftovers")
     s = sub.add_parser("sizes", help="private memory of each game up; --over marks swollen games")
     s.add_argument("--over", type=float, default=None, help="GB of private memory past which a game is swollen")
-    s.add_argument("--stop-free", action="store_true", help="stop a swollen game that nobody holds (never a held one)")
+    s.add_argument("--stop-free", action="store_true", help="stop a swollen or idle game that nobody holds (never a held one)")
+    s.add_argument("--idle-min", type=float, default=None, help="minutes without a holder past which a game is idle")
     s.add_argument("--seat", default=None)
     a = ap.parse_args(argv)
     try:
@@ -1849,7 +1881,7 @@ def main(argv=None):
                 raise Refused("no game is free: %s" % "; ".join("%s: %s" % (_n(k), v) for k, v in sorted(why.items())))
             print(_n(got))
         elif a.cmd == "sizes":
-            print(json.dumps({"games": sizes(a.over, a.stop_free and a.over is not None, a.seat)}))
+            print(json.dumps({"games": sizes(a.over, a.stop_free, a.seat, idle_min=a.idle_min)}))
         elif a.cmd == "leftovers":
             for g in leftovers():
                 print("%s  pid %d  up, nobody holds it: may be stopped (game_instance.py stop --instance %s)" % (

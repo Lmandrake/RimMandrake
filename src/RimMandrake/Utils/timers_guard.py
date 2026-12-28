@@ -21,6 +21,10 @@ A hold (timers_held.json beside the pauses) is a stop with no due time, tied to 
 covered while the condition waits, started again by `run` the pass after it stops waiting (finished-mod: the nightly and
 what feeds on it, until a mod's Design Version has passed; owner by card 2026-11-15, nightly_scope.py). A hold whose
 condition is unknown or cannot be read covers nothing: an outage stays an outage.
+
+A held timer is DISABLED, not only stopped: a reboot starts each enabled timer again (2026-12-25 6:53 PM PST: four timers
+held on 2026-12-20 ran for two days under a guard that still printed them as held). Each `run` also puts back a held timer
+that something enabled or started.
 """
 import argparse
 import json
@@ -157,10 +161,36 @@ def hold(names, until, per_ruling, why, runner=subprocess.run, conds=None):
         for n in names:
             rec[n] = {"until": until, "per_ruling": per_ruling, "why": why, "at": iso(time.time())}
         atomic_json(held_file(), rec)
-        r = runner(["systemctl", "--user", "stop"] + names, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+        r = runner(["systemctl", "--user", "disable", "--now"] + names, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
         if r.returncode:
             raise RuntimeError("stop failed (the hold stays recorded): %s" % (r.stderr or ""))
     return {"names": names, "until": until}
+
+
+def _unit_state(name, runner=subprocess.run):
+    """-> (LoadState, UnitFileState, ActiveState) of a timer; raises when systemctl gives no answer."""
+    r = _sc(["show", name, "-p", "LoadState", "-p", "UnitFileState", "-p", "ActiveState"], runner)
+    kv = dict(ln.split("=", 1) for ln in (r.stdout or "").splitlines() if "=" in ln)
+    if r.returncode or "ActiveState" not in kv:
+        raise RuntimeError("systemctl show %s gave no answer: %s" % (name, r.stderr or ""))
+    return kv.get("LoadState", ""), kv.get("UnitFileState", ""), kv["ActiveState"]
+
+
+def keep_held(runner=subprocess.run, conds=None):
+    """Every held timer whose condition still waits is off. -> [timers put back]. One that this machine lacks is left out."""
+    conds = CONDITIONS if conds is None else conds
+    back = []
+    for t, h in sorted(load_held().items()):
+        if _waits(h, conds) is not True:
+            continue
+        load, enabled, active = _unit_state(t, runner)
+        if load != "loaded":
+            continue
+        if not enabled.startswith("enabled") and active != "active":
+            continue
+        hold([t], h["until"], h["per_ruling"], h["why"], runner=runner, conds=conds)
+        back.append(t)
+    return back
 
 
 def resume_due(runner=subprocess.run, conds=None):
@@ -172,7 +202,7 @@ def resume_due(runner=subprocess.run, conds=None):
         due = sorted(t for t, r in rec.items() if _waits(r, conds) is False)
         if not due:
             return []
-        r = _sc(["start"] + due, runner)
+        r = _sc(["enable", "--now"] + due, runner)
         if r.returncode:
             raise RuntimeError("could not start held timers %s: %s" % (due, (r.stderr or "")))
         from ops_watch import atomic_json
@@ -418,6 +448,11 @@ def main(argv=None):
             print("timers_guard: hold lifted, started %s" % t)
     except RuntimeError as e:
         print("timers_guard: %s" % e)
+    try:
+        for t in keep_held():
+            print("timers_guard: held timer %s was on: held again" % t)
+    except (OSError, ValueError, KeyError, RuntimeError) as e:
+        print("timers_guard: the held timers were not checked: %s: %s" % (type(e).__name__, e))
     st = check(time.time(), OW.real_filer if a.file_alarms else None)
     held = sorted(held_covered())
     print("timers_guard: %s%s" % ("no watched timer stopped without a pending restart or hold" if not st

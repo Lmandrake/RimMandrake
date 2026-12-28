@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-27-stop-idle-machinery/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_upkeep.py"
+}

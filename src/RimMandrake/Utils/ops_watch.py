@@ -1571,9 +1571,8 @@ def c_steve_waits(now, probed):
                                   for k, v in sorted(per.items()))))}
 
 
-# steve.game_private_max_gb: the private memory of the largest Guardian game, from QHOME/steve_game_sizes.json, which the
-# testq tick writes every 5 min (idle_stop.size_step; that step stops a swollen game nobody holds, and a held game is only
-# reported here). Danger it guards: one swollen game starves the others (Steve1 at 23.9 GB private left Windows 22.6 GB
+# steve.game_private_max_gb: the private memory of the largest Guardian game, from upkeep.py's guardian_games.json, written
+# every 5 min (that look stops a swollen or idle game nobody holds, and a held game is only reported here). Danger it guards: one swollen game starves the others (Steve1 at 23.9 GB private left Windows 22.6 GB
 # free on 2026-12-14; design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md), and with four games two of them do.
 STEVE_SIZE_KEY = "steve.game_private_max_gb"
 STEVE_SIZE_UNIT = "GB of private memory of the largest Guardian game"
@@ -1582,7 +1581,10 @@ STEVE_SIZE_STALE_S = 30 * 60     # six looks missed: the reading is old, never "
 
 def c_steve_sizes(now, path=None):
     """A missing, failed or old look reads UNMEASURED, never 0; a look that found no game up reads 0."""
-    p = Path(path) if path else qhome() / "steve_game_sizes.json"
+    if path is None:
+        import upkeep
+        path = os.path.join(upkeep.udir(), "guardian_games.json")
+    p = Path(path)
     rec = read_json(p)
     if not isinstance(rec, dict) or epoch(rec.get("at")) is None:
         return {STEVE_SIZE_KEY: U("no readable size look at %s" % p, STEVE_SIZE_UNIT)}
@@ -5023,6 +5025,26 @@ def paused_past_line(rd, rules):
     return M(len(long), "mods", first=long[:4], brief=brief, line_min=line)
 
 
+def dispatch_clone_behind(now):
+    """The minutes that the dispatch clone, which every timer runs from, has been behind origin/main: upkeep.py's
+    reading (the metronome's chores phase). It has its own reading so that no pipeline part can blind it."""
+    try:
+        import upkeep
+        p = os.path.join(upkeep.udir(), "reading.json")
+        with open(p, encoding="utf-8") as f:
+            rd = json.load(f)
+        age = now - float(rd.get("at") or 0)
+        if age > MATURATION_READING_MAX_AGE_S:
+            raise ValueError("reading %s is %d min old (the metronome's chores phase does not run)" % (p, age / 60))
+        c = rd.get("clone") or {}
+        if not c.get("measured"):
+            return U("the dispatch clone: %s" % (c.get("why") or "no clone reading in %s" % p))
+        return M(c["behind_min"], "min", behind=c.get("behind"), ahead=c.get("ahead"), level=c.get("level_pac"),
+                 sync=str(rd.get("clone_sync") or ""))
+    except Exception as e:  # noqa: BLE001  one point's fault never stops the family
+        return U("%s: %s" % (type(e).__name__, e))
+
+
 def c_maturation(now, rules, ctx):
     """RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE: the longest an advancing mod at the offline build has
     had work owed (build, a hand step, ready to advance) with nothing running on it, from maturation_dispatch.py's
@@ -5031,7 +5053,7 @@ def c_maturation(now, rules, ctx):
     rf = str(HERE.parent / "rimflow")
     if rf not in sys.path:
         sys.path.insert(0, rf)
-    out = {}
+    out = {"maturation.clone_behind_min": dispatch_clone_behind(now)}
     try:
         import maturation_dispatch as MD
         p = os.path.join(MD.sdir(), "reading.json")
@@ -5051,15 +5073,9 @@ def c_maturation(now, rules, ctx):
             h["overdue"], "acts", open=h.get("open"), oldest_h=h.get("oldest_h"), ids=",".join(h.get("ids") or [])
         ) if isinstance(h, dict) and isinstance(h.get("overdue"), int) else U(
             "no hand_acts block in %s (%s)" % (p, rd.get("hand_acts_error") or "maturation_hands.observe did not run"))
-        c = rd.get("clone") or {}       # the dispatch clone the timers run from, measured by the same tick
-        out["maturation.clone_behind_min"] = M(c["behind_min"], "min", behind=c.get("behind"), ahead=c.get("ahead"),
-                                               level=c.get("level_pac"),
-                                               sync=str(rd.get("clone_sync") or "")) if c.get("measured") else U(
-            "the dispatch clone: %s" % (c.get("why") or "no clone reading in %s" % p))
     except Exception as e:  # noqa: BLE001
         out[INGAME_VISIT_OWED_KEY] = U("%s: %s" % (type(e).__name__, e))
         out[INGAME_VISIT_STUCK_KEY] = U("%s: %s" % (type(e).__name__, e), "h since a check of an open visit last ran")
-        out["maturation.clone_behind_min"] = U("%s: %s" % (type(e).__name__, str(e)))
         out["maturation.hand_acts_overdue"] = U("%s: %s" % (type(e).__name__, str(e)))
         out["maturation.idle_owed_max_min"] = U("%s: %s" % (type(e).__name__, str(e)))
         out["maturation.needs_conductor"] = U("%s: %s" % (type(e).__name__, str(e)))

@@ -3,6 +3,7 @@
 
 Sections run by name; GI_ONLY=stop,sites runs some (selftest_second_game_mutants.py uses it). No game, no Windows.
 """
+import tempfile
 import os
 import re
 import sys
@@ -485,6 +486,19 @@ def sizes_unit():
             raise G.Refused("a run took it")
         got = ask(over=16.0, stop_free=True, stopper=taken)
         check(got[1] == (12, True, "held"), "a game a run took between the two reads is held, not a failure: %s" % (got,))
+        del stops[:]
+        with tempfile.TemporaryDirectory() as d:
+            look = lambda now: ask(over=99.0, stop_free=True, idle_min=30, free_path=os.path.join(d, "free.json"), now=now)
+            check([r[2] for r in look(0)] == [None] * 3 and [r[2] for r in look(29 * 60)] == [None] * 3 and not stops,
+                  "--idle-min: a game free for less than the limit is left alone")
+            held["b"] = "HANSOLO holds it"
+            look(29.5 * 60)
+            del held["b"]
+            got = look(31 * 60)
+            check([r[2] for r in got] == [None, None, "stopped"] and stops == [(13, 3.0)],
+                  "--idle-min: only the game that nobody held the whole time is ended; a holder starts its time again: %s %s" % (got, stops))
+            rows[2]["pid"], rows[2]["start"] = 13, 9.0
+            check(look(32 * 60)[2][2] is None, "--idle-min: a new process starts its time again")
         G.games = lambda: [dict(rows[0], instance=None)]
         try:
             ask(over=16.0, stop_free=True)
