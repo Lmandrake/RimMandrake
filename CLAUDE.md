@@ -54,7 +54,7 @@ These rules apply in every session, whatever the work.
 
 ### Mods keep their own state; all other work goes in the one list
 
-- Keep a mod's open work in its mod folder, all other owed work in the rimflow ledger (worked by the Workshop Pipeline), and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.
+- Keep a mod's open work in its mod folder, all other owed work in the rimflow ledger, and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.
 
 ### Old work is filtered before any process takes it
 
@@ -128,7 +128,7 @@ These rules apply in every session, whatever the work.
 ### Nothing reaches the user unread
 
 - Review every sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.
-- For a big sheet, one that would take the user more than a few minutes to complete, use `picture_judge.py`.
+- For a big sheet of pictures, one that would take the user more than a few minutes to complete, use `picture_judge.py`.
 - Full text: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread.
 
 ### An operational item is done only when it is running
@@ -194,7 +194,8 @@ python3 src/RimMandrake/Utils/open_front.py <path|url>   open a picture or page 
                                                     release it after (rimflow bridge release --mine).
 ./bridge [conductor|free]                           the user's override; bare ./bridge says who has it
 python3 src/RimMandrake/rimflow/game_lock.py query  who drives each game (claim|release|run): the one record
-rimflow …                                           the ledger: file/claim/close/drop/verify
+rimflow …                                           the ledger: file/claim/close/drop/verify; Guardian has no `rimflow`
+                                                    command: python3 src/RimMandrake/rimflow/cli.py …
 rimflow pilot [<ID>]                                Test Pilot: 3 non-pass runs in a row or live-only defect → launch an rm-testpilot detached run
 python3 src/RimMandrake/Utils/run_selftests.py --only <tests>   before a commit: only the tests for what you changed;
                                                      the nightly checks FINISHED mods only (`nightly_scope.py show`);
@@ -292,7 +293,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### There are several live games; a busy game is not a reason to wait
 
-- Name ArchBig, ArchSmall, Steve1, Steve2, Steve3, and Steve4 explicitly, send work to any free game (`game_lock.py claim --any`), queue with `game_lock.py wait` when every game is held, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
+- Name each game by its name in `src/RimMandrake/rimflow/game_names.py` (ArchBig, ArchSmall, Steve1 to Steve4; headless, with no picture: SteveH1, SteveH2, NomadH1 to NomadH6), send work to any free game (`game_lock.py claim --any`; work that needs no picture: `--any --list headless`), queue with `game_lock.py wait` when every game is held, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
 
 ### The bridge is passed through one file
 
@@ -322,7 +323,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### Code is clean when its promises are tested
 
 - Review code against `CODE_REVIEW_STANDARD.md` (promises kept and tested; work that grows only as the answer needs; no redundant decider or retired code; little waiting, tokens, processor, memory and disk), by the method in `src/RimMandrake/rimflow/roles/code_review.md`.
-- Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code, and keep Gemini scanning unread pipeline files.
+- Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code. The Gemini scan of unread files is paused until the user says on (`./pipe show`).
 - Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed files once: `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...` (start it with a limit longer than 10 minutes). A reader that also fixes runs `code_review_status.py flag <path> --why "…"`, and nobody reviews a FLAGGED file again; there is no third read.
 - Code with no page reads NO PAGE, not DIRTY, and pipeline code gets its page only when someone next extends it. A one-line fix owes no page.
 - A code review also reads for waste and rot (wasteful work, growth with no bound, dead code, two deciders of one fact, a requirement that is gone), each finding with a count or a measurement (`src/RimMandrake/rimflow/roles/code_review.md` §Waste and rot).

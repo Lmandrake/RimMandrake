@@ -16,13 +16,13 @@ drives that same route (`run_host.py`): it copies the brief to `~/rm/list_briefs
 on Archmagi that names host, unit and item. `./pipe stop <unit>` on Archmagi runs the host's own `./pipe stop`. `list_dispatch.py`
 places lane runs there when its own slots are full (`hosts` in `list_dispatch.json`: max_live 6, and only while the live account
 there has more than 5% of the week left).
-Its run clones are in `~/rm/runs/clones`, made from `~/rm/mirror.git`, never in the test lane's clones. The global git
+Its run clones are in `~/rmbig/runs/clones`, made from `~/rm/mirror.git`, never in the test lane's clones. The global git
 `pushInsteadOf` on that machine sends a RimMandrake push through `github-rimmandrake-write`.
 See the runs: `ssh stevedesktop-wsl 'cd ~/rm/bench; python3 src/RimMandrake/rimflow/detached_helper.py status'`.
 The hourly clock `rm-clone-return` (`clone_return/`, installed by its `install.sh`) gives back the pool clone of a run
 whose return step or finish step never ran, as Archmagi's copy does there.
 
-**Its games:** Guardian runs four games, **Steve1** (lock key `stevedesktop`), **Steve2** (lock key
+**Its games:** Guardian runs four games with pictures (and two without, SteveH1 and SteveH2, below), **Steve1** (lock key `stevedesktop`), **Steve2** (lock key
 `stevedesktop.b`), **Steve3** (lock key `stevedesktop.c`, since 2026-12-13) and **Steve4** (lock key
 `stevedesktop.d`, since 2026-12-22). Name them so in every line you write;
 the machine is Guardian. Every tool takes the names in any letter case (`--host Steve2`), and the old keys
@@ -422,7 +422,7 @@ room: `design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md`. After a third
 **SteveH1 and SteveH2 draw no pictures (since 2026-12-23).** They are RimWorld 1.7 started with the engine's own switch
 `-Headless`: no window, no graphics device, no sound; the game, its saves, its log and its bridge work. Installs
 `instances\h\game` and `instances\i\game` (`game_instance.py prepare SteveH1`, about 8 minutes of the hard disk), ports 5181 and
-5182, logs `instances\h\Logs` and `instances\i\Logs`. They take no lane job and no `--any` claim: a run names them
+5182, logs `instances\h\Logs` and `instances\i\Logs`. They take no lane job and no plain `--any` claim (`wait --any --list headless` offers them): a run names them
 (`game_lock.py claim SteveH1 --for "..."`, then `RM_GAME_INSTANCE=h rw_game.sh up --wait`). `game_names.HEADLESS` holds
 them, apart from `GAMES`. The companion must be a build of 2026-12-23 or later, which gives a screen size to the game
 (without it FlowWorks floods the log) and paces an idle game: `bridgetools/build.py --gm --apply --instance SteveH1`.
@@ -598,12 +598,12 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 - **Space:** the disk is 79 GB. About 28 GB is fixed: `bench` 5.8, `store.git` 11, `runner` 5.6, `runner_b` 5.2
   (2026-11-25). `runner`, `runner_b`, `mirror.git` and every pool clone borrow `store.git`'s objects
   (`objects/info/alternates`; `store.git` never prunes, `scratch_clone.py` STORE config). So never delete or re-seed
-  `store.git` here without first `git repack -a -d` in each borrower. `./publish` keeps ONE check tree for the machine
-  in `RM_TREECHECK_KEPT_ROOT` (`~/rmbig/treecheck-kept/rm-treecheck-kept-0`, about 6.4 GB, made once; `~/rm/treecheck-kept` before 2026-12-12), by the owner's card of 2026-11-29 ("One
-  check tree, and repack"): `testcentre_env.sh` sets `RM_TREECHECK_SLOTS=1` and `PUBLISH_TEXT_IN_SLOT=1`, so publishes
-  here run their door checks one at a time and a text-only publish makes no text tree. A second tree there
-  (`rm-treecheck-kept-1`, `rm-treecheck-text`) means a publish ran without `testcentre_env.sh`: find the process and
-  make it source the file. A detached run gets these settings from its launcher (`detached_helper.py MACHINE_ENV`),
+  `store.git` here without first `git repack -a -d` in each borrower. The kept check trees are in
+  `RM_TREECHECK_KEPT_ROOT` (`~/rmbig/treecheck-kept`; `~/rm/treecheck-kept` before 2026-12-12), 8.2 GB each on 2026-12-28:
+  `rm-treecheck-text` (every `./publish` uses it while the door budget is on, code included, and none waits for a slot:
+  `publish.py door_checks`), `rm-treecheck-kept-<n>` (the wide slots, `RM_TREECHECK_SLOTS=2` in `testcentre_env.sh`;
+  used when the budget is off) and `rm-treecheck-refresh` (the door-reads refresh). None of them is a fault.
+  A detached run gets the machine's settings from its launcher (`detached_helper.py MACHINE_ENV`),
   because its Bash tool's shell snapshot carries `PATH` only. Repack `store.git` with `git -C ~/rm/store.git repack -a -d --keep-unreachable` (it keeps
   every object a borrower may need). A helper's pool clone is slim, about 1.5 GB, with no media
   files, unless it is a mod run (`detached_helper.clone_full`). `testcentre_env.sh` sets `RM_POOL_FLOOR_GB=12` for the

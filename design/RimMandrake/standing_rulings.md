@@ -101,7 +101,7 @@ Enforcement: none, no program reads this whole section; the selftest that §Chec
 
 - Treat art as its own class of work: the game-work pause, `mod_pipeline.advancing`, and a mod hold do not block art pipeline runs, art judging, or `art install`.
 - On a held mod, `art install` may edit only the def lines that name or size the installed texture; builds, tests, live runs, and stage advances stay held. An explicit `./pipe off <Mod>` still stops that mod's art.
-- Kept-art replacement and its three open exceptions follow `design/RimMandrake/delegation_policy.md` §2.1.
+- Kept-art replacement and its four open exceptions follow `design/RimMandrake/delegation_policy.md` §2.1.
 - Scope: art pipeline runs, art judging, and `art install` across all mods.
 - Checked by: `src/RimMandrake/Utils/art/art.py` and `src/RimMandrake/rimflow/mod_owner_hold.py`.
 - Root line: `CLAUDE.md` §Art.
@@ -239,10 +239,10 @@ Enforced by: `src/RimMandrake/SouthDrawsFront/selftest_south_draws_front.py` (th
   - doing the work will not undo a later change, break a promise, or move a bar.
 - Match proof depth to age: a line from the current build needs a read; an older line or ticket needs a read against current code plus its test run on the current build where one exists; a ticket predating a changing ruling also needs judgment against that ruling.
 - Delete a stale or wrong polish line rather than doing it. Drop a stale or wrong ticket with its reason (`ALREADY FIXED` with the commit, or `not worth the touch: <why>`).
-- In the Workshop Pipeline, the working run reads each ticket against current code before editing and records any missing split with `rimflow shape`. The run works each permitted part now and keeps routed parts with their ask and resumption condition. A program drops or closes old work only with proof that the target is gone or its outcome check holds on `main`; the working run judges all other evidence. The game-work pause holds an unshaped ticket whose home is still unknown.
+- A run that works a ticket reads the ticket against current code before editing and records any missing split with `rimflow shape`. The run works each permitted part now and keeps routed parts with their ask and resumption condition. A program drops or closes old work only with proof that the target is gone or its outcome check holds on `main`; the working run judges all other evidence. The game-work pause holds an unshaped ticket whose home is still unknown.
 - After filtering, apply Test 1 of §Touching code has a cost (still-true work can still fail Test 1).
 - Scope: all Work Bundles, Workshop ticket runs, sweeps, polish-line sweeps, and manual fixers.
-- Checked by: `src/RimMandrake/rimflow/roles/builder.md` ("The work", step 1) and `src/RimMandrake/Utils/polish_door.py`.
+- Enforcement: none, whether an old line still holds is a judgement (`src/RimMandrake/rimflow/roles/builder.md` "The work", step 1, tells it; `src/RimMandrake/Utils/polish_door.py` prints an advisory at publish).
 - Root line: `CLAUDE.md` §Old work is filtered before any process takes it.
 
 ## What is where
@@ -348,10 +348,11 @@ Enforcement: none, no program reads this section's requirements; the run that ta
   | ArchBig | Steam install on Archmagi (`C:\Program Files (x86)\Steam\steamapps\common\RimWorld`) | `archmagi` (default) | any work, including user walks and looks |
   | ArchSmall | Own install on Archmagi (`D:\ClaudeWork\rimmandrake\instances\b\game`, own Mods/BridgeTools/Saves) | `archmagi.b` | any work, including user walks and looks |
   | Steve1, Steve2, Steve3, Steve4 | Guardian (`infrastructure/stevedesktop/RUNBOOK.md`) | `stevedesktop`, `stevedesktop.b`, `stevedesktop.c`, `stevedesktop.d` | any work: checks with no model via the Guardian test lane; an in-game visit's model driver, started on Guardian |
+  | SteveH1, SteveH2 (Guardian), NomadH1 to NomadH6 (locks on Archmagi, processes on Nomad) | `game_names.HEADLESS` | `stevedesktop.h`, `stevedesktop.i`, `archmagi.j` to `archmagi.o` | work that needs no picture: the headless games. `claim --any` never gives one; name the game (`design/specs/2026-12-23-more-test-games/boundary.md`) |
 - **Game naming (`src/RimMandrake/rimflow/game_names.py`, `selftest_game_names.py`):** name games `ArchBig`, `ArchSmall`, `Steve1`, `Steve2`, `Steve3`, and `Steve4` in all human/agent-readable prose (never a game's name for the machine Guardian). Inputs accept any letter case and legacy aliases (`a`, `b`, `c`, `d`, `game:a`, `archmagi`, `archmagi.b`, `stevedesktop`, `stevedesktop.b`, `stevedesktop.c`, `stevedesktop.d`); internal keys (`RM_GAME_INSTANCE`, lock keys, control-store scopes) keep their existing values. A letter alias names a game on its own machine: `b` on Archmagi is ArchSmall, and `b` on Guardian is Steve2. Tools refuse unknown names and another machine's game name rather than defaulting.
 - **Driver locks:** one process drives one game at a time; two holders may drive two games concurrently, but one holder never drives two games. Use `game_lock.py query|claim|release|run ArchBig|ArchSmall` or `rimflow bridge who|take|release --host <lock>` (default ArchBig). Set `RM_GAME_INSTANCE=b` to target ArchSmall.
 - **Game routing:** send any small-list work to any free game (ArchBig, ArchSmall, Steve1, Steve2, Steve3, Steve4); no check requires ArchBig over another game (§Mod development runs on small lists). Start ArchSmall without asking via `python3 src/RimMandrake/Utils/game_instance.py launch ArchSmall --wait`. Do not load the full mod list on ArchSmall beside ArchBig (memory headroom is insufficient). A user walk holds only the game being walked (`./pipe off game:ArchBig` or `./pipe off game:ArchSmall`), leaving the other game free.
-- **One queued wait for a held game:** `python3 src/RimMandrake/rimflow/game_lock.py claim --any --for "<what>"` takes the first free game of the five that can run the caller's list (`--list full`: ArchBig only; `--machine`), on either machine, and names it. `game_lock.py wait --any|<Game> --for "<what>"` queues the caller first come first served and returns once a game is free and claimed for it; it has no time limit, and a waiter that dies is skipped. Never write a poll loop for a held game. The queue is per machine (`design/specs/2026-12-14-queued-game-wait/boundary.md`).
+- **One queued wait for a held game:** `python3 src/RimMandrake/rimflow/game_lock.py claim --any --for "<what>"` takes the first free game of the six that can run the caller's list (`--list full`: ArchBig only; `--machine`), on either machine, and names it. `game_lock.py wait --any|<Game> --for "<what>"` queues the caller first come first served and returns once a game is free and claimed for it; it has no time limit, and a waiter that dies is skipped. Never write a poll loop for a held game. The queue is per machine (`design/specs/2026-12-14-queued-game-wait/boundary.md`).
 - Never write or say "waiting for the live game", "needs the live game", or "the game is busy": name the specific game and state why no other game can take the work. Any tick line, brief, refusal, or status page claiming work needs a game while another game is free is a pipeline defect—fix it in the same run (§The pipeline fixes its own defects).
 - `maturation_dispatch.pick_game` chooses the game for in-game visits, Stage 6 holders, and spent offline road-back holders of game-only items (`design/specs/2026-11-20-per-game-hold-own-install/boundary.md`, `design/specs/2026-11-20-tick-game-only-exit/boundary.md`).
 - **A visit's model driver may hold Steve1 or Steve2** (`maturation_dispatch.json` `host_games`): when ArchBig and ArchSmall are held, the Dispatch tick starts the waiting visit's driver on Guardian with its game's deploy, mod list and bridge there; the host work switch that puts Guardian on pipeline work only (`python3 src/RimMandrake/rimflow/host_work_switch.py show`) keeps every visit driver off Guardian. A visit's check rows (`rows.json` of the visit) from a Guardian game count at the walk only when their game build and mod hash match the walk's, because the walk build is read on Archmagi (`build_match.py` `WALK_HOST`). Page: `design/specs/2026-11-23-tick-names-steve-games/boundary.md`.
@@ -575,7 +576,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 ### When the live pass is due, a free game takes it at once
 
-- Once the live plan is landed and any game is free (`game_lock.py query all` and Guardian's Steve1/Steve2), the run holding the version takes the game, deploys `design/concepts/<Mod>/version/small_list.json`, and runs the pass (`design/specs/2026-11-24-live-checks-in-builder-run/boundary.md`).
+- Once the live plan is landed and any game is free (`game_lock.py query all` and Guardian's Steve1 to Steve4), the run holding the version takes the game, deploys `design/concepts/<Mod>/version/small_list.json`, and runs the pass (`design/specs/2026-11-24-live-checks-in-builder-run/boundary.md`).
 - Record each run with `maturation.py live-row` using one of the eight outcomes of §Live tests have three kinds (section 2). A run counts toward Stage 6 while its game build and deployed mod hash match (`build_match.py`) and no later change touches its declared inputs (`rerun_relation.py`).
 - Record `UNRUN` (`maturation.py unrun`) with its command and who held each game only when no game could take the pass. OWNER holds, `./pipe off game:<name>`, no fullscreen/focus, and the raid pause (`raid_pause.py show`) all bind. Stage 3 accepts `UNRUN`; Stage 6 requires each in-game check run on a build holding its change.
 - Scope: all mod versions in the Maturation Pipeline.
@@ -904,8 +905,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 ### The list's worker is a pipeline in its own right, and it must not need the Conductor to run
 
-- The **Workshop Pipeline** (List Pipeline) works the ledger beside the Maturation Pipeline (including pipeline-repair tickets) and is shown beside it on the Maturation Pipeline page.
-- Take six answers from the Workshop Pipeline, not from a seat: what it is doing now, what is next, what closed, what remains open and why, what is escalated, and what is ready for human review. Keep it lightweight (small fixes with tests pass through programmatic stages in seconds).
+- The user removed the **Workshop Pipeline** (List Pipeline), the program that started a helper by itself on an open ticket (his card of 2026-12-27 8:38 PM PST: "Remove it, fix the mod starter"; commit `76531ea1b16`). A set-down ticket waits until the Conductor starts it. `ticket_close.py` closes a ticket whose outcome check holds, once each hour (`src/RimMandrake/rimflow/upkeep.py`).
 - Never create a seat or role that works the list manually or use the user/Conductor as list memory; treat any stage requiring the Conductor window to keep running as a pipeline defect.
 
 ### Ideas that nobody has designed are Pre-Design Concepts, kept in their own store
@@ -918,7 +918,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - `MATURATION_NOW` displays waiting concept count and names (or `UNMEASURED` with cause, never 0).
 - For the weekly Pre-Design Concepts card schedule and offer rules, read `design/RimMandrake/delegation_policy.md` §2.
 - Scope: all owed work, mod state, Workshop Pipeline items, and Pre-Design Concepts.
-- Checked by: `src/RimMandrake/Utils/no_home.py`, `src/RimMandrake/Utils/pre_design_concepts.py`, and `src/RimMandrake/rimflow/list_dispatch.py`.
+- Enforced by: `src/RimMandrake/Utils/no_home.py` (needs with no home), `src/RimMandrake/Utils/pre_design_concepts.py` (the concept store) and `src/RimMandrake/rimflow/ticket_close.py` (closed outcome checks, each hour).
 - Root line: `CLAUDE.md` §Mods keep their own state; all other work goes in the one list.
 
 ## The nightly checks finished mods only
@@ -1093,12 +1093,12 @@ control parameter. Ok?"
 
 ## The pipelines before the Maturation Pipeline are retired
 
-- Run all mod builds in the Maturation Pipeline (`design/specs/2026-11-13-maturation-pipeline.md`) and launch helpers via `src/RimMandrake/rimflow/detached_helper.py`. Route a concept's formal design pass to the Designer (`src/RimMandrake/rimflow/roles/designer.md`) once the pipeline will build it. Route other design work by `infrastructure/agents/Agent_Policy.md`. Route ops alarms to Operations, and run daily findings judgment and Friday memory sweeps on `rm-findings-judge.timer`.
+- The Maturation Pipeline is retired too, with its Designer passes: HanSolo runs build the mods (`CLAUDE.md` §The Maturation Pipeline is retired). Launch helpers via `src/RimMandrake/rimflow/detached_helper.py`. Route design work by `infrastructure/agents/Agent_Policy.md`. Route ops alarms to Operations, and run daily findings judgment and Friday memory sweeps on `rm-findings-judge.timer`.
 - Never reintroduce any retired `relentless*` module or pre-Maturation pipeline component, and never use the retired word `relentless` in any live name, setting key, unit, printed line, or page (`design/RimMandrake/retired_eras_index_2026-11-18.md`, `design/specs/2026-11-30-relentless-names-gone/one_page.md`). Rename remaining live paths containing retired `FOUNDRY` or `pulse` names via the tickets listed in that index.
 - Retired seat `FOUNDRY` is not a seat: `rimflow` (`RETIRED_SEATS` in `cli.py`) and `infrastructure/state/flowworks_lane.json` map it to the Conductor's key (`BENCH`).
 - Scope: all live modules, units, settings, pages, and seat keys.
-- Checked by: `src/RimMandrake/rimflow/selftest_retired_era_gone.py`, `src/RimMandrake/rimflow/selftest_retired_word_gone.py`, and `retired_loops_check.py`.
-- Root line: `CLAUDE.md` §Builds run in the Maturation Pipeline.
+- Enforced by: `src/RimMandrake/rimflow/control.py` (`admit` refuses a start of the Maturation Pipeline), `src/RimMandrake/rimflow/selftest_retired_era_gone.py`, `src/RimMandrake/rimflow/selftest_retired_word_gone.py`, and `retired_loops_check.py`.
+- Root line: `CLAUDE.md` §The Maturation Pipeline is retired.
 
 ## Facts you cannot guess
 

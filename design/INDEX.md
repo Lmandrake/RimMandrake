@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **4002 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **4113 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -150,6 +150,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `CAMPAIGN_ARC_GATHER.md` | CAMPAIGN ARC — the gather (Phase A of CAMPAIGN_STORY_SITTING_1) |  |
 | `fever_wood_tenant_digest_2026-10-10.md` | The Fever Wood's Tenant: what is now written (digest, 2026-10-10) | — |
+| `three_paths_off_the_planet_2026-08-06.md` | The three paths off the planet: his design of 2026-08-06 |  |
 
 ### `design/Jawa/desert_wraps_judging/`
 
@@ -790,6 +791,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `derelict_gene_lab_mutator_2026-11-01.md` | The derelict gene lab: one more mutator, on vanilla's own ruin generator | — |
 | `derelict_structures_lessons_2026-10-19.md` | Derelict temple, biolab and archonexus: what the donor teaches before we drop it | — |
 | `designer_brief_for_gpt_2026-11-02.md` | The Designer, Relentless and RimWorld mods: a brief for an outside reader (2026-11-02) | 📜 names a retired era |
+| `diagnosis_2026-12-27.md` | Diagnosis: how we build after the HanSolo runs | — |
 | `diagonal_front_back_tries_2026-12-03.md` | Diagonal front and back views: tries on the long-bodied capped sets (2026-12-03) | — |
 | `dispatcher_arbiter_tiers_2026-10-27.md` | RimFlow v3: the Arbiter by risk tier (2026-10-27) | 📜 names a retired era |
 | `dispatcher_audit_remeasure_2026-10-31.md` | RimFlow v3 audit: where it stands, re-measured (2026-10-31) | 📜 names a retired era |
@@ -827,6 +829,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `fire_and_forget_rimflow_2026-10-26.md` | Fire-and-forget RimFlow — second GPT perspective (2026-10-26) | 📜 names a retired era |
 | `flier_authoring_architecture_2026-10-21.md` | Flier authoring architecture (2026-10-21) | — |
 | `flier_frame_registration_audit_2026-10-20.md` | Flier flip-book registration audit - 2026-10-20 | — |
+| `floating_creatures.md` | Floating creatures: which creatures bob and drift | — |
 | `flowworks_bars_answers_2026-10-20.md` | FlowWorks bars sitting by question card, 2026-10-20 (owner picks) | — |
 | `flowworks_bars_sitting_2026-10-18.md` | FlowWorks north-star sitting — one page (prepared 2026-10-18) | 📜 names a retired era |
 | `flowworks_bridges_design_2026-10-17.md` | FlowWorks bridges: span anything (DESIGN, 2026-10-17) | — |
@@ -947,6 +950,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `kit_art_designs_2026-10-16.md` | Biome-sprint kit art: guessed designs, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |
 | `ladder_climbers_2026-10-23.md` | Ladder climbers — census (LADDER_PARITY_BUILD_NO_KEYS_REQUIRED, owner Q1 2026-10-23) | 📜 names a retired era |
 | `ladder_parity_2026-10-23.md` | Ladder parity — design (LADDER_PARITY_BUILD_NO_KEYS_REQUIRED) | — |
+| `large_plant_census_2026-12-25.md` | Plants drawn larger than one cell, by biome (2026-12-25) | — |
 | `leaningscrub_rehearsal_study_2026-12-14.md` | Why LeaningScrub has no in-game verdict row after 26 hours of range rehearsals (study, 2026-12-14) | — |
 | `lexicon_audit_2026-11-12.md` | Lexicon audit, 2026-11-12: every candidate word and what was decided | 📜 names a retired era |
 | `light_ledger_design.md` | Light ledger — one radius per light, composed from every effect | — |
@@ -2657,11 +2661,29 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `description.md` | Drexl | — |
 
+### `design/RimStarWars/canon_references/droid_21b/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | 2-1B surgical droid | — |
+
+### `design/RimStarWars/canon_references/droid_3po/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | 3PO protocol droid (C-3PO kind) | — |
+
 ### `design/RimStarWars/canon_references/droid_aq/`
 
 | doc | title | status |
 |---|---|---|
 | `description.md` | AQ-series battle droid / aqua droid (repo chassis: AQ battle droid, JDS) | — |
+
+### `design/RimStarWars/canon_references/droid_asp7/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | ASP-7 labour droid | — |
 
 ### `design/RimStarWars/canon_references/droid_b1/`
 
@@ -2735,6 +2757,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `description.md` | HK-series (KotOR + OuterRim) | — |
 
+### `design/RimStarWars/canon_references/droid_ig/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | IG assassin droid (IG-88 and IG-11 kind) | — |
+
 ### `design/RimStarWars/canon_references/droid_kx12_probe/`
 
 | doc | title | status |
@@ -2746,6 +2774,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `description.md` | KX-series security droid (repo chassis: KX-series, OuterRim) | — |
+
+### `design/RimStarWars/canon_references/droid_lin/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | LIN demolitionmech (mining droid) | — |
 
 ### `design/RimStarWars/canon_references/droid_lr57/`
 
@@ -2771,11 +2805,35 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `description.md` | Pistoeka sabotage droid / buzz droid (repo chassis: Pistoeka, JDS) | — |
 
+### `design/RimStarWars/canon_references/droid_r2/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | R2 astromech (R2-D2 kind) | — |
+
+### `design/RimStarWars/canon_references/droid_r5/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | R5 astromech (R5-D4 kind) | — |
+
 ### `design/RimStarWars/canon_references/droid_r8_009/`
 
 | doc | title | status |
 |---|---|---|
 | `description.md` | R-8009 utility droid (repo chassis: R8-009, KotOR) | — |
+
+### `design/RimStarWars/canon_references/droid_ra7/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | RA-7 protocol droid ("Death Star droid") | — |
+
+### `design/RimStarWars/canon_references/droid_salvage_assist/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | Salvage assist unit (B2EMO kind) | — |
 
 ### `design/RimStarWars/canon_references/droid_super_tactical/`
 
@@ -2794,6 +2852,18 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `description.md` | T3 (KotOR) | — |
+
+### `design/RimStarWars/canon_references/droid_viper/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | Viper probe droid (Imperial probe droid) | — |
+
+### `design/RimStarWars/canon_references/droid_wed_treadwell/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | WED-15 Treadwell repair droid | — |
 
 ### `design/RimStarWars/canon_references/duros/`
 
@@ -3044,6 +3114,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `description.md` | Hubba gourd (plant) | — |
+
+### `design/RimStarWars/canon_references/human/`
+
+| doc | title | status |
+|---|---|---|
+| `description.md` | Human | — |
 
 ### `design/RimStarWars/canon_references/hutt/`
 
@@ -3530,6 +3606,18 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `description.md` | Rakata | — |
+
+### `design/RimStarWars/canon_references/rakata/technology/`
+
+| doc | title | status |
+|---|---|---|
+| `HARVEST.md` | Rakatan technology: the harvest (2026-12-25) | — |
+
+### `design/RimStarWars/canon_references/rakata/technology/harvest/`
+
+| doc | title | status |
+|---|---|---|
+| `SOURCES.md` | Pictures of Rakatan devices (harvest of 2026-12-25) | — |
 
 ### `design/RimStarWars/canon_references/rancor/`
 
@@ -6505,16 +6593,21 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `alien_facial_animation.md` | Alien facial animation | — |
 | `art_bundles_across_mods.md` | Art bundles across mods | — |
+| `colonists_make_their_own_rooms.md` | Colonists make their own rooms | — |
 | `fallzone_lost_cargo_quests.md` | Fall-zone lost-cargo quests | — |
 | `human_ok_skips_automated_checks.md` | Human OK skips automated checks | — |
 | `ignition.md` | Ignition | — |
+| `jawa_warren_living.md` | Jawa warren living: ducts in two modes, and a furniture pack for homes packed tight | — |
 | `moved_2026-11-26.md` | Tickets moved out of the list into ideas stores, 2026-11-26 | — |
+| `organized_chaos_storage_piles.md` | Organized chaos: the art of storage piles | — |
 | `powerful_coolers_as_common_tech.md` | powerful coolers as common tech | — |
 | `quota_aware_work_router.md` | Quota-aware work router | — |
 | `shared_interaction_spots.md` | Shared interaction spots | — |
+| `truestore_comb_forgotten_ideas_2026-12-24.md` | Forgotten ideas found by the Truestore comb | — |
 | `two_steve_games_on_one_seven.md` | Two Steve games at once on RimWorld 1.7 | — |
 | `utility_creatures.md` | Utility creatures | — |
 | `utilitycreatures_work_animations.md` | UtilityCreatures: small animations of the creatures while they work | — |
+| `vanilla_tech_branch_reimaging.md` | vanilla tech branch re-imaging | — |
 | `young_animal_art_keeping_the_adults_form.md` | young animal art keeping the adult's form | — |
 
 ### `design/specs/`
@@ -7592,6 +7685,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `2026-12-06.md` | Follow-through audit, week ending 2026-12-06 | — |
 | `2026-12-13.md` | Follow-through audit, week ending 2026-12-13 | — |
 | `2026-12-20.md` | Follow-through audit, week ending 2026-12-20 | — |
+| `2026-12-27.md` | Follow-through audit, week ending 2026-12-27 | — |
 
 ### `design/specs/2026-11-23-follow-through-audit/audit/planted/`
 
@@ -7602,6 +7696,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `2026-12-13.md` | Planted need, week ending 2026-12-13 | — |
 | `2026-12-20.md` | Planted need, week ending 2026-12-20 | — |
 | `2026-12-27.md` | Planted need, week ending 2026-12-27 | — |
+| `2027-01-03.md` | Planted need, week ending 2027-01-03 | — |
 
 ### `design/specs/2026-11-23-gravship-layout-library/`
 
@@ -8441,7 +8536,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: borrowers keep no copy of what the object store holds, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: borrowers keep no copy of what the object store holds, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-11-26-code-review-calibration/`
 
@@ -8929,7 +9024,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: git packs the timer clones in its own unit, never inside a timer's run, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: git packs the timer clones in its own unit, never inside a timer's run, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-11-27-vitals-proof-exit-contract/`
 
@@ -9243,7 +9338,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.6.0 | — |
+| `boundary.md` | BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.7.0 | — |
 
 ### `design/specs/2026-11-30-door-live-read-guard/`
 
@@ -9857,7 +9952,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the restart tidy and a clone that a live detached run holds, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: the restart tidy and a clone that a live detached run holds, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-03-rimworld-1-7-first-load/`
 
@@ -10079,7 +10174,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary_card_away.md` | Boundary: the card held back while he is away, Design Version 0.1.0 | — |
-| `boundary_first_line.md` | Boundary: the first line before the first tool call, Design Version 0.1.0 | — |
+| `boundary_first_line.md` | Boundary: the first line before the first tool call, Design Version 0.1.1 | — |
 | `boundary_quiet_replay.md` | Boundary: the replay of Conductor transcripts through the real restart decision, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-05-coverage-calibration/`
@@ -11270,7 +11365,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: Desktop session and non-elevated launch guard, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: Desktop session and non-elevated launch guard, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-13-drive-buffer-guard/`
 
@@ -11729,7 +11824,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.1 | — |
 
 ### `design/specs/2026-12-23-hold-past-its-time/`
 
@@ -11755,13 +11850,133 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `NOMAD_TRIAL.md` | Can Nomad run one headless RimWorld 1.7 test game in a container? | — |
 | `boundary.md` | BOUNDARY: the headless games, Design Version 0.1.0 | — |
-| `nomad_boundary.md` | BOUNDARY: NomadH1, a headless game whose process runs on the user's laptop, Design Version 0.1.0 | — |
+| `nomad_boundary.md` | BOUNDARY: NomadH1, NomadH2 and on, headless games whose processes run on the user's laptop, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-23-truestore-in-use/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the Truestore reaches the workers and stays true (truestore.py), Design Version 0.2.0 | — |
+
+### `design/specs/2026-12-24-one-click-text/`
+
+| doc | title | status |
+|---|---|---|
+| `blind_reading.md` | The blind reading of twenty new one-click lines, 2026-12-24 | — |
+| `counts.md` | — | — |
+| `live_look.md` | One live look at the one-click texts, 2026-12-24 | — |
+
+### `design/specs/2026-12-25-art-drawn-together/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: art pictures are drawn several to a Codex request, and a program finishes each one | — |
+| `measured.md` | Measured: art pictures drawn several to a request (2026-12-25, Codex 0.167.0, gpt-6.3-astra) | — |
+
+### `design/specs/2026-12-25-fleet-start/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the fleet windows open by themselves after a logon, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-25-guardian-draws-art/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: Guardian draws pictures of the one art queue | — |
+
+### `design/specs/2026-12-25-job-watcher/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Job watcher: waste after a job has started | — |
+
+### `design/specs/2026-12-25-modcheck-folded-deps/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: modcheck resolves folded packageIds to their composed target and strips coexisting folded members, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-25-open-direct-lines-read/`
+
+| doc | title | status |
+|---|---|---|
+| `half_a.md` | Open direct lines read against origin/main — half A | — |
+| `half_b.md` | Old open direct lines read against origin/main: half B | — |
+
+### `design/specs/2026-12-25-selftest-clean-env/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: every selftest starts with a clean environment | — |
+
+### `design/specs/2026-12-25-shared-append/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: append to a file that several programs write, and lose no record | — |
+
+### `design/specs/2026-12-25-worker-deploy-prune/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: SteveDesktop worker prunes foreign game-only files on deploy and surfaces traceback causes, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-26-his-words-in-the-truestore/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: his own words stand in the Truestore, whole (truestore_words.py), Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-26-worker-attest-enomem/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: SteveDesktop worker attest and deploy memo handle transient drvfs ENOMEM, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-27-agy-no-tty/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: an unattended Gemini command gets no terminal on stdin, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-27-conhost-reap/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a spinning console host is ended, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-27-idle-play/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: idle play, the filler of the idle headless games, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-27-mirror-delta/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary: the mirror writes what changed | — |
+
+### `design/specs/2026-12-27-pit-edges/`
+
+| doc | title | status |
+|---|---|---|
+| `RULE_FOR_BUILDER.md` | The pit edge rule for the FlowWorks builder | — |
+
+### `design/specs/2026-12-27-stop-idle-machinery/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary: the live acts that sat inside the old pipeline | — |
+| `census.md` | Census of the machinery, for the retirement of the old pipeline | — |
+| `ticket_close_boundary.md` | Boundary: a ticket whose work is done closes | — |
+
+### `design/specs/2026-12-28-crash-resume/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a detached run that a crash of its machine killed is resumed by itself, Design Version 0.1.0 | — |
 
 ### `design/specs/annotated-facing-elevation/`
 
@@ -11810,8 +12025,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
+| `COMBED.md` | What the comb of 2026-12-24 read | — |
 | `OPEN_CONFLICTS.md` | Open conflicts: where two sources disagree and no ruling of the user settles it | — |
 | `TRIAL_2026-12-23.md` | The canon page trial, 2026-12-23: the page did not win | — |
+| `TRUESTORE_CARDS.md` | Truestore: five questions for the user (the comb of 2026-12-24) | — |
+| `audit_2026-12-24_ship_history.md` | Audit: which claims about the ship are his words, and which are not | — |
 | `biome_abyss.md` | The Abyss | — |
 | `biome_auroral_umbra.md` | The Auroral Umbra | — |
 | `biome_blue_desert.md` | The Blue Desert | — |
@@ -11850,10 +12068,74 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `nine_gods.md` | The nine gods and the Narrator | — |
 | `technology_and_arms.md` | Technology and arms | — |
 | `the_game.md` | The game: what the player plays | — |
+| `the_road_to_the_war_lab.md` | The road to the War Lab: Archon's offer, the Spire, the key, the bomb and the crater | — |
 | `the_ship.md` | The ship: The Utinni, born Kolyska | — |
-| `the_story.md` | The story, from the theft on | — |
+| `the_story.md` | The story, from the first launch on | — |
+| `the_urns_and_the_ships_memory.md` | The tale of the urns, and the ship's memory | — |
 | `the_world.md` | The world: Ash'karr and its one sun | — |
 | `trade_fuel_and_water.md` | Trade, fuel, water and food: what the clan lives on | — |
+| `ways_to_win.md` | The ways to win, and the ways off the planet | — |
+
+### `design/truestore/his_words/`
+
+| doc | title | status |
+|---|---|---|
+| `art_and_look.md` | His own words: art and look | — |
+| `biome_abyss.md` | His own words: The Abyss | — |
+| `biome_auroral_umbra.md` | His own words: The Auroral Umbra | — |
+| `biome_blue_desert.md` | His own words: The Blue Desert | — |
+| `biome_cauldron.md` | His own words: The Cauldron | — |
+| `biome_contagion.md` | His own words: The Contagion | — |
+| `biome_cracked_lands.md` | His own words: The Cracked Lands | — |
+| `biome_fever_wood.md` | His own words: The Fever Wood | — |
+| `biome_gelatinous_slime.md` | His own words: The Gelatinous Slime | — |
+| `biome_greentide.md` | His own words: The Greentide | — |
+| `biome_grey_sea.md` | His own words: The Grey Sea | — |
+| `biome_lantern_deeps.md` | His own words: The Lantern Deeps | — |
+| `biome_leaning_scrub.md` | His own words: The Leaning Scrub | — |
+| `biome_long_shade.md` | His own words: The Long Shade | — |
+| `biome_miasma.md` | His own words: The Miasma | — |
+| `biome_pyrelands.md` | His own words: The Pyrelands | — |
+| `biome_rust_cathedral.md` | His own words: The Rust Cathedral: the place and the mind in it | — |
+| `biome_sleeping_ice.md` | His own words: The Sleeping Ice | — |
+| `biome_stillsand.md` | His own words: The Stillsand | — |
+| `biome_the_chill.md` | His own words: The Chill, the sea of fuel | — |
+| `biome_the_forge.md` | His own words: The Forge | — |
+| `biome_the_rot.md` | His own words: The Rot | — |
+| `biome_the_scald.md` | His own words: The Scald, the boiling sea | — |
+| `biome_the_sump.md` | His own words: The Sump | — |
+| `biome_twilight_sea.md` | His own words: The Twilight Sea | — |
+| `biome_warscar.md` | His own words: Warscar | — |
+| `biome_wastes.md` | His own words: The Wastes | — |
+| `biome_webwork.md` | His own words: The Webwork | — |
+| `biome_weeping_stones.md` | His own words: The Weeping Stones | — |
+| `biomes_overview.md` | His own words: Biomes: what is true of all of them | — |
+| `cords_pipes_and_hoses.md` | His own words: cords pipes and hoses | — |
+| `creatures.md` | His own words: Creatures: what is true of all of them | — |
+| `deep_history.md` | His own words: Deep history: the Rakata, the Assailant, and what still runs | — |
+| `digging_water_and_pits.md` | His own words: digging water and pits | — |
+| `droids.md` | His own words: Droids | — |
+| `faces_hair_and_clothes.md` | His own words: faces hair and clothes | — |
+| `factions.md` | His own words: The thirteen factions | — |
+| `fire_smoke_and_ash.md` | His own words: fire smoke and ash | — |
+| `geysers_and_vents.md` | His own words: Geysers and vents: where the ground breathes, and why | — |
+| `graffiti.md` | His own words: graffiti | — |
+| `homes_and_furniture.md` | His own words: homes and furniture | — |
+| `jawa_clan.md` | His own words: The Jawa clan: its people, its society, its faith | — |
+| `nine_gods.md` | His own words: The nine gods and the Narrator | — |
+| `sound.md` | His own words: sound | — |
+| `technology_and_arms.md` | His own words: Technology and arms | — |
+| `the_game.md` | His own words: The game: what the player plays | — |
+| `the_road_to_the_war_lab.md` | His own words: The road to the War Lab: Archon's offer, the Spire, the key, the bomb and the crater | — |
+| `the_ship.md` | His own words: The ship: The Utinni, born Kolyska | — |
+| `the_story.md` | His own words: The story, from the first launch on | — |
+| `the_urns_and_the_ships_memory.md` | His own words: The tale of the urns, and the ship's memory | — |
+| `the_world.md` | His own words: The world: Ash'karr and its one sun | — |
+| `trade_fuel_and_water.md` | His own words: Trade, fuel, water and food: what the clan lives on | — |
+| `voice_of_the_texts.md` | His own words: voice of the texts | — |
+| `ways_to_win.md` | His own words: The ways to win, and the ways off the planet | — |
+| `weather_and_moving_sand.md` | His own words: weather and moving sand | — |
+| `whole_messages.md` | Whole messages of the user that speak of more than one subject | — |
 
 ### `design/validation_walks/`
 

@@ -13,7 +13,7 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 |---|---|
 | **Conductor** | The one window the user talks to: it decides, routes the work and starts helpers. With the user, it does live-game development and testing through detached workers. It files a ticket only for work that is set down. |
 | **Maturation Pipeline** | The pipeline that carries each mod, stage by stage, from design to the user's walk. |
-| **Workshop Pipeline** | The second pipeline: it works the rimflow list, one helper for each list item whose outcome check fails (`src/RimMandrake/rimflow/list_dispatch.py`). The plan calls it the List Pipeline. |
+| **Workshop Pipeline** | Removed by the user on 2026-12-27. It was the second pipeline: it worked the rimflow list, one helper for each list item whose outcome check failed (`src/RimMandrake/rimflow/list_dispatch.py`). The plan calls it the List Pipeline. A set-down ticket now waits for the Conductor. |
 | **Judge** | An agent that did not build the work and decides whether it passes or is refused against what the work promised. |
 | **Designer** | The Maturation Pipeline role that argues a mod idea into a well-defined design before any code, and again when an inconsistency needs refining. |
 | **Operations** | The role that watches the production system's health and raises the alarm. |
