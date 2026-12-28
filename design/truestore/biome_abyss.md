@@ -72,7 +72,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/Abyss/design.md` |
+| DESIGN | `old-designs:design/concepts/Abyss/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Abyss/WORDS.md` |

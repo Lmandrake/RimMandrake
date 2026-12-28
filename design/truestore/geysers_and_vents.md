@@ -93,10 +93,10 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | WEEP | `old-designs:/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
 | RUST | `old-designs:/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md` |
 | CSHEET | `old-designs:/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md` |
-| ASHEET | `/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md` |
+| ASHEET | `old-designs:/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md` |
 | ICE | `old-designs:/home/mandrake/hansolo/concepts/SleepingIce/inspiration/sleeping_ice.md` |
 | GREY | `design/Jawa/worldbuilding/biomes/the_grey_deep.md` |
-| GREEN | `design/concepts/Greentide/design.md` |
+| GREEN | `old-designs:design/concepts/Greentide/design.md` |
 | SUMP | `old-designs:design/concepts/TheSump/design.md` |
 | SUMPOLD | `old-designs:design/concepts/TheSump/rewrite_choices.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

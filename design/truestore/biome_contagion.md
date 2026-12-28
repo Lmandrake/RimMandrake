@@ -30,11 +30,30 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - A trip to a Bloody Mess that does not give the wanted part still brings other matched or sellable tissue, and the player knows the odds before the trip (2026-11-10). [HISWORDS:2508]
 - The shambles belong to the Rot, not here. [WORDS:25]
 - PROPOSED (the design of 2026-11-18): a red valley on a scalded mountain is roofed by a thunderstorm that never stops. Under the cloud everything is wet, warm and unfinished: trees half-way to something else, animals with one design done and two abandoned. When the cloud tears, the sun comes through like a sterilizing lamp and everything alive dives for cover. The lid hides the ship and the fog ruins everyone's aim; the price is paid in the crew's bodies. [DESIGN:44-48] [DESIGN:60-63]
+- PROPOSED (the design): red valleys lie only near the tops of the dayside mountains that catch the rain of the Scald's storms and are not green. They stand as separate peaks, never as a ring, and no green ground is taken for them. [DESIGN:33-35] [PLACE:12-15] [REWRITE:241] [REWRITE:458]
+- PROPOSED: every river of the dayside rises in these peaks. [LORE:90-95]
+- On the map of the world its peaks are drawn stained and wet, as makers of water; for now only in look: "they weep" (his words and card of 2026-10-24). [HISWORDS:2244] [HISWORDS:2259]
+- No water is free here: "No free water. Gotta distill it or bring it." (2026-12-25) [HISWORDS:3882]
+- PROPOSED (the design): there is no forage and no fish. [DESIGN:128-130]
+- PROPOSED (the design): the lid makes the ship harder to find by one step while it is closed, and a Burn takes that away. [DESIGN:79-83]
+- PROPOSED (the design): the fog of the Bloom makes far shooting useless for both sides; in a Burn it lifts and guns work. [DESIGN:124-125]
+- The fouled air here slowly wears an unscreened ship, and the ship's particulate screen stops that (his ruling of 2026-09-02). [DESIGN:267-284]
+- The ship's scanner by sound reads this biome too: pods, wrecks and caves (his card of 2026-10-06). [DESIGN:160-162]
+- PROPOSED (the deep pass of 2026-12-23): the place grows lids of its own. Tall red growth leans over each pool from the sunward bank, always on the same side, and apart from the ship these unfinished lids are the shade of the map. [DEEP:12-16] [DEEP:36-40]
+- PROPOSED (the same pass): the Shut Eye is the one pool that has closed from bank to bank, at the heart, and every third rib of its lid is metal of the Helix. At the Rim the storm ends and the red falls begin, and all that the place ever sent out lies in bands by how far it got. [DEEP:209-210]
+- PROPOSED (the same pass): the deeper a landing lies under the storm, the wider the red ground and the rarer the Burn. [DEEP:227-229] [VARIETY:59-61]
+- Three things a crew learns to read, on every map: lush is wet, tall is dark, pale is clean. (The look he said yes to.) [ECO:53-61]
+- PROPOSED: ten shapes of land in place of one: the long valley, the fork, the bowl, the stairs, the gorge, the drowned flat, the pillars, the shelf, the sinks and the head of the water. [VARIETY:38-49]
 
 ## What a crew takes away
 
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]
 - PROPOSED (the design): grown organs, to use or sell; and gallium from the shell of the Scorchpod. [DESIGN:249-252]
+- PROPOSED (the design): one message tells that a change has begun. To go inside stops the dose and not a change under way. The changes have a limit, and none comes twice on one body. The Sunbeam stops the change where it is and leaves a burn. [DESIGN:138-144]
+- PROPOSED (the design): the tissue run: a sample from a donor goes to a Bloody Mess, and the crew comes back about four days later for what grew. The host dies of it. [DESIGN:145-147]
+- The five monster limbs are the Pillar Arm, the Lash, the Eyeburst, the Caudal Spring and the Bellows. PROPOSED: a sample from the dead Coalescence grows one of them at random; each gives one thing and costs one lasting thing, and to cut one off sets an Unfinished loose. [LIMBS:51-55] [LIMBS:58-68] [LIMBS:90] [LIMBS:121] [LIMBS:146] [LIMBS:173] [LIMBS:209]
+- PROPOSED (the design): the Cloud Repulsor clears the whole sky of the map, and stops when its power stops. On the ship it holds off rain and fog wherever the ship lands. [DESIGN:152-153] [DESIGN:257-260]
+- PROPOSED (the old design): one draftprint comes from each Unfinished, the scan can anger it, and the Helix ask for combinations of oddities. [REWRITE:398]
 
 ## What he switched off, and what stays
 
@@ -59,6 +78,18 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The biome is a generator of maps, and not one place: "It has to be able to produce many different interesting maps to explore on command." [ANSWERS:35]
 - BUILT, and too thin for those words: every landing is one open valley with one chain of pools, one great pool, the falls and one ring of rattling plants. What must be added first is in `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md`. [ANSWERS:37]
 
+## What lives there
+
+- PROPOSED (the design): the slime constantly buds the Unfinished, each half-made in its own way. Most are a nuisance, some roll a monster, and they live for days and leave only a stain. [DESIGN:148-151]
+- PROPOSED (the old design): the Coalescence is the giant of the place: one organism that rises in stages in a long Bloom, takes in the Unfinished, and dies in any Burn. [REWRITE:155-157]
+- The flesh plants do not grow old: they rupture (his card of 2026-10-17: "Contagion rupture is their burst"), and a Bloody Mess or a zhool can come out. [DESIGN:157-159] [DESIGN:199-200]
+- PROPOSED (the design): the zhool is a veined bell of gas whose red haze turns ordinary plants into flesh plants. The blistered bulloo is a clean gas bag that blew in and caught what lives here. [DESIGN:154-156]
+- PROPOSED (the design), the dangers: the Bloodlurk waits still at the edge of the red water; the Danglemaw drops a jaw from the trees; the Gorekite is a hunting tent of skin whose shadow warns; the eyestinger strikes with an eye on its tail; the meltgut is a slug as large as a house, and its last meals show through its belly. [DESIGN:126-127] [DESIGN:173-174] [DESIGN:177-178] [DESIGN:189-193]
+- PROPOSED (the design), the strange ones: fleshsops walk out in a line and take the fire meant for the pool; loose skinflaps dry on the ship; the sloshbelly is a tick full of red water that others puncture to drink; the ogleknot is a knot of eyes on stilts. The Unblinking is one lidded eye in the wet sand. [DESIGN:179-180] [DESIGN:183-184] [DESIGN:187-188] [DESIGN:194-198]
+- The Rawshade is a new creature by his order of 2026-10-24, not built yet: "it's very cool. New name, description, behavior." DELEGATED: a dome of raw meat on four stilt legs that stands still in the Burn. The small things that hide in its shade are eaten; a person who hides there is safe. [RAWSHADE:3-7] [RAWSHADE:37-40] [RAWSHADE:58-62]
+- PROPOSED (the design): the gorestalk is like entrails stood on end and hides what is behind it; the toothmoss is slow and loud to cross. [DESIGN:131-132]
+- PROPOSED (the design): the Helix keep lookout posts at the mouths of the valleys, for they love what the slime invents. They are the only people here. [DESIGN:225-227]
+
 ## Keys
 
 | key | file |
@@ -80,3 +111,10 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | BIOME | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Defs/BiomeDefs/RM_Contagion.xml` |
 | MODPAGE | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Source/RM_ContagionMod.cs` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| REWRITE | `old-designs:design/concepts/Contagion/rewrite_choices.md` |
+| LIMBS | `old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md` |
+| PLACE | `old-designs:design/Jawa/worldbuilding/contagion_placement_candidates.md` |
+| RAWSHADE | `design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.md` |
+| DEEP | `/home/mandrake/hansolo/concepts/Contagion/DEEP_PASS.md` |
+| ECO | `/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md` |
+| VARIETY | `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md` |

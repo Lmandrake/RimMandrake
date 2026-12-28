@@ -328,6 +328,264 @@
    }
   },
   {
+   "statement": "PROPOSED (the design): red valleys lie only near the tops of the dayside mountains that catch the rain of the Scald's storms and are not green. They stand as separate peaks, never as a ring, and no green ground is taken for them. [DESIGN:33-35] [PLACE:12-15] [REWRITE:241] [REWRITE:458]",
+   "sources": {
+    "DESIGN:33-35": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "**What kind of place:** land. High valleys on dayside peaks under a permanent storm (checked against the sheet's own",
+      "header and §2: *\"Mid-dayside regime... × the altitude-rain anomaly\"*, median 32 °C, *\"zero standing water\"* as",
+      "tiles, red pools on the map). It is not a sea and the ship lands on it like any ground."
+     ]
+    },
+    "PLACE:12-15": {
+     "file": "old-designs:design/Jawa/worldbuilding/contagion_placement_candidates.md",
+     "text": [
+      "> put the Contagion everywhere it reasonably can go, as a world presence — every",
+      "> rain-receiving non-green high on the dayside — so long as there is an excuse it is",
+      "> sterilized before flowing down. A tall mountain stays its host biome ONLY if it gets no",
+      "> rain from the Scald's storms; a peak that rains and stayed clean would seem odd."
+     ]
+    },
+    "REWRITE:241": {
+     "file": "old-designs:design/concepts/Contagion/rewrite_choices.md",
+     "text": [
+      "| Measured tiles, the rain region, the candidate set, the placement ruling \"takes NO green squares\" | sheet §0, ban 1 | lost | World painting, done once at the end. | Keep on the paint list. |"
+     ]
+    },
+    "REWRITE:458": {
+     "file": "old-designs:design/concepts/Contagion/rewrite_choices.md",
+     "text": [
+      "| A point on the peaks, never a ring | sheet §2, items | lost | World painting. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: every river of the dayside rises in these peaks. [LORE:90-95]",
+   "sources": {
+    "LORE:90-95": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/LORE.md",
+     "text": [
+      "#### Downstream: the planet drinks from it",
+      "",
+      "The red water sterilizes on the way down (R-H7), so **every dayside river the shrubland",
+      "and desert depend on rises in the Contagion's valleys** — and the dead organic matter it",
+      "sheds fertilizes the green jungles below (owner's ruling). The spore blooms downwind are",
+      "where the poison went instead."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the map of the world its peaks are drawn stained and wet, as makers of water; for now only in look: \"they weep\" (his words and card of 2026-10-24). [HISWORDS:2244] [HISWORDS:2259]",
+   "sources": {
+    "HISWORDS:2244": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792854166330506552:byCard\", \"at\": \"2026-10-24T15:02:46Z\", \"kind\": \"ledger\", \"words\": \"Contagion-stained mountains → Look only: they weep (wire the rules later)\", \"subjects\": [\"biome_contagion\", \"the_world\", \"art_and_look\"], \"about\": \"Contagion-stained mountains weep, for now only in look\", \"ticket\": \"CONTAGION_PEAKS_WIRE_WEEPING_RULES_LATER\"}"
+     ]
+    },
+    "HISWORDS:2259": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/CONTAGION_PEAKS_REDRAW_AS_RAIN_MAKERS.md:3.1\", \"at\": \"2026-10-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Contagion-stained mountains (the only place we use Contagion) is particularly important, and to draw those as wet/water generators (about the only places that are, so important!)\", \"subjects\": [\"biome_contagion\", \"the_world\", \"art_and_look\"], \"about\": \"Contagion-stained mountains are drawn as makers of water\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No water is free here: \"No free water. Gotta distill it or bring it.\" (2026-12-25) [HISWORDS:3882]",
+   "sources": {
+    "HISWORDS:3882": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T165229Z-edcb\", \"at\": \"2026-12-25T16:52:29Z\", \"kind\": \"typed\", \"words\": \"No free water. Gotta distill it or bring it.\", \"subjects\": [\"biome_contagion\", \"trade_fuel_and_water\"], \"about\": \"no free water in the Contagion: distill it or bring it\", \"context\": \"He was answering whether clean water at the Contagion landing should be free or earned.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): there is no forage and no fish. [DESIGN:128-130]",
+   "sources": {
+    "DESIGN:128-130": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **Nothing here feeds you.** No forage, no meat worth the name, no fish (*\"the red water is the organism's",
+      "  excreted spore/toxin load\"*). The larder is the ship's. Nor is the red a drink: by his thirst ruling of",
+      "  2026-10-17, red slime swallowed as a last resort *\"is Contagion: full mutation exposure right away.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the lid makes the ship harder to find by one step while it is closed, and a Burn takes that away. [DESIGN:79-83]",
+   "sources": {
+    "DESIGN:79-83": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "**Cover from orbit here: partial, from the lid.** The storm is a roof over the whole valley. By the card of",
+      "2026-11-18 that is worth one step: the search runs one visibility band quieter than on open sand, while the lid is",
+      "closed. In a Burn the lid is open. A Burn the crew forces with a Cloud Repulsor is the crew opening its own roof.",
+      "Whether the search notices a Burn's few minutes is `UNSETTLED`; this design assumes the step is lost for exactly as",
+      "long as the sky is clear. All of it is owed work: the pursuit's built list of slowed biomes holds the Abyss alone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the fog of the Bloom makes far shooting useless for both sides; in a Burn it lifts and guns work. [DESIGN:124-125]",
+   "sources": {
+    "DESIGN:124-125": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The fog cuts both ways.** Under the Bloom ranged fire is close to useless. In a Burn the fog lifts and guns",
+      "  work, for whoever is willing to stand in the light."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fouled air here slowly wears an unscreened ship, and the ship's particulate screen stops that (his ruling of 2026-09-02). [DESIGN:267-284]",
+   "sources": {
+    "DESIGN:267-284": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **His ruling, 2026-09-02** (the shield sheet, `design/Jawa/proposals/ship_shields_deep_design.md`): *\"The",
+      "  environment is hostile and immediately goes to work on the ship. The ship will know what's visibly dangerous and",
+      "  will advise course of action, but no more than that. Its hull is thick and can take a lot of damage in most",
+      "  situations, so no environment is immediately lethal.\"* The proposal he was ruling on names this place by its old",
+      "  name, among the maps *\"guarded by physics\"*: *\"the ocular forest's spore/toxin load.\"* And his answer to what",
+      "  stops it: *\"Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain",
+      "  damage completely as well as repels small animals.\"*",
+      "- **What is built.** The Contagion is marked a fouled-air biome (a patch in the Warscar mod marks the Wastes, the",
+      "  Cauldron and the Contagion; it ships with that mod because the marker's code lives there). The shared frame in",
+      "  `src/RimUtinni/ShipShields/` reads that mark as its particulate hazard. With no shield in particulate mode, the",
+      "  things standing at the ship wear a little at a time, a letter warns after about six hours that the fouling is",
+      "  getting worse, and the wear then doubles its pace. A powered shield switched to its particulate mode stops all of",
+      "  it. The ship says so on landing and does not refuse to land.",
+      "- **The screen also keeps the Bloom off the crew inside its bubble** (his card of 2026-11-20, `Answered` 2). That",
+      "  is an owed build line, above under Scope.",
+      "- **So the wear here is the air itself:** spore, red rain and whatever the rain carries, working into the gear",
+      "  parked at the ramp. Nothing in it is this page's proposal.",
+      "- **The hull is otherwise the answer, not the victim:** it is the roof, and the biggest one on the map."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship's scanner by sound reads this biome too: pods, wrecks and caves (his card of 2026-10-06). [DESIGN:160-162]",
+   "sources": {
+    "DESIGN:160-162": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **Wrecks and the ship's ears.** Eroded hull fragments lie on the peaks as on any ground. The ship's acoustic",
+      "  scanner has a reading for this biome too (his card of 2026-10-06: every biome of ours carries one): pods, wrecks",
+      "  and caves."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the place grows lids of its own. Tall red growth leans over each pool from the sunward bank, always on the same side, and apart from the ship these unfinished lids are the shade of the map. [DEEP:12-16] [DEEP:36-40]",
+   "sources": {
+    "DEEP:12-16": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/DEEP_PASS.md",
+     "text": [
+      "You asked: nothing here is finished, so let the unfinished be a form. What is the engine trying to make, seen in its",
+      "drafts over many landings? And the clear sky is the killer: where does a crew hide?",
+      "",
+      "My answer to both is one thing. **The place is trying to grow a lid over its own red water. Apart from the ship, all",
+      "the shade on a map is its unfinished lids. The crew hides in the drafts.**"
+     ]
+    },
+    "DEEP:36-40": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/DEEP_PASS.md",
+     "text": [
+      "From the air it is a valley of half-shut eyes. A thread of water winds down the valley floor and swells into pools.",
+      "Each pool is an eye: a red pupil where the water is deep, a ring of clear water round it, and on one bank a dark lid",
+      "of tall red growth that leans out over the water. Every lid on the map is on the same side: the side where the sun",
+      "stands behind the cloud. Round each pool lies a wide stain of low flesh growth, as far as the red water reaches",
+      "through the ground. Everything else is scald: bare, firm ground that every Burn has cleaned for thousands of years."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): the Shut Eye is the one pool that has closed from bank to bank, at the heart, and every third rib of its lid is metal of the Helix. At the Rim the storm ends and the red falls begin, and all that the place ever sent out lies in bands by how far it got. [DEEP:209-210]",
+   "sources": {
+    "DEEP:209-210": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/DEEP_PASS.md",
+     "text": [
+      "| **The Shut Eye** | At the heart, one pool has closed from bank to bank. It shows what the finished thing is. Every third rib is metal, and not the builders' bronze: it did not finish alone. That carries the one line of plot you gave the research base, with no text and no base: the Helix are helping it | Inhabited, on a tile you choose |",
+      "| **The Rim** | Where the storm ends and the red falls begin. Everything the place ever sent out lies in bands by how far it got: stains of the Unfinished within five steps, burst bags to fourteen, shells furthest. It shows what the lid is for. The stream runs red to the lip and the falls are clear at the foot, as you said on Dec 22 | mutator and map code |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): the deeper a landing lies under the storm, the wider the red ground and the rarer the Burn. [DEEP:227-229] [VARIETY:59-61]",
+   "sources": {
+    "DEEP:227-229": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/DEEP_PASS.md",
+     "text": [
+      "- **Depth under the storm**, from the rim to the heart: how far the tile lies from the edge of the Contagion's",
+      "  patch on your painted world. It sets the deck of lids (dead eyes and brows at the rim, hoods and torn hoods at the",
+      "  heart), the width of the flesh carpet, and how often and how long the cloud tears."
+     ]
+    },
+    "VARIETY:59-61": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/VARIETY.md",
+     "text": [
+      "  today and read by nothing. The rim has small countries, short groves and frequent Burns; the heart has long old woods,",
+      "  a wide red reach and rare Burns.",
+      "- **Hilliness of the tile** picks the shapes that can come: flat gives the drowned flat and the pillars; steep gives the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three things a crew learns to read, on every map: lush is wet, tall is dark, pale is clean. (The look he said yes to.) [ECO:53-61]",
+   "sources": {
+    "ECO:53-61": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md",
+     "text": [
+      "Three rules follow, and a player can learn each without a word of text. They are true on every map.",
+      "",
+      "1. **Lush is wet.** Growth thickens toward red water, in rings whose order is the same at every pool.",
+      "2. **Tall is dark.** A tree stands only where wet ground lies in shade. A seedling of eyebark lives only in shade, so",
+      "   a wood starts in the dark of rock (or of a gorestalk bed, or of wreckage) and walks down-sun, each tree born in the",
+      "   shade of an older one. The trees at the edge that look at the sun stand burnt white. That white row shows where the",
+      "   shade ends, before any opening shows it.",
+      "3. **Pale is clean.** Dry ground in the light is bare, or it carries one of the few kinds that are not soft and red.",
+      "   A crew that stands on pale ground stands outside the red."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: ten shapes of land in place of one: the long valley, the fork, the bowl, the stairs, the gorge, the drowned flat, the pillars, the shelf, the sinks and the head of the water. [VARIETY:38-49]",
+   "sources": {
+    "VARIETY:38-49": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/VARIETY.md",
+     "text": [
+      "| shape | the land | what a crew does there that it does nowhere else |",
+      "|---|---|---|",
+      "| **The long valley** | as built | reads the shade band and works along one trail |",
+      "| **The fork** | two red streams meet; the ship stands on the tongue between them | chooses: one arm is lit and bare, the other dark and full. Both cannot be worked in one day |",
+      "| **The bowl** | a round crater, one notch in its wall, one great lake in the middle | walks a ring. The only shade is a crescent under the sunward wall, and everything alive is in it |",
+      "| **The stairs** | three or four steps across the valley, a red fall from each to the next | climbs. From the top step the whole map can be read; the harvest is at the bottom |",
+      "| **The gorge** | a deep winding cut, 15 to 25 cells wide, in a bare plateau; the ship is on the plateau | goes down one of three ways. In the cut it is dark all day and the Burn hardly comes in, and so everything lives there |",
+      "| **The drowned flat** | low ground, twenty small pools, no wall in sight, islands of firm ground | has nearly no shade. Hops between islands, and builds its own roofs or stays by the hull |",
+      "| **The pillars** | a field of rock stacks, each with its lee | lives by short dashes from lee to lee. Sees no further than thirty cells |",
+      "| **The shelf** | one wall only; the other side is a cliff edge over cloud, and the red water goes over it in three places | has a clean, windy, lit edge and a dark, wet foot of the wall, and nothing between |",
+      "| **The sinks** | the roof of old lava tubes has fallen in: five to eight round pits, some joined by a dark tube with a rock roof | finds the only dry dark on the mountain, and what dens in it |",
+      "| **The head of the water** | a closed valley; the red comes out of the wall at one spring, and nothing stands above it | learns where the red comes from on this mountain, and walks downstream from strong to weak |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]",
    "sources": {
     "VISIT:24": {
@@ -348,6 +606,129 @@
       "  anywhere.",
       "- **Samples and prints** of things nobody has seen, for the Helix, who pay (0.2.0).",
       "- **Gallium** off the Scorchpod's shell: *\"electronics feedstock, Jawa tinkering gold.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): one message tells that a change has begun. To go inside stops the dose and not a change under way. The changes have a limit, and none comes twice on one body. The Sunbeam stops the change where it is and leaves a burn. [DESIGN:138-144]",
+   "sources": {
+    "DESIGN:138-144": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **Touched.** A crew member who works out in the Bloom, or is caught by a Burn, or stands next to an Unfinished,",
+      "  shows an early touched state, with one message when the change begins. Walking back inside stops the dose, not a",
+      "  change already under way. Then the changes come from a mixed deck, harmful and mixed, capped, never the same one twice on a",
+      "  body.",
+      "- **The arrest.** Held on the patient, a Sunbeam's lens stops the change where it is. What has already changed",
+      "  stays, and the treatment leaves a burn. It works at the warning stage too, before anything has grown: that is",
+      "  the moment the warning is for. A crew member who goes out again starts again. (How a crew comes by a Sunbeam in 0.1.0: it buys one before it lands, `Answered on 2026-11-19` 1.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the tissue run: a sample from a donor goes to a Bloody Mess, and the crew comes back about four days later for what grew. The host dies of it. [DESIGN:145-147]",
+   "sources": {
+    "DESIGN:145-147": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The tissue run.** What the crew came for. Take a sample from a donor; carry it to a Bloody Mess; read the odds",
+      "  before committing; come back about four days later for what grew (the host dies making it: one batch each). A batch that misses the wanted part still brings matched,",
+      "  usable tissue: a kidney, a liver, a lung, a heart."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The five monster limbs are the Pillar Arm, the Lash, the Eyeburst, the Caudal Spring and the Bellows. PROPOSED: a sample from the dead Coalescence grows one of them at random; each gives one thing and costs one lasting thing, and to cut one off sets an Unfinished loose. [LIMBS:51-55] [LIMBS:58-68] [LIMBS:90] [LIMBS:121] [LIMBS:146] [LIMBS:173] [LIMBS:209]",
+   "sources": {
+    "LIMBS:51-55": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "We therefore need one comp of our own, `HediffComp_UnfinishedEmerge`, about 30 lines copied",
+      "from that one. On `Notify_SurgicallyRemoved` or `Notify_SurgicallyReplaced` it spawns",
+      "`RM_TheUnfinished` as a manhunter beside the patient. The existing",
+      "`CompRandomizeUnfinished` then rolls that Unfinished's own limbs and lifespan. It sends a",
+      "ThreatBig letter."
+     ]
+    },
+    "LIMBS:58-68": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "**How limbs are gained: proposed \"Monstrous\" grade.**",
+      "- Add `grade` (Normal / Monstrous) to `CompGenomeSample`, saved like its existing fields.",
+      "- **Where Monstrous samples come from.** Recommended: **A only**.",
+      "  - **A.** Every sample the Coalescence drops on death is Monstrous. This is the smallest",
+      "    change, and it makes killing the giant pay out in limbs.",
+      "  - **B.** Butchering an Unfinished that carries `RM_UnfinishedMonstrous` gives one Monstrous",
+      "    sample. This is rarer, and it spreads limbs across normal play.",
+      "  - **C.** The Helix sell them. That is BENCH's trade table and is not designed here.",
+      "- **What gestation does with one.** When `AmoebaHostUtility.CompleteGestation` gets a",
+      "  Monstrous sample, the batch becomes **one grown limb, rolled from the five**, and no organs.",
+      "  The limb carries no donor stamp, so the genome-match mood bonus never applies to it."
+     ]
+    },
+    "LIMBS:90": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "## Pillar Arm"
+     ]
+    },
+    "LIMBS:121": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "## Lash"
+     ]
+    },
+    "LIMBS:146": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "## Eyeburst"
+     ]
+    },
+    "LIMBS:173": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "## Caudal Spring"
+     ]
+    },
+    "LIMBS:209": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md",
+     "text": [
+      "## Bellows"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the Cloud Repulsor clears the whole sky of the map, and stops when its power stops. On the ship it holds off rain and fog wherever the ship lands. [DESIGN:152-153] [DESIGN:257-260]",
+   "sources": {
+    "DESIGN:152-153": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The Repulsor.** A powered Helix device that punches a hole in the cloud. It warns first that its Burn covers",
+      "  the whole map and everyone in the open, then clears the sky, and stops when the power does."
+     ]
+    },
+    "DESIGN:257-260": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The deck part: a Cloud Repulsor on a hardpoint.** This biome's entry on the list of what each place gives the",
+      "  ship (`BIOME_SHIP_CONTRIBUTIONS_1`; `RM_CloudRepulsorShip`, built, untested). Here it forces the Burn. Anywhere",
+      "  else the ship lands it *\"holds the sky clear\"*: no rain, no fog, for as long as it has power. The ground device",
+      "  can arrive as a quest reward; the hardpoint is stocked by the curators (0.2.0)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old design): one draftprint comes from each Unfinished, the scan can anger it, and the Helix ask for combinations of oddities. [REWRITE:398]",
+   "sources": {
+    "REWRITE:398": {
+     "file": "old-designs:design/concepts/Contagion/rewrite_choices.md",
+     "text": [
+      "| A Draftprint: one per Unfinished; the scan may turn it manhunter; contracts ask for combinations (\"eyeburst, asymmetric locomotion, excessive clotting\"); paid in silver by drop pod | enrichment item | kept at 0.2.0 | | |"
      ]
     }
    }
@@ -572,6 +953,197 @@
      "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
      "text": [
       "- **What follows.** The Shut Eye and the Rim are the only places here that stand once in the world. This answer closes the line \"Nothing takes their place until he says what does\" above. The built generator was read against these words: it makes one valley with its parts moved, so the variety is thin. `VARIETY.md` says what is missing and is the next work of this mod, before either sight."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the slime constantly buds the Unfinished, each half-made in its own way. Most are a nuisance, some roll a monster, and they live for days and leave only a stain. [DESIGN:148-151]",
+   "sources": {
+    "DESIGN:148-151": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The Unfinished.** The goo buds them constantly, each *\"half-made its own way\"*; most are nuisances, *\"some roll",
+      "  a monster\"*; they live days and die into slime, a stain and nothing more.",
+      "- **The dead leave a stain.** Dead goo is slime on the ground, and a Bloody Mess eats what else falls. Nothing just",
+      "  disappears. (Bodies that turn into prints are switched off, see Dropped.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old design): the Coalescence is the giant of the place: one organism that rises in stages in a long Bloom, takes in the Unfinished, and dies in any Burn. [REWRITE:155-157]",
+   "sources": {
+    "REWRITE:155-157": {
+     "file": "old-designs:design/concepts/Contagion/rewrite_choices.md",
+     "text": [
+      "1. **The Coalescence.** *\"A tower of almost-anatomy, dozens of eyes, on the point of standing up\"*: one organism",
+      "   that grows through staged forms during long Blooms, absorbs the Unfinished, emits manhunters and dies in any",
+      "   Burn. It is the biome's giant and the clearest reason a crew would *want* to force a Burn. It is 0.2.0 by his"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The flesh plants do not grow old: they rupture (his card of 2026-10-17: \"Contagion rupture is their burst\"), and a Bloody Mess or a zhool can come out. [DESIGN:157-159] [DESIGN:199-200]",
+   "sources": {
+    "DESIGN:157-159": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **Plants that burst.** The flesh plants do not grow old; they rupture (his card of 2026-10-17: *\"Contagion",
+      "  rupture is their burst\"*), and what comes out of a rupture can be a Bloody Mess or a zhool. Built in the shared",
+      "  growth machinery; nobody has yet counted how many hosts a wet week makes that way."
+     ]
+    },
+    "DESIGN:199-200": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "14. **The tree gave birth.** *On screen:* a swollen flesh plant splits, and what slides out is a pool that starts",
+      "    to creep."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the zhool is a veined bell of gas whose red haze turns ordinary plants into flesh plants. The blistered bulloo is a clean gas bag that blew in and caught what lives here. [DESIGN:154-156]",
+   "sources": {
+    "DESIGN:154-156": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The zhool.** *\"A gas-filled, veined bell trailing loose tendrils through the canopy\"* whose red haze turns",
+      "  ordinary plants into flesh plants, in our biomes only. With it drifts the blistered bulloo, *\"an unfortunate",
+      "  visitor\"*: a clean gas-bag that blew in on the wind and caught what lives here."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design), the dangers: the Bloodlurk waits still at the edge of the red water; the Danglemaw drops a jaw from the trees; the Gorekite is a hunting tent of skin whose shadow warns; the eyestinger strikes with an eye on its tail; the meltgut is a slug as large as a house, and its last meals show through its belly. [DESIGN:126-127] [DESIGN:173-174] [DESIGN:177-178] [DESIGN:189-193]",
+   "sources": {
+    "DESIGN:126-127": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The water's edge.** The red pools are where the Bloodlurk waits: *\"all forelimb and siphon, that holds still",
+      "  better than anything alive should.\"*"
+     ]
+    },
+    "DESIGN:173-174": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "3. **Not safe under the tree either.** *On screen:* a crew member makes the canopy just in time, stands there",
+      "   breathing, and a jaw on a cord drops from the branches. *\"Under the trees is safe from the sky and not safe.\"*"
+     ]
+    },
+    "DESIGN:177-178": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "5. **The tent that hunts.** *On screen:* a shadow the size of a tent crosses a straggler; *\"its shadow crossing",
+      "   yours is the only warning before it drops and smothers.\"*"
+     ]
+    },
+    "DESIGN:189-193": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "11. **The rendering vat.** *On screen:* a house-sized slug crossing in front of the ramp, *\"whose translucent belly",
+      "    shows the last three things it swallowed, at three stages of not existing any more.\"* One of them has legs the",
+      "    crew recognises from yesterday.",
+      "12. **It stings with it anyway.** *On screen:* a big segmented thing in the Eyebark *\"whose raised tail ends not in",
+      "    a sting but in an eye\"*, and the eye comes down like a sting."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design), the strange ones: fleshsops walk out in a line and take the fire meant for the pool; loose skinflaps dry on the ship; the sloshbelly is a tick full of red water that others puncture to drink; the ogleknot is a knot of eyes on stilts. The Unblinking is one lidded eye in the wet sand. [DESIGN:179-180] [DESIGN:183-184] [DESIGN:187-188] [DESIGN:194-198]",
+   "sources": {
+    "DESIGN:179-180": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "6. **Confetti.** *On screen:* a flock of loose wet skins slapping through the air and draping themselves over the",
+      "   ship to dry. Harmless. Nobody wants to be the one to peel them off."
+     ]
+    },
+    "DESIGN:183-184": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "8. **The line.** *On screen:* soaked sponge-things walking out in a loose row to meet whoever is coming up the",
+      "   valley and take the fire meant for the pool behind them. *\"These are weapon systems, not sad zombies.\"*"
+     ]
+    },
+    "DESIGN:187-188": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "10. **The tick.** *On screen:* a dog-sized thing *\"swollen tight with red water\"* that *\"sloshes audibly when it",
+      "    walks\"*, and a native punctures it to drink."
+     ]
+    },
+    "DESIGN:194-198": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "13. **The stare.** *On screen:* a knot of eyeballs on stilt legs that *\"stops dead to stare, every eye turning a",
+      "    different way at once\"*; and, in the wet sand by the ramp, a lidded globe on a stub of red tissue that watches",
+      "    the crew work and sinks into the goo when the light comes. (The first is the ogleknot, built. The second is the",
+      "    Unblinking, his by his word of 2026-10-08, *\"Of course it can get another creature. Just make one\"*, designed",
+      "    and not built: 0.2.0.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rawshade is a new creature by his order of 2026-10-24, not built yet: \"it's very cool. New name, description, behavior.\" DELEGATED: a dome of raw meat on four stilt legs that stands still in the Burn. The small things that hide in its shade are eaten; a person who hides there is safe. [RAWSHADE:3-7] [RAWSHADE:37-40] [RAWSHADE:58-62]",
+   "sources": {
+    "RAWSHADE:3-7": {
+     "file": "design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.md",
+     "text": [
+      "Item `SCALDHIDE_R1_DESIGN_NEW_CREATURE`. Owner, 2026-10-24, on the `owner_escalations_contagion` sheet",
+      "(he installed render B as the Scaldhide): *\"Make (C) into a new creature, it's very cool. New name,",
+      "description, behavior.\"* The name, description and behaviour are a delegated `design` call",
+      "(`design/RimMandrake/delegation_policy.md` §1); a judge reviewed it in place of a card (§4, verdict below).",
+      "The defs, art install and C# are owed by the build item named at the end."
+     ]
+    },
+    "RAWSHADE:37-40": {
+     "file": "design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.md",
+     "text": [
+      "> A dome of flayed meat carried high on four stilt legs, its sun side baked to a black crust and its rim",
+      "> hung with a wet, scalloped skirt. When the Burn comes it does not run. It stands still in the open and",
+      "> lets the light cook its back, and the small things fleeing the sky crawl into its shade. Then the skirt",
+      "> comes down."
+     ]
+    },
+    "RAWSHADE:58-62": {
+     "file": "design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.md",
+     "text": [
+      "   they run to the nearest sheltered cell they can reach (`RM_GameCondition_ContagionBurn.TryDive`).",
+      "   On open ground, that cell is often under a Rawshade, and it eats them there.",
+      "3. **Colonists.** A colonist caught in a Burn can also take shelter under it. Because it does not hunt",
+      "   anything as large as a person, the shade is truly safe, for that colonist only. It fights back if hurt.",
+      "   The player has to choose between a creature that will not eat them and the Burn's dose."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the gorestalk is like entrails stood on end and hides what is behind it; the toothmoss is slow and loud to cross. [DESIGN:131-132]",
+   "sources": {
+    "DESIGN:131-132": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The ground gives you away.** Gorestalk stands *\"like stood-up entrails, faintly peristaltic\"* and blocks the",
+      "  sight line; Toothmoss, *\"a carpet of small grinding teeth\"*, is slow and loud to cross. (Lashgrass that"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the Helix keep lookout posts at the mouths of the valleys, for they love what the slime invents. They are the only people here. [DESIGN:225-227]",
+   "sources": {
+    "DESIGN:225-227": {
+     "file": "design/concepts/Contagion/design.md",
+     "text": [
+      "- **The Ascendant Helix watch.** *\"They love the genetic diversity of the out-of-control weapon's creativity;",
+      "  observation posts at the valley mouths.\"* They buy samples (his note of 2026-09-30: *\"I like the helix offering to purchase strange scans of the",
+      "  beasts here. You assume the risks\"*), and they are the only people here. Their own name for the place is \"the"
      ]
     }
    }

@@ -37,6 +37,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - DELEGATED (the Conductor's decision, from his question about a timer on the crack: "Otherwise how would anyone know?"): no crack tells the hour at which it opens. It shows in growing steps how near it is. [HISWORDS:3831] [WALK2:7-9]
 - The zhissa is a pale goat with six eyes that sees nothing and reads the world by heat, with a pale blue aura round it. It gives milk, and it shocks whoever handles it roughly. [DESIGN:123-125] [ROSTER:130]
 - The tellurox is a beast of burden that the crew can own, and the plates of its shell make the floor. [DESIGN:387] [OFF:57-58]
+- The tellurox is a livestock animal that the Helix faction changed, and its origin follows Helix. [TELL:18]
 - The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]
 - The tauntaun, the wampa and the mahllik (a big, silky cave lemming) are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:137-151]
 - DELEGATED (the judging of 2026-11-03): the sohl is a low mound that lunges once at the warmest thing near it, and then lies where it stopped for ever. [DRAFT:55-68]
@@ -74,3 +75,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | DRAFT | `old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` |
 | ROSTER | `design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json` |
 | WALK2 | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261225T054045Z_owner_walk_notes_2.md` |
+| TELL | `old-designs:design/Jawa/worldbuilding/review/abyss_fauna_sheet.decisions.json` |

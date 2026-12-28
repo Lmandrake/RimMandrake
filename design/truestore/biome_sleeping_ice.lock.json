@@ -344,6 +344,17 @@
    }
   },
   {
+   "statement": "The tellurox is a livestock animal that the Helix faction changed, and its origin follows Helix. [TELL:18]",
+   "sources": {
+    "TELL:18": {
+     "file": "old-designs:design/Jawa/worldbuilding/review/abyss_fauna_sheet.decisions.json",
+     "text": [
+      "      \"note\": \"OWNER RULING (before sheet): a livestock animal genetically modified by the Helix faction \\u2014 origin and biome follow Helix, not 'general'.\","
+     ]
+    }
+   }
+  },
+  {
    "statement": "The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]",
    "sources": {
     "DESIGN:120-122": {

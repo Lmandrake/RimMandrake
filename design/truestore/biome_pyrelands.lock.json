@@ -6,7 +6,7 @@
    "statement": "The Pyrelands are an engineered grass savanna that has burned for millennia and still burns. The ground is deep ash, fertile where water reaches it, and loose ash blows across it like snow. [VISION:4-5]",
    "sources": {
     "VISION:4-5": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "a genetically engineered grass savanna that has burned for millennia and is burning still. The ground is deep ash,",
       "fertile where water reaches it, and free ash blows across it like snow. A line of grass fire walks the map with a black"
@@ -29,7 +29,7 @@
    "statement": "A line of grass fire walks the land with the wind, with a black trail behind it, and is never out for long: \"the fires should come every few days, not as a rare event\" (2026-09-14). The grass grows back in about a week on dry ash, and in two to three days after a black rain (2026-11-08). Grass that comes back grey with ash counts as grown back (2026-12-14). [VISION:5-6] [HISWORDS:2434]",
    "sources": {
     "VISION:5-6": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "fertile where water reaches it, and free ash blows across it like snow. A line of grass fire walks the map with a black",
       "trail behind it and is never out for long. The grass grows back within about a week. Behind the front, scorch-fruit"
@@ -58,7 +58,7 @@
    "statement": "Behind the front, scorch-fruit comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. [VISION:6-7]",
    "sources": {
     "VISION:6-7": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "trail behind it and is never out for long. The grass grows back within about a week. Behind the front, scorch-fruit",
       "comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. The animals are the fire's own cast:"
@@ -78,7 +78,7 @@
    }
   },
   {
-   "statement": "The scorch-fruit pod lies half buried in the ash, cracking open, with no stalk. It comes rapidly after the fire, not two days later. On 2026-12-20 he found it \"about twice as frequent as it should be\". [HISWORDS:3323]",
+   "statement": "The scorch-fruit pod lies half buried in the ash, cracking open, with no stalk. It comes rapidly after the fire, not two days later, and it comes sparingly: a map full of it is too much food (2026-12-20). [HISWORDS:3323]",
    "sources": {
     "HISWORDS:3323": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -89,10 +89,21 @@
    }
   },
   {
-   "statement": "The animals are the fire's own: the fire-hawk carries a burning twig ahead of the blaze, ullai herds graze old burns, the ashwallow dives underground as the front arrives, the flamefang's bite is venomous, and the giant furnace-beast warms anyone near it. [VISION:7-9]",
+   "statement": "PROPOSED (his yes of 2026-09-02, not in the game): the scorch-fruit is the fruit of a fungus under the ground. Eaten at once, it cures what nothing else can, and it leaves strange lasting infections behind. [FIRE:45]",
+   "sources": {
+    "FIRE:45": {
+     "file": "old-designs:design/Jawa/proposals/fire_ecology_deep_design.md",
+     "text": [
+      "| scorch-fruit | v1 | Scorch fruit: could be underground fungus that swells onto the surface during the fire, much like a pinecone puffs up and shoots out its seeds in the fire. The rapidly growing fungus might have medicinal properties if eaten right away (can cure the uncurable like luciferium) but also infects you with strange fungal properties that don't go away (mild insanities, occasional sickness symptoms, sometimes emit weird flesh-fruit from your own body that count as your race's flesh-type). |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The animals are the fire's own: the fire-hawk carries a burning twig, ullai herds graze old burns, the ashwallow dives underground as the front arrives, the flamefang's bite is venomous, and the giant furnace-beast warms anyone near it. [VISION:7-9]",
    "sources": {
     "VISION:7-9": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. The animals are the fire's own cast:",
       "the fire-hawk carries a burning twig ahead of the blaze, ullai herds graze old burns, the ashwallow dives underground",
@@ -124,13 +135,166 @@
    }
   },
   {
+   "statement": "The furnace-beasts walk a slow circuit of heat: they build it up in the Deep Desert, cross the Pyrelands to help it burn and take in more, and bleed it out near the terminator, where they eat everything in sight, even Thornvine. Then they go back. Fire and heat do not harm them (2026-09-14). [HISWORDS:884]",
+   "sources": {
+    "HISWORDS:884": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-14T16:42:55Z@8471:ownerSaid\", \"at\": \"2026-09-14T16:42:55Z\", \"kind\": \"ledger\", \"words\": \"let's make them build up heat in the Deep Desert and intentionally coming into the Pyrelands to help it burn and absorb yet more heat. They should be totally resistant to fire and heat based attacks with a very high maximum temperature well beyond what they will experience normally. Then they migrate all the way to the near terminator where they eat everything in sight while they slowly bleed out all that heat. One of the only things to eat the terrible Thornvine patches. Then they return to build up heat again. Like a slow thermal capacitor cycle.\", \"subjects\": [\"creatures\", \"biome_pyrelands\", \"biome_stillsand\"], \"about\": \"furnace beasts carry heat from Deep Desert to terminator and back\", \"context\": \"He speaks of the furnace beasts.\", \"ticket\": \"FURNACEBEAST_THERMAL_CYCLE_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Travellers follow the furnace-beast herds for warmth, and fire-hawks shadow the herds and wait. [SHEET:107-110]",
+   "sources": {
+    "SHEET:107-110": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "  banking heat like a storage furnace, then walking out across the grass",
+      "  **radiating**: shimmering, stove-warm to stand near (travelers follow the",
+      "  herds for warmth), and at the discharged end of the circuit their",
+      "  bed-down grounds **smolder alight**. Fire-hawks shadow the herds, waiting."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fire-hawk and the furnace-beast can both be tamed, and a tame one still starts fires: \"Make them both tameable... and that's insane. Fires all the time! I love it.\" (2026-09-10) [HISWORDS:772]",
+   "sources": {
+    "HISWORDS:772": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_pyrelands.md:150.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Make them both tameable... and that's insane. Fires all the time! I love it.\", \"subjects\": [\"creatures\", \"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"furnace-beasts and fire-hawks are both tameable, with fires all the time\", \"context\": \"He was speaking of the furnace-beasts and the fire-hawks.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A hunted fire-hawk can give a pristine crestfeather, \"a valuable object of beauty to further reward the hunt\" (2026-11-13). [HISWORDS:2640-2641]",
+   "sources": {
+    "HISWORDS:2640-2641": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794601370818167138:ownerSaid\", \"at\": \"2026-11-13T20:22:50Z\", \"kind\": \"ledger\", \"words\": \"+Pristine Emberhawk Crestfeather is a valuable object of beauty to further reward the hunt.\", \"subjects\": [\"creatures\", \"biome_pyrelands\", \"trade_fuel_and_water\", \"art_and_look\"], \"about\": \"a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk\", \"ticket\": \"RIMMANDRAKE_ADD_PRISTINE_EMBERHAWK_CRESTFEATHER_HUNT_TROPHY\", \"replaced_by\": [{\"id\": \"ledger:OWNER:1794601807357091049:ownerSaid\", \"part\": \"the name Emberhawk; it is the Firehawk's crestfeather\"}]}",
+      "{\"id\": \"ledger:OWNER:1794601807357091049:ownerSaid\", \"at\": \"2026-11-13T20:30:07Z\", \"kind\": \"ledger\", \"words\": \"No, I meant Firehawk, sorry. Correct that. Accept Pristine as you define it.\", \"subjects\": [\"creatures\", \"voice_of_the_texts\"], \"about\": \"the crestfeather is named for the Firehawk, not the Emberhawk\", \"context\": \"He was correcting the name Pristine Emberhawk Crestfeather, a trophy of the hunted Firehawk.\", \"ticket\": \"RIMMANDRAKE_ADD_PRISTINE_EMBERHAWK_CRESTFEATHER_HUNT_TROPHY\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The grazers come in two kinds beside the hunters that work the edge of the fire: burrowers, which let the fire pass over them, and the great herds that eat the fresh grass. This is the herd country of the planet. [SHEET:111-115]",
+   "sources": {
+    "SHEET:111-115": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "- **The three families** (all ruled): **fire-followers** — hunters working",
+      "  the flame edge and the flushed panic; **burrowers** — grazers that let",
+      "  the fire pass over and emerge into the fertilized ash; **ash-grazers** —",
+      "  the great herds eating the regrowth sprint. The planet's herd country at",
+      "  last, justified by the crop."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (his yes of 2026-09-02, not in the game): two more animals of the fire. The cinderclutch is small and horrible: it appears when the flames burn hot enough, feeds, mates, lays its eggs and is dead within days. The slagback is only hot by day; when it beds down at night it gives off pulses of heat that light what is near, and then it eats what the fire half burned. [FIRE:40] [FIRE:43]",
+   "sources": {
+    "FIRE:40": {
+     "file": "old-designs:design/Jawa/proposals/fire_ecology_deep_design.md",
+     "text": [
+      "| cinderclutch | v2→**v1** | The eggs are buried in the ground by lore, but are actually not there yet until the fire happens. Then they randomly generate as the flames burn hot enough. They should be voracious, terrifying, then viciously mate, lay their eggs, and perish within a few days. They should be small but horrible. |"
+     ]
+    },
+    "FIRE:43": {
+     "file": "old-designs:design/Jawa/proposals/fire_ecology_deep_design.md",
+     "text": [
+      "| slagback | dream→**v1** | Why not? A creature that is merely very hot during the day, but when it beds at night to rest its temperature climbs until it emits pulses of heat through radiative fins on its tail to ignite local fuel. Then it consumes the partially burnt plants and animals left behind as a scavenger. Also can defend itself with waves of painful heat and of course distracting local fires. Seems like this might be one of the \"big ones\" of the Pyrelands. |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The sky brings falls of ash, cinders and black rain, never ordinary rain. Ruins stand blackened. [VISION:9-10]",
    "sources": {
     "VISION:9-10": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "as the front arrives, the flamefang's bite carries venom, and the giant furnace-beast warms anyone near it. The sky",
       "brings ash fall, cinderfall and black rain, never ordinary rain. Ruins stand blackened. The biome is whole on its own."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fire makes the black rain out of its own smoke, and the rain puts the fire out. It does not wash away what the burn gave the soil; it adds to it (2026-11-05). [SHEET:84-89] [HISWORDS:2377] [HISWORDS:2379]",
+   "sources": {
+    "SHEET:84-89": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "**The permitted rain**: rare, bursty, violent, under unusual wind patterns",
+      "(ruled) — and the FireEcology mod already ships its best form:",
+      "`RM_FE_BlackRain`, the filthy downpour dragged out of a fire's own",
+      "convection column, *\"the one time it truly rains here\"* — a storm the fire",
+      "makes and the fire dies by. The Dew Belt outlier tiles carry the ordinary",
+      "kind."
+     ]
+    },
+    "HISWORDS:2377": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793895899845199295:ownerSaid\", \"at\": \"2026-11-05T16:24:59Z\", \"kind\": \"ledger\", \"words\": \"Substitute \\\"A (genetically engineered) grass savanna...\\\" \\\"never fully goes out (for long).\\\" Correction: black rain should not wash away that benefit but compound it. Reword \\\"Behind it the fire (offers some solace):\\\" (rather than pays)\", \"subjects\": [\"biome_pyrelands\", \"voice_of_the_texts\"], \"about\": \"Pyrelands text: engineered grass savanna; black rain adds to the burn benefit\", \"ticket\": \"BAROQUE_SCRIPT_MEASURE_PREP_AND_CONTROLS\"}"
+     ]
+    },
+    "HISWORDS:2379": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793898829233582581:byCard\", \"at\": \"2026-11-05T17:13:49Z\", \"kind\": \"ledger\", \"words\": \"How should black rain compound on a fresh burn scar? → Just stop the wipe (wet plus burn 190%, bonus fades on its 6-day clock)\", \"subjects\": [\"biome_pyrelands\"], \"about\": \"black rain does not wipe the burn scar bonus: 190 percent\", \"ticket\": \"BAROQUE_SCRIPT_MEASURE_PREP_AND_CONTROLS\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Lightning also lights this land: \"the Pyrelands WANT to burn\". Choking smoke sometimes comes as its own weather (2026-11-13). [HISWORDS:2622]",
+   "sources": {
+    "HISWORDS:2622": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794595450335992387:ownerSaid\", \"at\": \"2026-11-13T18:44:10Z\", \"kind\": \"ledger\", \"words\": \"Full season on the Pyre (despite Utinni being a scenario of constant movement and never staying a season): The grass grows so swiftly, you only barely know what bare ash looks like save for right after a fire. Fire is always coming, you never should \\\"wait for a calm stretch when you can...\\\" The beasts start fires. You've seen it happen. The Furnace Beast. The Firehawk. Even the Lightning itself: the Pyrelands WANT to burn. The scorchfruit makes it worthwhile: rich abundance from the ashes, and your freezer stuffed if you're prepared with room. But then the Deep Tribes come: learning to watch rather than confront. Offer trade and leave them their share, and you'll be ok. The Black Ash rain: a violent time with violent plenty right after, and a rare chance to fill your moat against the fire and fill your water tanks. And I won't miss having to sweep the ash away from all my paths to keep walking clear, or the choking smoke that sometimes come as its own weather...\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\", \"creatures\", \"factions\"], \"about\": \"a full season on the Pyre: it wants to burn\", \"ticket\": \"RIMMANDRAKE_PROVE_PYRELANDS_IN_FOUR_SCENES\", \"passages\": {\"biome_pyrelands\": [\"Full season on the Pyre (despite Utinni being a scenario of constant movement and never staying a season): The grass grows so swiftly, you only barely know what bare ash looks like save for right after a fire. Fire is always coming, you never should \\\"wait for a calm stretch when you can...\\\" The beasts start fires. You've seen it happen. The Furnace Beast. The Firehawk. Even the Lightning itself: the Pyrelands WANT to burn. The scorchfruit makes it worthwhile: rich abundance from the ashes, and your freezer stuffed if you're prepared with room. But then the Deep Tribes come: learning to watch rather than confront. Offer trade and leave them their share, and you'll be ok. The Black Ash rain: a violent time with violent plenty right after, and a rare chance to fill your moat against the fire and fill your water tanks. And I won't miss having to sweep the ash away from all my paths to keep walking clear, or the choking smoke that sometimes come as its own weather...\"], \"fire_smoke_and_ash\": [\"Fire is always coming, you never should \\\"wait for a calm stretch when you can...\\\"\", \"And I won't miss having to sweep the ash away from all my paths to keep walking clear, or the choking smoke that sometimes come as its own weather...\"], \"creatures\": [\"The beasts start fires. You've seen it happen. The Furnace Beast. The Firehawk.\"], \"factions\": [\"But then the Deep Tribes come: learning to watch rather than confront. Offer trade and leave them their share, and you'll be ok.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Grass under a roof dies, and one can see it die (2026-11-26). [HISWORDS:2943]",
+   "sources": {
+    "HISWORDS:2943": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01QLUPVe4PpdjXeEToaW7F8z#1\", \"at\": \"2026-11-26T20:44:48Z\", \"kind\": \"card\", \"words\": \"All five groups (Recommended)\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"Pyrelands takes all five polish groups: regrown grass, fire-hawk, foam sprayer, settings words\", \"question\": \"Pyrelands 0.2.0 already holds what you took: faster fire, roofed grass that dies where you can see it, smoke weather, and the change to mechanics that work by their conditions. The Polish list (small fixes that never add a pass bar) has 23 lines that name a real change, in five groups. Fire and fire-hawk, 3 lines: regrown grass reads nearly all green, the hawk stops giving up on a foamed patch, fire-edge tuning. Firefoam sprayer, 3 lines: a sleeping colonist stops foaming, switching foam off stops the shots, the description is corrected. Mod Settings words, 2 lines. Code comments, 2 lines. Tests that catch more, 13 lines: the player sees nothing, but three scenes stop passing on builds that a review showed are broken.  Which polish groups go into 0.2.0?\", \"picked\": [[\"All five groups (Recommended)\", \"Why: you asked to sweep them all in, and faster fire rewrites the same fire, hawk and settings code anyway. Buys: one clean pass with stronger tests. Costs: the 13 test lines are the medium part of the added work. Recommended because the code is open on the bench already.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (his yes of 2026-09-02, not in the game): a great fire can make a vortex that drives it faster and hotter, with violent red lightning from the sky until the fuel is gone; a weather of embers and smoke blows from a fire that is near; and black rain washes the ash into ponds and rivers and stains them black for days. [FIRE:38] [FIRE:42] [FIRE:44]",
+   "sources": {
+    "FIRE:38": {
+     "file": "old-designs:design/Jawa/proposals/fire_ecology_deep_design.md",
+     "text": [
+      "| pyroconvective-cell | v2→**v1** | SO COOL! A conflaguration vortex forms driving the fire to burn faster, brighter, hotter, and generating violent lightning around the map until it dies from a lack of fuel. The lightning should simply come from the sky (not actually shoot out of the vortex), and an alert message should explain that the pyroconvection is driving ash-laiden clouds to create violent red-tinted lightning all around you. |"
+     ]
+    },
+    "FIRE:42": {
+     "file": "old-designs:design/Jawa/proposals/fire_ecology_deep_design.md",
+     "text": [
+      "| ember-swarm | dream→**v1** | A weather type! \"A fire is nearby and casting burning embers and smoke everywhere.\" Fires just start to slowly appear in places, and the temperature rapidly raises and smoke reduces sight and ambient light. Tints the light orange dimly. |"
+     ]
+    },
+    "FIRE:44": {
+     "file": "old-designs:design/Jawa/proposals/fire_ecology_deep_design.md",
+     "text": [
+      "| ash-black-rain | v1 | Having thick ash like snow that piles up, covers things, creates health problems, chokes plants, and blows around in the wind would be fantastic! That blowing around in the wind is a really cool idea, especially if we could get some vortex-like action to look like real whipping wind around structures and mountains and vehicles. I love the image of the rare rain being black with soot, and then pushing all of the ash into the local ponds and rivers, staining them completely black for days. Black water. That's a really neat idea. |"
      ]
     }
    }
@@ -214,7 +378,7 @@
    "statement": "Burning a field on purpose for farming is not part of the build at this time (2026-12-05). [VISION:40-41] [HISWORDS:3170]",
    "sources": {
     "VISION:40-41": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "**What it does not do.** No worldgen (the world is one hand-painted save; it has 9 Tribes settlements). No farming by",
       "burning fields on purpose (his word, 2026-12-05). No water raid and no road danger yet (a later concept). No new"
@@ -243,7 +407,7 @@
    "statement": "They come for their fire rite and to reap scorch-fruit behind the burn, and then go home. The land burns with them or without them. [VISION:13-15]",
    "sources": {
     "VISION:13-15": {
-     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "and in the desert sands. In the Pyrelands they are calm, because that ground is sacred to their religion. They come",
       "for their fire rite and to reap scorch-fruit behind the burn, then go home; the Pyre burns with or without them. Under",
@@ -296,6 +460,58 @@
    }
   },
   {
+   "statement": "The theme of the place: the Rakatans changed living things, and that does not make the technology bad; it is what you do with it. [SHEET:78-82]",
+   "sources": {
+    "SHEET:78-82": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "design. The war left a lawn, still working as built. 🔑 **And the theme is",
+      "ruled with it** (owner, verbatim in intent): *the Rakatans genetically",
+      "modified things — and this is NOT a \"genetic tech is bad\" argument; it's what",
+      "you do with it.* An engineered landscape of generosity, ages",
+      "after its gardeners died."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some believe that it has burned for twenty-five thousand years, since ages before the war; in truth little is known. [SHEET:13-15]",
+   "sources": {
+    "SHEET:13-15": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "savanna**. Thematic handle: **the standing burn** — and its image: **a grassland",
+      "that has been on fire since ages before the war — twenty-five thousand years,",
+      "some believe, though in truth little is known — and a people walking the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ash, churned by violent floods, becomes the tar. [SHEET:91-92]",
+   "sources": {
+    "SHEET:91-92": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "**The receipts**: R-H9 stands — the endless ash, churned by the violent",
+      "floods, becomes the tar (the making here, the collecting at `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28))."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Pyrelands and the Propane Lakes are opposite poles of one design: here the fire is the danger, there the fuel is. [SHEET:93-94]",
+   "sources": {
+    "SHEET:93-94": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "And the **nightside mirror** stands: Pyrelands↔Propane Lakes, fire-as-danger",
+      "against fuel-as-danger, opposite poles of one design."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Never true here: a permanent settlement in the path of the burn (only the moving camps of the Tribes stand there); a plant that fire cannot touch (the sealed pod of the scorch-fruit is the one exception); raw scorch-fruit that keeps. [SHEET:138-149]",
    "sources": {
     "SHEET:138-149": {
@@ -328,6 +544,20 @@
       "  repayment.** Ground-fire is the thief's plunder finally brought within",
       "  reach: the sun poured its theft into the grass, and when the grass burns",
       "  the debt is being paid back to the land. **The flame harvest is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the sheet): the Tribes carry sacred fire home, so every hearth of theirs is a daughter of the flame of the Pyrelands, and the Impids, who call the fire, lead the burns. [SHEET:191-194]",
+   "sources": {
+    "SHEET:191-194": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "- **The flame harvest**: the rite party lights grass where it stands, walks the",
+      "  black behind the front for scorch-fruit and carries it off; sacred fire is",
+      "  carried away, every Tribes hearth a daughter of the Pyrelands flame. The",
+      "  Impids (the Tribes' fire-callers, `faction_roster_v2.md`) lead the burns."
      ]
     }
    }

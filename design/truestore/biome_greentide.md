@@ -1,6 +1,6 @@
 # The Greentide
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -25,11 +25,58 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - Its fish are exotic: weird water worms, eels, parasitic moving plants, toothy tadpoles, spiked eels. [WORDS:16]
 - Very small, numerous wasps boil out of hives fixed to plants. Each is easy to kill and its sting is a small irritation, but many stings add up fast and overwhelm. [WORDS:18]
 - PROPOSED (the design of 2026-11-18): it is a gallery jungle a few tiles wide along the rivers that fall from the storm peaks, through country under full desert sun. The rivers steam and the steam cannot rise, so a hot fog rolls low over black mud. The crash of falling trees is the sound of the place. It is a destination, not a home: the jungle starts to take the landing site back on the first day. [DESIGN:35-38] [DESIGN:49-54]
+- Overgrown plants burst with fruit, die, and sow sprouts beside themselves, so the place churns without end: strange, alien and almost frightening. The wet jungle does not explode, but a dry plant in it can burst. [HISWORDS:1083] [HISWORDS:1084] [HISWORDS:1087]
+- The undergrowth is tall and broad enough that a colonist cannot see over it or past it. [HISWORDS:1107]
+- The trees hum at slightly different pitches, so the sound changes as a person walks through a grove. [HISWORDS:1116]
+- The great tree and the sinking mud can each be switched on in other biomes, for a player who does not want the whole jungle. [HISWORDS:824]
+- No dianoga and no sytheclaw live here. [HISWORDS:1139] [HISWORDS:1576]
 
 ## What a crew takes away
 
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]
 - PROPOSED (the design): greenwood, weak and smoky and beyond counting, which the desert buys by the crawler-load; resin for sealing and lacquer; the stellock lace, as knowledge; and tame grazers. [DESIGN:309-316]
+
+## What lives and grows here, and what it does
+
+- Everything sinks in the black mud. Whatever loose thing is left on it, a stockpile too, goes under; a marker stays, and the thing can be dug out as it was. People mire by stages. [DESIGN:104-109]
+- A rescue from the mud is complete on firm ground nearby, with a way out that serves victim and helper. [HISWORDS:2516] [HISWORDS:2479]
+- The dhollock (first named the Gristle) lies unseen in deep water and lunges: "creepy, determined from the water, predictable but tense". [HISWORDS:3850] [HISWORDS:1577]
+- PROPOSED (the design): just before the dhollock lunges, the noise of the jungle drops away, so players learn to fear a quiet jungle. [DESIGN:119-122]
+- The illisk are a shoal of toothy fish, crazy fast, and nearly nothing but explosives kills them. [HISWORDS:1151]
+- The vurrak is a stretch of riverbank that rises and bites the moment real weight lands on it, crew, trooper or beast. Something light only shows where it is. The game stops the first time one is seen. (Card of 2026-10-03) [DESIGN:221-226]
+- Some of its "animals" are hostile plants that move. The gallowroot waits rooted and still; one of its leaves twitches now and then for a careful eye, and it wakes when others of its kind wake near it: a swarm. [HISWORDS:1114] [HISWORDS:1104] [HISWORDS:1105]
+- One kind of tool, the stench grenade, drives off all the animals of the biome. It is a greenish bladder. [HISWORDS:1106] [HISWORDS:3858]
+- The yearning fruit is huge, sweet and everywhere, and wants to be eaten: hunger comes back early, filth follows, and the eater waddles for a while. The name stays. [HISWORDS:1675] [DESIGN:114-115]
+- PROPOSED (the design): trees fall for three reasons, their own fast growth, big insects that gnaw at the foot, and herds that shoulder them over. A fall gives a warning, then breaks what is under it. [DESIGN:116-118]
+- The Frenzy is the sickness of this jungle: the sick work faster and faster and then fall into a coma. It kills if nobody treats it, but it can be treated in the coma, after the rapid work. A crew can give it to a person on purpose. [HISWORDS:1098] [HISWORDS:1099]
+- Flu and malaria do not live here. [DESIGN:138-142]
+- PROPOSED (the design): rarely the steam lifts for a few hours and the jungle stands naked under the full sun. The grazers run for shade, and everything can see everything. [DESIGN:143-146]
+
+## Living here, and leaving
+
+- The daily struggle is to defend an inhabited foothold. Neglect gives warnings first, then costs clearing and hauling, and in the end can force the crew out with supplies left behind. [HISWORDS:2516] [HISWORDS:2480]
+- Growth comes into doors and blocks them. Clearing by hand, grazing animals, paving and dry air hold it off. The dry-air blower at a doorway is a special kind of room cooler, never a heater. [HISWORDS:1575] [DESIGN:126-133]
+- The jungle wears a landed hull. [HISWORDS:2757]
+- PROPOSED (the design): the wear is a living rasp that spreads on wet outside metal. A crew scrapes it off, blows dry air on it, or raises the light screen; it dies when the ship leaves the jungle, and it never stops a launch. [DESIGN:161-187]
+- Canopy and steam hide a ship from orbit by one step each, two together. When the steam lifts, its step is lost for that time. (Cards of 2026-11-18 and 2026-11-19) [DESIGN:155-160]
+- Green wood does not burn; seasoned wood does. Drying it is slow work for a settlement, and dried greenwood is what the jungle exports. Fuel from sap is settlement work too, so a crew buys it and does not make it (2026-09-07). [DESIGN:189-196]
+- Two seats of the Wildsteam stand on this river, their capital among them. [DESIGN:278-283]
+- DELEGATED (2026-11-19): to fell an ordinary greatbole costs a crew nothing with the Wildsteam, and a crew does not react when one of its own is given the Frenzy on purpose. [DESIGN:495-499]
+
+## Taking from the great tree
+
+- The more wood is taken from a great tree, the louder it answers. First comes the Great Shaking: fruit and grubs rain down, and what is built inside is damaged. Then the wood closes on the diggers faster than a pick can cut, and the tree heals whole. Only explosives take enough to kill it. [HARVEST:29-42]
+- A great tree dies as "an ultra-violent catastrophe, with huge logs smashing down destroying everything" in its way. It leaves for good a sunken stump crater, a field of vast fallen trunk pieces, and a hollow standing husk to build in. [HISWORDS:1123] [HARVEST:97-103]
+- The sealant closes off only some areas; the rest of the tree heals, stays alive and can be harvested. "Once dead, it's dead." [HISWORDS:1126]
+- The toxin-sealed floor shows where the tree is safe. What is left in an unsealed room is sealed into the wood, and most of it can be mined back out. [HISWORDS:3846]
+- The tree speaks: an ultra-deep bass that drifts. Its pitch rises as wood is cut, it turns discordant near a limit, and the harmony comes back only when the tree has healed. [HARVEST:225-240]
+- Rooms inside keep the steady temperature of deep ground, because of the water that rises through the wood. [HARVEST:275-279]
+- Now and then a fruit or two and a few grubs fall by themselves, so fruit can be had without a wound to the tree. [HARVEST:117-121]
+- One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1210] [HARVEST:141-160]
+- The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1127] [HARVEST:182-194]
+- A seed grows only beside water, and so fast that a player can watch it climb. [HARVEST:166-171]
+- Pilgrims go from one great tree to another "to learn the wisdom each teaches in its song". In Utinni they are the Wildsteam. Sealed rooms do not offend them; open cuts do, and near a Wildsteam village a few sit down in the cut and sing until it closes before the fury comes (card of 2026-12-28). Those who see a Great Shaking attack. [HISWORDS:1128] [HARVEST:319-340]
+- To the Wildsteam, to kill a great tree is the worst thing a crew can do. To plant one is the atonement. [HARVEST:299-306]
 
 ## What he switched off, and what stays
 
@@ -58,7 +105,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/Greentide/design.md` |
+| DESIGN | `old-designs:design/concepts/Greentide/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Greentide/WORDS.md` |
@@ -70,3 +117,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | CARDC | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T194329Z_owner_card_answers.md` |
 | CARDD | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| HARVEST | `old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md` |

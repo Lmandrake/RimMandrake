@@ -390,7 +390,7 @@
    "statement": "The Abyss has no geothermal of any kind: no vents, no warm springs, no power from below. [ASHEET:176]",
    "sources": {
     "ASHEET:176": {
-     "file": "/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md",
      "text": [
       "1. 🔴 **No geothermal** — no vents, no thermal springs, no geothermal power content."
      ]
@@ -431,7 +431,7 @@
    "statement": "PROPOSED (2026-12-24): the Greentide has a rare geyser, on the bank of its river, because its rivers fall from the volcanic ranges. Its standing fog is not geysers: the sun makes it from the river. [GREEN:35-37] [WORLD:26-29]",
    "sources": {
     "GREEN:35-37": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "A gallery jungle hugging every mile of the rivers that fall off the storm peaks, a ribbon a few tiles wide through",
       "country that gets full desert sun. The rivers steam all the time and the steam cannot rise, so a hot fog rolls low",

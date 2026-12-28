@@ -19,7 +19,7 @@
    "statement": "The user's line for it: \"Abundance with teeth: everything grows, and everything sinks. Fight the jungle every day or lose your base to it.\" [DESIGN:46-47]",
    "sources": {
     "DESIGN:46-47": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "His line for the experience, picked by card on 2026-10-20: *\"Abundance with teeth: everything grows, and everything",
       "sinks. Fight the jungle every day or lose your base to it.\"*"
@@ -31,7 +31,7 @@
    "statement": "It is not an oasis. It is an open free-for-all. [DESIGN:40]",
    "sources": {
     "DESIGN:40": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "> *\"This is NOT an oasis, it's an open free-for-all.\"* (owner, 2026-09-06)"
      ]
@@ -53,7 +53,7 @@
    "statement": "The jungle is filled with truly intimidating dangers: plants, beasts, diseases and insects. Against them stand tremendous abundance of food, unique medicines, and endless ingredients for cooking. [DESIGN:42-44]",
    "sources": {
     "DESIGN:42-44": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "> *\"The jungle should be filled with really intimidating dangers in terms of plants, beasts, diseases, and insects.",
       "> That should in turn be countered with tremendous food abundance, unique medicines, a seemingly endless possibility",
@@ -250,7 +250,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is a gallery jungle a few tiles wide along the rivers that fall from the storm peaks, through country under full desert sun. The rivers steam and the steam cannot rise, so a hot fog rolls low over black mud. The crash of falling trees is the sound of the place. It is a destination, not a home: the jungle starts to take the landing site back on the first day. [DESIGN:35-38] [DESIGN:49-54]",
    "sources": {
     "DESIGN:35-38": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "A gallery jungle hugging every mile of the rivers that fall off the storm peaks, a ribbon a few tiles wide through",
       "country that gets full desert sun. The rivers steam all the time and the steam cannot rise, so a hot fog rolls low",
@@ -259,7 +259,7 @@
      ]
     },
     "DESIGN:49-54": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "**Seen from the ship, the base is the ship.** The crew does not found a jungle home; it parks a stolen hull in the",
       "most productive ground on the planet to fill the larder, and the jungle starts taking the landing site back the same",
@@ -267,6 +267,79 @@
       "band's edge.\"* They have sold both survival kits at that edge all their lives. They have never been inside. An",
       "earlier design pass put the whole biome in one sentence that needs no change: *\"The Greentide is a destination,",
       "not a home.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Overgrown plants burst with fruit, die, and sow sprouts beside themselves, so the place churns without end: strange, alien and almost frightening. The wet jungle does not explode, but a dry plant in it can burst. [HISWORDS:1083] [HISWORDS:1084] [HISWORDS:1087]",
+   "sources": {
+    "HISWORDS:1083": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:103.w1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"add sprouts next to it that keep going to keep the churn. And the fruit. So I guess this is a reversing back to the fruit burst at the top, plus the plant dies and makes babies too. Endless churn. That's good.\", \"subjects\": [\"biomes_overview\", \"biome_greentide\"], \"about\": \"overgrown plants burst with fruit, die and sow sprouts, endless churn\", \"context\": \"He was speaking of plants that grow explosively in the wet biomes.\"}"
+     ]
+    },
+    "HISWORDS:1084": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:170.w1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Churn, fruit glut, let it be strange and alien and almost frightening. Just not explosive in the wet jungles.\", \"subjects\": [\"biome_greentide\", \"biomes_overview\", \"art_and_look\"], \"about\": \"jungle growth is alien and almost frightening, just not explosive\", \"context\": \"He was speaking of plant growth in the wet jungles.\"}"
+     ]
+    },
+    "HISWORDS:1087": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimUtinni/explosive_plant_growth_roster.md:125.1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"A dry plant in the greentide can burst.\", \"subjects\": [\"biome_greentide\"], \"about\": \"a dry plant in the Greentide can burst\", \"context\": \"He was speaking of the hubba gourd and the plants that burst.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The undergrowth is tall and broad enough that a colonist cannot see over it or past it. [HISWORDS:1107]",
+   "sources": {
+    "HISWORDS:1107": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/GREENTIDE_PLANT_SIGHT_BLOCK_ENGINE_1.md:74.w1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"tall and broad enough that a colonist cannot see over or past them,\", \"subjects\": [\"biome_greentide\", \"art_and_look\"], \"about\": \"plants so tall and broad that a colonist cannot see past\", \"context\": \"He was speaking of the understory plants of the Greentide.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trees hum at slightly different pitches, so the sound changes as a person walks through a grove. [HISWORDS:1116]",
+   "sources": {
+    "HISWORDS:1116": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-23T03:47:10Z@10757:ownerSaid\", \"at\": \"2026-09-23T03:47:10Z\", \"kind\": \"ledger\", \"words\": \"Would it be mechanically possible in Rimworld to have different trees hum at slightly different frequencies, producing a soundscape that changes as you walk through the grove? that's pretty magical...\", \"subjects\": [\"sound\", \"biome_greentide\"], \"about\": \"trees that hum at different pitches as you walk through the grove\", \"ticket\": \"GREENTIDE_HUMMING_GROVE_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great tree and the sinking mud can each be switched on in other biomes, for a player who does not want the whole jungle. [HISWORDS:824]",
+   "sources": {
+    "HISWORDS:824": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-12T02:49:56Z@7564:ownerSaid\", \"at\": \"2026-09-12T02:49:56Z\", \"kind\": \"ledger\", \"words\": \"For the greatbole the mod should have options to enable the various special contents (such as the greatbole and sinking mud) in other biomes as well once installed even if the player doesn't want the whole biome inserted. Lots of mod options. In fact, all of our mods should have superb mod options support to tailor behavior and turn certain options on and off. Please write a ticket for that across all mods so far and make it a requirement on all future mods too.\", \"subjects\": [\"the_game\", \"biome_greentide\", \"biomes_overview\"], \"about\": \"every mod has rich options; greatbole and sinking mud in other biomes\", \"ticket\": \"MOD_OPTIONS_RETROFIT_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No dianoga and no sytheclaw live here. [HISWORDS:1139] [HISWORDS:1576]",
+   "sources": {
+    "HISWORDS:1139": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.\", \"subjects\": [\"biome_greentide\", \"biome_fever_wood\", \"creatures\"], \"about\": \"no dianoga in the Greentide, create something new and terrifying\"}"
+     ]
+    },
+    "HISWORDS:1576": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:478.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This should not be in this biome\", \"subjects\": [\"biome_greentide\", \"creatures\"], \"about\": \"the sytheclaw does not belong in the Greentide\", \"context\": \"He was speaking of the sytheclaw.\"}"
      ]
     }
    }
@@ -286,7 +359,7 @@
    "statement": "PROPOSED (the design): greenwood, weak and smoky and beyond counting, which the desert buys by the crawler-load; resin for sealing and lacquer; the stellock lace, as knowledge; and tame grazers. [DESIGN:309-316]",
    "sources": {
     "DESIGN:309-316": {
-     "file": "design/concepts/Greentide/design.md",
+     "file": "old-designs:design/concepts/Greentide/design.md",
      "text": [
       "- **Greenwood,** weak, smoky and *\"abundant beyond counting\"*, on a world with almost no trees. *\"The desert buys it",
       "  by the crawler-load.\"* It leaves green: *\"green wood does not burn; seasoned wood does\"*, and the drying is somebody",
@@ -296,6 +369,630 @@
       "- **A hold full of greenwood,** which is what the crawlers at the band's edge sell fuel for.",
       "- **The stellock lace,** as knowledge: learned here, crafted anywhere.",
       "- **Tame grazers,** if the crew wants a living hedge-trimmer aboard."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Everything sinks in the black mud. Whatever loose thing is left on it, a stockpile too, goes under; a marker stays, and the thing can be dug out as it was. People mire by stages. [DESIGN:104-109]",
+   "sources": {
+    "DESIGN:104-109": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **Everything sinks.** Anything loose left on churnmud, stockpiles included, is swallowed. A marker stays; the",
+      "  thing can be dug out as it was. For a crew whose whole life is piles of salvage set down wherever there is room,",
+      "  this is the first lesson and the funniest: the cargo has to go on root, on paving, or back aboard.",
+      "- **People sink too.** Mud mires the careless by stages, and a mired crew member is pulled free by another onto firm",
+      "  ground. (The owner's rule of 2026-11-10: a rescue is complete *\"on nearby firm ground\"*, with *\"a usable escape for",
+      "  victim and helper\"*.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A rescue from the mud is complete on firm ground nearby, with a way out that serves victim and helper. [HISWORDS:2516] [HISWORDS:2479]",
+   "sources": {
+    "HISWORDS:2516": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794374772200797028:byCard\", \"at\": \"2026-11-11T05:26:12Z\", \"kind\": \"ledger\", \"words\": \"Greentide: What leads the daily struggle -> 1, Defend an inhabited foothold; What neglect costs -> 1, Recovery first, abandonment after prolonged neglect; When a rescue is complete (general trapping-terrain rule) -> 1, On nearby firm ground\", \"subjects\": [\"biome_greentide\"], \"about\": \"defend an inhabited foothold; recover from neglect; rescue ends on firm ground\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
+     ]
+    },
+    "HISWORDS:2479": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/design.md:107.w1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"a usable escape for victim and helper\", \"subjects\": [\"biome_greentide\"], \"about\": \"a rescue from mud needs an escape for victim and helper\", \"context\": \"He was answering a card on people who sink in the mud of the Greentide.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dhollock (first named the Gristle) lies unseen in deep water and lunges: \"creepy, determined from the water, predictable but tense\". [HISWORDS:3850] [HISWORDS:1577]",
+   "sources": {
+    "HISWORDS:3850": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T150605Z-af88\", \"at\": \"2026-12-25T15:06:05Z\", \"kind\": \"typed\", \"words\": \"I love the dhollock! It's creepy, determined from the water, predictable but tense. It was part of the  builder's demonstration of the dhollock (Gristle)\", \"subjects\": [\"creatures\", \"biome_greentide\"], \"about\": \"loves the dhollock: creepy, determined from the water, predictable but tense\"}"
+     ]
+    },
+    "HISWORDS:1577": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:479.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Rename the Gristle, make it realistic\", \"subjects\": [\"creatures\", \"art_and_look\", \"biome_greentide\"], \"about\": \"the Gristle gets a new name and a realistic look\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): just before the dhollock lunges, the noise of the jungle drops away, so players learn to fear a quiet jungle. [DESIGN:119-122]",
+   "sources": {
+    "DESIGN:119-122": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **The water.** Something long and flat is in the deep reach and cannot be seen until it lunges (the dhollock; the",
+      "  game calls it the dhollollo). Just before it does, the jungle's noise ducks out. *\"Players learn to fear a quiet",
+      "  jungle.\"* Three animals divide the river between them, the deep reach, the open reach and the bank, and *\"no",
+      "  river crossing in the Greentide is free.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The illisk are a shoal of toothy fish, crazy fast, and nearly nothing but explosives kills them. [HISWORDS:1151]",
+   "sources": {
+    "HISWORDS:1151": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/GREENTIDE_ILLISK_BUILD_1.md:3.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Illisk should be a shoal of toothy fish (pirahnna essentially) that are crazy fast and nearly unkillable except with explosives.\", \"subjects\": [\"creatures\", \"biome_greentide\"], \"about\": \"the Illisk is a fast shoal of toothy fish, nearly unkillable\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vurrak is a stretch of riverbank that rises and bites the moment real weight lands on it, crew, trooper or beast. Something light only shows where it is. The game stops the first time one is seen. (Card of 2026-10-03) [DESIGN:221-226]",
+   "sources": {
+    "DESIGN:221-226": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "2. **The bank stands up.** *On screen:* a stretch of riverbank that looked like every other stretch rises under a",
+      "   walker and bites. *\"The ground itself stands up.\"* As he ruled it by card on 2026-10-03: it bites the moment",
+      "   weight lands, with almost no warning; it bites anything heavy enough, crew, trooper or beast; and the first time",
+      "   one is ever revealed the game stops and says *\"The bank moved.\"* After that it is an ordinary animal that bleeds,",
+      "   eats what it bit and lies back down. Something light running ahead only reveals it. (The line between light and",
+      "   heavy is a setting. `UNMEASURED`: which side of it a Jawa stands on. Either answer is funny.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some of its \"animals\" are hostile plants that move. The gallowroot waits rooted and still; one of its leaves twitches now and then for a careful eye, and it wakes when others of its kind wake near it: a swarm. [HISWORDS:1114] [HISWORDS:1104] [HISWORDS:1105]",
+   "sources": {
+    "HISWORDS:1114": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-23T02:55:04Z@10755:ownerSaid\", \"at\": \"2026-09-23T02:55:04Z\", \"kind\": \"ledger\", \"words\": \"But yes we should ALSO make some \\\"animals\\\" that are hostile mobile plants too, that's cool.\", \"subjects\": [\"creatures\", \"biome_greentide\"], \"about\": \"some animals are hostile plants that move\", \"ticket\": \"HOSTILE_MOBILE_PLANTS_1\"}"
+     ]
+    },
+    "HISWORDS:1104": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:479.1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"a small animation that one of its leaves occasionally twitches if you watch carefully\", \"subjects\": [\"creatures\", \"biomes_overview\", \"biome_greentide\"], \"about\": \"The gallowroot gives itself away by a leaf twitch\", \"context\": \"The gallowroot, a hostile plant.\"}"
+     ]
+    },
+    "HISWORDS:1105": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:480.1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"activates if others of its own kind activate nearby: swarm\", \"subjects\": [\"creatures\", \"biomes_overview\", \"biome_greentide\"], \"about\": \"The gallowroot wakes when its neighbours wake\", \"context\": \"The gallowroot, a hostile plant.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One kind of tool, the stench grenade, drives off all the animals of the biome. It is a greenish bladder. [HISWORDS:1106] [HISWORDS:3858]",
+   "sources": {
+    "HISWORDS:1106": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/GREENTIDE_GRENADE_WEAPONS_1.md:30.w1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"one tool, all the biome's animals.\", \"subjects\": [\"biome_greentide\", \"technology_and_arms\", \"creatures\"], \"about\": \"one stench tool repels all the biome's animals, wasps too\", \"context\": \"The option he chose for the stench grenade of the Greentide.\"}"
+     ]
+    },
+    "HISWORDS:3858": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T151922Z-9a9d\", \"at\": \"2026-12-25T15:19:22Z\", \"kind\": \"typed\", \"words\": \"Stench grenades work great, though their image needs work: they look like world war 2 style grenades, they should just be the greenish bladders you made the bottom of the grenades out of.\", \"subjects\": [\"technology_and_arms\", \"biome_greentide\", \"art_and_look\"], \"about\": \"stench grenades work great but should look like greenish bladders only\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The yearning fruit is huge, sweet and everywhere, and wants to be eaten: hunger comes back early, filth follows, and the eater waddles for a while. The name stays. [HISWORDS:1675] [DESIGN:114-115]",
+   "sources": {
+    "HISWORDS:1675": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791819098107341940:byCard\", \"at\": \"2026-10-12T15:31:38Z\", \"kind\": \"ledger\", \"words\": \"Keep yearning fruit? → Keep \\\"yearning fruit\\\"\", \"subjects\": [\"biome_greentide\"], \"about\": \"the yearning fruit keeps its name\", \"ticket\": \"GREENTIDE_SHIPPING_NAMES_1\"}"
+     ]
+    },
+    "DESIGN:114-115": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **The fruit yearns to be eaten.** It is huge, sweet and everywhere, and loaded so the eater digests fast: hunger",
+      "  comes back early, filth follows, and for a while the eater waddles."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): trees fall for three reasons, their own fast growth, big insects that gnaw at the foot, and herds that shoulder them over. A fall gives a warning, then breaks what is under it. [DESIGN:116-118]",
+   "sources": {
+    "DESIGN:116-118": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **The percussion gets close.** Trees fall by three hands: cracked by their own growth, gnawed through by the big",
+      "  insects at their bases, or shouldered over by the herd. A fall gives a warning and then damages whatever is under",
+      "  it, the crew's own things included."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Frenzy is the sickness of this jungle: the sick work faster and faster and then fall into a coma. It kills if nobody treats it, but it can be treated in the coma, after the rapid work. A crew can give it to a person on purpose. [HISWORDS:1098] [HISWORDS:1099]",
+   "sources": {
+    "HISWORDS:1098": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:465.1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It will kill you if not treated, but you can treat it in the coma stage after benefiting from the rapid work.\", \"subjects\": [\"biome_greentide\"], \"about\": \"the frenzy kills untreated, but heals in coma after rapid work\", \"context\": \"He was speaking of the Frenzy, a sickness of the Greentide.\"}"
+     ]
+    },
+    "HISWORDS:1099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:465.q63\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Can purposely infect someone.\", \"subjects\": [\"biome_greentide\"], \"about\": \"the Frenzy can be given to someone on purpose\", \"context\": \"The Frenzy, the Greentide's sickness that brings rapid work and then a coma.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Flu and malaria do not live here. [DESIGN:138-142]",
+   "sources": {
+    "DESIGN:138-142": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **The fever.** The jungle's one sickness of its own is the Frenzy: the sick work faster and faster, then collapse",
+      "  for days. His words (2026-09-22): *\"It will kill you if not treated, but you can treat it in the coma stage after",
+      "  benefiting from the rapid work.\"* On a crew of five to seven with the Empire a week out, one coma is a real hole in",
+      "  the roster. Nothing milder lives here: he took flu and malaria out, and what is left (plague, gut worms, organ",
+      "  decay, the Frenzy) gives a new crew no warning shots."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): rarely the steam lifts for a few hours and the jungle stands naked under the full sun. The grazers run for shade, and everything can see everything. [DESIGN:143-146]",
+   "sources": {
+    "DESIGN:143-146": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **The clearing.** Rarely the lid breaks: the steam lifts at once and the jungle *\"stands naked\"* under the full",
+      "  sun for a few hours. *\"Clarity as the disaster.\"* The grazers bolt for shade. For once the crew can see the whole",
+      "  map, and so can everything else.",
+      "- **The lace.** Ordinary research here yields the stellock lace, a cartridge that stops all of a patient's bleeding"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The daily struggle is to defend an inhabited foothold. Neglect gives warnings first, then costs clearing and hauling, and in the end can force the crew out with supplies left behind. [HISWORDS:2516] [HISWORDS:2480]",
+   "sources": {
+    "HISWORDS:2516": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794374772200797028:byCard\", \"at\": \"2026-11-11T05:26:12Z\", \"kind\": \"ledger\", \"words\": \"Greentide: What leads the daily struggle -> 1, Defend an inhabited foothold; What neglect costs -> 1, Recovery first, abandonment after prolonged neglect; When a rescue is complete (general trapping-terrain rule) -> 1, On nearby firm ground\", \"subjects\": [\"biome_greentide\"], \"about\": \"defend an inhabited foothold; recover from neglect; rescue ends on firm ground\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
+     ]
+    },
+    "HISWORDS:2480": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/design.md:134.w1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Recovery first, abandonment after prolonged neglect: warnings allow intervention, late response costs clearing and hauling, and continued neglect can force evacuation with supplies left behind.\", \"subjects\": [\"biome_greentide\"], \"about\": \"neglect in the Greentide costs work first, then forces evacuation\", \"context\": \"He was answering a card on neglect in the Greentide.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Growth comes into doors and blocks them. Clearing by hand, grazing animals, paving and dry air hold it off. The dry-air blower at a doorway is a special kind of room cooler, never a heater. [HISWORDS:1575] [DESIGN:126-133]",
+   "sources": {
+    "HISWORDS:1575": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:476.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Just add this as a special kind of room cooler. No one wants a room heater in that biome...\", \"subjects\": [\"biome_greentide\", \"homes_and_furniture\"], \"about\": \"the blower is a special room cooler, not a heater\", \"context\": \"He was speaking of the blower of the Greentide.\"}"
+     ]
+    },
+    "DESIGN:126-133": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **The green comes for the doors.** *\"Plants will grow into and block your doors.\"* Cleared, unpaved ground the",
+      "  crew uses (the ramp's apron, the path to the river, the path to the fruit) is contested again within days.",
+      "  Three things hold it and one thing ends it: clearing by hand; a **dry-air blower** at a doorway, a downward",
+      "  curtain of dry air that the growth will not cross and that cools the room behind it, for as long as it has fuel",
+      "  and power; **grazers** that actually eat the growth line; and paving, which is permanent for the cells it covers.",
+      "  *\"Darkness brings roots. Light brings leaves and branches. The only thing that repels them is dry heat.\"* (His",
+      "  image of the place. The built growth needs light; there is no separate night-time root engine, and none is",
+      "  promised.) The blower needs its fuel, its power and its switch, and says which one failed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The jungle wears a landed hull. [HISWORDS:2757]",
+   "sources": {
+    "HISWORDS:2757": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#4\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"biomes wear on the ship's hull already in 0.1.0\", \"question\": \"Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the wear is a living rasp that spreads on wet outside metal. A crew scrapes it off, blows dry air on it, or raises the light screen; it dies when the ship leaves the jungle, and it never stops a launch. [DESIGN:161-187]",
+   "sources": {
+    "DESIGN:161-187": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "**Wear on the hull: the jungle eats metal too.** His ruling: *\"Yes in 0.1.0. It's easy, and most of the biome",
+      "already talk about this.\"* The Greentide's own wear is in the review of 2026-10-02",
+      "(`design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28)), the hull rasp: *\"a colonial organism rasps exposed wet metal, the",
+      "landed ship as one more feeding surface; scrape it off by hand in the heat; take off and the damage flies home, the",
+      "rasp blanches and dies away from the jungle.\"* He did not choose it that day (he chose the lace). His card of",
+      "2026-11-18 asked about it by name and he answered yes.",
+      "",
+      "- *What the player sees.* A visible colony spreading on outside metal within days of landing (its look is art still to be made): on hull plate, and",
+      "  *\"on every metal building alike, so no ship special case\"*. Where it sits, the metal loses condition. Its marks",
+      "  stay after it is gone.",
+      "- *What answers it.* Scraping it off by hand, which is hot work in this air. A dry-air blower set at the hull: the",
+      "  review calls the blower *\"its natural counter\"*, and the blower burns fuel. And, for a crew that owns one, the",
+      "  ship's light screen: his shield ruling of 2026-09-02 is that it handles *\"wind, ash, vapor, bio contamination,",
+      "  spores, smoke, sand, and rain damage completely as well as repels small animals\"*. The shield holds one setting",
+      "  at a time, so the screen that keeps the rasp off is not the heavy field that would take a falling tree.",
+      "- *It ends when the ship leaves.* The rasp dies away from the jungle. The scars fly home and are repaired like any",
+      "  damage.",
+      "- *The other wears are already here.* A tree that falls on the hull damages it like anything under a fall. The",
+      "  green that closes the doors blocks them and does not eat them.",
+      "- *The approach.* The ship comes down through the steam; no source says the steam shakes or scalds a hull on the",
+      "  way in, and this design does not add it. Steam devils, which scald whatever they cross, are 0.2.0.",
+      "- *It never traps.* His ruling of 2026-09-02: the hull *\"is thick and can take a lot of damage in most situations,",
+      "  so no environment is immediately lethal\"*, and the ship *\"will advise course of action, but no more than that\"*.",
+      "- The organism's name is `UNSETTLED`: the review's working name carries the note \"Rename needed\".",
+      "",
+      "**Fuel: made here by those who live here, bought at the band's edge, and spent here faster than anywhere.** His",
+      "ruling of 2026-11-18: *\"Every biome has a fuel source, but for most its the hideously slow route of rendering biomass"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Canopy and steam hide a ship from orbit by one step each, two together. When the steam lifts, its step is lost for that time. (Cards of 2026-11-18 and 2026-11-19) [DESIGN:155-160]",
+   "sources": {
+    "DESIGN:155-160": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "**Cover from orbit: partial.** Canopy and standing steam slow the search by one step each, two together",
+      "(above). At ground level the understory does more than that, because the probe and the spotter have to see the ship. Neither makes the",
+      "Greentide a hideout: the probe still comes. This is a campaign-layer line, one entry for this biome in a list the",
+      "pursuit already reads. A clearing, which lifts the steam and leaves the canopy, takes the steam's step while it",
+      "lasts (his card of 2026-11-19: cover is what is on the tile at that moment).",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Green wood does not burn; seasoned wood does. Drying it is slow work for a settlement, and dried greenwood is what the jungle exports. Fuel from sap is settlement work too, so a crew buys it and does not make it (2026-09-07). [DESIGN:189-196]",
+   "sources": {
+    "DESIGN:189-196": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "constantly, very Jawa).\"* Two of his older rulings speak about this biome's fuel by name, and the first read had not",
+      "found them (`_freeze_rulings_2026-09-07.md`):",
+      "",
+      "> *\"The fact that people have found SO MANY ways to get fuel is still evidence of its scarcity.\"* Sap-chemfuel is",
+      "> *\"not player-tappable — a settlement-level investment.\"* (R5)",
+      "",
+      "> *\"Green wood does not burn; seasoned wood does. The Greentide's export is dried greenwood, and the drying is long,",
+      "> space-hungry and settlement-scale\"*, real, *\"but never a supply a passing player taps.\"* (R24)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two seats of the Wildsteam stand on this river, their capital among them. [DESIGN:278-283]",
+   "sources": {
+    "DESIGN:278-283": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "- **Nobody here is on the crew's side by design.** The Wildsteam hold two seats on this river in the campaign's world,",
+      "  their capital among them (his freeze ruling R10; *\"safe harbor for the player\"*, the sheet says), placed by the",
+      "  campaign layer and not by this biome. Whether they fight the Empire is `UNSETTLED`. Their faith forbids *\"cutting",
+      "  a living tree\"*, and they are *\"the only faction that plants\"*: fallen greenwood is theirs to buy, and a crew",
+      "  seen felling a living giant is something no source has ruled on. The droid enclaves at the river's salt graves",
+      "  *\"wanting only solitude\"*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-19): to fell an ordinary greatbole costs a crew nothing with the Wildsteam, and a crew does not react when one of its own is given the Frenzy on purpose. [DESIGN:495-499]",
+   "sources": {
+    "DESIGN:495-499": {
+     "file": "old-designs:design/concepts/Greentide/design.md",
+     "text": [
+      "7. **[other] Is the rooted ambusher the Greentide's?** Here, at 0.2.0. Its sitting confirms it (the design's default).",
+      "   *Delegated call.*",
+      "8. **[other] Does felling a living giant cost standing with the Wildsteam?** No: felling an ordinary greatbole costs",
+      "   nothing (the design's default). *Delegated call.*",
+      "9. **[other] Does a crew react to one of its own being given the Frenzy on purpose?** No reaction (0.2.0; the design's"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The more wood is taken from a great tree, the louder it answers. First comes the Great Shaking: fruit and grubs rain down, and what is built inside is damaged. Then the wood closes on the diggers faster than a pick can cut, and the tree heals whole. Only explosives take enough to kill it. [HARVEST:29-42]",
+   "sources": {
+    "HARVEST:29-42": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "changes hands.",
+      "",
+      "| removed | what happens | the tree afterwards |",
+      "|---|---|---|",
+      "| 0–40% | you outpace the healing. Chambers hold; sealed ones are permanent | alive, harvestable |",
+      "| **40%** | **The Great Shaking** — fruit and grubs come down; structures inside damaged | alive, harvestable |",
+      "| **60%** | **The violent healing** — it closes on you, seals chambers, crushes what stays, and **keeps going back up to 100%** | alive, fully restored |",
+      "| **70%** | **The catastrophe** — falling trunk segments crush everything within 50 cells; map permanently altered | **dead. That is it.** |",
+      "",
+      "### 🔑 The consequence nobody designed, which is the best thing in the ladder",
+      "",
+      "Past 60% the wood heals faster than a miner digs. ⇒ **A pick cannot reach 70%.** The only way to",
+      "remove wood fast enough is **explosives**, which is exactly how the owner described reaching it.",
+      "**The mechanic makes the method compulsory without a rule saying so.** ⛔ Do not add a rule"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A great tree dies as \"an ultra-violent catastrophe, with huge logs smashing down destroying everything\" in its way. It leaves for good a sunken stump crater, a field of vast fallen trunk pieces, and a hollow standing husk to build in. [HISWORDS:1123] [HARVEST:97-103]",
+   "sources": {
+    "HISWORDS:1123": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Wildsteam/WORDS:45.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"An ultra-violent catastrophe, with huge logs smashing down destroying everything in its wake. Buildings, animals, anything gets crushed by all the falling debris.\", \"subjects\": [\"factions\", \"biomes_overview\", \"biome_greentide\"], \"about\": \"a great tree dies as an ultra-violent, crushing catastrophe\", \"context\": \"He was speaking of the death of a great tree of the Wildsteam's harvest.\"}"
+     ]
+    },
+    "HARVEST:97-103": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "",
+      "**What it leaves, permanently** — owner ruling, all three together:",
+      "",
+      "1. A **sunken stump crater** where the footprint was, mineable.",
+      "2. A **field of enormous fallen trunk segments** that stay for good — cover, obstacle, slow harvest.",
+      "3. A **dead standing husk**: hollow, no healing, freely buildable inside.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sealant closes off only some areas; the rest of the tree heals, stays alive and can be harvested. \"Once dead, it's dead.\" [HISWORDS:1126]",
+   "sources": {
+    "HISWORDS:1126": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:104.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The sealant only seals SOME areas, while the rest of the tree heals and remains alive and harvestable. Once dead, it's dead.\", \"subjects\": [\"biome_greentide\"], \"about\": \"sealant closes some areas; the rest of the tree lives\", \"context\": \"He was speaking of the greatbole, the giant tree.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The toxin-sealed floor shows where the tree is safe. What is left in an unsealed room is sealed into the wood, and most of it can be mined back out. [HISWORDS:3846]",
+   "sources": {
+    "HISWORDS:3846": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T145946Z-f274\", \"at\": \"2026-12-25T14:59:46Z\", \"kind\": \"typed\", \"words\": \"The toxin-sealed floor is a good call, to denote where the tree is \\\"safe\\\" now. The torch just gets sealed in by the tree... yes, that's the right call. I thought at first the three would crush anything left within, but most things would be minable back out, so let's leave it like that.\", \"subjects\": [\"biome_greentide\"], \"about\": \"the toxin-sealed floor marks where the Greatbole is safe\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tree speaks: an ultra-deep bass that drifts. Its pitch rises as wood is cut, it turns discordant near a limit, and the harmony comes back only when the tree has healed. [HARVEST:225-240]",
+   "sources": {
+    "HARVEST:225-240": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "## 5. The song — the tree's voice is a diegetic progress bar",
+      "",
+      "Owner ruling 2026-09-23, specified precisely. 🔑 **Many plants on this world hum** — this is a property",
+      "of Ash'karr, not a quirk of one tree (see also `RM_Thalquith`, `GREENTIDE_HUMMING_GROVE_1`).",
+      "",
+      "The greatbole's own soundscape:",
+      "",
+      "1. **Baseline: an ultra-deep bass that slowly drifts.** Unique to the greatbole.",
+      "2. **Each time wood is cut, the pitch RISES.** 🔑 Physically correct as well as legible — a hollower",
+      "   resonating body genuinely rings higher, so the signal is what the object would actually do.",
+      "3. **Near a threshold: two disharmonious sounds overlap.** Consonance breaks.",
+      "4. **The harmonious blend returns only when the tree restores itself** — so the healing is audible too,",
+      "   and a player who backs off *hears* forgiveness.",
+      "5. **Near breaking: a truly unpleasant beat frequency with non-harmonious notes.**",
+      "",
+      "⇒ **This is the warning the percentage ladder could not otherwise give.** The owner accepted an"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rooms inside keep the steady temperature of deep ground, because of the water that rises through the wood. [HARVEST:275-279]",
+   "sources": {
+    "HARVEST:275-279": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "## 7. Thermal sanctuary — why anyone would live in a thing that crushes them",
+      "",
+      "**Chambers inside a greatbole hold a constant temperature: that of the deep ground.** Owner ruling",
+      "2026-09-23, with its own mechanism — *\"all the water coursing through the tree's flesh upwards\"* acts as",
+      "a permanent thermal blanket."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Now and then a fruit or two and a few grubs fall by themselves, so fruit can be had without a wound to the tree. [HARVEST:117-121]",
+   "sources": {
+    "HARVEST:117-121": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "**A random event: one or two fruits simply fall, along with a few grubs.** Owner ruling 2026-09-23.",
+      "",
+      "🔑 **This completes the economy, and it is the piece that makes the pilgrims survivable.** Without it",
+      "the *only* way to obtain fruit is to wound the tree — so any player who wants Royal Rind must commit",
+      "sacrilege (§8a). With it, the fruit has **two routes with opposite costs**:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1210] [HARVEST:141-160]",
+   "sources": {
+    "HISWORDS:1210": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/scald_steam_and_hazards_spec.md:474.w1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"To make clothing out of the Royal Rind would render you immune to heat and cold to extreme levels, yes. Neolithic, yes. Yes, deep water should burn harder. Yes, a native would need a gene, but we don't have any plans for that at this time\", \"subjects\": [\"biome_the_scald\", \"faces_hair_and_clothes\", \"creatures\", \"technology_and_arms\", \"biome_greentide\"], \"about\": \"Royal Rind clothing guards against extreme heat and cold\"}"
+     ]
+    },
+    "HARVEST:141-160": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "### 3a. Fruit steaks — ridiculously satiating",
+      "",
+      "Expedition food. ⚠️ Tune against the biome's existing *\"tremendous food abundance\"* ruling",
+      "(`GREENTIDE_RISK_REWARD_EXCHANGE_1`, binding as of 2026-09-22) — abundance is intended here, so this",
+      "is not the thing to be timid about. Obvious cuisine input.",
+      "",
+      "### 3b. Royal Rind — the gear material",
+      "",
+      "⇒ **Named `Royal Rind` by the owner**, replacing \"fruit leather\", which in English already means a",
+      "dried-fruit snack and would have fought every apparel tooltip it appeared in.",
+      "",
+      "**All three of its uses are ruled in** (owner: *\"It's all three\"*):",
+      "",
+      "1. **Protection against our own killing biomes** — the Contagion, the Scald, the Miasma. 🔑 This makes",
+      "   the jungle the gateway to the rest of the planet, which is the strongest reason to brave it, and it",
+      "   needs no expansion.",
+      "2. **A vacuum/space garment**, gated behind the expansion that supplies that mechanic. ⛔ The",
+      "   franchise-free mod's protection must not *depend* on it.",
+      "3. **One of the most valuable luxury materials on the planet.** Apparel, trade, thrones.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1127] [HARVEST:182-194]",
+   "sources": {
+    "HISWORDS:1127": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:161.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"those grubs are NASTY to deal with.\", \"subjects\": [\"biome_greentide\", \"creatures\"], \"about\": \"the greatbole grubs are nasty to deal with\", \"context\": \"He was speaking of the grubs that guard the best material of the greatbole.\"}"
+     ]
+    },
+    "HARVEST:182-194": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "**Arch-backed spiny grubs, purple — the same colour as the fruit.** They dwell high up and come down",
+      "only with a harvest. The fruit is their **one and only** food source.",
+      "",
+      "### 4a. What they do",
+      "",
+      "- **Approach and consume fallen fruit immediately.**",
+      "- **Attack anyone who comes near the fruit**, to defend it.",
+      "- **They breed fast while there is fruit to eat** — *\"tribble-like\"*, growing into an angry population",
+      "  swiftly if left unchecked.",
+      "- 🔴 **When the fruit runs out, they go Manhunter.**",
+      "- **A fixed number drops per Shaking**, regardless of history. ⇒ The drop is predictable; the",
+      "  *population* is what escalates.",
+      "- **They are a resource too**: **edible bugflesh**, and **spines that are a valuable trade good.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A seed grows only beside water, and so fast that a player can watch it climb. [HARVEST:166-171]",
+   "sources": {
+    "HARVEST:166-171": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "A seed plants **`RM_Greatbole`**, the mature fellable giant of the same species (roster row 22).",
+      "",
+      "- **Adjacent water is REQUIRED** — no water, no growth at all. ⇒ Riverbanks become strategic ground.",
+      "- **Growth is stupendously fast and visibly so** — it climbs growth stages far faster than anything",
+      "  else on the map, and the player can watch it.",
+      "- ⚠️ **UNMEASURED:** whether a plant's growth rate can read adjacent terrain at all. See §10."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Pilgrims go from one great tree to another \"to learn the wisdom each teaches in its song\". In Utinni they are the Wildsteam. Sealed rooms do not offend them; open cuts do, and near a Wildsteam village a few sit down in the cut and sing until it closes before the fury comes (card of 2026-12-28). Those who see a Great Shaking attack. [HISWORDS:1128] [HARVEST:319-340]",
+   "sources": {
+    "HISWORDS:1128": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:324.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"from one to another to learn the wisdom each teaches in its song.\", \"subjects\": [\"biome_greentide\", \"factions\"], \"about\": \"pilgrims go from tree to tree to learn their songs\", \"context\": \"He was speaking of the pilgrims who visit the greatboles.\"}"
+     ]
+    },
+    "HARVEST:319-340": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "Owner ruling 2026-09-23. **Pilgrims arrive to see the greatbole.** In the campaign they are Wildsteam;",
+      "🔴 **without the Utinni scenario they are generic pilgrims**, so this is `RM_`-tier content with a",
+      "campaign skin, not campaign-only content. (Consistent with the tier ruling that the line is IP, not",
+      "flavour.)",
+      "",
+      "**What they come for, in his words:** they revere the tree **not as a unique thing** — they travel *\"from",
+      "one to another to learn the wisdom each teaches in its song.\"*",
+      "",
+      "⇒ 🔑 **They come to LISTEN.** The song (§5) is the object of the pilgrimage, and the song is changed by",
+      "what the player did to the tree. **So the pilgrims judge the mining by its sound.** The hum stops being a",
+      "warning system and becomes the thing another faction travels across a planet to hear — which is the",
+      "single most satisfying connection in this design and it was not designed, it was noticed.",
+      "",
+      "### Their reaction is a function of how much of the tree is missing when they arrive",
+      "",
+      "And the distinction he drew is the important part:",
+      "",
+      "| what they find | how they read it |",
+      "|---|---|",
+      "| **Rooms sealed with sap** | ✅ **Does not count against the player.** A closed cut is a healed thing the tree has accepted. |",
+      "| **Mined-out areas still trying to regrow** | 🔴 **Open wounds.** They are **furious, or even enraged.** Near a Wildsteam village the wake comes first: a few of the clan sit down in the cut and sing until it has closed. Only then comes the fury (user's card, 2026-12-28: \"Sing first, then fury\"). |",
+      "| **Witnessing a Great Shaking** | 🔴 **They attack outright.** |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To the Wildsteam, to kill a great tree is the worst thing a crew can do. To plant one is the atonement. [HARVEST:299-306]",
+   "sources": {
+    "HARVEST:299-306": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+     "text": [
+      "verbatim, \"cutting a living tree.\"** They are *\"the only faction that plants.\"*",
+      "",
+      "⇒ 🔴 **The 70% catastrophe is not a diplomatic inconvenience. It is the worst act available to a player",
+      "in their eyes**, and it needs no new fiction to justify — their religion already forbids it.",
+      "",
+      "⇒ ✅ **And the seed is the atonement — owner ruling 2026-09-23, a real diplomatic route.** Planting a",
+      "greatbole raises Wildsteam standing; a grown one raises it more. Planting is their own sacrament,",
+      "performed by an outsider."
      ]
     }
    }
