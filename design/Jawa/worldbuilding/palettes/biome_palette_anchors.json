@@ -187,9 +187,9 @@
    "accent": "#eaac27",
    "accentLabel": "mineral-ochre runoff band (owner reference)",
    "accentDerivation": "owner-reference",
-   "sheet": "design/concepts/Cauldron/rewrite_choices.md (old Cauldron sheet; deleted 2026-11-28) §9",
+   "sheet": "design/truestore/biome_cauldron.md",
    "derivedFrom": [
-    "§9: “wet black and slate ground · bone-pale trunks streaked with grey metal tears”",
+    "wet black and slate ground · dark and brown trunks streaked with grey metal tears",
     "OWNER (2026-09-10): “Artistic reference for Poison Forest. Rainbow springs due to minerals and chemistry, not vulcanism.”"
    ],
    "sampledFrom": [

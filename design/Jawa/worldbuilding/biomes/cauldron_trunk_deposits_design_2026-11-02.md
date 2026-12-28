@@ -7,9 +7,10 @@ Status: DESIGN. Built by `CAULDRON_TRUNK_DEPOSITS_BUILD_SWEAT_SHOWS`; the flecks
 
 ## 1. The gap
 
-The biome sheet (`design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) §1): *"The trunks are pale and slick and
+The place (`design/truestore/biome_cauldron.md`): the trees live on the metal-rich gas of the vents and push the
+metal, light and ordinary metal, out into their own bark. The trunks keep their own dark and brown colour and
 weep a grey metallic sweat that hardens into scabs and crystal fans, so an old trunk is part tree, part
-slag heap."* The GPT review (T091-T092, both kept) found that coat weakly shown and asked for deposits on
+slag heap. The GPT review (T091-T092, both kept) found that coat weakly shown and asked for deposits on
 the EXISTING trees or the growth around them, not one more mineral plant.
 
 What the game draws today (measured 2026-11-02 against `src/RimMandrake/Cauldron`):
@@ -17,12 +18,11 @@ What the game draws today (measured 2026-11-02 against `src/RimMandrake/Cauldron
 - T091-T092 are `RM_TwistingThornwood`, the Cauldron's only tree (`RM_TreeMartyr` is cut). Its graphic is
   `Graphic_Random` over ONE texture, `Textures/Things/Plant/RM_TwistingThornwood/TwistingThornwood_a.png`
   (256×256): a dark corkscrew trunk with grey thorns. It has no scab and no crystal painted on it.
-- The only deposit visual is the assay-flecks overlay (spec V3 in
-  `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron page cauldron enrichment audio visuals spec of 2026-10-02; deleted 2026-11-28)): class `RM_AssayFlecks` in
+- The only deposit visual is the assay-flecks overlay: class `RM_AssayFlecks` in
   `Source/RM_CauldronDewfallVisuals.cs`, a postfix on `Plant.Print`, driven by `RM_AssayFlecksExtension`
   and the tree's assay grade (`RM_CompMetalYield.GradeFraction`). A tree below a third of its lode shows
   nothing, so young and average trees never show the coat.
-- The overlay art misses its own spec. V3 asked for glints and scab-plates "weighted to the lower trunk ...
+- The overlay art misses what it was asked to be: glints and scab-plates "weighted to the lower trunk ...
   trunk-centred" in silver-grey, bronze and blue-violet. `Flecks_Light.png` and `Flecks_Heavy.png` are
   loose nuggets spread over the whole canvas, Heavy mostly gold and orange. Measured by §5's instrument:
   **about 31 % of each overlay's pixels lie outside the tree's silhouette (dilated 9 px)**, so they hang
@@ -35,9 +35,9 @@ It is not a plant, not a building and not a new def.
 
 - **What it shows.** Grey metallic sweat dried into scabs along the bark splits and the lower trunk
   (wet silver-grey sheen, darker slag edges), plus **crystal fans**: flat, flared fans of 3-6 pale
-  translucent blades, the sheet's "bruised blue" (§9 palette), rooted at branch forks and in the
+  translucent blades, bruised blue, rooted at branch forks and in the
   corkscrew's grooves. No green, no gold.
-- **Age, not assay.** The sheet ties the coat to age ("an old trunk is part tree, part slag heap"), and
+- **Age, not assay.** The place ties the coat to age (an old trunk is part tree, part slag heap), and
   the review asks for a forest-wide look. The coat is keyed to the tree's own life, not to its metal:
   - `Growth < 0.5`: no coat (a sapling has not sweated yet).
   - mature (`Growth >= 0.5`, `Age < 0.5 × LifespanTicks`): **Scab** overlay, scabs in the splits and two
@@ -47,7 +47,7 @@ It is not a plant, not a building and not a new def.
   The thresholds are extension fields (`scabFromGrowth`, `slagFromAgeFraction`), not constants.
 - **The flecks stay, on top.** Assay flecks keep their meaning (where the metal is rich) and draw one
   altitude step above the coat; the coat is the forest's look, the flecks the prospector's hint.
-  Their art is redrawn to the same registration bar (§5), on spec V3's palette.
+  Their art is redrawn to the same registration bar (§5), in silver-grey, bronze and blue-violet.
 - **The kept tree is not replaced.** The thornwood is an owner favourite ("owner favourite, keep",
   `rosters/cauldron.json`). The coat is a separate additive texture, so the base art stays untouched
   and the coat can be switched off: no delegation-policy §2 art call is raised.
@@ -96,7 +96,7 @@ Two 256×256 RGBA overlays at `Textures/Things/Plant/RM_TrunkDeposits/Deposits_S
   trunk by construction, because the tree has exactly one texture.
 - Painterly vanilla RimWorld style, readable at play zoom: scabs as a few broad plates, fans as clear
   flared shapes, not noise. Palette: silver-grey and slag-dark scab, pale bruised-blue glass.
-- Judged by the art-eval pipeline (`rimworld-art-evaluation`) against this brief and the sheet before
+- Judged by the art-eval pipeline (`rimworld-art-evaluation`) against this brief before
   install; installed through the art ledger only.
 
 ## 5. Acceptance

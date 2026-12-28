@@ -389,14 +389,14 @@
  "RM_Cauldron": {
   "face_key": "Cauldron",
   "mod": "RimMandrake/Cauldron",
-  "sheet": "design/concepts/Cauldron/design.md (line 42): A low, wet-black forest standing in permanent dusk over ground that breathes'; :96 'The soil is black and slate, ringed with mineral stain. The trunks are bone-pale and streaked with grey metal tears'; :135 'sulphur-yellow tsevrix'; :97 'Nothing is green",
+  "sheet": "design/truestore/biome_cauldron.md (The place; What lives here): a low, wet-black forest in permanent dusk over ground that breathes; dark and brown trunks that push light metal out into their bark, and the gold tree; the sulphur-yellow tsevrix; no plant is green, but four flare green in dewfall",
   "forms": [
-   "low wet-black forest of weeping trunks, bone-pale with grey metal tears (design/concepts/Cauldron/design.md:42,96)",
-   "gas vents puffing visibly like breathing, with visible flammable cloud (design.md:96,128)",
+   "low wet-black forest of weeping trunks, dark and brown with grey metal tears (design/truestore/biome_cauldron.md)",
+   "gas vents puffing visibly like breathing, with visible flammable cloud (design/truestore/biome_cauldron.md)",
    "trunks weeping metallic sweat hardened to scabs and crystal fans (src/RimMandrake/Cauldron/Defs/BiomeDefs/RM_Cauldron.xml description)",
-   "sulphur-yellow tsevrix: 'a spill of wet lanterns that give no light' (design.md:135)",
-   "mineral pools (design.md:96-97)",
-   "vexxiss: 'a hill of slag that moves' (design.md:151)"
+   "sulphur-yellow tsevrix, that gives no light (design/truestore/biome_cauldron.md)",
+   "mineral pools (design/truestore/biome_cauldron.md)",
+   "vexxiss: a hill of slag that moves (design/truestore/biome_cauldron.md)"
   ],
   "grid": 2,
   "face": {

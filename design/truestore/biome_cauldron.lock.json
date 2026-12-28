@@ -1,12 +1,25 @@
 {
  "page": "biome_cauldron.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T22:34:21Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md"
+   ]
+  },
+  {
+   "at": "2026-12-28T22:39:35Z",
+   "changed": [
+    "design/RimMandrake/biome_rulings.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and life twists under the load… including you.\" [DESIGN:37-38]",
    "sources": {
     "DESIGN:37-38": {
-     "file": "design/concepts/Cauldron/design.md",
+     "file": "old-designs:design/concepts/Cauldron/design.md",
      "text": [
       "> *\"The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and",
       "> life twists under the load… including you.\"* (owner, typed 2026-10-20)"
@@ -43,7 +56,7 @@
    }
   },
   {
-   "statement": "OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. [OFF:108-109] [RULINGS:158]",
+   "statement": "OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. PROPOSED: the crystal gives a light metal in its place. [OFF:108-109] [RULINGS:158] [CHANGES:7]",
    "sources": {
     "OFF:108-109": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -56,6 +69,23 @@
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
+     ]
+    },
+    "CHANGES:7": {
+     "file": "/home/mandrake/hansolo/concepts/Cauldron/POISON_CHANGES.md",
+     "text": [
+      "1. **Ossrith crystal gives uranium.** `Defs/ThingDefs_Races/RM_Radyak.xml:215-271` (the crystal, \"to get uranium\", the recipe that gives 15 uranium, and a tinted copy of the game's uranium picture) and `Languages/English/Keyed/RM_Cauldron_Pane.xml:130`; bar 13 in `BARS.md`. PROPOSED: the crystal gives **10 plasteel**, which is worth the same in silver as 15 uranium and is the game's light metal. The animal's text already fits: \"the metal in the plants it eats comes out there\". The picture needs its own art, already owed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN (no word of his settles it): whether the metal that a crew breathes in here leaves the body by itself. In the newest build (0.7.4) it never does, and only a purge with glitterworld medicine takes it out. PROPOSED: here it fades in clean air, and the load that never leaves belongs to the Wastes. [ANSWERS:19]",
+   "sources": {
+    "ANSWERS:19": {
+     "file": "/home/mandrake/hansolo/concepts/Cauldron/ANSWERS.md",
+     "text": [
+      "- **Does metal that a crew breathes here leave the body by itself?** The built mod keeps it for ever, until glitterworld medicine purges it, because of his words on heavy metal. The metals here are light now. My pick: here the load fades over about ten days in clean air; the load that never leaves belongs to the Wastes. Default until he says: as built."
      ]
     }
    }
@@ -111,24 +141,25 @@
    }
   },
   {
-   "statement": "Its pools are poison in the terminator band; older pages call it the poison forest. [RULES:33]",
+   "statement": "Its pools are poison. It lies in the terminator band, the ring of the planet between day and night. [RULES:33]",
    "sources": {
     "RULES:33": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
-      "- **`RM_Cauldron`'s design is `design/concepts/Cauldron/design.md`** (toxic pools in the terminator band; key in `_freeze_matrix.csv`: `poison_forest`)."
+      "- **What is true of `RM_Cauldron` is in `design/truestore/biome_cauldron.md`** (toxic pools in the terminator band; key in `_freeze_matrix.csv`: `poison_forest`)."
      ]
     }
    }
   },
   {
-   "statement": "Acid disfigures, and harms the organs of sense for good. [WORDS:8-9]",
+   "statement": "Acid disfigures, and harms the organs of sense for good. [WORDS:12-14]",
    "sources": {
-    "WORDS:8-9": {
+    "WORDS:12-14": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
      "text": [
       "- 2026-11-10, on the load and the scars (`design.md`): \"heavy metal poisoning requires advanced medicine to",
-      "  purge, never on its own. Acid disfigures and harms sensory organs permanently.\""
+      "  purge, never on its own. Acid disfigures and harms sensory organs permanently.\" (Since 2026-12-28 heavy metal is the",
+      "  Wastes': the first sentence describes a load that a crew gets there. The second stays here.)"
      ]
     }
    }
@@ -137,7 +168,7 @@
    "statement": "A gas fire is dramatic, and blows items back like an explosion. [DESIGN:58-59]",
    "sources": {
     "DESIGN:58-59": {
-     "file": "design/concepts/Cauldron/design.md",
+     "file": "old-designs:design/concepts/Cauldron/design.md",
      "text": [
       "purge, never on its own. Acid disfigures and harms sensory organs permanently.\"* And what a gas fire is: *\"absolutely",
       "it should be dramatic and should blow back items like an explosion.\"* The load a crew member takes here leaves with"
@@ -157,9 +188,9 @@
    }
   },
   {
-   "statement": "A sealed suit protects. [WORDS:15]",
+   "statement": "A sealed suit protects. [WORDS:20]",
    "sources": {
-    "WORDS:15": {
+    "WORDS:20": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
      "text": [
       "- undated there, on sealed suits (`design.md`): \"Environmental/vacsuits will protect the players of course\""
@@ -168,13 +199,21 @@
    }
   },
   {
-   "statement": "Imperial raiders take slow, constant damage from the acid air when they raid a crew here. [WORDS:16-17]",
+   "statement": "Imperial raiders take slow, constant damage from the acid air when they raid a crew here. PROPOSED: only a unit that is plainly a sealed machine is spared. [WORDS:21-22] [DESIGN:405-407]",
    "sources": {
-    "WORDS:16-17": {
+    "WORDS:21-22": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
      "text": [
       "- 2026-10-09, on the air (`design.md`): \"raids from the empire suffer constant slow damage from that ambient",
       "  acidity when they raid the players there.\""
+     ]
+    },
+    "DESIGN:405-407": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "2. **Imperial armour and the acid air.** *His ruling:* his typed words of 2026-10-09: raids from the Empire *\"suffer",
+      "   constant slow damage from that ambient acidity\"*. His sentence wins: raiders burn whatever they wear, unless a unit",
+      "   is plainly a sealed machine."
      ]
     }
    }
@@ -191,9 +230,9 @@
    }
   },
   {
-   "statement": "The suush floats through the Cauldron and feeds on the strange chemistry of its air. It bursts when shot. It is disturbing and beautiful, docile, tamable and bizarre. [WORDS:12-14]",
+   "statement": "The suush floats through the Cauldron and feeds on the strange chemistry of its air. It bursts when shot. It is disturbing and beautiful, docile, tamable and bizarre. [WORDS:17-19]",
    "sources": {
-    "WORDS:12-14": {
+    "WORDS:17-19": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
      "text": [
       "- 2026-09-26, on the suush (`design.md`): \"floats around the Cauldron feasting on the strange chemistry of its",
@@ -215,9 +254,9 @@
    }
   },
   {
-   "statement": "The slick's burning slime trail belongs here; it came from the Lantern Deeps. [WORDS:10-11] [OFF:107]",
+   "statement": "The slick's burning slime trail belongs here; it came from the Lantern Deeps. [WORDS:15-16] [OFF:107]",
    "sources": {
-    "WORDS:10-11": {
+    "WORDS:15-16": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
      "text": [
       "- 2026-12-22, on the trail (`design/RimMandrake/biome_switch_off_2026-12-22.md`): \"Move Burning slime trail",
@@ -233,7 +272,7 @@
    }
   },
   {
-   "statement": "Its vents are chemistry, not heat: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]",
+   "statement": "Its vents are chemistry: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]",
    "sources": {
     "FREEZE:296-300": {
      "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
@@ -265,10 +304,10 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react: it is chemistry, not heat, and there is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]",
+   "statement": "PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react. There is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]",
    "sources": {
     "DESIGN:42-48": {
-     "file": "design/concepts/Cauldron/design.md",
+     "file": "old-designs:design/concepts/Cauldron/design.md",
      "text": [
       "*\"A low, wet-black forest standing in permanent dusk over ground that breathes.\"* The terminator is where the",
       "dayside's scorched crust meets the nightside's hoarded volatiles, and where they touch they react. There is no",
@@ -277,6 +316,203 @@
       "their own bark: *\"The poison is not a weapon. It is metabolic waste, and the tree is slowly plating itself in its",
       "own tailings.\"* An old trunk is *\"part tree, part slag heap.\"* Everything alive is *\"either sealed or poisoned. There is no third strategy.\"* The pools look like water",
       "and are not."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): The light never changes and casts no shadow. It is a little brighter toward the star, and that is the only sign of where the sun is. [DESIGN:94-96]",
+   "sources": {
+    "DESIGN:94-96": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "On the ground the light *\"never changes and never comes from anywhere\"*: no shadows, no noon, a dawn that will not",
+      "resolve. *\"Your eyes never adapt because there is nothing to adapt to.\"* It is faintly brighter toward the star,",
+      "*\"the only way the player can tell which way the sun is.\"* The soil is black and slate, ringed with mineral stain. The trunks are bone-pale and streaked with grey"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): No water here can be drunk. A crew lives on the water of its ship until a still makes drinking water out of bad water. [DESIGN:122-123] [DESIGN:140-142]",
+   "sources": {
+    "DESIGN:122-123": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **The water problem.** Nothing here can be drunk. *\"The one thing this wet-looking place cannot give you is a",
+      "  drink.\"* The crew is on ship's water until it has a filter running."
+     ]
+    },
+    "DESIGN:140-142": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **Cap and boil.** A gas-tap scaffold on a vent stops that vent's leak and banks condensate: *\"a scavenger's",
+      "  answer to a hole in the world that breathes fire: a clamped scaffold of salvage steel.\"* An ordinary fueled still",
+      "  boils the condensate down to saleable reagent, and the same still makes drinking water of bad water. This is the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): When the breath of the vents falters, the small native animals near them go still. [DESIGN:124-127]",
+   "sources": {
+    "DESIGN:124-127": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **The falter.** Before a bloom the vents' breathing visibly drops off, a message says so, and the small native",
+      "  animals near them go still. From that moment there is about an in-game hour (his choice, recorded in the",
+      "  locked sheet's falter leaf) before the air loads everything outdoors with metal. *\"When the eskith stop answering",
+      "  each other, the old hands are already walking for the roof.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): Gas from an open vent pools, and it drifts on a wind that changes its heading by the day. Fire runs through all the gas that touches, over water too, and it throws loose goods. A gap with no gas, or a sealed wall, stops it. The dry storms overhead can light it. [DESIGN:128-132]",
+   "sources": {
+    "DESIGN:128-132": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **The gas.** An uncapped vent leaks a visible, flammable cloud that pools and drifts. One spark and it carries",
+      "  fire along every connected patch of gas, over water as easily as ground, with toxic smoke and blasts that throw",
+      "  loose goods. A gap with no gas in it, or a sealed wall, stops it; a pond does not. The cloud rides the wind, on a",
+      "  heading that changes by the day, so the crew can see which way it will go. The dry storms overhead are real",
+      "  lightning, and lightning is a spark."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): The four weathers of the place are the scatter-dusk, the vent bloom, the vapour bank (chemical fog from the vents) and the dewfall. [DESIGN:332]",
+   "sources": {
+    "DESIGN:332": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- The land: the four ruled weathers (scatter-dusk, vent bloom, vapour bank, dewfall), dark soils, hazardous pools"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): Cover from the search in orbit is one step, from the sky, and a second step while a vapour bank stands. `the_ship.md` has the rule. [DESIGN:70-75]",
+   "sources": {
+    "DESIGN:70-75": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "**Cover from orbit here: partial, from the sky.** The Cauldron has no canopy (*\"each trunk carries a crown of fine",
+      "chemical fronds\"*) and its dusk is light, not dark. What it has is his own first sentence, a sky that *\"roils with",
+      "eternal anger\"*, and the vapour bank, chemical fog off the vents. By the card of 2026-11-18 the sky is worth one",
+      "step: the search here runs one visibility band quieter than on open sand. By his card of 2026-11-19 kinds of cover",
+      "add up and cover is what is on the tile at that moment, so the vapour bank adds a second step while it stands. It is owed work; the pursuit's built list of",
+      "slowed biomes holds the Abyss alone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): Nobody lives here, but somebody works here: moisture farmers come to cap vents, and they bring their own water. [DESIGN:210-215]",
+   "sources": {
+    "DESIGN:210-215": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **Nobody lives here, but somebody works here.** *\"Whoever came before came for the metal and the gas, and had to",
+      "  bring their own water.\"* The item descriptions name the Farmers five times: they cap vents (*\"The Farmers cap",
+      "  them. The forest keeps making more\"*) and build small shrines to the river god. No source gives them a",
+      "  settlement or a trader on the ground, so none is promised; a Farmer work party met at a wellhead would be new",
+      "  content. Nothing here hates the Empire in particular; the vexxiss hates fire, and the Empire brings a great deal",
+      "  of it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Oomo dislikes the place, but he does not refuse to go there (no date). [HISWORDS:167]",
+   "sources": {
+    "HISWORDS:167": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/CAULDRON_MECHANICS_BUILD_1.md:55.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Oomo will dislike it but not refuse to go.\", \"subjects\": [\"nine_gods\", \"biome_cauldron\"], \"about\": \"Oomo dislikes the Cauldron but will go\", \"context\": \"He was speaking of the god Oomo and the Cauldron.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): The vexxiss is a hill of slag that moves, eyeless and slow. It drinks a vent quiet for days, and then the vent recovers. It hates fire: it comes for whoever lit one, and it beats the fire out. [DESIGN:147-150]",
+   "sources": {
+    "DESIGN:147-150": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **The giant has opinions.** The vexxiss is *\"a hill of slag that moves\"*, eyeless and slow. It drinks vents dry",
+      "  for a while, pries ordinary taps off the ones it wants, and *\"hates fire the way a lung hates smoke\"*: it comes",
+      "  for whoever lit one and beats the fire out. A vent it has drunk stays quiet for days and then visibly recovers.",
+      "  Tame, it can be sheared for vexxith, plate that acid and heat do nothing to; only a living one gives it (*\"a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): Vexxith, which acid and heat do not harm, is sheared from a living tame vexxiss; the plates of a dead one crumble. It also lines the hull of a ship against the acid air. [DESIGN:150-151] [DESIGN:254-257]",
+   "sources": {
+    "DESIGN:150-151": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "  Tame, it can be sheared for vexxith, plate that acid and heat do nothing to; only a living one gives it (*\"a",
+      "  kill wastes the lode... a corpse's plates crumble\"*), which is the whole reason not to shoot the fire marshal."
+     ]
+    },
+    "DESIGN:254-257": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "  Forge shares the service. The armour answers are his: vexxith parts take none, and the biome's deck part, the",
+      "  hull liner rig, *\"glazes the whole ship's skin against acid, from ground vexxith plate\"*",
+      "  (`BIOME_SHIP_CONTRIBUTIONS_1`). So the hull's answer runs through the living giant.",
+      "- **How it sits with the shield frame.** The shared frame is `src/RimUtinni/ShipShields/` (his shield rulings of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): The sulphur-yellow tsevrix, roasted, is the only safe plant food, and selvix is the medicine herb of the place. Xithess crowns and sessarix resin make fuel, but slowly: this is not one of the rich sources of fuel. [DESIGN:133-136] [DESIGN:237-239]",
+   "sources": {
+    "DESIGN:133-136": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **Food that bites back.** Every animal's meat is toxic and prized; the sulphur-yellow tsevrix (*\"a spill of wet",
+      "  lanterns that give no light\"*) roasts into something safe, *\"the only plant food in a biome whose meat is all",
+      "  poison\"*, and *\"only to a camp with a fire\"*; selvix is the local medicine herb. None of it is a larder, and the",
+      "  one meal needs the one thing the giant punishes."
+     ]
+    },
+    "DESIGN:237-239": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **Fuel:** the slow route, and buying elsewhere (his fuel answer of 2026-11-19: the Cauldron is not one of the",
+      "  richer sources). Xithess crowns and sessarix resin are biomass for the slow route. Nobody on the ground sells",
+      "  fuel. The richer reading is kept in the 0.2.0 list as text."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): Rhossak keep to the grove to which they are bound, and the galls that some of them carry can be eaten. [DESIGN:152-153]",
+   "sources": {
+    "DESIGN:152-153": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **Bound herds.** Rhossak keep to the grove they are bound to and read as bound; the galled ones carry edible",
+      "  galls."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): Seven fast animals from outside live here, the ripper hound among them, and they are what chases a crew. [DESIGN:206-207]",
+   "sources": {
+    "DESIGN:206-207": {
+     "file": "old-designs:design/concepts/Cauldron/design.md",
+     "text": [
+      "- **The fast imports.** Seven outside animals were wired in on his word (*\"Wire and keep\"*, 2026-09-28), the ripper",
+      "  hound among them, against the sheet's own *\"nothing fast\"*. They are the things that chase."
      ]
     }
    }
@@ -307,14 +543,14 @@
    "statement": "PROPOSED (the design): reagent from condensate, which other people pay for; toxic prized meat; vexxith, of which everything made outlasts its smith; and the load of metal in whoever was careless. [DESIGN:235-236] [DESIGN:240-242]",
    "sources": {
     "DESIGN:235-236": {
-     "file": "design/concepts/Cauldron/design.md",
+     "file": "old-designs:design/concepts/Cauldron/design.md",
      "text": [
       "- **Reagent** from condensate, the thing this stop makes that other people pay for. With it the crew buys what it",
       "  cannot make: medicine first."
      ]
     },
     "DESIGN:240-242": {
-     "file": "design/concepts/Cauldron/design.md",
+     "file": "old-designs:design/concepts/Cauldron/design.md",
      "text": [
       "- **Toxic prized meat,** *\"the things a cook brags about surviving.\"*",
       "- **Vexxith,** *\"everything made from it outlives the argument, the forge, and the smith.\"*",

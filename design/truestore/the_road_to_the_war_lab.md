@@ -121,6 +121,6 @@ Every question card on this road that was put to him on 2026-12-26 has an answer
 | LAKES | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |
 | CHILL | `design/concepts/TerminalBiomes/TheChill_design.md` |
-| OLDWASTES | `design/concepts/Wastes/old_text_carried_2026-11-28.md` |
+| OLDWASTES | `old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md` |
 | KERNEL | `src/RimUtinni/WasteRun/Source/WasteRunKernel.cs` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

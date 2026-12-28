@@ -107,7 +107,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | BESTIARYANSWERS | `/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md` |
 | WATCHERSANSWERS | `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` |
 | RECOG | `design/Jawa/worldbuilding/creature_recognizability_rule.md` |
-| STILLCAST | `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` |
+| STILLCAST | `old-designs:design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` |
 | BELOW | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md` |
 | KILL | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Kill.md` |
 | BESTIARYDIGEST | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST.md` |

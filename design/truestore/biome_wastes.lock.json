@@ -1,12 +1,20 @@
 {
  "page": "biome_wastes.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T22:34:21Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
+    "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"Where rivers come to die and nothing ever leaves: salt, ash and fallout pile up forever. The land is the monster, and the creatures are its victims.\" [DESIGN:38-39]",
    "sources": {
     "DESIGN:38-39": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "> *\"Where rivers come to die and nothing ever leaves: salt, ash and fallout pile up forever. The land is the",
       "> monster, and the creatures are its victims.\"* (owner, picked by card, 2026-10-20: the experience line)"
@@ -148,7 +156,7 @@
    }
   },
   {
-   "statement": "OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 (\"radiation AND pollution\"), now that this pollution is the mark of the Warscar. [WORDS:8] [RULINGS:158]",
+   "statement": "OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 (\"radiation AND pollution\"), now that this pollution is the mark of the Warscar. The builders keep it as the machinery until he answers. [WORDS:8] [WASTESANSWERS:21]",
    "sources": {
     "WORDS:8": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
@@ -156,10 +164,10 @@
       "- 2026-09-28, on the poison (design): \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\""
      ]
     },
-    "RULINGS:158": {
-     "file": "design/RimMandrake/biome_rulings.md",
+    "WASTESANSWERS:21": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
      "text": [
-      "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
+      "- May the game's pollution grid stay the machinery under the radiation? He said on Sept 28 2026 \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\"; on Dec 28 he gave \"classic \"Rimworld pollution mechanics.\"\" to the Warscar. Default until he says: yes, with other words, other colours and radiation burns on top."
      ]
     }
    }
@@ -176,8 +184,8 @@
     "CAULDRONWORDS:8-9": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
      "text": [
-      "- 2026-11-10, on the load and the scars (`design.md`): \"heavy metal poisoning requires advanced medicine to",
-      "  purge, never on its own. Acid disfigures and harms sensory organs permanently.\""
+      "- **2026-12-28, 1:45 PM PST, which poison this place owns (newest; whole in `ANSWERS.md`):** \"Cauldron is a natural",
+      "  boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients,"
      ]
     }
    }
@@ -194,8 +202,14 @@
    }
   },
   {
-   "statement": "No snow falls here, and rain only as \"rare rain\": one of the ways by which the poisons came. OPEN: whether a player ever sees rain here. [RULINGS:158]",
+   "statement": "No snow falls here (his words of 2026-10-17: \"No precipitation\"), and rain only as \"rare rain\": one of the ways by which the poisons came. OPEN: whether a player ever sees rain here. [HISWORDS:1836] [RULINGS:158]",
    "sources": {
+    "HISWORDS:1836": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792208116047391807:ownerSaid\", \"at\": \"2026-10-17T03:35:16Z\", \"kind\": \"ledger\", \"words\": \"Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation\", \"subjects\": [\"weather_and_moving_sand\", \"biome_the_sump\", \"biome_wastes\"], \"about\": \"no snow or rain in Sump, Wasteland and Flooded Canyon\", \"ticket\": \"EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS\"}"
+     ]
+    },
     "RULINGS:158": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
@@ -353,7 +367,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): basins where dying rivers dry to salt and brine; the land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]",
    "sources": {
     "DESIGN:32-36": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "The planet's drain. *\"A wasteland is anywhere the planet drains to and nothing drains from\"*: the basins where",
       "dying rivers evaporate to salt and brine, the dark shoulder where the sky's soot falls and no rain will ever wash",
@@ -363,7 +377,7 @@
      ]
     },
     "DESIGN:41-43": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "It is the gentlest-looking deadly place on Ash'karr. The sheet: *\"the land itself is the only danger, and there is",
       "almost nothing alive to fear. You can sleep here without a watch. The ground will still be killing you while you",
@@ -371,11 +385,693 @@
      ]
     },
     "DESIGN:52-54": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "**Seen from the ship, the Wastes is three stops with one name.** By ruling it is one biome that varies only by",
       "where the tile sits: the **warm basins** (blinding salt-white under a low sun), the **margin**, and the **dark",
       "scour** (cold, high, lit only by the stormwall's glow on one horizon). Which one the crew lands in decides what the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No animal here hunts people, and nothing raids or grows over a camp: the headline danger is always the land. [DESIGN:302] [DESIGN:318-319] [DESIGN:344]",
+   "sources": {
+    "DESIGN:302": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **Nothing here will help either side.** No animal in the Wastes hunts people; the sheet bans it."
+     ]
+    },
+    "DESIGN:318-319": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **Nobody attacks.** *\"The wildlife is never the biome's headline threat.\"* The scabspinner hunts scumrats and",
+      "  flees people; a gristleswarm pack fights back as one if one is hurt; a gravelgut *\"hits like a wall if"
+     ]
+    },
+    "DESIGN:344": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- Nothing here hunts, raids or grows over anything. *\"You can sleep here without a watch.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its beasts have plain, ugly, tough names, and are survivors and not sufferers. Each one shows on its body what it lives on. [CAST:4-9] [CHOICES:262-263]",
+   "sources": {
+    "CAST:4-9": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "(recorded on that item's ledger, 2026-09-27/28): the Wasteland's donor cast gets FULL",
+      "RM_ replacement — new defs, names, art, no patches. Register: **\"ugly warty life that",
+      "was already tough enough to survive the waste products… creatures that already ate",
+      "the waste of other beings, survived extreme environments.\"** SURVIVORS, not",
+      "sufferers — English ugly-tough names, never invented-exotic, never Star Wars. The",
+      "name map below is OWNER-ACCEPTED VERBATIM (\"Full accept\"); no defName collisions"
+     ]
+    },
+    "CHOICES:262-263": {
+     "file": "old-designs:design/concepts/Wastes/rewrite_choices.md",
+     "text": [
+      "| Survivors, not sufferers: \"ugly warty life that was already tough enough...\" | sheet amendment (1), cast bible | kept, quoted | | |",
+      "| English ugly-tough names, never invented-exotic, never Star Wars | sheet amendment (1) | kept | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The many small ones: the scumslider, a fat bald rat of the dump; the slagmole, which digs through glassy crust and takes revenge if it is dug out; the scabspinner, whose webs are half silk and half scab; the boilhide, a herd beast that walls poison off in boils; the gristleswarm; and the gravelgut, a low armoured slab that eats gravel. [CAST:70-158] [DESIGN:200-210]",
+   "sources": {
+    "CAST:70-158": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "### Scumrat (port of GR_ParagonRat, commonality 0.7)",
+      "",
+      "- **Hook:** the rat that made the dump its estate — fat on what nothing else will",
+      "  touch, bald in patches, wart-knuckled, and doing fine.",
+      "- **Class:** wretched many. **Stats sketch:** bodySize ~0.35, omnivore/carrion",
+      "  (OmnivoreRoughAnimal-family food type — an everything-eater), speed brisk",
+      "  (~4.4). Breeds fast; the biome's baseline meat animal.",
+      "- **Marked by:** hairless wart-clustered hide over the shoulders, salt-stained",
+      "  muzzle, mineral staining down the flanks.",
+      "- **Danger frame:** none beyond a cornered bite. Never a threat headline.",
+      "",
+      "### Slagmole (port of GR_Molebear, commonality 0.4)",
+      "",
+      "- **Hook:** a barrel of muscle that digs through vitrified crust like frost — its",
+      "  claws are worn glassy and its hide is set with embedded grit it never sheds.",
+      "- **Class:** wretched many (heavy end). **Stats sketch:** bodySize ~1.6, herbivore/",
+      "  root-feeder (digs vault-root and buried growth), slow (~3.0), high armor-blunt",
+      "  from the grit hide. Tameable pack-digger flavor text, no mechanic owed.",
+      "- **Marked by:** slag-grit embedded along the back like a cobbled road; one milky",
+      "  eye is common.",
+      "- **Danger frame:** defensive only; revenge-prone if dug out.",
+      "",
+      "### Scabspinner (port of GR_Spidercat, commonality 0.4)",
+      "",
+      "- **Hook:** a patchy-furred ambusher whose webs are half silk, half scab — it",
+      "  spins over its own sores and over its burrow mouth alike, and both hold.",
+      "- **Class:** wretched many (the closest thing to a predator, kept small).",
+      "  **Stats sketch:** bodySize ~0.75, carnivore of scumrats and middenbeetles only",
+      "  (predator of the small cast, never man-hunting), speed ~4.0.",
+      "- **Marked by:** crusted spinnerets, fur missing in mange-map patches, scabbed",
+      "  joints it re-silks daily.",
+      "- **Danger frame:** hunts the small cast; flees pawns. Never the biome's threat.",
+      "",
+      "### Boilhide (port of Toxalope — vanilla Biotech row dropped, commonality 0.4)",
+      "",
+      "- **Hook:** the grazing herd animal whose hide is a landscape of sealed boils —",
+      "  each one a pocket where its body walled poison off and moved on.",
+      "- **Class:** wretched many (herd). **Stats sketch:** bodySize ~0.7, herbivore",
+      "  (grazes the toxic flora rows freely — scumgrass, boilbulb), speed quick (~4.6,",
+      "  it is still an antelope-shape under the warts). Leather: \"boilhide\" — ugly,",
+      "  cheap, tox-resistant flavor.",
+      "- **Marked by:** the boil-field hide, antlers fused into a single mineral-crusted",
+      "  club.",
+      "- **Danger frame:** none; it runs.",
+      "",
+      "### Middenbeetle (port of GR_Beetlefleet, commonality 0.7)",
+      "",
+      "- **Hook:** a fist-sized beetle that files across the flats in caravan lines,",
+      "  hauling scraps of everything back to middens it defends from nobody.",
+      "- **Class:** wretched many (detritivore). **Stats sketch:** bodySize ~0.2,",
+      "  detritivore/carrion, speed ~3.8, travels in loose lines (herd animal flag).",
+      "- **Marked by:** carapace pitted like struck flint, salt rime at every seam.",
+      "- **Danger frame:** none. Swarms a carcass, never a colonist.",
+      "",
+      "### Gristleswarm (port of VFEI2_Swarmling, commonality 0.6)",
+      "",
+      "- **Hook:** a knee-high scuttler of gristle and plate that lives in rot-slow",
+      "  country by eating what cannot rot — sinew, hide, bone-rind — and thriving on it.",
+      "- **Class:** wretched many (pack detritivore). **Stats sketch:** bodySize ~0.3,",
+      "  carrion/detritivore, speed ~4.2, spawns in small packs (3–6).",
+      "- **Marked by:** exposed gristle at the joints gone leathery and grey, back plates",
+      "  crazed like dried mud.",
+      "- **Danger frame:** pack defense only; a pack fights back as one when one is hurt.",
+      "",
+      "### Soot Gristleswarm (port of VFEI2_BlackSwarmling, commonality 0.6)",
+      "",
+      "- **Hook:** the gristleswarm of the ash country — the same animal run through the",
+      "  chimney: soot-black, grease-sheened, ember-eyed.",
+      "- **Class:** wretched many; **plain-modifier variant of Gristleswarm** (owner's",
+      "  accepted form: \"Soot Gristleswarm\", never an invented second name). Same body,",
+      "  same behavior; ash-country color and a slightly better cold tolerance.",
+      "- **Stats sketch:** as Gristleswarm; ComfyTemperatureMin ~ −30.",
+      "- **Def note:** its own ThingDef/PawnKindDef (`RM_SootGristleswarm`) — a variant",
+      "  def, not a color channel — because the donor pair were two defs and the roster",
+      "  weights them separately.",
+      "",
+      "### Gravelgut (port of AA_Terramorph, commonality 0.2)",
+      "",
+      "- **Hook:** a low armored slab that eats the ground itself — gravel, glass-crumb,",
+      "  mineral crust — and passes it as smooth sorted pebbles the locals kick apart to",
+      "  read what is buried underneath.",
+      "- **Class:** extremophile-odd (the roster's resident oddity; a lesser excretor,",
+      "  kept distinct from the Sloghog: it sorts minerals, it does not concentrate",
+      "  contamination). **Stats sketch:** bodySize ~2.0, mineral-feeder (dendrovore-style",
+      "  diet flag off; custom \"eats rock chunk\" flavor is text only, mechanically a",
+      "  slow-grazing herbivore so no new needs system is owed), speed ~2.2.",
+      "- **Marked by:** mouthparts worn to polished stone, hide set with a mosaic of",
+      "  swallowed-and-rejected glass.",
+      "- **Danger frame:** ignores everything; hits like a wall if attacked."
+     ]
+    },
+    "DESIGN:200-210": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **The neighbours.** Scumsliders, heirs to *\"the rat that made the dump its estate — fat on what nothing else",
+      "  will touch, bald in patches, wart-knuckled, and doing fine.\"* Boilhides, a herd whose hides are *\"a landscape of",
+      "  sealed boils\"*, each *\"a pocket where its body walled poison off and moved on\"*, which run. A gravelgut, a low",
+      "  armoured slab that eats gravel and *\"passes it as smooth sorted pebbles the locals kick apart to read what is",
+      "  buried underneath.\"* A slagmole, which *\"digs through vitrified crust like frost\"* and is *\"revenge-prone if dug",
+      "  out.\"* A scabspinner, whose *\"webs are half silk, half scab\"*, hunting the small ones and fleeing people. None",
+      "  of them wants anything from the crew, with one exception (below).",
+      "- **The ones worth having.** The kroffa, a plated grazer: *\"they keep their milk clean through all of it. That",
+      "  milk is rich and sweet and good to drink raw, so they are the one animal in the Wastes that settlers seek",
+      "  out.\"* *\"A herd can be driven, but it cannot be hurried.\"* And the frethik, a palm-sized mite under a crown of",
+      "  glassy hairs: *\"They are salt.\"* It drinks brine and pushes the salt out through its hairs. *\"Settlers keep them"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The beasts that turn poison into goods: the sloghog coughs up bezoars, the sootgrazer presses soot bricks, and the excretor, a three-horned grazer, sheds the metals and salts that it ate as pellets. A kept herd is a slow refinery. [CAST:173-215] [DESIGN:238-240]",
+   "sources": {
+    "CAST:173-215": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "### Sloghog — the ranchable excretor (commonality 0.3)",
+      "",
+      "- **Hook:** a warty, barrel-bodied hog that grazes poisoned ground with total",
+      "  contentment and periodically coughs up the poison as a stone you can sell.",
+      "- **Class:** processor (excretor — sheet §4: \"they extract; they never heal —",
+      "  that is the plants' monopoly\").",
+      "- **Behavior/product:** grazes polluted/toxic terrain and the toxic flora rows;",
+      "  every ~4–6 days a fed adult produces one **bezoar** — a dense metal-salt lump of",
+      "  refined contamination (new ThingDef `RM_ContaminantBezoar`: heavy, valuable to",
+      "  the right buyer, mildly dangerous to stockpile in quantity — flavor + a small",
+      "  beauty/toxic-environment footnote, not a new hazard system). **A kept herd is a",
+      "  slow refinery** — the ranching loop is the point: pen them on ruined ground,",
+      "  collect the poison as a handleable object.",
+      "- **Mechanic shape:** `CompHasGatherableBodyResource` subclass (the milk/wool",
+      "  shape — well-trodden engine ground; FOUNDRY: crib `CompMilkable`, gate the",
+      "  fill rate on standing on polluted terrain when Biotech pollution is present,",
+      "  else on time). Pollution-CONSUMPTION per the owner's processor ruling: where",
+      "  the engine allows, grazing a polluted cell occasionally un-pollutes it — the",
+      "  herd genuinely processes, one mouthful at a time. If the un-pollute call proves",
+      "  awkward, the bezoar output alone satisfies the ruling's economy half; note it",
+      "  and ship.",
+      "- **Stats sketch:** bodySize ~1.2, speed ~3.4, herd 2–5, tameness high (it was",
+      "  bred-adjacent once, or acts like it). Meat: edible, faintly awful. Leather:",
+      "  wart-hog hide, cheap and tough.",
+      "- **Marked by:** wart fields down both flanks, tusks capped in mineral crust,",
+      "  content half-shut eyes.",
+      "- **Danger frame:** none. It is the closest this biome comes to livestock.",
+      "",
+      "### Sootgrazer (commonality 0.25)",
+      "",
+      "- **Hook:** a slab-shouldered grazer that works the ash-fall like pasture — it",
+      "  eats deposition itself and presses what it can't burn into brick.",
+      "- **Class:** processor. **Behavior/product:** eats ash/pollution deposition",
+      "  (mechanically: grazes on ash-family and polluted terrain; same terrain-gated",
+      "  gatherable comp as the Sloghog); a fed adult yields **fuel-grade soot bricks**",
+      "  (`RM_SootBrick` — chemfuel-adjacent burnable, stackable, sells low but the",
+      "  supply is endless where the sky keeps falling).",
+      "- **Stats sketch:** bodySize ~1.0, speed ~3.6, small herds, cold-tolerant (the",
+      "  ash country is the margin and the dark scour's edge).",
+      "- **Marked by:** hide the exact grey of settled ash with darker rain-shadow",
+      "  streaks it never had rain to earn — the streaks are grease; nostrils fringed",
+      "  with filter-bristle combs.",
+      "- **Danger frame:** none."
+     ]
+    },
+    "DESIGN:238-240": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "  live on 2026-10-08. A later combined gripper-and-brine check failed on 2026-11-06 with a fixture fault named and",
+      "  no re-run; the newer reading is the one a builder meets.)",
+      "- **The herd that pays.** A sloghog penned on poisoned ground *\"periodically coughs up the poison as a stone you"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hessekh is so hot from its own radiation that it must give off heat to live, and it lives alone. A tame one heats a shelter all winter, and irradiates it the whole time. [CAST:217-239] [DESIGN:366-368]",
+   "sources": {
+    "CAST:217-239": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "### Smolderback — the radiothermal solitary (commonality 0.05, rare)",
+      "",
+      "- **Hook:** so hot with its own decay it must dump heat to live — a living",
+      "  furnace that haunts the cold dark scour and cannot stand its own company.",
+      "- **Class:** radiothermal solitary (sheet §4 verbatim: \"a warm boulder in the",
+      "  black country means one passed; a tamed one is a living furnace that heats a",
+      "  shelter all winter and irradiates it the entire time\").",
+      "- **Behavior/product:** constant heat output (a `CompHeatPusher` on the pawn —",
+      "  the vanilla comp, cheap and proven); constant low toxic/radiation dose to its",
+      "  room (Biotech tox-buildup on nearby pawns, small hediff-per-rare-tick comp —",
+      "  the DOSE is ambient, never an attack). **Solitary spacing:** its own kind cook",
+      "  each other — spawns alone, wanders alone; a mental-map spacing mechanic is NOT",
+      "  owed (spawn-alone + lone-wanderer flags read as the behavior; note in def).",
+      "- **The trade:** tame one and winter is solved and dosed at once. Heats a shelter",
+      "  all winter, doses it the whole time. That sentence goes in the description.",
+      "- **Stats sketch:** bodySize ~1.8, speed ~2.6, carnivore/scavenger (eats the",
+      "  frozen dead of the scour; hunts nothing bigger than a gristleswarm), ComfyTemp",
+      "  min ~ −60 (it brings its own weather).",
+      "- **Marked by:** back plates split by glowing seams — the sickly-radiance §9",
+      "  accent made flesh; snow never lies on it; the ground steams where it beds.",
+      "- **Danger frame:** proximity dose + heat only. It never attacks unprovoked; the",
+      "  ban on wildlife-as-headline-threat holds because avoiding it is trivial — it",
+      "  is the *keeping* of it that costs."
+     ]
+    },
+    "DESIGN:366-368": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- *0.2.0:* **a smolderback** (its shipped label is *hessekh*, picked by his card of 2026-10-10), *\"a living",
+      "  furnace that heats a shelter all winter and irradiates it the entire time.\"* It doses everyone in its room and",
+      "  nobody in the next one, so it can have a hold of its own. *\"It is the keeping of it that costs.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The thuffor is a blind, gentle, slow pack beast with six legs. When it dies, everything that it ever ate leaves it in one choking cloud. [DESIGN:285-289]",
+   "sources": {
+    "DESIGN:285-289": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "10. **Nobody butchers a thuffor upwind.** *On screen:* the crew's new pack animal, *\"a blind, six-legged mountain",
+      "   of a grub-thing\"*, gentle, slow, loaded with salvage, is shot by a probe's escort beside the ramp. *\"The danger",
+      "   comes when it dies: everything it ever ate leaves it in one choking cloud.\"* *Why it lands:* the Jawa bought",
+      "   the best pack beast on the planet and nobody told them what was in it. (Campaign layer's animal; its",
+      "   description is his rewrite of 2026-10-09. Whether the death cloud is wired is `UNMEASURED`.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The grimewing is a half-bald scavenger bird, a true flyer. After a storm it circles what the storm dug up (his card of 2026-09-28). [CAST:442-459]",
+   "sources": {
+    "CAST:442-459": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "## 9. The Grimewing — ruled in (decision taken by question card, 2026-09-28)",
+      "",
+      "**The flyer niche is FILLED.** The **Grimewing** — a carrion-finder that rides the",
+      "storm-thermals: the biome's exhumation lottery means fresh finds after every storm,",
+      "and this wretched, half-bald scavenger bird circling a fresh exhumation is the",
+      "visible \"the map re-dealt here\" marker, the way the cinderfelt marks the fall.",
+      "",
+      "- **Class:** wretched many (aerial scavenger). Per the standing flyer rule it is a",
+      "  **real flyer**: `MaxFlightTime`/`FlightCooldown` statBases + race flight fields,",
+      "  Locust shape, `canLeaveMapFlying` true (it is a bird; it lairs nowhere).",
+      "- **Stats sketch:** bodySize ~0.5, carrion diet, speed ~4.0 ground / flightSpeedFactor",
+      "  ~2.5. Commonality **0.15** (`<RM_Grimewing>0.15</RM_Grimewing>` joins the §7",
+      "  roster block).",
+      "- **Marked by:** patchy moth-eaten feathers over bare warty grey skin, salt-stained",
+      "  hooked beak, wing gaps where feathers never grew back.",
+      "- **Danger frame:** none — it eats what the storm digs up, never what walks.",
+      "- **Art:** 3 faced jobs queued 2026-09-28 (`RM_Grimewing_*` in pending/; row",
+      "  appended to the cast CSV). Build lands with `WASTELAND_RULED_CONTENT_1`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Middenshell is never hostile: to be near it is the dose. It crawls, crushes what stands in its way, and gives hours of warning by a tremor and by dust. A map has one at most. DELEGATED (2026-11-19): it counts as the giant of the Wastes. [CAST:241-287] [DESIGN:242-244]",
+   "sources": {
+    "CAST:241-287": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "## 4. The Middenshell — the giant",
+      "",
+      "**THE giant, owner-ruled TWENTY CELLS WIDE.** A colossal, ancient excretor — the",
+      "Sloghog's deep-time cousin grown into geography. Its hardened shell is a rampart of",
+      "fused waste, scavenge debris and its own vitrified bezoars: centuries of what it",
+      "processed, worn as architecture. It is the sheet's silhouette law made animal —",
+      "\"horizons of nothing, then one enormous thing.\"",
+      "",
+      "- **Hook:** the oldest survivor on the planet's worst ground, wearing everything it",
+      "  ever ate.",
+      "- **Class:** giant (excretor lineage). **Never hostile** — it does not fight, it",
+      "  does not hunt, it barely notices. **Proximity is the dose:** a radius aura of",
+      "  toxic/radiation buildup around the body (same ambient-dose comp family as the",
+      "  Smolderback, larger radius, stronger near the shell). **Its walk is the danger:**",
+      "  a destruction wake — crushed terrain, flattened structures, snapped flora along",
+      "  its path. Getting near it is a choice you pay for; being in front of it is a",
+      "  mistake the ground remembers.",
+      "- **Engine wiring:** rides the **TitanicCreatures engine** — `RM_TitanicExtension`,",
+      "  multi-cell body via Large Pawns, wander-route AI, destruction wake, and",
+      "  **corpse-becomes-harvestable-landmark**: a dead Middenshell hardens into a",
+      "  permanent map feature, and that feature is a **bezoar quarry** — the shell mined",
+      "  like a resource rock for vitrified bezoars (`RM_ContaminantBezoar` + a rarer",
+      "  `RM_VitrifiedBezoar` grade), the single richest excretor-refining prize in the",
+      "  biome, priced in the dose you take digging it.",
+      "- 🔴 **FOUNDRY verification bar (goes in the wiring item):** verify the",
+      "  TitanicCreatures engine's maximum footprint tier actually handles a **20-cell**",
+      "  body, and REPORT if it does not — the width is an owner ruling, so an engine",
+      "  ceiling below 20 is an escalation, never a silent shrink.",
+      "- **Spawn shape:** never in `<wildAnimals>` (it is not weather, it is an event) —",
+      "  one-per-map-at-most via mutator/incident wiring in the titanic engine's own",
+      "  spawn machinery; the dark scour and war-ground families are its range.",
+      "- **Stats sketch:** bodySize maximal for the engine tier (target: the 20-cell",
+      "  tier's own number), speed glacial (~0.8), diet: everything and nothing — it",
+      "  grazes terrain like the processors, at landscape scale.",
+      "- **Marked by:** the shell IS the marking — fused slag, hull-plate scraps, ribs of",
+      "  something that lost, all grouted in vitrified black-green bezoar glass with",
+      "  sickly-radiance seams deep in the crevices.",
+      "- **Ban compliance:** never hostile, so never the headline threat (the ground",
+      "  still is — the Middenshell just concentrates it); visibly nothing BUT",
+      "  contamination; no anomaly flavor — it is an animal, old, not wrong; no",
+      "  weapon-organism framing — nobody made it, it simply refused to die.",
+      "",
+      "### Art note",
+      "",
+      "The Middenshell's job renders at **512** so the scale carries in the pixels (the",
+      "contagion cast's Meltgut precedent); the read must be \"landscape that turns out to",
+      "be an animal\", walking, all four limbs load-bearing under visible mass."
+     ]
+    },
+    "DESIGN:242-244": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **The hill that walks.** Hours of warning: a tremor, dust, loose metal on the ground creeping to point at one",
+      "  edge of the map. Then the Middenshell arrives. See the moments. Its range is the dark scour and the old war",
+      "  ground, one to a map at most; a salt-basin stop will not meet one."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No fish lives in the brine. Beasts of the place drink it, and people cannot. [DESIGN:213-216]",
+   "sources": {
+    "DESIGN:213-216": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **The water has owners.** Natives drink the brine and people cannot. There are no fish: *\"nothing vertebrate",
+      "  lives in a half-charged voltaic cell.\"* What lives in a pool is the isi isi (his name, typed 2026-10-10), in his",
+      "  words *\"an alien being, a strange rubbery disc with a few thin, disturbing appendages hanging out for unknown",
+      "  purposes.\"* (Campaign layer's animal; its shock is 0.2.0.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plants: scumgrass, low and tall, which half of the beasts eat; the pusberry tree; the boilbulb; the wartshrub, which gives a slow fuel; radmoss; and the vault-root, which holds old poison and lets it out if it is destroyed. The grey grass, the toxipotato and the polux tree of the game do not grow here (his card of 2026-10-19). [CAST:319-348] [DESIGN:120-122] [CHOICES:373]",
+   "sources": {
+    "CAST:319-348": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "### Scumgrass (port of RG_Plant_ToxiGrass, commonality 1.2)",
+      "",
+      "The biome's default green — a wiry, grease-slicked grass that grows on ground that",
+      "kills cleaner plants, salt-crusted at the blade tips. Stats: ground-cover grass",
+      "family (crib donor statBases), fertilityMin low, fertilitySensitivity 0. Grazing",
+      "animals eat it without complaint; that is what half the cast lives on.",
+      "",
+      "### Tall Scumgrass (port of RG_Plant_TallToxiGrass, commonality 0.8)",
+      "",
+      "The same grass where the ground is richest — which here means worst. Waist-high,",
+      "sight-blocking, its plain-modifier name per the accepted map. Own def",
+      "(`RM_TallScumgrass`), donor pair kept as two rows at donor weights.",
+      "",
+      "### Pusberry (port of AB_WeepingToxberry, commonality 0.2 — tree)",
+      "",
+      "A small tree whose pale berries sit in weeping, wax-sealed sockets — the tree",
+      "walls its fruit off from its own sap the way the boilhide walls off poison.",
+      "Berries edible processed; raw is a lesson. Tree family stats off the donor.",
+      "",
+      "### Boilbulb (port of AB_ToxiBulb, commonality 0.1)",
+      "",
+      "A ground bulb swollen into a blistered dome, mineral-crusted at the base, faintly",
+      "warm to the hand. A forage staple for the cast and a processed-food input for",
+      "colonists.",
+      "",
+      "### Wartshrub (port of VRE_PoluxBush, commonality 0.08)",
+      "",
+      "A knee-high shrub whose bark is one continuous wart-field — sequestration in",
+      "miniature (it locks what it drinks into its galls; the polux lineage's little",
+      "cousin). Galls harvestable as a low-grade chemfuel/chemical input."
+     ]
+    },
+    "DESIGN:120-122": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "The fourth route is the one the sheet calls *\"the cursed prize\"*: the vault-roots' *\"densely concentrated fuel",
+      "deposits\"*. Digging them out is *\"exactly what the Junkers do and exactly what reopens the wound.\"* In these",
+      "versions it stays cursed and unbuilt as a fuel: destroying a loaded root releases what it bound, and that is all."
+     ]
+    },
+    "CHOICES:373": {
+     "file": "old-designs:design/concepts/Wastes/rewrite_choices.md",
+     "text": [
+      "| Vanilla grey grass, toxipotato and the polux tree removed from the roster by his card of 2026-10-19 | Designer record | kept; the first pass's row said they were kept, and is corrected in place | His later card beats the cast bible. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cinderfelt is a grey mat that grows only on fresh storm dust, thickest where the most fell, and dies within days. It marks where the dose is. [CAST:350-367] [DESIGN:230-233]",
+   "sources": {
+    "CAST:350-367": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md",
+     "text": [
+      "### Cinderfelt — NEW (commonality: not a standing row — see wiring)",
+      "",
+      "**A felt-grey mat that grows ONLY on fresh ash fall; the post-storm marker.** The",
+      "sheet's exhumation-lottery doctrine given a visible face: after every ash storm",
+      "the flats grow a grey pelt, and where the felt is thickest, the fall was — which",
+      "is where the survey (and the dose) is. Fast-growing, short-lived, dies as the",
+      "fall compacts.",
+      "",
+      "- **Wiring:** not a standing `<wildPlants>` weight — it germinates from the ash",
+      "  storm's own aftermath (the storm weather def's post-effect scatters it, or a",
+      "  MapComponent seeds it on ash-deposition terrain after the weather ends; FOUNDRY",
+      "  picks the cheaper). A token 0.02 wildPlants row is acceptable as a fallback so",
+      "  the def is never dead content while the storm wiring lands.",
+      "- **Stats sketch:** growDays ~1.5, lifespan short (dies in ~8 days),",
+      "  fertilitySensitivity 0, purple-grey felt texture, maxMeshCount 4 mat form like",
+      "  the dosimeter lawn.",
+      "- **Ban compliance:** depends on ash fall, not rain (§6 ban 5 clean); marks the",
+      "  storm the way the dosimeter lawn marks the ground."
+     ]
+    },
+    "DESIGN:230-233": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **The cinderfelt.** A felt-grey mat that grows only on fresh ash fall and marks where the last storm laid its",
+      "  load, *\"the way the dosimeter lawn marks the ground.\"* *\"The flats grow a grey pelt, and where the felt is",
+      "  thickest, the fall was — which is where the survey (and the dose) is.\"* It dies in about eight days as the fall",
+      "  compacts, so a stop sees the pelt come and go."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing rots here: food keeps, and what anyone ever left here can be found again. Many old crimes are hidden here for that reason. [DESIGN:194-197] [CARRIED:55-57]",
+   "sources": {
+    "DESIGN:194-197": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- **Nothing rots.** *\"Rot runs slow to nothing.\"* Food left out keeps. So does everything anyone ever left here:",
+      "  *\"What you leave, you find again\"*, with the sheet's warning attached: *\"you may not want what you left here",
+      "  too long.\"*",
+      "- **The salvage.** Rusted hulls, tanks, the wrecks of everyone who tried before, and sealed **warcasket"
+     ]
+    },
+    "CARRIED:55-57": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "- **The buried crimes** — ages of things hidden here *because* nothing rots and",
+      "  nobody looks, all perfectly preserved.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each storm uncovers something, such as a trench, a hull or a cache, and buries something else, and the ground that was safe before it may be hot after it. What lies under the dust is finite. [DESIGN:222-229] [CHOICES:242]",
+   "sources": {
+    "DESIGN:222-229": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "",
+      "- **The ash storm.** *\"Centuries of deposition picked up and re-dealt.\"* Anyone in the open is dosed; the ground",
+      "  it crosses is dirtier afterwards; loose gear is buried and has to be dug up. *\"The storm redraws the danger",
+      "  map: hot dust scoured off one field and laid on another; re-survey after every storm, trust no old reading.\"*",
+      "- **The exhumation lottery.** *\"Storms exhume — every blow reveals a trench line, a hull, a cache, a crime",
+      "  somewhere, and buries something else.\"* After each storm the map has new things on it. On a planet whose map is",
+      "  fixed forever, this is *\"the single place the map is allowed to regenerate.\"* For a crew of scavengers it is",
+      "  the reason to sit through a storm."
+     ]
+    },
+    "CHOICES:242": {
+     "file": "old-designs:design/concepts/Wastes/rewrite_choices.md",
+     "text": [
+      "| Storms exhume and bury; the exhumation lottery | sheet §4b, §7 | kept, quoted | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The air is full of dust in clear weather too, and it wears down a ship that has no screen up. A light deflector or a particulate screen stops this wear. [DESIGN:124-138] [DESIGN:142-150]",
+   "sources": {
+    "DESIGN:124-138": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "Giving soot bricks something that burns them waits for 0.2.0 with the sootgrazer's bricks.",
+      "",
+      "**What the place does to the ship (his ruling of 2026-11-18, in 0.1.0).** It wears it down from the hour it",
+      "lands, and that is already built. The frame his ruling points at (`src/RimUtinni/ShipShields/`, his shield rulings",
+      "of 2026-09-02) asks one question of a map for this kind of wear: is the air full of particulate? The Wastes is",
+      "marked a polluted biome by patch (`RM_AerosolScreen_PollutedBiomes.xml`), and the frame reads that mark as yes",
+      "(`ShieldHazardUtility.HasParticulateHazard`). So a ship with no screen up takes wear on its structures for the",
+      "whole stop, in clear air too: a few parts at a time, at a pace that doubles after about six hours, with letters",
+      "that advise and never refuse. The ash storm and the Cinderwire carry a sand rate of their own, which trips the",
+      "same test a second way.",
+      "",
+      "The storm is the part a player sees. The sheet's ash storm is *\"blinding, abrasive, conductive — and",
+      "radiologically live\"*, and the built storm drifts ash over gear so that it has to be dug out afterwards. A ship",
+      "that sits through storms is scoured, its yard is under drift and its apron has become some of the hottest ground",
+      "on the map. In the terminator pockets only, the Cinderwire adds what the sheet calls *\"EMP, burn, dose and burial"
+     ]
+    },
+    "DESIGN:142-150": {
+     "file": "old-designs:design/concepts/Wastes/design.md",
+     "text": [
+      "- *The particulate screen.* His ruling: *\"Light kinetic deflectors handle wind, ash, vapor, bio contamination,",
+      "  spores, smoke, sand, and rain damage completely as well as repels small animals.\"* Ash is in his list. So are",
+      "  small animals: a screened ship should keep the gripper out, which is a real price for a crew that enjoys it",
+      "  (whether the built screen repels animals is `UNMEASURED`). One generator holds one field, and here one is",
+      "  enough; the dark scour is cold, and not cold enough to trip the frame's cold test.",
+      "- *The aerosol screen* learned in the Warscar, *\"a clean-air dome over the ship in any polluted biome\"*, ruled to",
+      "  work on *\"the Wasteland's ash fall\"*.",
+      "- *The shovel.* Without either, the crew digs the yard out by hand and scrubs the apron after every blow, and the",
+      "  hull pays."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Stenchlands (his name for it, 2026-09-29) are one dead sarlacc throat, filled for ages with the worst waste. An unholy glow rises from it, and the ground trembles. It is not alive and not undead, whatever people say: the trembling is gas and settling. [CARRIED:38-45]",
+   "sources": {
+    "CARRIED:38-45": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "### ⭐ THE STENCHLANDS (true name ruled 2026-09-29, superseding \"The Pit,\" ruled 2026-09-28; \"the Glowing Throat\" was the working name before that)",
+      "",
+      "One dead sarlacc has had so much hideousness thrown down it that **an unholy glow now rises",
+      "from it**, and the ground sometimes trembles as though it were moving or groaning. 🔴 **It",
+      "is not alive and not undead, despite the rumors** (owner's ruling — the trembling is gas",
+      "pockets and settling mass; the Junkers' \"it's just settling\" is technically true and",
+      "completely beside the point). Ages of the worst casks are **mingling, changing,",
+      "reacting** into a serious regional hazard: potentially explosive, and potentially able to"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What was thrown in there mixes, changes and reacts. It may explode, and it may vent toxins that poison a sizeable part of the world. The Junkers deny all of it, because the fee for dumping is their whole income. [CARRIED:25-28] [CARRIED:44-47]",
+   "sources": {
+    "CARRIED:25-28": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "sequestration vaults for their dirty reactors and weaponry, reintroducing buried",
+      "contamination into circulation. And **their denial about the Stenchlands is institutional, not",
+      "stupid**: their entire economy is the tipping fee; admitting the hazard ends the dump.",
+      ""
+     ]
+    },
+    "CARRIED:44-47": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "completely beside the point). Ages of the worst casks are **mingling, changing,",
+      "reacting** into a serious regional hazard: potentially explosive, and potentially able to",
+      "vent toxins high enough into the atmosphere to **poison a sizeable part of the world**. The",
+      "Junkers refuse and refute all of it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether the Stenchlands and the Gaping Doom, the dead sarlacc of the Junkers in `factions.md`, are one place under two names. [CARRIED:38-45]",
+   "sources": {
+    "CARRIED:38-45": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "### ⭐ THE STENCHLANDS (true name ruled 2026-09-29, superseding \"The Pit,\" ruled 2026-09-28; \"the Glowing Throat\" was the working name before that)",
+      "",
+      "One dead sarlacc has had so much hideousness thrown down it that **an unholy glow now rises",
+      "from it**, and the ground sometimes trembles as though it were moving or groaning. 🔴 **It",
+      "is not alive and not undead, despite the rumors** (owner's ruling — the trembling is gas",
+      "pockets and settling mass; the Junkers' \"it's just settling\" is technically true and",
+      "completely beside the point). Ages of the worst casks are **mingling, changing,",
+      "reacting** into a serious regional hazard: potentially explosive, and potentially able to"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Junkers dig up the plants that seal the poison, to feed their dirty reactors and weapons, and so they set old poison free. [CARRIED:24-26]",
+   "sources": {
+    "CARRIED:24-26": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "🔴 **They are digging up the very plants that are crusting over the poison** — ripping the",
+      "sequestration vaults for their dirty reactors and weaponry, reintroducing buried",
+      "contamination into circulation. And **their denial about the Stenchlands is institutional, not"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (candidate stories of his of 2026-09-05; none is built): the Stenchlands are a clock that runs toward a disaster of the whole planet. The Junkers cannot admit it, Wildsteam and Deepwater care and have no power, and only the crew can work with all three. [CARRIED:64-71]",
+   "sources": {
+    "CARRIED:64-71": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "## 10. Campaign hooks (owner-authored 2026-09-05 — candidate arcs, none built)",
+      "",
+      "- 🔑 **The Stenchlands as the environmental doomsday clock**, and the faction triangle around",
+      "  it: the **Junkers** cannot admit it; **Wildsteam** (the wild's partisans, preaching to",
+      "  deaf ears) and **Deepwater** both sincerely care about the planet's future habitability",
+      "  and have no leverage — ⇒ **the players are the only hands all three can use.** Survey",
+      "  dives, venting and stabilization ops, sealing attempts, Junker-brokered access. The one",
+      "  questline where alignment runs by conscience instead of tribe."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same): the crew may haul the terrible waste away, but it cannot leave the planet, and each place to put it is a moral choice: drop it on the Empire, an act of war; freeze it on the cold side; bury the last Assailants under it; drop it in the propane lakes, which may open the war lab; or pour the living Slime down the Stenchlands and see. [CARRIED:72-91]",
+   "sources": {
+    "CARRIED:72-91": {
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "text": [
+      "- 🔴 **The waste run — the gravship disposal dilemma.** The players can haul the terrifying",
+      "  waste elsewhere on the planet, but not off it: the only hyperdrive that fits the",
+      "  Utinni is the ancient Rakatan one in the war lab (owner 2026-10-12,",
+      "  `dungeons_arc_spec.md` §2.6). Every destination is a moral verdict:",
+      "  1. **Drop it on the Empire** — an act of war dressed as sanitation. Does the planet",
+      "     really want to declare WAR on the Empire?",
+      "  2. **Freeze it on the cold side** — the honest coward's option.",
+      "  3. **Entomb it on the remaining Assailants** discovered there — *the Rakatan solution*,",
+      "     re-enacted by the players with better intentions.",
+      "  4. **The volatiles** — the nightside holds `AB_PropaneLakes` (2,531 tiles, MEASURED). A",
+      "     bleeding reactor core dropped into cryogenic propane ignites — and a sustained melt",
+      "     could be **how the players breach `ANCIENT_WAR_LAB_1`, the sealed research station",
+      "     holding live, trapped, studied Assailants** (owner-reconciled 2026-09-07: this is",
+      "     the same site as the propane-lakes war lab, `the_propane_lakes.md` §8 — not a",
+      "     second station). The dark tower at the Scald (`SCALD_DARK_TOWER_1`) is a different",
+      "     dungeon with a similar theme; do not conflate the two.",
+      "  5. **The Slime experiment** (owner, 2026-09-06 — `the_slime.md` §7): scoop tons of the",
+      "     living genetic database onto the gravship and pour it down the Stenchlands — likely killing what",
+      "     you poured, maybe neutralizing the pit, with genuinely unknown results below. The",
+      "     only option that is an experiment rather than a verdict."
      ]
     }
    }
@@ -395,7 +1091,7 @@
    "statement": "PROPOSED (the design): warcasket sarcophagi and what is in them; a sloghog or a sootgrazer with its bezoars and soot bricks; salt, glass and brine minerals; a tamed gripper, which never steals from its own crew; a kroffa for clean milk and a frethik for the galley; and the dose that each of the crew carries away, which leaving stops and does not cure. [DESIGN:354-362]",
    "sources": {
     "DESIGN:354-362": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "- **War salvage nobody has stripped,** and whatever each storm turned up.",
       "- **Warcasket sarcophagi and what is in them.**",
@@ -422,7 +1118,7 @@
    }
   },
   {
-   "statement": "Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire storm (now the lightning of the rad-storm); roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]",
+   "statement": "Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire, which is the lightning of the rad-storm; roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]",
    "sources": {
     "OFF:123-124": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -445,9 +1141,9 @@
    }
   },
   {
-   "statement": "The storm (his card said the ash storm, which is now the rad-storm) buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]",
+   "statement": "The rad-storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:5]",
    "sources": {
-    "WASTESANSWERS:3": {
+    "WASTESANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
      "text": [
       "1. DOES AN ASH STORM BURY GOODS THAT THE CREW LEFT IN THE OPEN (card, Dec 23 2026, about 11:10 AM PST). Picked: \"Yes, and you can dig them up\": one rule for everything; a roof gets a reason, and each storm a hunt. Not the default. The player must see that the goods are buried, not gone: a mound and a word on it."
@@ -456,12 +1152,12 @@
    }
   },
   {
-   "statement": "The cinderwire, now the lightning of the rad-storm, may come by itself anywhere in the Wastes. [WASTESANSWERS:4]",
+   "statement": "The cinderwire, the lightning of the rad-storm, may come by itself anywhere in the Wastes. [WASTESANSWERS:6]",
    "sources": {
-    "WASTESANSWERS:4": {
+    "WASTESANSWERS:6": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
      "text": [
-      "2. WHERE THE CINDERWIRE STORM MAY COME BY ITSELF (same card). Picked: \"Anywhere in the Wastes\". Not the default."
+      "2. WHERE THE CINDERWIRE STORM MAY COME BY ITSELF (same card). Picked: \"Anywhere in the Wastes\". Not the default. (Since answer 3 the cinderwire is the lightning inside the rad-storm.)"
      ]
     }
    }
@@ -470,7 +1166,7 @@
    "statement": "PROPOSED (the design): plants are the dosimeter. The lushest ground is the deadliest, and locals camp where nothing grows. [DESIGN:176-177]",
    "sources": {
     "DESIGN:176-177": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "*\"the vegetation is the dosimeter ... the 'lushest' ground in a Wasteland is the deadliest ... locals camp where",
       "nothing grows.\"* A crew that parked beside the only green on the map has parked on the worst of it."
@@ -482,7 +1178,7 @@
    "statement": "PROPOSED (the design): rib-vaults, the bones of great creatures, are the only architecture for miles and the usual shelter from a storm. [DESIGN:217-218]",
    "sources": {
     "DESIGN:217-218": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "- **The rib-vaults.** *\"The bones of creatures that did not understand what they wandered into are the",
       "  monuments\"*: the only architecture for miles and *\"the traditional ash-storm shelter (with the traditional"
@@ -494,7 +1190,7 @@
    "statement": "DELEGATED (a call of the design; the user may change it): the Middenshell goes round the ship. [DESIGN:522-523]",
    "sources": {
     "DESIGN:522-523": {
-     "file": "design/concepts/Wastes/design.md",
+     "file": "old-designs:design/concepts/Wastes/design.md",
      "text": [
       "3. *(hull)* **Does the Middenshell touch the ship?** Keep it: the Middenshell goes around the ship. This keeps his",
       "   shield ruling of 2026-09-02: *\"no environment is immediately lethal\"* (the design's default). *Delegated call.*"

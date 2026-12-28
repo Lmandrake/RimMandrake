@@ -236,8 +236,7 @@ def static_checks():
     hed_names = set(e.findtext("defName") for e in hed)
     if len(hist) != 7:
         bad.append("expected 7 deserter histories, found %d" % len(hist))
-    bible = open(os.path.join(HERE, "..", "..", "..", "design", "Jawa", "worldbuilding", "biomes",
-                              "warscar_bedazzle_cast_2026-09-30.md"), encoding="utf-8").read().replace("*", "").replace("\u201c", '"').replace("\u201d", '"')
+    bible = open(os.path.join(HERE, "..", "..", "..", "design", "shipped_texts", "warscar.md"), encoding="utf-8").read().replace("*", "").replace("\u201c", '"').replace("\u201d", '"')
     for h in hist:
         mem = [li.text for li in h.findall("memories/li")]
         if len(mem) != 3:

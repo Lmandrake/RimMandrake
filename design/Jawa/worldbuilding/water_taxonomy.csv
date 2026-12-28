@@ -9,7 +9,7 @@ sheen_milk,The Sheen / milk ponds,AB_MycoticJungle (the Rot),NO — fungal repro
 rime_etchfall,Hydrocarbon rime / etchfall,AB_RockyCrags (Abyss),NO — chemical frost,corrosive hydrocarbon condensate,no,warm pulse->melt-trickle (the twilight's ONLY liquid water),design/concepts/Abyss/rewrite_choices.md (old Abyss sheet; deleted 2026-11-28)
 crags_trickle,Melt-trickle,AB_RockyCrags warm pulses,yes,thin; the twilight's only liquid water,yes (scarce),refreeze->rime,design/concepts/Abyss/rewrite_choices.md (old Abyss sheet; deleted 2026-11-28)
 waste_brine,Hypersaline brine pools,Wasteland,yes,dead-river concentrate; radiologically live,no,sequestration->brine batteries (locks contamination),design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md)
-poison_standing,Poison-forest standing water,PoisonForest,yes,heavy-metal load,never,condensate above it -> potable,design/concepts/Cauldron/rewrite_choices.md (old Cauldron sheet; deleted 2026-11-28)
+poison_standing,Cauldron standing water,PoisonForest,yes,light-metal load and acid,never,condensate above it -> potable,design/truestore/biome_cauldron.md
 night_ice,Nightside ice,RUT_SleepingIce,yes (frozen),atmospheric frost layers; particulates,not unfiltered,melt+filter->potable,design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28)
 propane_lake,Propane lakes,AB_PropaneLakes;RUT_PropaneLake,NO — cryogenic propane,cryogenic hydrocarbon; ignites on heat,no,ignition (see ANCIENT_WAR_LAB_1 breach route),the_propane_lakes.md
 deep_brine,Grey Deep brine pools,bottom of RUT_GreySea,yes,dense hypersaline; underwater lakes with shores,no,,the_grey_deep.md

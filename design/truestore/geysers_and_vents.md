@@ -48,7 +48,7 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | Warscar `RM_Warscar` | never P | never P | never R | never P | never R | ruin R | Dry, flat, far from the ranges |
 | The Long Shade `RM_LongShade` | never P | never P | never R | never P | never R | ruin R | Dry, and far from the ranges |
 | The Leaning Scrub `RM_LeaningScrub` | never P | never P | never R | never P | never R | ruin R | Its only water is fog, at the edge of the terminator |
-| The Wastes `RM_Wastes` | never P | never P | never R | never P | never R | ruin R | Cold dry flats across the terminator |
+| The Wastes `RM_Wastes` | never P | never P | never R | never P | never R | ruin R | Flats that dried out, with no heat below |
 | The Twilight Sea `RM_TwilightSea` `RM_SeabedFloor_TwilightSea` | never P | never P | never R | never P | never R | ruin R | Water without heat below: it lies across the terminator |
 | The Grey Sea `RM_GreySea` `RM_SeabedFloor_GreySea` | never P | never P | never R | never P | never R | ruin R | Its salt chimneys shoot out white brine, not steam |
 | The Slime `RM_GelatinousSlime` | never R | never R | never R | never R | never R | never P | At the terminator, and it has no rock to vent through |

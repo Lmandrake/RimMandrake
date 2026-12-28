@@ -30,8 +30,8 @@
 - The painted worldmap holds **27 biomes**: 26 `RM_` defs and `RUT_Umbra` (the **Auroral Umbra**, perpetual aurora; sheet `the_propane_lakes.md` §0).
 - Every other `RUT_` def is a frozen twin whose `RM_` successor is the biome; do not count the twin.
 - **A sea IS its floor:** give each sea one row in a table of biomes with the sea floor's minerals in that row. `RM_SeabedFloor_*` defs are internal plumbing, not biomes.
-- **`RM_Cauldron`'s design is `design/concepts/Cauldron/design.md`** (toxic pools in the terminator band; key in `_freeze_matrix.csv`: `poison_forest`).
-- Never ask the user about a biome's existence, home or sheet before reading the painted tiles file, its render report, `the_propane_lakes.md`, and `design/concepts/Cauldron/design.md`.
+- **What is true of `RM_Cauldron` is in `design/truestore/biome_cauldron.md`** (toxic pools in the terminator band; key in `_freeze_matrix.csv`: `poison_forest`).
+- Never ask the user about a biome's existence, home or sheet before reading the painted tiles file, its render report, `the_propane_lakes.md`, and `design/truestore/biome_cauldron.md`.
 
 ## Design process and biome/roster rulings
 

@@ -253,7 +253,7 @@
    "statement": "Colours differ inside one biome: \"Your color palette is too uniform per biome. Needs more variety.\" [STILLCAST:48-49]",
    "sources": {
     "STILLCAST:48-49": {
-     "file": "design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md",
      "text": [
       "- 🔴 **Palette diversity is law.** Owner, verbatim, carried in every `style_notes`: *\"Your color",
       "  palette is too uniform per biome. Needs more variety.\"* Each subject has its own anchor (§6), no"

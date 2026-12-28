@@ -15,10 +15,10 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]
 - The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:1799]
 - The kroffa and the frethik are our own animals and not Star Wars ones: "Never was." (2026-10-09) [HISWORDS:1590]
-- OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 ("radiation AND pollution"), now that this pollution is the mark of the Warscar. [WORDS:8] [RULINGS:158]
+- OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 ("radiation AND pollution"), now that this pollution is the mark of the Warscar. The builders keep it as the machinery until he answers. [WORDS:8] [WASTESANSWERS:21]
 - DELEGATED (the reading of 2026-12-28; the user may change it): heavy-metal poisoning belongs here, by his answer that sent the question to his words on the Wastes. It is purged only by advanced medicine, never with time alone. [RULINGS:158] [CAULDRONWORDS:8-9]
 - The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2493]
-- No snow falls here, and rain only as "rare rain": one of the ways by which the poisons came. OPEN: whether a player ever sees rain here. [RULINGS:158]
+- No snow falls here (his words of 2026-10-17: "No precipitation"), and rain only as "rare rain": one of the ways by which the poisons came. OPEN: whether a player ever sees rain here. [HISWORDS:1836] [RULINGS:158]
 - The wind of the Wastes is the wind of the planet: it blows toward the point under the sun on average, with gusts, and storms that turn it for a time. `the_world.md`, "The wind", has the rule. [OWNER:13391]
 - The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]
 - The gripper is a beast that steals: it is always carrying something. [WORDS:25]
@@ -32,6 +32,32 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]
 - PROPOSED (the design of 2026-11-18): basins where dying rivers dry to salt and brine; the land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]
 
+## What lives here, and what the ground does
+
+- No animal here hunts people, and nothing raids or grows over a camp: the headline danger is always the land. [DESIGN:302] [DESIGN:318-319] [DESIGN:344]
+- Its beasts have plain, ugly, tough names, and are survivors and not sufferers. Each one shows on its body what it lives on. [CAST:4-9] [CHOICES:262-263]
+- The many small ones: the scumslider, a fat bald rat of the dump; the slagmole, which digs through glassy crust and takes revenge if it is dug out; the scabspinner, whose webs are half silk and half scab; the boilhide, a herd beast that walls poison off in boils; the gristleswarm; and the gravelgut, a low armoured slab that eats gravel. [CAST:70-158] [DESIGN:200-210]
+- The beasts that turn poison into goods: the sloghog coughs up bezoars, the sootgrazer presses soot bricks, and the excretor, a three-horned grazer, sheds the metals and salts that it ate as pellets. A kept herd is a slow refinery. [CAST:173-215] [DESIGN:238-240]
+- The hessekh is so hot from its own radiation that it must give off heat to live, and it lives alone. A tame one heats a shelter all winter, and irradiates it the whole time. [CAST:217-239] [DESIGN:366-368]
+- The thuffor is a blind, gentle, slow pack beast with six legs. When it dies, everything that it ever ate leaves it in one choking cloud. [DESIGN:285-289]
+- The grimewing is a half-bald scavenger bird, a true flyer. After a storm it circles what the storm dug up (his card of 2026-09-28). [CAST:442-459]
+- The Middenshell is never hostile: to be near it is the dose. It crawls, crushes what stands in its way, and gives hours of warning by a tremor and by dust. A map has one at most. DELEGATED (2026-11-19): it counts as the giant of the Wastes. [CAST:241-287] [DESIGN:242-244]
+- No fish lives in the brine. Beasts of the place drink it, and people cannot. [DESIGN:213-216]
+- The plants: scumgrass, low and tall, which half of the beasts eat; the pusberry tree; the boilbulb; the wartshrub, which gives a slow fuel; radmoss; and the vault-root, which holds old poison and lets it out if it is destroyed. The grey grass, the toxipotato and the polux tree of the game do not grow here (his card of 2026-10-19). [CAST:319-348] [DESIGN:120-122] [CHOICES:373]
+- Cinderfelt is a grey mat that grows only on fresh storm dust, thickest where the most fell, and dies within days. It marks where the dose is. [CAST:350-367] [DESIGN:230-233]
+- Nothing rots here: food keeps, and what anyone ever left here can be found again. Many old crimes are hidden here for that reason. [DESIGN:194-197] [CARRIED:55-57]
+- Each storm uncovers something, such as a trench, a hull or a cache, and buries something else, and the ground that was safe before it may be hot after it. What lies under the dust is finite. [DESIGN:222-229] [CHOICES:242]
+- The air is full of dust in clear weather too, and it wears down a ship that has no screen up. A light deflector or a particulate screen stops this wear. [DESIGN:124-138] [DESIGN:142-150]
+
+## The dump and the Stenchlands
+
+- The Stenchlands (his name for it, 2026-09-29) are one dead sarlacc throat, filled for ages with the worst waste. An unholy glow rises from it, and the ground trembles. It is not alive and not undead, whatever people say: the trembling is gas and settling. [CARRIED:38-45]
+- What was thrown in there mixes, changes and reacts. It may explode, and it may vent toxins that poison a sizeable part of the world. The Junkers deny all of it, because the fee for dumping is their whole income. [CARRIED:25-28] [CARRIED:44-47]
+- OPEN: whether the Stenchlands and the Gaping Doom, the dead sarlacc of the Junkers in `factions.md`, are one place under two names. [CARRIED:38-45]
+- Junkers dig up the plants that seal the poison, to feed their dirty reactors and weapons, and so they set old poison free. [CARRIED:24-26]
+- PROPOSED (candidate stories of his of 2026-09-05; none is built): the Stenchlands are a clock that runs toward a disaster of the whole planet. The Junkers cannot admit it, Wildsteam and Deepwater care and have no power, and only the crew can work with all three. [CARRIED:64-71]
+- PROPOSED (the same): the crew may haul the terrible waste away, but it cannot leave the planet, and each place to put it is a moral choice: drop it on the Empire, an act of war; freeze it on the cold side; bury the last Assailants under it; drop it in the propane lakes, which may open the war lab; or pour the living Slime down the Stenchlands and see. [CARRIED:72-91]
+
 ## What a crew takes away
 
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, war salvage that nobody has stripped, and whatever each storm turned up. [VISIT:40]
@@ -40,13 +66,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## What he switched off, and what stays
 
 - Off since 2026-12-22: the deadlight halo; the Inherited Wreck, Salted Keeping and Storm's Receipt rites ("remove waste rites"). [OFF:122]
-- Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire storm (now the lightning of the rad-storm); roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]
+- Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire, which is the lightning of the rad-storm; roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]
 - Four ideas were refused on 2026-09-30: Waste Stratigraphy, the Unburied Ledger, Crime Strata and Rootglass Vaults. [WORDS:28]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
-- The storm (his card said the ash storm, which is now the rad-storm) buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]
-- The cinderwire, now the lightning of the rad-storm, may come by itself anywhere in the Wastes. [WASTESANSWERS:4]
+- The rad-storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:5]
+- The cinderwire, the lightning of the rad-storm, may come by itself anywhere in the Wastes. [WASTESANSWERS:6]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
 
@@ -59,11 +85,14 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | RULINGS | `design/RimMandrake/biome_rulings.md` |
-| DESIGN | `design/concepts/Wastes/design.md` |
+| DESIGN | `old-designs:design/concepts/Wastes/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | CAULDRONWORDS | `/home/mandrake/hansolo/concepts/Cauldron/WORDS.md` |
 | WASTESANSWERS | `/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| CAST | `old-designs:design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md` |
+| CARRIED | `old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md` |
+| CHOICES | `old-designs:design/concepts/Wastes/rewrite_choices.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

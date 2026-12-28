@@ -843,7 +843,7 @@
    "statement": "A power core dropped in the lake is an older form of the same thought: the waste run may ignite the lake with a bleeding reactor core (the old page of the Wastes, by 2026-09-07). [OLDWASTES:81-86]",
    "sources": {
     "OLDWASTES:81-86": {
-     "file": "design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
      "text": [
       "  4. **The volatiles** — the nightside holds `AB_PropaneLakes` (2,531 tiles, MEASURED). A",
       "     bleeding reactor core dropped into cryogenic propane ignites — and a sustained melt",
@@ -1080,7 +1080,7 @@
    "statement": "The nearest older idea is the waste run: \"Drop it on the Empire\", an act of war dressed as sanitation (the old page of the Wastes, by 2026-09-07). It poisons and declares war; it wipes out no settlement. [OLDWASTES:76-77]",
    "sources": {
     "OLDWASTES:76-77": {
-     "file": "design/concepts/Wastes/old_text_carried_2026-11-28.md",
+     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
      "text": [
       "  1. **Drop it on the Empire** — an act of war dressed as sanitation. Does the planet",
       "     really want to declare WAR on the Empire?"

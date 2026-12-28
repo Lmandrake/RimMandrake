@@ -22,8 +22,6 @@
   "concepts/Bestiary/DIGEST_Animals.md": "the reference page of a creature, a loose canon document",
   "concepts/Bestiary/DIGEST_NewLairs.md": "the reference page of a creature, a loose canon document",
   "concepts/Bestiary/WORDS.md": "the user's words as he said them",
-  "concepts/Warscar/VISIONS_2.md": "a dated proposal that tells of the move of the pages",
-  "concepts/Warscar/look2.html": "the look made from VISIONS_2.md",
   "LEXICON.md": "it lists the retired name",
   "src/RimMandrake/Utils/truestore_old_names.json": "this table",
   "src/RimMandrake/Utils/selftest_truestore.py": "it plants the old name",

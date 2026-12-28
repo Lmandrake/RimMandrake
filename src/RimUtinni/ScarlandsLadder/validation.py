@@ -20,13 +20,13 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-BIBLE = os.path.join(REPO, "design", "Jawa", "worldbuilding", "biomes", "warscar_bedazzle_cast_2026-09-30.md")
+BIBLE = os.path.join(REPO, "design", "shipped_texts", "warscar.md")
 
 
 def _bible_rows():
     """[(description, journal page)] for rungs 1-5 from section 6B's table."""
     txt = open(BIBLE, encoding="utf-8").read()
-    sec = txt[txt.index("### 6B."):txt.index("## 7.")]
+    sec = txt[txt.index("### 6B."):]
     rows = []
     for line in sec.splitlines():
         m = re.match(r"\| \*\*(\d) · [^|]*\*\* \| (.*?) \| \*\"(.*?)\"\* \|$", line.strip())
@@ -56,7 +56,7 @@ def static_checks():
     return bad
 
 
-# R25 (_freeze_rulings_2026-09-07.md; cast bible 6B's "Rules the text keeps"): the player may INFER the
+# R25 (_freeze_rulings_2026-09-07.md; design/shipped_texts/warscar.md, "Rules the text keeps"): the player may INFER the
 # Assailants' authorship, never be TOLD it -- no Rakata, Assailants or scaria authorship in any text the
 # player reads. Scans every element text under Defs/ and Patches/ (rung texts, labels,
 # descriptions, letters), never comments, so a design note in an XML comment does not trip it.

@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"An ocean of nothing under a sun that never sets, crossed by giants. Rock islands are your harbours, and their caves are your fortune.\" [DESIGN:46-47]",
    "sources": {
     "DESIGN:46-47": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "> *\"An ocean of nothing under a sun that never sets, crossed by giants. Rock islands are your harbours, and their",
       "> caves are your fortune.\"*"
@@ -18,7 +18,7 @@
    "statement": "It is the poster biome of old Tatooine: huge skeletons on the sand, barren tracks of apparent nothing. [DESIGN:51-52]",
    "sources": {
     "DESIGN:51-52": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "> *\"This is THE poster biome of the old tattoine. Huge skeletons on the sand. Barren tracks of apparent",
       "> nothingness.\"*"
@@ -41,7 +41,7 @@
    "statement": "The Stillsand is open sand on the deep day side. The Dune Sea is a region of it, not a biome. [DESIGN:10-11]",
    "sources": {
     "DESIGN:10-11": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "**Kind, checked against the sheets' own headers:** land. Open sand on the deep dayside. *\"The Dune Sea is a region,",
       "not a biome. Be careful!\"* (owner, 2026-09-28.)"
@@ -53,7 +53,7 @@
    "statement": "A few old roads cross it; everything between them is open sand. [DESIGN:61-63]",
    "sources": {
     "DESIGN:61-63": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "sheet banned roads here outright (*\"No roads through the deep dune\"*); his later word of 2026-10-20 put the old",
       "road lines back across it (*\"For now just replicate where we had roads before.\"*), so on the world map a few",
@@ -66,7 +66,7 @@
    "statement": "The glare that blinds others does nothing to a Jawa. Slaves may need goggles. [DESIGN:57-58]",
    "sources": {
     "DESIGN:57-58": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "the ramp without flinching. By the owner's ruling of 2026-09-30 the glare that blinds everyone else does nothing to",
       "them (*\"the Jawa won't need it, but the slaves might\"*)."
@@ -106,7 +106,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): every dune runs the same way and every shadow is the same length, so the whole land is a compass that points at the sun. It looks dead and is not: what lives here lives under the sand, feels every footfall, and wakes when something large arrives. [DESIGN:39-42] [DESIGN:64-65]",
    "sources": {
     "DESIGN:39-42": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "Every dune runs the same way. Every shadow is the same length and points the same way, so *\"the whole landscape is a",
       "compass pointing at the star.\"* There is no night, no evening, no cool hour to wait for. It looks dead: *\"the",
@@ -115,7 +115,7 @@
      ]
     },
     "DESIGN:64-65": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "right one: *\"It is not a place you visit. It is the distance between places.\"* What lives here lives under the sand, feels every footfall, and has been asleep for years waiting",
       "for something to do something. A ship landing is something."
@@ -127,14 +127,14 @@
    "statement": "PROPOSED (the design): the signature is the rock island and its cave: shade, cool, a seep of water and one door. [DESIGN:481-482] [DESIGN:254]",
    "sources": {
     "DESIGN:481-482": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "1. **[scope] Should the muurrok or the gale come forward into 0.1.0?** *His card of 2026-11-19 (first version):* no.",
       "   Neither is the signature (the rock island and its cave), so both stay in 0.2.0 as written, and the sand busters"
      ]
     },
     "DESIGN:254": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "- A secured cave: shade, cool, a seep, one door."
      ]
@@ -145,7 +145,7 @@
    "statement": "PROPOSED (the design): the deep dune kills by absence. Lack of water and food, the sand busters once a camp has been loud for long, and an open sky that hides nothing drive a crew out. [DESIGN:248-251]",
    "sources": {
     "DESIGN:248-251": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "- Water and food. *\"The deep dune kills by absence.\"* The eggs, the sacs and the sand's small catch stretch a",
       "  larder; they do not fill one.",
@@ -170,7 +170,7 @@
    "statement": "PROPOSED (the design): bright salvage that never rusted; eggs and water sacs, drink that travels; ollim wood, which heat and flame barely touch; glass pearls and dune crawlers fished from the deep sand; the hide, plate and bone of a giant that died in reach; and a cave that the crew knows, a harbour for the next landing. [DESIGN:322-330]",
    "sources": {
     "DESIGN:322-330": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "- **Salvage, bright and unrusted,** and whatever a sealed cache held.",
       "- **Eggs and water sacs:** drink that travels.",
@@ -186,12 +186,40 @@
    }
   },
   {
-   "statement": "Fine Sand, sifted from the desert, is a trade good. Transparisteel is made from it, not glass (2026-10-09). [HISWORDS:1602]",
+   "statement": "The sun still: a lens in the open sun heats a pot and makes water with no fuel and no power, slowly, from a pool, a plant or a body. It keeps people alive; a powered distillation factory does the large work, from a pool only. What a plant or a body leaves is its dried husk. (His card of 2026-12-28.) [SUN:9]",
    "sources": {
-    "HISWORDS:1602": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "SUN:9": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
      "text": [
-      "{\"id\": \"ledger:OWNER:1791576156615419243:ownerSaid\", \"at\": \"2026-10-09T20:02:36Z\", \"kind\": \"ledger\", \"words\": \"So this is what we should be filtering or sifting from the fine desert sand in the extreme desert. The stuff you can use to make glass bottles and objects. The stuff we already use to make lenses. All of that should be  this. Instead of glass make it transparisteel.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"transparisteel instead of glass, sifted from fine desert sand\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+      "- **The still:** \"(1) It absolutely can draw from a pool, but its rate isn't that great. More than enough to keep people from dying of thirst, but no one's filling a moat with clean water from anything but an army of stills. It's more about survival. A powered distillation factory building can do the large-scale production from the pool, but it doesn't handle bodies, plants, and other low-quality sources. When it draws from bodies and plants, it should also produce the dessicated husk versions of those materials\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sun lance: a big turning lens with \"crazy mirrors around it\", of the size of a building or a ship. It must look \"Quintissential Jawa\" and be \"secretly awesome\", and it stands in the Jawa's own technology tree. (His card of 2026-12-28.) [SUN:7]",
+   "sources": {
+    "SUN:7": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "- **Which machines stay:** \"Water still plus a sun lance that is a rotating turret with crazy mirrors around it to direct enough sunlight into the lense, intended for building or ship-scale construction. Quintissential Jawa, and it should look like it. But it should be secretly awesome. It should be in the Jawa's own tech tree, not learned from others.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lens has two sources: sand, in one step at a bench that the crew already owns, or a wreck. It gives no glass to build with. The Helix sunbeam is a different thing: advanced technology and not optics. (His card of 2026-12-28.) [SUN:8] [SUN:11]",
+   "sources": {
+    "SUN:8": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "- **The lens:** he picked \"Sand to lens, or pull one from a wreck\": \"one step, and scavengers have a second way in. You get: two items only, sand and lens, made at a bench you already own, or found in salvage. You pay: no glass as a building material from this.\""
+     ]
+    },
+    "SUN:11": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "- **Lance and Helix sunbeam:** \"They are two things entirely, and the lens has nothing to do with the Sunlamp of the Helix: they used advanced technology, not optics, to produce the effect.\""
      ]
     }
    }
@@ -386,6 +414,153 @@
    }
   },
   {
+   "statement": "No swimmer strikes a droid, because a droid holds no water. A clan that sends droids over the sand crosses ground that nothing alive can cross. [DESIGN:139-141]",
+   "sources": {
+    "DESIGN:139-141": {
+     "file": "old-designs:design/concepts/Stillsand/design.md",
+     "text": [
+      "- **A droid makes no ripple.** Swimmers strike what holds water. *\"A droid is invisible to the food web... A Jawa",
+      "  clan that fields droids can cross ground nothing alive can cross.\"* The crew that sends its droids to fetch is",
+      "  playing this biome correctly."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gale hides the sun, and nothing under the sand can hear a walker in it. It is the hour to cross, for the crew and for its enemies. [GALE:78] [DESIGN:226-229]",
+   "sources": {
+    "GALE:78": {
+     "file": "src/RimMandrake/Stillsand/Defs/WeatherDefs/RM_DuneGale.xml",
+     "text": [
+      "    <description>A dune gale: a brown-gold dark at midday, sight cut to a few strides, and the dunes marching in hours. The sun is off you, and nothing below can hear you; but the wind takes what is light.</description>"
+     ]
+    },
+    "DESIGN:226-229": {
+     "file": "old-designs:design/concepts/Stillsand/design.md",
+     "text": [
+      "  beside a cordon and pours its last water on it has done the most Jawa thing in the campaign. **The gale** takes",
+      "  the sun off everyone, blinds everyone, and buries a siege line as readily as a stockpile. It also keeps the",
+      "  swimmers down, so the gale is the one hour a strike team can cross deep sand safely, and the one hour the crew",
+      "  can."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Blood on the sand wakes the zuurrik, a swarm of filaments. It strips the stain and the bodies beside it to clean bone, so a battlefield does not wait to be looted. [ZUURRIK:27]",
+   "sources": {
+    "ZUURRIK:27": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Zuurrik.xml",
+     "text": [
+      "    <description>A swarm of filaments that lies dormant in the top hand of sand and is not woken by footfall, which is every other thing here. It is woken by blood on the sand: wet, salt, and the only free water a fight ever spills. Kill something out here and before long the stain boils with zuurrik stripping it, then the bodies beside it, down to clean bone. Then the sand closes over them, fatter, and is clean again.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gaanok, \"taller than a wall and thin as famine\", walks behind a party at the party's own pace. It never attacks. It waits for the one who falls, and drinks. [FILLOUT:266]",
+   "sources": {
+    "FILLOUT:266": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Stillsand_Fillout.xml",
+     "text": [
+      "    <description>A gaunt, stilt-legged walker the colour of bleached bone, powder-glazed, taller than a wall and thin as famine, and it never attacks. It simply appears on the horizon behind a caravan and walks, at exactly the caravan's pace, for days. It is doing arithmetic: a moving party is a sealed cask of water that will open itself if followed long enough. When something collapses, of heat or thirst or wounds, the gaanok is there within the hour, and it drinks. The horror is that it is patient, visible, and correct.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The soorrak is a sail-winged giant that flies and nests high in the rock, where nothing on foot can walk. [FILLOUT:27]",
+   "sources": {
+    "FILLOUT:27": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Stillsand_Fillout.xml",
+     "text": [
+      "    <description>A sail-winged giant that nests in the deep dune precisely because nothing alive can afford to walk there. Its sun-face is one sheet of mirror-ceramic, so from below, crossing the white sky, it is nearly invisible except as a moving glare; its shade-face carries the eyes, the vents and the brood pouch. It drinks at the green line or a distant shore and carries the water home in its crop. A soorrak nesting crag is the richest square kilometre of surface in the biome, and its eggs are canteens: a full one is drink in a rigid shell, and a Jawa will cross a horizon for a clutch.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An egg here is a canteen: a hard shell full of water. The eggs of the drazzik look the same, and hatch when someone comes near. [FILLOUT:201] [DRAZZIK:299]",
+   "sources": {
+    "FILLOUT:201": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Stillsand_Fillout.xml",
+     "text": [
+      "    <description>A rigid, mirror-glazed shell the size of a Jawa's torso, cool to the touch and sloshing when it moves: a full clutch is a caravan's worth of drink. Something inside is slowly growing a sail.</description>"
+     ]
+    },
+    "DRAZZIK:299": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Drazzik.xml",
+     "text": [
+      "    <description>Heavy for its size and cool to the touch, sloshing faintly when moved — everything a canteen-egg should feel like to a hand that has learned to trust that weight. Do not trust this one. Something is already moving inside, and it did not wait for the mother to leave before it started deciding who counts as prey.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The duumma, a fat burrower that carries water, stands still and ticks like an empty husk when a hunter is near. [FILLOUT:509]",
+   "sources": {
+    "FILLOUT:509": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Stillsand_Fillout.xml",
+     "text": [
+      "    <description>The fattest water-cask in the biome, and the ground's other liar. A barrel-bodied burrower, plated in matte dust-glaze, that ferries stored water between buried moisture pockets. It wants only to cross the sand unnoticed, and it walks with a soft, full slosh.\\n\\nEvery hunter under the sand can feel a footfall. So when one comes near, or anything heavy walks close, the duumma stands stock-still. The slosh stops, and all that is left is a faint dry tick: the sound of an empty husk, nothing here worth a strike. A hunter already on its way slows, circles once and turns off. One that had already made up its mind takes it anyway, and a duumma cannot hold still for ever.\\n\\nA crew learns the tell: the sand that went quiet. A traveller who hears the slosh stop is standing beside more water than a whole clutch of eggs, and should ask what made it stop. Prey to the vekka, the drazzik and the krayt; prize to a Jawa.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The oommok, the mirror giant, moves at the pace of a shadow on a sundial, and small animals live in the shade that walks with it. [OOMMOK:83]",
+   "sources": {
+    "OOMMOK:83": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml",
+     "text": [
+      "    <description>A walking mountain whose upper hide is a fused sheet of mirror-bright, ablative plate — nothing soft is ever turned toward the sun. Every opening it has, every soft fold of skin, every sense organ, lives instead on its lower, shaded flank, permanently turned away from the light. It moves at the pace of a shadow on a sundial, and the shade it throws is the coolest, busiest ground for a hundred kilometres in any direction. Nothing here has ever needed to chase anything; the giant simply keeps walking, and whatever needs shade learns to walk with it.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The piinnok lies in deep sand and shows one glassy lens like a nub of the ground. The lens turns after a walker and sinks when someone comes too near. It is harmless. [PIINNOK:33-35]",
+   "sources": {
+    "PIINNOK:33-35": {
+     "file": "src/RimMandrake/Watchers/Defs/ThingDefs_Races/RM_Piinnok.xml",
+     "text": [
+      "    <description>Half the glassy nubs poking out of a deep-sand field are not plants. They are the lenses of piinnok: sessile burrowers whose one exposed organ is a water-clear dome. In a land where nothing tracks the sun, the piinnok is the one thing that tracks anything, and what it tracks is you. Walk past a field and a few glints turn to follow; walk too close and they are gone, leaving only a neat dimple in the sand. They are harmless, and so fragile that almost anything kills them.",
+      "",
+      "A piinnok lives only in deep sand and will not stay anywhere else. Nothing can aim at one while it hides, but fire, a blast or acid over its dimple kills it outright. All it leaves is a small clouded lens.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A thumper is a drum on a stake that calls the swimmers, to draw one away from a wall or to hunt it. It needs water as well as the beat: \"thumper needs moisture not just thump\" (2026-09-30). [HISWORDS:1377] [THUMPER:13]",
+   "sources": {
+    "HISWORDS:1377": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:35.w1\", \"at\": \"2026-09-30T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Also thumper needs moisture not just thump.\", \"subjects\": [\"biome_stillsand\", \"creatures\"], \"about\": \"the thumper needs moisture, not just the thump\", \"context\": \"He was speaking of the thumper that draws the sand swimmers of the Stillsand.\"}"
+     ]
+    },
+    "THUMPER:13": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Buildings/RM_Thumper.xml",
+     "text": [
+      "    <description>A heavy drum on a stake, struck by a sprung hammer that is cocked with a flask of water. Each beat sends a thud down through the dune, which the things that swim under the sand take for something fat and wounded. Bait one away from your walls, or call one to hunt it. It beats only while charged with stilled water.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing rusts here, because no water touches the metal. Old wrecks are bright, scoured by sand and half buried. [DESIGN:132-133]",
+   "sources": {
+    "DESIGN:132-133": {
+     "file": "old-designs:design/concepts/Stillsand/design.md",
+     "text": [
+      "- **The wrecks are bright.** *\"Nothing rusts without an electrolyte; dayside wreckage is sand-scoured bright and",
+      "  half-buried, never brown.\"* Hulls, cylinders and dead crawler treads come apart for ordinary salvage. A tread"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Off since 2026-12-22: the karrask and its plate; the Sun-Debt water ledger, pouring water into the sand, and the wet line; the brine dipping spot and boiling brine to salt; the geophone; the Last Track, Unspilled March and Return rites. [OFF:100]",
    "sources": {
     "OFF:100": {
@@ -397,7 +572,7 @@
    }
   },
   {
-   "statement": "Stays: sand busters and their brood; the zuurrik; the muurrok's mirror beam; the wringing still; the gale that carries people away; sun blindness and goggles; the \"dust on the horizon\" letter; solar ovens; the glass workshop; the sun lance; the solar still. [OFF:101-102]",
+   "statement": "Stays: sand busters and their brood; the zuurrik; the muurrok's mirror beam; the gale that carries people away; sun blindness and goggles; the \"dust on the horizon\" letter; the sun lance; the sun still. [OFF:101-102]",
    "sources": {
     "OFF:101-102": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -409,10 +584,35 @@
    }
   },
   {
+   "statement": "Off since his card of 2026-12-28 (\"That's way too much\"): fine sand, sun glass, lens glass, the pearl lens and the krayt lens; the sand sieve, the sun furnace, the lens bench, both solar ovens, the wringing still as a building of its own, and the solar furnace. Plain sand from a shovelled drift is what is left. [SUN:6-8] [SUN:16] [SUN:22]",
+   "sources": {
+    "SUN:6-8": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "- Before the card, 10:03 AM: \"Question card me on how to reduce all that glass sand stuff. That's way too much. [...] The weapon seems useful and very Jawa, the lens a reasonable part to include. [...] using it to distill a bunch of water for no power? That's useful in this arid game, so that seems the strongest design alongside the weapon. But let's simplify it. And sand would likely do, we're not talking about science-grade optics here.\"",
+      "- **Which machines stay:** \"Water still plus a sun lance that is a rotating turret with crazy mirrors around it to direct enough sunlight into the lense, intended for building or ship-scale construction. Quintissential Jawa, and it should look like it. But it should be secretly awesome. It should be in the Jawa's own tech tree, not learned from others.\"",
+      "- **The lens:** he picked \"Sand to lens, or pull one from a wreck\": \"one step, and scavengers have a second way in. You get: two items only, sand and lens, made at a bench you already own, or found in salvage. You pay: no glass as a building material from this.\""
+     ]
+    },
+    "SUN:16": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "| Sand | Moving Dunes | plain sand from shovelling a drift; replaces \"glass sand\" |"
+     ]
+    },
+    "SUN:22": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "**Goes:** fine sand, sun glass, lens glass, pearl lens, krayt lens; the sand sieve, the sun furnace, the lens bench, both solar ovens, the wringing still as a building of its own, and the solar furnace of Solar Mirrors. The mirrors themselves are not touched by this card."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Two wears on the landed ship stay cut: \"the dunes take the ship\", and abrasion by the gale. Heat, blown sand and drift wear the hull. [DESIGN:484-486]",
    "sources": {
     "DESIGN:484-486": {
-     "file": "design/concepts/Stillsand/design.md",
+     "file": "old-designs:design/concepts/Stillsand/design.md",
      "text": [
       "2. **[hull] The two wears on the ship that were cut: \"the dunes take the ship\" and gale abrasion.** *His card of",
       "   2026-11-19 (declined ship ideas):* they stay cut. Heat, blown sand and drift carry the hull. He can bring either",

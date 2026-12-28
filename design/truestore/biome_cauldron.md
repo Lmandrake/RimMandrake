@@ -7,23 +7,40 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The user's line for it: "The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and life twists under the load… including you." [DESIGN:37-38]
 - **What it is:** "a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below": "a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more". [RULINGS:158]
 - **What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:158] [RULINGS:169]
-- OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. [OFF:108-109] [RULINGS:158]
+- OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. PROPOSED: the crystal gives a light metal in its place. [OFF:108-109] [RULINGS:158] [CHANGES:7]
+- OPEN (no word of his settles it): whether the metal that a crew breathes in here leaves the body by itself. In the newest build (0.7.4) it never does, and only a purge with glitterworld medicine takes it out. PROPOSED: here it fades in clean air, and the load that never leaves belongs to the Wastes. [ANSWERS:19]
 - The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - No plant here is green; four of them still flare green in dewfall. The trees keep their own dark and brown trunks and the gold tree (his card of 2026-12-22). [HISWORDS:3467]
 - Dry thunderstorms are welcome: "There is a roiling perpetual storm cloud in the sky there." (2026-10-18) [HISWORDS:1939]
-- Its pools are poison in the terminator band; older pages call it the poison forest. [RULES:33]
-- Acid disfigures, and harms the organs of sense for good. [WORDS:8-9]
+- Its pools are poison. It lies in the terminator band, the ring of the planet between day and night. [RULES:33]
+- Acid disfigures, and harms the organs of sense for good. [WORDS:12-14]
 - A gas fire is dramatic, and blows items back like an explosion. [DESIGN:58-59]
 - The gas of the vents is a gas of its own kind, new to the game (his card of 2026-10-15). It burns with toxic smoke, and it can be refined into valuable liquid reagents. [HISWORDS:1728]
-- A sealed suit protects. [WORDS:15]
-- Imperial raiders take slow, constant damage from the acid air when they raid a crew here. [WORDS:16-17]
+- A sealed suit protects. [WORDS:20]
+- Imperial raiders take slow, constant damage from the acid air when they raid a crew here. PROPOSED: only a unit that is plainly a sealed machine is spared. [WORDS:21-22] [DESIGN:405-407]
 - The acid air also wears a landed ship all the time; a hull of the right materials stands here without damage (2026-10-09). [HISWORDS:1597]
-- The suush floats through the Cauldron and feeds on the strange chemistry of its air. It bursts when shot. It is disturbing and beautiful, docile, tamable and bizarre. [WORDS:12-14]
+- The suush floats through the Cauldron and feeds on the strange chemistry of its air. It bursts when shot. It is disturbing and beautiful, docile, tamable and bizarre. [WORDS:17-19]
 - The suush is the only great beast here that bursts: the vexxiss gets no explosion at its death, because there are "too many exploding giant beasts" (2026-09-28). [HISWORDS:1330]
-- The slick's burning slime trail belongs here; it came from the Lantern Deeps. [WORDS:10-11] [OFF:107]
-- Its vents are chemistry, not heat: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]
+- The slick's burning slime trail belongs here; it came from the Lantern Deeps. [WORDS:15-16] [OFF:107]
+- Its vents are chemistry: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]
 - The ground is heard: it should "rush and groan and sigh and rumble and gurgle", with hisses and dull slow roars, "Like a slow steam engine" (no date). [HISWORDS:102]
-- PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react: it is chemistry, not heat, and there is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]
+- PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react. There is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]
+- PROPOSED (the design): The light never changes and casts no shadow. It is a little brighter toward the star, and that is the only sign of where the sun is. [DESIGN:94-96]
+- PROPOSED (the design): No water here can be drunk. A crew lives on the water of its ship until a still makes drinking water out of bad water. [DESIGN:122-123] [DESIGN:140-142]
+- PROPOSED (the design): When the breath of the vents falters, the small native animals near them go still. [DESIGN:124-127]
+- PROPOSED (the design): Gas from an open vent pools, and it drifts on a wind that changes its heading by the day. Fire runs through all the gas that touches, over water too, and it throws loose goods. A gap with no gas, or a sealed wall, stops it. The dry storms overhead can light it. [DESIGN:128-132]
+- PROPOSED (the design): The four weathers of the place are the scatter-dusk, the vent bloom, the vapour bank (chemical fog from the vents) and the dewfall. [DESIGN:332]
+- PROPOSED (the design): Cover from the search in orbit is one step, from the sky, and a second step while a vapour bank stands. `the_ship.md` has the rule. [DESIGN:70-75]
+- PROPOSED (the design): Nobody lives here, but somebody works here: moisture farmers come to cap vents, and they bring their own water. [DESIGN:210-215]
+- Oomo dislikes the place, but he does not refuse to go there (no date). [HISWORDS:167]
+
+## What lives here
+
+- PROPOSED (the design): The vexxiss is a hill of slag that moves, eyeless and slow. It drinks a vent quiet for days, and then the vent recovers. It hates fire: it comes for whoever lit one, and it beats the fire out. [DESIGN:147-150]
+- PROPOSED (the design): Vexxith, which acid and heat do not harm, is sheared from a living tame vexxiss; the plates of a dead one crumble. It also lines the hull of a ship against the acid air. [DESIGN:150-151] [DESIGN:254-257]
+- PROPOSED (the design): The sulphur-yellow tsevrix, roasted, is the only safe plant food, and selvix is the medicine herb of the place. Xithess crowns and sessarix resin make fuel, but slowly: this is not one of the rich sources of fuel. [DESIGN:133-136] [DESIGN:237-239]
+- PROPOSED (the design): Rhossak keep to the grove to which they are bound, and the galls that some of them carry can be eaten. [DESIGN:152-153]
+- PROPOSED (the design): Seven fast animals from outside live here, the ripper hound among them, and they are what chases a crew. [DESIGN:206-207]
 
 ## What a crew takes away
 
@@ -40,7 +57,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): each vent keeps a country: four rings round it, always in the same order, a white collar, a bare pan, one bright rank of the oldest steel trees, and the wood. Countries meet at gutters, low lines with chains of acid pools. The caught are strangers whom the breath took: they stand where they stopped, plated a little more by each breath, and still point the way they ran. [DEEP:29-38]
 
-## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+## More of his answers
 
 - The air burns and scars. Suits are the normal work wear here, and a crew that arrives without them takes lasting harm. [CARDA:7]
 - The breath of the vents falters about one hour of the game before a bloom; that is the warning (his card of 2026-10-15). [HISWORDS:1714]
@@ -54,7 +71,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | RULINGS | `design/RimMandrake/biome_rulings.md` |
-| DESIGN | `design/concepts/Cauldron/design.md` |
+| DESIGN | `old-designs:design/concepts/Cauldron/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Cauldron/WORDS.md` |
@@ -62,6 +79,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/Cauldron/DEEP_PASS.md` |
 | FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Cauldron/ANSWERS.md` |
+| CHANGES | `/home/mandrake/hansolo/concepts/Cauldron/POISON_CHANGES.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261222T225157Z_owner_card_answers_recolour_and_air.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261223T220009Z_owner_card_monolith.md` |
 | CARDC | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md` |
