@@ -429,6 +429,37 @@ def t_an_unreadable_state_changes_nothing():
     raise AssertionError("a pass went on without its state")
 
 
+def t_a_state_that_a_crash_zeroed_goes_on_from_the_pass_before():
+    """2026-12-27 11:58 PM: the machine died 1 s after a pass; latest.json came back 49,554 zero bytes, 8 passes failed."""
+    w = World()
+    w.pass_()
+    assert w.pass_(NOW + 900) == []
+    f = R.DATA_DIR / "latest.json"
+    for torn in (b"\0" * f.stat().st_size, b"", None):      # None: the crash fell between the two renames
+        f.write_bytes(torn) if torn is not None else f.unlink()
+        assert w.pass_(NOW + 1800) == [], w.said            # no second RESET TRACKER STARTED, nothing told again
+        assert R.load()["seeded"] == NOW and json.loads(f.read_text())["updated"] == NOW + 1800
+    f.write_bytes(b"\0" * 9)
+    (R.DATA_DIR / "previous.json").write_bytes(b"\0" * 9)
+    try:
+        w.pass_(NOW + 2700)
+    except R.StateUnreadable:
+        return
+    raise AssertionError("a pass went on with both copies unreadable")
+
+
+def t_the_state_is_on_the_disk_before_it_takes_its_name():
+    seen, sync, replace = [], os.fsync, os.replace
+    os.fsync = lambda fd: (seen.append("sync"), sync(fd))[1]
+    os.replace = lambda a, b: (seen.append(Path(b).name), replace(a, b))[1]
+    try:
+        World().pass_()
+    finally:
+        os.fsync, os.replace = sync, replace
+    named = [i for i, x in enumerate(seen) if x in ("latest.json", "ok.json")]
+    assert named and all(i and seen[i - 1] == "sync" for i in named), seen
+
+
 class Fake:
     """A Claude Code window: a list of screens, and what each key turns it into."""
 
@@ -621,6 +652,8 @@ def main():
             t_a_notice_still_shown_after_a_refill_stands_open_again,
             t_a_log_that_cannot_be_written_keeps_the_line_owed,
             t_an_unreadable_state_changes_nothing,
+            t_a_state_that_a_crash_zeroed_goes_on_from_the_pass_before,
+            t_the_state_is_on_the_disk_before_it_takes_its_name,
             t_the_window_is_driven_to_usage_and_no_further,
             t_an_offer_to_use_a_reset_gets_no_key,
             t_this_program_can_claim_nothing,

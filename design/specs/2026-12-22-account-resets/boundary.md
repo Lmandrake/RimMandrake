@@ -61,7 +61,9 @@ On 2026-12-22 the `Default` profile was signed in to system on claude.ai and to 
   that time, the server or the account page counted 0, or `account_resets.py used <account> --why`. One use spends one offer, the one that ends first.
 - **a-notice-still-shown-after-a-refill-stands-open-again.**
 - **a-log-that-cannot-be-written-keeps-the-line-owed.**
-- **an-unreadable-state-changes-nothing.**
+- **an-unreadable-state-changes-nothing.** Unreadable means that `latest.json` and `previous.json` cannot give a state.
+- **a-state-that-a-crash-zeroed-goes-on-from-the-pass-before.** At the worst it tells one pass's lines a second time.
+- **the-state-is-on-the-disk-before-it-takes-its-name.**
 - **the-window-is-driven-to-usage-and-no-further.**
 - **an-offer-to-use-a-reset-gets-no-key.**
 - **this-program-can-claim-nothing.** It types three keys, calls one Codex read method, and clicks nothing on a page.

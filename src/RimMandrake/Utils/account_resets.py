@@ -30,6 +30,7 @@ a source that counts may say it.
 
 FILES under $RM_ACCOUNT_RESETS_DIR (default /mnt/d/ClaudeWork/rimmandrake/account_resets):
   series.jsonl  append-only, one row per poll       latest.json  the state, rewritten atomically
+  previous.json the state of the pass before, read when a crash left latest.json torn
   ok.json       written only by a pass that could see (deadman reading): Codex directly, one Claude account directly and
                 one feed for each provider
 """
@@ -730,22 +731,45 @@ def can_see(st) -> list:
 
 # ------------------------------------------------------------------ files
 class StateUnreadable(RuntimeError):
-    """latest.json is there and cannot be read: a pass that went on would call all history new, or forget what it told."""
+    """The state is there and cannot be read: a pass that went on would call all history new, or forget what it told."""
 
 
 def load():
+    """The state; None when there is none. A torn latest.json (a crash of the machine can leave it all zero bytes) gives
+    way to previous.json. A failed read does not: that file may be whole, and the older state would replace it."""
     try:
         return json.loads((DATA_DIR / "latest.json").read_text())
-    except FileNotFoundError:
-        return None
-    except (OSError, ValueError) as e:
+    except (FileNotFoundError, ValueError) as e:
+        torn = e
+    except OSError as e:
         raise StateUnreadable(f"{DATA_DIR / 'latest.json'}: {type(e).__name__}: {e}") from e
+    try:
+        return json.loads((DATA_DIR / "previous.json").read_text())
+    except FileNotFoundError:
+        if isinstance(torn, FileNotFoundError):
+            return None
+    except (OSError, ValueError) as e:
+        raise StateUnreadable(f"{DATA_DIR / 'previous.json'}: {type(e).__name__}: {e}; latest.json: {torn}") from e
+    raise StateUnreadable(f"{DATA_DIR / 'latest.json'}: {type(torn).__name__}: {torn}") from torn
 
 
 def _write(name, obj):
+    """Whole or not at all, a crash of the machine included: the bytes are on the disk before the file takes its name."""
     tmp = DATA_DIR / f"{name}.{os.getpid()}.tmp"
-    tmp.write_text(json.dumps(obj, indent=1, sort_keys=False))
+    with open(tmp, "w") as f:
+        f.write(json.dumps(obj, indent=1, sort_keys=False))
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, DATA_DIR / name)
+
+
+def _keep_previous():
+    """Before a pass writes: the last pass's file, minutes old, becomes previous.json. A torn one never does."""
+    try:
+        json.loads((DATA_DIR / "latest.json").read_text())
+    except (OSError, ValueError):
+        return
+    os.replace(DATA_DIR / "latest.json", DATA_DIR / "previous.json")
 
 
 class Locked:
@@ -795,6 +819,7 @@ def poll(now=None, get=fetch, ask=ask_codex, claude=read_claude, usage=usage_row
                                 "direct": {a: {k: d.get(k) for k in ("answer", "count", "deadline") if d.get(k) is not None}
                                            for a, d in st["direct"].items()},
                                 "codex_meters": codex.get("meters") or {}, "said": lines, "blind": blind}) + "\n")
+        _keep_previous()
         owed = commit(st, lines, now, tell)
         if not blind and not owed:
             _write("ok.json", {"at": iso(now)})
