@@ -51,12 +51,14 @@ def _shoulders(mask):
 
 
 SHOULDERS = dict(armoured_coat="skin", coat_of_bags="skin", boiler_armour="skin", work_frame="shirt", scrap_shoulders="shirt")
+HEM = dict(gam_leathers=1.13)               # its flap of hide hangs lower than the hem of a coat
 HEAD_HALF = dict(south=100., north=100., east=84.)
 
 
-def between(first, second, shoulders=""):
-    """For each point of the canvas of the second body (body, facing, faces) the point (rows, columns) of the canvas of the first with the same t and u."""
-    (_, y0, h, mid, half), (_, Y0, H, Mid, Half) = frame(*first, False, shoulders), frame(*second[:2], second[2] if len(second) > 2 else False, shoulders); Y, X = np.mgrid[0:512, 0:512].astype(float)
+def between(first, second, shoulders="", onto=None):
+    """For each point of the canvas of the second body (body, facing, faces) the point (rows, columns) of the canvas of the first with the same t and u.
+    onto: the measure of the second alone, for a painting whose own body has no neck."""
+    (_, y0, h, mid, half), (_, Y0, H, Mid, Half) = frame(*first, False, shoulders), frame(*second[:2], second[2] if len(second) > 2 else False, shoulders if onto is None else onto); Y, X = np.mgrid[0:512, 0:512].astype(float)
     u = np.where(Y > Y0, (Y - Y0) / H, (Y - Y0) / 254.); y = y0 + u * np.where(u > 0, h, 254.); at = np.clip(y, 0, 511)
     dx, w = X - Mid[:, None], Half[:, None]; t = np.where(np.abs(dx) <= w, dx / w, np.sign(dx) * (1 + (np.abs(dx) - w) / HEAD_HALF[first[1]])); row = np.arange(512)
     return y, np.interp(at, row, mid) + beside(t, np.interp(at, row, half), first[1])
@@ -72,12 +74,19 @@ def stiff(kind, first, second):
     return y, mid[a] + np.sign(dx) * np.interp(d, (0, knots[1], knots[2] + more, W, W + 200), knots)
 
 
+def hem(u, body, far):
+    """The height u of a ragged hem that hangs to `far` below the trunk, drawn up on a body whose trunk ends at the edge of the canvas (a Hulk's)."""
+    return np.where(u > .87, .87 + (u - .87) * (1.05 - .87) / (far - .87), u) if body == "Hulk" else u
+
+
 def beside(t, half, facing):
     """What stands beside the body (a pack, a shoulder plate) keeps its size on every body."""
     return np.where(np.abs(t) <= 1, t * half, np.sign(t) * (half + (np.abs(t) - 1) * HEAD_HALF[facing]))
 
 
 class Plan:
+    far = 1.05                              # how deep its lowest point hangs
+
     def __init__(self, body, facing, faces=False, shoulders=""):
         self.im = Image.new("RGBA", (512 * Z, 512 * Z)); self.d = ImageDraw.Draw(self.im); self.body, self.facing = body, facing
         if body:
@@ -85,7 +94,7 @@ class Plan:
 
     def at(self, p):
         if not self.body: return p[0] * Z, p[1] * Z
-        y = self.y0 + p[1] * (self.h if p[1] > 0 else 254); r = int(np.clip(y, 0, 511))
+        y = self.y0 + float(hem(p[1], self.body, self.far)) * (self.h if p[1] > 0 else 254); r = int(np.clip(y, 0, 511))
         return (self.mid[r] + float(beside(p[0], self.half[r], self.facing))) * Z, y * Z
 
     def poly(self, c, pts): self.d.polygon([self.at(p) for p in pts], fill=c); return self
@@ -298,6 +307,33 @@ def hand_shield(p, f):
     else: plate(.18, .57, 150, 172)
 
 
+def gam_leathers(p, f):
+    """The harness of a Gamorrean guard, drawn on the Fat body: steel on the shoulders, a bare belly, a wide belt, fur round the hips."""
+    def plate(x, y, q, s):
+        """A dome of two plates with fur under it; q: its outline in points round its middle, for the right side."""
+        X, Y = p.at((x, y)); at = lambda k, dy=0: [(X + s * a * k * Z, Y + (b * k + dy) * Z) for a, b in q]; low = max(b for _, b in q)
+        p.d.polygon(at(1.17, 8), fill=HIDE); p.d.polygon(at(1.), fill=METAL); p.d.line([(X + s * a * Z, Y + b * Z) for a, b in ((-.96 * low, .30 * low), (0, .46 * low), (1.02 * low, .36 * low))], fill=RUST, width=8 * Z)
+        for a, b in ((-.52, -.12), (.06, -.22), (.62, -.02)): p.d.ellipse([X + (s * a * low - 11) * Z, Y + (b * low - 11) * Z, X + (s * a * low + 11) * Z, Y + (b * low + 11) * Z], fill=PALE)
+    p.far = HEM["gam_leathers"]
+    side = [(-60, -22), (-30, -54), (10, -60), (42, -42), (62, -8), (68, 34), (52, 58), (0, 64), (-48, 52), (-64, 18)]; whole = [(-78, -6), (-56, -46), (-12, -64), (34, -58), (66, -26), (80, 22), (62, 60), (0, 70), (-60, 60), (-82, 26)]
+    fur = lambda a, b, n, deep: [(a, .84), (b, .84)] + [(b + (a - b) * k / n, deep + (.035 if k % 2 else -.03)) for k in range(n + 1)]
+    if f == "south":
+        p.line(LEATHER, [(-.8, .22), (-.4, .37), (0, .42), (.4, .37), (.8, .22)], 17).disc(METAL, 0, .42, 36)
+        p.cloth(HIDE, .82, 1.0, 7).poly(HIDE, fur(-.94, .94, 14, 1.01)).poly(CLOTH, fur(-.34, .34, 6, 1.08)).cloth(LEATHER, .74, .865, 8).box(METAL, 0, .803, 80, 52, 12).box(RUST, 0, .803, 46, 26, 8)
+        for t in (-.80, -.52, .52, .80): p.disc(METAL, t, .803, 17)
+        for s in (-1, 1): plate(s * .86, .24, side, s)
+    elif f == "north":
+        p.line(LEATHER, [(-.8, .15), (.55, .78)], 19).line(LEATHER, [(.8, .15), (-.55, .78)], 19).disc(METAL, 0, .51, 40)
+        p.cloth(HIDE, .82, 1.0, 7).poly(HIDE, fur(-.96, .96, 14, 1.05)).cloth(LEATHER, .74, .865, 8)
+        for t in (-.80, -.53, -.26, 0, .26, .53, .80): p.disc(METAL, t, .803, 17)
+        for s in (-1, 1): plate(s * .86, .24, side, s)
+    else:
+        p.line(LEATHER, [(.05, .25), (.62, .34), (.98, .42)], 17).line(LEATHER, [(-.1, .25), (-.7, .5), (-.96, .76)], 19)
+        p.cloth(HIDE, .82, 1.0, 7).poly(HIDE, fur(-.96, .94, 14, 1.01)).poly(CLOTH, fur(.60, .98, 3, 1.06)).cloth(LEATHER, .74, .865, 8).box(METAL, .97, .803, 26, 52, 8)
+        for t in (-.75, -.45, -.15, .15, .45, .72): p.disc(METAL, t, .803, 17)
+        plate(-.10, .24, whole, 1)
+
+
 # ---- for the head ----------------------------------------------------------------------------------------------------------------------
 
 def sun_cap(p, f):
@@ -392,9 +428,29 @@ def brain_link(p, f):
         p.disc(METAL, 250, 246, 66).disc(BRASS, 250, 246, 36).disc(METAL, 336, 164, 38, 56).disc(BRASS, 344, 162, 20, 34)
 
 
-CUTS = {f.__name__: f for f in (coat_of_bags, work_apron, armoured_coat, gun_belt, spiked_jacket, collar_robe, net_shirt, slicers_vest, boiler_armour, work_frame, scrap_shoulders, claw_mantle, hand_shield,
-                               sun_cap, patterned_hood, sealed_mask, tinkers_lenses, welding_mask, many_eyes, scrap_mask, swoop_cowl, brain_link)}
-HEAD = ("sun_cap", "patterned_hood", "sealed_mask", "tinkers_lenses", "welding_mask", "many_eyes", "scrap_mask", "swoop_cowl", "brain_link")
+def gam_cap(p, f):
+    """The small steel cap of a Gamorrean guard, in the measure of the painted Gamorrean head: his own short horns stand at 200 to 228 and 284 to 312 and go into the horns of the cap, his brow begins at 196, his ears at 206.
+    The horns rise over the dome: short ones on its front read as two eyes from afar."""
+    horn = lambda x, y, s, k=1.: p.poly(BONE, [(x + s * a, y + b * k) for a, b in ((-17, 0), (-15, -20), (-5, -38), (12, -54), (24, -62), (27, -58), (22, -42), (19, -24), (17, 0))])
+    if f == "north": horn(306, 172, 1); horn(206, 172, -1)
+    if f == "south":
+        p.poly(METAL, [(168, 194), (170, 172), (184, 154), (212, 142), (256, 137), (300, 142), (328, 154), (342, 172), (344, 194), (300, 187), (256, 185), (212, 187)]).poly(RUST, [(167, 197), (168, 182), (212, 174), (256, 172), (300, 174), (344, 182), (345, 197), (300, 191), (256, 189), (212, 191)])
+        p.poly(RUST, [(244, 136), (268, 136), (266, 200), (256, 214), (246, 200)])
+        for x, y in ((178, 188), (194, 184), (236, 181), (276, 181), (318, 184), (334, 188)): p.disc(PALE, x, y, 9)
+        for x, s in ((212, -1), (300, 1)): horn(x, 182, s); p.box(METAL, x, 180, 42, 13, 6)
+    elif f == "north":
+        p.poly(METAL, [(166, 208), (167, 180), (180, 158), (210, 143), (256, 137), (302, 143), (332, 158), (345, 180), (346, 208), (300, 212), (256, 213), (212, 212)]).poly(RUST, [(165, 210), (165, 192), (212, 196), (256, 197), (300, 196), (347, 192), (347, 210), (300, 215), (256, 216), (212, 215)]).poly(RUST, [(244, 136), (268, 136), (269, 204), (243, 204)])
+        for x, y in ((178, 201), (204, 205), (230, 206), (282, 206), (308, 205), (334, 201)): p.disc(PALE, x, y, 9)
+    else:
+        p.poly(METAL, [(163, 208), (161, 186), (170, 163), (190, 147), (222, 139), (256, 138), (288, 144), (312, 158), (324, 178), (327, 194), (290, 196), (240, 202), (200, 206)]).poly(RUST, [(162, 211), (161, 194), (200, 191), (240, 187), (290, 181), (324, 178), (329, 197), (290, 200), (240, 206), (200, 210)])
+        p.poly(RUST, [(318, 178), (328, 178), (336, 200), (338, 212), (330, 208), (322, 194)])
+        for x, y in ((174, 201), (198, 200), (222, 197), (248, 194), (274, 191), (310, 187)): p.disc(PALE, x, y, 9)
+        horn(297, 180, 1); p.box(METAL, 297, 178, 42, 13, 6)
+
+
+CUTS = {f.__name__: f for f in (coat_of_bags, work_apron, armoured_coat, gun_belt, spiked_jacket, collar_robe, net_shirt, slicers_vest, boiler_armour, work_frame, scrap_shoulders, claw_mantle, hand_shield, gam_leathers,
+                               sun_cap, patterned_hood, sealed_mask, tinkers_lenses, welding_mask, many_eyes, scrap_mask, swoop_cowl, brain_link, gam_cap)}
+HEAD = ("sun_cap", "patterned_hood", "sealed_mask", "tinkers_lenses", "welding_mask", "many_eyes", "scrap_mask", "swoop_cowl", "brain_link", "gam_cap")
 
 
 @lru_cache(maxsize=None)

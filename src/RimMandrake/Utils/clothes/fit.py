@@ -4,7 +4,7 @@
     python3 src/RimMandrake/Utils/clothes/fit.py <slug>... [--v v1] [--out <Textures folder>]
     python3 src/RimMandrake/Utils/clothes/fit.py all                 every look, on 8 processors
     python3 src/RimMandrake/Utils/clothes/fit.py --install           what is fitted goes into the mod Painted Clothes
-    python3 src/RimMandrake/Utils/clothes/fit.py own | --install-own the same for our own garments (own_looks.py), into the mod RimStarWars: Garments
+    python3 src/RimMandrake/Utils/clothes/fit.py own | --install-own the same for our own garments (own_looks.py), into the mod RimStarWars: Garments or the one that a look names
 
 The painting is laid back on the 512 canvas through the window of its guide and set level with the game's own picture of the body it
 was painted for. For another body it follows the way that the game's own picture goes from the first body to that body, row by row:
@@ -20,7 +20,7 @@ from PIL import Image
 from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
 from looks import LOOKS, VERSION, version
-from own_cuts import between, body_mask as torso, frame, shape, stiff, SHOULDERS
+from own_cuts import between, body_mask as torso, frame, shape, stiff, HEM, SHOULDERS
 from own_looks import OWN
 from orders import ALL, QUEUE, VIEWS, WORK, body_mask, garments, vest
 from unline import unline
@@ -142,7 +142,8 @@ def finish(p, look, facing, usual):
     rgb = a[..., :3]; on = al > 200
     lum = rgb @ np.array([.299, .587, .114], np.float32)
     mx, mn = rgb.max(2), rgb.min(2); sat = (mx - mn) / np.maximum(mx, 24)
-    if look.get("colour"):                 # a thing with a colour of its own: the whole of it takes a dye, as in the game
+    if look.get("dye") is False: tint = np.zeros_like(lum)                       # it keeps its own colours, whatever stuff it is made of
+    elif look.get("colour"):               # a thing with a colour of its own: the whole of it takes a dye, as in the game
         tint = np.ones_like(lum)
         if look.get("light"): rgb = np.clip(rgb * (look["light"] / np.percentile(lum[on], 85)), 0, 250)      # the game's picture is pale, so that a dark dye leaves it readable
     else:
@@ -272,7 +273,9 @@ def fit_own(slug, v, out, path):
         for body in ADULT:
             for faces in (False, True):
                 if faces and body_mask(body, facing, True) is None: continue
-                pair = (first, facing), (body, facing, faces); at = stiff(look["stiff"], *pair) if look.get("stiff") else between(*pair, SHOULDERS.get(look["cut"], ""))
+                pair = (first, facing), (body, facing, faces); at = stiff(look["stiff"], *pair) if look.get("stiff") else between(*pair, SHOULDERS.get(look["cut"], ""), "skin" if look["cut"] in HEM and body == "Hulk" and faces else None)
+                if look["cut"] in HEM and body == "Hulk":
+                    y0, h = frame(body, facing, faces, "skin" if faces else "")[1:3]; Y, X = np.mgrid[0:S, 0:S].astype(float); u, far = (Y - y0) / h, HEM[look["cut"]]; Y = np.where(u > .87, y0 + h * (.87 + (u - .87) * (far - .87) / (1.05 - .87)), Y); at = [np.where(Y < S - 1, N.map_coordinates(q, (Y, X), order=1, mode="nearest"), -9) for q in at]
                 up, col = None, None
                 if faces and body == "Hulk" and facing == "east" and SHOULDERS.get(look["cut"]) == "shirt":                 # the edge of his shoulder is seen: the plate lies on it
                     y0, h = frame(body, facing, True, "shirt")[1:3]; Y, X = np.mgrid[0:S, 0:S].astype(float); up = dict(work_frame=36, scrap_shoulders=22)[look["cut"]] * np.clip(1 - (Y - y0 - .3 * h) / (.35 * h), 0, 1); at = [N.map_coordinates(q, (Y + up, X), order=1, mode="nearest") for q in at]
@@ -282,6 +285,8 @@ def fit_own(slug, v, out, path):
                 if up is not None: t = N.map_coordinates(t.astype(np.float32), (Y + up, X), order=1) > .5
                 if col is not None: t = N.map_coordinates(t.astype(np.float32), (Y, col), order=1) > .5
                 if not look.get("net") and not look.get("stiff"): q = cover(q, t, bm)
+                if look.get("strap") and facing == "east":                     # a strap that goes round the chest ends where the chest turns away, not as a loose end in the air
+                    y0, h = frame(body, facing, faces)[1:3]; u = (np.arange(S)[:, None] - y0) / h; q = q * (1 - N.gaussian_filter((~N.binary_dilation(bm) & (u > look["strap"][0]) & (u < look["strap"][1])).astype(np.float32), .8))[..., None]
                 im, mask = finish(q, look, facing, usual)
                 if not look.get("net"): im = solid(im, bm)
                 f = out / (SLIM if faces else "") / f"{path}_{body}_{facing}.png"; f.parent.mkdir(parents=True, exist_ok=True); im.save(f, optimize=True); done.append((f.with_name(f.stem + "m.png"), mask))
@@ -326,6 +331,7 @@ def rim(pics, body):
     return out
 
 
+FIVE = ("Male", "Female", "Thin", "Fat", "Hulk")
 SLIM = "OnPaintedBodies"                    # the clothes once more for the painted people of the mod Faces: slimmer bodies, eyes higher in the head
 DOWN = dict(Female=26, Thin=20)              # by how much their shoulders lie lower than on the game's bodies
 EYES, BROWS, GAME_EYES = 245, 224, 285                      # of those heads, on the canvas of a hat
@@ -594,17 +600,36 @@ def painted_people(slug, out, g=None):
 OWN_FIT, OWN_MOD = WORK / "fit_own", Path(__file__).resolve().parents[3] / "RimStarWars/Garments/Textures"
 
 
-def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "PaintedClothes/Textures/RM_PaintedClothes"):
-    """Through the art ledger. A picture whose pixels did not change keeps its bytes; one that the game never asks for goes."""
+def install_own():
+    """Each garment of our own goes into the mod that has its def: Garments, or the one that its look names (`mod`).
+    Only the pictures of the looks that lie in OWN_FIT are touched: that folder is scratch and may hold two looks of forty."""
+    elsewhere = {k["path"]: k["mod"] for k in OWN.values() if k.get("mod")}
+    mods = {m: OWN_MOD.parents[1] / m / "Textures" for m in set(elsewhere.values())}
+    where = lambda rel: next((mods[m] for path, m in elsewhere.items() if path + "_" in rel.as_posix() or path + "." in rel.as_posix()), OWN_MOD)
+    return "; ".join(f"{m}: {install(OWN_FIT, d, lambda rel, d=d: where(rel) == d)}" for m, d in {"Garments": OWN_MOD, **mods}.items())
+
+
+def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "PaintedClothes/Textures/RM_PaintedClothes", take=None):
+    """Through the art ledger. A picture whose pixels did not change keeps its bytes; one that the game never asks for goes.
+    With `take` the folder `dst` holds other people's pictures too: then only the old pictures of the looks written here go."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
+    import artledger
     from artwrite import TextureWriter
     tw = TextureWriter(__file__); n = new = 0
     for f in sorted(Path(src).rglob("*.png")):
-        rel = f.relative_to(src); o = dst / ("RM_PaintedClothes" if src == OWN_FIT and rel.parts[0] == SLIM else "") / rel; im = Image.open(f); n += 1
+        rel = f.relative_to(src)
+        if take and not take(rel): continue
+        o = dst / ("RM_PaintedClothes" if src == OWN_FIT and rel.parts[0] == SLIM else "") / rel; im = Image.open(f); n += 1
         if o.stem.endswith("m") and im.mode == "RGB" and im.width > 256: im = im.resize((256, 256), Image.LANCZOS)
         if o.exists() and np.array_equal(np.asarray(Image.open(o)), np.asarray(im)): tw.put(o.read_bytes(), o); continue
         b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), o); new += 1
-    tw.sync(dst); tw.report()
+    if take is None: tw.sync(dst)
+    else:
+        looks = {(o.parent, o.name.split("_" + b + "_")[0]) for o in tw.written for b in FIVE if "_" + b + "_" in o.name}
+        for folder, name in looks:
+            for o in sorted(folder.glob("*.png")):
+                if o.resolve() not in tw.written and any(o.name.startswith(f"{name}_{b}_") for b in FIVE): artledger.retire(o, reason=tw.reason)
+    tw.report()
     return f"{n} pictures, {new} new"
 
 
@@ -614,9 +639,9 @@ def on_ground(slug, out):
     if not f.exists(): return f"no ground picture {i}"
     im = Image.open(f).convert("RGBA"); b = im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox(); side = round(max(b[2] - b[0], b[3] - b[1]) * 1.06); cx, cy = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
     p = pre(np.asarray(im.crop((cx - side // 2, cy - side // 2, cx - side // 2 + side, cy - side // 2 + side)).resize((S, S), Image.LANCZOS)).copy())
-    pic, mask = finish(p, look, "south", warmth(p)); o = Path(out) / "Things/Pawn/Humanlike/Apparel" / look["name"] / f"{look['name']}.png"; o.parent.mkdir(parents=True, exist_ok=True)
+    pic, mask = finish(p, look, "south", warmth(p)); o = Path(out) / f"{look.get('path') or 'Things/Pawn/Humanlike/Apparel/' + look['name'] + '/' + look['name']}.png"; o.parent.mkdir(parents=True, exist_ok=True)
     pic.resize((256, 256), Image.LANCZOS).save(o, optimize=True); m = o.with_name(o.stem + "_m.png")
-    if look.get("colour"): m.unlink(missing_ok=True)
+    if look.get("colour") and look.get("dye") is not False: m.unlink(missing_ok=True)
     else: (mask or Image.new("RGB", (S, S), (255, 0, 0))).convert("RGB").resize((256, 256), Image.LANCZOS).save(m, optimize=True)
 
 
@@ -631,7 +656,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("slug", nargs="*"); ap.add_argument("--install", action="store_true"); ap.add_argument("--install-own", action="store_true"); ap.add_argument("--v"); ap.add_argument("--out")
     a = ap.parse_args(); g = garments()
     if a.install: print(install()); sys.exit()
-    if a.install_own: print(install(OWN_FIT, OWN_MOD)); sys.exit()
+    if a.install_own: print(install_own()); sys.exit()
     own = a.slug == ["own"] or a.slug and a.slug[0] in OWN; a.out = a.out or str(OWN_FIT if own else WORK / "fit")
     if a.slug in (["all"], ["own"]) or len(a.slug) > 3:
         from multiprocessing import Pool

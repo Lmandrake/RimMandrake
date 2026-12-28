@@ -1,0 +1,1 @@
+A film script that dresses a pawn by a garment first strips all other clothes: a Jawa filmed without robe and hood is an ink-black cone with gem eyes, so the garment looks horrible for a reason that is not the garment. Dress the people of a review page in what they wear in play, then add the garment.

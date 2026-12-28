@@ -48,17 +48,22 @@ OWN = {
     what="the closed helmet of a swoop racer, drawn out by the wind: a smooth shell that begins in a small tail at the back and runs over the head into one long flat point far in front of the face, a dark visor under the point, a grille at the mouth, and a broad racing stripe from the point to the back. It covers the whole head.", colour="The shell is worn steel blue-grey with stone chips, the stripe is dull red, the visor dark blue-green glass. ", item="the helmet alone, seen from the side, its long point to the right"),
  "own_brain_link": dict(cut="brain_link", name="RSW_BrainLinkHelmet", head=True, kind="closed brain-link helmet", raw=True, hard=True,
     what="a closed soldier's helmet that is joined to the mind of its wearer: a smooth heavy shell with panel seams, a dark visor shaped like a wide T, a round sensor on the brow, a lamp drum over each ear, and at the back a bundle of thick tubes that leave the skull plate and run down into the collar. It covers the whole head.", colour="The shell is warm off-white ceramic with worn edges, the visor frame is dark, the glass blue-green, the lamps are amber, the tubes are black, dull red and brass. ", item="the helmet alone, seen from the front and a little from the side, tubes behind"),
+ # ---- worn by the Gamorreans alone; the defs and pictures are in the mod Armoury ----
+ "gam_cap": dict(cut="gam_cap", name="guy762_Hat_gamorrean", path="SWApparel/Undersuits/gamorrean/hat", mod="Armoury", wearer="gamorrean", head=True, kind="small riveted steel cap", raw=True, hard=True, dye=False,
+    what="the cap of a Gamorrean guard: a small rounded skullcap hammered from worn steel plates that sits high on the skull, a thick riveted band of darker steel round its lower edge, a raised riveted ridge from front to back over the crown that ends in a short pointed nose piece between the brows, dents and old axe cuts. Two strong curved bone horns stand on the front of the cap, one over each brow, and rise higher than the crown; each comes out of a thick rolled steel ring. The horns are old tan bone with darker rough roots and grooves, never white. From behind only their upper halves show over the crown.", item="the cap alone, seen from the front and a little from the side, both horns up", colour="The steel is worn grey, light enough to read from far, with bright rubbed edges, the band and the ridge are darker iron with a little rust, the rivets bright. "),
+ "gam_leathers": dict(cut="gam_leathers", name="guy762_Clothing_gamorrean", path="SWApparel/Undersuits/gamorrean/Apparel", mod="Armoury", wearer="gamorrean", first="Fat", kind="set of armour pieces: two steel shoulder plates, a belt and a fur skirt", raw=True, dye=False, net=True, strap=(.26, .6),
+    what="the armour pieces of a palace guard, laid out as on a stand, metal, leather and fur only: two big domed shoulder plates of heavy worn steel, each of two overlapping layers with a rolled edge and three thick blunt cone studs, and shaggy dark brown fur looking out all round under each plate; a leather strap with an iron ring that ties the plates together; a very wide thick brown leather belt with round steel bosses and a big iron buckle; under the belt a short skirt of shaggy dark brown fur with a ragged edge, and in front a longer flap of rough scraped hide. Between the plates and the belt there is only the empty background.", item="the two studded shoulder plates lying one half over the other on the rolled belt with its big buckle, the brown fur spilling out under them", colour="The plates are worn grey steel, light enough to read from far, with bright rubbed edges and some rust, the fur is dark warm brown, the belt and the straps are brown leather, the front flap is pale tan hide. "),
 }
 for _s, _k in OWN.items():
     _k["own_cut"] = True
     if _k.get("colour") and _k.get("raw"): _k["colour"] += METAL if not _k.get("hard") else ""
 
-OWN_VERSION = dict(own_gun_belt="v2", own_boiler_armour="v2", own_hand_shield="v2",
+OWN_VERSION = dict(gam_cap="v2", gam_leathers="v2", own_gun_belt="v2", own_boiler_armour="v2", own_hand_shield="v2",
                    own_coat_of_bags="v2", own_armoured_coat="v2", own_work_frame="v2", own_scrap_shoulders="v2")                 # the painting that is used; all others: v1
 
 
 def rows():
     """The same record that census.py makes for a garment of the game."""
     bodies = {b: {f: {} for f in ("south", "east", "north")} for b in ("Male", "Female", "Thin", "Fat", "Hulk")}
-    return {k["name"]: dict(name=k["name"], path=f"Things/Pawn/Humanlike/Apparel/{k['name']}/{k['name']}", kind="def", head=bool(k.get("head")),
+    return {k["name"]: dict(name=k["name"], path=k.get("path") or f"Things/Pawn/Humanlike/Apparel/{k['name']}/{k['name']}", kind="def", head=bool(k.get("head")),
                             pictures={"": bodies["Male"]} if k.get("head") else bodies) for k in OWN.values()}

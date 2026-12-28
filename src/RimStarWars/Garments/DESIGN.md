@@ -36,7 +36,7 @@ The numbers start from the garment of the game that is named in the last column.
 | Many-eyed headgear | `RSW_ManyEyes` | Eyes; eyes | steel, components | shoots a little straighter | hired killers and spies | sun goggles |
 | Scrap mask | `RSW_ScrapMask` | Eyes; eyes and mouth | steel | armour for the face | Junkers | war mask |
 | Spiked jacket | `RSW_SpikedJacket` | Shell; torso, neck, shoulders, arms | leather, steel | hits 6 % harder by hand | Junkers, raiders | jacket |
-| Scrap shoulder plates | `RSW_ScrapShoulders` | Over the shoulders; shoulders | steel | armour, over anything | Junkers, Gamorrean guards | flak vest, by weight |
+| Scrap shoulder plates | `RSW_ScrapShoulders` | Over the shoulders; shoulders | steel | armour, over anything | Junkers | flak vest, by weight |
 | Claw mantle | `RSW_ClawMantle` | Over the shoulders; shoulders | leather | prey notices the wearer 10 % less | hunters, raiders of the wild | cape |
 | Robe with a high collar | `RSW_HighCollarRobe` | Shell; as the robe, without the head | cloth or leather | bargains 5 % better | a Hutt's majordomo, a priest | robe |
 | Net shirt | `RSW_NetShirt` | Skin; torso | cloth | people take to the wearer 5 % more | musicians, dancers and gamblers of a Hutt's palace | shirt |

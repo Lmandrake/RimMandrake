@@ -18,11 +18,12 @@
 
   <ThingDef ParentName="guy762_HatCraftableBase">
     <defName>guy762_Hat_gamorrean</defName>
-    <label>hood, leather</label>
-    <description>This is a simple leather hood used by many Kajidic enforcers.</description>
+    <label>Gamorrean guard cap</label>
+    <description>A small riveted steel cap with two hollow horns of old bone. A Gamorrean guard's own short horns go into them, so that every guard of a Hutt looks equally well horned.</description>
     <graphicData>
       <texPath>SWApparel/Undersuits/gamorrean/hat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <statBases>
       <MarketValue>75</MarketValue>
@@ -39,10 +40,11 @@
     </recipeMaker>
     <costStuffCount>30</costStuffCount>
     <stuffCategories>
-      <li>Leathery</li>
+      <li>Metallic</li>
     </stuffCategories>
     <apparel>
       <wornGraphicPath>SWApparel/Undersuits/gamorrean/hat</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <renderSkipFlags>
         <li>Hair</li>
       </renderSkipFlags>
@@ -80,11 +82,11 @@
   <ThingDef ParentName="guy762_clothingbase">
     <defName>guy762_Clothing_gamorrean</defName>
     <label>Gamorrean leathers</label>
-    <description>These simple garments do not protect the modesty of the wearer, but they do offer a reasonable level of protection according to the leather hide it is fashioned out of.</description>
+    <description>Steel plates on the shoulders, a wide belt, fur round the hips, and nothing over the belly. A Gamorrean guard thinks that covers all that matters.</description>
     <graphicData>
       <texPath>SWApparel/Undersuits/gamorrean/Apparel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <!-- <shaderType>CutoutComplex</shaderType> -->
+      <shaderType>CutoutComplex</shaderType>
       <!-- <colorTwo>(50,50,50)</colorTwo> -->
     </graphicData>
     <statBases>
@@ -121,52 +123,6 @@
       <defaultOutfitTags Inherit="False">
         <li>Worker</li>
       </defaultOutfitTags>
-      <renderNodeProperties>
-        <li MayRequire="RedMattis.BetterPrerequisites" Class="BigAndSmall.PawnRenderingProps_Ultimate">
-          <nodeClass>BigAndSmall.PawnRenderNode_UltimateApparel</nodeClass>
-          <workerClass>BigAndSmall.URenderWorker_Apparel</workerClass>
-          <parentTagDef>ApparelBody</parentTagDef>
-          <shader>BS_CutoutThreeColor</shader>
-          <baseLayer>21</baseLayer>
-          <!-- ONSKIN -->
-          <autoBodyTypePaths>true</autoBodyTypePaths>
-          <conditionalGraphics>
-            <texturePaths>
-              <li>SWApparel/Undersuits/gamorrean/Apparel</li>
-            </texturePaths>
-            <colorA>
-              <apparelColorA>true</apparelColorA>
-              <!-- uses colorGenerator color, do not use colorOptions on colorOne -->
-              <alts>
-                <li>
-                  <triggers>
-                    <li>CustomColorAIsSet</li>
-                  </triggers>
-                  <customColorA>(1,1,1)</customColorA>
-                </li>
-              </alts>
-            </colorA>
-            <colorB>
-              <color>50,50,50</color>
-              <!-- black -->
-              <alts>
-                <li>
-                  <triggers>
-                    <li>CustomColorBIsSet</li>
-                  </triggers>
-                  <customColorB>(1,1,1)</customColorB>
-                </li>
-              </alts>
-            </colorB>
-          </conditionalGraphics>
-          <drawData>
-            <dataNorth>
-              <layer>21</layer>
-            </dataNorth>
-          </drawData>
-          <!-- ONSKIN -->
-        </li>
-      </renderNodeProperties>
     </apparel>
     <tradeTags>
       <li>guy762TT_KotORAntique</li>

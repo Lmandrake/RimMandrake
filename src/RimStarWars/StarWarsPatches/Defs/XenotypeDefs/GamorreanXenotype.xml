@@ -23,19 +23,13 @@
   the upstream authors' balance intact rather than silently rebalancing a
   species someone else tuned.
 
-  THE TWO DELIBERATE CHANGES
-  ==========================
-  1. ADDED Ears_Pig. This is the single biggest appearance win available with
-     zero new art. Vanilla Biotech ships drooping pig ears as an overlay gene,
-     with art already packed in the base game, and neither existing Gamorrean
-     uses it. Drooping ears widen the silhouette in the south AND north views,
-     which is exactly where the current version reads as a bald human.
+  THE ONE DELIBERATE CHANGE
+  =========================
+  The painted head (gene RSW_GamorreanHead) has its own small ears and horns. Never add
+  Ears_Pig: the game draws those ears large, with its thick black outline, over the
+  painted head.
 
-  2. REMOVED Headbone_MiniHorns. Gamorreans have tusks, not horns. Composited
-     against the real head art, the mini-horns read as outward-pointing devil
-     horns and fight the porcine silhouette rather than supporting it. This is a
-     taste call, clearly flagged: re-add the single <li>Headbone_MiniHorns</li>
-     line below to restore upstream behaviour exactly.
+  For the same reason it has no Headbone_MiniHorns: the painted head has its horns.
 
   ⚠️ OPEN QUESTION — BODY SIZE CONTRADICTS THE SCALE ATLAS (raised 2026-08-11)
   ============================================================================
@@ -53,19 +47,6 @@
   Hutts' door-muscle is a campaign decision, not a cleanup. If we want the atlas
   reading, swap `guy762_BodySizeGene_big` for a small/medium body-size gene and
   keep `Body_Fat`: short, wide and thick is closer to the films than tall.
-
-  WHAT THIS DOES NOT YET FIX
-  ==========================
-  The head itself. Jaw_Heavy carries forcedHeadTypes = Male_HeavyJawNormal /
-  Female_HeavyJawNormal, so a Gamorrean wears a VANILLA heavy-jaw human skull
-  with a flat pig-nose decal on it. There is no species head gene, for either
-  Gamorrean, in any of the three xenotype mods; verified against the live
-  GeneDef dump, not inferred.
-
-  That is the gap the commissioned art fills (see image_request/graphic.md).
-  When the six head PNGs land, add a Jawa_Head_Gamorrean gene with
-  forcedHeadTypes pointing at new HeadTypeDefs, and drop Jaw_Heavy from the list
-  below so the two do not fight over the head slot.
 
   DUPLICATES
   ==========
@@ -91,7 +72,6 @@
       <li>Ears_Human</li>
       <li>RSW_GamorreanHead</li>
       <!-- appearance -->
-      <li>Ears_Pig</li>                          <!-- ADDED: see header -->                         <!-- forces the vanilla heavy-jaw head; replace when our head gene exists -->
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
       <li>Beauty_VeryUgly</li>
@@ -100,7 +80,6 @@
       <li>Body_Fat</li>
       <li>RSW_BodySizeGene_big</li>
       <li>VoicePig</li>
-      <!-- <li>Headbone_MiniHorns</li> -->       <!-- REMOVED: see header; uncomment to restore upstream -->
 
       <!-- temperament -->
       <li>Aggression_HyperAggressive</li>

@@ -110,7 +110,7 @@ def guide(slug, garments, body, out, wears=None):
     for i, f in enumerate(fl):
         if f:
             sheet.alpha_composite(f.crop((x, y, x + s, y + s)).resize((512, 512), Image.LANCZOS), (i * 512, 0))
-        man = wears[i] if wears else Image.open(HERE / "people" / f"sample_{VIEWS[i]}.png")
+        man = wears[i] if wears else Image.open(HERE / "people" / f"{ALL[slug].get('wearer', 'sample')}_{VIEWS[i]}.png")
         k = 490 / man.height
         man = man.resize((round(man.width * k), 490), Image.LANCZOS)
         sheet.alpha_composite(man, (i * 512 + (512 - man.width) // 2, 512 + 16))
@@ -124,7 +124,8 @@ def prompt(slug, body=None):
     colour = k["colour"] if k.get("colour") else PALE.format(stuff=k.get("stuff", "cloth")) + (k.get("accents") or "nothing on it has another colour") + ". "
     if slug in OWN: how = PLAN + how.replace("The thick black lines of the cut-outs are only a drawing aid and are gone in the painting. ", "")
     if body: how += SAME.format(kind=k["kind"], size=SIZE[body])
-    return HEAD.format(kind=k["kind"]) + k["what"].strip() + " " + how + colour + (HAND.replace("a few big folds and seams that show what it is made of and how it hangs on a round body, ", "") + HARD if k.get("hard") else HAND) + KEEP
+    head = HEAD if not k.get("wearer") else HEAD.replace("The bottom row shows the man who will wear it, already painted: he is", "The bottom row shows the painted head of the pig-faced guard to whom it belongs: it is")
+    return head.format(kind=k["kind"]) + k["what"].strip() + " " + how + colour + (HAND.replace("a few big folds and seams that show what it is made of and how it hangs on a round body, ", "") + HARD if k.get("hard") else HAND) + KEEP
 
 
 def garments():
@@ -145,7 +146,7 @@ def file(slugs, ver, priority):
         if only:
             import dress
             wears = [dress.person(f"man/Male:{s}", view, g, WORK / "fit", False) for view in VIEWS]
-        body = only or (""  if ALL[s].get("head") or "" in g[ALL[s]["name"]]["pictures"] else "Child" if "Child" in g[ALL[s]["name"]]["pictures"] else "Male")
+        body = only or (""  if ALL[s].get("head") or "" in g[ALL[s]["name"]]["pictures"] else "Child" if "Child" in g[ALL[s]["name"]]["pictures"] else ALL[s].get("first", "Male"))
         f = WORK / "guides" / f"{i}.png"
         todo.append((s, g, body, f, wears))
         rows.append(dict(id=i, rimflow_item_id=OWN_ITEM if s in OWN else ITEM, prompt=prompt(s, only), canvas_w=1536, canvas_h=1024, reference=str(f), background="transparent",

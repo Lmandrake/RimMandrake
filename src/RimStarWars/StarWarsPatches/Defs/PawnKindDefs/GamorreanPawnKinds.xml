@@ -22,7 +22,7 @@
     guy762_vaxe                "Vibroaxe"                  725   tag HC_gamorrean_melee
     guy762_vglaive             "Vibroglaive"               800   tag HC_gamorrean_melee
     guy762_Clothing_gamorrean  "Gamorrean leathers"        200   tag SaV_outfit_gamorrean
-    guy762_Hat_gamorrean       "hood, leather"              75   tag SaV_outfit_gamorrean
+    guy762_Hat_gamorrean       "Gamorrean guard cap"        75   tag SaV_outfit_gamorrean
     guy762_HvyArmor_gamorrean  "M'uhk'gfa"                6000   tag SaV_outfit_gamorrean
 
   The armour is named for the canon Gamorrean battle harness and the axe for the
@@ -82,7 +82,7 @@
     </xenotypeSet>
     <itemQuality>Poor</itemQuality>
     <gearHealthRange>0.4~1.0</gearHealthRange>
-    <!-- The leathers and the hood cost 275. The rest buys the scrap shoulder plates or the hand shield of the mod Garments, which carry the same tag. -->
+    <!-- The leathers and the cap cost 275. The rest buys the hand shield of the mod Garments, which carries the same tag. -->
     <apparelMoney>450~650</apparelMoney>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <apparelRequired>

@@ -64,6 +64,18 @@ class ClothesRegressions(unittest.TestCase):
             self.assertLessEqual(got.sum(1).max(), 16, body)
             self.assertGreaterEqual(got.sum(1).max(), 7, body)
 
+    def test_an_install_of_two_looks_leaves_the_other_pictures(self):
+        """The folder of fitted looks is scratch. Installed from a folder that holds two looks of forty, no other picture of the mod goes; an old one of these looks does."""
+        import fit
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "fit", Path(tmp) / "mod"
+            for root, names in ((src, ("coat_Male_south", "coat_Male_southm")), (dst, ("coat_Male_south", "coat_Male_east", "hat_south", "gloves", "coat_long_Male_south"))):
+                root.mkdir()
+                for n in names: Image.new("RGBA", (4, 4), (9, 9, 9, 255)).save(root / f"{n}.png")
+            sys.path.insert(0, str(Path(fit.__file__).parents[1] / "art")); import artledger
+            with contextlib.redirect_stdout(io.StringIO()), patch.object(artledger, "retire", lambda f, reason: Path(f).unlink()): fit.install(src, dst, take=lambda rel: True)
+            self.assertEqual({f.stem for f in dst.glob("*.png")}, {"coat_Male_south", "coat_Male_southm", "hat_south", "gloves", "coat_long_Male_south"})
+
     def test_shoulder_pieces_lie_on_the_shoulders_of_every_body(self):
         """A plate that lies on a shoulder of the average man lies on the shoulder of a big one too, not beside his neck: the body is wide there, and a neck is not."""
         from own_cuts import SHOULDERS, body_mask, frame
