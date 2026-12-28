@@ -720,29 +720,41 @@ def t_prune_looks_at_a_process_only_for_an_expired_record(tmp):
     from unittest.mock import patch
     root = os.path.join(tmp, "jobs")
     now = time.time()
-    def mk(name, age, reported):
+    records = {}
+
+    def mk(name, age, reported, alive=False):
         d = os.path.join(root, name)
         os.makedirs(d)
-        open(os.path.join(d, "pid"), "w").write("%d 123\n" % os.getpid())
+        pid = len(records) + 1
+        records[pid] = (name, alive)
+        open(os.path.join(d, "pid"), "w").write("%d 123\n" % pid)
         open(os.path.join(d, "result.json"), "w").write('{"rc": 0}')
         if reported:
             open(os.path.join(d, "reported"), "w").write("x")
         os.utime(os.path.join(d, "result.json"), (now - age, now - age))
+
     for i in range(5):
         mk("young-%d" % i, 60, True)
+    between = (pj.READ_KEEP_S + pj.KEEP_S) / 2
+    mk("read-expired", between, True)
+    mk("unread-kept", between, False)
     mk("old-dead", pj.KEEP_S + 60, False)
-    mk("old-live", pj.KEEP_S + 60, False)
+    mk("old-live", pj.KEEP_S + 60, False, alive=True)
     looks = []
+
     def fake(pid):
-        looks.append(pid)
-        return "123" if len(looks) == 2 else "999"
+        name, alive = records[pid]
+        looks.append(name)
+        return "123" if alive else "999"
+
     with patch.object(pj, "_start_ticks", side_effect=fake):
         kept = pj._prune(pj._jobs(root))
     names = sorted(os.path.basename(j.dir) for j in kept)
-    check(len(looks) == 2, "prune-looks-at-a-process-only-for-an-expired-record: %d liveness looks for 7 records, "
-          "2 expired (want 2)" % len(looks))
-    check(names == ["old-live"] + ["young-%d" % i for i in range(5)] and not os.path.isdir(os.path.join(root, "old-dead")),
-          "prune-looks-at-a-process-only-for-an-expired-record: kept %s; the expired dead record removed" % names)
+    check(sorted(looks) == ["old-dead", "old-live", "read-expired"],
+          "prune-looks-at-a-process-only-for-an-expired-record: only expired records checked (%s)" % looks)
+    check(names == ["old-live", "unread-kept"] + ["young-%d" % i for i in range(5)]
+          and all(not os.path.isdir(os.path.join(root, name)) for name in ("old-dead", "read-expired")),
+          "prune-looks-at-a-process-only-for-an-expired-record: kept %s; expired dead records removed" % names)
 
 
 def t_follow_looks_at_liveness_once_a_second(tmp):

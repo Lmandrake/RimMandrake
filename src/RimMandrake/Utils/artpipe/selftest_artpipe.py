@@ -3201,16 +3201,25 @@ def test_gemini_intent_row_written_before_worker_runs_and_excluded_from_spend():
         set_mock_control(Path(td), {job_id: "ok"})
         ctx = gemini_run_ctx(q)
         out_png = q.artsrc / job_id / f"{job_id}.png"
-        result = artpiped.process_gemini_job(job, job_id, q.reference, out_png, ctx)
+        from unittest.mock import patch
+
+        run_worker = artpiped.run_gemini_worker
+        lines_at_launch = []
+
+        def check_intent_then_run(*args, **kwargs):
+            if q.throughput_log.is_file():
+                lines_at_launch.extend(json.loads(line) for line in q.throughput_log.read_text().splitlines()
+                                       if line.strip())
+            return run_worker(*args, **kwargs)
+
+        with patch.object(artpiped, "run_gemini_worker", side_effect=check_intent_then_run):
+            result = artpiped.process_gemini_job(job, job_id, q.reference, out_png, ctx)
         ok("intent: process_gemini_job itself still reports success",
            result.get("status") == "ok", result)
+        ok("intent: exactly one row for this job exists before the worker starts",
+           len(lines_at_launch) == 1 and lines_at_launch[0].get("record") == "intent"
+           and lines_at_launch[0].get("id") == job_id, lines_at_launch)
 
-        lines = [json.loads(l) for l in q.throughput_log.read_text().splitlines() if l.strip()]
-        ok("intent: exactly one throughput row exists (the intent — finalize_job "
-           "never ran, so no completion row exists yet)", len(lines) == 1, lines)
-        ok("intent: it is tagged record=intent for this exact job id",
-           lines and lines[0].get("record") == "intent" and lines[0].get("id") == job_id,
-           lines)
         spent, skipped = artpiped.read_gemini_spend(q.throughput_log)
         ok("intent: an intent-only row must NOT count as spend on its own "
            "(it carries no confirmed cost — see read_gemini_spend's docstring)",
