@@ -15,13 +15,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
 - Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:74-75]
-- A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof is a lid raised on 3 m walls: a low sun shines in under its open side, its shade falls on the ground beside it, and a wall on the sun side gives the shade back; the heat follows the shade (his cards of 2026-12-27). A parasol shades its carrier at every height of the sun, and trees give shade too. [RULINGS:74] [RULINGS:77] [LIGHT:11-14] [LIGHT:22] [BIOMES:147]
+- A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof is a lid raised on 3 m walls: a low sun shines in under its open side, its shade falls on the ground beside it, and a wall on the sun side gives the shade back; the heat follows the shade (his cards of 2026-12-27). A parasol shades its carrier at every height of the sun, and trees give shade too. [RULINGS:74] [RULINGS:77] [LIGHT:11-14] [LIGHT:22] [BIOMES:148]
 - Mountains cast shadows "much larger than short walls would", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:2974]
 - Drawn shadows follow the fixed sun, for every solid, tent and parasol; the base game's shadows by the clock are switched off: "Fix all of it now" (his card of 2026-12-15). [HISWORDS:3253]
 - Shade takes light as well as warmth: in any shade (mountain, wall, parasol, roof edge, tree crown) crops grow slower and solar panels make less power (his card of 2026-11-28). [HISWORDS:2985]
 - Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never changes the thermometer; only where a land adds heat to its own air and asks for it does a person under great tree crowns not feel that added heat. [RULINGS:79]
-- Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:90]
-- Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]
+- Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:91]
+- Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:148]
 - The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]
 - No Jawa has a gene for cold. In the dark the clan lives on the heat of its own factory, so hiding there costs fuel, and heating is a real tier of progress. [WORLD:68-70]
 
@@ -47,7 +47,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## Water
 
-- **The planet's weather story:** "the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid". The old megabuilders "had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself". [RULES:159]
+- **The planet's weather story:** "the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid". The old megabuilders "had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself". [RULES:160]
 - Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
 - It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
@@ -55,7 +55,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
 - Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]
 - Most desert water is salt or fouled. [WORLD:94]
-- A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:97-98]
+- A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:98-99]
 - Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]
 - PROPOSED (an agent's sheet for the shores of the terminator): a white salt pan by a sea that slowly dies, with its old shorelines as terraces and old saltworks stranded far inland; tall dark blades of plant, each alone, with shadows that never move; and thin fog that condenses a cupful of drink at a time. [SHORES:47-62] [SHORES:173-180]
 - Water in bottles as the currency, with silver made rare, is his idea and is not in the game now. [WORLD:97-98]
