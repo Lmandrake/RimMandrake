@@ -1,6 +1,6 @@
 # The Lantern Deeps
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 - The ship cannot fly to this biome: it is underground. [WORDS:8-9]
 - The caverns do not grow new between two visits: what the crew took or broke stays so (no date). [HISWORDS:112]
@@ -20,20 +20,64 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:56-57] [DESIGN:59-62]
 - The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:200-201]
 - PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]
+- PROPOSED (the design): there are two kinds of mouth. One is a natural break, a geode open to the aurora, the only light for miles, that glows from below. The other is a shaft head inside the wreck of a mining works. [DESIGN:106-109]
+- The cave is a saved place. The dug face, the stores and the suit that knows the crew are there on the next descent, and each mouth has its own cave. [DESIGN:186-188]
+- The air of the cave is still and good to breathe. Breathing gear is only for places full of vapor (his note of 2026-09-02); the sealed suit is for the cold. [DESIGN:141-143]
+- The Lantern is a living colony of crystal, and its light is the one light of the place that calls no hunter. A Lantern that is harvested is only ordinary lanternstone, a trade good, and an ordinary light. [DESIGN:133-136]
+- Near a crystal with a mind a dead droid stands up, scrapes at the rock without mining it, and turns to a light that it can see. [DESIGN:144-146]
+- The best gallery of lanternstone belongs to the crystals. It is marked, and it warns before it acts. Whoever robs it wakes a finite number of dead shells, which go for the robber, stay with the gallery and never close the way out. [DESIGN:165-170]
+- The friendly suit has a name, Orun-Ghal. A crew member studies it on visits, and on a later descent it comes over, stops, and gives a blue pulse of greeting. It knows the whole crew, not only the one who studied it. [DESIGN:171-178] [DESIGN:290-291]
+- Nobody trades here and nobody visits. Living droids avoid the Deeps at all costs. [DESIGN:252-255]
+- Lanternstone that is hit hard can burst a few seconds later and hurt everyone near it, and a great stand of it takes the whole place with it: a bad place for a fight. [FORMS:57] [FORMS:128]
+
+## The living things
+
+- Twelve animals of the place were admitted, and every one is a hydrocarbon organism that survives the cold: sipper, drifter, candler, hush, knocker, tapper, pooler, blinker, galuush, chiller, slick and shoal (2026-10-01). The chiller was later taken out. [FAUNA:3-6] [HISWORDS:1408] [DESIGN:451-453]
+- Hydrocarbon animals are not food (2026-10-01). [CHOICES:251]
+- The galuush is a balloon as wide as a room that hangs in the air and lights its whole chamber gold. There is one in a cave at most. Killed cold, with blades, it is the richest single harvest of the place; killed by a bullet or a flame, all its fuel goes off at once. [HYDROA:221] [DESIGN:179-183]
+- The drifter is a floating glass bladder of fuel that harms nobody. It bursts into flame if fire or a spark kills it, and it is safe to a blade. [HYDROA:21] [DESIGN:184-185]
+- The candler is the cow of the place: it grazes the fungus, carries a dome of yellow wax on its back, and a tame one lets the wax be taken again and again. [HYDROA:124] [DESIGN:155-156]
+- The hush is the one animal here that does not glow. It lies on the floor like a black blanket, and only a lamp shows it. [CHOICES:421] [HYDROC:34]
+- The pooler is a cold living puddle that loves warmth and lies down on every fire and heater that it finds. The tapper thirsts for electricity, and a tame one makes a slow charge of its own. [HYDROC:322] [HYDROC:231]
+- The drinker is the hunter that comes to a lamp: a pale moth as big as a dog, with wide wings and a hooked beak. [DRINKER:165]
+- The gembug looks like a chip of the crystal wall on legs, and its shell turns a blade better than any other in the caves. The soulchime is a slow grub in a brown shell whose cry inside the head drops everyone near it. The megapleura is a gentle, armoured crawler as big as a cow. [DRINKER:7] [DRINKER:414] [DRINKER:544]
+- Two living things are crystal itself. The Creep is a crust that grows towards whoever lies still, and the cleaver is a fast hunter made of blades. [CRYSTAL:14] [CRYSTAL:126]
+- The plants, most of them fungi and none in need of a sun, are the thrakk cap, the ossk bramble, the vellok reed, the twitching puffer, prenna lace, mycelium, the nurrik gill, the quorr fern, the zivvit taper, the kuvra spout and the brellik bulb. [CHOICES:252] [CHOICES:282]
+- The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. Prenna lace is the one cloth. Nothing here gives wood: "stop giving wood" (his card of 2026-10-17). [DESIGN:147-150]
 
 ## What a crew takes away
 
 - The treasure that only this place has is the living crystal itself, the body of the minds, so that the price and the guilt are one object. It needs a high price and a buyer; gold and jade stay ordinary ore (his card of 2026-12-23). DELEGATED: the gear of the dead, the best salvage on the planet. [VISIT:29] [HISWORDS:3668]
 - PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]
+- The candler's cold wax burns as chemfuel does. It keeps in the cold of the cave, and in a warm room it spoils within hours and catches fire. [HYDROA:124]
+- The Deeps are not one of the few rich sources of fuel: wax and fuel animals give fuel at the slow rate (his answer of 2026-11-19). [DESIGN:295-299]
+
+## The ship above, and the Empire
+
+- The ship waits on the ice beside the mouth. It has the cover of the darkness there, one step, and nothing from the cave, so a stop lasts about six weeks at the outside (his card of 2026-11-19). [DESIGN:489-492] [DESIGN:92-94]
+- The people below are under a mountain: nobody can see, strike or bombard them. DELEGATED: the Empire does not come down the shaft. [DESIGN:95-97] [DESIGN:476-477]
+- People who are left below when the ship must fly are not lost. The ship can land there again for them. [DESIGN:242-244]
+- While the cable of the ship's keel hoist hangs down the shaft, the ship cannot launch. Without the hoist a crew carries everything out by hand. [DESIGN:111-116]
+- The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the same generator as the heavy shield against fire, and it holds one of them at a time. [DESIGN:235-238] [DESIGN:309-318]
 
 ## What he switched off, and what stays
 
 - Off since 2026-12-22: the sipper that dims lamps; the shared wounds of the shoal (the Rot has them); the knocker that drums before a cave-in; blue stone that can be sown; the aurora night; crystals that bud new hunters; the Nine Faults ceremony; the cave-in as a weapon (natural cave-ins stay). The slick's burning slime trail moved to the Cauldron. [OFF:7-8]
 - Stays: the pooler that smothers fires; the tapper that drains batteries; the soulchime; the hunter poisoned by bad blood; the Creep over sleepers; droids that stop and listen; skill and lore for the study of the suit. [OFF:9]
+- Refused, and not to come back: the Lantern Deeps as a biome of the world map; animals studded with crystal ("I'd rather have crystals AS creatures"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458]
+- Orun-Ghal does not mine for the crew. [DESIGN:454-455]
 
 ## Proposed: every light is on its way somewhere
 
 - PROPOSED (the deep pass of 2026-12-23): light is the only food under the mountain, and everything in the cave has a part in moving it. The fungus makes light where there is water; the blue stone carries it, and a vein is a road for light through rock; a mind keeps it, and a mind is the heart of a geode. The miners followed lit veins to the geodes and took the vein as ore, so every straight way in the cave is a vein that somebody dug out: the mine is a chart of the minds' own roads. [DEEP:46-53]
+- PROPOSED (the deep pass): a straight way is the mine, a crooked way is the cave that water cut, and a round room is a geode. The animals live on the crooked ways, and the minds live at the ends of the straight ones. Every cave is dead near the mouth, wounded further in, and whole at the far end. [DEEP:67-69] [DEEP:87-90]
+- PROPOSED (the deep pass): a geode is in one of four states: sealed, and never robbed; kept, and defended; starved, its vein cut, so that a lamp is worth more there than anywhere; or dark, its heart cut out. [DEEP:188-195]
+- PROPOSED (the deep pass): the cave answers late and in kind. What a crew does comes back on the next descent: it takes from a thief, mends a cut vein, and pays whoever feeds it with light. [DEEP:94-95]
+- PROPOSED (the deep pass): the light leans toward the people whom a mind knows and away from the people who took from it. The minds under one mountain range are joined, so a crew's standing is known at mouths that it has never entered. [DEEP:96-97] [DEEP:393-396]
+- PROPOSED (the deep pass): cut stone loses its light in a few days of dark, unless a lamp shines on it. Stone that a mind sheds for a crew that fed it never fades. [DEEP:281-287]
+- PROPOSED (the deep pass): four caves exist once in the world: the Unmined, which no miner found; the First Shaft, mined to the end; the Survey, where the Empire has begun to cut; and the home of Orun-Ghal. [DEEP:359-362]
+- OPEN: whether Orun-Ghal is one person in the whole world, met through a suit wherever his standing reaches, or one in each cave, as built. [DEEP:477-478]
+- OPEN: something giant deeper down that makes the crew find another route (his answer of 2026-11-10). No creature is chosen. [DESIGN:437]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -77,3 +121,10 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | WALK | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/walk_request.md` |
 | HOLD | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/questions.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| CHOICES | `old-designs:design/concepts/LanternDeeps/rewrite_choices.md` |
+| FAUNA | `old-designs:design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md` |
+| HYDROA | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave1.xml` |
+| HYDROC | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave3.xml` |
+| DRINKER | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml` |
+| CRYSTAL | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_CrystalLife.xml` |
+| FORMS | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/ThingDefs_Natural/RM_LanternstoneFormations.xml` |

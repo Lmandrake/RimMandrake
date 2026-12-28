@@ -564,6 +564,37 @@
    }
   },
   {
+   "statement": "On about one map in three stands a pale tree on dry rock that the red has not reached. The dry, shaded strip under the sunward wall is a fair place to hide from the Burn (his yes of 2026-12-25). [HISWORDS:3880] [ECO:319-322]",
+   "sources": {
+    "HISWORDS:3880": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T164211Z-7e92\", \"at\": \"2026-12-25T16:42:11Z\", \"kind\": \"typed\", \"words\": \"1 pale tree: yes. 2: yes. YES I like your maps much better. Sure biege is fine.\", \"subjects\": [\"biome_contagion\"], \"about\": \"the new Contagion maps are much better; pale tree approved\", \"context\": \"He was judging the new Contagion maps: 1 was a pale tree on dry rock on about one map in three, 2 was whether the dry, shaded strip under the sunward wall is a fair place to hide when the cloud opens, and beige was the ground's colour.\", \"replaced_by\": [{\"id\": \"S20261225T164235Z-755d\", \"part\": \"only that beige ground is fine; the ground is to be darker\"}]}"
+     ]
+    },
+    "ECO:319-322": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md",
+     "text": [
+      "Both are on the page for you (`look_ecosystem.html`), each with its picture and my pick.",
+      "",
+      "1. **Is there a pale tree?** My pick: yes, a pale stand on dry rock on about one map in three.",
+      "2. **Is the dry foot of the sunward wall a fair refuge?** My pick: yes, keep what the sun's geometry gives. The other"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dry ground is dark, as on any volcanic mountain, and not beige sand (2026-12-25). [HISWORDS:3881]",
+   "sources": {
+    "HISWORDS:3881": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T164235Z-755d\", \"at\": \"2026-12-25T16:42:35Z\", \"kind\": \"typed\", \"words\": \"I take it back. This is a volcanic mountain, so a dakrer ground would do better\", \"subjects\": [\"biome_contagion\", \"art_and_look\"], \"about\": \"the Contagion's ground is darker, because it is a volcanic mountain\", \"context\": \"He was taking back his word that beige ground is fine on the new Contagion maps.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED: ten shapes of land in place of one: the long valley, the fork, the bowl, the stairs, the gorge, the drowned flat, the pillars, the shelf, the sinks and the head of the water. [VARIETY:38-49]",
    "sources": {
     "VARIETY:38-49": {

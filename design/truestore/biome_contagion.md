@@ -43,6 +43,8 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - PROPOSED (the same pass): the Shut Eye is the one pool that has closed from bank to bank, at the heart, and every third rib of its lid is metal of the Helix. At the Rim the storm ends and the red falls begin, and all that the place ever sent out lies in bands by how far it got. [DEEP:209-210]
 - PROPOSED (the same pass): the deeper a landing lies under the storm, the wider the red ground and the rarer the Burn. [DEEP:227-229] [VARIETY:59-61]
 - Three things a crew learns to read, on every map: lush is wet, tall is dark, pale is clean. (The look he said yes to.) [ECO:53-61]
+- On about one map in three stands a pale tree on dry rock that the red has not reached. The dry, shaded strip under the sunward wall is a fair place to hide from the Burn (his yes of 2026-12-25). [HISWORDS:3880] [ECO:319-322]
+- The dry ground is dark, as on any volcanic mountain, and not beige sand (2026-12-25). [HISWORDS:3881]
 - PROPOSED: ten shapes of land in place of one: the long valley, the fork, the bowl, the stairs, the gorge, the drowned flat, the pillars, the shelf, the sinks and the head of the water. [VARIETY:38-49]
 
 ## What a crew takes away

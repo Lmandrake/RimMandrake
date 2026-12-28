@@ -40,7 +40,7 @@
    "statement": "Under the water lives the classic Star Wars beast that is too big to enter the screen. It reaches up with tentacles to lash out, grab, and pull under. [DESIGN:54-55]",
    "sources": {
     "DESIGN:54-55": {
-     "file": "design/concepts/FeverWood/design.md",
+     "file": "old-designs:design/concepts/FeverWood/design.md",
      "text": [
       "> *\"It's the classic Star Wars beast that is so big it can't even enter the screen, but it can reach up with",
       "> tentacles to lash out, grab, pull under.\"* (owner, 2026-09-23)"
@@ -82,7 +82,7 @@
    }
   },
   {
-   "statement": "The beast can be driven off, never killed: \"you never can kill, but you can drive it off\" (2026-09-23). [HISWORDS:1124]",
+   "statement": "The beast as a whole can be driven off, never killed: \"you never can kill, but you can drive it off\" (2026-09-23). [HISWORDS:1124]",
    "sources": {
     "HISWORDS:1124": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -93,10 +93,195 @@
    }
   },
   {
+   "statement": "On one map its danger can be ended for good. A great pool that a crew has worked too hard throws up many limbs and an eye on a stalk; to hurt the eye drives every limb off for a day, and to kill the eye ends the danger of the water on that map only (2026-09-23). [TENANT:34] [DESIGN:162-168]",
+   "sources": {
+    "TENANT:34": {
+     "file": "old-designs:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md",
+     "text": [
+      "| 2026-09-23 | same, §2 / §2a / §2b (`:112-218`) | OWNER verbatim + cards | It strips the gear from its victims and **leaves it at the pool margins as bait**. A slender **porter** limb sets the items down. Its tentacles act *\"like different species, but they are all connected to the same great elder being.\"* The drive-off ladder: limbs retreat or are severed. The rare set-piece of **many limbs plus the eye** can kill it **permanently, on that map only**. Poison or radioactive fouling suppresses it. |"
+     ]
+    },
+    "DESIGN:162-168": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "  the same walk. (The leaning half-dead tree that *\"looks like a wreck and is not one\"* is still",
+      "  here to look at, but it gives no timber: since the tree ruling of 2026-10-17 only true trees give wood.)",
+      "- **Working a pool hard.** Every encounter at a pool, every item taken and every loud fight at the margin pushes",
+      "  that pool toward its big one. At a great pool the big one is the set-piece: many limbs and **the eye itself**.",
+      "  Hurting the eye drives every tentacle on the map off for a day. Killing it before it withdraws ends the water's",
+      "  danger on this map for good. There is no protection and no minimum crew: the legibility (pool size, the overlay,",
+      "  the silence) is the fairness, and the ship is the way out."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its tentacles act like different species: some search blind after noise, some drag, some lash far, one stands still and watches, one brings things. [HISWORDS:1148] [CHOICES:255-262]",
+   "sources": {
+    "HISWORDS:1148": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:38.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"different sizes and maybe types of tentacles (act like different species, but they are all connected to the same great elder being)\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"many kinds of tentacles, all of one great elder being\", \"context\": \"He was speaking of the horror under the Fever Wood.\"}"
+     ]
+    },
+    "CHOICES:255-262": {
+     "file": "old-designs:design/concepts/FeverWood/rewrite_choices.md",
+     "text": [
+      "| The rare visible deposit | deep-and-mud §2 | kept, reshaped: must be seeable within a stop by a crew that watches | *\"If you live there, you might even see\"* was written for residents. | Leave it rare: most crews never see the best image in the biome. |",
+      "| Six limb types as a pseudo-bestiary | deep-and-mud §2 | kept (five ordinary, and the opening one with the eye) | Built. | |",
+      "| The feeler, blind, searching after noise | deep-and-mud §2 | kept | | |",
+      "| The snare, the killer, with the rescue window | deep-and-mud §2, kit spec card 2 | kept | | |",
+      "| The lash at maximum reach | deep-and-mud §2 | kept | | |",
+      "| The porter, *\"more slender and delicate than the others\"* | deep-and-mud §2a | kept, quoted | | |",
+      "| Attacking the porter angers the pool and ends its gifts | deep-and-mud §2a | kept | | |",
+      "| The sentinel, motionless, and the silence | deep-and-mud §2, §4 | kept; also the first thing the ship meets | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The limb that lays things down is slender and more delicate than the others. To see it come up and place a new thing is a rare moment. Whoever hurts it ends the gifts of that pool for good, and that pool is angrier from then on; the next pool holds no grudge. [HISWORDS:183] [HISWORDS:160] [DESIGN:149-150]",
+   "sources": {
+    "HISWORDS:183": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:62.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"more slender and delicate than the others\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"The porter tentacle is more slender and delicate than others\", \"context\": \"The porter, one of the kinds of tentacle in the Fever Wood.\"}"
+     ]
+    },
+    "HISWORDS:160": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:83.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"a rare moment of a tentacle coming up and placing a new item\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"A rare tentacle comes up and places an item\", \"context\": \"The Fever Wood.\"}"
+     ]
+    },
+    "DESIGN:149-150": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- **Shooting the wrong one.** Someone shoots the delicate limb. It vanishes; that pool never gives again and is",
+      "  angrier from then on. The next pool over does not hold the grudge."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A hurt limb withdraws and its pool is quiet for some hours. A limb that is cut through buys a day and leaves a severed tentacle. [DESIGN:151-152]",
+   "sources": {
+    "DESIGN:151-152": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- **Fighting back.** A hurt limb withdraws and the pool is quiet for some hours. A limb cut through before it can",
+      "  withdraw leaves a severed tentacle to butcher and buys a day."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A great pool reaches farther than a small one, and a trunk in the way blocks the reach. A crew can see the reach before it goes near. [DESIGN:143-145]",
+   "sources": {
+    "DESIGN:143-145": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- **Reading the water.** A small pool reaches a little way; a great one reaches far inland. Clicking any pool shows",
+      "  its reach on the ground before anything has happened there (the \"show water reach\" overlay), so the first grab is",
+      "  a risk the player took, never a trick."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The landing of a ship is a noise that the water hears. [DESIGN:119-122]",
+   "sources": {
+    "DESIGN:119-122": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "(the review of 2026-10-02). The sekkulaath has excellent hearing; noise near a pool calls it. At the pools",
+      "nearest the ship a motionless limb rises and stands, and **the whole crown goes silent**. The ruling is that the",
+      "crown goes quiet only for the water, so this silence means exactly one thing, and the crew learns what it means in",
+      "their first minute: the hatch opens onto the quietest moment the Fever Wood ever has."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The water takes anyone who is not native, the Empire too. Natives are never seized, and they drink their own water. [DESIGN:274-275] [HISWORDS:2328]",
+   "sources": {
+    "DESIGN:274-275": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- **The water takes anyone who is not native.** Troopers who cross a pool's reach are seized like anyone else. A",
+      "  strike team dropped at the map edge has to cross ground the crew has already mapped pool by pool."
+     ]
+    },
+    "HISWORDS:2328": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793542983826647230:ownerSaid\", \"at\": \"2026-11-01T14:23:03Z\", \"kind\": \"ledger\", \"words\": \"Yes, natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period, including this one.\", \"subjects\": [\"creatures\", \"biomes_overview\", \"trade_fuel_and_water\"], \"about\": \"Natives of every Baroque Biome drink their own water\", \"ticket\": \"NATIVES_DRINK_OWN_WATER_AUDIT_EVERY_BIOME\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The noise of the birds is there in place of the eerie silence, which is the mark of the Webwork. The crown goes silent only for the water. [HISWORDS:1138] [DESIGN:120-122]",
+   "sources": {
+    "HISWORDS:1138": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:8.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Perhaps dramatic beautiful birds that swoop, shrill, and warble to create the typical 'swamp cacaphony' that replaces the eerie silence the webwork squares already specialize in?\", \"subjects\": [\"biome_fever_wood\", \"creatures\", \"sound\"], \"about\": \"beautiful birds whose swamp noise replaces the eerie silence\", \"context\": \"He was speaking of the Fever Wood.\"}"
+     ]
+    },
+    "DESIGN:120-122": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "nearest the ship a motionless limb rises and stands, and **the whole crown goes silent**. The ruling is that the",
+      "crown goes quiet only for the water, so this silence means exactly one thing, and the crew learns what it means in",
+      "their first minute: the hatch opens onto the quietest moment the Fever Wood ever has."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some birds steal things, when the Property mod is loaded. [HISWORDS:182]",
+   "sources": {
+    "HISWORDS:182": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:44.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Some birds here steal items if you have Property mod\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"Some birds of the Fever Wood steal items\", \"context\": \"The birds of the Fever Wood; the thieving needs the Property mod.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No raider belongs to this biome, and no native animal hunts across the map: its animals wait or graze. [DESIGN:290-295]",
+   "sources": {
+    "DESIGN:290-295": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- **No raider belongs to this biome.** The ant and spider raids and the live-bait lure were switched off by the user on",
+      "  2026-12-22 (see Dropped). Whoever raids here is whoever would raid the crew anywhere.",
+      "- **Nobody here fights *for* the crew.** The Wildsteam's treetop town of Sporefall is campaign lore, placed by the",
+      "  campaign layer and not by this biome; they are friendly at home and the sources do not say they fight the Empire.",
+      "  `UNSETTLED`, and not this document's to invent.",
+      "- **No native chases.** The crown's own animals wait or graze. Pursuit comes only from off the map. That ban stands."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no rite here. (2026-10-02) [HISWORDS:1438]",
+   "sources": {
+    "HISWORDS:1438": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1790968079652964812:ownerSaid\", \"at\": \"2026-10-02T19:07:59Z\", \"kind\": \"ledger\", \"words\": \"none, move on\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"none of the ideas for the Fever Wood\", \"context\": \"Said in the round of ideas for the Fever Wood; the ideas are not recorded here.\", \"ticket\": \"FEVERWOOD_SCORING_SITTING_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "It strips the loot from its victims and scatters it near the pools: treasure as a lure. [DESIGN:57-58]",
    "sources": {
     "DESIGN:57-58": {
-     "file": "design/concepts/FeverWood/design.md",
+     "file": "old-designs:design/concepts/FeverWood/design.md",
      "text": [
       "> *\"Perhaps it literally strips loot of its victims and scatters it near the pools to attract you: treasure to",
       "> lure.\"* (owner, 2026-09-23)"
@@ -232,7 +417,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): trunks wider than houses grew their limbs together into roads of living wood, high above shallow, perfectly black pools that never ripple. The crown is the loudest place on the planet; the floor is dim, wet and nearly empty. Every pool is a window onto one water table, and under it lives one animal, the sekkulaath. The horror is its scale, not a mystery. The sound that nobody forgets is the whole crown falling silent at once. [DESIGN:44-49] [DESIGN:62-65]",
    "sources": {
     "DESIGN:44-49": {
-     "file": "design/concepts/FeverWood/design.md",
+     "file": "old-designs:design/concepts/FeverWood/design.md",
      "text": [
       "The place where trees finally won. Trunks wider than houses rooted the backswamp still, and their limbs grew together",
       "into roads of living wood above shallow, perfectly black pools that never ripple. The crown is the loudest place on",
@@ -243,7 +428,7 @@
      ]
     },
     "DESIGN:62-65": {
-     "file": "design/concepts/FeverWood/design.md",
+     "file": "old-designs:design/concepts/FeverWood/design.md",
      "text": [
       "baits them *\"because it can, not because it is hungry\"*. Everything in the first two versions serves that meeting,",
       "plus the one sound nobody forgets: the whole crown going silent at once.",
@@ -254,9 +439,251 @@
    }
   },
   {
-   "statement": "Seep-oil is a richer fuel here. [RULES:139]",
+   "statement": "The small horrors that towns keep in prison tanks are the young of the one beast, the same species at another scale. [HISWORDS:1142] [TENANT:37]",
    "sources": {
-    "RULES:139": {
+    "HISWORDS:1142": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:62.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"we need more generic eldritch tentacled horror creatures put in the tank in the vanilla game, similarly related to the big version down in the ground. Let's call it a Sekkulaath.\", \"subjects\": [\"creatures\", \"biome_fever_wood\"], \"about\": \"a tentacled horror for the tank, called a Sekkulaath\"}"
+     ]
+    },
+    "TENANT:37": {
+     "file": "old-designs:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md",
+     "text": [
+      "| **2026-10-02** | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28):513-520` (§8 row 2) | **OWNER, decision by question card** | **The giant's story is the ransom of its young.** The small tentacled things that towns keep in prison tanks are its young, and it knows. The more young the world holds, the bolder the pools get. Freeing one into a pool makes the deep set down **one great gift from the very bottom**. **Sporefall's** famous display tank holds the biggest young ever caught: freeing it buys a gift and breaks the town's peace. NOT CHOSEN: the Lost Crawler and the salvage house. **Held off the card:** the Wildsteam Drum, because it *\"spends the plot-reserved emergence.\"* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the campaign the dianoga replaces the sekkulaath; the two never stand side by side. It lives only in prison tanks and in the Fever Wood. [HISWORDS:1140] [HISWORDS:1139]",
+   "sources": {
+    "HISWORDS:1140": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:127.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Swa[p]s the Dianoga in, replacing the Sekkulaath, when RimMandrake.StarWars is present.\", \"subjects\": [\"creatures\", \"the_game\"], \"about\": \"the Dianoga replaces the Sekkulaath when the Star Wars mod is present\"}"
+     ]
+    },
+    "HISWORDS:1139": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.\", \"subjects\": [\"biome_greentide\", \"biome_fever_wood\", \"creatures\"], \"about\": \"no dianoga in the Greentide, create something new and terrifying\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is tough. That is why it is imprisoned and not farmed. [HISWORDS:1143]",
+   "sources": {
+    "HISWORDS:1143": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:9.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"1+2+3 and it is TOUGH. That's why they're not farmed, they're imprisoned.\", \"subjects\": [\"creatures\", \"biome_fever_wood\", \"trade_fuel_and_water\"], \"about\": \"it is tough, so it is imprisoned and not farmed\", \"context\": \"He was speaking of the dianoga kept in a tank prison; 1+2+3 means all three uses offered to him.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It can be trained only after it is let out of its tank and has calmed down. Near pools it drops into the water, settles there as a new small horror, and can no longer be trained. On a map with no such pools it wanders wild. It is very hard to tame and often attacks when the attempt fails: \"It remembers the tank...\" [HISWORDS:1141]",
+   "sources": {
+    "HISWORDS:1141": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:143.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It should have advanced training, but you would have to train it by releasing it from the tanks, letting it calm down, and then trying to train it normally. If there are still pools, it plops down into them and installs itself as a new tentacled horror (small one), so it's no longer trainable. But if it gets out on a map without such pools, it will escape and simply wander wild. Advanced training is fine, but it should have large wildness, be very challenging to tame, and have a high chance of attacking if you fail. It remembers the tank...\", \"subjects\": [\"creatures\", \"biome_fever_wood\"], \"about\": \"train it outside the tank; it may flee, settle or attack\", \"context\": \"He was speaking of the young tentacled horror kept in a tank, the Sekkulaath or dianoga.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A young one that settles in a pool grows up over several days, and only the right poison in that pool stops it. [HISWORDS:2515]",
+   "sources": {
+    "HISWORDS:2515": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794374372850231423:ownerSaid\", \"at\": \"2026-11-11T05:19:32Z\", \"kind\": \"ledger\", \"words\": \"1:2 and a little 3 when tentacles emerge from the water 2:1 3:1 but the only thing you could do is poison the water of that pool if you have the right poison on hand\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"branch routes and tentacles shape life; only pool poison stops young\", \"context\": \"Answers on the Fever Wood: branch routes shape daily life, a companion nearby can rescue, and an escaped young beast matures in several days.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The beast knows about its young. The more of them the world holds, the bolder the pools get. One that is set free into a pool earns one great gift from the very bottom. (His card of 2026-10-02) [TENANT:37]",
+   "sources": {
+    "TENANT:37": {
+     "file": "old-designs:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md",
+     "text": [
+      "| **2026-10-02** | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28):513-520` (§8 row 2) | **OWNER, decision by question card** | **The giant's story is the ransom of its young.** The small tentacled things that towns keep in prison tanks are its young, and it knows. The more young the world holds, the bolder the pools get. Freeing one into a pool makes the deep set down **one great gift from the very bottom**. **Sporefall's** famous display tank holds the biggest young ever caught: freeing it buys a gift and breaks the town's peace. NOT CHOSEN: the Lost Crawler and the salvage house. **Held off the card:** the Wildsteam Drum, because it *\"spends the plot-reserved emergence.\"* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sporefall, the treetop town of the Wildsteam here, shows the biggest young ever caught in a tank. To free it buys a gift and breaks the peace with the town. (His card of 2026-10-02) [TENANT:37]",
+   "sources": {
+    "TENANT:37": {
+     "file": "old-designs:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md",
+     "text": [
+      "| **2026-10-02** | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28):513-520` (§8 row 2) | **OWNER, decision by question card** | **The giant's story is the ransom of its young.** The small tentacled things that towns keep in prison tanks are its young, and it knows. The more young the world holds, the bolder the pools get. Freeing one into a pool makes the deep set down **one great gift from the very bottom**. **Sporefall's** famous display tank holds the biggest young ever caught: freeing it buys a gift and breaks the town's peace. NOT CHOSEN: the Lost Crawler and the salvage house. **Held off the card:** the Wildsteam Drum, because it *\"spends the plot-reserved emergence.\"* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The marsh floor refuses heavy buildings. Firm ground is the silt on the roots and the wood itself. [DESIGN:108-112] [DESIGN:187-188]",
+   "sources": {
+    "DESIGN:108-112": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "The ship comes down through the green ceiling. The trunks cannot fall (the crown is interlocked; *\"so you can just",
+      "mine right through one\"*), so nothing topples: the ship settles between towers onto wet floor, and the marsh that",
+      "refuses every heavy building takes the hull because the hull is its own foundation. (UNMEASURED: whether Odyssey's",
+      "landing check honours the marsh's building refusal. If it does, the fallback is that only bough-soil and causeway",
+      "clearings are legal landing ground, which the landing picker must show.)"
+     ]
+    },
+    "DESIGN:187-188": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- *The marsh.* *\"A ship on mud lists and mires a few hull cells a day.\"* Hull resting on refusing marsh takes wear",
+      "  day by day, and the listing edge is the sign. Hull resting on bough-soil or causeway ground takes none."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sink-mud catches by weight and never harms by itself. Its too-even green skin looks like firm ground. [DESIGN:440-441]",
+   "sources": {
+    "DESIGN:440-441": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- Sink-mud that catches by weight and never harms by itself, and the too-even green skin that hides it (*\"firm",
+      "  ground — which is the lie\"*). (unbuilt)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No rain falls and no wind blows here. [DESIGN:191]",
+   "sources": {
+    "DESIGN:191": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- *The approach is calm.* No rain and no wind are bans of this biome, so nothing shakes the ship on the way in. The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The place wears a landed hull (2026-11-18): the marsh sinks a resting ship a little each day, and a limb lashes a hull inside a pool's reach. Firm ground outside every reach is free of both. A worn ship can always launch. [HISWORDS:2757] [DESIGN:182-199]",
+   "sources": {
+    "HISWORDS:2757": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#4\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"biomes wear on the ship's hull already in 0.1.0\", \"question\": \"Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?\"}"
+     ]
+    },
+    "DESIGN:182-199": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "**Wear on the hull: the ground that refuses and the thing that hears.** His ruling: *\"Yes in 0.1.0. It's easy, and",
+      "most of the biome already talk about this.\"* The Fever Wood's sources name two wears, both in the review of",
+      "2026-10-02 (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood bedazzle review; deleted 2026-11-28), the row called the Mooring): *\"The biome acts on the ship in",
+      "its own two voices: the ground that refuses and the thing that hears.\"*",
+      "",
+      "- *The marsh.* *\"A ship on mud lists and mires a few hull cells a day.\"* Hull resting on refusing marsh takes wear",
+      "  day by day, and the listing edge is the sign. Hull resting on bough-soil or causeway ground takes none.",
+      "- *The water.* A hull edge parked inside a pool's reach is lashed when noise wakes that pool, like anything else in",
+      "  reach. The reach overlay shows it before the ramp is down.",
+      "- *The approach is calm.* No rain and no wind are bans of this biome, so nothing shakes the ship on the way in. The",
+      "  wear starts when it sits.",
+      "- *What answers it.* Where the ship is put down: firm ground, outside every reach, is free of both. Failing that,",
+      "  hands-on work: jacking a sinking edge onto stilt footings (stilts on marsh are built; under a hull they are a new",
+      "  use), patching worn plate by hand, and buying quiet from a pool the ordinary way (hurt a limb for hours, sever one",
+      "  for a day). No shield setting stops the marsh: his ruling of 2026-09-02 on the ship's shields is that *\"slow",
+      "  pressing things move through all shields... nothing 'holds out water'\"*. The heavy field does resist *\"large",
+      "  animal assault\"*, so a crew that owns one can take the lash on it, at the power that costs.",
+      "- *It never traps.* His ruling of the same sitting: the hull *\"is thick and can take a lot of damage in most"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The closed crown hides a ship from orbit by one step (his card of 2026-11-18). [DESIGN:92-93] [DESIGN:177-178]",
+   "sources": {
+    "DESIGN:92-93": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- The Fever Wood's closed crown is **partial cover from orbit** (his card, same day: *\"Canopy, steam and fog slow",
+      "  the search by one step; full dark still pauses it\"*). Read here as one step on the pursuit's built visibility"
+     ]
+    },
+    "DESIGN:177-178": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "**Cover from orbit: partial.** The closed crown slows the search by one step (above). It is not a hideout: the",
+      "probe still comes, and at ground level the trunks only break sightlines, they do not close them. This is a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A tentacle that holds a hull edge, a landing pad on a trunk top and a steel saddle between two trunks stay turned down (2026-11-19). [HISWORDS:2768] [DESIGN:477-479]",
+   "sources": {
+    "HISWORDS:2768": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01QjpgLSQMm1u2SHmPn4nvxM#4\", \"at\": \"2026-11-20T07:20:37Z\", \"kind\": \"card\", \"words\": \"They stay turned down\", \"subjects\": [\"biomes_overview\", \"the_ship\"], \"about\": \"turned-down ideas of a biome acting on the landed ship stay down\", \"question\": \"Biome question 4 of 5. Before 2026-11-18, review cards offered about twenty ideas where a biome acts on the landed ship: roots that split a doorframe, a tentacle that holds a hull edge, a mould film that rides the hull to the next landing. You said no to about six in typed words, for example 'No, we dont need a downwind lee around the ship.' About fourteen were passed over with no words. Then you put hull wear into the first version and said to keep old version decisions 'a LITTLE open'. One precedent: you passed over the Greentide's hull rasp on 2026-10-02, then said yes to it by name on 2026-11-18. What should happen to the ship ideas you turned down before the ship lens?\", \"picked\": [[\"They stay turned down\", \"Why: a decision is a decision. Buys: no work now, and you can bring any one back by name. Costs: a good idea stays down unless you happen to remember it.\"]]}"
+     ]
+    },
+    "DESIGN:477-479": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- The Mooring (a tentacle that holds a hull edge, the section torn off at launch), the rented trunk-top landing pad",
+      "  at Sporefall and the steel saddle across two trunks: passed over on his card of 2026-10-02; they stay down by his",
+      "  answer of 2026-11-19, and he can bring them back by name."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the hottest still days the seep-oil lifts into a low rainbow haze. Oil gathering pays double, one spark sets fire to the haze, and a burning pool edge wakes the beast. (His card of 2026-10-02) [DESIGN:303-306] [DESIGN:442]",
+   "sources": {
+    "DESIGN:303-306": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- *0.2.0:* the oil boil. On the hottest still days the seep-oil lifts into a low rainbow haze; oil gathering pays",
+      "  double; *\"one spark (a gunshot, a torch, dry lightning) flashes fire along the haze, and a burning pool edge wakes",
+      "  the deep.\"* A crew that fights in it burns its own camp. The review's line for it:",
+      "  *\"A harvest window you work in silence and without guns.\"* The haze lies on the ground only, so a shot from a"
+     ]
+    },
+    "DESIGN:442": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- The oil boil. (built; owner's card of 2026-10-02)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-19, on his ruling of 2026-09-07): the fever of the Fever Wood is a fungal sickness from the wood's own spores. A crew catches it within days, and the Wildsteam of Sporefall sell an answer to it. It must read plainly apart from the sicknesses of the Miasma and the Rot. [DESIGN:455-460]",
+   "sources": {
+    "DESIGN:455-460": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- The fever: a fungal sickness from the wood's own spore load, which a crew catches within days and which the",
+      "  Wildsteam of Sporefall sell an answer to (his freeze ruling R15 of 2026-09-07: *\"the fever is fungal — the wood's",
+      "  own spore load\"*). It must read clearly apart from the Miasma's and the Rot's disease registers. The light screen",
+      "  keeps spores off the ship (*\"spores aren't magical, just particulates\"*). (unbuilt; delegated call of 2026-11-19,",
+      "  `Answered on 2026-11-19` 3)",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Seep-oil is a richer fuel here. [RULES:140]",
+   "sources": {
+    "RULES:140": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
@@ -279,7 +706,7 @@
    "statement": "PROPOSED (the design): severed tentacle, meat from the one animal that cannot be hunted; nectar; resin medicine, ribbon plumage and potter's clay; and a tame chellow, a bird that goes quiet for water wherever the ship lands. [DESIGN:325-331]",
    "sources": {
     "DESIGN:325-331": {
-     "file": "design/concepts/FeverWood/design.md",
+     "file": "old-designs:design/concepts/FeverWood/design.md",
      "text": [
       "- **Severed tentacle:** meat from the one animal that cannot be hunted. In the campaign it is dianoga, with a canon",
       "  kitchen behind it.",
@@ -288,6 +715,47 @@
       "- **Resin medicine, ribbon plumage** sheared from the murrelith, **potter's clay**.",
       "- **A chellow**, if someone tames one: a beakless bird with a throat like *\"a lamp with a bellows\"*, and a private",
       "  alarm that still goes quiet for water anywhere the ship lands near it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): thornbugs clamp to the bark and give nectar only while they are calm; a fight near the herd dries it. The silloch looks like bark, strikes once and does not chase. The vaulm seals itself and the drommath swells when they are handled, so nobody can pull them off. The ollareth screams an alarm. [DESIGN:156-158] [DESIGN:248-252] [DESIGN:449]",
+   "sources": {
+    "DESIGN:156-158": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- **The nectar deal.** Thornbugs, great thorn-shaped insects clamped to the bark, give sweet nectar to an ordinary",
+      "  gathering job, and only while calm. *\"The dairy is the alarm system, and every raid costs nectar before it costs",
+      "  blood.\"* A fight near a herd dries it; a fight on the far side of the map does not."
+     ]
+    },
+    "DESIGN:248-252": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "   holds it. The silloch *\"must read as bark\"*; it strikes once from where it sits and does not chase, so the pet",
+      "   that breaks free gets away.",
+      "6. **The sac that will not come off.** *On screen:* a Jawa tries to handle a grey sac on the bark and it inflates",
+      "   under his hands until it cannot be detached. Next to it an amber bead floods its own shell and sets hard.",
+      "   *Why it is funny:* the crew's instinct is to pry things loose and take them, and here the things refuse."
+     ]
+    },
+    "DESIGN:449": {
+     "file": "old-designs:design/concepts/FeverWood/design.md",
+     "text": [
+      "- The ollareth, which *\"screams, and the crown comes\"*: its alarm, once what answers it is defined."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the verrow gourd is the fruit of the crown, and the nubrith is the only plant that gives light; no fungus glows here. [CHOICES:341-342]",
+   "sources": {
+    "CHOICES:341-342": {
+     "file": "old-designs:design/concepts/FeverWood/rewrite_choices.md",
+     "text": [
+      "| Verrow gourds, the crown's fruit | flora roster | kept | | |",
+      "| Nubrith, the only light, never fungal | flora roster | kept | | |"
      ]
     }
    }

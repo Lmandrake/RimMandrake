@@ -225,6 +225,357 @@
    }
   },
   {
+   "statement": "PROPOSED (the design): there are two kinds of mouth. One is a natural break, a geode open to the aurora, the only light for miles, that glows from below. The other is a shaft head inside the wreck of a mining works. [DESIGN:106-109]",
+   "sources": {
+    "DESIGN:106-109": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "The ship lands on the host biome, in the dark, on ice or blue sand at forty below. From the air a natural mouth is the only",
+      "light for miles: *\"a geode open to the aurora, glowing from below.\"* The other kind of mouth is a shaft head inside",
+      "the wreck of somebody's mining works, and the wreck is the first thing a Jawa notices, because it is full of good",
+      "metal nobody came back for."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cave is a saved place. The dug face, the stores and the suit that knows the crew are there on the next descent, and each mouth has its own cave. [DESIGN:186-188]",
+   "sources": {
+    "DESIGN:186-188": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **It is the same cave every time.** The Deep is a saved place. The excavated face, the shell the crew shot, the",
+      "  stores left at the shaft bottom and the suit that knows them are all there on the next descent, and the next",
+      "  time the ship lands on that host tile."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The air of the cave is still and good to breathe. Breathing gear is only for places full of vapor (his note of 2026-09-02); the sealed suit is for the cold. [DESIGN:141-143]",
+   "sources": {
+    "DESIGN:141-143": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **What goes down is all there is.** No power line and no supply chain reaches the bottom except the cable; light,",
+      "  food, tools and medicine are what the party carried. Air is not on the list: his note of 2026-09-02 keeps",
+      "  breathing gear for *\"vapor-filled areas\"*, and the Deep's air is still and good."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Lantern is a living colony of crystal, and its light is the one light of the place that calls no hunter. A Lantern that is harvested is only ordinary lanternstone, a trade good, and an ordinary light. [DESIGN:133-136]",
+   "sources": {
+    "DESIGN:133-136": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **One light is free.** A standing **Lantern**, a living, sentient colony of nonbiological mineral crystals, is *\"the only safe light that does not",
+      "  draw the others.\"* Work lit only by a Lantern draws nothing. Harvest it and it is ordinary lanternstone, a trade",
+      "  good, and ordinary light. *\"Light now\"* against *\"light later, sold\"* is a decision made for a Jawa: the one safe",
+      "  lamp in the cave is also worth money."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Near a crystal with a mind a dead droid stands up, scrapes at the rock without mining it, and turns to a light that it can see. [DESIGN:144-146]",
+   "sources": {
+    "DESIGN:144-146": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **Some of them walk.** Near an aware crystal a dead chassis stands, worries at the rock without mining it, and",
+      "  turns to face a light it can actually see. Its inspect names the rooted crystal that moves it; the crystal's",
+      "  names its bodies."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The best gallery of lanternstone belongs to the crystals. It is marked, and it warns before it acts. Whoever robs it wakes a finite number of dead shells, which go for the robber, stay with the gallery and never close the way out. [DESIGN:165-170]",
+   "sources": {
+    "DESIGN:165-170": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The riches answer back.** The best lanternstone in the cave is a marked gallery the crystals keep. Selecting",
+      "  it, or designating mining in it, shows the mark and says what taking it will do. Taking it anyway, or hurting a",
+      "  mind or its body, wakes a finite number of dead shells after a visible wind-up, against the one who did it. They",
+      "  hold their gallery. They do not chase through the mouth and they never close the way out. (His answer of",
+      "  2026-11-10: *\"Recognition changes the relationship, especially as the crystals start to defend themselves with",
+      "  droid bodies remote controlled.\"*)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The friendly suit has a name, Orun-Ghal. A crew member studies it on visits, and on a later descent it comes over, stops, and gives a blue pulse of greeting. It knows the whole crew, not only the one who studied it. [DESIGN:171-178] [DESIGN:290-291]",
+   "sources": {
+    "DESIGN:171-178": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **One of them is company.** **Orun-Ghal** is a huge dead mining exoframe, the miner's skeleton still inside,",
+      "  walked by the crystals. *\"It might not just mine as when animated it is controlled by the sentient crystals.",
+      "  Instead it becomes an inhabitant on the map to study and befriend. I don't think the crystals are too keen",
+      "  mining.\"* It walks its rounds near the Lantern. A crew member can spend real time studying it, once a day at",
+      "  most; after a completed visit it knows the crew, and on the next descent it comes over, stops, faces them and",
+      "  gives a blue pulse of greeting, then keeps near them for a while by its own choice. (His answer of 2026-11-10:",
+      "  *\"Peacefulness indicated through a greeting and harmless presence and curiosity.\"*) A stop of a week or two holds",
+      "  enough descents for the greeting to be earned and seen."
+     ]
+    },
+    "DESIGN:290-291": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **A place that remembers them.** The acquaintance with Orun-Ghal belongs to the crew, not to the one who studied,",
+      "  and survives the stop."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody trades here and nobody visits. Living droids avoid the Deeps at all costs. [DESIGN:252-255]",
+   "sources": {
+    "DESIGN:252-255": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **Nobody trades here and nobody visits.** Living droids *\"avoid the Deeps at all costs.\"* The only other people",
+      "  who ever come are the dead ones. (Later, by his legends entry, something does leave: *\"Now and then one walks out.",
+      "  What crosses back into the light remembers nothing.\"* For a crew of droid dealers that is stock with no owner.",
+      "  See Scope: later.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Lanternstone that is hit hard can burst a few seconds later and hurt everyone near it, and a great stand of it takes the whole place with it: a bad place for a fight. [FORMS:57] [FORMS:128]",
+   "sources": {
+    "FORMS:57": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/ThingDefs_Natural/RM_LanternstoneFormations.xml",
+     "text": [
+      "    <description>A handful of blue points, pushed up through a crust of black stone and small enough to step over. Their glow is soft and goes hardly further than the stone they stand in. It looks like a thing to snap off and pocket. But the crystal is touchy. A hard knock can make it burst a few seconds later, with blast enough to hurt whoever is bending over it. Small as it is, there is a good armful of lanternstone in it for patient hands.</description>"
+     ]
+    },
+    "FORMS:128": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/ThingDefs_Natural/RM_LanternstoneFormations.xml",
+     "text": [
+      "    <description>Pillars of dark blue crystal lean together, far taller than a person, with rough stone still clinging to their sides. Deep inside runs a net of bright lines, and the cave floor all around is blue with it. This would be a terrible place to be caught in a fight. Enough hard hits, and moments later the whole stand can go up and take everyone near it along. For now it only shines. There is just room to squeeze between the pillars, slowly, with a rich load of lanternstone on either hand. After the long dark, it is hard to look at anything else.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Twelve animals of the place were admitted, and every one is a hydrocarbon organism that survives the cold: sipper, drifter, candler, hush, knocker, tapper, pooler, blinker, galuush, chiller, slick and shoal (2026-10-01). The chiller was later taken out. [FAUNA:3-6] [HISWORDS:1408] [DESIGN:451-453]",
+   "sources": {
+    "FAUNA:3-6": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md",
+     "text": [
+      "**Status: RULED 2026-10-01 (owner, Lantern Deeps bedazzle sitting turn 1): all twelve admitted,",
+      "every one a hydrocarbon organism that survives the Deep; the yolk is renamed the galuush.** Item",
+      "`DEEPS_FAUNA_REPOPULATION_1`; build `LANTERNDEEPS_HYDROCARBON_FAUNA_BUILD_1`; sitting record",
+      "`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28) §3 and §7. Premises 1 to 4 below are ruled by that"
+     ]
+    },
+    "HISWORDS:1408": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-10-02T01:47:49Z@168:ownerSaid\", \"at\": \"2026-10-02T01:47:49Z\", \"kind\": \"ledger\", \"words\": \"Both yes, both must be made hydrocarbons to survive, and yolk is now called galuush. Love these. Also hydrocarbon. Yes all 7 and ensure hydrocarbon\", \"subjects\": [\"biome_lantern_deeps\", \"creatures\"], \"about\": \"all seven become hydrocarbon life; yolk is now galuush\", \"context\": \"Said of living things for the Lantern Deeps; the list is not recorded here.\", \"ticket\": \"LANTERNDEEPS_BEDAZZLE_SITTING_1\"}"
+     ]
+    },
+    "DESIGN:451-453": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- The blinker's flash (removed 2026-11-02 under his \"I cut, you veto\" card); the earlier local glowbulb, grabber,",
+      "  shatterjaw and chiller (the census records them gone; the second reader could not find the ruling that retired",
+      "  them, and three of the four were his own remakes of 2026-09-18)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Hydrocarbon animals are not food (2026-10-01). [CHOICES:251]",
+   "sources": {
+    "CHOICES:251": {
+     "file": "old-designs:design/concepts/LanternDeeps/rewrite_choices.md",
+     "text": [
+      "| Hydrocarbon animals are not food | fauna proposals premise 3 | kept | Ruled 2026-10-01. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The galuush is a balloon as wide as a room that hangs in the air and lights its whole chamber gold. There is one in a cave at most. Killed cold, with blades, it is the richest single harvest of the place; killed by a bullet or a flame, all its fuel goes off at once. [HYDROA:221] [DESIGN:179-183]",
+   "sources": {
+    "HYDROA:221": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave1.xml",
+     "text": [
+      "    <description>The whole chamber is lit gold, and the light is an animal. It hangs in the air, as wide as a room, in a skin so thin that the fuel shows through, turning slowly. It does not eat, it hardly moves, and it takes no interest in anyone. A bullet or a flame that kills it sets all of that fuel off at once, and the roof comes down around it. Blades are slow and safe. Killed cold, a galuush gives more chemfuel than one porter can carry, and a good load of cold wax besides, and the gold light goes out for good.</description>"
+     ]
+    },
+    "DESIGN:179-183": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The sun under the mountain.** Some Deeps hold one **galuush**: *\"a sun hung under the mountain\"*, a roof-pinned",
+      "  bladder four cells across that lights its whole chamber blue-gold. (The proposal has the cave's animals gathered",
+      "  beneath it and the fungus grown fat there; no gathering behaviour is built, and the built galuush is nearly",
+      "  still, not truly pinned.) Killed cold, with blades, it is *\"a fortune in fuel — the single richest harvest in the",
+      "  biome.\"* Touched by anything hot while it dies, it goes off."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The drifter is a floating glass bladder of fuel that harms nobody. It bursts into flame if fire or a spark kills it, and it is safe to a blade. [HYDROA:21] [DESIGN:184-185]",
+   "sources": {
+    "HYDROA:21": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave1.xml",
+     "text": [
+      "    <description>A glass bladder the size of a head rides just above the floor, thin threads trailing under it, half full of amber fuel that tilts as it turns. A few more float close by, grazing the glowing fungus, each in its own small pool of pale blue light. It is a gentle sight, and they harm nobody. But the bullet or the flame that kills one turns it into a ball of fire, with the rest of the herd floating right beside it. Under a blade the same animal only sags to the floor. Its little light goes out, and the amber lies still inside it, good chemfuel for whoever does the butchering.</description>"
+     ]
+    },
+    "DESIGN:184-185": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The floating herd.** Drifters graze the voids, harmless to a blade, and each one bursts into flame if it is",
+      "  killed by fire or spark. A crew that hunts by lamp and blaster is hunting with explosives."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The candler is the cow of the place: it grazes the fungus, carries a dome of yellow wax on its back, and a tame one lets the wax be taken again and again. [HYDROA:124] [DESIGN:155-156]",
+   "sources": {
+    "HYDROA:124": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave1.xml",
+     "text": [
+      "    <description>Three blunt feelers test the ground, and a pale slab of an animal slides after them on one broad foot. On its back rides a dome of bright yellow wax, the whole larder of a slow life spent grazing fungus. Two or three of them share a meadow, and a shove is the worst that any of them gives. A tame candler lets its wax be taken, and grows more. The wax burns as chemfuel does, in the same machines. Only the cold of the cave keeps it quiet. Carried into a warm room, it spoils within hours and bursts into flame with nobody near it.</description>"
+     ]
+    },
+    "DESIGN:155-156": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The cow gives fuel.** Candlers graze the fungus in small groups, each with a swollen yellow sac along its back.",
+      "  They can be milked for cold wax, which *\"burns like chemfuel and needs no refinery.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hush is the one animal here that does not glow. It lies on the floor like a black blanket, and only a lamp shows it. [CHOICES:421] [HYDROC:34]",
+   "sources": {
+    "CHOICES:421": {
+     "file": "old-designs:design/concepts/LanternDeeps/rewrite_choices.md",
+     "text": [
+      "| The hush is \"the one thing down here that does not glow\": the lamp that calls the cave is also the only thing that shows it | fauna proposals §4 | kept with the hush (0.2.0), quoted in the design | It is the one animal that makes light a hard choice both ways. | |"
+     ]
+    },
+    "HYDROC:34": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave3.xml",
+     "text": [
+      "    <description>A black patch lies on the floor at the edge of the lamplight, two paces across and darker than the dark around it. Its edge lifts and settles, and a thin line of yellow shows beneath. This is an animal, flat as a blanket and hooked all over its underside. If the lamp moves away, the patch is gone, from the eye and from the rifle, and it has not stirred. It lies there until a grazing beast comes close, or a person with light on them, and then it rises and folds itself over them. People who cross in full darkness, and do it no hurt, pass by its edge and never know. Only a light left burning beside it holds it in plain sight.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pooler is a cold living puddle that loves warmth and lies down on every fire and heater that it finds. The tapper thirsts for electricity, and a tame one makes a slow charge of its own. [HYDROC:322] [HYDROC:231]",
+   "sources": {
+    "HYDROC:322": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave3.xml",
+     "text": [
+      "    <description>The campfire sinks, gutters and dies flat, and what has drawn itself up over the embers is a puddle. It is cold and blue, with a yellow glow turning slowly at its heart, and the flames have not left a mark on it. This is a pooler. It loves warmth, and it puts out everything it loves. A heater goes cold under its weight. A person is warm too, and the one it settles on grows colder and colder and can die of it, while the pooler only nestles closer. One hard blow makes it let go for a while, long enough to drag them clear. In a camp that has tamed it, it leaves the heaters and the sleepers alone and pours itself over every stray blaze instead.</description>"
+     ]
+    },
+    "HYDROC:231": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave3.xml",
+     "text": [
+      "    <description>Small feet patter all round the rim of a flat blue disc, and bright yellow veins branch over its back like lightning that never went out. It crops the fungus as it goes, but its real thirst is for electricity. A tame one is a gentle thing to have about the camp. It makes a slow charge of its own, and any battery it rests beside fills a little. A wild one only drinks. A charged battery draws it from far across the cave. It settles against the casing, sparks run out of the metal and into the animal, and it stays until the battery is dead. There is no malice in it. It is thirsty, and a good wall between the two is enough to keep it off.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The drinker is the hunter that comes to a lamp: a pale moth as big as a dog, with wide wings and a hooked beak. [DRINKER:165]",
+   "sources": {
+    "DRINKER:165": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml",
+     "text": [
+      "    <description>Wide pale wings come first, out of the dark at the far end of the cave, and then the rest of it: a body as big as a dog, four clawed legs, a long hooked beak, sacs of yellow oil swinging underneath. The glow of the cave means nothing to it. It has left its roost for the brightest lamp the crew has lit, and for the blood of whoever stands in that light. Caught alone, that person may not get up again. While the wings are still far down the gallery, darkness can lose them, and the drinker gives up and turns back. Close by, it keeps coming, lamp or no lamp, until weapons bring it down or it has drunk. Warm blood makes it sick. It drinks all the same, and then goes home to its roost, slow and in pain.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gembug looks like a chip of the crystal wall on legs, and its shell turns a blade better than any other in the caves. The soulchime is a slow grub in a brown shell whose cry inside the head drops everyone near it. The megapleura is a gentle, armoured crawler as big as a cow. [DRINKER:7] [DRINKER:414] [DRINKER:544]",
+   "sources": {
+    "DRINKER:7": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml",
+     "text": [
+      "    <description>A chip of the crystal wall has put out legs and walked off. It is smaller than a dog, blue or red or green or yellow like the crystals around it, with cut gems set along its shell and bright oil shifting about inside. That cold oil is all the blood it has. The air down here kills people, and the gembug ambles through it without hurry. Picked up, it may give a weak nip, and before long it settles to being kept. The shell is the hard part. No other shell in these caves turns a blade so well, on the gembug or on whoever wears it next.</description>"
+     ]
+    },
+    "DRINKER:414": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml",
+     "text": [
+      "    <description>In a side passage, alone, a brown shell creeps along the floor with a plump grub inside it. The sides of the shell are as flat as cut stone. It looks like the most harmless thing in the cave. A few steps closer, or one blow, and it cries out, inside the head and nowhere else, and everyone near it drops where they stand and lies stunned for hours. From farther back it is only a slow grub again. It takes very little to tame one, and then the cry is kept for strangers. Its own people feel a calm come off it instead, and troubles weigh less beside it. It would still stray without a pen. Under an open sky, splinters of crystal gather on the shell until the soulchime wears a coat of them.</description>"
+     ]
+    },
+    "DRINKER:544": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml",
+     "text": [
+      "    <description>Plate after pale blue plate goes by, with a yellow glow in the gaps between them and a long row of legs working underneath. The whole crawler is as big as a cow. It crops the fungus meadow one slow mouthful after another and pays the lamps no mind. Nothing in that slow grazing shows how fast it can run. Hurt, it nearly always lets the matter go. On the rare day that it does not, its jaws cut deep, and nobody on foot gets away from it. With patience it comes to trust people, and even to learn from them. The plates would make good, strong armour, for anyone with the heart to take them from so gentle an animal.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two living things are crystal itself. The Creep is a crust that grows towards whoever lies still, and the cleaver is a fast hunter made of blades. [CRYSTAL:14] [CRYSTAL:126]",
+   "sources": {
+    "CRYSTAL:14": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_CrystalLife.xml",
+     "text": [
+      "    <description>A patch of grey-violet crystal on the cave floor, heaped in the middle and bristling with frosty needles on every side. The nearest needles are closer than they were an hour ago. It is alive, and it grows towards whoever lies still: a sleeper, or someone hurt and down. It closes over the skin first and the mouth after, and half a day under it is death. Anyone awake simply walks away from it. A pick breaks it up in a few blows, and no bed belongs anywhere near it.</description>"
+     ]
+    },
+    "CRYSTAL:126": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_CrystalLife.xml",
+     "text": [
+      "    <description>Blades of crystal, each as long as an arm, rush over the floor with no legs under them. They are set round a small bright heart, light burns in the joints, and the last blade trails loose behind. Splinters ring on the rock where it has passed. It is alive, it wants meat, and it is faster than anyone who runs from it. It seldom hunts alone. A hard blow may only break it, and then the broken piece gets up and comes on as well, a second cleaver as hungry as the first. Only the blow that kills it leaves nothing new to get up. There is no meat on the carcass and no hide, only a little lanternstone for a butcher to cut free, and that still glows, as blue and quiet as if it had never chased anyone.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plants, most of them fungi and none in need of a sun, are the thrakk cap, the ossk bramble, the vellok reed, the twitching puffer, prenna lace, mycelium, the nurrik gill, the quorr fern, the zivvit taper, the kuvra spout and the brellik bulb. [CHOICES:252] [CHOICES:282]",
+   "sources": {
+    "CHOICES:252": {
+     "file": "old-designs:design/concepts/LanternDeeps/rewrite_choices.md",
+     "text": [
+      "| Older insect ports keep their own biology | cleanse ambiguity 24 | kept | | |"
+     ]
+    },
+    "CHOICES:282": {
+     "file": "old-designs:design/concepts/LanternDeeps/rewrite_choices.md",
+     "text": [
+      "| Thrakk cap, ossk bramble, vellok reed, prenna lace, mycelium, nurrik gill, quorr fern, zivvit taper, kuvra spout, brellik bulb | flora names | kept | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. Prenna lace is the one cloth. Nothing here gives wood: \"stop giving wood\" (his card of 2026-10-17). [DESIGN:147-150]",
+   "sources": {
+    "DESIGN:147-150": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The larder and the loom.** Puffer tendrils are the cave's one table food as built (they go on twitching in the",
+      "  bowl for hours, *\"the squirming bowl that is not alive\"*; the puffer itself *\"has no more mind than a heart",
+      "  valve\"*), and prenna lace is its one cloth. The other fungi feed the animals. There is no timber: thrakk and",
+      "  vellok stopped giving wood on his card of 2026-10-17 (*\"stop giving wood\"*)."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The treasure that only this place has is the living crystal itself, the body of the minds, so that the price and the guilt are one object. It needs a high price and a buyer; gold and jade stay ordinary ore (his card of 2026-12-23). DELEGATED: the gear of the dead, the best salvage on the planet. [VISIT:29] [HISWORDS:3668]",
    "sources": {
     "VISIT:29": {
@@ -262,6 +613,132 @@
    }
   },
   {
+   "statement": "The candler's cold wax burns as chemfuel does. It keeps in the cold of the cave, and in a warm room it spoils within hours and catches fire. [HYDROA:124]",
+   "sources": {
+    "HYDROA:124": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Hydrocarbon_Wave1.xml",
+     "text": [
+      "    <description>Three blunt feelers test the ground, and a pale slab of an animal slides after them on one broad foot. On its back rides a dome of bright yellow wax, the whole larder of a slow life spent grazing fungus. Two or three of them share a meadow, and a shove is the worst that any of them gives. A tame candler lets its wax be taken, and grows more. The wax burns as chemfuel does, in the same machines. Only the cold of the cave keeps it quiet. Carried into a warm room, it spoils within hours and bursts into flame with nobody near it.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Deeps are not one of the few rich sources of fuel: wax and fuel animals give fuel at the slow rate (his answer of 2026-11-19). [DESIGN:295-299]",
+   "sources": {
+    "DESIGN:295-299": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "**Fuel: the slow route, and buying.** (Owner's ruling of 2026-11-18: most biomes only render biomass, *\"a few",
+      "biomes have richer sources.\"*) His fuel answer of 2026-11-19 names the few, and the Deeps are not one of them. The",
+      "candler's cold wax, the drifter and the galuush are fuel stuff at the slow route's rate. The richer reading (*\"burns",
+      "like chemfuel and needs no refinery\"*; the drifter as *\"best fuel-per-kill\"*; the galuush as the richest single",
+      "harvest) is kept in the 0.2.0 list as text. Nobody sells fuel here, because nobody is here. What is built, read from the definitions and not seen live: the wax is the Blue Desert's item, shared"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship waits on the ice beside the mouth. It has the cover of the darkness there, one step, and nothing from the cave, so a stop lasts about six weeks at the outside (his card of 2026-11-19). [DESIGN:489-492] [DESIGN:92-94]",
+   "sources": {
+    "DESIGN:489-492": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "2. **Is the host's dark enough to pause the search here, as built?** *His card of 2026-11-19 (cover):* no pause",
+      "   anywhere; full dark is one step. The cold night-side hosts get one step on the shared partial-cover list, and a",
+      "   stop on such a host runs about six weeks at the outside. **This changes the design's default in part.** Was: add the",
+      "   hosts to the paused list."
+     ]
+    },
+    "DESIGN:92-94": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The ship** gets the host's cover, which is darkness, and nothing from the Deep. A probe has to come close to",
+      "  see anything in the dark (built: in `EmpireLadderMath.Sees` a target on unlit ground is seen only from a few",
+      "  cells away, against a long sight line in light)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The people below are under a mountain: nobody can see, strike or bombard them. DELEGATED: the Empire does not come down the shaft. [DESIGN:95-97] [DESIGN:476-477]",
+   "sources": {
+    "DESIGN:95-97": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The crew** gets a mountain. Everyone below is under stable rock in a separate map: no probe, spotter or",
+      "  bombardment reaches them, and nothing the Empire sends counts a sighting on a crew it cannot see. The Deep hides",
+      "  people and cargo completely and the ship not at all."
+     ]
+    },
+    "DESIGN:476-477": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "1. **Does the Empire ever come down the shaft?** No in 0.1.0 (the design's default). A lone probe that drifts down the",
+      "   mouth with its searchlight on is a proposal for 0.2.0. *Delegated call.*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "People who are left below when the ship must fly are not lost. The ship can land there again for them. [DESIGN:242-244]",
+   "sources": {
+    "DESIGN:242-244": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **Leaving people behind is possible, and readable.** The Deep is persistent. A party still below when the ship",
+      "  must fly is not deleted; they are in a cave with food, and the tile remembers. Coming back for them is a",
+      "  landing on a tile the Empire has already searched."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "While the cable of the ship's keel hoist hangs down the shaft, the ship cannot launch. Without the hoist a crew carries everything out by hand. [DESIGN:111-116]",
+   "sources": {
+    "DESIGN:111-116": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "The ship stands on the host's map **beside the mouth, not on it**, and comes no nearer to the Deeps. A ship that carries the **keel hoist**",
+      "(built: `src/RimMandrake/KeelHoist/`, a gravship part) can hang its cable down the shaft, send cargo and downed",
+      "animals up and down without anyone carrying them, and haul the whole haul straight into the hold. While the cable",
+      "is down the pilot's console refuses to launch: *\"Reel in the keel hoist first.\"* A crew without the hoist walks",
+      "everything through the mouth by hand. The hoist's own design has the feel of it: *\"throwing a dependable rope into",
+      "an unknowable dark ... every use declares, 'We are staying here until this line comes back.'\"* The hoist also"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the same generator as the heavy shield against fire, and it holds one of them at a time. [DESIGN:235-238] [DESIGN:309-318]",
+   "sources": {
+    "DESIGN:235-238": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "  find. A crew working the shaft head under floodlights is not.",
+      "- **The ship is set against the cold, not against them.** One shield generator holds one field at a time (his",
+      "  rulings of 2026-09-02, built in `src/RimUtinni/ShipShields/`). A ship parked at forty below wants its cryo",
+      "  envelope up; the heavy field that stops blaster fire and impacts is the same generator. Changing over is the"
+     ]
+    },
+    "DESIGN:309-318": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "**What wears on the ship.** (Owner's ruling of 2026-11-18: in 0.1.0, from what the sources already say: *\"Heat or",
+      "cold. Different kinds of shields or armor. It's in there.\"*) The Deep itself never touches the hull: the review's",
+      "own scorecard reads *\"Gravship touch: MISS... a ship cannot go down; nothing down here reaches up to it.\"* This",
+      "design does not invent a reach. What wears on the waiting ship is the host's **cold**, and the frame for it is built:",
+      "`src/RimUtinni/ShipShields/`, from his shield rulings of 2026-09-02",
+      "(`design/Jawa/proposals/ship_shields_deep_design.md`; its hazard tests and header comments were read, and nothing",
+      "here says it has passed anything). A ship sitting unshielded on a map at forty below or colder takes steady wear on",
+      "its own structures, faster after some hours, with a letter on landing and never a refusal: *\"Its hull is thick and",
+      "can take a lot of damage in most situations, so no environment is immediately lethal.\"* Every Deep host is such a",
+      "map by the injection rule; the rule's forty below is the tracker's own cold line. The answer is his **cryo"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Off since 2026-12-22: the sipper that dims lamps; the shared wounds of the shoal (the Rot has them); the knocker that drums before a cave-in; blue stone that can be sown; the aurora night; crystals that bud new hunters; the Nine Faults ceremony; the cave-in as a weapon (natural cave-ins stay). The slick's burning slime trail moved to the Cauldron. [OFF:7-8]",
    "sources": {
     "OFF:7-8": {
@@ -285,6 +762,38 @@
    }
   },
   {
+   "statement": "Refused, and not to come back: the Lantern Deeps as a biome of the world map; animals studded with crystal (\"I'd rather have crystals AS creatures\"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458]",
+   "sources": {
+    "DESIGN:449-450": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- The Lantern Deeps as a world-map biome (*\"that was a mistake\"*).",
+      "- Crystal-studded animals (*\"a bit hokey... I'd rather have crystals AS creatures\"*) and the rat."
+     ]
+    },
+    "DESIGN:456-458": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- Dulcis here (*\"It makes no sense that the rot has something growing in the lantern deeps as well\"*).",
+      "- Any Force route through kyber or mindstone; any Deep under a host warmer than the rule; regenerating Deeps.",
+      "- A ship that goes underground, or that flies to the Deeps (owner, 2026-12-22)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Orun-Ghal does not mine for the crew. [DESIGN:454-455]",
+   "sources": {
+    "DESIGN:454-455": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- Orun-Ghal as a contracted miner whose route the player paints (the first pitch; his answer: *\"it might not just",
+      "  mine\"*). A legend of the Kindled and one of the True Children (both cut by him, 2026-09-11)."
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the deep pass of 2026-12-23): light is the only food under the mountain, and everything in the cave has a part in moving it. The fungus makes light where there is water; the blue stone carries it, and a vein is a road for light through rock; a mind keeps it, and a mind is the heart of a geode. The miners followed lit veins to the geodes and took the vein as ore, so every straight way in the cave is a vein that somebody dug out: the mine is a chart of the minds' own roads. [DEEP:46-53]",
    "sources": {
     "DEEP:46-53": {
@@ -298,6 +807,133 @@
       "- The miners came for the stone. The easy way to find a geode is to follow a lit vein away from a meadow, so that",
       "  is what they did, and they took the vein for ore as they went. **Every straight way in the cave is a vein that",
       "  somebody dug out.** The mine is a chart of the minds' own roads, because the miners mined along them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): a straight way is the mine, a crooked way is the cave that water cut, and a round room is a geode. The animals live on the crooked ways, and the minds live at the ends of the straight ones. Every cave is dead near the mouth, wounded further in, and whole at the far end. [DEEP:67-69] [DEEP:87-90]",
+   "sources": {
+    "DEEP:67-69": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "- **How the cave lies.** Meadows by the water, geodes in dry rock, a line from each meadow to a heart. The miners",
+      "  came in at the mouth and worked outward along those lines. So every cave is dead near the mouth, wounded further",
+      "  in, and whole at the far end."
+     ]
+    },
+    "DEEP:87-90": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "2. **Straight is the mine. Crooked is the cave. Round is a geode.** A straight way was a vein, and it ends at a",
+      "   geode. A crooked way was cut by water, and it ends at water. The animals live on the crooked ways. The minds",
+      "   live at the ends of the straight ones.",
+      "3. **A stone is worth its light.** Lit stone is alive and is worth a king's ransom. Grey stone is dead, free and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): a geode is in one of four states: sealed, and never robbed; kept, and defended; starved, its vein cut, so that a lamp is worth more there than anywhere; or dark, its heart cut out. [DEEP:188-195]",
+   "sources": {
+    "DEEP:188-195": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "Every geode is in one of four states, and a crew learns to tell them from the door.",
+      "",
+      "| state | what it looks like | what a crew can do there |",
+      "|---|---|---|",
+      "| **Sealed** | No way in. Found by a test cut, by a lit vein that ends in a blank wall, or by the ring of a pick: struck rock near a hollow gives back a small run of light toward it. | Open it, and be the first miner. Nothing in it has learned to fear, so its light comes to whoever walks in. What happens next is the crew's doing alone. |",
+      "| **Kept** | Robbed on the door side, alive, fed by its line. Shells lie along the wall. | This is the build's gallery that says no. Take a stone and the shells stand, turn, and come. Or leave a lamp. |",
+      "| **Starved** | Alive, but its line is cut and nobody mended it. Dim. Every machine it has stands at the door, turned outward. | A lamp is worth more here than anywhere. This is the cheapest place to begin a trade, and the most dangerous place to carry a light past without stopping. |",
+      "| **Dark** | Heart cut out, lining gone, grey. | Free grey stone, worth little. Bunks, crates, a place for a warm tent. Nothing answers. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): the cave answers late and in kind. What a crew does comes back on the next descent: it takes from a thief, mends a cut vein, and pays whoever feeds it with light. [DEEP:94-95]",
+   "sources": {
+    "DEEP:94-95": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "5. **The cave answers a beat late, in kind.** What a crew does comes back on the next descent. Take, and it takes",
+      "   back. Cut its line, and it mends the line. Feed it, and it pays."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): the light leans toward the people whom a mind knows and away from the people who took from it. The minds under one mountain range are joined, so a crew's standing is known at mouths that it has never entered. [DEEP:96-97] [DEEP:393-396]",
+   "sources": {
+    "DEEP:96-97": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "6. **The light leans.** Toward the people a mind knows, and away from the people who took from it. Each of the",
+      "   crew has their own weather of light."
+     ]
+    },
+    "DEEP:393-396": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "**The world.** The minds under one mountain range are joined below the caves. So a crew's standing travels between",
+      "mouths on neighbouring tiles: a taker in one cave walks in the dark in the next, and a friend is met at a mouth",
+      "they have never entered by a suit they have never seen. This is the Deeps' fact about the world, as the hub is the",
+      "Rust Cathedral's. It waits for the last step."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): cut stone loses its light in a few days of dark, unless a lamp shines on it. Stone that a mind sheds for a crew that fed it never fades. [DEEP:281-287]",
+   "sources": {
+    "DEEP:281-287": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "   the taker their standing with every mind on the line, and cut stone bleeds its light: it goes grey in a few",
+      "   days of dark [guess: five], unless it is kept under a lamp all the way to the buyer. In the cave a lamp is the",
+      "   crew's danger. In the hold it is what keeps the cargo alive. Cold wax wants the cold; cut stone wants the light.",
+      "3. **Trade in light.** A lamp left burning at a mind's door, fed with the wax that the candlers give, buys shed",
+      "   stone. It is slow and small at first. But shed stone was given whole, and it never fades. A crew that trades",
+      "   over several descents leaves with less stone than a robber and a better cargo.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): four caves exist once in the world: the Unmined, which no miner found; the First Shaft, mined to the end; the Survey, where the Empire has begun to cut; and the home of Orun-Ghal. [DEEP:359-362]",
+   "sources": {
+    "DEEP:359-362": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "| **The Unmined** | A cave that no miner found. Every vein whole, every geode sealed, a natural mouth. | What the minds are like unhurt. The one place where the trade in light works at full size. If the minds ever ask the crew for something, they ask here. |",
+      "| **The First Shaft** | The oldest and greatest mine, worked to the end. Every heart cut out. One Lantern left, by the first meadow. | What robbery leaves when it is finished: the most scrap, the most grey stone, the most hunters, no safe light and nobody to know. It is where the first miners' own record belongs. |",
+      "| **The Survey** | A worked cave where the Empire has set floodlights on a living line and begun to cut. | The Empire knows. A crew can strip what the survey left, or put the lights out. |",
+      "| **Orun-Ghal's home** | The geode of the one mind that walks up and greets. | The friend. See the question about him. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether Orun-Ghal is one person in the whole world, met through a suit wherever his standing reaches, or one in each cave, as built. [DEEP:477-478]",
+   "sources": {
+    "DEEP:477-478": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "- Orun-Ghal: from one in every cave to one in the world, met through a suit wherever his standing reaches",
+      "  (question 2)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: something giant deeper down that makes the crew find another route (his answer of 2026-11-10). No creature is chosen. [DESIGN:437]",
+   "sources": {
+    "DESIGN:437": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- A deeper giant that forces a longer or more dangerous route (his answer of 2026-11-10; no candidate chosen)."
      ]
     }
    }
