@@ -1,0 +1,1 @@
+Hiding the Head node of a pawn's render tree removes the helmet with it, because children of an undrawn node are not drawn; give the head BaseContent.ClearMat from a PawnRenderSubWorker's EditMaterial instead.

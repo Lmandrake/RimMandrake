@@ -1,0 +1,1 @@
+A def with MayRequire on a mod that our list replaced is in no game, and nothing logs it (the Gamorrean axe Arg'garok waited for guy762.StarWarsXenotypes); when a mod leaves the list, search src for its package id in every MayRequire.

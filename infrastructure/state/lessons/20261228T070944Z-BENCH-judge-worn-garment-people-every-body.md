@@ -1,0 +1,1 @@
+Judge a worn garment on people of every body from three sides, a Gamorrean and a Rakatan included: a cloak without a Fat picture is a red cross that only a fat person shows, and a cap that fits a game head hides the eyes of a painted head.
