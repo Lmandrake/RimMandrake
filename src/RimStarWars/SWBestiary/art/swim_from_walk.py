@@ -21,15 +21,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEXTURES = os.path.join(os.path.dirname(HERE), "Textures")
 FACINGS = ("east", "south", "north")
 # All lengths are shares of the walking picture's own drawn height (top of the back to the feet).
-# waits: the user kept the swimming pictures that are installed now, so the made ones wait for a replacement order and
-# the selftest does not ask for them. Take the key out when they are installed.
+# waits: a body whose installed swimming pictures the user kept; the selftest does not ask for the made ones.
 # line: the water line below the top of the back, by facing. sink: how far the whole picture moves down.
 BODIES = {
     "swanimals/Fambaa/Fambaa_j_Swimming": dict(
         walk="swanimals/Fambaa/Fambaa_j", tip=5.0, sink=0.06, line=dict(east=0.57, south=0.58, north=0.56)),
     "swanimals/Fambaa/Fambaa_Swimming": dict(
-        walk="RimStarWars/SWBestiary/Fambaa/Fambaa", tip=4.0, sink=0.06, line=dict(east=0.58, south=0.60, north=0.58),
-        waits=True),
+        walk="RimStarWars/SWBestiary/Fambaa/Fambaa", tip=4.0, sink=0.06, line=dict(east=0.58, south=0.60, north=0.58)),
 }
 UNDER_TINT = np.array([58.0, 84.0, 88.0])
 UNDER_TINT_SHARE = 0.45
