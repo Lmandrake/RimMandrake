@@ -252,7 +252,7 @@
    "statement": "What the crew finds there is a garden of unspeakable beauty. It is beautiful \"so that the player really feels the choice later to blow it up or not to get to the ancient war lab\" (2026-09-27). [ROUTES:47-49]",
    "sources": {
     "ROUTES:47-49": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "Why the floor is beautiful at all, owner typed: the whole garden aesthetic exists",
       "*\"so that the player really feels the choice later to blow it up or not to get to",
@@ -360,7 +360,7 @@
    "statement": "The door. \"Nothing the player does bypasses the door, but the Empire fallback does\" (2026-09-27). The crater of the Sarlacc's core or a shaft opens the ground, and the key opens the door. [ROUTES:561-562] [LAB:72]",
    "sources": {
     "ROUTES:561-562": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "   verbatim: *\"Nothing the player does bypasses the door, but the Empire",
       "   fallback does.\"* Two-key rule intact on all five player routes; Route 6 is"
@@ -672,7 +672,7 @@
      ]
     },
     "ROUTES:22-25": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "> \"There are several ways already established depending on the plot trajectory",
       "> of the player. Some of the terribly reactive guts of the dead sarlacc used",
@@ -700,7 +700,7 @@
    "statement": "The Helix have a compressed oxygen bomb, \"the inverse of a fuel air bomb\" (2026-09-27). It burns one zone, leaves a dead scar for good, and the lake lives (by card, the same day). The share of the Helix includes living samples (by card, the same day). [ROUTES:26-28] [ROUTES:34-38] [ROUTES:429-433] [ROUTES:565-567]",
    "sources": {
     "ROUTES:26-28": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "> bomb can be provided by the rust cathedral intelligence to blast into the",
       "> place. The Helix faction should have another option, perhaps a compressed",
@@ -708,7 +708,7 @@
      ]
     },
     "ROUTES:34-38": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "Card rulings layered on it, same sitting (recorded on the item; restated here so this",
       "spec stands alone): **three blast tiers** — sarlacc guts take the whole lake",
@@ -718,7 +718,7 @@
      ]
     },
     "ROUTES:429-433": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "3. **The glass scar** (Route 3). A zone-scale pane of refrozen melt — sterile,",
       "   flat, faintly beautiful in the wrong way, a dead mirror inside the living",
@@ -728,7 +728,7 @@
      ]
     },
     "ROUTES:565-567": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "   card 2026-09-27 (yes, living included). The Long Gasp's contract may name",
       "   viable specimens, and the departure of a live Assailant in Helix hands is a",
@@ -741,7 +741,7 @@
    "statement": "\"But there should be more peaceful ways too if the player tries harder\": a shaft drilled by the Junkers, or a like answer from the Deepwater (2026-09-27). A shaft leaves a small scar and never wakes the garden's great defenders (by card, the same day). [ROUTES:28-32] [ROUTES:39-41]",
    "sources": {
     "ROUTES:28-32": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "> oxygen bomb (air fuel bomb, the inverse of a fuel air bomb). But there",
       "> should be more peaceful ways too if the player tries harder. Maybe the",
@@ -751,7 +751,7 @@
      ]
     },
     "ROUTES:39-41": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "**The drill routes leave a small wound**: Iliss-tier arc harassment at the work site,",
       "a thin permanent scar, no Tarnn wake — and the drill occasionally cuts a buried",
@@ -775,7 +775,7 @@
    "statement": "The Empire opens it, if it finds the place: \"they bomb their way into it and then get overrun, exposing the War Lab for player entrance without action\" (2026-09-27). The crew may then enter by the breach with no key (2026-12-01, by card). [ROUTES:555-559] [OWNER:11048]",
    "sources": {
     "ROUTES:555-559": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "1. **The fallback survives, as Route 6.** Owner typed, verbatim: *\"If the",
       "   Empire finds out about the place, they bomb their way into it and then get",
@@ -821,14 +821,14 @@
    "statement": "There is no oxygen at the bottom of the Chill, so nothing burns there by accident; every violent way brings what it needs (2026-09-27). [CHILL:68-69] [ROUTES:41-45]",
    "sources": {
     "CHILL:68-69": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "from inside, *\"the most fireproof place on the planet\"*. *\"So there's no oxygen down in the sea floor so it's not",
       "explosive.\"* (owner, typed, 2026-09-27.)"
      ]
     },
     "ROUTES:41-45": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "AuroraGlass vein. And the governing physics, owner-typed and total",
       "(`CHILL_FIRE_BAN_1`): there is no oxygen at the bottom of the Chill, so **fire is",
@@ -859,7 +859,7 @@
    "statement": "PROPOSED: the names Lucent Charge, Long Gasp, Chewer and Stillbore; the prices; what each way wakes; what each people asks in return. They are design of the agents, and none is his word. [ROUTES:101-300]",
    "sources": {
     "ROUTES:101-300": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "gone that an unholy glow rises from it and the ground trembles — not alive, not",
       "undead, just ages of the worst casks *mingling, changing, reacting* into something",
@@ -1189,7 +1189,7 @@
    "statement": "OPEN: whether the Helix may still leave with a living sample. His card of 2026-09-27 let them; on 2026-12-26 the crew's own ship refuses one. [ROUTES:565-567] [LAB:35]",
    "sources": {
     "ROUTES:565-567": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "   card 2026-09-27 (yes, living included). The Long Gasp's contract may name",
       "   viable specimens, and the departure of a live Assailant in Helix hands is a",
@@ -1223,7 +1223,7 @@
    "statement": "The bomb's size. 2026-09-27, by card: Archon's bomb is surgical, one clean wound. 2026-12-26: \"a huge crater where the Chill used to rest\". The newer holds. [ROUTES:34-38] [LAB:34]",
    "sources": {
     "ROUTES:34-38": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "Card rulings layered on it, same sitting (recorded on the item; restated here so this",
       "spec stands alone): **three blast tiers** — sarlacc guts take the whole lake",
@@ -1407,7 +1407,7 @@
      ]
     },
     "CHILL:66-67": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "The chemistry is upside down, and the flora pass put it in one line: *\"Water here is a mineral, not a solvent.\"*",
       "Ice is the bedrock. Wax is flesh. Fuel is the water. And because there is no oxygen below, the sea of fuel is,"

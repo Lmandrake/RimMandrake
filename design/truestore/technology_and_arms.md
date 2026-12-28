@@ -86,11 +86,11 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The ultra-powerful gravity weapons are "something only the Rust Cathedral can grant as a boon". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
-- One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]
+- One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:79]
 - Nobody digs with bare hands: digging needs a shovel, a trained digging animal, a droid or a machine. [DWORDS:84]
 - Bacta is "Healing, not regeneration": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:869]
 - The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: "Players absolutely WOULD be able to use whatever is in game." (2026-11-24) [HISWORDS:2920]
-- What was glass is transparisteel: "Instead of glass make it transparisteel." It is sifted from the fine sand of the extreme desert, and the lenses are made of it. (2026-10-09) [HISWORDS:1602]
+- What was glass is transparisteel: "Instead of glass make it transparisteel." (2026-10-09) [HISWORDS:1602] No sand is sifted for it and no lens is made of it: fine sand, the sieve, the furnaces and the lenses of the Stillsand are off since his card of 2026-12-28. [SUN:6-8] [SUN:16] [SUN:22]
 - Plasteel is a material of its own and equals no other Star Wars material. An alloy forge is needed, with "Durasteel earlier, plasteel later". (2026-10-09) [HISWORDS:1585]
 - Components and plasteel are not mined from rock; he calls that "that absurd thing in Vanilla". (2026-09-25) [HISWORDS:1212]
 
@@ -98,15 +98,15 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]
 - The "ultratech" of the base game, such as the vanometric power generator, is Rakatan technology of the "infinite empire" that existed long, long ago in the Utinni campaign. Its look ("highly angular designs", "blue and yellow glowing lights", "smooth bronze-like materials") is in `deep_history.md`. [SAID:1828]
-- Orichalc is the metal of the Rakata: "some ancient bronze-gold metal". It acts and heals only inside the field of "special field emitters that caused its smart behavior and healing"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: "Orichalc it is.") [WARWORDS:82] [SAID:1927] [SAID:1467]
-- "The emitters become one of the Wrecked Machines to study and reclaim." They are found in ancient ruins, one is needed for every so many cells, and the first has a small radius; with better technology the radius and the kinds of machine grow. They are technology that the Utinni must "remember", through the art on the urns. None is built in the game yet (`the_ship.md`, "Its metal and the emitters"). (Card of the evening of 2026-12-26; it replaces "the ship builds the emitters" of that morning.) [SHIPANSWERS:17] [SHIPANSWERS:3-10] [WARWORDS:82]
+- Orichalc is the metal of the Rakata: "some ancient bronze-gold metal". It acts and heals only inside the field of "special field emitters that caused its smart behavior and healing"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: "Orichalc it is.") [WARWORDS:86] [SAID:1927] [SAID:1467]
+- "The emitters become one of the Wrecked Machines to study and reclaim." They are found in ancient ruins, one is needed for every so many cells, and the first has a small radius; with better technology the radius and the kinds of machine grow. They are technology that the Utinni must "remember", through the art on the urns. None is built in the game yet (`the_ship.md`, "Its metal and the emitters"). (Card of the evening of 2026-12-26; it replaces "the ship builds the emitters" of that morning.) [SHIPANSWERS:17] [SHIPANSWERS:3-10] [WARWORDS:86]
 - Emitters, and the ancient Great Things of the ship, run on Power Cubes: "there is a second economy then of how many you have and what needs what." (Card of 2026-12-26) [SHIPANSWERS:38]
 - "Cubes never run empty". The only choice is where each cube sits, a hull healer or a wonder, and the crew moves it by hand (card of 2026-12-26). [SHIPANSWERS:46]
 - The big settlement guns that peoples could give the ship wait for the work on arms: "Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech". (Card of 2026-12-26) [SHIPANSWERS:39]
 - An emitter mends Rakatan things only, found guns and shields of the makers too: "It can heal rakatan tech only not modern stuff." It "Never works on "modern" technology or base elements like stone or wooden walls." Everything modern is repaired by hand. [SHIPANSWERS:12-13] [SHIPANSWERS:17]
 - Older texts say "smart metal", "smartsteel" and "live-pattern metal". They are orichalc: he asked "So should Smartsteel be the new metal we just named?", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]
 - OPEN (older lore beside his newest words): the Sentinels in the open "repair themselves and slowly devolve", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]
-- Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:82] [HISWORDS:4050]
+- Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:86] [HISWORDS:4050]
 - Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
 - Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
 
@@ -125,6 +125,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | ARMS | `design/Jawa/reconciled_lore/07_physics_and_arms.md` |
+| SUN | `/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md` |
 | CLAN | `design/Jawa/reconciled_lore/05_the_clan.md` |
 | ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |

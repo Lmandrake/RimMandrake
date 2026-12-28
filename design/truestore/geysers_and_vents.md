@@ -90,7 +90,7 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | FORGE | `old-designs:design/concepts/TheForge/design.md` |
 | FSHEET | `old-designs:/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md` |
 | SCALD | `design/concepts/TerminalBiomes/TheScald_design.md` |
-| WEEP | `/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
+| WEEP | `old-designs:/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
 | RUST | `old-designs:/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md` |
 | CSHEET | `old-designs:/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md` |
 | ASHEET | `/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md` |

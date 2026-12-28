@@ -130,7 +130,7 @@
    }
   },
   {
-   "statement": "The taozin, \"a huge, deadly predator\" at least ten times as tall as a man, lives here. Its grub, as large as an arm, is a food, is found only in taozin nests, and can be found here as treasure. He said \"the Crags\" and confirmed that he meant the Abyss (2026-10-17). [HISWORDS:1899]",
+   "statement": "The taozin, \"a huge, deadly predator\" at least ten times as tall as a man, lives here. Its grub, as large as an arm, is a food, is found only in taozin nests, and can be found here as treasure. [HISWORDS:1899]",
    "sources": {
     "HISWORDS:1899": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -196,6 +196,422 @@
    }
   },
   {
+   "statement": "The beasts of the Dark's own family are pitch black, with four glowing yellow eyes. Smooth, soft names belong to them alone: \"for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.\" [HISWORDS:162] [HISWORDS:163]",
+   "sources": {
+    "HISWORDS:162": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:15.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Those new smooth names are for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.\", \"subjects\": [\"biome_abyss\", \"creatures\", \"voice_of_the_texts\"], \"about\": \"smooth names only for the black, many-eyed creatures of the Abyss\"}"
+     ]
+    },
+    "HISWORDS:163": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:69.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Make hide pitch black with four glowing yellow eyes\", \"subjects\": [\"creatures\", \"biome_abyss\", \"art_and_look\"], \"about\": \"Pitch black hide with four glowing yellow eyes\", \"context\": \"The dark vandal of the Abyss.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): this family looks made rather than evolved, \"as if some old and patient cruelty once had the shaping of it\", and its tame ones still bow to a hard voice. [DESIGN:173-177]",
+   "sources": {
+    "DESIGN:173-177": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The kin.** These are one family, and his rule for it (2026-10-05) is exact: pitch black, four glowing yellow",
+      "  eyes, soft sibilant names, *\"the 'possibly of Sith origin' type.\"* Every one of them is described as *\"less",
+      "  evolved than made, as if some old and patient cruelty once had the shaping of it.\"* The pack beast *\"still bows",
+      "  its head to a hard voice.\"* The hauler works all night *\"as if it remembered whose it was.\"* A crew that has been",
+      "  owned by nobody is surrounded by animals that remember an owner."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gharrek is a flat crawler under plates, invisible on the black stone; at each gust every one of them opens glowing gills and feeds on the moving air. [DESIGN:147-150]",
+   "sources": {
+    "DESIGN:147-150": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "Then the first gust arrives *\"like an impact\"*, and every gharrek on the map opens at once: flat, plate-shelled",
+      "crawlers that were invisible on the obsidian lift their shells and show *\"a map-wide carpet of fluttering",
+      "gill-fans\"* with a faint chemical glow, feed on the stirred air, and shut. Then stillness again. (Known gap: the",
+      "gharrek has its facings and no picture yet of the fans opening. This moment is owed its art.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The krizzak is a soft dark moth that eats light. Swarms settle on lamps and glowing plants until the lit ground shrinks; heat scatters them. They really fly. [DESIGN:161-163]",
+   "sources": {
+    "DESIGN:161-163": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The moths come to the light.** Krizzaks are soft dark moth-things *\"with a mouth like a lamp-glass\"*. They eat",
+      "  light. They settle on lamps and glow plants and the lit radius shrinks: *\"a perimeter going dark one lamp at a",
+      "  time is the warning.\"* They scatter from heat. They really fly."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ishvarith waits for the lamp to fail. Light holds it off, but light is no wall: a trapped one still attacks. [DESIGN:164-166] [DESIGN:409]",
+   "sources": {
+    "DESIGN:164-166": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **Something waits for the lamp to fail.** The ishvarith, one of the Abyss's family of pitch-black, yellow-eyed",
+      "  things, breaks for the dark when it is lit. Light is a wall against it until the moths eat the wall. (Built for",
+      "  light only; the older line about heated space is not built, and a cornered one still fights.)"
+     ]
+    },
+    "DESIGN:409": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "| The ishvarith breaks for darkness when lit and comes closer as the light fails. | The same animal approaching a lit edge, then the lamp dimmed by moths. | A trapped one may still attack: it is deterrence, not a wall. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The saevitha has no mouth. It kills by holding on and drawing the warmth out. [DESIGN:169-170]",
+   "sources": {
+    "DESIGN:169-170": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The grip.** The saevitha has no mouth. It kills by holding on and draining warmth. It has no mouth because",
+      "  the picture came first: it and the ishvarith began as two drawings passed over for a livestock animal, and his"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ombrathia hunts by the tremor of movement, and it always rattles its quills before it lunges. [DESIGN:167-168] [DESIGN:410]",
+   "sources": {
+    "DESIGN:167-168": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The rattle.** The ombrathia hunts by the tremor of movement; its quills pick it up, and it *\"raises them in a",
+      "  clattering hackle\"* before it lunges. The rattle is the warning and it comes before the attack, not after."
+     ]
+    },
+    "DESIGN:410": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "| The quill rattle comes before the close attack. | A crew member approached by an ombrathia. | A rattle spent on a distant hunt and silent at the lunge fails. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The durrgak is the junk sorter: it turns over stones and scrap and sets them in rings. A tame one tidies the crew's things. No unseen visitor stands behind it. [HISWORDS:3391] [DESIGN:478-479] [DESIGN:519-522]",
+   "sources": {
+    "HISWORDS:3391": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01UW5T5bhp6n7b9UE5pNuqTk#1\", \"at\": \"2026-12-22T14:59:15Z\", \"kind\": \"card\", \"words\": \"The five darkness rites (Recommended), Stolen egg calls storms, There IS a junk sorter beast here already actually!\", \"subjects\": [\"biome_abyss\", \"nine_gods\", \"creatures\"], \"about\": \"Abyss: no darkness rites, no egg storms; the junk sorter beast exists\", \"question\": \"THE ABYSS (5 of 23): slip the ship into the dark and the Empire searches above you. The Dark, the hiding, the lamp-eating moths, the opening gills, the junk-sorting creature and the great chasm all stay.  Which strange specials should go OFF?\", \"picked\": [[\"The five darkness rites (Recommended)\", \"A vigil, a snuffing of lamps, a burial, a wedding and a blind offering. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a funny wedding in the pitch dark.\"]], \"options\": [[\"The five darkness rites (Recommended)\", \"A vigil, a snuffing of lamps, a burial, a wedding and a blind offering. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a funny wedding in the pitch dark.\"], [\"Raising the stolen giant's egg\", \"Steal an egg from the chasm, hatch it and bond the young summ, which hungers, kills and never stops growing. Off: the chasm is about the wreck only. Lost: the wildest pet in the game.\"], [\"Stolen egg calls storms\", \"Storms follow the ship until the egg goes back. Off: stealing has no long tail. Lost: the price of that theft. It has no use if the egg goes.\"], [\"The unseen visitors' signs\", \"Rumour sites, an empty clear pocket in the Dark, a dream after a long stay, and whispered tales. Off: the junk sorter stays the one mystery. Lost: a creature that nobody ever sees.\"]]}"
+     ]
+    },
+    "DESIGN:478-479": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- The moths that eat light; the ishvarith; the saevitha; the ombrathia; the gharrek; the tameable sorter that",
+      "  tidies; the herds, pack animals and milkers; the summ as an ordinary great beast. (built)"
+     ]
+    },
+    "DESIGN:519-522": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- The unseen visitors (the Nhaleth, the \"cryptid\") and every sign of them: rumour sites, the unwatched exchange, the",
+      "  clear pocket around nothing, whispers, tales and the dream. Switched off by the user, 2026-12-22 (*\"drop visitors keep",
+      "  beast\"*), and removed from the code; the record is `design/RimMandrake/biome_switch_off_2026-12-22.md` (The Abyss). The sorter, its den,",
+      "  cache and rings stay."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the summ grazes on the Dark itself, and its voice is the thunder: \"A storm does not bring the summ; the summ brings the storm.\" It has no wings and breathes no fire. [CAST:297-304] [DESIGN:359-360]",
+   "sources": {
+    "CAST:297-304": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md",
+     "text": [
+      "### 6A. The storm giant's biology (`ABYSS_LIGHTFALL_BROOD_WRECK_1` owes \"why it nests here, why the storms answer it\") — DRAFT IN USE; OWNER EDIT PENDING",
+      "",
+      "> The summ grazes on the Dark itself. The Dark holds a charge, and the summ's throat-sacs",
+      "> gather it as it feeds, until the beast is heavy with it and must call it out: that is the",
+      "> thunder. The Witchfire storms gather where the most charge has been drawn down, so a storm does",
+      "> not bring the summ; the summ brings the storm. They nest at Lightfall's bottom because the",
+      "> Dark is thickest there and has never once lifted, and an egg must lie a year in perfect dark to",
+      "> hatch. Sunlight burns them. They see by the faint glow of their own throats."
+     ]
+    },
+    "DESIGN:359-360": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- *0.2.0:* in a Witchfire storm, a summ may come down and cross the map. *\"A storm does not bring the summ; the",
+      "  summ brings the storm.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mineral pools hold the veiljaw, a black ribbon with a pale hinged jaw, and the suturefin, a flat swimmer with a pale seam. Each catch also swims in the pool. [DESIGN:182-184] [DESIGN:414]",
+   "sources": {
+    "DESIGN:182-184": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "  milk and meat from the herds, and what can be fished from the mineral pools: veiljaws, black ribbon swimmers with",
+      "  pale hinged jaws and blind pits, and suturefins, flat things that ripple along the bottom with a pale seam like",
+      "  a stitch. Each catch is also alive in the pool, moving. (His mark of 2026-11-17, overruling an older roster note"
+     ]
+    },
+    "DESIGN:414": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "| The pools hold living swimmers and the line brings up the same creatures. | Watch a pool; fish it. | A catch with nothing living in the pool fails (standing ruling). |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What gives light here is alive: the wickwood lamp tree, glowberries, glow globes and glowing grass. A lamp tree can be dug up and planted beside the ship. Etchcap, a slow black and violet fungus, grows only where the grain has eaten the rock. [DESIGN:144-145] [DESIGN:158-160] [DESIGN:181-182]",
+   "sources": {
+    "DESIGN:144-145": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "What the player sees is dim country with its outlines kept: black etched rock, dark sand, and the land's own",
+      "lamps, *\"lit like a harbor at night\"*: blue glow against yellow, a carpet of glowing grass."
+     ]
+    },
+    "DESIGN:158-160": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **Lamps shrink; living light does not.** Artificial light reaches less the thicker the Dark. The glow plants",
+      "  resist it. A lamp tree (wickwood) can be dug up and replanted beside the ship; glowberries, once picked, are a",
+      "  light a crew member carries."
+     ]
+    },
+    "DESIGN:181-182": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The poor larder.** Berries, a slow black-and-violet fungus that grows only where grain has eaten the rock,",
+      "  milk and meat from the herds, and what can be fished from the mineral pools: veiljaws, black ribbon swimmers with"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): vines here turn slowly to the strongest light. [DESIGN:424]",
+   "sources": {
+    "DESIGN:424": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "| Vines turn to the strongest light; a picked glowberry lights its carrier. | Move the only lamp; hand a berry to a crew member in the Dark. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Warmth folds the Dark away: a heated room is clear even with its door open, and a cold room fills. [DESIGN:156-157]",
+   "sources": {
+    "DESIGN:156-157": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **Warmth clears the air.** A heated room is clear inside while the Dark stands at its open door. The ship's warm",
+      "  rooms are islands. Cold rooms fill."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A lamp reaches less far in the Dark; living light resists it. [DESIGN:158-160]",
+   "sources": {
+    "DESIGN:158-160": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **Lamps shrink; living light does not.** Artificial light reaches less the thicker the Dark. The glow plants",
+      "  resist it. A lamp tree (wickwood) can be dug up and replanted beside the ship; glowberries, once picked, are a",
+      "  light a crew member carries."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the Dark every shot goes wrong, for the crew and for the enemy: \"walking pace and short knives.\" [HISWORDS:98] [DESIGN:338-340]",
+   "sources": {
+    "HISWORDS:98": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Abyss/design.md:339.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"walking pace and short knives.\", \"subjects\": [\"biome_abyss\", \"factions\"], \"about\": \"the pursuit in the Abyss drops to walking pace and short knives\", \"context\": \"The page gives it as his phrase on how the Empire hunts in the Abyss.\"}"
+     ]
+    },
+    "DESIGN:338-340": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **Nobody shoots far.** The Dark cuts sight and aim for everyone on foot, and intervening Dark spoils a shot even",
+      "  from clear air. The owner's phrase: *\"walking pace and short knives.\"* For a crew that is *\"weak in melee\"* this",
+      "  cuts both ways, and the design keeps that."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No steady wind blows here, only stillness and gusts. [DESIGN:413] [DESIGN:528]",
+   "sources": {
+    "DESIGN:413": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "| Gusts are real and intermittent; gharrek open on each one. | A day of natural wind with gharrek on the map. | Steady wind with a gust sound over it fails. |"
+     ]
+    },
+    "DESIGN:528": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- Geothermal anything; steady wind; water rain; permanent clear weather; clean sensing; sun-fed residents (the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Etchfall: at times the Dark falls as a fine grain. It wears stone, steel and the ship's outside wherever no roof covers them, and never skin. The brown dust that it leaves is tholin, which is swept up and refined to fuel. A worn ship can always launch. [HISWORDS:2757] [DESIGN:178-180] [DESIGN:415]",
+   "sources": {
+    "HISWORDS:2757": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#4\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"biomes wear on the ship's hull already in 0.1.0\", \"question\": \"Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?\"}"
+     ]
+    },
+    "DESIGN:178-180": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The grain.** The Dark, where it dies, falls as fine corrosive grain. It wears unroofed stone and steel, never skin, and it",
+      "  leaves a rust-brown oily dust, tholin, that sweeps up and refines to fuel. *\"Roof everything\"*, and feed the",
+      "  heaters with what fell on the roof."
+     ]
+    },
+    "DESIGN:415": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "| Etchfall wears the outside of a landed hull, with the grain's own sound and dust as the sign; a hull face behind roofed building, or under the ship's light screen, is spared; a worn ship can always launch. | A landed ship through an etchfall with one side bare, one side behind a lean-to; then launch. | Dry weather: no wear. With the wear switched off the bare side is untouched. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-19): the Unveiling. Rarely the whole Dark folds away, shows the country naked and lit, and folds back. While it lasts the ship has no cover from orbit. [DESIGN:217-225] [DESIGN:561-564]",
+   "sources": {
+    "DESIGN:217-225": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The Unveiling.** Rarely the Dark folds away wholesale and *\"the actual map shows itself, naked and lit — then",
+      "  it simply folds back. The one moment you see what country you have been living in.\"* When it closes, the lamps",
+      "  shrink again, the moths return, and whatever was waiting is nearer than it was. His answer of 2026-11-10 is what",
+      "  the clearing is for: *\"Wonder draws you out... then leaves you exposed when darkness returns.\"* The crew that",
+      "  walks out to look is the crew caught outside. The review's line: *\"Every other biome's rare weather is a hazard.",
+      "  This one is a gift.\"* It has a price that is built: the grain falls harder while the air is clear. It has a second",
+      "  price: while the Dark is gone, the ship has no cover from orbit, and the search runs as on open ground until the",
+      "  Dark returns (delegated call of 2026-11-19, `Answered on 2026-11-19` 3). (In 0.2.0 it also shows the",
+      "  sorter's rings standing in the open. Its name collides with the campaign's \"nine unveilings\"; neither has been"
+     ]
+    },
+    "DESIGN:561-564": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "3. **[cover] Does an Unveiling expose the ship?** Yes, while it lasts. The Dark is gone, so its cover is gone: for the",
+      "   hours of an Unveiling the search runs as on open ground. **This changes the design's default.** Was: *No*. Undo:",
+      "   set it back to *No* here and strike the cover lines added to \"The Unveiling\" and \"The ship while it sits here\".",
+      "   *Delegated call.*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The engine tears the cover away when it starts, and each lit lamp thins it. Living light does not give the ship away. [DESIGN:190-192] [DESIGN:210-212]",
+   "sources": {
+    "DESIGN:190-192": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The hidden ship.** While the ship sits with its engine cold and few lamps lit, cover builds: the search loses",
+      "  it. Starting the engine tears the cover away. Every lamp lit for the farm, the perimeter or the workshop is",
+      "  weighed against it. *\"You are unfound, which is different.\"* (In the campaign layer, by his card of 2026-10-01"
+     ]
+    },
+    "DESIGN:210-212": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **Farming by lamp.** Crops grow under a lamp tree if they are also kept warm. A lamp tree is living light, and",
+      "  living light does not count against the ship's cover (built), so the farm is not what gives the hide away. Its",
+      "  cost is the warmth: fuel, and the heaters' own lamps. This is the hide's real ration."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Lightfall is the great chasm, \"the one place the Dark always dies\". The wrecked ship lies in its wall and the brood sleeps on its floor. [DESIGN:570-572] [DESIGN:395-398]",
+   "sources": {
+    "DESIGN:570-572": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "7. **[other] Is Lightfall's bottom clear or dark?** His sheet wins: clear above (*\"the one place the Dark always",
+      "   dies\"*), with the brood in whatever dark the chasm floor keeps. The biology draft's sentence stays for him to edit.",
+      "   0.2.0. *Delegated call.*"
+     ]
+    },
+    "DESIGN:395-398": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- *0.2.0, from Lightfall only:* parts cut from the rescue ship in the chasm wall to restore the crew's own (his",
+      "  words: *\"You can't have two ships but you can cannibalize that one to improve yours. A rich haul. But only then do",
+      "  they discover that their ship only wants certain parts. It likes what it is and doesn't want deep redesign. Just",
+      "  repair.\"*); an egg; and a great bone to stand on the deck so the egg will bond."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): by its faded stripes the wreck is a rescue ship, which came down after someone. Nobody climbed out. [CAST:312-315]",
+   "sources": {
+    "CAST:312-315": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md",
+     "text": [
+      "### 6C. The wreck's story (description text) — DRAFT IN USE; OWNER EDIT PENDING",
+      "",
+      "> A rescue ship, by its faded stripes. It came down into Lightfall after someone, and it is",
+      "> still here. Whatever it came for, nobody climbed out with it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): nobody trades here, and no trade ship finds a ship that hides here. [DESIGN:297-300]",
+   "sources": {
+    "DESIGN:297-300": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- *Buying it: nobody.* The hiding note is flat about the kind of place this is: *\"No salvage. No sun. No trade.\"*",
+      "  The ship item adds that under cover *\"trade ships cannot reach it\"* (0.2.0). For a crew whose whole life is",
+      "  trade, that silence is the hide's real price. The only people the sources put here are the fugitive holds,",
+      "  *\"some still occupied\"*, and they are later."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): old bolt-holes stand here, the hiding places of everyone that the Empire chased into the Dark; some are still lived in. [DESIGN:353-356]",
+   "sources": {
+    "DESIGN:353-356": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **People who hate the Empire have been here before.** The sheet lists *\"fugitive holds — smuggler caches and",
+      "  bolt-holes of everyone the Empire ever chased into the sensor shadow; some still occupied, some now just supplies",
+      "  in the dark.\"* Nothing builds them yet. They are the natural answer to \"who here might fight the Empire\" and they",
+      "  are in \"later\", campaign layer."
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. [VISIT:21]",
    "sources": {
     "VISIT:21": {
@@ -207,9 +623,9 @@
    }
   },
   {
-   "statement": "Tholin is a richer fuel here. [RULES:139]",
+   "statement": "Tholin is a richer fuel here. [RULES:140]",
    "sources": {
-    "RULES:139": {
+    "RULES:140": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
@@ -232,7 +648,7 @@
    }
   },
   {
-   "statement": "Off since 2026-12-22: the five rites of darkness; the stolen egg that calls storms; chemical seeps that explode; fuel from gill ash; learning the lamp from warm air (the lamp is ordinary research); and the unseen visitors with all their signs (\"drop visitors keep beast\"). [OFF:29] [OFF:31]",
+   "statement": "Off (his cards of 2026-12-22): the five rites of darkness; the stolen egg that calls storms; chemical seeps that explode; fuel from gill ash; learning the lamp from warm air (the lamp is ordinary research); and the unseen visitors with all their signs (\"drop visitors keep beast\"). [OFF:29] [OFF:31]",
    "sources": {
     "OFF:29": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -262,6 +678,55 @@
      "text": [
       "- **Stays:** the junk sorter beast.",
       "- **Stays, with no tick on either question:** olumetha; moravatha; sesserith; ysvaltha; sickly mushroom and spores; poisonous glow globe; etchcap; nevarithia's own Dark."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Refused for this place: gust turbines and power from gusts; heat drawn from the ground; steady wind; water rain; anything that lives by sunlight; and this place as the sea floor. [DESIGN:515] [DESIGN:528-530] [DESIGN:535]",
+   "sources": {
+    "DESIGN:515": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- Gust turbines and gust power (cut by card, 2026-10-01)."
+     ]
+    },
+    "DESIGN:528-530": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- Geothermal anything; steady wind; water rain; permanent clear weather; clean sensing; sun-fed residents (the",
+      "  sheet's bans, all kept).",
+      "- The four Lightfall options he did not pick (the Sink, the Lowered, the Mercy Engine, the Lantern Tide)."
+     ]
+    },
+    "DESIGN:535": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- This biome as the sea floor (his first idea of 2026-08-13, overtaken by his sheet of 2026-09-06)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Refused as its creatures: the dusk rat, the frostling, the night ave, the sand prowler, the shadow charger and the thunderox (his sheet of 2026-10-05). [DESIGN:531-532]",
+   "sources": {
+    "DESIGN:531-532": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- Six animals he cut on his sheet of 2026-10-05: the dusk rat (*\"No longer needed, cut.\"*), the frostling, the",
+      "  night ave, the sand prowler (*\"doesn't belong here\"*), the shadow charger and the thunderox."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Not chosen by him: a lamp without heat that would hide the ship, cover from moths on the ship's own lamps, and a lasting scar from the grain. He can bring each one back by name. [DESIGN:517-518]",
+   "sources": {
+    "DESIGN:517-518": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- The lasting etch scar, moths on the ship's own lamps lifting the cover, and the heatless stealth lamp (passed over",
+      "  on his card of 2026-10-01; they stay down by his answer of 2026-11-19, and he can bring any one back by name)."
      ]
     }
    }

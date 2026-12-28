@@ -117,10 +117,10 @@ Every question card on this road that was put to him on 2026-12-26 has an answer
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | CANON | `infrastructure/state/canon.yml` |
 | CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
-| ROUTES | `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
+| ROUTES | `old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
 | LAKES | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |
-| CHILL | `design/concepts/TerminalBiomes/TheChill_design.md` |
+| CHILL | `old-designs:design/concepts/TerminalBiomes/TheChill_design.md` |
 | OLDWASTES | `old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md` |
 | KERNEL | `src/RimUtinni/WasteRun/Source/WasteRunKernel.cs` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

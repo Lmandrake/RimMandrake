@@ -58,7 +58,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/WeepingStones/design.md` |
+| DESIGN | `old-designs:design/concepts/WeepingStones/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md` |
@@ -67,7 +67,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | POOL | `old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md` |
 | CARRIED | `old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md` |
 | CHOICES | `old-designs:design/concepts/WeepingStones/rewrite_choices.md` |
-| SHEET | `/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
+| SHEET | `old-designs:/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CARDA | `/home/mandrake/hansolo/runs/WeepingStones-20261222T180402Z/inbox/20261223T220009Z_owner_card_monolith.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

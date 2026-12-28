@@ -32,6 +32,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md"
    ]
+  },
+  {
+   "at": "2026-12-28T23:05:46Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md"
+   ]
   }
  ],
  "statements": [
@@ -1457,7 +1463,7 @@
    }
   },
   {
-   "statement": "Only the ship carries the crew to a sea floor and back: \"Now the ship just flies to a new planetary layer called sea floor.\" [XWORDS:37] [BIOMES:49]",
+   "statement": "Only the ship carries the crew to a sea floor and back: \"Now the ship just flies to a new planetary layer called sea floor.\" [XWORDS:37] [BIOMES:50]",
    "sources": {
     "XWORDS:37": {
      "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
@@ -1465,7 +1471,7 @@
       "- On the seas, the same day: \"the sea hatch might have been something from a previous build. Now the ship just flies to a new planetary layer called sea floor.\""
      ]
     },
-    "BIOMES:49": {
+    "BIOMES:50": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- **Only the gravship carries the player onto the sea floor and off it.** The ship flies to planet layer `RM_SeabedLayer`; no single pawn dives or returns. `RM_SeaDiveHatch` is retired and due for removal; do not build on it."
@@ -1865,15 +1871,15 @@
    }
   },
   {
-   "statement": "In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, \"But nowhere pauses it indefinitely.\" The place also wears on the hull, from the first version on: \"Heat. Acid. Rough weather turbulence\". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:135] [BIOMES:144] [HISWORDS:2765]",
+   "statement": "In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, \"But nowhere pauses it indefinitely.\" The place also wears on the hull, from the first version on: \"Heat. Acid. Rough weather turbulence\". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:2765]",
    "sources": {
-    "BIOMES:135": {
+    "BIOMES:136": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
      ]
     },
-    "BIOMES:144": {
+    "BIOMES:145": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
@@ -1921,12 +1927,12 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The design calls both ships \"initiators\" and \"she\"; those two claims are void. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:19-20]",
+   "statement": "PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:19-20]",
    "sources": {
     "SISTER:19-20": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
      "text": [
-      "Everything else here is **PROPOSED**: her name, her words, every line of a god or of the Narrator, every rule and",
+      "Everything else here is **PROPOSED**: its name, its words, every line of a god or of the Narrator, every rule and",
       "every number that carries no source. A number marked [1.7 source] was read in the source of RimWorld 1.7; one marked"
      ]
     }

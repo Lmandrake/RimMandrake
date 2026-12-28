@@ -130,7 +130,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship flies in the first hours of the game. [OWNER:13244] [OWNER:13246]
 - Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]
 - A flight after the first costs the ship less than a flight costs an ordinary ship. The reason that he gave on 2026-12-23, "the ship is a little self-repairing of its own", is older than his answer of 2026-12-26, so no text gives it as the reason: nothing aboard heals before the emitters. [CARDA:4-5] [ANSWERS:3-6]
-- Only the ship carries the crew to a sea floor and back: "Now the ship just flies to a new planetary layer called sea floor." [XWORDS:37] [BIOMES:49]
+- Only the ship carries the crew to a sea floor and back: "Now the ship just flies to a new planetary layer called sea floor." [XWORDS:37] [BIOMES:50]
 - Everything on the hull is a building, installed like any other. There are no hull sockets. Any art on the ship must turn when the ship turns. [XWORDS:85] [XWORDS:84]
 - The landing site is shown before the ship comes down; the ship never lands blind. [XWORDS:21-23]
 - At the edge of the night side stands "a continuous storm-wall" that "damages the ship if not prepared as it seeks to enter the night side". (2026-11-30) [HISWORDS:3041]
@@ -160,14 +160,14 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship sounds like "huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds", in layers that can change one by one. Under threat comes a "huge, metallic boom" like "a city sized bell"; another deep metallic sound warns of a launch. (2026-09-18) [HISWORDS:1018]
 - BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
-- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:135] [BIOMES:144] [HISWORDS:2765]
+- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:2765]
 
 ## The sister ship
 
 - One other ship lies under the ice of the Blue Desert. The crew can win "The whole ship, doubling yours". [OWNER:13390]
 - Of ships in general: "Other ships may be in game but the utinni will forbid them. So they are salvaged instead." (2026-10-10) [HISWORDS:1627]
 - Its computer was never corrupted by Jawa minds. That computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. "The gods would like that. The narrator less so." [OWNER:13392]
-- PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The design calls both ships "initiators" and "she"; those two claims are void. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:19-20]
+- PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:19-20]
 
 ## Keys
 

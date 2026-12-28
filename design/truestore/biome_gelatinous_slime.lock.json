@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are.\" [DESIGN:41-42]",
    "sources": {
     "DESIGN:41-42": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "> *\"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are.\"*",
       "> (owner, by card, 2026-10-20)"
@@ -29,10 +29,66 @@
    "statement": "The signature is the contact film: the ship lands on the body, and flesh that touches it converts in about a week. [DESIGN:463-464]",
    "sources": {
     "DESIGN:463-464": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "   holds one signature that a normal stop is sure to see. *His card of 2026-11-20, about 5:45 AM PST:* the Slime's is",
       "   the **Contact film**: *\"Why: every stop sees it, since the ship lands on the body and flesh converts in about a week. It fits your line"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the film goes from a sheen, to a green tint that makes a person slow and clumsy, to a heavy and painless calm, to dissolution; the belongings remain. An early film goes by itself off the slime and a late one does not. It shows as film, tint and drip only: never eyes, buds or new limbs, which are the Contagion's. [DESIGN:119-124]",
+   "sources": {
+    "DESIGN:119-124": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The film.** Bare contact starts it. Early on it recedes by itself once the person is off the slime. Later it",
+      "  does not. The ordinary health display shows the course; there is no special screen. The brief's four steps:",
+      "  touched (a sheen), slicked (a green tint, slower, clumsier, and it no longer goes by itself), half-absorbed",
+      "  (heavy, painless, *placid*: they stop running from things), and returned to the flow. The art law for all of it:",
+      "  *\"film, tint, drip — never eyes, never buds, never new limbs.\"* That is the Contagion's business, not this",
+      "  place's."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): a roof does not stop the contact; a built floor does, and the ship's deck is one. [DESIGN:117-118] The slime does nothing to a ship by itself. [DESIGN:289-293]",
+   "sources": {
+    "DESIGN:117-118": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Stand on something.** A roof does not stop contact. A built floor that is not slime does. The ship's deck is",
+      "  the largest such floor on the map; planks from the ramp to the work site are the first job."
+     ]
+    },
+    "DESIGN:289-293": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **By itself, nothing.** The review of 2026-10-02, in the plain words read to him on the card: the Slime *\"does",
+      "  nothing to your ship.\"* It reads flesh, and a hull is not flesh. The shared shield frame in",
+      "  `src/RimUtinni/ShipShields/` agrees: the air is mild, the rain carries no sand, and this biome is not one of the",
+      "  three marked as fouled air, so none of the frame's hazards is raised here. The ship's deck is built floor, and",
+      "  built floor is what stops contact."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): a creature that turns to slime is never hostile because of it. The fear that the body wants more is a rumour. [DESIGN:238-245]",
+   "sources": {
+    "DESIGN:238-245": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Nothing here is hostile on purpose.** *\"Slimified creatures are never hostile\"* is law. The giant feeds; the",
+      "  fubbum hunts the herds; a cut giant leaks gelatids. That is all.",
+      "- **The Ascendant Helix** *\"come to sell, not to stay\"*: they sold the machine and lost interest. Margin-dwellers",
+      "  live on the edges: *\"pit-renderers, machine-pilgrim outfitters.\"* (The slime-cooks are switched off, see Dropped.)",
+      "  Both are campaign-layer people.",
+      "  Whether any of them cares about the Empire is `UNSETTLED`.",
+      "- **The Wildsteam** will not come near the place, and their routes visibly bend round it.",
+      "- **The body itself** is the nearest thing to an enemy and is not one. *\"The fear of more is rumor.\"*"
      ]
     }
    }
@@ -84,6 +140,70 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/TITANOSLIME_SLIME_BIOME_1.md:157.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"a titanic green slime, in the slime biome, that swallows pawns whole and can grow as it eats\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\"], \"about\": \"a titanic green slime that swallows pawns whole and grows\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the giant eats makes it larger for good (his ruling of 2026-09-21): \"A fed slime is a permanently escalating threat.\" [DESIGN:72-74]",
+   "sources": {
+    "DESIGN:72-74": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "His words on the giant, 2026-09-20: *\"I am now enchanted by the idea of a titanic green slime... It should have the",
+      "devoured ability to swallow pawns whole of nearly any size.\"* And his ruling the next day, which matters to anyone",
+      "parked beside one: growth is permanent. *\"A fed slime is a permanently escalating threat.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the giant hunts by rolling over things, and swallows flesh only; a machine it strikes. Whoever it holds neither bleeds nor starves, and can be cut out alive for about two hours; after that they are absorbed and only their belongings come back. [DESIGN:172-179]",
+   "sources": {
+    "DESIGN:172-179": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The giant.** A Titanoslime *\"hunts by rolling over things.\"* It swallows prey whole, crew included, and what it",
+      "  holds can be got out again while there is time, and the time is shown: about two hours for someone",
+      "  crew-sized, during which they neither bleed nor starve. Down it or kill it and they fall out stunned and",
+      "  acid-burned, with the film a step further on. Leave it and they are absorbed: the gear comes back, and *\"there is",
+      "  nothing to bury.\"* What it eats makes it permanently bigger, and a bigger one holds more at once and swallows",
+      "  bigger things. It arrives small. *\"Stages 4 and 5 are only ever earned on the player's map, so the player has",
+      "  watched it happen.\"* It swallows flesh only: a machine it merely hits. Hurt, it always comes for whoever hurt",
+      "  it. The cold nights slow it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the giant arrives small, so the crew has watched every large one grow. It takes no side, it always comes for whoever hurt it, the cold slows it, and a large one walks through walls and ships. [DESIGN:176-179] [DESIGN:228-230] [DESIGN:294-299]",
+   "sources": {
+    "DESIGN:176-179": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "  nothing to bury.\"* What it eats makes it permanently bigger, and a bigger one holds more at once and swallows",
+      "  bigger things. It arrives small. *\"Stages 4 and 5 are only ever earned on the player's map, so the player has",
+      "  watched it happen.\"* It swallows flesh only: a machine it merely hits. Hurt, it always comes for whoever hurt",
+      "  it. The cold nights slow it."
+     ]
+    },
+    "DESIGN:228-230": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The hill does not take sides.** A Titanoslime rolls over whatever is in its way, by reflex and never by",
+      "  intent. A cordon's emplacement is in its way if the crew can arrange that. It swallows troopers as it swallows",
+      "  anyone made of flesh, and every one it finishes makes it bigger, for good. It does not swallow droids."
+     ]
+    },
+    "DESIGN:294-299": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Its giant, if the crew feeds it.** The Titanoslime spec is plain about the big ones: *\"a stage-4 titanoslime",
+      "  walking through a wall is the Titanic Creatures mod doing exactly what it was built for.\"* A giant only reaches",
+      "  that size by eating on the map in front of the player, and by his ruling of 2026-09-21 it never shrinks again.",
+      "  So the one thing here that damages a ship is a thing the crew allowed to grow next to it. That is the hull wear",
+      "  the sources give this place, and it needs no new system: the giant-creature mod's wake does the wrecking where",
+      "  that mod is loaded."
      ]
     }
    }
@@ -194,7 +314,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it was a weapon once; what it ate unmade it, and now it is a living registry that forever takes in, analyses, recombines, stores and multiplies. Its grass, trees and herds are its own flesh, and there is no rock and no soil. It does not hate and does not think; so far, it only reads. Dry country halts the change and slowly reverses it, and the salt sea leaches the film; so for desert people the way out of the Slime is to go home. [DESIGN:46-50] [DESIGN:61-65]",
    "sources": {
     "DESIGN:46-50": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "*\"It was a weapon once. It ate everything it was sent against, and what it ate unmade it — now it is a living",
       "registry and database, forever seeking to ingest, analyze, recombine, store, and multiply, still faithfully serving",
@@ -204,13 +324,156 @@
      ]
     },
     "DESIGN:61-65": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "And the cure is the ship. The brief's law since 2026-09-10: *\"drying biomes: desert/arid halt slimification... walk",
       "it dry.\"* A crew with a hull does not walk. For desert people the way out of the Slime is to go home. The brief is",
       "exact about it: in dry country a late film does not just hold, it fades, in about four or five days, *\"slower than",
       "it grew; the walk must be earned.\"* The salt sea counts too (*\"brine leaches the film\"*). In ordinary country it",
       "only holds."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The machine offers a gene only when its carrier plausibly touched the slime: a race that visited, or an animal of this world. No gene of the Force is among them, ever. (The gene lists, accepted 2026-09-06: thirty-three genes to ask for, twenty-five that nobody chooses.) [GENES:15-18] [GENES:9-10]",
+   "sources": {
+    "GENES:15-18": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "- **P1 — Provenance is the list.** A gene exists here only because its carrier plausibly",
+      "  touched the Slime: a visiting race (cited from our 70 `StarWarsRaces` xenotypes) or a",
+      "  local denizen the rivers delivered.",
+      "- **P2 — 🔴 No Force** (`FORCE_POWERS_ARE_V2_1`). Nothing Force-flavored, ever."
+     ]
+    },
+    "GENES:9-10": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "_Draft 2 accepted with one cut: **A23 battle premonition is STRUCK** (P2 wins). Knobs:",
+      "K1 = unlimited visits (riders accumulate), K2 = riders permanent; K3 (animals) and K4"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bloodlines of the Sith, the Rakata, the Dathomirians and the Anzati are never offered (accepted 2026-09-06). [GENES:19-20]",
+   "sources": {
+    "GENES:19-20": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "- **P3 — Excluded bloodlines:** Sith (all three), Rakata, Dathomirian, Anzati predation —",
+      "  the database holds them; the Helix-filtered menu does not."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every gene is a trade, and its cost falls where Jawas live: haggling, sneaking, scavenging, tinkering, the life of the warren (accepted 2026-09-06). [GENES:21-27]",
+   "sources": {
+    "GENES:21-27": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "- **P4 — Anti-exponential:** no gene raises a ceiling. **Every gene is a trade**, priced",
+      "  in stats, not flavor text.",
+      "- **P5 — Riders are visible AND felt.** Every rider shows on the body or in behavior,",
+      "  and every rider moves at least one stat.",
+      "- **P6 — Jawa-aligned bite** (owner's call): costs land where Jawas live — haggling,",
+      "  sneaking, scavenging, tinkering, warren life. A gene should make a Jawa argue with",
+      "  themselves."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "With the chosen gene comes one that nobody chose. It shows and it is felt, it is permanent, and such genes add up over any number of visits (accepted 2026-09-06). One of them he asked for himself: the Reek, a stink that offends even other Jawas. [GENES:9-11] [GENES:23-24] [GENES:113]",
+   "sources": {
+    "GENES:9-11": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "_Draft 2 accepted with one cut: **A23 battle premonition is STRUCK** (P2 wins). Knobs:",
+      "K1 = unlimited visits (riders accumulate), K2 = riders permanent; K3 (animals) and K4",
+      "(rarity tiers) remain open. Companion to `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) §7._"
+     ]
+    },
+    "GENES:23-24": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "- **P5 — Riders are visible AND felt.** Every rider shows on the body or in behavior,",
+      "  and every rider moves at least one stat."
+     ]
+    },
+    "GENES:113": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "| B25 | ⭐ The Reek (owner-commissioned) | you REALLY stink — beyond Jawa baseline, offensive even to other Jawas: an **animated stink-cloud gas visibly emits from you** (Biotech gas-emission gene visual); −15 opinion from everyone including Jawas, shared-room mood −4, trade prices −15%, stealth-by-smell impossible (animals and Rodians detect you tiles away) — and one mercy: the cloud repels insects and vermin from whatever you guard |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each gene from the machine makes its bearer harder to love, and the genes and the mark pass to the children (his rulings of 2026-09-06). [GENES:28-35]",
+   "sources": {
+    "GENES:28-35": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "- **P7 — 🔴 The marked are hard to love** (owner, 2026-09-06): machine genes freak people",
+      "  out. Each machine-granted gene stacks a **Slime-marked** romance penalty — roughly",
+      "  −20% romance-attempt success and −2 opinion-as-partner-material per gene, uncapped.",
+      "  One gene is a quirk; four is a creature. Exceptions only where the gene itself says",
+      "  otherwise (A16's pheromones fight the mark to a draw; B25's Reek doubles it).",
+      "- **P8 — 🔴 Breedable** (owner, 2026-09-06, resolves K5): machine genes are **heritable",
+      "  endogenes** — children carry them, and the mark carries too. The colony's bloodline is",
+      "  a decision, made one coma at a time."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gene that makes a person proof against the slime also ends its cure for that person. [GENES:83]",
+   "sources": {
+    "GENES:83": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "| A34 | 🔴 Slime-resistant | the Slime itself | slimification immune (the ironic entry, ruled) | immune to the good half too: slime's universal antitoxin and radiation purge no longer work on you — you chose the wall over the well |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the scanner is made blank at an ordinary bench and nobody sells it. The dose keeps for days and then spoils, so the injection can be given at home. [DESIGN:157-166]",
+   "sources": {
+    "DESIGN:157-166": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "  map the current carrying it will pass, and when. One crew member walks out there, onto the open body, sets it",
+      "  down, and stands exposed while it drinks. Then the walk home with the dose, which keeps for days and no longer.",
+      "  The needle can go in anywhere, *\"including home in bed, which is the point: bring it back to your people.\"*",
+      "  *Coma.* Then the race: the reading runs fast in a comatose body, and unless a friend gives the antidote in time",
+      "  the bunk holds *\"a smear.\"* *\"A lone pawn cannot do this and live.\"* Whoever wakes has the gene they wanted, one",
+      "  they did not choose, and a mark other people can see. The accepted gene lists (2026-09-06) price all of it where",
+      "  this crew lives: *\"costs land where Jawas live — haggling, sneaking, scavenging, tinkering, warren life. A gene",
+      "  should make a Jawa argue with themselves.\"* And *\"the marked are hard to love\"*: *\"One gene is a quirk; four is",
+      "  a creature.\"* That matters in a clan whose whole future is who will lie down with whom. The seeker is crafted",
+      "  blank at an ordinary bench; nobody has to sell one."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether animals may use the machine, whether rarer genes lie in deeper ground, and whether the unchosen gene that makes a sleeper walk towards slime is fun or too dark. [GENES:111] [GENES:119-120]",
+   "sources": {
+    "GENES:111": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "| B23 | ⚠️ Somnambulant homing | rarely sleep-walks toward the nearest slime terrain; wakes exhausted (rest −30% that night) and far from bed — ⚠️ flag stands: fun or too dark? |"
+     ]
+    },
+    "GENES:119-120": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md",
+     "text": [
+      "- **K3** — animals in the machine: allowed, or pawns only?",
+      "- **K4** — rarity tiers on targets (deeper genes = deeper map cells) or flat?"
      ]
     }
    }
@@ -236,16 +499,80 @@
    "statement": "PROPOSED (the design): full tanks and a full larder of the least appetising food on the planet; and pressed block, stone from a place with no stone. [DESIGN:263-264] [DESIGN:273]",
    "sources": {
     "DESIGN:263-264": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "- **Full tanks and a full larder,** of the least appetising food on the planet. *\"A place to fill your belly and",
       "  your tanks.\"*"
      ]
     },
     "DESIGN:273": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "- **Pressed block,** stone from a place with no stone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The slime pit also turns the Rot's ambrosyx into a lavish dish without its addiction (his card of 2026-10-11). [DESIGN:277-280]",
+   "sources": {
+    "DESIGN:277-280": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Rendered cargo (a 0.1.0 draw, his write-in of 2026-11-22):** the slime pit makes safe food of the toxic and the indigestible, which is what the",
+      "  hold is full of after the Cauldron and the Rot. By his card of 2026-10-11 it also makes the Rot's ambrosyx into a",
+      "  lavish dish with the addiction taken out. *\"The gourmet chain now spans three biomes\"*, and only a ship visits",
+      "  three biomes."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): raw slime rots in days unless frozen, cooked slime is disgusting but safe to eat, and a piece torn off the giant cannot be kept in store. [DESIGN:274-276] [DESIGN:126] [DESIGN:284]",
+   "sources": {
+    "DESIGN:274-276": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The antitoxin trick (a 0.1.0 draw, his write-in of 2026-11-22):** raw slime clears poison and toxic buildup at",
+      "  once, and starts the film. It rots in days, so a crew freezes it, and carried aboard it is a cure for the",
+      "  Cauldron's and the Rot's poisons. It serves for as long as there is antidote to follow it with."
+     ]
+    },
+    "DESIGN:126": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The larder and the tanks.** Cooked slime is *\"disgusting but fully edible.\"* When the body is thirsty it *\"sweats"
+     ]
+    },
+    "DESIGN:284": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Not the piece.** Off the body it shrinks; it *\"never stockpiles.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the antidote is a poisonous and painful injection made from raw slime, which a friend can give. [DESIGN:136-138]",
+   "sources": {
+    "DESIGN:136-138": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The antidote.** A deliberately toxic injection ends the Slime's hold. It hurts. A friend can give it. It is",
+      "  made from the thing itself, raw slime and neutroamine at a drug bench: *\"cheap enough to keep two in the fridge,",
+      "  dear enough that a caravan carrying none made a decision.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-19): a dry room aboard the ship is no cure for the film; days in dry country or the antidote are. [DESIGN:450-451]",
+   "sources": {
+    "DESIGN:450-451": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "4. **[other] Is a dry room aboard a cure?** No, as built: the cure is days in dry country, or the antidote (the",
+      "   design's default). *Delegated call.*"
      ]
     }
    }
@@ -274,12 +601,56 @@
    }
   },
   {
+   "statement": "Not chosen (his card of 2026-10-02): three ship ideas, which stay down. They were a landing that the body remembers on the hull, a swallowed ship inside the oldest giant, and a slime seal for freight. [DESIGN:300-305]",
+   "sources": {
+    "DESIGN:300-305": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Three ship ideas were put to him on 2026-10-02 and he chose none of them,** answering each card item in his own",
+      "  words instead. They stay down by his answer of 2026-11-19 on declined ship ideas: the Landing You Cannot Take Back (the body reads",
+      "  the hull's contact points; clean them or sell a passenger's gene), the Unfiled Hull (a swallowed ship inside the",
+      "  oldest giant, stripped for *\"a ship-grade part for the gravship\"*), and the tamper-proof seal for freight.",
+      "- **Withdrawn.** The first read's default, slime gathering at the contact points and scrubbed off by hand, was the",
+      "  cleaning half of the first of those. It is not this page's to bring back."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No donor animal is patched in: the biome remakes what it wants (2026-09-24). The glurro and its salve are cut. [DESIGN:428-430]",
+   "sources": {
+    "DESIGN:428-430": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- GPT's lacquer and its rite of debts (not chosen, 2026-10-02). Slime in the eyes, the Rot-derived antidote and the",
+      "  Helix selling blank seekers (*\"not in this batch\"*, 2026-10-02).",
+      "- Patched donor animals: *\"We absolutely don't want patched donor stuff in there, we would remake\"* (2026-09-24)."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The only rain here is slime rain. The rain at the landing covers the first thirst. [CARDA:1]",
    "sources": {
     "CARDA:1": {
      "file": "/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261224T011348Z_owner_card_monolith.md",
      "text": [
       "The owner's answer on a question card (Monolith session, 2026-12-23 5:06 PM PST), word for word: \"Slime rain only (recommended)\": the biome keeps no plain Rain or FoggyRain; the landing rain covers the first thirst."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): slime rain is a warm green rain that can be drunk. It fills every barrel, stands for a short time on bare ground, never on floors, and drains back into the body. [DESIGN:126-130]",
+   "sources": {
+    "DESIGN:126-130": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The larder and the tanks.** Cooked slime is *\"disgusting but fully edible.\"* When the body is thirsty it *\"sweats",
+      "  into the sky and pulls down a warm green rain that fills every barrel\"*, drinkable, standing briefly on bare",
+      "  ground and draining back. The rain is the drink. The living slime is not: by his thirst ruling of 2026-10-17 it",
+      "  is drunk only when there is nothing else, at *\"a massive negative mood impact, a lingering laxative health issue",
+      "  for a day\"*, and the green kind is then *\"full exposure to the absorption rules from that biome.\"*"
      ]
     }
    }
@@ -299,7 +670,7 @@
    "statement": "PROPOSED (the design): the body lies flat on the terminator itself, in the mildest and steadiest climate on the planet, with no water and no river. It is not a sea, and the ship lands on it. [DESIGN:33-35]",
    "sources": {
     "DESIGN:33-35": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "**What kind of place:** land, of a sort. A flat living body on the terminator (checked against the sheet's own",
       "header and §0: *\"it straddles the terminator itself\"*, median 13.4 °C, *\"the mildest, most stable climate on",
@@ -323,7 +694,7 @@
    "statement": "PROPOSED (the design): there are three kinds of ground: crust that can be built on, soft ground that is slow, and liquid channels that move. Nothing here is rock. [DESIGN:111-113]",
    "sources": {
     "DESIGN:111-113": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "Before the first hour is out the player should have seen: that there are three kinds of ground (crust that can be",
       "built on, soft ground that is slow, and liquid channels that move); that nothing here is rock; and that a crew",
@@ -347,7 +718,7 @@
    "statement": "PROPOSED (the design): the readerbloom, a pale disc on a stalk, stands where the flow beneath is dense. Animals wander in from the lands next door. [DESIGN:146-149]",
    "sources": {
     "DESIGN:146-149": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "- **The plants.** Slime-grass, bellows, thumbstalk, and the readerbloom, a pale disc on a stalk that stands where",
       "  the flow beneath is dense: *\"prospectors of a certain kind learned to read them as a sign, which is a polite way",
@@ -361,12 +732,233 @@
    "statement": "PROPOSED (the design): what the body holds moves on currents. The seeker points to where and when the current that carries one gene will pass; a crew member sets it down there and stands exposed while it drinks. [DESIGN:155-158]",
    "sources": {
     "DESIGN:155-158": {
-     "file": "design/concepts/GelatinousSlime/design.md",
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
       "  sucking up just the right parts of the slime, becoming an injectible. Then it is used up once used to inject.\"*",
       "  So: pick one gene from the archive of *\"everything that ever touched it\"*. The seeker points to where on the",
       "  map the current carrying it will pass, and when. One crew member walks out there, onto the open body, sets it",
       "  down, and stands exposed while it drinks. Then the walk home with the dose, which keeps for days and no longer."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the look is a wet, shining plain under a permanent low amber light, in translucent greens and ambers, with membrane pinks in the rich ground. It is quiet but for a faint sound of movement underfoot. Nothing here hides a ship from orbit. [DESIGN:84-87] [DESIGN:102-106]",
+   "sources": {
+    "DESIGN:84-87": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "**Cover from orbit here: none.** The terminator's light is a *\"permanent low amber\"*, not dark. *\"Clear stays",
+      "common.\"* The slime rain is brief. There is no canopy: the trees are *\"rounded pseudo-trees\"* on *\"the flat immense",
+      "horizontal of the body itself.\"* It is, in the sheet's words, *\"the one biome that shines by day.\"* A hull parked",
+      "on it can be seen, and every step the crew takes shows: *\"footprints always show.\"*"
+     ]
+    },
+    "DESIGN:102-106": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "A wet, shining plain under low amber light. *\"Translucent greens and ambers, membrane pinks in the rich ground.\"*",
+      "Domed things the height of a knee wander in loose herds. Something like a bladder with fronds drifts overhead.",
+      "Somewhere toward the horizon there is a hill of green glass, and it has shapes inside it: *\"a shell, a jawbone, a",
+      "tool haft — entries not yet filed.\"* It is quiet. *\"Donor silence kept: wet stillness... and underfoot always the",
+      "faint sound of moving-through.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): other people's farms turned to slime within a few harvests, and their fences and lost gear stand half sunk in the slime-grass. [DESIGN:95] [DESIGN:180-181]",
+   "sources": {
+    "DESIGN:95": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "A season is fifteen days. The body's one seasonal lesson (*\"farms fail by conversion... within a few harvests\"*) is"
+     ]
+    },
+    "DESIGN:180-181": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The ruins.** *\"Fence lines and dead irrigation sinking into slime-grass, every ruin a legible story of someone",
+      "  who thought they'd beaten the conversion rate.\"* Other people's abandoned gear, half absorbed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the Helix sold the machine and lost interest. A few people live at the edge, who render the pits or fit out those who come for the machine. The Wildsteam keep away, and their routes bend round the place. [DESIGN:240-244]",
+   "sources": {
+    "DESIGN:240-244": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The Ascendant Helix** *\"come to sell, not to stay\"*: they sold the machine and lost interest. Margin-dwellers",
+      "  live on the edges: *\"pit-renderers, machine-pilgrim outfitters.\"* (The slime-cooks are switched off, see Dropped.)",
+      "  Both are campaign-layer people.",
+      "  Whether any of them cares about the Empire is `UNSETTLED`.",
+      "- **The Wildsteam** will not come near the place, and their routes visibly bend round it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He approved the nine slime animals on 2026-12-22. [NINE:1-6]",
+   "sources": {
+    "NINE:1-6": {
+     "file": "/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261223T034928Z_owner_approves_nine_animals.md",
+     "text": [
+      "# The owner approves the nine redrawn slime animals",
+      "",
+      "His words, 7:45 PM PST Dec 22 2026, on `outbox/art/redraw_nine_slime_animals_old_beside_new.jpg`: \"approve nine slime animals\"",
+      "All nine go in as drawn. No further redraw is asked. He saw the drawings, not a game capture: check them in the game at true",
+      "size, and tell him only if one looks different there. The Conductor had told him, before he approved, that the greater oomb looks nearly",
+      "the same from side and front and that most of them read as hide or shell; he approved them as they are."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the animals are the gelatid herds; the scoop-mouthed gappo and the spiked, litter-eating oomb, each in three sizes; the dwommo, an amber bladder that truly flies; the wuum, which buds copies of itself; and the fubbum, which hunts only the herds. None is hostile to people. The oomb and the wuum burst when they die, and what bursts out burns like acid. [DESIGN:139-145]",
+   "sources": {
+    "DESIGN:139-145": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The neighbours.** Gelatid herds that *\"pool together at night, and split again by morning with no apparent",
+      "  sense of which half was which\"*; the scoop-mouthed gappo, small, middling and huge; the dwommo, an amber bladder",
+      "  floating over all of it (*\"The Slime cannot touch it. The little herds below treat it as weather.\"*); the oomb,",
+      "  small, middling and great, a spiked lobe that eats litter and *\"leaves the ground clean behind it\"*; the wuum,",
+      "  budding copies of itself; the fubbum, the one hunter, with *\"no interest in anything that stands taller than the",
+      "  herds it hunts.\"* None of them minds the crew. The oomb and the wuum burst when they die, *\"and what bursts out",
+      "  burns like acid.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the plants are slime-grass, bellows, thumbstalk and the readerbloom. [DESIGN:146-148]",
+   "sources": {
+    "DESIGN:146-148": {
+     "file": "old-designs:design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The plants.** Slime-grass, bellows, thumbstalk, and the readerbloom, a pale disc on a stalk that stands where",
+      "  the flow beneath is dense: *\"prospectors of a certain kind learned to read them as a sign, which is a polite way",
+      "  of saying they learned where to stand and got read back.\"* Some of the animals that wander in from next door"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): firm amber ground lies only where something once stood. The body keeps the outline of a guest's camp and builds it again; by a third landing the crew finds the outline of its own ship and beds. [DEEP:24-41] [DEEP:62-87]",
+   "sources": {
+    "DEEP:24-41": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md",
+     "text": [
+      "You asked three things. How does a body the size of a country look from above when it is friendly? What in its",
+      "layout shows, to a careful player, that it has been reading others before? What does it return?",
+      "",
+      "**It looks like a camp that is already made.** The body is soft, green and round everywhere, and in it lie firm amber",
+      "shapes: a road, a wide lying-ground, a ring of beds round a table, pools of clean water, a farm's lanes. Nobody built",
+      "any of them.",
+      "",
+      "**Every one of those shapes is a guest that it read.** Firm ground exists only where something stood. A bed is a",
+      "hollow the size of whoever slept there, and on a first landing no bed is the size of your crew. The beds are two",
+      "cells long, or three, or as large as a pack beast. The kindest ground on the planet was made for somebody else, and",
+      "some of the beds still hold what that somebody carried.",
+      "",
+      "**It returns the welcome.** It keeps the comfort that each guest needed, in the guest's own shape, and offers it to",
+      "the next one. By your third landing one of the shapes is yours: the outline of your ship as it stood, and one small",
+      "bed for each of the crew that it read. It knows you as you were when you last touched it.",
+      "",
+      "Your line was \"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you",
+      "are.\" In this plan the kindness and the reading are one map. Where the ground is kindest, somebody stayed longest."
+     ]
+    },
+    "DEEP:62-87": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md",
+     "text": [
+      "## The one idea",
+      "",
+      "**The body answers pressure with comfort, and it keeps every answer.**",
+      "",
+      "- A foot leaves a print, and the print closes within the hour. That is in the build today.",
+      "- Weight that stays, or that comes again and again, sets the ground firm. A path walked for days sets. The ground",
+      "  under a sleeper sets, and it sets as a hollow of the sleeper's size. The ground under a barrel sets as a basin.",
+      "  The ground under a hull sets in the outline of the hull.",
+      "- Set ground is kind. It is firm and fast to walk on. A hollow is warm, and it rests and mends whoever lies in it. A",
+      "  basin holds rain. A table knob grows food at its foot.",
+      "- Set ground is still the body. It reads whoever touches it, as all bare ground here does. Only a built floor stops",
+      "  that, as you ruled.",
+      "- Nothing wipes set ground out. It greens over and its corners slump, very slowly.",
+      "- The body is one animal, and what one part of it holds drifts to the others. So it copies what it kept. The same",
+      "  camp can lie in three places along one vessel, softer each time. Your own stay turns up on a part of the body",
+      "  where you have never been.",
+      "",
+      "Nobody planned any of it. The body does not think, speak or answer, and nothing in this plan needs it to. A callus",
+      "needs no thought.",
+      "",
+      "This is not the Rust Cathedral, and I designed against it. The Cathedral was built once, by hands, for machines, and",
+      "it never changes. A crew learns what its builders meant. The Slime builds nothing: it only keeps. It kept you last",
+      "month, and it changes with every guest.",
+      "",
+      "It is not the Rot either. The Rot builds on what it ate, and a crew reads meals. Here a crew reads visits: how many",
+      "came, how tall they were, how long they stayed, and whether they got up."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): water stands only in a basin, and a pink bed marks someone who did not get up. [DEEP:100-104]",
+   "sources": {
+    "DEEP:100-104": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md",
+     "text": [
+      "4. **Water stands only in a basin.** Your ruling is that the rain drains from the ground within the hour. It stays",
+      "   where a barrel once stood. So the basins are a count of somebody's barrels.",
+      "5. **An empty bed: they got up. A pink bed: they did not.** Whoever is read to the end leaves no body, and what they",
+      "   carried lies where they lay. That is your ruling. The plan adds that the skin round such a bed stays thin and",
+      "   pink for good. So a crew can count, from far off, how many of a camp went home."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN (asked 2026-12-23): may the body carry its memory of a stay to other parts of itself, and may a bed that it grows mend more than poison? [QDEEP:1-34]",
+   "sources": {
+    "QDEEP:1-34": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/QUESTIONS_DEEP.md",
+     "text": [
+      "# The Gelatinous Slime, deep pass: two choices for you",
+      "",
+      "Both are changes to your canon, so they are yours. The plan works with either answer to each.",
+      "",
+      "## 1. May the body carry your stay to other parts of itself?",
+      "",
+      "The plan's strongest moment is the third landing: on ground where you have never been, the outline of your ship as",
+      "it stood, and one small bed for each of the crew that the body read (`mockups/map_2_the_third_landing.png`).",
+      "",
+      "- **For:** your own lore says that what the body holds drifts round it on slow currents, and the gene hunt already",
+      "  rests on that. A shape that drifts is the same fact, made visible. It needs no mind: the body copies what it",
+      "  holds, as it copies everything.",
+      "- **Against:** you ruled that the Slime never thinks, speaks or answers. A camp that seems to wait for you may read",
+      "  as a mind, however it is made.",
+      "",
+      "**My pick: yes.** The copy arrives late, softened, and wrong in an honest way: it shows the ship as it was and not as it is, and a bed for someone who has died. A mind would have known better.",
+      "",
+      "If you say no: every shape lies only where it was made. Your own welcome appears only on a tile where you stayed",
+      "before, and \"the same camp three times\" leaves the pool. Everything else stands.",
+      "",
+      "## 2. May a bed mend more than poison?",
+      "",
+      "Your line says \"It feeds you, heals you and reads you\". Today the healing is raw slime against poison. The plan",
+      "adds two things.",
+      "",
+      "- Any hollow rests and mends wounds as a hospital bed does, and the film rises as on any bare ground.",
+      "- Your own hollow also mends a lasting hurt gained since the body last read you, slowly, one at a time. It mends",
+      "  nothing older than its reading.",
+      "",
+      "**My pick: yes to both.** It gives the crew a reason to lie down on the thing that is eating them, and that is your",
+      "line exactly. It also makes the archive vat the top of a ladder and not a thing alone: the bed gives back a scar,",
+      "and the vat gives back a life.",
+      "",
+      "If you say no: a hollow is a warm bed and nothing more. The map and the reading rules do not change."
      ]
     }
    }

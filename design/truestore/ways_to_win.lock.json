@@ -12,6 +12,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md"
    ]
+  },
+  {
+   "at": "2026-12-28T23:05:46Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md"
+   ]
   }
  ],
  "statements": [
@@ -690,7 +696,7 @@
     "SISTER:7-8": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
      "text": [
-      "fittings: she can be won whole and flown. The drive that takes a ship off this planet was never hers and is not",
+      "fittings: it can be won whole and flown. The drive that takes a ship off this planet was never its own and is not",
       "under this ice (section 8)."
      ]
     }

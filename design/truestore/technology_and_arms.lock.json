@@ -942,9 +942,9 @@
    }
   },
   {
-   "statement": "One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]",
+   "statement": "One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:79]",
    "sources": {
-    "BIOMES:78": {
+    "BIOMES:79": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Build no per-biome ritual, ritual special or unique biome tech in any biome version. They wait for a full design pass over all biomes, and they may not be used at all."
@@ -986,12 +986,32 @@
    }
   },
   {
-   "statement": "What was glass is transparisteel: \"Instead of glass make it transparisteel.\" It is sifted from the fine sand of the extreme desert, and the lenses are made of it. (2026-10-09) [HISWORDS:1602]",
+   "statement": "What was glass is transparisteel: \"Instead of glass make it transparisteel.\" (2026-10-09) [HISWORDS:1602] No sand is sifted for it and no lens is made of it: fine sand, the sieve, the furnaces and the lenses of the Stillsand are off since his card of 2026-12-28. [SUN:6-8] [SUN:16] [SUN:22]",
    "sources": {
     "HISWORDS:1602": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791576156615419243:ownerSaid\", \"at\": \"2026-10-09T20:02:36Z\", \"kind\": \"ledger\", \"words\": \"So this is what we should be filtering or sifting from the fine desert sand in the extreme desert. The stuff you can use to make glass bottles and objects. The stuff we already use to make lenses. All of that should be  this. Instead of glass make it transparisteel.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"transparisteel instead of glass, sifted from fine desert sand\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    },
+    "SUN:6-8": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "- Before the card, 10:03 AM: \"Question card me on how to reduce all that glass sand stuff. That's way too much. [...] The weapon seems useful and very Jawa, the lens a reasonable part to include. [...] using it to distill a bunch of water for no power? That's useful in this arid game, so that seems the strongest design alongside the weapon. But let's simplify it. And sand would likely do, we're not talking about science-grade optics here.\"",
+      "- **Which machines stay:** \"Water still plus a sun lance that is a rotating turret with crazy mirrors around it to direct enough sunlight into the lense, intended for building or ship-scale construction. Quintissential Jawa, and it should look like it. But it should be secretly awesome. It should be in the Jawa's own tech tree, not learned from others.\"",
+      "- **The lens:** he picked \"Sand to lens, or pull one from a wreck\": \"one step, and scavengers have a second way in. You get: two items only, sand and lens, made at a bench you already own, or found in salvage. You pay: no glass as a building material from this.\""
+     ]
+    },
+    "SUN:16": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "| Sand | Moving Dunes | plain sand from shovelling a drift; replaces \"glass sand\" |"
+     ]
+    },
+    "SUN:22": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
+     "text": [
+      "**Goes:** fine sand, sun glass, lens glass, pearl lens, krayt lens; the sand sieve, the sun furnace, the lens bench, both solar ovens, the wringing still as a building of its own, and the solar furnace of Solar Mirrors. The mirrors themselves are not touched by this card."
      ]
     }
    }
@@ -1041,9 +1061,9 @@
    }
   },
   {
-   "statement": "Orichalc is the metal of the Rakata: \"some ancient bronze-gold metal\". It acts and heals only inside the field of \"special field emitters that caused its smart behavior and healing\"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: \"Orichalc it is.\") [WARWORDS:82] [SAID:1927] [SAID:1467]",
+   "statement": "Orichalc is the metal of the Rakata: \"some ancient bronze-gold metal\". It acts and heals only inside the field of \"special field emitters that caused its smart behavior and healing\"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: \"Orichalc it is.\") [WARWORDS:86] [SAID:1927] [SAID:1467]",
    "sources": {
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -1064,7 +1084,7 @@
    }
   },
   {
-   "statement": "\"The emitters become one of the Wrecked Machines to study and reclaim.\" They are found in ancient ruins, one is needed for every so many cells, and the first has a small radius; with better technology the radius and the kinds of machine grow. They are technology that the Utinni must \"remember\", through the art on the urns. None is built in the game yet (`the_ship.md`, \"Its metal and the emitters\"). (Card of the evening of 2026-12-26; it replaces \"the ship builds the emitters\" of that morning.) [SHIPANSWERS:17] [SHIPANSWERS:3-10] [WARWORDS:82]",
+   "statement": "\"The emitters become one of the Wrecked Machines to study and reclaim.\" They are found in ancient ruins, one is needed for every so many cells, and the first has a small radius; with better technology the radius and the kinds of machine grow. They are technology that the Utinni must \"remember\", through the art on the urns. None is built in the game yet (`the_ship.md`, \"Its metal and the emitters\"). (Card of the evening of 2026-12-26; it replaces \"the ship builds the emitters\" of that morning.) [SHIPANSWERS:17] [SHIPANSWERS:3-10] [WARWORDS:86]",
    "sources": {
     "SHIPANSWERS:17": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -1085,7 +1105,7 @@
       "   were made -> the ship builds emitters -> an emitter fills orichalc, the smart metal, with energy -> metal in its field heals."
      ]
     },
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -1179,7 +1199,7 @@
    }
   },
   {
-   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:82] [HISWORDS:4050]",
+   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:86] [HISWORDS:4050]",
    "sources": {
     "RAKATA:123-126": {
      "file": "design/RimStarWars/canon_references/rakata/description.md",
@@ -1190,7 +1210,7 @@
       "> with the Star Forge's technology. While **the data in each one was incomplete**"
      ]
     },
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""

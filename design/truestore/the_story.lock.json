@@ -992,7 +992,7 @@
    "statement": "The cask holds some of \"the terribly reactive guts of the dead sarlacc used for trash disposal by the Junkers\". [ROUTES:23-25]",
    "sources": {
     "ROUTES:23-25": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "> of the player. Some of the terribly reactive guts of the dead sarlacc used",
       "> for trash disposal by the Junkers can be carried there to trigger a massive",
@@ -1077,7 +1077,7 @@
      ]
     },
     "ROUTES:22-32": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "> \"There are several ways already established depending on the plot trajectory",
       "> of the player. Some of the terribly reactive guts of the dead sarlacc used",
@@ -1098,7 +1098,7 @@
    "statement": "\"Nothing the player does bypasses the door, but the Empire fallback does.\" Every route of the player opens only the ground, and the key from the Spire opens the door. [ROUTES:561-562]",
    "sources": {
     "ROUTES:561-562": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "   verbatim: *\"Nothing the player does bypasses the door, but the Empire",
       "   fallback does.\"* Two-key rule intact on all five player routes; Route 6 is"
@@ -1110,7 +1110,7 @@
    "statement": "If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:555-558]",
    "sources": {
     "ROUTES:555-558": {
-     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
      "text": [
       "1. **The fallback survives, as Route 6.** Owner typed, verbatim: *\"If the",
       "   Empire finds out about the place, they bomb their way into it and then get",

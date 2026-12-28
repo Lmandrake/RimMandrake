@@ -143,7 +143,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
-| ROUTES | `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
+| ROUTES | `old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |

@@ -1,6 +1,13 @@
 {
  "page": "biome_blue_desert.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T23:05:46Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or risk your own passion's heat turning everything into a bomb.\" [DESIGN:33-34]",
@@ -828,7 +835,7 @@
     "SISTER:19-20": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
      "text": [
-      "Everything else here is **PROPOSED**: her name, her words, every line of a god or of the Narrator, every rule and",
+      "Everything else here is **PROPOSED**: its name, its words, every line of a god or of the Narrator, every rule and",
       "every number that carries no source. A number marked [1.7 source] was read in the source of RimWorld 1.7; one marked"
      ]
     }
