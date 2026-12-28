@@ -18,7 +18,7 @@ Output: --json prints {source: [defNames], "all": [...], "unresolved": [...], ..
 --roster FILE diffs the spawnable set against junk_roster.json ({"kinds":[{"defs":[..]}],"cut":[{"def":..}]}).
 Exit 0 ok, 1 roster failures, 2 sanity probe failed (AncientTank not seen unpatched), 3 refused patch.
 
-Game data: --data DIR, else $RIMWORLD_DATA, else the Steam library default below.
+Game data: --data DIR, else $RIMWORLD_DATA, else the install that game_paths.game_data() finds.
 """
 import argparse
 import copy
@@ -31,7 +31,16 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-DEFAULT_DATA = "/mnt/d/SteamLibrary/steamapps/common/RimWorld/Data"
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+
+
+def default_data():
+    """The base game's Data folder on this machine. Until 2026-12-27 a path of one machine stood here, and the census
+    stopped with "no vanilla Defs" on the other."""
+    import game_paths
+    return game_paths.game_data()
+
+
 PACKAGES = ["Core", "Royalty", "Ideology", "Biotech", "Anomaly", "Odyssey"]
 
 # The vanilla junk GenSteps (CommonMapGenerator genSteps list, plus Odyssey's Scarlands pair).
@@ -391,13 +400,13 @@ def roster_diff(out, roster_path, patched):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--data", default=os.environ.get("RIMWORLD_DATA", DEFAULT_DATA))
+    ap.add_argument("--data", default=os.environ.get("RIMWORLD_DATA"))
     ap.add_argument("--apply-patch", action="append", default=[], metavar="FILE")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--roster", metavar="junk_roster.json")
     a = ap.parse_args(argv)
     try:
-        out, vanilla_seen = run(a.data, a.apply_patch)
+        out, vanilla_seen = run(a.data or default_data(), a.apply_patch)
     except Refused as e:
         print(f"junk_spawn_census: REFUSED: {e}", file=sys.stderr)
         return 3
