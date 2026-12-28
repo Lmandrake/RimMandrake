@@ -336,7 +336,7 @@ And the distinction he drew is the important part:
 | what they find | how they read it |
 |---|---|
 | **Rooms sealed with sap** | ✅ **Does not count against the player.** A closed cut is a healed thing the tree has accepted. |
-| **Mined-out areas still trying to regrow** | 🔴 **Open wounds.** They are **furious, or even enraged.** |
+| **Mined-out areas still trying to regrow** | 🔴 **Open wounds.** They are **furious, or even enraged.** Near a Wildsteam village the wake comes first: a few of the clan sit down in the cut and sing until it has closed. Only then comes the fury (user's card, 2026-12-28: "Sing first, then fury"). |
 | **Witnessing a Great Shaking** | 🔴 **They attack outright.** |
 
 🔑 **The tree's own state is the moral ledger, and nothing else is.** Not a counter, not a hidden
