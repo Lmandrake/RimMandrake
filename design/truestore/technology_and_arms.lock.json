@@ -15,6 +15,12 @@
     "design/RimMandrake/balance_paradigm.md",
     "design/RimMandrake/mod_audit/OWNER_CARDS.md"
    ]
+  },
+  {
+   "at": "2026-12-28T21:35:59Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md"
+   ]
   }
  ],
  "statements": [
@@ -429,12 +435,12 @@
    }
   },
   {
-   "statement": "The pulse of the magnetic engine does the same to droids and small machines on a whole map, or at a far base, and it ruins power lines and big machines (his card of 2026-12-26; `biome_the_forge.md`). [GANSWERS:22]",
+   "statement": "The pulse of the magnetic spire does the same to droids and small machines on a whole map, or at a far base, and it ruins power lines and big machines (his card of 2026-12-26; `biome_the_forge.md`). [GANSWERS:22]",
    "sources": {
     "GANSWERS:22": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
-      "8. WHAT DOES THE ENGINE'S PULSE LEAVE BEHIND, on this map or at a far base. Picked: \"Droids stop, grids burn out\". The card said: small machines and droids fall still and can be carried home; power lines and big machines are ruined."
+      "8. WHAT DOES THE MAGNETIC SPIRE'S PULSE LEAVE BEHIND, on this map or at a far base. Picked: \"Droids stop, grids burn out\". The card said: small machines and droids fall still and can be carried home; power lines and big machines are ruined."
      ]
     }
    }

@@ -27,6 +27,12 @@
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/DESTROY_THE_WARLAB.md"
    ]
+  },
+  {
+   "at": "2026-12-28T21:35:59Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md"
+   ]
   }
  ],
  "statements": [
@@ -119,12 +125,12 @@
    }
   },
   {
-   "statement": "One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic engine that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]",
+   "statement": "One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic spire that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]",
    "sources": {
     "LAB:96": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked if a clan that refuses Archon, or that the Rust Cathedral does not trust, can still win the magnetic engine. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending; Archon's offer stays open anyway."
+      "- Asked if a clan that refuses Archon, or that the Rust Cathedral does not trust, can still win the magnetic spire. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the spire and the portal ending; Archon's offer stays open anyway."
      ]
     },
     "HISWORDS:4042": {

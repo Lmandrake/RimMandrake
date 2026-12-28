@@ -42,6 +42,13 @@
    "changed": [
     "design/Jawa/cathedral_concealment_arc_spec.md"
    ]
+  },
+  {
+   "at": "2026-12-28T21:36:10Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
+    "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md"
+   ]
   }
  ],
  "statements": [
@@ -451,7 +458,7 @@
    }
   },
   {
-   "statement": "The last battle of the droid theft is fought where the production line stands, not at the clan's home (his card of 2026-12-23: \"Where the line stands\"). [QANSWERS:6] [QQ:9]",
+   "statement": "The last battle of the droid theft is fought where the production line stands, not at the clan's home (his card of 2026-12-23: \"Where the line stands\"). [QANSWERS:6] [QQ:11]",
    "sources": {
     "QANSWERS:6": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md",
@@ -459,7 +466,7 @@
       "- **THE LAST BATTLE:** he picked \"Where the line stands\"."
      ]
     },
-    "QQ:9": {
+    "QQ:11": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE LAST BATTLE | where the line stands, at the clan's home, or the player picks | he picked \"Where the line stands\" | `DIGEST_Line.md` stage 4a; bar 8. The player's pick between the two was not chosen and is not built |"
@@ -494,7 +501,7 @@
    }
   },
   {
-   "statement": "When the moisture farmers ask how the clan got its kyber, its answer is \"Believed, until found out\" (his card of 2026-12-23). [QANSWERS:7] [QQ:10]",
+   "statement": "When the moisture farmers ask how the clan got its kyber, its answer is \"Believed, until found out\" (his card of 2026-12-23). [QANSWERS:7] [QQ:12]",
    "sources": {
     "QANSWERS:7": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md",
@@ -502,7 +509,7 @@
       "- **THE FARMERS' QUESTION:** he picked \"Believed, until found out\"."
      ]
     },
-    "QQ:10": {
+    "QQ:12": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE FARMERS' QUESTION | believed until found out, tone only, or as now | he picked \"Believed, until found out\" | `DIGEST_Kyber.md` stage 5a; bar 10 |"
@@ -606,7 +613,7 @@
    }
   },
   {
-   "statement": "The clan calls the worm first, and after that it hunts (his card of 2026-12-23: \"Call it, then it hunts\"). It hunts by sound. [QANSWERS:8] [QQ:11]",
+   "statement": "The clan calls the worm first, and after that it hunts (his card of 2026-12-23: \"Call it, then it hunts\"). It hunts by sound. [QANSWERS:8] [QQ:13]",
    "sources": {
     "QANSWERS:8": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md",
@@ -614,7 +621,7 @@
       "- **THE LONG HUNGER:** he picked \"Call it, then it hunts\"."
      ]
     },
-    "QQ:11": {
+    "QQ:13": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE LONG HUNGER | the clan calls it, it hunts by sound, or first one and then the other | he picked \"Call it, then it hunts\" | `DIGEST_Worm.md` stages 2a and 2b, both built now; bars 5 and 6 |"
@@ -686,7 +693,7 @@
    }
   },
   {
-   "statement": "PROPOSED (an agent's guess): the farmers' question about the kyber stays the one choice that is made in words. [HISWORDS:4075] [QQ:10]",
+   "statement": "PROPOSED (an agent's guess): the farmers' question about the kyber stays the one choice that is made in words. [HISWORDS:4075] [QQ:12]",
    "sources": {
     "HISWORDS:4075": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -694,7 +701,7 @@
       "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#1\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"Carry and set down, in all seven (Recommended)\", \"question\": \"HOW A QUEST CHOICE IS MADE. Today a quest shows a letter on the screen with two or three buttons, and you click one. The plan for the campaign's seven quests has no buttons: you order a Jawa to pick up an object, walk it to a spot on the map and set it down, and that spot decides what happens. Example: a colonist carries a spider egg into a debtor's store shed and sets it down there, or carries silver to his table instead.  Which way should the seven quests work?\", \"picked\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"]], \"options\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"], [\"Carry and set down, in the three biggest\", \"You get: the best three scenes for less building work. You pay: four quests keep letters with buttons, so a player must learn two ways to choose.\"], [\"Carry and set down, plus a letter that explains\", \"You get: a letter that names the object and the possible spots, so nobody misses that there is a choice. It has no buttons. You pay: the player no longer finds the spots alone.\"], [\"Letters with buttons, as now\", \"You get: quests that are quick to play and quick to build. You pay: all seven feel like every other quest in the game.\"]], \"subjects\": [\"the_story\", \"the_game\"], \"about\": \"all seven campaign quests are decided by a thing carried and set down\"}"
      ]
     },
-    "QQ:10": {
+    "QQ:12": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE FARMERS' QUESTION | believed until found out, tone only, or as now | he picked \"Believed, until found out\" | `DIGEST_Kyber.md` stage 5a; bar 10 |"
@@ -1193,7 +1200,7 @@
    }
   },
   {
-   "statement": "The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. There is no second door: a clan that refuses, or is not trusted, wins neither the key nor the engine, and the offer stays open (his card of 2026-12-26). [CARDS:257] [LAB:34] [LAB:96]",
+   "statement": "The trust of the Rust Cathedral lets the clan enter, and Archon gives the access codes to a clan that agrees to destroy the War Lab. There is no second door: a clan that refuses, or is not trusted, wins neither the key nor the magnetic spire, and the offer stays open (his card of 2026-12-26). [CARDS:257] [LAB:34] [LAB:96]",
    "sources": {
     "CARDS:257": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -1210,7 +1217,7 @@
     "LAB:96": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked if a clan that refuses Archon, or that the Rust Cathedral does not trust, can still win the magnetic engine. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending; Archon's offer stays open anyway."
+      "- Asked if a clan that refuses Archon, or that the Rust Cathedral does not trust, can still win the magnetic spire. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the spire and the portal ending; Archon's offer stays open anyway."
      ]
     }
    }
@@ -1330,7 +1337,7 @@
    }
   },
   {
-   "statement": "The great magnetic engine is won here, and the engine is the ship's mast: \"They are the same.\" So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]",
+   "statement": "The great magnetic spire is won here, and the magnetic spire is the ship's mast: \"They are the same.\" So there is one mast for the ship, and it is won in this tower. What the magnetic spire does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]",
    "sources": {
     "GANSWERS:5-6": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
@@ -1382,7 +1389,7 @@
     "GANSWERS:20": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
-      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE ENGINE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
+      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE MAGNETIC SPIRE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the magnetic spire and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
      ]
     }
    }

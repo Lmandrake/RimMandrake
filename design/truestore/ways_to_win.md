@@ -49,14 +49,14 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 - What the clan does: it raises the ship's mast, the ship calls, and the clan flies through vacuum to an ancient gate in an asteroid. `the_story.md`, "The gate", has the whole of it. [GWORDS:5]
 - Who has this way: only a clan that Archon trusts and that agrees to destroy the War Lab. The mast lies in the Spire, and the Spire has one door (his card of 2026-12-26). The offer stays open. [GANSWERS:20]
-- What it costs: each use of the engine's four powers tells the Empire exactly where the clan is. The clan gives itself to an outsider, and the gods are terrified. [GANSWERS:7] [GWORDS:5]
+- What it costs: each use of the magnetic spire's four powers tells the Empire exactly where the clan is. The clan gives itself to an outsider, and the gods are terrified. [GANSWERS:7] [GWORDS:5]
 - How it ends: an ending screen, and the game is over. Nobody plays on. Nobody knows where the gate leads. [GANSWERS:9] [GWORDS:5]
 
 ## The Hutts' passage after the Cathedral falls
 
-- What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion "the Hutts might still be able to get the players offworld... for the right price". [CONCEAL:211-216]
-- What it costs: the price of the Hutts, and the Cathedral. "Something ancient and wondrous is gone forever, and the ship mourns." [CONCEAL:215-216]
-- How it ends: it is a real ending, a win that "won't feel very good". [CONCEAL:211-215] [CONCEAL:219]
+- What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion "the Hutts might still be able to get the players offworld... for the right price". [CONCEAL:215-220]
+- What it costs: the price of the Hutts, and the Cathedral. "Something ancient and wondrous is gone forever, and the ship mourns." [CONCEAL:219-220]
+- How it ends: it is a real ending, a win that "won't feel very good". [CONCEAL:215-219] [CONCEAL:223]
 
 ## No god wins the hull
 
@@ -85,7 +85,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 ## How his word stands on each way
 
-- His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:211-215]
+- His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:215-219]
 - His ruling of 2026-08-06, written down by an agent, few words quoted: the Hutt ledger, the droid army, the grand coalition. The record was lost from the lore pages on 2026-08-26 and was found again on 2026-12-24. [PATHS:5-7]
 - His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:932]
 - An approved design, with no ending written: humble survival. [GODS:932]

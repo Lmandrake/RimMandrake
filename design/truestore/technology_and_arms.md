@@ -36,7 +36,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - Ion is the campaign's own verb. An ion weapon stuns one target, and how hard depends on the target: strongest against machines, strong against droids and vehicles, weakest against flesh, where stacked fire still downs a person alive. [ARMS:33-35]
 - Ion leaves its target fit to salvage. That is why a clan carries a weapon that does no damage: it wants the thing afterwards. [ARMS:40-41]
-- The pulse of the magnetic engine does the same to droids and small machines on a whole map, or at a far base, and it ruins power lines and big machines (his card of 2026-12-26; `biome_the_forge.md`). [GANSWERS:22]
+- The pulse of the magnetic spire does the same to droids and small machines on a whole map, or at a far base, and it ruins power lines and big machines (his card of 2026-12-26; `biome_the_forge.md`). [GANSWERS:22]
 - Fixed ion emplacements are the Empire's weapons against ships. Ion that a person can carry is the Jawa's invention and their mark: crude copies of a ship-killer, turned to stealing droids and stunning people. [ARMS:43-46]
 - The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:115-117]
 

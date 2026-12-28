@@ -1,6 +1,13 @@
 {
  "page": "biome_the_forge.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T21:56:00Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence.\" [DESIGN:37-38]",
@@ -10,6 +17,28 @@
      "text": [
       "> *\"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your",
       "> presence.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it is (his card of 2026-12-28, which beats every older line): \"This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around\". [FANSWERS:28]",
+   "sources": {
+    "FANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No giant forged anything here, and no smithy stands here. The giant tools that lie about are \"vast machines and manipulators the size of buildings and hills\" (2026-12-28). [FANSWERS:28]",
+   "sources": {
+    "FANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
      ]
     }
    }
@@ -49,6 +78,28 @@
       "- 2026-09-29 (typed), on floatstone (`design.md`): \"Ultra-light pumice made of what looks like spun glass",
       "  whirled into tangles. Super strong and light building material, not flammable, quite valuable, and the walls",
       "  it makes look like swirled stone spun sugar made into blocks. Very beautiful.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Floatstone is the natural result of what the 'lava' outside is made from: a material as strong as stone but as light as plastic, ideal for spaceships and megascale building projects. But that is a trivial material to their others.\" (2026-12-28) [FANSWERS:29]",
+   "sources": {
+    "FANSWERS:29": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "2. Asked what the old moulds hold: \"Floatstone is the natural result of what the 'lava' outside is made from: a material as strong as stone but as light as plastic, ideal for spaceships and megascale building projects. But that is a trivial material to their others. Some of the key Star Wars materials should be present here (see star wars material canon), slowly being refined out of the planet's mantle still. One of the most prized is the Orichalcum (sp), the incredibly structured metallic substance that can be controlled by Rakatan field emitters into Smart Metal that heals itself and even morphs into shapes on command.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some of the key Star Wars materials are here, \"slowly being refined out of the planet's mantle still\". One of the most prized is orichalc, which Rakatan field emitters control \"into Smart Metal that heals itself and even morphs into shapes on command\" (2026-12-28). `technology_and_arms.md` has what orichalc is. [FANSWERS:29]",
+   "sources": {
+    "FANSWERS:29": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "2. Asked what the old moulds hold: \"Floatstone is the natural result of what the 'lava' outside is made from: a material as strong as stone but as light as plastic, ideal for spaceships and megascale building projects. But that is a trivial material to their others. Some of the key Star Wars materials should be present here (see star wars material canon), slowly being refined out of the planet's mantle still. One of the most prized is the Orichalcum (sp), the incredibly structured metallic substance that can be controlled by Rakatan field emitters into Smart Metal that heals itself and even morphs into shapes on command.\""
      ]
     }
    }
@@ -101,12 +152,18 @@
    }
   },
   {
-   "statement": "One place has rows of giant casting patterns. Two shapes are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, \"with no word said\" (2026-12-23). [HISWORDS:3672]",
+   "statement": "One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, \"with no word said\" (2026-12-23). His card called the shapes casting patterns in a foundry of the gods; his words of 2026-12-28 take the foundry away, and the hint stays. [HISWORDS:3672] [FANSWERS:28]",
    "sources": {
     "HISWORDS:3672": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WRw62heuSPurtzPT3oimPY#2\", \"at\": \"2026-12-24T05:46:37Z\", \"kind\": \"card\", \"words\": \"Yes, with no word said (Recommended)\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"biome_rust_cathedral\", \"the_ship\"], \"about\": \"the Forge hints silently that it made the Cathedral's keepers and ship\", \"question\": \"THE FORGE. This is the mountain that the gods used as a foundry. One special place there has rows of giant casting patterns. Two of the shapes would be familiar: the four-legged frame of the Rust Cathedral's keepers, and a curve that fits your own ship's hull. Nothing in the game would comment on it. May the Forge hint that all of them were made here?\", \"picked\": [[\"Yes, with no word said (Recommended)\", \"Why: a crew that knows the Cathedral stops and stares. It ties three great mysteries together for players who look. Cost: it commits your story to one maker for the city, the Forge and the ship. My pick because your older notes already tie the Forge to the Cathedral.\"]], \"options\": [[\"Yes, with no word said (Recommended)\", \"Why: a crew that knows the Cathedral stops and stares. It ties three great mysteries together for players who look. Cost: it commits your story to one maker for the city, the Forge and the ship. My pick because your older notes already tie the Forge to the Cathedral.\"], [\"The Cathedral only, not the ship\", \"Why: it keeps the older tie between the Forge and the Cathedral but leaves your ship's origin open for later. Cost: it loses the more personal shock, that your own home was cast here.\"], [\"No, the Forge stands alone\", \"Why: other makers and another mystery, so the world feels larger and less neatly explained. Cost: the pattern rows show only shapes that mean nothing to the player yet.\"]]}"
+     ]
+    },
+    "FANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
      ]
     }
    }
@@ -212,7 +269,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54]",
+   "statement": "PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28]",
    "sources": {
     "DESIGN:30-33": {
      "file": "design/concepts/TheForge/design.md",
@@ -237,6 +294,12 @@
       "For this crew there are two more things. The sheet says whose mountain it is to them: *\"the Jawa sacred geography",
       "sees Sh'kaar's forge — the war-sun's anvil.\"* They are parking a stolen ship on their own god's workbench. And the"
      ]
+    },
+    "FANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
+     ]
     }
    }
   },
@@ -253,6 +316,22 @@
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Off:** the dhokkur's polished trails and its wall shoving; the jossur's preference for prey near the vent columns; the garden study before floatstone building (build once you have the stone); the heatsink fungus cooling promise (the plant stays, correct its text); the Anvil Gift and Flawed Masterwork rites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:117-122]",
+   "sources": {
+    "NEWDEEP:117-122": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+     "text": [
+      "| **Floatstone** (yours) | pale clumps on the crust of every live pan, in the days of the gardens | cut it and carry it off before the melt (as built) | light walls, the door, the hull (as built) |",
+      "| **Zersium** (https://starwars.fandom.com/wiki/Zersium: an ore \"essential in the production of durasteel\") | blue beads in the white scale of drains and basin, on every map | chip it while the drain is dry | durasteel, as the campaign has it today. You ruled the Forge its home |",
+      "| **Doonium** (https://starwars.fandom.com/wiki/Doonium: a heavy metal for warship hulls, among the hardest, dear because the Empire wants it; https://starwars.fandom.com/wiki/Meleenium: laid down by hot vents) | blue-grey sinkers in the crust at **the fall**, where the melt enters a pan; most in a great pan | dig them out in the days of the crust. The fall melts first: the richest place has the least time | the strongest plate that a crew can make, for hull and guns; no emitter mends it. It sells high, to the wrong people |",
+      "| **Cortosis** (https://starwars.fandom.com/wiki/Cortosis: soaks up blaster fire and the heat of a blast; \"porous and brittle\" in its natural state) | a brown crust round each live burner, on the gloss | pick it between two gas washes; a blast or a rough hand leaves dust | woven into armour: sheds bolts, fire and the heat of this mountain; breaks under a club |",
+      "| **The gas** (question 2: is it tibanna? https://starwars.fandom.com/wiki/Tibanna: fuel, and the charge of every blaster) | it is the burning gas of the clock | cap one burner with a built collector. That burner burns no more: a lane of gloss becomes safe ground | fuel and blaster gas |",
+      "| **Orichalc**, one of the most prized (yours) | **bright**: a plate growing in a loom, inside the ring of an emitter that still runs. **Ancient**: every fallen arm | take the plate, and another grows in some weeks. Or take the Power Cube: the richer prize, once, and that loom is dead for ever | bright plate is hull of the makers that needs no restoring. To make it morph on command needs an emitter that obeys: none here does, and the ship's own are `../ShipRestoration/EMITTERS.md`. Fallen arms: scrap by the hold-full |"
      ]
     }
    }
@@ -306,20 +385,40 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:23-31]",
+   "statement": "PROPOSED (the deep pass of 2026-12-28, which replaces the casting floor of 2026-12-23): the Forge is a machine that was making itself, and it was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:21-25] [NEWDEEP:80-85]",
    "sources": {
-    "DEEP:23-31": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS.md",
+    "NEWDEEP:21-25": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
-      "The gods did not build on the mountain. They made the mountain into one tool: a casting floor. Fire is led down",
-      "from a crucible at the top in made channels and fills moulds. Mouths blow burning gas across the moulds. Water",
-      "falls and sets the casting. Then somebody was meant to draw the casting out. Nobody does, so the forge melts it",
-      "down and casts it again, once a week, for ever.",
-      "",
-      "So the mountain's clock is not weather. It is the forge at work, and each hour of the clock has a home in the",
-      "stone that a player can find and learn. The crew lives in the gaps of a working machine that does not know they",
-      "are there. That is the sense of \"the ruins that seek to unmake you\": the place unmakes everything on its floor,",
-      "on time, and the crew is standing on the floor."
+      "The Forge is a machine that was making itself, and it was stopped at its first doubling. So every map shows the",
+      "same thing twice: once finished and still running, and once only begun. A refinery line glows and works through its",
+      "weekly batch. Beside it the same line goes on in outline: a pan with its floor laid and never filled, then a pan",
+      "with half a rim and its pipes bare, then a ring of bronze stakes in the spoil. Between the two stands a machine as",
+      "big as a hill, on most maps with an arm still on the piece that it was setting."
+     ]
+    },
+    "NEWDEEP:80-85": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+     "text": [
+      "**Where the ship lands.** Every ordinary map has one **dry pan**: a great pan of 104 by 96 cells whose floor is finished and",
+      "which was never filled. Its burner sockets are empty and its stack is a stump, so no gas comes, and a crew can see",
+      "why. The ship as built fits with no hull cell off the floor and no gas on any hull cell, on all three kinds of",
+      "map at every seed and turn tried [720 generated maps, counted by `make_all2.py check`; the pan has one place in",
+      "each kind, so the count proves the fit and the gas law, not variety]. The Well has no dry pan: a crew lands on",
+      "the next tile and walks in. Picture: `close_the_dry_pan_with_the_ship.png`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): the \"lava\" is melt, mantle rock that the plant has stripped of its metals and filled with gas; floatstone is what it sets into. The week of the mountain is one batch of that plant. [NEWDEEP:103-105]",
+   "sources": {
+    "NEWDEEP:103-105": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+     "text": [
+      "It is not lava. It is **melt**: mantle rock that the plant has stripped of its metals and filled with gas, kept",
+      "liquid in pans because the plan was to cast with it. When the plant blows it into froth and quenches it, it sets as",
+      "floatstone. So floatstone is what the melt becomes by itself, and the gardens on the crust are the product, ready"
      ]
     }
    }
@@ -437,34 +536,82 @@
    }
   },
   {
-   "statement": "OPEN: what the camp of the Helix on the Forge looks like, how it lives through the turns of the mountain, and what else a crew can do there. No design has it. [LAB:95]",
+   "statement": "PROPOSED (the deep pass of 2026-12-28; OPEN until he rules): the camp of the Helix stands under the raised arm of a builder that stopped, behind two screens of floatstone that overlap, with its strongroom in a bay of the machine. The Helix study a loom that still grows orichalc. [LAB:95] [NEWDEEP:202-210]",
    "sources": {
     "LAB:95": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
      ]
-    }
-   }
-  },
-  {
-   "statement": "The tower has one door. A clan that refuses Archon, or that the Rust Cathedral does not trust, does not win the engine (his card of 2026-12-26). [GANSWERS:20]",
-   "sources": {
-    "GANSWERS:20": {
-     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+    },
+    "NEWDEEP:202-210": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
-      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE ENGINE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the engine and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
+      "**What they study.** The Helix forged their descent from the makers, and old machines let them pass. So they try",
+      "the one thing here that might answer to blood: a loom that still runs. They want orichalc to obey them. It grows",
+      "its plate and takes no notice. They also try the door. It is orichalc inside a field, so every cut closes; a row",
+      "of dead cutting gear lies before it.",
+      "",
+      "**How the camp lives through the clock.** It is built as a camp here must be built, so a crew learns from it: under",
+      "the raised arm of a stopped builder, a cover against the rain; behind two screens of floatstone that overlap, so that",
+      "the gas is stopped and a walker passes; on ground that was never a pan; its strongroom in the builder's service bay. Its",
+      "watch post stands out on the gloss, and at every hiss the guard leaves it."
      ]
     }
    }
   },
   {
-   "statement": "The part won from the tower is a magnetic engine with three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389]",
+   "statement": "The tower has one door. A clan that refuses Archon, or that the Rust Cathedral does not trust, does not win the magnetic spire (his card of 2026-12-26). [GANSWERS:20]",
+   "sources": {
+    "GANSWERS:20": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE MAGNETIC SPIRE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the magnetic spire and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tower holds two things: \"the entry codes for the War Lab (key) as well as a magnetic spire intended for interstellar communication and that can be conneceted to your ship as a most unusual magnetic weapon\". The interstellar engine is not here: it \"is in the War Lab\" (2026-12-28). [FANSWERS:30]",
+   "sources": {
+    "FANSWERS:30": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "3. Asked what happens to the Forge when the engine part leaves the tower: \"No... the interstellar engine is in the War Lab I thought? This place had the entry codes for the War Lab (key) as well as a magnetic spire intended for interstellar communication and that can be conneceted to your ship as a most unusual magnetic weapon.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The part won from the tower is that magnetic spire. Older cards called it a magnetic engine. It has three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389] [FANSWERS:30]",
    "sources": {
     "OWNER:13389": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Magnetism → All three, plus pulling up buried metal\",\"event\":\"note\",\"text\":\"card question 2 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your magnetic idea has been worked into three powers] The part won from the Forge's Tall Tower becomes a magnetic engine. PULSE: kill everything electrical on the map, yours too unless shielded. REACH: burn out one enemy settlement's power from far away before a raid. TWIST: drag and throw loose metal, wrecks and anyone in metal armour, while Jawas in cloth walk through. Which powers should it have?\",\"header\":\"Magnetism\",\"answer\":\"All three, plus pulling up buried metal\",\"picked\":[{\"label\":\"All three, plus pulling up buried metal\",\"description\":\"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"}],\"his_words\":\"\",\"others\":[\"All three, slow and costly (Recommended)\",\"Pulse and Twist only\",\"All three, fired freely\"]}]},\"ts\":\"2026-12-24T09:38:22Z\",\"tsn\":1798105102063705876}"
+     ]
+    },
+    "FANSWERS:30": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "3. Asked what happens to the Forge when the engine part leaves the tower: \"No... the interstellar engine is in the War Lab I thought? This place had the entry codes for the War Lab (key) as well as a magnetic spire intended for interstellar communication and that can be conneceted to your ship as a most unusual magnetic weapon.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: what the mountain does after the magnetic spire is taken. He was asked on 2026-12-28 and did not answer it. [FANSWERS:30] [FANSWERS:33]",
+   "sources": {
+    "FANSWERS:30": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "3. Asked what happens to the Forge when the engine part leaves the tower: \"No... the interstellar engine is in the War Lab I thought? This place had the entry codes for the War Lab (key) as well as a magnetic spire intended for interstellar communication and that can be conneceted to your ship as a most unusual magnetic weapon.\""
+     ]
+    },
+    "FANSWERS:33": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+     "text": [
+      "The tower holds two things: the key of the War Lab, and the magnetic spire. The interstellar engine is in the War Lab. Any text that calls the spire \"the engine\" is wrong. The question of what the mountain does after the spire is taken was not answered and is asked again later."
      ]
     }
    }
@@ -475,7 +622,7 @@
     "GANSWERS:22": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
-      "8. WHAT DOES THE ENGINE'S PULSE LEAVE BEHIND, on this map or at a far base. Picked: \"Droids stop, grids burn out\". The card said: small machines and droids fall still and can be carried home; power lines and big machines are ruined."
+      "8. WHAT DOES THE MAGNETIC SPIRE'S PULSE LEAVE BEHIND, on this map or at a far base. Picked: \"Droids stop, grids burn out\". The card said: small machines and droids fall still and can be carried home; power lines and big machines are ruined."
      ]
     },
     "HISWORDS:4043": {
@@ -498,12 +645,12 @@
    }
   },
   {
-   "statement": "The engine rests four days between two pulses, and it never wears out. Over a long game \"The Empire learns once\": after it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns (his card of 2026-12-26). [GANSWERS:23] [HISWORDS:4044]",
+   "statement": "The magnetic spire rests four days between two pulses, and it never wears out. Over a long game \"The Empire learns once\": after it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns (his card of 2026-12-26). [GANSWERS:23] [HISWORDS:4044]",
    "sources": {
     "GANSWERS:23": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
-      "9. WHAT ELSE HOLDS THE ENGINE BACK OVER A LONG GAME, beside the four days of rest. Picked: \"The Empire learns once\". The card said: after the Empire loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. He passed over \"Nothing, ever\", \"It wears out and must go back\" and \"It also hits your own ship\"."
+      "9. WHAT ELSE HOLDS THE MAGNETIC SPIRE BACK OVER A LONG GAME, beside the four days of rest. Picked: \"The Empire learns once\". The card said: after the Empire loses one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns. He passed over \"Nothing, ever\", \"It wears out and must go back\" and \"It also hits your own ship\"."
      ]
     },
     "HISWORDS:4044": {
@@ -526,7 +673,7 @@
    }
   },
   {
-   "statement": "\"Every use lets the empire know exactly where you are\": this is the price of each use of the engine's powers. [GANSWERS:7]",
+   "statement": "\"Every use lets the empire know exactly where you are\": this is the price of each use of the magnetic spire's powers. [GANSWERS:7]",
    "sources": {
     "GANSWERS:7": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",

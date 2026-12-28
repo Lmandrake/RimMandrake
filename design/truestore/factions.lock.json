@@ -397,7 +397,7 @@
    }
   },
   {
-   "statement": "The ship's engine field gives the clan away to the Empire: \"Every use lets the empire know exactly where you are.\" (2026-12-24) [HISWORDS:3794]",
+   "statement": "The magnetic spire's field gives the clan away to the Empire: \"Every use lets the empire know exactly where you are.\" (2026-12-24) [HISWORDS:3794]",
    "sources": {
     "HISWORDS:3794": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1085,9 +1085,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the default of the peoples' pages, which he has not answered): the Wildsteam look away from a slave who is sold within a few days. A slave held longer, or worked, costs goodwill each day, and one of their own in a cage brings them. Free one of theirs: the person goes home, and the people remember it. [CREW:85-88]",
+   "statement": "PROPOSED (the default of the peoples' pages, which he has not answered): the Wildsteam look away from a slave who is sold within a few days. A slave held longer, or worked, costs goodwill each day, and one of their own in a cage brings them. Free one of theirs: the person goes home, and the people remember it. [CREW:86-89]",
    "sources": {
-    "CREW:85-88": {
+    "CREW:86-89": {
      "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
      "text": [
       "- The default of `QUESTIONS.md` stands, without the Wookiee in the crew: the Wildsteam look away from a quick sale; a slave held",
@@ -1803,9 +1803,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the agent's call of 2026-12-28): the Tribes first come and demand the held Tusken, then raid for that person, again and again, by another way each time and never simply with more people. Giving the person back ends it. A slave of the clan who passes the ordeal is a Tusken and still not crew. Given to the Tribes, that person brings safe passage, the hidden cisterns, a guide on the sand and the road to the Great Shade; kept as a slave, the clan has a sun-walker and the raids begin. [CREW:45-52] [CREW:69-77]",
+   "statement": "PROPOSED (the agent's call of 2026-12-28): the Tribes first come and demand the held Tusken, then raid for that person, again and again, by another way each time and never simply with more people. Giving the person back ends it. A slave of the clan who passes the ordeal is a Tusken and still not crew. Given to the Tribes, that person brings safe passage, the hidden cisterns, a guide on the sand and the road to the Great Shade; kept as a slave, the clan has a sun-walker and the raids begin. [CREW:46-53] [CREW:70-78]",
    "sources": {
-    "CREW:45-52": {
+    "CREW:46-53": {
      "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
      "text": [
       "- **The Tribes come, and come again.**",
@@ -1818,7 +1818,7 @@
       "     they come once more, for the body, because they burn their own dead."
      ]
     },
-    "CREW:69-77": {
+    "CREW:70-78": {
      "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
      "text": [
       "- **The one who returns is Tusken,** by the Tribes' law: kin, or the ground. They have the walk and wraps",

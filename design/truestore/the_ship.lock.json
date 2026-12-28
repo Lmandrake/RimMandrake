@@ -1209,7 +1209,7 @@
    }
   },
   {
-   "statement": "The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map outside the ship's hull; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. \"Every use lets the empire know exactly where you are.\" (Cards of 2026-12-24) [HISWORDS:3689]",
+   "statement": "The mast is also the magnetic spire, with four powers: a pulse that kills everything electrical on the map outside the ship's hull; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. \"Every use lets the empire know exactly where you are.\" (Cards of 2026-12-24) [HISWORDS:3689]",
    "sources": {
     "HISWORDS:3689": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1242,7 +1242,7 @@
    }
   },
   {
-   "statement": "What holds the engine back over a long game, beside its four days of rest: \"The Empire learns once\". After it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns, and the engine does not wear out. (Card of 2026-12-26) [HISWORDS:4044]",
+   "statement": "What holds the magnetic spire back over a long game, beside its four days of rest: \"The Empire learns once\". After it has lost one base, each later base has one shielded room that the pulse cannot reach. Nobody else learns, and the spire does not wear out. (Card of 2026-12-26) [HISWORDS:4044]",
    "sources": {
     "HISWORDS:4044": {
      "file": "design/truestore/his_words/words.jsonl",

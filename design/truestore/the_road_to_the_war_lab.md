@@ -12,7 +12,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The enemy is its only reason. "All it feels now is utter hatred of the ancient enemy, and THAT is worth doing anything to finally destroy." It neither fears nor hates the makers who sleep there (2026-12-26). [LAB:80]
 - The codes. If the crew agrees, Archon gives it "the access codes to allow them to enter the Spire" (2026-12-26). [LAB:34]
 - The trust comes first: "Earning the Cathedral's trust allows you to enter the Spire" (2026-10-10). [CARDS:257]
-- One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic engine that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]
+- One door. A clan that refuses Archon, or that the Rust Cathedral does not trust, wins neither prize of the Spire: not the key, and not the magnetic spire that is the ship's mast. The offer stays open (2026-12-26, by card). [LAB:96] [HISWORDS:4042]
 - The Spire and the military mind. In the tower the crew "must confront the military-mind that remains there with the access key needed for the War Lab itself" (2026-12-26). [LAB:34]
 - The Helix are not in the Spire. "They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." (2026-12-26) [LAB:95] [HISWORDS:4041]
 - How it is confronted: it judges them while the fire climbs. There are no guards, and no old guard machine either. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68] [LAB:95]
