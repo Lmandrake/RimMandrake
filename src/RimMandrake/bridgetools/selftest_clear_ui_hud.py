@@ -27,7 +27,9 @@ ILPROBE = os.path.join(REPO, "src", "RimMandrake", "Utils", "ilprobe")
 sys.path.insert(0, os.path.dirname(ILPROBE))
 from game_paths import A_GAME_DIR  # noqa: E402
 
-GAME_DLL = os.path.join(A_GAME_DIR, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")
+GAME_DLL = next((p for p in (os.path.join(A_GAME_DIR, "Assembly-CSharp.dll"),      # 1.7: at the install root
+                             os.path.join(A_GAME_DIR, "RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll"))   # 1.6
+                 if os.path.exists(p)), os.path.join(A_GAME_DIR, "Assembly-CSharp.dll"))
 TOOLS = os.path.join(HERE, "JawaBench.BridgeTools")
 
 fails = []
