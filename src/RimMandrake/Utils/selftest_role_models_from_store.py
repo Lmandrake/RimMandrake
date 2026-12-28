@@ -350,6 +350,60 @@ def t_a_role_setting_with_no_role_is_named():
           "role-settings-have-a-role: a planted setting with no role is named and the check goes red", (got, code))
 
 
+def t_unreadable_store_stops_the_launch():
+    import role_models as RM
+    missing = os.path.join(TMP, "no_such_dir", "control.db")
+    old = os.environ.get("RM_CONTROL_DB")
+    _use(missing)
+    try:
+        for what, fn in (("role_models.model", lambda: RM.model("operations")),):
+            try:
+                fn()
+                check(False, "unreadable-store-stops-the-launch: %s raised nothing" % what)
+            except RM.RoleUnreadable as exc:
+                check(missing in str(exc) and "role_models." in str(exc),
+                      "unreadable-store-stops-the-launch: %s raises naming the store and the key" % what, str(exc))
+    finally:
+        if old:
+            os.environ["RM_CONTROL_DB"] = old
+
+
+def t_launch_lines_read_the_store_at_launch():
+    import role_models as RM
+    db = _fresh_db("launch")
+    _use(db)
+    import dispatcher as D
+    import role_launch as RL
+    sch0 = D.load_schedule()
+    ops0 = next(r for r in sch0["roles"] if r["name"] == "Operations")
+    argv0 = RL.launch_argv(dict(ops0, clone=REPO), "u1", "hello", os.path.join(TMP, "o"), os.path.join(TMP, "e"),
+                           "/usr/bin/claude")
+    t0 = time.monotonic()
+    RM.set_role("operations", model_name="sonnet", lvl="xhigh", why="selftest", p=db)
+    RM.set_role("operations-alarm", model_name="opus", why="selftest", p=db)
+    dt = time.monotonic() - t0
+    sch1 = D.load_schedule()
+    ops1 = next(r for r in sch1["roles"] if r["name"] == "Operations")
+    argv1 = RL.launch_argv(dict(ops1, clone=REPO), "u1", "hello", os.path.join(TMP, "o"), os.path.join(TMP, "e"),
+                           "/usr/bin/claude")
+    a0 = argv0 if isinstance(argv0, list) else list(argv0[0] if isinstance(argv0, tuple) else argv0)
+    a1 = argv1 if isinstance(argv1, list) else list(argv1[0] if isinstance(argv1, tuple) else argv1)
+    check((_val(a0, "--model"), _val(a0, "--effort")) == ("opus", "high")
+          and (_val(a1, "--model"), _val(a1, "--effort")) == ("sonnet", "xhigh"),
+          "launch-lines-read-the-store-at-launch: a scheduled role's launch line (Operations) carries the new model and "
+          "effort, no publish", (a0[-12:], a1[-12:]))
+    for mode, expected_model in (("alarm", "opus"), ("revisit", "sonnet")):
+        role = RL.launch_role(dict(ops1, clone=REPO), {"mode": mode})
+        argv = RL.launch_argv(role, "u1", "hello", os.path.join(TMP, "o"), os.path.join(TMP, "e"),
+                              "/usr/bin/claude")
+        args = argv[0] if isinstance(argv, tuple) else argv
+        check(_val(args, "--model") == expected_model,
+              "launch-lines-read-the-store-at-launch: Operations' %s launch uses its mode's model" % mode, args)
+    check(ops1.get("model_by_mode") == {"alarm": "opus", "revisit": "sonnet"},
+          "launch-lines-read-the-store-at-launch: Operations' mode runs read their own rows", ops1.get("model_by_mode"))
+    check(dt < 1.0, "launch-lines-read-the-store-at-launch: two sets took %.3f s, under 1 s" % dt)
+
+
 def main():
     tests = (
         t_a_role_setting_with_no_role_is_named,
@@ -360,6 +414,8 @@ def main():
         t_agent_files_follow_the_store,
         t_scene_launches_use_one_model_effort_pair,
         t_listing_provenance_matches_its_values,
+                 t_unreadable_store_stops_the_launch,
+                 t_launch_lines_read_the_store_at_launch,
         )
     try:
         for t in tests:

@@ -265,12 +265,41 @@ def t_a_continuation_keeps_the_agent():
           str(L.get("env")))
 
 
+def t_a_pilot_sitting_launches_with_its_agent():
+    import testpilot_route as TR
+    sit = TR.brief({"id": "X_ITEM_FOR_A_SIT", "why": "w"}, None, detached=True, agent=True)
+    check("agent brief: says the role file is the system prompt", "system prompt" in sit, sit[:300])
+    check("agent brief: asks for no Read of the agent file", "Read `.claude/agents/rm-testpilot.md` in full" not in sit)
+    check("agent brief: names the one builder role and its setting", "src/RimMandrake/rimflow/roles/builder.md" in sit
+          and "Sitting" in sit, sit[:300])
+    rec = {"clone": REPO, "unit": "u1", "seat": "BENCH", "item": "X_ITEM", "model": "opus", "max_s": None,
+           "budget_usd": 0.0, "out": "/tmp/o", "err": "/tmp/e", "state": B.STATE, "env": {DH.AGENT_ENV: "rm-testpilot"}}
+    argv = DH.launch_argv(rec, "brief", "/usr/bin/claude")
+    check("launch_argv passes --agent rm-testpilot", "--agent" in argv and argv[argv.index("--agent") + 1]
+          == "rm-testpilot", " ".join(argv)[-400:])
+    rec2 = dict(rec, env={})
+    check("launch_argv without an agent passes none", "--agent" not in DH.launch_argv(rec2, "b", "/usr/bin/claude"))
+    fake, saved = FakeLaunch(), DH.launch
+    DH.launch = fake
+    try:
+        import io
+        import contextlib
+        with contextlib.redirect_stdout(io.StringIO()):
+            DH.main(["launch", "--seat", "BENCH", "--item", "X_ITEM", "--brief", "b", "--budget-usd", "0", "--agent",
+                     "rm-testpilot"])
+    finally:
+        DH.launch = saved
+    check("launch --agent sets the env", fake.calls and (fake.calls[-1].get("env") or {}).get(DH.AGENT_ENV)
+          == "rm-testpilot", str(fake.calls)[:300])
+
+
 def main():
     for t in (t_a_small_session_resumes, t_a_large_session_with_a_progress_record_starts_fresh,
               t_a_large_session_without_a_progress_record_resumes, t_an_unmeasured_context_counts_as_large,
               t_a_lost_session_starts_fresh, t_a_progress_record_is_a_progress_or_left_open_note_since_the_chain_began,
               t_a_capped_continuation_follows_the_same_rule, t_the_conductors_resume_follows_the_same_rule,
-              t_the_briefs_require_a_progress_note, t_a_missing_agent_file_is_repaired_not_refused, t_a_continuation_keeps_the_agent):
+              t_the_briefs_require_a_progress_note, t_a_missing_agent_file_is_repaired_not_refused, t_a_continuation_keeps_the_agent,
+                 t_a_pilot_sitting_launches_with_its_agent):
         try:
             t()
         except Exception as e:  # noqa: BLE001

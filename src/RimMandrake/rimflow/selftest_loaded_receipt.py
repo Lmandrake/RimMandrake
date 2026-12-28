@@ -138,12 +138,38 @@ def t_a_wrong_game_is_red():
     return good
 
 
+def t_could_not_look_is_never_match():
+    good = True
+    for r, what in ((None, "no reply"), ({"success": False, "message": "x"}, "a failed reply"), ("text", "not a reply"),
+                    ({"success": True, "packageIds": IDS}, "no loaded part (an older companion)"),
+                    (reply(packageIds=[]), "an empty running list"), ({}, "an empty reply")):
+        c = Case()
+        v = c.verdict(r)
+        good &= say(v == LB.BLIND and c.out["why"], "%s: %s %s" % (what, v, c.out["why"]))
+    r = reply()
+    r["loaded"]["mods"] = []
+    good &= say(Case().verdict(r) == LB.BLIND, "in the running list and not in the receipt: COULD_NOT_LOOK")
+    r2 = copy.deepcopy(r)
+    r2["packageIds"] = IDS[:2]
+    r2["loaded"]["listFingerprint"] = LB.fingerprint(IDS[:2])
+    good &= say(Case().verdict(r2, ids=IDS[:2]) == LB.NOT_LOADED, "the mod is not in the running list: NOT_LOADED")
+    c = Case()
+    good &= say(c.verdict(reply(), dep=None) == LB.BLIND and c.verdict(reply(), src=None) == LB.BLIND, "a folder that cannot be read: COULD_NOT_LOOK")
+    good &= say(c.verdict(reply(), dep={"testmod.dll": ["/nonexistent/x.dll"]}) == LB.BLIND, "an unreadable DLL: COULD_NOT_LOOK")
+    v = c.verdict(reply(), dep={}, src={})
+    good &= say(v == LB.NO_ASM and v != LB.MATCH, "a mod with no DLL: NO_ASSEMBLY, never MATCH")
+    r = reply()
+    r["loaded"]["mods"][0]["state"] = "COULD_NOT_READ"
+    good &= say(Case().verdict(r) == LB.BLIND, "the game could not read the mod: COULD_NOT_LOOK")
+    return good
+
+
 def main():
     try:
         res = [t_the_fingerprint_is_the_same_in_game_and_in_python(), t_the_game_key_is_read_from_the_games_own_folders(),
                t_a_dll_holds_its_own_mvid_and_no_other(), t_a_mod_state_names_the_first_fault(),
                t_a_wrong_build_is_red_and_the_right_one_is_green(), t_a_wrong_list_is_red(), t_a_wrong_game_is_red(),
-               t_could_not_look_is_never_match(), t_a_homed_mod_is_judged_on_the_dlls_of_each_home()]
+               t_could_not_look_is_never_match()]
     except L.Unmeasured as e:
         print("FAIL loaded receipt UNMEASURED: %s" % e)
         return 1

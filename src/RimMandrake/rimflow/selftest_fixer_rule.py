@@ -43,8 +43,25 @@ def t_the_check_sees_a_planted_drift():
     chk(stale(good + " - your assigned work would not finish.") != [], "a copy with the old reason is red")
 
 
+def t_the_program_briefs_cite_the_constant():
+    expected = (
+        "your verdict must stay independent of the work",
+        "you lack the tools or the access",
+        "the fix is not known after a real attempt: name what you tried",
+        "it needs one of the owner's acts, or it changes a north-star bar (a looser bar is the Conductor's act)",
+        "another live run holds the files",
+    )
+    chk(F.EVIDENCE == expected, "all five test-2 reasons are present")
+    import detached_helper as DH
+    with patch.object(DH, "item_history", return_value=""), patch.object(DH, "card_footer", return_value=""):
+        foot = DH.brief_message("Fix the fault.", "RIMMANDRAKE_X_Y_Z", "BENCH", DH.REPO)
+    chk(F.text() in flat(foot), "detached footer carries the fixer statement")
+    chk(not stale(foot), "detached footer keeps no stale reason (%s)" % stale(foot))
+
+
 def main():
     t_the_check_sees_a_planted_drift()
+    t_the_program_briefs_cite_the_constant()
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 

@@ -380,6 +380,11 @@ def t_query_all_names_the_other_machines_games():
           "on Archmagi query all names the Steve games as not read from here", on_arch.stdout)
 
 
+def t_now_carries_the_held_reading():
+    import now as N
+    check("held games" in N.readers(), "./now has the reader `held games`", list(N.readers()))
+
+
 def main():
     tests = [t_give_back_releases_and_keeps_the_game_for_its_mod,
              t_the_same_run_takes_it_back_first_and_another_mod_waits,
@@ -390,7 +395,8 @@ def main():
              t_job_phases_judge_looks_and_his_holds_are_never_idle,
              t_the_held_reading_could_not_look_is_its_own_answer,
              t_the_held_reading_ends_no_hold,
-             t_query_all_names_the_other_machines_games]
+             t_query_all_names_the_other_machines_games,
+                 t_now_carries_the_held_reading]
     for t in tests:
         try:
             t()

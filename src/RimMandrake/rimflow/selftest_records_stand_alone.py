@@ -296,12 +296,39 @@ def t_readers_treat_not_read_and_could_not_look_as_same_class():
             check(JR.is_not_read(raw) is False, f"is_not_read({raw!r}) must be False")
 
 
+def t_end_records_stand_alone_without_pronoun_or_could_not_look():
+    import detached_helper as DH
+    import job_result as JR
+
+    raw_blind = DH.end_raw(
+        {"unit": "rm-detached-bench-u1", "item": ITEM},
+        "success (exited 0)",
+        None,
+        [], False, False, None, "none", None, NOW,
+    )
+    ev = raw_blind["evidence"]
+    check("its last words" not in ev and "run last words" in ev, f"end_raw must name run last words: {ev!r}")
+    check("COULD NOT LOOK" not in ev and "NOT READ:" in ev, f"end_raw must use NOT READ: <cause>: {ev!r}")
+    check(JR.check_end_record(raw_blind) == [], f"end_raw blind must pass check_end_record: {JR.check_end_record(raw_blind)!r}")
+
+    raw_closed = DH.end_raw(
+        {"unit": "rm-detached-bench-u2", "item": ITEM},
+        "success (exited 0)",
+        {"state": "done", "notes": [], "rest": {"sha": "abcdef1"}},
+        [], False, False, None, "none", "Ticket closed at abcdef1.", NOW,
+    )
+    ev2 = raw_closed["evidence"]
+    check("COULD NOT LOOK" not in ev2 and "NOT READ:" in ev2, f"end_raw missing closer must use NOT READ: {ev2!r}")
+    check(JR.check_end_record(raw_closed) == [], f"end_raw closed must pass check_end_record: {JR.check_end_record(raw_closed)!r}")
+
+
 def main():
     for fn in (
         t_fixed_list_field_rejects_coined_value,
         t_free_text_passes_guiding_prose_at_writer,
         t_failed_reading_writes_not_read_with_plain_cause,
         t_readers_treat_not_read_and_could_not_look_as_same_class,
+                 t_end_records_stand_alone_without_pronoun_or_could_not_look,
         ):
         try:
             fn()

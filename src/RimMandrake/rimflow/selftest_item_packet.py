@@ -378,12 +378,49 @@ def offline():
     return stack
 
 
+def t_every_detached_launch_carries_the_packet():
+    import control
+    import detached_helper as DH
+    with tempfile.TemporaryDirectory() as d:
+        c = make_clone(os.path.join(d, "c"), EVENTS, prose="## spec\nthe prose of it")
+        m = DH.brief_message("Do the work.", IT, "BENCH", c, 60, {"RM_CONTROL_STAGE": "offline_build"})
+        chk(lambda: m.startswith("Do the work.") and "ITEM PACKET of " + IT in m and "the newest note" in m
+            and m.index("the newest note") < m.index("You are a DETACHED helper"),
+            "every-detached-launch-carries-the-packet: between the brief and the footer")
+        state = os.path.join(d, "state")
+        journal = os.path.join(d, "route_journal.jsonl")
+        with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state, "RM_ROUTE_JOURNAL": journal,
+                                     "RM_PICKED_ACCOUNT": ""}), \
+                patch.object(DH, "clone_holders", return_value=[]), patch.object(DH, "launch_argv", return_value=[]), \
+                patch.object(control, "launch_unit", return_value=subprocess.CompletedProcess([], 0)):
+            rc1, _ = DH._launch_locked("BENCH", IT, "Do the work.", "sonnet", 60, 0, 10.0, None, c, c,
+                                       skip_launch_checks="selftest", env={"RM_CONTROL_STAGE": "offline_build"})
+            rc2, _ = DH._launch_locked("BENCH", IT, "Do the work.", "sonnet", 60, 0, 11.0, None, c, c,
+                                       skip_launch_checks="selftest", env={"RM_CONTROL_STAGE": "blind_challenge"})
+        rec1 = DH.read_record(DH.unit_name("BENCH", IT, 10.0), state) or {}
+        rec2 = DH.read_record(DH.unit_name("BENCH", IT, 11.0), state) or {}
+
+        def _read(path):
+            if not path or not os.path.isfile(path):
+                return ""
+            with open(path, encoding="utf-8") as fh:
+                return fh.read()
+
+        msg1, src1, msg2 = _read(rec1.get("brief_file")), _read(rec1.get("brief_src")), _read(rec2.get("brief_file"))
+        chk(lambda: rc1 == 0 and rc2 == 0 and "ITEM PACKET of " + IT in msg1 and "the newest note" in msg1
+            and "ITEM PACKET" not in msg2 and "You start fresh (blind judge)" in msg2,
+            "every-detached-launch-carries-the-packet: _launch_locked, with the run's env")
+        chk(lambda: src1 == "Do the work." and "ITEM PACKET" not in src1,
+            "every-detached-launch-carries-the-packet: the kept brief holds none, so a relaunch carries one, not two")
+
+
 def main():
     guard, seen = live_ledger_opens()
     with guard, offline():
         for t in (t_holds_the_item, t_decisive_notes_are_kept, t_oldest_routine_notes_go_first,
                   t_a_note_is_whole_or_left_out, t_left_out_is_counted, t_could_not_look_is_said,
-                  t_an_unknown_item_is_said, t_a_stale_ledger_is_said, t_no_spend_in_the_text, t_a_launch_never_fails_on_the_packet):
+                  t_an_unknown_item_is_said, t_a_stale_ledger_is_said, t_no_spend_in_the_text, t_a_launch_never_fails_on_the_packet,
+                 t_every_detached_launch_carries_the_packet):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

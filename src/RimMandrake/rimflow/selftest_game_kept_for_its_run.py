@@ -230,12 +230,60 @@ def t_each_launch_that_names_a_game_keeps_it():
     check("a launch with no game keeps nothing", kept3 is None and "RM_ATTEMPT_ID" not in env3)
 
 
+def t_the_keep_comes_first_of_the_launch():
+    """2026-12-14 9:50:28 to 9:50:46 AM PST: a continuation's launch read the ledger, passed the origin gate and waited
+    for its clone before it kept Steve2, and a testq job took the game at 9:50:41. The keep comes before all of it."""
+    import subprocess
+    import detached_helper as DH
+    order, seen_env = [], {}
+
+    saved = (DH.keep_chosen_game, DH._launch)
+    try:
+        DH.keep_chosen_game = lambda env, item, notes: (order.append("keep") or (
+            dict(env, RM_ATTEMPT_ID="a1"), {"unkeep": lambda: order.append("unkeep")}))
+
+        def fake_launch(*a, **k):
+            order.append("launch")
+            seen_env.update(a[13] if len(a) > 13 else k.get("env") or {})
+            return fake_launch.rc, "refused: a stand-in"
+        DH._launch = fake_launch
+        fake_launch.rc = 2
+        DH.launch("BENCH", "ITEM_Z", "a brief", "opus", None, 0, runner=subprocess.run,
+                  env={"RM_GAME_INSTANCE": "b"})
+        refused = list(order)
+        order.clear()
+        fake_launch.rc = 0
+        DH.launch("BENCH", "ITEM_Z", "a brief", "opus", None, 0, runner=subprocess.run,
+                  env={"RM_GAME_INSTANCE": "b"})
+    finally:
+        DH.keep_chosen_game, DH._launch = saved[0], saved[1]
+    check("the launch keeps its game before any other step, and a refused launch drops the keep",
+          refused == ["keep", "launch", "unkeep"], refused)
+    check("a launch that started keeps it, and its steps get the attempt the unit carries",
+          order == ["keep", "launch"] and seen_env.get("RM_ATTEMPT_ID") == "a1", (order, seen_env))
+
+
+def t_every_reading_agrees_with_the_take():
+    import game_lock as GL
+    path = fresh_lock()
+    DL.keep_for_run(path, "attemptJ", "Pyrelands visit 6", mod="Pyrelands", keeper=ident())
+    with Env(RM_ATTEMPT_ID=None):
+        q = GL.query("a", pipe=False, path=path)
+    check("game_lock.query names the run the free game is kept for", q["state"] == "FREE" and q.get("kept_for_run")
+          and "kept for run" in q["line"], q.get("line"))
+    with Env(RM_ATTEMPT_ID="attemptJ"):
+        q2 = GL.query("a", pipe=False, path=path)
+    check("the run it is kept for reads it TAKEABLE", q2.get("kept_mine"), q2)
+
+
 def main():
     import shutil
     if os.environ.get("PLANT") == "no_keep":
         DL.run_keep = lambda path, now=None, unit_state=None, rec=False: None
     try:
-        for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it):
+        for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it,
+                 t_the_keep_comes_first_of_the_launch,
+                 t_every_reading_agrees_with_the_take):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

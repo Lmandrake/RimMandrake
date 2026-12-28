@@ -324,7 +324,7 @@ namespace Verse
 
     internal enum DestroyMode { Vanish }
     internal sealed class Def { internal string defName => "fixture"; internal bool destroyable => true; }
-    internal sealed class Pos { internal bool InBounds(Map map) => true; internal int x => 0; internal int z => 0; }
+    internal sealed class Pos { internal bool InBounds(Map map) => true; internal bool Fogged(Map map) => false; internal int x => 0; internal int z => 0; }
     internal class Thing
     {
         internal string ThingID => "fixture";
@@ -342,12 +342,15 @@ namespace Verse
         internal T GetComp<T>() where T : class => Letter as T;
     }
 
-    internal sealed class Building : ThingWithComps { internal Faction Faction => null; }
+    internal sealed class ThingOwner { internal bool Remove(Thing t) => false; }
+    internal sealed class Building : ThingWithComps { internal Faction Faction => null; internal bool Destroyed => Map == null; }
     internal sealed class Pawn : ThingWithComps
     {
         internal bool Dead { get; private set; }
         internal void Kill(object damage) { Dead = true; Map = null; }
         internal Corpse Corpse => null;
+        internal bool Destroyed => Map == null;
+        internal ThingOwner holdingOwner => null;
         internal bool Downed => false;
         internal Pos PositionHeld => Position;
         internal Map MapHeld => Map;
@@ -496,12 +499,18 @@ namespace RimWorld
 
 namespace Verse.AI.Group
 {
-    internal sealed class LordManager { internal readonly List<Lord> lords = new List<Lord>(); }
+    internal enum PawnLostCondition { Vanished }
+    internal sealed class LordManager
+    {
+        internal readonly List<Lord> lords = new List<Lord>();
+        internal void RemoveLord(Lord lord) => lords.Remove(lord);
+    }
     internal sealed class Lord
     {
         internal Faction faction;
         internal object LordJob => null;
         internal readonly List<Pawn> ownedPawns = new List<Pawn>();
+        internal void Notify_PawnLost(Pawn p, PawnLostCondition why) => ownedPawns.Remove(p);
     }
 }
 

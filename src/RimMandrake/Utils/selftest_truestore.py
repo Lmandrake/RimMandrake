@@ -538,6 +538,38 @@ def t_an_old_name_is_told():
     chk(rc_clean == 0, "names exits 0 once ~/hansolo origin/main is clean: %r" % rc_clean)
 
 
+def t_a_jawa_job_names_the_jawa_page():
+    import detached_helper as D
+    root, brief = tree(), "Write ten greetings for the Jawa crew."
+    direct = D.direct_message(brief, IT, "BENCH", root)
+    chk(JAWA in direct and "before you search" in direct.lower(), "a direct line's brief names the page, to be read first")
+    chk(JAWA in D.brief_message(brief, IT, "BENCH", root), "a detached run's brief names the page")
+    chk(TS.pages_named(direct) == [JAWA], "the pages of a brief are read back from it")
+
+
+def t_the_worker_s_answer_is_kept():
+    state = tempfile.mkdtemp(dir=TMP.name)
+    brief = TS.brief_text(IT, "", "", tree())
+    result = "STATUS: DONE\nTRUESTORE PAGE: %s | NOT THERE: who may marry\nTRUESTORE PAGE: %s | NOT THERE: the clan's debt\n" % (JAWA, JAWA)
+    TS.keep_answer("u1", IT, brief, result, state)
+    TS.keep_answer("u2", IT, brief, "TRUESTORE PAGE: %s | NOT THERE: nothing\n" % JAWA, state)
+    TS.keep_answer("u3", IT, brief, "STATUS: DONE\n", state)
+    TS.keep_answer("u4", IT, "a brief with no page", "STATUS: DONE\n", state)
+    TS.keep_answer("u1", IT, brief, result, state)     # a finish that ran twice
+    rows = TS.answers(state)
+    chk([r["unit"] for r in rows] == ["u1", "u2", "u3"], "one row for each run that was given a page: %r" % rows)
+    chk(rows[0]["missing"] == [{"page": JAWA, "fact": "who may marry"}, {"page": JAWA, "fact": "the clan's debt"}],
+        "each missing fact is kept with its page")
+    chk(rows[1]["missing"] == [] and rows[1]["unanswered"] == [], "'nothing' is an answer with no fact")
+    chk(rows[2]["unanswered"] == [JAWA], "a run with no line gave no answer")
+    # the real end of a detached run, on the fixtures of its own selftest (their state folder is their own)
+    r = subprocess.run([sys.executable, "-c", END, write(state, "brief.md", brief)], capture_output=True, text=True,
+                       cwd=RIMFLOW, env={k: v for k, v in os.environ.items() if k != "RM_DISPATCHER_STATE"})
+    got = r.stdout.strip().splitlines()[-1:]
+    chk(got and json.loads(got[0]) == [{"page": JAWA, "fact": "who may marry"}],
+        "detached_helper.finish keeps the answer of the run's last message: %s %s" % (got, r.stderr[-300:]))
+
+
 def main():
     for fn in (t_a_job_with_no_page_gets_no_word, t_a_biome_is_found_by_its_mod,
                t_the_job_s_name_decides_before_the_brief, t_a_fresh_start_role_gets_no_page,
@@ -547,7 +579,9 @@ def main():
                t_a_ruled_line_whose_source_holds_no_words_of_his_is_red,
                t_a_landing_that_changes_a_cited_line_warns, t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
                t_one_command_prints_both_counts,
-               t_a_long_unbroken_text_costs_no_minutes, t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told):
+               t_a_long_unbroken_text_costs_no_minutes, t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told,
+                 t_a_jawa_job_names_the_jawa_page,
+                 t_the_worker_s_answer_is_kept):
         print("--", fn.__name__)
         try:
             fn()

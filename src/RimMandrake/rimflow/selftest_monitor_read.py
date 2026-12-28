@@ -276,6 +276,68 @@ def t_record_entry_cut_selftest_temp_folder_uses_selftest_prefix():
           prefixes)
 
 
+def t_record_entry_passing_read_error_recovers_on_retry():
+    """Real record entry (record.md L184): 'One passing read error rings an outage'."""
+    import deadman_check as DC
+    import ops_clocks as OC
+
+    # 2. deadman_check.stamps: one ENOMEM then a readable ops_watch stamp.
+    dm_dir = Path(TMP, "deadman")
+    dm_dir.mkdir()
+    (dm_dir / "state.json").write_text("{}", encoding="utf-8")
+    dp = dm_dir / "status.json"
+    dp.write_text(json.dumps({"t": 1796000000}), encoding="utf-8")
+    real_open = open
+    dcalls = {"n": 0}
+
+    def flaky_dm_open(path, *a, **kw):
+        if os.path.abspath(str(path)) == os.path.abspath(dp):
+            dcalls["n"] += 1
+            if dcalls["n"] == 1:
+                raise OSError(errno.ENOMEM, "Cannot allocate memory")
+        return real_open(path, *a, **kw)
+
+    with patch.object(DC, "ops_dir", return_value=dm_dir), patch.object(DC, "dispatcher_dir", return_value=dm_dir):
+        with patch("builtins.open", side_effect=flaky_dm_open):
+            stamps = DC.stamps(mode="live")
+    check(stamps.get("ops_watch") == 1796000000 and dcalls["n"] == 2,
+          "record-entry-passing-read-error-recovers-on-retry: deadman_check.stamps recovers on retry", (stamps, dcalls))
+
+    # 4. ops_clocks.installed_units: one ENOMEM on unit file read then valid text -> succeeds
+    udir = Path(TMP) / "systemd_units"
+    udir.mkdir(exist_ok=True)
+    uf = udir / "rm-test.service"
+    uf.write_text("[Service]\nExecStart=/bin/true\n", encoding="utf-8")
+    ucalls = {"n": 0}
+
+    def flaky_oc_open(path, *a, **kw):
+        if os.path.abspath(str(path)) == os.path.abspath(str(uf)):
+            ucalls["n"] += 1
+            if ucalls["n"] == 1:
+                raise OSError(errno.ENOMEM, "Cannot allocate memory")
+        return real_open(path, *a, **kw)
+
+    with patch("builtins.open", side_effect=flaky_oc_open):
+        got = OC.installed_units(udir)
+    check(isinstance(got, dict) and isinstance(got.get("rm-test.service"), str) and ucalls["n"] == 2,
+          "record-entry-passing-read-error-recovers-on-retry: ops_clocks.installed_units recovers on retry",
+          (got, ucalls))
+
+
+def t_correct_cases_stay_green():
+    """Real problems still ring / stop / report cleanly."""
+    import seat_restart as SR
+
+    # 1. Real unlanded clone STILL appears in _wake_clone_rows
+    sub = os.path.join(TMP, "wake_git_stay")
+    os.makedirs(sub, exist_ok=True)
+    _, _, unlanded = _make_landed_and_unlanded_clones(sub)
+    rec = {"aborted": False, "clones": {str(unlanded): ["1 commit(s) on no remote"]}}
+    rows = list(SR._wake_clone_rows(rec))
+    check(len(rows) == 1 and str(unlanded) in rows[0] and "commit(s) on no remote" in rows[0],
+          "correct-cases-stay-green: real unlanded clone still reported at wake", rows)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if "--acceptance" in argv:
@@ -289,6 +351,8 @@ def main(argv=None):
             t_alarm_reason_uses_newest_live_state,
             t_record_entry_wake_rechecks_landed_clone_live,
             t_record_entry_cut_selftest_temp_folder_uses_selftest_prefix,
+                 t_record_entry_passing_read_error_recovers_on_retry,
+                 t_correct_cases_stay_green,
             )
     for fn in tests:
         print("== %s" % fn.__name__)

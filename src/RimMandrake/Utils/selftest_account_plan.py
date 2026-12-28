@@ -3865,6 +3865,69 @@ def t_a_cached_codex_reading_is_aged_when_read():
             frame.write_bytes(old)
 
 
+def t_can_use_is_the_one_answer_for_a_new_run():
+    n = "can_use_is_the_one_answer_for_a_new_run"
+    p = NEW()
+    rc, text = AP.can_use(p, F("lukas", LVL), "lukas")
+    check(n + ": the live account above its line, no notice: yes", rc == AP.OK and text.startswith("yes"), text)
+    rc, text = AP.can_use(p, F("lukas", LVL), "steven")
+    check(n + ": an account that is not live on this machine: NO, and the line names the live one",
+          rc == AP.NO and "lukas is" in text, text)
+    rc, text = AP.can_use(p, F(None, LVL, live_why="the switcher is silent"), "lukas")
+    check(n + ": the live account unknown: COULD NOT LOOK, never yes", rc == AP.COULD_NOT_LOOK and "COULD NOT LOOK" in text, text)
+    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("stop")), "lukas")
+    check(n + ": the actuator's fresh stop notice: NO", rc == AP.NO and "stopped" in text, text)
+    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("soft", drain=True)), "lukas")
+    check(n + ": the actuator's fresh drain notice: NO", rc == AP.NO and "draining" in text, text)
+    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("soft", drain=True, age_s=21 * 60)), "lukas")
+    check(n + ": a drain notice older than 20 min refuses nothing: the plan decides now", rc == AP.OK and "decided now" in text, text)
+    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("none", warning="ACCOUNT WARNING, not a stop")), "lukas")
+    check(n + ": the warning zone's notice refuses nothing", rc == AP.OK, text)
+    zone = {**LVL, "lukas": R(2, 120)}
+    d = AP.decide(p, F("lukas", zone))
+    rc, text = AP.can_use(p, F("lukas", zone), "lukas")
+    check(n + ": inside the warning zone a new run starts", d.get("warning") and rc == AP.OK, (d, text))
+    line = {**LVL, "lukas": R(1, 120)}
+    rc, text = AP.can_use(p, F("lukas", line, runs=RUN), "lukas")
+    check(n + ": at its line with a run live (decided now): NO, with the reason line", rc == AP.NO and "line" in text, text)
+    near = {**LVL, "lukas": R(4, 120, age=30.0)}
+    rc, text = AP.can_use(p, F("lukas", near, runs=RUN), "lukas")
+    check(n + ": a level not confirmed near the line, decided now: NO", rc == AP.NO and "confirm" in text, text)
+    pub = {"at": AP.iso(NOW - 120), "shadow": False, "rev": p.get("rev"), "account": "lukas", "do": "normal",
+           "why": "lukas live at 4%: it stays (the pass read it after its poll)"}
+    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published=pub), "lukas")
+    check(n + ": the decision that the last pass published is the answer while it is fresh", rc == AP.OK and "the pass of" in text, text)
+    rc, text = AP.can_use(p, F("lukas", LVL, published={**pub, "do": "soft", "why": "planted soft"}), "lukas")
+    check(n + ": a published soft decision: NO", rc == AP.NO and "planted soft" in text, text)
+    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "at": AP.iso(NOW - 21 * 60)}), "lukas")
+    check(n + ": a published decision older than 20 min is not the answer", rc == AP.NO and "decided now" in text, text)
+    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "account": "steven"}), "lukas")
+    check(n + ": nor one for another account", rc == AP.NO, text)
+    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "shadow": True}), "lukas")
+    check(n + ": nor a shadow pass's", rc == AP.NO, text)
+    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "rev": 999}), "lukas")
+    check(n + ": nor one of another plan revision (a write binds at the next read)", rc == AP.NO, text)
+    rc, text = AP.can_use(copy.deepcopy(OPEN), F("lukas", line, runs=RUN, notice=NT("soft", drain=True)), "lukas")
+    check(n + ": the actuator's fresh notice of a drain refuses", rc == AP.NO and "draining" in text, text)
+    fresh(NEW(), F("lukas", line, runs=RUN))
+    rc, text = acct("can-use")
+    check(n + ": `./acct can-use` with no account asks for the live account of this machine: exit 1 at its line",
+          rc == AP.NO and text.startswith("NO"), (rc, text))
+    rc, text = acct("can-use", frame=F("lukas", LVL))
+    check(n + ": and exit 0 above it", rc == AP.OK and text.startswith("yes"), (rc, text))
+    import detached_helper as DH
+    (TMP / "frame.json").write_text(json.dumps(F(None, LVL, live_why="the switcher is silent")))
+    rc, text, role = AP.launch_gate(NOW)
+    check(n + ": on the deciding machine a gate that cannot look says so (exit 2) and its launcher refuses nothing",
+          rc == AP.COULD_NOT_LOOK and role == "decider" and DH.drain_refusal(NOW, {}, None) is None, (rc, text, role))
+    (TMP / "frame.json").write_text(json.dumps(F("lukas", line, runs=RUN)))
+    r = DH.drain_refusal(NOW, {}, None)
+    check(n + ": the launcher refuses a new run at the line, with the gate's mark and the reason",
+          bool(r) and r.startswith("refused: ACCOUNT GATE (./acct can-use): ") and "line" in r, r)
+    check(n + ": the launcher's gate has no notice reader of its own (one definition)",
+          "notice_refusal" in Path(DH.__file__).read_text() and '"draining"' not in Path(DH.__file__).read_text())
+
+
 def main():
     for t in (t_a_switch_is_recorded_only_after_its_login_is_read_back, t_the_fleet_windows_leave_an_account_at_its_end_line, t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
@@ -3922,7 +3985,8 @@ def main():
               t_ls_a_schedule_replaces_the_reset_day_rule, t_ls_every_reader_gets_the_line_from_one_function,
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,
               t_ls_measures_count_the_reserve, t_ls_a_reset_read_a_week_ahead_is_the_week_start,
-              t_plan_marks_a_step_ended_at_its_reset, t_a_cached_codex_reading_is_aged_when_read):
+              t_plan_marks_a_step_ended_at_its_reset, t_a_cached_codex_reading_is_aged_when_read,
+                 t_can_use_is_the_one_answer_for_a_new_run):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a check that broke is a FAIL of its promise, by name

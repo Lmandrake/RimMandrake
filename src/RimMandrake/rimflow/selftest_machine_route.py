@@ -122,10 +122,16 @@ SNAP = {"machines": {"Archmagi": {"live_account": "steven", "load_open": True, "
         "accounts": {}, "lanes": {}, "route_marks": [], "reservations": []}
 
 
+def t_a_machine_pin_in_any_case_is_that_machine():
+    assert MR.canonical_machine("archmagi") == "Archmagi" and MR.canonical_machine("stevedesktop") == "SteveDesktop"
+    assert MR.canonical_machine("local") == "Archmagi" and MR.canonical_machine("steve9") == "steve9"
+
+
 def main():
     tests = (t_a_steve_run_is_told_the_route_to_archmagi, t_an_archmagi_run_is_told_the_route_to_steve,
              t_the_route_check_gives_one_of_four_answers, t_a_closed_route_never_refuses_the_launch,
-             t_the_check_runs_once_and_only_on_steve, t_the_launch_puts_the_text_in_the_footer)
+             t_the_check_runs_once_and_only_on_steve, t_the_launch_puts_the_text_in_the_footer,
+                 t_a_machine_pin_in_any_case_is_that_machine)
     bad = 0
     for f in tests:
         try:

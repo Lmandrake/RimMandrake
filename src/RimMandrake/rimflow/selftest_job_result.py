@@ -674,6 +674,51 @@ def t_a_fault_that_a_rewrite_only_rewords_needs_no_writer():
           f"a language check that broke is no fault of the job, got {broke!r}")
 
 
+def t_end_step_never_refuses_on_template():
+    import detached_helper as DH
+    import handoff_record as HR
+    import job_result as JR
+    import model as LM
+
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_end_") as tmp:
+        root = Path(tmp)
+        ledger = root / "ledger.jsonl"
+        journal = root / "handoffs.jsonl"
+        writers = root / HR.WRITERS_FILE
+        log = root / "conductor.log"
+        table = HR.load_routes()
+        writers.write_text(json.dumps({
+            "writers": {w: {"state": "live", "since": HR.iso(HR.utcnow()), "why": "test", "by": "selftest"}
+                        for w in table["writers"]},
+            "last": {},
+        }), encoding="utf-8")
+        ledger.write_text(json.dumps({
+            "event": "file", "id": ITEM, "seat": "BENCH", "ts": LM.stamp(NOW),
+            "title": "Unit fixture", "kind": "task", "for": "BENCH",
+        }) + "\n", encoding="utf-8")
+
+        malformed = root / "RESULT.md"
+        malformed.write_text("STATUS: BOGUS\nACCEPTANCE: green only\n", encoding="utf-8")
+        with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
+                patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
+                           RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
+                           RM_CONDUCTOR_LOG=str(log), RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):
+            # detached_helper.write_end_record on malformed template
+            raw = DH.end_raw(
+                {"unit": "rm-detached-bench-badtpl-1", "item": ITEM},
+                "success (exited 0)",
+                {"state": "open", "notes": [], "rest": {}},
+                [], False, False, None, "none", "malformed prose", NOW,
+            )
+            drec, step = DH.write_end_record(raw, HR.parse_iso(LM.stamp(NOW)), result_path=str(malformed))
+            check(drec is not None, f"detached_helper.write_end_record refused malformed template: {step}")
+            if drec is not None:
+                said = (drec.get("evidence") or "").split(JR.EVIDENCE_PREFIX, 1)[-1]
+                parsed, _ = json.JSONDecoder().raw_decode(said)
+                check(parsed.get("STATUS") == "BOGUS" and parsed.get("RESULT") == JR.COULD_NOT_LOOK,
+                      f"detached_helper.write_end_record evidence mismatch: {parsed!r}")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -698,6 +743,7 @@ def main():
         t_acceptance_none_outside_this_repository_is_said_not_silent,
         t_none_with_a_reason_is_none_on_every_key_that_takes_none,
         t_a_fault_that_a_rewrite_only_rewords_needs_no_writer,
+                 t_end_step_never_refuses_on_template,
     ):
         try:
             fn()

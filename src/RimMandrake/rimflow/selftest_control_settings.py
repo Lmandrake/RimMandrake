@@ -1809,6 +1809,32 @@ def t_corrupt_owner_hold_extra_raises_setting_unreadable(tmp):
             refused(S.SettingUnreadable, lambda: S.settings("owner_holds.mods", p=db), "owner_holds.mods")
 
 
+def t_a_stale_write_is_refused(tmp):
+    db = start(tmp)
+    revision, _ = acts(db)
+    intervening = C.switch("item:SOME_ITEM", True, "an act outside the settings table", p=db)["act"]
+    code, output = command(C.main, "set", ENABLED, "false", "--rev", str(revision), "--why", WHY)
+    assert code == C.REFUSED and intervening["id"] in output, output
+    assert S.setting(ENABLED) is True and acts(db)[0] == intervening["rev"]
+    code, output = command(C.main, "set", ENABLED, "false", "--rev", str(intervening["rev"]), "--why", WHY)
+    assert code == 0 and S.setting(ENABLED) is False, output
+    revision, _ = acts(db)
+    ready = Barrier(2, timeout=5)  # budget: fixture
+
+    def write(value):
+        ready.wait()
+        try:
+            return S.set_values({TOTAL: value}, WHY, expected_rev=revision)
+        except C.Refused as exc:
+            return str(exc)
+
+    with ThreadPoolExecutor(max_workers=2) as callers:
+        results = list(callers.map(write, (5, 6)))
+    winner, = (r for r in results if isinstance(r, dict))
+    loser, = (r for r in results if isinstance(r, str))
+    assert winner["id"] in loser and acts(db)[0] == winner["rev"] == revision + 1
+
+
 def main():
     tests = (
         t_corrupt_owner_hold_extra_raises_setting_unreadable,
@@ -1843,6 +1869,7 @@ def main():
         t_a_canonical_write_keeps_derived_rows_for_deployed_readers,
         t_a_canonical_only_journal_materializes_legacy_mirrors,
         t_derived_mirror_restorations_preserve_ordinary_before_checks,
+                 t_a_stale_write_is_refused,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     red = []

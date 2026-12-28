@@ -427,11 +427,45 @@ def t_check_credentials_rings_nothing():
     check(rc == 3 and "pushover.env" in line, "missing credentials is COULD NOT LOOK, naming the file")
 
 
+def t_fixed_template_text():
+    fresh()
+    f = Fake()
+    for r in ("see /mnt/d/ClaudeWork/x", "mail lukas@example.com", "two\nlines", "disk temperature = 95\n", 'quote "x"', "C:\\Users", "",
+              "x" * 201, "https://evil.example/a"):
+        out, _ = hw(f, reading=r)
+        check(out == P.REFUSED, "a reading that could carry a path, address, URL or newline is refused: %r" % r[:30])
+    check(not f.calls, "none of them reached the transport")
+    out, _ = hw(f, cause="Disk/WHEA")
+    check(out == P.REFUSED, "a cause that is not a reading key is refused")
+    out, _ = hw(f, item="lower_case_item")
+    check(out == P.REFUSED, "an item that is not an item id is refused")
+    out, _ = P.send("HARDWARE_FAILURE", "disk.whea_severe_24h", "whea = 1", "too short", env=CONDUCTOR_ENV,
+                    cgroup=CONDUCTOR_CG, post=f, t=T0)
+    check(out == P.REFUSED, "a why under four words is refused")
+    out, _ = hw(f, item="OPS_WHEA_FATAL_DIAGNOSE_HW_QUIT")
+    check(out == P.SENT and len(f.calls) == 1, "a clean page is sent")
+    fields = f.calls[0][1]
+    check(set(fields) == {"token", "user", "title", "message", "priority", "retry", "expire", "sound"},
+          "only the fixed fields go to Pushover: %s" % sorted(fields))
+    check(fields.get("sound") == "echo", "a real page rings with his long sound, echo: %r" % fields.get("sound"))
+    f2 = FakePost() if "FakePost" in globals() else type(f)()
+    out, _ = P.send("TEST", "drill:20261123t000000", "drill from the Conductor window",
+                    "a drill to prove that a page reaches his phone", env=CONDUCTOR_ENV, cgroup=CONDUCTOR_CG,
+                    post=f2, t=T0)
+    check(out == P.SENT and "sound" not in f2.calls[0][1],
+          "a TEST page keeps the brief default sound: %s" % (sorted(f2.calls[0][1]) if f2.calls else out))
+    check(fields["message"] == "Hardware failure: whea_severe_24h = 2 (line 0) Item OPS_WHEA_FATAL_DIAGNOSE_HW_QUIT.",
+          "the message is the template filled with the reading and item: %r" % fields["message"])
+    check(fields["title"] == "RimMandrake CRITICAL: Hardware failure", "the title is fixed: %r" % fields["title"])
+    check(WHY not in json.dumps(fields), "the why is logged, never sent")
+
+
 def main():
     for t in (t_only_two_senders, t_refusal_is_logged, t_closed_class_list, t_emergency_priority, t_goal_must_be_stated, t_one_fault_pages_once, t_failed_send_stays_pending,
               t_four_outcomes_apart, t_could_not_send_is_visible, t_secrets_never_printed,
               t_no_receipt_names_pushovers_info,
-              t_torn_state_not_read_as_empty, t_page_survives_a_bad_pager_dir, t_check_credentials_rings_nothing):
+              t_torn_state_not_read_as_empty, t_page_survives_a_bad_pager_dir, t_check_credentials_rings_nothing,
+                 t_fixed_template_text):
         try:
             t()
         except Exception as e:  # noqa: BLE001

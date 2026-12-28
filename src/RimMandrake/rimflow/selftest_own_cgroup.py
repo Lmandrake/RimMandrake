@@ -168,6 +168,57 @@ def t_darwin_without_cgroups_runs_plain():
         ok("darwin-without-cgroups-runs-plain: missing Linux proc still raises", refused)
 
 
+def t_clone_and_landing_children_use_it():
+    base = os.environ.get("OWN_CGROUP_BASE_DIR")
+    if base:
+        sys.path.insert(0, base)
+    os.environ["RM_DETACHED_POOL"] = os.path.join(TMP, "pool")
+    import detached_helper as DH
+    dest = os.path.join(TMP, "pool", "clones", "IT.det")
+    os.makedirs(os.path.join(dest, ".git"))
+    open(os.path.join(dest, "sync"), "w").close()
+    seen = []
+    keep = OC.run
+    OC.run = lambda argv, **kw: seen.append(list(argv)) or subprocess.CompletedProcess(argv, 0, "", "")
+    try:
+        try:
+            DH.take_clone("IT")
+        except Exception as e:  # noqa: BLE001  the parent runs the real ./sync of an empty file
+            print("      take_clone: %s" % str(e)[:100])
+        ok("clone-and-landing-children-use-it: a reused clone's ./sync", seen == [["./sync"]], seen)
+        del seen[:]
+        try:
+            DH.take_clone("NEW") if not base else None      # the parent would make a real clone
+        except RuntimeError:        # the stand-in made no clone
+            pass
+        ok("clone-and-landing-children-use-it: a new clone's scratch_clone.py",
+           len(seen) == 1 and any("scratch_clone.py" in a for a in seen[0]), seen)
+        del seen[:]
+        mine = []
+        DH.take_clone("IT", runner=lambda argv, **kw: mine.append(list(argv)) or subprocess.CompletedProcess(argv, 0, "", ""))
+        ok("clone-and-landing-children-use-it: a test's own runner is used as given", mine[:1] == [["./sync"]] and not seen,
+           (mine, seen))
+    finally:
+        OC.run = keep
+
+
+def t_check_children_use_it():
+    """check-children-use-it (RIMMANDRAKE_SLIM_LIST_TICK_TWO_GIG_EVERY_RUN_SWAPS)."""
+    base = os.environ.get("OWN_CGROUP_BASE_DIR")
+    if base:
+        sys.path.insert(0, base)
+    import list_effect as LE
+    seen = []
+    keep = OC.run
+    OC.run = lambda argv, **kw: seen.append(list(argv)) or subprocess.CompletedProcess(argv, 1, "said", "")
+    try:
+        v = LE.run("cmd:echo probe", TMP)
+        ok("check-children-use-it: a cmd: check runs through run, and its exit is read as before",
+           seen == [["bash", "-c", LE.own_ssh() + "echo probe"]] and v == ("fails", "said"), (seen, v))
+    finally:
+        OC.run = keep
+
+
 def main():
     if sys.platform != "darwin":
         t_child_leaves_the_service_cgroup()
@@ -175,6 +226,8 @@ def main():
     t_outside_a_service_runs_plain()
     t_darwin_without_cgroups_runs_plain()
     t_scope_refused_runs_plain()
+    t_clone_and_landing_children_use_it()
+    t_check_children_use_it()
     shutil.rmtree(TMP, ignore_errors=True)
     print("%d of %d checks failed" % (len(FAILS), len(SEEN)))
     return 1 if FAILS else 0

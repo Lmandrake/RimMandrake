@@ -170,9 +170,36 @@ def t_all_records_in_a_tick_scope_reads_each_record_once():
         "outside a tick scope each pass reads every record (%d reads for two passes of %d)" % (n_out, units))
 
 
+def t_every_reader_of_the_folder_skips_other_writers_files():
+    import detached_helper as DH
+    import stop_resume as SR
+    with open(os.path.join(DH.runs_dir(), GHOST + ".heartbeat.json"), encoding="utf-8") as f:
+        ghost_rec = json.load(f)
+    mismatched = "rm-detached-bench-wrong-name-1799999400.json"
+    mismatched_rec = dict(ghost_rec, item="ITEM_MISMATCHED")
+    _put(mismatched, mismatched_rec)
+    try:
+        got = [r["unit"] for r in SR.recent_records(None, NOW)]
+        chk(lambda: got == [REAL], "stop_resume.recent_records skips sign-of-life and mismatched files (%s)" % got)
+        with patch("role_launch.read_result", return_value=None):
+            tot = DH.earlier_session_totals({"unit": "rm-detached-bench-new-1800000000", "at": NOW}, SID)
+        chk(lambda: tot == (None, None), "earlier_session_totals skips sign-of-life and mismatched files (%s)" % (tot,))
+        seen = []
+        ghost_rec["status"] = "finished"
+        _put(GHOST + ".heartbeat.json", ghost_rec)
+        _put(mismatched, dict(mismatched_rec, status="finished"))
+        with patch.object(DH, "owns_clone", lambda rec: True), \
+                patch.object(DH, "return_clone", lambda u, **k: seen.append(u) or (0, "returned %s" % u)):
+            DH.return_all(now=NOW, grace_s=0)
+        chk(lambda: seen == [REAL], "return_all skips clones from sign-of-life and mismatched files (%s)" % seen)
+    finally:
+        os.remove(os.path.join(DH.runs_dir(), mismatched))
+
+
 def main():
     plant()
-    for t in (t_a_record_is_named_by_its_unit, t_all_records_reads_only_records,
+    for t in (t_every_reader_of_the_folder_skips_other_writers_files,
+              t_a_record_is_named_by_its_unit, t_all_records_reads_only_records,
               t_all_records_in_a_tick_scope_reads_each_record_once):
         try:
             t()

@@ -3478,6 +3478,51 @@ def t_pointer_pull_copies_the_project_pointer():
     ok(rc == 1 and order == [("sync", "/clone")], "run gives the sync's failure: %r" % rc)
 
 
+def t_one_setting_restores_today():
+    fresh_root()
+    make_guarding()
+    ok(TB.budget_on(ROOT)[0], "on before the setting")
+    TB.write_setting(False, "selftest", ROOT)
+    ok(not TB.setting(ROOT)[0] and not TB.budget_on(ROOT)[0], "the setting off turns the budget off")
+    with mock.patch.object(P, "RM_ROOT", ROOT):
+        b, _ = quiet(P.door_budget, TMP)
+    ok(b is None, "the setting off gives the door's full checks")
+    write(os.path.join(ROOT, TB.SETTING_REL), "{not json")
+    ok(not TB.setting(ROOT)[0], "an unreadable setting reads as off")
+    TB.write_setting(True, "selftest", ROOT)
+    ok(TB.budget_on(ROOT)[0], "on again")
+
+
+def t_record_counts_catches_not_noise():
+    d = os.path.join(TMP, "logs")
+    os.makedirs(d, exist_ok=True)
+    door = os.path.join(d, "door.jsonl")
+    with open(door, "w") as f:
+        f.write(json.dumps({"result": "PUBLISHED abc", "checks": [{"test": "noisy.py", "rc": 1, "s": 2}]}) + "\n")
+        f.write(json.dumps({"result": "REFUSED: 2 reds", "checks": [
+            {"test": "catcher.py", "rc": 1, "s": 3},
+            {"test": "catcher.py", "rc": 0, "s": 3},
+            {"test": "second_red.py", "rc": 1, "s": 2},
+            {"test": "quiet.py", "rc": 0, "s": 1},
+        ]}) + "\n")
+        f.write("not json\n")
+    rec = TB.Record()
+    TB.read_door(door, rec)
+    ok(rec.catches["noisy.py"] == 0 and rec.runs["noisy.py"] == 1, "a red in a landed publish is no catch")
+    ok(rec.catches["catcher.py"] == rec.catches["second_red.py"] == 0.5,
+       "two distinct reds of a refused publish split one catch equally: %s" % rec.catches)
+    ok(rec.runs["catcher.py"] == 1, "a check listed twice in one publish counts as one run")
+    ok(rec.catches["quiet.py"] == 0 and rec.skipped == 1, "a green is no catch; a bad line is counted")
+    tip = os.path.join(d, "tip.jsonl")
+    with open(tip, "w") as f:
+        f.write(json.dumps({"checks": [{"test": "t.py", "rc": 1, "s": 1}], "new_reds": ["t.py"]}) + "\n")
+    TB.read_tip(tip, rec)
+    ok(rec.catches["t.py"] == 1, "a new red at the tip is a catch")
+    rec2 = TB.Record()
+    TB.read_door(os.path.join(d, "absent.jsonl"), rec2)
+    ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
+
+
 def main():
     tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_runs_the_checks_near_the_change_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
@@ -3502,7 +3547,9 @@ def main():
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,
-             t_runner_sync_reports_overlay_write_failure, t_record_skips_malformed_tip_line, t_pointer_pull_copies_the_project_pointer]
+             t_runner_sync_reports_overlay_write_failure, t_record_skips_malformed_tip_line, t_pointer_pull_copies_the_project_pointer,
+                 t_one_setting_restores_today,
+                 t_record_counts_catches_not_noise]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     unknown = sorted(names - {t.__name__ for t in tests})
     if unknown:                         # a misspelt or absent case would otherwise run nothing and read OK

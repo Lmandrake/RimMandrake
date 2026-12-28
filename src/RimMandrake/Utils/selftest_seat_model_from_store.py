@@ -438,6 +438,43 @@ def t_bare_cli_tier_is_kept_for_the_store_rule():
               SM.validate_model("fable"))
 
 
+def t_non_seat_windows_stay_unchanged():
+    import effort as EF
+    import install_wt_seat_profiles as W
+    import seat_restart as SR
+
+    db = _fresh_db("stays_green")
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db}), \
+            patch.object(SR, "hard_stop_reason", lambda: None):
+        # Non-window effort floors unchanged
+        check(EF.level("opus") == "high" and EF.level("sonnet") == "high" and EF.level("claude-fable-5-2") == "low",
+              "non-window effort defaults stay high/high/low")
+        # Non-store seat FOUNDRY in seat_restart keeps cfg model + table effort
+        f_argv = SR.relaunch_argv("FOUNDRY", {"session_name": "AGENT FOUNDRY", "clone": TMP, "model": "sonnet"})
+        check(_flag_val(f_argv, "--model") == "sonnet" and _flag_val(f_argv, "--effort") == "high",
+              "non-store seat FOUNDRY keeps its cfg model and effort floor", f_argv[:-1])
+        # Non-store seat FOUNDRY in seat_loop.sh passes through argv unchanged
+        f_out = os.path.join(TMP, "sl_foundry.txt")
+        f_stub = os.path.join(TMP, "sl_foundry_stub.sh")
+        with open(f_stub, "w", encoding="utf-8") as fh:
+            fh.write("#!/usr/bin/env bash\nprintf '%%s\\n' \"$@\" > %s\nexit 143\n" % f_out)
+        os.chmod(f_stub, 0o755)
+        sl_loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "seat_loop.sh")
+        f_env = dict(os.environ, RM_CONTROL_DB=os.path.join(TMP, "missing_for_foundry.db"),
+                     RM_DISPATCHER_STATE=os.path.join(TMP, "sl_foundry_state"), SHELL="/bin/false")
+        os.makedirs(f_env["RM_DISPATCHER_STATE"], exist_ok=True)
+        rf = subprocess.run(["bash", sl_loop, "FOUNDRY", f_stub, "--name", "AGENT FOUNDRY", "--model", "sonnet",
+                             "--effort", "high", "--remote-control", "AGENT FOUNDRY"],
+                            cwd=REPO, env=f_env, capture_output=True, text=True, timeout=15)
+        f_got = open(f_out, encoding="utf-8").read().splitlines() if os.path.exists(f_out) else []
+        check(rf.returncode == 0 and _flag_val(f_got, "--model") == "sonnet" and _flag_val(f_got, "--effort") == "high",
+              "seat_loop.sh passes non-store seat FOUNDRY argv through unchanged", (rf.returncode, f_got, rf.stderr))
+        # Non-store tile HESTIA keeps Opus high
+        h_line = W.launch_line("HESTIA").split()
+        check(_flag_val(h_line, "--model") == _launch_id("opus") and _flag_val(h_line, "--effort") == "high",
+              "non-store tile HESTIA keeps opus / high", h_line)
+
+
 def main():
     tests = (
         t_bare_cli_tier_is_kept_for_the_store_rule,
@@ -446,6 +483,7 @@ def main():
         t_seat_restart_launch_line_carries_store_model_and_effort,
         t_unknown_seat_model_or_effort_is_refused_by_name,
         t_unreadable_store_fails_closed_at_launch,
+                 t_non_seat_windows_stay_unchanged,
         )
     try:
         for fn in tests:
