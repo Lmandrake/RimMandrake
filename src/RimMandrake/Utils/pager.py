@@ -274,7 +274,7 @@ def pushover_verdict(status, body, err):
     errs = j.get("errors") if isinstance(j, dict) else None
     info = j.get("info") if isinstance(j, dict) else None   # "no active devices": a 200, status 1, no receipt
     detail = "; ".join(str(x) for x in errs) if isinstance(errs, list) and errs else (
-        err or (str(info)[:200] if info else "no receipt"))
+        err or (str(info)[:200] if info else "no receipt"))  # cut-ok: a one-line cause from an outside service; log display only
     if status == 200:
         return False, None, "Pushover answered 200 without status 1 and a receipt: %s" % detail
     return False, None, "Pushover refused the request (HTTP %s): %s" % (status, detail)
