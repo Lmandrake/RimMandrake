@@ -91,11 +91,18 @@ def faults(w, run_dir: Path) -> list[str]:
     """What is wrong with the form of one wish, each fault in words that say the repair."""
     if not isinstance(w, dict):
         return ["a wish is an object {...}, not %s" % type(w).__name__]
-    out = ["%s is missing" % k for k in ("id", "thing", "draw") if not str(w.get(k) or "").strip()]
-    if w.get("id") and (not re.fullmatch(r"[a-z0-9_]+", str(w["id"])) or re.search(r"_r\d+$", str(w["id"]))):
+    out = []
+    for k in ("id", "thing", "draw"):
+        value = w.get(k)
+        if value is None or isinstance(value, str) and not value.strip():
+            out.append("%s is missing" % k)
+        elif not isinstance(value, str):
+            out.append("%s %r: use text" % (k, value))
+    name = w.get("id")
+    if isinstance(name, str) and name.strip() and (not re.fullmatch(r"[a-z0-9_]+", name) or re.search(r"_r\d+$", name)):
         out.append("id %r: use small letters, digits and _, with no _r2 at its end" % w["id"])
     kind = w.get("kind", "thing")
-    if kind not in KINDS:
+    if not isinstance(kind, str) or kind not in KINDS:
         out.append("kind %r: use one of %s" % (kind, ", ".join(KINDS)))
     if w.get("cells") is None:
         if kind not in ("ground", "icon") and not w.get("change_of"):
@@ -378,9 +385,11 @@ def deliver(root: Path, judge=None) -> dict:
             tmp.replace(book_at)
 
         ids, ready, seen = on_queue(root), [], set()
-        wishes = [(d, n, w) for d, n, w in lists()["wishes"] if last_round(d, w, ids)]
+        wishes = lists()["wishes"]
         for d, n, w in wishes:
             r = last_round(d, w, ids)
+            if not r:
+                continue
             b, at = base(d, w, r), [ids.get(j) for j in job_ids(d, w, r)]
             if b in book or b in seen or any(s in ("pending", "active") for s in at):
                 continue
@@ -403,7 +412,7 @@ def deliver(root: Path, judge=None) -> dict:
         again = {}
         for d, n, w in wishes:
             r = last_round(d, w, ids)
-            v = book.get(base(d, w, r))
+            v = book.get(base(d, w, r)) if r else None
             if v and v["verdict"] == "REDO" and r < limit:
                 again[base(d, w, r + 1)] = rows(d, w, n, r + 1, v["fix"])
         if again:
@@ -412,8 +421,12 @@ def deliver(root: Path, judge=None) -> dict:
                 print(said[-1500:], file=sys.stderr)
             ids = on_queue(root)
         for d in sorted({d for d, _, _ in wishes}):
-            ended = [(w, base(d, w, last_round(d, w, ids)), last_round(d, w, ids)) for x, _, w in wishes if x == d]
-            if all(b in book for _, b, _ in ended):
+            ended = []
+            for run, _, w in wishes:
+                if run == d:
+                    r = last_round(d, w, ids)
+                    ended.append((w, base(d, w, r), r))
+            if all(r and b in book and (book[b]["verdict"] == "PASS" or r >= limit) for _, b, r in ended):
                 new = [e for e in ended if d.name not in book[e[1]].get("sent", [])]
                 if new:
                     res["letters"].append(str(letter(root, d, new, book)))

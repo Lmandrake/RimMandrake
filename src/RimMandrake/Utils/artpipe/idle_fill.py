@@ -25,7 +25,7 @@ One tick:
      waited. The unit runs `builder_wishes.py deliver` before each tick: it judges what is drawn and sends the letters.
   6. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / OWED_UNDESCRIBED / BUILD_FAILED /
      LOCKED), the counts filed and the list used, so a briefing can tell "nothing owed" from "owed but nobody fed it".
-     Other actions: BACKOFF_429 (submit saw 429s), SUBMIT_FAILED, and a failed rebuild is not retried for
+     OWED_BUILDERS means the builders still have open drawings. Other actions: BACKOFF_429 (submit saw 429s), SUBMIT_FAILED, and a failed rebuild is not retried for
      BUILD_BACKOFF_H hours. NOTHING_OWED means all three sources are empty; OWED_UNDESCRIBED means what is left is people
      art that no driver can draw yet (the record's people.uncovered names it by folder). `builders` in the record says
      what the builders' lists hold, and names a list that is broken or has no json.
@@ -223,6 +223,8 @@ def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, buil
         action = "SUBMIT_FAILED"
     elif fed_people.get("undescribed"):
         action = "OWED_UNDESCRIBED"
+    elif (rec.get("builders") or {}).get("owed"):
+        action = "OWED_BUILDERS"
     else:
         action = "NOTHING_OWED"
     return _finish(root, rec, action, dry)

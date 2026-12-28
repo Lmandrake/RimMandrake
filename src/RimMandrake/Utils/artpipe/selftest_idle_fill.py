@@ -226,6 +226,17 @@ def main() -> int:
         check("builders' lists that cannot be read are not NOTHING_OWED", r["action"] == "SUBMIT_FAILED"
               and "no HanSolo runs" in r.get("builders_error", ""), str(r))
 
+    with tempfile.TemporaryDirectory() as t:
+        st, f = state(Path(t), pending=2), Fake(filed=0)
+
+        def builders(cap, dry):
+            return {"rc": 0, "filed": 0, "owed": 3}
+
+        IF.tick(st, low_water=3, cap=4, max_age_h=20, dry=False, build=f.build, submit=f.submit, builders=builders)
+        s = json.loads((st / "status" / "idle_fill.json").read_text())
+        check("a builder wish that does not fit remains owed",
+              s["action"] == "OWED_BUILDERS" and s["builders"]["owed"] == 3 and s["filed"] == 0, str(s))
+
     # the parsed count of the real submit's summary line (the tick reports what it filed)
     check("parse_filed reads submit's summary", IF.parse_filed(
         "x\n13 job(s) filed, 0 duplicate(s) refused, 0 row(s) refused\n") == 13)

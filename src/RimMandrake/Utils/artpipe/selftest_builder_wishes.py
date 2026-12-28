@@ -13,6 +13,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -125,12 +126,12 @@ def t_the_feeders_own_lists_come_first():
 
 
 def t_a_broken_list_stops_no_other():
-    hs, st = queue([TANK, {"id": "bell", "thing": "bell"}])
+    hs, st = queue([TANK, {"id": "bell", "thing": "bell"}, dict(TANK, id="bad_kind", kind=[])])
     world(hs.parent, "[{", run="Broken-20261201T000000Z")
     r = tick(st)
     broken = " ".join(r.get("builders", {}).get("broken", []))
     check("the good wish is filed and both faults are named", pending(st) == ["wish_inhabited_water_tank"] and "Broken-2026" in broken
-          and "bell" in broken and "draw" in broken, f"{pending(st)} {r}")
+          and "bell" in broken and "draw" in broken and "bad_kind" in broken and "kind []" in broken, f"{pending(st)} {r}")
 
 
 def t_the_cap_counts_drawings():
@@ -189,6 +190,40 @@ def t_a_letter_waits_for_the_last_drawing_of_the_run():
     finish(st, ["wish_inhabited_water_tank"])
     r = B.deliver(st, OK)
     check("judged, and no letter yet", list((hs / "runs" / RUN / "inbox").iterdir()) == [] and r["passed"] == 1, str(r))
+
+
+def t_a_letter_waits_for_an_unfiled_wish():
+    import builder_wishes as B
+    hs, st = queue([TANK, dict(TANK, id="bell")])
+    inbox = hs / "runs" / RUN / "inbox"
+    B.feed(st, 1, False)
+    finish(st)
+    r = B.deliver(st, OK)
+    check("no letter while the second wish is unfiled", not list(inbox.iterdir()) and r["passed"] == 1, str(r))
+    B.feed(st, 1, False)
+    finish(st)
+    B.deliver(st, OK)
+    files = sorted(p.name for p in inbox.glob("*/*.png"))
+    check("one letter contains both pictures", len(list(inbox.glob("*.md"))) == 1
+          and files == ["bell.png", "water_tank.png"], str(files))
+
+
+def t_a_letter_waits_when_filing_a_retry_fails():
+    import builder_wishes as B
+    hs, st = queue([TANK])
+    inbox = hs / "runs" / RUN / "inbox"
+    B.feed(st, 1, False)
+    finish(st)
+    with patch.object(B, "rounds", return_value=2):
+        with patch.object(B, "file_rows", return_value=(1, 0, "filing failed")):
+            r = B.deliver(st, NO)
+        check("a failed retry filing leaves the letter unsent", r["rc"] == 1 and not list(inbox.iterdir()), str(r))
+        r = B.deliver(st, NO)
+        check("the next delivery tries filing again", r["asked_again"] == 1 and not list(inbox.iterdir()), str(r))
+        finish(st)
+        r = B.deliver(st, OK)
+    check("the recovered retry sends the picture", len(r["letters"]) == 1
+          and len(list(inbox.glob("*/*.png"))) == 1, str(r))
 
 
 def t_no_judge_is_no_verdict():
@@ -272,6 +307,7 @@ def main() -> int:
                   t_a_list_without_its_json_is_named, t_the_feeders_own_lists_come_first, t_a_broken_list_stops_no_other,
                   t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,
                   t_a_change_keeps_the_picture_it_changes, t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
+                  t_a_letter_waits_for_an_unfiled_wish, t_a_letter_waits_when_filing_a_retry_fails,
                   t_no_judge_is_no_verdict, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
                   t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge, t_after_the_last_round_the_letter_says_refused,
                   t_a_drawing_that_failed_is_asked_for_again):
