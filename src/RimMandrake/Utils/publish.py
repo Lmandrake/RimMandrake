@@ -3812,6 +3812,19 @@ def truestore_after(top):
         print(text)
 
 
+def lore_after(top):
+    """The lore file of this machine reads the landing, beside this process (lore.after_landing; page
+    design/specs/2026-12-28-lore-database/boundary.md). Refuses nothing, waits for nothing."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lore
+        text = lore.after_landing(top)
+    except Exception as e:  # noqa: BLE001  the landing is done
+        text = "WARNING: the lore file was not refreshed (%s: %s). The landing is complete." % (type(e).__name__, e)
+    if text:
+        print(text)
+
+
 def plant_door(top):
     """A planted fault that a killed `maturation.py red-seen` left in this clone is reversed from its record before
     anything is committed, and named in one line; one that cannot be reversed, an unreadable record or a red-seen
@@ -4254,6 +4267,7 @@ def main(argv=None):
             prose_after(toplevel())
             direct_after(toplevel())
             truestore_after(toplevel())
+            lore_after(toplevel())
         return 0
     except _publish_job().JobReplaced as e:
         print(str(e), flush=True)

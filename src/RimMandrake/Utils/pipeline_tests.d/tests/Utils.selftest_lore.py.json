@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_lore.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/lore.py",
+    "src/RimMandrake/Utils/lore_index.py",
+    "src/RimMandrake/Utils/lore_find.py",
+    "src/RimMandrake/Utils/lore_meaning.py",
+    "src/RimMandrake/Utils/lore_asked.py",
+    "src/RimMandrake/Utils/lore_score.py",
+    "src/RimMandrake/Utils/lore_take.py",
+    "src/RimMandrake/Utils/lore_sources.json",
+    "src/RimMandrake/Utils/truestore_page.py",
+    "src/RimMandrake/Utils/truestore_words.py",
+    ".claude/hooks/block_trap_commands.py"
+  ]
+}

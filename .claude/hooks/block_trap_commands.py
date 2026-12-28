@@ -27,6 +27,10 @@ Refuses (exit 2, reason on stderr):
                   or of the whole home by a search that runs many threads: `grep` typed as the command word (the Claude
                   shell's ugrep, 14 threads), `ugrep`, `rg`. On 2026-12-27 two of them (one 19 minutes) held 26 threads
                   in disk wait on stevedesktop: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93%.
+  history-search  `git log -S` / `-G` (or `git grep` over `git rev-list`) in this repo or HanSolo over a folder, a design page
+                  or the whole tree. On 2026-12-28 a run read the text of every past version so for 40 minutes to learn who
+                  detonated a place, and found nothing: the answer stood on a page under another name. `./lore` finds by
+                  other names and by meaning in a second. A search on named files of code goes through: ./lore holds no code.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -60,6 +64,9 @@ ROUTE = {
                       "off /mnt drives) or -maxdepth 3 or less",
     "store-grep": "name one project or date folder under the store, or search with one thread: grep -J1 -r ... "
                   "(rg -j1 ...)",
+    "history-search": "ask ./lore <question or name> (RimMandrake and HanSolo root): what is true now, his own words, other names, in "
+                      "a second; ./lore --old searches the deleted design pages. For the history of code, name the file: "
+                      "git log -S<text> -- <file.py>",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
@@ -332,6 +339,37 @@ def store_grep(command, remote=False):
     return False
 
 
+def lore_repo(path):
+    """True when `path` lies in a clone of RimMandrake or of HanSolo. A folder that cannot be told counts as one: the hook runs
+    in sessions of these repos."""
+    while path and path != "/":
+        if os.path.exists(os.path.join(path, ".git")):
+            return any(os.path.exists(os.path.join(path, p)) for p in ("src/RimMandrake", "concepts"))
+        path = os.path.dirname(path)
+    return path is None or not path
+
+
+CODE_FILE = re.compile(r"[^*?]+\.(?:py|sh|cs|csproj|xml|js|ps1|toml|ya?ml|html|css)")
+
+
+def history_search(command, cwd=None):
+    for words in segments(command):
+        if words[:1] == ["cd"] and words[1:]:
+            cwd = folder(words[1], cwd)
+            continue
+        at, rest = git_words(words)
+        if rest[:1] not in (["log"], ["grep"]) or not lore_repo(folder(at, cwd) if at else cwd):
+            continue
+        args, _, paths = " ".join(rest).partition(" -- ")
+        if rest[0] == "grep" and "rev-list" not in command:
+            continue
+        if rest[0] == "log" and not any(re.match(r"-[SG]", w) for w in args.split()):
+            continue
+        if not paths or not all(CODE_FILE.fullmatch(p) for p in paths.split()):
+            return True
+    return False
+
+
 def problems(command, cwd=None):
     if not command or OK_MARK in command:
         return []
@@ -349,6 +387,8 @@ def problems(command, cwd=None):
         out.append("find-disk-root")
     if store_grep(command):
         out.append("store-grep")
+    if history_search(command, cwd):
+        out.append("history-search")
     return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
 
 

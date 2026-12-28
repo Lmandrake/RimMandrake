@@ -39,6 +39,7 @@ imports it.
 | `pool-hand-clone`: a `git clone` straight into a clone pool root skips the pool's cap (only `scratch_clone.py` makes a pool clone) | 4 HanSolo clones on 2026-12-24: 16 of 16 places full, 3 launches refused, pool read 17 | hook |
 | `find-disk-root`: `find /` with no `-xdev` and no `-maxdepth` of 3 or less, here or as the command of an `ssh`, walks every drive and starves the machine | 5 searches of 11 to 73 min on stevedesktop, 2026-12-23, load 44 to 90; 2 of 113 min there, 2026-12-24, one `-maxdepth 9` over ssh | hook |
 | `store-grep`: a recursive search of a whole transcript store (or the whole home) by a many-threaded search (the Claude shell's own `grep`, `ugrep`, `rg`) holds 14 threads in disk wait | 2 searches on stevedesktop, 2026-12-27, one 19 minutes: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93% | hook |
+| `history-search`: `git log -S` / `-G`, or `git grep` over `git rev-list`, in RimMandrake or HanSolo with no named file of code. `./lore` answers what it looks for | 1 run of 40 minutes on 2026-12-28 that found nothing; the answer stood on a page under another name | hook |
 | `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
 | `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |
 | `case-twin-paths`: two tracked paths differ only by case; NTFS folds them in the build stage | 2 (tool_traps.md; 1 lesson) | lint |

@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Offline tests of ./lore: one test for each promise of design/specs/2026-12-28-lore-database/boundary.md, on two small repos
+made for the test. The two models are replaced by a toy that knows a few words of one meaning, so no network and no model is
+needed; `./lore score` measures the real ones."""
+import contextlib
+import io
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lore  # noqa: E402
+import lore_asked  # noqa: E402
+import lore_find  # noqa: E402
+import lore_index as LI  # noqa: E402
+import lore_meaning as LM  # noqa: E402
+import truestore  # noqa: E402
+import truestore_page  # noqa: E402
+
+PAGE = """# The world
+
+What is true now.
+
+## Places
+
+- The Kiln was a Hutt town that the machines destroyed (2026-08-18). [STORY:3]
+- PROPOSED: the Kiln has a wall of glass. [STORY:4]
+- OPEN: who ruled the Kiln. [STORY:3]
+
+## Keys
+
+| key | file |
+|---|---|
+| STORY | `design/story.md` |
+"""
+STORY = "# The story\n\nThe Kiln is gone.\nIts wall is of glass, a wall such as builders dream of.\n"
+OLD = "# The zeppelin\n\nA zeppelin carries the clan over the glass desert.\n"
+WORDS = [
+    {"id": "a1", "at": "2026-08-01T20:00:00Z", "kind": "card", "words": "The crystals are dead stone.", "subjects": ["the_world"], "about": "the crystals are not alive",
+     "replaced_by": [{"id": "a2"}]},
+    {"id": "a2", "at": "2026-10-02T20:00:00Z", "kind": "card", "words": "They are sentient minerals.", "subjects": ["the_world"], "about": "the crystals think"}]
+SAID = [{"ev": "said", "key": "s1", "at": "2026-12-01T20:00:00Z", "words": "Nobody eats the blue fruit."}]
+NAMES = [
+    {"name": "The Kiln", "kind": "town", "names": ["The Kiln", "Glowglass Kiln"], "asked_as": ["the big Hutt town"], "what": "A dead town of the Hutts.",
+     "from": [{"page": "the_world.md", "words": "a Hutt town that the machines destroyed"}],
+     "links": [{"rel": "destroyed by", "to": "the machines", "page": "the_world.md", "words": "the machines destroyed"},
+               {"rel": "ruled by", "to": "Nobody Knows", "page": "the_world.md", "words": "words that stand nowhere"}], "not_the_same_as": []}]
+LIKE = {"shattered": "destroyed", "robots": "machines", "settlement": "town", "slug": "hutt"}
+
+
+def sense(text):
+    return {LIKE.get(w, w) for w in lore_find.words_of(text)}
+
+
+class ToyEmbedder:
+    made = 0
+
+    def __init__(self, threads=0):
+        import numpy
+        self.np = numpy
+
+    def question(self, text):
+        v = self.np.zeros(LM.DIM)
+        for w in sense(text):
+            v[zlib.crc32(w.encode()) % LM.DIM] += 1
+        return v / max(self.np.linalg.norm(v), 1e-9)
+
+    def vectors(self, texts):
+        ToyEmbedder.made += len(texts)
+        return self.np.array([self.np.clip(self.question(t) * 127 * 2.5, -127, 127) for t in texts], dtype=self.np.int8)
+
+
+class ToyPairs:
+    def __init__(self, threads=0):
+        pass
+
+    def scores(self, question, texts):
+        asked = sense(question)
+        return [-9.0 + 30.0 * len(asked & sense(t)) / len(asked) for t in texts]
+
+
+class World(unittest.TestCase):
+    """Two small repos and a lore file made from them; each test gets a new one."""
+
+    def runTest(self):
+        self.test(self)
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.rm, self.solo = os.path.join(folder.name, "rm"), os.path.join(folder.name, "solo")
+        env = {"RM_LORE_HOME": os.path.join(folder.name, "home"), "HANSOLO_HOME": self.solo, "RM_LORE_REF": "HEAD", "RM_LORE_CARD": "1"}
+        for k, v in dict(env).items():
+            self.addCleanup(os.environ.__setitem__ if k in os.environ else os.environ.pop, k, os.environ.get(k))
+            os.environ[k] = v
+        for name, new in (("Embedder", ToyEmbedder), ("Pairs", ToyPairs), ("missing", lambda: "")):
+            self.addCleanup(setattr, LM, name, getattr(LM, name))
+            setattr(LM, name, new)
+        self.started = []
+        self.addCleanup(setattr, lore, "refresh_beside", lore.refresh_beside)
+        lore.refresh_beside = lambda rm=None: self.started.append(rm)
+        self.write(self.solo, "concepts/Kiln/STATUS.md", "# Kiln\n\nThe furnace of the Kiln sings at dusk.\n")
+        self.write(self.rm, "design/zeppelin.md", OLD)
+        self.commit(self.rm, "one")
+        os.remove(os.path.join(self.rm, "design/zeppelin.md"))
+        for name, text in (("the_world.md", PAGE), ("the_world.lock.json", '{"statements": []}'), ("names/names.jsonl", self.lines(NAMES)), ("his_words/words.jsonl", self.lines(WORDS)),
+                           ("his_words/not_game.jsonl", ""), ("names/asked.jsonl", "")):
+            self.write(self.rm, "design/truestore/" + name, text)
+        self.write(self.rm, "design/story.md", STORY)
+        self.write(self.rm, LI.SAID, self.lines(SAID))
+        self.commit(self.rm, "two")
+        self.commit(self.solo, "one")
+        LI.refresh(self.rm)
+
+    @staticmethod
+    def lines(rows):
+        return "".join(json.dumps(r) + "\n" for r in rows)
+
+    @staticmethod
+    def write(repo, name, text):
+        path = os.path.join(repo, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    @staticmethod
+    def commit(repo, subject):
+        if not os.path.exists(os.path.join(repo, ".git")):
+            subprocess.run(["git", "init", "-q", repo], check=True)
+        for step in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", subject]):
+            subprocess.run(["git", "-C", repo, *step], check=True)
+
+    def ask(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = lore.main([*args, "--root", self.rm])
+        return code, re.sub(r"\n  +", " ", out.getvalue())
+
+    def part(self, text, head):
+        return text.split("\n" + lore.HEADS[head] + "\n", 1)[1].split("\n\n")[0] if "\n" + lore.HEADS[head] + "\n" in text else ""
+
+
+def t_another_name_finds_the_line(self):
+    code, by_name = self.ask("tell me of Glowglass Kiln")
+    self.assertIn("The Kiln was a Hutt town", self.part(by_name, "true"))
+    self.assertIn("Destroyed by: the machines", self.part(by_name, "things"))
+    code, by_meaning = self.ask("which slug settlement was shattered by robots")
+    self.assertEqual(code, 0, by_meaning)
+    self.assertIn("The Kiln was a Hutt town", self.part(by_meaning, "true"))
+
+
+def t_a_newer_ruling_stands_before_an_older_one(self):
+    _, out = self.ask("are the crystals dead stone")      # the words of the old ruling
+    his = self.part(out, "his")
+    self.assertLess(his.index("sentient minerals"), his.index("dead stone"))
+    self.assertIn("REPLACED on 2026-10-02 (a2", his)
+
+
+def t_three_answers_are_kept_apart(self):
+    code, out = self.ask("what did the machines destroy at the Kiln")
+    self.assertEqual((code, out[:5]), (0, "FOUND"), out)
+    code, out = self.ask("which violin does the emperor tune")
+    self.assertEqual(code, 1, out)
+    self.assertIn("AFTER A FULL LOOK", out.split("\n")[0])
+    with contextlib.ExitStack() as undo:
+        def blind(*a, **k):
+            raise LM.CouldNotLook("no model here")
+        undo.callback(setattr, LM, "Embedder", LM.Embedder)
+        LM.Embedder = blind
+        code, out = self.ask("which violin does the emperor tune")
+        self.assertEqual(code, 2, out)
+        self.assertIn("COULD NOT LOOK", out)
+        self.assertIn("no model here", out)
+        self.assertNotIn("FULL LOOK", out)
+        code, out = self.ask("tell me of Glowglass Kiln")
+        self.assertEqual(code, 0, out)
+        self.assertIn("COULD NOT LOOK: the search by meaning: no model here", out)
+
+
+def t_each_line_names_its_source(self):
+    _, out = self.ask("--more", "the Kiln wall of glass, the crystals, the furnace, the blue fruit")
+    lines = re.findall(r"^- .*$", out, re.M)
+    self.assertGreater(len(lines), 5, out)
+    for line in lines:
+        self.assertRegex(line, r"\[(\S+:\d+|[as]\d(, \S+/words\.jsonl)?)\]$")
+    self.assertIn("[design/truestore/the_world.md:7]", out)
+    self.assertIn("[~/hansolo/concepts/Kiln/STATUS.md:3]", out)
+    self.assertIn('2026-12-01: "Nobody eats the blue fruit." [s1]', out)
+
+
+def t_old_text_is_only_a_count(self):
+    _, out = self.ask("zeppelin over the desert")
+    self.assertNotIn("carries the clan", out)
+    self.assertIn("OLD: 1 pieces", out)
+    _, out = self.ask("--old", "zeppelin over the desert")
+    self.assertRegex(out, r"- OLD, deleted 20\d\d-\d\d-\d\d: The zeppelin: A zeppelin carries the clan.*design/zeppelin\.md:3\]")
+
+
+def t_a_proposal_is_never_under_what_is_true(self):
+    _, out = self.ask("--more", "who ruled the Kiln wall of glass")
+    self.assertNotRegex(self.part(out, "true"), "PROPOSED|OPEN|wall of glass|builders dream")
+    self.assertIn("PROPOSED: the Kiln has a wall of glass", self.part(out, "open"))
+    self.assertIn("builders dream", self.part(out, "design"))
+    _, out = self.ask("who ruled the Kiln")
+    self.assertIn("OPEN: who ruled the Kiln", self.part(out, "open"))
+    self.assertNotIn("who ruled the Kiln", self.part(out, "true"))
+
+
+def t_only_the_changed_parts_are_read_again(self):
+    def rows():
+        return dict(sqlite3.connect(LI.path()).execute("SELECT s.path, MIN(r.id) FROM row r JOIN src s ON s.id = r.src GROUP BY s.path"))
+    before, ToyEmbedder.made = rows(), 0
+    self.assertNotIn("read", LI.refresh(self.rm))
+    self.write(self.rm, "design/story.md", STORY + "\n## The end\n\nA comet comes.\n")
+    self.commit(self.rm, "three")
+    LI.refresh(self.rm)
+    now = rows()
+    self.assertEqual({p for p in now if now[p] != before.get(p)}, {"design/story.md"})
+    self.assertEqual(ToyEmbedder.made, 1)       # the comet; the texts that stood there keep their vectors
+    self.assertIn("A comet comes", self.ask("when does the comet come")[1])
+
+
+def t_a_question_never_waits_for_a_refresh(self):
+    self.write(self.rm, "design/story.md", STORY + "\n## The end\n\nA comet comes.\n")
+    old = LI.tip(self.rm)
+    self.commit(self.rm, "three")
+    hold = sqlite3.connect(LI.path(), timeout=1)        # a refresh at work holds the file for writing
+    hold.execute("BEGIN IMMEDIATE")
+    hold.execute("DELETE FROM row")
+    _, out = self.ask("tell me of Glowglass Kiln")
+    hold.rollback()
+    hold.close()
+    self.assertIn("lore of %s" % old[:11], out)
+    self.assertIn("a Hutt town", out)
+    self.assertEqual(self.started, [self.rm])
+    self.assertIn("A comet comes", self.ask("--fresh", "when does the comet come")[1])
+
+
+def t_a_landing_starts_the_refresh(self):
+    self.assertEqual((lore.after_landing(self.rm), self.started), ("", []))         # nothing landed since
+    self.write(self.rm, "design/story.md", STORY + "\nMore.\n")
+    self.commit(self.rm, "three")
+    self.assertEqual((lore.after_landing(self.rm), self.started), ("", [self.rm]))
+    self.assertEqual((lore.after_landing(self.solo), self.started), ("", [self.rm]))    # a repo that never made the file
+    with open(os.path.join(HERE, "publish.py"), encoding="utf-8") as fh:
+        self.assertIn("            lore_after(toplevel())\n", fh.read())
+
+
+def t_a_brief_names_the_command(self):
+    self.assertIn("`./lore <question or name>`", truestore.brief_text("RIMMANDRAKE_WRITE_JAWA_GREETINGS_FOR_THE_CREW"))
+
+
+def t_a_broken_refresh_leaves_the_old_file(self):
+    self.write(self.rm, "design/truestore/names/names.jsonl", "{not json\n")
+    self.commit(self.rm, "three")
+    with self.assertRaises(ValueError):
+        LI.refresh(self.rm)
+    _, out = self.ask("tell me of Glowglass Kiln")
+    self.assertIn("Destroyed by: the machines", out)
+    self.assertRegex(out, "THE LAST REFRESH BROKE.*JSONDecodeError")
+    self.write(self.rm, "design/truestore/names/names.jsonl", self.lines(NAMES))
+    self.commit(self.rm, "four")
+    LI.refresh(self.rm)
+    self.assertNotIn("BROKE", self.ask("tell me of Glowglass Kiln")[1])
+
+
+def t_a_names_row_that_rests_on_nothing_is_told(self):
+    code, out = self.ask("status")
+    self.assertEqual(code, 1, out)
+    self.assertIn('NAME ROW RESTS ON NOTHING: The Kiln: no page and no text of his holds "words that stand nowhere"', out)
+    self.assertNotIn("Nobody Knows", self.ask("tell me of Glowglass Kiln")[1])
+
+
+def t_an_open_line_needs_its_questions(self):
+    page = os.path.join(self.rm, "design/truestore/the_world.md")
+
+    def tool(verb):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            return truestore_page.main([verb, page, "--root", self.rm]), out.getvalue()
+    code, out = tool("pin")
+    self.assertNotEqual(code, 0, out)
+    self.assertIn("REPAIR: ./lore asked the_world.md:9", out)
+    code, out = self.ask("asked", "the_world.md:9", "who ruled the Kiln", "the ruler of the Kiln", "who ruled that Kiln town")
+    self.assertEqual(code, 1, out)
+    self.assertIn("use the same words", out)
+    code, out = self.ask("asked", "the_world.md:9", "who ruled the Kiln", "which boss led the Hutt settlement", "names of dead Hutt lords")
+    self.assertEqual(code, 0, out)
+    self.assertEqual(lore_asked.records(self.rm)["OPEN: who ruled the Kiln."]["asked"][2], "names of dead Hutt lords")
+    self.assertEqual(tool("pin")[0], 0, tool("pin")[1])
+    self.assertEqual(tool("check")[0], 0)
+    self.write(self.rm, "design/truestore/the_world.md", PAGE.replace("who ruled the Kiln.", "how the Kiln was lit."))
+    code, out = tool("check")
+    self.assertNotEqual(code, 0)
+    self.assertIn("./lore was not asked", out)
+
+
+def t_a_search_through_git_history_is_sent_to_lore(self):
+    hook = os.path.join(LI.REPO, ".claude", "hooks", "block_trap_commands.py")
+
+    def run(command):
+        r = subprocess.run([sys.executable, hook], input=json.dumps({"tool_name": "Bash", "tool_input": {"command": command}, "cwd": self.rm}), capture_output=True, text=True)
+        return r.returncode, r.stderr
+    self.write(self.rm, "src/RimMandrake/x.py", "")
+    code, told = run("git log -S'Anvil' --oneline")
+    self.assertEqual(code, 2)
+    self.assertIn("./lore", told)
+    self.assertEqual(run("git log -G Kiln -- design/")[0], 2)
+    self.assertEqual(run("git log -S'def main' -- src/RimMandrake/x.py")[0], 0)
+    self.assertEqual(run("git log --oneline -5 -- design/")[0], 0)
+
+
+def main():
+    suite = unittest.TestSuite()
+    for test in (t_another_name_finds_the_line,
+                 t_a_newer_ruling_stands_before_an_older_one,
+                 t_three_answers_are_kept_apart,
+                 t_each_line_names_its_source,
+                 t_old_text_is_only_a_count,
+                 t_a_proposal_is_never_under_what_is_true,
+                 t_only_the_changed_parts_are_read_again,
+                 t_a_question_never_waits_for_a_refresh,
+                 t_a_landing_starts_the_refresh,
+                 t_a_brief_names_the_command,
+                 t_a_broken_refresh_leaves_the_old_file,
+                 t_a_names_row_that_rests_on_nothing_is_told,
+                 t_an_open_line_needs_its_questions,
+                 t_a_search_through_git_history_is_sent_to_lore):
+        world = World()
+        world.test = test
+        suite.addTest(world)
+    done = unittest.TextTestRunner().run(suite)
+    print("%s: %d tests" % ("PASS" if done.wasSuccessful() else "FAIL", done.testsRun))
+    return 0 if done.wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

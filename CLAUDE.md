@@ -56,6 +56,11 @@ These rules apply in every session, whatever the work.
 
 - Keep a mod's open work in its mod folder, all other owed work in the rimflow ledger (the Conductor starts the run that works it), and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list.
 
+### Ask `./lore` for a fact of the world
+
+- Run `./lore <question or name>` for any fact of the game's world before you open a design page, and never search git history for lore. Enforced by: `.claude/hooks/block_trap_commands.py` (`history-search`).
+- Before you write that a thing is OPEN or that nobody has said it, ask `./lore` in three ways (`./lore asked <page>:<line> ...`). Enforced by: `src/RimMandrake/Utils/truestore_page.py` on the Truestore pages.
+
 ### Old work is filtered before any process takes it
 
 - Verify old tickets and polish lines against current code before acting; drop stale work only with proof. Full text: `design/RimMandrake/standing_rulings.md` §Old work is filtered before any process takes it.
@@ -178,6 +183,8 @@ python3 src/RimMandrake/Utils/picture_judge.py "q" -i <png>...  judge pictures: 
 ./pipe show|why|log|off|on|stop|void|settings ...  the switches, holds and settings of every run, in one line (control.py; standing_rulings.md §One control store and pipe)
 ./sound help                                        the sound roster: every needed SoundDef, its candidate samples, the
                                                     locked official one, publish into the mods (design/specs/2026-12-19-sound-roster/)
+./lore <question or name>                           what is true now about the world of the game, his own words, other names, what is
+                                                    open; finds by other names and by meaning (design/specs/2026-12-28-lore-database/)
 python3 src/RimMandrake/Utils/truestore.py count     the Truestore (design/truestore/): facts workers did not find, page repairs;
                                                     `pages "<title>"` names the pages that a job gets
 ./old-designs find <word> | show <path>              a design page that left the live tree (git tag old-designs): history, never

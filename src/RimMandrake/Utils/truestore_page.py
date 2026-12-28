@@ -25,7 +25,9 @@ Promises, each with its test in selftest_truestore_page.py:
     a repo that cannot give the tag is exit 2; `retire` refuses a file when a cited text is not the text at the tag;
   * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike;
   * on a page that holds the line HIS_WORDS_ONLY, a statement that does not start PROPOSED, DELEGATED, BUILT or OPEN is
-    red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words).
+    red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words);
+  * a line that says OPEN is red, and its pin is refused, until ./lore was asked for it in three ways (lore_asked.py; the
+    test is in selftest_lore.py).
 
 What it cannot see: a quotation that is not his, and a new ruling written somewhere the page does not cite. It compares
 text; it does not judge whether the statement follows from the text.
@@ -37,6 +39,9 @@ import os
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lore_asked  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 PAGES = "design/truestore"
@@ -234,10 +239,13 @@ def pinned_sources(page):
 def pin(page, root=REPO):
     keys, statements = parse(page)
     held = pinned_sources(page)
-    cache, out = {}, []
+    cache, out, asked = {}, [], lore_asked.records(root)
     for number, text, pointers in statements:
         if not pointers:
             raise CouldNotLook("page line %d cites nothing: %s" % (number, text))
+        why = lore_asked.fault(text, page, number, asked)
+        if why:
+            raise CouldNotLook("page line %d %s: %s" % (number, why, text))
         resolved = []
         for pointer in pointers:
             try:
@@ -321,13 +329,16 @@ def findings(page, root=REPO, read=None):
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise CouldNotLook("the lock cannot be read (%s); pin the page after you read it: truestore_page.py pin %s"
                            % (error, page)) from error
-    cache, reds, notes, count = {}, [], [], 0
+    cache, reds, notes, count, asked = {}, [], [], 0, lore_asked.records(root)
     his_words_only = HIS_WORDS_ONLY in "\n".join(read_lines(page))
     for number, text, pointers in statements:
         where = "page line %d" % number
         if not pointers:
             reds.append({"text": "%s cites nothing: %s" % (where, text)})
             continue
+        why = lore_asked.fault(text, page, number, asked)
+        if why:
+            reds.append({"text": "%s %s: %s" % (where, why, text)})
         if text not in locked:
             reds.append({"text": "%s was added or reworded since the pin: %s" % (where, text)})
             continue

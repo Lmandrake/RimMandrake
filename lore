@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# lore — one question about the world of the game: what is true now, his own words, other names (src/RimMandrake/Utils/lore.py)
+here="$(dirname "$(readlink -f "$0")")/src/RimMandrake/Utils/lore.py"
+py="${RM_LORE_HOME:-$HOME/rm/lore}/venv/bin/python"
+[ -x "$py" ] || py=python3
+exec "$py" "$here" "$@"

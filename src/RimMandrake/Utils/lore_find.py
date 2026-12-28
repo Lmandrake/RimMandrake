@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""lore_find.py: the three searches of ./lore (by exact word, by the names of a thing, by meaning) and their join.
+
+`find(question)` gives the lines that stand closest to the question, in parts: what is true now, his own words, the named things,
+the planet and the game, what is proposed or open, and how much old text there is. A search that could not look is named in
+`blind`, so that nobody reads "nothing found" where nobody looked. Page: design/specs/2026-12-28-lore-database/boundary.md.
+"""
+import collections
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import lore_index as LI  # noqa: E402
+import lore_meaning as LM  # noqa: E402
+
+SMALL = set("""a about all an and any are as at be been but by can could did do does ever for from had has have he her his how i if in
+into is it its me much many my no not of on one or our out so some still than that the their them then there they this to us was we were what when
+where which who whom whose why will with would you your something anything someone happens happen called name names""".split())
+CLOSE = 5.0         # above this score a line surely speaks of the question: FOUND (page, MEASURED)
+LENDS = -2.0        # above this score a named thing brings the lines that it rests on into the answer
+WEIGHT = 20.0       # what the likeness by meaning adds to the score of the pair
+OPEN_MARKS = ("PROPOSED", "OPEN")
+PARTS = ("true", "his", "things", "planet", "open", "design")
+
+
+class Row(dict):
+    __getattr__ = dict.get
+
+
+def words_of(text):
+    got = re.findall(r"[a-z0-9]+", text.casefold().replace("'s", "").replace("’s", ""))
+    return [w for w in dict.fromkeys(got) if w not in SMALL and len(w) > 1] or [w for w in dict.fromkeys(got)]
+
+
+def _match(words):
+    return " OR ".join('"%s"' % w for w in words)
+
+
+def by_word(db, words, kinds, most, marks=None):
+    """-> [row id], the best first, by the words of the question alone (BM25)."""
+    if not words:
+        return []
+    where = "" if marks is None else " AND r.mark %s (%s)" % ("IN" if marks else "NOT IN", ",".join("'%s'" % m for m in OPEN_MARKS))
+    return [i for (i,) in db.execute(
+        "SELECT r.id FROM fts JOIN row r ON r.id = fts.rowid WHERE fts MATCH ? AND r.kind IN (%s)%s ORDER BY bm25(fts, 1.5, 1.0, 1.5) LIMIT ?" % (
+            ",".join("?" * len(kinds)), where), (_match(words), *kinds, most))]
+
+
+def _named(text):
+    """-> the form in which a name is compared: small letters, no article, no plural."""
+    got = re.findall(r"[a-z0-9]+", text.casefold().replace("'", "").replace("’", ""))
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in got if w != "the")
+
+
+def _plain_word(db, name):
+    """-> True for a name of one common word in small letters (the key, the tower): it names a thing only on its own page."""
+    word = re.sub(r"^(the|a|an) ", "", name.strip(), flags=re.I)
+    return re.fullmatch(r"[a-z]+", word) and db.execute("SELECT COUNT(*) FROM (SELECT 1 FROM fts WHERE fts MATCH ? LIMIT 400)", ('"%s"' % word,)).fetchone()[0] == 400
+
+
+def by_name(db, question):
+    """-> {id of a named thing: the name of it that stands in the question}; a name inside a longer one that stands there does not count."""
+    asked, got = " %s " % _named(question), {}
+    for i, more in db.execute("SELECT id, more FROM row WHERE kind = 'name'"):
+        for name in json.loads(more)["names"]:
+            form = _named(name)
+            if len(form) > 2 and form not in SMALL and " %s " % form in asked and len(form) > len(got.get(i, "")) and not _plain_word(db, name):
+                got[i] = form
+    return {i: n for i, n in got.items() if not any(n != other and " %s " % n in " %s " % other for other in got.values())}
+
+
+class Meaning:
+    """The packs of vectors, read once."""
+
+    def __init__(self, db):
+        self.model = LM.Embedder()
+        import numpy as np
+        self.np, self.packs = np, {}
+        for part, ids, v in db.execute("SELECT part, ids, v FROM pack"):
+            ids = np.frombuffer(ids, dtype=np.int64)
+            self.packs[part] = (ids, np.frombuffer(v, dtype=np.int8).reshape(len(ids), LM.DIM))
+        if "near" not in self.packs:
+            raise LM.CouldNotLook("the vectors are not made yet (./lore refresh makes them)")
+
+    def near(self, question, part, most):
+        """-> [(row id, likeness)] of the nearest texts of a pack."""
+        if part not in self.packs:
+            return []
+        np, (ids, v) = self.np, self.packs[part]
+        q = self.model.question(question).astype(np.float32)
+        like = np.concatenate([v[at:at + 20000].astype(np.float32) @ q for at in range(0, len(v), 20000)] or [np.zeros(0)]) / (127 * 2.5)
+        top = np.argpartition(-like, min(most, len(like) - 1))[:most] if len(like) else []
+        return sorted(((int(ids[i]), float(like[i])) for i in top), key=lambda x: -x[1])
+
+
+def _load(db, ids):
+    out = {}
+    ids = [int(i) for i in ids]
+    for at in range(0, len(ids), 500):
+        for i, kind, mark, at_, who, head, text, more, line, repo, name in db.execute(
+                "SELECT r.id, r.kind, r.mark, r.at, r.who, r.head, r.text, r.more, r.line, s.repo, s.path FROM row r JOIN src s ON s.id = r.src "
+                "WHERE r.id IN (%s)" % ",".join(map(str, ids[at:at + 500]))):
+            out[i] = Row(id=i, kind=kind, mark=mark, at=at_, who=who, head=head, text=text, more=json.loads(more) if more else {},
+                         line=line, repo=repo, path=name)
+    return out
+
+
+def _part(row):
+    if row.kind == "truth":
+        return "open" if row.mark in OPEN_MARKS else "true"
+    return {"his": "his", "name": "things", "planet": "planet", "game": "planet", "design": "design"}[row.kind]
+
+
+def _join(lists, most):
+    """-> the ids of several rankings, the best first: a line that stands high in more than one comes first."""
+    score = collections.Counter()
+    for ranked in lists:
+        for at, i in enumerate(ranked):
+            score[i] += 1.0 / (20 + at)
+    return [i for i, _ in score.most_common(most)]
+
+
+def rests_on(db, thing):
+    """-> the ids of the lines that a named thing rests on, and of the lines that its links rest on."""
+    out = []
+    for at in thing.more["rests"] + [k["at"] for k in thing.more["links"]]:
+        if at.get("id"):
+            got = db.execute("SELECT id FROM row WHERE who = ? AND kind = 'his'", (at["id"],)).fetchall()
+        else:
+            got = db.execute("SELECT r.id FROM row r JOIN src s ON s.id = r.src WHERE s.path = ? AND s.kind = 'truth' AND r.line = ?",
+                             ("%s/%s" % (LI.PAGES, at["page"]), at["line"])).fetchall()
+        out += [i for (i,) in got if i not in out]
+    return out
+
+
+TAKE = {"true": 30, "his": 30, "things": 10, "planet": 10, "open": 12, "design": 14}
+
+
+def find(question, db=None, meaning=None, pairs=None, words_only=False):
+    """-> {"parts": {part: [Row]}, "old": count, "blind": [why], "meta": dict}. words_only: the plain word search, to compare."""
+    db = db or LI.open_file()
+    m, blind = LI.meta(db), []
+    words = words_of(question)
+    kinds = {"true": (("truth",), ()), "his": (("his",), None), "things": (("name",), None), "planet": (("planet", "game"), None),
+             "open": (("truth",), OPEN_MARKS), "design": (("design",), None)}
+    ranked = {p: [by_word(db, words, k, TAKE[p], marks)] for p, (k, marks) in kinds.items()}
+    old = db.execute("SELECT COUNT(*) FROM fts JOIN row r ON r.id = fts.rowid WHERE fts MATCH ? AND r.kind = 'old'",
+                     (" AND ".join('"%s"' % w for w in words),)).fetchone()[0] if words else 0
+    if words_only:
+        got = _load(db, {i for lists in ranked.values() for i in lists[0]})
+        return {"parts": {p: [got[i] for i in ranked[p][0]] for p in PARTS}, "old": old, "blind": [], "meta": m}
+    if m.get("no_solo"):
+        blind.append(m["no_solo"])
+    exact = by_name(db, question)
+    ranked["things"].insert(0, list(exact))
+    asks = [question]
+    for i, thing in _load(db, exact).items():       # the same question with the thing's first name in it
+        if _named(thing.who) != exact[i]:
+            asks.append("%s (%s)" % (question, thing.who))
+    if len(asks) > 1:
+        for p, (k, marks) in kinds.items():
+            ranked[p].append(by_word(db, words_of(asks[-1]), k, TAKE[p], marks))
+    try:
+        meaning = meaning or Meaning(db)
+        near = meaning.near(asks[-1], "near", 160)
+        like = dict(near)
+        got = _load(db, [i for i, _ in near])
+        by_part = collections.defaultdict(list)
+        for i, _ in near:
+            if i in got:        # a text that stands twice has one vector, and a landing can take its row away
+                by_part[_part(got[i])].append(i)
+        for p, ids in by_part.items():
+            ranked[p].append(ids[:TAKE[p]])
+        if "design" not in meaning.packs:
+            blind.append("the design pages by meaning: the first reading of them is still at work")
+        ranked["design"].append([i for i, _ in meaning.near(question, "design", TAKE["design"])])
+        pairs = pairs or LM.Pairs()
+    except LM.CouldNotLook as e:
+        blind.append("the search by meaning: %s" % e)
+        pairs = None
+    things = _load(db, _join(ranked["things"], TAKE["things"]))
+    told = dict(zip(things, pairs.scores(question, [LI.embed_text("name", t.head, t.text, json.dumps(t.more)) for t in things.values()]))) if pairs else {}
+    lent = {}                   # a line that a named thing rests on answers a question that names the thing
+    for i, thing in things.items():
+        worth = told.get(i, 0.0)
+        if i in exact or worth > LENDS:
+            for at, row in enumerate(rests_on(db, thing)):
+                lent[row] = max(lent.get(row, -99.0), worth - 0.5 - 0.3 * at)
+    rows = _load(db, set(lent) | {i for p in PARTS if p != "things" for i in _join(ranked[p], TAKE[p])})
+    if pairs:
+        ids = list(rows)
+        texts = ["%s. %s" % (rows[i].head, rows[i].text) for i in ids]
+        told.update({i: max(s) + WEIGHT * (like.get(i, 0.55) - 0.55) for i, *s in zip(ids, *(pairs.scores(q, texts) for q in dict.fromkeys((question, asks[-1]))))})
+    out = collections.defaultdict(list)
+    for p in PARTS:
+        order = _join(ranked[p], 999)
+        for i, row in (things if p == "things" else rows).items():
+            if _part(row) == p:
+                base = told.get(i, -5.0) if pairs else -order.index(i) if i in order else -20.0
+                row["score"] = max(base, lent.get(i, -99.0)) + (2.0 if i in exact else 0.0)
+                out[p].append(row)
+        out[p].sort(key=lambda r: -r["score"])
+    out["his"] = _whole(db, out["his"])
+    out["design"] = _once(out["design"])
+    return {"parts": out, "old": old, "blind": blind, "meta": m}
+
+
+def _whole(db, rows):
+    """-> the best piece of each of his texts. The words that replaced a text stand before it, found or not."""
+    best = {}
+    for r in rows:
+        best.setdefault(r.who, r)
+    out = []
+
+    def put(r):
+        if r in out:
+            return
+        for new in r.more.get("replaced") or []:
+            newer = best.get(new["id"])
+            if newer is None:
+                newer = next(iter(_load(db, [i for (i,) in db.execute("SELECT id FROM row WHERE who = ? AND kind = 'his' ORDER BY line LIMIT 1", (new["id"],))]).values()), None)
+                if newer:
+                    newer["score"] = best.setdefault(new["id"], newer).setdefault("score", r["score"])
+            if newer and r.who not in [n["id"] for n in newer.more.get("replaced") or []]:
+                newer["score"] = max(newer["score"], r["score"])
+                put(newer)
+        out.append(r)
+    for r in list(best.values()):
+        put(r)
+    return out
+
+
+def _once(rows):
+    out, seen = [], set()
+    for r in rows:
+        if r.text not in seen:
+            seen.add(r.text)
+            out.append(r)
+    return out
+
+
+def verdict(got):
+    """-> FOUND, NOTHING or BLIND."""
+    best = max([r["score"] for p in ("true", "his", "things", "open") for r in got["parts"][p][:1]] or [-99.0])
+    if any(w.startswith("the search by meaning") for w in got["blind"]):
+        return "FOUND" if any(got["parts"][p] for p in ("true", "his", "things", "open")) else "BLIND"
+    if best > CLOSE:
+        return "FOUND"
+    return "BLIND" if got["blind"] else "NOTHING"

@@ -4,6 +4,8 @@ The Truestore is the kept, correct reference pages of this game: when the truth 
 
 Start here. Each page is short, says only what is true in the game, and cites the line it rests on. Read the page for your subject before you search the old design files; open an old file only when the page does not answer.
 
+To find a fact, ask `./lore <question or name>` at the root of the repository. It searches these pages, his own words and the design pages at once, finds a thing by its other names and by meaning, and prints what is true now first, each line with its source. The names and links of the things stand in `names/names.jsonl`.
+
 How to read a page:
 
 - A statement marked **RULED** rests on the user's own words or on a shipped fact. A statement marked **PROPOSED** is a design that he has not approved: build nothing on it as if it were settled.

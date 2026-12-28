@@ -140,8 +140,11 @@ def brief_text(item, title="", brief="", root=REPO):
             "your work touches:\n%s\n"
             "A page says what is true in the game now, and names the line that each statement rests on. A statement marked\n"
             "PROPOSED is not approved: do not build on it as settled. An old design page has left the live tree\n"
-            "(`./old-designs find|show`): take no fact from it that a page does not hold. In your result, write one line for\n"
-            "each fact that you needed and did not find on a page:\n"
+            "(`./old-designs find|show`): take no fact from it that a page does not hold. For any other question about the\n"
+            "world, run `./lore <question or name>` at the root of this repo: it finds a thing by its other names and by meaning,\n"
+            "and prints what is true now and his own words. Never search git history for lore, and never write that nobody has\n"
+            "said a thing before `./lore` was asked in three ways. In your result, write one line for each fact that you\n"
+            "needed and did not find on a page:\n"
             "`TRUESTORE PAGE: <page> | NOT THERE: <the fact>`. For a page that held all you needed, write\n"
             "`TRUESTORE PAGE: <page> | NOT THERE: nothing`.\n") % (
                 HEAD, "\n".join("%d. `%s`%s" % (i, p, _red_words(root, p)) for i, p in enumerate(pages, 1))) + his

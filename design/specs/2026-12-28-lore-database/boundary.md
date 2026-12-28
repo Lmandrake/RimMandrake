@@ -1,0 +1,104 @@
+# BOUNDARY: the lore database (`./lore`), Design Version 0.1.0
+
+One command answers a question about the world of the game: what is true now, the user's own words, the other names of the
+thing, what is only proposed or open, and how much old text there is. Line
+`RIMMANDRAKE_BUILD_THE_LORE_DATABASE_ONE_COMMAND_THAT_FINDS`.
+
+Why: on 2026-12-28 a run asked who detonated the Anvil. It searched the text of every past version in git for 40 minutes and
+found nothing. The answer stood in the Truestore under the name of the Kiln. A search by word cannot find a thing under
+another name.
+
+Code: in `src/RimMandrake/Utils/`, `lore.py` (the command and what it prints), `lore_index.py` (the sources, and the SQLite
+file that is made from them), `lore_find.py` (the three searches and their join), `lore_meaning.py` (the two small models and
+the machine's own Python for them), `lore_asked.py` (the questions behind an OPEN line, and the guard of git history).
+`lore` at the root of this repo and of `~/hansolo` starts it. Tests: `src/RimMandrake/Utils/selftest_lore.py`.
+
+    ./lore who blew up the big Hutt town     the answer, with the source of each line
+    ./lore --old <question>                  the old text too: design pages that were deleted
+    ./lore --more | --json <question>        more lines; the same as data
+    ./lore refresh [--full]                  read the changed sources now (a landing and a question start it by themselves)
+    ./lore setup                             the models and the Python of this machine
+    ./lore asked <page>:<line> "q" "q" "q"   ask three questions for a line marked OPEN, and record that they were asked
+    ./lore score [mine|fresh]        the test questions: plain word search beside this search
+    ./lore take world <folder> | take game   the names on the planet, and our things in the game, into git
+    ./lore status                            what the file holds, from which commit, and what could not be read
+
+## Where things stand
+
+- The truth is written in git, and nowhere else. The SQLite file is made from git by a program, one for each machine, at
+  `~/rm/lore/lore.sqlite` (`RM_LORE_HOME`); nobody edits it.
+- `design/truestore/names/names.jsonl`: one row for each named thing: its kind, its names, how a person may ask for it, what it
+  is, its links, and the exact words that each rests on. Written by agents, checked by `./lore refresh`.
+- `design/truestore/names/planet.jsonl`, `game.jsonl`: written by `./lore take`, never by hand.
+- `design/truestore/names/asked.jsonl`: the questions behind each OPEN line. `questions.jsonl`: the 60 test questions.
+- `src/RimMandrake/Utils/lore_sources.json`: which folders are read as design pages, and which are not lore.
+
+## ACCEPTS
+
+- **a-clone-of-this-repo.** The sources are read at `origin/main` as this clone last fetched it, and `~/hansolo` at its
+  `origin/main` (`HANSOLO_HOME`). A file that is not landed is not read.
+- **a-question-or-a-name-in-english.**
+
+## DOES NOT SURVIVE (not promised)
+
+- **a-judgement.** The command finds lines. It does not reason, and it does not say that a line answers the question. FOUND
+  means that a line close to the question stands in the lore; the reader reads it.
+- **an-engineering-page.** The folders under `not_lore` in `lore_sources.json` (specs of tools, test walks, audits) are not read.
+- **a-machine-with-no-network-at-its-first-use.** The models come from the network once. Until then the search by meaning says
+  that it could not look, and the words and the names still answer.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **another-name-finds-the-line.** A question that uses none of the page's own words for the thing finds the line through the
+  names table or by meaning.
+- **a-newer-ruling-stands-before-an-older-one.** Words of his that were replaced say so and name what replaced them, and they stand
+  after those that hold.
+- **three-answers-are-kept-apart.** The first line says FOUND, NOTHING THAT SURELY ANSWERS IT, AFTER A FULL LOOK (the nearest
+  lines still follow), or COULD NOT LOOK with the cause. When one of the three searches could not look, the answer never says "after a full look". Exit 0, 1 and 2.
+- **each-line-names-its-source.** File and line, or the id and date of his words.
+- **old-text-is-only-a-count.** Deleted design text never stands among the answers; `--old` prints it, marked OLD.
+- **a-proposal-is-never-under-what-is-true.** PROPOSED and OPEN lines, and design pages, stand in their own part.
+- **only-the-changed-parts-are-read-again.** A refresh after a landing reads the files whose content changed and embeds the
+  texts that are new, on 2 threads at the lowest priority. A refresh with no change writes nothing. Only the first build of a
+  machine is a big batch; it goes to the graphics card when that has room.
+- **a-question-never-waits-for-a-refresh.** A question is answered while a refresh writes the file. When a landing moved origin/main, the answer comes from the file as it is, says from
+  which commit, and starts the refresh beside it. `--fresh` waits.
+- **a-landing-starts-the-refresh.** `./publish` starts it after a landing and does not wait. A repo that did not make the file, as
+  a test makes one, starts nothing.
+- **a-brief-names-the-command.** The Truestore section of a brief sends the run to `./lore` for every other question of the world.
+- **a-broken-refresh-leaves-the-old-file.** A refresh that fails changes nothing, and the next answer says the cause.
+- **a-names-row-that-rests-on-nothing-is-told.** A row whose words no longer stand in their source is named by `./lore status`, and its links are
+  not printed.
+- **an-open-line-needs-its-questions.** `truestore_page.py` holds a line marked OPEN red until three questions with different
+  words were asked for it with `./lore asked`, and gives that command.
+- **a-search-through-git-history-is-sent-to-lore.** `git log -S` or `-G` over a folder or the whole of these two repos is refused,
+  and the refusal names `./lore`. The same search on named files of code goes through: `./lore` holds no code.
+
+## LIMITS
+
+- `REFRESH_S` 3600: ends a refresh that hangs, which would hold the lock for good; the longest full build is on this page under
+  MEASURED.
+
+## MEASURED
+
+On Archmagi, 2026-12-28, with `./lore score` (a right line is printed; the questions were written before the search was tuned,
+and the 30 of `fresh` were scored once, after the tuning on `mine`):
+
+| kind of question | of | grep | plain word search | `./lore` |
+|---|---|---|---|---|
+| the thing under another name | 20 | 1 | 8 | 16 |
+| plain | 20 | 15 | 20 | 20 |
+| a newer ruling over an older one | 10 | 6 | 9 | 9 |
+| nobody has said | 10 | 9 | 1 | 8 |
+| all | 60 | 31 | 38 | 53 |
+| of these the 30 `fresh` | 30 | 13 | 20 | 25 |
+
+"grep" is the set of lines that hold every word of the question. It passes "nobody has said" because it finds nothing for most
+questions.
+
+- One question as a whole command: 2.0 to 2.8 s warm and 2.8 s cold, with 11 to 17 other processes at work on the machine; most
+  of it is the pair model on 3 threads. The search inside one process: 1.1 s in the middle, 2.6 s at most.
+- The first full build: 23 s for the words of all sources, then about 60 s for 51,350 texts on the graphics card. A refresh
+  after 26 changed sources and 7,030 new texts: 7 s.
+- The level of FOUND (`CLOSE`, 5.0): on `mine`, each plain question scored 6.4 or more and each "nobody has said" 4.5 or less.
+  Questions with another name for the thing score from -5 to 13, so NOTHING THAT SURELY ANSWERS still prints the nearest lines.

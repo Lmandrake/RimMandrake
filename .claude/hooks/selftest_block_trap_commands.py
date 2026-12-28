@@ -20,12 +20,18 @@ ROUTES = {
     "find-disk-root": "-xdev",
     "pool-hand-clone": "~/rm/scratch/",
     "store-grep": "-J1",
+    "history-search": "./lore",
 }
 # The pool root under this machine's home, handed to the hook as RM_POOL_ROOT (scratch_clone.pool_root reads it): the
 # test's ~ and $HOME then name the pool on every machine, not only where the home is /home/mandrake.
 POOL = os.path.join(os.path.expanduser("~"), "rm", "runs", "clones")
 
 RED = [
+    ("history-search", "git log -S'Anvil' --oneline"),
+    ("history-search", "git log --all -G \"detonat\" -- design/ | head"),
+    ("history-search", "cd ~/hansolo && git log -SKiln -- concepts/Factions/WORDS.md"),
+    ("history-search", "timeout 600 git log --oneline -S Kiln -- 'design/*.md' src/x.py"),
+    ("history-search", "git grep -l Kiln $(git rev-list --all)"),
     ("wslenv-missing", "RM_GAME_INSTANCE=b python.exe cli.py; echo WSLENV=RM_GAME_INSTANCE"),
     ("wslenv-missing", 'A=1 python.exe -c "import sys"; echo WSLENV=A'),
     ("wslenv-missing", "export WSLENV=A; WSLENV=B A=1 python.exe cli.py"),
