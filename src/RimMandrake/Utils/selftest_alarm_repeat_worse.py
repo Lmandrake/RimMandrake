@@ -40,7 +40,7 @@ RULES = OW.load_rules()
 RULES["targets"].append({"key": "accounts.*.runway", "op": "<", "value": 1.0, "alarm": True, "worse": {"factor": 2},
                          "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"]})
 PIN_TARGETS = {"seats.distressed": {"value": 0},
-               "steve.unowned_stall_min": {"value": 30, "worse": {"factor": 2}},
+               "steve.seats_absent_min": {"value": 30, "worse": {"factor": 2}},
                "disk.root_free_gb": {"value": 210, "worse": {"add": 50}}}
 for _t in RULES["targets"]:
     if _t.get("key") in PIN_TARGETS:
@@ -79,7 +79,7 @@ class Bench:
 
 
 def test_step_on_a_rising_alarm():
-    b = Bench("STEVE_STALL:steve.unowned_stall_min")
+    b = Bench("STEVE_SEATS:steve.seats_absent_min")
     cur = b.read(M(45))
     ok(cur["state"] == "OPEN" and len(b.sent) == 1 and not b.sent[0].get("note_only"), "45 min crosses 30: filed once")
     ok(cur["told"]["v"] == 45, "the filing's reading is what later steps measure from")
@@ -144,7 +144,7 @@ def test_ranges_class_is_read():
     """The other severity road: a metric the ranges block classes, stamped as run() stamps it."""
     pt = M(45)
     pt["class"] = "distressed"
-    b = Bench("STEVE_STALL:steve.unowned_stall_min")
+    b = Bench("STEVE_SEATS:steve.seats_absent_min")
     b.read(pt)
     b.sent = []
     pt = M(46)
@@ -155,7 +155,7 @@ def test_ranges_class_is_read():
 
 
 def test_failed_delivery_retries():
-    b = Bench("STEVE_STALL:steve.unowned_stall_min")
+    b = Bench("STEVE_SEATS:steve.seats_absent_min")
     b.read(M(40))
     b.fail = True
     cur = b.read(M(80))
@@ -167,7 +167,7 @@ def test_failed_delivery_retries():
 
 
 def test_closed_item_reopens():
-    b = Bench("STEVE_STALL:steve.unowned_stall_min")
+    b = Bench("STEVE_SEATS:steve.seats_absent_min")
     cur = b.read(M(40))
     item = cur["item"]
     b.open = set()      # closed, the condition standing: a note on a closed item reaches nobody
@@ -178,7 +178,7 @@ def test_closed_item_reopens():
     ok(cur["state"] == "OPEN" and cur["told"]["v"] == 80 and cur["worse_n"] == 1, "reopened, told is the new reading")
     # not worse but still crossed on a closed item: reopened too (OPS_ALARM_FIX_CLOSED_TICKET_SILENCES_FAULT; this
     # test used to pin the old silence, "a closed item is left closed")
-    b2 = Bench("STEVE_STALL:steve.unowned_stall_min")
+    b2 = Bench("STEVE_SEATS:steve.seats_absent_min")
     b2.t = b.t + 7 * 24 * 3600
     OW.atomic_json(OW.ops_dir() / "alarms.json", {})
     item2 = b2.read(M(40))["item"]
@@ -189,7 +189,7 @@ def test_closed_item_reopens():
 
 
 def test_deploy_re_raises_nothing():
-    b = Bench("STEVE_STALL:steve.unowned_stall_min")
+    b = Bench("STEVE_SEATS:steve.seats_absent_min")
     b.read(M(40))
     state = json.loads((OW.ops_dir() / "alarms.json").read_text())
     del state[b.aid]["told"]
@@ -220,7 +220,7 @@ def test_rule_rows():
     ok(len(rows) >= 20, "the real rules state steps (%d rows)" % len(rows))
     ok(all(not OW.target_problem(t) for t in rows), "every stated step is well formed, so no row went OFF")
     keys = {t["key"] for t in rows}
-    ok({"steve.unowned_stall_min", "steve.incident_unclaimed_min", "disk.root_free_gb"} <= keys, "Steve idle, the design's own example, has its step")
+    ok({"steve.seats_absent_min", "disk.root_free_gb"} <= keys, "Guardian's seats and the root disk have their steps")
     for bad in ({"factor": 1}, {"add": 0}, {"factor": 2, "add": 1}, {"times": 2}, "2", {"add": True}, {"factor": 1e999}):
         ok(OW.step_problem(bad), "refused step %r" % (bad,))
     row = dict(rows[0], worse={"factor": 1})
@@ -334,14 +334,14 @@ def test_dispatcher_breaks_on_worse():
 # with its reader, relentless_broker.py, in the retired-era split; relentless.books_behind_min and relentless.live_measured_pct
 # with c_relentless, 2026-11-18; companion.grant_hours_left with the grant's expiry,
 # RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED; accounts.*.loan_runway with its target,
-# RIMMANDRAKE_REAIM_LOAN_RUNWAY_ALARM_WAKES_OPS_AT_EVERY_RESET: the pool dry is FLEET_STOP_NEAR; accounts.*.runway with
+# RIMMANDRAKE_REAIM_LOAN_RUNWAY_ALARM_WAKES_OPS_AT_EVERY_RESET: the pool dry is FLEET_STOP_NEAR; queues.testq.stalled_min,
+# steve.incident_unclaimed_min and steve.unowned_stall_min with the Guardian test lane, 2026-12-27; accounts.*.runway with
 # its target, OP-20261225T1515Z: FLEET_UNSERVED rings for the Claude accounts.)
 STATED_STEPS = {
     "codex.runway",
     "disk.c_free_gb", "disk.d_free_gb", "disk.pool_breach", "disk.root_free_gb", "disk.scratch_ok_age_h", "disk.tmp_free_gb",
     "disk.tmp_used_pct", "flow.untriaged_findings", "queues.artpipe.stalled_min",
-    "queues.testq.stalled_min", "steve.incident_unclaimed_min", "steve.invalid_streak", "steve.seats_absent_min",
-    "steve.unowned_stall_min", "timers.failed_units", "tps.health_breaches"}
+    "steve.invalid_streak", "steve.seats_absent_min", "timers.failed_units", "tps.health_breaches"}
 
 
 def test_every_stated_step_stays():
@@ -415,14 +415,14 @@ def test_operations_gets_a_fresh_run():
         RL.decide_roles({"roles": [op]}, st, SD.robs(SD.ops_status(now, alarms={"a": alarm})), now, lambda **k: acts.append(k), set(), None)
         return [x for x in acts if x.get("do") == "role_launch"], st
 
-    plain = {"state": "OPEN", "item": "OPS_STEVE_UNSTICK"}
-    runs, _ = decide(plain, ["OPS_STEVE_UNSTICK"])
+    plain = {"state": "OPEN", "item": "OPS_STEVE_SEATS_RESTORE"}
+    runs, _ = decide(plain, ["OPS_STEVE_SEATS_RESTORE"])
     ok(not runs, "an alarm a run already covered earns no second run")
-    runs, st = decide(dict(plain, worse_n=1), ["OPS_STEVE_UNSTICK"])
+    runs, st = decide(dict(plain, worse_n=1), ["OPS_STEVE_SEATS_RESTORE"])
     ok(len(runs) == 1, "the same alarm, worse: a fresh Operations run")
-    ok(runs[0]["ticket"] == "OPS_STEVE_UNSTICK", "the run is on the plain ledger item")
+    ok(runs[0]["ticket"] == "OPS_STEVE_SEATS_RESTORE", "the run is on the plain ledger item")
     ok("@worse1" in runs[0]["slot"] and "@worse1" in runs[0]["why"], "and says which worsening it covers")
-    runs, _ = decide(dict(plain, worse_n=1), ["OPS_STEVE_UNSTICK@worse1"])
+    runs, _ = decide(dict(plain, worse_n=1), ["OPS_STEVE_SEATS_RESTORE@worse1"])
     ok(not runs, "covered once: no run again until it worsens again")
 
 
@@ -431,11 +431,11 @@ def test_removed_family_leaves():
     list's PLAN_DISTRESS, open since 2026-11-13) has no target left that could clear it: it leaves the state, said."""
     p = OW.ops_dir() / "alarms.json"
     p.write_text(json.dumps({"PLAN_DISTRESS:plan.distressed": {"state": "OPEN", "item": "OPS_PLAN_LIST_FIX_VMIV"},
-                             "STEVE_STALL:steve.unowned_stall_min": {"state": "OPEN", "item": "SOME_ITEM"}}))
+                             "STEVE_SEATS:steve.seats_absent_min": {"state": "OPEN", "item": "SOME_ITEM"}}))
     sent = []
     st = OW.run_alarms({}, RULES, NOW, {"SOME_ITEM", "OPS_PLAN_LIST_FIX_VMIV"}, lambda todo, conf: sent.extend(todo) or {}, None)
     ok("PLAN_DISTRESS:plan.distressed" not in st, "an open alarm of a removed family leaves the state")
-    ok("STEVE_STALL:steve.unowned_stall_min" in st, "an open alarm of a live family that was not read stays")
+    ok("STEVE_SEATS:steve.seats_absent_min" in st, "an open alarm of a live family that was not read stays")
     ok(not [t for t in sent if "PLAN" in json.dumps(t, default=str)], "nothing is filed for it")
 
 

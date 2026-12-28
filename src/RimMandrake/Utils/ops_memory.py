@@ -586,7 +586,7 @@ def out_dir():
 
 def retired_key(k):
     """A key that ops_watch retired on purpose: a removed collector family or a removed key."""
-    return k.split(".", 1)[0] in ow.REMOVED_FAMILIES or k in ow.REMOVED_KEYS
+    return ow.removed_key(k)
 
 
 def publish(mem, outdir=None, names=()):

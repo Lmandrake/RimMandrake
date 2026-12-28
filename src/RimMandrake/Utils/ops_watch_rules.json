@@ -251,27 +251,6 @@
   "skip": ["*._collector", "roles.*"]
  },
  "targets": [
-  {"key": "maturation.ingame_visit_owed_no_driver_min", "op": ">", "value": 30, "alarm": true, "tag": "INGAME_VISIT_NO_DRIVER", "name": "OPS_INGAME_VISIT_DRIVE", "marks": ["MEASURED"], "title_field": "said",
-   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
-   "why": "RIMMANDRAKE_WATCH_INGAME_VISIT_OWED_NO_DRIVER_UNSEEN: a visit has owed bridge checks and had no driver for over 30 observed minutes. Read the visit and running units in maturation_dispatch.py status and the Arch driver locks in game_lock.py query all."},
-  {"key": "maturation.ingame_visit_stuck_h", "op": ">", "value": 4, "alarm": true, "tag": "INGAME_VISIT_STUCK", "name": "OPS_INGAME_VISIT_NO_PROGRESS", "marks": ["MEASURED"], "title_field": "said",
-   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
-   "why": "RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS: an open in-game visit has owed bridge checks and none of its checks ran for over 4 h, whatever runs on the mod (the danger: FlowWorks visit 14 sat 21 h, 2026-11-27 4:48 PM to 2026-11-28 2:17 PM PST, with ArchBig and ArchSmall free, and the no-driver clock read busy every hour; the Conductor found it by hand). 4 h: a check takes minutes and the longest measured wait on a live rerun is 1.5 h. Read maturation_dispatch.py status for what the visit gate waits on (a spent stage ceiling, a certificate wait, a check with no route) and game_lock.py query all for a free game."},
- {
-  "key": "maturation.idle_owed_max_min",
-  "op": ">",
-  "value": 60,
-  "alarm": true,
-  "worse": {
-   "add": 120
-  },
-  "tag": "MATURATION_IDLE",
-  "name": "OPS_MATURATION_IDLE_ADVANCING_MOD",
-  "marks": [
-   "MEASURED"
-  ],
-  "why": "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE (the owner, 2026-11-14): an advancing mod at the offline build has had work owed (a build, a hand step, or ready to advance) with nothing running on it for over 60 min; `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` names the mod and the reason, and the Needs Conductor lines on MATURATION_NOW say what is owed"
- },
  {
   "key": "maturation.clone_behind_min",
   "op": ">",
@@ -288,58 +267,6 @@
   "why": "RIMMANDRAKE_UNJAM_DISPATCH_CLONE_TWO_WRITERS_BLOCK_EACH_REBASE: every timer runs from /home/mandrake/rm/dispatch, so behind origin/main they run old code while every other reading is sane (ahead 7 / behind 49 for 40 min, 2026-11-15 11:41-12:20 PST). Measured each 2nd beat of the metronome by upkeep.py after its own sync, counted from the first pass behind; it levels in one pass when its publishes land. `python3 src/RimMandrake/rimflow/upkeep.py status` shows the clone line; `git -C /home/mandrake/rm/dispatch status` shows what blocks it. The line is 15 min: the danger is a clone stuck behind (40 min 2026-11-15, 86 min 2026-11-19); at 5 min, single readings of 5.4-7.0 min that level on the next tick opened OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW 22 times (selftest_dispatch_clone_behind_line)"
  },
  {
-  "key": "maturation.paused",
-  "op": ">",
-  "value": 0,
-  "alarm": true,
-  "paused_min": 60,
-  "tag": "MATURATION_PAUSED",
-  "name": "OPS_MATURATION_MOD_PAUSED",
-  "marks": [
-   "MEASURED"
-  ],
-  "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING (the owner, 2026-11-15: \"at least then it's paused animation instead of manual replication of no automation\"): the Dispatch step has PAUSED a mod (a run that did not move it, an unreadable input, a hold, a spent steward or fixer); `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` says why and what un-pauses it; one fixed id, a repeat reopens it. It counts a mod only after it has stayed paused paused_min (60) minutes (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY: at any pause it rang five times on 2026-12-11, two of them on pauses the pipeline cleared itself in 29 and 42 min; of 320 pauses 2026-11-15..12-12 the median lasted 17 min; the danger is a pause nobody acts on, 149 min to 2933 min measured; the same hour as OPS_MATURATION_IDLE_ADVANCING_MOD; selftest_paused_alarm_line.py)"
- },
- {
-  "key": "maturation.list_gate_blind_passes",
-  "op": ">",
-  "value": 3,
-  "alarm": true,
-  "worse": {"factor": 2},
-  "tag": "LIST_GATE_BLIND",
-  "name": "OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK",
-  "title_field": "said",
-  "marks": [
-   "MEASURED"
-  ],
-  "why": "RIMMANDRAKE_SCOPE_COULD_NOT_LOOK_ONE_STRAY_FILE_HELD_ELEVEN_TICKETS: a list_dispatch gate held work on a reading that could not be made for more than 3 applied ticks in a row (the danger: 2026-11-24, 11 ready items held for about a day on 123 unreadable sign-of-life files and nobody was told). 3 ticks is 30 min at the 10 min timer; how often a blind tick clears by itself is UNMEASURED, and 30 min of held work is cheap beside a day. The title names the gate, the file and the count; `python3 src/RimMandrake/rimflow/list_dispatch.py status` shows each held row"
- },
- {
-  "key": "maturation.list_idle_room_held",
-  "op": ">",
-  "value": 0,
-  "alarm": true,
-  "tag": "LIST_IDLE_ROOM",
-  "name": "OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM",
-  "title_field": "said",
-  "marks": [
-   "MEASURED"
-  ],
-  "why": "RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: the newest applied list_dispatch tick held a startable ticket at a room gate for over 30 min while a free lane slot on Archmagi or Guardian fitted it (the danger: 2026-11-28 7:45 PM PST seven tickets sat in bundle_hold up to 4 h while both machines had free slots, and nothing told; the owner saw it first). The 30 min (list_dispatch.IDLE_ALARM_S) is three ticks: a ticket ready for one tick before the lane starts it is no alarm. The lane tick also writes one Needs Conductor line per cause; this alarm is its one fixed item, a repeat reopens it. `python3 src/RimMandrake/rimflow/list_dispatch.py status` shows each held row"
- },
- {
-  "key": "maturation.stalled",
-  "op": ">",
-  "value": 0,
-  "alarm": true,
-  "tag": "MATURATION_STALLED",
-  "name": "OPS_MATURATION_MOD_STALLED",
-  "marks": [
-   "MEASURED"
-  ],
-  "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING: a mod has had no running unit, no pause and no owner stop for 10 minutes (it waits on nothing named); `maturation_dispatch.py status` names it"
- },
- {
   "key": "maturation.placeholder_switches",
   "op": ">",
   "value": 0,
@@ -350,18 +277,6 @@
    "MEASURED"
   ],
   "why": "a live control switch whose reason is a placeholder word ('test', 'tmp') or empty: a test act leaked into the live store holds a live scope unseen (ct_000769, why 'test', held codex_lane:mod_builds_only from 2026-12-07 02:35 PST until the Conductor's hand undo ct_000845, 2026-12-09 01:13 PST); the point's x.said names each act; undo it with ./pipe, or give it its real reason; one fixed id, a repeat reopens it"
- },
- {
-  "key": "maturation.hand_acts_overdue",
-  "op": ">",
-  "value": 0,
-  "alarm": true,
-  "tag": "MATURATION_HAND_ACT",
-  "name": "OPS_MATURATION_HAND_ACT_UNFOLDED",
-  "marks": [
-   "MEASURED"
-  ],
-  "why": "RIMMANDRAKE_RECORD_HAND_ACTS_TICK_ONLY_SAW_ITS_OWN (the owner, 2026-11-15: the pipeline must do the right thing itself, \"NOT merely rely on Conductor/Owner to notice and request an inspection\"): a hand act on the Maturation Pipeline (a ceiling release, a clear, a coverage release, a hand-launched stage run, a hand move or close, a settings edit, a gap in the tick) has had no follow-up item and no census row for a day; `python3 src/RimMandrake/rimflow/maturation_hands.py list` names each one, and `fold <id> --item <ID>` closes it once the hand's judgement is built into the pipeline; one fixed id, a repeat reopens it"
  },
  {
   "key": "wrapup.debris_standing",
@@ -392,31 +307,6 @@
     "MEASURED"
    ],
    "why": "QUEUE_ORPHAN_WEDGE_1: artpipe has pending work and nothing claimed, finished or heartbeating for over 20 min while its console reads calm idle"
-  },
-  {
-   "key": "queues.testq.stalled_min",
-   "op": ">",
-   "value": 20,
-   "alarm": true,
-   "worse": {"factor": 2},
-   "tag": "QUEUE_STALLED",
-   "name": "OPS_TESTQ_UNSTICK",
-   "marks": [
-    "MEASURED"
-   ],
-   "why": "QUEUE_ORPHAN_WEDGE_1: testq has pending work and nothing claimed, finished or heartbeating for over 20 min while its console reads calm idle"
-  },
-  {
-   "key": "queues.designer.stalled_min",
-   "op": ">",
-   "value": 60,
-   "alarm": true,
-   "tag": "QUEUE_STALLED",
-   "name": "OPS_DESIGNER_UNSTICK_READY_AND_WAITING",
-   "marks": [
-    "MEASURED"
-   ],
-   "why": "DESIGNER_STALL_MONITOR_READY_AND_FORGOTTEN: a concept has read status=ready (or waiting_owner with his answer in, DESIGNER_ANSWERED_MONITOR_WAITING_ON_NOBODY) for over 60 min with no Designer run; find the concept (status ready or waiting_owner in the Designer clone's design/concepts/*/stage.json; `designer_stage.py status <dir>`) and launch it (`role_launch.py run-now --role Designer --concept design/concepts/<Mod>`) or set its real state"
   },
   {
    "key": "queues.blind",
@@ -483,13 +373,6 @@
   {"key": "testing.runner_code_lag_min", "op": ">", "value": 120, "alarm": true, "worse": {"factor": 2}, "tag": "RUNNER_RUNS_OLD_CODE", "name": "OPS_RUNNER_OLD_CODE_CHASE", "marks": ["MEASURED"], "title_field": "said",
    "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
    "why": "RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN: the runner clones (both dispatch clones) run the last-verified pointer's code, so a landed repair is not live under the timers until the tip check passes it. On 2026-12-12 the pointer held code landed at 10:34 AM PST until 12:53 PM, unseen until the Conductor took the overlay for a rogue writer. Measured 2026-12-06..12 on Archmagi (275 pointer moves): the oldest held code commit waits a median 22 min, p90 79, p95 130, p99 253; 120 rings on about the slowest 6% of moves (about 2 a day). The danger is unseen old code; the act is to read why the tip check holds the pointer"},
-  {"key": "steve.unowned_stall_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_STALL", "name": "OPS_STEVE_UNSTICK", "marks": ["MEASURED"],
-   "why": "owner brief: Steve lane stalled over 30 min. Counted only where the steward is not already escalating it (a fault with no steward incident, or the steward AND its watcher both silent)"},
-  {"key": "steve.incident_unclaimed_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_INCIDENT_UNCLAIMED", "name": "OPS_STEVE_UNSTICK_UNCLAIMED", "marks": ["MEASURED"],
-   "why": "owner 2026-10-28 15:50 PDT: 'Keep SteveDesktop busy. Man I'm tired of saying that.' The lane sat PAUSED 21 min under an open STEVE_LANE_UNSTICK_* item nobody claimed and steve.unowned_stall_min stayed 0 (the steward had escalated). 30 min, not the first 10 (OPS_STEVE_UNSTICK_UNCLAIMED_FDBF): the item is born at the steward's T+10 and its T+30 wake claims it at age 20 to 25 min, so 10 alarmed on ladders that worked and a lane that came back by itself (20.3, 22.2, 17.8) and 30 keeps every one that failed (38.9, 55.8, 348.8). Must stay above the ladder gap (L2_S - L1_S, testq/steward.py), selftest_ops_watch checks it"},
-  {"key": "steve.idle_with_takeable_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_IDLE_TAKEABLE", "name": "OPS_STEVE_FEED_IDLE_LANE", "marks": ["MEASURED", "ESTIMATE"], "title_field": "said",
-   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
-   "why": "RIMMANDRAKE_WATCH_STEVE_LANE_IDLE_WHILE_VISIT_CHECKS_WAIT. The danger: the lane idle or on filler while an in-game visit's checks that carry a testq block wait for it, the visit unable to finish. Measured 2026-11-22: Guardian BRAKED or on filler for 5.5 h (21:14Z-02:45Z) with 28 Pyrelands and 6 FlowWorks checks waiting, and no reading fired (the queue's stall reads only queued jobs; these were never queued). The line is the owner brief's for the Steve lane, stalled over 30 min (as steve.unowned_stall_min); the clock restarts at each commissioned job's finish, so a lane between real jobs does not cross it. ESTIMATE counts: unreadable done records can only overstate a wait, never hide one. Act: queue the visit's waiting chains on the lane ahead of filler (RIMMANDRAKE_ROUTE_VISIT_TESTQ_CHECKS_AHEAD_OF_FILLER), or lift the brake"},
   {"key": "steve.invalid_share_24h", "op": ">=", "value": 0.15, "alarm": true, "worse": {"add": 0.1}, "tag": "STEVE_INVALID_SHARE", "name": "OPS_STEVE_DIAGNOSE_INVALID_SHARE", "marks": ["MEASURED"],
    "why": "RIMMANDRAKE_STOP_STEVEDESKTOP_INVALID_RUNS_REPEATING_UNFIXED, owner 2026-11-14: 'Who made all these bad tests for stevedesktop to run? Please fix that process. So much waste. And it just keeps happening.' 85 of 261 jobs 2026-11-06..14 died INVALID (11.8 of 43.1 lane h); 10-31 read 6 %, every later day 20-63 %, and steve.invalid_streak never saw it because DONE jobs fell between the deaths. 15 % of at least 8 jobs in 24 h. The reading's x splits it by fault (testq/invalid_class.py: test, delivery, game, unknown). The work: `python3 src/RimMandrake/Utils/testq/invalid_class.py --since <24 h ago>`, then the HARNESS_REPAIR_CAUSE_ item of the biggest TEST/DELIVERY cause; a GAME share is the host (the periodic reboot, fault_monitor). Never lower this line or hide an INVALID to clear it"},
   {"key": "steve.invalid_streak", "op": ">=", "value": 3, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_INVALID", "name": "OPS_STEVE_DIAGNOSE_INVALID", "marks": ["MEASURED"],

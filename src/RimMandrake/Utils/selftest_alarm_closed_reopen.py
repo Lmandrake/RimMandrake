@@ -27,11 +27,13 @@ FAILS = []
 NOW = 1793050000.0
 CLOG = TMP / "conductor_log.md"
 RULES = OW.load_rules()
-for _t in RULES["targets"]:     # never the real Conductor log
+for _t in RULES["targets"]:     # the cases read a line of 30 with a doubling step, never the real Conductor log
+    if _t.get("key") == "steve.seats_absent_min":
+        _t.update(value=30, worse={"factor": 2})
     if _t.get("conductor_log"):
         _t["conductor_log"] = str(CLOG)
 OW.mint_name = lambda tag, known, prefix: prefix if prefix.count("_") >= 2 else prefix + "_TEST"
-AID = "STEVE_STALL:steve.unowned_stall_min"
+AID = "STEVE_SEATS:steve.seats_absent_min"
 KEY = AID.split(":", 1)[1]
 
 

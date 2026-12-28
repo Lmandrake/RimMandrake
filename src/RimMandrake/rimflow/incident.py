@@ -56,6 +56,7 @@ except ImportError:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import removed_readings  # noqa: E402  the Ops readings taken out on purpose
 import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 ROUTES = os.path.join(HERE, "alarm_routes.json")
 REAL_OPS = "/mnt/d/ClaudeWork/rimmandrake/ops_watch"
@@ -182,16 +183,15 @@ def readings(table, status, now):
     return bad, True, seen
 
 
-REMOVED_FAMILIES = ("relentless", "plan", "health", "tokentalk")    # ops_watch.REMOVED_FAMILIES: collectors taken out
 
 
 def retired_sane(status, metric):
-    """A reading of a family whose collector was removed (ops_watch no longer writes any of its keys) is the removal, not a
-    blind instrument, as ops_watch.andon reads it. -> True for such a key absent from the status, else None. Without it an
+    """A reading taken out on purpose (removed_readings.py) is the removal, not a
+    blind instrument, as ops_watch.andon reads it. -> True for such a key, else None. Without it an
     incident holding such a key never closes on its readings (work_belt-20261101160557: 56 churn keys absent, at his rung
     for good after the Relentless retirement)."""
     pts = (status or {}).get("points") or {}
-    if metric.split(".", 1)[0] in REMOVED_FAMILIES and metric not in pts:
+    if removed_readings.removed(metric):
         return True
     # a nightly red group's key exists only while the group is red: absent while the collector reports the night (or the
     # held nightly reads 0) is the group cleared, as ops_watch.andon reads it (testing-20261101162433: 145 such keys)
