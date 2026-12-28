@@ -19,12 +19,17 @@ still open, it is not the maturation tick's (that tick retries the runs in its o
 RIMMANDRAKE_RETRY_RUN_KILLED_BY_ACCOUNT_SWITCH_CYCLE_KEPT) and its return step is done. A note never states spend,
 a limit or what is left of one (Conductor brief 2026-11-17).
 
+A run that a crash of this machine killed is resumed too (page design/specs/2026-12-28-crash-resume/boundary.md): its
+finish is run first when it never ran, then it goes on in its own session and clone, once for each boot, when the
+machine is under its load line and no hand launch waits for room.
+
 Not seen: a bare `claude-account fleet-stop` neither the plan nor `use` logged. With the plan's HOLD set or its timer
 stopped nothing kicks a sweep (run `stop_resume.py sweep` by hand).
 """
 import argparse
 import datetime
 import fcntl
+import functools
 import glob
 import json
 import os
@@ -63,8 +68,18 @@ SESSION_START_S = 300
 # a run resumed then is killed again by it
 NO_HEADROOM = ("soft", "stop", "stopped", "grace")
 DECISIONS = ("normal", "soft", "switch", "stop", "stopped", "start", "hold", "poll", "passive", "grace")
-ACTIONABLE = ("resume", "park", "mark", "refuse", "say_refused")
+ACTIONABLE = ("resume", "park", "mark", "refuse", "say_refused", "finish")
 SWEEP_UNIT = "rm-stop-resume"
+# A run that a crash killed was alive when its machine went down: its transcript was written this short before the end
+# of that boot. Danger: a record left `running` for days is revived. Evidence: the two runs of 2026-12-27 were silent 12
+# and 14 min at the crash, and one command of a run may last 2 h (Bash's own longest).
+CRASH_QUIET_S = 7500
+# the crash of 2026-12-27 11:58 PM PST is the first this program reads; each crash before it was handled by hand
+CRASH_CUTOFF = datetime.datetime(2026, 12, 28, 7, 0, tzinfo=datetime.timezone.utc).timestamp()
+# what a crashed run's launch said of it, kept by its resume. Not kept: despite_off and despite_load, one start's pass
+CRASH_KEEPS = ("game_mods", "direct", "effort", "next_act_owner", "by_program", "continue_on_cap", "cap_continues_used",
+               "why_chosen", "ordered_fix", "launch_order", "continue_root", "continue_root_item", "continue_n",
+               "continue_brief_src")
 
 
 def epoch(s):
@@ -271,8 +286,13 @@ def session_of(rec, projects=None):
         return sid
     if rec.get("shared_start"):     # named at launch (detached_helper.shared_start_plan); its prompt names no item
         sid = rec.get("session")
-        return sid if sid and DH.find_transcript(sid, projects) else None
-    at, item, head = rec.get("at") or 0, rec.get("item") or "", brief_head(rec)
+        if sid:
+            return sid if DH.find_transcript(sid, projects) else None
+        # a finish before 2026-12-28 wrote None over the session of a killed run: its prompt is the shared one
+        item, head = "", " ".join(DH.SHARED_PROMPT.split())
+    else:
+        item, head = rec.get("item") or "", brief_head(rec)
+    at = rec.get("at") or 0
     best = None
     for p in glob.glob(os.path.join(DH.project_dir(rec.get("clone") or "/nonexistent", projects), "*.jsonl")):
         stem = os.path.basename(p)[:-6]
@@ -313,11 +333,154 @@ def own_stop(rec):
     return None
 
 
+def last_sign(rec, before, projects=None):
+    """-> the last time before `before` that the run gave a sign of life: its launch, or a write to a transcript of its
+    clone's project folder (its subagents' too)."""
+    signs = [rec.get("at") or 0]
+    d = DH.project_dir(rec.get("clone") or "/nonexistent", projects)
+    for p in glob.glob(os.path.join(glob.escape(d), "**", "*.jsonl"), recursive=True):
+        try:
+            m = os.path.getmtime(p)
+        except OSError:
+            continue
+        if m < before:
+            signs.append(m)
+    return max(signs)
+
+
+def crash_stop(rec, boot, projects=None, cutoff=CRASH_CUTOFF):
+    """-> (the crash of this machine that killed the run, as a stop, or None; why not, or ""). boot: DH.boot_facts' dict.
+    detached_helper.restart_kill says that the process died with the machine (or did at the run's finish: the record
+    keeps it, so a second boot does not lose a run that waits). The crash is the end of the boot that held the run's
+    last sign of life, and the sign lies at most CRASH_QUIET_S before it. With no journal, this boot is that end."""
+    why, unread = DH.restart_kill(rec, boot)
+    if not why and str(rec.get("result") or "").startswith("killed"):
+        why = rec.get("restart_kill")
+    if not why:
+        return None, ("could not look for a crash: %s" % unread) if unread else ""
+    now_boot = boot.get("boot")
+    if not isinstance(now_boot, (int, float)):
+        return None, "could not look for a crash: %s" % (boot.get("why") or "the boot time could not be read")
+    last = last_sign(rec, now_boot, projects)
+    ends = sorted(e for _, e in boot.get("boots") or [] if e < now_boot)
+    end = next((e for e in ends if e >= last - 1), now_boot)
+    if end < cutoff:
+        return None, ""
+    if end - last > CRASH_QUIET_S:
+        return None, ("its last sign of life was at %s, %d min before the machine went down at %s%s: nothing shows that it "
+                      "was at work then" % (local(last), (end - last) // 60, local(end),
+                                            (" (%s)" % boot["why"]) if boot.get("why") else ""))
+    return {"ts": end, "kind": "crash", "what": why, "boot": now_boot}, ""
+
+
+def crash_line(rec, boot, projects=None):
+    """What detached_helper.finish says of a run that a machine restart killed. -> (stop_resume resumes it, the line)."""
+    if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
+        return False, ""        # work_bundle.py decides, and says so itself
+    if rec["unit"] in tick_book_units():
+        return False, "The Maturation tick retries it (named in its books)"
+    stop, why = crash_stop(rec, boot, projects)
+    if stop:
+        return True, ("stop_resume.py resumes it by itself, once, in its own session and clone with its first model, "
+                      "at a pass of the account plan when the machine has room. Do not relaunch it by hand")
+    return False, "It is not resumed by itself: %s" % (why or "the crash came before stop_resume.py read crashes")
+
+
+def load_figures():
+    """-> (the load one started run adds, the seconds until the load average shows it): the lane's own two settings."""
+    import control_settings as CS
+    return CS.setting("ticket_lane.load_per_run"), CS.setting("ticket_lane.load_lag_s")
+
+
+def crash_world(repo, crash=None):
+    """The readings and acts of a crash resume; `crash` holds a test's stand-ins by name."""
+    import hand_queue as HQ
+    import left_open_continue as LOC
+    import machine_line as ML
+
+    def closed(item):       # a direct line has no item file: the ledger alone says that it is closed
+        import model
+        entry = model.replay_clone(os.path.join(repo, "infrastructure", "state", "ledger", "events.jsonl")).items.get(item)
+        return entry is not None and entry.state in model.TERMINAL
+    w = {"boot": DH.boot_facts, "load": ML.read_local, "line": ML.line_of, "queue": HQ.entries, "closed": closed,
+         "gate": lambda rec, item: LOC.gate_why(rec, item, None), "busy": DH.clone_busy, "finish": DH.finish_dead,
+         "cutoff": CRASH_CUTOFF}
+    w.update(crash or {})
+    return w
+
+
+def machine_here():
+    """-> this machine's key, as hand_queue.pinned names the machine of a launch."""
+    import game_names
+    import machine_route as MR
+    return game_names.machine_key(MR.this_machine())
+
+
+def queue_wait(rec, sid, entries):
+    """-> why a crash resume waits for the hand queue, or None: the queue holds this very run's launch, or a launch that
+    waits for room on this machine and came first."""
+    import hand_queue as HQ
+    here = machine_here()
+    for e in entries:
+        argv = [str(a) for a in e.get("argv") or []]
+        if e.get("item") == rec["item"] or (sid and any(sid in a for a in argv)):
+            return "the hand queue holds a launch of it (%s)" % e.get("id")
+        if HQ.pinned(argv) in (None, here):
+            return "the hand queue's launch %s (%s) waits for room and goes first" % (e.get("id"), e.get("key"))
+    return None
+
+
+def load_wait(world, recs, now, since):
+    """-> why the machine has no room for one more run now, or None. The runs started since `since` within the lag are not
+    in the load average yet, so each counts. A load that cannot be read holds nothing, as for a hand launch."""
+    r = world["load"]()
+    line = None if "could_not_look" in r else world["line"](r.get("cores"))[0]
+    if line is None:
+        return None
+    per, lag = load_figures()
+    recent = sum(1 for x in recs if (x.get("at") or 0) >= max(since, now - lag) and
+                 x.get("status") not in ("launch_failed", "refused") and not x.get("host"))
+    load = max(r["load1"], r["load5"])
+    if load + per * recent < line:
+        return None
+    return "the load is %.1f and %d run(s) started just now, and the machine's line is %g" % (load, recent, line)
+
+
+def clear_dead_locks(clone, before):
+    """Remove the git lock files that a process of the boot before left in the clone: its owner died with the machine, and
+    git refuses every commit while one stands. -> their paths."""
+    out = []
+    for p in glob.glob(os.path.join(glob.escape(clone), ".git", "**", "*.lock"), recursive=True):
+        try:
+            if os.path.isfile(p) and os.path.getmtime(p) < before:
+                os.remove(p)
+                out.append(p)
+        except OSError:
+            continue
+    return out
+
+
+def crash_clone(rec):
+    """-> the crashed run's own clone when it still stands and can carry the run on, or None. A clone that was given back
+    is another run's by now; one whose files the crash broke is left as it stands, and the note names it."""
+    c = rec.get("clone")
+    gone = rec.get("returned") and DH.owns_clone(rec) and rec.get("handed_over") != c
+    if not c or gone or not os.path.isdir(c) or not DH.clone_can_start(c):
+        return None
+    try:
+        r = subprocess.run(["git", "-C", c, "status", "--porcelain"], capture_output=True, text=True, timeout=600,
+                           stdin=subprocess.DEVNULL)    # budget: class=git
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return c if r.returncode == 0 else None
+
+
 def relaunch_of(rec, stop, siblings, victim=lambda x: False):
     """-> the unit of a run of the same item launched after this one died (a hand or sweep relaunch), or None. A run
     launched before the death is a second run that may have died at the same stop, a run `victim` says this stop
     killed too is a twin, never a relaunch, and one resumed from another stopped run is that run's relaunch."""
-    died = rec.get("ended") or (stop["ts"] - BEFORE_S)
+    # a crashed run's finish runs after the boot: its record's end is not its death
+    died = stop["ts"] if stop["kind"] == "crash" else rec.get("ended") or (stop["ts"] - BEFORE_S)
     later = sorted((x for x in siblings if x["unit"] != rec["unit"] and (x.get("at") or 0) > max(rec.get("at") or 0, died - 60)
                     and x.get("status") not in ("launch_failed", "refused") and x.get("resumed_from") in (None, rec["unit"])
                     and not victim(x)),
@@ -336,12 +499,22 @@ def classify(rec, stops, siblings, ctx, now):
         return None     # it ended, or `pipe stop --kill` killed it: his or the Conductor's kill is never carried on
     if st not in ("finished", "running", "launching"):
         return None
-    stop = on_stop(rec, stops) or own_stop(rec)
+    world = ctx["crash"]
+    stop, unread = crash_stop(rec, ctx["boot"](), ctx["projects"], world["cutoff"])
+    stop = stop or on_stop(rec, stops) or own_stop(rec)
+    if not (stop or unread) or not DH.killed(rec, ctx["runner"], now):
+        return None
     if not stop:
-        return None
-    if not DH.killed(rec, ctx["runner"], now):
-        return None
+        return {**base, "act": "skip", "why": unread}
     base["stop"] = stop
+    crash = stop["kind"] == "crash"
+    sid = session_of(rec, ctx["projects"])
+    if crash:       # a hand may resume the session under another item's name
+        hand = [y["unit"] for y in ctx["all"] if y["unit"] != unit and sid and y.get("resume_session") == sid and
+                (y.get("at") or 0) > stop["ts"] and y.get("status") not in ("launch_failed", "refused")]
+        by = rec.get("continued_by") or (hand[0] if hand else None)
+        if by:
+            return {**base, "act": "mark", "why": "already relaunched as %s" % by, "by": by}
     claims = [y["resume_claim"] for y in siblings if y["unit"] != unit and y.get("resume_claim") and not y.get("resumed_by")]
     taken = {y.get("resumed_by") for y in siblings if y["unit"] != unit}
 
@@ -359,7 +532,18 @@ def classify(rec, stops, siblings, ctx, now):
         return {**base, "act": "skip", "why": "the maturation tick retries it (named in its books)"}
     if item_closed(ctx["repo"], item):
         return {**base, "act": "skip", "why": "%s is closed" % item}
-    if st == "finished" and not rec.get("returned") and now - (rec.get("ended") or now) < RETURN_GRACE_S:
+    if crash:
+        if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
+            return {**base, "act": "skip", "why": "its work bundle decides (work_bundle.py)"}
+        if world["closed"](item):
+            return {**base, "act": "skip", "why": "%s is closed" % item}
+        gate, no = world["gate"](rec, item)
+        if no:
+            return {**base, "act": "skip" if gate == "voided" else "wait", "why": no}
+        c = rec.get("clone") or ""
+        if os.path.isdir(c) and not rec.get("returned") and world["busy"](c):
+            return {**base, "act": "wait", "why": "a process works in its clone %s" % c}
+    elif st == "finished" and not rec.get("returned") and now - (rec.get("ended") or now) < RETURN_GRACE_S:
         return {**base, "act": "wait", "why": "its return step is not done yet"}
     claim = rec.get("resume_claim")
     if claim and now - claim < CLAIM_S:
@@ -373,7 +557,6 @@ def classify(rec, stops, siblings, ctx, now):
         due = (rec.get("resume_refused_at") or 0) + REFUSED_WAIT_S
         if now < due:
             return {**base, "act": "wait", "why": "%s; the next try from %s" % (why, local(due))}
-    sid = session_of(rec, ctx["projects"])
     brief = None
     if not sid:
         try:
@@ -384,27 +567,32 @@ def classify(rec, stops, siblings, ctx, now):
         if not (brief or "").strip():
             return {**base, "act": "refuse", "why": "no transcript and no saved brief: it cannot be relaunched by "
                                                    "itself; relaunch it by hand"}
+    full = crash and (queue_wait(rec, sid, world["queue"]()) or load_wait(world, ctx["all"], now, stop["ts"]))
+    if full:
+        return {**base, "act": "wait", "why": full}
     if not ctx["headroom"][0]:
         if rec.get("parked"):
             return {**base, "act": "parked", "why": ctx["headroom"][1]}
         return {**base, "act": "park", "why": ctx["headroom"][1]}
+    if crash and st != "finished":
+        return {**base, "act": "finish", "why": "its finish never ran: it is finished as killed, then resumed"}
     return {**base, "act": "resume", "session": sid, "brief": brief,
             "why": ("the same session %s" % sid) if sid else "its saved brief (no transcript)"}
 
 
 def scan(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects=None, runner=subprocess.run,
-         cutoff=CUTOFF, only=None):
+         cutoff=CUTOFF, only=None, crash=None):
     """-> [{unit, item, act, why, ...}] for every recent run a stop killed (or the one named `only`). Reads only."""
     now = now or time.time()
     stops = stop_events(plan_dir, acct_log, now, cutoff)
     recs = recent_records(root, now)
-    if not stops and not any(own_stop(r) for r in recs):
-        return []
     by_item = {}
     for r in recs:
         by_item.setdefault(r["item"], []).append(r)
     ctx = {"runner": runner, "repo": repo or REPO, "projects": projects, "books": maturation_units(repo or REPO),
-           "headroom": headroom(plan_dir, now)}
+           "headroom": headroom(plan_dir, now), "all": sorted(recs, key=lambda x: x.get("at") or 0),
+           "crash": crash_world(repo or REPO, crash)}
+    ctx["boot"] = functools.lru_cache(maxsize=None)(ctx["crash"]["boot"])      # read once, and only when a run was killed
     out = []
     for r in sorted(recs, key=lambda x: x.get("at") or 0):
         if only and r["unit"] != only:
@@ -416,6 +604,8 @@ def scan(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects=
 
 
 def how_stopped(stop):
+    if stop["kind"] == "crash":
+        return "a crash of the machine"
     if stop["kind"] == "switch":
         return "an account switch (%s)" % stop["what"]
     return "a hard stop of the whole fleet (no account had headroom)"
@@ -431,11 +621,15 @@ def note(rec, x, now):
     """The resume prompt (same session) or the head of the relaunch brief. Never a word on spend or its limit."""
     stop = x["stop"]
     parked = rec.get("parked")
-    lines = ["RESUMED AFTER A FLEET STOP (stop_resume.py, %s)." % local(now),
+    crash = stop["kind"] == "crash"
+    lines = ["RESUMED AFTER %s (stop_resume.py, %s)." % ("A CRASH OF THE MACHINE" if crash else "A FLEET STOP", local(now)),
              "Your run %s on %s was stopped at %s by %s%s. That was not your doing, and nothing is wrong with the work."
              % (rec["unit"], rec["item"], local(stop["ts"]), how_stopped(stop),
                 (", and parked until an account had headroom again") if parked else "")]
-    if given_clone(rec):
+    if x.get("clone"):
+        where = ("You are back in your own clone, %s, as it stood when the machine went down, with your unpublished work. "
+                 "Read `git status` first: a file that you were writing at that moment can be cut short." % x["clone"])
+    elif not crash and given_clone(rec):
         where = "You are back in the clone you were given, %s, as it stood when you stopped." % rec["clone"]
     else:
         where = "Your clone now stands on origin/main: what you had not published is not in it."
@@ -448,11 +642,16 @@ def note(rec, x, now):
         lines.append("What the stopped run had not published was saved in %s: HEAD (the commit it stood on), "
                      "diff.patch (apply it with `git apply`), untracked.tar (`tar -xf` it in the clone) and deleted "
                      "(the paths it had removed). Restore what is still wanted." % rec["bundle"])
-    elif rec.get("status") in ("running", "launching"):
+    elif x.get("clone"):
+        pass
+    elif rec.get("status") in ("running", "launching") or (crash and not rec.get("returned")):
         lines.append("Its return step never ran: its old clone may still stand at %s with unpublished work in it."
                      % rec.get("clone"))
     else:
         lines.append("Its return step saved no unpublished work.")
+    if crash:
+        lines.append("Every command, subagent and game call of yours that was running died with the machine: look at what "
+                     "each one left before you start it again.")
     lines.append("First read `git log --oneline -15` and `python3 src/RimMandrake/rimflow/cli.py show %s`; do not redo "
                  "work that is already published. Then carry on with %s from where it stopped." % (rec["item"], rec["item"]))
     text = "\n".join(lines) + "\n"
@@ -491,22 +690,33 @@ def journal(root, row):
 
 def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     unit = rec["unit"]
+    crash = x["stop"]["kind"] == "crash"
     rec["resume_claim"] = now
+    clone = crash_clone(rec) if crash else given_clone(rec)
+    owned = crash and clone and DH.owns_clone(rec)
+    steps = rec.get("return_steps")
+    if crash:
+        rec["session"] = rec.get("session") or x.get("session")     # a resume by hand finds the run and its cap by it
+        x = dict(x, clone=clone)
+    if owned:       # the clone goes to the resumed run as it stands: no return step bundles or deletes it from here on
+        rec.update(returned=now, handed_over=clone, return_steps=["the clone goes to the run that resumes this one"])
     DH.write_record(rec, root)
     brief = with_card_text(rec["item"], note(rec, x, now), repo)
     max_s = rec.get("max_s") or "none"
     # the mods a hand launch recorded (detached_helper.hand_game_mods) go with it: control's one read (the one-mod rule,
     # holds, OFF switches) decides the relaunch as it decided the launch; the env carries RM_CONTROL_MOD and its work
     kw = {"extra": {"game_mods": list(rec["game_mods"])}} if rec.get("game_mods") else {}
+    if crash:
+        kw = {"extra": dict({k: rec[k] for k in CRASH_KEEPS if rec.get(k)}, crash_resume_of=unit)}
     # the pick named the account of the launch, which the stop ended: the resume runs on the account that is live now
     # (2026-12-12, SteveDesktop: each resume was refused "live account steven is not the picked account system")
     env = {k: v for k, v in (rec.get("env") or {}).items() if k != "RM_PICKED_ACCOUNT"}
     try:
         code, text = launch_fn(rec.get("seat"), rec["item"], brief, rec.get("model"), max_s,
                                rec.get("budget_usd") or 0.0, now=now, env=env or None,
-                               resume_session=x.get("session"), projects=projects, clone=given_clone(rec),
-                               skip_launch_checks="resume of %s after a fleet stop: the same run, whose launch checks "
-                                                  "already ran" % unit, **kw)
+                               resume_session=x.get("session"), projects=projects, clone=clone,
+                               skip_launch_checks="resume of %s after %s: the same run, whose launch checks already ran"
+                                                  % (unit, "a crash" if crash else "a fleet stop"), **kw)
     except Exception as e:  # noqa: BLE001
         code, text = 1, "%s: %s" % (type(e).__name__, e)
     rec = DH.read_record(unit, root) or rec
@@ -519,10 +729,22 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
         nr = DH.read_record(new, root)
         if nr:
             nr["resumed_from"] = unit
+            if owned and DH.same_path(nr.get("clone"), clone):      # the pool's clone: this run's return gives it back
+                nr["clone_how"] = "reused %s, handed over by %s" % (clone, unit)
             DH.write_record(nr, root)
         say("resumed %s (%s, stopped %s by %s) as %s, %s" % (unit, rec["item"], local(x["stop"]["ts"]),
                                                          how_stopped(x["stop"]), new, x["why"]), now, log_path)
         return {**x, "act": "resumed", "new": new}
+    if owned:
+        for k in ("returned", "handed_over", "return_steps"):
+            rec.pop(k, None)
+        if steps:
+            rec["return_steps"] = steps
+    return refused(rec, x, text, now, root)
+
+
+def refused(rec, x, text, now, root):
+    """A try that did not start the run, kept on the record: classify counts them (MAX_TRIES, REFUSED_WAIT_S)."""
     rec["resume_attempts"] = int(rec.get("resume_attempts") or 0) + 1
     rec["resume_last_refusal"] = str(text)
     rec["resume_refused_at"] = now
@@ -530,8 +752,19 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     return {**x, "act": "refused_launch", "why": str(text)}
 
 
+def finish_crashed(rec, x, world, now, root):
+    """Run the finish that died with the machine. -> None when the record is finished, else the refused row."""
+    clear_dead_locks(rec.get("clone") or "/nonexistent", x["stop"]["boot"])
+    try:
+        _, text = world["finish"](rec["unit"])
+    except Exception as e:  # noqa: BLE001  the sweep goes on to the other runs
+        text = "%s: %s" % (type(e).__name__, e)
+    rec = DH.read_record(rec["unit"], root) or rec
+    return None if rec.get("status") == "finished" else refused(rec, x, "its finish did not finish it (%s)" % text, now, root)
+
+
 def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects=None, launch_fn=None,
-          runner=subprocess.run, cutoff=CUTOFF, log_path=None, dry=False, clock=None):
+          runner=subprocess.run, cutoff=CUTOFF, log_path=None, dry=False, clock=None, crash=None):
     """-> [{unit, act, why, ...}]: what each killed run got. One sweep at a time (a lock in the runs dir). `clock`
     gives the time of each per-run decision (the wall clock in a real sweep; a given `now` stands still in a test)."""
     clock = clock or ((lambda: now) if now else time.time)
@@ -544,7 +777,7 @@ def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects
             fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             return [{"unit": "-", "act": "busy", "why": "another sweep holds the lock"}]
-        found = scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff)
+        found = scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff, crash=crash)
         if dry:
             return found
         out = []
@@ -552,8 +785,14 @@ def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects
             # decided afresh just before acting: a resume before it may have taken minutes, in which a hand relaunch
             # can appear or the plan can stop the fleet (one scan for the whole sweep would act on both stale)
             now = clock()  # a pass that has aged out since the sweep began is no headroom
-            fresh = scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff, only=x["unit"])
+            fresh = scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff, only=x["unit"], crash=crash)
             rec = DH.read_record(x["unit"], root)
+            if rec and fresh and fresh[0]["act"] == "finish":
+                failed = finish_crashed(rec, fresh[0], crash_world(repo, crash), now, root)
+                now = clock()
+                fresh = [failed] if failed else scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff,
+                                                     only=x["unit"], crash=crash)
+                rec = DH.read_record(x["unit"], root)
             if not rec or not fresh:
                 continue
             x = fresh[0]
@@ -578,6 +817,8 @@ def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects
                 say("resume of %s (%s) %s; it is tried again every %d min until the cause clears" % (
                     x["unit"], x["item"], x["why"], REFUSED_WAIT_S // 60), now, log_path)
             elif act == "resume":
+                if x["stop"]["kind"] == "crash":
+                    clear_dead_locks(rec.get("clone") or "/nonexistent", x["stop"]["boot"])
                 x = resume(rec, x, now, root, repo, projects, launch_fn, log_path)
             out.append(x)
             if x["act"] not in ("wait", "parked", "skip"):

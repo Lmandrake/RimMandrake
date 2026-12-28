@@ -192,25 +192,14 @@ The continuation's shared switch promise and test are on the [report-card bounda
   names the role. (Owner, 2026-11-20: "blind judges and others don't inherit the builder's context, or anywhere else
   the whole point was NOT to inherit the context.")
 
-- **a-run-a-machine-restart-killed-is-continued-fresh.** A run with no result JSON, launched before this machine's
-  boot, whose finish ran only after the boot (or at the machine's stop: its end lies at most `SHUTDOWN_S` before the
-  last journal entry of the previous boot) and whose item is still open, is continued ONCE on its item, FRESH: its
-  header says that a machine restart killed the run, and lists the work commits that the run landed (`landed`), or
-  says that it landed none, or that the look failed. The gates (void, hold, pause, `pipe off`, a dated wait or block on
-  the item) still bind. Its record carries `continue_kind` `restart`. A continuation that a restart killed is not held
-  to the landed guard: it did not end, it was ended. Measured 2026-12-04: Archmagi's WSL stopped at 4:29 AM PST and
-  killed the Ignition builder; `plan --again` answered "killed runs are never continued", and the Conductor relaunched
-  by hand at 4:41 AM PST (RIMMANDRAKE_CONTINUE_RUNS_KILLED_BY_MACHINE_RESTART_NOT_LEFT_DEAD).
+- **a-run-a-machine-restart-killed-is-left-to-stop-resume.** A run that a restart of its machine killed
+  (`detached_helper.restart_kill`) plans none here, and the why names `stop_resume.py`, which resumes it in its own
+  session and clone (`design/specs/2026-12-28-crash-resume/boundary.md`). One program decides it.
 - **a-kill-that-was-not-a-restart-plans-none.** A run killed by `pipe stop --kill` (its result names the stop), by the
   spend watchdog (its result JSON is a cap stop, and its launch did not opt in), a voided run, and a run killed in the
   same boot as its launch, plan none.
-- **a-restart-killed-run-whose-item-closed-plans-none.** A run that a restart killed, whose item is now done, dropped
-  or superseded, plans none.
 - **an-unreadable-boot-is-a-named-no.** When the boot time cannot be read, a killed run plans none, and the why names
   the boot reading that failed.
-- **finish-continues-a-restart-killed-run.** `finish` of a run launched before the boot, whose unit died with its
-  finish never run, reads the item from the run's clone, writes the restart into the item note, and plans and kicks
-  the continuation (`at_finish`).
 - **the-tick-finishes-a-restart-killed-run-at-once.** A dead run launched before the boot cannot have its own finish
   still running (that finish died with the machine). So `maturation_dispatch.reap_dead` finishes it without the
   `DEAD_WAIT_S` wait, and `slow_chores` finishes it at the first tick that sees it dead, not at the next `CHORES_S`

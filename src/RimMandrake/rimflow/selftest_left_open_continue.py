@@ -1369,50 +1369,13 @@ def restart_gates(**kw):
     return dict(landing_gates(), boot=booted(**kw))
 
 
-def t_a_run_a_machine_restart_killed_is_continued_fresh():
-    item = "RIMMANDRAKE_RESTART_TEST_KILLED_MID_BUILD"
-    rec = restart_run(item, session=SID)
-    plant_session(context=100000)       # a resumable session: a restart kill starts fresh all the same
-    land(BOOT_AT - 1500, "%s: step one of the build" % item)
-    shas = LOC.landed(rec, BOOT_AT, repo=LANDING_REPO, fetch=False)[2]
-    got = {"state": "claimed", "notes": [dict(note("PROGRESS: step one landed; step two next", BOOT_AT - 1400), id=item)]}
-    g = restart_gates()
-    p = LOC.plan(rec, got, {}, now=BOOT_AT + 500, gates=g)
-    check("a-run-a-machine-restart-killed-is-continued-fresh: plan continues it, kind restart",
-          p.get("act") == "continue" and p.get("kind") == "restart" and p.get("target") == item, str(p))
-    if p.get("act") != "continue":
-        return
-    rec = DH.read_record(rec["unit"])
-    rec["continue_plan"] = p
-    DH.write_record(rec)
-    clear_continuations()
-    del LAUNCHES[:]
-    r = LOC.run(rec["unit"], now=BOOT_AT + 530, launch_fn=fake_launch, gates=g, reader=open_reader(), projects=PROJECTS)
-    L = LAUNCHES[0] if LAUNCHES else {}
-    b = L.get("brief") or ""
-    check("a-run-a-machine-restart-killed-is-continued-fresh: one launch, fresh (no resumed session)",
-          len(LAUNCHES) == 1 and not L.get("resume_session") and r.get("act") == "continued", "%s %s" % (r, L.get("resume_session")))
-    check("a-run-a-machine-restart-killed-is-continued-fresh: the brief says a machine restart killed the run",
-          "machine restart" in b and rec["unit"] in b, b[:500])
-    check("a-run-a-machine-restart-killed-is-continued-fresh: the brief lists the commits the run landed",
-          bool(shas) and all(s in b for s in shas), "%s %s" % (shas, b[:600]))
-    check("a-run-a-machine-restart-killed-is-continued-fresh: the brief keeps the progress record and the first brief",
-          "step two next" in b and RESTART_BRIEF in b, b[:800])
-    check("a-run-a-machine-restart-killed-is-continued-fresh: the new record carries continue_kind restart",
-          (L.get("extra") or {}).get("continue_kind") == "restart", str(L.get("extra")))
-    # its finish ran at the machine's stop: its end lies before the boot, inside the stop window
-    rec2 = restart_run(item + "_AT_STOP", ended=BOOT_AT - 120, result="killed: signal (killed TERM)")
-    p2 = LOC.plan(rec2, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
-    check("a-run-a-machine-restart-killed-is-continued-fresh: a finish that ran at the machine's stop counts",
-          p2.get("act") == "continue" and p2.get("kind") == "restart", str(p2))
-    # a continuation that a restart killed before it landed anything is not the landed alarm: it did not end
-    first = restart_run(item + "_CHAIN", at=BOOT_AT - 9000, ended=BOOT_AT - 8000, result="success (exited 0)")
-    rec3 = restart_run(item + "_CHAIN", continued_from=first["unit"], continue_root=first["unit"],
-                       continue_root_item=item + "_CHAIN", continue_n=2)
-    p3 = LOC.plan(rec3, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
-    check("a-run-a-machine-restart-killed-is-continued-fresh: a killed continuation that landed nothing is continued",
-          p3.get("act") == "continue" and p3.get("kind") == "restart" and "landed none" in LOC.header(rec3, p3, BOOT_AT + 500),
-          "%s %s" % (p3, p3.get("act") == "continue" and LOC.header(rec3, p3, BOOT_AT + 500)[:400]))
+def t_a_run_a_machine_restart_killed_is_left_to_stop_resume():
+    rec = restart_run("RIMMANDRAKE_RESTART_TEST_KILLED_MID_BUILD", session=SID)
+    at_stop = restart_run("RIMMANDRAKE_RESTART_TEST_AT_STOP", ended=BOOT_AT - 120, result="killed: signal (killed TERM)")
+    for what, r in (("a finish after the boot", rec), ("a finish at the machine's stop", at_stop)):
+        p = LOC.plan(r, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
+        check("a-run-a-machine-restart-killed-is-left-to-stop-resume: %s" % what,
+              p.get("act") == "none" and "stop_resume.py" in p.get("why", ""), str(p))
 
 
 def t_a_kill_that_was_not_a_restart_plans_none():
@@ -1432,48 +1395,12 @@ def t_a_kill_that_was_not_a_restart_plans_none():
         check("a-kill-that-was-not-a-restart-plans-none: %s" % what, p.get("act") == "none", str(p))
 
 
-def t_a_restart_killed_run_whose_item_closed_plans_none():
-    rec = restart_run("RIMMANDRAKE_RESTART_TEST_ITEM_CLOSED")
-    for st in ("done", "dropped", "superseded"):
-        p = LOC.plan(rec, {"state": st, "notes": []}, {}, now=BOOT_AT + 500, gates=restart_gates())
-        check("a-restart-killed-run-whose-item-closed-plans-none: %s" % st, p.get("act") == "none", str(p))
-
-
 def t_an_unreadable_boot_is_a_named_no():
     rec = restart_run("RIMMANDRAKE_RESTART_TEST_BOOT_UNREAD")
     g = dict(Gates().as_dict(), boot=booted(boot=None, prev_end=None, why="/proc/stat has no btime line"))
     p = LOC.plan(rec, {"state": "claimed", "notes": []}, {}, now=BOOT_AT + 500, gates=g)
     check("an-unreadable-boot-is-a-named-no", p.get("act") == "none" and "/proc/stat has no btime line" in p.get("why", ""),
           str(p))
-
-
-def t_finish_continues_a_restart_killed_run():
-    calls = []
-
-    class R(object):
-        returncode, stdout, stderr = 0, "PUBLISHED abcdef1234567", ""
-
-    def runner(argv, **kw):
-        calls.append(list(argv))
-        return R()
-    clone = os.path.join(TMP, "clones", "restartclone")
-    os.makedirs(clone, exist_ok=True)
-    rec = restart_run("RIMMANDRAKE_RESTART_TEST_FINISH_AFTER_BOOT", status="running", clone=clone)
-    rec.pop("result")
-    rec.pop("ended")
-    DH.write_record(rec)
-    kicked = []
-    DH.finish(rec["unit"], now=BOOT_AT + 400, env={}, runner=runner,
-              item_reader=lambda c, i: {"state": "claimed", "notes": []}, waker=lambda *a: None,
-              continuer=lambda r, p: kicked.append((r["unit"], p.get("act"), p.get("kind"))) or "continue kicked",
-              plan_gates=restart_gates())
-    after = DH.read_record(rec["unit"])
-    notes = [a[a.index("--text") + 1] for a in calls if "note" in a and "--text" in a]
-    check("finish-continues-a-restart-killed-run: it plans and kicks the continuation",
-          kicked == [(rec["unit"], "continue", "restart")]
-          and (after.get("continue_plan") or {}).get("kind") == "restart", "%s %s" % (kicked, after.get("continue_plan")))
-    check("finish-continues-a-restart-killed-run: the item note says a machine restart killed it",
-          bool(notes) and "machine restart" in notes[0], str(notes)[:400])
 
 
 def t_the_tick_finishes_a_restart_killed_run_at_once():
@@ -1636,7 +1563,6 @@ def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
              ("a claude error that exited 0", "success/claude-error (exited 0)", {"bundle": "WB-x"},
               "ended with work left"),
              ("spend stop", "exit-code/claude-error (exited 1)", {"capped": True}, "was interrupted"),
-             ("machine restart", died, {"kind": "restart"}, "was interrupted"),
              ("bundle after a death", died, {"bundle": "WB-x"}, "was interrupted"))
     briefs = (("a builder", "# Fix the probe\n\nRepair the code."),
               ("a blind role", "# Review\n\nYou are a reviewer. Write the review page."))
@@ -1949,9 +1875,8 @@ def main():
               t_a_context_reload_continues_fresh_without_owed_or_daily_limit,
               t_a_bundle_restart_resumes_its_session, t_a_resumed_bundle_reads_its_members_from_the_restart,
               t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh,
-              t_a_run_a_machine_restart_killed_is_continued_fresh, t_a_kill_that_was_not_a_restart_plans_none,
-              t_a_restart_killed_run_whose_item_closed_plans_none, t_an_unreadable_boot_is_a_named_no,
-              t_finish_continues_a_restart_killed_run, t_the_tick_finishes_a_restart_killed_run_at_once,
+              t_a_run_a_machine_restart_killed_is_left_to_stop_resume, t_a_kill_that_was_not_a_restart_plans_none,
+              t_an_unreadable_boot_is_a_named_no, t_the_tick_finishes_a_restart_killed_run_at_once,
               t_a_run_that_ended_its_own_work_starts_no_continuation,
               t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation,
               t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows,

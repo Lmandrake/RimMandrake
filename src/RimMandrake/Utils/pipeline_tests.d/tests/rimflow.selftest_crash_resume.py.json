@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_crash_resume.py",
+  "seconds": 5
+}

@@ -3919,6 +3919,8 @@ def own_part(rec, res, tokens, usd, root=None):
                 sum(segment_dollars) if all(_num(d) for d in segment_dollars) else None,
                 {"session": sid, "session_tokens": tokens, "session_cost_usd": usd})
     if not rec.get("resume_session"):
+        sid = sid or rec.get("session")     # a killed run wrote no result: the session named at launch stays, and with
+        #                                     it the cap that a resume by hand reads (earlier_cap)
         return tokens, usd, {"session": sid, "session_tokens": tokens, "session_cost_usd": usd}
     sid = rec["resume_session"]
     pt, pu = earlier_session_totals(rec, sid, root)
@@ -4128,8 +4130,9 @@ SHUTDOWN_S = 300        # a finish this long or less before the previous boot's 
 
 def boot_facts(proc="/proc", runner=subprocess.run):
     """-> {"boot": this machine's boot time (btime in /proc/stat) or None, "prev_end": the last journal entry of the boot
-    before it or None, "why": what could not be read, or ""}. Cheap (measured 0.14 s on Archmagi, 2026-12-04)."""
-    out, why = {"boot": _RL()._boot_time(proc), "prev_end": None}, []
+    before it or None, "boots": [(first, last journal entry)] of each earlier boot that the journal holds, oldest first,
+    "why": what could not be read, or ""}. Cheap (measured 0.14 s on Archmagi, 2026-12-04)."""
+    out, why = {"boot": _RL()._boot_time(proc), "prev_end": None, "boots": []}, []
     if out["boot"] is None:
         why.append("the boot time could not be read (%s/stat has no btime line)" % proc)
     try:
@@ -4137,6 +4140,8 @@ def boot_facts(proc="/proc", runner=subprocess.run):
                    # budget: class=call (measured 0.14 s; the fleet's call budget reads 4 s as its longest real run)
                    timeout=40, stdin=subprocess.DEVNULL)
         boots = json.loads(r.stdout) if r.returncode == 0 and (r.stdout or "").strip() else None
+        out["boots"] = sorted((b["first_entry"] / 1e6, b["last_entry"] / 1e6) for b in boots or [] if isinstance(b, dict)
+                              and (b.get("index") or 0) < 0 and _num(b.get("first_entry")) and _num(b.get("last_entry")))
         prev = [b for b in boots or [] if isinstance(b, dict) and b.get("index") == -1]
         if prev and isinstance(prev[0].get("last_entry"), (int, float)):
             out["prev_end"] = prev[0]["last_entry"] / 1e6
@@ -4206,7 +4211,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
            states_reader=None, plan_gates=None):
     """The unit's ExecStopPost. -> (exit code, text). Once per run: a second call changes nothing. A run `pipe stop
     --kill` marked killed (mark_killed) gets its owed note and log line here, its result kept. A run that a machine
-    restart killed (restart_kill) has its item read and its continuation planned, as a run that ended success.
+    restart killed (restart_kill) has its item read, and its note says whether stop_resume.py resumes it.
     plan_gates: a test's fakes for left_open_continue.plan (its gates, "boot" a boot_facts stand-in)."""
     now = now or time.time()
     env = os.environ if env is None else env
@@ -4216,7 +4221,15 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     if rec.get("status") == "finished" and not rec.get("finish_owed"):
         return 0, "already finished %s" % unit
     boot = (plan_gates or {}).get("boot")
-    restart = restart_kill(rec, boot() if boot else None)[0]      # read before the record changes: it still runs
+    boot = boot() if boot else None
+    restart = restart_kill(rec, boot)[0]      # read before the record changes: it still runs
+    resumes, restart_said = False, ""
+    if restart:
+        try:
+            import stop_resume as SR
+            resumes, restart_said = SR.crash_line(rec, boot or boot_facts())
+        except Exception as e:  # noqa: BLE001  the finish goes on; the sweep decides by itself
+            restart_said = "whether stop_resume.py resumes it could not be read (%s: %s)" % (type(e).__name__, e)
     ended = now
     st, tokens, tail = outcome(rec, env)
     if rec.get("finish_owed"):
@@ -4243,7 +4256,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     import spend_talk       # the run's own words may state its spend ("$21.6 of the $30 budget", 2026-11-15)
     text = ("DETACHED run %s ended %s after %d s (model %s). Result: %s. Clone %s."
             % (unit, st, took, rec["model"], INTERRUPTED if capped else (spend_talk.strip(tail) or "-"), rec["clone"]))
-    carry = "" if restart or not stop_resume_may_carry(st, result) else " " + STOP_RESUME_CARRIES + "."
+    carry = (" " + restart_said + "." if restart_said else "") if restart else \
+        " " + STOP_RESUME_CARRIES + "." if stop_resume_may_carry(st, result) else ""
     if restart:
         text += " Killed by a machine restart: %s." % restart
     text += carry
@@ -4278,7 +4292,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
             got = (item_reader or read_item)(clone, item)
             if isinstance(got, dict) and rec.get("direct"):
                 # a direct line: no park, no remainder, no LEFT OPEN form; one plain line when it is still open
-                owed = direct_owed(rec, st, got.get("state"))
+                owed = "" if resumes else direct_owed(rec, st, got.get("state"))
                 steps.append("direct line " + (got.get("state") or "absent") + (": OWED: " + owed if owed else ""))
             elif isinstance(got, dict) and st.startswith("success ("):
                 got, parked = park_to_mod(rec, got, runner, item_reader or read_item, now)
@@ -4407,7 +4421,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         rec["steps"] = steps
         write_record(rec)
     elif rec.get("direct"):       # one worker holds a direct line from its start to its end: no new run is started
-        steps.append(form_repair_start(unit, form_fix) or DIRECT_NO_CONTINUE)
+        steps.append(form_repair_start(unit, form_fix) or (restart_said if resumes else DIRECT_NO_CONTINUE))
         rec = read_record(unit) or rec
         rec["steps"] = steps
         write_record(rec)

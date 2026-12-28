@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-28-crash-resume/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_crash_resume.py"
+}

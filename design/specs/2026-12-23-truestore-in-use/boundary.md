@@ -49,6 +49,8 @@ In `~/hansolo`: `harness/truestore_note.py`, called by `harness/solo_loop.sh` an
 - **a-fresh-start-role-gets-no-page.** A blind judge, a fresh reader and the like get no page.
 - **a-red-page-says-so-in-the-brief.** A page with a changed source is still named, with the changed line beside it.
 - **a-launch-never-fails-on-the-pages.** When the pages cannot be read, the brief goes out and says so in one line.
+- **a-long-unbroken-text-costs-no-minutes.** The scan for a job's subject reads a long run of characters with no space in
+  one pass. Red on the base: 150 KB of it held a launch for more than 100 s.
 - **one-log-line-for-a-changed-source.** A changed line in a cited source gives one Conductor log line that names the page
   and the source line. A second run on the same day writes none, and a green check writes none.
 - **a-page-that-cannot-be-read-is-told.** A daily check that could not look writes one line that says so, never green.

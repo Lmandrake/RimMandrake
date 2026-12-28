@@ -43,7 +43,7 @@ OLD_HEAD = "CANON PAGES OF THIS JOB."       # the briefs of runs launched before
 OVERVIEW = "biomes_overview.md"
 
 # ---- which pages a job gets -----------------------------------------------------------------------------------------
-_PATH = re.compile(r"[\w.~-]*/[\w./~<>*-]+")
+_PATH = re.compile(r"(?<![\w.~-])[\w.~-]*/[\w./~<>*-]+")      # from the start of a run only: else quadratic in its length
 _MOD_IN_PATH = re.compile(r"(?:\bsrc/Rim\w+|\bconcepts|\bruns|\bMods)/([A-Z][A-Za-z]*?)(?:Review\d+)?(?![A-Za-z])")
 
 

@@ -135,6 +135,22 @@ def t_a_fresh_start_role_gets_no_page():
         "a role named on the launch gets no page")
 
 
+def t_a_long_unbroken_text_costs_no_minutes():
+    """A brief with 150 KB in one unbroken run (a table row, coded data) held a launch for more than 100 s (2026-12-28)."""
+    import re
+    import subprocess
+    code = "import sys; sys.path.insert(0, %r); import truestore as T; assert T._PATH.sub(' ', 'x' * 150000 + ' a/b c') == 'x' * 150000 + '   c'" % HERE
+    try:
+        # budget: danger=the quadratic scan, over 60 s for this text; the linear one takes 0.01 s
+        rc = subprocess.run([sys.executable, "-c", code], capture_output=True, timeout=20).returncode
+    except subprocess.TimeoutExpired:
+        rc = "over 20 s"
+    chk(rc == 0, "a long unbroken text is read in one pass (%s)" % rc)
+    old = re.compile(r"[\w.~-]*/[\w./~<>*-]+")
+    for text in ("see src/RimMandrake/Kept/a.py, ~/dev/x and /abs/p", "a//b a/ /", "x<a/b>c/d *a/b", "(src/Mods/Kept)/z"):
+        chk(TS._PATH.findall(text) == old.findall(text), "the paths found in %r are the same as before" % text)
+
+
 def t_a_red_page_says_so_in_the_brief():
     root = tree()
     chk("RED" not in TS.brief_text(IT, "", "", root), "a green page is only named")
@@ -576,7 +592,7 @@ def main():
                t_a_landing_that_changes_a_cited_line_warns, t_the_worker_s_answer_is_kept,
                t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
                t_one_command_prints_both_counts,
-               t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told):
+               t_a_long_unbroken_text_costs_no_minutes, t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told):
         print("--", fn.__name__)
         try:
             fn()
