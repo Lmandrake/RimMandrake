@@ -1,0 +1,2 @@
+When the owner reports something that moves wrongly at a walk (flashes, shimmer, a stream), film his screen while he plays: Windows python.exe with PIL ImageGrab, about 8 frames a second, keeping only changed frames, then measure and send the clip to the builder. On 2026-12-28 it proved in 3 minutes the crater water flash that many reviews by still pictures had missed. The live game also takes builds beside his station through walk.bridge_json with a cross reason, with no reload.
+home: src/RimMandrake/rimflow/roles/conductor_cards/walk.md
