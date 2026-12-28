@@ -569,6 +569,7 @@ def t_a_receiver_that_is_gone_leaves_no_call_to_repair_it():
     gone = copy.deepcopy(SHIPPED)
     gone["writers"]["detached_helper"] = "live"
     assert H.inbox("Conductor", path=p, now=late, table=gone) == [], "a gone receiver still asks for its repair"
+    assert H.inbox("list_dispatch", path=p, now=late, table=gone) == [], "a gone receiver still has an inbox"
 
 
 def main():

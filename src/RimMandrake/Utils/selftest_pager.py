@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 TMP = tempfile.mkdtemp(prefix="selftest_pager_")
 # before pager is imported, so no test can touch the live pager dir, credentials or Conductor log
@@ -188,6 +189,17 @@ def t_emergency_priority():
     check(30 <= P.RETRY_S and P.EXPIRE_S <= 10800 and P.EXPIRE_S // P.RETRY_S <= 50,
           "inside Pushover's bounds (retry >= 30, expire <= 10800, at most 50 retries)")
     check(f.calls[0][0] == "https://api.pushover.net/1/messages.json", "the messages endpoint")
+
+
+def t_http_send_has_a_timeout():
+    fresh()
+    with patch.object(P.urllib.request, "urlopen") as urlopen:
+        urlopen.return_value.__enter__.return_value.read.return_value = b'{"status":1,"receipt":"Rok"}'
+        urlopen.return_value.__enter__.return_value.status = 200
+        out, rec = hw(None)
+    check(out == P.SENT, "the real transport sends through the fixture HTTP response: %r" % rec)
+    check(urlopen.call_count == 1 and urlopen.call_args.kwargs.get("timeout") == 20,
+          "the real transport passes the 20-second timeout to urlopen")
 
 
 def t_goal_must_be_stated():
@@ -461,7 +473,7 @@ def t_fixed_template_text():
 
 
 def main():
-    for t in (t_only_two_senders, t_refusal_is_logged, t_closed_class_list, t_emergency_priority, t_goal_must_be_stated, t_one_fault_pages_once, t_failed_send_stays_pending,
+    for t in (t_only_two_senders, t_refusal_is_logged, t_closed_class_list, t_emergency_priority, t_http_send_has_a_timeout, t_goal_must_be_stated, t_one_fault_pages_once, t_failed_send_stays_pending,
               t_four_outcomes_apart, t_could_not_send_is_visible, t_secrets_never_printed,
               t_no_receipt_names_pushovers_info,
               t_torn_state_not_read_as_empty, t_page_survives_a_bad_pager_dir, t_check_credentials_rings_nothing,

@@ -79,7 +79,8 @@ def t_a_close_writes_one_done_record():
 def t_a_journal_failure_is_reported_and_the_close_stays_recorded():
     with scratch_close() as fixture:
         Path(fixture.journal).mkdir()
-        _, said = fixture.close(*NO_CODE)
+        rc, said = fixture.close(*NO_CODE)
+        assert rc == 0, said
         assert "could not record the hand-off" in said, said
         item = cli.model.replay(cli.model.read()).items[ITEM]
         assert item.state == "done", item.state

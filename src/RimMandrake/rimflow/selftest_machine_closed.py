@@ -78,6 +78,29 @@ def t_a_closed_machine_takes_no_new_launch():
         _clean()
 
 
+def t_remote_launch_command_refuses_before_dispatch():
+    _clean()
+    try:
+        _close()
+        out = io.StringIO()
+        with patch.dict(os.environ, {"RM_HOST": ARCH}), redirect_stdout(out), \
+                patch.object(DH, "caller_faults", return_value=(0, "", "", None)), \
+                patch.object(DH, "order_hold", return_value=(None, None)), \
+                patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
+                patch.object(DH, "hand_off_pass", return_value=(None, {})), \
+                patch.object(DH, "hand_order_pass", return_value=(None, {"launch_order": {"why": "fixture"}})), \
+                patch.object(DH, "brief_off_note", return_value=(None, [])), \
+                patch.object(DH, "hand_game_mods", return_value=(None, {})), \
+                patch.object(DH, "SWITCH_READER", return_value=None), \
+                patch.object(DH, "launch_on_host", return_value=2) as dispatch:
+            rc = DH.main(["launch", "--host", "Guardian", "--seat", "BENCH",
+                          "--item", "RIMMANDRAKE_CLOSED_MACHINE_CASE", "--brief", "fixture", "--budget-usd", "0"])
+        dispatch.assert_not_called()
+        assert rc == 2 and all(word in out.getvalue() for word in ("Guardian", REASON, ENDS)), out.getvalue()
+    finally:
+        _clean()
+
+
 def t_his_pass_does_not_open_it():
     """--despite-load and --despite-off pass a load line and an off control, never a closed machine."""
     _clean()
@@ -233,6 +256,7 @@ def t_a_closed_machine_refuses_a_new_claim():
 def main():
     tests = [
         t_a_closed_machine_takes_no_new_launch,
+        t_remote_launch_command_refuses_before_dispatch,
         t_his_pass_does_not_open_it,
         t_closing_and_lifting_are_one_line_commands,
         t_a_closed_machine_shows_in_pipe_show,

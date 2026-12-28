@@ -120,6 +120,8 @@ def t_pipe_model_sets_seat_model_and_effort_fast_no_commit():
           "model updated to sonnet while effort stayed medium", got)
 
     # Effort beside model (positional) and bench alias
+    import control as C
+    before_rev = C._q("SELECT MAX(rev) AS rev FROM acts", p=db, one=True)["rev"]
     rc2, out2, dt2 = _run_pipe(db, "model", "bench", "fable", "high", "--why", "complex work")
     check(rc2 == 0 and dt2 < 1.0, "./pipe model bench fable high exits 0 under 1 s (%.3f s)" % dt2, (rc2, out2))
     check("sonnet" in out2 and "claude-fable-5-2" in out2 and "medium" in out2 and "high" in out2,
@@ -128,6 +130,18 @@ def t_pipe_model_sets_seat_model_and_effort_fast_no_commit():
     got2 = SM.read_seat("conductor", p=db)
     check(got2["model"] == "claude-fable-5-2" and got2["effort"] == "high",
           "bench alias updated both conductor model and effort atomically", got2)
+
+    acts = C._q("SELECT id, after FROM acts WHERE rev > ? ORDER BY rev", (before_rev,), p=db)
+    check(len(acts) == 1 and json.loads(acts[0]["after"]) == {
+        "seat_windows.conductor.model": "claude-fable-5-2", "seat_windows.conductor.effort": "high",
+    }, "combined bench change writes one act with both values", [dict(row) for row in acts])
+    if len(acts) == 1:
+        rc, out, _ = _run_pipe(db, "undo", acts[0]["id"], "--why", "undo both seat settings")
+        prior = SM.read_seat("conductor", p=db)
+        check(rc == 0 and prior["model"] == "sonnet" and prior["effort"] == "medium",
+              "one undo restores both seat settings", (out, prior))
+        rc, out, _ = _run_pipe(db, "model", "bench", "fable", "high", "--why", "restore the dual fixture update")
+        check(rc == 0, "restore the dual fixture update", out)
 
     # Effort-only via --effort
     rc3, out3, dt3 = _run_pipe(db, "model", "conductor", "--effort", "low", "--why", "light session")

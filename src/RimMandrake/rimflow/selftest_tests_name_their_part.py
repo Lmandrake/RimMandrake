@@ -8,6 +8,7 @@ throwaway git repo of their own (a pipeline test row, a publish tree-check list 
     python3 src/RimMandrake/rimflow/selftest_tests_name_their_part.py              every case, then the three mutants
     python3 src/RimMandrake/rimflow/selftest_tests_name_their_part.py --mutate X   the cases with fault X planted
 """
+from contextlib import redirect_stdout
 import io
 import json
 import os
@@ -213,11 +214,17 @@ def t_door_inputs_are_read():
 
 def t_could_not_look_is_exit_two():
     def go(root, base):
-        ok(T.main(["check", "--root", root, "--base", "no-such-ref"]) == 2, "could-not-look-is-exit-two: a base git "
-           "cannot resolve")
+        def check_cause(ref, cause):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc = T.main(["check", "--root", root, "--base", ref])
+            said = out.getvalue()
+            ok(rc == 2 and "COULD NOT LOOK" in said and cause in said,
+               "could-not-look-is-exit-two: names " + cause, (rc, said))
+
+        check_cause("no-such-ref", "no-such-ref")
         write(root, PROW, "{ not json")
-        ok(T.main(["check", "--root", root, "--base", base]) == 2,
-           "could-not-look-is-exit-two: a declaration file that does not parse")
+        check_cause(base, PROW)
     _fx(go)
 
 

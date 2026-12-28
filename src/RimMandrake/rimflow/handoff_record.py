@@ -648,7 +648,7 @@ def inbox(program, path=None, now=None, table=None):
     out, late = [], {}
     states = _states_or_table(path)
     for r in recs:
-        if r["settled"] or r["to"] == "nobody" or (r["to"] != program and r["to"] not in table["receivers"]):
+        if r["settled"] or r["to"] == "nobody" or r["to"] not in table["receivers"]:
             continue                  # a receiver that is gone from the table left old records: nobody owes them an act
         if not live(table, r.get("writer"), states):
             continue                  # a shadow writer's record: its old line told the Conductor

@@ -142,6 +142,8 @@ def t_a_remote_stop_reaches_the_next_tool_call():
         assert reply.returncode == 2, f"SteveDesktop hook saw no stop. Archmagi said {lines!r}"
         for expected in (ITEM, WHY, "start no other", "write where you are", "then end your turn", "LEFT OPEN"):
             assert expected in reply.stderr, reply.stderr
+        receipt, = C._q("SELECT state, seen_at, seen_n FROM stops WHERE unit=?", (UNIT,), steve)
+        assert receipt["state"] == "seen" and receipt["seen_at"] is not None and receipt["seen_n"] == 1, dict(receipt)
         assert not C._q("SELECT id FROM stops WHERE unit=?", (UNIT,), arch)
         assert C.cmd_stop(order)[0] == C.OK
         assert len(C._q("SELECT id FROM stops WHERE unit=?", (UNIT,), steve)) == 1

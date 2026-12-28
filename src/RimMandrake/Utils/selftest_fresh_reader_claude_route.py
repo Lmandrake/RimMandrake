@@ -254,7 +254,7 @@ class ClaudeTransport(Fixture):
         env = {"CLAUDE_SESSION_ID": MARKER + "-session", "CLAUDE_CODE_SESSION_ID": MARKER + "-code",
                "RM_ROLE_UNIT": MARKER + "-unit", "RM_DETACHED_UNIT": MARKER + "-detached",
                "ANTIGRAVITY_CONVERSATION_ID": MARKER + "-agy", "CODEX_THREAD_ID": MARKER + "-codex",
-               "RM_WORK_BUNDLE": MARKER + "-bundle"}
+               "RM_WORK_BUNDLE": MARKER + "-bundle", "CODEX_SESSION_ID": MARKER + "-codex-session"}
         answer = json.dumps({"code.py": {"decision": "PASS"}})
         out, seen = self.run_read(self.reply(answer), packet=packet, env=env)
         self.assertEqual(out[1], {"code.py": {"decision": "PASS"}})

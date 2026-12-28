@@ -52,7 +52,7 @@ def check(cond, msg):
 def t_check_names_every_missing_key():
     import job_result as JR
 
-    dropped = {"LANDED", "UNTESTED", "SWITCH", "NEXT", "IF IT BREAKS"}
+    dropped = {"SUMMARY", "LANDED", "UNTESTED", "SWITCH", "NEXT", "IF IT BREAKS"}
     text = "\n".join(ln for ln in BASE_LINES if ln.split(":", 1)[0] not in dropped) + "\n"
     errors = JR.check_text(text)
     joined = "\n".join(errors)
