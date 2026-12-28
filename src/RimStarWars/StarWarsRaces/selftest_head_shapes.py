@@ -10,6 +10,7 @@ import sys
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -28,10 +29,14 @@ MASKS = {"guy762_HelmetMilitary_rebel", "guy762_MalgusMask", "guy762_MalgusHood"
 def groups(): return [(op.findtext("xpath"), op.find("value/li")) for op in ET.parse(HERE / "Patches/RSW_HeadShapes.xml").getroot()]
 
 
+def clauses(xpath):
+    return re.fullmatch(r"Defs/HeadTypeDef\[(.*)\]", xpath)[1].split(" or ")
+
+
 def takes(xpath, name):
     """What the xpath of the patch says of a def name; it holds only names joined by `or`."""
-    inside = re.fullmatch(r"Defs/HeadTypeDef\[(.*)\]", xpath)[1].split(" or "); hit = False
-    for t in inside:
+    hit = False
+    for t in clauses(xpath):
         whole, part = re.fullmatch(r'defName="(\w+)"', t), re.fullmatch(r'contains\(defName,"(\w+)"\)', t)
         if not (whole or part): raise ValueError(t)
         hit |= name == whole[1] if whole else part[1] in name
@@ -61,8 +66,17 @@ class Shapes(unittest.TestCase):
         wrong = {n: k for n in ours if (k := sum(takes(x, n) for x, _ in groups())) != 1}; self.assertEqual(wrong, {})
 
     def test_every_group_is_about_a_head_that_exists(self):
+        names = heads()
         for x, _ in groups():
-            for word in re.findall(r'"(\w+)"', x): self.assertTrue([n for n in heads() if word in n], word)
+            for clause in clauses(x):
+                self.assertTrue(any(takes(f"Defs/HeadTypeDef[{clause}]", n) for n in names), clause)
+
+    def test_a_partial_name_cannot_satisfy_an_exact_selector(self):
+        xpath = 'Defs/HeadTypeDef[defName="RSW_Rakatan" or defName="RSW_Rakat"]'
+        with patch(__name__ + ".groups", return_value=[(xpath, None)]), \
+             patch(__name__ + ".heads", return_value={"RSW_Rakatan": "head"}):
+            with self.assertRaisesRegex(AssertionError, 'defName="RSW_Rakat"'):
+                self.test_every_group_is_about_a_head_that_exists()
 
     def test_the_peoples_of_the_owners_words(self):
         said = {n: {e.tag for e in li if e.text == "true"} for x, li in groups() for n in heads() if takes(x, n)}

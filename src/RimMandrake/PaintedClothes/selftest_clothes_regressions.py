@@ -84,6 +84,158 @@ static class Test
 """, "RM_HeadRules.cs")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
+    def test_install_stops_faces_from_moving_a_painted_hat(self):
+        run = run_csharp("""
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimMandrake.PaintedClothes;
+using RimWorld;
+using Verse;
+
+namespace HarmonyLib
+{
+    public enum ArgumentType { Normal, Out }
+    public class HarmonyPatch : Attribute
+    {
+        public HarmonyPatch(Type type, string method, params Type[] args) { }
+        public HarmonyPatch(Type type, string method, Type[] args, ArgumentType[] kinds) { }
+    }
+    public class HarmonyMethod
+    {
+        public readonly MethodInfo Method;
+        public HarmonyMethod(Type type, string name) => Method = AccessTools.Method(type, name);
+    }
+    public static class AccessTools
+    {
+        public static Type TypeByName(string name) => typeof(AccessTools).Assembly.GetType(name);
+        public static MethodInfo Method(Type type, string name) =>
+            type.GetMethod(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+    }
+    public class Harmony
+    {
+        public static MethodInfo Prefix;
+        public Harmony(string id) { }
+        public Harmony CreateClassProcessor(Type type) => this;
+        public void Patch() { }
+        public void Patch(MethodInfo original, HarmonyMethod prefix)
+        {
+            if (original == AccessTools.Method(typeof(RM_Faces.RM_HatSubWorker), "Fit"))
+                Prefix = prefix.Method;
+        }
+    }
+}
+
+namespace Verse
+{
+    public class DefModExtension { }
+    public class HeadTypeDef
+    {
+        public List<DefModExtension> modExtensions;
+        public ModContentPack modContentPack;
+    }
+    public class ModContentPack { public bool IsOfficialMod; }
+    public static class DefDatabase<T> { public static readonly List<T> AllDefsListForReading = new(); }
+    public enum Rot4 { North, South }
+    public record PawnDrawParms(Pawn pawn, Rot4 facing);
+    public class Pawn
+    {
+        public ApparelTracker apparel = new();
+        public Story story;
+        public object Named(string label) => this;
+    }
+    public class Story { public HeadTypeDef headType; }
+    public class ApparelTracker { public List<Apparel> WornApparel = new(); }
+    public class Thing { public ThingDef def; }
+    public class ThingDef
+    {
+        public ApparelProperties apparel;
+        public bool IsApparel => apparel != null;
+        public object equippedStatOffsets;
+        public bool HasModExtension<T>() => false;
+    }
+    public static class Log { public static void Warning(string message) => throw new Exception(message); }
+    public static class FixtureExtensions
+    {
+        public static string Translate(this string text, object arg) => text;
+        public static float GetStatOffsetFromList(this object offsets, object stat) => 0f;
+    }
+}
+
+namespace RimWorld
+{
+    public class Apparel : Thing { }
+    public class ApparelProperties
+    {
+        public object LastLayer;
+        public string wornGraphicPath;
+        public List<object> bodyPartGroups = new();
+        public bool PawnCanWear(Pawn pawn, bool _) => true;
+    }
+    public static class ApparelLayerDefOf { public static readonly object Overhead = new(), EyeCover = new(); }
+    public static class BodyPartGroupDefOf { public static readonly object FullHead = new(), UpperHead = new(), Eyes = new(); }
+    public static class StatDefOf { public static readonly object VacuumResistance = new(); }
+    public static class EquipmentUtility
+    {
+        public static bool CanEquip(Thing thing, Pawn pawn, out string cantReason, bool _)
+        { cantReason = null; return true; }
+    }
+}
+
+namespace RimMandrake.PaintedClothes
+{
+    public class ClosedHelmet : DefModExtension { }
+    public static class PaintedPeople { public static bool Head(Pawn p) => false; }
+    public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true; }
+    public static class Wardrobe
+    {
+        public enum Painter { Unknown, Us, ItsMod }
+        public const string HarmonyId = "fixture", LogTag = "[hat fixture]", Ours = "RM_PaintedClothes/";
+        public static Painter PaintedBy(string path) => path == "painted" ? Painter.ItsMod : Painter.Unknown;
+        public static bool Drawn(string path) => false;
+    }
+}
+
+namespace RM_Faces
+{
+    public static class RM_HatSubWorker
+    {
+        public static int Calls;
+        public static bool Fit(PawnDrawParms parms) { Calls++; return true; }
+
+        public static bool RunFit(PawnDrawParms parms)
+        {
+            object[] args = { parms, false };
+            if (Harmony.Prefix == null || (bool)Harmony.Prefix.Invoke(null, args))
+                return Fit(parms);
+            return (bool)args[1];
+        }
+    }
+}
+
+static class Test
+{
+    static void Main()
+    {
+        var hat = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "painted" }
+        };
+        DefDatabase<ThingDef>.AllDefsListForReading.Add(hat);
+        Heads.Install();
+        var pawn = new Pawn();
+        var draw = new PawnDrawParms(pawn, Rot4.South);
+        if (!RM_Faces.RM_HatSubWorker.RunFit(draw))
+            throw new Exception("Faces should still run its worker on a bare head");
+        pawn.apparel.WornApparel.Add(new Apparel { def = hat });
+        if (RM_Faces.RM_HatSubWorker.RunFit(draw) || RM_Faces.RM_HatSubWorker.Calls != 1)
+            throw new Exception("Faces ran its hat worker on a painted hat");
+    }
+}
+""", "RM_Heads.cs", "RM_HeadRules.cs")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_between_uses_the_painted_source_body(self):
         import numpy as np
         from own_cuts import between

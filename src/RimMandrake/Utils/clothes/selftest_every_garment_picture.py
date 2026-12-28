@@ -15,6 +15,7 @@ and for the child when a child may wear it. It is a fault when
 A path of the game's own is looked up among the pictures that Painted Clothes has for the game's garments. A picture that git holds but that this clone did
 not fetch (a slim clone) counts as there."""
 import copy
+import json
 import subprocess
 import sys
 import tempfile
@@ -86,6 +87,11 @@ def look(src):
         lying = d.findtext("graphicData/texPath")
         if d.tag == "ThingDef" and lying and lying not in textures and not any(k.startswith((lying + "/", lying + "_")) for k in textures) and f"{SETS}{lying}" not in textures and lying.startswith(("SWApparel", "RSW", "RUT", "RM_")):
             faults.append(f"{name}: {lying} (on the ground) is missing")
+    # The game and its expansions are outside src. Their painted paths are in the shipped manifest.
+    manifest = src / "RimMandrake/PaintedClothes/worn_looks.json"
+    if manifest.is_file():
+        for path, bodies in json.loads(manifest.read_text()).items():
+            stems.update(f"{path}_{body}" if body else path for body in bodies)
     sets = {}
     for k in textures:
         if k.startswith(SETS + "On") and k.rsplit("_", 1)[-1] in SIDES:
@@ -93,7 +99,7 @@ def look(src):
             sets.setdefault((" ".join(parts[:cut]), "/".join(parts[cut:])), set()).add(side)
     for (kind, stem), sides in sorted(sets.items()):
         own = {s for s in SIDES if f"{stem}_{s}" in textures or f"{SETS}{stem}_{s}" in textures} - ({"north"} if stem.rsplit("_", 1)[0] in BACK_IS_FRONT else set())
-        if not own: faults.append(f"{kind}: {stem} belongs to no garment")
+        if stem not in stems or not own: faults.append(f"{kind}: {stem} belongs to no garment")
         elif own - sides: faults.append(f"{kind}: {stem} has no {' and '.join(sorted(own - sides))}")
         seen.append(f"{kind} {stem}")
     return faults, seen
@@ -114,6 +120,13 @@ def trial():
             for g in gone: (tex / f"{g}.png").unlink()
             if not any(word in f for f in look(Path(tmp))[0]): bad.append(f"it does not see that {gone[0]} is gone")
             for g in gone: (tex / f"{g}.png").write_bytes(b"")
+        defs = mod / "Defs/a.xml"
+        tree = ET.parse(defs)
+        cap = next(d for d in tree.getroot() if d.findtext("defName") == "Cap")
+        tree.getroot().remove(cap)
+        tree.write(defs)
+        if not any("RM_T/Cap belongs to no garment" in f for f in look(Path(tmp))[0]):
+            bad.append("it accepts a cap variant after its def is removed")
         return bad
 
 

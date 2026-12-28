@@ -12,6 +12,7 @@ import sys
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -21,6 +22,7 @@ RSW = HERE.parent
 sys.path.insert(0, str(RSW.parent / "RimMandrake/Utils/clothes"))
 import fit                                                     # noqa: E402
 import hats                                                    # noqa: E402
+from selftest_every_garment_picture import merged
 import refit                                                   # noqa: E402
 
 TEX = HERE / "Textures"
@@ -85,8 +87,36 @@ class WornPictures(unittest.TestCase):
 class Items(unittest.TestCase):
     def test_no_hat_is_drawn_twice(self):
         """A hat with a drawing part of the mod Big and Small was drawn once by that part, always with the first picture, and once by the game with the picture for this head."""
-        twice = [d.findtext("defName") for _, d in defs("Armoury") if d.find("apparel/renderNodeProperties") is not None and {"Overhead", "EyeCover"} & {x.text for x in d.findall("apparel/layers/li")}]
+        things = [d for _, d in defs("Armoury") if d.tag == "ThingDef"]
+        parents = {d.get("Name"): d for d in things if d.get("Name")}
+
+        def inherited(d):
+            parent = parents.get(d.get("ParentName"))
+            return merged(inherited(parent), d) if parent is not None else d
+
+        twice = []
+        for raw in things:
+            if (raw.get("Abstract") or "").lower() == "true":
+                continue
+            d = inherited(raw)
+            layers = {x.text for x in d.findall("apparel/layers/li")}
+            if layers & {"Overhead", "EyeCover"} and d.find("apparel/renderNodeProperties") is not None:
+                twice.append(d.findtext("defName"))
         self.assertEqual(twice, [])
+
+    def test_a_hat_with_an_inherited_draw_node_is_found(self):
+        defs_xml = ET.fromstring("""<Defs>
+            <ThingDef Name="HelmetBase" Abstract="True">
+                <apparel><renderNodeProperties><li /></renderNodeProperties></apparel>
+            </ThingDef>
+            <ThingDef ParentName="HelmetBase">
+                <defName>FixtureHelmet</defName>
+                <apparel><layers><li>Overhead</li></layers></apparel>
+            </ThingDef>
+        </Defs>""")
+        with patch(__name__ + ".defs", return_value=[(Path("fixture.xml"), d) for d in defs_xml]):
+            with self.assertRaisesRegex(AssertionError, "FixtureHelmet"):
+                self.test_no_hat_is_drawn_twice()
 
     def test_a_cloak_hangs_behind_the_head(self):
         """The game draws an outer garment over the head from behind; a cloak then hid the neck and half the skull of everybody with a low head."""
