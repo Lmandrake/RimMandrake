@@ -9,13 +9,13 @@
                                          where the machine has room; Guardian's rows come over first
     python3 fill.py take                 Guardian's part of the tick: a lane on a free headless game here, for the cells on stdin
     python3 fill.py table                write table.csv and the findings pages again from the rows
-    python3 fill.py patches <Game>       the game's own list of every Harmony patch, of the mods that it has loaded
     python3 fill.py status               what the filler does now, in a few lines
 
 Everything it makes is under <data root>/idle_play: rows.jsonl (one play a line: the whole reading), table.csv (one play a line, for the
 balance pass), outbox/findings/ (one page a mod), patches.json, owners.json, lanes/ (one log a game).
 Page: design/specs/2026-12-27-idle-play/boundary.md. Tests: selftest_idle_play.py.
 """
+import argparse
 import csv
 import fcntl
 import json
@@ -41,6 +41,8 @@ GUARDIAN_ENV = {"IDLE_PLAY_HOME": GUARDIAN_ROOM + "/home", "IDLE_PLAY_STORE": GU
 GUARDIAN_FILL = os.environ.get("IDLE_PLAY_GUARDIAN_FILL", "/home/mandrake/rm/dispatch/src/RimMandrake/Utils/idle_play/fill.py")      # its own deploy clone, level with main
 GIVE = 14                            # cells for one lane of Guardian: more than it plays in its time
 NOMAD = ("NomadH3", "NomadH4", "NomadH5", "NomadH6")     # H1 and H2 stay for the runs that wait: the brief's own games
+# budget: danger=a hung ssh or systemd call holds the tick, and no lane starts any more; longest=20 s (`take` on Guardian, 2026-12-27)
+CALL_S = 600
 LANE_MIN = 100                       # what a lane asks of the lock; it ends by itself before
 GIVEN_S = 3 * 3600                    # a cell given to a lane on Guardian comes back when its row has not come in three hours
 NOMAD_LOAD5, NOMAD_FREE_GB = 10.0, 15.0                  # his work laptop: its 10 processors, and room on its disk
@@ -259,7 +261,7 @@ def nomad(run=subprocess.run):
     """-> {"load5", "freeGB", "idleS"}, or {"could_not_look": why}: a laptop that does not answer is no idle laptop."""
     p = run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "nomad",
              "sysctl -n vm.loadavg; df -g /System/Volumes/Data | tail -1; ioreg -c IOHIDSystem | grep HIDIdleTime | head -1"],
-            capture_output=True, text=True, stdin=subprocess.DEVNULL)
+            capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=CALL_S)
     if p.returncode:
         return {"could_not_look": "ssh nomad: %s" % (p.stderr.strip()[-200:] or p.returncode)}
     return read_nomad(p.stdout)
@@ -334,7 +336,7 @@ def unit(name):
 
 
 def running(name):
-    p = subprocess.run(["systemctl", "--user", "is-active", unit(name)], capture_output=True, text=True)
+    p = subprocess.run(["systemctl", "--user", "is-active", unit(name)], capture_output=True, text=True, timeout=CALL_S)
     return p.stdout.strip() in ("active", "activating")
 
 
@@ -394,7 +396,7 @@ def nomad_part(cells):
 
 def ssh(command, text=None, run=subprocess.run):
     env = " ".join("%s=%s" % kv for kv in GUARDIAN_ENV.items())
-    return run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", GUARDIAN_SSH, "%s %s" % (env, command)], input=text, capture_output=True, text=True)
+    return run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", GUARDIAN_SSH, "%s %s" % (env, command)], input=text, capture_output=True, text=True, timeout=CALL_S)
 
 
 def fetch(run=subprocess.run):
@@ -462,7 +464,7 @@ def start(name, cells_file=None):
                         *keep, sys.executable, os.path.join(RIMFLOW, "game_lock.py"), "run", name,
                         "--for", "idle filler: long plays of the finished mods, no picture; gives the game back when a run waits (about %d min)" % LANE_MIN,
                         "--despite-old-companion", "the plays use only tools that the installed companion has", "--",
-                        sys.executable, os.path.abspath(__file__), "lane", name, *([cells_file] if cells_file else [])], capture_output=True, text=True)
+                        sys.executable, os.path.abspath(__file__), "lane", name, *([cells_file] if cells_file else [])], capture_output=True, text=True, timeout=CALL_S)
     print("%s: %s" % (name, "a lane starts" if p.returncode == 0 else "NOT STARTED: " + p.stderr.strip()[-300:]))
     return 1 if p.returncode else 0
 
@@ -564,37 +566,42 @@ def status():
                                                                          ", ".join(n for n in NOMAD if running(n)) or "none"))
     if rs:
         print("last: %s %s %s on %s: %s" % (rs[-1]["at"], rs[-1]["kind"], rs[-1]["name"], rs[-1]["biome"], rs[-1]["ended"][:200]))
+    return 0
 
 
-def main(argv):
-    if not argv or argv[0] not in ("list", "play", "lane", "tick", "take", "table", "patches", "status"):
-        print(__doc__)
-        return 2
-    if argv[0] == "tick":
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("verb", choices=("list", "play", "lane", "tick", "take", "table", "status"))
+    ap.add_argument("game", nargs="?", help="play, lane: the game that the caller holds")
+    ap.add_argument("what", nargs="?", help="play: the cell's key; lane: a file of cells")
+    a = ap.parse_args(argv)
+    if a.verb in ("play", "lane") and (not a.game or a.verb == "play" and not a.what):
+        ap.error("%s needs a game%s" % (a.verb, " and a key" if a.verb == "play" else ""))
+    if a.verb == "tick":
         return tick()
-    if argv[0] == "take":
+    if a.verb == "take":
         return take(sys.stdin.read())
-    if argv[0] == "status":
-        return status() or 0
-    if argv[0] == "table":
+    if a.verb == "status":
+        return status()
+    if a.verb == "table":
         print(table())
         print("%d pages of findings in %s" % (len(pages(Lists(), rows())), os.path.join(home(), "outbox", "findings")))
         return 0
-    if argv[0] == "lane":
-        return 0 if lane(argv[1], given=read_json(argv[2]) if len(argv) > 2 else None) >= 0 else 1
-    if argv[0] == "play":
-        return 0 if lane(argv[1], once=argv[2]) else 1
+    if a.verb == "lane":
+        lane(a.game, given=read_json(a.what) if a.what else None)
+        return 0
+    if a.verb == "play":
+        return 0 if lane(a.game, once=a.what) else 1
     lists = Lists()
-    if argv[0] == "list":
-        for a in lists.alone():
-            r = lists.inv["runs"][a["name"]]["folders"]
-            print("%-20s %-40s %s" % (a["name"], ", ".join(a["biomes"]) or "-", "; ".join(B.label(b) for b in r.values())))
-        cs = open_cells(lists, rows())
-        print("\n%d open cells" % len(cs))
-        for c in cs[:int(argv[1]) if len(argv) > 1 else 200]:
-            print("  %s  %-9s %-28s %-24s %2d days  %s" % (c["key"], c["kind"], c["name"][:28], c["biome"], c["days"], c["why"][:90]))
+    for x in lists.alone():
+        r = lists.inv["runs"][x["name"]]["folders"]
+        print("%-20s %-40s %s" % (x["name"], ", ".join(x["biomes"]) or "-", "; ".join(B.label(b) for b in r.values())))
+    cs = open_cells(lists, rows())
+    print("\n%d open cells" % len(cs))
+    for c in cs:
+        print("  %s  %-9s %-28s %-24s %2d days  %s" % (c["key"], c["kind"], c["name"][:28], c["biome"], c["days"], c["why"][:90]))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

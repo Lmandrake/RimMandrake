@@ -11,6 +11,7 @@ A build is a folder of a git commit, never a live working folder: a HanSolo run 
 
 Page: design/specs/2026-12-27-idle-play/boundary.md. Tests: selftest_idle_play.py.
 """
+import argparse
 import collections
 import json
 import os
@@ -44,12 +45,16 @@ BIOMES = "mandrake.rm.biomes"               # the joined big mod: it holds the b
 STUB = "IdlePlayBiomesId"
 
 
+# budget: danger=a hung git holds a lane, and with it a game; longest=28 s (all builds of the list, Archmagi 2026-12-27)
+GIT_S = 1200
+
+
 class CouldNotLook(Exception):
     pass
 
 
 def git(root, *args, text=True):
-    p = subprocess.run(["git", "-C", root, *args], capture_output=True, text=text)
+    p = subprocess.run(["git", "-C", root, *args], capture_output=True, text=text, timeout=GIT_S)
     if p.returncode:
         raise CouldNotLook("git %s in %s: %s" % (" ".join(args)[:120], root, (p.stderr if text else p.stderr.decode())[-300:].strip()))
     return p.stdout
@@ -346,12 +351,20 @@ def label(b):
     return "%s %s" % (b["folder"], b["version"] or "no version")
 
 
-if __name__ == "__main__":
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
     inv = inventory()
-    if "--json" in sys.argv:
+    if a.json:
         print(json.dumps(inv, indent=1))
     else:
         for mod, r in inv["runs"].items():
             print("%-18s %-38s %s%s  %s" % (mod, r["run"], r["rev"][:10], " (goes on)" if r["live"] else "",
                                           ", ".join("%s %s@%s" % (f, b["version"] or "-", b["tree"][:7]) for f, b in r["folders"].items())))
         print("no finished build:", ", ".join(inv["none"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

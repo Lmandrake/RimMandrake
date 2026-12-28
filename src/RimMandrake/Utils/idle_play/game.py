@@ -24,12 +24,16 @@ class Fault(RuntimeError):
     """The game or the bridge did not do what was asked. A play that ends so is no reading of the mod."""
 
 
+# budget: danger=a hung copy or shell holds the game for good; longest=28 min (the whole list with its pictures, Archmagi 2026-12-27)
+CALL_S = 6 * 3600
+
+
 def tools():
     """-> HanSolo's frozen tools folder: the environment's, else the one that HanSolo's own env script names."""
     p = os.environ.get("HANSOLO_RM_TOOLS")
     if not p:
         p = subprocess.run(["bash", "-c", "source %s/harness/archmagi_env.sh >/dev/null 2>&1; echo $HANSOLO_RM_TOOLS" % builds.HANSOLO],
-                           capture_output=True, text=True).stdout.strip()
+                           capture_output=True, text=True, timeout=CALL_S).stdout.strip()
         if not p:
             raise Fault("COULD NOT LOOK: %s/harness/archmagi_env.sh gave no HANSOLO_RM_TOOLS" % builds.HANSOLO)
         os.environ["HANSOLO_RM_TOOLS"] = p
@@ -170,7 +174,7 @@ class Game:
             if tree_of(waiting) == tree:
                 os.rename(waiting, to)
                 continue
-            p = subprocess.run(["rsync", "-rltO", src + "/", waiting + "/"], capture_output=True, text=True)
+            p = subprocess.run(["rsync", "-rltO", src + "/", waiting + "/"], capture_output=True, text=True, timeout=CALL_S)
             if p.returncode:
                 raise Fault("rsync of %s: %s" % (n, p.stderr[-300:]))
             with open(os.path.join(waiting, MARK), "w") as fh:

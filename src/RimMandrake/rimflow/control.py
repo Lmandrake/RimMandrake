@@ -4185,6 +4185,7 @@ NOT_PIPELINE = {
     "Utils/door_cgroup.py": "a publish door check's transient cgroup scope (no model)",
     "Utils/nomad_game.py": "the keeper of one start of the test game on Nomad (no model)",
     "Utils/run_selftests.py": "the selftest harness scope (no model)",
+    "Utils/idle_play/fill.py": "a lane of long plays on one idle headless game (no model); its tick asks family idle_play itself",
     "Utils/mutation/run_mutation.py": "mutation-test workers (no model)",
     "rimflow/own_cgroup.py": "a git child's own memory scope (no model)",
     "rimflow/login_watch.py": "the account login switch (no model)",
