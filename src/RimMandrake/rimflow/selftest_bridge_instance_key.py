@@ -165,6 +165,10 @@ def main():
               and take.get("purpose") == "a by name", "the named-a take records Steve1 in the ledger: %r" % take)
         r = rf("BENCH", "bridge", "release", "--mine", env=env_a)
         check(r.returncode == 0 and not os.path.exists(a_lock), "and release --mine frees it: %s" % (r.stdout + r.stderr)[-160:])
+        with open(bench_shard) as f:
+            release = [json.loads(line) for line in f][-1]
+        check(release.get("event") == "bridge" and release.get("state") == "released"
+              and release.get("host") == "stevedesktop", "the named-a release records Steve1 in the ledger: %r" % release)
         r = rf("BENCH", "bridge", "take", "--for", "x", env=dict(env_b2, RM_HOST="nosuchbox"))
         check(r.returncode != 0 and "nosuchbox.b" in (r.stdout + r.stderr), "RM_GAME_INSTANCE=b on an unknown machine refuses by name, never Archmagi's lock")
     finally:
