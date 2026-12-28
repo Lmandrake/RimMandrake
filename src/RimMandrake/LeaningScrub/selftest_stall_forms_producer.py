@@ -176,6 +176,7 @@ class VariantSession(StageSession):
             if args['type']==F.EDGE:
                 pawns=[dict(id=i,flying=False,flight_capable=r['def_']=='RM_Zellik') for i,r in self.objects.items() if r['pawn']]
                 return dict(success=True,result=json.dumps(dict(schema=1,source='native_loaded_map_flights',complete=True,tick=0,current_map=1,maps=[dict(mapId=1,pawns=pawns)])))
+            self.calls.append((tool, args))
             if args['method']=='Begin':
                 self.capture=args['args'].split(';')[0].split(',')[0];self.roles=dict(p.split('=') for p in args['args'].split(';')[1].split(','));self.active=True
             if args['method']=='Stop':self.active=False
@@ -430,8 +431,12 @@ static class RM_StallFormsObservation {
         self.assertEqual(sum(tool=='jawa/pawn_force_incapacitate' for tool,_ in session.calls),1)
         # Rehearsal 52 (Steve1, 2026-12-14): a generated Hare carried an old Gunshot and the preflight refused the stage.
         # Hunter and both prey are healed whole before the preflight reads their health.
-        healed=[a['pawn'] for tool,a in session.calls if tool=='jawa/pawn_health' and a.get('action')=='healAll' and a.get('confirmDestructive') is True]
-        self.assertEqual(len(healed),3)
+        first_capture = next(i for i, (tool, args) in enumerate(session.calls)
+                             if tool == 'jawa/static_call' and args['type'] == P.EDGE and args['method'] == 'Begin')
+        healed = [args['pawn'] for tool, args in session.calls[:first_capture]
+                  if tool == 'jawa/pawn_health' and args.get('action') == 'healAll'
+                  and args.get('confirmDestructive') is True]
+        self.assertCountEqual(healed, ['native_' + key for key in session.stages[0]['cast']])
         walls={tuple(v['at']) for step in session.stages for v in step.get('things',{}).values() if v['thing']=='Wall'}
         planted=set()
         for tool,request in session.calls:

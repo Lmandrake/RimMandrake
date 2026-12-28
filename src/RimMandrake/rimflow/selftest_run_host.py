@@ -32,7 +32,9 @@ def t_refused_by_name():
     assert P(dict(GOOD, account="b"))["verdict"] == "REFUSED"
     assert P(dict(GOOD, push=False))["verdict"] == "REFUSED"
     assert P(dict(GOOD, launcher=False))["verdict"] == "REFUSED"
-    assert P(dict(GOOD, clone="~/rm/runner"))["verdict"] == "REFUSED"
+    for clone in ("~/rm/runner", "~/rm/runner_b"):
+        plan = P(dict(GOOD, clone=clone))
+        assert plan["verdict"] == "REFUSED" and clone in plan["why"], plan
     assert P(budget=None)["verdict"] == "REFUSED", "no spend cap is no launch, as on this machine"
     # the probe's own answer decides "no push route" (measured on SteveDesktop 2026-11-29: an alias that the host's ssh
     # config lacks prints "Could not resolve hostname <alias>"); only an answer that names neither stays unknown

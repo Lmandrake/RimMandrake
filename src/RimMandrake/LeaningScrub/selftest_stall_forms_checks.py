@@ -154,11 +154,15 @@ class Instruments(unittest.TestCase):
             self.assertTrue(C.offences(kind,rows),kind)
             rows=fixture(kind);rows[0]['coverage']['phases'][0]['limit']=6001
             self.assertTrue(C.offences(kind,rows),kind)
+        rows = fixture('stall_predation')
+        visible = next(a for a in rows if a['name'] == 'visible')
+        visible['damage'][0]['source_job_id'] = 'earlier_hunt'
+        self.assertTrue(C.offences('stall_predation', rows), 'damage from a different hunt job')
         for condition in ('InterruptForced','Incompletable','Errored'):
             rows=fixture('stall_wait');a=next(a for a in rows if a['name']=='feed')
             a['job_events']=[dict(kind='job_end',actor=a['actor'],job_id=a['job_id_before'],condition=condition,tick=200,sequence=1)]
             self.assertTrue(C.offences('stall_wait',rows),condition)
-        print('native-facts worst=0 accepted faults; limit=0; cases=21',flush=True)
+        print('native-facts worst=0 accepted faults; limit=0; cases=22',flush=True)
 
     def test_registered_entries(self):
         utils=HERE.parent/'Utils'

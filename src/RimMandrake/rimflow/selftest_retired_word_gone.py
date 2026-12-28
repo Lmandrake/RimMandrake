@@ -23,6 +23,7 @@ each with its reason. An ALLOW row that matches nothing is red too, so the list 
 
     python3 src/RimMandrake/rimflow/selftest_retired_word_gone.py      exit 0 PASS, 1 FAIL, 2 COULD NOT LOOK
 """
+import ast
 import fnmatch
 import io
 import json
@@ -98,8 +99,9 @@ def py_hits(p, text):
         toks = list(tokenize.generate_tokens(io.StringIO(text).readline))
     except (tokenize.TokenError, SyntaxError, IndentationError) as e:
         return [(0, "UNREADABLE", "%s: %s" % (type(e).__name__, e))]
-    prev = None
     test = is_test(p)
+    string_statements = None
+    lines = text.split("\n")
     for t in toks:
         if t.type in (tokenize.NL, tokenize.COMMENT):
             continue
@@ -107,10 +109,21 @@ def py_hits(p, text):
             if t.type == tokenize.NAME:
                 out.append((t.start[0], "NAME", t.string))
             elif t.type == tokenize.STRING and not test:
-                doc = prev is None or prev.type in (tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT)
-                if not doc:
-                    out.append((t.start[0], "STR", t.string))
-        prev = t
+                if string_statements is None:
+                    try:
+                        tree = ast.parse(text)
+                    except SyntaxError as e:
+                        return [(0, "UNREADABLE", "%s: %s" % (type(e).__name__, e))]
+                    string_statements = [
+                        n.value for n in ast.walk(tree)
+                        if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)
+                        and isinstance(n.value.value, str)
+                    ]
+                line, col = t.start
+                byte_col = len(lines[line - 1][:col].encode("utf-8"))
+                if not any((n.lineno, n.col_offset) <= (line, byte_col) < (n.end_lineno, n.end_col_offset)
+                           for n in string_statements):
+                    out.append((line, "STR", t.string))
     return out
 
 
@@ -243,6 +256,8 @@ def t_instruction_line_red():
 
 
 def t_history_and_comments_green():
+    h, _ = check({"src/example.py": '("Moved from relentless.")\n'}, NONE)
+    want(h == [], "a parenthesized module docstring is green")
     h, _ = check({"src/RimMandrake/rimflow/x.py": '"""Moved from relentless_x.py."""\n# was relentless_y\n'
                   'X = "RIMMANDRAKE_SPLIT_LIVE_CODE_OUT_OF_RELENTLESS_NAMED_MODULES"\n',
                   "src/RimMandrake/rimflow/selftest_x.py": 'EV = {"seat": "RELENTLESS"}\n',

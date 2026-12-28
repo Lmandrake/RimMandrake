@@ -148,8 +148,12 @@ class Repairs(unittest.TestCase):
                 return dict(success=True, tilesCount=m.EXPECT_TILES, biomeSkipped=0, applied=m.EXPECT_TILES,
                             mismatched=0, checkedRows=m.EXPECT_TILES, offenderCount=0, count=m.EXPECT_LABELS)
 
-            with self.assertRaises(m.Stop):
-                m.run(SimpleNamespace(call=call), True, {"stamp": "stamp", "scald": "scald"}, [], "copy")
+            log = []
+            with self.assertRaisesRegex(m.Stop, "^save read-back:"):
+                m.run(SimpleNamespace(call=call), True, {"stamp": "stamp", "scald": "scald"}, log, "copy")
+            self.assertEqual(log[-1]["tool"], "rimworld/save_game")
+            self.assertEqual(log[-1]["params"]["saveName"], m.TARGET_SAVE)
+            self.assertEqual(current.read_text(), "wrong slot written")
 
     def test_scene(self):
         from scenes import scenelib as m

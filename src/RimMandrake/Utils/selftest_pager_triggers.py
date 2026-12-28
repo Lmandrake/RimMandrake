@@ -48,8 +48,9 @@ def root(**kw):
     mark = kw.get("mark", "MEASURED")
     pt = lambda v: {"v": v, "m": mark, "x": {"observed_at": ago(kw.get("age", 5))}}  # noqa: E731
     put("ops_watch/status.json", kw.get("status", {"at": ago(1), "points": {
-        "disk.whea_severe_24h": pt(kw.get("whea", 0)), "disk.root_free_gb": pt(kw.get("gb", 450)),
-        "disk.c_free_gb": pt(kw.get("gb", 450)), "disk.d_free_gb": pt(kw.get("gb", 450))}}))
+        "disk.whea_severe_24h": pt(kw.get("whea", 0)), "disk.root_free_gb": pt(kw.get("root_gb", kw.get("gb", 450))),
+        "disk.c_free_gb": pt(kw.get("c_gb", kw.get("gb", 450))),
+        "disk.d_free_gb": pt(kw.get("d_gb", kw.get("gb", 450)))}}))
     put("switching_plan/state.json", kw.get("state", {"last_poll": ago(5)}))
     os.makedirs(os.path.join(r, "switching_plan", "markers"))
     for n, m in kw.get("markers", {"use_a_to_b_20261125": {"phase": "done", "at": ago(9000)}}).items():
@@ -82,6 +83,11 @@ def t_each_trigger_fires_on_its_line():
     check(v("whea_severe", root(whea=1)) == T.FIRES, "one fatal WHEA event fires")
     for n in ("disk_root", "disk_c", "disk_d"):
         check(v(n, root(gb=49.9)) == T.FIRES and v(n, root(gb=50)) == T.CLEAR, "%s fires under 50 GB only" % n)
+    disks = ("root", "c", "d")
+    for low in disks:
+        reading = root(**{low + "_gb": 49.9})
+        fired = [disk for disk in disks if v("disk_" + disk, reading) == T.FIRES]
+        check(fired == [low], "only disk %s fires when it alone is low: %r" % (low, fired))
     f = {"use_a_to_b_20261125": {"phase": "failed", "at": ago(30)}}
     check(v("switch_failed", root(markers=f)) == T.FIRES, "a fresh failed marker fires")
     check(v("switch_failed", root(markers={})) == T.CLEAR, "an empty markers folder is CLEAR: looked and found none")

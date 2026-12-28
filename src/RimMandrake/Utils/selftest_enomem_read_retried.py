@@ -133,6 +133,31 @@ def t_dispatcher_journal_recovers(self):
         self.assertEqual(ops_watch.tail_json_lines(journal), rows)
     self.assertEqual(len(attempts), 2)
 
+    original = builtins.open
+    first_line_size = len((json.dumps(rows[0]) + "\n").encode())
+    positions = []
+
+    class InterruptedJournal(RefusedRead):
+        def seek(self, *args):
+            return self.stream.seek(*args)
+
+        def read(self, *args):
+            position = self.stream.tell()
+            positions.append(position)
+            if len(positions) == 1:
+                return self.stream.read(first_line_size)
+            if len(positions) == 2:
+                raise OSError(errno.ENOMEM, os.strerror(errno.ENOMEM))
+            return self.stream.read(*args)
+
+    def open_journal(name, *args, **kwargs):
+        stream = original(name, *args, **kwargs)
+        return InterruptedJournal(stream, None) if name == journal else stream
+
+    with patch("builtins.open", side_effect=open_journal):
+        self.assertEqual(ops_watch.tail_json_lines(journal), rows)
+    self.assertEqual(positions[:3], [0, first_line_size, first_line_size])
+
 
 def t_detached_records_recover(self):
     path = self.write("detached/fixture.json", '{"unit":"fixture","status":"running"}')

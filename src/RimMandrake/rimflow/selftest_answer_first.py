@@ -147,8 +147,39 @@ def t_digest_line_reaches_the_page():
     check(AF.digest_day("2026-12-05") == "2026-12-04", "digest: the line is for the Pacific day before the digest")
 
 
+def t_digest_reads_the_previous_day():
+    from pathlib import Path
+    from unittest.mock import patch
+    import delegated_digest as digest
+
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        records = [
+            human(ts(0), "previous day"), text(ts(1), "answer", end=True),
+            human("2026-12-05T20:00:00Z", "digest day"),
+            human("2026-12-05T20:01:00Z", "another message"),
+            text("2026-12-05T20:02:00Z", "answer", end=True),
+        ]
+        transcript = folder / "session.jsonl"
+        transcript.write_text("".join(json.dumps(r) + "\n" for r in records))
+        args = digest.parser().parse_args([
+            "--date", "2026-12-05", "--cut", "2026-12-05T16:00:00Z", "--dry-run",
+            "--out-dir", tmp, "--state", str(folder / "state.json"),
+        ])
+        read_fields = AF.digest_fields
+        with patch.object(digest, "_load_ledger", return_value=([], None, None)), \
+                patch.object(digest, "gather", return_value={}), \
+                patch.object(AF, "digest_fields", side_effect=lambda day: read_fields(day, tmp, peers=[])):
+            rc = digest.run(args)
+        page = (folder / "delegated_digest_2026-12-05.md").read_text()
+        section = page.partition("## Answer first")[2].split("## ", 1)[0]
+        check(rc == 0 and "2026-12-04" in section and "1 typed message" in section and "median 60 s" in section,
+              "digest assembly reads and shows the preceding Pacific day (%s)" % section)
+
+
 def main():
-    for fn in (t_first_line_apart_from_the_finished_work,
+    for fn in (t_digest_reads_the_previous_day,
+               t_first_line_apart_from_the_finished_work,
                t_machine_input_is_not_his,
                t_queued_message_is_timed_from_its_own_time,
                t_no_answer_is_never_a_time,

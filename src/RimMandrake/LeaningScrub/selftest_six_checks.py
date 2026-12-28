@@ -334,6 +334,7 @@ with patch.object(Path, 'read_text', before_table):
                     records[:]=[dict(record,**{key:value})];self.assertFalse(C.sealed_look(kind,packet),(kind,key))
                 records[:]=[record]
                 self.assertFalse(C.sealed_look(kind,dict(packet,build='other')))
+                self.assertFalse(C.sealed_look(kind,dict(packet,mod_list_hash='other')))
             with tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp);raw=root/'raw.json';p=root/'packet.json'
                 raw.write_text(json.dumps(fixture(kind)));packet.update(observations=raw.name,sha256=hashlib.sha256(raw.read_bytes()).hexdigest());p.write_text(json.dumps(packet))

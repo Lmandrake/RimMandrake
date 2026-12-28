@@ -96,6 +96,9 @@ def t_a_bad_title_is_repaired_and_the_job_starts():
     check("the repair keeps the given words", "gprose" in got, got)
     check("one NOTE line on stderr names the caller and the fault", err.count("\n") == 1 and "NOTE:" in err
           and "selftest_job_title.bad_caller" in err and "rm-gprose: fa2hzck-82" in err, err)
+    got, err = quiet(JT.title, "Orchard", "Harvest")
+    check("a repaired two-word title keeps both supplied words",
+          "NOTE:" in err and {"orchard", "harvest"} <= set(got.lower().split()), (got, err))
     for given in ((None, None), ("", ""), ("x", None), ("82", "1796390479")):
         try:
             got, _ = quiet(JT.title, *given)

@@ -110,6 +110,8 @@ def t_switch_unreadable_is_paused():
     # the store cannot be read (Windows python on SteveDesktop sees no copy of it): still a pause, and a chain that the
     # file lists is still not run (HARNESS_REPAIR_CAUSE_4E52E202_3)
     import control_settings as CS
+    from runner import run_suite
+    from suite import Suite
 
     def unreadable(*a, **k):
         raise CS.SettingUnreadable("control snapshot missing: C:/Users/x/snapshot.json")
@@ -119,6 +121,14 @@ def t_switch_unreadable_is_paused():
         s = RP.switch()
         assert s["paused"] and "snapshot missing" in (s["unreadable"] or ""), s
         assert RP.chain_paused("Visibility", "c_raid") == "a raid" and not RP.chain_paused("Visibility", "c_other"), s
+        seen = []
+        fixture = Suite("Visibility")
+        fixture.chains = [("c_raid", lambda ctx: seen.append("c_raid"))]
+        session = types.SimpleNamespace(call=lambda *args, **kwargs: {}, sweep=lambda: None)
+        summary = run_suite(fixture, session, anchor=(0, 0))
+        assert not seen, seen
+        row, = summary["chains"][0]["components"]
+        assert RP.WORD in row["detail"] and row["execution"] == "not_run", row
 
 
 def t_census_lists_every_call():

@@ -258,8 +258,10 @@ eq(len(_tally), 1, "list prints exactly one TALLY line")
 # above it, and an orphan must never be counted as review debt.
 _labelled = {b: len([l for l in _out.splitlines() if l.startswith(b)])
              for b in ("CLEAN", "DIRTY", "ORPHANED")}
+_fields = _tally[0].split()[1:] if len(_tally) == 1 else []
+_counts = dict(zip(_fields[::2], _fields[1::2]))
 for _b, _n in _labelled.items():
-    eq(f"{_b} {_n}" in _tally[0], True,
+    eq(_counts.get(_b), str(_n),
        f"the TALLY's {_b} count agrees with the {_n} line(s) it labelled {_b}")
 eq(_labelled["ORPHANED"] >= 1, True, "the deleted path is counted among the ORPHANED")
 
