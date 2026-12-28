@@ -175,10 +175,10 @@ def t_hook_text_and_restart_prompts_are_not_captured():
 def t_a_run_s_message_is_not_his_words():
     bad = []
     for n in ("DETACHED BENCH RIMMANDRAKE_LIVING_WATER_THE_FOUNTAIN", "ROLE Operations rm-role-operations-1", "SOLO: MovingDunes review"):
-        words, why = said.his_words('<cross-session-message from="uds:/x" from-name="%s" from-mode="bypass">\nThe line is closed.\n</cross-session-message>' % n, peers=[])
+        words, why = S.his_words('<cross-session-message from="uds:/x" from-name="%s" from-mode="bypass">\nThe line is closed.\n</cross-session-message>' % n, peers=[])
         if words is not None:
             bad.append((n, why))
-    kept, _ = said.his_words('<cross-session-message from-name="HESTIA">He says: paint it blue.</cross-session-message>', peers=[])
+    kept, _ = S.his_words('<cross-session-message from-name="HESTIA">He says: paint it blue.</cross-session-message>', peers=[])
     return not bad and kept is not None, (bad, kept)
 
 
