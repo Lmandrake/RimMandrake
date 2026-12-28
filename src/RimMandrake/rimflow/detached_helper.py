@@ -5173,12 +5173,30 @@ def queued_line(args, reader=None):
     return line, getattr(it, "state", None)
 
 
+def open_line_of(line, reader=None):
+    """-> the open item that `--direct "<line>"` names: by its id, or a direct line by its own words; None when there is
+    none, or when the ledger does not read (said; a new line opens then). One job has one line: on 2026-12-28 the launch
+    of one job was given twice, because a `timeout` had cut the first one short while the other machine still started the
+    run. The second opened a second line, so ONE_RUN saw two items, and two runs built one change for an hour."""
+    import start_check as SC
+    try:
+        items = (reader or PARK_READER or SC.read_items)()
+    except Exception as e:  # noqa: BLE001 - could not look: said, never read as "no line"
+        print("NOTE: whether a direct line of this job is open could not be read (%s: %s)" % (type(e).__name__, e))
+        return None
+    named = items.get(line)
+    same = [named] if named is not None else [
+        i for i in items.values() if getattr(i, "kind", None) == "direct" and (i.title or "").strip() == line]
+    return next((i for i in same if getattr(i, "state", None) not in CLOSED_STATES), None)
+
+
 def open_direct(args, reader=None):
     """`launch --direct "<line>"`: open the line in the ledger (rimflow direct open, published) and -> (None, text, id)
     to go on to the launch. From the Conductor window the line is `mine`: his own worker holds it, and no dispatcher ever
     starts it. From anywhere else (a launched run, another seat) nothing starts here and nothing is refused: the line
     opens `open`, and the list lane starts it once -> (0, text, id). --item names a filed ticket: it takes the mark
-    instead (rimflow direct mark), so the Conductor can take a ticket into his window. A rimflow call that failed ->
+    instead (rimflow direct mark), so the Conductor can take a ticket into his window. A line of the Conductor's that is
+    open already for this job is used as it stands (open_line_of). A rimflow call that failed ->
     (its rc, its text, None): no line, so nothing starts."""
     import hand_queue as HQ
     import principal
@@ -5200,6 +5218,11 @@ def open_direct(args, reader=None):
             known = HC.known_items()
     else:
         known = ()
+    stands = open_line_of(line, reader) if ok and not args.item else None
+    if stands is not None:
+        if (getattr(stands, "direct", None) or (None, None, None))[2] == "mine":
+            return None, "direct line %s: open already for this job, so no second line is opened" % stands.id, stands.id
+        args.item, known = stands.id, (stands.id,)
     if args.item and args.item in known:
         argv = ["direct", "mark", args.item, mark, "taken by launch --direct: " + line]
     else:

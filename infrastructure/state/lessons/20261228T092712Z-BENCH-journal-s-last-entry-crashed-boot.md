@@ -1,0 +1,1 @@
+The journal's last entry of a crashed boot can be older than files that the runs wrote (16 s on Archmagi, 2026-12-27): a sign of life may lie after the 'end' of its boot. Guardian's journal keeps only about 9 hours of boots, so an older boot may be missing there.

@@ -24,6 +24,7 @@ os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
+import model  # noqa: E402
 
 RESULTS = []
 T0 = 1_800_000_000.0
@@ -111,7 +112,7 @@ def t_a_lane_launch_of_a_direct_line_gets_the_short_brief():
 
 # ---- the launch ---------------------------------------------------------------------------------------------------
 
-def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, load=None):
+def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, load=None, items=None):
     """-> (rc, printed, opener calls, launch calls)."""
     calls, launched = [], []
 
@@ -127,7 +128,7 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, l
         return 0, "DETACHED stub"
     saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after,
              os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER)
-    DH.PARK_READER = lambda: {}  # no provider order or park in these fixtures
+    DH.PARK_READER = items or (lambda: {})  # no provider order or park in these fixtures
     DH.LOAD_READER = load or (lambda: {"cores": 16, "load1": 0.0, "load5": 0.0})   # the machine's load is no fixture
     DH.HAND_ROUTER_FX = router if router is not None else {"router_binds": False}
     DH.DIRECT_OPENER, DH.DIRECT_KNOWN = opener, (lambda: set(known))
@@ -168,6 +169,38 @@ def t_an_id_or_a_filed_ticket_is_taken():
     rc, out, calls, launched = _main(BASE + ["--direct", "take it", "--item", TICKET_ID], known={TICKET_ID})
     check(rc == 0 and calls[0][:4] == ["direct", "mark", TICKET_ID, "mine"] and launched
           and launched[0][0][1] == TICKET_ID, "a filed ticket is marked mine and launched, not filed again", calls)
+
+
+def t_a_second_launch_of_an_open_job_uses_its_line():
+    """2026-12-28 12:22 AM: a `timeout` cut a launch to Guardian short while Guardian still started the run; the launch was
+    given again, `--direct` opened a second line, and two runs built the same change for an hour."""
+    def item(iid, title, kind="direct", state="proposed"):
+        it = model.Item(iid, 0)
+        it.title, it.kind, it.state = title, kind, state
+        it.direct = ("2026-12-28T08:20:38Z", title, "mine", None) if kind == "direct" else None
+        return it
+    name = "RIMMANDRAKE_START_CRASHED_RUNS_AGAIN"
+    go = lambda line, *its, **kw: _main(BASE + ["--direct", line], items=lambda: {i.id: i for i in its}, **kw)  # noqa: E731
+    for what, line, it in (("its name", name, item(name, "After a crash a program starts the runs again")),
+                           ("its words", "fix the smoke sign", item(LINE_ID, "fix the smoke sign"))):
+        rc, out, calls, launched = go(line, it)
+        check(rc == 0 and not calls and launched and launched[0][0][1] == it.id and it.id in out,
+              "an open line given by %s is used, no second one is opened" % what, (rc, calls, launched, out[-200:]))
+    rc, out, calls, launched = go(TICKET_ID, item(TICKET_ID, "a filed ticket", kind="fix"))
+    check(rc == 0 and calls and calls[0][:4] == ["direct", "mark", TICKET_ID, "mine"] and launched[0][0][1] == TICKET_ID,
+          "a filed ticket given by its name alone is marked mine, not filed again", calls)
+    for state in ("done", "dropped"):
+        rc, out, calls, launched = go("fix the smoke sign", item("RIMMANDRAKE_OLD_LINE", "fix the smoke sign", state=state))
+        check(rc == 0 and calls and calls[0][:3] == ["direct", "open", "mine"], "a %s line's job opens a new line" % state, calls)
+    rc, out, calls, launched = go(name, item(name, "x"), env_unit="rm-detached-bench-x-1")
+    check(rc == 0 and calls and calls[0][:3] == ["direct", "open", "open"] and not launched,
+          "a launched run never takes the Conductor's line", (rc, calls))
+
+    def broken():
+        raise OSError("planted")
+    with redirect_stdout(io.StringIO()) as o:
+        got = DH.open_line_of("fix the smoke sign", broken)
+    check(got is None and "could not be read" in o.getvalue(), "a ledger that does not read is said, never read as no line in silence", o.getvalue())
 
 
 def t_a_worker_never_launches_it_opens_an_open_line():
@@ -308,6 +341,7 @@ def main():
         t_a_lane_launch_of_a_direct_line_gets_the_short_brief,
         t_the_conductor_opens_a_mine_line_and_launches_it,
         t_an_id_or_a_filed_ticket_is_taken,
+        t_a_second_launch_of_an_open_job_uses_its_line,
         t_a_worker_never_launches_it_opens_an_open_line,
         t_the_wording_check_prints_notes_only_on_a_direct_line,
         t_a_failed_open_starts_nothing,

@@ -5,7 +5,7 @@ The owner's principle of 2026-12-05: known work is done directly; the pipeline i
 updating, kill agent, new agent nonsense!!!". The line itself is on the [direct line](../2026-12-05-direct-line/boundary.md)
 page.
 
-Code: `src/RimMandrake/rimflow/detached_helper.py`: `launch --direct`, `open_direct`, `direct_item`, `direct_message`
+Code: `src/RimMandrake/rimflow/detached_helper.py`: `launch --direct`, `open_direct`, `open_line_of`, `direct_item`, `direct_message`
 (`DIRECT_FOOTER`) and `direct_owed`.
 Tests: `src/RimMandrake/rimflow/selftest_direct_launch.py`.
 
@@ -29,6 +29,10 @@ A helper works only the direct line it was launched on; it never takes or opens 
   published, and launches its one worker on it; the run's record is marked direct.
 - **an-id-or-a-filed-ticket-is-taken.** `--item` with a new id gives the line that id. `--item` with a filed ticket marks
   that ticket `mine` and launches it; it is not filed again.
+- **a-second-launch-of-an-open-job-uses-its-line.** From the Conductor's window, `--direct` with the id or the words of
+  a line that is still open opens no second line, so the guard ONE LIVE RUN PER ITEM refuses a second run while the first
+  one lives, on either machine. The id of a filed ticket takes the ticket, as `--item` does. A closed line's job opens a
+  new line.
 - **a-worker-never-launches-it-opens-an-open-line.** From a launched run, or from another seat, `--direct` starts
   nothing and refuses nothing: it opens the line `open`, and the Workshop lane starts it once.
 - **the-wording-check-prints-notes-only-on-a-direct-line.** A direct brief with a wording fault still launches; the
