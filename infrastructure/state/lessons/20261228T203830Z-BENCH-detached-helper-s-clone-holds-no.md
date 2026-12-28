@@ -1,0 +1,2 @@
+A detached helper's clone holds no PNG (sparse checkout) and serve_gated.py refuses a sheet from it: to hand over a pick sheet of pictures that no mod has yet, publish the pictures and an art_sheet.py --textures manifest whose rows carry candidates, sync the bench clone, build and serve the sheet there; a test that needs tracked PNG fixtures (selftest_artpipe.py) reads red in the helper's clone until they are written with git show.
+home: skills/rimworld-review-sheets/references/lifecycle.md
