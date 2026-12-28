@@ -12,6 +12,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/05_the_clan.md"
    ]
+  },
+  {
+   "at": "2026-12-28T10:17:40Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/05_the_clan.md"
+   ]
   }
  ],
  "statements": [
@@ -114,14 +120,49 @@
    }
   },
   {
-   "statement": "The clan does not recruit. A member is hatched, or is a slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]",
+   "statement": "Only Jawas are crew: \"We don't take non Jawa as crew.\" Any other person aboard is a slave. This is the rule of the whole campaign; the general mods, played without it, keep the base game's recruiting. Droids are not people under this rule. (Card of 2026-12-28) [PEOPLES:11-12]",
+   "sources": {
+    "PEOPLES:11-12": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md",
+     "text": [
+      "- **WOOKIEES AND SLAVES.** \"A wookienwoild never join our crew. They would only be a slave. We don't take non Jawa as crew.\"",
+      "  The Conductor's reading: THE RULE FOR THE WHOLE CAMPAIGN: only Jawas are crew; any other people aboard is a slave. No Wookiee crew member and no life debt to a Jawa of the crew. The general mods keep the base game's recruiting; the campaign layer holds this rule."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (how the player meets the rule: what a prisoner's list, a stranger's letter and a quest's reward say; the one gate for the builder; and the bars): HanSolo `concepts/Peoples/CREW.md`. [CREW:22-34]",
+   "sources": {
+    "CREW:22-34": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
+     "text": [
+      "**What the player meets `[agent]`:**",
+      "",
+      "- On a prisoner who is no Jawa, \"recruit\" is absent from the list, and one line says why: \"The clan is Jawa. This",
+      "  one can be sold, ransomed, enslaved or let go.\"",
+      "- A stranger who asks to join, falls from the sky or is brought by a quest still comes. His ruling of Aug 22, 2026 keeps those",
+      "  events. If the stranger is no Jawa, the letter offers two answers: take them as a slave, or send them on.",
+      "- A quest whose reward is a person of another people says before it is accepted that the person comes as a slave.",
+      "- A freed slave of another people goes home, or walks off the map.",
+      "",
+      "**For the builder.** One gate, at the place where a person becomes a free member of the player's faction, and not",
+      "one patch for each event. The base game already sends a freed slave away unless the slave's home is the player's",
+      "faction `[read in the 1.7 source: GenGuest.SlaveRelease]`. The gate is a switch in the campaign's settings, default on.",
+      "What a child born aboard to a slave of another people becomes is not decided here."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan does not recruit. A member is hatched, or is a Jawa slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]",
    "sources": {
     "CLAN:26-28": {
      "file": "design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
-      "- **The clan does not recruit.** Membership is hatched, or earned by a slave",
-      "  through love (the love-gate — romance is the naturalization ceremony). Wim",
-      "  Ateeka is the living precedent."
+      "- **The clan does not recruit, and only Jawas are crew.** Membership is hatched, or earned by a",
+      "  Jawa slave through love (the love-gate — romance is the naturalization ceremony). Wim Ateeka is",
+      "  the living precedent. A person of any other people aboard is a slave, never crew."
      ]
     },
     "START:241-242": {

@@ -92,6 +92,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A forest people on the wrong planet, bound to a few springs, who hold every living thing as kin. The name is the mist off cool springs, never steam machines. [FACTIONS:98-101]
 - Terrible at home and nearly useless far from water. They raid slavers to free slaves. They are a friendly ally. [FACTIONS:102-104]
 - Their island is a kind of prison colony where they try to reform violent offenders. [FWORDS:163-164]
+- A Wookiee "would only be a slave" aboard, never crew. No life debt binds one to a Jawa of the clan. (Card of 2026-12-28) [PEOPLES:11-12]
+- PROPOSED (the default of the peoples' pages, which he has not answered): the Wildsteam look away from a slave who is sold within a few days. A slave held longer, or worked, costs goodwill each day, and one of their own in a cage brings them. Free one of theirs: the person goes home, and the people remember it. [CREW:85-88]
 - Their homes in the great trees do not burn: "Burning won't work. But cutting and painting with a toxin does as the lore of the place says." (2026-12-23) [HISWORDS:3673]
 - Nexu are their combat pets, and the bearded troll is their half-thinking guardian. [FWORDS:67]
 
@@ -165,6 +167,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A Blackstar contract cannot be outbid: that would break the contract. A delay can be arranged. [FANSWERS:23-24]
 - That the Junkers eat people is only ever a rumour: hints everywhere, never proof. [FANSWERS:25]
 - Adoption by the Tusken is earned by one great ordeal in the deep desert, done alone. Who fails likely dies. [FANSWERS:26]
+- The ordeal is not for a Jawa: "A Jawa would never survive the tusken ordeals and become accepted. But a Jawa slave might." That is read as a slave whom the clan holds. (Card of 2026-12-28) [PEOPLES:9-10]
+- A Tusken is never crew. The clan can take one as a slave, "with all the resistance that comes with it. And the relentless demands of the raiders coming to free them." (Card of 2026-12-28) [PEOPLES:9-10]
+- PROPOSED (the agent's call of 2026-12-28): the Tribes first come and demand the held Tusken, then raid for that person, again and again, by another way each time and never simply with more people. Giving the person back ends it. A slave of the clan who passes the ordeal is a Tusken and still not crew. Given to the Tribes, that person brings safe passage, the hidden cisterns, a guide on the sand and the road to the Great Shade; kept as a slave, the clan has a sun-walker and the raids begin. [CREW:45-52] [CREW:69-77]
 - A clan that takes too much from the moisture farmers loses their goodwill, and they stop giving. [FANSWERS:27]
 - A visiting free droid asks the clan's droids, not the clan, how they are treated, and believes the answer. [FANSWERS:19]
 - At Zeddo's Toll everyone's coin is good: pay the toll, hand in weapons, no questions. Below it is a battle arena that a crew can sneak into for salvage while the beasts sleep. Who is caught goes down the hole, unless a fine is paid. If the clan takes the town, another Hutt moves in, with the same bartender, who saw it all. [INHABITEDANSWERS:3-12]
@@ -210,3 +215,5 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| PEOPLES | `/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md` |
+| CREW | `/home/mandrake/hansolo/concepts/Peoples/CREW.md` |

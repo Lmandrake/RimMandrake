@@ -1073,6 +1073,32 @@
    }
   },
   {
+   "statement": "A Wookiee \"would only be a slave\" aboard, never crew. No life debt binds one to a Jawa of the clan. (Card of 2026-12-28) [PEOPLES:11-12]",
+   "sources": {
+    "PEOPLES:11-12": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md",
+     "text": [
+      "- **WOOKIEES AND SLAVES.** \"A wookienwoild never join our crew. They would only be a slave. We don't take non Jawa as crew.\"",
+      "  The Conductor's reading: THE RULE FOR THE WHOLE CAMPAIGN: only Jawas are crew; any other people aboard is a slave. No Wookiee crew member and no life debt to a Jawa of the crew. The general mods keep the base game's recruiting; the campaign layer holds this rule."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the default of the peoples' pages, which he has not answered): the Wildsteam look away from a slave who is sold within a few days. A slave held longer, or worked, costs goodwill each day, and one of their own in a cage brings them. Free one of theirs: the person goes home, and the people remember it. [CREW:85-88]",
+   "sources": {
+    "CREW:85-88": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
+     "text": [
+      "- The default of `QUESTIONS.md` stands, without the Wookiee in the crew: the Wildsteam look away from a quick sale; a slave held",
+      "  longer, or worked, costs goodwill each day; one of their own in a cage brings them.",
+      "- `[agent]` Free one of theirs, and the person goes home. The Wildsteam as a people remember it: goodwill, a gift of food,",
+      "  and once, help when the clan is in trouble. The debt of a life is paid by the people, from outside the ship."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Their homes in the great trees do not burn: \"Burning won't work. But cutting and painting with a toxin does as the lore of the place says.\" (2026-12-23) [HISWORDS:3673]",
    "sources": {
     "HISWORDS:3673": {
@@ -1748,6 +1774,62 @@
      "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
      "text": [
       "WHAT EARNS ADOPTION BY THE TUSKEN (card, Dec 23 2026, about noon PST). Picked: \"One great ordeal\": a single dangerous trial in the deep desert, done alone. Succeed and that person is Tusken; fail and they likely die. Not the default."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ordeal is not for a Jawa: \"A Jawa would never survive the tusken ordeals and become accepted. But a Jawa slave might.\" That is read as a slave whom the clan holds. (Card of 2026-12-28) [PEOPLES:9-10]",
+   "sources": {
+    "PEOPLES:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md",
+     "text": [
+      "- **CAN A TUSKEN JOIN THE CREW.** \"A Jawa would never survive the tusken ordeals and become accepted. But a Jawa slave might. And yes a tusken would be taken as slave with all the resistance that comes with it. And the relentless demands of the raiders coming to free them.\"",
+      "  The Conductor's reading: a Tusken is never crew. A Tusken can be held as a slave, resists all the time, and the Tribes come again and again to free them. The ordeal is not for a Jawa; a slave that the clan holds may pass it and be adopted. This replaces \"one of your crew is adopted\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Tusken is never crew. The clan can take one as a slave, \"with all the resistance that comes with it. And the relentless demands of the raiders coming to free them.\" (Card of 2026-12-28) [PEOPLES:9-10]",
+   "sources": {
+    "PEOPLES:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md",
+     "text": [
+      "- **CAN A TUSKEN JOIN THE CREW.** \"A Jawa would never survive the tusken ordeals and become accepted. But a Jawa slave might. And yes a tusken would be taken as slave with all the resistance that comes with it. And the relentless demands of the raiders coming to free them.\"",
+      "  The Conductor's reading: a Tusken is never crew. A Tusken can be held as a slave, resists all the time, and the Tribes come again and again to free them. The ordeal is not for a Jawa; a slave that the clan holds may pass it and be adopted. This replaces \"one of your crew is adopted\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the agent's call of 2026-12-28): the Tribes first come and demand the held Tusken, then raid for that person, again and again, by another way each time and never simply with more people. Giving the person back ends it. A slave of the clan who passes the ordeal is a Tusken and still not crew. Given to the Tribes, that person brings safe passage, the hidden cisterns, a guide on the sand and the road to the Great Shade; kept as a slave, the clan has a sun-walker and the raids begin. [CREW:45-52] [CREW:69-77]",
+   "sources": {
+    "CREW:45-52": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
+     "text": [
+      "- **The Tribes come, and come again.**",
+      "  1. After three days the first party stands off, out of range, and demands the person. Giving them back ends it, and nothing",
+      "     else does: no silver, no goods.",
+      "  2. Refused, the Tribes raid for the person and not for the ship: to the cell or the bed, cut loose, and away.",
+      "  3. Beaten, they come again, some days later and by another way: at night, from the sun side, over the wall, or",
+      "     under cover of a water raid. **Another way each time, never simply more of them.**",
+      "  4. It ends when the person is free, dead or sold. Sold, the Tribes turn to the buyer. Dead in the clan's hands,",
+      "     they come once more, for the body, because they burn their own dead."
+     ]
+    },
+    "CREW:69-77": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
+     "text": [
+      "- **The one who returns is Tusken,** by the Tribes' law: kin, or the ground. They have the walk and wraps",
+      "  wound for them: 7.9 hours at the hottest spot for a human body. They are still not crew.",
+      "",
+      "**Then the clan chooses, once:**",
+      "",
+      "| | the clan gets | the clan pays |",
+      "|---|---|---|",
+      "| **Give the Tusken to the Tribes** | Safe passage: the Tribes raid the clan no more while it treats water well. The hidden cisterns are shown. On sand, that person comes when the ship lands, guides a walk under the sun and trades in desert cloth. The road to the Great Shade opens. | A slave who was worth something, and the slaves who did not come back. |",
+      "| **Keep the Tusken as a slave** | The clan's own sun-walker, for haul and scouting where nobody else can stand. | The Tribes hold that the clan has one of theirs in chains. Section 2 begins, without end, and there is no safe passage. |"
      ]
     }
    }

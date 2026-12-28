@@ -23,9 +23,9 @@ egg chambers are a biological necessity — a design pillar, not a bug. Do not
 
 ## Society
 
-- **The clan does not recruit.** Membership is hatched, or earned by a slave
-  through love (the love-gate — romance is the naturalization ceremony). Wim
-  Ateeka is the living precedent.
+- **The clan does not recruit, and only Jawas are crew.** Membership is hatched, or earned by a
+  Jawa slave through love (the love-gate — romance is the naturalization ceremony). Wim Ateeka is
+  the living precedent. A person of any other people aboard is a slave, never crew.
 - **Slavery is core and load-bearing.** Non-Jawa slaves are inventory — worked,
   then sold (the Hutts are the buyer). Jawa slaves are NEVER sold: kin are
   bought back at any price (*"a Jawa in chains is a debt on the whole clan"*),

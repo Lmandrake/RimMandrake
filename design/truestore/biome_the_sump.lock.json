@@ -319,6 +319,46 @@
    }
   },
   {
+   "statement": "The ship's own winch: \"It must be rescued from the tar pits.\" The ship starts with none; it lies here as a wrecked machine to restore. (Card of 2026-12-28) [WORDS:57-60]",
+   "sources": {
+    "WORDS:57-60": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-12-28, about 1:58 AM PST, on the card about the ship's winch (`../Shipworks/ANSWERS.md`): \"Ship starts with a",
+      "  wrecked machine version of it still present. Also: this is similar to one of the machines that you pull up out of",
+      "  the tar. So that might be a better home to rescue it from. The tar pits. Yes. It will not start with one on the",
+      "  ship. It must be rescued from the tar pits.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the agent's design of 2026-12-28; not built): an old capstan stands on the bank, with a worn groove down to the wreck. The crew digs the wreck free, ropes the drum with no research, and winds it ashore. The roped drum is the salvage winch. As long as the clan has no winch, each new map here holds one. [SVISION:49-55] [SVISION:74-77]",
+   "sources": {
+    "SVISION:49-55": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/VISION.md",
+     "text": [
+      "- **The great winch in the tar (his ruling of Dec 28, 2026): the ship's own winch is rescued from here.** The campaign's",
+      "  ship starts with none. On the bank stands an old capstan, a stone drum with its line parted, and a worn groove",
+      "  leads from it down to a great bronze winch, half under the black. The crew digs it free, ropes the old drum, and",
+      "  winds the wreck ashore by hand, a cell at a time. While it stands in tar nobody can lift it. This is a second",
+      "  reason to come, beside the fuel, and it makes one story of three devices that stood apart: the old capstan, once",
+      "  roped, **is** the salvage winch, with no research; the research stays for building more of them elsewhere. The",
+      "  capstan turret and the rescue tow stay as built."
+     ]
+    },
+    "SVISION:74-77": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/VISION.md",
+     "text": [
+      "- **Placing:** on a new map, at most one kept thing and its capstan, only while the player owns none of the defs in",
+      "  `untilOwned`. The wreck lies in shallow tar, in sight of the drum and within 15 cells of it, like the sunken derrick. So",
+      "  a clan with no winch finds one on every landing here, and a clan that has one does not.",
+      "- **With no Shipworks in the game** nothing declares itself, no great winch is placed, and the old capstan is only"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A barrel of tar is cargo like any other: the ship should be full of strange goods. [DESIGN:391-393]",
    "sources": {
     "DESIGN:391-393": {

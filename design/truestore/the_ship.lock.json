@@ -1608,6 +1608,103 @@
    }
   },
   {
+   "statement": "The ship starts with no winch: \"It will not start with one on the ship. It must be rescued from the tar pits.\" It lies in the Sump as a wrecked machine to restore. (Card of 2026-12-28) [XWORDS:104]",
+   "sources": {
+    "XWORDS:104": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- WHERE THE WINCH COMES FROM. \"Ship starts with a wrecked machine version of it still present. Also: this is similar to one of the machines that you pull up out of the tar. So that might be a better home to rescue it from. The tar pits. Yes. It will not start with one on the ship. It must be rescued from the tar pits.\" (His last word stands: none on the ship.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the agent's design of 2026-12-28; not built): the crew digs the wreck free of the tar, puts a new line on an old capstan on the bank, and winds the wreck ashore by hand. It is restored as a line of Wrecked Machines: wrecked, then kludged (a short weak line that lifts a person out of a hole), then refurbished (the whole winch). TheSump owns the tar, the capstan and the placing; Shipworks owns the wreck and its grades. [WINCH:330-359]",
+   "sources": {
+    "WINCH:330-359": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WINCH.md",
+     "text": [
+      "1. **Free it.** A crew member wades out and digs the tar away from it. That is slow, and they come back black: the",
+      "   price is the Sump's own tar, and nothing new is added to it.",
+      "2. **Rope the old drum.** The crew puts a new line on the capstan. That needs line and hands, no research and no",
+      "   power, and it makes a working hand winch where the drum stands.",
+      "3. **Wind it in.** The hook goes out to the wreck, and two hands turn the crank. The wreck comes a cell at a time, up the old groove,",
+      "   to firm ground. While it stands in tar nobody can lift or pack it: \"The tar holds it.\"",
+      "4. **Take it home.** Ashore it is a dead machine like any other: packed, carried to the ship and set down.",
+      "5. **Make it turn, then restore it.** Two steps, as for every wrecked machine:",
+      "",
+      "| grade | what the clan has |",
+      "|---|---|",
+      "| **Wrecked** | Dead bronze. It does nothing. |",
+      "| **Kludged** | It goes on the hull and it turns. A short, weak line: 20 cells, 600 kg, 3 blows. It pulls a crate through a door and a wreck over open ground; a wall, even a wooden one, snaps it. No living beast. **The gentle pull works, so nobody has to stay in a hole any more.** |",
+      "| **Refurbished** | Everything on this page: 40 cells, 2,400 kg, 5 blows. It needs an ancient component, as every restored machine does. |",
+      "",
+      "In the table of Wrecked Machines the `original` is today's def `RM_KeelHoist`; the refurbished grade is as strong as it is. The emitter",
+      "came to that table by his own words (`../WreckedMachines/ANSWERS.md`); the winch follows the same way.",
+      "",
+      "**The contract between the two mods.** The Sump acts (it holds things in tar), so the Sump owns the contract. Neither mod names",
+      "the other's defs.",
+      "",
+      "| | TheSump owns | Shipworks owns (part `KeelHoist`) |",
+      "|---|---|---|",
+      "| **the thing** | nothing of it | the wreck, its two working grades, their art, and the line in Wrecked Machines' table (`RM_MachineLineDef`) |",
+      "| **the declaration** | the extension class `RM_TarKeepsExtension`: \"the tar may hold this\". Fields: how many at most on a map (1), the work to free it, and `untilOwned`: the defs that end the search | the extension on the wreck's def, with `untilOwned` naming the three grades. Guarded: with no Sump in the game nothing breaks |",
+      "| **placing** | one kept thing and one old capstan with its groove, on a new Sump map, as long as the player owns none of `untilOwned`; in shallow tar, in sight of the drum, within the hand winch's 15 cells | nothing |",
+      "| **getting it out** | free, hook, wind; the hand winch accepts a freed kept thing (today it refuses every building) | the wreck's weight stays under the hand winch's 400 kg, and the wreck can be packed |",
+      "| **the check** | a census at load: each def that carries the extension is light enough and can be packed. One that fails is named in the log and not placed | passes it |",
+      "",
+      "Because a new Sump map holds a wreck for as long as the clan has none, a winch that is lost, sold or left behind can always be found again."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): a game with Wrecked Machines and no Sump finds the wreck in a ruin; a game without Wrecked Machines researches and builds the winch. [WINCH:361-367]",
+   "sources": {
+    "WINCH:361-367": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WINCH.md",
+     "text": [
+      "**Without the Sump, or without Wrecked Machines,** a ship still gets a winch:",
+      "",
+      "| the game has | the winch comes from |",
+      "|---|---|",
+      "| The Sump and Wrecked Machines (the campaign) | the tar, and only the tar: the line's `placementWeight` is 0, so no ruin holds one, and it is not on the build menu |",
+      "| Wrecked Machines, no Sump | a ruin, like any wrecked machine: `placementWeight` 1; hauled home by hands or a droid, restored by the same two steps |",
+      "| no Wrecked Machines | the research and the build menu, as built today |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In someone's town the winch is theft: \"It should be loud but not guaranteed heard.\" (Card of 2026-12-28, as he corrected it) [XWORDS:105]",
+   "sources": {
+    "XWORDS:105": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- THE WINCH IN SOMEONE'S TOWN. Picked: \"It is theft and everyone hears it\", and corrected at 2:00 AM PST: \"I didn't mean to agree with everyone hears it. It should be loud but not guaranteed heard.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (how that plays): each person of the town hears a pull or does not, by distance, walls, sleep and other noise; who sees it knows. If nobody hears or sees it, no war starts from it. [WINCH:377-384]",
+   "sources": {
+    "WINCH:377-384": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WINCH.md",
+     "text": [
+      "- **Every noise happens at a place, and each person of the town hears it or does not.** What decides: how far off they",
+      "  are, the walls between, whether they sleep, and other din (a loud machine beside them, a storm).",
+      "- Carry over open ground: a scrape 10 cells; the line coming taut 25; the song, a blow, a yank or a falling wall 45; a snap 60. Each wall between",
+      "  takes 8 cells away. A sleeper, or a person in din, hears half as far.",
+      "- Within half of that distance a person surely notices. Beyond it, about 1 in 2 does.",
+      "- **Seen counts as heard:** a person awake who sees the hook set, or the load slide, knows.",
+      "- **Whoever notices raises the town,** and the town turns on the clan. **If nobody hears or sees, there is no war from it.**",
+      "  A wall is down and a crate is gone, and nobody knows whose line it was."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Fixed hoists stand in some sites: Hutt slave pits and dungeon entrances lower and lift people and beasts, and the ship's own device is \"a unique gravship component in this campaign\". Colonists may ride it awake, and players do not build the fixed ones. (2026-10-01) [XWORDS:33] [XWORDS:36]",
    "sources": {
     "XWORDS:33": {

@@ -141,6 +141,11 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The winch "has a hook and a strong line that can be hooked like the firehose in FlowWorks, but much less "loopy" and then pulled VERY hard by the ship." The pull is "VERY rude indeed": "you can hook nearly anything, but most of the time you just damage the square you attached to and don't pull the whole object. Only some objects would be able to come as a whole." (2026-12-27) [XWORDS:94-95]
 - What comes whole turns on how the thing is held, how tough it is, and "what are you pulling it THROUGH. Wooden walls aren't very strong. Stone ones are." The winch is "mostly used to grab large, expensive machines" and furniture that a hauler droid would otherwise move: "It's like a very rude hauler droid that damages the object a bit to bring it back faster." (Card of 2026-12-27) [XWORDS:97]
 - A piece that tears off "flies home on the hook". Of the living the winch takes "Big ones only, and they fight". The winch stays special by "Noise, and a line that can snap". (Card of 2026-12-27) [XWORDS:98-100]
+- The ship starts with no winch: "It will not start with one on the ship. It must be rescued from the tar pits." It lies in the Sump as a wrecked machine to restore. (Card of 2026-12-28) [XWORDS:104]
+- PROPOSED (the agent's design of 2026-12-28; not built): the crew digs the wreck free of the tar, puts a new line on an old capstan on the bank, and winds the wreck ashore by hand. It is restored as a line of Wrecked Machines: wrecked, then kludged (a short weak line that lifts a person out of a hole), then refurbished (the whole winch). TheSump owns the tar, the capstan and the placing; Shipworks owns the wreck and its grades. [WINCH:330-359]
+- PROPOSED (the same design): a game with Wrecked Machines and no Sump finds the wreck in a ruin; a game without Wrecked Machines researches and builds the winch. [WINCH:361-367]
+- In someone's town the winch is theft: "It should be loud but not guaranteed heard." (Card of 2026-12-28, as he corrected it) [XWORDS:105]
+- PROPOSED (how that plays): each person of the town hears a pull or does not, by distance, walls, sleep and other noise; who sees it knows. If nobody hears or sees it, no war starts from it. [WINCH:377-384]
 - Fixed hoists stand in some sites: Hutt slave pits and dungeon entrances lower and lift people and beasts, and the ship's own device is "a unique gravship component in this campaign". Colonists may ride it awake, and players do not build the fixed ones. (2026-10-01) [XWORDS:33] [XWORDS:36]
 - The noise of the works has a price: the ground answers, and raiders come sooner. The ship can always take off; at worst a cable needs a small repair. [XWORDS:16]
 - Significant ore does not lie about in veins, iron apart. Advanced materials come mostly from salvage, and beskar, duranium and doonium almost only from salvage. Deep drilling finds iron everywhere and every other deep deposit only in its home biome. [XWORDS:51-53]
@@ -173,6 +178,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
+| WINCH | `/home/mandrake/hansolo/concepts/Shipworks/WINCH.md` |
 | LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |

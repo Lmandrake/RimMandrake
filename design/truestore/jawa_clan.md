@@ -9,7 +9,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Every Jawa is male / androgynous. His words of 2026-12-24: "We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok." The rules for the eggs, the free mating and the love stand as this page gives them. All of this is our own invention: never cite Star Wars canon for it. [SAID:1551]
 - A Jawa is small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]
 - Jawa lay eggs. An egg is ruined above 32 °C, and an adult is comfortable to 46 °C, so the clan cannot raise young in the open desert. Eggs need a burrow, a crawler hold or a cooled chamber. [CLAN:17-21]
-- The clan does not recruit. A member is hatched, or is a slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]
+- Only Jawas are crew: "We don't take non Jawa as crew." Any other person aboard is a slave. This is the rule of the whole campaign; the general mods, played without it, keep the base game's recruiting. Droids are not people under this rule. (Card of 2026-12-28) [PEOPLES:11-12]
+- PROPOSED (how the player meets the rule: what a prisoner's list, a stranger's letter and a quest's reward say; the one gate for the builder; and the bars): HanSolo `concepts/Peoples/CREW.md`. [CREW:22-34]
+- The clan does not recruit. A member is hatched, or is a Jawa slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]
 - A slave who is not a Jawa is worked and then sold soon; that haste is roleplay, and no rule of the game enforces it. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]
 - The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]
 - They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]
@@ -78,3 +80,5 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | GVISION | `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` |
 | MOOTCAST | `design/Jawa/bridge/INHABITED_CAST_JAWA.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| PEOPLES | `/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md` |
+| CREW | `/home/mandrake/hansolo/concepts/Peoples/CREW.md` |

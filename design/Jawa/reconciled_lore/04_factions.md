@@ -74,8 +74,8 @@ burn — that is safety.
 farming sacrilege, **offworld technology abhorrent — destroyed, not used**
 (doctrinal, not primitive: they descend from a spacefaring people). Short raid
 range by CHOICE, not physiology (W3). Signature: the water raid — fast, light,
-chiefless (composition v1; steal-and-leave behavior is v2 C#). Convertible via
-adoption; until converted their faith attacks your vaporators.
+chiefless (composition v1; steal-and-leave behavior is v2 C#). Won only by giving them back a slave who
+passed their ordeal (never a Jawa); until then their faith attacks your vaporators.
 
 **5 · Free Droid Enclaves — two groupings** [owner 2026-08-30, canon.yml
 free_droid_enclaves.geography]: the CATHEDRAL congregation — poisoning it,

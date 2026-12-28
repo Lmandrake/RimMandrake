@@ -32,6 +32,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:139]
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, that fuel, with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]
+- The ship's own winch: "It must be rescued from the tar pits." The ship starts with none; it lies here as a wrecked machine to restore. (Card of 2026-12-28) [WORDS:57-60]
+- PROPOSED (the agent's design of 2026-12-28; not built): an old capstan stands on the bank, with a worn groove down to the wreck. The crew digs the wreck free, ropes the drum with no research, and winds it ashore. The roped drum is the salvage winch. As long as the clan has no winch, each new map here holds one. [SVISION:49-55] [SVISION:74-77]
 - A barrel of tar is cargo like any other: the ship should be full of strange goods. [DESIGN:391-393]
 - PROPOSED (the design): solvent and seepwax; tar-cured hide and glassy black leather; a cage of sump mice, a living detector of tar; and a disarmed trap of the old wars. [DESIGN:385-390]
 
@@ -58,6 +60,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TheSump/WORDS.md` |
+| SVISION | `/home/mandrake/hansolo/concepts/TheSump/VISION.md` |
 | WASTEWORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheSump/DEEP_PASS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
