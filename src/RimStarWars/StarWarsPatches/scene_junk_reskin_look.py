@@ -6,7 +6,7 @@ Rows (each PASS or FAIL):
     way it can stand, and carries the roster's label;
   * the fresh map, a run of the wreck and ruin steps, and (when it can be made) an ancient complex site hold no object that
     the roster says RESKIN and that still draws another picture.
-Pictures: `rows_<n>` (the staged objects, 32 pixels per cell), `map_<n>` (where the junk stands thickest).
+Pictures: `rows_<n>` (the staged objects, 32 pixels per cell), `map_<n>`, `steps_<n>`, `complex_<n>` (where the junk stands thickest).
 
     python.exe src\\RimStarWars\\StarWarsPatches\\scene_junk_reskin_look.py [<Game>]      default ArchBig; a fresh quicktest map; a headless game gives the rows alone
 Exit 0 all rows PASS, 1 a FAIL, 2 could not look."""
@@ -21,7 +21,8 @@ import scene  # noqa: E402
 
 GAME = sys.argv[1] if len(sys.argv) > 1 else "ArchBig"
 HEADLESS = "H" in GAME[1:]                       # NomadH4, SteveH1: the rows, and no picture
-STEPS = ["AncientJunkClusters", "ScarlandsJunkClusters", "ScarlandsJunkPrefabs", "AncientRuins_Scarlands", "AncientUtilityBuilding",
+# AncientRuins_Scarlands is left out: outside map making it throws on some maps (3 of 6 runs, 2026-12-27); the complex has such rooms
+STEPS = ["AncientJunkClusters", "ScarlandsJunkClusters", "ScarlandsJunkPrefabs", "AncientUtilityBuilding",
          "AncientStockpile", "AncientPollutionJunk", "ScatterRuinsSimple"]
 W, H = 58, 30                                   # one staged field: about one screen at 32 pixels per cell
 BAD = []
@@ -124,7 +125,8 @@ def ancient_complex(s):
     checked_raw(s, "jawa/set_current_map", mapId=map_id)
     if checked_raw(s, "jawa/map_info").get("mapId") != map_id:
         raise RuntimeError("ancient complex map %s is not the current map" % map_id)
-    junk_on_map(s, "the ancient complex")
+    for i, rect in enumerate(thickest(junk_on_map(s, "the ancient complex"), 3)):
+        look(s, rect, "complex_%d" % i)
 
 
 def thickest(things, n):
