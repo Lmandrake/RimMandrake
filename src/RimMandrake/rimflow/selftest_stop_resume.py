@@ -204,7 +204,9 @@ def main():
     acts = sweep(L, T_STOP + 310)
     by = {x["unit"]: x for x in acts}
     launched = {c["item"]: c for c in L.calls}
-    check("A: resumed once", list(launched).count("ITEM_A") == 1 and by.get(a, {}).get("act") == "resumed", str(by.get(a)))
+    a_calls = sum(call["item"] == "ITEM_A" for call in L.calls)
+    check("A: resumed once", a_calls == 1 and by.get(a, {}).get("act") == "resumed",
+          "launches=%d act=%s" % (a_calls, by.get(a)))
     ca = launched.get("ITEM_A") or {}
     check("A: same session", ca.get("resume_session") == "11111111-aaaa-bbbb-cccc-000000000001", str(ca.get("resume_session")))
     check("A: same model, seat, budget", (ca.get("model"), ca.get("seat"), ca.get("budget")) == ("opus", "BENCH", 20.0))
