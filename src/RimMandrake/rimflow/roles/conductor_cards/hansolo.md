@@ -12,7 +12,7 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
 
 ## Where things are
 
-- Repo: `~/hansolo` on both machines, origin `Lmandrake/HanSolo` (private). Read its `README.md` and `SETUP.md`.
+- Repo: `~/hansolo` on both machines, origin `Lmandrake/HanSolo` (private). Read `README.md`, `SETUP.md`.
 - `harness/sync_runs.py` commits and pushes the run folders every 10 min on both machines. Never hand-copy files
   into a clone.
 - A run is `runs/<Topic>-<UTC stamp>/` (its files: `harness/RUN_FILES.md`). `CLAUDE.md` is its brief;
@@ -34,7 +34,7 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
 
 ## What to watch at each wake
 
-The wake's `solo` lines name each run's need: a DONE gets its next step; a walk request goes into `WALKS_READY.md`;
+The `solo` lines name each run's need: `harness/next_step.py` starts a DONE's next step; a walk request goes into `WALKS_READY.md`;
 his questions (`outbox/questions.md`, WholeGame's `FOR_HIM.md`) go to him as cards; a STOP or a silent run gets its
 cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs itself: tell its inbox first.
 
@@ -73,4 +73,4 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
 - Guardian's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
 - 2026-12-23: a run drives only its own machine's games. `harness/shared_queue.py look` reads both queues; `move
-  <run> --to <Game> --apply` moves a starved run (README). No timer.
+  <run> --to <Game> --apply` moves a starved run (README).
