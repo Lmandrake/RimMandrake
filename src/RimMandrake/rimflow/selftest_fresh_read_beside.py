@@ -99,6 +99,31 @@ class ReaderTests(unittest.TestCase):
             with self.assertRaisesRegex(self.module.CouldNotLook, r"1[0-9]{3} characters.*input cap of 1000"):
                 self.module.build_packet(self.root, sha, ["code.py"])
 
+    def test_the_input_cap_never_drops_mod_version_inputs(self):
+        version = "design/concepts/Fake/version"
+        version_files = {
+            f"{version}/bars.md": "- **b1.** Behavior holds.",
+            f"{version}/locked_bars.json": json.dumps({"ids": [f"behavior-{i:02d}" for i in range(35)]}),
+            f"{version}/test_table.json": json.dumps({"tests": {}}),
+        }
+        support = "selftest_example.py"
+        for rel, content in {**version_files, support: "x" * 2000}.items():
+            path = self.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+        self.git("add", *version_files, support)
+        self.git("commit", "-qm", "Add version inputs and an oversized supporting test")
+        sha = self.git("rev-parse", "HEAD")
+        with patch.object(self.module, "page_inputs", return_value={"code.py": [*version_files, support]}):
+            with patch.object(self.module, "PACKET_MAX_CHARS", 1500):
+                packet = self.module.build_packet(self.root, sha, ["code.py"])
+            self.assertEqual(set(packet["omitted"]), {support})
+            self.assertEqual(set(packet["files"]), {"code.py", *version_files})
+            smaller_cap = len(json.dumps(packet)) - 1
+            with patch.object(self.module, "PACKET_MAX_CHARS", smaller_cap):
+                with self.assertRaisesRegex(self.module.CouldNotLook, f"input cap of {smaller_cap}"):
+                    self.module.build_packet(self.root, sha, ["code.py"])
+
     def test_pages_are_selected_at_the_fix_commit(self):
         page = "design/specs/fixture/boundary.md"
         row = "src/RimMandrake/Utils/boundary_pages.d/fixture.json"
@@ -1732,6 +1757,7 @@ def main():
         t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
         t_the_packet_contains_only_review_inputs(),
         ReaderTests("test_the_input_cap_never_drops_a_boundary_page"),
+        ReaderTests("test_the_input_cap_never_drops_mod_version_inputs"),
         ReaderTests("test_pages_are_selected_at_the_fix_commit"),
         t_the_mod_packet_contains_no_result_or_lock_history(),
         t_the_command_reads_beside_any_provider(),

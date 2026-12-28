@@ -87,6 +87,11 @@ def t_a_writing_stop_reaches_the_codex_host_job():
                 assert row["deadline"] == expected_deadline, (unit, mode, row["deadline"], expected_deadline)
                 assert C.cmd_stop(order("unit:" + unit + ".service", mode))[0] == C.OK
                 assert len(C._q("SELECT id FROM stops WHERE unit=?", (unit,), steve)) == 1
+                key = "stop-unit:" + unit + ".service"
+                assert C._q("SELECT id FROM acts WHERE kind='stop' AND idem=?", (key,), steve)
+                next_key = key + "-again"
+                assert C.cmd_stop(order("unit:" + unit + ".service", mode, idem=next_key))[0] == C.OK
+                assert C._q("SELECT id FROM acts WHERE kind='stop' AND idem=?", (next_key,), steve)
 
 
 def t_a_local_job_keeps_its_stop_local():

@@ -397,7 +397,8 @@ def t_a_kept_account_has_no_emergency():
               and not d.get("emergency"), d)
     for left in (1, 0):
         d = D({"steven": R(left, 150), "system": R(40, 100), "lukas": R(98, 120)}, "steven", RUN)
-        check("%s: no emergency at %s%%" % (n, left), not d.get("emergency"), d)
+        check("%s: at %s%% it switches with a run live, without an emergency" % (n, left),
+              d["do"] == "switch" and d.get("to") in ("system", "lukas") and not d.get("emergency"), d)
     d = D({"steven": R(53, 150), "system": R(40, 100), "lukas": R(98, 120)}, "steven", RUN, STALE)
     check("%s: at 53%%, a stale burn: the warning, no drain" % n, d.get("warning") and not d.get("drain")
           and d["do"] not in ("switch", "stop"), d)

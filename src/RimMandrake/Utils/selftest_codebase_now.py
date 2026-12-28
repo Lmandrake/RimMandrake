@@ -247,6 +247,17 @@ def t_tests_cache_reused_only_when_unchanged():
     assert len(calls) == 3, "a cached verdict older than 24 h was reused: %r" % calls
     build(root, out=out, pages=pages, runner=runner)
     assert len(calls) == 3, "a fresh verdict was not reused: %r" % calls
+    tests = "tests_x.py"
+    with open(os.path.join(root, tests), encoding="utf-8") as f:
+        original = f.read()
+    _write(root, tests, original.replace("sys.exit(0)", "sys.exit(1)"))
+    build(root, out=out, pages=pages, runner=runner)
+    assert len(calls) == 4, "a changed tests file reused the cache: %r" % calls
+    boundary, = pages
+    with open(os.path.join(root, boundary), "a", encoding="utf-8") as f:
+        f.write("\nThis page's wording changed.\n")
+    build(root, out=out, pages=pages, runner=runner)
+    assert len(calls) == 5, "a changed page reused the cache: %r" % calls
     html = page(out)
     assert "tests verdict" in html and "old" in html, "the page does not say how old the tests verdict is"
 

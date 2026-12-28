@@ -250,11 +250,15 @@ def t_full_wake_holds_what_the_short_page_counts():
     def said(full=True):
         seen.append(full)
         return ["SAID_WHOLE_LIST"] if full else ["SAID_COUNT"]
-    with window("W-full-lists"), patch.multiple(SR, _wake_said_lines=said, _wake_records=lambda n=5: ["RECORD_MARK"]):
+    direct = "DIRECT_LINE_MARK an open promise"
+    with window("W-full-lists"), patch.multiple(SR, _wake_said_lines=said, _wake_records=lambda n=5: ["RECORD_MARK"]), \
+            patch.object(owed, "wake_lines", return_value=["", owed.WAKE_HEAD, OWED, direct]):
         short, full = restart_wake(), restart_wake(full=True)
     check("SAID_COUNT" in short and "SAID_WHOLE_LIST" not in short and "RECORD_MARK" in short, "the short page counts", short)
     check("SAID_WHOLE_LIST" in full and "RECORD_MARK" in full and "LIVE_JOB_MARK" in full,
           "the full wake prints his open words, the records and each live job", full)
+    check(direct not in short and full.count(direct) == 1,
+          "the full wake prints the open direct line in the owed view", full)
 
 
 def t_full_context_is_available_after_the_short_wake():

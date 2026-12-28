@@ -63,7 +63,8 @@ def world(*items):
 
 def t_an_owed_filing_with_no_trigger_is_refused():
     f = O.filing_fault(wait_until=None, effect=None, wakes=None)
-    check(f is not None and "REPAIR:" in f[1] and "--wakes" in f[1] and "--wait-until" in f[1],
+    choices = ("--wait-until", "--effect", "--wakes <unit>.timer", "--wakes SHOW", "--wakes HIS")
+    check(f is not None and "REPAIR:" in f[1] and all(choice in f[1] for choice in choices),
           "filing: an owed line with no wait, check, timer or class is a fault, and the repair names each way (%r)" % (f,))
 
 
