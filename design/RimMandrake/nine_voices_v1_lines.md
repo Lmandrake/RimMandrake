@@ -2,7 +2,7 @@
 
 Authored line by line with the owner at a phone sitting; register iterated
 four times to his word ("Bless"). Companion to
-`nine_voices_cast_bible.md` — the §0 law there binds every line here.
+`old-designs:design/RimMandrake/nine_voices_cast_bible.md` — the §0 law there binds every line here.
 
 ## Law over delivery (owner rulings, this sitting)
 - **Rare, and only at a highly built Shrine** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues)."
@@ -21,7 +21,7 @@ four times to his word ("Bless"). Companion to
 ## Slots and hooks
 Per god: RISE ×2 (his satiation input fed) · STARVE ×2 (domain neglected) ·
 ASCENDANT ×1 (he currently leads the Nine) · EVENT ×1 (rides the hook's own
-letter). Satiation inputs are canon in `design/Jawa/divine_satiation_engine.md`
+letter). Satiation inputs are canon in `old-designs:design/Jawa/divine_satiation_engine.md`
 §2.0b. ⚠️ Four hooks are still unwired in the engine — battle (Sh'kaar),
 trade (Mob'Unloo), launch/rooted (Ta'Baa), droid-online (Ohm):
 `NINEFOLD_MISSING_EVENT_HOOKS_1` (waiting on deploy). Lines land with it.

@@ -72,11 +72,11 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | LEDGER | `infrastructure/state/ledger/events.jsonl` |
-| RULED | `design/Jawa/worldbuilding/ideoligion/APPROVED.md` |
+| RULED | `old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md` |
 | FAITH | `src/Jawa/ideoligion/The Salvation.rid` |
 | CLAN | `design/Jawa/reconciled_lore/05_the_clan.md` |
 | CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
-| GODS | `design/Jawa/divine_satiation_engine.md` |
+| GODS | `old-designs:design/Jawa/divine_satiation_engine.md` |
 | START | `design/Jawa/worldbuilding/SCENARIO_SPEC.md` |
 | FACESANSWERS | `/home/mandrake/hansolo/concepts/Faces/ANSWERS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` |

@@ -2,7 +2,7 @@
 # Divine Dilemma Events — twelve three-cornered arguments (F6)
 
 _Authored choice-letters where three gods argue the options out loud and the player
-picks a theology, not an answer. Ruling basis: `salvation_engine_review.md` F5/F6
+picks a theology, not an answer. Ruling basis: `old-designs:design/Jawa/salvation_engine_review.md` F5/F6
 (the 3×3 as crew-lore; 10–15 authored dilemmas). Every option is genuinely
 playable — charged differently, never punished; no option is "correct." Deltas use
 §8b notation (`↑`/`↓` satiation, `▲` = a hungry god fed, S/M/L magnitude). All

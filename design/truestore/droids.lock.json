@@ -394,6 +394,28 @@
    }
   },
   {
+   "statement": "Some wild droids \"have gone crazy from being left out in the desert after crashing\"; others are \"trapped in the torture chambers of the Hutts for displeasing them\" (2026-09-06). [HISWORDS:668]",
+   "sources": {
+    "HISWORDS:668": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Droidworks/WORDS:29.0\", \"at\": \"2026-09-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The Empire will use Droids in their attacks. Stormtroopers + Attack Droids working together (and the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility droids also trying to fight alongside (badly). The Hutts mostly rely on muscle but could easily have some military droids they purchased. Junkers might have one or two atrocious, clumsy droids spewing fire and able to blow themselves up against the enemy or their structures. Many traders will come with protocol droids to help them with communication and trade advantage (there should be real trade advantage to having a protocol droid with you, dangerous not to). Then there's the free droid enclave. They won't raid you unless you're in their territory and have already made them enemies. And of course the Trade Moot loves droids of all kinds and buys/sells them, just like you. I think there should be regular events where various local friendlies come to have you repair or upgrade their droids for profit... it's just what everyone knows Jawa are supposed to do. And there should be real opportunities to use superior or inferior parts, get rid of problematic droids or parts, and otherwise be... Jawa. ... Oh, and there's the wild droids that have gone crazy from being left out in the desert after crashing. And those trapped in the torture chambers of the Hutts for displeasing them.\", \"subjects\": [\"droids\", \"factions\", \"jawa_clan\", \"trade_fuel_and_water\"], \"about\": \"no rogue droid faction; how each people uses droids\", \"context\": \"His ruling that there is no rogue droid faction, ever.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A shield on a droid is a module: it takes a great deal of power, and it may well blow the droid up when it collapses (2026-08-29). [VERBS:205]",
+   "sources": {
+    "VERBS:205": {
+     "file": "design/Jawa/droid_verbs_decisions.json",
+     "text": [
+      "   \"n\": \"No mechanitor. Shields should be made into a module with significant risk of detonation on collapse but otherwise a LOT of power. \","
+     ]
+    }
+   }
+  },
+  {
    "statement": "The heart of droids in play, in his order: first the droid that the clan finds (a wreck in the sand becomes someone: dug out, woken, known, then kept, fixed, wiped or sold); then droids as a working crew; then the build bench; then the repair shop. \"1, then 4, then 3, then 2\" (2026-12-22) [DWORDS:11-15] [HISWORDS:3502]",
    "sources": {
     "DWORDS:11-15": {
@@ -613,9 +635,9 @@
    }
   },
   {
-   "statement": "People bring their broken droids to the clan's shop for repair. [DWORDS:102]",
+   "statement": "People bring their broken droids to the clan's shop for repair. [DWORDS:103]",
    "sources": {
-    "DWORDS:102": {
+    "DWORDS:103": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- Triage sheet (`design/Jawa/proposals/sw_mod_concepts_triage.md`), on the repair shop: \"Gotta do this. And people bringing their broken droids for repair is so fun, there has to be a way to incorporate this somehow...\""
@@ -624,7 +646,7 @@
    }
   },
   {
-   "statement": "The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:97]",
+   "statement": "The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:98]",
    "sources": {
     "DWORDS:77": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
@@ -632,7 +654,7 @@
       "- 2026-09-03 20:32Z (ledger, RESEARCH_TREE_NORMALIZATION_1): \"Actually the droid building tech should be droid faction owned. The Jawa should only have low tier repair and reconstruction and maintenance. Construction is definitely a faction reward.\""
      ]
     },
-    "DWORDS:97": {
+    "DWORDS:98": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-12-01 19:59Z (card), on the repair droid a Jawa may build: \"Yes, body only, brain imported\"."
@@ -904,9 +926,9 @@
    }
   },
   {
-   "statement": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:103]",
+   "statement": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:104]",
    "sources": {
-    "DWORDS:103": {
+    "DWORDS:104": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-08-13 (`design/Jawa/worldbuilding/restraining_bolt_doctrine.md`): \"We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether it's on one of their droids or not. It's slavery to them.\""

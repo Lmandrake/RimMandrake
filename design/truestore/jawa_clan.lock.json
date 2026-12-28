@@ -444,7 +444,7 @@
      ]
     },
     "RULED:34-37": {
-     "file": "design/Jawa/worldbuilding/ideoligion/APPROVED.md",
+     "file": "old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md",
      "text": [
       "> *\"keeping them is honorable… but we should sell them soon, not just keep them",
       "> permanently. **We are slave traders, not just slavers. That's the Hutt role: permanent",
@@ -756,7 +756,7 @@
    "statement": "The faith is The Salvation. The Jawa tribes share it. [RULED:15] [FAITH:1739]",
    "sources": {
     "RULED:15": {
-     "file": "design/Jawa/worldbuilding/ideoligion/APPROVED.md",
+     "file": "old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md",
      "text": [
       "| **Religion** | **\"The Salvation\" is the approved ideoligion**, for the player faction **and** the indigenous Jawa tribes. |"
      ]
@@ -802,7 +802,7 @@
      ]
     },
     "GODS:1024-1029": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "> the religion PRESSURES toward roaming, it does not demand it** — Jawa",
       "> settlements exist on the map; settling is difficult, costly, and kept sane",
@@ -842,7 +842,7 @@
      ]
     },
     "RULED:80": {
-     "file": "design/Jawa/worldbuilding/ideoligion/APPROVED.md",
+     "file": "old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md",
      "text": [
       "   Founding Ion Blaster. **That is an engine limit, not an omission.**"
      ]

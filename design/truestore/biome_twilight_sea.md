@@ -41,6 +41,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The bulloo, a small drifter filled with gas, weeps a gel that can be refined into a little fuel. It is rare here. [DESIGN:218-221]
 - The mee and the faa live here (his words of 2026-10-02): "Put them in the twilight sea instead." [AGENDA:217]
 - The vaulisk is the one liar of the sea: a hunter that hangs a false golden lamp in the dark, one to a map at most. Every true lamp breathes, and small sparks of life surround it; the false one is steady and has none, so its tell can always be read (his card of 2026-09-26). [PERIL:144-157] [PERIL:416]
+- PROPOSED (his two orders of 2026-09-10; not in the game): the hearthwheel, a rosette on the bottom that glows gold with a teal rim, and the sissal, a slow and nasty venomous worm. [HYDROCARBON:40-42] [HYDROCARBON:759-760]
 - OPEN: whether the colo claw fish lives in this sea or is only a carcass in the rare catch. [CENSUS:13-18]
 - The hoolimbre is the lamp-bladder weed, and the noothelm grows a single golden bulb. Almslight is a low lit turf; lit turf is the safe road. The weircomb grows on the river banks and blazes blue-white hours before a surge. The hushcoral's small gold lights go out near a false lamp. [DESIGN:452-458] [DESIGN:135-139] [DESIGN:157-158] [PASS:192-194] [PASS:245-268]
 - The murkspindle, soot-black strings, grows only where nothing has been bright for a long time, and a stand that turns brown shows that a well is about to open there. The gloamurn, a dark sponge, drinks a well's light for a week and gives it back when the well has gone; the Deepwater call that lit ground the afterglow. [DESIGN:150-154] [PASS:549-550]
@@ -97,3 +98,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | PASS | `old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md` |
 | AGENDA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` |
 | CENSUS | `old-designs:design/RimMandrake/sea_floor_census_2026-10-29.md` |
+| HYDROCARBON | `old-designs:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md` |

@@ -93,6 +93,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## Research and what a tribe may build
 
 - Factories and grav technology are researched only through quests. [ARCS:164-165]
+- Research is dear for the clan: a "challenging, expensive tech grind". Nothing is forbidden, not even the highest technology, but its price is brutal. (Cards of 2026-08-30 and 2026-08-31) [CANON:1333-1339] [CANON:1365-1367]
+- The Ship is a tree of its own beside the trees of weapons, and it is no straight line: "offering the player choices in this challenging, expensive tech grind is very important." It holds the factories, the systems of the gravship and the weapons of the ship. (2026-08-30) [CANON:1333-1339]
+- Every technology is one of four kinds: common, held by a people, a Jawa special that the clan starts with, or one that only the ship can release. (2026-09-01) [HISWORDS:548]
 - The ultra-powerful gravity weapons are "something only the Rust Cathedral can grant as a boon". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
@@ -170,3 +173,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | BESKAR | `old-designs:design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md` |
 | PHYS | `old-designs:design/Jawa/worldbuilding/setting_physics.md` |
+| CANON | `infrastructure/state/canon.yml` |

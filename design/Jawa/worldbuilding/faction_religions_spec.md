@@ -18,7 +18,7 @@
 > table; author from here, never from there.
 
 _A retired seat, 2026-08-14. **These are decisions, not recommendations.** The fiction
-lives in `D:\Luke\dev\RimMandrake\design\Jawa\worldbuilding\faction_religions.md`;
+lives in `design/truestore/factions.md`; its first draft is `old-designs:design/Jawa/worldbuilding/faction_religions.md`;
 this file is what BUILD authors from. Every defName below was read out of the
 **live def dump** (`<LocalLow>\DefDump\`, captured 2026-08-14) — not from a
 workshop folder, not from memory. The full legal vocabulary is
@@ -103,7 +103,7 @@ nine still lead with tables and should be converted when they are next touched.
 Four things were checked in the dump, and three of them changed a design.
 
 **1. Every faction gets an ideoligion. "None" is not available.**
-`faction_religions.md` asked whether the Junkers could hold no ideoligion at all.
+`old-designs:design/Jawa/worldbuilding/faction_religions.md` asked whether the Junkers could hold no ideoligion at all.
 They cannot — the game builds an `Ideo` object for every faction regardless. **The
 answer that survives the constraint is better than the one that lost:**
 `AM_Structure_Scavenger` (Alpha Memes) is a structure meme with `deityCount 0`, and
@@ -1134,7 +1134,7 @@ explicable. ⭐ **Keep them unexplained.** Every other faction on this map answe
 🔴 ~~**Deliberately empty.**~~ The player's own religion is the only one on this list
 that will be *played* rather than met, and it is the owner's to build. The material
 that already exists is in
-`design/Jawa/worldbuilding/ideoligion/APPROVED.md`
+`old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md`
 — the nine-god pantheon, the skill-resonance grid, and the four pressure-clocks.
 
 **Two things in that file need closing before it can be built, and neither is mine:**
@@ -1189,6 +1189,6 @@ describe.
 ---
 
 _Cross-checked against `faction_roster_v2.md` (twelve factions) and
-`faction_religions.md` (eleven entries + the Jawa slot). **Every meme, precept and
+`old-designs:design/Jawa/worldbuilding/faction_religions.md` (eleven entries + the Jawa slot). **Every meme, precept and
 style defName here exists in the current load order** — verified against
 `<LocalLow>\DefDump\defs\{MemeDef,PreceptDef,StyleCategoryDef}.json`, 2026-08-14._

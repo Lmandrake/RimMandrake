@@ -614,6 +614,17 @@
    }
   },
   {
+   "statement": "One boom beast is kept, in the Assailants' dungeon and nowhere else: the vhessk, a big thing of flesh \"with sacks of explosive goo\". All other boom animals are cut (2026-09-10). [HISWORDS:756]",
+   "sources": {
+    "HISWORDS:756": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-10T14:19:51Z@6944:ownerSaid\", \"at\": \"2026-09-10T14:19:51Z\", \"kind\": \"ledger\", \"words\": \"Keep one big reskin boomcreature for the assailant dungeon, but redo it to be fleshy-based with sacks of explosive goo, and be done with them\", \"subjects\": [\"creatures\", \"deep_history\"], \"about\": \"one big fleshy boom creature with explosive sacks in the Assailant dungeon\", \"ticket\": \"GOO_BOOM_COMMISSION_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The red slime of the Contagion is what that weapon became, a living remnant of it. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]",
    "sources": {
     "HIST:52-55": {

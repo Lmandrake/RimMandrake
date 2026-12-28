@@ -377,6 +377,32 @@
    }
   },
   {
+   "statement": "It is a lake perched high in its crater, above the desert outside: \"the lore is the perched ocean.\" The maps draw it below sea level only because the engine wants water there. [DEFINITION:246-251] [DEFINITION:257-261]",
+   "sources": {
+    "DEFINITION:246-251": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "2. ⭐ **THE SCALD IS A PERCHED OCEAN THAT SPILLS THE WORLD'S RIVERS** (freeze rulings R1, R31,",
+      "   R35 and R37, owner 2026-09-07, `biomes/_freeze_rulings_2026-09-07.md`). Owner, verbatim:",
+      "   *\"the lore is the perched ocean.\"* The ring of mountains round the Scald (the Cratercrown,",
+      "   the Spine) is the water source; the Scald is that water captured in a vast crater at",
+      "   altitude; **its outflow makes the rivers that nourish the world.**",
+      "   - **The five Scald rivers R02, R03, R05, R06 and R12 flow OUT of the Scald** (R31). The"
+     ]
+    },
+    "DEFINITION:257-261": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "   - 🔑 **The Scald's low elevation on the map is an ENGINE ARTIFACT, not a fact of the world.**",
+      "     Owner, verbatim: *\"Rimworld maps cannot handle the concept of an ocean that is at altitude.",
+      "     They MUST be at 0 as defined.\"* The engine counts a tile as water only at elevation ≤ 0",
+      "     (`SurfaceTile.WaterCovered`), so the Scald is drawn below sea level. ⛔ **Never argue from",
+      "     `elev_m` against the direction of a river** (R31): *\"the fact the scald is low is an artifact"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began\" (2026-12-28). [HISWORDS:4093]",
    "sources": {
     "HISWORDS:4093": {

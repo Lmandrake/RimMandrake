@@ -552,6 +552,29 @@
    }
   },
   {
+   "statement": "PROPOSED (a creature that he ordered on 2026-09-10; not in the game): the ilverr is a giant flat ribbon that feeds on the current of the aurora and hardly moves. It glows because the sky's current leaks from it, not by light of its own, and it is one light of the ice that warns of nothing. [WAVETWO:260-266] [WAVETWO:609]",
+   "sources": {
+    "WAVETWO:260-266": {
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md",
+     "text": [
+      "| body plan | §4 taken literally: a **sheet-organism** — a flat braided ribbon, tens of meters in fiction, a multi-cell giant in engine terms (bodySize in the landform band beside AA_SummitCrab's 15 **[INVENTED: ~8]**; drawSize long and thin). Laminar, pressed into the boundary layer — the sheet's own body-plan sentence is the art order |",
+      "| movement | spd 0.5 **[INVENTED — inside the roster's own imported precedent: TetraSlug 0.6, \"barely moving\"]** — it relocates along its current seam over days; it never pursues, flees, or reacts to anything but a warm body close enough to matter (retaliation-only melee, weak) |",
+      "| energy | the ruled ground currents, farmed directly — the only native with a standing income, which is why it is the only native VISIBLE: it can afford to be. Everything else here lives on savings (§4); the ilverr lives on a salary **[INVENTED framing; both energy facts are ruled]** |",
+      "| 🟢 the visibility reconciliation — RULED | §6 bans **bioluminescence** in surface residents — \"a seam metabolism cannot afford photons.\" The ilverr's light is lawful because it is **not metabolic light**: it is corona discharge — leakage of the aurora's own current across the ribbon's wet-frost surface, spent from the sky's budget, not the body's. Precedent: AA_ShockGoat's owner-ruled \"pale blue aura\" (same sitting) — an electrical glow ruled INTO a biome whose residents may not glow chemically. **The corona reading is ACCEPTED (owner ruling 2026-09-10, recorded via commit 4a6f6200)** — the frozen ban stands unamended; electrical corona is outside its scope |",
+      "| aurora coupling | brightness follows the sky: dim under quiet stars, bright and rippling under a reconnection storm (§4b: \"the electrojet tap over-produces\" — so does the ilverr). v1 ships this painted/description-level; a real brightness tie is the same CompGlower-on-a-timer question the twinkle spike owns (TWINKLE_FLORA_SPIKE_1) — ride its verdict, never promised here |",
+      "| role in play | landmark navigation (the uplands' palespire); a legible SAFE line in a biome whose every other light is a warning — and bait for nothing: it is the one thing on the plateau that will never come toward you |",
+      "| products | none designed. Its charge-bearing tissue is deliberately NOT an item: the tap-crystal component slot is the aviir shard's (`RUT_hydrocarbon_ecology_commission.md` §14d) and a second electrical harvest would duplicate it — the same one-system discipline that folded the skerrik's chitin |"
+     ]
+    },
+    "WAVETWO:609": {
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md",
+     "text": [
+      "1. **Ilverr's light:** corona reading **ACCEPTED** — the ilverr glows; frozen biolum"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the deep pass of 2026-12-23): nothing here is ever erased; it is only covered, and warmth is the one thing that uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47]",
    "sources": {
     "DEEP:40-47": {

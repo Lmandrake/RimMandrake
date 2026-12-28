@@ -40,6 +40,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - How funny they are: "Funny, and deeply sad about twice", the films' own mix. "Droids squabble, get lost and faint, and once one stays by a dead Jawa's bed" (his card of 2026-12-27; the words are the card's). [HISWORDS:4073]
 - The Star Wars books and games from before 2014 lend our droids "Ideas and manners, no names": a droid may call people "meatbags", and none bears a famous old name (his card of 2026-12-27; the words are the card's). [HISWORDS:4074]
 - A wild droid works for itself. Some look for a master and join at once; others flee or resist. [DWORDS:48]
+- Some wild droids "have gone crazy from being left out in the desert after crashing"; others are "trapped in the torture chambers of the Hutts for displeasing them" (2026-09-06). [HISWORDS:668]
+- A shield on a droid is a module: it takes a great deal of power, and it may well blow the droid up when it collapses (2026-08-29). [VERBS:205]
 
 ## The found droid
 
@@ -62,8 +64,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The first place for droid work is a spot on the ground: "Instead of a "work cloth" it should just be a "droid spot" that can be configured to work on droids in primitive conditions." Much better versions, such as repair bays, desks and benches, come later. (2026-12-24) [HISWORDS:3734]
 - Droids recharge; they do not eat. A fighting droid charges about once a day, and a protocol droid can go a month. Charging shows as sparks and small lightning, and a charging room as a soft pulsing glow. [DWORDS:64-66]
 - Droids get maintenance: oil baths and cleaning. Company and recreation are no longer needs of a sapient droid (his card of 2026-12-27). [DWORDS:67] [HISWORDS:4070]
-- People bring their broken droids to the clan's shop for repair. [DWORDS:102]
-- The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:97]
+- People bring their broken droids to the clan's shop for repair. [DWORDS:103]
+- The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:98]
 - Modules are loot. The clan can make them only at a grossly lower grade. [DWORDS:35]
 - The right to build other droids is the Free Droid Enclaves' to grant. [DWORDS:77]
 - Strong hauler droids, and machines that a person rides, can move great wrecks and dig deeper than hands can. [DWORDS:85] [DWORDS:95]
@@ -94,7 +96,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A bolt does not give a colonist's control: a bolted droid has no Work tab, no draft and no right-click orders. A Jawa who carries the caller and stands within about 25 cells can only tell it to halt, to come, or to go to a post and work or guard there. [DROIDWORKSANSWERS:16-18] [DROIDWORKSANSWERS:47] [DROIDWORKSANSWERS:51]
 - Left alone, a bolted droid does its own built-in job, hauling and cleaning, nearest first and a little slowly, with no judgment and no gifts. A simple droid gains little from a bolt. [DROIDWORKSANSWERS:48]
 - A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]
-- Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:103]
+- Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:104]
 - Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)

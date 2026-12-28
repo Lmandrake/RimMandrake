@@ -7,7 +7,7 @@ Into-the-Woods register — within and beyond the world at once, free to
 reference unrevealed lore, never speaking AS a god; a god's own words are
 rare, next paragraph). No game-mechanic words, no numbers in shipping text. Letter bodies are
 2–6 sentences by design. Source of mechanical truth: the matrix pages in
-`divine_satiation_engine.md`; this file owns only the WORDS. Dilemma voice
+`old-designs:design/Jawa/divine_satiation_engine.md`; this file owns only the WORDS. Dilemma voice
 lines are single-sourced in `divine_dilemma_events.md` (pointer, not duplicate
 — doctrine); this file adds generic council barks instead._
 

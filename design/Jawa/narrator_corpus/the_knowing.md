@@ -1,6 +1,6 @@
 <!-- status: canon register — F1 catch-up 2026-09-04, from the owner's
      Antiquities comment pass (canon.yml antiquities.ship_archive) and the
-     nine-god roster (divine_satiation_engine.md §2). Sixth corpus file;
+     nine-god roster (old-designs:design/Jawa/divine_satiation_engine.md §2). Sixth corpus file;
      narrator_frame.md governs everything spoken here. -->
 
 # The Knowing — the integration-letter register

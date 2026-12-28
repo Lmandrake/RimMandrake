@@ -7,7 +7,7 @@
      unwired LLM portion, so these are the defaults); all four
      consumers live (card); programmable droids never fire (card); W/B fixed lines ship now
      (card). Reads on top of (never restates): llm_ingame_wiring_spec.md (the two laws, the
-     pipeline), nine_voices_cast_bible.md (the persona-block pattern and the Narrator),
+     pipeline), old-designs:design/RimMandrake/nine_voices_cast_bible.md (the persona-block pattern and the Narrator),
      OracleRegisterBlocks.cs / OracleValidator.cs (the one built consumer, Ohm),
      droid_system_spec.md §3–§7 (embodied software, tiers, spikes, the bolt). Transport is
      the BUILT OracleClient.cs (`claude -p`, ef628781, re-verified d9b909c8); §2.6 states what
@@ -36,7 +36,7 @@ Delivery is a **letter** (`Find.LetterStack`), exactly the Ohm consumer's
 shape: prescribed label, generated-or-fallback body. A letter that arrives
 after the moment is accepted — the user, 2026-09-25: *"yes they can come larter
 for now"* (§2.6 gives the worst-case window). Not a speech bubble — the bubble
-lane (`llm_voice_preauthoring.md` PART B / RimTalk) is parked and uninventoried.
+lane (`old-designs:design/RimMandrake/llm_voice_preauthoring.md` PART B / RimTalk) is parked and uninventoried.
 
 ## 1. Who speaks — ruled: the Narrator, third person
 

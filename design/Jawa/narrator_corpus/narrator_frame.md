@@ -2,7 +2,7 @@
 # The Narrator Frame — voice bible, livery, and letter templates (v1 corpus)
 
 _The frame document for the pre-authored voice corpus. Canon authority: the
-2026-08-30 Narrator ruling (`divine_satiation_engine.md` "Ruling 2026-08-30 —
+2026-08-30 Narrator ruling (`old-designs:design/Jawa/divine_satiation_engine.md` "Ruling 2026-08-30 —
 the Narrator" + canon.yml `narrator`), the user's ruling of 2026-12-24, 9:59 PM
 PST (a god's own words are very rare and come only at a highly built Shrine; it
 narrows card V.1, which let the gods speak in every rite), F9 (no
@@ -195,6 +195,11 @@ god's terms; consequence implied, not enumerated; one warning per approach.
 > not be angry — he will simply move their name to the other column. The ship
 > has seen what he does to debtors."*
 
+**The law of wrath governs every curse** (the user, 2026-09-02, later than F10;
+`design/truestore/nine_gods.md` §Favour and anger): a god's anger is love
+withdrawn. He denies the Jawa the thing that he loves, and never grants its
+opposite. Where a curse letter of this corpus shows more than that, the law wins.
+
 **Curse arrival (F10 voice — the strongest template in this file)** — anatomy:
 tolls have been sounding → what the god WANTED, now taken by force → the
 enactment described as his satisfaction, not the crew's punishment → **the
@@ -293,7 +298,7 @@ Ta'Baa · Mob'Unloo), `triad_fall.md` (Zizzik · Sh'kaar · Ozzik) owes, per god
 - [ ] **Six silence/warning-look lines** (varying mood: amused, dangerous,
       wounded, tempted, contemptuous, asleep).
 - [ ] **Two intercession texts**: once as shield, once as offender shielded
-      against (per `god_intercession_spec.md`'s table).
+      against (per `old-designs:design/Jawa/god_intercession_spec.md`'s table).
 - [ ] **Judgement clauses**: 6+ reusable deed-clauses in his diction for the
       landing scorecard composer.
 - Conventions: livery table above is authoritative; style laws bind every

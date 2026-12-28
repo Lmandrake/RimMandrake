@@ -121,13 +121,13 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| GODS | `design/Jawa/divine_satiation_engine.md` |
+| GODS | `old-designs:design/Jawa/divine_satiation_engine.md` |
 | SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
 | SVISION | `/home/mandrake/hansolo/concepts/ShipStory/VISION.md` |
 | JUDGE | `design/Jawa/narrator_corpus/judgement_and_council.md` |
-| NAMES | `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |
+| NAMES | `old-designs:design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |
 | SANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
 | WILL | `/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |

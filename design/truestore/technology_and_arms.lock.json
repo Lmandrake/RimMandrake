@@ -1184,6 +1184,59 @@
    }
   },
   {
+   "statement": "Research is dear for the clan: a \"challenging, expensive tech grind\". Nothing is forbidden, not even the highest technology, but its price is brutal. (Cards of 2026-08-30 and 2026-08-31) [CANON:1333-1339] [CANON:1365-1367]",
+   "sources": {
+    "CANON:1333-1339": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-30, on the visual propositions: THEMATIC (proposition A) is",
+      "    the ruled shape for weapon techs. And \"The Ship\" is its OWN TREE: the VFE",
+      "    factory items, the Gravship systems (\"painfully, slowly\"), and the ship",
+      "    weaponry - explicitly NOT a linear progression: \"offering the player",
+      "    choices in this challenging, expensive tech grind is very important.\"",
+      "    Technology stays uncoupled/modular unless a tree is shown to belong;",
+      "    ruled addition, verbatim: \"the MiningCo mining laser seems very similar"
+     ]
+    },
+    "CANON:1365-1367": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    CEILING: Ultra reachable, priced brutally - nothing forbidden, The Reach",
+      "    is the trap; colony techLevel set INDUSTRIAL so the vanilla cost",
+      "    multiplier does the anti-exponential work as economics, not walls."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Ship is a tree of its own beside the trees of weapons, and it is no straight line: \"offering the player choices in this challenging, expensive tech grind is very important.\" It holds the factories, the systems of the gravship and the weapons of the ship. (2026-08-30) [CANON:1333-1339]",
+   "sources": {
+    "CANON:1333-1339": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-30, on the visual propositions: THEMATIC (proposition A) is",
+      "    the ruled shape for weapon techs. And \"The Ship\" is its OWN TREE: the VFE",
+      "    factory items, the Gravship systems (\"painfully, slowly\"), and the ship",
+      "    weaponry - explicitly NOT a linear progression: \"offering the player",
+      "    choices in this challenging, expensive tech grind is very important.\"",
+      "    Technology stays uncoupled/modular unless a tree is shown to belong;",
+      "    ruled addition, verbatim: \"the MiningCo mining laser seems very similar"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every technology is one of four kinds: common, held by a people, a Jawa special that the clan starts with, or one that only the ship can release. (2026-09-01) [HISWORDS:548]",
+   "sources": {
+    "HISWORDS:548": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-01T00:44:57Z@3438:ownerSaid\", \"at\": \"2026-09-01T00:44:57Z\", \"kind\": \"ledger\", \"words\": \"Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus items only the ship can release. Code all that up. But it could be as simple as who holds the tech prints.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"jawa_clan\", \"the_ship\"], \"about\": \"who holds which technology: factions, Jawas, everyone, or the ship\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The ultra-powerful gravity weapons are \"something only the Rust Cathedral can grant as a boon\". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]",
    "sources": {
     "HISWORDS:559": {

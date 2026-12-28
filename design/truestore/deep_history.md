@@ -57,6 +57,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The Horrors are a raiding faction and not a settlement faction: no bases and no settlements on the world. A crew that lands on the night side meets them. Their lairs belong in night-side dungeons. [REMNANTS:55-56] [REMNANTS:60-62]
 - The Rust Cathedral hates the weapon in frenzy: a mechanoid cathedral and a biological weapon are natural enemies. [REMNANTS:69-70]
 - In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:242-246]
+- One boom beast is kept, in the Assailants' dungeon and nowhere else: the vhessk, a big thing of flesh "with sacks of explosive goo". All other boom animals are cut (2026-09-10). [HISWORDS:756]
 - The red slime of the Contagion is what that weapon became, a living remnant of it. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]
 - Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:66-67]
 - The game shows what the slime does and never says that it is a weapon. [HIST:67-68]

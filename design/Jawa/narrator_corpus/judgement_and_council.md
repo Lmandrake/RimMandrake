@@ -2,7 +2,7 @@
 # Narrator Corpus — Judgement at Landing & the Council of Voices
 
 _The two corpus families the triad files flagged as blocked, unblocked by
-`salvation_engine_build_spec.md` (§3 judgement/front selection, §4 invocation)
+`old-designs:design/Jawa/salvation_engine_build_spec.md` (§3 judgement/front selection, §4 invocation)
 and `worldbuilding/sacred_sites_pass_1.md` (§1b country reads, §4 tidal bands).
 All Narrator text obeys `narrator_frame.md` (non-egoic, third person, never
 "you" and never "I", no numbers, no mechanic words, one blade per letter). Gods

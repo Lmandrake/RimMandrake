@@ -7,7 +7,7 @@ A retired seat on the owner's ruling: **the nine gods stay in fiction** (the str
 pantheon has to live in the description.**_
 
 **Sources, all quoted or paraphrased from
-`design/Jawa/divine_satiation_engine.md`:** the nine gods and
+`old-designs:design/Jawa/divine_satiation_engine.md`:** the nine gods and
 their epithets (J:122–228), the name lock "The Salvation" / "Keepers of the Second
 Hand" (J:114), the tug-of-war principle (J:253), the fall-triad (J:263), `Kolyska`
 = Cradle and the Cradle-Mind (J:136, J:152), sacred scrap (J:314), "one does not
@@ -16,7 +16,7 @@ beg" (J:326), being caught vs stealing (J:162).
 ⚠️ **`Sh'kaar` is written as "the sun that never sets", NOT "the twin suns"**
 (J:206). The twin-sun line predates the tidally-locked world established in
 <!-- canon-ok: "faction_religions.md:11-17" is a line range, not a faction count. -->
-`faction_religions.md`:11–17, where the sun does not move at all. **RESOLVED
+`old-designs:design/Jawa/worldbuilding/faction_religions.md`:11–17, where the sun does not move at all. **RESOLVED
 2026-08-30 (owner, card-session V.3): one unsetting sun is canon** — this text
 was right; the engine doc's canon block was edited to match.
 

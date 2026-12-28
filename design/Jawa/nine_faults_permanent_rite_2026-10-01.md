@@ -75,7 +75,7 @@ transfer is sized by the find's market value (Ninefold's Small 3 to Large 15), e
 and into Zizzik, and the outcome quality scales it.
 
 **It is Zizzik's burnt offering.** Nine Faults is the one way the clan answers his M demand,
-*"a burnt offering (destroy one working thing)"* (`divine_satiation_engine.md` §⑦), and calms the
+*"a burnt offering (destroy one working thing)"* (`old-designs:design/Jawa/divine_satiation_engine.md` §⑦), and calms the
 curse that waits on it. It pays **the largest single bank payment outside a full rite**. It is a
 devotion the clan can perform whenever a fresh find stands on the map, so it is always available.
 Its sign: the nine bulbs fail, and the smoke from the burnt-out hulk curls *against* the
@@ -86,7 +86,7 @@ ventilation draft.
 
 ### 3. Leaving working things behind is Ta'Baa's: the Left Behind
 
-**Home:** the Left Behind, `design/Jawa/devotional_sacrifice_catalog.md` (Ta'Baa):
+**Home:** the Left Behind, `old-designs:design/Jawa/devotional_sacrifice_catalog.md` (Ta'Baa):
 *"ACT: at launch, deliberately leave one VALUABLE thing on the old map — chosen, named at the
 launch-rite, abandoned. COST: the thing, forever. BUYS: the launch spike enlarged; the next
 rooted-clock runs slower (you have proven you can let go). SIGN: from the climbing ship, the left
@@ -127,7 +127,7 @@ campaign the pattern is felt.
 **The first table.** Every incident below is a vanilla `IncidentDef`, VERIFIED with RimSage in
 `Defs/Core/Storyteller/` (Incidents_Map_Misc, Incidents_Map_Special, Incidents_World_Conditions,
 Incidents_Map_Disease, Incidents_Map_Threats). Each god's row comes from his canon pleasures in
-`divine_satiation_engine.md` §2.0b and §8b.
+`old-designs:design/Jawa/divine_satiation_engine.md` §2.0b and §8b.
 
 | God | When he is pleased, more often | And less often | Canon root |
 |---|---|---|---|
@@ -213,7 +213,7 @@ the clan chooses and lives with. Sections 4 to 6 take that shape seriously.
 ## 2. The no-powers rule — its actual source
 
 **The exact sentence BENCH cited is BENCH's own prose, pitched and not yet ruled.** It first
-appears in `design/Jawa/biome_rites_pass_2026-10-01.md` §0 ("Laws checked on every rite"), added
+appears in `old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §0 ("Laws checked on every rite"), added
 by `054fc56fe` (2026-10-01, "Biome rites pass: 23 found rites…", status *"PITCHED, owner to
 rule"*):
 
@@ -230,7 +230,7 @@ That sentence condenses two older laws, which are the real authority:
    > most ONE culturally-important relic with modest mechanical value."*
 
    `design/Jawa/concept.md` §6's hard-never list repeats it as *"ritual loot payouts"*.
-2. **The pantheon canon, `design/Jawa/divine_satiation_engine.md` §2.0b** (moved there 2026-08-20
+2. **The pantheon canon, `old-designs:design/Jawa/divine_satiation_engine.md` §2.0b** (moved there 2026-08-20
    from the deleted `jawa_xenotype_and_religion.md`, whose §2.0 ground rules cited
    `forbidden_mods.md`):
    > *"None grant powers (no Force, no psycasts — §2.0 rules bind); each is a **belief that
@@ -240,16 +240,16 @@ That sentence condenses two older laws, which are the real authority:
 *powers* in the Force/psycast sense, and names the list: recruits, animals, goodwill, quest
 sites, psylinks, artifacts. It does **not** forbid a rite changing a god's arithmetic. The
 Ninefold engine itself grants boons from a god's state (Zizzik's are Creative Sparks, Betrayer's
-Gift and The Grand Short-Circuit, `divine_satiation_engine.md` §⑦). So the rite-safe route is
+Gift and The Grand Short-Circuit, `old-designs:design/Jawa/divine_satiation_engine.md` §⑦). So the rite-safe route is
 already there: **a rite moves a god; the god's state does the rest.** Every fork below stays on
 that route, and says where it would leave it.
 
 **Two inconsistencies the trim exposed. Both are for the owner, not BENCH, to settle.**
 
-- **The Kept Mistake** (`biome_rites_pass_2026-10-01.md` §1.3, Zizzik, pitched in the same pass
+- **The Kept Mistake** (`old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §1.3, Zizzik, pitched in the same pass
   under the same law) has a Fair outcome in which *"the party's first mishap in the Bloom … lands
   on the decoy instead"*. That is the redirect GPT proposed and BENCH cut from Nine Faults.
-- **Zizzik's decoy heap** (`design/Jawa/folk_gesture_mechanics.md` §1, draft 2026-08-30,
+- **Zizzik's decoy heap** (`old-designs:design/Jawa/folk_gesture_mechanics.md` §1, draft 2026-08-30,
   promoted by the owner's door ruling to a micro-mechanic and not built) is a 1x1 building that
   *"passes a small fraction of its breakdown rolls to the decoy instead"*. That is a standing
   redirect of breakdowns, already in canon as a building.
@@ -275,7 +275,7 @@ Searched on origin/main `b0adb7541`.
   Aftermath rule 6 reads his band through `NinefoldBandBridge.ZizzikAtLeastContent()`;
   LuminousPigment's Deepfire dishes feed him. **No breakdown mechanic of ours touches
   `CompBreakdownable`** except unrelated power-plant and Gizka code.
-- **Zizzik's design, already shipped as design** (`divine_satiation_engine.md` §⑦, *"the banked
+- **Zizzik's design, already shipped as design** (`old-designs:design/Jawa/divine_satiation_engine.md` §⑦, *"the banked
   wake"*): feed him and his wakes stay small; starve him (perfect uptime) and he BANKS a wake that
   lands all at once. His M demand is *"a burnt offering (destroy one working thing)"*. The
   controlled-waking rite (register B4, its Leaning Scrub form the Calling-Pyre) spends the bank
@@ -284,7 +284,7 @@ Searched on origin/main `b0adb7541`.
   may not be touched until repaired) and **Rekko** (*"scrapping the repairable"* grieves him).
   Breaking a good machine on purpose is a deliberate war with Ohm's and Rekko's pieties, which
   §⑦ already says of Zizzik's feeding.
-- **Zizzik's decoy heap** (`folk_gesture_mechanics.md` §1), the standing breakdown redirect (§2
+- **Zizzik's decoy heap** (`old-designs:design/Jawa/folk_gesture_mechanics.md` §1), the standing breakdown redirect (§2
   above). Not built.
 
 ## 4. What makes a rite's decision permanent
@@ -330,14 +330,14 @@ one matters less. Proposed shape, for the owner to rule (Q4):
   settlement, starving, venting, consolation, warding). Sealed is *how long* a rite lasts, not
   *what* it does to a god.
 
-**Candidates from the existing register** (98 rows, `design/Jawa/salvation_rites_2026-10-01.md`
+**Candidates from the existing register** (98 rows, `old-designs:design/Jawa/salvation_rites_2026-10-01.md`
 §b), chosen because their act is already irreversible or nearly so:
 
 | Rite | God, kind | Why it could be sealed | The fork it would lock |
 |---|---|---|---|
 | **Zizzik's Nine Faults** (Lantern Deeps, §6 R2) | Zizzik, venting | the pilot | see Round 2 |
 | **The Seating** (register B4; `design/RimMandrake/ancient_machines_design.md` §5.2) | Rekko, feeding | a relic seated into a hull socket; the campaign allows one relic | which relic, in which socket: the ship's one sacred heart |
-| **The Salted Keeping** (Wasteland, `biome_rites_pass_2026-10-01.md` §2.2; SWITCHED OFF by the user, 2026-12-22) | Ozzik, venting | the clan's finest thing buried at the place pride ended | today it can be dug up again; sealed, it never can, and Ozzik's pride-meter is permanently lowered |
+| **The Salted Keeping** (Wasteland, `old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §2.2; SWITCHED OFF by the user, 2026-12-22) | Ozzik, venting | the clan's finest thing buried at the place pride ended | today it can be dug up again; sealed, it never can, and Ozzik's pride-meter is permanently lowered |
 | **The controlled waking** (register B4; Leaning Scrub form, the Calling-Pyre) | Zizzik, settlement | the bank spent on the player's chosen day | *not* a good candidate: it should stay repeatable, because Zizzik's wake recurs |
 
 **One caution, from the owner's own history** (CLAUDE.md, the Q11a lesson): when a category starts

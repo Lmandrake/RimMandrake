@@ -8,8 +8,9 @@ fall-triad law, kept sharp throughout: **Zizzik celebrates the mechanism of the
 loss. Ozzik mourns what was lost. Sh'kaar is the reason it will happen again.**
 Their boons are gifts the crew should not have accepted; their silences are the
 loudest aboard. Signature kits per `first_contact_chains.md`; curse structure
-per the matrix pages (F10 law: a curse enacts what the god wants; M/L carry
-their exit inside the prose). Bracketed [PAWN]/[THING] are substitution slots._
+per the matrix pages (F10 law: a curse enacts what the god wants, never its
+opposite; under it stands the law of wrath, that anger is love withdrawn,
+`design/truestore/nine_gods.md`; M/L carry their exit inside the prose). Bracketed [PAWN]/[THING] are substitution slots._
 
 _**When a god's own words are heard** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most
 of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is

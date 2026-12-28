@@ -46,6 +46,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - DELEGATED: neshkoll is frost whose plumes all lean toward the leak that feeds them, and nobody can say whether it is alive; hoarfrost is only frost, and stands straight. [DRAFT:247-257] [DRAFT:297-300]
 - DELEGATED: the dead of the ice lie whole under clear panes, alone or as a party roped together, and a crew can cut them out with their gear. [DRAFT:271-283]
 - PROPOSED: the hessarn, the watcher of this place, is a small thing with a pitted face that sits in the cracks, turns toward warm bodies, and draws down when somebody comes near. [DESIGN:189-193]
+- PROPOSED (a creature that he ordered on 2026-09-10; not in the game): the ilverr is a giant flat ribbon that feeds on the current of the aurora and hardly moves. It glows because the sky's current leaks from it, not by light of its own, and it is one light of the ice that warns of nothing. [WAVETWO:260-266] [WAVETWO:609]
 
 ## Proposed: the plain that forgets nothing
 
@@ -76,3 +77,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | ROSTER | `design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json` |
 | WALK2 | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261225T054045Z_owner_walk_notes_2.md` |
 | TELL | `old-designs:design/Jawa/worldbuilding/review/abyss_fauna_sheet.decisions.json` |
+| WAVETWO | `old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md` |

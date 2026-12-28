@@ -271,9 +271,9 @@
    }
   },
   {
-   "statement": "Nothing was ever detonated on the Anvil. The place that was bombed is the Kiln, once a great Hutt settlement and \"simply a crater now\"; his word \"Anvil\" for it was a slip that he took back (2026-12-28). `factions.md` has the Kiln. [RULES:175]",
+   "statement": "Nothing was ever detonated on the Anvil. The place that was bombed is the Kiln, once a great Hutt settlement and \"simply a crater now\"; his word \"Anvil\" for it was a slip that he took back (2026-12-28). `factions.md` has the Kiln. [RULES:176]",
    "sources": {
-    "RULES:175": {
+    "RULES:176": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- **It was the Kiln, not the Anvil** (the user, 2026-12-28, 3:09 PM PST: \"YES I misspoke about Anvil vs. Kiln.\"). His sentence above, \"the Anvil was a nuclear detonation as well\", speaks of the Kiln: the great Hutt settlement that a massive thermal detonator in a cargo destroyed, \"simply a crater now\" (3:01 PM PST). Nothing was detonated on the Anvil. Enforcement: none, a fact of the story; the Truestore pages carry it."
@@ -461,9 +461,9 @@
    }
   },
   {
-   "statement": "**The planet's weather story:** \"the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid\". The old megabuilders \"had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself\". [RULES:160]",
+   "statement": "**The planet's weather story:** \"the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid\". The old megabuilders \"had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself\". [RULES:161]",
    "sources": {
-    "RULES:160": {
+    "RULES:161": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "2. **Where the Wastes lie:** \"The Wastes are created by a Drying Process. That's the whole story. On the dayside this is easy: where water flows and doesn't leave, not even into the ground, it evaporates and is pulled by the stripping wind toward the subsolar point. On the night side, it would only be the wastes if there were a similar drying process. There would be little to no ice and dessicated rock, but at a much cooler temperature. It could be an ecosystem where the ice had sublimated away to rock, but we're not really looking to make a whole new ecosystem right now. We should probably replace the night side ones with cooler icier climes. The planetary weather story by the way is that the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid... the old megabuilders had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself.\""
@@ -748,6 +748,28 @@
      "file": "design/Jawa/worldbuilding/the_one_map.md",
      "text": [
       "> *\"Make the rivers wind and fan out into salty deltas. Coat the rivers in jungles."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:360]",
+   "sources": {
+    "HISWORDS:360": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/the_one_map.md:192.w1\", \"at\": \"2026-08-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"some rivers really should be emitted out of the Scald… it was supposed to be a major source of water and the dominant region of terrestrial-type foliage along its rivers. The meridian stuff was supposed to be more mycoid-type and poison forest.\", \"subjects\": [\"biome_the_scald\", \"the_world\", \"biomes_overview\"], \"about\": \"rivers from the Scald carry green life; the meridian is fungus\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No generator makes another planet: \"I just want ONE planetary map that is as realistic as possible\" (2026-08-18). [HISWORDS:358]",
+   "sources": {
+    "HISWORDS:358": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:33.w1\", \"at\": \"2026-08-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We aren't trying to make random generators that produce alternative planet maps… I just want ONE planetary map that is as realistic as possible.\", \"subjects\": [\"the_world\"], \"about\": \"one planetary map, as realistic as possible\"}"
      ]
     }
    }

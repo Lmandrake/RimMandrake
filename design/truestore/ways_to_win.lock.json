@@ -174,7 +174,7 @@
    "statement": "The gods: this is the road of dominion. Ozzik covets it, and it is not the way of the Jawa gods. [GODS:244-246]",
    "sources": {
     "GODS:244-246": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "> - **Path 1 (Hutt ledger):** the *dominion* road — which Ozzik covets but which is explicitly **not the",
       ">   Jawa gods' way** (§2.0b \"Not the Hutt\"). Playing the Hutt game to safety courts Ozzik's worst,",
@@ -267,14 +267,14 @@
    "statement": "The gods: Ohm with Sh'kaar, and Ozzik's pride in the machine. [GODS:236-237] [GODS:932]",
    "sources": {
     "GODS:236-237": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "> - **Path 2 (droid-army-by-force):** ambition of the *machine* — bold tech, rebuilt droids. Feeds Ozzik",
       ">   AND Ohm together (the tech face)."
      ]
     },
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -330,7 +330,7 @@
    "statement": "The gods: Mob'Unloo with Ozzik, whose pride has a face for statecraft too. The Jawa fear that face as much as the other. [GODS:238-243] [GODS:932]",
    "sources": {
     "GODS:238-243": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "> - **Path 3 (grand-coalition revolt):** ambition of *statecraft* — strategy, alliance, \"playing the game",
       ">   of Empire itself.\" **This is a DIFFERENT face of Ozzik, feared by the Jawa as greatly as unrestrained",
@@ -341,7 +341,7 @@
      ]
     },
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -540,7 +540,7 @@
    "statement": "What the clan does: it lets no god's voice conquer the ship, and keeps the argument of the nine honest. Every god has led at least once, all four clocks were lived through in full, Zizzik was woken on purpose, and no challenge was left unanswered. [GODS:932]",
    "sources": {
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -551,7 +551,7 @@
    "statement": "What it costs: mastery of all nine. To avoid them does not earn it. [GODS:932]",
    "sources": {
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -562,7 +562,7 @@
    "statement": "How it ends: a ship of many minds at peace with staying many. It is \"the most Jawa ending of all\". What the player sees then is not ruled. [GODS:932] [ARCS:43-45]",
    "sources": {
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -581,7 +581,7 @@
    "statement": "What the clan does: it stays small, hidden, fed and mended, and always ready to flee. It is the road of Ishko, Ta'Baa, Oomo and Rekko, and it is no road of ambition. [GODS:932]",
    "sources": {
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -592,13 +592,13 @@
    "statement": "How it ends is not written. Ishko's hope is to wait in the dark until the business of the Empire blows over and then to leave unnoticed; Ta'Baa's is another planet. [GODS:771] [GODS:831]",
    "sources": {
     "GODS:771": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **eternal hidden lurker** — stay in the dark-obscured terrain *forever*, growing in power and quietly defending, waiting for \"this business with the Jedi and Sith and Empire\" to blow over so it may one day leave on its own unnoticed terms. Not pure stasis: sortie for the occasional resource raid, then fly back into the terrifying darkness — move rarely, invisibly, and always *return to the dark*. Over time, terraform the dark itself into a home. _(Flavor tail, not a mechanical branch of this campaign: eventually a new dark-adapted Jawa subspecies split from the rest — a nod toward a possible follow-on genetic-modification campaign.)_"
      ]
     },
     "GODS:831": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **ultimate thief in the night** — the fastest engines, grab what's valuable and flee so quickly no one even knows what happened. Aspire to the asteroids as a still-more-hidden terrain to strike from; inspire the Empire to fight the other factions into mutual ruin, then strike unsuspected. The ultimate dream: **flee to another planet entirely — the ultimate horizon.**"
      ]
@@ -609,7 +609,7 @@
    "statement": "No ambitious victory leaves Ozzik asleep. The end of the game is the crisis of pride, and only how the clan carries it decides if the reach is redemption or the fall again. [GODS:248-250]",
    "sources": {
     "GODS:248-250": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "> **Net:** two of the three victories run straight through the Shamed by different domains (tech vs.",
       "> statecraft), and the third apes the Hutt he most wants to be. There is **no ambitious victory that",
@@ -757,13 +757,13 @@
    "statement": "His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:932]",
    "sources": {
     "REVIEW:33": {
-     "file": "design/Jawa/salvation_engine_review.md",
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
      "text": [
       "| F19 Tenth position | **Add the balance-keeper ending.** |"
      ]
     },
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]
@@ -774,7 +774,7 @@
    "statement": "An approved design, with no ending written: humble survival. [GODS:932]",
    "sources": {
     "GODS:932": {
-     "file": "design/Jawa/divine_satiation_engine.md",
+     "file": "old-designs:design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
      ]

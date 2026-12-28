@@ -33,6 +33,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A parked ship's rooms slowly heat. Its doors never seal, and nothing ever blocks its launch (his card of 2026-10-02). [AGENDA:213]
 - The mountains above it hold the Spire, and the needle can sometimes be seen from the water; see `the_story.md`. [DESIGN:316-318]
 - "The scald is a crater ocean": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]
+- It is a lake perched high in its crater, above the desert outside: "the lore is the perched ocean." The maps draw it below sea level only because the engine wants water there. [DEFINITION:246-251] [DEFINITION:257-261]
 - "The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began" (2026-12-28). [HISWORDS:4093]
 - The Forge stands on that ring of mountains. The strike "cracked the crust and raised the ring", and the makers bored their works "where the mantle was already near" (his card of 2026-12-28; the words are the card's). `biome_the_forge.md` has the place. [HISWORDS:4094]
 
@@ -98,3 +99,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | FLORA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md` |
 | DIVE | `old-designs:design/RimMandrake/sea_dive_maps_spec.md` |
 | STEAM | `old-designs:design/RimMandrake/scald_steam_and_hazards_spec.md` |
+| DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |

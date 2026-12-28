@@ -6,7 +6,7 @@ canon narrator ruling — third person, never "you" and never "I", non-egoic,
 within-and-beyond the world, free to touch unrevealed lore, never a number,
 never a mechanic word. Direct god-speech is rare (next paragraph). Letter titles are the in-game letter labels. Sources:
 matrix pages (F10 curses), `first_contact_chains.md`,
-`divine_dilemma_events.md`, `god_intercession_spec.md`._
+`divine_dilemma_events.md`, `old-designs:design/Jawa/god_intercession_spec.md`._
 
 _**When a god's own words are heard** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most
 of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is

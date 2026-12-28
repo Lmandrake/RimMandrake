@@ -28,7 +28,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The Anvil
 
 - The Anvil is the land under the sun: a flat-topped plateau, everything within 20 degrees of the point under the sun, with the Dune Sea round it. [DEFINITION:206]
-- Nothing was ever detonated on the Anvil. The place that was bombed is the Kiln, once a great Hutt settlement and "simply a crater now"; his word "Anvil" for it was a slip that he took back (2026-12-28). `factions.md` has the Kiln. [RULES:175]
+- Nothing was ever detonated on the Anvil. The place that was bombed is the Kiln, once a great Hutt settlement and "simply a crater now"; his word "Anvil" for it was a slip that he took back (2026-12-28). `factions.md` has the Kiln. [RULES:176]
 - It is a named region and not a biome: on the export of the world map most of it is the Stillsand. The Rust Cathedral and the Scorch also lie inside its circle, as regions of their own. [LYING:24] [DEFINITION:206-208]
 - PROPOSED (an agent's wind study of 2026-12-22): it is the windiest place on the planet, and its worst spot has a severe, mostly dry thunderstorm on 50 of the 60 days of a year. [STORMS:34] [STORMS:89-91]
 - The anvil of the Forge is another thing: a belief of the Jawa about their war-sun god. No anvil stands there (`biome_the_forge.md`). [FORGE:53-54]
@@ -47,7 +47,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## Water
 
-- **The planet's weather story:** "the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid". The old megabuilders "had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself". [RULES:160]
+- **The planet's weather story:** "the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid". The old megabuilders "had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself". [RULES:161]
 - Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
 - It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The ring of mountains round the Scald is not natural in its cause: an asteroid that the makers threw made the basin and raised the ring, and the Forge was bored into it (2026-12-28). `deep_history.md` has the order of the ages. [HISWORDS:4093] [HISWORDS:4094]
@@ -62,9 +62,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Water in bottles as the currency, with silver made rare, is his idea and is not in the game now. [WORLD:97-98]
 - Growth follows water and light, by his rulings of 2026-10-16. A plant of the dry biomes grows at a tenth of the ordinary rate on dry ground and at ten times while water is there. It grows quickly, may fruit, makes many sprouts, and may rupture, about one time in three. [EGROW:11] [EGROW:13] [EGROW:22] [EGROW:30]
 - A plant of the wet biomes grows at four times at home, always: less swiftly, with much fruit, and then it withers with a few sprouts. [EGROW:13] [EGROW:20]
+- A player may set such a burst off on purpose and use it as a weapon, but it is "VERY hard to weaponize and trigger properly." Players who try are supported (2026-09-21). [HISWORDS:1085]
 - Water counts for as long as it is there: "It's continuous." Nobody irrigates a field on this world: "You share some water, they grow, you leave it there. A rare flood or rainstorm is transformative and crisis-driving." [EGROW:30] [EGROW:22]
 - Plants grow like this only while there is light, and on this world that is always or never true for a place. [EGROW:36]
 - The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
+- The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:360]
+- No generator makes another planet: "I just want ONE planetary map that is as realistic as possible" (2026-08-18). [HISWORDS:358]
 - Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]
 - Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]
 - A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]

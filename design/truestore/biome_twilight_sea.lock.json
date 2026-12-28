@@ -584,6 +584,26 @@
    }
   },
   {
+   "statement": "PROPOSED (his two orders of 2026-09-10; not in the game): the hearthwheel, a rosette on the bottom that glows gold with a teal rim, and the sissal, a slow and nasty venomous worm. [HYDROCARBON:40-42] [HYDROCARBON:759-760]",
+   "sources": {
+    "HYDROCARBON:40-42": {
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md",
+     "text": [
+      "| 2 | \"something interesting as a plant to grow on the bottom of the Twilight Ocean\" | **hearthwheel** (`RUT_Hearthwheel`) | the_twilight_deep | Plant def (interaction test: harvested) — build deferred to diving mods | §8 |",
+      "| 3 | \"a bladderboil… puffing up in the boiling water… can be fished for\" | **bladderboil** (`RUT_Bladderboil`) | the_scald | wildAnimals aquatic pawn + fishTypes catch item (both — §10c) | §10 |",
+      "| 4 | \"Twilight deep-sea worm, venomous, slow but nasty\" | **sissal** (`RUT_Sissal`) | the_twilight_deep | pawn, slow, venom melee (toxic buildup route) | §9 |"
+     ]
+    },
+    "HYDROCARBON:759-760": {
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md",
+     "text": [
+      "2. **Twilight accent: hearthwheel wins, WITH the teal rim** — a ruled one-species",
+      "   exception to the ratified one-accent law (§8.4 of the flora template). Sissal's"
+     ]
+    }
+   }
+  },
+  {
    "statement": "OPEN: whether the colo claw fish lives in this sea or is only a carcass in the rare catch. [CENSUS:13-18]",
    "sources": {
     "CENSUS:13-18": {

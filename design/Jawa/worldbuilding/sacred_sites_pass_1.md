@@ -1,13 +1,13 @@
 <!-- status: live -->
 # SACRED SITES — the F16 tile pass (SACRED_SITES_PASS_1)
 
-_Spec-only pass, filed per `salvation_engine_review.md` F16 ("Full adoption, PLUS SACRED
+_Spec-only pass, filed per `old-designs:design/Jawa/salvation_engine_review.md` F16 ("Full adoption, PLUS SACRED
 SITES... Owed: a deep inspiration pass over all tile contents, mutators, landforms, and
 features. Plus the tidal day/night split") and its essay two sections below: **geography
 IS theology** — Sh'kaar owns the sunward half, Ishko the dark half, the terminator is
 their eternal battlefield; every tile should get a divine reading; landing-site selection
 becomes a theological act. Owner ruling on record; this doc is the deep-inspiration pass
-it asked for. Linked from `divine_satiation_engine.md`'s new §11 pointer. Nothing here
+it asked for. Linked from `old-designs:design/Jawa/divine_satiation_engine.md`'s new §11 pointer. Nothing here
 edits the frozen map — Ash'karr's tiles, biomes, landmarks and mutators are read, not
 touched (`the_one_map.md`, `ASHKARR_WORLD_DEFINITION.md` remain the numeric source of
 record; every figure below is quoted from them, not re-measured)._
@@ -87,7 +87,7 @@ Two gods have a **thinner** geography and this pass says so rather than papering
 
 ## 2. Contested tiles are the good ones, not a bug
 
-`divine_satiation_engine.md` §2.0d already states the doctrine this needs: *"No act is
+`old-designs:design/Jawa/divine_satiation_engine.md` §2.0d already states the doctrine this needs: *"No act is
 clean — the faith is a tug-of-war, not a reward menu."* The tile pass should be read the
 same way. Four worked contests, all grounded in real, already-authored geography:
 
@@ -143,7 +143,7 @@ shortlist, or a bespoke def) is real authoring + testing and is flagged as such.
 `ASHKARR_WORLD_DEFINITION.md` §1–§2 fixes the convention: **arc 0 = substellar noon, arc
 90 = terminator, arc 180 = antistellar midnight**, and gives the ruled temperature curve
 (+70 °C at arc 0, +14 °C at arc 90, −80 °C at arc 180). Canon ruling V.3
-(`salvation_engine_review.md`) already settled the theology half: **one unsetting sun,
+(`old-designs:design/Jawa/salvation_engine_review.md`) already settled the theology half: **one unsetting sun,
 Sh'kaar's, owning roughly half the planet.** This pass draws the concrete band on the
 actual map:
 
@@ -187,7 +187,7 @@ them, C# required to wire them — see §5):**
 
 ## 5. Landing-judgment flavor text — drafted for real (safe, bounded, no new mechanics)
 
-Voice per the 2026-08-30 Narrator ruling (`divine_satiation_engine.md`, "Ruling 2026-08-30 —
+Voice per the 2026-08-30 Narrator ruling (`old-designs:design/Jawa/divine_satiation_engine.md`, "Ruling 2026-08-30 —
 the Narrator"): hidden, non-egoic, third person, never "you", free to reference unrevealed
 lore, Into-the-Woods register. These are landing-only openers — the first line the player
 reads after `Page_SelectStartingSite`, before any other judgment content. Six drafted,
@@ -252,7 +252,7 @@ mutators, landmark, arc).
 - The function itself as C# (or a data table it reads) implementing §1a/§1b/§2's priority
   order and contest resolution.
 - Wiring its output into whatever surfaces the Narrator's landing text today (the
-  "judgement at landing" mechanic sketched 2026-08-29, `divine_satiation_engine.md`
+  "judgement at landing" mechanic sketched 2026-08-29, `old-designs:design/Jawa/divine_satiation_engine.md`
   "Design sketch 2026-08-29 — 'in front'" — that sketch already wants a landing judgment
   for PAST-MAP performance; this pass's judgment is a *different*, earlier one — whose
   country is this — and the two should probably share one letter rather than double up).

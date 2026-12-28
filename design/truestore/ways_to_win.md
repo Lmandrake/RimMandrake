@@ -104,8 +104,8 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
 | CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
 | CONCEAL | `old-designs:design/Jawa/cathedral_concealment_arc_spec.md` |
-| GODS | `design/Jawa/divine_satiation_engine.md` |
-| REVIEW | `design/Jawa/salvation_engine_review.md` |
+| GODS | `old-designs:design/Jawa/divine_satiation_engine.md` |
+| REVIEW | `old-designs:design/Jawa/salvation_engine_review.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
