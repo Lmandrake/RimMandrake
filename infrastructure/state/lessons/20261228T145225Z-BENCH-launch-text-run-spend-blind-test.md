@@ -1,0 +1,3 @@
+After you change text that a launched agent reads (the FOOTER of detached_helper.py, a role prompt, a brief builder), run selftest_spend_blind_agents.py yourself before ./publish: the door ran 10 of the 218 checks it selected and deferred this one, so the word 'budget' in 'door budget' landed on 2026-12-28 and the tip check read it red 20 minutes later. ./publish prints 'N of M selected check(s) run now': when N is less than M, the tests that read the changed text are yours to run. A second landing on the same file made the tip check's automatic revert conflict, so the commit stayed and a plain fix commit was enough.
+item: RIMMANDRAKE_RUN_WEEKLY_CRYSTALLIZE_2026W53
+home: clone-landing-commits
