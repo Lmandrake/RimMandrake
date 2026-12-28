@@ -247,7 +247,7 @@
     <gender>Male</gender>
     <childhood>a talker from the start, in a family that found it charming for about nine years.</childhood>
     <adult>measured on one number — conversions to The Rising Order among the local population.</adult>
-    <hook>There are eleven farmers within reach of Ashgarrison and he has converted all eleven four times each, and files them each quarter as new, and the quarterly figure is *excellent*. He arrives with cake he has baked himself, he stays three hours, he is nasal and unstoppable and completely sincere. The farmers have worked out that agreeing gets him gone by dusk, and he has never worked out that they have worked it out.</hook>
+    <hook>There are eleven farmers within reach of Ashgarrison and he has converted all eleven four times each, and files them each quarter as new, and the quarterly figure is *excellent*. He arrives with cake he has baked himself, he stays three hours, he is nasal and unstoppable and completely sincere. The farmers have worked out that agreeing gets him gone by the next meal, and he has never worked out that they have worked it out.</hook>
     <traits>
       <li>
         <def>AnnoyingVoice</def>
@@ -276,7 +276,7 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>two grades ahead of her age everywhere she was posted, and disliked for it everywhere she was posted.</childhood>
-    <adult>twelve dependent children, one room, catechism in the morning and long division after.</adult>
+    <adult>twelve dependent children, one room, catechism first and long division after.</adult>
     <hook>It is a genuinely excellent little school on the worst posting in the sector and she will fight anyone who suggests otherwise, up to and including the Commander, whose grammar she has corrected in front of his own men on two occasions. She considers herself the moral authority of Ashgarrison and is not entirely wrong, which is the unbearable part. Every child she has taught has enlisted. She is proud of that. She keeps the notices.</hook>
     <traits>
       <li>
@@ -417,7 +417,7 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>a world with no sun at all. She was an adult before she saw a shadow.</childhood>
-    <adult>audits the whole plateau by lamplight, at night, behind a full visor.</adult>
+    <adult>audits the whole plateau by lamplight, indoors, behind a full visor.</adult>
     <hook>She is posted to the brightest place on the planet and the light out there is physically agonising to her, which is why she works the dark hours and why she can read a ledger by one lamp faster than three clerks can by day. She requested this posting. She says openly that it was for the hardship pay. Nobody believes her, and it is true, and being disbelieved about it has curdled into something she takes out on junior staff.</hook>
     <traits>
       <li>
@@ -514,7 +514,7 @@
     <gender>Male</gender>
     <childhood>conservatory, two years, on somebody else's money that ran out.</childhood>
     <adult>the Sunspire garrison band. Establishment nine. Current strength: three.</adult>
-    <hook>Dawn formation still gets the full march, because he plays the recording over the parade speakers and conducts it — the entire thing, every entry, both repeats, with absolute commitment, in front of forty men. Nobody has ever laughed. He rehearses the recording. He has notes on the recording. When the third trombonist rotates out next season he will conduct a recording of a recording and it will be exactly as good.</hook>
+    <hook>First formation still gets the full march, because he plays the recording over the parade speakers and conducts it — the entire thing, every entry, both repeats, with absolute commitment, in front of forty men. Nobody has ever laughed. He rehearses the recording. He has notes on the recording. When the third trombonist rotates out next season he will conduct a recording of a recording and it will be exactly as good.</hook>
     <traits>
       <li>
         <def>TorturedArtist</def>
@@ -605,7 +605,7 @@
     <gender>Female</gender>
     <childhood>nothing, and she says so with a briskness that closes the subject.</childhood>
     <adult>hands out the water. Scrupulously fair, universally loathed, has never taken a drop over.</adult>
-    <hook>The ration itself takes ninety seconds. The **queue** takes two hours, and she has made it into something — a shouted roll-call, a fixed order, responses, a hush at the front — and she will hold four hundred people in the sun to redo a section that answered raggedly. She has never noticed that she has built a liturgy, and neither has anyone else, and they all stand in it every single morning.</hook>
+    <hook>The ration itself takes ninety seconds. The **queue** takes two hours, and she has made it into something — a shouted roll-call, a fixed order, responses, a hush at the front — and she will hold four hundred people in the sun to redo a section that answered raggedly. She has never noticed that she has built a liturgy, and neither has anyone else, and they all stand in it every single shift.</hook>
     <traits>
       <li>
         <def>Ascetic</def>
@@ -634,7 +634,7 @@
     <gender>Male</gender>
     <childhood>won the right to his trade at twenty, tusks against a cousin, in the proper way.</childhood>
     <adult>nineteen years keeping Imperial machinery alive by doing the opposite of the manual.</adult>
-    <hook>The duty engineer writes *unit malfunction* on the fault sheet, which to an Ugnaught is a direct accusation against his hands — so Vunt has begun fixing the faults *before* the sheet can be raised, at any hour, on no sleep, for four years. Four feet of exhausted fury who bows silently when you greet him and throws a spanner at you if you say good morning. The plant runs beautifully. He is killing himself over a wording on a form.</hook>
+    <hook>The duty engineer writes *unit malfunction* on the fault sheet, which to an Ugnaught is a direct accusation against his hands — so Vunt has begun fixing the faults *before* the sheet can be raised, at any hour, on no sleep, for four years. Four feet of exhausted fury who bows silently when you greet him and throws a spanner at you if you wish him a good shift. The plant runs beautifully. He is killing himself over a wording on a form.</hook>
     <traits>
       <li>
         <def>Abrasive</def>
@@ -694,8 +694,8 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>sky-mad at six, and it was the only thing anyone ever noticed about her.</childhood>
-    <adult>eleven years of night watch. Nineteen contacts. Every one of them a bird.</adult>
-    <hook>She stares at an empty sky for eleven hours a night on stimulant tabs she signs out under someone else's name, and she has a theory about the twentieth contact that she has written up, four times, and never sent. She is the best sensor operator on the plateau and she is fraying at the edges in a way the medical officer has clocked and Command has not. **She will see the gravship. She will not be believed the first time.**</hook>
+    <adult>eleven years of the long watch. Nineteen contacts. Every one of them a bird.</adult>
+    <hook>She stares at an empty sky for eleven hours a shift on stimulant tabs she signs out under someone else's name, and she has a theory about the twentieth contact that she has written up, four times, and never sent. She is the best sensor operator on the plateau and she is fraying at the edges in a way the medical officer has clocked and Command has not. **She will see the gravship. She will not be believed the first time.**</hook>
     <traits>
       <li>
         <def>TooSmart</def>
@@ -761,7 +761,7 @@
     <gender>Male</gender>
     <childhood>youngest of six, and the only one who talked to the farm machinery.</childhood>
     <adult>maintains the plant's four security droids. Logs them incorrectly, every time.</adult>
-    <hook>The maintenance log requires *Unit 4* and he writes *Bess*. Eleven correction notices and one formal written warning, and he keeps doing it, and it is the only insubordination in an otherwise flawless file, and when asked to explain he genuinely cannot. He talks to them through the whole service. They are property, they are not free droids, they do not answer, and he says good morning to all four before he says it to anyone else.</hook>
+    <hook>The maintenance log requires *Unit 4* and he writes *Bess*. Eleven correction notices and one formal written warning, and he keeps doing it, and it is the only insubordination in an otherwise flawless file, and when asked to explain he genuinely cannot. He talks to them through the whole service. They are property, they are not free droids, they do not answer, and he wishes all four a good shift before he says it to anyone else.</hook>
     <traits>
       <li>
         <def>Kind</def>

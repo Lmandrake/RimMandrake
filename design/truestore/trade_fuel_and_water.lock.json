@@ -433,6 +433,81 @@
    }
   },
   {
+   "statement": "Slime is drunk only as a last resort, under the same rules as rotten food. It costs a massive loss of mood and a day of sick bowels, and then each kind does its own harm: red slime is the Contagion, green slime begins the absorption, white slime carries the Rot spores, and yellow slime brings nausea and vomiting. Toxic water is a last resort too, and it poisons. (2026-10-17) [THIRST:10-19] [THIRSTCARDS:170-173]",
+   "sources": {
+    "THIRST:10-19": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_design_2026-10-17.md",
+     "text": [
+      "> No non-potable water should be automatically gathered, that should be an order. Buckets can be drank from, even",
+      "> barrels if there are no other choices. There should be a small mood debuff if characters have no bottles to drink",
+      "> from and must drink from a tap on a tank or barrel (unless they are of the hardier traits that ignore such things,",
+      "> or they are wild and uncivilized). Drinking slime should only happen if there are no potable water supplies",
+      "> available. It provides a massive negative mood impact, a lingering laxative health issue for a day, and then the",
+      "> kind of slime may also affect you based on its own properties. Drinking salt water should be something characters",
+      "> do as a mental break type event due to extreme thirst: it briefly makes them feel better, but then induces",
+      "> medically dangerous states (design pass). [...] Include in that design pass there may be needs to supply crops",
+      "> with water, load fluids into machines, and other uses that cause a lot of traffic and business that we should",
+      "> think through in terms of bottles, buckets, barrels, pipes, and hoses."
+     ]
+    },
+    "THIRSTCARDS:170-173": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md",
+     "text": [
+      "| Q5 slime-when | write-in: *\"It should follow the same rules for when people eat rotten food that makes them sick, whatever that is.\"* Sub: the Slime biome's living slime is drinkable by the same rules as other slime | owner's own |",
+      "| Q6 slime effects | write-in: *\"Much worse. Red is Contagion: full mutation exposure right away. Green is full exposure to the absorption rules from that biome. White infects you with the Rot spores. Yellow is just nausea and vomiting.\"* | owner's own |",
+      "| Q7 slime bottling | (b) yes, by order only | against M's rec |",
+      "| Q8 salt | break needs thirst **plus** low mood, like other breaks (b); brine = salt, break only; toxic water = a last resort like slime, with toxic buildup | (b) against M's rec; toxic against M's rec |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody chooses to drink salt water or brine. A person who is parched and in low spirits may break and do it: it brings relief for a moment, and then a dangerous sickness. (2026-10-17) [THIRST:14-17] [THIRSTCARDS:173]",
+   "sources": {
+    "THIRST:14-17": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_design_2026-10-17.md",
+     "text": [
+      "> available. It provides a massive negative mood impact, a lingering laxative health issue for a day, and then the",
+      "> kind of slime may also affect you based on its own properties. Drinking salt water should be something characters",
+      "> do as a mental break type event due to extreme thirst: it briefly makes them feel better, but then induces",
+      "> medically dangerous states (design pass). [...] Include in that design pass there may be needs to supply crops"
+     ]
+    },
+    "THIRSTCARDS:173": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md",
+     "text": [
+      "| Q8 salt | break needs thirst **plus** low mood, like other breaks (b); brine = salt, break only; toxic water = a last resort like slime, with toxic buildup | (b) against M's rec; toxic against M's rec |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every person and animal may drink fresh water from a pond or a river. The hardy, wild people and tribal people do not mind awkward drinking. (2026-10-17) [THIRSTCARDS:167-169]",
+   "sources": {
+    "THIRSTCARDS:167-169": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md",
+     "text": [
+      "| Q2 ponds/rivers | (a) yes, free | M's rec |",
+      "| Q3 hardy | (b) Ascetic, Tough, Undergrounder | M's rec |",
+      "| Q4 uncivilized | (b) wild people, animals, tribals | M's rec |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Boiled water can be drunk when it has cooled. Ice and snow can be gathered and turn into water. Buckets can fight fires. (2026-10-17) [THIRSTCARDS:230-232]",
+   "sources": {
+    "THIRSTCARDS:230-232": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md",
+     "text": [
+      "- **Approved:** boiled water is drinkable once cooled; buckets can fight fires.",
+      "- **Ice and snow**, write-in: *\"Ice/snow should be gatherable and turn into water (ice/snow buckets, ice blocks, etc.",
+      "  There is already an ice block you can mine on the night side for example)\"*. What exists (MEASURED, grep `src/`):"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Our thirst is our own, with our own bottles, and it has no link to the Dubs mods. (2026-10-16, 2026-10-31) [HISWORDS:2316]",
    "sources": {
     "HISWORDS:2316": {
@@ -474,6 +549,115 @@
       "3. **Most desert water is saline or contaminated**; purification is expensive",
       "   v2 tech *for the player* — the Deepwater monopoly and Jawa salvage stills",
       "   already exist and stand (W5)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The large old works that make clean water or crack tar are found broken and repaired; no player can build one from nothing. The ship can carry a distiller, which makes clean water from fit sources, never from oil. [LIQUIDS:216-222]",
+   "sources": {
+    "LIQUIDS:216-222": {
+     "file": "old-designs:design/RimMandrake/liquids_framework_design.md",
+     "text": [
+      "**Found industry.** `RM_GenStep_PlacedSetPieces` (exists) scatters authored set-pieces:",
+      "desal plant on brine coasts, detox works near toxic bodies, tar-cracking refinery,",
+      "pumping station — each WreckedMachines-tier (Wrecked→Kludged→Repaired), found broken,",
+      "repaired into the industrial conversion tier, **never buildable from the menu** in the",
+      "campaign. Set-pieces stock stealable pumps and tanks feeding the tanker pillar.",
+      "**WreckedMachines gains a Distillation module** on the players' ship: clean water from",
+      "appropriate sources (not oil)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are many kinds of liquid, on the ground and on the world map: boiling, icy, plain, salt, toxic, acid and mineral water, propane, slime, ooze, tar and coolant. They differ in thickness, colour and harm. (2026-09-07) [HISWORDS:702]",
+   "sources": {
+    "HISWORDS:702": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-07T05:40:29Z@5442:ownerSaid\", \"at\": \"2026-09-07T05:40:29Z\", \"kind\": \"ledger\", \"words\": \"I think we should author a mod for many different kinds of water. This is true within tilemaps as well as on the worldmap. Boiling water. Frigid water. Normal water. Liquid propane. Slime. Ooze. Tar. Acid. Poison. Mineralized. coolant. (make up some more). Change the viscosity, different damage types, acidity vs basic nature, color, fine sand, oil, and opacity. Totally a good idea. Make a ticket for it. Indexing it into every other mod will be the trick here.\", \"subjects\": [\"digging_water_and_pits\", \"biomes_overview\"], \"about\": \"a mod for many kinds of liquid, also on the world map\", \"ticket\": \"LIQUID_TYPES_MOD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Liquids are sold in two ways: in barrels, which every trader takes (\"Very scavenger\"), and in bulk, pumped to or from the ship's tank. The desert pays more for water. (2026-09-13) [HISWORDS:85] [LIQUIDS:191-201]",
+   "sources": {
+    "HISWORDS:85": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/liquids_framework_design.md:194.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"barrels are also a thing to keep in the game. Very scavenger.\", \"subjects\": [\"trade_fuel_and_water\", \"homes_and_furniture\"], \"about\": \"barrels stay in the game, very scavenger\"}"
+     ]
+    },
+    "LIQUIDS:191-201": {
+     "file": "old-designs:design/RimMandrake/liquids_framework_design.md",
+     "text": [
+      "**Liquid trade** (user-ruled 2026-09-13: BOTH routes — \"it's that important\").",
+      "Nothing in vanilla or the mod list trades bulk liquid; this is new mechanism.",
+      "Two routes, both v1:",
+      "- **Barrels** — a real item family (~25 units, the bottle chain's big sibling:",
+      "  fill/empty bills at the tank, dirty barrels pile up like dirty bottles, barrels",
+      "  are loot). Trade stays 100% vanilla — every trader buys and sells barrels today,",
+      "  zero patches. The user: \"barrels are also a thing to keep in the game. Very",
+      "  scavenger.\"",
+      "- **Bulk broker interface** — pump-to-sell AND pay-to-fill, both directions,",
+      "  price = row marketValue × amount, weighted by the settlement's world tag",
+      "  (desert pays more for water). **Ruled later the same day: the broker lives as"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Liquids are counted in litres. A barrel is a drum of 208 litres, a bucket holds 15 and a bottle 1.5. (2026-10-16) [LITRES:3-6] [LITRES:19]",
+   "sources": {
+    "LITRES:3-6": {
+     "file": "old-designs:design/RimMandrake/liquid_litres_2026-10-16.md",
+     "text": [
+      "Owner, 2026-10-16, after watching colonists drain a pond by filling barrels, buckets and bottles:",
+      "*\"We ruled on the water tank capacity. A barrel should not be able to hold the same as a 1x1 solid tank. Do some basic",
+      "volume calculations...\"* Then by card: *\"Count in Litres, and also show meters of depth when hovering over liquid (or tell",
+      "me that's not possible)\"*."
+     ]
+    },
+    "LITRES:19": {
+     "file": "old-designs:design/RimMandrake/liquid_litres_2026-10-16.md",
+     "text": [
+      "  bottle 1 — about 5,300 L, 1,070 L and 213 L. Against real sizes (barrel 208 L, bucket 15 L, bottle 1.5 L) that is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A pump with two hoses can move water from a lake straight into a canal that does not touch it, with no tank between. (2026-10-11) [HISWORDS:1648]",
+   "sources": {
+    "HISWORDS:1648": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md:325.w1\", \"at\": \"2026-10-11T20:00:00Z\", \"kind\": \"concept\", \"words\": \"have a pump suck water from a lake and put it in a disconnected canal … Wouldn't even need to have a tank in the mix really.\", \"subjects\": [\"digging_water_and_pits\", \"cords_pipes_and_hoses\"], \"about\": \"a pump moves lake water to a separate canal, no tank needed\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A hose that is taken off spills what is in it, and colonists must clean it up. (2026-10-11) [HISWORDS:1647]",
+   "sources": {
+    "HISWORDS:1647": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md:239.q110\", \"at\": \"2026-10-11T20:00:00Z\", \"kind\": \"concept\", \"words\": \"you have to have colonists \\\"clean it up\\\" if it's in a cleanable area\", \"subjects\": [\"cords_pipes_and_hoses\", \"digging_water_and_pits\"], \"about\": \"colonists must clean up what a hose spills\", \"context\": \"Liquid that drains out of a hose taken off its ends.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To draw from another faction's tank is theft, priced like the theft of power. (2026-10-11) [HOSES:48-49]",
+   "sources": {
+    "HOSES:48-49": {
+     "file": "old-designs:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md",
+     "text": [
+      "- **Q4, another faction's tank: RULED allowed as theft.** Card pick: it is priced like power theft (ruling #7: 2 goodwill",
+      "  per day, 12-cell notice). See §3.4."
      ]
     }
    }

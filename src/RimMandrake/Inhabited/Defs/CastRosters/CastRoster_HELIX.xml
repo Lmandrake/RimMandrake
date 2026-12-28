@@ -232,8 +232,8 @@
     <genderText>m</genderText>
     <gender>Male</gender>
     <childhood>apprenticed to the record at nine, which he still describes as luck.</childhood>
-    <adult>keeps the list of the discontinued and reads it aloud at dawn, as the taboo requires.</adult>
-    <hook>A beautiful voice, an empty hall, and a list a hundred and forty years long that now runs him past noon — every name, every day, without a stumble, and he is *delighted* with the tradition. He has never missed a morning. He has also never once suggested it be shortened, and he is the only man alive who could.</hook>
+    <adult>keeps the list of the discontinued and reads it aloud at the first bell, as the taboo requires.</adult>
+    <hook>A beautiful voice, an empty hall, and a list a hundred and forty years long that now runs him past noon — every name, every day, without a stumble, and he is *delighted* with the tradition. He has never missed a reading. He has also never once suggested it be shortened, and he is the only man alive who could.</hook>
     <traits>
       <li>
         <def>GreatMemory</def>
@@ -279,6 +279,9 @@
         <degreeName>ChemicalInterest</degreeName>
       </li>
     </traits>
+    <items>
+      <li>Beer</li>
+    </items>
     <skills>
       <Medicine>16</Medicine>
     </skills>
@@ -440,6 +443,9 @@
         <degreeName>Pessimist</degreeName>
       </li>
     </traits>
+    <apparel>
+      <li>Apparel_GasMask</li>
+    </apparel>
   </RimMandrake.Inhabited.CharacterDef>
 
   <RimMandrake.Inhabited.CharacterDef>
@@ -661,7 +667,7 @@
     <ageText>~30</ageText>
     <genderText>m</genderText>
     <gender>Male</gender>
-    <childhood>he was not raised. He was finished, four thousand years late, from somebody else's notes.</childhood>
+    <childhood>he was not raised. He was finished, an age too late, from somebody else's notes.</childhood>
     <adult>exhibit. Prior art. Living proof that this was attempted before and done badly.</adult>
     <hook>Two hundred kilos of red hide and folded-back tusks, and he performs the roar for visiting traders twice a day — on cue, professionally, and it is *magnificent*. He negotiated the terms himself. He is paid in meat, he renegotiated in the spring, and the curator who keeps calling him a weapon has never once got the better of him across a table.</hook>
     <traits>

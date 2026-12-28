@@ -144,7 +144,7 @@
     <genderText>m</genderText>
     <gender>Male</gender>
     <childhood>a cold world, a first kill at eleven, and a rule that says a hunter eats what he takes and nothing else.</childhood>
-    <adult>takes only night contracts, and only *alive and by hand* — which doubles the fee and is not negotiable.</adult>
+    <adult>takes only contracts on a sleeping mark, and only *alive and by hand* — which doubles the fee and is not negotiable.</adult>
     <hook>Two and a half metres of matted fur under a cooling shroud that fails twice a shift, fangs yellowed, permanently and visibly miserable in the heat of a world he will not leave. He is the most expensive hunter on the roster because his honour is a line item, and he eats the fee's worth of meat in a week, and he has never once been talked into a rifle.</hook>
     <traits>
       <li>
@@ -179,7 +179,7 @@
     <gender>Male</gender>
     <childhood>docks, gangs, and a cheerfulness nobody has ever managed to dent.</childhood>
     <adult>three contracts signed. He has read none of them.</adult>
-    <hook>He is fast, he is lean, and he is impossibly stupid — the sort of stupid that gets other people killed while he is still smiling. He cannot read, will not say so, and instead draws the mark's face on his own forearm every morning from memory. It drifts. By the fourth day it is a different man, and he shoots the first thing that moves in the doorway, and twice that has been the client.</hook>
+    <hook>He is fast, he is lean, and he is impossibly stupid — the sort of stupid that gets other people killed while he is still smiling. He cannot read, will not say so, and instead draws the mark's face on his own forearm every time he wakes, from memory. It drifts. By the fourth day it is a different man, and he shoots the first thing that moves in the doorway, and twice that has been the client.</hook>
     <traits>
       <li>
         <def>SlowLearner</def>
@@ -196,6 +196,7 @@
         <degreeName>Sanguine</degreeName>
       </li>
     </traits>
+    <weapon>Gun_MachinePistol</weapon>
     <skills>
       <Shooting>6</Shooting>
       <Intellectual>0</Intellectual>
@@ -231,6 +232,7 @@
     </traits>
     <apparel>
       <li>OuterRim_CompositeHelmet</li>
+      <li>Apparel_ArmorRecon</li>
     </apparel>
     <skills>
       <Melee>18</Melee>
@@ -405,7 +407,7 @@
     <gender>Female</gender>
     <childhood>a marksman father who counted her shots and charged her for the misses.</childhood>
     <adult>nineteen contracts. Nineteen rounds fired. One barrel, one bag, one blanket.</adult>
-    <hook>Thin, grey, eats standing, and she announces before every job — flatly, to the whole crew, so that nobody can claim afterwards that they did not know — that she will not fire on anyone who is not in the writ. Not for cover. Not for them. She has watched a boarding crew get cut apart across her sightline while the named man walked into her crosshair, and she took him, and she has never lost a night over it.</hook>
+    <hook>Thin, grey, eats standing, and she announces before every job — flatly, to the whole crew, so that nobody can claim afterwards that they did not know — that she will not fire on anyone who is not in the writ. Not for cover. Not for them. She has watched a boarding crew get cut apart across her sightline while the named man walked into her crosshair, and she took him, and she has never lost an hour's sleep over it.</hook>
     <traits>
       <li>
         <def>ShootingAccuracy</def>
@@ -421,6 +423,7 @@
         <degree>0</degree>
       </li>
     </traits>
+    <weapon>Gun_SniperRifle</weapon>
     <skills>
       <Shooting>20</Shooting>
     </skills>

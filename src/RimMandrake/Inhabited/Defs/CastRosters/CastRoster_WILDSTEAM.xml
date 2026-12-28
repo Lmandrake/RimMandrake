@@ -55,8 +55,8 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>put on the web-line at nine because she was the only child who did not scream.</childhood>
-    <adult>cuts feralisk silk off the crop rows at night, alone, by choice.</adult>
-    <hook>She comes back at dawn shaking with venom, grinning, fur matted flat, and announces the night's bite count to the breakfast shed like a score. She is on four hundred and something. She has twice gone out on a rest day and lied about where she was going.</hook>
+    <adult>cuts feralisk silk off the crop rows while the farm sleeps, alone, by choice.</adult>
+    <hook>She comes back at breakfast shaking with venom, grinning, fur matted flat, and announces the bite count to the whole shed like a score. She is on four hundred and something. She has twice gone out on a rest day and lied about where she was going.</hook>
     <traits>
       <li>
         <def>Masochist</def>
@@ -303,7 +303,7 @@
     <gender>Male</gender>
     <childhood>his world was cleared while he was offworld buying rope. He has the receipt.</childhood>
     <adult>took the Oath at thirty, which meant taking the arithmetic with it.</adult>
-    <hook>Two metres of purple-grey muscle who plants two trees for every life he has ended and keeps the tally nailed to the station wall where anyone can read it. He is four hundred and six behind. He is polite, he is quiet, he plants every morning before light, and he knows perfectly well he will die owing.</hook>
+    <hook>Two metres of purple-grey muscle who plants two trees for every life he has ended and keeps the tally nailed to the station wall where anyone can read it. He is four hundred and six behind. He is polite, he is quiet, he plants before every meal, and he knows perfectly well he will die owing.</hook>
     <traits>
       <li>
         <def>GreatMemory</def>
@@ -682,7 +682,7 @@
     <gender>Male</gender>
     <childhood>an outsider's child, always the last one served, and he counted.</childhood>
     <adult>caught siphoning the spring into a private plot in the ninth year of a drought.</adult>
-    <hook>The judgement was that his plot be watered by the clan, forever, at their expense, and tended if he falls ill, and he must accept it. That was six years ago. Every single morning somebody cheerfully waters his vines in front of him, and he stands there and takes it, and it is destroying him, and there is no appeal because nobody is being unkind.</hook>
+    <hook>The judgement was that his plot be watered by the clan, forever, at their expense, and tended if he falls ill, and he must accept it. That was six years ago. Every single day somebody cheerfully waters his vines in front of him, and he stands there and takes it, and it is destroying him, and there is no appeal because nobody is being unkind.</hook>
     <traits>
       <li>
         <def>Jealous</def>

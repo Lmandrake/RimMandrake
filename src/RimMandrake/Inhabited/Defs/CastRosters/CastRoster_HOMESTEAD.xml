@@ -337,7 +337,7 @@
     <gender>Female</gender>
     <childhood>taught that a debt you did not agree to is still a debt.</childhood>
     <adult>her aquifer went brackish four years ago. Stillmarket has hauled her water free since.</adult>
-    <hook>Wire-thin and going grey at forty-four, and the most generous person in this town toward anybody except herself. She will not take the haulage as a gift, so she works it off — at night, after her own day, on other people's ground — and she is thirty-one months ahead of anything anyone claims she owes. They have stopped telling her. She is starting to look like something left out in the sun, and if you say so she will thank you for your concern and add a shift.</hook>
+    <hook>Wire-thin and going grey at forty-four, and the most generous person in this town toward anybody except herself. She will not take the haulage as a gift, so she works it off — when the town sleeps, after her own day, on other people's ground — and she is thirty-one months ahead of anything anyone claims she owes. They have stopped telling her. She is starting to look like something left out in the sun, and if you say so she will thank you for your concern and add a shift.</hook>
     <traits>
       <li>
         <def>Ascetic</def>
@@ -486,7 +486,7 @@
     <gender>Female</gender>
     <childhood>heard the silence at eleven and has been explaining it ever since.</childhood>
     <adult>the Covenant has no priests. She is one anyway, and stopping her would require an authority.</adult>
-    <hook>She preaches at the Stillmarket trough every dawn in a carrying nasal blare audible from the far side of the market, and the drinkers stand and take it, politely, and have for eleven years. The sermon is not the problem. The problem is that when she is moved she pours water over people's heads — strangers, unasked, a full dipper — and pouring water onto the ground is the nearest thing this faith has to blasphemy, and she does it out of love, and there is no rule against it because nobody imagined anyone would.</hook>
+    <hook>She preaches at the Stillmarket trough at every first watering in a carrying nasal blare audible from the far side of the market, and the drinkers stand and take it, politely, and have for eleven years. The sermon is not the problem. The problem is that when she is moved she pours water over people's heads — strangers, unasked, a full dipper — and pouring water onto the ground is the nearest thing this faith has to blasphemy, and she does it out of love, and there is no rule against it because nobody imagined anyone would.</hook>
     <traits>
       <li>
         <def>AnnoyingVoice</def>
@@ -579,7 +579,7 @@
     <gender>Male</gender>
     <childhood>youngest of the Dorrows, and the one whose chest was never right.</childhood>
     <adult>farms the eastern edge. Has not been raided in nine years.</adult>
-    <hook>A soft, breathless, apologetic man who fills a forty-litre cistern every month and carries it out to a marker stone at the lip of the Scorch — alone, at night, in four stages, because he cannot manage it in one. Everyone in Marrowfield knows. Nobody will say it aloud, because said aloud it is tribute and a free man does not pay tribute, so it is nothing, and he does it, and the holding stands. He has started leaving more than water. Last month it was a crate of medicine.</hook>
+    <hook>A soft, breathless, apologetic man who fills a forty-litre cistern every month and carries it out to a marker stone at the lip of the Scorch — alone, when the town sleeps, in four stages, because he cannot manage it in one. Everyone in Marrowfield knows. Nobody will say it aloud, because said aloud it is tribute and a free man does not pay tribute, so it is nothing, and he does it, and the holding stands. He has started leaving more than water. Last month it was a crate of medicine.</hook>
     <traits>
       <li>
         <def>Kind</def>
@@ -697,7 +697,7 @@
     <gender>Male</gender>
     <childhood>fifty-one years of it, by his own reckoning, which is not reliable.</childhood>
     <adult>Marrowfield's arbiter, by unanimous consent of every party to every dispute.</adult>
-    <hook>There are no courts and no judges here, so a matter goes to whoever both sides will accept, and both sides always accept Sannit, because he is the only man in the holding who has never wanted anything. He is also drunk from about the second hour. He hears the whole case sober, in the morning, perfectly, and forgets nothing — then delivers at dusk, slurring, sometimes weeping. The rulings bind because everybody agreed in advance that they would, and nobody has ever proposed moving the hour.</hook>
+    <hook>There are no courts and no judges here, so a matter goes to whoever both sides will accept, and both sides always accept Sannit, because he is the only man in the holding who has never wanted anything. He is also drunk from about the second hour. He hears the whole case sober, in the first hour, perfectly, and forgets nothing — then delivers at the last hour, slurring, sometimes weeping. The rulings bind because everybody agreed in advance that they would, and nobody has ever proposed moving the hour.</hook>
     <traits>
       <li>
         <def>DrugDesire</def>
@@ -714,6 +714,9 @@
         <degreeName>Sanguine</degreeName>
       </li>
     </traits>
+    <items>
+      <li>Beer</li>
+    </items>
     <skills>
       <Social>17</Social>
     </skills>
@@ -760,7 +763,7 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>took a lungful of grit at sixteen, in the storm that buried Old Marrowfield.</childhood>
-    <adult>night watch on the desert side. Eleven years. Alone, by choice.</adult>
+    <adult>the long watch on the desert side. Eleven years. Alone, by choice.</adult>
     <hook>A scavenged rebreather that clicks twice on every exhale, so the whole wall always knows where she is. In eleven years she has never once raised the alarm — not because nothing comes, but because she has watched them come, drink, and go, and has concluded that this is what a free well is *for*. She reports it afterwards, in full, truthfully, every time, and lets the holding do as it likes with that. Marrowfield has argued about removing her for nine years. She would go the day they asked. Nobody has asked.</hook>
     <traits>
       <li>

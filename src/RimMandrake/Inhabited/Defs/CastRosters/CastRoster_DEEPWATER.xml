@@ -122,7 +122,7 @@
     <gender>Female</gender>
     <childhood>taught at six what her claws were and what would happen if she ever used them.</childhood>
     <adult>warden of the inner quays. Has broken up eleven fights and never touched anyone.</adult>
-    <hook>She is the most dangerous person in the Hold and the only one who has never been in a fight, and those two facts are the same fact — she comes between people with her hands open and low where everyone can see them, because a Selkath who closes a fist has already lost the argument in front of witnesses. She practises the opening, alone, most mornings. She is forty-four and has never once been sure she would not.</hook>
+    <hook>She is the most dangerous person in the Hold and the only one who has never been in a fight, and those two facts are the same fact — she comes between people with her hands open and low where everyone can see them, because a Selkath who closes a fist has already lost the argument in front of witnesses. She practises the opening, alone, before most shifts. She is forty-four and has never once been sure she would not.</hook>
     <traits>
       <li>
         <def>BodyMastery</def>
@@ -191,7 +191,7 @@
     <gender>Male</gender>
     <childhood>the Hold's kitchens, from nine.</childhood>
     <adult>cooks the Accord dinner. Has cooked forty of them.</adult>
-    <hook>⭐ In a faith whose one sin is excess he is a glutton, openly, and it is tolerated because the Accord dinner is the only night of the year the Compact eats past its measure and he is the reason it is worth doing — the argument, made loudly and annually, is that a people who never once exceed have not chosen anything. Osso Reeth has never publicly agreed with him. He has also never missed a dinner.</hook>
+    <hook>⭐ In a faith whose one sin is excess he is a glutton, openly, and it is tolerated because the Accord dinner is the only meal of the year the Compact eats past its measure and he is the reason it is worth doing — the argument, made loudly and annually, is that a people who never once exceed have not chosen anything. Osso Reeth has never publicly agreed with him. He has also never missed a dinner.</hook>
     <traits>
       <li>
         <def>Gourmand</def>
@@ -273,6 +273,7 @@
         <degreeName>Pessimist</degreeName>
       </li>
     </traits>
+    <weapon>Gun_BoltActionRifle</weapon>
     <skills>
       <Shooting>16</Shooting>
     </skills>

@@ -247,7 +247,7 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>on a world the Empire sterilised. She is the only one who got off it.</childhood>
-    <adult>taken in here, given work, given quarters. Works the night gang alone by choice.</adult>
+    <adult>taken in here, given work, given quarters. Works the last gang alone by choice.</adult>
     <hook>She can smell that this queen is the wrong queen. Not hostile — *wrong*, the way a note is wrong — and she has lived inside that wrongness for eleven years and functions perfectly and sleeps four hours. Ask her about her own hive and she will tell you the name of every drone in it, in order, for as long as you let her.</hook>
     <traits>
       <li>
@@ -486,7 +486,7 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>apprenticed to the crucible; never left the heat.</childhood>
-    <adult>casts the god's face in cooling slag, at night, at the pour lip.</adult>
+    <adult>casts the god's face in cooling slag, when the gangs are asleep, at the pour lip.</adult>
     <hook>She has made two thousand of them and destroyed two thousand of them, always within the hour, always by hand, always into the crucible she just took them from. Her forearms are a map of every one. When you finally see a finished one you will understand why she keeps going and also why she cannot stop breaking them.</hook>
     <traits>
       <li>
@@ -551,7 +551,7 @@
     <gender>Female</gender>
     <childhood>normal appetite, normal weight, normal everything.</childhood>
     <adult>has not eaten in four years. Lives beside the fungus vats and breathes.</adult>
-    <hook>Translucent, weightless, luminous where the plateau sun goes through the plate, and *unnaturally* well — she outworks men twice her mass and her heart rate does not move. She smells her meals now. She stands in the vat mist at dawn with her spiracles wide open making a sound like slow paper tearing, and it takes eleven minutes.</hook>
+    <hook>Translucent, weightless, luminous where the plateau sun goes through the plate, and *unnaturally* well — she outworks men twice her mass and her heart rate does not move. She smells her meals now. She stands in the vat mist before the first gang with her spiracles wide open making a sound like slow paper tearing, and it takes eleven minutes.</hook>
     <traits>
       <li>
         <def>Ascetic</def>
@@ -641,7 +641,7 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>out-calculated her instructors at ten and was disliked for it at eleven.</childhood>
-    <adult>has a proof, four hundred pages, that the Rakatan AI is dead and has been for millennia.</adult>
+    <adult>has a proof, four hundred pages, that the Rakatan AI is dead and has been for ages.</adult>
     <hook>It is correct. It has been correct for three years. She has read it aloud at four consecutive Meckgins to a polite, cheering, entirely unlistening crowd, and she keeps rewriting it shorter, as though the problem were the length. She is unbearable at dinner and she is *right*.</hook>
     <traits>
       <li>

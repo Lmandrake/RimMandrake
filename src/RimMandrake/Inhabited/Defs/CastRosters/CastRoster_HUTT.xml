@@ -72,6 +72,9 @@
         <degree>0</degree>
       </li>
     </traits>
+    <items>
+      <li>Beer</li>
+    </items>
   </RimMandrake.Inhabited.CharacterDef>
 
   <RimMandrake.Inhabited.CharacterDef>
@@ -182,8 +185,8 @@
     <genderText>m</genderText>
     <gender>Male</gender>
     <childhood>fled a clan feud and will not say which clan.</childhood>
-    <adult>best pipe-fitter on the tower. Works nights. Cold-blooded.</adult>
-    <hook>Wrapped in three stolen thermal layers and shaking by the fourth hour, because he is cold-blooded and they gave him the night gang as a joke six years ago. He is better than all of them. He has never asked to be moved.</hook>
+    <adult>best pipe-fitter on the tower. Works the last shift. Cold-blooded.</adult>
+    <hook>Wrapped in three stolen thermal layers and shaking by the fourth hour, because he is cold-blooded and they gave him the last gang as a joke six years ago. He is better than all of them. He has never asked to be moved.</hook>
     <traits>
       <li>
         <def>NaturalMood</def>
@@ -249,7 +252,7 @@
     <gender>Female</gender>
     <childhood>dock brat. Learned manifests before letters.</childhood>
     <adult>the only loadmaster permitted to tell a Hutt factor he is wrong.</adult>
-    <hook>A gimpy walk from a crate that came down in '48 and a voice like a rasp on tin. She drinks the night gang under the table twice a season and reminds them of it for the other fifty-one weeks. Two promotions lost to her mouth and she'd lose a third tomorrow.</hook>
+    <hook>A gimpy walk from a crate that came down in '48 and a voice like a rasp on tin. She drinks the last gang under the table twice a season and reminds them of it for the other fifty-one weeks. Two promotions lost to her mouth and she'd lose a third tomorrow.</hook>
     <traits>
       <li>
         <def>Abrasive</def>
@@ -399,8 +402,8 @@
     <genderText>f</genderText>
     <gender>Female</gender>
     <childhood>born to a house that is owed a debt by another house.</childhood>
-    <adult>sorter, day gang, wears a scent-damper and says it is for headaches.</adult>
-    <hook>It is not for headaches. She has known exactly who the night-shift fitter is since her third week and has said nothing for two years. She eats alone, in sight of the gate road, at the hour the night gang walk up.</hook>
+    <adult>sorter, first-watch gang, wears a scent-damper and says it is for headaches.</adult>
+    <hook>It is not for headaches. She has known exactly who the last-shift fitter is since her third week and has said nothing for two years. She eats alone, in sight of the gate road, at the hour the last gang walk up.</hook>
     <traits>
       <li>
         <def>GreatMemory</def>
@@ -416,6 +419,9 @@
         <degreeName>Pessimist</degreeName>
       </li>
     </traits>
+    <apparel>
+      <li>Apparel_ClothMask</li>
+    </apparel>
   </RimMandrake.Inhabited.CharacterDef>
 
   <RimMandrake.Inhabited.CharacterDef>

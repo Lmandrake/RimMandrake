@@ -68,11 +68,17 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - When a plant only spreads fast, its sprouts keep to open dirt, fields and stockpiles. When it bursts, sprouts come up anywhere around it, on floors and in doorways too (2026-09-20 and 2026-09-21). [PLANTGROWTH:113-115] [PLANTGROWTH:128-133]
 - Water counts for as long as it is there: "It's continuous." Nobody irrigates a field on this world: "You share some water, they grow, you leave it there. A rare flood or rainstorm is transformative and crisis-driving." [EGROW:30] [EGROW:22]
 - Plants grow like this only while there is light, and on this world that is always or never true for a place. [EGROW:36]
+- A watered crop drops a full harvest, "but the water gets used up. That's the cost." Ordinary farm crops do not grow at all unless water is near; crops in basins and pots carry their own water and grow at the ordinary rate. (2026-10-16) [EGROW:14] [EGROW:23] [EGROW:55]
+- "Nothing stays wet for long without an obvious reason": wet ground always has its water in sight. Clean water serves every plant; slime, red water and the like serve only the plants that are adapted to them. (2026-10-16) [EGROW:56-57]
+- Sprinklers are plain heads on pipes. They need a pump, no wall lets their spray through, and they never spray brine. Acid or boiling water in them hurts whoever stands in the spray. (2026-10-16 and 2026-10-17) [HISWORDS:1797] [SPRINKLERS:190-196] [THIRSTCARDS:241-243]
+- Wood comes only from plants of the size of a tree; grass, small plants and fungi give none (2026-10-17). [HISWORDS:1852] [TREEBURST:74-96]
+- Water moves a great tree only a little along its long life. A tree that water drives to its death bursts into logs, seedlings and fruit; a tree that dies of plain age falls over dead (2026-10-17). [HISWORDS:1882] [TREEBURST:8-13]
 - The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
 - The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:360]
 - No generator makes another planet: "I just want ONE planetary map that is as realistic as possible" (2026-08-18). [HISWORDS:358]
 - Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]
 - Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]
+- A river on the land shoves whoever stands in it, hard, as the currents of the sea floor do. A weir tames the current and catches the river's own fish. An unbroken line of stakes holds back a spring flood like a levee; where it breaches, the flood comes in and washes the held catch downstream. (2026-10-03) [RIVERS:17-23]
 - A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]
 - "There isn't just one mud essentially." (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]
 
@@ -168,3 +174,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | WDEF | `old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md` |
 | MOUNTAINS | `old-designs:design/Jawa/worldbuilding/mountain_system_2026-10-20.md` |
 | TILES | `old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md` |
+| SPRINKLERS | `old-designs:design/RimMandrake/sprinklers_design_2026-10-16.md` |
+| THIRSTCARDS | `old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md` |
+| TREEBURST | `old-designs:design/RimMandrake/tree_burst_design_2026-10-17.md` |
+| RIVERS | `old-designs:design/RimMandrake/river_works_mod_design_2026-10-03.md` |

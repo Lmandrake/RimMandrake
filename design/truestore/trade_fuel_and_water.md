@@ -44,10 +44,21 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - In the fiction water is the master resource. Thirst is real, and the ship carries stored water and makes none. [WORLD:100-102]
 - "No non-potable water should be automatically gathered, that should be an order." Buckets can be drunk from, and even barrels when there is no other choice. Cups, piped taps and "any civilized access" bring no penalty; only awkward drinking does, as on travel or out in the field. (2026-10-17) [HISWORDS:1851]
 - A pawn runs empty of water in about 1.25 days, up to three times faster in heat, and dies about three days after that. All animals get thirsty too, and drink from the terrain. (2026-10-16) [HISWORDS:1811]
+- Slime is drunk only as a last resort, under the same rules as rotten food. It costs a massive loss of mood and a day of sick bowels, and then each kind does its own harm: red slime is the Contagion, green slime begins the absorption, white slime carries the Rot spores, and yellow slime brings nausea and vomiting. Toxic water is a last resort too, and it poisons. (2026-10-17) [THIRST:10-19] [THIRSTCARDS:170-173]
+- Nobody chooses to drink salt water or brine. A person who is parched and in low spirits may break and do it: it brings relief for a moment, and then a dangerous sickness. (2026-10-17) [THIRST:14-17] [THIRSTCARDS:173]
+- Every person and animal may drink fresh water from a pond or a river. The hardy, wild people and tribal people do not mind awkward drinking. (2026-10-17) [THIRSTCARDS:167-169]
+- Boiled water can be drunk when it has cooled. Ice and snow can be gathered and turn into water. Buckets can fight fires. (2026-10-17) [THIRSTCARDS:230-232]
 - Our thirst is our own, with our own bottles, and it has no link to the Dubs mods. (2026-10-16, 2026-10-31) [HISWORDS:2316]
 - A harsh map gets no guarantee of water. The user, 2026-11-07, of the Pyrelands: "No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok." Walking away to another map is the first option there. [HISWORDS:2427]
 - Water is not food. [CWORDS:82]
 - Purifying water is costly technology for the player. The Deepwater Compact's monopoly and the Jawa's salvage stills already exist. [WORLD:94-96]
+- The large old works that make clean water or crack tar are found broken and repaired; no player can build one from nothing. The ship can carry a distiller, which makes clean water from fit sources, never from oil. [LIQUIDS:216-222]
+- There are many kinds of liquid, on the ground and on the world map: boiling, icy, plain, salt, toxic, acid and mineral water, propane, slime, ooze, tar and coolant. They differ in thickness, colour and harm. (2026-09-07) [HISWORDS:702]
+- Liquids are sold in two ways: in barrels, which every trader takes ("Very scavenger"), and in bulk, pumped to or from the ship's tank. The desert pays more for water. (2026-09-13) [HISWORDS:85] [LIQUIDS:191-201]
+- Liquids are counted in litres. A barrel is a drum of 208 litres, a bucket holds 15 and a bottle 1.5. (2026-10-16) [LITRES:3-6] [LITRES:19]
+- A pump with two hoses can move water from a lake straight into a canal that does not touch it, with no tank between. (2026-10-11) [HISWORDS:1648]
+- A hose that is taken off spills what is in it, and colonists must clean it up. (2026-10-11) [HISWORDS:1647]
+- To draw from another faction's tank is theft, priced like the theft of power. (2026-10-11) [HOSES:48-49]
 
 ## Food
 
@@ -86,3 +97,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OWNERSHIP | `old-designs:design/Jawa/ownership_settlement_spec.md` |
 | CUISINEOLD | `old-designs:design/Jawa/proposals/high_cuisine_deep_design.md` |
 | LLMDESIGN | `old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md` |
+| THIRST | `old-designs:design/RimMandrake/thirst_fluids_design_2026-10-17.md` |
+| THIRSTCARDS | `old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md` |
+| LIQUIDS | `old-designs:design/RimMandrake/liquids_framework_design.md` |
+| LITRES | `old-designs:design/RimMandrake/liquid_litres_2026-10-16.md` |
+| HOSES | `old-designs:design/RimMandrake/liquid_network_semantics_design_2026-10-11.md` |

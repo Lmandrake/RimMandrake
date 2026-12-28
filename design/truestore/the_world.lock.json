@@ -835,6 +835,133 @@
    }
   },
   {
+   "statement": "A watered crop drops a full harvest, \"but the water gets used up. That's the cost.\" Ordinary farm crops do not grow at all unless water is near; crops in basins and pots carry their own water and grow at the ordinary rate. (2026-10-16) [EGROW:14] [EGROW:23] [EGROW:55]",
+   "sources": {
+    "EGROW:14": {
+     "file": "design/RimMandrake/explosive_growth_rulings_2026-10-16.md",
+     "text": [
+      "| C4 crops and vanilla plants | *\"Settable in options. Vanilla crops may function normally, or (default) they simply don't grow unless there's water nearby. But the local plants blow past them in this biome. Our plants should have similar settings: either they simply grow normally in other biomes, or they do the same x10 when watered or x0.1 when dry elsewhere too.\"* | Mod Setting for vanilla crops: normal, or (DEFAULT) no growth without water nearby; our natives always outgrow them here. A second Mod Setting for our plants outside our biomes: vanilla-normal, or the same ×10 watered / ×0.1 dry rule. |"
+     ]
+    },
+    "EGROW:23": {
+     "file": "design/RimMandrake/explosive_growth_rulings_2026-10-16.md",
+     "text": [
+      "| H1 hydroponics | card: **Watered, normal vanilla speed** | basins and pots are their own water source: vanilla speed, no bonus |"
+     ]
+    },
+    "EGROW:55": {
+     "file": "design/RimMandrake/explosive_growth_rulings_2026-10-16.md",
+     "text": [
+      "| EC3 crop fruit drop | *\"A full harvest but the water gets used up. That's the cost.\"* | a self-fruiting watered crop drops a full harvest, and the cycle CONSUMES the water on its cell; water, not yield, is the price |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Nothing stays wet for long without an obvious reason\": wet ground always has its water in sight. Clean water serves every plant; slime, red water and the like serve only the plants that are adapted to them. (2026-10-16) [EGROW:56-57]",
+   "sources": {
+    "EGROW:56-57": {
+     "file": "design/RimMandrake/explosive_growth_rulings_2026-10-16.md",
+     "text": [
+      "| GM1 seeing wet ground | *\"Nothing stays wet for long without an obvious reason.\"* | no overlay and no wet-soil terrain: wet ground is always explained by visible water (a pipe, hose, spill, channel, river, flood); water is used up, so wetness does not linger unexplained |",
+      "| T2 other liquids | card: **Only for adapted plants** | clean water works for all; slime, red water etc. only for plants marked to use them, declared per biome at its review sheet |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sprinklers are plain heads on pipes. They need a pump, no wall lets their spray through, and they never spray brine. Acid or boiling water in them hurts whoever stands in the spray. (2026-10-16 and 2026-10-17) [HISWORDS:1797] [SPRINKLERS:190-196] [THIRSTCARDS:241-243]",
+   "sources": {
+    "HISWORDS:1797": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792179322801352027:ownerSaid\", \"at\": \"2026-10-16T19:35:22Z\", \"kind\": \"ledger\", \"words\": \"Let's define what sprinklers should do first, then adapt VFE and our own together. VFE should incorporate some kind of bold automation and enhancement, whereas the native one should be pretty rudimentary (just sprinklers set on pipes)\", \"subjects\": [\"digging_water_and_pits\"], \"about\": \"our own sprinklers are simple heads on pipes\", \"ticket\": \"SPRINKLERS_DESIGN_PIPES_THEN_PANACHE\"}"
+     ]
+    },
+    "SPRINKLERS:190-196": {
+     "file": "old-designs:design/RimMandrake/sprinklers_design_2026-10-16.md",
+     "text": [
+      "- **RULED 2026-10-16 (by card), OQ-S1:** 0.5 L per cell per hour, about 350 L/day for a native head (§1.4).",
+      "- **RULED 2026-10-16 (by card), OQ-S2:** no electrical power, but a pump must be on the head's network (§1.9, §2).",
+      "- **RULED 2026-10-16 (by card), OQ-S3, settled by a follow-up card the same night:** VFE's waterless boost is removed only inside our biomes when our adapter is on; VFE unchanged elsewhere (§3). The adapted VFE head needs a pump, like ours.",
+      "- **RULED 2026-10-16 (by card), OQ-S4:** the first VFE upgrade is the moisture valve (Thirst valve, bold #1).",
+      "- **RULED 2026-10-16 (by card), OQ-S5:** acid or boiling liquids hurt pawns in the spray; fuels leave flammable filth (§1.8).",
+      "- **RULED 2026-10-16 (by card), OQ-S6:** a nozzle in each of the four pipe looks plus spray; art commission approved (§2).",
+      "- **RULED 2026-10-16 (by card), OQ-S7:** walls stop the spray; line of sight from the head (§1.5)."
+     ]
+    },
+    "THIRSTCARDS:241-243": {
+     "file": "old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md",
+     "text": [
+      "- **Part 2**, write-in: *\"Sprinklers shouldn't offer spraying brine, buckets fight fires, all animals can drink water",
+      "  and animals from biomes with terrible water can drink that terrible water\"*. So: sprinklers never take brine or salt",
+      "  water (replaces \"brine kills a watered crop\"); all animals drink any potable water (terrain, still never bottles);"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wood comes only from plants of the size of a tree; grass, small plants and fungi give none (2026-10-17). [HISWORDS:1852] [TREEBURST:74-96]",
+   "sources": {
+    "HISWORDS:1852": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792252459631686342:byCard\", \"at\": \"2026-10-17T15:54:19Z\", \"kind\": \"ledger\", \"words\": \"Explosive growth calls: keep them? → (write-in) (2) + grass cannot make wood of course. Wood should only come from tree-sized plants. … Case by case let's look at huge tree-like plants to expand this mechanic out more.\", \"subjects\": [\"biomes_overview\"], \"about\": \"wood comes only from tree-sized plants, never from grass\", \"context\": \"He was answering whether to keep the design calls on explosive growth, where water makes plants burst into growth.\", \"ticket\": \"TREE_BURST_DESIGN_SWEETLINE_TAKES_ITS_TIME\"}"
+     ]
+    },
+    "TREEBURST:74-96": {
+     "file": "old-designs:design/RimMandrake/tree_burst_design_2026-10-17.md",
+     "text": [
+      "*\"grass cannot make wood of course. Wood should only come from tree-sized plants.\"*",
+      "",
+      "- **A tree is a plant whose `visualSizeRange` max is 3.0 or more** (Q2, by card: \"SIZE 3.0+ ONLY\"). Size alone: no",
+      "  `TreeBase` clause, no lifespan clause. Read from the def, never from a list.",
+      "- **Fungi are never trees** (Q9, by card: \"ALL FUNGI (no tree rules)\"), whatever their size: the Rot's Pale Tree,",
+      "  Arpeau, Nogtyl, Shinecap, Flakespire, and the Abyss Tree Mushroom by name; `RM_GiantAgariTox` (Cauldron, a giant",
+      "  agaric at 4.5) is a fungus by the same principle though not on his list (FLAGGED for the sitting). The build marks",
+      "  fungi by a roster field, not by name-matching.",
+      "- **Ruled not trees, whatever their size** (owner, tree tiers sheet 2026-10-18, each row: *\"Not a tree, does not make",
+      "  wood.\"*): `RM_Brakkel`, `RM_GlowGlobe`, `RM_Illurin`, `RM_KeeningCordax`, `RM_Maddrick`, `RM_Ollamane`, `RM_Phorrik`,",
+      "  `RM_Quathis`, `RM_Sarquin`, `RM_Thalquith`, `RM_Wollick`. No tree rules, no burst, no wood; marked by the roster's",
+      "  `<notTrees>` list, never by name-matching. `RM_Thalquith` also: *\"NO HYDROCARBON LIFE FEATURES THE BURSTING",
+      "  MECHANISMS.\"*",
+      "- **A plant under 3.0 stops giving wood** (Q3, by card: \"stop giving wood\"). Fifteen defs today",
+      "  (section 7, \"stops giving wood\"). The new harvest per def is owned by `PLANT_ECONOMY_TUNE_EVERY_NUMBER_AT_ONCE`;",
+      "  until then the build's interim is no `WoodLog` in their harvest.",
+      "- Grass never yields wood (his words); Pyrelands grass included.",
+      "",
+      "| | tree (≥ 3.0, not a fungus) | everything else |",
+      "|---|---|---|",
+      "| growth on water | **trajectory advance** (§3) | the ruled rates (RS §2.5) |",
+      "| maturity cycle | **none**: the end of life is the event (§4) | unchanged (RS §4) |",
+      "| wood | logs in the burst | **never** (keeps `ff4759f445`'s guard) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Water moves a great tree only a little along its long life. A tree that water drives to its death bursts into logs, seedlings and fruit; a tree that dies of plain age falls over dead (2026-10-17). [HISWORDS:1882] [TREEBURST:8-13]",
+   "sources": {
+    "HISWORDS:1882": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792259524897084404:ownerSaid\", \"at\": \"2026-10-17T17:52:04Z\", \"kind\": \"ledger\", \"words\": \"How about this then. Every tree that hits a water-driven death bursts. But a natural death that isn't water-driven can just fall over dead. / Greatbole have an entirely different mechanic that's well articulated, NOT part of the bursting discussion. They express the same mechanic through their self healing\", \"subjects\": [\"biomes_overview\"], \"about\": \"trees that die by water burst; natural deaths fall over; the Greatbole heals instead\", \"ticket\": \"TREE_BURST_DESIGN_SWEETLINE_TAKES_ITS_TIME\"}"
+     ]
+    },
+    "TREEBURST:8-13": {
+     "file": "old-designs:design/RimMandrake/tree_burst_design_2026-10-17.md",
+     "text": [
+      "> (2) + grass cannot make wood of course. Wood should only come from tree-sized plants. And a bursting event for a tree",
+      "> should only advance such a massive plant a bit along its trajectory (long, long lifespan would need to absorb a LOT of",
+      "> water to \"burst.\") But if it does, then yes, it should potentially burst and produce logs, sprouts, fruit, the whole",
+      "> thing. Case by case let's look at huge tree-like plants to expand this mechanic out more. I am realizing the Rot should",
+      "> likely follow wet-biome rulings. Sweetline trees should be VERY slow-growing and long lived, so spilling water on them",
+      "> DOES produce a growth spike but will almost certainly not cause it to reach an end of life event."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]",
    "sources": {
     "ONEMAP:45": {
@@ -885,6 +1012,23 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A river on the land shoves whoever stands in it, hard, as the currents of the sea floor do. A weir tames the current and catches the river's own fish. An unbroken line of stakes holds back a spring flood like a levee; where it breaches, the flood comes in and washes the held catch downstream. (2026-10-03) [RIVERS:17-23]",
+   "sources": {
+    "RIVERS:17-23": {
+     "file": "old-designs:design/RimMandrake/river_works_mod_design_2026-10-03.md",
+     "text": [
+      "1. **Surface rivers shove pawns aggressively, like the undersea flows.** The weir therefore still matters:",
+      "   it tames or blocks the current. Weirs also **catch fish from the river's own stock**, competing with",
+      "   fishing zones.",
+      "2. **A continuous stake-line holds back vanilla spring floods like a levee**; only a breach lets the flood in.",
+      "3. **Home: almost certainly a new River Works mod**, which the sea-floor biome then also uses — but he wants",
+      "   the entire mod defined first, with question cards, *\"so we might expand it appropriately\"*.",
+      "4. **A breach washes the weir's held catch a few cells downstream.**"
      ]
     }
    }
