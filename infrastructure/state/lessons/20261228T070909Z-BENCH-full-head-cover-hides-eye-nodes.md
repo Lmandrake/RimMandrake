@@ -1,0 +1,3 @@
+A full head cover hides a pawn's eye pictures, and a garment is for grown persons only. RimWorld 1.7 PawnRenderTree.AdjustParms sets the skip flag Eyes for any worn apparel that covers FullHead and has no renderSkipFlags of its own, so gene eye nodes (the Jawa's two lights) are not drawn under a hood or helmet; clear the flag in a postfix or give the garment renderSkipFlags None. Apparel is also worn by adults only unless its def has developmentalStageFilter 'Child, Adult': in the Jawa kit trial of 2026-12-27 on Steve1 the children stood bare until the robe and hood had it. Evidence: ~/hansolo concepts/JawaPeople/TRIAL.md.
+item: RIMMANDRAKE_RIMMANDRAKE_MAKE_JAWA_VARIETY_BUILDABLE_AND_PROVE
+home: skills/rimworld-modding/references/project-engine-facts.md
