@@ -6,6 +6,7 @@ boundary.md (each t_ function is one promise of it, by the same name). Offline: 
 record root (RM_FOLLOW_THROUGH_ROOT), scratch transcripts, a scratch reading. No ledger write, no launch, no model.
 Written before the module; seen failing on the base (follow_through.py absent).
 """
+from copy import deepcopy
 import json
 import os
 import shutil
@@ -316,6 +317,21 @@ def t_judged_holds_only_when_every_need_has_a_verdict_evidence_and_the_page_has_
     rc, _ = _main("rates", "--week-ending", date, "--write")
     rc2, text = j(date)
     chk(rc == 0 and rc2 == 0 and "0%" in text, "after rates --write: holds (headline 0%)")
+    with open(p) as f:
+        rated = json.load(f)
+    stale = deepcopy(rated)
+    for x in stale["streams"]["talk"] + stale["streams"]["pipe"]:
+        x["verdict"] = "outcome"
+    with open(p, "w") as f:
+        json.dump(stale, f)
+    with open(F().page_path(date), "w") as f:
+        f.write(F().render(stale))
+    rc, text = j(date)
+    chk(rc == 1 and "rates" in text, "changed verdicts with stale rates fail even when the page matches the stored rates")
+    with open(p, "w") as f:
+        json.dump(rated, f)
+    with open(F().page_path(date), "w") as f:
+        f.write(F().render(rated))
     with open(F().page_path(date), "a") as f:
         f.write("edited by hand\n")
     chk(j(date)[0] == 1, "a page that is not the record's: fails")

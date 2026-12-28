@@ -165,6 +165,9 @@ def t_a_live_run_on_a_cleared_no_check_alarm_owns_its_close():
     tick, closes, _, _ = runner(evs, extra={"claimed": "doing under BENCH, whose lease is live"})
     r = tick({"items": {}}, T0)
     check(not closes and r["decision"] == "live", "a live claim holds the close (%s)" % r["decision"])
+    tick, closes, _, _ = runner(evs, extra={"run_hold_blind": "the item's run record could not be read"})
+    r = tick({"items": {}}, T0)
+    check(not closes and r["decision"] == "blind", "an unreadable run record holds the close (%s)" % r["decision"])
 
 
 def t_an_alarm_item_with_no_live_line_closes_once():

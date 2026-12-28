@@ -143,7 +143,9 @@ def t_a_fix_that_died_still_needs_its_guard():
 
 
 def t_an_unknown_ring_class_is_refused():
-    check(refused(*DIED, CLEARED, PASS3, dict(TRUE, ringClass="true")), "an unknown ring class is refused")
+    guarded = (*DIED, CLEARED, GUARD, PASS3)
+    check(not refused(*guarded, dict(TRUE, ringClass="tool-fault")), "a known class closes with the guard recorded")
+    check(refused(*guarded, dict(TRUE, ringClass="true")), "an unknown ring class is refused even with the guard recorded")
 
 
 def t_the_cli_close_takes_the_class_and_carries_its_evidence():
