@@ -1,6 +1,8 @@
 # Live promises retired on purpose: deadman_check.py sweeps no promise (baseline line or closed item's `live`)
 # whose subject is listed here, so a deleted unit never reopens the fix that once ran it (OPS_TIMER_REPAIR_EC51).
 # One bare subject per line: unit=<name> | hook=<file> | role=<name> | reading=<path>, then '# why'.
+unit=rm-maturation-dispatch.timer # the Maturation Pipeline, retired on the user's words of 2026-12-27 ("we will retire ALL the old pipeline stuff including Maturation"); its code: ./old-pipeline
+unit=rm-maturation-page.timer     # its page MATURATION_NOW, retired with it, 2026-12-27
 unit=rm-pulse.service           # RimPulse retired, owner 2026-11-03 (5734f22602)
 unit=rm-pulse-brief.timer       # RimPulse retired, owner 2026-11-03 (5734f22602)
 unit=rm-pulse-digest.timer      # RimPulse retired, owner 2026-11-03 (5734f22602)

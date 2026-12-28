@@ -125,6 +125,15 @@ def main(retired_path=None):
         live_broken="is-enabled says 'disabled'")}, [], retired)
     check(not fw, "a settled item's promise on the retired %s is not swept " % fw_unit +
                   "(FLEETWATCH_PAGE_REPAIR_BLIND_REVIEW_PARTLY)")
+    # RIMMANDRAKE_PRUNE_NEEDS_CONDUCTOR_LIST_EIGHTY_TWO_MOSTLY_HISTORY: the user retired the Maturation Pipeline and its
+    # timers were stopped on 2026-12-27; the sweep reopened this finished item for the page that nothing builds any more
+    page = "reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.html max_age=1h"
+    mat = DM.promises({"ON_THE_TICK": It(live="unit=rm-maturation-dispatch.timer " + page, live_broken="4368 s old"),
+                       "ON_THE_PAGE": It(live="unit=rm-maturation-page.timer " + page),
+                       "ON_A_LIVE_TIMER": It(live="unit=rm-metronome.timer max_age=1h")}, [], retired)
+    check([r["item"] for r in mat] == ["ON_A_LIVE_TIMER"],
+          "a closed item's promise on a retired Maturation timer is not swept, and one on a live timer still is (%s)"
+          % [r["item"] for r in mat])
     # LIVE_RESTORE_IM_BACK_HOOK: the "I'm back" hook was deleted with RimPulse; its hook promise must not be swept
     back = DM.promises({}, baseline + ["hook=im_back_hook.py"], retired)
     check(not [r for r in back if "im_back_hook" in r["line"]],
