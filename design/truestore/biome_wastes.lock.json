@@ -148,7 +148,7 @@
    }
   },
   {
-   "statement": "The poison of the land rides mostly on the pollution of the Biotech expansion: \"radiation AND pollution\". [WORDS:8] [HISWORDS:1325]",
+   "statement": "OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 (\"radiation AND pollution\"), now that this pollution is the mark of the Warscar. [WORDS:8] [RULINGS:158]",
    "sources": {
     "WORDS:8": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
@@ -156,10 +156,28 @@
       "- 2026-09-28, on the poison (design): \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\""
      ]
     },
-    "HISWORDS:1325": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "RULINGS:158": {
+     "file": "design/RimMandrake/biome_rulings.md",
      "text": [
-      "{\"id\": \"concept:Wastes/WORDS:8.0\", \"at\": \"2026-09-28T20:00:00Z\", \"kind\": \"concept\", \"words\": \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\", \"subjects\": [\"biome_wastes\"], \"about\": \"the Wastes' poison is radiation and pollution, on the Biotech mechanism\"}"
+      "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (the reading of 2026-12-28; the user may change it): heavy-metal poisoning belongs here, by his answer that sent the question to his words on the Wastes. It is purged only by advanced medicine, never with time alone. [RULINGS:158] [CAULDRONWORDS:8-9]",
+   "sources": {
+    "RULINGS:158": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
+     ]
+    },
+    "CAULDRONWORDS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the load and the scars (`design.md`): \"heavy metal poisoning requires advanced medicine to",
+      "  purge, never on its own. Acid disfigures and harms sensory organs permanently.\""
      ]
     }
    }
@@ -404,7 +422,7 @@
    }
   },
   {
-   "statement": "Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire storm; roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]",
+   "statement": "Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire storm (now the lightning of the rad-storm); roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]",
    "sources": {
     "OFF:123-124": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -427,7 +445,7 @@
    }
   },
   {
-   "statement": "An ash storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]",
+   "statement": "The storm (his card said the ash storm, which is now the rad-storm) buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]",
    "sources": {
     "WASTESANSWERS:3": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
@@ -461,7 +479,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design): rib-vaults, the bones of great creatures, are the only architecture for miles and the usual shelter from an ash storm. [DESIGN:217-218]",
+   "statement": "PROPOSED (the design): rib-vaults, the bones of great creatures, are the only architecture for miles and the usual shelter from a storm. [DESIGN:217-218]",
    "sources": {
     "DESIGN:217-218": {
      "file": "design/concepts/Wastes/design.md",

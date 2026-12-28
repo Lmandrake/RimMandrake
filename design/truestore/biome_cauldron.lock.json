@@ -26,7 +26,7 @@
    }
   },
   {
-   "statement": "**What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. [RULINGS:158] [RULINGS:169]",
+   "statement": "**What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:158] [RULINGS:169]",
    "sources": {
     "RULINGS:158": {
      "file": "design/RimMandrake/biome_rulings.md",
@@ -38,6 +38,24 @@
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "| the Cauldron | a natural boiling pot: heat gradients, lightning, gas from deep below | acid, lighter and ordinary metals in a cycle of gas and crystal, exotic organic molecules. Heavy metals are not its mark |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. [OFF:108-109] [RULINGS:158]",
+   "sources": {
+    "OFF:108-109": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** gas taps, plain and lined, and vexxiss that pry them open; vexxith suit, helmet and door; ossrith crystal into uranium; sessarix; fexxil and kissaveth poison; dew beads and dew colours; vexxith bottle, bucket and barrel; vexxiss poisoning the water it wades.",
+      "- **Stays, with no tick on the question:** bedbug and its paralysis; Sikka Sikka; rhossak binding, seeding and galls; zisska fire-spit."
+     ]
+    },
+    "RULINGS:158": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
      ]
     }
    }
@@ -104,7 +122,7 @@
    }
   },
   {
-   "statement": "Heavy-metal poisoning is purged only by advanced medicine, never with time alone. Acid disfigures, and harms the organs of sense for good. [WORDS:8-9]",
+   "statement": "Acid disfigures, and harms the organs of sense for good. [WORDS:8-9]",
    "sources": {
     "WORDS:8-9": {
      "file": "/home/mandrake/hansolo/concepts/Cauldron/WORDS.md",

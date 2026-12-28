@@ -1,17 +1,18 @@
 # The Cauldron
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
 - The user's line for it: "The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and life twists under the load… including you." [DESIGN:37-38]
 - **What it is:** "a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below": "a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more". [RULINGS:158]
-- **What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. [RULINGS:158] [RULINGS:169]
+- **What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:158] [RULINGS:169]
+- OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. [OFF:108-109] [RULINGS:158]
 - The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - No plant here is green; four of them still flare green in dewfall. The trees keep their own dark and brown trunks and the gold tree (his card of 2026-12-22). [HISWORDS:3467]
 - Dry thunderstorms are welcome: "There is a roiling perpetual storm cloud in the sky there." (2026-10-18) [HISWORDS:1939]
 - Its pools are poison in the terminator band; older pages call it the poison forest. [RULES:33]
-- Heavy-metal poisoning is purged only by advanced medicine, never with time alone. Acid disfigures, and harms the organs of sense for good. [WORDS:8-9]
+- Acid disfigures, and harms the organs of sense for good. [WORDS:8-9]
 - A gas fire is dramatic, and blows items back like an explosion. [DESIGN:58-59]
 - The gas of the vents is a gas of its own kind, new to the game (his card of 2026-10-15). It burns with toxic smoke, and it can be refined into valuable liquid reagents. [HISWORDS:1728]
 - A sealed suit protects. [WORDS:15]

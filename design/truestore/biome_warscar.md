@@ -1,6 +1,6 @@
 # Warscar
 
-What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The mind that Warscar defended is in `biome_rust_cathedral.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The mind that Warscar defended is in `biome_rust_cathedral.md`.
 
 ## The place
 
@@ -84,9 +84,8 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - On the export of the world map (not the live planet) the Warscar is 90 tiles in 3 patches round the Rust Cathedral: 58, 16 and 16. [THIRD:60]
 - Of those tiles 12 are flat, 31 have small hills and 47 have large hills. [THIRD:62]
 - In the belt 19 tiles touch only the Cathedral side, 46 only the outside, 13 neither, and 12 both. [THIRD:65]
-- PROPOSED (the old Warscar sheet's truth ladder, carried over on 2026-11-28; no words of his were found for it): here the machine that is now the Rust Cathedral used every weapon that it had (nuclear, toxic, and its own biological variants) against the Assailants in one last great defence, and failed. [CARRIED:16-19]
+- PROPOSED (the old Warscar sheet's truth ladder, carried over on 2026-11-28; no words of his were found for it): here the machine that is now the Rust Cathedral used every weapon that it had, poison and its own biological variants among them, against the Assailants in one last great defence, and failed. [CARRIED:16-19]
 - PROPOSED (the same ladder): the Sentinels are the survivors: units that were in the wrong place at the wrong time to help. They guard their builders' graves and their god's deathbed. [CARRIED:27-29]
-- PROPOSED (the same ladder): the machine next door is for ever incomplete, and it oozes poisons and "depressed nuclear sighs" onto this land. [CARRIED:31-33]
 - PROPOSED (the same ladder): scaria is the builders' invention, a weapon of madness meant to turn the Assailants on each other. It did not. It hurts the ecosystem to this day. [CARRIED:36-38]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)

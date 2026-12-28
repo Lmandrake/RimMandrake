@@ -807,7 +807,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the old Warscar sheet's truth ladder, carried over on 2026-11-28; no words of his were found for it): here the machine that is now the Rust Cathedral used every weapon that it had (nuclear, toxic, and its own biological variants) against the Assailants in one last great defence, and failed. [CARRIED:16-19]",
+   "statement": "PROPOSED (the old Warscar sheet's truth ladder, carried over on 2026-11-28; no words of his were found for it): here the machine that is now the Rust Cathedral used every weapon that it had, poison and its own biological variants among them, against the Assailants in one last great defence, and failed. [CARRIED:16-19]",
    "sources": {
     "CARRIED:16-19": {
      "file": "design/concepts/Warscar/old_text_carried_2026-11-28.md",
@@ -829,19 +829,6 @@
       "2. **The Sentinels**: the survivors — units in the wrong place at the wrong time",
       "   to help, the only ones left. They guard their builders' graves and their",
       "   god's deathbed. *Gate: as above; \"Forgotten Sentinels\" is the player-facing"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED (the same ladder): the machine next door is for ever incomplete, and it oozes poisons and \"depressed nuclear sighs\" onto this land. [CARRIED:31-33]",
-   "sources": {
-    "CARRIED:31-33": {
-     "file": "design/concepts/Warscar/old_text_carried_2026-11-28.md",
-     "text": [
-      "3. **The Cathedral**: the enormous machine was on the verge of becoming an",
-      "   Archotech Mind — **forever incomplete** next door, oozing poisons and",
-      "   depressed nuclear sighs onto the land of its once-proud builders. *Gate:"
      ]
     }
    }

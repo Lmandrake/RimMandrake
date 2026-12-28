@@ -1,11 +1,11 @@
 # The Rust Cathedral: the place and the mind in it
 
-What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
 
 ## The place
 
 - The user's line for it: "A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper." [DESIGN:41-42]
-- **What comes out of it:** "the effluent of a functional megastructure nanotech machine, very different and much less toxic" than the Wastes, the Warscar or the Cauldron. It is strange before it is poisonous. [RULINGS:158]
+- **What comes out of it:** "the effluent of a functional megastructure nanotech machine, very different and much less toxic" than the Wastes, the Warscar or the Cauldron. Its strange materials are "officially strange-like-nanotech-gone-rusted". [RULINGS:158] [SAID:2659]
 - The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]
 - It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]
@@ -26,7 +26,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:152-157]
 - The recent offerings of the droids look "more like Star Wars-level tech that's rusted rather than ancient stuff" (his words of 2026-12-24). [HISWORDS:3715]
 - The hidden place where free droids go when they know that they are failing is here: "a sacred place within the rust cathedral and quite protected by the hum itself. Revealed only after great closeness" (his words of 2026-12-23). [HISWORDS:3667]
-- PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]
+- PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]
 
 ## Its metal: orichalc
 

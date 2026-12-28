@@ -40,12 +40,18 @@
    }
   },
   {
-   "statement": "**What comes out of it:** \"the effluent of a functional megastructure nanotech machine, very different and much less toxic\" than the Wastes, the Warscar or the Cauldron. It is strange before it is poisonous. [RULINGS:158]",
+   "statement": "**What comes out of it:** \"the effluent of a functional megastructure nanotech machine, very different and much less toxic\" than the Wastes, the Warscar or the Cauldron. Its strange materials are \"officially strange-like-nanotech-gone-rusted\". [RULINGS:158] [SAID:2659]",
    "sources": {
     "RULINGS:158": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
+     ]
+    },
+    "SAID:2659": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-28T21:34:53Z\", \"eid\": \"S20261228T213453Z-18b6\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261228T213453Z-18b6\", \"session\": \"fab6c9a7-a5cf-4875-8882-e3fc07d10f8f\", \"source\": \"typed\", \"words\": \"Yes, I think... I'm most concerned that we have the salt-riddled place where rivers go to die, that concentrate toxins. And now I'm trying to remember: the warscar and the wastes had a split of which one owned more Radioactivity (weapons fallout) and which one owned more chemical toxicity/heavy metals. The Cauldron also has a lot of strange metallicity/acids though not a focus on heavy metals. Let's make this very clear now so we have diving lines to guide us. The Cathedral also has strange materials, but they are officially strange-like-nanotech-gone-rusted.\"}"
      ]
     }
    }
@@ -339,7 +345,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]",
+   "statement": "PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]",
    "sources": {
     "DESIGN:49-53": {
      "file": "design/concepts/RustCathedral/design.md",

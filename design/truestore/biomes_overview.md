@@ -1,6 +1,6 @@
 # Biomes: what is true of all of them
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
 
 ## How many, and what counts as one
 
