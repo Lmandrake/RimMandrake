@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -55,6 +56,24 @@ def t_upkeep_a_blind_clone_is_unmeasured(d):
     check(rd["clone"]["measured"] is False and "disk gone" in rd["faults"]["clone"], "a clone that cannot be read is unmeasured, never level")
 
 
+def t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured(d):
+    import clone_level as CL
+
+    reflog = os.path.join(d, "logs", "refs", "remotes", "origin", "main")
+    os.makedirs(os.path.dirname(reflog))
+    with open(reflog, "w"):
+        pass
+
+    def git(argv, **kwargs):
+        answers = {"fetch": (1, "", "origin unavailable"), "rev-parse": (0, d, ""), "rev-list": (0, "0 0", "")}
+        return CL.subprocess.CompletedProcess(argv, *answers[argv[3]])
+
+    with patch.object(CL.subprocess, "run", side_effect=git):
+        got = CL.clone_counts(d)
+    check(got[0] is None and "origin unavailable" in str(got[1]),
+          "a failed fetch is unmeasured even with a recent cached ref: %s" % (got,))
+
+
 def t_upkeep_does_the_live_acts(d):
     """The names that the metronome's phase must do; the two ticks they came from are retired."""
     names = [n for n, _ in U.live_acts("/x")]
@@ -80,6 +99,15 @@ def t_upkeep_stops_an_idle_or_swollen_game(d):
     rec = json.load(open(os.path.join(d, "guardian_games.json")))
     check("no route" in (got[1] or "") and "games" not in rec and "no route" in rec["error"],
           "a look that failed is a fault with its cause, never an empty list of games")
+
+
+def t_upkeep_rejects_game_output_from_a_failed_call(d):
+    payload = '{"games": []}'
+    _, cause = U.guardian_games(1000.0, d, lambda cmd: (255, payload))
+    with open(os.path.join(d, "guardian_games.json"), encoding="utf-8") as f:
+        rec = json.load(f)
+    check("255" in (cause or "") and payload in (cause or "") and "games" not in rec and rec.get("error") == cause,
+          "a failed call with valid JSON records the exit and output as a fault: %s" % rec)
 
 
 def t_a_held_timer_stays_off(d):
@@ -118,7 +146,8 @@ def t_upkeep_starts_what_waits(d):
 
 def main():
     for t in (t_upkeep_one_fault_never_costs_the_others, t_the_clone_clock_is_kept_between_passes, t_upkeep_a_blind_clone_is_unmeasured,
-              t_upkeep_does_the_live_acts, t_upkeep_stops_an_idle_or_swollen_game, t_a_held_timer_stays_off,
+              t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured, t_upkeep_does_the_live_acts,
+              t_upkeep_stops_an_idle_or_swollen_game, t_upkeep_rejects_game_output_from_a_failed_call, t_a_held_timer_stays_off,
               t_upkeep_starts_what_waits):
         with tempfile.TemporaryDirectory(prefix="selftest_upkeep_") as d:
             t(d)

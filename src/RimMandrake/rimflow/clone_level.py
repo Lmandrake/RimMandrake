@@ -6,7 +6,6 @@ came from the Maturation tick, each from an incident that its docstring names; t
 import os
 import subprocess
 import sys
-import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -23,8 +22,6 @@ SEAT_SYNC = os.path.join(UTILS, "seat_sync.py")
 # budget: clone took 2.5 s, fetch included (2026-11-26 10:30 AM PST); ends no work: the next pass tries again
 SEAT_SYNC_S = 600
 CLONE_FETCH_S = 30          # one fetch of the clone
-# budget: danger=a refused fetch read as level with origin; ends no work: the reading says: could not look
-CLONE_BLIND_S = 900         # a refused fetch with origin/main's ref unmoved this long is no reading, not "level"
 
 
 def pac(t):
@@ -194,20 +191,13 @@ def clone_counts(root):
     """-> (behind, ahead) of this clone's HEAD against origin/main after a fetch, or (None, why). The timers run from
     this clone (/home/mandrake/rm/dispatch), so behind origin they run stale code with every other reading sane: it sat
     ahead 7 / behind 49 for 40 min on 2026-11-15 (RIMMANDRAKE_UNJAM_DISPATCH_CLONE_TWO_WRITERS_BLOCK_EACH_REBASE). A
-    refused fetch leaves the old ref, which reads 0 behind however far origin went: past CLONE_BLIND_S that is blind."""
+    refused fetch leaves the old ref, so the distance from origin is unmeasured."""
     def git(*a, t=60):
         return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=t)
     try:
         got = git("fetch", "-q", "origin", "main", t=CLONE_FETCH_S)
         if got.returncode:
-            gd = git("rev-parse", "--absolute-git-dir").stdout.strip()
-            try:
-                age = time.time() - os.stat(os.path.join(gd, "logs", "refs", "remotes", "origin", "main")).st_mtime
-            except OSError:
-                age = None
-            if age is None or age > CLONE_BLIND_S:
-                return None, "fetch refused and origin/main %s: %s" % (
-                    "has no reflog" if age is None else "unmoved for %d min" % (age // 60), got.stderr.strip())
+            return None, "fetch refused (exit %d): %s" % (got.returncode, got.stderr.strip())
         r = git("rev-list", "--left-right", "--count", "HEAD...origin/main")
     except (OSError, subprocess.SubprocessError) as e:
         return None, "clone unreadable: %s" % e

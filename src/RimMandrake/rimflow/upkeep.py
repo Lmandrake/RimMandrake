@@ -100,6 +100,8 @@ def guardian_games(now, d=None, ssh=_ssh):
     text = ""
     try:
         rc, text = ssh(GAMES_CMD)
+        if rc:
+            raise OSError("Guardian game look exited %d" % rc)
         rec["games"] = json.loads(text.splitlines()[-1])["games"]
     except Exception as e:      # noqa: BLE001  the look failed: said in the record, and the alarm reads UNMEASURED
         rec["error"] = "%s: %s; %s" % (type(e).__name__, e, text or "no answer")

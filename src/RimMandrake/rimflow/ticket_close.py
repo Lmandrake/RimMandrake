@@ -92,9 +92,17 @@ def one_pass(apply, world, run_checks, holders, close, tell, now, d):
     path = os.path.join(d, "reading.json")
     try:
         with open(path, encoding="utf-8") as f:
-            last = json.load(f).get("tickets") or {}
+            previous = json.load(f)
+        last = previous.get("refusals")
+        if last is None:
+            last = {iid: row for iid, row in (previous.get("tickets") or {}).items() if row.get("decision") == "refused"}
     except (OSError, ValueError):       # no pass yet, or a torn file: a refusal is then said a second time, never lost
         last = {}
+    refusals = {}
+    for iid, before in last.items():
+        it = world.items.get(iid)
+        if it is not None and it.state not in CLOSED and before.get("mark") == [getattr(it, "effect", None), len(it.history)]:
+            refusals[iid] = before
     todo = {i: it for i, it in sorted(world.items.items())
             if it.state not in CLOSED and (getattr(it, "effect", None) or alarm_clear(it))}
     ran = run_checks([it.effect for it in todo.values() if getattr(it, "effect", None)])
@@ -112,22 +120,22 @@ def one_pass(apply, world, run_checks, holders, close, tell, now, d):
             if verdict in ("fails", "unmeasured"):
                 row["out"] = " ".join(str(out).split())[:300]     # cut-ok: a status line; `list_effect.py check` prints it whole
             continue
-        mark = [eff, len(it.history)]
-        before = last.get(iid) or {}
-        if before.get("decision") == "refused" and before.get("mark") == mark:
-            rows[iid] = before
+        if iid in refusals:
+            rows[iid] = refusals[iid]
             continue
         if not apply:
             row["decision"] = "would_close"
             continue
+        mark = [eff, len(it.history)]
         rc, said = close(iid, ("outcome check holds: %s | output: %s" % (eff, " ".join(str(out).split())[:400] or "(none)"))  # cut-ok: the head of the output; the check prints it whole
                          if eff else "its alarm read clear: %s" % why, "ticket_close: %s" % why, True, **extra)
         if rc in (0, 4):        # 4: written, and its landing waits (list_effect.WRITTEN_NOT_LANDED)
             row["decision"] = "closed"
             continue
         row.update(decision="refused", why=str(said), mark=mark)
+        refusals[iid] = row
         tell("%s: its work reads done, but `rimflow close` refused: %s" % (iid, said), now)
-    rd = {"at": now, "apply": apply, "tickets": rows}
+    rd = {"at": now, "apply": apply, "tickets": rows, "refusals": refusals}
     if apply:
         os.makedirs(d, exist_ok=True)
         with open(path + ".tmp", "w", encoding="utf-8") as f:

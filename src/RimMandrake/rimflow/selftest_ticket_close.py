@@ -54,6 +54,11 @@ def t_tickets_a_run_owns_its_close(d):
     got, closed, _ = beat({"A": ticket("a")}, {"a": "holds"}, d, holders=lambda: {"A": "rm-detached-x"})
     check(got == {"A": "held"} and not closed, "a live run on the ticket: no close")
 
+    leased = ticket("a")
+    leased.lease = {"expires": "1970-01-01T00:17:00Z"}
+    got, closed, _ = beat({"A": leased}, {"a": "holds"}, d)
+    check(got == {"A": "held"} and not closed, "a live lease alone owns the close")
+
     def torn():
         raise OSError("store gone")
     got, closed, _ = beat({"A": ticket("a")}, {"a": "holds"}, d, holders=torn)
@@ -66,6 +71,10 @@ def t_tickets_a_refused_close_is_said_once(d):
     check(got == {"A": "refused"} and len(closed) == len(told) == 1 and "no evidence" in told[0], "a refusal is told: %s" % told)
     got, closed, told = beat(one, {"a": "holds"}, d, rc=2)
     check(got == {"A": "refused"} and not closed and not told, "the unchanged ticket is not sent or told again")
+    got, closed, told = beat(one, {"a": "unmeasured"}, d)
+    check(got == {"A": "blind"} and not closed and not told, "an unmeasured check is reported as blind")
+    got, closed, told = beat(one, {"a": "holds"}, d, rc=2)
+    check(got == {"A": "refused"} and not closed and not told, "a blind pass preserves the unchanged refusal")
     got, closed, told = beat({"A": ticket("a", history=["note"])}, {"a": "holds"}, d)
     check(got == {"A": "closed"}, "a changed ticket is tried again")
 
