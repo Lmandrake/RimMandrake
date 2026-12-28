@@ -67,9 +67,6 @@ the live pass.
   `list_shape.holds_text` in the beat's process: the same text and verdict that the command prints and exits with. Its
   parts' checks run in the same batch, so the ledger is not replayed once per such check. An item that the world lacks
   is unmeasured.
-- **the-ticks-run-their-checks-through-one-batch.** `list_effect._tick` and `list_dispatch.gather` call
-  `check_once.run_many` once per beat, not `list_effect.run` per item. The reading of each tick carries the batch's
-  counts (`checks`: ran, kept, unnamed, path, in_process, seconds).
 
 ## LIMITS
 

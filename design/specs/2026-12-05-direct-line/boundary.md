@@ -23,10 +23,6 @@ A direct line is a plain ledger item of kind `direct`. It holds no state outside
   `rimflow direct mark <id> mine|open` changes it; it writes one note that starts `DIRECT LINE:`, and such a note on any
   item marks it the same way. One run's start of an `open` line makes it `taken`, once; a second run's claim does not
   take it over. The Conductor's own claim of an `open` line holds it as his.
-- **filer-owns-reads-the-mark-and-the-window-claim.** The owner test of the lane reads the mark and the window claim: a
-  `mine` line and a window's line are never the lane's.
-- **the-maturation-tick-starts-nothing-on-a-direct-line.** The Maturation Pipeline's tick starts no run on a direct line.
-- **a-direct-line-joins-no-bundle.** No Work Bundle takes a direct line into its batch.
 - **the-cli-opens-and-closes-a-direct-line-in-one-line-each.** Open is one command and close is one command. Close asks
   for nothing but a published sha or a line of evidence, plus the one fresh read below.
 - **the-read-ask-reads-only-code-and-never-reads-could-not-look-as-clear.** Card "Code yes, the rest no": close asks for

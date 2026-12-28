@@ -21,8 +21,6 @@ the UNTRIAGED alarm rang on OPS_FINDINGS_DIAGNOSE_XZLM.
 
 - **units-name-their-scripts.** The parser reads the repo path out of a unit's `Exec*=` line, for `/home/...`, `%h/...`
   and a `-` prefix. An interpreter (`/usr/bin/python3`) is not a repo file.
-- **tree-finds-the-judge.** On the real tree, the scripts that the units run include `findings_judge.sh`. So the
-  derived list is never silently empty.
 - **run-scripts-keep-exec-bit.** Each script that a unit runs, and each script in `DIRECT`, is mode 100755 in the git
   index.
 

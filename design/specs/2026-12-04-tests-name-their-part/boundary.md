@@ -57,9 +57,6 @@ so with its reason in `whole_why`, on the pipeline test row or on the tree check
 - **a-whole-why-is-accepted.** A whole entry with a reason in `whole_why` (on a pipeline row, on a tree check) passes; a reason of only spaces is no reason.
 - **door-inputs-are-read.** A pipeline test row or a tree check whose `inputs` name a whole folder or tree is refused;
   a family glob passes.
-- **the-list-only-gets-shorter.** An entry on the list now that is not on the base commit's list is refused. A shorter
-  list passes. A listed entry that no declaration holds is a NOTE, never a refusal.
-- **a-base-with-no-list-is-the-commit-that-makes-it.** When the base commit holds no list, its growth is not read.
 - **could-not-look-is-exit-two.** A base that git cannot resolve, or a declaration file that does not parse, prints
   COULD NOT LOOK with its cause and exits 2, never 0 and never 1.
 - **the-tools-that-add-rows-refuse.** `refuse_rows` returns the refusal of a new whole row and nothing for a

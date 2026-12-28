@@ -50,19 +50,12 @@ alarm builders; its tests run real files, git repositories, and monitor function
 - **alarm-reason-uses-newest-live-state.** `newest_refusal` selects the newest refusal by timestamp and returns `None`
   when newer non-refusal work supersedes it; `build_alarm_reason` returns `None` when live state is closed (`done`,
   `dropped`, `superseded`) and formats `could_not_look`, `failed`, `value(0)`, and `empty()` distinctly.
-- **record-entry-old-bundle-refusal-does-not-override-newer-work.** Real record entry (`record.md`, "An alarm recites
-  an old refusal after the work moved on"): in `work_bundle.overlay` and `list_dispatch.park_gate`, an older bundle
-  refusal never overrides a newer bundle refusal, a newer non-refusal bundle, or a newer Work attempt.
 - **record-entry-wake-rechecks-landed-clone-live.** Real record entry (`record.md`, "A wake line calls landed commits
   unlanded"): `seat_restart._wake_clone_rows` rechecks an existing git clone on disk against live `origin/main` and
   omits it when every commit is already landed and the tree is clean.
 - **record-entry-passing-read-error-recovers-on-retry.** Real record entry (`record.md`, "One passing read error rings
   an outage"): a single transient `OSError(ENOMEM)` in `role_launch.chain_sweep`, `deadman_check.stamps`,
   `run_peek.check_ids`, and `ops_clocks.installed_units` recovers on retry without ringing or going blind.
-- **record-entry-done-ticket-and-unread-verdict-never-ring-false-failure.** Real record entries (`record.md`, "The
-  ticket lane rings for a ticket that is already done" and "A line for the Conductor says 'its outcome check still
-  fails' when the check passes"): `list_dispatch.execute` skips ringing `NEEDS CONDUCTOR` when live state is `done`,
-  and `list_dispatch._need` distinguishes `could_not_look` and `failed` verdicts from `"still fails"`.
 - **record-entry-cut-selftest-temp-folder-uses-selftest-prefix.** Real record entry (`record.md`, "A cut self-test
   leaves a temp folder that rings the scratch cleaner's end alarm"): `selftest_gemini_scan_census.py` names its temp
   folders with the `selftest_` prefix recognized by `scratch_reap.runner_named`.

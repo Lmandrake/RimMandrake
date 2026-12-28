@@ -1432,6 +1432,16 @@ def take(at, unit=None, clone=None, seat="BENCH"):
 PV_MOD = "Pyrelands"
 
 
+def t_a_hand_void_beside_a_stop_still_bars_the_carry_on():
+    import control as C
+    clear_continuations()
+    rec, run_id = stopped_run(T0 + 82000)
+    C.void(rec["unit"], "the run measured a broken apparatus")
+    p, _ = go(rec, {"state": "doing", "notes": [note(LEFT, rec["at"] + 500)]}, gates=STOP_GATES, now=rec["at"] + 700)
+    check("a-hand-void-beside-a-stop-still-bars-the-carry-on: a second void act", p["act"] == "none"
+          and "voided" in p["why"], str(p))
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
               t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
@@ -1455,7 +1465,8 @@ def main():
               t_a_run_a_machine_restart_killed_is_left_to_stop_resume, t_a_kill_that_was_not_a_restart_plans_none,
               t_an_unreadable_boot_is_a_named_no,
               t_a_run_that_ended_its_own_work_starts_no_continuation,
-              t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows):
+              t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows,
+                 t_a_hand_void_beside_a_stop_still_bars_the_carry_on):
         try:
             t()
         except Exception as e:  # noqa: BLE001

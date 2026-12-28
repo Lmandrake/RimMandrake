@@ -64,13 +64,6 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
 - **file-and-effect-record-the-check-and-its-red-reading.** `rimflow file --effect` and `rimflow effect <ID> --check`
   write the check and the attach reading on the ledger; `Item.effect` and `Item.effect_seen` replay them;
   `rimflow effect <ID> --clear` removes the check. A refused attach writes nothing.
-- **the-pass-keeps-an-operational-item-open-until-its-live-promise-holds.** A check-close reads
-  `origin/main` for commits naming the item in their subject. If `live_line.needs_line` wants a promise for a changed
-  path, the close needs a live line that holds now and is current for the change. It can come from the item (an existing
-  promise or `## live`) or a `# Live:` declaration on a changed systemd unit. The close records the line. An item that
-  still owes a live line stays open with a single note naming the repair command. An unreadable git read leaves the item
-  open as `blind`. The next tick can close an item after the live line starts holding. Ordinary non-operational items
-  with no live line close as before.
 - **a-refused-close-names-its-repair.** `close_repair` gives the cause of a refused close and the repair that the closing
   run can do in the same run, also from a refusal whose text was cut; an unknown cause has none.
 - **a-refused-close-says-its-own-cause.** A refused `close_item` returns `close refused (<cause>): <the close's own

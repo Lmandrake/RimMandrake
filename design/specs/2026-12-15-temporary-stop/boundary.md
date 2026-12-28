@@ -59,27 +59,10 @@ OFFLINE SIMULATION: yes. Every promise below runs on a temporary control store a
 - **an-unclassed-switch-off-is-refused-at-publish.** `publish_scan` refuses any source file that writes a switch row
   outside the writers that classify (`UNCLASSED_WRITERS_ALLOWED`), so no new code path makes an UNCLASSED row; the
   scan runs at `./publish` through this page's test row.
-- **the-migration-changes-no-on-or-off-state.** `migrate` writes only `extra` and `until` on today's unclassed rows; for
-  every scope, the set of blocking rows is the same before and after the migration, and a migrated stop of his ages
-  out one day after the migration.
 - **pipe-show-prints-two-lists.** `lists` prints TEMPORARY STOPS (each with its four parts and the time left) and
   STANDING HOLDS (each with its rule); a row that is neither prints under UNCLASSED.
 - **a-stop-whose-expected-end-has-passed-reads-due.** A Temporary Stop whose expected end is a date in the past reads
   `DUE` in `lists` and in the mod line of `pipe show` (and so in `./now`).
-- **a-waiting-mod-reads-waiting-never-off.** A mod outside the count reads
-  `WAITING (place k in line; the count of mods at once is N)` (where `k` is its place in the waiting line) in
-  `pipe show` and in the tick's row. No such line holds the words OFF, stopped, paused or switched off.
-- **the-count-admits-the-first-mods-in-order.** `count_order` admits the first N mods of the advancing order that are
-  neither stopped, held nor passed, and `count_gate` removes every launch of a waiting mod from the tick.
-- **a-passed-mod-takes-no-place.** `count_order` excludes mods at stage `passed` from both worked and waiting places.
-  An unfinished mod retains its relative order; an unknown stage still takes a place. A new unfinished version
-  takes a place again.
-- **the-count-gate-skips-passed-mods.** The dispatcher's current rows supply stages to `count_order`, so a passed mod
-  before an unfinished mod cannot withhold the unfinished mod's launch. Existing rows and live runs stay intact.
-- **pipe-show-excludes-passed-mods-from-the-count.** `pipe show` reads `version/stage_record.json` under
-  `concepts_dir()` directly (without importing `maturation.py`, so minimal clones stay green), so the worked and
-  waiting lists exclude passed mods even before the next tick. A passed mod reads `PASSED (takes no count place)`;
-  an unfinished mod outside the advancing order retains its existing label.
 - **the-copy-carries-the-class.** The SteveDesktop copy (`control_snapshot.build`, `control._switches_of_copy`) carries
   `temporary_stop` and `standing`, so the two lists read the same on both machines.
 - **each-limit-names-its-danger.** `DEFAULT_AGE_OUT_S` names its danger and evidence.

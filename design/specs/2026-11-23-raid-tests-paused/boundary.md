@@ -38,16 +38,9 @@ says `"paused": true`.
 - **other-calls-pass.** A dry run, a hostile pawn that is spawned or ordered, and a non-raid incident pass.
 - **allowed-item-may-stage.** A process whose `RM_RAID_FOR` names an item of `allow` may stage a raid (the work that builds the
   raid tools). An item that is not in `allow` may not.
-- **chain-is-not-run.** While the pause is on, a chain listed in `chains` or stopped by a refused raid call records its
-  skipped rows with `execution: not_run`. Those rows read `NOT_RUN` with the pause word in the acceptance report. The other
-  chains go on, and verification counts only executed rows. The test lane refuses a job whose every chain is paused.
 - **switch-unreadable-is-paused.** A switch that is missing or cannot be read is a pause, and its reason is named. When
   the control store cannot be read (Windows python with no copy of it), the chains that the file lists stay listed, so a
   listed raid chain is still not run.
-- **one-command-lifts.** `raid_pause.py lift --why`, `pause --why`, `allow ITEM --why` and `disallow ITEM --why` write the switch and
-  land it. Exit 0 written and landed; 2 refused, nothing written (no why, or a role run); 4 written and not landed.
-- **briefs-carry-the-rule.** The builder's, the driver's, the steward's and the Designer's briefs, the test pilot and the bridge driver
-  carry the rule or its pointer.
 - **census-lists-every-call.** `raid_pause.py census` lists each live script that names a raid call and each tagged test, with its
   bars and its last row. A script that cannot be read is named.
 

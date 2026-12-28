@@ -203,20 +203,11 @@ cause lies outside the part). Measured on a full clone (with media) of
   reads the game's def dump, and SteveDesktop has none, so it exits UNMEASURED there. Its next run on a machine with a
   def dump restamps it.
 
-- **a-shared-helper-is-no-input-of-a-mod-check.** `judge_certificate.test_paths`, which gives the content a mod
-  check's stamp covers, leaves out every read under `src/RimMandrake/Utils/` or `src/RimMandrake/rimflow/` that is not
-  one of these:
   - the row's own file;
   - a test script (`selftest_*` or `test_*`);
   - a read named in the row's `reads_decide`, together with the result it decides (an empty reason states nothing).
 
   A change to an unstated helper leaves the check's build unchanged; a change to a stated helper stales the check.
-- **a-move-alone-keeps-a-red-proof.** `judge_certificate.moved_only(root, old_blob, path)` is True when the file at
-  `path` equals the proven git blob after two steps: the moved paths of `rimflow/test_moves.json` are written back to
-  their old places, and the one `shim` line is dropped. When it is True, a red proof recorded on the old path and
-  command still stands for the moved test (`_red_proof_matches`), and so does a grandfather (`certify`). An edit
-  beyond the move, or a command that differs by more than the move, owes the proof again. With no move recorded,
-  nothing carries.
 
 ## Not yet promised
 

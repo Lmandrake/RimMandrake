@@ -1835,6 +1835,256 @@ def t_a_stale_write_is_refused(tmp):
     assert winner["id"] in loser and acts(db)[0] == winner["rev"] == revision + 1
 
 
+def switch_history(tmp):
+    """A store whose switches went through every writer of control.py: his hold, a hold imported from the file,
+    his lift, a migrated hold, an off with an extra, an off over it and its undo, a timed off, a
+    stop and its undo, and an off switched on. -> (db, settings rows, switch rows, revision)."""
+    db = start(tmp, migrate=False)
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        here = tmp / "src/RimMandrake/rimflow"
+        here.mkdir(parents=True)
+        for name, value in {"mod_owner_hold.json": {"holds": [{"mod": "Contagion", "date": "2026-11-16",
+                                                                "said": "migrated words"}]},
+                            "host_work_switch.json": {"switches": []},
+                            "raid_pause.json": {"paused": False, "since": "", "why": "", "allow": [], "allow_why": {}},
+                            "red_dispatch.json": {"enabled": True}, "quiet_scan.json": {"enabled": True}}.items():
+            (here / name).write_text(json.dumps(value), encoding="utf-8")
+        S.migrate("holds-and-pauses", root=tmp, p=db)
+    C.hold_owner("Stillsand", "his words", date="2026-11-16", p=db, now=100)
+    C.switch("mod:Cauldron", True, "his hold (mod_owner_hold.json): file words", layer="owner", said="file words",
+             date="2026-11-15", idem="import:owner:Cauldron:2026-11-15:abc", per_ruling="mod_owner_hold.json",
+             extra={"design_allowed": {"said": "file allowance", "date": "2026-11-15"}}, p=db, now=102)
+    C.hold_owner("FeverWood", "fever words", p=db, now=103)
+    C.lift_owner("FeverWood", said="lift it", p=db, now=104)
+    C.switch("mod:DirectSun", True, "design text only", extra={"design_ok": True}, p=db, now=105)
+    over = C.switch("mod:DirectSun", True, "everything off", owner_said="off for now", p=db, now=106)
+    assert C.undo(over["act"]["id"], "put the design-only off back", p=db, now=107)["ok"]
+    C.switch("item:SOME_ITEM", True, "timed off", until=5000.0, p=db, now=108)
+    C.switch("mod:Graffiti", True, "off, then stopped", p=db, now=109)
+    stopped = C.stop("Graffiti", "at_easy_spot", "stop the mod", p=db, now=110)
+    assert C.undo(stopped["act"]["id"], "withdraw the stop", p=db, now=111)["ok"]
+    C.switch("mod:ColdStorage", True, "off a while", p=db, now=112)
+    C.switch("mod:ColdStorage", False, "on again", p=db, now=113)
+    return db, settings_rows(db), switch_rows(db), acts(db)[0]
+
+
+def t_the_restore_rebuilds_the_switches(tmp):
+    db, rows, switches, revision = switch_history(tmp)
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        holds = S.setting("owner_holds.mods", p=db)
+        assert sorted(h["mod"] for h in holds) == ["Cauldron", "Contagion", "Stillsand"], holds
+        exported = tmp / "acts.jsonl"
+        assert C.export_acts(exported, p=db) == revision
+        restored = tmp / "restored.db"
+        code, output = restore_command(exported, restored)
+        assert code == 0 and f"revision {revision}" in output and "rebuilt from acts" not in output, output
+        assert switch_rows(restored) == switches, (switch_rows(restored), switches)
+        assert settings_rows(restored) == rows
+        assert S.setting("owner_holds.mods", p=restored) == holds
+        # An export written before acts carried the whole row: his holds still hold, with his words and day; an
+        # extra that no act recorded is left empty and named; a later act's record of the row settles it.
+        lines = []
+        for line in exported.read_text(encoding="utf-8").split("\n")[:-1]:
+            act = json.loads(line)
+            after = json.loads(act["after"])
+            if act["kind"] in ("off", "hold") and isinstance(after, dict):
+                act["after"] = json.dumps({k: after[k] for k in ("layer", "until", "why")}, sort_keys=True)
+            lines.append(json.dumps(act, sort_keys=True, ensure_ascii=False))
+        legacy = tmp / "legacy.jsonl"
+        legacy.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        old = tmp / "legacy.db"
+        code, output = restore_command(legacy, old)
+        assert code == 0 and "3 switch row(s) rebuilt" in output, output     # no later act read these rows
+        assert "plain switch: item:SOME_ITEM (control), mod:Cauldron (owner), mod:Stillsand (owner)\n" in output + "\n", output
+        got = {(r["scope"], r["layer"]): r for r in switch_rows(old)}
+        for want in switches:
+            row = got.pop((want["scope"], want["layer"]))
+            # the plain rows named above: no later act carried their extra (the control row's class rode on it)
+            if (want["scope"], want["layer"]) in (("mod:Cauldron", "owner"), ("mod:Stillsand", "owner"),
+                                                    ("item:SOME_ITEM", "control")):
+                assert row == dict(want, extra=None), row
+            else:
+                assert row == want, (row, want)
+        assert not got, got
+        assert [h["mod"] for h in S.setting("owner_holds.mods", p=old)] == ["Cauldron", "Contagion", "Stillsand"]
+    # A switch row that the acts contradict is refused by line, and leaves no store.
+    lines = exported.read_text(encoding="utf-8").split("\n")
+    number = next(n for n, line in enumerate(lines, 1) if line and json.loads(line)["kind"] == "lift")
+    act = json.loads(lines[number - 1])
+    act["before"] = json.dumps(dict(json.loads(act["before"]), said="other words"), sort_keys=True)
+    forged = tmp / "forged.jsonl"
+    forged.write_text("\n".join(lines[:number - 1] + [json.dumps(act, sort_keys=True, ensure_ascii=False)]
+                                 + lines[number:]), encoding="utf-8")
+    code, output = restore_command(forged, tmp / "forged.db")
+    assert code != 0 and f"line {number}" in output and "mod:FeverWood" in output, output
+    assert not (tmp / "forged.db").exists()
+
+
+def _role_caps_have_one_home(tmp, db, old_sch):
+    """Step role-caps (item RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME): a stripped fixture dispatcher_schedule.json
+    holds no role cap and the repo holds no pre-store copy; read through the store, it gives every role the same row as
+    the old file, so the launcher decides the same; a store write binds at the next read; the undo writes the store's
+    caps back into the file's role rows; role_launch has no code default for a cap."""
+    import dispatcher as D
+    import role_launch as RL
+    assert not (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").exists()
+    raw = json.loads(json.dumps(old_sch))
+    caps = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == "role-caps"]
+    assert caps
+    for d in caps:
+        if len(d.key) == 3 and d.key[:2] == ("roles", "*"):
+            for r in raw.get("roles") or []:
+                r.pop(d.key[2], None)
+        elif len(d.key) == 1:
+            raw.pop(d.key[0], None)
+        else:
+            raise AssertionError(f"unexpected role-caps key shape: {d.key}")
+    stripped_dir = tmp / "role_caps_stripped"
+    stripped_dir.mkdir(parents=True, exist_ok=True)
+    stripped = stripped_dir / "dispatcher_schedule.json"
+    stripped.write_text(json.dumps(raw, indent=1) + "\n", encoding="utf-8")
+    for d in caps:
+        refused(KeyError, lambda d=d: S._source_value(raw, d.key), d.key[-1])
+    with patch.object(D, "settings_path", lambda path: str(stripped)):
+        live = D.load_schedule()
+
+    def rows(sch):      # enabled is step role-schedule's, and this test switched the Conductor off above
+        return {r["name"]: {k: v for k, v in r.items() if not k.startswith("_") and k != "enabled"}
+                for r in sch["roles"]}
+    live_rows, old_rows = rows(live), rows(old_sch)
+    diff = {(n, k): (live_rows.get(n, {}).get(k), old_rows[n].get(k)) for n in old_rows
+            for k in set(old_rows[n]) | set(live_rows.get(n, {})) if live_rows.get(n, {}).get(k) != old_rows[n].get(k)}
+    assert live_rows.keys() == old_rows.keys() and not diff, str(diff)[:2000]
+    assert live["alarm_worse"] == old_sch["alarm_worse"]
+    t0 = 1800000000.0
+    for name, row in rows(live).items():
+        cfg = dict(RL.ROLE_DEFAULTS, **row)
+        RL.validate_role(cfg)
+        old_cfg = dict(RL.ROLE_DEFAULTS, **rows(old_sch)[name])
+        assert RL.max_s_of({}, cfg) == RL.max_s_of({}, old_cfg), name
+        for day in range(2):
+            assert RL.slots(cfg, t0 + day * 86400) == RL.slots(old_cfg, t0 + day * 86400), name
+    S.set_values({"role_schedule.roles.run_max_s": dict(S.setting("role_schedule.roles.run_max_s", p=db),
+                                                        Operations=12345)}, "test live role-caps bind", p=db)
+    with patch.object(D, "settings_path", lambda path: str(stripped)):
+        ops = {r["name"]: r for r in D.load_schedule()["roles"]}["Operations"]
+    assert ops["run_max_s"] == 12345 and RL.max_s_of({}, dict(RL.ROLE_DEFAULTS, **ops)) == 12345
+    # the undo (unmigrate role-caps): the store's current caps go back into the role rows of the old file form
+    undo = tmp / "role_caps_undo"
+    (undo / "src/RimMandrake/rimflow").mkdir(parents=True)
+    (undo / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(stripped.read_text(encoding="utf-8"),
+                                                                         encoding="utf-8")
+    with patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        S.unmigrate("role-caps", root=str(undo), p=db)
+    back = json.loads((undo / "src/RimMandrake/rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
+    want = rows(old_sch)
+    want["Operations"]["run_max_s"] = 12345
+    got = rows(back)
+    assert got == want, str({n: (got.get(n), want[n]) for n in want if got.get(n) != want[n]})[:2000]
+    # no code default stands in for a store-owned cap: a row without one is refused by name
+    assert "run_max_s" not in RL.ROLE_DEFAULTS
+    assert not hasattr(RL, "ALARM_RUN_GAP_S") and not hasattr(RL, "CHAIN_MAX_PER_DAY")
+    refused(ValueError, lambda: RL.max_s_of({}, {}), "run_max_s")
+    bad = dict(RL.ROLE_DEFAULTS, **rows(old_sch)["Operations"])
+    bad.pop("alarm_run_gap_s")
+    refused(ValueError, lambda: RL.validate_role(bad), "alarm_run_gap_s")
+
+
+def t_the_role_schedule_reads_the_store(tmp):
+    """Promise the-role-schedule-reads-the-store: dispatcher.py and its readers read dispatcher_schedule.json
+    settings from control.db through setting() while role rows remain in git as definitions, and stop cleanly
+    when rows are missing."""
+    import deadman_check as DC
+    import dispatcher as D
+    import install_wt_seat_profiles as WT
+    import restart_reconcile as RR
+    import seat_restart as SR
+    import settings_source as SS
+    sched_fx = SS.PIPELINE_FIXTURE / "rimflow/dispatcher_schedule.json"
+    old_sch = json.loads(sched_fx.read_text(encoding="utf-8"))
+    stage = tmp / "stage"
+    (stage / "src/RimMandrake/rimflow").mkdir(parents=True)
+    (stage / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(
+        sched_fx.read_text(encoding="utf-8"), encoding="utf-8")
+    db = tmp / "sched.db"
+    C.init(db, seed_settings=False)
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
+            patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        os.environ.pop("RM_SEAT_RESTART_SCHEDULE", None)
+        # Missing rows -> stop cleanly (never fall back to defaults, account_gate fails closed!).
+        refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.")
+        S.migrate("role-schedule", root=stage, p=db)
+        S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
+        # Step role-caps: the role caps are store rows too; with them missing the schedule stops cleanly.
+        refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.roles.")
+        S.migrate("role-caps", root=stage, p=db)
+        refused(S.SettingMissing, lambda: D.load_schedule(), "seat_windows.")
+        S.migrate("seat-window-models", root=stage, p=db)
+        # Step role-models: the scheduled roles' models are store rows; with them missing the schedule stops by name.
+        import role_models as RM
+        refused(RM.RoleUnreadable, lambda: D.load_schedule(), "role_models.")
+        S.migrate("role-models", root=stage, p=db)
+        store_sch = D.load_schedule()
+        for d in PRODUCTION_DECLARATIONS.values():
+            if d.step in ("role-schedule", "role-caps"):
+                assert S._source_value(store_sch, d.key) == S._source_value(old_sch, d.key), d.name
+        # Role definitions stay in git while on/off toggles bind live from the store across all readers.
+        assert {r["name"] for r in store_sch["roles"]} == {r["name"] for r in old_sch["roles"]}
+        assert SR.config(SR._schedule()).keys() == SR.config(old_sch).keys()
+        assert RR.limits(store_sch) == RR.limits(old_sch)
+        assert "BENCH" in WT.restart_seats()
+        assert DC.excused("role=Conductor max_age=3d") is False
+        assert DC.excused("role=Designer max_age=3d") is True
+        # Live store change binds on next read across dispatcher & deadman_check.
+        S.set_values({
+            "role_schedule.tick_s": 90,
+            "role_schedule.roles_enabled": {"Conductor": False, "Operations": True,
+                                            "Designer": False, "DesignerCodex": False},
+        }, "test live role-schedule bind", p=db)
+        updated = D.load_schedule()
+        assert updated["tick_s"] == 90
+        assert {r["name"]: r["enabled"] for r in updated["roles"]}["Conductor"] is False
+        assert DC.excused("role=Conductor max_age=3d") is True
+        _role_caps_have_one_home(tmp, db, old_sch)
+
+
+def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
+    """On SteveDesktop the readers read Archmagi's copy, and raise SettingUnreadable naming the age when the copy is
+    missing, unreadable or older than STALE_COPY_S: the old values start nothing."""
+    import control_snapshot as SNAP
+    import mod_owner_hold as MOH
+    key = "testing.art_eval.regen_rounds_before_escalate"
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
+        db = tmp / "archmagi.db"
+        C.init(db, seed_settings=False)
+        S.seed_fixture_store(db)
+        C.hold_owner("Cauldron", "his words", p=db)
+        snap_file, now = tmp / "snapshot.json", time.time()
+        SNAP.write_local(SNAP.build(p=db, now=now), snap_file)
+        with patch.dict(os.environ, {"RM_CONTROL_SNAPSHOT": str(snap_file),
+                                     "RM_CONTROL_DB": str(tmp / "unused_local.db")}):
+            assert SNAP.use_snapshot() is True
+            assert S.setting(key) == S.setting(key, p=db)
+            assert "Cauldron" in MOH.load()
+            assert SNAP.check_fresh(now=now + SNAP.STALE_COPY_S - 1)[0]
+            SNAP.write_local(SNAP.build(p=db, now=now - SNAP.STALE_COPY_S - 45), snap_file)
+            refused(S.SettingUnreadable, lambda: S.setting(key), "stale", "age")
+            refused(S.SettingUnreadable, lambda: S.read_snapshot((key,)), "stale", "age")
+            refused(MOH.Unreadable, lambda: MOH.load(), "stale", "age")
+            ok, detail = SNAP.check_fresh()
+            assert not ok and "stale" in detail and "age" in detail, detail
+            malformed = SNAP.build(p=db, now=now)
+            malformed["mod_switches"] = [1]
+            SNAP.write_local(malformed, snap_file)
+            refused(S.SettingUnreadable, SNAP.snapshot_holds, "mod_switches")
+            ok, detail = SNAP.check_fresh()
+            assert not ok and "mod_switches" in detail, detail
+            snap_file.write_text("{corrupt", encoding="utf-8")
+            refused(S.SettingUnreadable, lambda: S.setting(key), "unreadable")
+            snap_file.unlink()
+            refused(S.SettingUnreadable, lambda: S.setting(key), "missing")
+
+
 def main():
     tests = (
         t_corrupt_owner_hold_extra_raises_setting_unreadable,
@@ -1870,6 +2120,9 @@ def main():
         t_a_canonical_only_journal_materializes_legacy_mirrors,
         t_derived_mirror_restorations_preserve_ordinary_before_checks,
                  t_a_stale_write_is_refused,
+                 t_the_restore_rebuilds_the_switches,
+                 t_the_role_schedule_reads_the_store,
+                 t_a_stale_copy_stops_new_work_on_stevedesktop,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     red = []

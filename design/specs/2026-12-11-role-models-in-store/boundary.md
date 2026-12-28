@@ -53,9 +53,6 @@ Tests: `src/RimMandrake/Utils/selftest_role_models_from_store.py`.
 - **every-role-lives-in-one-table.** Each role has exactly one `model` row and one `effort` row in the control store's
   settings table, the registry and the migration seed name the same roles, and `./pipe model` with no argument lists
   every role with its model, effort, who set it and when.
-- **listing-after-migration-equals-before.** Migrating the shipped files into an empty store gives every role the model
-  and effort that the code launched it with before the migration (the listing of commit `c5a54c00b4`), the fixture
-  store's seed equals the migration seed, and each calibration harness reads the model of the role it calibrates.
 - **pipe-model-sets-any-role-fast-no-commit.** `./pipe model <role> <model> [--effort <level>] --why "..."` writes the
   store in under 1 second with no git commit and no file written, prints the old and new values and when they apply,
   prints a notice when a calibrated judge's model changes (its calibration is unmeasured for the new model), and

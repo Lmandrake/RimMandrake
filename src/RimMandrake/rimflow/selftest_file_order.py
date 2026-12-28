@@ -154,12 +154,35 @@ def t_a_run_with_an_unordered_set_is_held_at_its_end():
     OS.t_a_run_with_an_unordered_set_is_held_at_its_end()
 
 
+def t_a_filed_ticket_carries_its_order_in_one_act():
+    led = Led()
+    led.ok("file", FIRST, "--for", "BENCH", "--title", "the table", "--not-now", "independent: a selftest filing")
+    rc, out = led.file(LATER, "--blocked-on", FIRST, "--wait-until", AHEAD, "--wait-reason", WAIT_WHY)
+    assert rc == 0, out[-800:]
+    evs = led.events(LATER)
+    assert [e["event"] for e in evs] == ["file", "block", "wait"], [e["event"] for e in evs]
+    shards = {e.get("seat") for e in evs}
+    assert shards == {"BENCH"}, ("one seat's shard, so one publish lands all three", shards)
+    w = led.world()
+    it = w.items[LATER]
+    assert it.blocked and it.blocked_on == FIRST and it.wait_until, (it.blocked, it.blocked_on, it.wait_until)
+    # a block alone parks too, and the default reason names the order (a missing reason is a fault of form)
+    rc, out = led.file(OTHER, "--blocked-on", FIRST)
+    assert rc == 0, out[-800:]
+    w = led.world()
+    assert w.items[OTHER].blocked and "follows %s" % FIRST in (w.items[OTHER].blocked_reason or ""), \
+        w.items[OTHER].blocked_reason
+    # the publish lands the files the command wrote: every event above is in the one ledger file of this seat
+    assert all(e.get("seat") == "BENCH" for e in led.events())
+
+
 def main():
     tests = (t_the_order_is_the_same_as_block_and_wait_write,
              t_a_refused_order_writes_nothing, t_the_replay_counts_each_signal_and_its_true_orders,
              t_a_suspected_order_is_returned_to_the_filer, t_the_owner_and_conductor_file_with_a_note,
              t_file_prints_the_order_that_holds, t_a_set_files_with_its_order_as_one_act,
-             t_a_run_with_an_unordered_set_is_held_at_its_end)
+             t_a_run_with_an_unordered_set_is_held_at_its_end,
+                 t_a_filed_ticket_carries_its_order_in_one_act)
     bad = 0
     try:
         for t in tests:

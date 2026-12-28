@@ -29,8 +29,6 @@ table 5). Such a test passes on a quiet machine and fails on a busy one, so its 
 - **the-load-reader-refuses-under-the-door.** Under the flag, `machine_line.loadavg()` and `machine_line.read_local()`
   raise `TestReadLiveState`, whose text starts `TEST READ LIVE STATE: `. A reading that the test brings passes. Without
   the flag the live load reads.
-- **the-lane-reads-the-load-through-the-one-reader.** `list_dispatch.load_now` reads the load through
-  `machine_line.loadavg`, so it raises under the flag.
 - **no-other-code-reads-the-load.** No code in `rimflow`, `Utils` or `contracts` but `machine_line.py` calls
   `os.getloadavg()` (tests and acceptance scripts aside).
 - **the-account-reader-refuses-under-the-door.** Under the flag, `account_live.read` of this machine's switcher or of

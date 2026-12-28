@@ -30,15 +30,6 @@ control store and a temporary lane state.
   stores a message and writes one NEEDS CONDUCTOR line in the Conductor's log. An empty message, or one over 256 KiB,
   exits 64 and stores nothing. `hear N` prints each message above N, then `LAST n`. An invalid cursor or an unknown
   verb exits 64. `snapshot` prints the control store copy as JSON. A store that cannot be read exits 2.
-- **gemini_holds_lists_the_lanes_archmagi_jobs.** `gemini-holds` prints `{"schema": 1, "at", "holds"}`. The holds
-  are the tickets of the Archmagi Gemini lane's jobs that run on Archmagi now (`codex_lane.gemini_holds_doc`): never a
-  Work Desktop job, never an ended job. A lane state that cannot be read prints COULD NOT LOOK and exits 2. The Work
-  Desktop worker takes none of these tickets (on 2026-12-07 one ticket ran on both machines).
-- **quiet_files_lists_the_quiet_scans_candidates.** `quiet-files [N]` prints `{"schema": 1, "at", "enabled",
-  "paused", "quiet_days", "total", "files"}` from `quiet_scan.door_files_doc` (up to `N`, default 50): files unchanged
-  7 days or more, mod content first, not yet read at their current bytes, honoring `quiet_scan.enabled`, owner holds
-  and pauses. When disabled or paused, `files` is `[]`. An invalid limit exits 64. An unreadable repo, store or pause
-  prints COULD NOT LOOK and exits 2.
 - **lock_failures_refuse_and_clean_up.** If the message lock cannot be taken or opened, `say` and `tell` exit 2. They
   write no message and leave no temporary file.
 - **hear_last_never_skips_concurrent_message.** If a message lands while `hear` prints, the `LAST` that `hear`

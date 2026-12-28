@@ -322,6 +322,101 @@ def t_end_records_stand_alone_without_pronoun_or_could_not_look():
     check(JR.check_end_record(raw_closed) == [], f"end_raw closed must pass check_end_record: {JR.check_end_record(raw_closed)!r}")
 
 
+def t_no_reader_refuses_for_language_fault():
+    import cli
+    import detached_helper as DH
+    import handoff_record as HR
+    import job_result as JR
+    import model as LM
+
+    # 1) job_result.read_text, read_file, read_for_end never refuse language faults or legacy COULD NOT LOOK
+    ugly = "RESULT: RIMMANDRAKE_X\nSTATUS: BOGUS\nSUMMARY: It should go to the belt.\nLANDED: COULD NOT LOOK\n"
+    parsed = JR.read_text(ugly)
+    check(parsed["SUMMARY"] == "It should go to the belt.", f"read_text dropped summary: {parsed!r}")
+    check(JR.classify_reading(parsed["LANDED"])["class"] == "not-read", "read_text LANDED must classify as not-read")
+
+    # 2) handoff_record.write + read_events + inbox, job_result.read_file/read_for_end,
+    #    detached_helper.write_end_record and cli.cmd_wait never refuse a language fault
+    with tempfile.TemporaryDirectory(prefix="unit_records_norefuse_") as tmp:
+        root = Path(tmp)
+        ugly_file = root / "DONE.md"
+        ugly_file.write_text(ugly, encoding="utf-8")
+        from_file = JR.read_file(str(ugly_file))
+        check(from_file["SUMMARY"] == "It should go to the belt.", f"read_file dropped summary: {from_file!r}")
+        check(JR.classify_reading(from_file["LANDED"])["class"] == "not-read",
+              "read_file LANDED must classify as not-read")
+        for label, from_end in (
+            ("result_path", JR.read_for_end(result_path=str(ugly_file))),
+            ("result_text", JR.read_for_end(result_text=ugly)),
+        ):
+            check(from_end["SUMMARY"] == "It should go to the belt.",
+                  f"read_for_end({label}) dropped summary: {from_end!r}")
+            check(JR.classify_reading(from_end["LANDED"])["class"] == "not-read",
+                  f"read_for_end({label}) LANDED must classify as not-read")
+
+        journal = root / "handoffs.jsonl"
+        writers = root / HR.WRITERS_FILE
+        log = root / "conductor.log"
+        table = HR.load_routes()
+        writers.write_text(json.dumps({
+            "writers": {w: {"state": "live", "since": "2026-12-01T00:00:00Z", "why": "test", "by": "selftest"}
+                        for w in table["writers"]},
+            "last": {},
+        }), encoding="utf-8")
+        with patch.dict(os.environ, RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
+                        RM_CONDUCTOR_LOG=str(log)):
+            rec, what = HR.write({
+                "writer": "detached_helper", "ticket": "none", "about": "run:rm-test-1",
+                "kind": "job ended: failed", "outcome": "failed", "reason": "fix-unknown",
+                "next_act": "It should fix the belt.",
+                "evidence": "run:rm-test-1; check: COULD NOT LOOK",
+            }, path=str(journal), table=table)
+            check(rec is not None and what == "new", f"handoff_record.write refused language fault: {rec!r}")
+            events = HR.read_events(str(journal))
+            check(any(e.get("key") == rec["key"] for e in events),
+                  f"read_events dropped language-fault record: {events!r}")
+            notes = next((e.get("notes") or [] for e in events if e.get("key") == rec["key"]), [])
+            check(any("binding-language" in str(n).lower() for n in notes),
+                  f"handoff_record.write must note language fault without blocking: {notes!r}")
+            box = HR.inbox(rec["to"], path=str(journal), table=table)
+            check(any(r["key"] == rec["key"] for r in box), f"inbox dropped language-fault record: {box!r}")
+
+        # 3) detached_helper.write_end_record and cli.cmd_wait never refuse language faults
+        raw = DH.end_raw(
+            {"unit": "rm-detached-bench-noref-1", "item": ITEM},
+            "success (exited 0)",
+            {"state": "open", "notes": [], "rest": {}},
+            [], False, False, None, "none", "It should work on the belt.", NOW,
+        )
+        ledger = root / "ledger.jsonl"
+        ledger.write_text(json.dumps({
+            "event": "file", "id": ITEM, "seat": "BENCH", "ts": LM.stamp(NOW),
+            "title": "Fixture", "kind": "task", "for": "BENCH",
+        }) + "\n", encoding="utf-8")
+        with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
+                patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
+                           RIMFLOW_SEAT="BENCH", RM_HANDOFF_JOURNAL=str(journal),
+                           RM_HANDOFF_WRITERS=str(writers), RM_CONDUCTOR_LOG=str(log),
+                           RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):
+            drec, step = DH.write_end_record(raw, HR.parse_iso(LM.stamp(NOW)), result_text=ugly)
+            check(drec is not None, f"write_end_record refused language-fault result: {step}")
+
+            out_buf, err_buf = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(err_buf):
+                rc = cli.cmd_wait(argparse.Namespace(
+                    id=ITEM, until="2027-12-31",
+                    reason="It should wait for the belt because COULD NOT LOOK.",
+                ), "BENCH")
+            check(rc == 0, f"cli.cmd_wait refused language-fault reason: rc={rc}, stderr={err_buf.getvalue()!r}")
+            check(f"wait {ITEM} until" in out_buf.getvalue(),
+                  f"cli.cmd_wait did not print wait confirmation: {out_buf.getvalue()!r}")
+            check("binding language" in err_buf.getvalue().lower() or "pronoun" in err_buf.getvalue().lower(),
+                  f"cli.cmd_wait must note language fault without refusing: {err_buf.getvalue()!r}")
+            wait_evs = [e for e in LM.read() if e.get("event") == "wait" and e.get("id") == ITEM]
+            check(len(wait_evs) == 1, f"cli.cmd_wait did not record wait event: {wait_evs!r}")
+
+
+
 def main():
     for fn in (
         t_fixed_list_field_rejects_coined_value,
@@ -329,6 +424,7 @@ def main():
         t_failed_reading_writes_not_read_with_plain_cause,
         t_readers_treat_not_read_and_could_not_look_as_same_class,
                  t_end_records_stand_alone_without_pronoun_or_could_not_look,
+                 t_no_reader_refuses_for_language_fault,
         ):
         try:
             fn()

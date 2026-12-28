@@ -182,9 +182,6 @@ authority' system we're building so that our decisions will be honored by such a
 
 The migration (each step in §MIGRATION):
 
-- **each-migration-step-keeps-every-launch-decision.** Before a step lands, the offline sweeps run the real tick code
-  against a fake clock twice, once with the old file and once with the store after the step. The launch decisions are
-  equal (§OFFLINE SIMULATION). A step whose decisions differ does not land.
 
 Group 3 (his answer to decision 2: all three groups):
 

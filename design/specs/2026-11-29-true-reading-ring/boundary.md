@@ -95,20 +95,5 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   `--evidence` (or `--no-code` words) and a clear reading, and refuses with the path to pass when either is missing;
   with both, it closes a guard-owing alarm item with no guard and records `ringClass` on the event. `--ring-class
   tool-fault` still names `rimflow guard`.
-- **the-lane-closes-a-true-alarm-once-ops-watch-clears.** The ticket lane (`list_dispatch.py`) reads an item that an
-  alarm rang (`alarm_facts`: a RUNNER `live` broken) whose check holds and whose `rimflow close` was refused for the
-  died-N guard, for no clear reading since the newest ring, or (on a `reading_settled` alarm item) for a stale prior
-  guard (`is not the test shown failing`). Until ops_watch's cleared note comes after the newest
-  ring, the row reads `alarm_clear_wait`: no close, no close-fix run and no Needs Conductor line. Once ops_watch's
-  cleared note is on the item (whether or not a sweep `kept` arrived between the ring and the clear note), the lane
-  closes it `--ring-class true-reading` carrying the clear reading in its `--no-code` evidence. When the alarm has not
-  read clear `ALARM_CLEAR_TELL_S` after the refused close, the row reads `stopped` and rings the Conductor once, saying
-  the alarm has not read clear. A true-reading close that the gate refused is not sent again unchanged; any other
-  refusal keeps the lane's close-fix route. A sweep's `kept` alone is not this clear reading, except for an outage that
-  only the live sweep rang (a-sweep-ring-clears-on-the-sweeps-kept).
-- **a-settled-ring-not-yet-clear-gets-no-plain-close.** An open alarm item that a true-reading close settled, whose
-  check holds and whose newest ring has no clear reading, gets no close from `list_dispatch` or `list_effect`: the row
-  reads `alarm_clear_wait`, with no run and no Needs Conductor line (`settled_ring_waits`; the alarm's own incident tells
-  a reader). Once the alarm reads clear, `list_dispatch` closes it `--ring-class true-reading`.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

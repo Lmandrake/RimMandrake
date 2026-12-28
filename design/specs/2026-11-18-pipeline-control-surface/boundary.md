@@ -118,7 +118,7 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   WHY, from `detached_helper.py launch --despite-off`) passes the control-layer off of `all` and of the run's own family
   at admission, at the start check and at a later off's cancel (`despite_off_passes`). Admission writes one act of kind
   `despite_off` on `unit:<unit>` that names the offs it passed; no switch moves, so a tick's launch beside it is still
-  refused. His owner hold, the one-mod rule and every narrow off (a mod, a game, an item, a unit, a stage, a role) still
+  refused. His owner hold and every narrow off (a mod, a game, an item, a unit, a stage, a role) still
   refuse it. Admission refuses a `despite_off` spec from a launched run (`RM_ROLE_UNIT` set). Why: a hand launch was
   refused by `all` off (2026-11-29 12:03 PM PST), so the Conductor switched `all` on, launched and switched it off, and
   in those two gaps the ticket lane started two runs his order had stopped. Item
@@ -130,9 +130,9 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_a_conductor_launch_passes_all_off_by_its_own_act`.
 - **an-ordered-fix-passes-its-mod-off-by-its-own-act.** A launch spec that carries `ordered_fix` ({why, by}: the
   Conductor window's or the owner's order, from `detached_helper.py launch --ordered-fix "<why>"`) passes the
-  control-layer off of the mods the spec names, of `all` and of its own family, and the one-mod rule, at admission and
+  control-layer off of the mods the spec names, of `all` and of its own family, at admission and
   at the start check (`ordered_fix_passes`, `blocking_run`). Admission writes one act of kind `ordered_fix` on
-  `unit:<unit>` that names who ordered it, why and the offs and rule it passed; no switch moves. Inside that run a gate
+  `unit:<unit>` that names who ordered it, why and the offs it passed; no switch moves. Inside that run a gate
   (./tweak, the fresh reader) gets the same order from the run's admitted spec in the store (`gate_order`, by
   `RM_DETACHED_UNIT`/`RM_ROLE_UNIT`), only for the mods the spec names; a principal's hand WHY passes the same way; a
   launched run's hand WHY is refused with the path to pass. Each gate's pass is its own `ordered_fix` act
@@ -197,7 +197,7 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 - **a-refusal-names-the-ordered-fix-path.** A refusal that an ordered fix would pass names that path. Admission adds
   `ORDER_PATH` (the launch flag `--ordered-fix "<why>"`, and the hand flags of ./tweak and the fresh reader) to the
   refusal of a run with no order, when the refusing row is a control off of `all`, of the run's family or of one of
-  its mods, or the one-mod rule's row (`order_path`). A refusal that no order passes (his owner hold, a narrow off)
+  its mods (`order_path`). A refusal that no order passes (his owner hold, a narrow off)
   does not name the path. ./tweak and the fresh reader add the same text to their refusals (their own promises). Why:
   on 2026-12-05 the launcher refused two fixes that the owner had ordered (FlowWorks "OFF", the Oddu "NOT ADVANCING")
   and named only how to switch the mod on; after the flag was built (`ac5ca8b0c949`) it stood in no refusal and on no
@@ -231,10 +231,8 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   makes each mod's switch read UNMEASURED, never ON. Before the fix, `pipe show` printed MachineLooks ON from the local
   store at rev 39 while `pipe why` read OFF (2026-12-05). Tested by `t_show_on_stevedesktop_reads_archmagis_copy`.
 - **gates-on-stevedesktop-read-archmagis-copy.** On SteveDesktop (`control_snapshot.use_snapshot`), the switch read
-  of every door (`control.blocking`: `blocked`, `pipe why`, admission, the start check, the fresh reader, `./tweak`), the
-  one-mod rule (`one_mod_rule.not_advancing`) and the pause reader (`pipeline_pause.store_entries`) read Archmagi's
-  copy: its switches and its advancing list. A hold, an off or an advancing list that only SteveDesktop's own store keeps
-  refuses nothing. The local store's stops of its own runs (`item:`, `unit:` scopes) still bind beside the copy. A copy
+  of every door (`control.blocking`: `blocked`, `pipe why`, admission, the start check, the fresh reader, `./tweak`), read
+  Archmagi's copy: its switches. A hold or an off that only SteveDesktop's own store keeps refuses nothing. The local store's stops of its own runs (`item:`, `unit:` scopes) still bind beside the copy. A copy
   that is missing, unreadable or stale raises Unreadable, never falls back to the local store. On Archmagi the store's
   own rows bind as before. Before the fix, SteveDesktop's store kept his Graffiti hold (ct_000030) after the Conductor
   lifted it on Archmagi (ct_000630), and the launcher and the fresh reader there refused Graffiti work (2026-12-05).
@@ -342,8 +340,8 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 - **mirror-failure-is-an-alarm.** A mirror that cannot be written raises the alarm `control:owner_hold_mirror`, says
   ALARM and exits 5. It lifts nothing: a new hold holds from the store, the file is left whole, a lift lifts only the
   mod he named. The next mirror that is written clears the alarm. Tested by `t_mirror_failure_is_an_alarm`.
-- **an-unseeded-mod-can-be-switched-off.** `pipe off <Mod>` on a mod with a shipping folder but no concept folder and
-  no place on the advancing list writes its OFF row, which every hold reader (`mod_owner_hold.load`) and every launch
+- **an-unseeded-mod-can-be-switched-off.** `pipe off <Mod>` on a mod with a shipping folder but no concept folder
+  writes its OFF row, which every hold reader (`mod_owner_hold.load`) and every launch
   check honours at once; `pipe on <Mod>` then lifts it. A name with neither a concept nor a shipping folder is still
   refused with the nearest names, and `pipe queue` and `pipe grant` still refuse an unseeded mod. Added 2026-11-19 by
   `RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS`. Tested by `t_an_unseeded_mod_can_be_switched_off`.

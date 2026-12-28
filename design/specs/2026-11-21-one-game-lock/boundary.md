@@ -140,9 +140,6 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
 - **the-335-am-ledger-free-while-the-lock-was-held.** With this clone's ledger empty and another clone's live hold in the
   lock, `rimflow bridge who` reads HELD, no BRIDGE glance file is written, a take from this clone exits 75, and a
   release from it frees nothing and exits 75.
-- **the-tick-line-that-named-a-dead-run-as-live.** The tick's line about a game a run record names carries the lock's
-  reading at that moment; its free-game reading (`maturation.bridge_idle`) is the lock's: HELD while a holder lives,
-  free the moment it is gone.
 
 - **the-old-shared-file-is-neither-written-nor-read.** A take or release writes no `BRIDGE_SHARED.json`, and one left
   on disk names no holder anywhere. `model.bridge_gate`, `seat_restart` and `wrapup` name ArchBig's holder from

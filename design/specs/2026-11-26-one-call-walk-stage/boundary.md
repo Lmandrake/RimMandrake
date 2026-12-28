@@ -164,10 +164,6 @@ mod, at this station) and OPEN (one line for each deciding row that is not PASS,
   stage is NOT READY at step `labels`.
 - **a-label-holds-look-test-now-and-open.** The label body holds the station's LOOK, TEST NOW and OPEN parts, and the grid
   key `grid_key.md` shows the same three parts for each station.
-- **an-open-line-comes-from-a-row-not-passed.** For each bar the station names, each row of test_table.json that decides
-  the bar gives one OPEN line when its result is FAIL, UNRUN (no run speaks for it), UNMEASURED or any other word that
-  is not PASS; a PASS row gives none. The result of an in-game row is its carried row (build_match.carried_rows), of an
-  offline row its `runs_today`. A table that cannot be read gives one OPEN line that says so, never silence.
 - **a-label-size-is-tiny-small-or-medium.** No op is sent with a size outside tiny, small and medium; a walk_stage.json
   `label_size` outside them is a fault of form: medium is used and a note says so.
 - **a-station-with-no-test-now-still-gets-a-label.** A station with no `test_now` is a fault of form: its label is written

@@ -460,55 +460,6 @@ A check holds a place inside a budget by its record: real catches per second of 
   copy writes `<RM_ROOT>/tip-check/pulled.json`. The sync of the runner clone runs after the copy, whether or not the copy
   worked. So a dead source or a dead unit lets the copy age, and the door of that machine keeps its budget and reports
   that the pointer does not guard (`door_keeps_its_budget_when_the_pointer_is_stale`).
-- **nightly_fits_one_hour.** While the one setting is on (the nightly does not wait for the pointer), the nightly runs
-  the checks that the fit keeps inside its hour, door checks and mod tests in one order. The hour counts from the
-  runner's start (`run_selftests._T0`) and keeps `NIGHTLY_TAIL_S` for what runs after the checks. The door checks fit on
-  the workers free now (`workers_now`), then the mod tests on the runner's own pool: a test is kept while the door
-  part's wall plus the mod part's wall fits. A door check that cannot finish does not start
-  (a_budgeted_check_starts_only_if_it_can_finish). A test not started when the hour ends is left out. The left-out list
-  is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`. Before this, the fit on six workers kept all 448 door
-  checks and 378 mod tests on 2026-12-06 while the check line ran one at a time; 295 mod tests never started, and the
-  unit ran 3,660 s.
-- **nightly_yields_to_the_machine_line.** The nightly (and the weekly remainder pass, which runs the same runner) keeps
-  one check of its own running always, so it moves. It starts a second or later check, a door check or a mod test, only
-  while the machine load (`machine_line.read_local`: the larger of the 1 and 5 minute averages) plus the room of one
-  launch (`ticket_lane.load_per_run`) is under the launch line (`machine_line.line_of`: `ticket_lane.machine_load_per_core`
-  times the cores). So a launch of mod work still fits beside the sweep. The two numbers are read from the control store
-  by `nightly_scope.run`, which is no test process, and handed to the runner in `RM_NIGHTLY_LINE`: the runner is a test
-  process, and its own settings reads get the frozen fixture (1.0 per core; the first hand sweep of 2026-12-14 held at a
-  line of 14 while the store said 17.5). A load or a line that cannot be read is said once in the log, and the sweep
-  runs on its own bound. A hold and its end are said at most once a `nightly_room.SAY_S`. A door check that waits for room past the hour is deferred like
-  any check the hour left out, and goes to the weekly remainder pass. Before this, on 2026-12-14 at 3:30 AM PST, the sweep ran six
-  checks at once in `rm-harness.slice` and used 7.1 of Archmagi's 13.3 busy CPUs in one minute (cgroup `cpu.stat`); the
-  machine load stayed over its line of 17.5 from 3:06 AM, and the Gemini fix runs of GimmeSomeSlack and Pyrelands read
-  `whole_job_queued` for about an hour. The unit's own `CPU:` line (about 3 to 4 min) counts only the runner: each
-  test runs in its own `rm-harness-<pid>-<n>.scope` and each door check in `rm-door-checks.slice`, outside the unit.
-- **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`nightly_scope.py run --remainder` ->
-  `run_selftests.py --nightly --remainder`, unit `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list
-  on the same clean origin/main clone the nightly uses (`/home/mandrake/rm/nightly`), with no budget, logging to BENCH's
-  `Transient/selftests_weekly.{log,last}`. The unit logs the runner's exit code and exits 0 like `rm-selftests-nightly`,
-  so a red test pass is test news routed to the build cop, not a failed systemd unit. No check is retired by this page:
-  a retirement is a decision on one check, with its evidence.
-- **weekly_reds_route_to_build_cop.** `known_reds.measure` reads complete weekly remainder passes from
-  `Transient/selftests_weekly.log` (section header `=== <UTC> weekly remainder`) whenever the newest complete pass is at
-  most `MAX_WEEKLY_AGE_H` old. An absent or stale weekly log contributes no reds and never blinds the nightly. A weekly
-  red whose test file was deleted from the clone, or whose test passed in a newer nightly (`selftests_nightly.last`), is
-  cured and owes no group. Remaining unparked weekly reds merge into the build cop (`testing.red_<x>`, item, and
-  `selftest.red_fix_deadline_h` deadline from the first red pass of their streak) using error lines from
-  `Transient/selftests_weekly.last`; if an unparked weekly-only red's `.last` is unread (missing, older than the pass,
-  or lacking `RESULT:`), `detail_read` is `False` so alarms hold. Each weekly group carries its pass timestamp as
-  `seen_at` (`night` on its ops_watch point), so `stale_for_close` compares against the weekly pass rather than a later
-  nightly, and `RerunGate` preserves weekly `green`/`gone` proofs across the week's nightly transitions (invalidating on
-  the next weekly pass) and excludes proven-green tests from `testing.nightly_reds_overdue`. `red_dispatch.night_details`
-  merges `Transient/selftests_weekly.last` behind `Transient/selftests_nightly.last` (newer mtime wins per test), so
-  fixer briefs for weekly reds carry their failure lines.
-- **maturation_page_shows_door_time.** The page `maturation_now.py` writes (MATURATION_NOW.md and .html) carries one line,
-  `test_budget.door_time_line`: the count, median, 90th percentile (nearest rank) and worst `total_s` of the publishes whose
-  `budget` starts `on` in the door's timing record (`door_log_path`), with `DOOR_BUDGET_S` beside them, and the `seconds` of
-  the tip check's last reading (`tip-check/reading.json` under `rm_root()`) with `TIP_BUDGET_S` beside it. A source that
-  cannot be read (log missing or unreadable, reading missing, unreadable or with no number) prints `COULD NOT LOOK` and
-  its cause for that part, never 0. A log that reads with no publish under the budget says so in words: that is a count of
-  zero, measured. No path and no budget is written into the page code: both come from this module.
 - **record_counts_catches_not_noise.** A red in a publish that landed adds a run and no catch. A red of a refused
   publish adds a catch. A confirmed new red at the tip adds a catch. A nightly FAIL after a PASS adds a catch.
 

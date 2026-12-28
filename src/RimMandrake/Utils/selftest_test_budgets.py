@@ -3523,6 +3523,27 @@ def t_record_counts_catches_not_noise():
     ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
 
 
+def t_tip_check_rescues_a_held_pointer_at_once():
+    """tip_check_rescues_a_held_pointer_at_once: a new red that holds the pointer starts its fix run in the same pass
+    and writes a Conductor log line; a second reading with the pointer still held writes it again with the age
+    (2026-12-09: RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 sat with no run from 5:15 PM to 7:01 PM PST)."""
+    fresh_root()
+    origin, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "bad", "a change that breaks the check")
+    calls = []
+    with mock.patch.object(TC, "rescue", side_effect=lambda top, root, t, item, pointer, first, say=print:
+                           calls.append((t, item, pointer, first))):
+        run_tip(clone, [])
+        ok(calls == [("check_a.py", TC.fix_item("check_a.py"), VP.sha(ROOT), True)],
+           "a new red that holds the pointer starts its rescue in the same pass, once as new: %s" % calls)
+        run_tip(clone, [])
+        ok(len(calls) == 2 and calls[1][3] is False, "a second reading still held rescues again, not as new: %s" % calls)
+        land(clone, "good", "the fix")
+        run_tip(clone, [])
+        ok(len(calls) == 2, "a green check that moved the pointer starts no rescue: %s" % calls)
+
+
 def main():
     tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_runs_the_checks_near_the_change_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
@@ -3549,7 +3570,8 @@ def main():
              t_a_runner_read_never_sees_head_bytes_during_sync,
              t_runner_sync_reports_overlay_write_failure, t_record_skips_malformed_tip_line, t_pointer_pull_copies_the_project_pointer,
                  t_one_setting_restores_today,
-                 t_record_counts_catches_not_noise]
+                 t_record_counts_catches_not_noise,
+                 t_tip_check_rescues_a_held_pointer_at_once]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     unknown = sorted(names - {t.__name__ for t in tests})
     if unknown:                         # a misspelt or absent case would otherwise run nothing and read OK

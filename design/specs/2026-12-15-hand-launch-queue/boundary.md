@@ -94,8 +94,6 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
   item that starts another way takes its entry out.
 - **a-relaunch-from-the-queue-adds-no-entry.** A launch the drain runs that still waits exits 3 and writes no entry.
 - **capacity-reading.** Load and slot waits read as room; account, pause and other refusals do not.
-- **the-list-tick-drains-first.** An applied list tick drains before its own starts; a dry tick and a run-now
-  (`--only`) do not drain; a drain that raises is said and the list tick goes on.
 - **a-fault-the-caller-can-repair-is-named-before-the-wait-for-room.** A fault that `caller_faults` reads is named at
   once, all faults in one answer, with the router not asked and nothing queued. An item on origin/main that this clone
   lacks is no fault. Danger: on 2026-12-26 at 03:12Z, 03:22Z and 04:22Z the drain dropped three launches for such a fault
