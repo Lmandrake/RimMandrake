@@ -1,0 +1,3 @@
+A game claimed on Guardian with 'ssh ... game_lock.py claim' is free again as soon as that ssh call ends, because the lock lives with the process that claimed it: another seat took Steve2 between two of a run's calls. Put the whole session in one script on Guardian and start it with 'nohup setsid python3 src/RimMandrake/rimflow/game_lock.py run <Game> --for "..." -- bash <script> > log 2>&1 &'; the lock then lasts as long as the script, and a trap at the script's end puts the mod list and the Mods folder back.
+item: RIMMANDRAKE_FIX_THE_FOUNTAINS_TOP_JET_THAT_READS_AS_A_HOSE
+home: skills/using-stevedesktop

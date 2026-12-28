@@ -1,0 +1,3 @@
+A RimWorld load on Guardian that looks hung (window not responding, log still for 10 minutes, almost no processor time) can be alive: three other games were loading from the same slow disk D: and this one opened its sound files one at a time; it came up after 1583 s where the load before took 50 s. Killing it only starts the wait again. Before you call a load hung, ask the process: 'dotnet-stack.exe report -p <pid>' (Microsoft's single file, https://aka.ms/dotnet-stack/win-x64) prints every thread's managed stack from outside; a main thread in AudioClip.Open or another file read is waiting for the disk.
+item: RIMMANDRAKE_FIX_THE_FOUNTAINS_TOP_JET_THAT_READS_AS_A_HOSE
+home: skills/using-stevedesktop
