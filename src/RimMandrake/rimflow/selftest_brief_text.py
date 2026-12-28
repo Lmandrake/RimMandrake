@@ -267,6 +267,18 @@ def t_a_brief_file_is_made_once_across_ticks():
                 rebuilt = BT.rule_bytes("b.py", edited_src, ())
             check("a-brief-file-is-made-once-across-ticks: a changed code digest is made again",
                   len(made) == 3 and rebuilt == plain_edited, made)
+            reached = REACH_SRC.encode("utf-8")
+            entries = (("look",), ("fixer",))
+            expected = [BT.rule_bytes("b.py", reached, roots) for roots in entries]
+            check("the two reached briefs differ", expected[0] != expected[1])
+            for roots, want in zip(entries, expected):
+                with TS.scope(kept_dir=kept):
+                    got = BT.rule_bytes("b.py", reached, roots)
+                check("a kept brief distinguishes roots %r" % (roots,), got == want, got)
+            with open(os.path.join(kept, "brief_text.pickle"), "rb") as f:
+                stored = pickle.load(f)
+            check("each reached brief has its own kept slot",
+                  set(stored) == {("b.py", roots) for roots in ((), *entries)}, list(stored))
     finally:
         BT._rule_bytes = real
         BT._CODE[:] = saved_code

@@ -265,9 +265,10 @@ def open_direct(world, seat="BENCH"):
     """-> [item]: the seat's open direct lines marked `mine`, oldest first. The seat's are those it filed and those the
     Conductor filed `--for OWNER` under his words (the event then carries the OWNER seat). A line marked open or taken is a
     worker's and is not listed. Pure."""
-    seats = {model.canonical(seat), "OWNER"}
+    seat = model.canonical(seat)
     return sorted((i for i in world.items.values()
-                   if getattr(i, "kind", None) == model.DIRECT_KIND and i.open and i.owner in seats
+                   if getattr(i, "kind", None) == model.DIRECT_KIND and i.open
+                   and (i.owner == seat or (i.owner == "OWNER" and getattr(i, "filing_seat", None) == "OWNER"))
                    and getattr(i, "direct", None) and i.direct[2] == "mine"),
                   key=lambda i: (i.created_at or "", i.id))
 

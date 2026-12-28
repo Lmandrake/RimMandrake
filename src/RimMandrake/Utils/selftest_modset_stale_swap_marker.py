@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -159,13 +160,17 @@ with tempfile.TemporaryDirectory() as d:
 with tempfile.TemporaryDirectory() as d:      # a fresh swap records its holder: RM_MODSET_HOLDER_PID, else the caller
     cfg, bk = os.path.join(d, "ModsConfig.xml"), os.path.join(d, "bk")
     put(cfg, OWNER)
-    os.environ["RM_MODSET_HOLDER_PID"] = str(os.getpid())
-    attempt(cfg, bk)
-    del os.environ["RM_MODSET_HOLDER_PID"]
-    with open(os.path.join(bk, mb.SWAP_MARKER)) as f:
-        h = json.load(f).get("holder") or {}
-    check(h.get("pid") == os.getpid() and h.get("start") == start_of(os.getpid()) and h.get("host"),
-          "a fresh marker names its holder pid, start and host (%s)" % h)
+    child = subprocess.Popen(["sleep", "60"])
+    try:
+        with patch.dict(os.environ, RM_MODSET_HOLDER_PID=str(child.pid)):
+            attempt(cfg, bk)
+        with open(os.path.join(bk, mb.SWAP_MARKER)) as f:
+            h = json.load(f).get("holder") or {}
+        check(h.get("pid") == child.pid and h.get("start") == start_of(child.pid) and h.get("host"),
+              "a fresh marker names its designated holder pid, start and host (%s)" % h)
+    finally:
+        child.terminate()
+        child.wait()
 
 # --clear-stale, the command line: a dead holder's marker set aside, a live one refused, no list written
 for hold, rc_want, what in ((None, 0, "--clear-stale, holderless 3 days old"), ("live", 1, "--clear-stale, holder alive")):

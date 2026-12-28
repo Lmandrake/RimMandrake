@@ -309,8 +309,15 @@ def t_the_hook_never_raises():
         def port(self):
             raise RuntimeError("no")
     ST.note("jawa/x", object(), True, "not a time", None, out=object(), client=Bad())   # must not raise
-    with contextlib.redirect_stderr(io.StringIO()):
-        ST.end()
+    from unittest.mock import patch
+    ST.begin("sc_hook_fault", port=PORT)
+    try:
+        with patch.object(ST.current(), "add", side_effect=RuntimeError("planted telemetry error")) as add:
+            feed([("jawa/list_things", {}, True, 3000.0, 3000.1, {"success": True}, None)])
+            add.assert_called_once()
+    finally:
+        with contextlib.redirect_stderr(io.StringIO()):
+            ST.end()
 
 
 def t_the_mod_list_is_read_once_per_run():

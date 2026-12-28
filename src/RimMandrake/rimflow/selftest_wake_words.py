@@ -110,7 +110,11 @@ def t_every_word_since_the_wake():
           "every-word-since-the-wake: owner-said and by-card printed whole", s[-600:])
     check(s.index("first words") < s.index("Which colour") < s.index("third words"),
           "every-word-since-the-wake: oldest first", s[:400])
-    check("ITEM_A" in s and "PST" in s or "PDT" in s, "every-word-since-the-wake: item id and Pacific time on each", s)
+    rows = [row for row in s.splitlines() if row.startswith("- ")]
+    for row, event in zip(rows, owner[1:4], strict=True):
+        stamp = WW.pac(WW.SR._ts(event["ts"]))
+        check(stamp.endswith((" PST", " PDT")) and row.startswith("- %s %s (" % (stamp, event["id"])),
+              "every-word-since-the-wake: item id and Pacific time for " + event["id"], row)
     check("UNMEASURED line: OWNER.jsonl line 5" in s, "every-word-since-the-wake: a line that does not parse is named", s)
     many = [said(T0 + 10 + i, "ITEM_%d" % (i % 3), "word number %d" % i) for i in range(WW.GROUP_AT + 5)]
     c2 = clone("many", owner=many)

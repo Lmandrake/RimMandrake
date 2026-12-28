@@ -136,6 +136,18 @@ def t_a_game_hold_is_a_scope_that_refuses_runs_on_that_game_only(X):
     chk(lambda: C.blocked(dict(spec, game="b"), X.db) is None, "hold: a run spec on game b is not refused")
     chk(lambda: "game:a" in C.run_scopes({"family": "detached", "game": "a"}), "hold: run_scopes carries the game")
     _hold(X, "a", False, "walk over")
+    admitted = C.admit(dict(spec, unit="rm-selftest-game-hold", game="a"), X.db)
+    chk(lambda: admitted["ok"], "hold: the unheld game admits a run")
+    if admitted["ok"]:
+        # Leave the intent admitted to exercise ExecCondition's own recheck.
+        with mock.patch.object(C, "_cancel_in_scope", return_value=[]):
+            _hold(X, "a", True, "walk began after admission")
+        try:
+            rc, reason = C.condition(admitted["run"], X.db)
+            chk(lambda: rc == 1 and "walk began after admission" in reason,
+                "hold: the worker's start condition skips the admitted run")
+        finally:
+            _hold(X, "a", False, "walk over")
 
 
 def t_a_run_names_a_game_only_when_it_drives_one(X):

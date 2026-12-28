@@ -51,7 +51,7 @@ def world(*items):
 
 
 def t_hook_line_counts_the_mine_lines():
-    w = world(line("A_OLD", 5 * 86400), line("B_NEW", 3600), line("C_OWNER", 86400, owner="OWNER"),
+    w = world(line("A_OLD", 5 * 86400), line("B_NEW", 3600), line("C_OWNER", 86400, owner="OWNER", filing_seat="OWNER"),
               line("D_OPEN_MARK", mark="open"), line("E_TAKEN", mark="taken"), line("F_CLOSED", open_=False),
               line("G_OTHER_SEAT", owner="FOUNDRY"), line("H_NOT_DIRECT", kind="task", direct=None))
     out = O.banner(w, "BENCH", NOW)
@@ -60,6 +60,20 @@ def t_hook_line_counts_the_mine_lines():
         O.banner(world(line("ONE", 7200)), "BENCH", NOW)
     assert "direct" not in O.banner(world(line("ONLY_OPEN", mark="open")), "BENCH", NOW), "a worker's line is not counted"
     assert O.banner(world(), "BENCH", NOW) == "OWED 0 (actionable 0, waiting 0)", "no line: the line is as it was"
+
+
+def t_owner_direct_lines_use_the_filing_seat():
+    def filing(iid, seat, **authority):
+        return dict(event="file", id=iid, title="job " + iid, kind="direct", mark="mine",
+                    ts=iso(3600), seat=seat, **{"for": "OWNER"}, **authority)
+
+    w = O.model.replay([
+        filing("OWNER_WORDS", "OWNER", ownerSaid="keep this on my list"),
+        filing("OTHER_SEATS_LINE", "FOUNDRY"),
+    ], strict=True)
+    assert "1 open direct line (mine)" in O.banner(w, "BENCH", NOW)
+    rows = O.direct_block(w, "BENCH", NOW, ({}, None))
+    assert [row_id(row) for row in rows[1:]] == ["OWNER_WORDS"], rows
 
 
 def t_the_owed_view_lists_oldest_first_with_run_state():
@@ -309,7 +323,7 @@ def t_full_wake_lists_a_line_until_closed():
 
 def main():
     failed = 0
-    for t in (t_hook_line_counts_the_mine_lines, t_the_owed_view_lists_oldest_first_with_run_state,
+    for t in (t_hook_line_counts_the_mine_lines, t_owner_direct_lines_use_the_filing_seat, t_the_owed_view_lists_oldest_first_with_run_state,
          t_unread_run_records_say_could_not_look_never_no_run,
          t_a_long_list_prints_the_oldest_and_the_last_day_and_the_rest_goes_to_a_file,
          t_live_runs_read_from_the_run_records, t_triage_closes_a_done_run_with_its_one_sha,

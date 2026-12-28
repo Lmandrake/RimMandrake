@@ -305,7 +305,7 @@ def _git_fixture():
     g(base, "init", "-q", "--bare", "-b", "main", "origin.git")
     g(base, "clone", "-q", "origin.git", "clone")
     c = os.path.join(base, "clone")
-    for k, v in (("user.name", "t"), ("user.email", "t@t")):
+    for k, v in (("user.name", "t"), ("user.email", "t@t"), ("commit.gpgSign", "false")):
         g(c, "config", k, v)
     open(os.path.join(c, "a"), "w").write("1")
     g(c, "add", "a"); g(c, "commit", "-q", "-m", "one"); g(c, "push", "-q", "origin", "HEAD:main")

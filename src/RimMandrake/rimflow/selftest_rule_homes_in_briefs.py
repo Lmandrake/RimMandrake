@@ -38,7 +38,7 @@ def t_the_footer_names_each_rule_home():
         check(want in foot, "the-footer-names-each-rule-home: the footer does not name %s" % want)
     line = flat(getattr(DH, "RULE_HOMES", ""))
     check(line and line in foot, "the-footer-names-each-rule-home: DH.RULE_HOMES is missing or not in the footer")
-    check(not SPEND.search(line), "the-footer-names-each-rule-home: the line names a spend word")
+    check(not SPEND.search(foot), "the-footer-names-each-rule-home: the footer names a spend word")
 
 
 def main():

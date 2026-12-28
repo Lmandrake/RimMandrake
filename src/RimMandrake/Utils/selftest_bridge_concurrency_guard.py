@@ -93,7 +93,6 @@ write([st("a", 111, 20)]); check("a row with no endpoint still refuses (fail clo
 write([dict(st("a", 111, 20), endpoint=A)]); check("no caller endpoint: the default port's caller is refused by game a's call", G.foreign_activity(p, now, 222, alive=LIVE) is not None or os.environ.get("GABP_SERVER_PORT"))
 os.environ["RM_ALLOW_CONCURRENT_BRIDGE"] = "1"
 G.refuse_if_foreign_activity("go_to_main_menu", log=p, now=now, own_pid=222, alive=LIVE); check("env override allows", True)
-print("FAIL" if F else "PASS", len(F), "failure(s)")
 from unittest.mock import patch
 with patch.dict(os.environ, {"RM_GAME_INSTANCE": "b", "GABP_SERVER_PORT": "", "RIMBRIDGE_HOST": "127.0.0.1"}):
     write([dict(st("b", 111, 1), endpoint="127.0.0.1:5175")])
@@ -101,4 +100,5 @@ with patch.dict(os.environ, {"RM_GAME_INSTANCE": "b", "GABP_SERVER_PORT": "", "R
     os.replace(p, p + ".1")
     write([])
     check("a call spanning evidence rotation is still visible", G.foreign_activity(p, now, 222, alive=LIVE) is not None)
+print("FAIL" if F else "PASS", len(F), "failure(s)")
 sys.exit(1 if F else 0)

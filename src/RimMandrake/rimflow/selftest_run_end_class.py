@@ -152,6 +152,40 @@ def t_classing_changes_no_delivery():
         shutil.rmtree(t, ignore_errors=True)
 
 
+def t_a_classifier_exception_keeps_finish_delivery():
+    from unittest.mock import patch
+    import detached_helper as DH
+
+    with tempfile.TemporaryDirectory() as root:
+        record = {"unit": "rm-detached-bench-class-fault", "item": "CLASS_FAULT_FIXTURE", "seat": "BENCH",
+                  "clone": os.path.join(root, "absent-clone"), "out": os.path.join(root, "out.json"),
+                  "err": os.path.join(root, "err"), "model": "opus", "at": 100, "status": "running"}
+        env = {"SERVICE_RESULT": "timeout", "EXIT_CODE": "killed", "EXIT_STATUS": "TERM"}
+
+        def finish_with(note_end):
+            saved = {}
+            wakes = []
+            with patch.multiple(DH, read_record=lambda unit: dict(record), write_record=saved.update,
+                                stop_scope=lambda *args: "scope stopped", restart_kill=lambda *args: ("", ""),
+                                write_end_record=lambda *args, **kwargs: (None, "handoff stood in")), \
+                    patch.object(R, "note_end", side_effect=note_end) as classify:
+                log = os.path.join(root, "conductor.log")
+                rc, detail = DH.finish(record["unit"], now=200, env=env, log_path=log,
+                                       waker=lambda *args: wakes.append(args) or "test wake")
+                classify.assert_called_once()
+                assert rc == 0 and saved["status"] == "finished" and len(wakes) == 1, (detail, saved, wakes)
+                with open(log, encoding="utf-8") as f:
+                    return saved, wakes, f.read()
+
+        control = finish_with(lambda *args: None)
+        os.remove(os.path.join(root, "conductor.log"))
+
+        def broken(*args):
+            raise RuntimeError("planted classification error")
+
+        assert finish_with(broken) == control
+
+
 def t_the_report_names_the_two_cells():
     t = tempfile.mkdtemp(prefix="rec_rep_")
     try:
@@ -212,7 +246,7 @@ def t_a_done_mod_build_end_is_quiet():
 
 def main():
     for t in (t_an_end_that_went_well_is_quiet, t_an_end_that_needs_reading_names_why,
-              t_a_relayed_end_keeps_the_host_class, t_classing_changes_no_delivery, t_the_report_names_the_two_cells,
+              t_a_relayed_end_keeps_the_host_class, t_classing_changes_no_delivery, t_a_classifier_exception_keeps_finish_delivery, t_the_report_names_the_two_cells,
               t_a_done_mod_build_end_is_quiet):
         print(t.__name__)
         t()

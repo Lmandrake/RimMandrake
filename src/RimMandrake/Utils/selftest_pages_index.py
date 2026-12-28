@@ -72,7 +72,7 @@ def t_live_pages_carry_the_line():
         try:
             head = open(p, encoding="utf-8", errors="replace").read(8000)
         except OSError as e:
-            print("UNMEASURED %s: %s" % (lab, e))
+            check(False, "%s cannot be read at its kept path" % lab, str(e))
             continue
         others = [v[1] for o, v in P.KEPT.items() if o != k]
         check(all(x in head for x in others), "%s on disk names the other pages near its top" % lab)

@@ -608,11 +608,19 @@ def t_refresh_runs_blind_tests_no_oftener_than_its_setting():
         assert waits["blind_waits"] is True and waits["last_pass"]["sha"] == fixtures.head_of(seed), waits
         assert sorted(waits["ran"]) == ["t_a.py", "t_none.py", "t_red.py"] and waits["red"] == ["t_red.py"], (
             "stale, missing and red tests never wait while blind green tests wait", waits, alarms)
+        import door_reads_refresh as RR
+        interval = 3600
+        state = Path(tmp, P.DOOR_REFRESH_STATE)
+        blind_at = json.loads(state.read_text())["blind_at"]
+        with patch.object(RR.time, "time", return_value=blind_at + interval - 1):
+            early, _ = SL.run_refresh(tmp, work, blind_every_s=interval)
+        assert early["blind_waits"] and "t_b.py" not in early["ran"], early
         fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"note"}\n')
         fixtures.g("add", "--", "notes/ledger.jsonl", cwd=seed)
         fixtures.g("commit", "-q", "-m", "ledger-only change", cwd=seed)
         fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
-        due, _ = SL.run_refresh(tmp, work, blind_every_s=0.001)
+        with patch.object(RR.time, "time", return_value=blind_at + interval):
+            due, _ = SL.run_refresh(tmp, work, blind_every_s=interval)
         assert sorted(due["ran"]) == ["t_b.py", "t_red.py"] and due["blind_waits"] is False, (
             "the pipeline change that the blind test waited out is still owed after a ledger-only landing", due)
 

@@ -97,6 +97,10 @@ def t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line():
             RH.door, RH.host_ends, RH._class_relayed, RH.wakes_here = orig
 
     _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    with open(log_p, encoding="utf-8") as f:
+        legacy = [line for line in f if "DETACHED RUN ENDED: " + ended["unit"] in line]
+    if not LIVE:
+        assert len(legacy) == 1, legacy
     assert calls == ["rm-detached-steve-killed-1"], "the relay wrote the run end %d times: %r" % (len(calls), calls)
 
 
@@ -126,7 +130,9 @@ def t_host_ends_script_carries_the_hosts_end_record():
 
 def main():
     global LIVE
-    LIVE = True       # each writer live
+    LIVE = False
+    run(t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line)
+    LIVE = True
     for fn in (
             t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line,
             t_host_ends_script_carries_the_hosts_end_record,

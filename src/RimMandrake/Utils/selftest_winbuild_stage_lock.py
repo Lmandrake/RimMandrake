@@ -373,8 +373,16 @@ def main_inplace():
                 spans.append((t0, time.time()))
             return 0
         WB.run_dotnet = dotnet
+        results = {}
+
+        def build(mod):
+            try:
+                results[mod] = WB.main([mod])
+            except Exception as exc:
+                results[mod] = repr(exc)
+
         try:
-            ts = [threading.Thread(target=WB.main, args=([m],)) for m in ("ModA", "ModB")]
+            ts = [threading.Thread(target=build, args=(m,)) for m in ("ModA", "ModB")]
             for t in ts:
                 t.start()
             for t in ts:
@@ -383,6 +391,7 @@ def main_inplace():
             for k, v in saved.items():
                 if v is not None:
                     setattr(WB, k, v)
+        check(results == {"ModA": 0, "ModB": 0}, "both in-place builds succeed", results)
         check(len(spans) == 2 and not overlaps(spans), "two in-place builds in one clone never overlap (r4)", spans)
 
 

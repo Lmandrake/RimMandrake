@@ -78,7 +78,8 @@ def t_a_copy_machine_keeps_its_own_scopes_and_reads():
         check(code == C.OK and after == before + 1 and "archmagi-wsl" not in out,
               "a unit: stop succeeds and records one local off act for that unit", (code, out, before, after))
         code, out = pipe("model")
-        check("archmagi-wsl" not in out, "a read (pipe model listing) is not refused", out)
+        check(code == C.OK and "every role's model and effort" in out and "archmagi-wsl" not in out,
+              "pipe model succeeds and prints the listing on a copy machine", (code, out))
     finally:
         os.environ.pop("RM_CONTROL_SNAPSHOT", None)
 

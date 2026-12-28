@@ -1986,7 +1986,7 @@ class Item(object):
                  "blocked_lift_at", "wait_until", "wait_reason", "wakes", "started_at",
                  "provider", "provider_reason", "provider_user",
                  "this_deployment",
-                 "created_at", "created_index", "closed_sha", "superseded_by",
+                 "created_at", "created_index", "filing_seat", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
                  "open_deaths", "settled_deaths", "ring_clear", "ring_clear_note", "ring_kept", "ring_other",
                  "reading_settled",
@@ -1999,6 +1999,7 @@ class Item(object):
 
     def __init__(self, iid, index):
         self.id, self.created_index = iid, index
+        self.filing_seat = None
         self.title = self.kind = self.owner = None
         self.row = self.target = None
         self.needs = "offline"
@@ -2442,6 +2443,7 @@ def _apply_file(ev, index, world):
                           % (iid, existing.created_index + 1))
     item = Item(iid, index)
     item.title, item.kind, item.owner = ev["title"], ev["kind"], ev["for"]
+    item.filing_seat = ev["seat"]
     # ⚠️ `or`, not a get() default. A key that is PRESENT AND NULL — which `append()`
     # accepts and only `cli._emit`'s strip happens to prevent — makes `get(k, default)`
     # hand back None, and a `needs` of None matches nothing in `priority.BY_GAME`: the
