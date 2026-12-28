@@ -1,0 +1,207 @@
+{
+ "biome": "SUBJECTS_flowworks_new_designs",
+ "built": "2026-12-28T12:36:59-0800",
+ "census": "Transient/biome_ffar/flowworks_new_designs.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "ground": {
+  "rgb": [
+   94,
+   77,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 25 mods \u2014 a test list): 311 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_Pick_BleedWell": {
+   "columns": {
+    "A": {
+     "south": "c0d874cc7a1a816b3051a509ea6113feb3219da441636d145d97dc9ee15c83cb"
+    },
+    "B": {
+     "south": "437b4b39b803320cc98da4f339ccb31d54ac70801daf2e4df9c031a93864517b"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/Well/Well",
+    "B": "FlowWorksPick/Well/Well"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW, you kept it on October 23"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/Well/Well",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_bleedwell"
+  },
+  "RM_Pick_ChemfuelAdapter": {
+   "columns": {
+    "A": {
+     "south": "032ebfd55b1d98dfc825b6350d617665708b632e24f41da58998319b6d48df62"
+    },
+    "B": {
+     "south": "6898305f37d23ed3dfd7cfb1380591fb0822c17e4583b2215b2724fb31748de3"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/ChemfuelAdapter/ChemfuelAdapter",
+    "B": "FlowWorksPick/ChemfuelAdapter/ChemfuelAdapter"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW, you kept it on October 23"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/ChemfuelAdapter/ChemfuelAdapter",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_chemfueladapter"
+  },
+  "RM_Pick_GasIntake": {
+   "columns": {
+    "A": {
+     "south": "656c58463f91ae44ac470d63f62086962d668f79ebfa1fa935832a9b4aa72f38"
+    },
+    "B": {
+     "south": "2ed7564f9083bf8ef49e68c403d19ed2bcd1f5636a0b293426f3489633022be4"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/Intake/Intake",
+    "B": "FlowWorksPick/Intake/Intake"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/Intake/Intake",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_gasintake"
+  },
+  "RM_Pick_GasVent": {
+   "columns": {
+    "A": {
+     "south": "fdb867a9529497b10270be6dbdc58cc614da105ac8cfcc8b421ddd0f49ef3f55"
+    },
+    "B": {
+     "south": "efbdad7893c8fd632c2ef4ea02cda200410d9ad5b94c6d412699318a33ab91ee"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/Vent/Vent",
+    "B": "FlowWorksPick/Vent/Vent"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/Vent/Vent",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_gasvent"
+  },
+  "RM_Pick_IceMelter": {
+   "columns": {
+    "A": {
+     "east": "be179a86bf47c5ccc45838151ca3fe922c1d6b1bd96b8faaa6db3af19ce161cc",
+     "north": "30bb874d0f62daa9a037dce28ae5c0f04db0d9e6ac69054fafa81e88a6f2e48c",
+     "south": "22244392c6ed8791f4d2b1f0ece0ffa349c02e97cc64f91a51979ca4ac39942d"
+    },
+    "B": {
+     "east": "290e73b48ffb71655194d23c30df847fb78f5296cf1c5a332f8b9e776d099f59",
+     "north": "c1316d9b453f1ef7ee83f4a6faf35b080d7e724af87707872f2f8a531b308478",
+     "south": "2870648b8a5b3a18562e922a76dd1abb01345d1b8cc08e930f5c27b05eeedf66"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/Melter/Melter",
+    "B": "FlowWorksPick/Melter/Melter"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/Melter/Melter",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_icemelter"
+  },
+  "RM_Pick_LiquidDrill": {
+   "columns": {
+    "A": {
+     "south": "dfc1a4e4e0d9660c389ca69ffbb843a24679bbe156beb5c2cd8e2eee2306e619"
+    },
+    "B": {
+     "south": "d209a13e2f5b6aa608e9528378a91278e573e404b0bc33dc1751a09c0074fb1f"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/Drill/Drill",
+    "B": "FlowWorksPick/Drill/Drill"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/Drill/Drill",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_liquiddrill"
+  },
+  "RM_Pick_PropaneAdapter": {
+   "columns": {
+    "A": {
+     "south": "4c174da611baa70397b00976e84d060a6a5c8cb8b6a4f1b9b268e223a92d5a2c"
+    },
+    "B": {
+     "south": "94c2c64c6bb5ba608eec1171811ccac92f3e721c393f087a6430eef6337ccbd2"
+    }
+   },
+   "graphic_of": {
+    "A": "FlowWorksPick/PropaneAdapter/PropaneAdapter",
+    "B": "FlowWorksPick/PropaneAdapter/PropaneAdapter"
+   },
+   "labels": {
+    "A": "NEW, drawn December 28",
+    "B": "IN THE MOD NOW, you kept it on October 23"
+   },
+   "pools": [],
+   "res": "FlowWorksPick/PropaneAdapter/PropaneAdapter",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pick_propaneadapter"
+  }
+ },
+ "sheetId": "flowworks_new_designs_sheet_2026-12-28",
+ "snapshotId": "9e1818f2f0bb2401"
+}
