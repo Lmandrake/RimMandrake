@@ -30,6 +30,8 @@ long criteria in the fulltext store with bounded previews on the ledger (`selfte
   (`src/RimMandrake|RimStarWars|RimUtinni/<Mod>/About/About.xml`), so an admitted mod is switched off before it is
   seeded (WreckedMachines, 2026-11-19, read "no mod in the pipeline"; item
   `RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS`).
+- **a-stop-lifts-after-its-target-is-gone.** `pipe on` takes a name that main no longer knows (a retired launch family, a
+  removed mod) while a stop stands on it, and lifts that stop. With no stop on it, and for `pipe off`, the name is refused.
 - **stop-target.** A scope, or one unit named `rm-...` with or without `.service`. A unit with another name (the
   testq wake) is named `unit:NAME`. Exactly one stop mode.
 - **why-on-every-write.** Every command that changes something carries `--why`. A granted look carries his words;

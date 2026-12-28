@@ -2901,6 +2901,19 @@ def _who_line(a):
     return "act %s rev %s at %s" % (a["id"], a["rev"], a.get("at_pacific"))
 
 
+def _scope_to_lift(t, p=None):
+    """-> the scope `pipe on` lifts. A name that main no longer knows (a retired launch family, a removed mod) still
+    counts while a stop stands on it: otherwise no command could lift that stop (2026-12-28)."""
+    try:
+        return scope_of(t, unseeded=True)
+    except Refused:
+        name = str(t).strip()
+        for s in switches(p):
+            if s["scope"] in (name, "mod:" + name, "family:" + name):
+                return s["scope"]
+        raise
+
+
 def cmd_switch(o, off, p=None, now=None):
     """`pipe off <target...>` writes one Temporary Stop over every target (or, with --standing, a standing hold);
     `pipe on <target>` ends it. A part not given is filled and marked in the printed template (temporary_stop.py)."""
@@ -2909,7 +2922,7 @@ def cmd_switch(o, off, p=None, now=None):
     if not off and len(targets) > 1:
         raise Refused("pipe on takes one target")
     now = time.time() if now is None else now
-    scopes = [scope_of(t, unseeded=True) for t in targets]
+    scopes = [scope_of(t, unseeded=True) if off else _scope_to_lift(t, p) for t in targets]
     extra, rec, missing = None, None, []
     if off and getattr(o, "provider", None):
         extra = {"provider": o.provider}

@@ -233,6 +233,24 @@ def t_verbs():
 
 # ---------------------------------------------------------------- switches and scope precedence
 
+def t_a_stop_outlives_its_target_and_still_lifts():
+    """Promise a-stop-lifts-after-its-target-is-gone: on 2026-12-28 the retired launch families left main while 10 stops
+    named them, and `pipe on family:card_look` was refused with "no launch family": no command could lift those stops."""
+    fresh()
+    C.switch("family:gone_family", True, "its code left main")
+    C.switch("mod:GoneMod", True, "its folder left main")
+    for name in ("family:gone_family", "mod:GoneMod", "GoneMod"):
+        if name == "GoneMod":
+            C.switch("mod:GoneMod", True, "once more")
+        rc, out, _ = pipe("on", name, "--why", "nothing is left to stop")
+        check(rc == 0 and "TEMPORARY STOP" not in out and "-> ON" in out, "`pipe on %s` lifts a stop on a gone target" % name, out)
+    check(not C.switches(), "no switch row is left", C.switches())
+    rc, out, _ = pipe("on", "family:gone_family", "--why", "again")
+    check(rc != 0 and "no launch family" in out, "a gone name with no stop on it is still refused", out)
+    rc, out, _ = pipe("off", "family:gone_family", "--why", "x")
+    check(rc != 0 and "no launch family" in out, "`pipe off` on a gone name is still refused", out)
+
+
 def t_scope():
     fresh()
     C.switch("mod:Graffiti", True, "his hold", layer="owner", said="stop Graffiti")
@@ -3165,6 +3183,7 @@ def main():
               t_conductor_lift_only_from_its_window,
               t_conductors_lift_is_its_own_act, t_mirror_failure_is_an_alarm, t_held_stays_held_across_the_mirror,
               t_deadline_is_wall_clock, t_undo_disarms_escalation, t_an_unseeded_mod_can_be_switched_off,
+              t_a_stop_outlives_its_target_and_still_lifts,
               t_an_off_over_a_live_switch_names_the_one_it_replaces,
               t_a_test_process_starts_no_real_unit, t_a_test_process_never_writes_the_real_ledger,
               t_a_write_now_order_says_write_then_end,
