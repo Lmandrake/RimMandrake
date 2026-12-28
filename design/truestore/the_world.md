@@ -28,10 +28,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The Anvil
 
 - The Anvil is the land under the sun: a flat-topped plateau, everything within 20 degrees of the point under the sun, with the Dune Sea round it. [DEFINITION:206]
-- "And of course the Anvil was a nuclear detonation as well" (2026-12-28). [RULES:158]
+- Nothing was ever detonated on the Anvil. The place that was bombed is the Kiln, once a great Hutt settlement and "simply a crater now"; his word "Anvil" for it was a slip that he took back (2026-12-28). `factions.md` has the Kiln. [RULES:175]
 - It is a named region and not a biome: on the export of the world map most of it is the Stillsand. The Rust Cathedral and the Scorch also lie inside its circle, as regions of their own. [LYING:24] [DEFINITION:206-208]
 - PROPOSED (an agent's wind study of 2026-12-22): it is the windiest place on the planet, and its worst spot has a severe, mostly dry thunderstorm on 50 of the 60 days of a year. [STORMS:34] [STORMS:89-91]
-- OPEN (nobody has said it, neither he nor an agent, in any file read): who set off the detonation, when and at what; whether the flat top is its work; whether glass, a crater or radiation is left there today. His words give radiation to the Wastes. [RULES:158]
 - The anvil of the Forge is another thing: a belief of the Jawa about their war-sun god. No anvil stands there (`biome_the_forge.md`). [FORGE:53-54]
 
 ## The wind
