@@ -2979,6 +2979,167 @@ def t_a_provider_stop_is_no_pipeline_pause():
             os.environ["RM_PIPELINE_PAUSE_FILE"] = oldpz
 
 
+def t_his_hold_lifts_by_him_or_the_conductor():
+    """Promise his-hold-lifts-by-him-or-the-conductor: only `mod_owner_hold.py lift <Mod>` lifts his hold, with his
+    words (--said) or as the Conductor's lift (--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE
+    --why). `pipe on <Mod>`, `pipe on all`, `pipe undo` of the hold, a lift without words, with blank words, citing
+    another ruling, with no reason or with both his words and the ruling, and a hand edit deleting the file's row each leave it held."""
+    import mod_owner_hold as OH
+    with hold_fixture([], "lift_only") as hf, conductor_ledger():
+        rc, out = ohcli("hold", "Graffiti", "--said", "stop Graffiti", "--date", "2026-11-19")
+        act = C.mod_holds()["Graffiti"]["act"]
+
+        def held(what):
+            b = C.blocked(spec("lw-" + what.split()[0], mod="Graffiti")) or ""
+            check("HELD BY OWNER" in b and "Graffiti" in OH.load(), "after %s Graffiti is still held by him" % what, b)
+        check(rc == 0, "the hold is written", out)
+        held("the hold")
+        for args in (("on", "Graffiti"), ("on", "mod:Graffiti"), ("on", "all")):
+            rc, out, _ = pipe(*args, "--why", "try to lift it")
+            if args[1] != "all":
+                check("still HELD BY OWNER" in out, "`pipe %s` says his hold stays" % " ".join(args), out)
+            held("pipe " + " ".join(args))
+        rc, out, _ = pipe("undo", act, "--why", "try to undo his hold")
+        check(rc != 0, "`pipe undo` of his hold act is refused", (rc, out))
+        held("pipe undo")
+        rc, out = ohcli("lift", "Graffiti")
+        check(rc != 0, "a lift without --said is refused", rc)
+        held("lift-without-words")
+        rc, out = ohcli("lift", "Graffiti", "--said", "  ")
+        check(rc != 0, "a lift with blank words is refused", (rc, out))
+        held("lift-with-blank-words")
+        json.dump({"holds": []}, open(hf, "w"))
+        held("hand-edit deleting the row")
+        OH.mirror()
+        check("Graffiti" in file_holds(hf), "the next mirror writes the deleted row back from the store")
+        for bad, what in ((("--per-ruling", "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "--why", "go"), "another ruling"),
+                          (("--per-ruling", LIFT_RULING), "the ruling with no reason"),
+                          (("--per-ruling", LIFT_RULING, "--why", "  "), "the ruling with a blank reason"),
+                          (("--said", "go on", *CONDUCTOR_ARGS), "his words and the ruling both")):
+            rc, out = ohcli("lift", "Graffiti", *bad)
+            check(rc != 0, "a lift citing %s is refused" % what, (rc, out))
+            held("lift-citing-" + what.replace(" ", "-"))
+        rc, out = ohcli("lift", "Graffiti", "--said", "go on Graffiti")
+        check(rc == 0 and C.blocked(spec("lw-z", mod="Graffiti")) is None and "Graffiti" not in OH.load(),
+              "`mod_owner_hold.py lift Graffiti --said` lifts it", (rc, out))
+        ohcli("hold", "Cauldron", "--said", "stop Cauldron", "--date", "2026-11-19")
+        rc, out = ohcli("lift", "Cauldron", *CONDUCTOR_ARGS)
+        check(rc == 0 and C.blocked(spec("lw-c", mod="Cauldron")) is None and "Cauldron" not in OH.load(),
+              "the Conductor's lift (`--per-ruling %s --why`) lifts it" % LIFT_RULING, (rc, out))
+        check("READY" in out, "the Conductor's lift says the mod still waits for its readiness list", out)
+
+
+def t_gates_on_stevedesktop_read_archmagis_copy():
+    """The switch read of every door (blocked, `pipe why`, admission) and the pause reader read Archmagi's copy on
+    SteveDesktop, never the local store's stale holds; the local store's own run stops (item:, unit:)
+    still bind. 2026-12-05: SteveDesktop's store kept his Graffiti hold (ct_000030, a 2026-12-02 mirror) after the
+    Conductor lifted it on Archmagi (ct_000630), so the fresh reader and a launch were refused there."""
+    fresh()
+    C.hold_owner("Graffiti", "Stop that Graffiti work.", date="2026-11-18", p=DB)
+    C.switch("mod:Graffiti", True, "stopped (kill): force kill test", p=DB)
+    C.switch("item:LOCAL_STOPPED_ITEM", True, "stopped (at_easy_spot): local run", p=DB)
+    copy = os.path.join(TMP, "snapshot.json")
+    now = time.time()
+    doc = {"schema": 1, "rev": 671, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
+           "settings": {}, "owner_holds": {},
+           "advancing": [], "all_switches": [], "last_act_at": now, "mod_switches": {},
+           "switches": [{"scope": "mod:Cauldron", "layer": "owner", "why": "his hold", "said": "stop Cauldron",
+                         "date": "2026-11-16", "until": None, "act": "ct_000001", "at_pacific": "x"}]}
+
+    def write(d):
+        with open(copy, "w") as f:
+            json.dump(d, f)
+    write(doc)
+    old = os.environ.get("RM_CONTROL_SNAPSHOT")
+    os.environ["RM_CONTROL_SNAPSHOT"] = copy
+    try:
+        b = C.blocked(spec("g1", family="detached", mod="Graffiti"))
+        check(b is None, "a hold and an off that only the local store keeps refuse nothing on SteveDesktop", b)
+        b = C.blocked(spec("g2", family="detached", mod="Cauldron")) or ""
+        check("HELD BY OWNER" in b and "stop Cauldron" in b, "his hold in Archmagi's copy refuses the launch", b)
+        admitted = C.admit(spec("rm-probe-copy-graffiti", family="detached", mod="Graffiti"))
+        check(admitted["ok"], "admission ignores the local hold and off lifted in Archmagi's copy", admitted)
+        if admitted["ok"]:
+            code, line = C.condition(admitted["run"])
+            check(code == 0, "the start check also ignores the local hold and off", (code, line))
+        refused = C.admit(spec("rm-probe-copy-cauldron", family="detached", mod="Cauldron"))
+        why = refused["why"] or ""
+        check(not refused["ok"] and "HELD BY OWNER" in why and "stop Cauldron" in why,
+              "admission refuses with his hold reason from Archmagi's copy", refused)
+        b = C.blocked(spec("g3", family="detached", item="LOCAL_STOPPED_ITEM")) or ""
+        check("at_easy_spot" in b, "the local store's stop of its own run still binds", b)
+        import pipeline_pause as PP
+        pz = os.path.join(TMP, "no_pause.json")
+        oldpz = os.environ.get("RM_PIPELINE_PAUSE_FILE")
+        os.environ["RM_PIPELINE_PAUSE_FILE"] = pz
+        try:
+            b = PP.blocks("Graffiti")
+            check(b is None, "the pause reader on SteveDesktop ignores an off that only the local store keeps", b)
+            doc["switches"].append({"scope": "mod:ColdStorage", "layer": "control", "why": "waits for its list",
+                                    "said": None, "date": "2026-12-05", "until": None, "act": "ct_000664",
+                                    "at_pacific": "x"})
+            write(doc)
+            b = PP.blocks("ColdStorage") or ""
+            check("waits for its list" in b, "the pause reader on SteveDesktop reads an off in Archmagi's copy", b)
+        finally:
+            if oldpz is None:
+                os.environ.pop("RM_PIPELINE_PAUSE_FILE", None)
+            else:
+                os.environ["RM_PIPELINE_PAUSE_FILE"] = oldpz
+        doc["sent_at"] = now - 86400
+        write(doc)
+        try:
+            b = C.blocked(spec("g6", family="detached", mod="Graffiti"))
+            check(False, "a stale copy refuses, never reads the local store", b)
+        except C.Unreadable as e:
+            check("stale" in str(e), "a stale copy: the read says UNMEASURED with its cause", str(e))
+        try:
+            got_pp = PP.store_entries()
+            check(False, "the pause reader raises Unreadable on a stale copy", got_pp)
+        except C.Unreadable as e:
+            check("stale" in str(e), "the pause reader keeps the stale copy's cause", str(e))
+    finally:
+        if old is None:
+            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        else:
+            os.environ["RM_CONTROL_SNAPSHOT"] = old
+    b = C.blocked(spec("g7", family="detached", mod="Graffiti")) or ""
+    check("HELD BY OWNER" in b, "on Archmagi (no copy) the store's own hold binds", b)
+
+
+def t_every_gate_reads_the_run_order_and_says_what_it_covers():
+    """Promise every-gate-reads-the-run-order-and-says-what-it-covers: a gate inside a run whose order covers another
+    mod names what that order covers; an order that covers the mod, and a run with no order, get no such line."""
+    fresh()
+    C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack")
+    for unit, mods in (("rm-detached-bench-look-order-1", ["GimmeSomeSlack"]),
+                       ("rm-detached-bench-look-order-2", ["Ignition"])):
+        with _as(None):
+            a = C.admit(spec(unit, family="detached",
+                             ordered_fix={"why": "his walk fault of 7:25", "by": "conductor", "mods": mods}))
+        check(a["ok"], "control admits the ordered run %s" % unit, a)
+
+    def gap(n):
+        with contextlib.closing(C.read()) as c:
+            return C.order_gap(c, ["GimmeSomeSlack"], env={"RM_ROLE_UNIT": "rm-detached-bench-%s" % n})
+    check(gap("look-order-1") == "", "an order that covers the mod leaves no gap", gap("look-order-1"))
+    check("covers Ignition, not GimmeSomeSlack" in gap("look-order-2"),
+          "planted: an order of another mod says what it covers", gap("look-order-2"))
+    check(gap("no-order-1") == "", "planted: a run with no order gets no such line", gap("no-order-1"))
+
+
+def t_a_void_is_written_once():
+    """Promise a-void-is-written-once: a second void of one run writes no second act and gives the first act back."""
+    fresh()
+    a = C.admit(spec("rm-probe-void-once", mod="Graffiti"))
+    one = C.void(a["run"], "a system fault")
+    two = C.void("rm-probe-void-once", "again")
+    n = len(C._q("SELECT * FROM acts WHERE kind='void'"))
+    check(not one["replayed"] and two["replayed"] and two["act"]["id"] == one["act"]["id"] and n == 1,
+          "the second void replays the first", (one, two, n))
+    check({a["run"], "rm-probe-void-once"} <= set(C.voided()), "both names of the run read void", C.voided())
+
+
 def main():
     # its probe units have fixed names in the one user systemd: runs on one machine (sibling clones' ./publish) take
     # turns, or one run's unit is "already loaded" for the other (RIMMANDRAKE_SERIALIZE_CONTROL_SELFTEST_SIBLINGS_SHARE_UNIT_NAMES)
@@ -3012,6 +3173,8 @@ def main():
               t_a_conductor_launch_is_its_own_order,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
               t_archmagis_game_hold_never_binds_on_stevedesktop,
+              t_his_hold_lifts_by_him_or_the_conductor, t_gates_on_stevedesktop_read_archmagis_copy,
+              t_every_gate_reads_the_run_order_and_says_what_it_covers, t_a_void_is_written_once,
               t_on_copy_host_and_import_probe, t_pipeline_pause_snapshot_import_fails_closed):
         if only and t.__name__ not in only:
             continue
