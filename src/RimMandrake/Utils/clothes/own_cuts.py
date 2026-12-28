@@ -29,10 +29,13 @@ def body_mask(body, facing, faces=False):
 
 
 @lru_cache(maxsize=None)
-def frame(body, facing, faces=False):
+def frame(body, facing, faces=False, shoulders=""):
     """The measure of a body: its mask, its upper edge and height, and for each row its middle and half its width. Above the shoulders stands a head
-    of one size for all bodies, so nothing there is narrower than the head; below the neck that goes over into the width of the shoulders."""
+    of one size for all bodies, so nothing there is narrower than the head; below the neck that goes over into the width of the shoulders.
+    shoulders: for a garment with pieces on the shoulders (SHOULDERS). A big body has a high neck, so its measure begins as far above its shoulders as the Male's does.
+    "skin": the shoulders of the body itself. "shirt": those of the game's body, for the painted Hulk still wears his shirts cut for that one."""
     mask = body_mask(body, facing, faces); ys = np.where(mask.any(1))[0]; y0, h = ys[0], min(ys[-1] - ys[0], (505 - ys[0]) / 1.06)      # the hem of a coat, at u 1.05, ends above the edge of the canvas: a Hulk's trunk reaches it
+    if shoulders and body != "Male": down = max(0, _shoulders(mask if shoulders == "skin" else body_mask(body, facing)) - _shoulders(body_mask("Male", facing))); y0, h = y0 + down, h - down
     row = np.clip(np.arange(512), y0 + .2 * h, y0 + .9 * h).astype(int)
     lo, hi = np.argmax(mask, 1)[row], 511 - np.argmax(mask[:, ::-1], 1)[row]
     mid, half = (N.gaussian_filter1d(v, 6., mode="nearest") for v in ((lo + hi) / 2., (hi - lo) / 2.))
@@ -41,12 +44,18 @@ def frame(body, facing, faces=False):
     return mask, y0, h, mid, half + up * np.maximum(HEAD_HALF[facing] - half, 0)
 
 
+def _shoulders(mask):
+    """How far below its highest point a body has two thirds of its width."""
+    wide = mask.sum(1); return int(np.argmax(wide >= .66 * wide.max()) - np.argmax(wide > 0))
+
+
+SHOULDERS = dict(armoured_coat="skin", coat_of_bags="skin", boiler_armour="skin", work_frame="shirt", scrap_shoulders="shirt")
 HEAD_HALF = dict(south=100., north=100., east=84.)
 
 
-def between(first, second):
+def between(first, second, shoulders=""):
     """For each point of the canvas of the second body (body, facing, faces) the point (rows, columns) of the canvas of the first with the same t and u."""
-    (_, y0, h, mid, half), (_, Y0, H, Mid, Half) = frame(*first), frame(*second); Y, X = np.mgrid[0:512, 0:512].astype(float)
+    (_, y0, h, mid, half), (_, Y0, H, Mid, Half) = frame(*first, False, shoulders), frame(*second[:2], second[2] if len(second) > 2 else False, shoulders); Y, X = np.mgrid[0:512, 0:512].astype(float)
     u = np.where(Y > Y0, (Y - Y0) / H, (Y - Y0) / 254.); y = y0 + u * np.where(u > 0, h, 254.); at = np.clip(y, 0, 511)
     dx, w = X - Mid[:, None], Half[:, None]; t = np.where(np.abs(dx) <= w, dx / w, np.sign(dx) * (1 + (np.abs(dx) - w) / HEAD_HALF[first[1]])); row = np.arange(512)
     return y, np.interp(at, row, mid) + beside(t, np.interp(at, row, half), first[1])
@@ -68,10 +77,10 @@ def beside(t, half, facing):
 
 
 class Plan:
-    def __init__(self, body, facing, faces=False):
+    def __init__(self, body, facing, faces=False, shoulders=""):
         self.im = Image.new("RGBA", (512 * Z, 512 * Z)); self.d = ImageDraw.Draw(self.im); self.body, self.facing = body, facing
         if body:
-            self.mask, self.y0, self.h, self.mid, self.half = frame(body, facing, faces)
+            self.mask, self.y0, self.h, self.mid, self.half = frame(body, facing, faces, shoulders)
 
     def at(self, p):
         if not self.body: return p[0] * Z, p[1] * Z
@@ -117,9 +126,10 @@ def coat_of_bags(p, f):
     elif f == "north":
         p.cloth(CLOTH, .03, 1.02, 12, flare=.12)
         for s in (-1, 1): p.box(HIDE, s * .90, .76, 56, 62, 12)
-        p.box(LEATHER, 0, .40, 158, 142, 22).box(HIDE, 0, .50, 96, 66, 12).box(BRASS, 0, .45, 12, 12, 3).line(CLOTH, [(-.85, .06), (.85, .06)], 38).line(BRASS, [(-.45, -.01), (-.45, .13)], 7).line(BRASS, [(.45, -.01), (.45, .13)], 7)
+        p.box(LEATHER, 0, .47, 146, 132, 40).box(HIDE, 0, .56, 92, 62, 12).box(BRASS, 0, .51, 12, 12, 3).line(RUST, [(-.92, .24), (.92, .24)], 50)
+        for s in (-1, 1): p.disc(RUST, s * .98, .24, 44, 54).disc(BONE, s * .98, .24, 28, 36).disc(RUST, s * .98, .24, 14, 18).line(DARK, [(s * .45, .13), (s * .45, .36)], 9)
     else:
-        p.box(LEATHER, -1.28, .36, 78, 140, 22).box(HIDE, -1.45, .46, 40, 60, 12).disc(CLOTH, -1.22, .04, 48).cloth(CLOTH, .03, 1.02, 10, flare=.1)
+        p.box(LEATHER, -1.28, .46, 78, 130, 26).box(HIDE, -1.45, .55, 40, 58, 12).disc(RUST, -1.26, .22, 62).disc(BONE, -1.26, .22, 42).disc(RUST, -1.26, .22, 20).cloth(CLOTH, .03, 1.02, 10, flare=.1)
         p.line(LEATHER, [(-.7, .1), (.6, .5)], 11).box(HIDE, -.1, .76, 84, 68, 12).box(BRASS, -.1, .74, 12, 12, 3).box(LEATHER, .62, .44, 44, 46).box(BRASS, .62, .43, 9, 9, 3)
 
 
@@ -143,7 +153,7 @@ def armoured_coat(p, f):
         p.poly(DARK, [(-.58, .08), (.58, .08), (.50, .40), (0, .52), (-.50, .40)]).cloth(LEATHER, .66, .72, 11).line(DARK, [(0, .74), (0, 1.03)], 5)
         for s in (-1, 1): p.disc(DARK, s * .98, .20, 80, 76).line(BRASS, [(s * .72, .30), (s * 1.24, .30)], 5)
     else:
-        p.poly(DARK, [(.35, .14), (1.06, .18), (1.12, .44), (1.0, .62), (.40, .60)]).cloth(LEATHER, .66, .72, 9).disc(DARK, -.08, .25, 96, 92).line(BRASS, [(-.56, .36), (.40, .36)], 5)
+        p.poly(DARK, [(.62, .14), (1.06, .18), (1.12, .44), (1.0, .62), (.62, .60)]).cloth(LEATHER, .66, .72, 9).disc(BRASS, -.16, .50, 92, 76).disc(DARK, -.16, .49, 82, 68).disc(BRASS, -.16, .34, 122, 112).disc(DARK, -.16, .33, 112, 104)
 
 
 def gun_belt(p, f):
@@ -242,8 +252,8 @@ def work_frame(p, f):
         p.line(METAL, pts, w).line(DARK, pts, 5)
         for t, u in pts: p.disc(BRASS, t, u, 25).disc(DARK, t, u, 11)
     if f == "east":
-        limb([(-1.08, .10), (-1.16, .38), (-1.08, .78)], 20); p.cloth(LEATHER, .74, .85, 8).line(LEATHER, [(-.9, .14), (.75, .46), (-.5, .76)], 12).box(PALE, -.05, .22, 78, 68, 16)
-        limb([(-.05, .30), (.12, .54), (-.05, .80)]); p.box(METAL, .72, .46, 34, 44, 8)
+        limb([(-.94, .22), (-1.0, .48), (-.92, .78)], 20); p.cloth(LEATHER, .74, .85, 8).line(LEATHER, [(.55, .20), (.80, .46), (.55, .76)], 12)
+        limb([(-.08, .50), (.10, .64), (-.08, .80)]); p.box(PALE, -.08, .34, 112, 92, 20).box(RED, -.08, .43, 112, 13, 3)
     else:
         p.cloth(LEATHER, .74, .85, 8).line(LEATHER, [(-.70, .10), (.62, .76)], 13).line(LEATHER, [(.70, .10), (-.62, .76)], 13)
         for s in (-1, 1):
@@ -254,12 +264,12 @@ def work_frame(p, f):
 
 def scrap_shoulders(p, f):
     if f == "east":
-        p.line(LEATHER, [(-.9, .30), (.9, .32)], 12).poly(RUST, [(-.62, .02), (.42, -.02), (.66, .14), (.60, .42), (.08, .47), (-.70, .40), (-.76, .16)]).poly(RED, [(-.66, .10), (.60, .08), (.63, .22), (-.72, .24)]); [p.disc(BRASS, t, u, 11) for t, u in ((-.52, .34), (0, .37), (.45, .33))]
+        p.line(LEATHER, [(-.9, .30), (.9, .32)], 12).poly(RUST, [(-.62, .08), (.48, .06), (.74, .24), (.80, .54), (.40, .62), (-.10, .57), (-.52, .63), (-.88, .52), (-.80, .22)]).poly(RED, [(-.79, .24), (.73, .22), (.78, .38), (-.84, .40)]); [p.disc(BRASS, t, u, 14) for t, u in ((-.60, .50), (-.04, .49), (.54, .50))]
     else:
         p.line(LEATHER, [(-.75, .24), (0, .36), (.75, .24)], 13)
         for s in (-1, 1):
-            p.poly(RUST, [(s * .52, .05), (s * .92, -.05), (s * 1.34, .04), (s * 1.50, .26), (s * 1.42, .40), (s * 1.0, .36), (s * .66, .34)]).poly(RED, [(s * .56, .12), (s * 1.0, .04), (s * 1.42, .13), (s * 1.46, .24), (s * .62, .23)])
-            for t, u in ((.76, .29), (1.08, .30), (1.36, .33)): p.disc(BRASS, s * t, u, 11)
+            p.poly(RUST, [(s * .50, .10), (s * .82, .02), (s * 1.12, .05), (s * 1.27, .20), (s * 1.30, .50), (s * 1.02, .54), (s * .78, .48), (s * .54, .42)]).poly(RED, [(s * .52, .18), (s * .86, .13), (s * 1.22, .17), (s * 1.28, .31), (s * .53, .31)])
+            for t, u in ((.66, .38), (.92, .41), (1.18, .43)): p.disc(BRASS, s * t, u, 12)
 
 
 def claw_mantle(p, f):
@@ -388,7 +398,7 @@ HEAD = ("sun_cap", "patterned_hood", "sealed_mask", "tinkers_lenses", "welding_m
 
 @lru_cache(maxsize=None)
 def cut(slug, body, facing, faces=False):
-    p = Plan("" if slug in HEAD else body, facing, faces); CUTS[slug](p, facing); return p.done()
+    p = Plan("" if slug in HEAD else body, facing, faces, SHOULDERS.get(slug, "")); CUTS[slug](p, facing); return p.done()
 
 
 def shape(slug, body, facing, faces=False):

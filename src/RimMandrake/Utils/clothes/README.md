@@ -34,6 +34,11 @@ What the first set taught:
 - A garment with parts above or beside the body (a collar, an aerial, a chimney, a shield) goes from body to body by the measure of the body
   (`own_cuts.between`), never by the width of its own row: the thin row of an aerial would be drawn as wide as the shoulders.
   A belt with holsters and a shield keep their size (`stiff`).
+- In the side view the head covers the upper third of the trunk. A shoulder piece in the side plan is large and its middle lies at about a third of the
+  height, or a player sees only a band round the neck.
+- A Hulk has a high neck. A garment with pieces on the shoulders gets its row in `own_cuts.SHOULDERS`, or the pieces stand beside his head.
+- The clothes of the game on the painted Hulk (`OnPaintedBodies/*_Hulk_*`) still have the shoulders of the game's Hulk and stand up beside his neck. A shift by
+  `DOWN` does not repair that: hoods and armour get a cone. It needs a fit of its own.
 - The check of the art queue refuses a worn sheet that is 3 % wider than its guide. That rule is for buildings: `orders.py state` brings the
   picture all the same, and it is used.
 - The game never draws trousers, so there is no picture of trousers to repaint.

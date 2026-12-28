@@ -60,6 +60,18 @@ class ClothesRegressions(unittest.TestCase):
             self.assertLessEqual(got.sum(1).max(), 16, body)
             self.assertGreaterEqual(got.sum(1).max(), 7, body)
 
+    def test_shoulder_pieces_lie_on_the_shoulders_of_every_body(self):
+        """A plate that lies on a shoulder of the average man lies on the shoulder of a big one too, not beside his neck: the body is wide there, and a neck is not."""
+        from own_cuts import SHOULDERS, body_mask, frame
+        self.assertEqual({k for k, v in SHOULDERS.items() if v == "skin"}, {"armoured_coat", "coat_of_bags", "boiler_armour"})      # they cover the trunk
+        self.assertEqual({k for k, v in SHOULDERS.items() if v == "shirt"}, {"work_frame", "scrap_shoulders"})
+        for facing in ("south", "east", "north"):
+            for body, faces in (("Male", False), ("Female", False), ("Thin", False), ("Fat", False), ("Hulk", False), ("Female", True), ("Thin", True), ("Hulk", True)):
+                _, y0, h, _, _ = frame(body, facing, faces, "skin"); wide = body_mask(body, facing, faces).sum(1)
+                self.assertGreater(wide[int(y0 + .2 * h)], .62 * wide.max(), (body, facing, faces))
+            self.assertTrue(frame("Hulk", facing, True)[1] < frame("Hulk", facing, True, "shirt")[1] < frame("Hulk", facing, True, "skin")[1])
+        self.assertEqual(frame("Male", "south")[1:3], frame("Male", "south", False, "skin")[1:3])        # the painted one: his measure stays
+
     def test_outline_answers_are_asked_once_and_kept_per_mod(self):
         run = run_csharp("""
 using System;

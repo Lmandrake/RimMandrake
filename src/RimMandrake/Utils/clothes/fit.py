@@ -20,7 +20,7 @@ from PIL import Image
 from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
 from looks import LOOKS, VERSION, version
-from own_cuts import between, body_mask as torso, shape, stiff
+from own_cuts import between, body_mask as torso, shape, stiff, SHOULDERS
 from own_looks import OWN
 from orders import ALL, QUEUE, VIEWS, WORK, body_mask, garments, vest
 from unline import unline
@@ -272,7 +272,7 @@ def fit_own(slug, v, out, path):
         for body in ADULT:
             for faces in (False, True):
                 if faces and body_mask(body, facing, True) is None: continue
-                pair = (first, facing), (body, facing, faces); at = stiff(look["stiff"], *pair) if look.get("stiff") else between(*pair)
+                pair = (first, facing), (body, facing, faces); at = stiff(look["stiff"], *pair) if look.get("stiff") else between(*pair, SHOULDERS.get(look["cut"], ""))
                 q = p if (body, faces) == (first, False) else np.dstack([N.map_coordinates(p[..., k], at, order=1, mode="constant") for k in range(4)])
                 t, bm = shape(look["cut"], body, facing, faces), torso(body, facing, faces)
                 if not look.get("net") and not look.get("stiff"): q = cover(q, t, bm)
