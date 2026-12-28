@@ -187,11 +187,21 @@ def t_could_not_look_is_never_green():
 
 
 def main():
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
-    for t in tests:
-        t()
-        print("ok  " + t.__name__)
-    print("PASS: %d tests" % len(tests))
+    t_a_design_page_of_a_biome_outside_the_truestore_is_red()
+    t_a_record_of_a_test_is_no_design()
+    t_a_row_of_a_file_that_is_gone_is_red()
+    t_a_pointer_page_stays_a_pointer()
+    t_a_mark_in_another_place_is_red()
+    t_the_owner_named_or_a_denial_is_green()
+    t_a_mark_whose_truth_changed_is_red()
+    t_a_biome_page_with_no_place_is_red()
+    t_a_page_that_cites_a_removed_file_is_red()
+    t_a_concept_is_judged_like_a_page()
+    t_a_concept_not_read_against_the_page_is_red()
+    t_read_records_only_a_clean_concept()
+    t_a_mod_with_no_biome_page_is_green()
+    t_could_not_look_is_never_green()
+    print("PASS: 14 tests")
 
 
 if __name__ == "__main__":
