@@ -23,6 +23,7 @@ import signal
 import subprocess
 import sys
 import time
+import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -591,6 +592,9 @@ def run_worker(argv, main):
     except SystemExit as e:
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
         raise
+    except Exception:       # said here, before result.json: the caller stops at the result and would lose a later traceback
+        traceback.print_exc()
+        return rc
     finally:
         _ACTIVE_JOB = None
         try:

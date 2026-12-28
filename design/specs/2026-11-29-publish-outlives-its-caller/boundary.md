@@ -74,6 +74,8 @@ kills the caller as a tool limit does (SIGKILL of its process group and of every
   stdout, as before this page.
 - **an-ended-refusal-is-run-again.** The same call after an unread refusal runs anew. It is not answered from the
   record.
+- **a-crash-is-said-before-its-exit-is-written.** A worker that crashes writes its traceback to stderr before
+  `result.json`, so the caller prints the traceback and exits 1. (`-F` with a missing file ended with exit 1 and no word.)
 - **a-stdin-message-reaches-the-worker.** `-F -` lands with the message that the caller read from its stdin.
 - **a-second-m-is-a-paragraph.** `-m SUBJECT -m BODY` lands SUBJECT as the commit's subject and BODY as a paragraph
   under it, as `git commit` does. Failure that happened: the parser kept only the last `-m`, so fa04fa200c (2026-11-21)

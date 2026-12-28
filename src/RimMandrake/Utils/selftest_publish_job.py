@@ -9,6 +9,7 @@ holder lets go.
 
     python3 selftest_publish_job.py        exit 0 all green, 1 a red
 """
+import io
 import json
 import os
 import shutil
@@ -288,6 +289,32 @@ def t_a_refusal_keeps_its_exit_and_its_stream(tmp):
           "a-refusal-keeps-its-exit-and-its-stream: exit 2, REFUSED last on stderr, the progress on stdout (rc %s, "
           "out %r, err %r)" % (r.returncode, r.stdout[-200:], r.stderr[-200:]))
     STATE.update(refused_work=work, refused_tmp=tmp, refused_args=args)
+
+
+def t_a_crash_is_said_before_its_exit_is_written(tmp):
+    """`./publish -F <a file that is not there>` ended with exit 1 and no word: the caller stops at result.json, and
+    Python printed the traceback after it."""
+    import publish_job
+    seen, real_write, real_err = {}, publish_job._write, sys.stderr
+
+    def write(path, text):
+        seen[os.path.basename(path)] = sys.stderr.getvalue()
+        real_write(path, text)
+
+    def crash(_argv):
+        raise FileNotFoundError("no such message file")
+    os.environ[publish_job.JOB_ENV] = tmp
+    publish_job._write, sys.stderr = write, io.StringIO()
+    try:
+        rc = publish_job.run_worker([], crash)
+    except FileNotFoundError:
+        rc = "raised"
+    finally:
+        publish_job._write, sys.stderr = real_write, real_err
+        os.environ.pop(publish_job.JOB_ENV, None)
+    check(rc == 1 and "no such message file" in seen.get("result.json", ""),
+          "a-crash-is-said-before-its-exit-is-written: exit 1, and the error is on stderr when result.json is written "
+          "(rc %r, stderr then %r)" % (rc, seen.get("result.json", "")[-120:]))
 
 
 def t_an_ended_refusal_is_run_again(_tmp):
@@ -753,7 +780,7 @@ def t_follow_looks_at_liveness_once_a_second(tmp):
 def main():
     for t in (t_a_killed_caller_still_lands, t_a_second_call_reports_the_end, t_a_read_end_is_not_read_again,
               t_a_second_call_follows_a_running_publish, t_a_refusal_keeps_its_exit_and_its_stream,
-              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_a_second_m_is_a_paragraph,
+              t_an_ended_refusal_is_run_again, t_a_crash_is_said_before_its_exit_is_written, t_a_stdin_message_reaches_the_worker, t_a_second_m_is_a_paragraph,
               t_follow_result_during_drain,
               t_start_ticks_distinguishes_blind_from_gone,
               t_a_queued_job_lands_its_asked_commit,
