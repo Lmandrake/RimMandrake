@@ -38,7 +38,8 @@ run them on small repositories and records. A play itself needs a live headless 
 
 - **a-build-is-a-commit.** The program plays the files of the commit that held `DONE`. An edit in the live folder of a run never reaches a play.
 - **together-plays-the-newest-copy.** Of a folder that several runs carry, the whole list has one copy: the shared engine run's for a
-  shared folder, else the newest of the folder's own run and main, else the newest copy of all.
+  shared folder, else the newest of the folder's own run and main, else the newest copy of all. The version says which is newest; the
+  time of the last change decides only between equal versions.
 - **the-load-order-keeps-what-the-mods-ask.** A mod loads after what it names. A ring of asks breaks only inside the ring. What mods ask of Baroque
   Biomes holds too: an empty mod with its id stands after its parts.
 - **the-next-missing-cell-plays.** Each cell plays until it has one whole play, at most two tries. A play that was given back is no try.

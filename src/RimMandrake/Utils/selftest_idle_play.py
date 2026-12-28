@@ -106,6 +106,12 @@ def t_together_plays_the_newest_copy(self):
     self.assertEqual({k: v["tree"] for k, v in one.items()}, {"HugeThings": "engine", "Demo": "landed", "Tool": "t9"})
     age["own"] = 7
     self.assertEqual(B.one_copy(inv, when=lambda x: age[x["tree"]])["Demo"]["tree"], "own")
+    # a picture put into main's old copy is no landing of the finished build
+    own, landed = inv["runs"]["Demo"]["folders"]["Demo"], inv["main"]["Demo"]
+    for mine, mains, wins in (("0.2.0", "", "own"), ("0.10.0", "0.9.9", "own"), ("0.4.2", "1.0.0", "landed"), ("1.0", "1.0", "landed")):
+        own["version"], landed["version"] = mine, mains
+        age["own"] = 5
+        self.assertEqual(B.one_copy(inv, when=lambda x: age[x["tree"]])["Demo"]["tree"], wins, (mine, mains))
 
 
 def t_concurrent_export_keeps_published_build(self):
@@ -299,6 +305,10 @@ def t_the_log_file_gives_every_message(self):
             "2026-12-28 05:10:07.510  INFO [Verse] fine\n    at X.Y() [0x0]\n2026-12-28 05:10:07.600  WARN [Verse] careful\n    at X.Y() [0x0]\n")
     self.assertEqual([(k, t.split("\n")[0]) for k, t, _n, _s in Y.file_messages(text)], [("Error", "Boom 12"), ("Warning", "careful")])
     self.assertIn("A.B.C", Y.file_messages(text)[0][3])
+    tick = "Exception ticking %s (at (123, 0, 127)): System.NullReferenceException: Object reference.\n[Ref 1]\n   at RimWorld.%s() in A.dll:token 0x1+0x37"
+    self.assertEqual(Y.signature(tick % ("Tzaeru", "Plant.TickLong")), "Exception ticking a thing in RimWorld.Plant.TickLong: System.NullReferenceException: Object reference.")
+    self.assertEqual(Y.signature(tick % ("Shen", "Plant.TickLong")), Y.signature(tick % ("Old Lumi", "Plant.TickLong")))
+    self.assertNotEqual(Y.signature(tick % ("Shen", "Plant.TickLong")), Y.signature(tick % ("Shen", "Pawn.Tick")))
 
 
 def t_a_tick_that_the_bridge_drives_is_the_mods(self):

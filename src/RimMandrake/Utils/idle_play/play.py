@@ -39,8 +39,14 @@ LONG_MS = (LONG_S - 100) * 1000     # the companion's own limit in the same call
 
 
 def signature(text):
-    """One message without its numbers and its ids, so that the same fault on another day is the same line."""
+    """One message without its numbers, its ids and the name of the thing that ticked, so that the same fault on another day is the same
+    line. A failed tick says nothing of its place, so the method where it failed stands in the line."""
     line = next((x for x in str(text).splitlines() if x.strip()), "").strip()
+    m = re.match(r"Exception ticking .+ \(at (?=\()", line)
+    if m:
+        line = "Exception ticking a thing (at " + line[m.end():]
+        at = re.search(r"^ +at ([\w.+`<>]+)", str(text), re.M)
+        line = "%s in %s: %s" % (line.partition(" (at ")[0], at.group(1) if at else "?", line.partition(")): ")[2] or line)
     line = re.sub(r"\b[0-9a-f]{8,}\b", "#", line)
     return re.sub(r"\d+(\.\d+)?", "#", line)[:220]
 

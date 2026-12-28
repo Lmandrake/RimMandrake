@@ -149,9 +149,15 @@ def touched(b, _seen={}):
     return _seen[k]
 
 
+def version(b):
+    """-> (1, 0, 5): the version of the About file as numbers; () when it has none."""
+    return tuple(int(x) for x in re.findall(r"\d+", b["version"] or ""))
+
+
 def one_copy(inv, when=touched):
     """-> {folder: build}: the one build of each folder when all mods play together: the shared run's copy of a shared folder; else the
-    newest of the folder's own run and main; else, for a folder that no run is named after, the newest of its carriers and main."""
+    newest of the folder's own run and main; else, for a folder that no run is named after, the newest of its carriers and main. The
+    version says which is newest, and the time only between equals: a new picture in main is no landing of the finished build."""
     carried = collections.defaultdict(list)
     for mod, r in inv["runs"].items():
         for f, b in r["folders"].items():
@@ -161,7 +167,7 @@ def one_copy(inv, when=touched):
         shared = [b for m, b in at if m == SHARED_RUN and f in SHARED]
         mine = [b for m, b in at if own_folder(m) == f] or [b for _m, b in at]
         pool = shared or mine + ([inv["main"][f]] if f in inv["main"] else [])
-        out[f] = pool[0] if len({b["tree"] for b in pool}) == 1 else max(pool, key=when)
+        out[f] = pool[0] if len({b["tree"] for b in pool}) == 1 else max(pool, key=lambda b: (version(b), when(b)))
     return out
 
 
