@@ -42,6 +42,26 @@ def cases(td: Path, origin: Path):
     check(young.exists() and "young_named" not in rows, "with no name set, nothing outside the roots is judged")
 
 
+def a_family_by_pattern(td: Path, origin: Path):
+    """One pattern names each lander clone, the next one too. Guardian, 2026-12-27: lander-g came an hour after lander-a to
+    lander-f were named one by one, and it held 15 GB that no name covered."""
+    disk = td / "disk3"
+    (disk / "scratch").mkdir(parents=True)
+    old = [clone(origin, disk / n) for n in ("lander-a", "lander-g", "lander-b-pass", ".reaping-4242-lander-c")]
+    young = clone(origin, disk / "lander-h")
+    for c in old:
+        age(c)
+    os.environ.update(SCRATCH_REAP_ROOTS=str(disk / "scratch"), SCRATCH_REAP_SCAN=str(disk),
+                      SCRATCH_REAP_CLONES=str(disk / "lander-?"))
+    rc, rows = run_reaper("--apply")
+    v = {k: r["verdict"] for k, r in rows.items()}
+    os.environ.pop("SCRATCH_REAP_CLONES")
+    check(rc == 0 and all(v.get(c.name) == "DELETED" and not c.exists() for c in (old[0], old[1], old[3])),
+          f"a pattern judges each clone of the family, and one renamed aside (rc={rc}, {v})")
+    check(v.get("lander-h") == "YOUNG" and young.exists(), f"the age rule holds for a clone a pattern finds ({v})")
+    check("lander-b-pass" not in v and old[2].exists(), f"a folder the pattern does not match is not judged ({v})")
+
+
 def own_unit_line(td: Path, origin: Path):
     """The list itself stands in the reaper's own drop-in, and the reaper reads the units for clones in use. Guardian's first
     real run (2026-12-27 6:22 AM PST) refused all six named clones: "90-stevedesktop.conf names 'runs/reclamation_hs'"."""
@@ -95,6 +115,7 @@ def main() -> int:
                           SCRATCH_REAP_PROTECTED=str(td / "protected"))
         R.Ctx.global_holds = lambda self: []
         cases(td, origin)
+        a_family_by_pattern(td, origin)
         own_unit_line(td, origin)
     print(f"{len(T.FAILS)} failed" + (": " + "; ".join(T.FAILS) if T.FAILS else " (ALL PASS)"))
     return 1 if T.FAILS else 0

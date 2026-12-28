@@ -17,12 +17,13 @@ pool floor also selects the reaper's largest-first order under pressure. On 2026
   put, and `~/hansolo` is the last mirror, so a commit is proved pushed against HanSolo's own `main`. A commit on another branch only is
   bundled to `D:` first. Every check stays (24 hours, borrowers, live processes, mentions). `~/rmbig/runs` is no root: `runs/clones` is
   the live pool. Evidence: 51 GB of such clones stood there when `~/rmbig` read 0 MB free on 2026-12-27.
-  The lander clones `~/rmbig/hansolo/lander-a` to `lander-f` are named in `SCRATCH_REAP_CLONES`, for their folder holds the live runs.
-  Evidence: they held 37 GB of history when `~/rmbig` fell to 8 GB free on 2026-12-27.
+  The lander clones are named in `SCRATCH_REAP_CLONES` by one pattern, `~/rmbig/hansolo/lander-?`, for their folder holds the live runs.
+  Evidence: `lander-g` came an hour after `lander-a` to `lander-f` were named one by one; the seven held 71 GB on 2026-12-28.
 ## Reaper and deadman checks
 
 - `SCRATCH_REAP_CLONES` names single clones that stand beside live work, in a folder that can be no root.
   Each is judged as any clone; one beside it that nobody named is not (`selftest_scratch_reap_named_clone.py`).
+  A last part with `*`, `?` or `[` names a family: each clone it matches when the reaper runs is judged so.
 - `ops_watch.py` reads the free room of `~/rmbig` in its one ssh to Guardian
   (`steve.work_disk_free_gb`) and tells the Conductor's log under 25 GB: the free room fell 5.7 GB an hour for 9 hours before
   2026-12-27 4:26 AM PST, and 20.9 GB in the worst hour. No number reads UNMEASURED, never 0 (`selftest_ops_watch.py`).

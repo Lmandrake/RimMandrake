@@ -218,9 +218,9 @@ def t_an_idle_hansolo_clone_expires():
           "an-idle-hansolo-clone-expires: proved against HanSolo's own main, with RimMandrake's mirror still first "
           "(51 GB stood on ~/rmbig when it read 0 MB free, 2026-12-27)", env)
     named = env.get("SCRATCH_REAP_CLONES", "").split(":")
-    check(all(f"%h/rmbig/hansolo/lander-{x}" in named for x in "abcdef"),
-          "an-idle-hansolo-clone-expires: each lander clone is named, for its folder holds the live runs and is no root "
-          "(lander-a to lander-f held 37 GB of history and ~/rmbig fell to 18.7 GB free, 2026-12-27)", named)
+    check("%h/rmbig/hansolo/lander-?" in named,
+          "an-idle-hansolo-clone-expires: one pattern names each lander clone, for its folder holds the live runs and is no "
+          "root (lander-a to lander-g held 71 GB and ~/rmbig fell to 18.7 GB free, 2026-12-28)", named)
     check(not any("%h/rmbig/runs/clones".startswith(r) or r.startswith("%h/rmbig/hansolo") for r in roots),
           "an-idle-hansolo-clone-expires: no root holds the live pool clones or the HanSolo runs", roots)
 

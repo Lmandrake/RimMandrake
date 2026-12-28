@@ -93,6 +93,7 @@ import contextlib
 import datetime as dt
 import errno
 import fcntl
+import fnmatch
 import glob
 import hashlib
 import json
@@ -205,7 +206,12 @@ def named_clones() -> list[Path]:
     what a killed run renamed aside there. Every other hold stands. Guardian 2026-12-27: ~/rmbig/cdr_old, 7.6 GB idle for 5 days."""
     out: list[Path] = []
     for c in env_paths("SCRATCH_REAP_CLONES", []):
-        out += [c, *(Path(x) for x in sorted(glob.glob(str(c.parent / (".reaping-*-" + glob.escape(c.name))))) if PIN.sub("", Path(x).name) == c.name)]
+        # A last part with * ? or [ names a family (`lander-?`): each clone it matches now, and the next one made.
+        family = glob.has_magic(c.name)
+        name, parent = c.name if family else glob.escape(c.name), glob.escape(str(c.parent))
+        aside = (Path(x) for x in sorted(glob.glob(f"{parent}/.reaping-*-{name}")))
+        out += [Path(x) for x in sorted(glob.glob(f"{parent}/{name}"))] if family else [c]
+        out += [a for a in aside if fnmatch.fnmatchcase(PIN.sub("", a.name), name)]
     return out
 
 
