@@ -12,6 +12,12 @@
    "changed": [
     "design/RimMandrake/standing_rulings.md"
    ]
+  },
+  {
+   "at": "2026-12-28T02:09:42Z",
+   "changed": [
+    "design/RimMandrake/standing_rulings.md"
+   ]
   }
  ],
  "statements": [
@@ -124,7 +130,7 @@
    }
   },
   {
-   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [BIOMES:147]",
+   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof is a lid raised on 3 m walls: a low sun shines in under its open side, its shade falls on the ground beside it, and a wall on the sun side gives the shade back; the heat follows the shade (his cards of 2026-12-27). A parasol shades its carrier at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [LIGHT:11-14] [LIGHT:22] [BIOMES:147]",
    "sources": {
     "RULINGS:75": {
      "file": "design/RimMandrake/standing_rulings.md",
@@ -135,7 +141,22 @@
     "RULINGS:78": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
-      "- Compute shade strictly from geometry: roofs and parasols cover at every sun angle; structures and rock cast shadows whose length grows as the sun drops; tree shade follows `design/RimMandrake/tree_shade_model_2026-10-19.md`."
+      "- Compute shade strictly from geometry. A roof is a lid raised on 3 m walls: a low sun slants in under its open side, and its shade falls on the ground beside it. A parasol covers its carrier at every sun angle. Structures and rock cast shadows whose length grows as the sun drops. One plant throws one shade, in its own shape. The shared part One Light computes it, and heat reads the same number: `/home/mandrake/hansolo/concepts/Light/DIGEST_SunAndPlants.md`."
+     ]
+    },
+    "LIGHT:11-14": {
+     "file": "/home/mandrake/hansolo/concepts/Light/ANSWERS.md",
+     "text": [
+      "**What should the sun do at a porch?** \"(2) of course, realistic. They can build a wall if they want shade in that map.\"",
+      "",
+      "- The low sun slants in under the open side of a roof, and the roof throws its shadow on the ground beside it. Heat follows the light: the shade is where the shadow falls. This replaces",
+      "  the earlier ruling that roofs and parasols cover at every sun angle."
+     ]
+    },
+    "LIGHT:22": {
+     "file": "/home/mandrake/hansolo/concepts/Light/ANSWERS.md",
+     "text": [
+      "**How tall is a wall?** A wall is 3 m. One scale for walls, roofs, pits and trees. The heat of a base is balanced again later, with the other numbers."
      ]
     },
     "BIOMES:147": {

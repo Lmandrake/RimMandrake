@@ -62,7 +62,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The first place for droid work is a spot on the ground: "Instead of a "work cloth" it should just be a "droid spot" that can be configured to work on droids in primitive conditions." Much better versions, such as repair bays, desks and benches, come later. (2026-12-24) [HISWORDS:3734]
 - Droids recharge; they do not eat. A fighting droid charges about once a day, and a protocol droid can go a month. Charging shows as sparks and small lightning, and a charging room as a soft pulsing glow. [DWORDS:64-66]
 - Droids get maintenance: oil baths and cleaning. Company and recreation are no longer needs of a sapient droid (his card of 2026-12-27). [DWORDS:67] [HISWORDS:4070]
-- People bring their broken droids to the clan's shop for repair. [DWORDS:101]
+- People bring their broken droids to the clan's shop for repair. [DWORDS:102]
 - The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:97]
 - Modules are loot. The clan can make them only at a grossly lower grade. [DWORDS:35]
 - The right to build other droids is the Free Droid Enclaves' to grant. [DWORDS:77]
@@ -77,7 +77,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A bolt does not give a colonist's control: a bolted droid has no Work tab, no draft and no right-click orders. A Jawa who carries the caller and stands within about 25 cells can only tell it to halt, to come, or to go to a post and work or guard there. [DROIDWORKSANSWERS:16-18] [DROIDWORKSANSWERS:47] [DROIDWORKSANSWERS:51]
 - Left alone, a bolted droid does its own built-in job, hauling and cleaning, nearest first and a little slowly, with no judgment and no gifts. A simple droid gains little from a bolt. [DROIDWORKSANSWERS:48]
 - A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]
-- Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:102]
+- Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:103]
 - Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
@@ -104,6 +104,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Who offers advice in the shop: "Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it's important to the colony." A Jawa can be wrong about how sure he is, and his record shows it. (2026-12-24) [HISWORDS:3783]
 - A badly done job in the shop can kill a droid (his card of 2026-12-24). [HISWORDS:3786]
 - What doctors and droid fixers do unasked: "Should be settings. Doctors and droid fixers can just start upgrading stuff themselves too. But certainly mending and cleaning" (2026-12-24). [HISWORDS:3785]
+- Droids give light: a small one is its own little light, a larger hauler may carry a very bright one for the workers near it, and the gonk follows a person with a light sometimes. "Having droids come and offer help in the dark to their owners sounds very on-brand to me" (his card of 2026-12-27). Not built. [LIGHTCARD:79-80]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
 
@@ -130,4 +131,5 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | WALKC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md` |
 | WALKD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md` |
 | CATHEDRAL | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |
+| LIGHTCARD | `/home/mandrake/hansolo/concepts/Light/QUESTIONS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

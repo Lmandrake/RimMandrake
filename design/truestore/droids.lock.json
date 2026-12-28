@@ -613,9 +613,9 @@
    }
   },
   {
-   "statement": "People bring their broken droids to the clan's shop for repair. [DWORDS:101]",
+   "statement": "People bring their broken droids to the clan's shop for repair. [DWORDS:102]",
    "sources": {
-    "DWORDS:101": {
+    "DWORDS:102": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- Triage sheet (`design/Jawa/proposals/sw_mod_concepts_triage.md`), on the repair shop: \"Gotta do this. And people bringing their broken droids for repair is so fun, there has to be a way to incorporate this somehow...\""
@@ -773,9 +773,9 @@
    }
   },
   {
-   "statement": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:102]",
+   "statement": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:103]",
    "sources": {
-    "DWORDS:102": {
+    "DWORDS:103": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-08-13 (`design/Jawa/worldbuilding/restraining_bolt_doctrine.md`): \"We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether it's on one of their droids or not. It's slavery to them.\""
@@ -1074,6 +1074,18 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_015qU9LAXP4344GQcaaT1kBy#3\", \"at\": \"2026-12-25T00:26:51Z\", \"kind\": \"card\", \"words\": \"Should be settings. Doctors and droid fixers can just start upgrading stuff themselves too. But certainly mending and cleaning\", \"subjects\": [\"droids\", \"the_game\"], \"about\": \"settings decide what doctors and droid fixers do unasked; mending always\", \"question\": \"THE DROID WORKSHOP, part 3 of 4. In the base game, doctors treat wounds without a click, but surgery needs your order. What may the droid shop do without asking you?\", \"options\": [[\"Clean and mend only (Recommended)\", \"Why: matches the base game. Cleaning and mending just happen; putting a part on or taking one off is an offer you accept. Switches let you allow more, for the shop or for one droid. Cost: a droid missing an arm waits for your click. My pick: no chores, and you decide what changes a droid.\"], [\"Nothing without a click\", \"Why: full control of every hour and every piece of steel. Cost: a lot of clicking. Ten droids in a sandy week could be about forty clicks (a guess).\"], [\"Everything clearly right\", \"Why: the fewest clicks. Missing parts go back on by themselves when a fitting one is in store. Cost: the shop decides which droid gets your one spare arm, and may empty the shelf.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Droids give light: a small one is its own little light, a larger hauler may carry a very bright one for the workers near it, and the gonk follows a person with a light sometimes. \"Having droids come and offer help in the dark to their owners sounds very on-brand to me\" (his card of 2026-12-27). Not built. [LIGHTCARD:79-80]",
+   "sources": {
+    "LIGHTCARD:79-80": {
+     "file": "/home/mandrake/hansolo/concepts/Light/QUESTIONS.md",
+     "text": [
+      "\"There should be light-emitting headlamps, worn belt lamps that swing, tossable lights that stay for awhile and need recharging... let's get creative here. Anything that's actually available today should certainly already be available in the future. And droids can obviously be their own little light sources... with larger haulers possibly carrying some impressively bright light sources to facilitate other workers. (possibly another use for the sad little Gonk droid... it follows you around with a light sometimes). Having droids come and offer help in the dark to their owners sounds very on-brand to me.\"",
+      "- Headlamps, swinging belt lamps, thrown lights that last a while and are recharged. Droids give light: a small one its own, a big hauler a floodlight for the workers near it, a gonk that follows its owner with a lamp. A droid comes to its owner in the dark and offers its light."
      ]
     }
    }

@@ -79,7 +79,8 @@ casters. That makes this pass an upgrade, not a new system.
 
 ### 1.3 What Direct Sun's "covered" test reads under the ruled model (DS3)
 
-Covered at every sun angle: any roof (built, a tent, overhead rock) and a parasol on its carrier. Cast
+Covered at every sun angle: a parasol on its carrier. A roof is a lid raised on 3 m walls, so a low sun slants in under
+its open side and its shade falls beside it (the user's card, 2026-12-27: `/home/mandrake/hansolo/concepts/Light/ANSWERS.md`). Cast
 shade: structures, rock and big plants, down-sun, with length height / tan E. Enclosed rooms are never
 exposed. Shade gear is only parasols and tents (`RM_ShadeTent` is a 3×3 roof structure). The Greentide's
 living greatbole (`RM_GreatboleHeartwood`, placed by `RM_LivingBoleBiomeExtension`, radius 4–6) is

@@ -149,7 +149,8 @@ Ruled by the owner on 2026-10-19 (§8 has his words). **Nothing in it is built**
   55 is one planet number (a setting). There is no per-biome `heatOffsetC`, floor or scaling switch.
   A low sun is less intense and a high sun is much more intense, by the sine alone.
 - **DS3. Shade is geometry.**
-  - A roofed cell is covered at every E. Any roof counts: a tent, a building, overhead rock. The
+  - A roof is a lid raised on 3 m walls: a low sun slants in under its open side, and its shade falls beside it (the
+    user's card, 2026-12-27: `/home/mandrake/hansolo/concepts/Light/ANSWERS.md`). Any roof counts: a tent, a building, overhead rock. The
     old "only a thick roof counts under a low sun" rule goes.
   - A parasol covers its carrier at every E. The owner kept parasols in the Long Shade, whose sun is
     about 14°.
