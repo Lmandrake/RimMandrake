@@ -5,13 +5,13 @@ Line: `RIMMANDRAKE_FEED_THE_IDLE_PAINTERS_FROM_THE_BUILDERS_ART`, written 2026-1
 
 Code: `src/RimMandrake/Utils/artpipe/builder_wishes.py` (the lists, the drawing jobs, the judging, the letters) and
 `src/RimMandrake/Utils/artpipe/idle_fill.py` (its builders step only). Tests:
-`src/RimMandrake/Utils/artpipe/selftest_builder_wishes.py`, each check one promise by name, and one case in
+`src/RimMandrake/Utils/artpipe/selftest_builder_wishes.py`, each `t_` function one promise by name, and one case in
 `selftest_idle_fill.py`. No test asks a live model or draws.
 
 ## ACCEPTS
 
 - `<HanSolo>/runs/<run>/outbox/art_wanted.json`: one list of wishes, most seen first. The head of `builder_wishes.py` holds
-  the fields. `builder_wishes.py check FILE` names each fault of form (a-fault-of-form-is-named).
+  the fields.
 - The queue folder of the art pipeline (`ARTPIPE_STATE_DIR`). Each job is filed through `fill_queue.py`.
 
 ## PROMISES of the feeder
@@ -19,22 +19,27 @@ Code: `src/RimMandrake/Utils/artpipe/builder_wishes.py` (the lists, the drawing 
 - **an-empty-queue-takes-a-builders-wish.** A tick with an empty queue and no owed picture of its own files the open wishes.
 - **the-feeders-own-lists-come-first.** A tick that filed from its own lists does not read the builders' lists.
 - **the-cap-counts-drawings.** A tick files no more drawings than the cap leaves; each facing is one drawing.
-- **each-run's-first-wish-goes-before-any-second.** No run's long list keeps another run waiting.
+- **the-first-wish-of-each-run-goes-before-any-second.** No run's long list keeps another run waiting.
 - **a-wish-is-filed-once.** A wish that the queue holds in any state is not filed by a later tick.
 - **no-open-wish-says-so.** With none, the status says how many lists were read and that no wish is open.
 - **a-list-without-its-json-is-named.** A run with only `art_wanted.md` stands by name in the status.
 - **a-broken-list-stops-no-other.** A list or wish that cannot be read is named, and the others are filed.
-- A builders step that fails makes the tick SUBMIT_FAILED, never NOTHING_OWED.
+- **a-fault-of-form-is-named.** `builder_wishes.py check FILE` gives each fault with its repair.
 - **a-change-keeps-the-picture-it-changes.** A wish with `change_of` is drawn from that picture, in its own shape, as
   large as its cells need.
+
+A builders step that fails makes the tick SUBMIT_FAILED, never NOTHING_OWED (tested in `selftest_idle_fill.py`).
 
 ## PROMISES of deliver
 
 - **no-judge-is-no-verdict.** A picture that no judge answered for stays unjudged; the next call asks again.
-- **a-refused-drawing-is-asked-for-again-with-the-judges-words**, at most `testing.art_eval.regen_rounds_before_escalate`
-  drawings; **after-the-last-round-the-letter-says-refused.** **a-drawing-that-failed-is-asked-for-again** in the same way.
-- **a-letter-waits-for-the-run's-last-drawing.** A run gets **one-letter-for-each-run** when none of its drawings is still out.
-- **a-picture-is-delivered-once.** The letter's page is written after the pictures, so a page means that all is there.
+- **a-refused-drawing-is-asked-for-again-with-the-words-of-the-judge.** At most `testing.art_eval.regen_rounds_before_escalate`
+  drawings of one wish.
+- **after-the-last-round-the-letter-says-refused.** With the last reason, and no picture.
+- **a-drawing-that-failed-is-asked-for-again.** It counts as one round.
+- **a-letter-waits-for-the-last-drawing-of-the-run.** Until then the verdicts are kept.
+- **a-run-gets-one-letter.** One page and one folder, with each file's size, facing and place.
+- **a-picture-is-delivered-once.** The page is written after the pictures, so a page means that all is there.
 
 ## LIMITS
 

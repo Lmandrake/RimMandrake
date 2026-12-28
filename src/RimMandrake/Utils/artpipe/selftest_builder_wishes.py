@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """selftest_builder_wishes.py: the painters stood idle from midnight to 11 AM on 2026-12-28 while 37 builder lists waited.
 
-Page: design/specs/2026-12-28-builder-wishes/boundary.md; each check names its promise. A temporary HanSolo folder and a
+Page: design/specs/2026-12-28-builder-wishes/boundary.md; each `t_` function is one promise by name. A temporary HanSolo folder and a
 temporary art queue; the real fill_queue.py files into it; no model is asked and no live queue is touched.
 
     python3 src/RimMandrake/Utils/artpipe/selftest_builder_wishes.py
@@ -29,6 +29,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 TANK = {"id": "water_tank", "thing": "the town's water tank", "kind": "building", "cells": 2,
         "draw": "a tall riveted water tank on three legs, with a brass tap low on its front"}
 RUN = "Inhabited-20261223T203450Z"
+ROOM = None         # the temporary folder of this call of main()
 
 
 def world(tmp: Path, wishes=None, run=RUN):
@@ -77,136 +78,205 @@ def finish(st: Path, ids=None, colour=(120, 90, 60, 255)):
         p.rename(st / "done" / p.name)
 
 
-def feeder_cases() -> None:
-    with tempfile.TemporaryDirectory() as t:
-        _, st = world(Path(t), [TANK])
-        r = tick(st)
-        check("an-empty-queue-takes-a-builders-wish", pending(st) == ["wish_inhabited_water_tank"] and r["action"] == "FED"
-              and r["filed"] == 1, f"{pending(st)} {r}")
-        job = json.loads((st / "pending" / "wish_inhabited_water_tank.json").read_text()) if pending(st) else {}
-        check("the job carries the wish's words and its size in cells", TANK["draw"] in job.get("prompt", "")
-              and job.get("canvas") == {"width": 256, "height": 256} and job.get("drawsize") == 2, str(job)[:400])
-        finish(st)
-        r = tick(st)
-        check("a-wish-is-filed-once", pending(st) == [] and r["action"] == "NOTHING_OWED", f"{pending(st)} {r}")
-    with tempfile.TemporaryDirectory() as t:
-        _, st = world(Path(t), [])
-        r = tick(st)
-        check("no-open-wish-says-so", r["action"] == "NOTHING_OWED" and r.get("builders", {}).get("owed") == 0
-              and "no open wish" in r["builders"].get("says", ""), str(r))
-    with tempfile.TemporaryDirectory() as t:
-        _, st = world(Path(t), None)
-        r = tick(st)
-        check("a-list-without-its-json-is-named", r.get("builders", {}).get("without_json") == [RUN], str(r))
-    with tempfile.TemporaryDirectory() as t:
-        _, st = world(Path(t), [TANK])
-        r = tick(st, owed=2)
-        check("the-feeders-own-lists-come-first", pending(st) == [] and r["action"] == "FED", f"{pending(st)} {r}")
-    with tempfile.TemporaryDirectory() as t:
-        world(Path(t), "[{", run="Broken-20261201T000000Z")
-        _, st = world(Path(t), [TANK, {"id": "bell", "thing": "bell"}])
-        r = tick(st)
-        broken = " ".join(r.get("builders", {}).get("broken", []))
-        check("a-broken-list-stops-no-other", pending(st) == ["wish_inhabited_water_tank"] and "Broken-2026" in broken
-              and "bell" in broken and "draw" in broken, f"{pending(st)} {r}")
+def queue(wishes, run=RUN):
+    """-> (HanSolo folder, queue folder) in a new temporary folder that main() removes."""
+    return world(Path(tempfile.mkdtemp(dir=ROOM)), wishes, run)
 
 
-def row_cases() -> None:
+OK = lambda sheet, text: {"verdict": "PASS", "why": "reads as a tank", "fix": "", "judge": "gemini"}  # noqa: E731
+NO = lambda sheet, text: {"verdict": "REDO", "why": "it floats", "fix": "the three legs stand on one level", "judge": "gemini"}  # noqa: E731
+
+
+def t_an_empty_queue_takes_a_builders_wish():
+    _, st = queue([TANK])
+    r = tick(st)
+    check("the tick files the wish", pending(st) == ["wish_inhabited_water_tank"] and r["action"] == "FED" and r["filed"] == 1,
+          f"{pending(st)} {r}")
+    job = json.loads((st / "pending" / "wish_inhabited_water_tank.json").read_text()) if pending(st) else {}
+    check("the job carries the wish's words and its size in cells", TANK["draw"] in job.get("prompt", "")
+          and job.get("canvas") == {"width": 256, "height": 256} and job.get("drawsize") == 2, str(job)[:400])
+
+
+def t_a_wish_is_filed_once():
+    _, st = queue([TANK])
+    tick(st)
+    finish(st)
+    r = tick(st)
+    check("a drawn wish is not filed again", pending(st) == [] and r["action"] == "NOTHING_OWED", f"{pending(st)} {r}")
+
+
+def t_no_open_wish_says_so():
+    _, st = queue([])
+    r = tick(st)
+    check("the status says that no wish is open", r["action"] == "NOTHING_OWED" and r.get("builders", {}).get("owed") == 0
+          and "no open wish" in r["builders"].get("says", ""), str(r))
+
+
+def t_a_list_without_its_json_is_named():
+    _, st = queue(None)
+    r = tick(st)
+    check("the run stands by name", r.get("builders", {}).get("without_json") == [RUN], str(r))
+
+
+def t_the_feeders_own_lists_come_first():
+    _, st = queue([TANK])
+    r = tick(st, owed=2)
+    check("the builders' lists are not read", pending(st) == [] and r["action"] == "FED" and "builders" not in r, f"{pending(st)} {r}")
+
+
+def t_a_broken_list_stops_no_other():
+    hs, st = queue([TANK, {"id": "bell", "thing": "bell"}])
+    world(hs.parent, "[{", run="Broken-20261201T000000Z")
+    r = tick(st)
+    broken = " ".join(r.get("builders", {}).get("broken", []))
+    check("the good wish is filed and both faults are named", pending(st) == ["wish_inhabited_water_tank"] and "Broken-2026" in broken
+          and "bell" in broken and "draw" in broken, f"{pending(st)} {r}")
+
+
+def t_the_cap_counts_drawings():
     import builder_wishes as B
-    with tempfile.TemporaryDirectory() as t:
-        _, st = world(Path(t), [dict(TANK, id=f"w{i}", facings=["south", "east", "north"]) for i in range(5)])
-        r = B.feed(st, 7, False)
-        check("the-cap-counts-drawings", len(pending(st)) == 6 and r["filed"] == 6 and r["owed"] == 9, f"{pending(st)} {r}")
-    with tempfile.TemporaryDirectory() as t:
-        world(Path(t), [dict(TANK, id="a1"), dict(TANK, id="a2")], run="Abyss-1")
-        _, st = world(Path(t), [dict(TANK, id="b1")], run="Bazaar-1")
-        B.feed(st, 2, False)
-        check("each-run's-first-wish-goes-before-any-second", pending(st) == ["wish_abyss_a1", "wish_bazaar_b1"], str(pending(st)))
-    with tempfile.TemporaryDirectory() as t:
-        from PIL import Image
-        hs, st = world(Path(t))
-        pics = hs / "runs" / RUN / "mod"
-        pics.mkdir()
-        for f in ("south", "east"):
-            Image.new("RGBA", (512, 512), (90, 90, 90, 255)).save(pics / f"bird_{f}.png")
-        Image.new("RGBA", (256, 128), (90, 90, 90, 255)).save(pics / "tree.png")
-        world(Path(t), [{"id": "bird", "thing": "bird", "kind": "animal", "facings": ["south", "east"], "draw": "the breast is bone white",
-                         "change_of": "mod/bird_{facing}.png"},
-                        {"id": "gone", "thing": "x", "draw": "y", "change_of": "mod/none.png"},
-                        {"id": "tree", "thing": "tree", "cells": 6, "draw": "sharper", "change_of": "mod/tree.png"},
-                        {"id": "ground", "thing": "ash", "kind": "ground", "draw": "grey ash"}])
-        r = B.feed(st, 9, False)
-        jobs = {p: json.loads((st / "pending" / f"{p}.json").read_text()) for p in pending(st)}
-        check("a-change-keeps-the-picture-it-changes", set(jobs) == {"wish_inhabited_bird_south", "wish_inhabited_bird_east",
-              "wish_inhabited_tree", "wish_inhabited_ground"} and jobs["wish_inhabited_bird_south"]["reference"]
-              and jobs["wish_inhabited_bird_south"]["canvas"]["width"] == 512, str(sorted(jobs)) + str(r))
-        c = jobs.get("wish_inhabited_tree", {}).get("canvas", {})
-        check("a small picture of a large thing is drawn as large as its cells need, in its own shape", (c.get("width"), c.get("height")) == (1024, 512), str(c))
-        check("a change of a missing picture is named as broken", any("gone" in b and "none.png" in b for b in r["broken"]), str(r))
-        g = jobs.get("wish_inhabited_ground", {})
-        check("a ground is opaque and tiles", g.get("background") == "opaque" and "seamless" in g.get("prompt", ""), str(g)[:300])
+    _, st = queue([dict(TANK, id=f"w{i}", facings=["south", "east", "north"]) for i in range(5)])
+    r = B.feed(st, 7, False)
+    check("two wishes of three facings fit in seven", len(pending(st)) == 6 and r["filed"] == 6 and r["owed"] == 9, f"{pending(st)} {r}")
+
+
+def t_the_first_wish_of_each_run_goes_before_any_second():
+    import builder_wishes as B
+    hs, st = queue([dict(TANK, id="a1"), dict(TANK, id="a2")], run="Abyss-1")
+    world(hs.parent, [dict(TANK, id="b1")], run="Bazaar-1")
+    B.feed(st, 2, False)
+    check("one of each run", pending(st) == ["wish_abyss_a1", "wish_bazaar_b1"], str(pending(st)))
+
+
+def t_a_change_keeps_the_picture_it_changes():
+    import builder_wishes as B
+    from PIL import Image
+    hs, st = queue(None)
+    pics = hs / "runs" / RUN / "mod"
+    pics.mkdir()
+    for f in ("south", "east"):
+        Image.new("RGBA", (512, 512), (90, 90, 90, 255)).save(pics / f"bird_{f}.png")
+    Image.new("RGBA", (256, 128), (90, 90, 90, 255)).save(pics / "tree.png")
+    world(hs.parent, [{"id": "bird", "thing": "bird", "kind": "animal", "facings": ["south", "east"], "draw": "the breast is bone white",
+                       "change_of": "mod/bird_{facing}.png"},
+                      {"id": "gone", "thing": "x", "draw": "y", "change_of": "mod/none.png"},
+                      {"id": "tree", "thing": "tree", "cells": 6, "draw": "sharper", "change_of": "mod/tree.png"},
+                      {"id": "ground", "thing": "ash", "kind": "ground", "draw": "grey ash"}])
+    r = B.feed(st, 9, False)
+    jobs = {p: json.loads((st / "pending" / f"{p}.json").read_text()) for p in pending(st)}
+    bird, tree, ground = (jobs.get("wish_inhabited_" + n, {}) for n in ("bird_south", "tree", "ground"))
+    check("each facing has its own picture as reference, at its own size", len(jobs) == 4 and bird.get("reference")
+          and bird["canvas"]["width"] == 512, str(sorted(jobs)) + str(r))
+    check("a small picture of a large thing is drawn as large as its cells need", tree.get("canvas") == {"width": 1024, "height": 512},
+          str(tree.get("canvas")))
+    check("a change of a missing picture is named as broken", any("gone" in b and "none.png" in b for b in r["broken"]), str(r))
+    check("a ground is opaque and tiles", ground.get("background") == "opaque" and "seamless" in ground.get("prompt", ""), str(ground)[:300])
+
+
+def t_a_fault_of_form_is_named():
+    import builder_wishes as B
     for name, bad in (("id", dict(TANK, id="Bad Id")), ("round in the id", dict(TANK, id="tank_r2")), ("facing", dict(TANK, facings=["up"])),
                       ("kind", dict(TANK, kind="poster")), ("cells", dict(TANK, cells="big")), ("unknown field", dict(TANK, colour="red")),
                       ("no cells", {k: v for k, v in TANK.items() if k != "cells"})):
-        check(f"a-fault-of-form-is-named: {name}", len(B.faults(bad, Path("."))) == 1, str(B.faults(bad, Path("."))))
+        check(f"one fault: {name}", len(B.faults(bad, Path("."))) == 1, str(B.faults(bad, Path("."))))
     check("a good wish has no fault", B.faults(TANK, Path(".")) == [], str(B.faults(TANK, Path("."))))
 
 
-def judge_cases() -> None:
+def t_a_letter_waits_for_the_last_drawing_of_the_run():
     import builder_wishes as B
-    ok = lambda sheet, text: {"verdict": "PASS", "why": "reads as a tank", "fix": "", "judge": "gemini"}
-    no = lambda sheet, text: {"verdict": "REDO", "why": "it floats", "fix": "the three legs stand on one level", "judge": "gemini"}
+    hs, st = queue([TANK, dict(TANK, id="bell")])
+    B.feed(st, 9, False)
+    finish(st, ["wish_inhabited_water_tank"])
+    r = B.deliver(st, OK)
+    check("judged, and no letter yet", list((hs / "runs" / RUN / "inbox").iterdir()) == [] and r["passed"] == 1, str(r))
+
+
+def t_no_judge_is_no_verdict():
+    import builder_wishes as B
 
     def silent(sheet, text):
         raise RuntimeError("NOT JUDGED: no room")
-    with tempfile.TemporaryDirectory() as t:
-        hs, st = world(Path(t), [TANK, dict(TANK, id="bell", facings=["south", "east"])])
-        inbox = hs / "runs" / RUN / "inbox"
-        B.feed(st, 9, False)
-        finish(st, ["wish_inhabited_water_tank"])
-        r = B.deliver(st, ok)
-        check("a-letter-waits-for-the-run's-last-drawing", list(inbox.iterdir()) == [] and r["passed"] == 1, str(r))
+    hs, st = queue([TANK])
+    B.feed(st, 9, False)
+    finish(st)
+    r = B.deliver(st, silent)
+    check("no letter, and the picture is named", list((hs / "runs" / RUN / "inbox").iterdir()) == []
+          and r["unjudged"] == ["wish_inhabited_water_tank"], str(r))
+    check("the next call asks again", B.deliver(st, OK)["passed"] == 1)
+
+
+def t_a_run_gets_one_letter():
+    import builder_wishes as B
+    hs, st = queue([TANK, dict(TANK, id="bell", facings=["south", "east"])])
+    inbox = hs / "runs" / RUN / "inbox"
+    B.feed(st, 9, False)
+    finish(st)
+    r = B.deliver(st, OK)
+    letters, boxes = list(inbox.glob("*.md")), [p for p in inbox.iterdir() if p.is_dir()]
+    check("one page and one folder", len(letters) == 1 and len(boxes) == 1 and r["letters"] == [str(letters[0])], str(r))
+    text = letters[0].read_text() if letters else ""
+    files = sorted(p.name for p in boxes[0].glob("*.png")) if boxes else []
+    check("the letter names each file, its size and its facings", files == ["bell_east.png", "bell_south.png", "water_tank.png"]
+          and all(f in text for f in files) and "256 x 256" in text, f"{files} {text}")
+
+
+def t_a_picture_is_delivered_once():
+    import builder_wishes as B
+    hs, st = queue([TANK])
+    B.feed(st, 9, False)
+    finish(st)
+    B.deliver(st, OK)
+    r = B.deliver(st, OK)
+    check("no second letter", r["letters"] == [] and len(list((hs / "runs" / RUN / "inbox").glob("*.md"))) == 1, str(r))
+
+
+def t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge():
+    import builder_wishes as B
+    _, st = queue([TANK])
+    B.feed(st, 9, False)
+    finish(st)
+    r = B.deliver(st, NO)
+    job = json.loads((st / "pending" / "wish_inhabited_water_tank_r2.json").read_text()) if pending(st) else {}
+    check("the second drawing carries them", "the three legs stand on one level" in job.get("prompt", ""), f"{pending(st)} {r}")
+    check("feed does not file a wish again that is in a later round", B.feed(st, 9, False)["filed"] == 0)
+
+
+def t_after_the_last_round_the_letter_says_refused():
+    import builder_wishes as B
+    hs, st = queue([TANK])
+    inbox = hs / "runs" / RUN / "inbox"
+    B.feed(st, 9, False)
+    for _ in range(B.rounds()):
         finish(st)
-        r = B.deliver(st, silent)
-        check("no-judge-is-no-verdict", list(inbox.iterdir()) == [] and r["unjudged"] == ["wish_inhabited_bell"], str(r))
-        r = B.deliver(st, ok)
-        letters, boxes = list(inbox.glob("*.md")), [p for p in inbox.iterdir() if p.is_dir()]
-        check("one-letter-for-each-run", len(letters) == 1 and len(boxes) == 1 and r["letters"] == [str(letters[0])], str(r))
-        text = letters[0].read_text() if letters else ""
-        files = sorted(p.name for p in boxes[0].glob("*.png")) if boxes else []
-        check("the letter names each file, its size and its facings", files == ["bell_east.png", "bell_south.png", "water_tank.png"]
-              and all(f in text for f in files) and "256 x 256" in text, f"{files} {text}")
-        r = B.deliver(st, ok)
-        check("a-picture-is-delivered-once", r["letters"] == [] and len(list(inbox.glob("*.md"))) == 1, str(r))
-    with tempfile.TemporaryDirectory() as t:
-        hs, st = world(Path(t), [TANK])
-        inbox = hs / "runs" / RUN / "inbox"
-        B.feed(st, 9, False)
-        for n in range(1, B.rounds() + 1):
-            finish(st)
-            r = B.deliver(st, no)
-            if n == 1:
-                job = json.loads((st / "pending" / "wish_inhabited_water_tank_r2.json").read_text()) if pending(st) else {}
-                check("a-refused-drawing-is-asked-for-again-with-the-judges-words", "the three legs stand on one level"
-                      in job.get("prompt", ""), f"{pending(st)} {r}")
-                check("feed does not file a wish again that is in a later round", B.feed(st, 9, False)["filed"] == 0)
-        text = "".join(p.read_text() for p in inbox.glob("*.md"))
-        check("after-the-last-round-the-letter-says-refused", pending(st) == [] and "it floats" in text and "water_tank" in text
-              and not list(inbox.glob("*/*.png")), f"{pending(st)} {text}")
-    with tempfile.TemporaryDirectory() as t:
-        hs, st = world(Path(t), [TANK])
-        B.feed(st, 9, False)
-        p = st / "pending" / "wish_inhabited_water_tank.json"
-        p.rename(st / "failed" / p.name)
-        (st / "failed" / "wish_inhabited_water_tank.manifest.json").write_text(json.dumps({"note": "refused by the service"}))
-        r = B.deliver(st, ok)
-        check("a-drawing-that-failed-is-asked-for-again", pending(st) == ["wish_inhabited_water_tank_r2"], f"{pending(st)} {r}")
+        B.deliver(st, NO)
+    text = "".join(p.read_text() for p in inbox.glob("*.md"))
+    check("the letter gives the reason and no picture", pending(st) == [] and "it floats" in text and "water_tank" in text
+          and not list(inbox.glob("*/*.png")), f"{pending(st)} {text}")
+
+
+def t_a_drawing_that_failed_is_asked_for_again():
+    import builder_wishes as B
+    _, st = queue([TANK])
+    B.feed(st, 9, False)
+    p = st / "pending" / "wish_inhabited_water_tank.json"
+    p.rename(st / "failed" / p.name)
+    (st / "failed" / "wish_inhabited_water_tank.manifest.json").write_text(json.dumps({"note": "refused by the service"}))
+    r = B.deliver(st, OK)
+    check("the second round is filed", pending(st) == ["wish_inhabited_water_tank_r2"], f"{pending(st)} {r}")
 
 
 def main() -> int:
-    feeder_cases()
-    row_cases()
-    judge_cases()
+    global ROOM
+    with tempfile.TemporaryDirectory() as ROOM:
+        for t in (t_an_empty_queue_takes_a_builders_wish, t_a_wish_is_filed_once, t_no_open_wish_says_so,
+                  t_a_list_without_its_json_is_named, t_the_feeders_own_lists_come_first, t_a_broken_list_stops_no_other,
+                  t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,
+                  t_a_change_keeps_the_picture_it_changes, t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
+                  t_no_judge_is_no_verdict, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
+                  t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge, t_after_the_last_round_the_letter_says_refused,
+                  t_a_drawing_that_failed_is_asked_for_again):
+            print(t.__name__)
+            t()
     print(f"\n{'FAILED ' + str(len(FAILS)) if FAILS else 'ALL PASS'}")
     return 1 if FAILS else 0
 

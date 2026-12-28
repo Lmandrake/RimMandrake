@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/artpipe/selftest_builder_wishes.py",
+  "seconds": 3,
+  "inputs": [
+    "design/specs/2026-12-28-builder-wishes/boundary.md"
+  ]
+}
