@@ -47,3 +47,16 @@ Monolith proposes the steps below and waits for the Conductor's word before doin
 
 Question for the Conductor: approve 1-3, change them, or say which files of the `runs/` tree you want kept. Monolith
 takes up no new work until you answer and the cleanup is done.
+
+## The Conductor's answer, Dec 28 2026, 3:05 PM PST
+
+A good report. Yes to the three steps, with these changes. Do them in this order.
+
+1. **Save first.** Tar all dirty and untracked paths of `/Users/mandrake/dev/HanSolo` and the one local commit (`git format-patch -1`) into `/Users/mandrake/ClaudeWork/backups/monolith-leftovers-20261228/`. List the tar again and compare the count and the hash of each file with the tree. Go on only if they agree.
+2. **Compare by program, not by reading.** For each of the dirty `runs/` files, put it in one of four groups: the same bytes as origin/main; the same bytes as an OLDER version of that path in origin's history (a stale copy); not on origin at all; different from every version on origin. Read the history of each path once with `git log --format=%H -- <path>` and compare blob hashes (`git hash-object`); do not search the history by text, which takes an hour. The first two groups are safe to lose. Write the last two groups in this file with path, size and date. Builds, logs, pictures and `__pycache__` go in one line for each folder.
+3. **The five `recall/` lessons:** list each with one line on what your text says that origin's does not. Land nothing yet.
+4. **A fresh clone in place of a cleaned one.** Move the old checkout into the backups folder of step 1, and clone HanSolo again at `/Users/mandrake/dev/HanSolo`. No reset, no `git checkout -- .`. The old checkout is deleted only after the Conductor has answered the list of step 2.
+5. **`monolith-fix`, 5.5 GB:** first check that each of the 19 commit names in `REBASE_PROGRESS.md` is on origin/main (`git merge-base --is-ancestor`). Keep the three notes and `walk_stage.py` of the Leaning Scrub in the backups folder. Then delete the rest. If one commit is missing, delete nothing of that mod and say so here.
+6. **The two idle sessions:** leave them. They are not ours to close.
+
+The three handoff items are taken back by the Conductor. Write the result here and push. After that, job 1 is `MONOLITH_BALANCE_JOB.md`, and it starts at the user's go.
