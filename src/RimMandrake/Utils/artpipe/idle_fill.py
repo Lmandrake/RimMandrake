@@ -20,11 +20,15 @@ One tick:
      audit never walks them, so the queue once stood empty for a day on NOTHING_OWED while 380 such sets were owed.
   4. `donor_regen_jobs.py submit --jobs <list> --cap <cap>`. Already-filed ids, the 429 back-off and the failed-pool
      requeue are submit's.
-  5. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / OWED_UNDESCRIBED / BUILD_FAILED /
+  5. when both lists filed nothing: builder_wishes.py feed, the pictures that the HanSolo builders wish for
+     (outbox/art_wanted.json of each run). The painters stood idle for eleven hours on 2026-12-28 while 37 such lists
+     waited. The unit runs `builder_wishes.py deliver` before each tick: it judges what is drawn and sends the letters.
+  6. <state>/status/idle_fill.json records depth, action (BUSY / FED / NOTHING_OWED / OWED_UNDESCRIBED / BUILD_FAILED /
      LOCKED), the counts filed and the list used, so a briefing can tell "nothing owed" from "owed but nobody fed it".
      Other actions: BACKOFF_429 (submit saw 429s), SUBMIT_FAILED, and a failed rebuild is not retried for
-     BUILD_BACKOFF_H hours. NOTHING_OWED means both sources are empty; OWED_UNDESCRIBED means what is left is people
-     art that no driver can draw yet (the record's people.uncovered names it by folder).
+     BUILD_BACKOFF_H hours. NOTHING_OWED means all three sources are empty; OWED_UNDESCRIBED means what is left is people
+     art that no driver can draw yet (the record's people.uncovered names it by folder). `builders` in the record says
+     what the builders' lists hold, and names a list that is broken or has no json.
 
 Run by the user timer rm-artpipe-idle-fill.timer (src/RimMandrake/Utils/systemd/). It never judges art and never
 installs it: Opus/GPT judging (art_eval) and installs stay where they were.
@@ -147,9 +151,17 @@ def real_people(root: Path):
     return people
 
 
+def real_builders(root: Path):
+    def builders(cap: int, dry: bool) -> dict:
+        import builder_wishes
+        return builder_wishes.feed(root, cap, dry)
+    return builders
+
+
 def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, build=None, submit=None,
-         people=None) -> dict:
+         people=None, builders=None) -> dict:
     state_dir.require(root)                          # SystemExit: wrong machine / unset, never "empty queue"
+    builders = builders or real_builders(root)
     people = people or real_people(root)
     build = build or real_build(root)
     submit = submit or real_submit(root)
@@ -188,8 +200,15 @@ def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, buil
         except Exception as e:                       # noqa: BLE001 — a hung/crashed submit still leaves a status
             rec["submit_error"] = f"{type(e).__name__}: {e}"
             return _finish(root, rec, "SUBMIT_FAILED", dry)
-    fed_people = rec.get("people") or {}
-    rec["filed"] = int(res.get("filed") or 0) + int(fed_people.get("filed") or 0)
+        fed_people = rec.get("people") or {}
+        rec["filed"] = int(res.get("filed") or 0) + int(fed_people.get("filed") or 0)
+        now = depth(root)
+        if not rec["filed"] and now < low_water:
+            try:
+                rec["builders"] = builders(cap - now, dry)
+                rec["filed"] = int(rec["builders"].get("filed") or 0)
+            except Exception as e:                   # noqa: BLE001 — said in the record, never read as "no wish"
+                rec["builders_error"] = f"{type(e).__name__}: {e}"
     rec["submit_rc"] = res.get("rc")
     rec["depth_after"] = depth(root)
     tail = res.get("tail") or []
@@ -199,7 +218,8 @@ def tick(root: Path, low_water: int, cap: int, max_age_h: float, dry: bool, buil
         action = "FED"
     elif any("backing off" in ln for ln in tail):
         action = "BACKOFF_429"
-    elif res.get("rc") or fed_people.get("rc") or "people_error" in rec:
+    elif res.get("rc") or fed_people.get("rc") or "people_error" in rec or "builders_error" in rec or (
+            rec.get("builders") or {}).get("rc"):
         action = "SUBMIT_FAILED"
     elif fed_people.get("undescribed"):
         action = "OWED_UNDESCRIBED"

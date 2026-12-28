@@ -66,6 +66,7 @@ def no_people(cap, dry):
 def main() -> int:
     import idle_fill as IF
     IF.real_people = lambda root: no_people        # the cases above the people-and-gear block test the other source
+    IF.real_builders = lambda root: no_people      # the builders' lists: selftest_builder_wishes.py
 
     with tempfile.TemporaryDirectory() as t:
         st = state(Path(t), pending=0)
@@ -214,6 +215,16 @@ def main() -> int:
         r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f5.build, submit=f5.submit, people=broken)
         check("a crashed people feed does not stop the other source and is not NOTHING_OWED",
               len(f5.submitted) == 1 and r["action"] == "SUBMIT_FAILED" and "people_error" in r, str(r))
+
+    # a builders' list that cannot be read is a failure, not "no wish"
+    with tempfile.TemporaryDirectory() as t:
+        st, f = state(Path(t)), Fake(filed=0)
+
+        def lost(cap, dry):
+            raise RuntimeError("no HanSolo runs")
+        r = IF.tick(st, low_water=3, cap=40, max_age_h=20, dry=False, build=f.build, submit=f.submit, builders=lost)
+        check("builders' lists that cannot be read are not NOTHING_OWED", r["action"] == "SUBMIT_FAILED"
+              and "no HanSolo runs" in r.get("builders_error", ""), str(r))
 
     # the parsed count of the real submit's summary line (the tick reports what it filed)
     check("parse_filed reads submit's summary", IF.parse_filed(

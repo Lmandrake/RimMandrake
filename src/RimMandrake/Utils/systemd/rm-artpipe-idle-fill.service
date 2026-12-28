@@ -3,6 +3,8 @@
 # the owed list (census -> audit -> build, ~11 min) when it is older than 20 h. Status: <state>/status/idle_fill.json.
 # Each tick first requeues last-24 h codex flakes and their master_failed facings (requeue_flakes.py, 3 per job,
 # ARTPIPE_REQUEUE_AUTOMATION_1); its failure never stops the feeder.
+# Then builder_wishes.py deliver judges the drawn wishes of the HanSolo builders and writes their letters
+# (design/specs/2026-12-28-builder-wishes/boundary.md); its failure never stops the feeder either.
 # Install:  cp src/RimMandrake/Utils/systemd/rm-artpipe-idle-fill.{service,timer} ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now rm-artpipe-idle-fill.timer
 # Remove:   systemctl --user disable --now rm-artpipe-idle-fill.timer
@@ -18,6 +20,7 @@ Environment=ARTPIPE_STATE=/mnt/d/ClaudeWork/rimmandrake/artpipe
 Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
 Environment=PYTHONUNBUFFERED=1
 ExecStartPre=-/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/requeue_flakes.py'
+ExecStartPre=-/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/builder_wishes.py deliver'
 ExecStart=/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/idle_fill.py tick'
 Nice=10
 IOSchedulingClass=idle
