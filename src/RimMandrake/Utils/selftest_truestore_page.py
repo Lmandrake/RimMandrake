@@ -2,6 +2,7 @@
 """Offline tests of truestore_page.py: one test for each promise in its docstring, on a small tree made for the test."""
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -280,6 +281,63 @@ class CanonPage(unittest.TestCase):
         code, out = self.run_tool("check")
         self.assertEqual(code, 1, out)
         self.assertIn("now:    Five founders.", out)
+
+    def retired(self, folder, name, text):
+        """A repo at `folder` whose tag old-designs holds `name`, and whose live tree lost it."""
+        full = os.path.join(folder, name)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        self.git(folder, "init", "-q", "-b", "main")
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(text)
+        self.git(folder, "add", name)
+        self.git(folder, "commit", "-q", "-m", "old")
+        self.git(folder, "tag", "old-designs")
+        self.git(folder, "rm", "-q", name)
+        self.git(folder, "commit", "-q", "-m", "retired")
+
+    def test_a_key_may_name_a_file_that_was_retired_into_the_tag(self):
+        text = "\n".join(LORE) + "\n"
+        self.retired(self.root, "design/lore.md", text)
+        self.assertEqual(self.run_tool("check")[0], 1)          # the live key: the file is gone
+        code, out = self.run_tool("retire", "design/lore.md")
+        self.assertEqual(code, 0, out)
+        with open(self.page, encoding="utf-8") as f:
+            self.assertIn("| LORE | `old-designs:design/lore.md` |", f.read())
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 0, out)
+        self.assertIn("LORE:2  Six founders.", self.run_tool("show", self.page)[1])
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        with open(truestore_page.lock_path(self.page), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["repairs"], [])       # a retired source is no repair of the page
+        # the landing check reads the landed commit; a retired source is read at the tag there too
+        self.assertEqual(truestore_page.findings(self.page, self.root, read=self.nothing_landed)[0], [])
+        self.write_page(PAGE.replace("`design/lore.md`", "`old-designs:design/other.md`"))
+        self.assertEqual(self.run_tool("check")[0], 1)          # not at the tag: red
+
+    def nothing_landed(self, path):
+        raise FileNotFoundError(path)
+
+    def test_a_retired_file_of_another_repo_is_read_at_the_tag_of_that_repo(self):
+        other = os.path.join(self.root, "solo")
+        self.retired(other, "concepts/deep.md", "The tree walks.\n")
+        self.write_page("# A page\n\n- The tree walks. [DEEP:1]\n\n## Keys\n\n| DEEP | `old-designs:%s/concepts/deep.md` |\n" % other)
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.run_tool("check")[0], 0)
+
+    def test_retire_refuses_a_file_whose_cited_text_is_not_at_the_tag(self):
+        self.retired(self.root, "design/lore.md", "# Lore\nFive founders.\nNine gods.\nNo god is evil.\n")
+        with open(self.page, encoding="utf-8") as f:
+            before = f.read()
+        code, out = self.run_tool("retire", "design/lore.md")
+        self.assertEqual(code, 1, out)
+        self.assertIn("The clan has six founders.", out)
+        with open(self.page, encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
+
+    def test_no_tag_in_the_repo_is_could_not_look(self):
+        self.write_page(PAGE.replace("`design/lore.md`", "`old-designs:design/lore.md`"))
+        self.assertEqual(self.run_tool("check")[0], 2)
 
 
 if __name__ == "__main__":

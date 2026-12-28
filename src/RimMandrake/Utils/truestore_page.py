@@ -4,11 +4,16 @@
     python3 src/RimMandrake/Utils/truestore_page.py check [<page>...]     exit 0 green, 1 red, 2 could not look
     python3 src/RimMandrake/Utils/truestore_page.py pin <page>            record what every cited line says now
     python3 src/RimMandrake/Utils/truestore_page.py show <page>           each statement beside the text it cites
+    python3 src/RimMandrake/Utils/truestore_page.py retire <file>...      let every page cite the file at the tag old-designs
 
 A page is plain sentences in `- ` lines. Each ends with pointers `[KEY:line]` or `[KEY:first-last]`; the table under
 `## Keys` names the file of each key; a file in the folder with no such table and no lock is no page. `pin` writes `<name>.lock.json` beside the page: each statement of the page and
 the exact text of each line it cites. Pin only after reading the statement beside its source (`show`). A pin of a page
 that was red adds one row to the lock's `repairs` (`truestore.py count` prints how many there are).
+
+A design file that no longer says what is true leaves the live tree, so that a search does not find it. A page can still
+rest on it: the key then names it as `old-designs:<path>`, and the file is read at the git tag old-designs of its repo
+(./old-designs reads that tag). `retire` changes the keys and the locks, before the file is removed.
 
 Promises, each with its test in selftest_truestore_page.py:
   * a cited line that was edited or removed is red, and the report names the statement of the page that rests on it;
@@ -16,6 +21,8 @@ Promises, each with its test in selftest_truestore_page.py:
   * a pin of an unchanged statement whose cited text moved is refused, and the refusal gives the pointer to write;
   * a statement that was added or reworded since the pin is red, and so is a statement that cites nothing;
   * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2;
+  * a key `old-designs:<path>` is read at the tag, in this repo and in another; a file that is not at the tag is red, and
+    a repo that cannot give the tag is exit 2; `retire` refuses a file when a cited text is not the text at the tag;
   * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike;
   * on a page that holds the line HIS_WORDS_ONLY, a statement that does not start PROPOSED, DELEGATED, BUILT or OPEN is
     red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words).
@@ -36,6 +43,7 @@ PAGES = "design/truestore"
 POINTER = re.compile(r"\[([A-Z]+):(\d+)(?:-(\d+))?\]")
 HIS_WORDS_ONLY = "Each RULED line on this page cites his own words."
 NOT_RULED = re.compile(r"(PROPOSED|DELEGATED|BUILT|OPEN)\b")
+OLD = "old-designs:"        # before the path of a key: the file stands at this tag, not in the live tree
 KEY_ROW = re.compile(r"^\|\s*([A-Z]+)\s*\|\s*`([^`]+)`\s*\|\s*$")
 
 
@@ -57,11 +65,34 @@ def text_lines(text):
     return [line.rstrip("\r") for line in text.lstrip("\ufeff").split("\n")[:-1 if text.endswith("\n") else None]]
 
 
+def live(path):
+    """-> the path of a key without the mark of a retired file."""
+    return path[len(OLD):] if path.startswith(OLD) else path
+
+
+def old_lines(root, path):
+    """-> the lines of a retired file, at the tag old-designs of the repo that held it. FileNotFoundError: not at the tag."""
+    full, tag = os.path.join(root, live(path)), "refs/tags/" + OLD[:-1]
+    folder = os.path.dirname(full)
+    while not os.path.isdir(folder):
+        folder = os.path.dirname(folder)
+    rc, top = git(folder, "rev-parse", "--show-toplevel")
+    top = top.rstrip("\n")
+    if rc or (git(top, "rev-parse", "-q", "--verify", tag)[0] and git(top, "fetch", "-q", "origin", tag + ":" + tag)[0]):
+        raise CouldNotLook("no repo here gives the tag %s for %s" % (OLD[:-1], live(path)))
+    rc, text = git(top, "show", "%s:%s" % (tag, os.path.relpath(os.path.realpath(full), os.path.realpath(top))))
+    if rc:
+        raise FileNotFoundError(path)
+    return text_lines(text)
+
+
 def source_reader(root):
     """-> the reader of a cited file. A file of this tree is read from the disk. A file of another repo (~/hansolo) is
     read at that repo's origin/main: its checkout here can stand behind, or hold another writer's draft. A file that its
     origin/main does not hold yet is read from the disk."""
     def read(path):
+        if path.startswith(OLD):
+            return old_lines(root, path)
         full = os.path.join(root, path)
         if not os.path.isabs(path):
             return read_lines(full)
@@ -115,7 +146,7 @@ def cited(root, keys, pointer, cache, read=None):
     path = keys[key]
     if path not in cache:
         try:
-            cache[path] = (read or source_reader(root))(path)
+            cache[path] = (source_reader(root) if path.startswith(OLD) or not read else read)(path)
         except OSError:
             cache[path] = None
     source = cache[path]
@@ -145,6 +176,16 @@ def moved_to(source, text):
     return next((i + 1 for i in range(len(source) - len(text) + 1) if source[i:i + len(text)] == text), None)
 
 
+def at_the_tag(root, source):
+    """-> True when the text that a lock holds stands in the retired copy of its file: the file was retired, not changed."""
+    if os.path.exists(os.path.join(root, live(source["file"]))):
+        return False
+    try:
+        return moved_to(old_lines(root, source["file"]), source["text"]) is not None
+    except (OSError, CouldNotLook):
+        return False
+
+
 def repairs_before(page, root, cache):
     """-> the lock's rows of repairs, with one more when a line that the lock holds is no longer in its source: the page
     was red, and this pin is its repair. A line that only moved is no repair. No lock yet: no rows."""
@@ -164,7 +205,7 @@ def repairs_before(page, root, cache):
                 cache[path] = source_reader(root)(path)
             except OSError:
                 cache[path] = None
-        if cache[path] is None or moved_to(cache[path], source["text"]) is None:
+        if (cache[path] is None or moved_to(cache[path], source["text"]) is None) and not at_the_tag(root, source):
             changed.add(path)
     rows = list(lock.get("repairs") or [])
     if changed:
@@ -210,7 +251,7 @@ def pin(page, root=REPO):
             src_file = keys.get(pointer[0])
             was_src = prev.get(name(pointer)) or {}
             was = was_src.get("text")
-            if was and was_src.get("file") == src_file and was != now and (src_file, tuple(was)) not in new_texts:
+            if was and live(was_src.get("file") or "") == live(src_file or "") and was != now and (src_file, tuple(was)) not in new_texts:
                 source = cache.get(src_file)
                 at = moved_to(source, was) if source else None
                 if at:
@@ -227,6 +268,47 @@ def pin(page, root=REPO):
         json.dump({"page": os.path.basename(page), "repairs": repairs, "statements": out}, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return out
+
+
+def retire(paths, root=REPO):
+    """Let every page that cites one of `paths` cite it at the tag. -> (pages changed, reds). A page whose lock holds a
+    text of the file that is not at the tag is a red, and then nothing is changed."""
+    want, reds, change = {live(p) for p in paths}, [], []
+    for page in page_files(root):
+        keys, _ = parse(page)
+        mine = {path for path in keys.values() if path in want}
+        if not mine:
+            continue
+        try:
+            with open(lock_path(page), encoding="utf-8") as f:
+                lock = json.load(f)
+        except (OSError, ValueError) as error:
+            raise CouldNotLook("the lock cannot be read (%s)" % error) from error
+        old = {}
+        for path in mine:
+            try:
+                old[path] = old_lines(root, path)
+            except FileNotFoundError:
+                old[path] = []
+        for row in lock["statements"]:
+            for pointer, source in row["sources"].items():
+                if source["file"] not in mine:
+                    continue
+                if moved_to(old[source["file"]], source["text"]) is None:
+                    reds.append("%s, %s: the text of %s at the tag is not the text that this statement rests on: %s" % (
+                        os.path.basename(page), pointer, source["file"], row["statement"]))
+                source["file"] = OLD + source["file"]
+        lines = [m.group(0).replace("`%s`" % m.group(2), "`%s%s`" % (OLD, m.group(2))) if m and m.group(2) in mine else line
+                 for line, m in ((line, KEY_ROW.match(line)) for line in read_lines(page))]
+        change.append((page, "\n".join(lines) + "\n", lock))
+    if not reds:
+        for page, text, lock in change:
+            with open(page, "w", encoding="utf-8") as f:
+                f.write(text)
+            with open(lock_path(page), "w", encoding="utf-8") as f:
+                json.dump(lock, f, indent=1, ensure_ascii=False)
+                f.write("\n")
+    return [page for page, _, _ in change], reds
 
 
 def findings(page, root=REPO, read=None):
@@ -309,12 +391,23 @@ def show(page, root=REPO):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("check", "pin", "show"))
+    ap.add_argument("verb", choices=("check", "pin", "show", "retire"))
     ap.add_argument("pages", nargs="*")
     ap.add_argument("--root", default=REPO, help="the tree that holds the sources (default: this clone)")
     args = ap.parse_args(argv)
     folder = os.path.join(args.root, PAGES)
     pages = args.pages
+    if args.verb == "retire":
+        try:
+            changed, reds = retire(pages, args.root)
+        except CouldNotLook as error:
+            print("COULD NOT LOOK: %s" % error)
+            return 2
+        for red in reds:
+            print("RED: " + red)
+        print("RED: nothing was changed; repair the page first" if reds else
+              "%d pages now cite at the tag: %s" % (len(changed), ", ".join(map(os.path.basename, changed)) or "none cited these files"))
+        return 1 if reds else 0
     if not pages and args.verb == "check":
         pages = page_files(args.root)
     if not pages:

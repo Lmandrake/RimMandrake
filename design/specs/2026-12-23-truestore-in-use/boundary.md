@@ -4,7 +4,7 @@ The Truestore (`design/truestore/`) is the kept, correct reference pages of the 
 code gives a job the pages of its subject, and finds a page whose source has changed. It also finds the old name of the
 Truestore in every tracked file that is no record of the past, and counts two things. The code writes no page.
 
-Code: `src/RimMandrake/Utils/truestore.py`, `src/RimMandrake/Utils/truestore_page.py` (`check`, `pin`), and the calls in
+Code: `src/RimMandrake/Utils/truestore.py`, `src/RimMandrake/Utils/truestore_page.py` (`check`, `pin`, `retire`), and the calls in
 `src/RimMandrake/rimflow/detached_helper.py`, `src/RimMandrake/rimflow/whole_jobs.py`,
 `src/RimMandrake/rimflow/gemini_worker.py`, `src/RimMandrake/rimflow/job_result.py`,
 `src/RimMandrake/Utils/truestore_sweep.py` and `src/RimMandrake/Utils/publish.py`.
@@ -57,6 +57,10 @@ In `~/hansolo`: `harness/truestore_note.py`, called by `harness/solo_loop.sh` an
 - **a-source-in-another-repo-is-read-at-its-origin-main.** The daily check, the brief and `truestore_page.py` (`check`, `pin`,
   `show`) read a cited file of another repo (`~/hansolo`) at that repo's origin/main, so an old checkout makes no page red. A file not landed there yet is read
   from the disk. A machine without that repo could not look.
+- **a-key-may-name-a-retired-file.** A key `old-designs:<path>` is read at the git tag `old-designs` of the repo that held
+  the file, so a design page can leave the live tree and the Truestore page that rests on it stays green. A file that is
+  not at the tag is red. `truestore_page.py retire <file>...` changes the keys and the locks, and refuses when a cited text is
+  not at the tag. `./old-designs` reads the tag.
 - **a-landing-that-changes-a-cited-line-warns.** `./publish` prints the red page after a landing that changed a file the
   page cites, prints nothing for another landing, and never changes its exit code.
 - **a-ruled-line-whose-source-holds-no-words-of-his-is-red.** On a page that carries the sentence "Each RULED line on this

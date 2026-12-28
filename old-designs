@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# old-designs — read a design page that left the live tree, from the git tag `old-designs` (Dec 28, 2026).
+# These pages hold dead versions beside true ones. What is true now stands in the Truestore: design/truestore/INDEX.md.
+#     ./old-designs                 this text
+#     ./old-designs find WORD       design files at the tag whose name or text holds WORD, and which of them are still live
+#     ./old-designs show PATH       print one file as it stood
+#     ./old-designs open [FOLDER]   the design folders as they stood, without art, in a folder of their own
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+T=old-designs
+git rev-parse -q --verify "refs/tags/$T" >/dev/null || git fetch -q origin "refs/tags/$T:refs/tags/$T" || {
+  echo "old-designs: could not fetch the tag $T from origin (no network?). Nothing was changed." >&2; exit 2; }
+KINDS=('design/*.md' 'design/*.json' 'design/*.csv' 'design/*.txt' 'design/*.html' 'concepts/*.md' 'concepts/*.json' 'concepts/*.txt' 'concepts/*.html')
+case "${1:-}" in
+  "") sed -n '2,7s/^# \{0,1\}//p' "$0" ;;
+  find) w="${2:?old-designs find WORD}"
+    { git ls-tree -r --name-only "$T" -- design concepts | grep -iF -- "$w" | grep -vE '\.(png|jpe?g|webp|dds|ogg|wav|psd)$' || true
+      git grep -liF -e "$w" "$T" -- "${KINDS[@]}" | sed "s/^$T://" || true; } | sort -u | while IFS= read -r f; do
+      if [ -e "$f" ]; then echo "live     $f"; else echo "retired  $f"; fi
+    done | sort -r ;;
+  show) git show "$T:${2:?old-designs show PATH}" ;;
+  open) d="${2:-$HOME/rm/scratch/old-designs-$(basename "$PWD")}"
+    [ ! -e "$d" ] || { echo "old-designs: $d exists already; name another folder" >&2; exit 2; }
+    git clone -q --shared --no-checkout . "$d"
+    git -C "$d" remote set-url --push origin no-push-from-the-old-designs
+    git -C "$d" sparse-checkout set --no-cone '/design/' '/concepts/' '!*.png' '!*.jpg' '!*.webp' '!*.dds' '!*.ogg' '!*.wav' '!*.psd'
+    git -C "$d" -c advice.detachedHead=false checkout -q "$T"
+    echo "The old design pages are in $d" ;;
+  *) sed -n '2,7s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

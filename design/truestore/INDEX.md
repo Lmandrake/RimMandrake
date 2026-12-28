@@ -11,6 +11,7 @@ How to read a page:
 - A section with no mark at its head is RULED; a PROPOSED or DELEGATED statement always carries its mark.
 - Each fact has one home. A page points to another page instead of repeating it.
 - `python3 src/RimMandrake/Utils/truestore_page.py check` goes red when a cited line has changed. Read a red page beside its source, correct it, then run `truestore_page.py pin <page>`, which records what each cited line says now.
+- A design page that no longer says what is true has left the live files. A key `old-designs:<path>` names it at the git tag `old-designs`; `./old-designs show <path>` prints it, and `./old-designs find WORD` searches there. Take no fact from it that a page here contradicts.
 - Where two sources disagree and no ruling settles it, the case is in `OPEN_CONFLICTS.md` with both sides and a pick. A page never chooses silently.
 - No page tells how the game is built, which mod holds what, or what state a build is in.
 
