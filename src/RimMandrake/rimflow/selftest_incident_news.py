@@ -118,10 +118,10 @@ def t_the_repeat_alarms_are_program_routes_with_a_runbook():
                   and any(isinstance(b.get(x), (int, float)) for x in ("min", "max"))
                   and r.get("reader") == "Operations" and bool(r.get("cause")))
     check(all(ok), "the-repeat-alarms-are-program-routes-with-a-runbook: %d of 3" % sum(ok), dict(zip(PROGRAM, ok)))
-    sib = [(k, (IN.route_of(SHIPPED, k) or {}).get("route")) for k in (
-        "accounts.system.runway", "disk.scratch_dirty_start", "wrapup.records_24h")]
-    check(all(r == "role" for _, r in sib), "the-repeat-alarms-are-program-routes-with-a-runbook: siblings stay role",
-          sib)
+    siblings = ("accounts.system.runway", "steve.invalid_streak", "disk.scratch_dirty_start", "wrapup.records_24h")
+    routes = {k: IN.route_of(SHIPPED, k) or {} for k in siblings}
+    check(all(r.get("route") == "role" and r.get("reader") == "Operations" for r in routes.values()),
+          "the-repeat-alarms-are-program-routes-with-a-runbook: siblings still reach Operations", routes)
 
 
 def status(metric, v, m="MEASURED", alarm_open=True):

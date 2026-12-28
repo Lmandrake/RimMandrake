@@ -966,10 +966,17 @@ def t_a_checkpoint_resumes_on_the_next_account():
 
 
 def t_an_unusable_checkpoint_starts_fresh():
-    for context in (None, 350000):
-        child, argv, _, checkpoint = switched_checkpoint(context)
+    for context, limit in ((None, 350000), (350000, 350000), (300000, 250000)):
+        import control as C
+        import control_settings as CS
+        with tempfile.TemporaryDirectory(dir=TMP) as settings_dir:
+            db = os.path.join(settings_dir, "control.db")
+            C.init(db)
+            CS.set_values({"context.checkpoint_resume_max_tokens": limit}, "selftest checkpoint limit", p=db)
+            with patch.dict(os.environ, RM_CONTROL_DB=db):
+                child, argv, _, checkpoint = switched_checkpoint(context)
         brief = Path(child["brief_src"]).read_text(encoding="utf-8") if child else ""
-        why = "no transcript" if context is None else "at or over 350000"
+        why = "no transcript" if context is None else "at or over %d" % limit
         check("an-unusable-checkpoint-starts-fresh: %s" % why,
               argv and "--resume" not in argv and checkpoint in brief
               and why in child.get("continue_fresh_why", ""), str(child.get("continue_fresh_why")))

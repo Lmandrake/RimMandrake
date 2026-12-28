@@ -117,9 +117,12 @@ def t_a_stop_past_its_age_out_lifts_and_logs():
         a = c.execute("SELECT * FROM acts ORDER BY rev DESC LIMIT 1").fetchone()
     finally:
         c.close()
-    assert a["kind"] == "on" and "WHAT: builder starts on Graffiti" in a["why"] and "AGES OUT" in a["why"], dict(a)
-    body = open(log, encoding="utf-8").read()
-    assert "TEMPORARY STOP AGED OUT" in body and "WHY: account pacing" in body and "EXPECTED END: the reset" in body, body
+    parts = ("WHAT: builder starts on Graffiti", "WHY: account pacing",
+             "EXPECTED END: the reset of Wed", "AGES OUT: " + ts.pac(deadline))
+    assert a["kind"] == "on" and all(part in a["why"] for part in parts), dict(a)
+    with open(log, encoding="utf-8") as stream:
+        aged_out = [line for line in stream if "TEMPORARY STOP AGED OUT" in line]
+    assert len(aged_out) == 1 and all(part in aged_out[0] for part in parts), aged_out
 
 
 def t_a_standing_hold_never_ages_out():

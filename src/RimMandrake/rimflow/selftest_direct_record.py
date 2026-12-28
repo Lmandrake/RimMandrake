@@ -128,6 +128,10 @@ def t_short_shas_commas_head_and_ranges_are_read(root, c):
     rc, out = run(root, ["%s,%s" % (c["doc"][:8], "HEAD")])
     chk(lambda: c["doc"][:11] in out[0] and git(root, "rev-parse", "HEAD")[:11] in out[0],
         "a short sha and HEAD, comma-joined, are both read: %r" % out[0])
+    git(root, "update-ref", "refs/heads/fixture-doc", c["doc"])
+    rc, out = run(root, ["fixture-doc HEAD"])
+    chk(lambda: rc == 0 and out[0].split()[3:] == [c["doc"][:11], c["toy_design"][:11]],
+        "a named ref and HEAD in one space-separated argument: %r" % out[0])
     rc, out = run(root, ["%s..%s" % (c["toy_patch"], c["doc"])])
     chk(lambda: out[0].split()[3:] == [c["lock_fix"][:11], c["doc"][:11]],
         "a range a..b is read oldest first, without a: %r" % out[0])

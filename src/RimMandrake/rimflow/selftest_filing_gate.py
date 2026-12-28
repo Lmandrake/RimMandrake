@@ -628,6 +628,9 @@ def t_a_choice_between_known_fixes_is_refused():
         d = gate(not_now=real(n))
         check("real %d (a choice between known fixes) is refused, take the one you recommend" % n, not d.ok and
               "recommend" in d.text and "delegated" in d.text, d.text)
+    d = gate(not_now="no-tool: two fixes are possible and which one is right is a design call")
+    check("no-tool also refuses a choice between known fixes", not d.ok and
+          "recommend" in d.text and "delegated" in d.text, d.text)
     check("the three-theory form still passes", gate(not_now=THREE_THEORIES).ok)
     check("owner-act with options goes to the judge, not refused by the program",
           gate(not_now=real(6)).ok, gate(not_now=real(6)))

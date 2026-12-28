@@ -310,6 +310,20 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
                 and rc == 0 and w.items[quoted[0]].state == "done",
                 "direct close asks for the commit and path and accepts a remote-only read (rc %s; %s)" % (rc, err or out))
 
+        rc, _, _ = cli(td, "direct", "open", "finish the flagged café tool", git_cwd=repo)
+        evs, _ = world(td)
+        flagged = [e["id"] for e in evs if e.get("title") == "finish the flagged café tool"]
+        chk(lambda: rc == 0 and len(flagged) == 1, "direct open: the flagged tool line is filed")
+        if flagged:
+            flags = Path(repo, "infrastructure/state/code_review/flags/BENCH.jsonl")
+            flags.parent.mkdir(parents=True)
+            flags.write_text(json.dumps({"event": "flag", "path": "café.py", "seat": "BENCH",
+                                         "why": "fixture flag without a sealed read"}) + "\n", encoding="utf-8")
+            rc, out, err = cli(td, "direct", "close", flagged[0], shas["quoted"], git_cwd=repo)
+            _, w = world(td)
+            chk(lambda: rc == 0 and w.items[flagged[0]].state == "done",
+                "a flags shard clears café.py without a sealed read (rc %s; %s)" % (rc, err or out))
+
         plain = "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS"
         rc, w = _mark(td, repo, plain, "I fix this in my window now")
         chk(lambda: rc == 0 and w.items[plain].direct and w.items[plain].direct[2] == "mine",

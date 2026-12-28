@@ -43,8 +43,11 @@ class SavedEmpty(unittest.TestCase):
   import scene_empty_range as E
   with tempfile.TemporaryDirectory(prefix='empty-range-') as tmp:
    root=Path(tmp);mod,_,table,_=self.fixture(root,"def read(session,staged):return {'bar_one':{'evidence':{'outcome':'PASS'}}}\n");rows=[];missing=[]
-   E.certificate_rows(root,mod,table,{'check_one':[('bar_one','check_one')]},lambda *args:rows.append(args),missing,timeout=30)
-   self.assertEqual(len(rows),1);self.assertEqual(rows[0][2:4],('asks_on_empty_game','REFUSED'));self.assertFalse(missing)
+   users = [('bar_one', 'check_one'), ('bar_two', 'check_one')]
+   E.certificate_rows(root, mod, table, {'check_one': users}, lambda *args: rows.append(args), missing, timeout=30)
+   self.assertCountEqual([row[:4] for row in rows],
+                         [(*user, 'asks_on_empty_game', 'REFUSED') for user in users])
+   self.assertFalse(missing)
    (root/'src/RimMandrake'/mod/'saved_range.py').write_text("def read(session,staged):raise RuntimeError('actual gate refused')\n")
    rows=[];missing=[];E.certificate_rows(root,mod,table,{'check_one':[('bar_one','check_one')]},lambda *args:rows.append(args),missing,timeout=30);self.assertFalse(rows);self.assertTrue(any('ERROR' in s and 'actual gate refused' in s for s in missing))
  def test_certificate_malformed_partial_timeout_and_mixed_pass_error_never_complete(self):

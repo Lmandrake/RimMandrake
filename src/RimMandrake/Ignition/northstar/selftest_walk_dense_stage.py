@@ -8,12 +8,15 @@ of walk_stage.json's rebuild removes any dependency on a pre-existing per-game d
 ArchSmall, Steve1, Steve2, and Steve3.
 """
 import io
+import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -632,6 +635,42 @@ def check_walk_turn_north_declares_and_releases_calm_before_early_save():
                   ("jawa/quiet_site", {"action": "reassert", "clear": False}),
               ] and "disk full" in str(kept_err.get("error")),
               (calls, kept_err))
+
+
+    import scene
+    with tempfile.TemporaryDirectory(prefix="ign_early_look_") as folder:
+        s = FakeS()
+        s.run_dir = folder
+        clock = SimpleNamespace(log=[], rate={"ticks": 600, "seconds": 1})
+
+        def collect(session, members, margin=None, at_tick=None):
+            if at_tick:
+                at_tick(WTN.EARLY_LOOK["tick"])
+            return {}, clock
+
+        calls.clear()
+        with (patch.object(dense, "member_modules", return_value=[]),
+              patch.object(dense, "_contract_of", return_value=("walk fixture", [])),
+              patch.object(dense.K, "standard_contract", return_value={}),
+              patch.object(dense, "collect_all", side_effect=collect),
+              patch.object(dense, "finish"),
+              patch.object(dense, "PROGRESS", dense.PROGRESS),
+              patch.object(scene, "plant", return_value=None),
+              patch.object(scene, "open", return_value=nullcontext(s)),
+              patch.object(scene, "judge", return_value={"outcome": "SUCCESS"})):
+            try:
+                dense.run(WTN)
+            except SystemExit as e:
+                rc = e.code
+            else:
+                rc = None
+        saved = json.loads(Path(folder, "readings.json").read_text(encoding="utf-8"))
+        check("walk_run_saves_early_look_through_collection_hook",
+              rc == 0 and calls == [
+                  ("jawa/quiet_site", {"action": "release"}),
+                  ("rimworld/save_game", {"saveName": WTN.EARLY_LOOK["save"]}),
+                  ("jawa/quiet_site", {"action": "reassert", "clear": False}),
+              ] and saved["early_look"] == WTN.EARLY_LOOK, (rc, calls, saved["early_look"]))
 
 
 def main():

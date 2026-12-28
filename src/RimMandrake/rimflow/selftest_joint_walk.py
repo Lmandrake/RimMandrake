@@ -218,6 +218,8 @@ def t_grid_key_names_each_mod(tmp):
 def t_station_numbers_do_not_change(tmp):
     joint = WS.grid_key([(A, CFG_A), (B, CFG_B)])
     alone = {m: WS.grid_key([(m, c)]) for m, c in ((A, CFG_A), (B, CFG_B))}
+    reversed_rows = WS.grid_key([(B, CFG_B), (A, CFG_A)])
+    check(reversed_rows == alone[B] + alone[A], "station-numbers-follow-the-requested-mod-order", reversed_rows)
     cfg = WS.joint_config([(A, CFG_A), (B, CFG_B)])
     check(all([r for r in joint if r["mod"] == m] == alone[m] for m in (A, B))
           and [r["n"] for r in joint] == [1, 2, 1, 2, 3]

@@ -158,7 +158,8 @@ def t_scan_shares_folders():
                 pid, name or pid, "<modDependencies><li><packageId>t.core</packageId></li></modDependencies>"
                 if pid == "t.w1" else ""))
     try:
-        put("data", "Core", "t.core")
+        put("data", "Core", "t.core", "from DLC")
+        put("ws", "CoreCopy", "t.core", "from workshop")
         put("ws", "1", "t.w1")
         put("ws", "2", "t.shared", "from workshop")
         put("big", "L1", "t.big")
@@ -179,15 +180,17 @@ def t_scan_shares_folders():
         ok(b["t.w1"]["deps"] == ["t.core"],
            "scan-shares-folders: mutating returned dependencies leaves the shared workshop scan intact")
         second = [os.path.relpath(p, root).split(os.sep)[0] for p in reads[n1:]]
-        ok(n1 == 5 and second == ["small"],
+        ok(n1 == 6 and second == ["small"],
            "scan-shares-folders: the second install's kept scan reads only its own Mods folder (read %s)" % second)
         ok(sorted(a) == ["t.big", "t.core", "t.shared", "t.w1"] and sorted(b) == ["t.core", "t.shared", "t.small", "t.w1"],
            "scan-shares-folders: each scan holds the DLC, the workshop and its own local mods only (%s; %s)"
            % (sorted(a), sorted(b)))
         ok(a["t.shared"]["name"] == "from workshop" == b["t.shared"]["name"],
            "scan-shares-folders: the workshop's copy of a packageId still wins over a local one")
+        ok(a["t.core"]["name"] == b["t.core"]["name"] == "from DLC",
+           "scan-shares-folders: DLC takes precedence over the workshop copy")
         b["t.core"]["name"] = "changed by a caller"
-        ok(MB.scan(os.path.join(root, "small"), keep=True)["t.core"]["name"] == "t.core",
+        ok(MB.scan(os.path.join(root, "small"), keep=True)["t.core"]["name"] == "from DLC",
            "scan-shares-folders: a caller that edits its map does not change the kept one")
         with open(os.path.join(root, "small", "S1", "About", "About.xml"), "w") as f:
             f.write("<ModMetaData><packageId>t.small")

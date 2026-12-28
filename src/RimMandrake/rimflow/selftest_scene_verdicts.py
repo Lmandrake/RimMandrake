@@ -304,12 +304,13 @@ def t_exit_gives_one_hunt_notice_per_run():
     Ignition has four scenes that hold three or four checks each)."""
     r = root()
     os.makedirs(os.path.dirname(SV.path(r, MOD)))
+    runs = [run(LK.UNRESOLVED, scene="dn_two", serious=True) for _ in range(2)]
     with open(SV.path(r, MOD), "w", encoding="utf-8") as f:
-        f.write(json.dumps(run(LK.UNRESOLVED, scene="dn_two", serious=True)) + "\n")
+        f.writelines(json.dumps(row) + "\n" for row in runs)
     spec = dict(A, command="python3 src/RimMandrake/Utils/scene.py accept src/RimMandrake/WMod/scenes/dn_two.py")
     checks = [("c%d" % i, spec) for i in range(4)]
     veto, notices = SV.exit_veto(r, MOD, checks, {t: "pass" for t, _ in checks})
-    return (len(notices) == 1 and set(veto) == {t for t, _ in checks}
+    return (sorted(n["run"] for n in notices) == sorted(row["run"] for row in runs) and set(veto) == {t for t, _ in checks}
             and all(c == "unresolved" for c, _ in veto.values())), (len(notices), veto)
 
 
