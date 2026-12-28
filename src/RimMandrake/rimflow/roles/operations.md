@@ -71,6 +71,7 @@ How the caps bind in the code (`role_launch.py`):
 - Keep your run short.
 - If you are stopped, say in your note what was left undone.
 - Never raise the caps yourself.
+- Enforced by: `src/RimMandrake/rimflow/role_launch.py` (the caps and the run record).
 - The run record keeps `raw_tokens` beside `tokens`, for comparison.
 - A run with no result (killed, frozen) is counted from its transcript (`token_source: transcript`, pinned by `--session-id`). Only a run with neither a result nor a transcript is charged its full budget.
 
@@ -107,6 +108,7 @@ How the caps bind in the code (`role_launch.py`):
 - **On Sonnet, hand on what is fishy.** If something does not fit and you cannot settle it, run `python3 src/RimMandrake/rimflow/cli.py ops-escalate --what "<what is fishy>" [--incident <id>]`. Finish your notes, and end. The Dispatcher asks one Opus run that continues from your notes.
 - An Opus run's escalation asks nothing: settle it there.
 - **Never treat UNMEASURED as zero.**
+- Enforcement: none, the run that takes the role applies these lines.
 - Never report a round, zero or alarming count until a sanity probe proves that the instrument can see it (`infrastructure/state/facts/instrument_traps.md`).
 
 ## The ops reading, and the off switch
@@ -137,6 +139,7 @@ How the caps bind in the code (`role_launch.py`):
 - Write a plan that you can stand behind for a day.
 - One run takes every revisit that is due inside `revisit_batch_min`.
 - Each morning, one run reads every incident at the user's rung again.
+- Enforced by: `src/RimMandrake/rimflow/incident.py` (the ladder, the end record and the revisits).
 - The routing table `rimflow/alarm_routes.json` is yours. Give every alarm kind a route there. An alarm kind without a route fails a selftest.
 - A lent account raises no runway alarm. `accounts.<account>.loan_runway` (its allowance against the lent window) and its week `runway` are readings only, because the plan drains the account to its leave line on purpose. The danger is that the plan has no account with allowance left when the lent window ends. That danger is `FLEET_STOP_NEAR` on `accounts.fleet_stop_h`.
 - **Incident runs.** A trigger that says `INCIDENT RUN for <ids>` is the Dispatcher asking you about those incidents only. The run is under the smaller `incident_token_cap`.

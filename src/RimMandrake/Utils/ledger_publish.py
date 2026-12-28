@@ -118,11 +118,11 @@ def _publish(n, shard_rel=SHARD_REL, message=None):
     paths = [shard_rel]
     a = git_index("add", "--", *paths)
     if a.returncode != 0:
-        return "add failed (the lines stay in the working tree; the next publish retries): " + a.stderr.strip()[-200:]
+        return "add failed (the lines stay in the working tree; the next publish retries): " + a.stderr.strip()
     if git("diff", "--cached", "--quiet", "--", *paths).returncode != 0:
         c = git_index("commit", "-q", "-m", message or "ledger: RUNNER, %d line(s)" % n, "--", *paths)
         if c.returncode != 0:
-            return "commit failed: " + c.stderr.strip()[-200:]
+            return "commit failed: " + c.stderr.strip()
     p, note = None, ""
     for _ in range(3):
         # Never `pull --rebase`: it reads FETCH_HEAD, where a peer's fetch in this clone leaves a second line, and then
@@ -130,7 +130,7 @@ def _publish(n, shard_rel=SHARD_REL, message=None):
         r = git("fetch", "-q", "origin", "main")
         if r.returncode != 0:
             return "publish stopped: fetch failed, the commit stays local (the next publish retries): " + \
-                (r.stderr or r.stdout).strip()[-200:]
+                (r.stderr or r.stdout).strip()
         # Never `git rebase` either: it refuses on ANY unstaged file, and this clone has several writers, each with a
         # live append in its own shard, so they blocked each other's publish and the clone sat ahead 7 / behind 49 for
         # 40 min (RIMMANDRAKE_UNJAM_DISPATCH_CLONE_TWO_WRITERS_BLOCK_EACH_REBASE, 2026-11-15). publish.py's replay is
@@ -158,7 +158,7 @@ def _publish(n, shard_rel=SHARD_REL, message=None):
         if p.returncode == 0:
             git("fetch", "-q", "origin", "main")
             return note + "pushed"
-    return "push failed (the commit stays local; the next publish retries): " + p.stderr.strip()[-200:]
+    return "push failed (the commit stays local; the next publish retries): " + p.stderr.strip()
 
 
 def load_publish_tool():
@@ -185,11 +185,11 @@ def replay_onto_origin():
         with _cl.redirect_stdout(said):
             rebuilt = pub.rebase(REPO)
     except pub.Stranded as s:
-        return s.tip, None, str(s).splitlines()[0][:200]
+        return s.tip, None, str(s).splitlines()[0]
     except pub.Refuse as e:
-        return None, str(e)[-300:], None
+        return None, str(e), None
     except (subprocess.SubprocessError, OSError) as e:          # commit-tree's check=True, a git timeout
-        return None, ("replay failed: %s %s" % (e, (getattr(e, "stderr", "") or "").strip()))[-300:], None
+        return None, ("replay failed: %s %s" % (e, (getattr(e, "stderr", "") or "").strip())), None
     if rebuilt:                                       # a committed DLL conflicted: only ./publish rebuilds those
         return None, "a committed DLL conflicted (%s); land it with ./publish" % ", ".join(sorted(rebuilt)), None
     return subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True,
@@ -314,7 +314,7 @@ def clear_leftovers(git, now=None, procs=git_procs_in_repo):
         r = git("rebase", "--abort")
         notes.append("aborted a leftover rebase (exit %d)" % r.returncode)
         if r.returncode != 0:
-            return "publish stopped: leftover rebase could not be aborted: " + (r.stderr or r.stdout).strip()[-200:]
+            return "publish stopped: leftover rebase could not be aborted: " + (r.stderr or r.stdout).strip()
     return "; ".join(notes) or None
 
 

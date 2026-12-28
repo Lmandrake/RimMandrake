@@ -39,7 +39,7 @@ GIT_APPLY_TIMEOUT_S = 60
 
 def _patch_paths(root, patch):
     """-> (the repo-relative paths the patch touches, None) or (None, why); NUL-delimited, so no path is quoted."""
-    r = subprocess.run(["git", "apply", "--numstat", "-z", patch], cwd=root, capture_output=True, timeout=60)
+    r = subprocess.run(["git", "apply", "--numstat", "-z", patch], cwd=root, capture_output=True, timeout=60)  # budget: danger=a git apply that hangs; evidence=a hung git call on the Windows drive (2 s a status there); longest=1s (one measured run)
     if r.returncode != 0:
         return None, "the patch does not parse: %s" % (r.stderr.decode("utf-8", "replace").strip()
                                                        or "rc %s" % r.returncode)
