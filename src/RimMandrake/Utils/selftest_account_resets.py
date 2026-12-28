@@ -433,11 +433,15 @@ def t_a_state_that_a_crash_zeroed_goes_on_from_the_pass_before():
     """2026-12-27 11:58 PM: the machine died 1 s after a pass; latest.json came back 49,554 zero bytes, 8 passes failed."""
     w = World()
     w.pass_()
-    assert w.pass_(NOW + 900) == []
+    # A line told after the first pass: only a previous.json that follows the passes knows it was told
+    new = dict(CX_OLD, event_id="2", reset_type="banked", announced_at="2026-12-23T04:00:00.000Z", text="Banked reset is online")
+    feeds = {"codexresets": json.dumps({"events": [new, CX_OLD]}).encode()}
+    assert len(w.pass_(NOW + 900, feeds)) == 1, w.said
+    assert w.pass_(NOW + 1350, feeds) == [], w.said
     f = R.DATA_DIR / "latest.json"
     for torn in (b"\0" * f.stat().st_size, b"", None):      # None: the crash fell between the two renames
         f.write_bytes(torn) if torn is not None else f.unlink()
-        assert w.pass_(NOW + 1800) == [], w.said            # no second RESET TRACKER STARTED, nothing told again
+        assert w.pass_(NOW + 1800, feeds) == [], w.said     # no second RESET TRACKER STARTED, nothing told again
         assert R.load()["seeded"] == NOW and json.loads(f.read_text())["updated"] == NOW + 1800
     f.write_bytes(b"\0" * 9)
     (R.DATA_DIR / "previous.json").write_bytes(b"\0" * 9)
