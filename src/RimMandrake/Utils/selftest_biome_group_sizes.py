@@ -18,6 +18,7 @@ Offline, a few seconds. Checks:
 """
 import copy
 import json
+import subprocess
 import os
 import pathlib
 import sys
@@ -64,8 +65,14 @@ for t in table:
     if t["judge_verdict"] in ("KEEP", "SET"):
         expect(t["set_wildGroupSize"] == j["size"], f"{t['kind']}: walk {t['set_wildGroupSize']} != judge {j['size']}")
     elif t["judge_verdict"] == "SPEC_PINNED":
-        spec = t["judge_reason"].split("spec ", 1)[-1].split(":", 1)[0]
-        expect((bgs.ROOT / spec).is_file(), f"{t['kind']}: pinned to missing spec {spec!r}")
+        spec = t["judge_reason"].split("spec ", 1)[-1]
+        if spec.startswith("old-designs:"):     # a spec that left the live tree: read it at the tag old-designs
+            spec = spec[len("old-designs:"):].split(":", 1)[0]
+            found = subprocess.run(["git", "-C", str(bgs.ROOT), "cat-file", "-e", "old-designs:" + spec], capture_output=True).returncode == 0
+        else:
+            spec = spec.split(":", 1)[0]
+            found = (bgs.ROOT / spec).is_file()
+        expect(found, f"{t['kind']}: pinned to missing spec {spec!r}")
     else:
         fails.append(f"{t['kind']}: verdict {t['judge_verdict']!r}")
 

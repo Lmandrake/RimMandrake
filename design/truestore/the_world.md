@@ -133,7 +133,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | key | file |
 |---|---|
 | RULES | `design/RimMandrake/biome_rulings.md` |
-| LYING | `design/Jawa/worldbuilding/REGIONS_THAT_LIE.md` |
+| LYING | `old-designs:design/Jawa/worldbuilding/REGIONS_THAT_LIE.md` |
 | STORMS | `design/specs/2026-12-22-planet-wind-model/README.md` |
 | FORGE | `old-designs:design/concepts/TheForge/design.md` |
 | STORMWALL | `/home/mandrake/hansolo/concepts/Stormwall/WORDS.md` |
@@ -157,7 +157,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | FALLLABEL | `old-designs:design/Jawa/worldbuilding/fall_line_major_region_label.md` |
 | EGROW | `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
 | DIGMUD | `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md` |
-| ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
+| ONEMAP | `old-designs:design/Jawa/worldbuilding/the_one_map.md` |
 | LIGHT | `/home/mandrake/hansolo/concepts/Light/ANSWERS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | ROSTER | `old-designs:design/Jawa/worldbuilding/structure_injection_roster.md` |

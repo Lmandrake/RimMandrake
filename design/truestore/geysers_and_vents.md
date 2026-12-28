@@ -82,8 +82,8 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 |---|---|
 | SAID | `infrastructure/state/said/said.jsonl` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
-| REVIEW | `design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| REVIEW | `old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md` |
 | WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | NODEAD | `src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Vents.xml` |
 | FORGE | `old-designs:design/concepts/TheForge/design.md` |

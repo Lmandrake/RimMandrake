@@ -161,7 +161,7 @@
      ]
     },
     "FREEZE:277": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "- **zero at the terminator**;"
      ]
@@ -422,7 +422,7 @@
    "statement": "Only here: native food that warms its own store. Carried aboard, it is a hold that keeps itself warm on the cold side of the world. [VISIT:37] [WORDS:18]",
    "sources": {
     "VISIT:37": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Rot | Native food that warms its own store: carried aboard, a hold that keeps itself warm on the cold side of the world (his card of 2026-11-22). The signature and the draw are one thing. The design's other draws (*\"their own scrap, mended\"* from the giant's castings, the drive core, the pleasure cup) are in 0.2.0 with the hwelgrue. | his card | 0.1.0 | |"
      ]

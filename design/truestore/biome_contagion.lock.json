@@ -626,7 +626,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]",
    "sources": {
     "VISIT:24": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Contagion | A changed body: *\"Whatever changed. It leaves with the crew. 'Including you.'\"* Grown organs and Helix samples are 0.2.0. | design | 0.1.0 | |"
      ]

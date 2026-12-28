@@ -98,7 +98,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | DESIGN | `old-designs:design/concepts/Contagion/design.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Contagion/WORDS.md` |
 | LORE | `/home/mandrake/hansolo/concepts/Contagion/LORE.md` |

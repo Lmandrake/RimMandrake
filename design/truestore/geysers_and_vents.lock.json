@@ -17,7 +17,7 @@
    "statement": "Steam is common near the mountain ranges and the volcanoes of the day side, grows rarer with distance, and stops before the terminator. The user, 2026-09-07: \"likelihood of geothermal geysers and other vents that decreases as you move away from mountain ranges on the dayside and drops to zero on the terminator for sure.\" [FREEZE:266-271] [REVIEW:86-88]",
    "sources": {
     "FREEZE:266-271": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "**Ruled: the question was never which province owns volcanism.** Owner,",
       "2026-09-07: *\"we should compute a density, a likelihood, of geothermal geysers",
@@ -28,7 +28,7 @@
      ]
     },
     "REVIEW:86-88": {
-     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
      "text": [
       "> Steam geysers are NOT uniformly distributed. Frequency **radially decays away",
       "> from mountain ranges / overt vulcanism** and reaches **zero before the",
@@ -47,7 +47,7 @@
      ]
     },
     "FREEZE:275-277": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "- **likelihood is highest at/near dayside mountain ranges**, and **decays with",
       "  distance** from them;",
@@ -60,7 +60,7 @@
    "statement": "Steam geysers, sulfur spouts and hot springs are one family and obey one rule. [FREEZE:266-271]",
    "sources": {
     "FREEZE:266-271": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "**Ruled: the question was never which province owns volcanism.** Owner,",
       "2026-09-07: *\"we should compute a density, a likelihood, of geothermal geysers",
@@ -102,7 +102,7 @@
      ]
     },
     "FREEZE:269-271": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "dayside and drops to zero on the terminator for sure. Just as a guide to prevent",
       "the utterly random distribution currently observed... It's mostly about",
@@ -170,7 +170,7 @@
    "statement": "Magma vents stand only in a volcanic crater. [REVIEW:195-196]",
    "sources": {
     "REVIEW:195-196": {
-     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
      "text": [
       "- **Magma vents: RULED as proposed** — locked to the volcanic-crater biomes;",
       "  the 5 out-of-lock tiles are a cleanup item."
@@ -188,7 +188,7 @@
      ]
     },
     "REVIEW:201-205": {
-     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
      "text": [
       "- **Helixien gas vents: proposal REJECTED, replaced by the owner's rule** —",
       "  verbatim: \"Nope. They are junker related and happen in the poison forest",
@@ -232,7 +232,7 @@
    "statement": "An ancient vent (heat, smoke, toxic gas, freezing air, gray pall, blood rain) is a machine of a ruin. It stands only where an ancient ruin stands, and it needs no mountain and no water. [REVIEW:192-194]",
    "sources": {
     "REVIEW:192-194": {
-     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
      "text": [
       "- **Ancient*Vent family: RULED as proposed** — ruin decoration only (allowed",
       "  only on tiles already carrying an ancient-ruin landmark, banned nowhere",
@@ -245,7 +245,7 @@
    "statement": "Gas geysers with no heat follow their biome: rot stink in the swamps, toxic gas in the ruins of dead machines, toxic gas and green gas in the Cauldron. [REVIEW:197-200]",
    "sources": {
     "REVIEW:197-200": {
-     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
      "text": [
       "- **Swamp/ruin gas family: RULED as proposed** — each gas type tied to its",
       "  biome family (rotstink → swamp, toxic/deadlife → dead-machine ruins), and",
@@ -351,7 +351,7 @@
    "statement": "The vents of the Cauldron are chemistry. The user, 2026-09-07: \"we don't need the geothermal here. It's all about the chemistry at the local site, not anything heat-based.\" No steam and no geyser stands there. [FREEZE:296-300] [CSHEET:192-193]",
    "sources": {
     "FREEZE:296-300": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "2026-09-07: *\"You showed we didn't actually need the additional heat source, so",
       "we don't need the geothermal here. It's all about the chemistry at the local",
@@ -384,7 +384,7 @@
    "statement": "On the whole night side no steam vent, geyser or hot spring stands. [FREEZE:277] [ICE:324]",
    "sources": {
     "FREEZE:277": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "- **zero at the terminator**;"
      ]
@@ -436,7 +436,7 @@
    "statement": "PROPOSED (2026-12-24): the Contagion has none, although it stands on the volcanic peaks, because its water is rain that runs off the peaks, and an older review kept its peaks apart from the peaks that steam. [REVIEW:147-151]",
    "sources": {
     "REVIEW:147-151": {
-     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
      "text": [
       "- **Boundary note, not a rule**: The Contagion's rain-receiving highs",
       "  (`CONTAGION_BIOME_PLACEMENT_1`) are a different family from volcanic steam",

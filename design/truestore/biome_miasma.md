@@ -101,7 +101,7 @@ His line says "Rot is power", and the power from rotting food is off. The line s
 | key | file |
 |---|---|
 | DESIGN | `old-designs:design/concepts/Miasma/design.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Miasma/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Miasma/DEEP_PASS.md` |

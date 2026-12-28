@@ -146,7 +146,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | CARDF | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` |
 | WALKA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192212Z_owner_walk_words.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
-| VERBS | `design/Jawa/droid_verbs_decisions.json` |
+| VERBS | `old-designs:design/Jawa/droid_verbs_decisions.json` |
 | WALKB | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192600Z_owner_walk_words_bolt.md` |
 | WALKC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md` |
 | WALKD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md` |

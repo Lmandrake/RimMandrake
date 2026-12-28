@@ -191,7 +191,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | SAID | `infrastructure/state/said/said.jsonl` |
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
-| LASERS | `design/Jawa/worldbuilding/ship_legacy_armoury.md` |
+| LASERS | `old-designs:design/Jawa/worldbuilding/ship_legacy_armoury.md` |
 | WILL | `/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |

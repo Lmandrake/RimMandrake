@@ -45,7 +45,6 @@ HISTORIC = {
     "design/RimMandrake/flowworks_liquid_matrix.md": "'named RUT_FuelSnows 2026-09-21..2026-10-20' note",
     "design/RimMandrake/explosive_growth_ruled_spec_2026-10-16.md": "'briefly RUT_FuelSnows' correction",
     "design/RimMandrake/explosive_growth_bench_design_pass_2026-10-16.md": "dated PROPOSAL, measured 10-16",
-    "design/RimMandrake/alpha_biomes_hits_2026-10-16.json": "dated scan output of 2026-10-16",
     "design/RimMandrake/biome_name_provenance_audit_2026-10-28.md": "the audit that found the name",
     "design/RimMandrake/world_remake_2026-10-19/02_world_pipeline.md": "'rename was reversed' note",
     "design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md": "the ruling itself",

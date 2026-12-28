@@ -1071,7 +1071,7 @@
    "statement": "Repair comes first: \"Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do.\" A great machine is found or taken as a wreck, studied, kludged and restored; it is not built from nothing. [RESUR:23-25]",
    "sources": {
     "RESUR:23-25": {
-     "file": "design/Jawa/wrecked_machines_resurrection.md",
+     "file": "old-designs:design/Jawa/wrecked_machines_resurrection.md",
      "text": [
       "> \"Learning the tech from the ship not to just build but to repair existing",
       "> broken machinery to its glory is MUCH easier than building from scratch, and",
@@ -1095,7 +1095,7 @@
    "statement": "The clan may steal big things from colonies with powerful, strong droids: \"A hauler droid that can steal buildings is a fantastic idea! Use that too.\" Not in the game now. [RESUR:34-36]",
    "sources": {
     "RESUR:34-36": {
-     "file": "design/Jawa/wrecked_machines_resurrection.md",
+     "file": "old-designs:design/Jawa/wrecked_machines_resurrection.md",
      "text": [
       "> \"Maybe they steal big things from colonies to have them, using powerful,",
       "> strong droids to do so. A hauler droid that can steal buildings is a",
@@ -1232,6 +1232,22 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-01T00:44:57Z@3438:ownerSaid\", \"at\": \"2026-09-01T00:44:57Z\", \"kind\": \"ledger\", \"words\": \"Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus items only the ship can release. Code all that up. But it could be as simple as who holds the tech prints.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"jawa_clan\", \"the_ship\"], \"about\": \"who holds which technology: factions, Jawas, everyone, or the ship\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT: the campaign spreads its research over fifteen trees, each on a tab of its own, by what a thing is and not by its age: Jawa Scavenging, the Refinery, the Workshop, the Hearth, Powder and Slug, the Utinni, the Shell, the Unbolting, Blasterworks, the Waking Mind, the Reach, the Ascendant Ladder, the Strange Schools, the Junker Yards and the Foundry Hive. The rites and the antiquities have their own tabs beside them. [TREES:2-7]",
+   "sources": {
+    "TREES:2-7": {
+     "file": "src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml",
+     "text": [
+      "<!-- RUT_Tree_Defs.xml - the 15 campaign ResearchTabDefs (RESEARCH_TREE_TABS_1).",
+      "     Labels ruled by the owner 2026-09-04: \"Jawa Scavenging\" and \"The Utinni\" rename",
+      "     Scavenger/THE SHIP; The Waking Mind ships UNFOLDED as its own 10-row tree, not",
+      "     merged into The Unbolting. defNames are stable RUT_Tree_* slugs. This plus the",
+      "     existing RUT_Rites tab = 16 ResearchTabDefs total for the campaign. RUT_Antiquities",
+      "     ships its own tab separately and is untouched by this file. -->"
      ]
     }
    }
@@ -1579,10 +1595,223 @@
    }
   },
   {
+   "statement": "Materials serve \"recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials\". The planet does not hold every mineral: \"a planet mining out every possible interesting mineral makes no sense\". Some materials come only by trade, which \"connects you to the greater Star Wars universe\". (2026-10-09) [HISWORDS:1582]",
+   "sources": {
+    "HISWORDS:1582": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791554980660441151:ownerSaid\", \"at\": \"2026-10-09T14:09:40Z\", \"kind\": \"ledger\", \"words\": \"1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\", \"deep_history\", \"the_game\"], \"about\": \"rare materials come by trade and salvage; repair is the game\", \"context\": \"Said of the Star Wars materials and where they come from.\", \"ticket\": \"CANON_MATERIALS_DESIGN_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Salvage has two sources: \"old broken salvage from massive mining companies and ANCIENT war fleets\", and \"the shiny new Empire\". They differ in place, damage and look only; a part of either fits any build. (2026-10-09) [HISWORDS:1582-1583] [CANONMAT:98-99]",
+   "sources": {
+    "HISWORDS:1582-1583": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791554980660441151:ownerSaid\", \"at\": \"2026-10-09T14:09:40Z\", \"kind\": \"ledger\", \"words\": \"1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\", \"deep_history\", \"the_game\"], \"about\": \"rare materials come by trade and salvage; repair is the game\", \"context\": \"Said of the Star Wars materials and where they come from.\", \"ticket\": \"CANON_MATERIALS_DESIGN_1\"}",
+      "{\"id\": \"ledger:OWNER:1791556640197737706:ownerSaid\", \"at\": \"2026-10-09T14:37:20Z\", \"kind\": \"ledger\", \"words\": \"Not a great idea, ignore\", \"subjects\": [\"technology_and_arms\"], \"about\": \"not a great idea, ignored\", \"context\": \"Said of the Star Wars materials; the idea is not recorded here.\", \"ticket\": \"CANON_MATERIALS_DESIGN_1\"}"
+     ]
+    },
+    "CANONMAT:98-99": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "A part from either source fits any build. The sources differ in where they are found, how damaged the yield",
+      "is, and what it reads as; nothing in the rules checks which era a part came from."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan melts salvage again aboard. Durasteel is \"just steel + a mineral\", and the mineral is zersium. (2026-10-09) [HISWORDS:1594] [CANONMAT:223]",
+   "sources": {
+    "HISWORDS:1594": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/canon_materials_design_2026-10-09.md:36.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Re-melt salvage, but durasteel is just steel + a mineral, so that seems like it could fit on the ship smelter too?\", \"subjects\": [\"technology_and_arms\", \"the_ship\"], \"about\": \"the ship smelter re-melts salvage and perhaps makes durasteel\"}"
+     ]
+    },
+    "CANONMAT:223": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "| **zersium** | mineral ore essential to durasteel (canon only locale: Nag Ubdur) | the mineral that turns steel into durasteel (§3.2) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Duranium and Doonium are mostly salvage and possibly rare trade.\" Doonium comes also from the ore of asteroids, smelted aboard with glower crust: \"More lore than anything else but connects them\". (2026-10-09) [HISWORDS:1595] [HISWORDS:1586] [HISWORDS:1600]",
+   "sources": {
+    "HISWORDS:1595": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/canon_materials_design_2026-10-09.md:62.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I've ruled this before. All three will exist. Duranium and Doonium are mostly salvage and possibly rare trade.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\"], \"about\": \"duranium and doonium are mostly salvage and possibly rare trade\", \"context\": \"He was speaking of the canon metals of the game.\"}"
+     ]
+    },
+    "HISWORDS:1586": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791563989778050191:ownerSaid\", \"at\": \"2026-10-09T16:39:49Z\", \"kind\": \"ledger\", \"words\": \"Also asteroid ore\", \"subjects\": [\"technology_and_arms\", \"the_world\"], \"about\": \"ore also comes from asteroids\", \"context\": \"Said of the Star Wars materials.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    },
+    "HISWORDS:1600": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/ASTEROID_DESERT_ORES_1.md:6.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"More lore than anything else but connects them\", \"subjects\": [\"technology_and_arms\"], \"about\": \"Asteroid crust in doonium is mostly lore that connects them\", \"context\": \"Glower crust as an ingredient of doonium.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Phrik comes by trade and from a rare phrikite deposit in one desert, smelted aboard. Staffs and blades of it withstand a lightsaber. (Card of 2026-10-09) [CANONMAT:53-54] [CANONMAT:272]",
+   "sources": {
+    "CANONMAT:53-54": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "- Decision taken by question card 2026-10-09 (owner typed *\"Both\"*): phrik is trade AND a rare desert phrikite",
+      "  deposit smelted aboard (§3.5)."
+     ]
+    },
+    "CANONMAT:272": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "| phrik | **Parry** — lightsaber-resistant staffs and blades | T, L rare desert phrikite smelted aboard (§3.5) | `RSW_Phrik` (new) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stygium cloaks ships and devices. It comes by trade and from one crystal formation of the Lantern Deeps. (Card of 2026-10-11) [CANONMAT:344-345] [CANONMAT:274]",
+   "sources": {
+    "CANONMAT:344-345": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "recipe source. Stygium has one local source (decision taken by question card 2026-10-11, \"Return it to the",
+      "Lantern Deeps\"): the stygium crystal formation `KOTOR_StygiumCrystal` generates in the Lantern Deeps only"
+     ]
+    },
+    "CANONMAT:274": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "| stygium | **Conceal** — ship and device cloaking | T, the Lantern Deeps formation | `RSW_Stygium` (new) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Coaxium is a hyperfuel that explodes unless it is kept cold. It comes only by trade, as do the goods of pure wealth: aurodium, corusca gems and chromium. DELEGATED [CANONMAT:275-276] [CANONMAT:342-344]",
+   "sources": {
+    "CANONMAT:275-276": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "| coaxium | **Extend** — gravship range; volatile, must be kept cold | T only | `RSW_Coaxium` (new) |",
+      "| aurodium, corusca, chromium | wealth and trade value | T only | no def until a consumer exists |"
+     ]
+    },
+    "CANONMAT:342-344": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "`RSW_Stygium` and `RSW_Coaxium` are defined now as trade goods: labelled, described from canon (§2b),",
+      "valued, stocked by orbital traders and the Bazaar at low frequency. Coaxium has no local, salvage, asteroid or",
+      "recipe source. Stygium has one local source (decision taken by question card 2026-10-11, \"Return it to the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each metal has its best work: durasteel for hulls and blast doors, plasteel for droid shells and prosthetics, plastoid for sealed suits, duranium for large frames, doonium for reactor and ship cores, cortosis to absorb energy, kyber to focus the Force. A different metal also serves, less well: beyond the old hard uses \"they are usually interchangeable\", and only \"unusual attributes\" make a new hard need. (Card of 2026-10-11) [HISWORDS:1642] [CANONMAT:426-437] [CANONMAT:262-269]",
+   "sources": {
+    "HISWORDS:1642": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/canon_materials_design_2026-10-09.md:419.w1\", \"at\": \"2026-10-11T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The uses that were hard requirements remain. But beyond those they are usually interchangeable. Only where unusual attributes beyond the standard mechanical parameters can make a hard requirement.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"metals are usually interchangeable, except for unusual attributes\", \"context\": \"He was speaking of which canon metal each machine or item needs.\"}"
+     ]
+    },
+    "CANONMAT:426-437": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "| key job | right material | why |",
+      "|---|---|---|",
+      "| ship hull plating | durasteel | canon military ship plating; the gravship and ancient-hull skin |",
+      "| blast doors and vault doors | durasteel | the canon blast door |",
+      "| droid shells | plasteel | canon B1 bodies; the droid repair loop runs on it |",
+      "| prosthetics and implants | plasteel | canon bone sleeves and masks; light and body-safe |",
+      "| large frames (large ships, machines, factories) | duranium | the strong canon frame metal; a preference (strength is mechanical) |",
+      "| reactor and ship cores | doonium | the canon war-machine core metal; a preference |",
+      "",
+      "The 2026-10-03 rule that called duranium frames and doonium cores required was never enforced by any def, so it",
+      "is not an existing hard use and those rows are preferences. Single-material jobs (ship cloaking needs stygium, lightsaber foci need kyber, range needs",
+      "coaxium) are not on the list because nothing else could do them in the first place."
+     ]
+    },
+    "CANONMAT:262-269": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "| plasteel | **Shape** — armor plates, shields, helmets and masks, droid shells, prosthetics and implants, treads, light melee | S, T, F late (alloy forge, §3.4). Never L or A | Core `Plasteel` |",
+      "| durasteel | **Hold** — walls, blast doors, vaults, hull plating, heavy turret mounts, crates | S, T, F early (steel + zersium, §3.2) | `RSW_Durasteel` (new) |",
+      "| plastoid | **Seal** — sealed suits and helmets, cheap mass armor | S (Imperial), F from chemfuel | `KOTOR_Plastoid` |",
+      "| duranium | **Brace** — frames of large ships and machines (a preference, §4) | S, rare T | `RSW_Duranium` (registry row) |",
+      "| doonium | **Contain** — reactor cores, gravship core/engines, radiation shielding (a preference, §4) | S, rare T, A ore smelted aboard with glower crust (§3.5) | `RSW_Doonium` (registry row) |",
+      "| beskar | **Protect** — apex personal armor; heirloom | S only; reforged only by the Mandalorian armorer (§3.7) | existing Armoury / Outer Rim defs |",
+      "| cortosis | **Disrupt** — energy absorption: shields, Force-dampening helmets, saber-shorting weave | S, T | `KOTOR_IngotCortosis` |",
+      "| kyber | **Focus** — lightsabers, superweapon cores | L Lantern Deeps only | built |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cloak lacquer hides a person and never a ship or a device. Mindstone is the crystal of droid minds. Krayt hide is a top leather and nothing more. (Cards of 2026-10-09) [CANONMAT:58-59] [CANONMAT:386-390]",
+   "sources": {
+    "CANONMAT:58-59": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "- Decisions taken by question card 2026-10-09 on census roles: cloak lacquer is personal camouflage only;",
+      "  mindstone is the droid-mind crystal; krayt hide is an ordinary top leather (§3.9)."
+     ]
+    },
+    "CANONMAT:386-390": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "- `RM_CloakLacquer` is **personal camouflage** (cloaks a pawn); it never cloaks a ship or device.",
+      "- `RUT_Mindstone` is the **droid-mind crystal**: the Focus crystal for machines, where kyber is the Focus for",
+      "  the Force.",
+      "- `RSW_Leather_KraytDragon` is an **ordinary top leather**: best of the hides, not beskar-class, no heirloom",
+      "  or quest rule."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is one common salt. The four crystal salts of the Grey Sea stay beside it as the better salts for curing. (Card of 2026-10-09) [CANONMAT:55-57]",
+   "sources": {
+    "CANONMAT:55-57": {
+     "file": "old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md",
+     "text": [
+      "- Decisions taken by question card 2026-10-09 on the census merges: one chitin ladder; the 7 `RUT_`",
+      "  duplicates of `RM_` items dropped; one common salt with the 4 Grey Sea crystal salts kept as premium; the",
+      "  twin plasteel slags merged; the twin tibannas merged (§3.10)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Bronzium is not in the game: \"Too close to just bronze. Lame. Drop from game.\" (2026-10-09) [HISWORDS:1603]",
+   "sources": {
+    "HISWORDS:1603": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791576157630672202:ownerSaid\", \"at\": \"2026-10-09T20:02:37Z\", \"kind\": \"ledger\", \"words\": \"Too close to just bronze. Lame. Drop from game.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"too close to bronze, dropped from the game\", \"context\": \"Said of one of the Star Wars materials; its name is not recorded here.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Not in the game now; his design of 2026-08-06, which he approved and gave the numbers for. The carbonite of the donor mod is only a freezing weapon, \"so much lamer than the carbonite I thought we might have\". [CARBON:4]",
    "sources": {
     "CARBON:4": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "**Status:** ⭐ GREENLIT concept, PARKED for authoring. User 2026-08-06: the donor Outer Rim carbonite is \"so much lamer than the carbonite I thought we might have… make our own that would be SO MUCH COOLER.\""
      ]
@@ -1593,14 +1822,14 @@
    "statement": "A Class 3 Carbon Freezing Chamber freezes a downed person or a prisoner, or a full stack of any material, into a carbonite slab. What is frozen does not decay, and volatile things stay frozen in time. [CARBON:158-159] [CARBON:173]",
    "sources": {
     "CARBON:158-159": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "## Station: **Class 3 Carbon Freezing Chamber** (`SWC_CarboniteChamber`)",
       "- Diegetic name is now fixed: **\"Class 3 Carbon Freezing Chamber.\"**"
      ]
     },
     "CARBON:173": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "2. **Stack freeze** (NEW): freeze **a full stack of ANY material** into a single slab object. Frozen contents **do not decay** with time or weather, and **volatile items stay frozen in time** — e.g. explosives/chemfuel/rotting food are suspended, not merely stored. A preservation + hazard-safing vault, not just a captive sink."
      ]
@@ -1611,13 +1840,13 @@
    "statement": "The slab is a black monolith. It needs no power once frozen, shows what is inside, can be carried, sold and stood against a wall as a trophy, and is nearly indestructible: a slab that is destroyed gives burning debris and never its contents. [CARBON:166] [CARBON:176-179]",
    "sources": {
     "CARBON:166": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "- Once a slab is frozen, **the slab itself needs no power thereafter** (passive-permanent is the DECIDED default — no standing-power-to-stay-frozen requirement). The duty-cycle above is the *chamber's* draw, distinct from the slab."
      ]
     },
     "CARBON:176-179": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "- **Appearance:** a **black monolith** (\"Carbonite Slab\").",
       "- **Value:** ≈ **occupant/contents value + one hypersleep (cryptosleep) casket's worth** (the stasis apparatus premium). Restates the anti-exponential conversion: contents value passes through, plus a fixed apparatus value, not minted wealth.",
@@ -1631,7 +1860,7 @@
    "statement": "A thawed person is blind, disoriented and weak for about half a day. [CARBON:180]",
    "sources": {
     "CARBON:180": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "- **Debuff on thawed pawns (`SWC_HibernationSickness`):** reduces functionality for **~half a day**, **blinds** them, and causes **disorientation** for the duration. Self-healing. Blocks thaw-for-instant-combat cheese; canon Han-Solo nod."
      ]
@@ -1659,7 +1888,7 @@
      ]
     },
     "CARBON:158-159": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "## Station: **Class 3 Carbon Freezing Chamber** (`SWC_CarboniteChamber`)",
       "- Diegetic name is now fixed: **\"Class 3 Carbon Freezing Chamber.\"**"
@@ -1671,7 +1900,7 @@
    "statement": "PROPOSED (the design, not his words): slabs are a good for the Hutt market, which buys a frozen captive whatever the clan's standing. [CARBON:46]",
    "sources": {
     "CARBON:46": {
-     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "file": "old-designs:design/Jawa/carbonite_trophy_mod.md",
      "text": [
       "Slabs are the ideal **Hutt-market good**: the Hutt Cartel's \"tradeable-regardless-of-standing\" verb means you can always fence a frozen captive to them even when hostile. Carbonite trophies become a **signature Jawa→Hutt revenue stream** — the Jawa scavenge/capture, freeze, and sell bodies-as-goods to the slugs. Thematically and economically coherent with the desert-scavenger identity."
      ]

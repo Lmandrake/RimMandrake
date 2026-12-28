@@ -11,7 +11,7 @@
     "design/RimMandrake/delegation_policy.md", "design/RimMandrake/debug_process.md",
     "design/RimMandrake/GIT_WORKFLOW.md", "design/specs/2026-11-13-maturation-pipeline.md",
     "design/RimMandrake/art_judge_brief.md", "design/RimMandrake/scene_look_judge_brief.md",
-    "design/RimMandrake/gpt_reviews/PROMPT.md", "design/RimStarWars/canon_references/AGENT_BRIEF.md",
+    "design/RimStarWars/canon_references/AGENT_BRIEF.md",
     "design/RimStarWars/canon_references/gpt_review/PROMPT.md", "skills/rimworld-art-evaluation/references/prompts/*.md",
     "infrastructure/state/facts/*.md", "skills/*/SKILL.md", "skills/README.md", "skills/BY_WORK.md"
   ],

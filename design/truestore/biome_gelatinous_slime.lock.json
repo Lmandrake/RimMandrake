@@ -501,7 +501,7 @@
    "statement": "Only here, and both by his word (\"Both. We can afford both.\"): raw slime, the planet's universal antitoxin, frozen and carried aboard; and the slime pit, which renders toxic and indigestible cargo into safe food. [VISIT:27] [WORDS:18]",
    "sources": {
     "VISIT:27": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Gelatinous Slime | Two draws, by his write-in on the card of 2026-11-22 (*\"Both. We can afford both.\"*): raw slime as the planet's universal antitoxin, frozen and carried aboard; and the slime pit, which renders toxic and indigestible cargo into safe food. The design's earlier draw, the gene, is in 0.2.0 with the gene journey. | his card | 0.1.0 (the pit moved up from 0.2.0) | |"
      ]

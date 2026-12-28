@@ -408,7 +408,7 @@
    "statement": "A shield on a droid is a module: it takes a great deal of power, and it may well blow the droid up when it collapses (2026-08-29). [VERBS:205]",
    "sources": {
     "VERBS:205": {
-     "file": "design/Jawa/droid_verbs_decisions.json",
+     "file": "old-designs:design/Jawa/droid_verbs_decisions.json",
      "text": [
       "   \"n\": \"No mechanitor. Shields should be made into a module with significant risk of detonation on collapse but otherwise a LOT of power. \","
      ]
@@ -1141,7 +1141,7 @@
    "statement": "Mindless is never how a droid is made. It is a reduced state that comes from damage, from hacking or from a deeply restrictive restraining bolt: such a droid does only low work and needs no rest, no recreation and no morale. [VERBS:20]",
    "sources": {
     "VERBS:20": {
-     "file": "design/Jawa/droid_verbs_decisions.json",
+     "file": "old-designs:design/Jawa/droid_verbs_decisions.json",
      "text": [
       "   \"n\": \"Worth deep thinking here. Mindless drone should be only capable of low-level activities but also require no rest, recreation, break chance, morale checks... that's NOT the default droid setting, this should be a reduced state due to damage, hacking, or a deeply restrictive restraining bolt. Programmable opens up many more complex skills especially dealing with other droids and machines, and includes self-defense/combat, repair, plant tending, etc. Sapient brings the entire roster of possibilities including mental breaks and morale, but also exceptional skill functions, savants, idiosyncracies (good and bad), friendships & bonding (even with other droids who are not sapient), and rebellion if mistreated (not given enough maintenance/recreation time). I don't understand blank slate here, need to look at the mod source.\","
      ]

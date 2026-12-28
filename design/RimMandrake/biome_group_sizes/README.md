@@ -13,7 +13,7 @@ patch Add/Replace on it, then ParentName inheritance. `RM_SeabedFloor_*` and the
 
 - `biome_group_sizes.csv`: one row per (biome, creature): today's value, the canon herd ruling, the maker draft, the
   judge verdict and the size set. `wildGroupSize` lives on the PawnKindDef, so a creature has one size in every biome.
-- `judge/`: the brief, the six prompts and answers, the maker draft and the rules that drafted it. Judge record:
+- `judge/` (in the git tag `old-designs`): the brief, the six prompts and answers, the maker draft, its rules. Record:
   `infrastructure/state/delegated/2026-11-03/BIOME_GROUP_SIZE_WALK_1.json`.
 
 **How it was decided.** A rule draft (`judge/maker_draft_rules.py`) proposed a size per creature. GPT (`gpt_consult

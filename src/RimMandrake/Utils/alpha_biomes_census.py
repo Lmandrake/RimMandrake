@@ -45,8 +45,7 @@ TOKEN = re.compile(r"\bAB_[A-Za-z0-9_]+")
 FIXTURES = {"src/RimMandrake/Utils/selftest_alpha_biomes_census.py",
             "src/RimMandrake/Utils/selftest_art_size_audit.py",        # sheet-row fixtures
             "src/RimMandrake/Utils/selftest_donor_retire_standin.py",  # stand-in fixtures
-            "src/RimMandrake/Utils/art/selftest_move_mod_textures.py",  # a made-up texture path
-            "src/RimMandrake/Utils/check_derelict_lab_design_coverage.py"}  # a made-up mutator name in its planted-break table
+            "src/RimMandrake/Utils/art/selftest_move_mod_textures.py"}  # a made-up texture path
 
 
 def is_selftest(rel):

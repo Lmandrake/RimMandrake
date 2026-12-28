@@ -615,7 +615,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. [VISIT:21]",
    "sources": {
     "VISIT:21": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Abyss | Time: *\"The weeks the Empire spent not finding them. It is the real product of the stop.\"* | design | 0.1.0 | richer (tholin) |"
      ]

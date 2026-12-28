@@ -644,7 +644,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, flotsam after every surge: timber, brined frames and tanks, loose goods. [VISIT:32]",
    "sources": {
     "VISIT:32": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Miasma | Flotsam after every surge: *\"timber, brined frames and tanks, loose goods. The reason to come.\"* | design | 0.1.0 | |"
      ]

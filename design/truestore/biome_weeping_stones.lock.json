@@ -498,7 +498,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, full water tanks on the hot side of the world, and a hold of fish. [VISIT:42]",
    "sources": {
     "VISIT:42": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Weeping Stones | Full water tanks on the hot side of the world, and a hold of fish. | design | 0.1.0 (breeding stock is 0.2.0 with the pen, by his card of 2026-11-20) | |"
      ]

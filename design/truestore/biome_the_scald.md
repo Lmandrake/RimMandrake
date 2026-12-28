@@ -86,12 +86,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | DESIGN | `old-designs:design/concepts/TerminalBiomes/TheScald_design.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
+| ONEMAP | `old-designs:design/Jawa/worldbuilding/the_one_map.md` |
 | SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | SHEET | `old-designs:design/Jawa/worldbuilding/biomes/the_scald.md` |

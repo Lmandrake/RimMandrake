@@ -59,7 +59,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | DESIGN | `old-designs:design/concepts/WeepingStones/design.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md` |
 | FAUNA | `old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md` |

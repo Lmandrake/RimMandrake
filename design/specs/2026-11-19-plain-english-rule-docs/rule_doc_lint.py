@@ -257,7 +257,7 @@ CLASSES = [
                 "design/RimMandrake/GIT_WORKFLOW.md", "design/RimMandrake/CLAUDE.history.md",
                 "infrastructure/GAME_STATE_WORKFLOW.md", "design/specs/2026-11-13-maturation-pipeline.md"]),
     ("brief", ["design/RimMandrake/art_judge_brief.md", "design/RimMandrake/scene_look_judge_brief.md",
-               "design/RimStarWars/canon_references/AGENT_BRIEF.md", "design/RimMandrake/gpt_reviews/PROMPT.md",
+               "design/RimStarWars/canon_references/AGENT_BRIEF.md",
                "design/RimStarWars/canon_references/gpt_review/PROMPT.md",
                "skills/rimworld-art-evaluation/references/prompts/*.md"]),
     ("facts", ["infrastructure/state/facts/*.md"]),

@@ -368,7 +368,7 @@
    "statement": "\"The scald is a crater ocean\": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]",
    "sources": {
     "ONEMAP:83-84": {
-     "file": "design/Jawa/worldbuilding/the_one_map.md",
+     "file": "old-designs:design/Jawa/worldbuilding/the_one_map.md",
      "text": [
       "   ⭐ **EXCEPT THE SCALD — owner, 2026-08-25:** *\"The scald is a crater ocean, leave the",
       "   scald itself as a circle.\"* ⇒ Its disc is the IMPACT, and it is correct. Measured that"
@@ -760,7 +760,7 @@
    "statement": "The signature is the herd. [VISIT:45]",
    "sources": {
     "VISIT:45": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Scald | Pigment mat, gathered behind the herd: the raw stuff of deepfire, the luminous pigment. The herd is also the Scald's signature (his card of 2026-11-20). | design | 0.1.0 | |"
      ]
@@ -771,7 +771,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]",
    "sources": {
     "VISIT:45": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Scald | Pigment mat, gathered behind the herd: the raw stuff of deepfire, the luminous pigment. The herd is also the Scald's signature (his card of 2026-11-20). | design | 0.1.0 | |"
      ]

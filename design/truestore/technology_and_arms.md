@@ -96,6 +96,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Research is dear for the clan: a "challenging, expensive tech grind". Nothing is forbidden, not even the highest technology, but its price is brutal. (Cards of 2026-08-30 and 2026-08-31) [CANON:1333-1339] [CANON:1365-1367]
 - The Ship is a tree of its own beside the trees of weapons, and it is no straight line: "offering the player choices in this challenging, expensive tech grind is very important." It holds the factories, the systems of the gravship and the weapons of the ship. (2026-08-30) [CANON:1333-1339]
 - Every technology is one of four kinds: common, held by a people, a Jawa special that the clan starts with, or one that only the ship can release. (2026-09-01) [HISWORDS:548]
+- BUILT: the campaign spreads its research over fifteen trees, each on a tab of its own, by what a thing is and not by its age: Jawa Scavenging, the Refinery, the Workshop, the Hearth, Powder and Slug, the Utinni, the Shell, the Unbolting, Blasterworks, the Waking Mind, the Reach, the Ascendant Ladder, the Strange Schools, the Junker Yards and the Foundry Hive. The rites and the antiquities have their own tabs beside them. [TREES:2-7]
 - The ultra-powerful gravity weapons are "something only the Rust Cathedral can grant as a boon". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
@@ -122,6 +123,20 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:86] [HISWORDS:4050]
 - Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
 - Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
+
+## Materials
+
+- Materials serve "recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials". The planet does not hold every mineral: "a planet mining out every possible interesting mineral makes no sense". Some materials come only by trade, which "connects you to the greater Star Wars universe". (2026-10-09) [HISWORDS:1582]
+- Salvage has two sources: "old broken salvage from massive mining companies and ANCIENT war fleets", and "the shiny new Empire". They differ in place, damage and look only; a part of either fits any build. (2026-10-09) [HISWORDS:1582-1583] [CANONMAT:98-99]
+- The clan melts salvage again aboard. Durasteel is "just steel + a mineral", and the mineral is zersium. (2026-10-09) [HISWORDS:1594] [CANONMAT:223]
+- "Duranium and Doonium are mostly salvage and possibly rare trade." Doonium comes also from the ore of asteroids, smelted aboard with glower crust: "More lore than anything else but connects them". (2026-10-09) [HISWORDS:1595] [HISWORDS:1586] [HISWORDS:1600]
+- Phrik comes by trade and from a rare phrikite deposit in one desert, smelted aboard. Staffs and blades of it withstand a lightsaber. (Card of 2026-10-09) [CANONMAT:53-54] [CANONMAT:272]
+- Stygium cloaks ships and devices. It comes by trade and from one crystal formation of the Lantern Deeps. (Card of 2026-10-11) [CANONMAT:344-345] [CANONMAT:274]
+- Coaxium is a hyperfuel that explodes unless it is kept cold. It comes only by trade, as do the goods of pure wealth: aurodium, corusca gems and chromium. DELEGATED [CANONMAT:275-276] [CANONMAT:342-344]
+- Each metal has its best work: durasteel for hulls and blast doors, plasteel for droid shells and prosthetics, plastoid for sealed suits, duranium for large frames, doonium for reactor and ship cores, cortosis to absorb energy, kyber to focus the Force. A different metal also serves, less well: beyond the old hard uses "they are usually interchangeable", and only "unusual attributes" make a new hard need. (Card of 2026-10-11) [HISWORDS:1642] [CANONMAT:426-437] [CANONMAT:262-269]
+- Cloak lacquer hides a person and never a ship or a device. Mindstone is the crystal of droid minds. Krayt hide is a top leather and nothing more. (Cards of 2026-10-09) [CANONMAT:58-59] [CANONMAT:386-390]
+- There is one common salt. The four crystal salts of the Grey Sea stay beside it as the better salts for curing. (Card of 2026-10-09) [CANONMAT:55-57]
+- Bronzium is not in the game: "Too close to just bronze. Lame. Drop from game." (2026-10-09) [HISWORDS:1603]
 
 ## Carbonite
 
@@ -152,14 +167,14 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CARDA | `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` |
-| RESUR | `design/Jawa/wrecked_machines_resurrection.md` |
+| RESUR | `old-designs:design/Jawa/wrecked_machines_resurrection.md` |
 | SHIPANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | RCWALK | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md` |
 | ORIGIN | `old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
 | RAKATA | `design/RimStarWars/canon_references/rakata/description.md` |
 | WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
-| CARBON | `design/Jawa/carbonite_trophy_mod.md` |
+| CARBON | `old-designs:design/Jawa/carbonite_trophy_mod.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | SACRED | `design/concepts/SacredRepair/design.md` |
 | MASS | `old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md` |
@@ -174,3 +189,5 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | BESKAR | `old-designs:design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md` |
 | PHYS | `old-designs:design/Jawa/worldbuilding/setting_physics.md` |
 | CANON | `infrastructure/state/canon.yml` |
+| CANONMAT | `old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md` |
+| TREES | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |

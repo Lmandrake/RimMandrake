@@ -281,7 +281,7 @@
    "statement": "Its vents are chemistry: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]",
    "sources": {
     "FREEZE:296-300": {
-     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
      "text": [
       "2026-09-07: *\"You showed we didn't actually need the additional heat source, so",
       "we don't need the geothermal here. It's all about the chemistry at the local",
@@ -527,7 +527,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, metal from the trees, by the tree-load. [VISIT:23]",
    "sources": {
     "VISIT:23": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Cauldron | Metal from the trees: *\"Metal, by the tree-load. The best reason to come.\"* | design | 0.1.0 (the assay and the reagent from condensate are 0.2.0) | lost |"
      ]

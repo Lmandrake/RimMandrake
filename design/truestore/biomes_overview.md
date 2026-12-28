@@ -74,7 +74,7 @@ His ruling of 2026-12-28. No place borrows the mark of another.
 |---|---|
 | RULINGS | `design/RimMandrake/biome_rulings.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | SEAS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | DEEPS | `old-designs:design/concepts/LanternDeeps/design.md` |

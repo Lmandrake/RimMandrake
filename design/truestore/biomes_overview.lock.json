@@ -80,7 +80,7 @@
    "statement": "Every biome is worth a visit for something that only it has. [VISIT:3-4]",
    "sources": {
     "VISIT:3-4": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "Item `RIMMANDRAKE_ENACT_FIVE_BIOME_ANSWERS_INTO_26_DESIGNS`. His note of 2026-11-18, about 4:05 PM PST: *\"We should",
       "force each biome to be worth it to uniquely visit it for SOMETHING.\"* His fuel answer of 2026-11-19 took the richer"

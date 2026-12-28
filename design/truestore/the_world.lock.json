@@ -285,7 +285,7 @@
    "statement": "It is a named region and not a biome: on the export of the world map most of it is the Stillsand. The Rust Cathedral and the Scorch also lie inside its circle, as regions of their own. [LYING:24] [DEFINITION:206-208]",
    "sources": {
     "LYING:24": {
-     "file": "design/Jawa/worldbuilding/REGIONS_THAT_LIE.md",
+     "file": "old-designs:design/Jawa/worldbuilding/REGIONS_THAT_LIE.md",
      "text": [
       "| **Anvil** | 349 | -13.79 | -6.28 | `11228` | INCOHERENT: 10 different biomes |"
      ]
@@ -838,7 +838,7 @@
    "statement": "The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]",
    "sources": {
     "ONEMAP:45": {
-     "file": "design/Jawa/worldbuilding/the_one_map.md",
+     "file": "old-designs:design/Jawa/worldbuilding/the_one_map.md",
      "text": [
       "> *\"Make the rivers wind and fan out into salty deltas. Coat the rivers in jungles."
      ]

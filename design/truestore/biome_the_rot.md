@@ -74,12 +74,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | DESIGN | `old-designs:design/concepts/TheRot/design.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TheRot/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheRot/DEEP_PASS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | CARDA | `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

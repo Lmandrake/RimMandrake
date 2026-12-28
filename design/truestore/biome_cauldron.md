@@ -72,12 +72,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 |---|---|
 | RULINGS | `design/RimMandrake/biome_rulings.md` |
 | DESIGN | `old-designs:design/concepts/Cauldron/design.md` |
-| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| VISIT | `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Cauldron/WORDS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Cauldron/DEEP_PASS.md` |
-| FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/Cauldron/ANSWERS.md` |
 | CHANGES | `/home/mandrake/hansolo/concepts/Cauldron/POISON_CHANGES.md` |

@@ -348,7 +348,7 @@
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]",
    "sources": {
     "VISIT:28": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Greentide | True hardwood: *\"only from a felled greatbole. 'The price gap between the two woods tells the biome's story.'\"* Food, *\"more than any other stop\"*, beside it. | design | 0.1.0 | lost |"
      ]
