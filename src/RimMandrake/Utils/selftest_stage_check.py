@@ -484,6 +484,10 @@ def t_test_stage_args_refuses_a_list_cell_and_an_alias_built_from_a_negative_num
     _case(Rules, 'test_stage_args_refuses_a_list_cell_and_an_alias_built_from_a_negative_number')
 
 
+def t_test_a_list_bound_once_then_appended_is_not_the_empty_literal():
+    _case(Rules, 'test_a_list_bound_once_then_appended_is_not_the_empty_literal')
+
+
 def t_test_plant_ground():
     _case(Rules, 'test_plant_ground')
 
@@ -531,6 +535,7 @@ def main():
         t_test_the_csharp_catalogue_reads_parameters_through_descriptions_and_ranges,
         t_test_def_field_unknown,
         t_test_stage_args_refuses_a_list_cell_and_an_alias_built_from_a_negative_number,
+        t_test_a_list_bound_once_then_appended_is_not_the_empty_literal,
         t_test_plant_ground,
         t_test_cast_random,
         t_test_a_word_of_the_tool_is_no_def_and_kinds_are_read_through_a_loop,

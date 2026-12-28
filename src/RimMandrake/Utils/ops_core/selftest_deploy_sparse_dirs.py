@@ -120,6 +120,8 @@ def entries():
 ENTRIES = entries()
 check("the units name pulse-deploy entry points (instrument can see)", len(ENTRIES) >= 2, sorted(map(str, ENTRIES)))
 ENTRIES.add(R / "Utils" / "ops_watch.py")
+missing = sorted(str(path) for path in ENTRIES if not (REPO / path).is_file() or not in_cone(path))
+check("every deploy entry point exists inside the sparse cone", not missing, missing)
 SEEN, OUTSIDE = walk(ENTRIES)
 check("the walk sees the dispatcher's import of contracts/jsonl.py (instrument can see)",
       R / "contracts" / "jsonl.py" in SEEN or R / "contracts" / "jsonl.py" in OUTSIDE)

@@ -477,15 +477,14 @@ def test_stop_runs_locked():
     gone = set()
     ok, lines, calls, g = run_stop(root, lambda u: "inactive" if u in gone else "active", wait_s=100, force_after_s=50)
     units = [c[0] for c in calls]
-    check(sorted(units) == ["u1", "u3", "u4", "u1"][:0] or (units.count("u1") >= 1 and "u2" not in units and "u5" not in units
-                                                           and "u3" in units and "u4" in units),
-          "stop-runs: state AND registry runs stopped, 'done'/'finished' skipped, a run with no state key counts as running (%r)" % units)
+    expected = ["u1", "u3", "u4"]
+    rounds = [sorted(units[i:i + len(expected)]) for i in range(0, len(units), len(expected))]
+    check(rounds == [expected] * (len(g.sleeps) + 1), "stop-runs: each round stops u1, u3 and u4 once (%r)" % units)
     first = {}
     for c in calls:
         first.setdefault(c[0], c)
     check(first["u1"][1] == "s1" and first["u1"][2] == dict(seat="BENCH", unit_gone=False, marker="m1", force=False, since=11.0),
           "stop-runs: the stopper gets scope, seat, marker, since and force=False (%r)" % (first["u1"][2],))
-    check(units.count("u1") == units.count("u3"), "stop-runs: a unit listed by state and registry is stopped once per round")
     # unit gone but scope alive -> unit_gone True; verified end lines
     root = stop_root("sr_gone", state_runs={"Op": {"runs": [dict(unit="u1", scope="s1", marker="m1", seat="BENCH", at=5.0)]}})
     box = {"stopped": False}

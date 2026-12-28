@@ -42,7 +42,7 @@ def restage_check(stage_fn, t, tag):
     content = open(st).read() == "int x = 2;"
     mtime = bumped(st, since)
     m2 = os.stat(st).st_mtime
-    stage_fn(["m/"], stage, src)
+    assert stage_fn(["m/"], stage, src).returncode == 0, "unchanged source restage failed"
     return content, mtime, os.stat(st).st_mtime == m2
 
 

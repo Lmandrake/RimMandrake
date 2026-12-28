@@ -93,7 +93,9 @@ class Case(unittest.TestCase):
         for x in readers:
             x.join()
         got, torn = rows(self.p)
-        self.assertEqual((len(set(got)), len(got), torn), (writers * each, writers * each, 0), "records kept, lines, torn lines")
+        expected = {(k, i) for k in range(writers) for i in range(each)}
+        self.assertEqual(set(got), expected, "record keys")
+        self.assertEqual((len(got), torn), (len(expected), 0), "lines and torn lines")
 
     def windows_drive(self):
         """The 9p path of the module on this disk: O_DIRECT is only the way past the kernel's copy, so it is 0 here."""

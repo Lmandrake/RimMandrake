@@ -417,6 +417,16 @@ def t_messenger_restarts_small():
     runs = open(os.path.join(home, "runs")).read().count("RUN")
     check(runs == 2 and p.returncode == 0, "messenger-restarts-small (the loop starts a fresh window once)",
           (runs, p.returncode, p.stdout, p.stderr))
+    os.remove(os.path.join(home, "runs"))
+    with open(stub, "w") as f:
+        f.write('#!/bin/bash\necho RUN >> "$MESSENGER_HOME/runs"\n'
+                'touch "$MESSENGER_HOME/restart.flag"\nexit 143\n')
+    p = subprocess.run(["bash", loop, stub], capture_output=True, text=True, timeout=10,
+                       env=dict(os.environ, SHELL="/bin/false"))
+    with open(os.path.join(home, "runs")) as f:
+        runs = f.read().splitlines()
+    check(runs == ["RUN"] * 3 and p.returncode == 0 and not os.path.exists(M.flag_path()),
+          "messenger-restarts-small (three quick restarts stop the loop)", (runs, p.returncode))
     blocker = os.path.join(home, "a-file")
     with open(blocker, "w") as f:
         f.write("x")

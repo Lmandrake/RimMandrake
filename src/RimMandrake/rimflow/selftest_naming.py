@@ -9,6 +9,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -53,36 +54,34 @@ def t_parse_new_form_by_position():
         ["RIMMASTER"], "UNSTICK", ["BRIDGE", "HANG", "THIRD", "TIME", "LUCKY"])
 
 
+def with_registry_at(root):
+    env = {key: value for key, value in os.environ.items()
+           if key not in ("LODESTAR_DATA_ROOT", "LODESTAR_DATA_ROOT_POINTER")}
+    return patch.dict(os.environ, dict(env, LODESTAR_ROOT=root), clear=True)
+
+
 def t_project_name_and_stable_id_both_work():
-    old = os.environ.get("LODESTAR_ROOT")
-    try:
-        with tempfile.TemporaryDirectory() as root:
-            registry = Path(root) / "sync" / "registry.md"
-            registry.parent.mkdir()
-            registry.write_text("| Name | Id |\n|---|---|\n| RimMandrake | rimmaster |\n",
-                                encoding="utf-8")
-            os.environ["LODESTAR_ROOT"] = root
-            slots, err = model.project_slots()
-            assert err is None, err
-            assert slots == frozenset(("RIMMANDRAKE", "RIMMASTER") + model.THROWAWAY_SLOTS), slots
-            for slot in ("RIMMANDRAKE", "RIMMASTER"):
-                iid = slot + "_FROBNICATE_BRIDGE_THIRD_TIME_LUCKY"
-                assert model.mint_problems(iid, set(), strict=True) == [], iid
-                assert model.parse_name(iid) == ([slot], "FROBNICATE", ["BRIDGE", "THIRD", "TIME", "LUCKY"])
-                assert model.is_named_id(iid), iid
-                assert gitindex.ids_in(iid) == [iid], iid
-            assert model.mint_problems("UNREGISTERED_FROBNICATE_BRIDGE_THIRD_TIME", set(), strict=True)
-            # Name changes invalidate the cache without changing the stable Id.
-            registry.write_text("| Name | Id |\n|---|---|\n| New Project | rimmaster |\n",
-                                encoding="utf-8")
-            slots, err = model.project_slots()
-            assert err is None, err
-            assert "NEWPROJECT" in slots and "RIMMASTER" in slots and "RIMMANDRAKE" not in slots, slots
-    finally:
-        if old is None:
-            os.environ.pop("LODESTAR_ROOT")
-        else:
-            os.environ["LODESTAR_ROOT"] = old
+    with tempfile.TemporaryDirectory() as root, with_registry_at(root):
+        registry = Path(root) / "sync" / "registry.md"
+        registry.parent.mkdir()
+        registry.write_text("| Name | Id |\n|---|---|\n| RimMandrake | rimmaster |\n",
+                            encoding="utf-8")
+        slots, err = model.project_slots()
+        assert err is None, err
+        assert slots == frozenset(("RIMMANDRAKE", "RIMMASTER") + model.THROWAWAY_SLOTS), slots
+        for slot in ("RIMMANDRAKE", "RIMMASTER"):
+            iid = slot + "_FROBNICATE_BRIDGE_THIRD_TIME_LUCKY"
+            assert model.mint_problems(iid, set(), strict=True) == [], iid
+            assert model.parse_name(iid) == ([slot], "FROBNICATE", ["BRIDGE", "THIRD", "TIME", "LUCKY"])
+            assert model.is_named_id(iid), iid
+            assert gitindex.ids_in(iid) == [iid], iid
+        assert model.mint_problems("UNREGISTERED_FROBNICATE_BRIDGE_THIRD_TIME", set(), strict=True)
+        # Name changes invalidate the cache without changing the stable Id.
+        registry.write_text("| Name | Id |\n|---|---|\n| New Project | rimmaster |\n",
+                            encoding="utf-8")
+        slots, err = model.project_slots()
+        assert err is None, err
+        assert "NEWPROJECT" in slots and "RIMMASTER" in slots and "RIMMANDRAKE" not in slots, slots
 
 
 def t_registry_follows_the_data_root_pointer():
@@ -174,16 +173,9 @@ def t_malformed_rejected():
 
 
 def t_unreadable_registry_refuses_loudly():
-    old = os.environ.get("LODESTAR_ROOT")
-    os.environ["LODESTAR_ROOT"] = "/nonexistent/lodestar"
-    try:
+    with with_registry_at("/nonexistent/lodestar"):
         probs = model.mint_problems("RIMMASTER_AUDIT_TIMERS_WATCHING_THE_WATCH", set(), strict=True)
         assert any("/nonexistent/lodestar" in p for p in probs), probs
-    finally:
-        if old is None:
-            os.environ.pop("LODESTAR_ROOT")
-        else:
-            os.environ["LODESTAR_ROOT"] = old
 
 
 def t_collision_rejected():

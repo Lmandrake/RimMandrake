@@ -59,6 +59,7 @@ def t_show_gives_the_brief_text_without_spend():
     rc, shown = show()
     check("show-gives-the-brief-text-without-spend: no spend, token or account sentence",
           rc == 0 and not TALK.search(shown), shown)
+    check("show-gives-the-brief-text-without-spend: question stays", "Rescue Knockback past its ceiling?" in shown, shown)
     check("show-gives-the-brief-text-without-spend: the rest of the card stays", "cycle six is one fix from passing"
           in shown and "Hand it to the owner" in shown and "Rescue it now" in shown, shown)
 

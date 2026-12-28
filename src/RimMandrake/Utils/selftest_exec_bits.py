@@ -19,7 +19,7 @@ DIRECT = {
     "mirror": "./mirror",
 }
 
-EXEC_RE = re.compile(r"^\s*Exec[A-Za-z]*=\s*[-@:+!]*(\S+)")
+EXEC_RE = re.compile(r"""^\s*Exec[A-Za-z]*=\s*[-@:+!]*(?:"([^"]+)"|'([^']+)'|([^\s"']+))""")
 CLONE_RE = re.compile(r"^(?:/home/[^/]+|%h)/rm/[^/]+/(.+)$")
 
 BAD = []
@@ -37,7 +37,7 @@ def run_targets(text):
     for line in text.splitlines():
         m = EXEC_RE.match(line)
         if m:
-            c = CLONE_RE.match(m.group(1))
+            c = CLONE_RE.match(next(word for word in m.groups() if word is not None))
             if c:
                 out.append(c.group(1))
     return out
@@ -75,9 +75,10 @@ def modes(paths):
 
 def t_units_name_their_scripts():
     unit = ("[Service]\nExecStart=/home/mandrake/rm/bench/src/x/a.sh --flag\nExecStartPre=-%h/rm/runner/b.sh\n"
+            'ExecStart=-"%h/rm/bench/src/x/quoted script.sh" --flag\n'
             "ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/bench/c.py\n")
     got = run_targets(unit)
-    check("units_name_their_scripts", got == ["src/x/a.sh", "b.sh"], got)
+    check("units_name_their_scripts", got == ["src/x/a.sh", "b.sh", "src/x/quoted script.sh"], got)
 
 
 def t_run_scripts_keep_exec_bit():

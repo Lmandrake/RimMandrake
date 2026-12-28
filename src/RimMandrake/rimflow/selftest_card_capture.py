@@ -21,6 +21,7 @@ items dir, temp card store, an empty transcript dir; the real ledger and store a
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -238,6 +239,19 @@ def t_a_card_over_one_line_records(tmp):
     rc, err, mine, _md = solo(tmp)
     check(rc == 0 and len(mine) == 1 and max(len(l) for l in ledger_lines(tmp)) < 4096,
           "card fit: one question too long for a line records as one event (rc %d, %s)" % (rc, err.strip()[-200:]))
+
+
+    original = SOLO[0]["question"]
+    question = (mine[0].get("card", {}).get("questions") or [{}])[0].get("question", "") if mine else ""
+    pointer = re.fullmatch(r"(.+) \[\+([0-9]+) chars; whole text \(([0-9]+) chars\): (.+)\]", question)
+    kept = False
+    if pointer:
+        head, missing, length, path = pointer.groups()
+        if os.path.dirname(path) == env(tmp)["RM_FULLTEXT_DIR"] and os.path.isfile(path):
+            import fulltext
+            kept = (original.startswith(head) and int(missing) == len(original) - len(head)
+                    and int(length) == len(original) and fulltext.read(path) == original)
+    check(kept, "card fit: a fitted question keeps its head and a pointer to the whole question")
 
 
 def t_the_whole_card_reaches_the_item_prose(tmp):

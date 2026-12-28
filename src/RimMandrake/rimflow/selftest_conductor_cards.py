@@ -17,10 +17,12 @@ Covered, on files only (nothing launched, nothing written):
   quick      the headless quick check's instructions are the scheduled-check card (the schedule fixture)
   probes     each check goes red on a planted fault (a long text, a missing card, a dead command)
 """
+import argparse
 import json
 import os
 import re
 import sys
+from functools import lru_cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -90,8 +92,18 @@ def commands(text):
     return out
 
 
+@lru_cache(maxsize=1)
+def rimflow_verbs():
+    from cli import build_parser
+    parser = build_parser()
+    parsed = next(action.choices for action in parser._actions if isinstance(action, argparse._SubParsersAction))
+    return set(parsed) | {"pipe", "said"}  # dispatched by cli.main before parsing
+
+
 def dead_commands(text, root=ROOT):
-    return [(s, p) for s, p in commands(text) if not os.path.isfile(os.path.join(root, p))]
+    return [(s, p) for s, p in commands(text)
+            if not os.path.isfile(os.path.join(root, p))
+            or (s.startswith("rimflow ") and s.split()[1] not in rimflow_verbs())]
 
 
 def card_files():
@@ -162,6 +174,7 @@ def test_probes():
           "probe: a dead ./tool with a live filename prefix is caught")
     check(not dead_commands("run `./pipe show` and `rimflow note X` and `python3 src/RimMandrake/rimflow/cli.py`"),
           "probe: live commands pass")
+    check(dead_commands("run `rimflow not_a_real_verb X`"), "probe: an unknown rimflow verb is caught")
     check(not commands("`--per-ruling X` and `CLAUDE.md` and `effort-high`"), "probe: a flag or a file name is no command")
     check(dead_commands("- run `python3 src/RimMandrake/Utils/gone_tool.py pin <Mod>\n  --id X`") ==
           [("python3 src/RimMandrake/Utils/gone_tool.py pin <Mod> --id X", "src/RimMandrake/Utils/gone_tool.py")],
