@@ -2426,3 +2426,4 @@
 {"at": "2026-12-28T06:15:12Z", "by": "BENCH", "eid": "S20261228T060614Z-4ee3-b-a2d87f", "ev": "bind", "key": "S20261228T060614Z-4ee3", "to": ["item:RIMMANDRAKE_BEND_AND_BREAK_THE_TALL_JET_IN_A_STRONG_WIND"]}
 {"at": "2026-12-28T06:25:03Z", "eid": "S20261228T062503Z-4fbe", "ev": "said", "host": "Archmagi", "key": "S20261228T062503Z-4fbe", "session": "ca350170-0c41-4d1b-9968-ff513fe98eb3", "source": "typed", "words": "Question cards?"}
 {"at": "2026-12-28T06:25:24Z", "by": "detached_helper launch --said", "eid": "S20261228T060614Z-4ee3-b-2852d1", "ev": "bind", "key": "S20261228T060614Z-4ee3", "to": ["unit:rm-detached-bench-rimmandrake-rimmandrake-bend-and-break-t-1798439047", "item:RIMMANDRAKE_RIMMANDRAKE_BEND_AND_BREAK_THE_TALL_JET_IN_A_3"]}
+{"at": "2026-12-28T06:38:42Z", "by": "BENCH", "eid": "S20261228T062503Z-4fbe-b-ffc85d", "ev": "bind", "key": "S20261228T062503Z-4fbe", "to": ["item:RIMMANDRAKE_DESIGN_EACH_PEOPLE_BY_BODY_LIFE_AND_GEAR"]}
