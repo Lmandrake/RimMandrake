@@ -48,11 +48,12 @@ def cloaks():
         for i, v in enumerate(VIEWS):
             a = np.asarray(sheet.crop((512 * i, 0, 512 * i + 512, 518))).copy()     # the hem hangs a little below the cell
             lab, n = N.label(a[..., 3] > 60); keep = lab == 1 + int(np.argmax(N.sum(lab > 0, lab, range(1, n + 1)))); a[~N.binary_dilation(keep, iterations=2)] = 0
-            im = Image.new("RGBA", (S, S)); k = w / 512; cell = Image.fromarray(a, "RGBA").resize((w, round(518 * k)), Image.LANCZOS); im.alpha_composite(cell, (x0, y0)); im = closed(im) if v == "south" else swung(im) if v == "east" else im
+            im = Image.new("RGBA", (S, S)); k = w / 512; cell = Image.fromarray(a, "RGBA").resize((w, round(518 * k)), Image.LANCZOS); im.alpha_composite(cell, (x0, y0)); big = im; im = closed(im) if v == "south" else swung(im) if v == "east" else im
+            big = big if v == "east" else im                                    # before a belly the front edge does not curve back
             for b in ("Male", "Female", "Thin", "Fat", "Hulk"):
-                yield "Armoury", f"{p}_{b}_{v}", im if b == "Male" else hung(im, b, v)
-                if b in ("Female", "Thin", "Hulk"): yield "Armoury", f"{ARM[1]}{p}_{b}_{v}", hung(im, b, v, True)
-            if v == "south": yield "Armoury", p, lying(im)
+                yield "Armoury", f"{p}_{b}_{v}", on_shoulders(im if b == "Male" else hung(big if b in ("Fat", "Hulk") else im, b, v), b, v)
+                if b in ("Female", "Thin", "Hulk"): yield "Armoury", f"{ARM[1]}{p}_{b}_{v}", on_shoulders(hung(im, b, v, True), b, v, True)
+            if v == "south": yield "Armoury", p, lying(on_shoulders(im, "Male", v))
 
 
 CLASP = 281                                                                   # below the chin of every head, so that a player sees what holds the cloak
@@ -105,6 +106,32 @@ def hung(im, b, v, faces=False):
         if not (on[:, :6] > 60).any(): break
     if (on[:, -4:] > 60).any(): raise SystemExit(f"a cloak leaves the canvas: {b} {v}")
     return edge(out)
+
+
+OVER = 12                                                                    # so far above the skin the cloth lies on a shoulder
+
+
+def shoulder_line(b, v, faces=False):
+    """For each column the highest place of a cloth that lies on the shoulders of a body: OVER above them, and past their ends it falls away steeply."""
+    m = N.binary_dilation(body_mask(b, v, faces), np.hypot(*np.mgrid[-OVER:OVER + 1, -OVER:OVER + 1]) <= OVER); x = np.arange(S); on = np.flatnonzero(m.any(0)); top = np.argmax(m, 0).astype(float)
+    half = {}
+    for sign in (-1, 1):                                                       # from the neck outward it only goes down; where the flank begins the cloth leaves the body
+        k = np.arange(0, S // 2); c = np.clip(256 + sign * k, 0, S - 1); t = np.where(m.any(0)[c], top[c], np.nan); t = np.where(np.isnan(t), np.inf, t); out = np.empty(len(k)); out[0] = t[0]
+        for i in k[1:]: out[i] = min(max(t[i], out[i - 1]), out[i - 1] + 1.5)
+        half[sign] = out
+    return N.gaussian_filter1d(np.r_[half[-1][:0:-1], half[1], half[1][-1]][:S], 5, mode="nearest")
+
+
+def on_shoulders(im, b, v, faces=False):
+    """From the front and from behind the cloth stood up beside the head like two humps, highest on a stout man and a Gamorrean: it comes down on the shoulders."""
+    if v == "east": return im
+    on = np.asarray(im)[..., 3] > 128; Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(on.any(1)); first, last = rows[0], rows[-1]; line = shoulder_line(b, v, faces); down = np.zeros(S)
+    for sign in (-1, 1):                                                       # as much as the shoulder needs, and the flank below it goes the same way
+        c = np.arange(256, S if sign > 0 else 0, sign); top = np.where(on[:, c].any(0), np.argmax(on[:, c], 0), S); flat = np.r_[True, np.diff(N.gaussian_filter1d(np.minimum(top, 999).astype(float), 3)) < 1.6]; end = int(np.argmin(flat)) or len(c)
+        need = np.maximum.accumulate(np.clip(line[c] - top, 0, None)[:end]); down[c[:end]] = need; down[c[end:]] = need[-1]
+    down = N.gaussian_filter1d(down, 9, mode="nearest"); t = np.clip((Y - first - 40) / (last - 20 - first - 40), 0, 1); t = t * t * (3 - 2 * t); y = np.arange(S, dtype=float); out = np.empty((S, S))
+    for x in range(S): out[:, x] = np.interp(y, np.maximum.accumulate(y + down[x] * (1 - t[:, x])), y)
+    return edge(remap(im, out, X))
 
 
 def lying(im):

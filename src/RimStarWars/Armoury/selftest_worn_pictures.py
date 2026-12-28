@@ -61,11 +61,26 @@ class WornPictures(unittest.TestCase):
                 self.assertLess((her & ((X < first) | (X > last)))[full].sum(), 450, f"{base}_{v}: her sides show beside it")
         self.assertGreater(seen, 100)
 
+    def test_a_cloak_lies_on_the_shoulders(self):
+        """The long cloaks stood up beside the jaw like two humps. Between the head (its cheeks are 100 points from the middle) and the end of the shoulder the cloth is near the skin."""
+        for name in refit.CLOAKS:
+            for b in BODIES:
+                for faces in (False, True):
+                    p = f"{refit.ARM[1] if faces else ''}SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/{name}/apparel_{b}_south"
+                    if not refit.there("Armoury", p): continue
+                    cloth, skin = np.asarray(refit.get("Armoury", p))[..., 3] > 128, refit.body_mask(b, "south", faces); wide = np.flatnonzero(skin.sum(0) > 0); near, far = 75, int((wide[-1] - wide[0]) / 2) - 25
+                    for x in [256 + s * k for s in (-1, 1) for k in range(near, far)]: self.assertGreater(np.argmax(cloth[:, x]), np.argmax(skin[:, x]) - 45, f"{p} at {x}")
+
     def test_no_repainted_weapon_and_no_gaunt_body_has_the_black_line(self):
         for f in [TEX / f"{w}.png" for w in refit.WEAPONS] + [RSW / "StarWarsRaces/Textures" / f"{refit.GAUNT}_{v}.png" for v in VIEWS]: self.assertGreater(rim(f), 25, f.name)
 
 
 class Items(unittest.TestCase):
+    def test_no_hat_is_drawn_twice(self):
+        """A hat with a drawing part of the mod Big and Small was drawn once by that part, always with the first picture, and once by the game with the picture for this head."""
+        twice = [d.findtext("defName") for _, d in defs("Armoury") if d.find("apparel/renderNodeProperties") is not None and {"Overhead", "EyeCover"} & {x.text for x in d.findall("apparel/layers/li")}]
+        self.assertEqual(twice, [])
+
     def test_a_cloak_hangs_behind_the_head(self):
         """The game draws an outer garment over the head from behind; a cloak then hid the neck and half the skull of everybody with a low head."""
         found = [d for _, d in defs("Armoury") if "/Capes/" in (d.findtext("apparel/wornGraphicPath") or "")]; self.assertGreaterEqual(len(found), 4)
