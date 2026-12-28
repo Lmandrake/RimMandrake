@@ -516,6 +516,7 @@ def main():
                    t_the_lane_closes_a_true_alarm_once_ops_watch_clears,
                    t_a_settled_ring_not_yet_clear_gets_no_plain_close,
                    t_the_lane_closes_a_no_check_alarm_once_it_reads_clear,
+                   t_cleared_alarm_closes_past_a_walk_wait,
                    t_a_sweep_ring_clears_on_the_sweeps_kept):
             try:
                 fn()
