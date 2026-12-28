@@ -155,8 +155,8 @@ def t_a_change_keeps_the_picture_it_changes():
     hs, st = queue(None)
     pics = hs / "runs" / RUN / "mod"
     pics.mkdir()
-    for f in ("south", "east"):
-        Image.new("RGBA", (512, 512), (90, 90, 90, 255)).save(pics / f"bird_{f}.png")
+    for f, shade in (("south", 90), ("east", 120)):
+        Image.new("RGBA", (512, 512), (shade, shade, shade, 255)).save(pics / f"bird_{f}.png")
     Image.new("RGBA", (256, 128), (90, 90, 90, 255)).save(pics / "tree.png")
     world(hs.parent, [{"id": "bird", "thing": "bird", "kind": "animal", "facings": ["south", "east"], "draw": "the breast is bone white",
                        "change_of": "mod/bird_{facing}.png"},
@@ -165,9 +165,14 @@ def t_a_change_keeps_the_picture_it_changes():
                       {"id": "ground", "thing": "ash", "kind": "ground", "draw": "grey ash"}])
     r = B.feed(st, 9, False)
     jobs = {p: json.loads((st / "pending" / f"{p}.json").read_text()) for p in pending(st)}
-    bird, tree, ground = (jobs.get("wish_inhabited_" + n, {}) for n in ("bird_south", "tree", "ground"))
-    check("each facing has its own picture as reference, at its own size", len(jobs) == 4 and bird.get("reference")
-          and bird["canvas"]["width"] == 512, str(sorted(jobs)) + str(r))
+    tree, ground = (jobs.get("wish_inhabited_" + n, {}) for n in ("tree", "ground"))
+    check("the two bird facings, tree and ground are filed", len(jobs) == 4, str(sorted(jobs)) + str(r))
+    for f in ("south", "east"):
+        bird = jobs.get(f"wish_inhabited_bird_{f}", {})
+        ref = Path(bird["reference"]) if bird.get("reference") else None
+        check(f"bird {f} uses its own source picture at its own size",
+              ref is not None and ref.is_file() and ref.read_bytes() == (pics / f"bird_{f}.png").read_bytes()
+              and bird.get("canvas") == {"width": 512, "height": 512}, str(bird))
     check("a small picture of a large thing is drawn as large as its cells need", tree.get("canvas") == {"width": 1024, "height": 512},
           str(tree.get("canvas")))
     check("a change of a missing picture is named as broken", any("gone" in b and "none.png" in b for b in r["broken"]), str(r))
@@ -277,12 +282,24 @@ def t_a_run_gets_one_letter():
     inbox = hs / "runs" / RUN / "inbox"
     B.feed(st, 9, False)
     finish(st)
-    r = B.deliver(st, OK)
+    expected = ["bell_east.png", "bell_south.png", "water_tank.png"]
+    pictures_at_page_write = []
+    write_text = Path.write_text
+
+    def record_page_write(path, *args, **kwargs):
+        if path.parent == inbox and path.suffix == ".md":
+            pictures_at_page_write.append(sorted(p.name for p in path.with_suffix("").glob("*.png")))
+        return write_text(path, *args, **kwargs)
+
+    with patch.object(Path, "write_text", record_page_write):
+        r = B.deliver(st, OK)
+    check("all pictures are in place when the page is written", pictures_at_page_write == [expected],
+          str(pictures_at_page_write))
     letters, boxes = list(inbox.glob("*.md")), [p for p in inbox.iterdir() if p.is_dir()]
     check("one page and one folder", len(letters) == 1 and len(boxes) == 1 and r["letters"] == [str(letters[0])], str(r))
     text = letters[0].read_text() if letters else ""
     files = sorted(p.name for p in boxes[0].glob("*.png")) if boxes else []
-    check("the letter names each file, its size and its facings", files == ["bell_east.png", "bell_south.png", "water_tank.png"]
+    check("the letter names each file, its size and its facings", files == expected
           and all(f in text for f in files) and "256 x 256" in text, f"{files} {text}")
 
 
