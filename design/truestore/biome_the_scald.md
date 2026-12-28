@@ -96,4 +96,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | AGENDA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` |
 | FLORA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md` |
 | DIVE | `old-designs:design/RimMandrake/sea_dive_maps_spec.md` |
-| STEAM | `design/RimMandrake/scald_steam_and_hazards_spec.md` |
+| STEAM | `old-designs:design/RimMandrake/scald_steam_and_hazards_spec.md` |

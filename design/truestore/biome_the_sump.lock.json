@@ -147,6 +147,93 @@
    }
   },
   {
+   "statement": "A tar pit can hide a huge creature that thrives in tar and makes it: tar is what its body gives off. Captured, it goes on making tar, very slowly. A pit without such a creature still fills from sources deep underground (2026-09-02). [TARPITS:31]",
+   "sources": {
+    "TARPITS:31": {
+     "file": "old-designs:design/Jawa/proposals/tar_pits_deep_design.md",
+     "text": [
+      "| tar-creatures | dream→**v1** | Very star wars to reveal that a tar pit harbors a huge creature that not only thrives in tar but actually excretes it as a biological outcome. If captured, continues to do so at a very slow rate (not magical, very slow). However, even pits without one of these creatures still fill trenches and such from the tar sources deep underground. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dig also meets the eggs of tar beasts, which hatch when they are disturbed (2026-09-02). [TARPITS:33]",
+   "sources": {
+    "TARPITS:33": {
+     "file": "old-designs:design/Jawa/proposals/tar_pits_deep_design.md",
+     "text": [
+      "| pit-wakes-setpiece | dream→**v1** | Totally! The things in ancient dangers are the source, but also egg forms of creatures that hatch when disturbed (tar beasts), as well as things people maliciously put down there (grenades/bombs). Especially if it's in the territory of a terrible faction that's vindictive against territory thieves. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tar of one pit is finite, and it refills slowly. A pit that touches the edge of the map never runs out (2026-09-16). [TARPITS:158-168]",
+   "sources": {
+    "TARPITS:158-168": {
+     "file": "old-designs:design/Jawa/proposals/tar_pits_deep_design.md",
+     "text": [
+      "- **Volume is finite per pit, AND it refills slowly.** Owner, 2026-09-16 —",
+      "  scarcity is STOCK, a full reversal of the 2026-09-02 line (\"scarcity is rate,",
+      "  not stock\") that this bullet used to carry. Note it is a THIRD position rather",
+      "  than a return: the first design was finite with no refill, 2026-09-02 replaced",
+      "  it with an unlimited rate, and the ruling now is finite *and* refilling —",
+      "  slowly, from rain, season and ground seepage, slowest for a small body. So",
+      "  `CompTarReservoir` depletes as canals drain it, exactly as this bullet",
+      "  originally described: a colony that floods its whole perimeter has spent a",
+      "  resource (fewer archaeology finds, dryer moats), not pulled a free lever — and",
+      "  it gets it back if it waits long enough. A tar pit touching the map edge is a",
+      "  limitless source and never meaningfully depletes."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "People with a goal inside a ring of tar cross it only when there is no way around it (2026-09-02). [TARPITS:30]",
+   "sources": {
+    "TARPITS:30": {
+     "file": "old-designs:design/Jawa/proposals/tar_pits_deep_design.md",
+     "text": [
+      "| tar-moats | dream→**v1** | nope, this is in! Pawns with goals inside a region make the call to go across it, while if there's any way around it they do so. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The creatures that run to a belch move easily through tar, and may also like to eat people who are covered in it (2026-09-02). [TARPITS:32]",
+   "sources": {
+    "TARPITS:32": {
+     "file": "old-designs:design/Jawa/proposals/tar_pits_deep_design.md",
+     "text": [
+      "| geyser-incident | v1 | Superb vile shock. Add creatures that consume tar too and run towards these events/moments. Able to mode through the tar easily unlike trapped creatures. They may like to eat tar-encrusted pawns too. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the tar holds of the old wars is parts, never a whole Assailant or a whole Rakatan, and the traps they left come up more often than either (2026-09-24). [SDESIGN:217-220] [SDESIGN:354-356]",
+   "sources": {
+    "SDESIGN:217-220": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "- *(0.2.0)* **The dig lottery.** *\"Every dig is treasure or a click.\"* The shaft pays by depth: junk and bitumen, then bones",
+      "  and hides *\"of ages the bestiary never named\"*, then sunken machines and sealed casings. And traps, which by the",
+      "  owner's ruling come up **more often** than anything of the people who set them, *\"preserved in perfect working",
+      "  order\"*: *\"The tar preserves everything, including intentions.\"* A trap clicks before it fires. The owner's"
+     ]
+    },
+    "SDESIGN:354-356": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "- **What comes out of the deep strata.** By the owner's ruling, a dig wakes *\"only truly ancient machines or",
+      "  assailants. No normal life can survive otherwise.\"* Never a whole Assailant or Rakatan: partial remains, and",
+      "  their traps."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Solvent thrown into the pit wakes the beast at once, in a killing rage. One raid on the hives gives plenty of solvent. [WORDS:31-32] [WORDS:18-19]",
    "sources": {
     "WORDS:31-32": {
@@ -236,6 +323,84 @@
    }
   },
   {
+   "statement": "Sump mice are cheap and easy to tame (card of 2026-09-24). [SFAUNA:283-285]",
+   "sources": {
+    "SFAUNA:283-285": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "4. **Sump-mice tameable** — decision taken by question card, 2026-09-24:",
+      "   **yes, cheap and easy** — charm plus utility, no combat value. Applied to",
+      "   row 1."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pallick is the one plant that lies: it looks like the pale crust of safe glass, but it grows over soft tar. It mires and hurts, and never kills outright. The mice never cross it (card of 2026-09-24). [SFAUNA:286-288] [SFLORA:114]",
+   "sources": {
+    "SFAUNA:286-288": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "5. **The pallick may lie** — decision taken by question card, 2026-09-24:",
+      "   **yes** — mires and hurts, never kills outright, and the mice always tell",
+      "   the truth about it. Applied in the flora doc (§4 row 10)."
+     ]
+    },
+    "SFLORA:114": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md",
+     "text": [
+      "| 10 | `RM_Pallick` | pallick | **a mirrelin-like crust that is subtly TOO even, no gnawed edges** | A pale crust-mat almost indistinguishable from mirrelin — but uniform, ungnawed, unbroken: a perfect skin. Because under a pallick mat there is no cooled glass, only soft deep tar the plant has roofed over. | 🔴 ⭐ **The false floor — the biome's one lying plant.** Pallick grows out *over* soft tar, mimicking safe crust; step on it and the skin fails: mired, held, hurt — never insta-killed (the tar takes *slowly*). The tell is the fauna: **mice do not cross pallick** — an unbroken pale patch no mouse-line touches is the lie, read exactly like a beast's back (sheet §4). ✅ **RULED allowed** (decision taken by question card, 2026-09-24): the plant may lie, the mice always tell the truth about it. | NEW small comp: on pawn entry, collapse to deep-tar terrain + mire/stun (see §6) | **OWED** |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The skarrid is a still hunter that looks like the bulge of the great beast, only smaller and a little wrong (card of 2026-09-24). [SFAUNA:295-297]",
+   "sources": {
+    "SFAUNA:295-297": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "8. **The skarrid may mimic the beast-bulge** — decision taken by question",
+      "   card, 2026-09-24: **yes, smaller and subtly wrong** — the false alarm is",
+      "   the biome teaching. Applied to row 8's art brief."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The thrummels live in a warm hive under the tar and give chitin and wax. They attack only at their mounds (card of 2026-09-24). [SFAUNA:292-294]",
+   "sources": {
+    "SFAUNA:292-294": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "7. **The thrummel hive** — decision taken by question card, 2026-09-24: **1:1",
+      "   bumbledrone deal, ours** — warm under-layer, chitin + wax, aggressive only",
+      "   at the mounds; only the ownership changes. Applied to rows 3–5."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dorvel is a food crop that grows in worked beds of tar with no lamp. It grows slowly, because the sun stands so low (2026-09-24). [SFAUNA:279-282] [SFLORA:90]",
+   "sources": {
+    "SFAUNA:279-282": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "3. **The dorvel food crop — YES, with a growth caveat.** Owner, typed,",
+      "   2026-09-24: *\"Yes though due to the inclination of the sun it wouldn't grow",
+      "   very fast.\"* → the dorvel is slow-growing by ruling; amended in the flora",
+      "   doc (§2 row 2)."
+     ]
+    },
+    "SFLORA:90": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md",
+     "text": [
+      "| 2 | `RM_Dorvel` | dorvel | **squat segmented barrel-cluster hugging the ground, waxy bloom on top** | Fist-sized grey-green barrels packed like roe, each capped with a waxy rosette; grown in beds it tiles the ground like cobblestone. | 🔑 **The food crop — the reason a Sump colony can eat.** A cultivable chemotroph raised in worked tar-beds; bland, dense, reliable calories with no sun and no sunlamp. The stations live on it; so can the player. Wild dorvel (comm. ~0.05, station-adjacent) is starter stock. 🔴 **RULED with a growth caveat** — owner, typed, 2026-09-24: *\"Yes though due to the inclination of the sun it wouldn't grow very fast.\"* ⇒ **slow-growing by ruling** (long `growDays`, a patience crop, plan granaries) — read consistently with ban 3: the sun's inclination sets the cold that throttles even a chemotroph's chemistry, not a photosynthesis story. | new PlantDef, `sowTags` on tar-bed terrain (§5), long `growDays` per the ruling; no C# | **OWED** |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A flying creature lives here with \"really long spikey legs so when it lands it can still move through the tar\" (2026-09-24). [HISWORDS:1159]",
    "sources": {
     "HISWORDS:1159": {
@@ -297,9 +462,113 @@
    }
   },
   {
-   "statement": "Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:139]",
+   "statement": "PROPOSED (the design): there is nothing here for a crew to drink but what the ship carried; the native animals drink tar. [SDESIGN:208-209]",
    "sources": {
-    "RULES:139": {
+    "SDESIGN:208-209": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "- **Nothing to drink.** There is no water terrain and no rain. The crew drinks what the ship carried. Animals",
+      "  brought from elsewhere cannot drink here at all and show it; the natives drink tar."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the plants are signs. Mirrelin grows only on glass that holds, soffeth only where gas rises, skelver along the edge of the black, and tolleth, the grave-bloom, where the tar holds something. Korveth grows black lumps of pitch, and lanneth gives the one sweet thing here. [SDESIGN:203-213]",
+   "sources": {
+    "SDESIGN:203-213": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "  you where the tar is shallow, where it breathes, where it is holding something, and where it is lying.\"* Skelver",
+      "  arcs along a pool edge and never grows away from black. Mirrelin, the pale lace the mice graze, grows only on",
+      "  cooled glass, *\"a quiet promise the ground holds\"*. Soffeth, a loose ring of soft grey bladder-stalks, grows only",
+      "  where the tar breathes: gas below, so *\"don't dig here, don't pour a moat here, don't ground a lamp here.\"* The",
+      "  stalks *\"nod when a bubble passes below — the only plant here that moves.\"*",
+      "- **Nothing to drink.** There is no water terrain and no rain. The crew drinks what the ship carried. Animals",
+      "  brought from elsewhere cannot drink here at all and show it; the natives drink tar.",
+      "- **The margin ring.** Skelver rosettes to forage, korveth shrubs swelling into black pitch nodules (*\"a plant",
+      "  growing its own coal\"*), and, rarely, lanneth, dark stalks hung with amber pods, the Sump's one sweet thing.",
+      "- *(0.2.0, by his card of 2026-11-20)* **The first dig.** A bowed white bell on a bare black stem, alone: the tolleth, *\"the grave-bloom\"*, which grows",
+      "  only where the tar is holding something. The crew sinks a shaft there. Jawa do not need to be told twice."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the kethrel is a boneless thing that wears loose scrap as armour and gives every piece back when it molts or dies. The gulveth grazes on the tar itself. The dredgel settles where somebody dug. The flying creature with the long legs is the skellarn. [SDESIGN:255-256] [SDESIGN:420] [SFAUNA:133-135] [SFAUNA:178]",
+   "sources": {
+    "SDESIGN:255-256": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "- **The thing wearing the salvage.** Something boneless lives on the tar's surface and picks up loose rigid things",
+      "  (dropped weapons, slag, components, scrap) and wears them. See the moments, below."
+     ]
+    },
+    "SDESIGN:420": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "| The kethrel picks up loose scrap near the tar, wears it in visible stages, and gives every piece back on molt or death. | Scrap left by a pool; a kethrel loads; a handler coaxes a molt. | The dropped things are the same things, counted. |"
+     ]
+    },
+    "SFAUNA:133-135": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "### 5. The margin ring — `RM_Brommet` and `RM_Dredgel` (rows 6–7)",
+      "",
+      "| field | `RM_Brommet` (row 6) | `RM_Dredgel` (row 7) |"
+     ]
+    },
+    "SFAUNA:178": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
+     "text": [
+      "| niche / trap-identity | ⭐ **The stilt-stalker.** Its spiked legs pierce the tar's skin to the firm layer beneath, so landing never mires it (the owner's typed spec: really long spikey legs so it can still move through the tar after landing). It stalks the open black for sump-mice and gulveth leavings — the one hunter the middle of a pool cannot protect prey from, which is why mouse-lines out on the glass break and scatter when a shadow crosses them: a second read the player learns. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): every map of the Sump has the Deep Black, one mere of deep tar that never runs dry and where the great beast is most often found. [SDESIGN:233-235]",
+   "sources": {
+    "SDESIGN:233-235": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "- **The Deep Black.** One landmark on every Sump map: an unbroken mere of deep tar a few hundred cells across with",
+      "  a shallow rim, ruled by card on 2026-09-24 as *\"beast country, undiggable from shore, the biome's 'ocean' at map",
+      "  scale\"*. It is where the bulge is likeliest to be, and it is the one tar source that never runs out. (Built.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): fog slows the search from orbit by one step, and full dark by one more. A burning moat or a lit camp takes that cover away while it burns. [SDESIGN:595-598]",
+   "sources": {
+    "SDESIGN:595-598": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "",
+      "4. **Is the Sump's dusk dark enough to pause the search?** *His card of 2026-11-19 (cover):* nothing pauses it.",
+      "   The fog is one step every day; a tile whose measured light is full dark adds one more, and the steps add. A lit",
+      "   moat or a lit camp takes them away while it burns. **This changes the design's default in part.** Was: one step"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): what comes out of the wild tar belongs to nobody, so nobody can call it stolen. [SDESIGN:231-232]",
+   "sources": {
+    "SDESIGN:231-232": {
+     "file": "old-designs:design/concepts/TheSump/design.md",
+     "text": [
+      "  detonates\"*; the kit calls the result *\"a skill-priced\"* find). And what comes out of wild tar belongs to nobody:",
+      "  the proposal calls unclaimed pits *\"one of the few genuinely no-provenance-risk salvage sources on the planet\"*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:140]",
+   "sources": {
+    "RULES:140": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
@@ -433,6 +702,27 @@
       "So the black is banded like stirred ink. A band that still moves is **a current**: wet tar, shallow at its edges",
       "and in the outer turns, with a deep middle in the inner turns. A band that has stood still is **a reach**: set",
       "ground that bears a person, a wall and a ship. All the bands wind in to the eye, and every current ends in it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass): a tar pit baits itself. Each party came for what the party before it lost, so the lost things lie in queues along the currents, the oldest the furthest in and the deepest. The back of the queue is where the crew stands. [DEEP:71-81]",
+   "sources": {
+    "DEEP:71-81": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/DEEP_PASS.md",
+     "text": [
+      "### The second law: each came for the one before",
+      "",
+      "A tar pit baits itself. Something sticks. Something else comes for it, and sticks a little short of it. Something",
+      "comes for that. The current carries them all inward together, in the order in which they came.",
+      "",
+      "So the lost things do not lie about at random. They lie in **queues** along the currents. The head of a queue is",
+      "its first loss: the oldest thing, the furthest in, the most sunk. Behind it, each a little further out and a",
+      "little higher out of the tar, lie the parties that came for it and then for each other. On the bank beside each",
+      "party stand its works, pointing down the current at what it came for, and the sign of what stopped it.",
+      "",
+      "The back of the queue is where the crew stands."
      ]
     }
    }

@@ -771,7 +771,7 @@
    "statement": "An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the survey is ruled in by his card of 2026-09-12. How the clan does it: \"The clan chooses where they drill\". The officer hands over three marker stakes, and a Jawa plants them. \"In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay.\" No letter with answers decides it (his card of 2026-12-27; the words are the card's). [CONCEAL:153-162] [CONCEAL:287-288] [HISWORDS:4076]",
    "sources": {
     "CONCEAL:153-162": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "works Cathedral-adjacent ground (pursuit-spine dressing, no new faction); the",
       "player can (a) do nothing, (b) feed the surveyors the same boring, expected",
@@ -786,7 +786,7 @@
      ]
     },
     "CONCEAL:287-288": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  outcome.** Full Imperial discovery is buildable and ends the relationship in",
       "  the §GM catastrophe register (\"a losing battle\"). ⇒ SUPERSEDES this spec's"
@@ -804,7 +804,7 @@
    "statement": "Until the reveal, no text says or hints that the Cathedral is a person, so no request is ever named as the Cathedral's. [CONCEAL:21-24]",
    "sources": {
     "CONCEAL:21-24": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "- 🔴 **The knowledge gate (hard)** — `RUT_mechanoid_origin_canon.md` §5: nobody",
       "  in-world knows the Cathedral is alive or wants the crystals; **late-game lore",

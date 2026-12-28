@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or risk your own passion's heat turning everything into a bomb.\" [DESIGN:33-34]",
    "sources": {
     "DESIGN:33-34": {
-     "file": "design/concepts/BlueDesert/design.md",
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
      "text": [
       "> *\"An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or",
       "> risk your own passion's heat turning everything into a bomb.\"* (owner, typed 2026-10-20)"
@@ -104,7 +104,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is a plateau of the oldest ice on the planet, scoured bare by cold wind; its sand is grains of ice. It is clear, silent, beautiful and almost empty, until the ice gives something up: a meteorite, a hull, a body that fell from orbit, a cocoon that has waited since the war. [DESIGN:38-41]",
    "sources": {
     "DESIGN:38-41": {
-     "file": "design/concepts/BlueDesert/design.md",
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
      "text": [
       "A plateau of the oldest ice on Ash'karr, scoured bare by cold wind. Its sand is ice grain; its snow is that sand",
       "blowing. *\"It is usually clear, and silent, and beautiful, and almost empty. Then the ablation line gives something",
@@ -118,7 +118,7 @@
    "statement": "PROPOSED (the design): nothing alive here runs on water. Its plants and animals are transparent stores of butane and pentane, each a charge of fuel that only the cold keeps quiet. It is very hard to set them burning, and when they go it is not a fire but an explosion that chains. The ground never explodes; the life on it does. The crew, warm and armed with ion weapons, is the heat. [DESIGN:43-47] [DESIGN:50-54] [DESIGN:59]",
    "sources": {
     "DESIGN:43-47": {
-     "file": "design/concepts/BlueDesert/design.md",
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
      "text": [
       "Nothing alive here runs on water. Plants and animals are *\"hydrocarbon plumbing\"*: butane and pentane for stored",
       "energy, *\"transparent, needing no light and so growing fractal branches for gas exchange in place of leaves — ferns,",
@@ -128,7 +128,7 @@
      ]
     },
     "DESIGN:50-54": {
-     "file": "design/concepts/BlueDesert/design.md",
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
      "text": [
       "**Seen from the ship, the crew is the heat.** Jawa are comfortable to 46 °C and have never been cold in their lives",
       "(`reconciled_lore/05_the_clan.md`). They arrive in the warmest object for a hundred kilometres, need a heater to",
@@ -138,9 +138,587 @@
      ]
     },
     "DESIGN:59": {
-     "file": "design/concepts/BlueDesert/design.md",
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
      "text": [
       "mineral.\"* The ground never explodes. The life on it does."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dark hides the crew from orbit by one step, the same step that fog gives (his card of 2026-11-19: \"Full dark is one step, like fog\"). The clear sky and the ice fog give no second step. [DESIGN:69-72]",
+   "sources": {
+    "DESIGN:69-72": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "**Cover from orbit here: full dark, one step.** The Blue Desert never sees the sun. By his card of 2026-11-19",
+      "*\"Full dark is one step, like fog\"*, and nothing pauses the search for good. It gets no second kind of cover on top:",
+      "the sky is *\"usually clear — much less shelter than the crags\"*, and the ice fog hides the crew at ground level",
+      "only. As built, the pursuit's list of slowed biomes holds the Abyss alone, so the Blue Desert's step is owed work"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A passing giant exposes buried ground, and its track tempts the crew to follow it into disturbed and possibly dangerous terrain (his answer of 2026-11-10). [CODEX:5]",
+   "sources": {
+    "CODEX:5": {
+     "file": "old-designs:design/RimMandrake/designer_codex_2026-11-09/BlueDesert/ANSWERS_OWNER.md",
+     "text": [
+      "3. **What a passing giant demands:** Risk following it: its passage exposes buried ground, tempting crews with discoveries in disturbed, potentially dangerous terrain."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only hydrocarbon plants grow here (typed 2026-09-30: \"Only hydrocarbon plants please.\"). [FLORA:17]",
+   "sources": {
+    "FLORA:17": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md",
+     "text": [
+      "- **Hydrocarbon only** (owner, typed 2026-09-30: *\"Only hydrocarbon plants please.\"*). Every"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): from the air it is the bluest thing on the planet, but nothing in it is blue up close; the sky is starlit and the widest on the planet. [DESIGN:92-93] [FLORA:28-31]",
+   "sources": {
+    "DESIGN:92-93": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "The ship comes down on a blue plain that turns colourless as it gets close. *\"Starlit clear as the baseline — the",
+      "widest sky on the planet.\"* Around the landing site the ice is dotted with small glassy things, knee-high at most:"
+     ]
+    },
+    "FLORA:28-31": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md",
+     "text": [
+      "  pigments (lycopene-class scarlet/orange), tholins (rust/maroon), aromatic fluorescence",
+      "  (violet/magenta), thin-film oil sheen (iridescent), graphite (silver-black). The bodies stay",
+      "  **glassy and translucent** — tinted glass, not opaque leaf — so the flora still reads as",
+      "  native. ⛔ **Nothing is blue up close** (§5 \"Always true\") — no card uses blue. ⚠️ This does"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): nobody lives here: there is no settlement, no trader and no ally on the ice, and nothing native feeds a Jawa. [DESIGN:227-228] [DESIGN:126-127] [DESIGN:246]",
+   "sources": {
+    "DESIGN:227-228": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Nobody lives here.** There is no settlement, no trader and no ally on the ice. Nothing here hates the Empire",
+      "  because nothing here has opinions; the vhaulk and the field are impartial."
+     ]
+    },
+    "DESIGN:126-127": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "  for a little over an hour before it lights (the life brief's arithmetic; tuning). Nothing here can be foraged:",
+      "  there is *\"nothing a human can forage that will not detonate in a pack.\"*"
+     ]
+    },
+    "DESIGN:246": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- The larder: nothing here feeds a Jawa."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): to cut a plant by hand is safe, to kill it with damage is not, and a cleared gap stops a chain of blasts. Every plant and every body gives cold wax, and wax and corpses are quiet in the cold and dangerous in the warm. [DESIGN:111-126]",
+   "sources": {
+    "DESIGN:111-126": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Clear before you work.** The answer he gave: cut the growth along the working route, carry its wax away from",
+      "  the exit, keep a way back to the ramp that no fuel touches. Cutting and harvesting a plant is safe; killing it",
+      "  with damage is not. *\"A crew that clears a firebreak with knives is doing the right thing; a crew that clears it",
+      "  with a flamethrower is the sound in\"* the sheet's last line (*\"then the boom\"*). A gap has to account for animals,",
+      "  corpses and carried wax as well as plants: a dead grazer on the path reconnects it. The plants grow slowly, so a",
+      "  cleared apron stays cleared for most of a stop; it is still worth a look before each trip out.",
+      "- **The field is a fuse.** *\"The field is a fuse laid by the spawner\"*: the floss underfoot carries a blast from",
+      "  plant to plant, a glassfern steps it up, and a chimeglobe *\"restarts the whole thing.\"* The warning is for *\"a",
+      "  warm room, not a warm breath\"*: one gust from a blast nearby does not set off the next field by itself.",
+      "- **The ice is just ice.** An ordinary Mine job on the old face yields blue ice: *\"mineable water-ice blocks of",
+      "  distilled-level purity\"*, which he called *\"golden\"*. No special technique, no hidden roll, no penalty for",
+      "  swinging fast.",
+      "- **Everything else is fuel.** Every plant harvests to cold wax and every animal butchers to it. Wax is safe below",
+      "  freezing and ruins, then wicks, in the warm. So does a native corpse. *\"You never bring one indoors\"*, and",
+      "  bringing everything indoors is what Jawa do. A warming stack says so: it shows an \"Overheating\" figure climbing",
+      "  for a little over an hour before it lights (the life brief's arithmetic; tuning). Nothing here can be foraged:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): a chain of blasts can be seen from orbit, and it takes away the step of the dark while it lasts. [DESIGN:82-83]",
+   "sources": {
+    "DESIGN:82-83": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "`Answered on 2026-11-19` 1 (see the end) answers that a blast chain, visible from orbit on a black plain, takes away the dark's step while it",
+      "lasts. That makes the biome's own signature the thing that gives the crew away. Without the step the stop runs on"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): three weathers come here: ice sand on the wind, which piles deepest beside walls, doors and the hull; ice fog, which shortens every shot; and the Haze, a blue-white veil of hydrocarbon out of the air. [DESIGN:145-151]",
+   "sources": {
+    "DESIGN:145-151": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Drift.** The weather that passes for snow is ice sand on the wind, and it piles deepest on the cells beside",
+      "  walls, doors and the hull, slowing every trip until it is shovelled or erodes. His condition when he ruled it:",
+      "  *\"we need to do testing to make sure it goes deep.\"*",
+      "- **Ice fog.** Diamond dust at forty below: long shots miss, weapon range is capped short, everyone walks slower,",
+      "  and it lifts by itself.",
+      "- **The Haze.** A soft blue-white veil of hydrocarbon settling out of the air. In these versions it is weather to",
+      "  look at, not an illness."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): others cut ice here before, and their gear still stands at the old faces; one of the cuts is the Empire's, recent, shallow and arrogant. [DESIGN:130-132] [DESIGN:220-221]",
+   "sources": {
+    "DESIGN:130-132": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **The old workings.** *\"Not the first time anyone thought of it.\"* An abandoned cut, with equipment, salvage and",
+      "  mineable ice, readable as an earlier crew's attempt without any letter or study. To a Jawa it is an unattended",
+      "  yard."
+     ]
+    },
+    "DESIGN:220-221": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Their own old cut.** One of the abandoned workings is theirs: *\"the Empire (the recent shallow arrogant",
+      "  cut).\"* They have lost people here before."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the vhaulk is a giant that reads as a hill which was not there last season. It ignores the ship. An ion hit sets off the whole living animal, but killed cold it leaves a cistern of fuel as big as a house. [DESIGN:162-163] [DESIGN:174-182]",
+   "sources": {
+    "DESIGN:162-163": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **The mountain.** Rarely, a vhaulk crosses the map: *\"From the ridge it reads as a hill that was not there last",
+      "  season.\"* It ignores the ship. It leaves by walking off the edge, with a notice."
+     ]
+    },
+    "DESIGN:174-182": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "2. **Do not still the mountain.** *On screen:* a hooded figure levels the clan's proudest ion gun at the biggest",
+      "   animal anyone has ever seen. *\"Any EMP hit against a living vhaulk detonates it immediately.\"* The largest blast",
+      "   on the planet's surface. *Why it is alarming:* ion is what a Jawa reaches for first, because *\"you want the",
+      "   thing afterwards.\"*",
+      "3. **The right way.** *On screen:* the same giant brought down with slugs and blades, no fire anywhere. It is not",
+      "   patient work: the cast bible sets a wounded vhaulk to turn on its attacker every time, *\"neutral until wounded;",
+      "   then the mountain notices you, slowly.\"* Then a house-sized cistern of fuel lying intact on the ice with six",
+      "   Jawa standing round it working out how to get it up the ramp cold. Done beside the ship, the wrong way is the",
+      "   source's own sentence: *\"Kill it near your base and you have detonated a district.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the dorrak is sealed and armoured, tears plants up whole, and explodes when it is shot in the hump: the crews call it a cask. [DESIGN:154-158] [DESIGN:183-184]",
+   "sources": {
+    "DESIGN:154-158": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **The food web at work.** Small croppers on the floss; the sealed, armoured dorrak tearing plants up whole; the",
+      "  krissek running them down with a halo of blue fire; pickers on what is left. A predator's kill is a small",
+      "  explosion. Careless shooting in connected growth is a large one. The crews' own names for them are the warnings:",
+      "  the dorrak is a \"cask\" (*\"The crews call them casks and give them the road. Nobody who has shot one in the belly",
+      "  has described it afterwards\"*), the krissek a \"torch\" (*\"never, ever go for the body shot\"*). A krissek at rest"
+     ]
+    },
+    "DESIGN:183-184": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "4. **The hump.** *On screen:* a dorrak shot in the hump goes up and takes the shooter's neighbour with it; the one",
+      "   shot anywhere else just falls over."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the krissek hunts in twos and threes. It is grey at rest and burns with blue fire when it runs, and it explodes where it is killed: the crews call it a torch. [DESIGN:154-159] [DESIGN:185-187]",
+   "sources": {
+    "DESIGN:154-159": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **The food web at work.** Small croppers on the floss; the sealed, armoured dorrak tearing plants up whole; the",
+      "  krissek running them down with a halo of blue fire; pickers on what is left. A predator's kill is a small",
+      "  explosion. Careless shooting in connected growth is a large one. The crews' own names for them are the warnings:",
+      "  the dorrak is a \"cask\" (*\"The crews call them casks and give them the road. Nobody who has shot one in the belly",
+      "  has described it afterwards\"*), the krissek a \"torch\" (*\"never, ever go for the body shot\"*). A krissek at rest",
+      "  is grey on grey ice; the fire shows only when it runs or fights, so colour means it has seen something."
+     ]
+    },
+    "DESIGN:185-187": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "5. **Blue fire.** *On screen:* a krissek at full sprint with a halo of blue flame, *\"the only warm light for a",
+      "   hundred kilometres\"*, straight through the picket line; whoever kills it is standing next to it. They come in",
+      "   twos and threes: *\"a pack of torches is the biome's set-piece.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the murrek is a flat hunter that lies in wait under drifted ice sand. [CAST:109-166]",
+   "sources": {
+    "CAST:109-166": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_bedazzle_cast_2026-09-28.md",
+     "text": [
+      "## 2. RM_Murrek — the drift ambusher",
+      "",
+      "**Hook.** A flat, wide predator that buries itself under ice-sand drifts and erupts",
+      "under prey — the ruled drift weather made into a predator's tool. After every drift",
+      "storm the landscape is re-armed: yesterday's safe path is today's ambush field, and a",
+      "drift leaning against your wall might be a drift.",
+      "",
+      "**Class/role.** Mid predator (marks 4+8 coupling); the krissek's clade cousin, slower",
+      "and meaner. In the open it is unimpressive; the drift IS the animal.",
+      "",
+      "**Description (salvager register):**",
+      "",
+      "> Flat as a dropped tarp and about as easy to see, once the sand has settled over it.",
+      "> It does not chase and it does not need to: it lies where the wind builds the drifts,",
+      "> and the drifts are everywhere the wind was. The crews walk the swept ice after a",
+      "> storm and probe the leaning sand with poles, and the poles are not long enough.",
+      "",
+      "**Stats sketch.**",
+      "",
+      "| field | proposed | grounding |",
+      "|---|---|---|",
+      "| `baseBodySize` | **1.2** (≈ 72 kg) | between krissek (0.9) and dorrak (1.6) |",
+      "| `drawSize` | **1.9** | wide and flat — length carries the flatness read; canvas 256 |",
+      "| `baseHealthScale` | 1.2 | ∝ mass |",
+      "| `MoveSpeed` | **3.5** | slow for a predator in the open — its speed is the ambush |",
+      "| `foodType` / `predator` / `maxPreyBodySize` | `CarnivoreAnimal` / true / **1.0** | takes utikka, vekkit, ossivel — never a dorrak |",
+      "| `manhunterOnDamageChance` | 0.8 | meaner than its cousin's grace |",
+      "| `Wildness` / `trainability` | 0.97 / `None` | relaxed law noted; a buried pet is not a pet |",
+      "| `wildGroupSize` | 1 | ambushers do not share drifts |",
+      "| commonality | **0.25** | rarer than the krissek (0.35) |",
+      "| `combatPower` | 110 | one hard hit and position, not a sustained fighter |",
+      "| `lifeExpectancy` | 12 | |",
+      "| `lifeStageAges` | Baby 0 / Juvenile 0.3 / Adult 0.6 | |",
+      "| melee | strike Stab **17**, cooldown 2.8; jaws Bite 10, cooldown 2.0 | Law 3 (bs 1.2 → 14–18); the eruption's first hit is the fight |",
+      "| `butcherProducts` | `RM_ColdWax` × 8 | |",
+      "",
+      "**Marked by / visual identity.** A low wide wedge — all margin, like a ray that learned",
+      "to walk: fringed skirt-edges that vibrate sand over its own back, dorsal hide textured",
+      "as wind-rippled drift sand, paired hooked forelimbs folded under the leading edge.",
+      "Grey-white over grey, the drift-camouflage colourway; the underside (never shown in",
+      "sprites) is the dark side.",
+      "",
+      "**Danger frame.** `RM_MurrekCharge` at **radius 2.9**, Flame 40 — krissek-class blast,",
+      "ungated (any death detonates, heatstroke included). The ambush is the mechanic; the",
+      "charge means flushing one with fire re-arms the field a different way.",
+      "",
+      "**Def wiring notes** (defs: `BLUEDESERT_RULED_CONTENT_1` §2; burrow AI:",
+      "`BLUEDESERT_MECHANICS_BUILD_1` §6 — build order: weathers first).",
+      "",
+      "- The def ships walk-and-hunt viable WITHOUT the burrow AI — a slow flat predator —",
+      "  so the content item does not wait on the mechanics item.",
+      "- Burrow hookup (mechanics §6): buried/unburied states via a burrow/unburrow job",
+      "  driver (the biome's first genuinely new one) + a MapComponent listening for the",
+      "  drift weather's end that re-seeds buried murrek at fresh drift cells. Dig the",
+      "  drift, flush the thing. Buried state wants a near-invisible drift graphic swap,",
+      "  not a new sprite sheet — the drift itself is the art.",
+      "- New `.cs` needs its `<Compile Include>` line (same trap as §1).",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ossivel stands at the ice line in dozens; it has no song and no alarm (cut on 2026-10-23). [DESIGN:160-161]",
+   "sources": {
+    "DESIGN:160-161": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **The choir, without the alarm.** Ossivel stand at the line in dozens: *\"the only proof for a hundred kilometres",
+      "  that anything is glad to be here.\"* (Their song and its silence were cut on 2026-10-23; the animals stay.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the vekkit is a picker that gathers at whatever falls on the ice, so the crews call it a linewalker and follow it to good salvage. [DESIGN:137-139]",
+   "sources": {
+    "DESIGN:137-139": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Follow the linewalkers.** The pickers gather where the ice gives things up: *\"a dozen of them standing around a",
+      "  fallen hull or a freeze-dried spacer, working, patient, not interested in you unless you are lying down. The",
+      "  crews call them linewalkers and follow them to the good salvage.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the vrisk is thin as a kite and really flies, low over the Haze; the utikka is a small cropper of the floss. [DESIGN:198] [CAST:195]",
+   "sources": {
+    "DESIGN:198": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "10. **The kite.** *On screen:* a vrisk, thin as a kite, really flying, skimming the Haze over the crew's heads."
+     ]
+    },
+    "CAST:195": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_bedazzle_cast_2026-09-28.md",
+     "text": [
+      "| `foodType` | `VegetarianRoughAnimal` | crops palefloss beside the utikka |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): a foreign animal that eats a native plant falls sick and can explode, and a native led into a warm room dies and explodes there. [DESIGN:193-195] [DESIGN:203-205]",
+   "sources": {
+    "DESIGN:193-195": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "8. **The pet ate a plant.** *On screen:* one of the clan's gross little pets crops a glassy fern and is visibly,",
+      "   noisily ill with a gut full of butane. If it keeps eating, the source finishes the scene: it *\"dies of it and",
+      "   takes the barn with it.\"* The sick pet is itself a charge until it recovers."
+     ]
+    },
+    "DESIGN:203-205": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "    the room does the rest\"*: it sickens with the heat, dies of it, and goes off in the corridor. And one blast in",
+      "    a closed room warms the room, which is how one pop in the hold becomes the whole hold.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the common plants are palefloss underfoot, the taller glassfern, the chimeglobe with the largest blast, and the virr, a reed that whistles. Milelace, the hazebell, which opens after the Haze, and longglass grow with them. [DESIGN:115-117] [CAST:232-278] [GARDEN:31-55]",
+   "sources": {
+    "DESIGN:115-117": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "  corpses and carried wax as well as plants: a dead grazer on the path reconnects it. The plants grow slowly, so a",
+      "  cleared apron stays cleared for most of a stop; it is still worth a look before each trip out.",
+      "- **The field is a fuse.** *\"The field is a fuse laid by the spawner\"*: the floss underfoot carries a blast from"
+     ]
+    },
+    "CAST:232-278": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_bedazzle_cast_2026-09-28.md",
+     "text": [
+      "## 4. RM_Virr — the whistle-reed (flora)",
+      "",
+      "**Hook.** The soundscape's floor (mark 7). A fractal tube whose branches sound in wind",
+      "— fields of virr ARE the biome's music between storms. **The pitch rises as the plant's",
+      "charge ripens**, so a keen-eared colonist hears which field is about to be dangerous to",
+      "warm. The only plant on Ash'karr that tells you its own state.",
+      "",
+      "**Class/role.** Fourth native flora card, joining the life brief §6b table (palefloss /",
+      "glassfern / chimeglobe). Mid-tier, field-forming.",
+      "",
+      "**Card (extends the §6b table; shares every §6a field — `completelyIgnoreFertility`,",
+      "the −90…−1 °C band, glow-0 growth, no `sowTags` (ban 2), `Flammability 0.05`, the",
+      "ButaneGut outcome doer, `harvestedThingDef RM_ColdWax`):**",
+      "",
+      "| field | `RM_Virr` · whistle-reed · mid |",
+      "|---|---|",
+      "| the read | a hollow fractal tube, hand-high, branching into graded open-ended pipes — an organ the wind plays |",
+      "| `MaxHitPoints` | **35** (≤ the chain number 40) |",
+      "| `Nutrition` | 0.25 |",
+      "| `growDays` | 10 |",
+      "| `harvestYield` (cold wax) | 3 |",
+      "| `harvestWork` | 130 |",
+      "| `visualSizeRange` | **0.65~1.0** — the smallness law: nothing above 1.1 cells |",
+      "| `maxMeshCount` | 1 |",
+      "| `wildClusterRadius` / weight | 4 / 4 — fields, because fields are the instrument |",
+      "| `wildOrder` | 2 |",
+      "| `charge.radius` (`RM_CompPlantCharge`) | **1.9** (glassfern-class) |",
+      "| `graphicClass` | Graphic_Random, 3 variants |",
+      "| `selectable` | true |",
+      "| `BeautyOutdoors` | 4 |",
+      "",
+      "**Marked by / visual identity.** Transparent like all the native flora — but where the",
+      "glassfern is edge and the chimeglobe is lattice, the virr is *bore*: open pipe-ends of",
+      "visibly different diameters, thin translucent walls with refraction highlights, the ice",
+      "readable through the body. A card that reads as an opaque reed on ice fails (life brief",
+      "§8's rule).",
+      "",
+      "**The rising-pitch note (wiring, mechanics §5).** Two inputs map to one audible",
+      "parameter: (a) ambient — a wind-keyed sustainer on virr fields (WeatherDef wind →",
+      "sustainer volume), the between-storms music; (b) **the ripeness pitch** — the",
+      "sustainer's pitch parameter driven by the field's charge state: growth fraction as the",
+      "slow season-scale rise, and `RM_CompPlantCharge`'s existing two-longtick warm countdown",
+      "as the sharp final climb — the same countdown the pre-detonation crack cue (mechanics",
+      "§5) already listens to, so the virr's scream and the crack cue are one system heard",
+      "two ways. Zero new mechanism class: the comp already holds the state; the sound layer",
+      "reads it.",
+      ""
+     ]
+    },
+    "GARDEN:31-55": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_carbon_garden_2026-09-30.md",
+     "text": [
+      "## 2. The three candidates, vetted",
+      "",
+      "| candidate | hydrocarbon-bodied? | verdict | what changes |",
+      "|---|---|---|---|",
+      "| **milelace** | Yes: a creeping mat of transparent charge filament, palefloss's lineage spread flat. | **KEEP, reshaped** | Its pitched product, an \"insulating frost-fibre\", would be a warm-safe hydrocarbon organic unless it detonates warm (ban 3). Recommended: it yields `RM_ColdWax` like the rest of the flora, and no new fibre item. (If the owner wants the fibre, it must ship on the cold-wax comps, meaning a cold-store packing material that is never worn or carried indoors.) \"Stitches fresh drifts\" = it re-seeds onto new ice-sand drift cells when `RM_IceSandDrift` ends: small C#, riding the drift-end hook `RM_MapComponent_MurrekDrifts` already has. |",
+      "| **Ninefold Censer** | Yes: a closed many-lobed cup that opens after Haze and exhales its own hydrocarbon vapour. The most hydrocarbon of the three. | **KEEP, RENAMED** | **Name collides:** `Ninefold` is already our mod `mandrake.rm.ninefold` (`src/RimMandrake/Ninefold`). Proposed name **hazebell** (`RM_Hazebell`), sweep-clear (§2a). Opening on Haze = small C#: a plant comp that swaps to an \"open\" graphic and emits a breath fleck while the `RM_Haze` weather is active or for a day after it. |",
+      "| **longglass** | Only if its \"frost\" is Haze precipitate (hydrocarbon rime), not water frost, and only if it is not a second glassfern. | **KEEP, reshaped** | Its frost becomes the Haze's own rime, which settles only on new growth (graphic: fresh tips go frosted). \"Turns toward the wind\" is an **engine limit**: RimWorld plants have no facing and only the shared wind-sway shader. Recommended instead: it grows LEANING the prevailing way (baked into the art), sways with vanilla wind. Distinct from glassfern by being a spire (branching upward, knee-high) rather than a fern frond. |",
+      "",
+      "None is dropped: all three are hydrocarbon-bodied once reshaped. Owner questions are in §5.",
+      "",
+      "### 2a. Collision sweep (2026-09-30)",
+      "",
+      "Swept every `.xml`/`.md`/`.csv` under this repo's `src/` and `design/`, the game's `Data/`",
+      "(Core + all DLC), the local `Mods/` folder and the Steam workshop folder, for `milelace`,",
+      "`longglass`, `hazebell`, `censer` and `frostfibre`. Sanity probes `palefloss` and `thrumbo` in the",
+      "same pass. Files read: repo `src/` 2,098, repo `design/` 781, local `Mods/` 2,025, workshop",
+      "71,170, game `Data/` 1,672. Probes found: `palefloss` (repo src 7, design 5, Mods 6) and",
+      "`thrumbo` (in all five roots, 712 files total), so the sweep could see.",
+      "",
+      "- `milelace`, `longglass`, `hazebell`, `frostfibre` / `frost-fibre` / `frost fibre`: **0 hits",
+      "  anywhere.** Clear.",
+      "- `censer`: 2 hits, both in our design docs. `Alien_Bestiary.md` names the Mechalope's IN-6",
+      "  variant **\"Censer\"**, and `tile_augmentation_matrix.md` uses the word in passing. That is a",
+      "  second reason, beside `mandrake.rm.ninefold`, not to ship \"Ninefold Censer\".",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the qeshra is a cushion of scarlet beads that draws the herds; the lisqueth is a violet rosette and the only plant that gives light; the vashpuk is an amber bladder of fuel that fills again after it is tapped; the oskelloth is a crust with a sheen of oil that grows only beside fallen things. [FLORA:37-56] [FLORA:99-154]",
+   "sources": {
+    "FLORA:37-56": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md",
+     "text": [
+      "## 1. Qeshra — FOOD (fodder)",
+      "",
+      "- **Look (art brief):** a knee-low cushion of glassy beads, each bead a translucent",
+      "  scarlet-to-tangerine sphere (polyene pigment) packed like roe on a clear stalk-mat;",
+      "  frost-rimmed at the cushion's rim. The one *red* thing on the plateau.",
+      "- **Where / behaviour:** sparse clumps in the lee of drifts; slow to grow, dense in",
+      "  nutrition. Native grazers (utikka, ossivel, dorrak) seek it out — a qeshra patch draws a",
+      "  herd, and the herd draws the krissek.",
+      "- **Harvest / yield:** cut → **qeshra roe**, a cold-wax-family item that is *animal feed",
+      "  only* (`ingestible`, preferability `RawBad`, `foodType` matched to the natives). It is how",
+      "  a colony feeds tamed natives (tameability relaxed, cast bible §0) without kibble — stored",
+      "  on the existing cold-sink rack; warm storage detonates it like cold wax.",
+      "- **Why here:** the relaxed-tameability ruling created a feeding gap (a tamed ossivel choir",
+      "  needs a native-safe food); hydrocarbon grazers cannot eat a warm-safe feed by ban 3.",
+      "- **Mechanism + cost:** vanilla PlantDef + one new item ThingDef copying `RM_ColdWax`'s comp",
+      "  stack; high `ingestible.nutrition` on the plant for grazing. **XML only. Cost S.**",
+      "  Art: plant + item icon.",
+      "- **Collision:** `qeshra` — 0 substring hits; no defName within 2 edits; nearest words are",
+      "  2-edit noise (`nashra`, `ephra`). **Clear.**",
+      ""
+     ]
+    },
+    "FLORA:99-154": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md",
+     "text": [
+      "## 4. Lisqueth — BEAUTY (fluorescent rosette)",
+      "",
+      "- **Look:** a flat starburst rosette, waist-wide, of smoky-violet translucent ribs; the rib",
+      "  edges **fluoresce magenta-pink** (aromatic-hydrocarbon fluorescence under starlight). Dim",
+      "  and cool — never warm/orange: the krissek halo keeps *\"the only warm light for a hundred",
+      "  kilometres.\"*",
+      "- **Where / behaviour:** sparse, in hollows. Gives a small, static, cool-pink light pool —",
+      "  the nightside's one natural lamp. High plant `Beauty`; colonists walking past get the",
+      "  beauty mood.",
+      "- **Harvest / yield:** cut → `RM_ColdWax` × 1. Killing the light is the cost.",
+      "- **Why here:** a pitch-dark plateau with no sun is exactly where a glowing plant is worth",
+      "  something — navigation and mood, and a field of them is a postcard.",
+      "- **Mechanism + cost:** vanilla `CompGlower` (glowstool precedent, static — no pulse, so",
+      "  `TWINKLE_FLORA_SPIKE_1`'s per-plant glow-cost verdict does not bite) + `Beauty` stat.",
+      "  **XML only. Cost S.**",
+      "- **Collision:** `lisqueth` — 0 substring, 0 near defNames, 0 near words. **Clear.**",
+      "  (Rejected en route: `sefrenn` — 2 edits from `sevren` in the neighbouring Nightside Ice",
+      "  review; `ylvekka` — near `RM_Vekka` and this biome's own `vekkit`.)",
+      "",
+      "## 5. Oskelloth — BEAUTY / SALVAGE SIGN (wreck-sheen crust)",
+      "",
+      "- **Look:** a flat crust of overlapping glassy scales, black underneath with a full",
+      "  **oil-slick iridescent sheen** — gold, green, rose and violet bands shifting by angle",
+      "  (thin-film interference, not pigment).",
+      "- **Where / behaviour:** grows only beside the fallen — wreckage, meteoritic metal, the",
+      "  freeze-dried dead at the ablation line — feeding on the hydrocarbon residue they shed. The",
+      "  crews' saying writes itself: *where the sheen is, the salvage is.* A Jawa signpost plant.",
+      "- **Harvest / yield:** cut → `RM_ColdWax` × 1; its value is the sign, not the yield.",
+      "- **Why here:** binds the flora to §5's \"the ablation line surfaces the fallen\" and to the",
+      "  scavenger-clan premise; no other biome has an ablation line.",
+      "- **Mechanism + cost:** the placement is the work — vanilla wild-plant spawning cannot target",
+      "  \"beside wreckage.\" Needs a small spawn hook (a GenStep after the fallen are placed, or the",
+      "  fallen-injection code seeding it in a radius). **C#, Cost M.** Without the hook it is a",
+      "  plain rare crust (S) and loses its point. Depends on the fallen-injection work existing.",
+      "- **Collision:** `oskelloth` — 0 substring, 0 near defNames, 0 near words. **Clear.**",
+      "  (Rejected en route: `zhurrom` — near `RUT_Zhurr`/`RUT_Hurrok`; `ozzhik` — near",
+      "  `RM_Vozzik`.)",
+      "",
+      "## 6. Vashpuk — MATERIAL (fuel well)",
+      "",
+      "- **Look:** a squat waist-high bladder of smoky honey-amber translucent skin, a slow",
+      "  milky-white sediment swirling inside, ringed at the base by stubby clear feeder roots.",
+      "  Visibly *full*.",
+      "- **Where / behaviour:** rare, solitary. The biggest charge among the flora after the",
+      "  chimeglobe — and **it regrows after tapping**, so one bladder is a renewable cold-wax well",
+      "  the colony will build a cold path to and guard.",
+      "- **Harvest / yield:** tap (harvest) → `RM_ColdWax` × 6, and the plant survives, refilling",
+      "  over ~10 days. Overlap, stated plainly: cold wax already refines to chemfuel, so Vashpuk",
+      "  adds no new item — it adds a **reliable source**, the scavengers' fuel tap.",
+      "- **Why here:** a sandcrawler clan needs fuel; this is a fuel well that is also a bomb you",
+      "  must never let warm.",
+      "- **Mechanism + cost:** vanilla `harvestAfterGrowth` (the berry-bush regrow idiom) +",
+      "  `PlantCharge` at a large radius. **XML only. Cost S.**",
+      "- **Collision:** `vashpuk` — 0 substring, 0 near defNames; nearest word `vashik` (2 edits,",
+      "  `ludicrous_livestock_deep_design.md`, unrelated). **Clear.**",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the kethevar is a golden coil that leaves char-lace when it burns, the one product of this place that is safe in the warm. [FLORA:77-98]",
+   "sources": {
+    "FLORA:77-98": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md",
+     "text": [
+      "## 3. Kethevar — MATERIAL (char-lace)",
+      "",
+      "- **Look (living):** a hand-high spiral coil of pleated glassy ribbon, pale chartreuse-gold",
+      "  (perylene-yellow) with a faint inner glitter. **Look (yield):** a silver-black graphite",
+      "  lattice — the same coil, fused to carbon.",
+      "- **Where / behaviour:** rare singles on open ice. Harmless until killed.",
+      "- **Harvest / yield — the twist:** cut it and you get ordinary `RM_ColdWax` × 1. **Kill it",
+      "  with fire or a blast and it leaves `char-lace`** — a pure-carbon lattice, *not* a",
+      "  hydrocarbon, so it is the biome's one **warm-safe** product. Light, strong, beautiful: a",
+      "  stuffable material (or a component ingredient) the colony can bring indoors. The player",
+      "  earns it by *deliberately* detonating a field.",
+      "- **Why here:** turns the biome's defining hazard into a reason to set fires on purpose — the",
+      "  quarries' \"it is all still here\" economy, made from the plants.",
+      "- **Mechanism + cost:** vanilla `killedLeavings` on the plant ThingDef → new `RM_CharLace`",
+      "  ThingDef (stuff props). ⚠️ UNMEASURED: whether `killedLeavings` also fires on",
+      "  `KillFinalizeLeavingsOnly` (the harvest/cut mode) — verify against decompiled",
+      "  `Thing.Destroy`/`GenLeaving` before building; if it does, gate it in `CompPlantCharge`'s",
+      "  existing KillFinalize branch (≈10 lines C#). **Cost S (XML) or M (if the gate is needed).**",
+      "  Art: plant + item + stuff colour.",
+      "- **Collision:** `kethevar` — 0 substring, 0 near defNames, 0 near words at ≤ 2 edits.",
+      "  **Clear.**",
+      ""
      ]
     }
    }
@@ -157,10 +735,25 @@
    }
   },
   {
+   "statement": "This is not one of the richer stops for fuel (2026-11-19): cold wax becomes chemfuel only slowly, in a room that stays below freezing. [DESIGN:261-265]",
+   "sources": {
+    "DESIGN:261-265": {
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Fuel:** the slow route, and buying elsewhere (his fuel answer of 2026-11-19: the Blue Desert is not one of",
+      "  the richer sources). Cold wax from plants and carcasses renders to chemfuel in a cold room at the slow route's",
+      "  rate; in a warm room the wax goes first. The propane lakes, one step colder, are the replete source. Nobody here",
+      "  sells fuel, because nobody is here. The richer reading (the vashpuk well, a vhaulk as a tankful) is kept in the",
+      "  0.2.0 list as text."
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design): salvage (meteoric metal, wreckage, the gear at the old workings); wax as cargo for as long as the hold stays cold; and a cold-blooded pet, for a crew that can keep a room below freezing. [DESIGN:266-270]",
    "sources": {
     "DESIGN:266-270": {
-     "file": "design/concepts/BlueDesert/design.md",
+     "file": "old-designs:design/concepts/BlueDesert/design.md",
      "text": [
       "- **Salvage:** meteoritic metal, wreckage, the gear at the old workings.",
       "- **Wax as cargo,** to sell on the dayside, for as long as the hold stays cold. *\"The phase-line physics travels",
@@ -230,7 +823,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-24): everything else about it. That covers its name, its words, the dig by parts, what it does to the Utinni, the crew that leaves it alone, the shape of the join, and what the doubled ship costs. The design calls both ships \"initiators\" and \"she\"; those two claims are void. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:19-20]",
+   "statement": "PROPOSED (the design of 2026-12-24): everything else about it. That covers its words, the dig by parts, what it does to the Utinni, the crew that leaves it alone, the shape of the join, and what the doubled ship costs. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:19-20]",
    "sources": {
     "SISTER:19-20": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",

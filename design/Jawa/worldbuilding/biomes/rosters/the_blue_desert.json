@@ -117,7 +117,7 @@
   }
  ],
  "law_sources": [
-  "design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §4 admission (hydrocarbon-metabolic, cold-stable, warm-reactive), §6 bans",
+  "design/truestore/biome_blue_desert.md (the old Blue Desert sheet is in the git tag old-designs) §4 admission (hydrocarbon-metabolic, cold-stable, warm-reactive), §6 bans",
   "owner card 2026-09-09 (one roster for both defs; GR fauna never a home)",
   "_assignment_prep.md §11"
  ],

@@ -148,6 +148,6 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | WALKB | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192600Z_owner_walk_words_bolt.md` |
 | WALKC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md` |
 | WALKD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md` |
-| CATHEDRAL | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |
+| CATHEDRAL | `old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |
 | LIGHTCARD | `/home/mandrake/hansolo/concepts/Light/QUESTIONS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

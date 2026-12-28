@@ -485,7 +485,7 @@
    "statement": "What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion \"the Hutts might still be able to get the players offworld... for the right price\". [CONCEAL:215-220]",
    "sources": {
     "CONCEAL:215-220": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
       "  \"win\" route here, but a pyrrhic one.** Owner verbatim: *\"The rust cathedral",
@@ -501,7 +501,7 @@
    "statement": "What it costs: the price of the Hutts, and the Cathedral. \"Something ancient and wondrous is gone forever, and the ship mourns.\" [CONCEAL:219-220]",
    "sources": {
     "CONCEAL:219-220": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  offworld... for the right price. But it won't feel very good. Something",
       "  ancient and wondrous is gone forever, and the ship mourns.\"* ⇒ v1 builds the"
@@ -513,7 +513,7 @@
    "statement": "How it ends: it is a real ending, a win that \"won't feel very good\". [CONCEAL:215-219] [CONCEAL:223]",
    "sources": {
     "CONCEAL:215-219": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
       "  \"win\" route here, but a pyrrhic one.** Owner verbatim: *\"The rust cathedral",
@@ -523,7 +523,7 @@
      ]
     },
     "CONCEAL:223": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  posture, a **priced Hutt extraction window** that is a real campaign ending,"
      ]
@@ -723,7 +723,7 @@
      ]
     },
     "CONCEAL:215-219": {
-     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
       "  \"win\" route here, but a pyrrhic one.** Owner verbatim: *\"The rust cathedral",

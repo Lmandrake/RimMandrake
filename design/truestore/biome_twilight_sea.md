@@ -1,6 +1,6 @@
 # The Twilight Sea
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -16,15 +16,43 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Rivers run along its floor, as along the floor of every sea; the Twilight Sea got its river first. [RIVER:8-9]
 - In a sealed suit with its helmet a person breathes freely on the sea floor; without one a person drowns within minutes. A species that breathes water needs no suit (his card of 2026-12-23). [HISWORDS:3567]
 - Nobody sells light here. [WORDS:30]
+- The light well moves on, and the floor and the rim show it about a day ahead: the rim thickens and dulls, the column narrows and cools off its gold, the shoals thin out. A new well opens elsewhere, so the sea always has light, just not where it was. Nobody owns a well. [DESIGN:145-149]
+- A new well never opens on ground that the river covers, nor on the ship. [DESIGN:165-166]
+- A person who enters a river sinks with it; nobody swims it. Lit stakes stand along both banks, because the people who live here do not leave a river unmarked. The river carries a person unhurt to the sink, the dark heap at the end of every channel where everything it ever took lies, and there the person can always be found and fetched. [SHEET:129-130] [DESIGN:117-130]
+- Once in a while the undersurge comes: the river climbs over its stakes for about a day and takes what was left on the inner bank. The combs on the banks blaze, the fans line up and the eels leave hours before. [DESIGN:157-160]
+- A falling pane can kill a person outright; a shadow in the shape of the pane warns of it a few seconds before (his card of 2026-09-26). Panes fall thickest near a well that is closing. [PERIL:422] [DESIGN:184-188]
+- A deck that is laden with panes holds back a launch only until the crew clears it; it never strands a ship. [DESIGN:189-196]
+- Sometimes the whole lid goes dark for about a day. That has no timer: it happens because the gardener is overhead (his card of 2026-09-26). [PERIL:423-424]
+- Nobody raids here: the Deepwater do not raid, and there is no hostile faction on this floor. [DESIGN:295-296] [SHEET:131-132]
+- OPEN: whether the ship's heavy field stops a falling pane, and whether a crew that comes back finds the same floor. [DESIGN:190-194] [DESIGN:526-528]
+- The beach is a white salt pan in a wind that never stops, with single black blade plants that throw long shadows. Nothing schools or herds there, and nothing there hides a ship from orbit. [DESIGN:346-355] [SHEET:125-126]
 - On its shore the wind brings gifts in from the sea, and there is a glowing tide (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]
 - The shore itself is not a lush place: "The terminator is solitary... In fact it's not lush there." (2026-09-05) [HISWORDS:658]
 - PROPOSED (the design of the shores): the tide lights up the shallows for about an hour of the game's clock and brings rare catches close. It shows first as a line of light far out, so that a crew can run to the lines. [SHORES:27-28]
 - PROPOSED (the design of 2026-11-18): it is the last ordinary sea on the planet, under a lid that is one organism from shore to shore, a living stained-glass ceiling, a sky and not a surface. Kelp towers stand in each shaft of gold, and everything alive carries its own lamp. Rivers that look dry run along the bottom, channels of heavier water. The banks are the wealth, the columns are the light, and the dark between belongs to the hunters. This sea kills with biology: with its own abundance. [DESIGN:42-45] [DESIGN:49-56] [DESIGN:60-62]
 
+## What lives here
+
+- The lanternwhale is the gardener, the largest thing in the seas. It tends the lid: it grazes the ceiling gardens back, keeps the holes open and patches tears. The lid and the gardener are one system, and neither lives without the other. It does not notice people, and it cannot be harmed. [SHEET:99-104] [SHEET:127-128] [DESIGN:161-164]
+- The loohn is the one true predator, a long dark body with a single bright mark. It waits in the dark between the wells far more than it hunts. [SHEET:105-106] [DESIGN:137-139]
+- Two silver shoals share the sea by light: the niim is the lit shoal of the wells and the noolim the dark shoal between them (his card of 2026-09-26). [DROP:1054-1055]
+- The lunoowa looks like a torn scrap of the lid until it swims away. The hollu is a piece of the lid in its last stage of life, a drifting bell. The dancing skresh are gold-amber bells that turn together and sting mildly. The oobo hangs in the kelp crowns and hunts by letting go. The liiru is a ribbon of light, and a long thin meal. [DESIGN:456-458] [DESIGN:241-242] [DESIGN:250-253] [DESIGN:272-274]
+- The pallu floats in the light columns and sinks when they close. The nuudal graze the rain of detritus like cattle. The weloon feeds on fallen panes. The aluun grows as gold-lit shells on the kelp, where the tikkarr, a long-legged crab, climbs and the kellu, a squid with black ink, hides. The murrol is a channel eel so slow that it is picked up by hand. [DESIGN:456-458] [DESIGN:133-135] [PASS:276-277]
+- The bulloo, a small drifter filled with gas, weeps a gel that can be refined into a little fuel. It is rare here. [DESIGN:218-221]
+- The mee and the faa live here (his words of 2026-10-02): "Put them in the twilight sea instead." [AGENDA:217]
+- The vaulisk is the one liar of the sea: a hunter that hangs a false golden lamp in the dark, one to a map at most. Every true lamp breathes, and small sparks of life surround it; the false one is steady and has none, so its tell can always be read (his card of 2026-09-26). [PERIL:144-157] [PERIL:416]
+- OPEN: whether the colo claw fish lives in this sea or is only a carcass in the rare catch. [CENSUS:13-18]
+- The hoolimbre is the lamp-bladder weed, and the noothelm grows a single golden bulb. Almslight is a low lit turf; lit turf is the safe road. The weircomb grows on the river banks and blazes blue-white hours before a surge. The hushcoral's small gold lights go out near a false lamp. [DESIGN:452-458] [DESIGN:135-139] [DESIGN:157-158] [PASS:192-194] [PASS:245-268]
+- The murkspindle, soot-black strings, grows only where nothing has been bright for a long time, and a stand that turns brown shows that a well is about to open there. The gloamurn, a dark sponge, drinks a well's light for a week and gives it back when the well has gone; the Deepwater call that lit ground the afterglow. [DESIGN:150-154] [PASS:549-550]
+- The gleamfloss is a golden haze that lives in the light itself; when its well closes it settles as gilt, and the floor glitters for a few days. Nobody can gather gilt (2026-09-27). The farwick carries a well's light along a thread to one small bud, which dies when the well closes. The glimmerhusk is a sponge that eats light, and the tithemoss a felt that grows on lamps. [PASS:270-298] [PASS:325-333] [PASS:300] [PASS:108]
+- The tollhorn is the ledger coral: it lays a gold band for each week of light above it, so a cut core tells the history of the wells. A core is a plain trade good (2026-09-27). [PASS:219-240] [PASS:553-554]
+
 ## What a crew takes away
 
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]
 - PROPOSED (the design): pane; timber, fibre and food from the kelp; meat and catch in quantity; cores of ledger coral. Not salvage. [DESIGN:332-336] [DESIGN:342]
+- There is nothing to mine here. A wreck on this floor was stripped long ago, carries the mark of the Compact and is worth nothing. [DESIGN:140-141] [DESIGN:243-245]
+- Fuel here is only the slow way, rendered from plants and animals; nobody on the floor sells it. [DESIGN:213-226]
 
 ## What he switched off
 
@@ -64,3 +92,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| SHEET | `old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md` |
+| PERIL | `old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md` |
+| PASS | `old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md` |
+| AGENDA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` |
+| CENSUS | `old-designs:design/RimMandrake/sea_floor_census_2026-10-29.md` |

@@ -139,6 +139,198 @@
    }
   },
   {
+   "statement": "The light well moves on, and the floor and the rim show it about a day ahead: the rim thickens and dulls, the column narrows and cools off its gold, the shoals thin out. A new well opens elsewhere, so the sea always has light, just not where it was. Nobody owns a well. [DESIGN:145-149]",
+   "sources": {
+    "DESIGN:145-149": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The light leaves.** His words, 2026-09-26: *\"the light can move around slowly over a week.\"* A well's rim",
+      "  thickens and dulls overhead, the column narrows and cools off gold, the shoals thin out, and then that ground is",
+      "  dark and another column is standing somewhere else. *\"So the map always has light — just never where it was.\"*",
+      "  Anyone who looks up gets a day or so of warning for nothing. A well is never owned: *\"A well belongs to whoever",
+      "  is standing under it.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A new well never opens on ground that the river covers, nor on the ship. [DESIGN:165-166]",
+   "sources": {
+    "DESIGN:165-166": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Wells do not open in the river's reach.** A new column never stands on ground the current or the surge covers,",
+      "  nor on the hull. The light must not lead the crew into the water."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A person who enters a river sinks with it; nobody swims it. Lit stakes stand along both banks, because the people who live here do not leave a river unmarked. The river carries a person unhurt to the sink, the dark heap at the end of every channel where everything it ever took lies, and there the person can always be found and fetched. [SHEET:129-130] [DESIGN:117-130]",
+   "sources": {
+    "SHEET:129-130": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md",
+     "text": [
+      "3. 🔴 **No swimmable river** — entering a bottom channel means sinking",
+      "   with it; harvest and travel happen on the banks."
+     ]
+    },
+    "DESIGN:117-130": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The river that looks dry.** *\"You see the floor is a river because the litter on it is travelling.\"* Lit stakes",
+      "  stand every few paces along both banks: *\"people who have lived here for generations do not leave a river",
+      "  unmarked.\"* The fans on the bank all face the same way. The turf stops dead at the stakes. Past them, the first",
+      "  step is forgiving (*\"the ground is moving under\"* the walker, a few cells of drift, and they can still walk out);",
+      "  the middle is not. A worker in the middle is carried, upright and unhurt, to the low end of the map. *\"No damage,",
+      "  no stun... the current itself only takes you somewhere.\"*",
+      "- **The sink.** Where every channel ends: *\"alive, cold, half-buried in silt, in the dark — in the loohn's parish,",
+      "  at the end of the map from home.\"* The carried worker lies there marked and findable, getting worse, until",
+      "  somebody fetches them out of the water and into the hull. A roof over the sink saves nobody. By his rescue ruling",
+      "  of 2026-11-10 the rescue is complete on safe ground with a usable way back for both.",
+      "- **The cargo goes too.** Anything loose left on the bed drifts, more slowly than a person. Jawa pile salvage",
+      "  wherever there is room; here some of the room is a river.",
+      "- **The lost-property office.** The sink is *\"floored in everything the river ever took: litter, panes, shells,",
+      "  stakes.\"* It is the one heap of free stuff on the whole floor, and it is in the predator's dark."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Once in a while the undersurge comes: the river climbs over its stakes for about a day and takes what was left on the inner bank. The combs on the banks blaze, the fans line up and the eels leave hours before. [DESIGN:157-160]",
+   "sources": {
+    "DESIGN:157-160": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The undersurge.** *\"The dry rivers breathe.\"* Hours ahead the bank combs blaze blue-white, the fans snap into",
+      "  line, the eels are gone upstream and the litter on the bed runs faster. Then the current climbs past the stakes",
+      "  for a day and takes whatever was left on the inner bank, one yank and then the ride. *\"The Compact set them for",
+      "  the flood, not the fair day.\"* The surge never touches the light."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A falling pane can kill a person outright; a shadow in the shape of the pane warns of it a few seconds before (his card of 2026-09-26). Panes fall thickest near a well that is closing. [PERIL:422] [DESIGN:184-188]",
+   "sources": {
+    "PERIL:422": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md",
+     "text": [
+      "- **C6 — the pane:** it can kill outright; the ~15 s shadow warning is the fairness (card)."
+     ]
+    },
+    "DESIGN:184-188": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "  translucent blue-green sheets catching the beams, right up until the day you need to leave.\"* Flakes settle on the",
+      "  hull all the time. Now and then the lid lets go of a whole pane: a shadow the shape of a window grows on the",
+      "  deck for a few seconds, and then a room-sized sheet of living glass lands on it. By his card the pane *\"can kill",
+      "  outright\"* and the shadow is the fairness. Panes fall thickest near a well that is closing: *\"the well that is",
+      "  dying rains first.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A deck that is laden with panes holds back a launch only until the crew clears it; it never strands a ship. [DESIGN:189-196]",
+   "sources": {
+    "DESIGN:189-196": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- *What it costs.* A launch waits until the deck is cleared, one job per pane. *\"The sky knows where it is parked.\"*",
+      "- *What answers it.* Hands. Clearing is ordinary work the crew can always do, and each cleared pane is harvest:",
+      "  *\"the sea pays you for evicting it.\"* Moving the ship away from a dying well slows the fall. `UNSETTLED`: whether",
+      "  the ship's heavy field stops a pane. His shield ruling of 2026-09-02 gives the heavy field *\"impactors\"* and says",
+      "  *\"Slow pressing things move through all shields\"*; a pane is big, and it turns slowly down. This design assumes",
+      "  no field helps, so the answer is always the crew on the hull with whatever was in the hold.",
+      "- *It never traps.* The gate can only delay, and it fails open. *\"Never a stranding.\"* It does not fire during a",
+      "  launch already under way."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sometimes the whole lid goes dark for about a day. That has no timer: it happens because the gardener is overhead (his card of 2026-09-26). [PERIL:423-424]",
+   "sources": {
+    "PERIL:423-424": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md",
+     "text": [
+      "- **C7 — lid-dark:** tied to the gardener — no timer; the sky goes out because",
+      "  something vast is overhead (card)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody raids here: the Deepwater do not raid, and there is no hostile faction on this floor. [DESIGN:295-296] [SHEET:131-132]",
+   "sources": {
+    "DESIGN:295-296": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Nobody raids.** *\"no hostile faction or raid-analog of any kind\"* (the danger pass's own limit). *\"The Deepwater",
+      "  do not raid\"*, and their holdings *\"never become a war camp.\"*"
+     ]
+    },
+    "SHEET:131-132": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md",
+     "text": [
+      "4. 🔴 **No Compact hostility canon** — the Deepwater do not raid (standing",
+      "   faction doctrine) and their Deep holdings never become a war camp."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether the ship's heavy field stops a falling pane, and whether a crew that comes back finds the same floor. [DESIGN:190-194] [DESIGN:526-528]",
+   "sources": {
+    "DESIGN:190-194": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- *What answers it.* Hands. Clearing is ordinary work the crew can always do, and each cleared pane is harvest:",
+      "  *\"the sea pays you for evicting it.\"* Moving the ship away from a dying well slows the fall. `UNSETTLED`: whether",
+      "  the ship's heavy field stops a pane. His shield ruling of 2026-09-02 gives the heavy field *\"impactors\"* and says",
+      "  *\"Slow pressing things move through all shields\"*; a pane is big, and it turns slowly down. This design assumes",
+      "  no field helps, so the answer is always the crew on the hull with whatever was in the hold."
+     ]
+    },
+    "DESIGN:526-528": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Whether a returning ship finds the same floor, and whether its wells aged while it was away.** The intent is",
+      "  recorded as *\"one floor per sea, kept forever, discardable on purpose\"*; the cleanse's review found nobody had",
+      "  measured it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The beach is a white salt pan in a wind that never stops, with single black blade plants that throw long shadows. Nothing schools or herds there, and nothing there hides a ship from orbit. [DESIGN:346-355] [SHEET:125-126]",
+   "sources": {
+    "DESIGN:346-355": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "*\"A white salt pan under a permanent horizontal wind, with a dying sea on one side and a single black sail standing",
+      "on it, throwing a shadow that runs to the horizon.\"* The shore sheet's law is the opposite of the floor's: solitary,",
+      "sparse, *\"loud and empty\"*; *\"constant wind, salt hiss, and one animal noise a long way off.\"* His words: *\"The",
+      "terminator is solitary... In fact it's not lush there.\"* The floor is the surprise because the beach gives nothing",
+      "away.",
+      "",
+      "From the ship a beach stop is a short one: fish the sea's catch (all of it has a living body below, by his ruling",
+      "that *\"All the fishables should also be alive and moving around in the depths\"*), read the terraces where the sea",
+      "used to reach, and trade if anyone is there. The air is mild, *\"the only outdoor band where an unprotected human is",
+      "comfortable\"*; there is no cover from orbit; water arrives as fog, *\"a cupful at a time.\"*"
+     ]
+    },
+    "SHEET:125-126": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md",
+     "text": [
+      "1. 🔴 **No crowding on the shore** — the beach keeps every",
+      "   `terminator_sea.md` ban; nothing schools, herds, or thickens there."
+     ]
+    }
+   }
+  },
+  {
    "statement": "On its shore the wind brings gifts in from the sea, and there is a glowing tide (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]",
    "sources": {
     "TERMINALBIOMESANSWERS:8": {
@@ -208,6 +400,403 @@
    }
   },
   {
+   "statement": "The lanternwhale is the gardener, the largest thing in the seas. It tends the lid: it grazes the ceiling gardens back, keeps the holes open and patches tears. The lid and the gardener are one system, and neither lives without the other. It does not notice people, and it cannot be harmed. [SHEET:99-104] [SHEET:127-128] [DESIGN:161-164]",
+   "sources": {
+    "SHEET:99-104": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md",
+     "text": [
+      "- **The gardener** — the Twilight's endemic giant, placid where the Grey's",
+      "  is cross, and now given its work: it **tends the roof** — grazing the",
+      "  ceiling gardens back, keeping skylights open, patching tears with its",
+      "  own secretions. The waveglass and the giant are one system, ages old. Killing",
+      "  the last gardener kills the roof, and the roof is the biome — the base",
+      "  sheet's endemic stakes at ecosystem scale."
+     ]
+    },
+    "SHEET:127-128": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md",
+     "text": [
+      "2. 🔴 **No roof without the gardener** — no story, def, or event removes",
+      "   the giant and leaves the waveglass standing; they are one system."
+     ]
+    },
+    "DESIGN:161-164": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The gardener goes over.** The lid's keeper is the lanternwhale, the largest living thing in the seas: *\"It does",
+      "  not notice you. That is the whole of its character, until you make it.\"* The floor dims, the *\"far slow calls\"*",
+      "  come through the roof, and sometimes when the light comes back a well has closed, or opened. *\"A keeper you live",
+      "  beneath.\"* It cannot be harmed in this version; trying is refused with a reason."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The loohn is the one true predator, a long dark body with a single bright mark. It waits in the dark between the wells far more than it hunts. [SHEET:105-106] [DESIGN:137-139]",
+   "sources": {
+    "SHEET:105-106": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep.md",
+     "text": [
+      "- **One true predator** — fast and almost nostalgically ordinary, hunting",
+      "  the shoals in the dark between columns."
+     ]
+    },
+    "DESIGN:137-139": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The dark between the wells.** Soot-black strings that only grow where nothing has been bright for a long",
+      "  time, and one long patient shape. The loohn *\"waits far more than it hunts\"*,",
+      "  and its only colour is a single bright mark. The safe roads are lit turf: *\"walk on the alms.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two silver shoals share the sea by light: the niim is the lit shoal of the wells and the noolim the dark shoal between them (his card of 2026-09-26). [DROP:1054-1055]",
+   "sources": {
+    "DROP:1054-1055": {
+     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "text": [
+      "- **Q3 — Niim and noolim.** ✅ RULED 2026-09-26 (card): TWO, split by light — niim the",
+      "  lit shoal of the shafts, noolim the dark shoal of the between; disentangle their"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lunoowa looks like a torn scrap of the lid until it swims away. The hollu is a piece of the lid in its last stage of life, a drifting bell. The dancing skresh are gold-amber bells that turn together and sting mildly. The oobo hangs in the kelp crowns and hunts by letting go. The liiru is a ribbon of light, and a long thin meal. [DESIGN:456-458] [DESIGN:241-242] [DESIGN:250-253] [DESIGN:272-274]",
+   "sources": {
+    "DESIGN:456-458": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- The animals: both shoals split by light, the loohn, the pickers and the mimic, the grazers, the kelp crab and",
+      "  squid, the channel eel, the bells, the dancers, the drop-hunter, the ribbon, the lanternwhale, the gripping terror",
+      "  as an animal. (built)"
+     ]
+    },
+    "DESIGN:241-242": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "4. **The piece of sky that leaves.** *On screen:* a Jawa bends to pick up a torn scrap of fallen lid and the scrap",
+      "   swims off. The lunoowa is *\"indistinguishable from a torn piece of roof until it moves.\"*"
+     ]
+    },
+    "DESIGN:250-253": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "8. **The dancers.** *On screen:* a pack of gold-amber bells turning together under the brightest pane, *\"as if to",
+      "   music nobody else can hear.\"* A Jawa walks into them. *\"The frills sting, mildly.\"*",
+      "9. **The drop.** *On screen:* something soft and wide-armed lets go of a kelp crown above a hooded head. The oobo",
+      "   *\"hunts by letting go.\"*"
+     ]
+    },
+    "DESIGN:272-274": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "16. *(Beach)* **The first fishing.** *On screen:* desert Jawa with a line in a sea, in a wind that never stops, on",
+      "    an empty white pan, pulling up something that is still lit. The liiru is *\"a long thin excellent meal and a",
+      "    light that takes a minute to go out.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pallu floats in the light columns and sinks when they close. The nuudal graze the rain of detritus like cattle. The weloon feeds on fallen panes. The aluun grows as gold-lit shells on the kelp, where the tikkarr, a long-legged crab, climbs and the kellu, a squid with black ink, hides. The murrol is a channel eel so slow that it is picked up by hand. [DESIGN:456-458] [DESIGN:133-135] [PASS:276-277]",
+   "sources": {
+    "DESIGN:456-458": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- The animals: both shoals split by light, the loohn, the pickers and the mimic, the grazers, the kelp crab and",
+      "  squid, the channel eel, the bells, the dancers, the drop-hunter, the ribbon, the lanternwhale, the gripping terror",
+      "  as an animal. (built)"
+     ]
+    },
+    "DESIGN:133-135": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "  the beds are gathered. The channel eel is *\"so slow that bank-harvesters pick them up by hand.\"* The fat grazers",
+      "  move *\"through the fall like cattle through a snowfall.\"*",
+      "- **Light you can carry.** The lamp-bladder weed hangs in *\"a hanging curtain of soft lamps\"*. A cut bladder glows"
+     ]
+    },
+    "PASS:276-277": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "in the wells, which is why the well-keeper counts pallu to read a well's remaining days:",
+      "her whole craft stands on this floss. When a well closes, the floss starves and settles —"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bulloo, a small drifter filled with gas, weeps a gel that can be refined into a little fuel. It is rare here. [DESIGN:218-221]",
+   "sources": {
+    "DESIGN:218-221": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- *The trickle.* One animal on this sea's roster is a small gas-filled drifter described in source as *\"slowly",
+      "  weeping a thick gel that can be refined into fuel\"* (the bulloo, which is the Forge's animal and also lives here).",
+      "  It is rare on this floor. That is a source line for a little fuel, not for a rich source, and the Twilight is",
+      "  written as the slow route."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mee and the faa live here (his words of 2026-10-02): \"Put them in the twilight sea instead.\" [AGENDA:217]",
+   "sources": {
+    "AGENDA:217": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md",
+     "text": [
+      "| 6 | Owner, typed: *\"Put them in the twilight sea instead.\"* Mee and faa leave the Scald floor and go to the Twilight Sea, floor resident + catch | `NABOO_FISH_TO_TWILIGHT_1` |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vaulisk is the one liar of the sea: a hunter that hangs a false golden lamp in the dark, one to a map at most. Every true lamp breathes, and small sparks of life surround it; the false one is steady and has none, so its tell can always be read (his card of 2026-09-26). [PERIL:144-157] [PERIL:416]",
+   "sources": {
+    "PERIL:144-157": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md",
+     "text": [
+      "**(a) Fiction.** The Twilight's light grammar is honest: gold is home and harvest,",
+      "blue-white is moving, green is growing (content drop §6.1). The **vaulisk** is the one",
+      "liar. An ambush thing of the dark between, it hangs a **gold lure** — a false bladder,",
+      "indistinguishable at range from a hoolimbre lamp — and waits. The sea's whole language",
+      "has exactly one counterfeiter, and every Compact child is taught the tell before they",
+      "are taught to swim the current: *a lamp with no piip around it is not a lamp.*",
+      "",
+      "**(b) In play.** Spawns rarely, in the dark between shafts, disguised as a lit",
+      "lamp-bladder plant. Small wild fauna drift to its glow (the lure feeds itself). A pawn sent to harvest \"that hoolimbre we didn't plant\" gets an",
+      "ambush: fast strike, drag two cells toward the dark, then it must be fought or driven",
+      "off — dangerous to one pawn, not a base threat. The tell is real and learnable: no piip",
+      "sparks, no breathing pulse (its glow is steady; every living lamp in the biome",
+      "breathes — §6.2's ticker becomes a gameplay read), and thessmoss dead in a ring around",
+      "it. Decisions: check before you harvest; light your approach; or farm the vaulisk"
+     ]
+    },
+    "PERIL:416": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md",
+     "text": [
+      "- **C3 — the liar:** in — one vaulisk per map at most, the tell always readable (card)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether the colo claw fish lives in this sea or is only a carcass in the rare catch. [CENSUS:13-18]",
+   "sources": {
+    "CENSUS:13-18": {
+     "file": "old-designs:design/RimMandrake/sea_floor_census_2026-10-29.md",
+     "text": [
+      "- **Only one gap remains, and it needs a decision, not a build.** `RSW_ColoClawFish` sits in the Twilight rare table as a corpse, and is cast in no wildAnimals anywhere in src.",
+      "  - The commission (section 2D.rare) reserves it as Twilight's apex body.",
+      "  - The decision is one of two:",
+      "    - cast it live, which is one patch row and 0 new defs;",
+      "    - or record why it stays catch-only.",
+      "  - This is filed as COLOCLAW_DECIDE_APEX_ALIVE_OR_CORPSE_ONLY."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hoolimbre is the lamp-bladder weed, and the noothelm grows a single golden bulb. Almslight is a low lit turf; lit turf is the safe road. The weircomb grows on the river banks and blazes blue-white hours before a surge. The hushcoral's small gold lights go out near a false lamp. [DESIGN:452-458] [DESIGN:135-139] [DESIGN:157-158] [PASS:192-194] [PASS:245-268]",
+   "sources": {
+    "DESIGN:452-458": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "  gilt, the light-pipe runner. (built; the afterglow, the wilt and the well-driven placement are behind a switch",
+      "  the cleanse wanted off)",
+      "- Five of the fourteen seaweeds: the two kelp towers, the sail-fan, the floor-felt turf, the detritus lace, with",
+      "  frond, timber and fibre as harvests. (measured unbuilt)",
+      "- The animals: both shoals split by light, the loohn, the pickers and the mimic, the grazers, the kelp crab and",
+      "  squid, the channel eel, the bells, the dancers, the drop-hunter, the ribbon, the lanternwhale, the gripping terror",
+      "  as an animal. (built)"
+     ]
+    },
+    "DESIGN:135-139": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Light you can carry.** The lamp-bladder weed hangs in *\"a hanging curtain of soft lamps\"*. A cut bladder glows",
+      "  for days and then rots: *\"the torch you chase the light with.\"*",
+      "- **The dark between the wells.** Soot-black strings that only grow where nothing has been bright for a long",
+      "  time, and one long patient shape. The loohn *\"waits far more than it hunts\"*,",
+      "  and its only colour is a single bright mark. The safe roads are lit turf: *\"walk on the alms.\"*"
+     ]
+    },
+    "DESIGN:157-158": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The undersurge.** *\"The dry rivers breathe.\"* Hours ahead the bank combs blaze blue-white, the fans snap into",
+      "  line, the eels are gone upstream and the litter on the bed runs faster. Then the current climbs past the stakes"
+     ]
+    },
+    "PASS:192-194": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 4. RM_Weircomb — the current combs · *mint*",
+      "",
+      "Rows of upright combs rooted in the bank silt, teeth of stiff bacterial filament held"
+     ]
+    },
+    "PASS:245-268": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 6. RM_Hushcoral — the answering coral · *answer*",
+      "",
+      "A soft coral of small gold polyps that do not make their own case: they *answer*. Within a",
+      "few cells of any honest living light, the colony entrains — its faint glow breathing in",
+      "time with the lamp it hears — and beside a light with no pulse it goes silent and dark. A",
+      "ring of hushed coral around a gold lamp is the oldest alarm in the sea. The Compact plant",
+      "hushcoral around every stake they walk out, and their children learn the proverb in its long form:",
+      "*a lamp with no piip around it is not a lamp; a lamp the coral will not answer is a trap.*",
+      "",
+      "- **Twist:** light as speech — it neither mints nor spends, it *replies*, and its silence",
+      "  is the reply that matters.",
+      "- **Lightweb:** the vaulisk's tell, made into a plant and readable at a glance from range:",
+      "  the liar's glow is steady (it lacks the breathing comp by design — absence of code as",
+      "  the monster's tell), so hushcoral beside it never entrains. Radius 1 and never the",
+      "  brightest thing anywhere — deliberately below the suulk's notice, because a tell the",
+      "  grazer could eat is not a tell.",
+      "- **Wells:** stake-rings are Compact practice (Route B dressing at their stakes and",
+      "  yards); a player can transplant a ring around their own constellation — the cheap,",
+      "  living vaulisk alarm that costs no chain and no research.",
+      "- **Art:** low cushions of small polyps, dusty gold over grey-green, drawn mid-pulse;",
+      "  drawSize 0.7; glow radius 1 gold, entrained pulse (a sibling of `RM_Comp_WarblingGlow`,",
+      "  reading the nearest honest glower's phase — small C#, same verified `ForceRegister` API).",
+      "- **Harvest:** none; Beauty positive. growDays 12, commonality 0.3 (Route A) plus the",
+      "  Route B rings at Compact sites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The murkspindle, soot-black strings, grows only where nothing has been bright for a long time, and a stand that turns brown shows that a well is about to open there. The gloamurn, a dark sponge, drinks a well's light for a week and gives it back when the well has gone; the Deepwater call that lit ground the afterglow. [DESIGN:150-154] [PASS:549-550]",
+   "sources": {
+    "DESIGN:150-154": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **The floor forecasts it.** A stand of the soot-black strings browning means a well is about to open there. The",
+      "  gold haze in a column thinning means it is closing; when it closes the haze settles as *gilt*, and *\"for a few",
+      "  days the dead well's floor glitters with it.\"* Then the dark sponges that drank that well's light all week switch",
+      "  on: *\"The Deepwater call that ground the afterglow, and they walk it without lamps.\"* A crew that arrived late",
+      "  gets the afterglow, *\"the poor diver's window.\"*"
+     ]
+    },
+    "PASS:549-550": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "2. **Murkspindle's wilt-above-glow comp SHIPS.** Spindle-kill (a browning stand) stays",
+      "   the cheapest forecast of a well due to open."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gleamfloss is a golden haze that lives in the light itself; when its well closes it settles as gilt, and the floor glitters for a few days. Nobody can gather gilt (2026-09-27). The farwick carries a well's light along a thread to one small bud, which dies when the well closes. The glimmerhusk is a sponge that eats light, and the tithemoss a felt that grows on lamps. [PASS:270-298] [PASS:325-333] [PASS:300] [PASS:108]",
+   "sources": {
+    "PASS:270-298": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 7. RM_Gleamfloss — the colony in the column · *inhabit*",
+      "",
+      "The golden shafts are not empty light: they are inhabited. Gleamfloss is a bacterial floss",
+      "so fine it has no purchase on the floor at all — it lives suspended IN a skylight's",
+      "column, a slow drifting haze of gold-lit filament that is half the reason the shafts read",
+      "as *literal golden shafts* from the floor. The pallu eat it, which is why the pallu stack",
+      "in the wells, which is why the well-keeper counts pallu to read a well's remaining days:",
+      "her whole craft stands on this floss. When a well closes, the floss starves and settles —",
+      "a gold dust-fall the Deepwater call **gilt** — and for a few days the dead well's floor",
+      "glitters with it.",
+      "",
+      "- **Twist:** it lives in a place made of light — no floor, no root, no body to point at;",
+      "  the only flora whose habitat is the currency itself.",
+      "- **Lightweb:** the suulk cannot graze it (diffuse, unownable); the vaulisk cannot fake",
+      "  it — **a gold glow with no shimmer standing over it is a lie**, a tell readable from",
+      "  farther away than the piip-check. Floss density is why the shafts are where the shoals",
+      "  are: niim hunt the pallu that eat the floss; the columns' whole food chain starts here.",
+      "- **Wells:** floss thickness IS the sky-read at floor level — young wells thin, mid-life",
+      "  wells dense, waning wells shedding gilt early. The free forecast the light-economy pass",
+      "  promised (§1.2's sky-read) gets its floor-level instrument.",
+      "- **Art:** the column form is art on the `RM_Skylight` thing (a drifting haze layer in the",
+      "  shaft render, when the shaft-of-light art lands — the content drop's one flagged",
+      "  art-engineering question, unchanged by this pass); the floor form is a low gold shimmer",
+      "  plant on shaft cells, drawSize 0.5, no glower of its own (the skylight's 6.0 covers it).",
+      "- **Harvest:** none — RULED 2026-09-27: no `RM_Gilt` item. The settled gilt stays",
+      "  description: the gold the Compact's own charts are veined with is their inkmakers'",
+      "  business and the biome's lore, never a yield.",
+      "  growDays 2 (it must bloom inside a well's 5–9 day life); Route B: shaft cells only,",
+      "  seeded and killed by the well-ledger."
+     ]
+    },
+    "PASS:325-333": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 9. RM_Farwick — the light-pipe runner · *carry*",
+      "",
+      "A creeping runner of glassy thread that roots at a shaft's rim and grows *away* from it,",
+      "cell by cell into the dark, piping the well's gold down its own fibre to a single small",
+      "lit bud at the far end — light delivered where the sky never reached. The Compact watch",
+      "farwick buds the way surface people watch signal fires: every bud on the floor dies the",
+      "same hour its home well closes, so the buds are the fastest messengers the drift has. A",
+      "lone gold bud burning in country whose well is a week dead is not a farwick, and every",
+      "Deepwater child knows what it is instead."
+     ]
+    },
+    "PASS:300": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 8. RM_Glimmerhusk — the sponge that eats light · *eat*"
+     ]
+    },
+    "PASS:108": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 1. RM_Tithemoss — bacterial felt on living lamps · *tax*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tollhorn is the ledger coral: it lays a gold band for each week of light above it, so a cut core tells the history of the wells. A core is a plain trade good (2026-09-27). [PASS:219-240] [PASS:553-554]",
+   "sources": {
+    "PASS:219-240": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 5. RM_Tollhorn — the ledger coral · *record*",
+      "",
+      "A soft horn-coral, blunt and unbeautiful, that grows where wells recur — and keeps books.",
+      "Every week of standing gold above it lays a gold-veined growth band; every dark season",
+      "lays a blank one. A cut tollhorn core is a core sample of the sky: decades of the",
+      "well-ledger's weather, banded like tree rings, readable by anyone the well-keeper has",
+      "taught. Her charts are calibrated against tollhorn cores — her thirty years, written in",
+      "coral — and she buys cores dearly, and has never once sold one.",
+      "",
+      "- **Twist:** it neither makes nor spends light — it *records* it. The sea's own ledger,",
+      "  and the only witness of the sky's history that predates the Compact.",
+      "- **Lightweb:** no glow; deliberately inert to the suulk and the vaulisk both. Every",
+      "  roster needs one instrument that the web cannot touch, or the web has no baseline.",
+      "- **Wells:** the recurrence secret. Thick-banded tollhorn ground is ground where wells",
+      "  RECUR — the one fact about the drift that is knowledge rather than forecast, which is",
+      "  exactly why the well-keeper hoards cores: a player who learns to read tollhorn is",
+      "  reading the Compact's real ledger over their shoulder.",
+      "- **Art:** a cluster of blunt horns, dusty rose-grey, band-lines faintly gold on the",
+      "  weathered flanks; drawSize 1.2; no glow.",
+      "- **Harvest:** slow, high-work — **1× tollhorn core**, a high-value trade good (Beauty on",
+      "  the item; the Compact pay best). RULED 2026-09-27: the core carries no mechanic beyond",
+      "  being a trade good — its meaning to the well-keeper lives in the description"
+     ]
+    },
+    "PASS:553-554": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "4. **Tollhorn cores: no chart-steadying mechanic.** The core is a plain trade good;",
+      "   its meaning to the well-keeper is lore and trade curiosity in the description only."
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]",
    "sources": {
     "VISIT:46": {
@@ -235,6 +824,50 @@
      "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Not salvage.** That is the joke of the stop."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is nothing to mine here. A wreck on this floor was stripped long ago, carries the mark of the Compact and is worth nothing. [DESIGN:140-141] [DESIGN:243-245]",
+   "sources": {
+    "DESIGN:140-141": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Nothing to dig.** *\"A player who wants to mine the Twilight finds nothing.\"* The stripped hull is",
+      "  *\"worth 0 silver and it is the most eloquent object on the floor.\"*"
+     ]
+    },
+    "DESIGN:243-245": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "5. **Somebody got here first.** *On screen:* the whole crew converging on a wrecked hull in the dark, and standing",
+      "   around it. A painted Compact mark, shells growing on the ribs, *\"nothing inside.\"* *Why it is funny:* they are",
+      "   scavengers, and this is what being scavenged looks like from the other side."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fuel here is only the slow way, rendered from plants and animals; nobody on the floor sells it. [DESIGN:213-226]",
+   "sources": {
+    "DESIGN:213-226": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "**Fuel: the emergency route only, with a trickle.** His ruling: *\"Every biome has a fuel source, but for most its",
+      "the hideously slow route of rendering biomass into chemfuel. Uselessly slow, only for emergencies.\"*",
+      "",
+      "- *The slow route* has more to render here than in any other sea: kelp by the tower, and a sunk weed raft is,",
+      "  in the content drop's words, *\"dried, a poor fuel\"*.",
+      "- *The trickle.* One animal on this sea's roster is a small gas-filled drifter described in source as *\"slowly",
+      "  weeping a thick gel that can be refined into fuel\"* (the bulloo, which is the Forge's animal and also lives here).",
+      "  It is rare on this floor. That is a source line for a little fuel, not for a rich source, and the Twilight is",
+      "  written as the slow route.",
+      "- *Buying it.* Nobody on the floor is known to sell fuel. The Compact are *\"keepers and neighbours, never landlords",
+      "  and never sellers\"* of light by his ruling of 2026-09-27, and since 2026-12-22 they have no holding on this floor. On the beach side the campaign has a junker caravan that stocks chemfuel (measured in",
+      "  `src/RimUtinni/UtinniPatches/`, marked provisional there), and the crew has something no market has seen to pay",
+      "  with: light that is alive. Very Jawa: sell the glowing weed before it rots.",
+      "- *The contrast is the point.* The fuel sea is the Chill. This one feeds the crew and does not fill the tanks."
      ]
     }
    }

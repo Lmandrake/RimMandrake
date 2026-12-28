@@ -357,7 +357,7 @@
    "statement": "Nothing in the ground of the Rust Cathedral moves: no rain, no tectonics. [RUST:79]",
    "sources": {
     "RUST:79": {
-     "file": "/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md",
      "text": [
       "- **Time stopped here.** No rain, no frost, no tectonics, near-zero humidity —"
      ]

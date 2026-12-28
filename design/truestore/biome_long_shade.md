@@ -1,6 +1,6 @@
 # The Long Shade
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -17,12 +17,30 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - No animal disappears without some sign of what happened to it. [WORDS:10]
 - Shade gear is parasols and tents only, and a tent is only a quick roof: any roof does the same. [WORDS:29]
 - Some of the ground is deep sand, a whole kind of terrain and not small pools. [WORDS:21]
-- The cephalope is a deadly predator that swims in the sand. It needs a new name and our own art. The ultracactus is his own invention (2026-09-27). [HISWORDS:1315]
 - The great sand worm, the gulloth, is the young sarlacc. A fed one passes people by. A thirsty one looks lean and dull and swallows whoever is nearest, and the crew cuts it open to get them back (his card of 2026-12-23). [HISWORDS:3640]
 - The landed ship becomes a commons: small animals take the shadow of the ramp, herds press against the hull, pirrik circle, and in time the gloomcast walks over. The launch is never blocked; the crew can drive the occupants away. [DESIGN:68-71]
 - PROPOSED (the design of 2026-11-18): the sun sits a hand's width above the horizon and never moves, so every rock throws a shadow four times its own height, and the shadows never move. Nothing here pursues: the hunter owns a shadow and waits for something to arrive overheated. Every patch of shade holds hunter and prey together, the strongest in the deep centre. [DESIGN:42-47]
+- Every hidden danger in the shade empties its patch of other animals, so a perfect, deep shadow with nothing in it is the loudest warning on the map (his cards of 2026-10-04 and 2026-10-08). [DESIGN:135-138]
+- No steam geyser stands here: `geysers_and_vents.md` has the rule and the row. [HISWORDS:3705]
+- PROPOSED (the design): sand holds the rocks that cast shade, and things can come up through it. Hardpan is safe from below and has no shelter. So safety and shelter are on opposite ground. [DESIGN:143-146]
+- PROPOSED (the design): for a Jawa, the shade is the dig site. What the wind carries across this desert ends in a shadow, so the heaps lie on the shaded side of the big rocks. [DESIGN:139-142]
+- PROPOSED (the design): shade is the currency in a firefight too. Direct sun is ordinary heat on everybody, troopers included, and a mirrak takes whoever walks into it. [DESIGN:222-227]
 - PROPOSED (the design): almost nothing drives a crew out but its own mistakes. Nothing hides the ship. [DESIGN:247-249] [DESIGN:256]
 - PROPOSED (a delegated call, which the user can undo): this is the crew's home ground, and no dry thunderstorm strikes here; ash and smoke arrive and never begin here. [DESIGN:474] [DESIGN:479-480]
+
+## What lives here
+
+- The gloomcast is the shade whale: a giant whose shadow is real shade and walks with it. Small glittering fliers, the pirrik, live their whole lives in that shadow. It strains the sand for food, leaves dung where it rests, and in time rests at the largest shade on its line, which is the ship. [DESIGN:156-159]
+- The maidenbloom is a fat rosette that grows only where a giant has stopped, and is the visible proof of it. The user gave it the name: "Middenbloom sounds disgusting. Maidenbloom is better." [DESIGN:150-151]
+- The dakkra takes a shadow and holds it. It bursts out at whatever arrives spent, and goes back to cool; it does not chase. [DESIGN:165-166]
+- The harrok strikes from a thin strip of shade that is its bait. [DESIGN:413]
+- The qorrax is a deadly predator that swims in deep sand and cannot leave it: whoever stays off deep sand is out of its reach. [HISWORDS:1315] [DESIGN:236-237]
+- The shadespire is the only plant here that grows tall: a rare banded column that is its own small patch of shade. Who fells it gets pale wood and loses the shelter. [DESIGN:147-149]
+- Pavecrust is a grey lichen on bare hardpan. Its scraps burn, and it gives a thin fuel. Otherwise the crew buys fuel here: "You can also buy it (the intended motivation to have to trade constantly, very Jawa)" (2026-11-18). [DESIGN:281-284]
+- Leachmoss and venomvine grow here too and defend their patch. [DESIGN:419]
+- The young sarlacc follows water from rim to rim, toward the largest ring of dew, which is round the ship. It cannot cross hardpan, a long way through the light costs it water, and it ignores droids. [DESIGN:210-214] [DESIGN:423]
+- A sun grave is a pack animal that died far out in the light, still loaded, with its rider beside it. To reach the load is a dash there and back. [DESIGN:167-170]
+- The ultracactus, which is the user's own invention, the ulgga and the vosska live in the Stillsand, the ommok in the Miasma and the truffle mole in the Leaning Scrub. The kudda, the ossik, the thurra and the mature fleshbeast are cut (2026-10-05). [HISWORDS:1315] [DESIGN:451-453]
 
 ## What a crew takes away
 
@@ -43,14 +61,19 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Animals dash from shadow to shadow by habit, also when the sun would not harm them. The size of the body sets the distance. [LONGSHADEANSWERS:3]
 - Only a starving colonist eats vorrel raw, and pays for it. Other colonists never eat it raw. [CARDA:1]
 
+## Proposed: the land has a grain
+
+- PROPOSED (a design pass of 2026-12-23): one line rules the land. The stones lie in files along the sun line, the sharp end toward the sun, with a dark tail of shade behind each and a pale tail of sand before it. Whatever lies off that grain is alive, or was left there by somebody. [DEEP:32-39]
+
 ## Keys
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/LongShade/design.md` |
+| DESIGN | `old-designs:design/concepts/LongShade/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/LongShade/WORDS.md` |
 | LONGSHADEANSWERS | `/home/mandrake/hansolo/concepts/LongShade/ANSWERS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/LongShade-20261223T203454Z/inbox/20261224T011348Z_owner_card_monolith.md` |
+| DEEP | `/home/mandrake/hansolo/concepts/LongShade/DEEP_PASS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

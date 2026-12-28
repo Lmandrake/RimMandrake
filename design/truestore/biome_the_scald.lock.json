@@ -1,6 +1,13 @@
 {
  "page": "biome_the_scald.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T22:52:51Z",
+   "changed": [
+    "design/RimMandrake/scald_steam_and_hazards_spec.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"The kettle at the centre of the world: every river starts here, boiling. Life here is cooked and proud of it.\" [DESIGN:36-37]",
@@ -320,13 +327,13 @@
    "statement": "A person who stands unprotected in the steam dies in under two days, by stages that can be read on the body; a roof stops it, and the ship is a roof (his card of 2026-09-25). Deep water burns harder than shallow water. [STEAM:465] [STEAM:486]",
    "sources": {
     "STEAM:465": {
-     "file": "design/RimMandrake/scald_steam_and_hazards_spec.md",
+     "file": "old-designs:design/RimMandrake/scald_steam_and_hazards_spec.md",
      "text": [
       "1. **Unprotected in the steam: dead in under two days.** §3.3's clock stands as specced."
      ]
     },
     "STEAM:486": {
-     "file": "design/RimMandrake/scald_steam_and_hazards_spec.md",
+     "file": "old-designs:design/RimMandrake/scald_steam_and_hazards_spec.md",
      "text": [
       "9. **Deep boil water burns harder: `burnDamage 4` deep, 3 shallow** (§4)."
      ]

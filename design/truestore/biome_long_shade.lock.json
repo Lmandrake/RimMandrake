@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't cast yourself.\" [DESIGN:36-37]",
    "sources": {
     "DESIGN:36-37": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "> *\"Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't",
       "> cast yourself.\"* (owner, by card, 2026-10-20)"
@@ -101,7 +101,7 @@
    "statement": "The signature is real and false shade. [DESIGN:491-492]",
    "sources": {
     "DESIGN:491-492": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "5. **[scope] One signature, or the pieces he picked?** *His card of 2026-11-19 (first version):* one signature a stop",
       "   is sure to see: real and false shade (Scope, top). The ship's shade filling by stages and its console, the"
@@ -154,17 +154,6 @@
    }
   },
   {
-   "statement": "The cephalope is a deadly predator that swims in the sand. It needs a new name and our own art. The ultracactus is his own invention (2026-09-27). [HISWORDS:1315]",
-   "sources": {
-    "HISWORDS:1315": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"ledger:OWNER:2026-09-27T23:29:35Z@90:ownerSaid\", \"at\": \"2026-09-27T23:29:35Z\", \"kind\": \"ledger\", \"words\": \"The ultracactus is not canon, I made it. The cephalope needs a new name and our own recreated art. It was intended to be a deadly predator swimming in the sand (see sand swimming mod we are creating). Fill gaps in the animal and plant roster creatively and show me what you make for review.\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"cephalope is a deadly sand swimmer, renamed; ultracactus is his own\", \"ticket\": \"LONGSHADE_DESIGN_SITTING_1\"}"
-     ]
-    }
-   }
-  },
-  {
    "statement": "The great sand worm, the gulloth, is the young sarlacc. A fed one passes people by. A thirsty one looks lean and dull and swallows whoever is nearest, and the crew cuts it open to get them back (his card of 2026-12-23). [HISWORDS:3640]",
    "sources": {
     "HISWORDS:3640": {
@@ -179,7 +168,7 @@
    "statement": "The landed ship becomes a commons: small animals take the shadow of the ramp, herds press against the hull, pirrik circle, and in time the gloomcast walks over. The launch is never blocked; the crew can drive the occupants away. [DESIGN:68-71]",
    "sources": {
     "DESIGN:68-71": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "other biome threatens the ship; this one is hospitable to it, and hospitality is the threat.\"* He picked exactly",
       "this by card on 2026-09-30 (the Shipfall Commons): *\"small animals take the ramp shadow, herds press the hull,",
@@ -193,7 +182,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): the sun sits a hand's width above the horizon and never moves, so every rock throws a shadow four times its own height, and the shadows never move. Nothing here pursues: the hunter owns a shadow and waits for something to arrive overheated. Every patch of shade holds hunter and prey together, the strongest in the deep centre. [DESIGN:42-47]",
    "sources": {
     "DESIGN:42-47": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "The sun sits a hand's width above the horizon and never moves, so every rock and scarp throws a shadow four times",
       "its own height, and the shadows never move either. They are *\"patches, not cover\"*: islands of cool dark with hot",
@@ -206,10 +195,79 @@
    }
   },
   {
+   "statement": "Every hidden danger in the shade empties its patch of other animals, so a perfect, deep shadow with nothing in it is the loudest warning on the map (his cards of 2026-10-04 and 2026-10-08). [DESIGN:135-138]",
+   "sources": {
+    "DESIGN:135-138": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **A full shadow is a safe shadow; an empty one is not.** Every patch here is crowded, so *\"a perfect, deep,",
+      "  dew-ringed shadow with nothing in it is the loudest warning on the map... The animals know; the player learns to",
+      "  watch the animals.\"* He kept this as a rule by card (2026-10-04, admitted 2026-10-08): every hidden danger in",
+      "  the shade empties its patch."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No steam geyser stands here: `geysers_and_vents.md` has the rule and the row. [HISWORDS:3705]",
+   "sources": {
+    "HISWORDS:3705": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T180249Z-333c\", \"at\": \"2026-12-24T18:02:49Z\", \"kind\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\", \"subjects\": [\"geysers_and_vents\", \"biome_stillsand\", \"the_world\"], \"about\": \"geysers only where geothermal heat meets water, not in Stillsand\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): sand holds the rocks that cast shade, and things can come up through it. Hardpan is safe from below and has no shelter. So safety and shelter are on opposite ground. [DESIGN:143-146]",
+   "sources": {
+    "DESIGN:143-146": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **Soft ground and hard ground are opposite bargains.** Sand holds the rocks that cast shade, and things can",
+      "  come up through it. Hardpan is safe from below and bare of shelter: *\"Safety and shelter are on opposite ground,",
+      "  and every crossing is a choice between them.\"* Deep sand can be walked, *\"just very slowly.\"* Where to set the",
+      "  ship down is the same choice."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): for a Jawa, the shade is the dig site. What the wind carries across this desert ends in a shadow, so the heaps lie on the shaded side of the big rocks. [DESIGN:139-142]",
+   "sources": {
+    "DESIGN:139-142": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **The shade is the dig site.** The average wind never reverses (storms turn it for a while), so *\"everything that blows across this desert ends up",
+      "  in a shadow: nutrients, and also bones, debris and wreckage.\"* Heaps lie in the lee of the big shade-casters and",
+      "  can be searched once each, for scrap, bone and now and then a real find. Every heap is inside a shadow, and",
+      "  every shadow has tenants."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): shade is the currency in a firefight too. Direct sun is ordinary heat on everybody, troopers included, and a mirrak takes whoever walks into it. [DESIGN:222-227]",
+   "sources": {
+    "DESIGN:222-227": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **They fight in the sun, and the crew does not have to.** Direct sun is ordinary heat on everybody. Troopers",
+      "  who stage in the open for hours, or cross lit ground to assault, take it; a crew that fights from its own shade",
+      "  does not. Shade is the currency in a firefight too.",
+      "- **The best cover on the map is occupied.** Any shadow big enough to stage a strike team in has tenants, and one",
+      "  of them hunts by waiting for something to arrive tired.",
+      "- **A false shadow does not check uniforms.** A mirrak takes whatever commits to it."
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design): almost nothing drives a crew out but its own mistakes. Nothing hides the ship. [DESIGN:247-249] [DESIGN:256]",
    "sources": {
     "DESIGN:247-249": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "**Out, before the Empire:** almost nothing, and that is the point of this stop. A crew is pushed out only by its",
       "own mistakes: a hunter it let settle under the ramp, a whale parked where the cargo was, people sent across a gap",
@@ -217,7 +275,7 @@
      ]
     },
     "DESIGN:256": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "- Nothing at all that hides the ship. Every day here is bought at the ordinary price."
      ]
@@ -228,13 +286,13 @@
    "statement": "PROPOSED (a delegated call, which the user can undo): this is the crew's home ground, and no dry thunderstorm strikes here; ash and smoke arrive and never begin here. [DESIGN:474] [DESIGN:479-480]",
    "sources": {
     "DESIGN:474": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "2. **[other] Is this the crew's home ground?** Home ground (the design's default). *Delegated call.*"
      ]
     },
     "DESIGN:479-480": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "6. **[other] Should lightning strike here?** Remove the dry thunderstorms. The sheet bans fire that starts here (*\"Ash",
       "   and smoke ARRIVE; they do not originate\"*). *Delegated call.*"
@@ -243,10 +301,169 @@
    }
   },
   {
+   "statement": "The gloomcast is the shade whale: a giant whose shadow is real shade and walks with it. Small glittering fliers, the pirrik, live their whole lives in that shadow. It strains the sand for food, leaves dung where it rests, and in time rests at the largest shade on its line, which is the ship. [DESIGN:156-159]",
+   "sources": {
+    "DESIGN:156-159": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **The moving harbour.** A **gloomcast** crosses the map: the shade whale, by the game's own measure sixteen times a person's size, a",
+      "  walking shadow with a flock of small glittering fliers that *\"live their entire lives in one animal's shadow.\"*",
+      "  It strains the sand for food as it goes and leaves dung where it rests. Standing beside it is standing in shade.",
+      "  Sooner or later it rests at the largest harbour on its line, which is now the ship."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The maidenbloom is a fat rosette that grows only where a giant has stopped, and is the visible proof of it. The user gave it the name: \"Middenbloom sounds disgusting. Maidenbloom is better.\" [DESIGN:150-151]",
+   "sources": {
+    "DESIGN:150-151": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "  *\"harvested scraps burn slowly and hot\"*. **Maidenbloom**, a fat rosette that grows only where a giant has",
+      "  stopped, *\"the visible proof of it\"* (his name: *\"Middenbloom sounds disgusting. Maidenbloom is better.\"*). All"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dakkra takes a shadow and holds it. It bursts out at whatever arrives spent, and goes back to cool; it does not chase. [DESIGN:165-166]",
+   "sources": {
+    "DESIGN:165-166": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **The landlord under the woodshed.** A **dakkra** takes a shadow and holds it: it bursts out at whatever arrives",
+      "  spent, grabs, and goes back to cool. It does not chase. *\"Its hunting radius is bounded by the trip back.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The harrok strikes from a thin strip of shade that is its bait. [DESIGN:413]",
+   "sources": {
+    "DESIGN:413": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- The stampede for the roof; the harrok's strike from a strip of shade; tollok ticks caught by resting in"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The qorrax is a deadly predator that swims in deep sand and cannot leave it: whoever stays off deep sand is out of its reach. [HISWORDS:1315] [DESIGN:236-237]",
+   "sources": {
+    "HISWORDS:1315": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-27T23:29:35Z@90:ownerSaid\", \"at\": \"2026-09-27T23:29:35Z\", \"kind\": \"ledger\", \"words\": \"The ultracactus is not canon, I made it. The cephalope needs a new name and our own recreated art. It was intended to be a deadly predator swimming in the sand (see sand swimming mod we are creating). Fill gaps in the animal and plant roster creatively and show me what you make for review.\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"cephalope is a deadly sand swimmer, renamed; ultracactus is his own\", \"ticket\": \"LONGSHADE_DESIGN_SITTING_1\"}"
+     ]
+    },
+    "DESIGN:236-237": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **The sand-swimmer.** The qorrax is *\"a deadly sand-swimming predator\"* bound to deep sand. Stay off deep sand",
+      "  and it cannot reach."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The shadespire is the only plant here that grows tall: a rare banded column that is its own small patch of shade. Who fells it gets pale wood and loses the shelter. [DESIGN:147-149]",
+   "sources": {
+    "DESIGN:147-149": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **Three plants worth knowing.** The **shadespire**, *\"the only vertical that grows\"*: a rare banded column three",
+      "  or four metres tall that is its own small patch, with tenants and a pale fringe at its shadow's edge; felling",
+      "  one gives dense pale wood *\"and removes the shelter.\"* **Pavecrust**, a grey lichen on bare hardpan whose"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Pavecrust is a grey lichen on bare hardpan. Its scraps burn, and it gives a thin fuel. Otherwise the crew buys fuel here: \"You can also buy it (the intended motivation to have to trade constantly, very Jawa)\" (2026-11-18). [DESIGN:281-284]",
+   "sources": {
+    "DESIGN:281-284": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "**Fuel: the emergency-slow kind, and worse than most; this is where you buy it.** (Owner's ruling of 2026-11-18:",
+      "*\"You can also buy it (the intended motivation to have to trade constantly, very Jawa).\"*) One plant here is a",
+      "fuel and it is built: **pavecrust**, the hardpan lichen, harvests straight to chemfuel, one unit a patch, on",
+      "ground nothing else wants. It is thin gleaning, a crew on its knees with scrapers, which is the emergency-slow"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Leachmoss and venomvine grow here too and defend their patch. [DESIGN:419]",
+   "sources": {
+    "DESIGN:419": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- Leachmoss and venomvine defending a patch. (built)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The young sarlacc follows water from rim to rim, toward the largest ring of dew, which is round the ship. It cannot cross hardpan, a long way through the light costs it water, and it ignores droids. [DESIGN:210-214] [DESIGN:423]",
+   "sources": {
+    "DESIGN:210-214": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "**the swimmer's road**. One young sarlacc comes up out of the deep desert *\"following water\"*, a wake under the",
+      "soft sand moving rim to rim, and it is heading for the largest ring of dew on the map, which is the one round the",
+      "biggest shadow, which is the ship. *\"You have days. You can see the route.\"* The sources' three answers are all a",
+      "crew's: be parked on hardpan, which *\"a swimmer cannot cross\"*; meet it out in the gap, where *\"every metre costs",
+      "it water\"*; or send the droids, because *\"the swimmer ignores droids... The Jawa fantasy.\"* His condition for it:"
+     ]
+    },
+    "DESIGN:423": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- The young sarlacc's road. (built at the campaign tier)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A sun grave is a pack animal that died far out in the light, still loaded, with its rider beside it. To reach the load is a dash there and back. [DESIGN:167-170]",
+   "sources": {
+    "DESIGN:167-170": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- **The sun graves.** Out on the gold, far from any shadow, a pack animal lies where it fell long ago, *\"still",
+      "  loaded, dry as paper, its rider beside it. Nothing has ever come for them — nothing can afford to.\"* Getting the",
+      "  load is a dash by the crew's own bodies: out, grab, back, under a parasol or not at all.",
+      "- **Leaving has a step.** A ship with a herd, a hunter and a whale in its shade does not simply lift. The pilot's"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ultracactus, which is the user's own invention, the ulgga and the vosska live in the Stillsand, the ommok in the Miasma and the truffle mole in the Leaning Scrub. The kudda, the ossik, the thurra and the mature fleshbeast are cut (2026-10-05). [HISWORDS:1315] [DESIGN:451-453]",
+   "sources": {
+    "HISWORDS:1315": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-27T23:29:35Z@90:ownerSaid\", \"at\": \"2026-09-27T23:29:35Z\", \"kind\": \"ledger\", \"words\": \"The ultracactus is not canon, I made it. The cephalope needs a new name and our own recreated art. It was intended to be a deadly predator swimming in the sand (see sand swimming mod we are creating). Fill gaps in the animal and plant roster creatively and show me what you make for review.\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"cephalope is a deadly sand swimmer, renamed; ultracactus is his own\", \"ticket\": \"LONGSHADE_DESIGN_SITTING_1\"}"
+     ]
+    },
+    "DESIGN:451-453": {
+     "file": "old-designs:design/concepts/LongShade/design.md",
+     "text": [
+      "- Cut from this biome's cast on his word of 2026-10-05 (*\"Go ahead and do the moves and cuts now please.\"*):",
+      "  kudda, ossik, thurra and the mature fleshbeast. Moved out the same day: the ultracactus, the ulgga and the",
+      "  vosska to the Stillsand, the ommok to the Miasma, the truffle mole to the Leaning Scrub."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Only here: black chitin, and the long-shade mast built from it, a tall vane whose long shadow shades an open deck without a roof. The user picked it: \"Chitin and shade mast\". [DESIGN:501-502] [VISIT:31]",
    "sources": {
     "DESIGN:501-502": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "7. **What is the Long Shade's 0.1.0 draw?** The biome had nothing in 0.1.0 that a crew can get only here. *His card,",
       "   about 2:24 AM PST:* \"Chitin and shade mast\". Black chitin and the long-shade mast are the 0.1.0 draw. The option"
@@ -264,7 +481,7 @@
    "statement": "Midden heaps hold only ordinary goods, and a heap is searched once and is spent. [DESIGN:261-262]",
    "sources": {
     "DESIGN:261-262": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "- **Midden finds:** scrap, bone, slag, and the occasional component cache or old corpse with its gear. Vanilla",
       "  items only, by his card of 2026-10-03; a heap is searched once and is spent (his later card, 2026-10-08)."
@@ -276,7 +493,7 @@
    "statement": "PROPOSED (the design): meat and hides, steadily, from the ship's own shadow; what the sun graves carried; dewfringe and maidenbloom to forage; tame pack animals (the chorn and the gennok); flat paving stone and pale shadespire wood. [DESIGN:260-269]",
    "sources": {
     "DESIGN:260-269": {
-     "file": "design/concepts/LongShade/design.md",
+     "file": "old-designs:design/concepts/LongShade/design.md",
      "text": [
       "- **Meat and hides,** steadily, from the ship's own shadow.",
       "- **Midden finds:** scrap, bone, slag, and the occasional component cache or old corpse with its gear. Vanilla",
@@ -366,6 +583,24 @@
      "file": "/home/mandrake/hansolo/runs/LongShade-20261223T203454Z/inbox/20261224T011348Z_owner_card_monolith.md",
      "text": [
       "The owner's answer on a question card (Monolith session, 2026-12-23 5:06 PM PST), the option he picked word for word: \"Starving colonists may\" — only a desperate (starving) colonist eats vorrel raw, and pays for it ('deadly raw'). Other colonists never eat it raw. (Bar 12.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (a design pass of 2026-12-23): one line rules the land. The stones lie in files along the sun line, the sharp end toward the sun, with a dark tail of shade behind each and a pale tail of sand before it. Whatever lies off that grain is alive, or was left there by somebody. [DEEP:32-39]",
+   "sources": {
+    "DEEP:32-39": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/DEEP_PASS.md",
+     "text": [
+      "## One idea: the land has a grain",
+      "",
+      "The sun never moves, so every shadow points the same way for ever. On this world the ground wind",
+      "blows toward the sun on average. Gusts swing it and storms turn it for a while, and then the average returns. Stone",
+      "that is cut only by wind takes the average's line. So one line rules the land:",
+      "",
+      "**Everything dead lies on the grain. Stone points at the sun; shade runs away from it; sand runs toward it. Whatever",
+      "lies off the grain is alive, or was left there by somebody.**"
      ]
     }
    }

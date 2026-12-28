@@ -103,7 +103,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
 | ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
 | CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
-| CONCEAL | `design/Jawa/cathedral_concealment_arc_spec.md` |
+| CONCEAL | `old-designs:design/Jawa/cathedral_concealment_arc_spec.md` |
 | GODS | `design/Jawa/divine_satiation_engine.md` |
 | REVIEW | `design/Jawa/salvation_engine_review.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

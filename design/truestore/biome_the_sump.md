@@ -16,6 +16,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The tar also holds sealed alien eggs, and "things people maliciously put down there (grenades/bombs)", most of all in the land of a faction that is vindictive against thieves (2026-09-02). [HISWORDS:611]
 - A dig can set off an old trap. There is time to clear the workers and to fetch a skilled miner from a nearby site; one who is far off may come too late (2026-11-10). To disarm it needs high skill, and a failure sets it off (2026-09-12). [HISWORDS:2504]
 - Now and then the Sump belches a huge mass of tar over the ground near it. Creatures that eat tar run toward the belch. [WORDS:27-30]
+- A tar pit can hide a huge creature that thrives in tar and makes it: tar is what its body gives off. Captured, it goes on making tar, very slowly. A pit without such a creature still fills from sources deep underground (2026-09-02). [TARPITS:31]
+- The dig also meets the eggs of tar beasts, which hatch when they are disturbed (2026-09-02). [TARPITS:33]
+- The tar of one pit is finite, and it refills slowly. A pit that touches the edge of the map never runs out (2026-09-16). [TARPITS:158-168]
+- People with a goal inside a ring of tar cross it only when there is no way around it (2026-09-02). [TARPITS:30]
+- The creatures that run to a belch move easily through tar, and may also like to eat people who are covered in it (2026-09-02). [TARPITS:32]
+- What the tar holds of the old wars is parts, never a whole Assailant or a whole Rakatan, and the traps they left come up more often than either (2026-09-24). [SDESIGN:217-220] [SDESIGN:354-356]
 - Solvent thrown into the pit wakes the beast at once, in a killing rage. One raid on the hives gives plenty of solvent. [WORDS:31-32] [WORDS:18-19]
 - Burning tar burns like ordinary fire, with thick toxic smoke that hides, stinks, and stings eyes and lungs. [WORDS:37-38]
 - The tar defends twice: "nothing crosses it willingly, and it can be lit into a terrible smoky horror nothing can cross" (date not recorded). A lit tar moat also sets the natural tar pools beside it alight, so it can become a fire over the whole map (2026-09-12). [HISWORDS:856]
@@ -23,14 +29,25 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The tar beast that eats stations gives a warning of a day, and people can outwalk it. It is not the beast that solvent wakes, which hunts people at once (2026-11-10). [HISWORDS:2505]
 - Glasswalk resists tar and never needs cleaning, but it is slippery: nobody walks on it at full speed. [WORDS:16-17]
 - The sump mouse has huge paws and is more alien than a mouse. [WORDS:35-36]
+- Sump mice are cheap and easy to tame (card of 2026-09-24). [SFAUNA:283-285]
+- The pallick is the one plant that lies: it looks like the pale crust of safe glass, but it grows over soft tar. It mires and hurts, and never kills outright. The mice never cross it (card of 2026-09-24). [SFAUNA:286-288] [SFLORA:114]
+- The skarrid is a still hunter that looks like the bulge of the great beast, only smaller and a little wrong (card of 2026-09-24). [SFAUNA:295-297]
+- The thrummels live in a warm hive under the tar and give chitin and wax. They attack only at their mounds (card of 2026-09-24). [SFAUNA:292-294]
+- The dorvel is a food crop that grows in worked beds of tar with no lamp. It grows slowly, because the sun stands so low (2026-09-24). [SFAUNA:279-282] [SFLORA:90]
 - A flying creature lives here with "really long spikey legs so when it lands it can still move through the tar" (2026-09-24). [HISWORDS:1159]
 - No green gas vent stands wild here: the crew makes the gas from tar and weak acid. `geysers_and_vents.md` has the rule and his older word. [OWNER:11034] [DESIGN:189-190]
 - In the campaign this gas has the name Sumpgas. The free mod may need the other mod that brings the gas (2026-09-24). [HISWORDS:1166]
 - PROPOSED (the design of 2026-11-18): it is the lowest basin on the planet, just past the terminator on the night side, filled by slow black flows for ages: flat black pools and cooled glassy sheets under a dusk that never ends, cold and dry, where the only liquid is tar. The tar takes slowly, keeps perfectly, and sells it all back to whoever digs. Mice run the black; where they will not go, nobody should. [DESIGN:34-37] [DESIGN:42-43]
+- PROPOSED (the design): there is nothing here for a crew to drink but what the ship carried; the native animals drink tar. [SDESIGN:208-209]
+- PROPOSED (the design): the plants are signs. Mirrelin grows only on glass that holds, soffeth only where gas rises, skelver along the edge of the black, and tolleth, the grave-bloom, where the tar holds something. Korveth grows black lumps of pitch, and lanneth gives the one sweet thing here. [SDESIGN:203-213]
+- PROPOSED (the design): the kethrel is a boneless thing that wears loose scrap as armour and gives every piece back when it molts or dies. The gulveth grazes on the tar itself. The dredgel settles where somebody dug. The flying creature with the long legs is the skellarn. [SDESIGN:255-256] [SDESIGN:420] [SFAUNA:133-135] [SFAUNA:178]
+- PROPOSED (the design): every map of the Sump has the Deep Black, one mere of deep tar that never runs dry and where the great beast is most often found. [SDESIGN:233-235]
+- PROPOSED (the design): fog slows the search from orbit by one step, and full dark by one more. A burning moat or a lit camp takes that cover away while it burns. [SDESIGN:595-598]
+- PROPOSED (the design): what comes out of the wild tar belongs to nobody, so nobody can call it stolen. [SDESIGN:231-232]
 
 ## What a crew takes away
 
-- Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:139]
+- Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:140]
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, that fuel, with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]
 - The ship's own winch: "It must be rescued from the tar pits." The ship starts with none; it lies here as a wrecked machine to restore. (Card of 2026-12-28) [WORDS:57-60]
 - PROPOSED (the agent's design of 2026-12-28; not built): an old capstan stands on the bank, with a worn groove down to the wreck. The crew digs the wreck free, ropes the drum with no research, and winds it ashore. The roped drum is the salvage winch. As long as the clan has no winch, each new map here holds one. [SVISION:49-55] [SVISION:74-77]
@@ -46,6 +63,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## Proposed: the black turns
 
 - PROPOSED (the deep pass of 2026-12-23): tar that moves stays liquid, and tar that stands still sets. The whole basin creeps round and inward to the Deep Black, a hand's breadth a year. So the black is banded like stirred ink: a band that moves is a current of wet tar, and a band that has stood still is set ground that bears a person, a wall and a ship. [DEEP:55-60]
+- PROPOSED (the deep pass): a tar pit baits itself. Each party came for what the party before it lost, so the lost things lie in queues along the currents, the oldest the furthest in and the deepest. The back of the queue is where the crew stands. [DEEP:71-81]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -68,3 +86,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDA | `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T201000Z_owner_card_answers.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| TARPITS | `old-designs:design/Jawa/proposals/tar_pits_deep_design.md` |
+| SDESIGN | `old-designs:design/concepts/TheSump/design.md` |
+| SFAUNA | `old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md` |
+| SFLORA | `old-designs:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md` |

@@ -169,6 +169,223 @@
    }
   },
   {
+   "statement": "The living mat warms a room with walls and a roof that stands on it, with nothing burning. It is never more than comfortable, and a hard floor laid over the mat ends the warmth. [DESIGN:111-113] [RKIT:506-509]",
+   "sources": {
+    "DESIGN:111-113": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The floor is the heater.** Living mat warms a room built over it. Walls and a roof on the mat are a warm",
+      "  bedroom with nothing burning. Lay a hard floor over the mat and the warmth is gone. It helps a great deal and it",
+      "  does not make the cold trivial (owner, 2026-09-17: *\"It just helps a lot.\"*)."
+     ]
+    },
+    "RKIT:506-509": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/rot_kit_spec.md",
+     "text": [
+      "3. **Warm mat — RULED as drafted, free forever, and that's final for v1 AND the",
+      "   design.** His words: it doesn't make enough heat to trivialize the deep dark;",
+      "   it's likely the only way to tolerate the night side at all without spending",
+      "   all your power on heating. \"Very Star Wars.\" The starving-mat variant stays a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No water rain falls here, ever. What falls is the Sheen, a sleet that the fungus throws out to spread itself. All that lies under it takes a wet gloss: \"everything sheened is being considered for colonization\". [DESIGN:119-121]",
+   "sources": {
+    "DESIGN:119-121": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The fall.** What comes down from the sky is the Sheen, *\"a reproductive sleet flung outward to colonize\"*. *\"No",
+      "  water rain, ever.\"* In this version it is weather to look at and a shine on everything, the ship included:",
+      "  *\"everything sheened is being considered for colonization.\"* It comes aboard with the crew. His reason for"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "All useful light here is biological. It lies on the ground under the caps. [DESIGN:88-89]",
+   "sources": {
+    "DESIGN:88-89": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "By his card of 2026-11-22 the dark counts here although the forest floor glows (*\"All useful light is",
+      "biological\"*): the glow is on the ground under the caps, not the ship's own lights. Three steps (`Answered on"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every animal of the Rot is part fungus: the grazers and milkers, a wasp colony, a silk moth that truly flies, a mantis as large as a person that passes for a cap, and a six-legged colossus with a grove of caps on its back. The moth is grown from fungus and no laboratory made it (2026-10-22). [DESIGN:128-130] [RQUEST:157-180]",
+   "sources": {
+    "DESIGN:128-130": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The residents** are all part fungus: grazers and milkers, a wasp colony, a silk moth that really flies, a",
+      "  mantis the size of a person that stands so still it passes for a cap, and a six-legged colossus with *\"its back a",
+      "  grove of full-grown caps.\"*"
+     ]
+    },
+    "RQUEST:157-180": {
+     "file": "old-designs:design/RimMandrake/rot_open_questions_2026-10-22.md",
+     "text": [
+      "## Q5. The dustveil: a moth that does not fly, from a laboratory",
+      "",
+      "**What we learned.** One of the Rot's small creatures, the **dustveil** (a broad-winged moth whose shorn silk is one",
+      "of the Rot's unique resources), is a renamed copy of a borrowed creature. It breaks three of your rulings at once:",
+      "it **does not fly** (*\"If it flies in the fiction, it flies in the game\"*), it is a **plain animal**, not a fungus",
+      "hybrid (the Rot's review ruled every resident a hybrid), and its text says it was *\"bred long ago for some",
+      "forgotten waste-eating project\"* (the review struck the same laboratory origin from the brullith). Your flight rule",
+      "fires when the creature's definition is touched; nobody has touched it since.",
+      "",
+      "**Terms.** *Real flight*: the game's own flying stat plus a flapping animation; a flier crosses walls and water.",
+      "",
+      "1. **Make it fly, rewrite it as a fungus-grown moth, and drop the laboratory.** Buys: all three rulings honoured;",
+      "   the Rot gets a true flying lure-moth. Costs: a flight animation needs new art frames, and flight can only be",
+      "   checked with you present.",
+      "2. **Make it fly and leave the text.** Buys: the flight rule holds with the least change. Costs: the hybrid and",
+      "   laboratory problems stay.",
+      "3. **Rewrite the text only (hybrid, no laboratory); it stays a walking moth.** Buys: cheap, no art. Costs: breaks",
+      "   the flight rule knowingly.",
+      "4. **Replace it with a new Rot creature that makes the silk.** Buys: a creature designed for the place. Costs: a",
+      "   new design and art; the silk's source changes.",
+      "",
+      "**Recommended: 1** — every half-measure leaves a known ruling broken, and the flip-book art is the only real cost.",
+      "",
+      "**ANSWERED 2026-10-22 by question card: option 1, make the dustveil fly, fungus-grown, no laboratory origin.** Build filed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-09-19): the mushrooms and animals of the Rot have campaign names of their own, picked for him after his marks and his to overrule. [NAMES:3-10]",
+   "sources": {
+    "NAMES:3-10": {
+     "file": "design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md",
+     "text": [
+      "**The names were picked for him on 2026-09-19, after his ruling of the night before on a sheet of 55 rows",
+      "(`ROT_FLORA_FAUNA_VERDICTS_1`). Every name here is his to overrule.** What is true of the place is in",
+      "`design/truestore/biome_the_rot.md`; where this list and that page differ, the page wins.",
+      "",
+      "What this file is: the 46 rows he marked **regen** (40 flora, 6 fauna), each with a campaign name, the mature",
+      "width he ruled, a def description and a visual brief for the art, plus the 2 rows he marked **keep** but also",
+      "wrote \"rename\" on (agaripod, fungal mimic mantis), which get a name and no art brief. One regen row (rustpuff)",
+      "carries no note at all, so it keeps its name and size and only gets a repaint."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The slow giant is the hwelgrue. It does not hunt. It eats goods, corpses and downed people that lie in the open, and leaves what is under a roof or in a stockpile. What was metal comes back whole and clean, in a casting that cracks open. [DESIGN:134-143]",
+   "sources": {
+    "DESIGN:134-143": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The gut that walks.** The hwelgrue: huge, slow, tentacled, eye-spotted. It does not hunt. It grazes the open",
+      "  ground and eats what is lying on it: stores, corpses, and anyone who is down. *\"It simply clears up after a",
+      "  fight.\"* It leaves whatever is under a roof or inside a stockpile zone, goods and the downed alike (read in the",
+      "  built source; the drafted bar of 2026-10-22 names the same control).",
+      "- **Something is still alive in there.** Whoever it swallowed can be heard: *\"a muffled knocking and a voice through",
+      "  the hide that grows fainter as digestion goes on. The knocking is a clock and a name.\"* Select the giant and it",
+      "  says who and how long. Hurt it enough, in time, and they come out alive. His answer of 2026-11-10: *\"A prompt,",
+      "  committed response can still succeed... delay worsens the outcome.\"* *\"Sometimes the knocking is a stranger.\"*",
+      "- **What it gives back.** Everything it ate that was metal comes out later in a casting that cracks open: whole,",
+      "  cleaned, mended."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A person whom the giant has swallowed knocks, and the voice through the hide grows weaker. Hurt the giant enough, in time, and they come out alive. [DESIGN:138-141]",
+   "sources": {
+    "DESIGN:138-141": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **Something is still alive in there.** Whoever it swallowed can be heard: *\"a muffled knocking and a voice through",
+      "  the hide that grows fainter as digestion goes on. The knocking is a clock and a name.\"* Select the giant and it",
+      "  says who and how long. Hurt it enough, in time, and they come out alive. His answer of 2026-11-10: *\"A prompt,",
+      "  committed response can still succeed... delay worsens the outcome.\"* *\"Sometimes the knocking is a stranger.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two mushrooms are armed. The great agarilux gasses what comes near and feeds on what dies there; its small relative, the skulltop, does the lesser version. They stand still, and a crew can walk round them. [DESIGN:124-127]",
+   "sources": {
+    "DESIGN:124-127": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The armed ones.** Some mushrooms defend themselves. An Agarilux Prime *\"releas[es] large clouds of extremely",
+      "  dangerous spores\"*, and when what it gassed is dead it *\"extends prehensile hyphae to feed on their rotting",
+      "  corpses.\"* Its little sibling the Skulltop *\"produces toxic spores when anything gets close.\"* Both stand where",
+      "  they stand and can be walked round."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The giant with the ship core has a named tile only in the campaign, and that tile is chosen after the planet is remade (2026-10-22). In the free mod any wild hwelgrue may carry the core, and only one on the planet does. [RQUEST:96-116] [DESIGN:144-145]",
+   "sources": {
+    "RQUEST:96-116": {
+     "file": "old-designs:design/RimMandrake/rot_open_questions_2026-10-22.md",
+     "text": [
+      "## Q3. The swallowed ship core's campaign tiles: pick them now or after the new world?",
+      "",
+      "**What we learned.** In the campaign, exactly one hwelgrue (the Rot's giant) carries a piece of an old ship drive,",
+      "and its log reveals up to four salvage sites. You ruled on 2026-10-09 that agents pick the carrier's tile and the",
+      "site tiles from existing Rot tiles and you veto later. Picking them now has a catch we found tonight: the world",
+      "remake plan lists this exact job as **\"easier after the remake\"**, because a remade planet renumbers its tiles. The",
+      "code restricts the core to a hwelgrue **on the named tile**: if that tile stops being Rot, or stops existing, no",
+      "hwelgrue anywhere ever carries the core, silently, and the whole swallowed-navigator story never starts.",
+      "",
+      "**Terms.** *Tile*: one hexagon of the world map, known by a number. *Remake*: the planned rebuild of the campaign",
+      "planet (design folder `world_remake_2026-10-19`).",
+      "",
+      "1. **Pick the tiles now from today's record of the planet, and redo them after the remake.** Buys: the campaign",
+      "   story works on today's save. Costs: done twice; if the redo is forgotten, the core silently never appears.",
+      "2. **Wait for the remake (and the one-time paint), then pick.** Buys: done once, on the real planet. Costs: on",
+      "   today's save the campaign behaves like the free mod (the first wild hwelgrue to settle claims the core) until then.",
+      "3. **Name the place by a rule, not a number: \"the Rot tile nearest the stormwall's night edge\", resolved when the",
+      "   game starts.** Buys: survives any remake and repaint with no redo. Costs: a small new piece of code; the",
+      "   location is less hand-placed than you may want.",
+      "4. **Drop the authored tile: the campaign uses the free rule (any wild hwelgrue may claim the core) and only the",
+      "   salvage sites get authored places.** Buys: no tile can ever break the claim. Costs: the carrier is not in a"
+     ]
+    },
+    "DESIGN:144-145": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The ping.** One hwelgrue on the whole planet carries a ship's drive core in its gut, and the core answers this",
+      "  ship's engine. The pitch of the ping tells how sound the core still is."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (never ruled on): Imperial salvage crews follow the giant too, and share its trail with the crew. [DESIGN:200-201]",
+   "sources": {
+    "DESIGN:200-201": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **They may already be following the giant.** Pitched with the hwelgrue on 2026-10-02 as a hook and never ruled",
+      "  on or built: *\"Imperial salvage crews have started following it too; a trail shared with rivals.\"* `UNSETTLED`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (never ruled): the Watcher of the Rot is the mollugh, part fungus and part animal, which pulls itself under its own cap. [DESIGN:391-392]",
+   "sources": {
+    "DESIGN:391-392": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- A watcher: the mollugh, *\"a fungus/animal that pulls itself under its own cap\"*, pitched under his 2026-10-08",
+      "  ruling that every biome gets one and never admitted at a sitting. (unbuilt; a proposal)"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): it is a pale continent of fungus on the night shoulder of the storm wall: towers of bone-white and lilac under a black sky, a floor of glowing moss that is warm to lie on while the air above would kill, and milky ponds that are not water. Nothing is a plant and nothing is quite an animal; everything is connected, warm from inside, and still alive after it is taken. It is the planet's gut: it digests whatever is set down in it. Its giant digests all but metal and passes the salvage polished. [DESIGN:34-36] [DESIGN:39-41] [DESIGN:48-54]",
    "sources": {
     "DESIGN:34-36": {
@@ -226,6 +443,122 @@
      "text": [
       "- 2026-10-22, on the living mat root (`design.md`): \"Can be installed on the gravship to help with heating in",
       "  cold places as a reward. Needs food.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The living mat root is an ordinary quest reward since 2026-12-22, and never grows wild. It eats raw food only, and a well-fed one buds a second now and then. \"It is a floor tile. A living floor tile.\" (2026-10-22). [RMAT:29-39] [DESIGN:414-416]",
+   "sources": {
+    "RMAT:29-39": {
+     "file": "old-designs:design/RimMandrake/rot_warm_mat_portable_2026-10-22.md",
+     "text": [
+      "### The second card (owner, 2026-10-22: \"Rot mat cards 2026-10-22 → quest reward, raw food, buds, keep floor-tile art\")",
+      "",
+      "1. **How it is won: a quest reward.** The root is never found wild; it is earned (the literal reading of *\"it not",
+      "   naturally occurs in the rot\"*). Built as the dead ship's log's last camp, below.",
+      "2. **Diet: raw food only**, as built.",
+      "3. **Budding: \"A well-fed root buds a second one now and then.\"** This changes the build. **The cost he accepted:",
+      "   free heat multiplies.** It stays bounded: a hard cap of roots per map, and every root heats only through the",
+      "   same mat-room rule at the same 21 °C cap, with one heat push per room per sweep. More roots grow more mat, on",
+      "   more rooms; no room gets hotter than one root makes it. The 2026-09-17 *\"helps a lot, not trivialises\"* number",
+      "   is unchanged.",
+      "4. **Art: \"It is a floor tile. A living floor tile.\"** The mat-texture square is the art. No sprite is queued"
+     ]
+    },
+    "DESIGN:414-416": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the Unjoining rite and its draught; the",
+      "  Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom (a wayward Prime)",
+      "  on a far tile. The living mat root, which the log gave, is now an ordinary quest reward."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing brewed and no symbiont leaves the Rot. The pleasure cup is made from the crown of a guarded mushroom and drunk where it was cut, on the same day. The one living thing of this kind that may leave is the gut-mother, a sac that grows into a vat and gives implants and gear back from the dead. [DESIGN:146-148] [DESIGN:300] [DESIGN:305-306]",
+   "sources": {
+    "DESIGN:146-148": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The cup.** A lussa crown, guarded by its own cloud of spores, cut and brewed on the day and drunk where it was",
+      "  cut: joy, and a good memory that lasts a while. *\"You want some of this, you come to the biome and prepare it in",
+      "  your vessel, right now.\"* It cannot be carried away. This one was kept in 0.1.0 by the owner's own mark."
+     ]
+    },
+    "DESIGN:300": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **Nothing brewed.** *\"No stockpilable teas or symbionts.\"* What the cup gave stays in the drinker."
+     ]
+    },
+    "DESIGN:305-306": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "  cold side for as long as it is fed; a **gut-mother** sac, grown aboard into a vat that returns the implants and",
+      "  gear from any corpse, with starter jars of it to sell (the one living thing he ruled may leave the Rot). *Campaign"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stored native food stays alive and gives off heat, so a freezer full of it has to work harder. [DESIGN:48-50] [DESIGN:116-117]",
+   "sources": {
+    "DESIGN:48-50": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "side: the floor is warm, food stands in towers, the light is soft. And *\"the gut digests whatever is set down in",
+      "it.\"* Meat left out is *\"gone within a day, for certain.\"* What the crew harvests *\"keeps metabolizing after",
+      "harvest, pushing heat — it will wreck any freezer that is not overbuilt.\"* And something the size of a house crawls"
+     ]
+    },
+    "DESIGN:116-117": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **The harvest is alive.** Caps for food, giant stems *\"as strong as wood\"*, fibre, fungal medicine: all there for",
+      "  ordinary cutting. Stored, the food stays warm. A freezer full of it has to work harder, and the game shows why."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the campaign the warm fungal soil can be dug and sold by ship to moisture farms. The digging sends distress through the fungus and brings its creatures. [DESIGN:184-187]",
+   "sources": {
+    "DESIGN:184-187": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "13. *(0.2.0, campaign layer)* **Digging up the floor to sell it.** *On screen:* Jawa with shovels cutting warm",
+      "    fungal soil for the moisture farms, and every hybrid within earshot turning toward them. The fungal-soil",
+      "    trade is built in the campaign tier: dig it, sell it by ship, and the digging *\"sends distress through the",
+      "    fungus and brings its creatures.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody sells fuel in the Rot, and fuel here is for an emergency only. The wild blastpod can never be cultivated by Jawa, and lives only in hot caves. A power plant that runs on fungus is refused. [DESIGN:232-248]",
+   "sources": {
+    "DESIGN:232-248": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "**Fuel: the emergency route, with more to render than anywhere on the night side; and one named source that does",
+      "not hold up.** The first read named wild blastpods as the Rot's richer source, on his ruling of 2026-09-06: the",
+      "blastpod's chemfuel chain taken in *\"wild-only — it cannot be cultivated (by Jawa at least)\"*, *\"a fungus that's",
+      "energy rich enough to be chemfuel, that's not so bad as long as we're harvesting it\"*, and it *\"may be cut later if",
+      "it plays hokey.\"* The second read found three things against leaning on it. The built plant",
+      "(`RM_BlastpodShroom`) cannot grow below 50 °C (measured in its def), and the sheet gives this biome a maximum of",
+      "+24 °C. The roster said so on 2026-09-09: *\"it can only live in hot caves; the wild-only ruling stands but its wild",
+      "presence is cavern-gated, not surface.\"* The donor blastpod was purged from the Rot for that reason, its stand-in",
+      "was purged too, and the roster records with his ruling of 2026-09-20 that no replacement be made: *\"I don't want",
+      "new versions of these silly plants.\"*",
+      "And on 2026-11-17 he let the cleanse leave blastpod fuel switched off. So this design claims no richer source here.",
+      "The slow rendering of biomass has a forest to work on. Blastpod fuel goes back where the cleanse put it, and the",
+      "question was the third under `NEEDS HIM`: emergency fuel only (`Answered on 2026-11-19` 3). (`UNMEASURED`: whether map generation places grown pods that then simply",
+      "never regrow. Filed as `RIMMANDRAKE_DECIDE_ROT_BLASTPOD_GROWS_ONLY_ABOVE_FIFTY_DEGREES`.) The fungal power generator",
+      "was cut (*\"that's stupid\"*) and stays cut. **Where fuel is bought:** no source puts a seller in the Rot. What the",
+      "Rot gives a crew that has to buy fuel is something to sell: in the campaign tier the warm soil itself, dug and sold",
+      "to moisture farms by ship; in the free tier, mended salvage out of the giant."
      ]
     }
    }
@@ -300,6 +633,36 @@
    }
   },
   {
+   "statement": "Refused, and not to come back: a landed ship that slowly takes the Sheen, and warm mat that grows over the landing struts and holds the ship down (2026-10-02 and 2026-11-19). [DESIGN:285-292]",
+   "sources": {
+    "DESIGN:285-292": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- *Declined, and not revived here:* **the sheened hull**, in which a landed ship *\"slowly takes the Sheen\"*, pale",
+      "  fruiting pockets mature along its seams and cargo bays (in the consult's harder version, late pockets cost deck",
+      "  sections and the payload goes off inside the ship), and a ship that launches without scraping them seeds *\"a",
+      "  small warm patch of Rot mat\"* wherever it lands next: *\"the biome marks the ship by using it to travel.\"* He",
+      "  turned it down on 2026-10-02 (*\"none of these hit the mark\"*). And **the launch siege**, pitched the same day",
+      "  and not chosen: *\"the warm mat grows up over the landing struts and holds the ship down for a few hours\"* when a",
+      "  joined crew member is aboard. Both were before he stated the ship lens. Both stay down by his answer of",
+      "  2026-11-19 on declined ship ideas; he can bring either back by name."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cut from the animals of the Rot: six cavern animals (2026-09-20), all flying bats (2026-09-10) and the bovine beetle (2026-10-08). [RCHOICE:64-65]",
+   "sources": {
+    "RCHOICE:64-65": {
+     "file": "old-designs:design/concepts/TheRot/rewrite_choices.md",
+     "text": [
+      "ends\"; two earlier rows corrected in place. Recovered: his *\"Yes cut the 6 fauna\"* (2026-09-20) and *\"CUT, all",
+      "flying bats\"* (2026-09-10); the bovine beetle's deletion from the game by his card of 2026-10-08, which an"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the deep pass of 2026-12-23): the Rot builds where it eats. Everything that stands in it stands on a meal and has the meal's shape: one body leaves a small grave of pale caps with its metal clean beside it, a heap leaves a pillar, a giant beast or a fallen ship leaves a hall. The slow giant feeds the ground where it crawls, so the tallest caps stand in two rows along its road, the nave of the cathedral. [DEEP:20-27]",
    "sources": {
     "DEEP:20-27": {
@@ -313,6 +676,67 @@
       "  of its hull, with its frames still standing inside.",
       "- The slow giant (the hwelgrue) feeds the ground wherever it crawls, so the tallest caps on every map stand in two",
       "  rows along its road. That road is the nave of this cathedral."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the ecosystem pass of 2026-12-25): the Rot eats in rings. A wall of tall caps stands on a pale band where it feeds, and the ground inside is dark, spent and strewn with fallen stalks. Its light says what it eats: lilac is food and timber, teal is fishing, gold is a place where something was eaten. [ECO:31-40]",
+   "sources": {
+    "ECO:31-40": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/ECOSYSTEM_PASS.md",
+     "text": [
+      "From the air it is a black land with pale rings on it. Each ring is a wall of tall caps on a pale band of ground,",
+      "lit lilac from below, and inside the wall the ground is dark and strewn with fallen stalks. The oldest rings have a",
+      "grey, cold middle. Between the rings lies a lawn of blue moss with small rings of food caps on it. Knolls of pale",
+      "stone stand out of the black, and round each one the ground is thin and sparks teal. White ponds lie in round",
+      "sinks, each with its own wood on the shore and teal masts standing in the milk. One gold line crosses the map.",
+      "",
+      "On foot the crew steps off the ramp onto moss, which holds the feet. The nearest ring is a few steps off: first",
+      "single spires, then the pale band and the pillars, then a dark yard with timber lying in it that nobody had to",
+      "fell. Lilac light means food and timber. Teal light means that the ground there is fishing. Gold light means that",
+      "something was eaten there, and the giant's road is the longest gold thing on the map."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): the black soil is what the day side grew and the storm wall tore up, fallen from the sky and composted. The bones of the land are limestone, and the white ponds lie in its round sinks. [ECO:46-57]",
+   "sources": {
+    "ECO:46-57": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/ECOSYSTEM_PASS.md",
+     "text": [
+      "- **Black, from the sky.** The old sheet of the place makes the Rot the planet's gut: the day side grows, the",
+      "  Stormwall shreds what it grew and carries it over, and that fall comes down on the night shoulder as the Rot's",
+      "  whole food. The same sheet sets every pale colour of the place against wet black soil. So the soil is the fall",
+      "  of the sky, composted, and it is black.",
+      "- **Pale, from below.** The build names the Rot's stones: limestone and marble [build]. Limestone is the bone of",
+      "  the land. Where it stands out of the ground there is nothing to eat.",
+      "- **The mat is a skin.** The living mat lies on the black. It is thick and pale where the Rot feeds hard, and a",
+      "  thin net over black soil elsewhere.",
+      "- **Milk lies in the sinks.** Limestone ground has round sinks and no streams. The old sheet measured no river on",
+      "  any tile of the Rot, and it says that the Sheen runs back down into the ponds. In this plan each pond is a sink",
+      "  of the limestone with milk in it. That the milk is white with the stone it has eaten is my reading, and no text",
+      "  of the game needs to say it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: how dark the floor is, and whether some maps have a ghost wood, a wood eaten long ago whose shape still stands. [ECO:360-368]",
+   "sources": {
+    "ECO:360-368": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/ECOSYSTEM_PASS.md",
+     "text": [
+      "## Two choices that are yours",
+      "",
+      "Both are on the page for you (`look_ecosystem.html`; your copy is",
+      "`D:\\ClaudeWork\\art\\therot-ecosystem-2026-12-25\\look.html`), each with its picture and my pick.",
+      "",
+      "1. **How dark is the floor?** My pick: black, with the pale mat only where a ring feeds",
+      "   (`eco_question_the_floor.png`).",
+      "2. **May a madruka stand be the ghost of a wood?** My pick: yes, on about one map in three",
+      "   (`eco_close_the_ghost_wood.png`)."
      ]
     }
    }
