@@ -26,6 +26,12 @@
    "changed": [
     "design/truestore/his_words/words.jsonl"
    ]
+  },
+  {
+   "at": "2026-12-28T08:14:51Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md"
+   ]
   }
  ],
  "statements": [
@@ -1555,7 +1561,54 @@
    }
   },
   {
-   "statement": "The ship's hoist is one device for moving cargo straight up and down, a part unique to this ship. Colonists may ride it awake. Fixed hoists stand in some sites, and players do not build those. [XWORDS:33] [XWORDS:36]",
+   "statement": "The ship's winch is not a mine: \"I think it isn't really for mining at all: it doesn't dig. It just reaches into existing holes. Prison pits. Hutt Arenas. Dungeon access. Map cliffs.\" It is for \"a Jawa is trapped in a hole, get them!\" and for \"a VERY heavy thing is out there on the map... pull it towards us!\" There is \"No mining rig really. If there's a mine already there, yes you can go down and explore it.\" (2026-12-27) [XWORDS:94]",
+   "sources": {
+    "XWORDS:94": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 10:56 PM PST: \"I think it isn't really for mining at all: it doesn't dig. It just reaches into existing holes. Prison pits. Hutt Arenas. Dungeon access. Map cliffs. It's the \"oh no a Jawa is trapped in a hole, get them!\" or \"a VERY heavy thing is out there on the map... pull it towards us!\" It has a hook and a strong line that can be hooked like the firehose in FlowWorks, but much less \"loopy\" and then pulled VERY hard by the ship. That was the whole idea. No mining rig really. If there's a mine already there, yes you can go down and explore it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The winch \"has a hook and a strong line that can be hooked like the firehose in FlowWorks, but much less \"loopy\" and then pulled VERY hard by the ship.\" The pull is \"VERY rude indeed\": \"you can hook nearly anything, but most of the time you just damage the square you attached to and don't pull the whole object. Only some objects would be able to come as a whole.\" (2026-12-27) [XWORDS:94-95]",
+   "sources": {
+    "XWORDS:94-95": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 10:56 PM PST: \"I think it isn't really for mining at all: it doesn't dig. It just reaches into existing holes. Prison pits. Hutt Arenas. Dungeon access. Map cliffs. It's the \"oh no a Jawa is trapped in a hole, get them!\" or \"a VERY heavy thing is out there on the map... pull it towards us!\" It has a hook and a strong line that can be hooked like the firehose in FlowWorks, but much less \"loopy\" and then pulled VERY hard by the ship. That was the whole idea. No mining rig really. If there's a mine already there, yes you can go down and explore it.\"",
+      "- 10:59 PM PST: \"VERY rude indeed. Yes, you can hook nearly anything, but most of the time you just damage the square you attached to and don't pull the whole object. Only some objects would be able to come as a whole. That's where the design comes in.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What comes whole turns on how the thing is held, how tough it is, and \"what are you pulling it THROUGH. Wooden walls aren't very strong. Stone ones are.\" The winch is \"mostly used to grab large, expensive machines\" and furniture that a hauler droid would otherwise move: \"It's like a very rude hauler droid that damages the object a bit to bring it back faster.\" (Card of 2026-12-27) [XWORDS:97]",
+   "sources": {
+    "XWORDS:97": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "  - WHAT COMES WHOLE. \"1+2 in addition to what are you pulling it THROUGH. Wooden walls aren't very strong. Stone ones are. You might just end up hurting the thing you pull. It's mostly used to grab large, expensive machines and other pieces of furniture/infrastructure/workbenches that normally a hauler droid would be required to move. It's like a very rude hauler droid that damages the object a bit to bring it back faster.\" (1: loose things come whole, fixed things tear, and what you free first comes whole. 2: tough things survive the pull, weak or damaged ones rip apart.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A piece that tears off \"flies home on the hook\". Of the living the winch takes \"Big ones only, and they fight\". The winch stays special by \"Noise, and a line that can snap\". (Card of 2026-12-27) [XWORDS:98-100]",
+   "sources": {
+    "XWORDS:98-100": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "  - WHAT TEARS OFF. Picked: \"It flies home on the hook\": a chunk of wall, door or turret comes bouncing across the map to the ship, flattens what it hits, and the clan keeps it as scrap.",
+      "  - HOOKING THE LIVING. Picked: \"Big ones only, and they fight\": huge beasts, war machines and people in great suits are hauled in, thrashing; they may tear free or bite the Jawa first; small ones slip off.",
+      "  - WHAT KEEPS IT SPECIAL. Picked: \"Noise, and a line that can snap\": a hard pull is heard far off and may bring raiders; pull too much and the line whips back, hurts people nearby and must be mended."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fixed hoists stand in some sites: Hutt slave pits and dungeon entrances lower and lift people and beasts, and the ship's own device is \"a unique gravship component in this campaign\". Colonists may ride it awake, and players do not build the fixed ones. (2026-10-01) [XWORDS:33] [XWORDS:36]",
    "sources": {
     "XWORDS:33": {
      "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
@@ -1567,18 +1620,6 @@
      "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
      "text": [
       "- Cards, 2026-10-01 (the design's section 6): colonists may ride the hoist awake; a ship part, plus fixed hoists built into sites, and players do not build fixed hoists; the pit buys slaves, knocked-out beasts (tame or not) and unenslaved prisoners, for silver; the lottery takes a house cut, and slaves and beasts may be staked; the arena is offstage for now."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The ship's works (the mine, the hoist) stand alongside the ship. A mine shaft is a real hole with crew inside. [XWORDS:13-14]",
-   "sources": {
-    "XWORDS:13-14": {
-     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
-     "text": [
-      "- WHERE THE WORKS STAND: he picked \"Alongside the ship\".",
-      "- WHAT A MINE SHAFT IS: he picked \"A real hole, crew inside\"."
      ]
     }
    }
