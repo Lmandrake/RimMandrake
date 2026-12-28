@@ -18,6 +18,7 @@ Checks Patches/AncientJunk_StarWarsReskin.xml against the 24 Core defs of the sp
   * the committed DLL matches its .srchash (DLL bytes and every compiled source).
 Sanity probes prove each instrument can see: a mutated defName must miss in Core, a drawSize xpath must be caught.
 """
+import copy
 import hashlib
 import json
 import os
@@ -84,6 +85,13 @@ def ops_of(root):
     for later in top[1:]:
         if (later.findtext("setting") or "").strip() != "junkReskin" or later.find("nomatch") is not None:
             probs.append("a later gate is not on junkReskin, or has a nomatch branch")
+        for li in later.iter("li"):
+            if li.get("Class") != "PatchOperationReplace":
+                continue
+            xp = (li.findtext("xpath") or "").strip()
+            target, sep, field = xp.partition('"]/')
+            if not target.startswith('/Defs/ThingDef[defName="') or not sep or field not in ALLOWED:
+                probs.append("later gate replaces a field outside the appearance allowlist: %s" % xp)
         for t in later.iter("texPath"):
             folder = os.path.join(TEX, os.path.basename(t.text))
             if t.text != "Things/Building/Ruins/RSW_Junk/" + os.path.basename(t.text) or not os.path.isdir(folder) \
@@ -123,6 +131,15 @@ def main():
     root = etree.parse(PATCH).getroot()
     probs, ops = ops_of(root)
     check("the junkReskin gate wraps every operation, no nomatch, plain Replaces", not probs, probs[:5])
+
+    planted = copy.deepcopy(root)
+    later_ops = planted.findall("Operation")[1].find(".//match/operations")
+    op = etree.SubElement(later_ops, "li", Class="PatchOperationReplace")
+    etree.SubElement(op, "xpath").text = '/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData/drawSize'
+    etree.SubElement(etree.SubElement(op, "value"), "drawSize").text = "(10,10)"
+    planted_problems, _ = ops_of(planted)
+    check("probe: a later gate's drawSize replacement is caught",
+          any("graphicData/drawSize" in problem for problem in planted_problems))
 
     by_def = {}
     for d, field, xp, val in ops:

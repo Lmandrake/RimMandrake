@@ -18,6 +18,7 @@ no picture of ours yet is left out and named, so no def ever points at a picture
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -57,11 +58,15 @@ TAIL = """      </operations>
 """
 
 
+def comment_text(value):
+    return re.sub(r"-{2,}", lambda match: " ".join(match.group()), value)
+
+
 def op(xpath, comment):
     return ("        <!-- %s -->\n"
             "        <li Class=\"PatchOperationRemove\">\n"
             "          <xpath>%s</xpath>\n"
-            "        </li>\n") % (comment, xpath)
+            "        </li>\n") % (comment_text(comment), xpath)
 
 
 def build(roster):
@@ -188,7 +193,7 @@ def reskin_op(d, r, field_ops):
     up = "" if r["draw"][0] != r["draw"][1] or "base_game_art" in r else "<drawRotated>false</drawRotated>"
     graphic = ('<graphicData Inherit="False"><texPath>%s</texPath><graphicClass>%s</graphicClass><drawSize>(%s,%s)</drawSize>'
                '%s%s</graphicData>') % (tex, cls, r["draw"][0], r["draw"][1], up, link)
-    return ("        <!-- %s: %s -->\n"
+    return ("        <!-- %s -->\n"
             "        <li Class=\"PatchOperationConditional\">\n"
             "          <xpath>%s</xpath>\n"
             "          <match Class=\"PatchOperationSequence\">\n"
@@ -204,7 +209,7 @@ def reskin_op(d, r, field_ops):
             "%s"
             "            </operations>\n"
             "          </match>\n"
-            "        </li>\n") % (d, r["why"], base, base, base, base, graphic, field_ops)
+            "        </li>\n") % (comment_text("%s: %s" % (d, r["why"])), base, base, base, base, graphic, field_ops)
 
 
 def build_reskin(roster, have):

@@ -28,7 +28,11 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
+
+import junk_placed_census
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -216,6 +220,8 @@ def decision_errors(census, roster, have):
             done[d] = g["do"]
     skins = roster.get("reskins", {})
     for d, x in census["objects"].items():
+        if done.get(d) == "CUT" and x.get("placers"):
+            errs.append("%s: CUT still laid by %s" % (d, ", ".join(x["placers"])))
         if x["player_builds"]:
             if done.get(d) in ("RESKIN", "CUT", "REPLACE"):
                 errs.append("%s: the player builds it, so it is never changed" % d)
@@ -232,6 +238,21 @@ def decision_errors(census, roster, have):
         if EARTH.search((r.get("label") or "") + " " + (r.get("description") or "")):
             errs.append("%s: Earth word in its text" % d)
     return errs
+
+
+def probe_same_package_dll():
+    name, package = "ThirdPartyAbandonedWreck", "thirdparty.wrecks"
+    with tempfile.TemporaryDirectory() as dump:
+        with open(os.path.join(dump, "manifest.json"), "w", encoding="utf-8") as fh:
+            json.dump(dict(capturedUtc="probe", gameVersion="probe", mods=[package]), fh)
+        objects = {name: dict(mod=package, player_builds=False)}
+        with patch.object(junk_placed_census, "objects", return_value=objects), \
+                patch.object(junk_placed_census, "overlay"), \
+                patch.object(junk_placed_census, "our_placers", return_value=[]):
+            result = junk_placed_census.census(dump, None, {package: [name]}, None)
+    check("probe: a mod DLL naming its own wreck is COULD NOT READ",
+          result["could_not_read"] == {name: ["dll:" + package]} and name not in result["objects"],
+          result["could_not_read"])
 
 
 def main():
@@ -255,6 +276,14 @@ def main():
     spec = importlib.util.spec_from_file_location("gen", os.path.join(HERE, "gen_junk_roster_cut.py"))
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
+    comment_probe = {"cut": [{"def": "AncientCart", "from": ["AncientJunkClusters"],
+                              "why": "Earth salvage -- no Star Wars counterpart"}]}
+    try:
+        ET.fromstring(gen.build(comment_probe))
+    except ET.ParseError as exc:
+        check("probe: a double hyphen in a cut reason leaves valid XML", False, exc)
+    else:
+        check("probe: a double hyphen in a cut reason leaves valid XML", True)
     check("AncientJunk_RosterCut.xml == gen_junk_roster_cut.py output",
           open(CUT, encoding="utf-8").read() == gen.build(roster))
     proot = ET.parse(CUT).getroot()
@@ -400,11 +429,19 @@ def main():
         check("junk_spawn_census.py exists", False, CENSUS)
 
     # every placer of the campaign list, not only the scatter
+    probe_same_package_dll()
     placed = json.load(open(os.path.join(os.path.dirname(ROSTER), "junk_placed_census.json"), encoding="utf-8"))
     have = gen.pictures()
     errs = decision_errors(placed, roster, have)
     check("every placed junk object (%d placed) has a decision, and every RESKIN its picture" % len(placed["objects"]),
           len(placed["objects"]) > 500 and not errs, "%d: %s" % (len(errs), errs[:12]))
+    cut_probe = copy.deepcopy(placed)
+    cut_def = next(d for g in roster["decisions"] if g["do"] == "CUT" for d in g["defs"])
+    cut_placer = "PrefabDef:PlantedCampaignPrefab"
+    cut_probe["objects"][cut_def] = dict(label="painted floor", mod="probe.mod", ours=False,
+                                          player_builds=False, placers=[cut_placer])
+    check("probe: a campaign prefab still laying a CUT def is caught",
+          any(cut_def in e and cut_placer in e for e in decision_errors(cut_probe, roster, have)))
     probe = copy.deepcopy(placed)
     probe["objects"]["AncientParkingMeter"] = dict(probe["objects"]["AncientATM"], label="ancient parking meter", ours=False)
     check("probe: a new placed object with no decision is caught", len(decision_errors(probe, roster, have)) == len(errs) + 1)

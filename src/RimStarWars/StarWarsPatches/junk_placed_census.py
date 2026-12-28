@@ -249,7 +249,7 @@ def census(dump, code, dlls, live):
     ncode = code_placers(code, objs, placed, mentions) if code else 0
     for pid, names in (dlls or {}).items():
         for d in names:
-            if d in objs and objs[d]["mod"] != pid and not pid.startswith("ludeon."):
+            if d in objs and not pid.startswith("ludeon."):
                 mentions[d].add("dll:" + pid)
     seen = collections.defaultdict(dict)
     for m, counts in (live or {}).items():
