@@ -46,8 +46,8 @@ The cost of each:
   are in `rimworld-load-round` §0.
 - The 13-mod minimal list cost ~22 seconds.
 - A quicktest costs from seconds to ~90 s (§1), and belongs to nobody.
-- There are four games, each with its own bridge lock (root `CLAUDE.md` §There are several live games). A quicktest on a
-  small mod list does not need ArchBig, Steam's install on Archmagi.
+- There are several games, each with its own bridge lock (root `CLAUDE.md` §There are several live games; the list is in
+  `src/RimMandrake/rimflow/game_names.py`). A quicktest on a small mod list does not need ArchBig, Steam's install on Archmagi.
 
 > 🔴 **"Blocked on a map" is almost never real.** The user's ruling, `infrastructure/agents/CHARTER.md` (maps, saves and
 > colonies are "not precious"): **whoever holds the bridge may create and destroy dev colonies at will.** You need no

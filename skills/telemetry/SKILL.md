@@ -66,14 +66,17 @@ load, a deploy or the art pipeline each carry a **Telemetry first** line with th
 ## What telemetry cannot answer yet
 
 These questions came up in `design/RimMandrake/mod_testing_lessons.md` and
-`design/RimMandrake/live_testing_failure_map_2026-12-14.md`. Telemetry holds no answer to them (measured 2026-12-14):
+`design/RimMandrake/live_testing_failure_map_2026-12-14.md`. Telemetry holds no answer to them (measured 2026-12-14).
+A separate record now answers part of the first and third: each live scene run writes one JSON file with the wall time
+of each step (load, stage, wait, read, capture) and the faults. On the game's machine, read the newest one with
+`python3 src/RimMandrake/Utils/scene_telemetry.py last <Game>`. The `telemetry` command does not read these files.
 
 - **Where the time of a live pass went.** `telemetry bridge` splits only the bridge calls, and 90% to 92% of a DirectSun
   pass was outside any bridge call. No phase of `range_live.py rehearse` or `visit` (stage, null wait, read, restore,
-  load) writes a row or an event.
+  load) writes a row or an event to the store.
 - **A rehearsal or a visit as a run.** `telemetry runs` reads only the committed proof results: it shows 0 runs for
   LeaningScrub and for DirectSun, whose live tests ran on the quiet range.
-- **The clock times of a fault** (attempt start, seen, cause known, fix proven). No producer writes them; the stop rule
+- **The clock times of a fault** (attempt start, seen, cause known, fix proven). No producer writes all four; the stop rule
   of `skills/live-acceptance-design/SKILL.md` is applied by hand.
 - **What hurt a pawn.** `vitals_trigger` events name the pawn, the tick and the health (`downed (health 0.33)`), not the
   hediffs or the damage source.

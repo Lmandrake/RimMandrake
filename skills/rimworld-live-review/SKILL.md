@@ -355,7 +355,7 @@ the pawn, not the mechanism. The user's checklist, 2026-09-17:
   (`skills/live-acceptance-design/SKILL.md` §Call in a person who knows the game).
 - **Fully satisfy the pawn**: food, rest, recreation, mood and health. A hungry, exhausted or mentally-breaking pawn
   abandons the job or collapses in the middle of the test. Before you let time run, top up every need (`jawa/pawn_need`
-  to 1.0, `pawn_refresh_needs`) and heal the pawn (`jawa/pawn_health healAll`).
+  to 1.0; `pawn_refresh_needs` fills nothing) and heal the pawn (`jawa/pawn_health healAll`).
 - **Remove all hostiles for the duration** (§1). A raid interrupts the job and kills your worker. The clear-first rule of
   §1 has the same reason.
 - Then unpause in a bounded burst (§2) to let the job resolve, and re-pause to inspect. Confirm the *result* of the job
@@ -420,7 +420,8 @@ More traps for this section: [references/traps.md](references/traps.md) § 8. Th
 Each of the four returned something that looked like progress, and each wasted a staging pass.
 
 - 🔴 **There is no `get_cell_info` under `jawa/`.** The tool is **`rimworld/get_cell_info`**.
-  **`rimworld/get_cells_info`** takes a rect of up to 1024 cells in ONE call. A call with the wrong name made every cell
+  **`rimworld/get_cells_info`** takes a rect of up to 1024 cells in ONE call. A big answer comes in pages: call again
+  with `offset` = `page.nextOffset` until it is empty. A call with the wrong name made every cell
   read as blocked. So the grid placed nobody and reported a tidy list of "NO CELL" rows.
 - 🔴 **`jawa/set_pawn_rotation` takes `pawnId`, NOT `pawn`**, while `jawa/pawn_gear` takes `pawn`. The first grid was never
   rotated; it faced south by luck. Never assume that two tools in one family name the pawn the same way.

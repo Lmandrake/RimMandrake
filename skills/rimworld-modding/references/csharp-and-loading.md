@@ -81,8 +81,9 @@ demonstrably installed is a load-order report, not a corruption report. Fix it i
 the sorter (RimSort user rules, or `loadAfter` in a local copy) rather than
 editing anyone's assembly.
 
-`packageId` is the identity used by `MayRequire`, `FindMod`, dependencies and
-save files. Changing it after release orphans every reference to the mod.
+`packageId` is the identity used by `MayRequire`, dependencies and save files.
+Changing it after release orphans every reference to the mod.
+`PatchOperationFindMod` does not read it: it takes the exact About.xml `<name>`.
 
 ---
 
@@ -197,7 +198,8 @@ Patch types, in order of how much you should want to use them:
 - **Postfix** — runs after; can read/modify `__result`. Composes with other mods'
   postfixes. Reach for this first, essentially always.
 - **Prefix** — runs before; returning `false` skips the original method entirely.
-  Powerful and antisocial: any other mod's patch on that method is skipped too.
+  Powerful and antisocial: a later prefix of another mod can be skipped too.
+  Postfixes still run.
   Use only when you must prevent the original, and say so in a comment.
 - **Transpiler** — rewrites IL. Precise, and the most fragile thing in the
   ecosystem: it breaks on any game update that shifts the instructions it

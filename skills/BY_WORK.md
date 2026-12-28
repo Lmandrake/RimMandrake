@@ -89,8 +89,8 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 - `skills/reading-rimworld-graphics/SKILL.md`: find a texture on disk or in an AssetBundle.
 
 ## Judging art
-- `skills/rimworld-art-evaluation/SKILL.md`: the pipeline that judges art. Opus scores first. GPT takes a second look at a
-  weak score.
+- `skills/rimworld-art-evaluation/SKILL.md`: the pipeline that judges art. Opus scores first. A weak score gets a
+  second look by another judge (Gemini, then Claude).
 - `skills/rimworld-sprite-facings/SKILL.md`: decide whether each facing is right.
 - `skills/rimworld-canon-references/SKILL.md`: grade Star Wars work against the canon library.
 

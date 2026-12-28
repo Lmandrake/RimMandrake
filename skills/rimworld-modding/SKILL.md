@@ -93,9 +93,11 @@ The repo's `.mcp.json` names three RimSage servers. Each one has the same six to
 - The local servers index `Assembly-CSharp` only. For Unity's API on 1.7 (`UnityStubs`) or the engine (`Waylith`),
   read the decompiled folders under `D:\ClaudeWork\build\rimworld-source\1.7.5028\`.
   To search the full text, use the same folders: `1.6.4871\Assembly-CSharp` and `1.7.5028\Assembly-CSharp`.
+  These folders exist only on Archmagi. On Guardian, search `~/checkout/RimSage16/dist/assets/Source` and
+  `~/checkout/RimSage17/dist/assets/Source` (`Assembly-CSharp` only).
 - `ilspycmd` 8.2 throws on the 1.7 assembly. The WSL tool `~/.dotnet/tools/ilspycmd` (11.2) reads both builds.
-- The local servers run only on Archmagi: they need `~/.bun/bin/bun` and the clones `~/checkout/RimSage16` and
-  `~/checkout/RimSage17`. If the session has no `mcp__rimsage16__*` tools, run
+- The local servers run on Archmagi and Guardian, not on Monolith or Nomad: they need `~/.bun/bin/bun` and the clones
+  `~/checkout/RimSage16` and `~/checkout/RimSage17`. If the session has no `mcp__rimsage16__*` tools, run
   `python3 src/RimMandrake/Utils/selftest_own_source_index.py`. Then rebuild with
   `src/RimMandrake/Utils/source_index/build_servers.sh`.
 

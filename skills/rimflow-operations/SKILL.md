@@ -84,8 +84,9 @@ What reads the plan:
 - **The timed pass** (`account-plan.timer`, each 5 min, `account_plan.py pass`). The timed pass makes the switch through the
   account actuator (`account_actuator.py`, with `account_end.py`): the warning, the save order, the pause, the switch.
   Its log is `~/.local/state/rimmandrake/account_plan/log.jsonl`; `journalctl --user -u account-plan.service` has each pass.
-- **Every launcher** of a detached run (`detached_helper.drain_refusal`). A refusal starts `refused: ACCOUNT GATE`. The
-  pipeline reads it as a wait, not a fault, and launches the same thing again after the switch.
+- **Every launcher** of a detached run (`detached_helper.drain_refusal`). A refusal starts `refused: ACCOUNT GATE`.
+  It is a wait, not a fault. Nothing launches the same thing again: launch it again yourself after the switch. A start
+  that waited in the hand queue (`hand_queue.py`) is dropped with a `NEEDS CONDUCTOR (hand_queue)` line in the Conductor log.
 - **Codex's door** (`codex_advice.gate`, which `gpt_consult.py` passes). At Codex's line every job is refused, exit 4. Under an art-only stop a question is refused too, `--kind art` included: it makes no picture (judging goes to `src/RimMandrake/Utils/picture_judge.py`).
 - **The helper allocator** (`slot_allocator.py`): Burn Mode (`./acct burn-mode`), the pool and its Codex advice line.
 - **Another machine on the same account** (`./acct plan` lists the machines). Each timed pass writes that machine

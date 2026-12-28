@@ -69,10 +69,12 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
   lock is `archmagi`, the default.
 - **ArchSmall** is its own install on Archmagi (`D:\ClaudeWork\rimmandrake\instances\b\game`). Its bridge port is 5175.
   Its lock is `archmagi.b`.
-- **Steve1**, **Steve2**, **Steve3** and **Steve4** are the Guardian games. Those four games take work through `infrastructure/stevedesktop/RUNBOOK.md`.
-- **NomadH1, NomadH2 and on** draw no pictures and run on Nomad, the user's laptop. The lock, mods, settings, saves and log of each
+- **Steve1**, **Steve2**, **Steve3** and **Steve4** are the Guardian games with pictures. Those four games take work through `infrastructure/stevedesktop/RUNBOOK.md`.
+- **SteveH1** and **SteveH2** draw no pictures and run on Guardian. Their bridge ports are 5181 and 5182. A run claims one by its name
+  (the same RUNBOOK).
+- **NomadH1 to NomadH6** draw no pictures and run on Nomad, the user's laptop. The lock, mods, settings, saves and log of each
   are on Archmagi (NomadH1: `D:\ClaudeWork\rimmandrake\instances\j`, bridge port 5183; NomadH2: `k`, 5184; and so on). All give
-  the same readings: `game_lock.py wait --any --list headless --for "..."` takes the first free one. "Nomad does not
+  the same readings: `game_lock.py wait --any --list headless --for "..."`, run on Archmagi, takes the first free one. "Nomad does not
   answer" is COULD NOT LOOK, never a failed test. Use: `design/specs/2026-12-23-more-test-games/NOMAD_TRIAL.md` §How a run
   uses NomadH1.
 - To drive ArchSmall, first run `eval "$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)"`. The bridge

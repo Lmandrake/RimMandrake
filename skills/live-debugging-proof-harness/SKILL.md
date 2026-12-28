@@ -198,9 +198,8 @@ opportunity at the deciding moment (example: the carrier stands inside the blast
 - Before the first run, the scene contract marks X as `needed` or `guard` (`x_of_y_mark`). A shortfall then decides
   itself: `needed`, the scene does not pass (MOD FAILURE); `guard`, the shortfall is recorded and the scene's other
   readings decide. Do not change X or Y.
-- Only a scene with no `x_of_y_mark` that ends short of its X of Y escalates to the Conductor. Stop running the scene. The
-  pipeline writes one line marked RAISE FIRST in the Conductor log, and a note with the same text on the ledger item of
-  the mod's in-game run. The scene's pass is held until the Conductor records one of two calls
+- Only a scene with no `x_of_y_mark` that ends short of its X of Y escalates to the Conductor. Stop running the scene and
+  tell the Conductor yourself, because the pipeline that reported it is retired. The scene's pass is held until the Conductor records one of two calls
   with `src/RimMandrake/rimflow/shortfall.py call`: the mod needs X of Y (the scene reads MOD FAILURE), or X was a guess (a new X goes on the scene, the scene is judged again, and the opportunities already run on the same build count).
 - Tag C names the symptom, how often it was seen in how many opportunities, and where the trace is.
 - A tag never removes a recorded run. Never tag B on a guess.
@@ -529,9 +528,7 @@ discipline: `references/validation-plan-and-thresholds.md`. For handing a check 
 
 ## Helper budget for live proofs — the user, 2026-10-23 (token burn)
 
-This section governs a helper started for one proof outside a pipeline builder run. A builder run of the Maturation
-Pipeline holds its mod version until its cards are complete or a real stop comes (`design/RimMandrake/maturation_context.md` §A stage is a
-report card); a budget below is not such a stop.
+This section governs a helper started for one proof.
 
 A live proof helper is ONE bridge driver with a hard budget:
 

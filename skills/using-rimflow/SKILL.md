@@ -180,7 +180,7 @@ A promise is a line that says what must stay alive. These closes need a promise 
     --live "once: <why this is a real one-off>"              the visible escape; never swept
 
 - `close` and `implemented` take `--live` alike. A refusal changes nothing.
-- The list_effect tick closes an item filed with `--effect` as soon as its check holds, with no live line. Your own close is then refused. For a timer or a hook, put the promise in `src/RimMandrake/rimflow/live_baseline.txt`.
+- The hourly pass `src/RimMandrake/rimflow/ticket_close.py` closes an item filed with `--effect` when its check holds. Your own close is then refused. `ticket_close.py status` prints the last pass. For a timer or a hook, put the promise in `src/RimMandrake/rimflow/live_baseline.txt`.
 - On Guardian, a `--live` line on an Archmagi unit needs `host=archmagi`. Without it, close reads not-found.
 - `rm-deadman.timer` (no AI, every 15 min, from the dispatch clone) rechecks every promise on the ledger and in
   `src/RimMandrake/rimflow/live_baseline.txt`.
@@ -342,7 +342,11 @@ There are several games. Each game has its own lock, and one holder at a time:
 | ArchBig | Steam's install on Archmagi, with the full list | `archmagi` (the default) |
 | ArchSmall | its own install on Archmagi | `archmagi.b` |
 | Steve1, Steve2, Steve3, Steve4 | the games on Guardian | `stevedesktop`, `stevedesktop.b`, `stevedesktop.c`, `stevedesktop.d` |
+| SteveH1, SteveH2 | headless games on Guardian | `stevedesktop.h`, `stevedesktop.i` |
+| NomadH1 to NomadH6 | headless games: the install and the lock are on Archmagi, the game runs on Nomad | `archmagi.j` to `archmagi.o` |
 
+- A headless game draws no picture. State, numbers, saves and the log work. `game_lock.py claim --any` never gives one, so
+  name it. The one list of games is `src/RimMandrake/rimflow/game_names.py`.
 - Every `bridge` verb takes `--host <lock>`, a game name or a lock key, except `give` (ArchBig only).
   `RM_GAME_INSTANCE=b` with no `--host` means the ArchSmall of this machine.
 - A held ArchBig is not a reason to wait. Take ArchSmall, and name the game in every note (CLAUDE.md "There are several
@@ -360,8 +364,8 @@ There are several games. Each game has its own lock, and one holder at a time:
     to any seat; the user's answer to a question card. The take of the user's hold starts the clock too. An
     event that an agent relays for the user does not count.
   - An unmeasured signal refuses (`rimflow/owner_interaction.py`).
-  - Only the Conductor window may cut the user's hold sooner. The flags of that act are in
-    CLAUDE.md "The bridge is passed through one file".
+  - Only the Conductor window may cut the user's hold sooner. Its `--why` carries `lost:` and `undo:`
+    (`design/RimMandrake/delegation_policy.md` §2).
 - Nothing announces a release. Run `game_lock.py query all` again, or take another free game.
 
 More traps for this section: [references/traps.md](references/traps.md) § Bridge lock.

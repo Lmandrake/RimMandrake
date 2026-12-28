@@ -26,6 +26,7 @@ So never spend a load on one question. Never spend a load to learn a thing that 
 - The user's full list on ArchSmall beside ArchBig does not fit in Archmagi's memory.
 - No check needs ArchBig rather than another game: full-list testing is retired until the integration phase
   (`design/RimMandrake/standing_rulings.md` §Mod development runs on small lists). Work that finds ArchBig busy goes to ArchSmall.
+- The games of Guardian and Nomad are in `skills/rimbridge/SKILL.md` §0b.
 
 **The load times, each with its date:**
 

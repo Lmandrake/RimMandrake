@@ -167,7 +167,7 @@ additionally require the current saved range with a timed attempt of every plann
 reads only those scenes' gates (a44ed666ff). UNRUN never satisfies that saved-range requirement. Record authorized
 non-pass runs even when their rehearsal leaves the range incomplete.
 
-Run pipeline visits with
+Run a visit with
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
 The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
 visit with `--scene` reads only the selected scenes' code stamps and the null readings that touch them. Every scene

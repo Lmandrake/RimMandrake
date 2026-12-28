@@ -444,8 +444,7 @@ grade's other facings in one edit of one sheet.
     runs continuously, and its output regularly sits unused.
   - Before you file, grep `registry.jsonl` for `source: "<ITEM_ID>"`. One wave's "81 owed renders" were
     not owed: they were already in flight, or finished and waiting on review (BENCH 2026-09-21).
-  - Rule: `CLAUDE.md > Check for existing regenerated art before queuing more`. Full text:
-    `design/RimMandrake/standing_rulings.md` §Check for existing regenerated art before queuing more.
+  - Rule: `design/RimMandrake/standing_rulings.md` §Check for existing regenerated art before queuing more.
 
 More traps for this section: [references/traps.md](references/traps.md) § Before filing a job through the artpipe queue.
 

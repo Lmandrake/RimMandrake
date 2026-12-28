@@ -29,7 +29,7 @@ Guardian has one fast disk and one slow disk.
 | `D:` | a 14 TB SATA hard disk | thousands of GB free | the WSL root volume (`D:\WSL\Ubuntu\ext4.vhdx`), the games' instance folders, backups |
 
 - **Nothing that work reads or writes all the time goes to `D:`, to `/` or to `Z:`, unless `work_disk.py` places its
-  job kind there (below).** This includes the run-clone pool (`~/rm/runs/clones`), `store.git`, `mirror.git`, the seat
+  job kind there (below).** This includes the run-clone pool (`~/rmbig/runs/clones`), `store.git`, `mirror.git`, the seat
   clones and `rm.vhdx` itself. The free room on `D:` is not an
   answer to a shortage of room.
 - The reason is speed. Git on the hard disk is many times slower. Every pool clone reads `store.git` through its
@@ -42,7 +42,8 @@ Guardian has one fast disk and one slow disk.
 - `/home/mandrake/rmbig` is a second fixed disk on the NVMe since 2026-12-12 (`C:\WSL\rmssd\rmbig.vhdx`, 300 GiB;
   RUNBOOK "~/rm and ~/rmbig live on their own disks on the NVMe"), not the hard disk. The job kinds that
   `RM_BIG_KINDS` in `testcentre_env.sh` names put their trees there (`work_disk.py`, the one decider), and Steve3's
-  runner clone `~/rmbig/runner_c` lives there because `~/rm` had no room for it (2026-12-13). `store.git`, the seat
+  runner clone `~/rmbig/runner_c` lives there because `~/rm` had no room for it (2026-12-13). Steve4's `~/rmbig/runner_d`
+  is there too. `store.git`, the seat
   clones and the runners of Steve1 and Steve2 stay on `~/rm`. Readings:
   `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change the placement of job kinds only in
   `RM_BIG_KINDS` in `testcentre_env.sh`, never by moving a tree by hand.
@@ -55,9 +56,10 @@ When `rm-pool-room` reads SHORT, or a clone is refused:
 
 1. Read the reading: `~/.local/state/rm-ssd/pool_room.json` (free GB, each clone and its size, how many runs fit).
 2. Look for dead weight on the work disk first:
-   - a clone in `~/rm/runs/clones` whose item is closed or whose run ended days ago;
-   - a folder in `~/rm/scratch` of a run that failed to launch;
-   - a second kept check tree (`rm-treecheck-kept-1`, `rm-treecheck-text`): the machine keeps one;
+   - a clone in `~/rmbig/runs/clones` whose item is closed or whose run ended days ago;
+   - a folder in `~/rmbig/scratch` or `~/rm/scratch` of a run that failed to launch;
+   - a kept check tree in `~/rmbig/treecheck-kept` that the settings do not ask for: `rm-treecheck-text`, or a
+     `rm-treecheck-kept-<n>` with n at or above `RM_TREECHECK_SLOTS` in `testcentre_env.sh`;
    - `store.git` that wants a repack (`git -C ~/rm/store.git repack -a -d --keep-unreachable`).
 3. Remove dead weight through the tool that owns it (the scratch reaper, the clone return). These tools bundle
    unlanded work first. Do not `rm -rf` a clone.

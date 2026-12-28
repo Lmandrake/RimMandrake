@@ -48,6 +48,13 @@ src/RimMandrake/Utils/land.sh -m "subject" <path>...     # land the paths' worki
 - Keep file writes and git in SEPARATE Bash calls. A hook refusal cancels the whole call, writes included.
 - A commit message is a subject plus at most 2-3 lines. End the message with the session's attribution lines.
 
+## A commit to HanSolo
+
+Commit your own named paths in the shared clone (`git -C ~/hansolo commit -m "<subject>" -- <paths>`), then run
+`systemctl --user start hansolo-sync.service`. It merges origin/main and pushes your commit in the same cycle;
+`tail -n 1 ~/.local/state/hansolo/sync.log` says how it ended. Never pull or push there by hand, and never clone HanSolo to
+push one commit: a full clone is 23 GB and took 12 to 15 minutes each time (2026-12-22 to 2026-12-28).
+
 ## Sync: making the clone level again
 
 `./sync` (`src/RimMandrake/Utils/seat_sync.py`) fetches. Then it runs `git reset --keep origin/main`, only when the

@@ -83,7 +83,8 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
     `art.py install --by-card`, and cite the card.
   - The spec must hold `owner_kept`. Without that field, the runner turns a REGEN into `HOLD_INPUT`.
     `fauna_spec.py` writes the field from the art ledger.
-- **Timer.** `rm-arteval-autojudge.timer` runs `auto_judge.py run` every 2 hours. That pass judges finished art-eval renders.
+- **No timer judges finished renders.** `rm-arteval-autojudge.timer` is stopped and disabled. After an art job ends, run
+  `src/RimMandrake/Utils/art_eval/auto_judge.py run`. That pass judges the finished art-eval renders.
 - **Fresh rounds and the user's prompts** (the user's card 2026-10-24, "After round 3 fate → 1 + user improved prompts"):
   - Never hand-edit `regen_rounds.json` or decision logs.
   - To start a fresh series of rounds, run `fauna_drive.py reset <DEF>... --source-run <run> --by-card "…"`.
@@ -93,7 +94,7 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
     - The job ids carry the series (`arteval_<DEF>_s1r1_south`).
   - Then run `fauna_drive.py rows <source run> --only <DEF>... --out <rows.json> --file`. That command files round 1.
   - The user's prompt text for a creature is used VERBATIM inside the template's style sentences, never reworded. Only
-    `fauna_drive.py rows` uses the text; `--file-regens` and the timer do not. The text has two sources:
+    `fauna_drive.py rows` uses the text; `--file-regens` and `auto_judge.py run` do not. The text has two sources:
     `fauna_drive.py owner-prompt <DEF> --text … --owner-said …`, or a `prompt` field on an `owner_escalations_*` sheet row.
   - A free sheet `note` is never a prompt, because the user's notes are complaints and instructions. Record a note with
     `owner-prompt` only when the note really is prompt text.
@@ -161,7 +162,7 @@ Format and examples: `references/criteria_ledger.md`.
 | `references/pipeline.md` | the user's rules and each guard, routing table, shadow mode, the user's answers to the open questions |
 | `references/schema.md` | card, reviewer replies, decision record, regen job |
 | `references/severity_policy.md` | every reason code: blocking / polish / gross, and the card facts that demote one (machine-read) |
-| `references/templates/{creature,plant,machine,head}.md` | the class module sent to reviewers + required panels + checklist (machine-read); `head` also holds the greyscale limits of its code gate (`head_truth.py`) |
+| `references/templates/{creature,plant,machine,head,apparel,weapon,droid,item}.md` | the class module sent to reviewers + required panels + checklist (machine-read); `head` also holds the greyscale limits of its code gate (`head_truth.py`) |
 | `references/prompts/*.md` | preamble, opus_first_pass, gpt_targeted_second_look, regen_prompt_edit, departures_brief (versioned) |
 | `references/criteria_ledger.md` | the learning loop |
 | `references/prompt_variants_<date>.md` | variant races against the user's verdicts: tables, decisions (method in the 2026-10-23 file) |
@@ -177,7 +178,7 @@ Neighbours:
 - `src/RimMandrake/Utils/picture_judge.py`: the second look's door. Its answer is guidance, never a grading key.
 
 **Style memory**, learned from the user's overrides: `design/RimMandrake/art_style_memory.md`. That file is a reference for the art
-judge, not a constraint. The pipeline, its timers and its judge run exactly as this skill says.
+judge, not a constraint. The pipeline and its judge run exactly as this skill says.
 
 ## Subagent budget — read before spawning ANY helper for this pipeline (the user, 2026-10-23)
 

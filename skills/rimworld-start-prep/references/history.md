@@ -5,7 +5,7 @@
 ## The load cost and the number of seats
 
 The first version put a cold load at **~23–30 minutes**, and said that five seats shared one working tree, one game
-and one install. Since then there are four games and one clone for each writer. `skills/rimworld-load-round/SKILL.md`
+and one install. Since then there are several games and one clone for each writer. `skills/rimworld-load-round/SKILL.md`
 §0 holds the load times.
 
 ## RimSort's sort: `loadBottom` and `loadAfter`
