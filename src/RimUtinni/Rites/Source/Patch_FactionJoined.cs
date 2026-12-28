@@ -26,6 +26,8 @@ namespace RimMandrake.Utinni.Rites
         {
             if (newFaction != Faction.OfPlayer) return;
             if (__instance?.RaceProps == null) return;
+            // Another mod's prefix can stop the joining (Doctrine's crew gate, the Sith line); this postfix still runs then.
+            if (__instance.Faction != newFaction) return;
 
             GameComponent_Ninefold comp = GameComponent_Ninefold.Instance;
             if (comp == null) return;

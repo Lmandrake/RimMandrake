@@ -132,8 +132,16 @@
    }
   },
   {
-   "statement": "PROPOSED (how the player meets the rule: what a prisoner's list, a stranger's letter and a quest's reward say; the one gate for the builder; and the bars): HanSolo `concepts/Peoples/CREW.md`. [CREW:22-34]",
+   "statement": "The rule is built, in the campaign's Doctrine mod. A prisoner who is no Jawa cannot be recruited. A person whom a quest hands over, or who is bought, comes as a slave. A stranger who wants to stay is taken as a slave or sent on. A freed slave walks away. The man in black is a Jawa. The switch is \"Only Jawas are crew\" in Mod Settings, and it ships on. (built 2026-12-28) [GATE:14-16] [CREW:22-34]",
    "sources": {
+    "GATE:14-16": {
+     "file": "src/RimUtinni/Doctrine/Source/DoctrineCore/CrewGatePatches.cs",
+     "text": [
+      "    /// Where the crew gate meets the base game. The gate itself is Pawn.SetFaction (and RecruitUtility.Recruit, which",
+      "    /// makes a lodger crew without a change of faction). The other patches tell the gate how a person came, or make the",
+      "    /// base game's words true: no \"recruit\" for a prisoner, no letter that says \"joins\" about a slave."
+     ]
+    },
     "CREW:22-34": {
      "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
      "text": [
@@ -150,6 +158,62 @@
       "one patch for each event. The base game already sends a freed slave away unless the slave's home is the player's",
       "faction `[read in the 1.7 source: GenGuest.SlaveRelease]`. The gate is a switch in the campaign's settings, default on.",
       "What a child born aboard to a slave of another people becomes is not decided here."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (not built: the Tribes who come for a held Tusken, and the ordeal): HanSolo `concepts/Peoples/CREW.md`. [CREW:36-81]",
+   "sources": {
+    "CREW:36-81": {
+     "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
+     "text": [
+      "## 2. A Tusken held as a slave",
+      "",
+      "His: taken as a slave, with all the resistance, and the raiders come relentlessly. The rest is `[agent]`:",
+      "",
+      "- **Resists always.** The will never runs out. No talk recruits, converts or calms a Tusken; the suppression of a slave falls",
+      "  faster than any other slave's, and each chance to rise or run is taken.",
+      "- **Works by hand only:** hauls, digs, cuts, tends beasts. Touches no machine, and breaks one that is left in reach.",
+      "- **The wraps stay on** (his ruling). With cloth and an hour each day the slave keeps them tended; without, they",
+      "  fall to rags, and the slave has 3.8 hours at the hottest spot in place of 22 (`VISION.md`).",
+      "- **The Tribes come, and come again.**",
+      "  1. After three days the first party stands off, out of range, and demands the person. Giving them back ends it, and nothing",
+      "     else does: no silver, no goods.",
+      "  2. Refused, the Tribes raid for the person and not for the ship: to the cell or the bed, cut loose, and away.",
+      "  3. Beaten, they come again, some days later and by another way: at night, from the sun side, over the wall, or",
+      "     under cover of a water raid. **Another way each time, never simply more of them.**",
+      "  4. It ends when the person is free, dead or sold. Sold, the Tribes turn to the buyer. Dead in the clan's hands,",
+      "     they come once more, for the body, because they burn their own dead.",
+      "- **Why hold one at all:** a strong hauler on hot ground, a price from a buyer who is a fool, or something to give",
+      "  back when the clan needs peace with the Tribes.",
+      "",
+      "Exists: the rule `RUT_AftermathRule_TheyComeForTheirOwn` (`src/RimUtinni/AftermathRites`) sends one raid 4 to 10 days",
+      "after a prisoner is held 3 days. To add: slaves as well as prisoners, the demand before the raid, the return after",
+      "a beaten raid, and the aim at the person.",
+      "",
+      "## 3. The ordeal, and the slave who passes it",
+      "",
+      "His: one great ordeal, alone in the deep desert; success makes that person Tusken, failure likely kills (Dec 23, 2026). A Jawa",
+      "never survives it. The rest is `[agent]`:",
+      "",
+      "- **Who:** any slave of the clan who is neither Jawa nor Tusken. A Jawa is refused with a reason: \"No Jawa comes back from this.\"",
+      "- **How:** when the Tribes have seen the clan treat water well, they let the clan send one. The slave walks out alone",
+      "  with a stick and no water. What the player can do is choose well: a body that bears heat, a steady mind, health. Some",
+      "  days later the slave walks in from the sun side in wraps, or a stick is found standing in the sand.",
+      "- **The one who returns is Tusken,** by the Tribes' law: kin, or the ground. They have the walk and wraps",
+      "  wound for them: 7.9 hours at the hottest spot for a human body. They are still not crew.",
+      "",
+      "**Then the clan chooses, once:**",
+      "",
+      "| | the clan gets | the clan pays |",
+      "|---|---|---|",
+      "| **Give the Tusken to the Tribes** | Safe passage: the Tribes raid the clan no more while it treats water well. The hidden cisterns are shown. On sand, that person comes when the ship lands, guides a walk under the sun and trades in desert cloth. The road to the Great Shade opens. | A slave who was worth something, and the slaves who did not come back. |",
+      "| **Keep the Tusken as a slave** | The clan's own sun-walker, for haul and scouting where nobody else can stand. | The Tribes hold that the clan has one of theirs in chains. Section 2 begins, without end, and there is no safe passage. |",
+      "",
+      "So the prize of the ordeal is a friend outside the ship and never a crew member. The person whom the clan set free",
+      "is the one who speaks for it.",
+      ""
      ]
     }
    }

@@ -73,6 +73,7 @@
   <ItemGroup>
     <Compile Remove="..\**\*.cs" />
     <Compile Include="*.cs" />
+    <Compile Include="Kernel\*.cs" />
   </ItemGroup>
 
 </Project>

@@ -5,4 +5,31 @@
   <RUT_Doctrine_OilWorksFoundNotBuilt_Desc>Rimefeller's oil wells, deep oil wells, oil storage, crude cracker and refinery loading bay, and the helixien pump of Vanilla Helixien Gas Expanded, are taken out of the build menu. Ones that are already on a map still work. Takes effect after the game restarts.</RUT_Doctrine_OilWorksFoundNotBuilt_Desc>
   <RUT_Doctrine_NoInfiniteHelixien>No infinite helixien deposits (new maps only)</RUT_Doctrine_NoInfiniteHelixien>
   <RUT_Doctrine_NoInfiniteHelixien_Desc>Vanilla Helixien Gas Expanded puts infinite helixien deposits on every new map. With this on, they are removed; ordinary finite deposits and gas geysers stay. Acts only on a newly generated map.</RUT_Doctrine_NoInfiniteHelixien_Desc>
+
+  <!-- The crew gate: only Jawas are crew -->
+  <RUT_Doctrine_Crew_Switch>Only Jawas are crew</RUT_Doctrine_Crew_Switch>
+  <RUT_Doctrine_Crew_Switch_Desc>In the campaign, nobody but a Jawa becomes a free member of the clan. Any other person aboard is a slave or a prisoner. Droids are not people under this rule. Crew who are already aboard stay crew. Turn it off to recruit as in the base game.</RUT_Doctrine_Crew_Switch_Desc>
+  <RUT_Doctrine_Crew_State_Holds>The rule holds in this game.</RUT_Doctrine_Crew_State_Holds>
+  <RUT_Doctrine_Crew_State_Off>The rule is off: anybody can join, as in the base game.</RUT_Doctrine_Crew_State_Off>
+  <RUT_Doctrine_Crew_State_NoGame>The rule holds in the Jawa campaign. No game is loaded now.</RUT_Doctrine_Crew_State_NoGame>
+  <RUT_Doctrine_Crew_State_NotTheCampaign>This game is not the Jawa campaign, so the rule does nothing here.</RUT_Doctrine_Crew_State_NotTheCampaign>
+  <RUT_Doctrine_Crew_State_NoJawas>The Jawa people is not in the mod list, so the rule does nothing.</RUT_Doctrine_Crew_State_NoJawas>
+
+  <RUT_Doctrine_Crew_PrisonerLine>The clan is Jawa. This one can be sold, ransomed, enslaved or let go.</RUT_Doctrine_Crew_PrisonerLine>
+  <RUT_Doctrine_Crew_PrisonerRefused>{PAWN_nameDef} is no Jawa and cannot join the clan. {PAWN_pronoun} stays a prisoner, who can be sold, ransomed, enslaved or let go.</RUT_Doctrine_Crew_PrisonerRefused>
+  <RUT_Doctrine_Crew_CameAsSlave>{PAWN_nameDef} is no Jawa, and only Jawas are crew. {PAWN_pronoun} comes aboard as a slave.</RUT_Doctrine_Crew_CameAsSlave>
+  <RUT_Doctrine_Crew_GrownAsSlave>{PAWN_nameDef} is no longer a baby. {PAWN_pronoun} is no Jawa, and only Jawas are crew, so {PAWN_pronoun} grows up as a slave of the clan.</RUT_Doctrine_Crew_GrownAsSlave>
+  <RUT_Doctrine_Crew_FreedGoesHome>{PAWN_nameDef} is free. Only Jawas are crew, so {PAWN_pronoun} does not stay, and walks away.</RUT_Doctrine_Crew_FreedGoesHome>
+  <RUT_Doctrine_Crew_ChildReason>{PAWN_nameDef} is no Jawa, and only Jawas are crew.</RUT_Doctrine_Crew_ChildReason>
+  <RUT_Doctrine_Crew_OfferReason>{PAWN_nameDef} is no Jawa, and only Jawas are crew. The clan can take {PAWN_objective} as a slave, or send {PAWN_objective} on.</RUT_Doctrine_Crew_OfferReason>
+  <RUT_Doctrine_Crew_QuestReason>{PAWN_nameDef} is no Jawa, and only Jawas are crew. {PAWN_pronoun} would come aboard as a slave.</RUT_Doctrine_Crew_QuestReason>
+
+  <RUT_Doctrine_Crew_AskLabel>{PAWN_nameDef} asks to stay</RUT_Doctrine_Crew_AskLabel>
+  <RUT_Doctrine_Crew_AskText>{PAWN_nameDef} would like to stay with the clan. {PAWN_pronoun} is no Jawa, and only Jawas are crew.\n\nThe clan can take {PAWN_objective} as a slave, or send {PAWN_objective} on. With no answer in a day, {PAWN_pronoun} walks on.</RUT_Doctrine_Crew_AskText>
+  <RUT_Doctrine_Crew_AskTextWildMan>{PAWN_nameDef} trusts the clan now, and would stay. {PAWN_pronoun} is no Jawa, and only Jawas are crew.\n\nThe clan can take {PAWN_objective} as a slave, or leave {PAWN_objective} to the wild. With no answer in a day, {PAWN_pronoun} goes on living wild.</RUT_Doctrine_Crew_AskTextWildMan>
+  <RUT_Doctrine_Crew_TakeAsSlave>Take {PAWN_objective} as a slave</RUT_Doctrine_Crew_TakeAsSlave>
+  <RUT_Doctrine_Crew_SendOn>Send {PAWN_objective} on</RUT_Doctrine_Crew_SendOn>
+  <RUT_Doctrine_Crew_LeaveWildMan>Leave {PAWN_objective} to the wild</RUT_Doctrine_Crew_LeaveWildMan>
+  <RUT_Doctrine_Crew_SentOn>{PAWN_nameDef} walks on.</RUT_Doctrine_Crew_SentOn>
+  <RUT_Doctrine_Crew_WildManStays>{PAWN_nameDef} goes on living wild.</RUT_Doctrine_Crew_WildManStays>
 </LanguageData>

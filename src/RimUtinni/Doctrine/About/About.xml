@@ -14,6 +14,13 @@ Helixien Gas Expanded are taken out of the build menu (they are found, never
 built), and VHGE's infinite helixien deposits are removed from new maps; each
 has a switch in Mod Settings, default on.
 
+Only Jawas are crew. In the Jawa campaign, nobody but a Jawa becomes a free
+member of the clan: a prisoner cannot be recruited, a person whom a quest hands
+over or who is bought comes as a slave, a stranger who wants to stay is taken as
+a slave or sent on, and a freed slave walks away. Each time the game says why.
+Droids are not people under this rule. A switch in Mod Settings, default on,
+turns it off; outside the campaign the base game's recruiting works.
+
 Assemblies/JawaDoctrineCore.dll (DROIDWORKS_ISFLESH_RELATIONS_CRASH_1, 2026-08-30):
 one Harmony postfix on PawnComponentsUtility.CreateInitialComponents, allocating
 pawn.relations for Humanlike + non-flesh pawns (vanilla only allocates it for

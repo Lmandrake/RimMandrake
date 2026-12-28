@@ -32,6 +32,7 @@ namespace RimMandrake.Utinni.Doctrine
             {
                 Log.Error("[RimMandrake.Utinni.Doctrine] Failed to patch Vanilla Helixien Gas Expanded: " + ex);
             }
+            CrewGatePatches.Apply(harmony); // only Jawas are crew; each patch reports its own failure
 
             // COLONY_VISIBILITY_STAT_1's ColonyVisibility.cs / ColonyVisibilityRaidPatch.cs
             // moved out to their own dedicated mod, mandrake.rm.visibility

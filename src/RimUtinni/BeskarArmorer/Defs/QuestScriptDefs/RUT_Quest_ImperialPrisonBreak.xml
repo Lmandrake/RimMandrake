@@ -8,6 +8,10 @@
     <everAcceptableInSpace>true</everAcceptableInSpace>
     <sendAvailableLetter>true</sendAvailableLetter>
     <defaultChallengeRating>2</defaultChallengeRating>
+    <!-- The detainee fights beside the clan for a few days and leaves: a visitor, whom the crew gate does not enslave. -->
+    <modExtensions>
+      <li Class="RimMandrake.Utinni.Doctrine.QuestOfVisitors" MayRequire="mandrake.rut.doctrine" />
+    </modExtensions>
     <questNameRules>
       <rulesStrings>
         <li>questName->Breaking [detainee_nameDef] Out</li>

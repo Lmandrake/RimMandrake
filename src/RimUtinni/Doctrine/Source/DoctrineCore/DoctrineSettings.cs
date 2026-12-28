@@ -11,7 +11,7 @@ namespace RimMandrake.Utinni.Doctrine
 {
     /// <summary>
     /// Jawa Doctrine's Mod Settings (OILGAS_BUILDABILITY_EXCISE_FOUND_NOT_FORGED). Defaults equal the shipped
-    /// behaviour: both switches on. With both off, Rimefeller and Vanilla Helixien Gas Expanded play as their
+    /// behaviour: every switch on. With the first two off, Rimefeller and Vanilla Helixien Gas Expanded play as their
     /// authors ship them.
     /// </summary>
     public class DoctrineSettings : ModSettings
@@ -22,11 +22,15 @@ namespace RimMandrake.Utinni.Doctrine
         /// <summary>HelixienFinite: VHGE's infinite deposits are removed when a map is generated. Acts only on a newly generated map.</summary>
         public bool noInfiniteHelixien = true;
 
+        /// <summary>CrewGate: in the campaign, only Jawas are crew and any other person aboard is a slave. Acts at once.</summary>
+        public bool onlyJawasAreCrew = true;
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref oilWorksFoundNotBuilt, "oilWorksFoundNotBuilt", true);
             Scribe_Values.Look(ref noInfiniteHelixien, "noInfiniteHelixien", true);
+            Scribe_Values.Look(ref onlyJawasAreCrew, "onlyJawasAreCrew", true);
         }
 
         /// <summary>The value of a switch by its field name; null when no switch has that name.</summary>
@@ -36,6 +40,7 @@ namespace RimMandrake.Utinni.Doctrine
             {
                 case "oilWorksFoundNotBuilt": return oilWorksFoundNotBuilt;
                 case "noInfiniteHelixien": return noInfiniteHelixien;
+                case "onlyJawasAreCrew": return onlyJawasAreCrew;
                 default: return null;
             }
         }
@@ -57,11 +62,27 @@ namespace RimMandrake.Utinni.Doctrine
         {
             var list = new Listing_Standard();
             list.Begin(inRect);
+            list.CheckboxLabeled("RUT_Doctrine_Crew_Switch".Translate(), ref Settings.onlyJawasAreCrew, "RUT_Doctrine_Crew_Switch_Desc".Translate());
+            list.Label(CrewStateText());
+            list.GapLine();
             list.CheckboxLabeled("RUT_Doctrine_OilWorksFoundNotBuilt".Translate(), ref Settings.oilWorksFoundNotBuilt,
                 "RUT_Doctrine_OilWorksFoundNotBuilt_Desc".Translate());
             list.CheckboxLabeled("RUT_Doctrine_NoInfiniteHelixien".Translate(), ref Settings.noInfiniteHelixien,
                 "RUT_Doctrine_NoInfiniteHelixien_Desc".Translate());
             list.End();
+        }
+
+        /// <summary>Whether the crew rule holds in the game that is loaded, and why not.</summary>
+        private static string CrewStateText()
+        {
+            switch (CrewGate.State)
+            {
+                case CrewRuleState.Holds: return "RUT_Doctrine_Crew_State_Holds".Translate();
+                case CrewRuleState.SwitchedOff: return "RUT_Doctrine_Crew_State_Off".Translate();
+                case CrewRuleState.NoGame: return "RUT_Doctrine_Crew_State_NoGame".Translate();
+                case CrewRuleState.NotTheCampaign: return "RUT_Doctrine_Crew_State_NotTheCampaign".Translate();
+                default: return "RUT_Doctrine_Crew_State_NoJawas".Translate();
+            }
         }
     }
 
