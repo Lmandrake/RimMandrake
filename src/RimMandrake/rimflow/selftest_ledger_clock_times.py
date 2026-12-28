@@ -205,6 +205,18 @@ def t_close_fields_read():
     check("close-fields: a verb outside note/file/close is not read", CT.unmarked_in_args(b) == [],
           CT.unmarked_in_args(b))
 
+    s, rc0, out0 = _scratch_with_item()
+    if rc0 != 0:
+        check("close-fields: the fixture item files", False, out0)
+        return
+    before = s.written()
+    evidence = "green at about 3:10 PM PST"
+    rc, out = s.cli("close", ITEM, "--no-code", "completed the fixture", "--evidence", evidence, "--why", "selftest")
+    check("close-fields: the launched helper's close exits 2 and names the unmarked time",
+          rc == 2 and any(line.startswith("REFUSED (form):") and "at about 3:10 PM PST" in line
+                          for line in out.splitlines()), out)
+    check("close-fields: the refused close leaves the ledger unchanged", s.written() == before, s.written()[-400:])
+
 
 def main():
     for t in (t_copied_words_marked, t_estimate_returned_with_repair, t_measured_time_passes, t_no_clock_time_passes,

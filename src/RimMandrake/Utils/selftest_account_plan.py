@@ -804,6 +804,10 @@ def t_an_account_end_drain_ends_at_its_bound():
     d = AP.decide(BASE, F("steven", rows, runs=RUN, state=ep(2.5)))
     check(n + ": past rescue.drain_h after the save order the switch goes, with the run still live",
           d["do"] == "switch" and d.get("to") in ("system", "lukas") and "drain_h" in d["why"], d)
+    no_target = {**rows, "system": R(1, 110), "lukas": R(1, 120)}
+    d = AP.decide(BASE, F("steven", no_target, runs=RUN, state=ep(2.5)), polled=True)
+    check(n + ": past rescue.drain_h with no replacement and a run still live, the fleet stops",
+          d["do"] == "stop" and d["to"] is None and d["line"] == 52 and "drain_h" in d["why"], d)
     d = AP.decide(BASE, F("steven", rows, runs=None, state=ep(2.5)))
     check(n + ": runs that cannot be read count as live, and the bound ends their drain too", d["do"] == "switch", d)
     p = copy.deepcopy(BASE)
