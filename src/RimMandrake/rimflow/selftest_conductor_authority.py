@@ -4,7 +4,6 @@ ruling, and each tool gate that took only his typed words takes the ruling with 
 bare agent reason and any other ruling are still refused."""
 import ast
 import contextlib
-import inspect
 import io
 import json
 import os
@@ -317,8 +316,21 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, ARTSTORE=tmp +
               and lifts[0].get("why") == RIGHT[-1] and "said" not in lifts[0],
               "art.py %s records the Conductor ruling and reason" % verb)
 
-sig = inspect.signature(AL.retire).parameters
-check("per_ruling" in sig and "why" in sig, "artledger.retire takes the route")
+    dest = Path(tmp) / "src/TestMod/Textures/retire.png"
+    dest.parent.mkdir(parents=True)
+    Image.new("RGB", (16, 16), "red").save(dest)
+    old_sha = AL.sha256_file(dest)
+    try:
+        retired = AL.retire(dest, per_ruling=CA.RULING, why=RIGHT[-1])
+    except AL.Refused as exc:
+        check(False, "artledger.retire refused the Conductor's instruction: %s" % exc)
+    else:
+        events = [e for e in AL.read_events() if e["type"] == "live"
+                  and e["mod"] == "src/TestMod" and e["rel"] == "retire.png"]
+        check(retired["status"] == "retired" and not dest.exists() and len(events) == 1
+              and events[0]["sha"] is None and events[0]["prev"] == old_sha
+              and events[0].get("said") == f"PER RULING {CA.RULING}: {RIGHT[-1]}",
+              "artledger.retire retires an unkept picture and records the Conductor ruling and reason")
 
 mc = UTILS / "modcheck/cli.py"
 r = run(mc, "review", "NoSuchMod", *BARE)
