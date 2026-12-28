@@ -58,7 +58,8 @@ def t_upkeep_a_blind_clone_is_unmeasured(d):
 def t_upkeep_does_the_live_acts(d):
     """The names that the metronome's phase must do; the two ticks they came from are retired."""
     names = [n for n, _ in U.live_acts("/x")]
-    check(names == ["clone_sync", "temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games"], "the live acts: %s" % names)
+    check(names == ["clone_sync", "temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games",
+                     "queued_launches", "finished_tickets"], "the live acts: %s" % names)
     here = os.path.join(HERE, "..", "Utils", "systemd")
     argv = json.load(open(os.path.join(here, "metronome_phases.json"), encoding="utf-8"))["phases"]["chores"]["argv"]
     check("src/RimMandrake/rimflow/upkeep.py" in argv and argv[-1] == "run", "the metronome's chores phase runs them: %s" % argv)
@@ -89,9 +90,36 @@ def t_a_held_timer_stays_off(d):
     check(not G.FAILS, "a held timer that something started is put off again: %s" % G.FAILS)
 
 
+def t_upkeep_starts_what_waits(d):
+    began = []
+
+    def start(*a):
+        began.append(a)
+        return len(began) < 3
+    check(U.queued_launches(1000.0, d, [], start) == (None, None) and not began, "an empty hand queue starts nothing")
+    check(U.queued_launches(1000.0, d, ["e"], start)[0] == ["1 waiting; drain started"], "a waiting launch starts the drain")
+    check(U.queued_launches(1060.0, d, ["e"], start) == (None, None), "no second drain within the interval")
+    U.finished_tickets(1000.0, d, start)
+    check(U.finished_tickets(1000.0 + U.TICKETS_EVERY_S - 1, d, start) == (None, None), "no second ticket pass within the hour")
+    check(U.finished_tickets(1000.0 + U.TICKETS_EVERY_S, d, start)[0] == ["pass still runs"], "a pass that still runs is said")
+    check([a[1:] for a in began[:2]] == [("hand_queue.py", "drain", "--apply"), ("ticket_close.py", "run", "--apply")],
+          "the two programs that start: %s" % began)
+
+    class R:
+        returncode, stdout, stderr = 1, "", "Failed to start transient service unit: Unit x.service was already loaded"
+    check(U.start_unit("x", "y.py", runner=lambda *a, **k: R) is False, "a unit that still runs is not a fault")
+    R.stderr = "no bus"
+    try:
+        U.start_unit("x", "y.py", runner=lambda *a, **k: R)
+        check(False, "a start that failed is a fault")
+    except OSError as e:
+        check("no bus" in str(e), "a start that failed is a fault with its cause")
+
+
 def main():
     for t in (t_upkeep_one_fault_never_costs_the_others, t_the_clone_clock_is_kept_between_passes, t_upkeep_a_blind_clone_is_unmeasured,
-              t_upkeep_does_the_live_acts, t_upkeep_stops_an_idle_or_swollen_game, t_a_held_timer_stays_off):
+              t_upkeep_does_the_live_acts, t_upkeep_stops_an_idle_or_swollen_game, t_a_held_timer_stays_off,
+              t_upkeep_starts_what_waits):
         with tempfile.TemporaryDirectory(prefix="selftest_upkeep_") as d:
             t(d)
     print("%d failure(s)" % len(FAILS))

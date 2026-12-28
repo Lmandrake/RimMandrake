@@ -31,7 +31,8 @@ line's prose faults print as notes. Before a launch is queued, the item's filing
 because the drain runs in another clone (`~/rm/dispatch`). A launch that the drain runs starts with its brief as written,
 and its prose faults print as a note after the start.
 
-Each applied `list_dispatch.py tick --apply` (rm-list-dispatch.timer) first drains the queue: it runs each entry's
+While a launch waits, `upkeep.py` (the metronome's `chores` phase) starts the drain at most each 2 minutes, in a unit of its
+own (rm-hand-launch.service; page `design/specs/2026-12-27-stop-idle-machinery/boundary.md`). The drain runs each entry's
 launch again, oldest first. A start (exit 0) takes the entry out and writes one `QUEUED LAUNCH STARTED` line in the
 Conductor log. A launch that still waits for room (exit 3) stays, and no later entry is tried in that drain: first
 come, first served. An entry that `--host` pins to one machine holds only the later entries pinned to that machine.
@@ -39,11 +40,11 @@ Any other refusal (an account line, a pause, a hold, a closed item) takes the en
 `NEEDS CONDUCTOR (hand_queue): QUEUED LAUNCH DROPPED` line that names the refusal, since room does not end it. The Stop
 hook of the Conductor window (`.claude/hooks/run_end_wake.py`) reads the Conductor log every 3 s and wakes the window on
 a `NEEDS CONDUCTOR` line. A drop by hand is the Conductor's own act: its line has no such head and wakes nobody. A replay that raises or hangs keeps
-the entry and stops the drain; the next tick tries again.
+the entry and stops the drain; the next drain tries again.
 
 A refusal that room does not end (an account at its line, a pause, a judge that may not reuse a maker's session, a hold) is not queued and reads
 as before. A program's launch is never queued: its program retries it. On a machine where the drain's timer is not
-active (`systemctl --user is-active rm-list-dispatch.timer`), nothing is queued and the refusal says so.
+active (`systemctl --user is-active rm-metronome.timer`), nothing is queued and the refusal says so.
 
 Offline simulation: yes. The test runs the real `detached_helper.main` with the router, the load reader, the ledger
 reader and `launch()` stood in, and the real drain with its runner calling that main in the same process.
@@ -61,8 +62,7 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
   the next drain.
 - **a-launch-started-on-another-machine.** A hand launch on SteveDesktop that starts there does not take an Archmagi
   queue entry out; the drain meets ONE LIVE RUN PER ITEM and drops the entry with its line.
-- **the-ticks-ten-minutes.** The drain runs at the list tick's cadence (its timer, 10 minutes), not the moment the load
-  falls.
+- **the-upkeeps-two-minutes.** The drain runs at the upkeep's cadence, not the moment the load falls.
 
 ## PROMISES (each one is owed a test of the same name)
 

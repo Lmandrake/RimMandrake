@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""upkeep.py: the live acts that sat inside the old pipeline's two ticks (Maturation and the Guardian test lane), run by the
-metronome's `chores` phase.
+"""upkeep.py: the live acts that sat inside the old pipeline's ticks (Maturation, the Guardian test lane and the ticket lane),
+run by the metronome's `chores` phase.
 
 Page: design/specs/2026-12-27-stop-idle-machinery/boundary.md (upkeep_* promises).
 
@@ -16,6 +16,10 @@ The acts, each guarded by itself so that one fault never costs the others:
   Guardian's games  each GAMES_EVERY_S, a Guardian game that nobody holds is stopped when it is swollen or was free for
                     IDLE_MIN (game_instance.py sizes, run there); <folder>/guardian_games.json feeds the alarm
                     steve.game_private_max_gb for a swollen game that a run still holds
+  queued launches   while the hand queue holds a launch, each LAUNCHES_EVERY_S its drain starts in a unit of its own
+                    (hand_queue.py drain --apply): a launch that waited for room starts when a host has room
+  finished tickets  each TICKETS_EVERY_S, ticket_close.py starts in a unit of its own: it closes a ticket whose outcome
+                    check holds, or whose alarm read clear
 The reading (<RM_DISPATCHER_STATE>/upkeep/reading.json; RM_UPKEEP_DIR overrides the folder) holds the clone's distance
 from origin/main, which ops_watch.py's alarm maturation.clone_behind_min reads.
 """
@@ -41,6 +45,12 @@ GAMES_CMD = ("cd ~/rm/dispatch && python3 src/RimMandrake/Utils/game_instance.py
              "--seat RUNNER" % (SWOLLEN_GB, IDLE_MIN))
 # budget: danger=a lost connection holds the metronome's one beat; evidence=3.4 s wall (2026-12-27); the next look asks again
 GAMES_CALL_S = 60
+
+LAUNCHES_EVERY_S = 2 * 60   # a queued launch waits at most this long after room comes; one try costs about 5 s of processor
+TICKETS_EVERY_S = 60 * 60   # one pass costs up to 1 min of processor; nothing waits on a closed ticket within the hour
+# budget: danger=a hung drain or check keeps its unit name, and no later one starts; evidence=longest 895.7 s (the list tick
+# budget: that did both, 14 days to 2026-11-24)
+UNIT_MAX_S = 10800
 
 
 def udir():
@@ -99,6 +109,52 @@ def guardian_games(now, d=None, ssh=_ssh):
             for g in rec.get("games") or [] if g.get("act") in ("stopped", "stop failed")], rec.get("error")
 
 
+def start_unit(name, script, *args, runner=subprocess.run):
+    """Start one program of this clone in a unit of its own, so that a long one never holds the metronome's beat. -> True
+    when it started, False while the last one still runs, or raises."""
+    env = "PATH=%s/.local/bin:/usr/local/bin:/usr/bin:/bin" % os.path.expanduser("~")
+    r = runner(["systemd-run", "--user", "--collect", "--quiet", "--unit", name, "--working-directory", REPO, "--nice", "10",
+                "-p", "MemoryMax=2G", "-p", "RuntimeMaxSec=%d" % UNIT_MAX_S, "-E", env, "-E", "PYTHONUNBUFFERED=1",
+                "-E", "RM_ROLE_UNIT=%s.service" % name, "--", sys.executable, os.path.join(HERE, script)] + list(args),
+               capture_output=True, text=True, timeout=GAMES_CALL_S, stdin=subprocess.DEVNULL)
+    if r.returncode and "already" in r.stderr:
+        return False
+    if r.returncode:
+        raise OSError("systemd-run %s: exit %d: %s" % (name, r.returncode, r.stderr.strip()))
+    return True
+
+
+def _due(name, every_s, now, d):
+    """True when the act's last start is at least every_s old; writes this start."""
+    path = os.path.join(d or udir(), name + ".json")
+    try:
+        last = _read(path).get("epoch")
+    except (OSError, ValueError):
+        last = None
+    if last is not None and 0 <= now - last < every_s:
+        return False
+    _write(path, {"epoch": now})
+    return True
+
+
+def queued_launches(now, d=None, waiting=None, start=start_unit):
+    """Start the hand queue's drain while a launch waits in it. -> ([what], None)."""
+    if waiting is None:
+        import hand_queue
+        waiting = hand_queue.entries()
+    if not waiting or not _due("queued_launches", LAUNCHES_EVERY_S, now, d):
+        return None, None
+    return ["%d waiting; drain %s" % (len(waiting), "started" if start("rm-hand-launch", "hand_queue.py", "drain", "--apply")
+                                      else "still runs")], None
+
+
+def finished_tickets(now, d=None, start=start_unit):
+    """Start one pass of ticket_close.py each TICKETS_EVERY_S. -> ([what], None)."""
+    if not _due("finished_tickets", TICKETS_EVERY_S, now, d):
+        return None, None
+    return ["pass %s" % ("started" if start("rm-ticket-close", "ticket_close.py", "run", "--apply") else "still runs")], None
+
+
 def live_acts(root):
     """-> [(name, call(now) -> (what it did or None, cause of a failure or None))], the real ones."""
     import clone_level as CL
@@ -118,7 +174,8 @@ def live_acts(root):
         rows, cause = POE.safe_sweep(True, now)
         return ["%s: %s; %s" % (r["scope"], r["reading"], r["undo"]) for r in rows or [] if r.get("lifted")], cause
     return [("clone_sync", sync), ("temporary_stops_lifted", stops), ("pipe_offs_lifted", offs),
-            ("pauses_ended", lambda now: (PP.expire(now), None)), ("guardian_games", guardian_games)]
+            ("pauses_ended", lambda now: (PP.expire(now), None)), ("guardian_games", guardian_games),
+            ("queued_launches", queued_launches), ("finished_tickets", finished_tickets)]
 
 
 def run(root, acts=None, clone=None, now=None, d=None):
@@ -158,7 +215,8 @@ def _clone(st, now, root):
 def lines(rd):
     import clone_level as CL
     out = [CL.clone_line(rd.get("clone") or {}), "sync: %s" % rd.get("clone_sync")]
-    for k in ("temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games"):
+    for k in ("temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games", "queued_launches",
+              "finished_tickets"):
         if rd.get(k):
             out.append("%s: %s" % (k, "; ".join(str(x) for x in rd[k])))
     return out + ["FAULT %s: %s" % kv for kv in sorted((rd.get("faults") or {}).items())]

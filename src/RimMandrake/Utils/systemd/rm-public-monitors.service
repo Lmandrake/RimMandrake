@@ -1,4 +1,4 @@
-# The PUBLIC monitor pages (Utils/public_monitors.py): Fleet Now, Solo Now, Code Status Now, Mods Now, Ops Now, made from
+# The PUBLIC monitor pages (Utils/public_monitors.py): Fleet Now, Solo Now, Ops Now, made from
 # an allowlist of fields, every text line through one scrub, then rsync of the monitors folder only and a read-back.
 # Order of the user, 2026-12-18 (RIMMANDRAKE_PUBLISH_FLEET_SOLO_CODE_MONITORS_TO_PUBLIC_WEB); boundary
 # design/specs/2026-12-18-public-monitors/boundary.md. No model, no tokens. Runs from the dispatch clone.

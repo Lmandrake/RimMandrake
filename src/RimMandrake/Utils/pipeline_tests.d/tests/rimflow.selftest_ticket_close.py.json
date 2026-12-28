@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ticket_close.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-12-27-stop-idle-machinery/ticket_close_boundary.md",
+    "src/RimMandrake/rimflow/ticket_close.py"
+  ],
+  "_why": "a ticket closes only when its check holds or its alarm read clear, and never under a live run"
+}

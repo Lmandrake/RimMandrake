@@ -26,6 +26,9 @@ Code: `src/RimMandrake/rimflow/upkeep.py`, `src/RimMandrake/rimflow/clone_level.
   than 16 GB of private memory, or when nobody has held it for 30 minutes. A held game is never stopped. Danger: idle and
   swollen games take the memory of the runs (his order of 2026-11-25: "If you're not running the live game, kill them for the
   memory and simplicity."). A look that failed is a fault with its cause, never "no game".
+- **upkeep-starts-what-waits.** While the hand queue holds a launch, its drain starts at most each 2 minutes; a pass over the
+  tickets starts each hour. Each runs in a unit of its own, so a long one never holds the beat. Danger: a launch that was
+  refused for room never starts, and an alarm's ticket stays open after the alarm read clear.
 - **a-held-timer-stays-off.** A held timer is disabled, and the guard puts it off again whatever started it, until its
   condition ends. Then the guard starts it. Danger: on 2026-12-25 a reboot started four timers that a plain stop had held.
 

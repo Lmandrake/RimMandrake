@@ -173,13 +173,16 @@ def fake_run_json(argv, timeout, cwd=None):
     return None, "no answer in 120 s"            # the remote solo host: unreachable
 
 
+CODE_ON = [("code", "Code Status Now", "how much of the RimMandrake code is read clean")] + PM.PAGES     # the paused page, back
+
+
 def test_build(tmp):
     now, augur_home, data = _fixture(tmp)
     env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs"),
            "RM_PUBLIC_MONITORS_SOLO_REMOTES": "SteveDesktop=fake-target"}
     site = tmp / "site"
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
-            patch.object(PM, "run_json", fake_run_json):
+            patch.object(PM, "run_json", fake_run_json), patch.object(PM, "PAGES", CODE_ON):
         res = PM.build(now, str(tmp), str(site))
     check(all(v == "made" for v in res.values()), "every page is made from the planted world: %s" % res)
     allpages = "\n".join((site / f).read_text() for f in os.listdir(site))
@@ -387,12 +390,22 @@ def test_solo_reads_a_finished_run_once(tmp):
         child.wait()
 
 
-def t_mods_opens_the_roadmap():
-    """mods_opens_the_roadmap: the page has no program behind it and points at roadmap.html."""
-    check('href="roadmap.html"' in PM.render_mods({}, 0) and 'location.replace("roadmap.html")' in PM.render_mods({}, 0)
-          and "maturation_now" not in open(PM.__file__, encoding="utf-8").read(),
-          "Mods Now sends its reader to the roadmap and runs no Maturation program")
-
+def t_code_status_is_paused_and_kept():
+    """code_status_is_paused_and_kept: a pass does not read, draw or delete the page; the index says that it is paused."""
+    def run(tmp):
+        now, augur_home, data = _fixture(tmp)
+        site = tmp / "site"
+        site.mkdir()
+        (site / "code.html").write_text("the last page")
+        with patch.dict(os.environ, {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}), \
+                patch.object(PM, "_untracked_mod", lambda: FakeUntracked), patch.object(PM, "run_json", fake_run_json), \
+                patch.object(PM, "gather_code", side_effect=AssertionError("read while paused")):
+            PM.build(now, str(tmp), str(site))
+        index = (site / "index.html").read_text()
+        check((site / "code.html").read_text() == "the last page", "the last page made stays")
+        check("paused since December 27, 2026" in index, "the index says that it is paused")
+        check(not (site / "mods.html").exists() and "mods.html" not in index, "Mods Now is gone")
+    _in_tmp(run)
 
 def t_solo_reads_a_finished_run_once():
     _in_tmp(test_solo_reads_a_finished_run_once)
@@ -615,7 +628,7 @@ def t_pages_refresh_and_go_stale():
         now, site = test_build(tmp)
         check(PM.CADENCE_S == 120 and PM.STALE_CADENCES == 3,
               "cadence is 120 s and STALE fires after 3 cadences: %r, %r" % (PM.CADENCE_S, PM.STALE_CADENCES))
-        for key in ("index", "fleet", "solo", "code", "mods", "ops"):
+        for key in ("index", "fleet", "solo", "ops"):
             t = (site / (key + ".html")).read_text()
             check('http-equiv="refresh" content="120"' in t, "%s: reloads itself at the 120 s cadence" % key)
             check("var G=%d,C=120,K=3" % int(now) in t, "%s: STALE clock armed for 3 x 120 s" % key)
@@ -637,7 +650,7 @@ def t_pages_refresh_and_go_stale():
 def t_crawlers_are_asked_to_stay_out():
     def run(tmp):
         _now, site = test_build(tmp)
-        for key in ("index", "fleet", "solo", "code", "mods", "ops"):
+        for key in ("index", "fleet", "solo", "ops"):
             check('content="noindex,nofollow"' in (site / (key + ".html")).read_text(), "%s: noindex meta" % key)
         check((site / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n", "robots.txt keeps crawlers out")
         ht = (site / ".htaccess").read_text()
@@ -651,11 +664,11 @@ def test_missing_source(tmp):
     env = {"AUGUR_HOME": str(augur_home), "RM_DATA_ROOT": str(data), "HANSOLO_HOME": str(tmp / "hs")}
     site = tmp / "site"
     with patch.dict(os.environ, env), patch.object(PM, "_untracked_mod", lambda: FakeUntracked), \
-            patch.object(PM, "run_json", fake_run_json):
+            patch.object(PM, "run_json", fake_run_json), patch.object(PM, "PAGES", CODE_ON):
         res = PM.build(now, str(tmp), str(site))
     code = (site / "code.html").read_text()
     check("COULD NOT LOOK" in code and "file missing" in code, "a missing source reads COULD NOT LOOK with its cause")
-    check(all(res.get(k) == "made" and (site / (k + ".html")).exists() for k in ("fleet", "solo", "mods", "ops"))
+    check(all(res.get(k) == "made" and (site / (k + ".html")).exists() for k in ("fleet", "solo", "ops"))
           and (site / "index.html").exists(),
           "one missing source does not stop the other pages: %s" % res)
 
@@ -857,7 +870,7 @@ def main():
     t_solo_reads_the_run_each_machine_runs()
     t_solo_shows_token_spend_per_job()
     t_solo_reads_a_finished_run_once()
-    t_mods_opens_the_roadmap()
+    t_code_status_is_paused_and_kept()
     t_solo_shows_every_run_with_its_account()
     t_solo_names_each_walk_ready_now()
     t_label_comes_from_now_or_the_run_label_file()

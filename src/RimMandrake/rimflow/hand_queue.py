@@ -5,8 +5,7 @@ Page: design/specs/2026-12-15-hand-launch-queue/boundary.md. Line RIMMANDRAKE_RO
 On 2026-12-15 `detached_helper.py launch` refused four of the Conductor's hand launches with "wait for a Claude host
 with room: ... no free Claude slots; ... at or over the machine's line" and kept nothing, so the Conductor retried by
 hand. Now such a launch (a hand launch: no --by-program) is kept here with its brief and its flags, and exits
-QUEUED_RC. The list-dispatch tick (`list_dispatch.py tick --apply`, rm-list-dispatch.timer) drains the queue before its
-own lane work: it runs each kept launch again, oldest first, and stops at the first one that still waits for room (one
+QUEUED_RC. upkeep.py (the metronome's `chores` phase) starts the drain in its own unit while a launch waits: it runs each kept launch again, oldest first, and stops at the first one that still waits for room (one
 that --host pins to a machine holds only the later ones pinned to that machine). A start writes one line in the
 Conductor log; a refusal of another kind (an account line, a pause, a closed item) drops the entry with one NEEDS
 CONDUCTOR line, which wakes the Conductor window, because a wait for room is all this queue holds. The launch reads the
@@ -15,7 +14,7 @@ its brief as written.
 
     python3 src/RimMandrake/rimflow/hand_queue.py show
     python3 src/RimMandrake/rimflow/hand_queue.py drain           what the drain would try (changes nothing)
-    python3 src/RimMandrake/rimflow/hand_queue.py drain --apply   the tick's drain
+    python3 src/RimMandrake/rimflow/hand_queue.py drain --apply   the drain that upkeep.py starts
     python3 src/RimMandrake/rimflow/hand_queue.py drop <ID> --why "<why>"
 """
 import argparse
@@ -36,8 +35,8 @@ ENTRY_ENV = "RM_HAND_QUEUE_ENTRY"       # set on a launch the drain runs: it nev
 # the environment the principal and the run record read from the launcher's own process (principal.who,
 # detached_helper.parent_of, RM_PICKED_ACCOUNT): the drain replays them, so a queued launch starts as the one who gave it
 REPLAY_KEYS = ("RM_ROLE_UNIT", "RIMFLOW_SEAT", "AGENT_SEAT", "RM_PICKED_ACCOUNT")
-DRAINER_TIMER = "rm-list-dispatch.timer"
-# Hang guard for one replayed launch: the list tick's own guard for the same command (list_dispatch.LAUNCH_TIMEOUT_S).
+DRAINER_TIMER = "rm-metronome.timer"
+# Hang guard for one replayed launch: a launch reads its brief and may wait on a model.
 LAUNCH_TIMEOUT_S = 10800  # budget: class=launch
 SYSTEMCTL_TIMEOUT_S = 60  # budget: danger=a hung systemctl holds a refused hand launch; longest=0.01s (three runs on Archmagi, 2026-12-15)
 # a machine's clause of the router's wait (work_router._claude_wait_reason) that room ends: a full slot count or a
@@ -69,7 +68,7 @@ def capacity_wait(text):
 
 
 def drainer_running(runner=subprocess.run):
-    """-> (True, why) when this machine's list-dispatch timer is active (it drains the queue), else (False, why)."""
+    """-> (True, why) when this machine's metronome is active (its upkeep.py drains the queue), else (False, why)."""
     if DRAINER_CHECK is not None:
         return DRAINER_CHECK()
     try:

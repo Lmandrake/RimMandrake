@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""public_monitors.py: the PUBLIC monitor pages (Fleet Now, Solo Now, Code Status Now, Mods Now, Ops Now), made by a
+"""public_monitors.py: the PUBLIC monitor pages (Fleet Now, Solo Now, Ops Now; Code Status Now is paused), made by a
 program with no model, each from its source as it is, then pushed to the public web folder.
 
 Boundary page: design/specs/2026-12-18-public-monitors/boundary.md. Order: the user's of 2026-12-18 (item
@@ -13,8 +13,8 @@ What it reads (each a source; one that cannot be read shows COULD NOT LOOK with 
            "Fleet Now could have just published precisely what FLEET_NOW.md shows")
     solo   $HANSOLO_HOME/harness/now.py --json for the run THIS machine runs (its loop.json names the host), here and on
            each RM_PUBLIC_MONITORS_SOLO_REMOTES host (Name=sshtarget,...)
-    code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own page (codebase_now.render)
-    mods   nothing: the old address of the Maturation Pipeline's page sends its reader to the mod roadmap
+    code   $RM_DATA_ROOT/conductor/CODEBASE_NOW.json, drawn as CODEBASE_NOW's own page
+           (codebase_now.render); not read while the page is paused (PAUSED)
     ops    $RM_DATA_ROOT/ops_watch/digest.json
     roadmap  mod_roadmap.py: every HanSolo run of both machines, by mod (a page with its own look and its own check)
 What it writes: $RM_DATA_ROOT/public_monitors/site/ (index.html, one page per monitor, status.json, robots.txt,
@@ -46,9 +46,13 @@ CADENCE_S = 120          # the timer's period; every page states it and reloads 
 STALE_CADENCES = 3       # a page older than 3 cadences reads STALE (the order of 2026-12-18)
 PAGES = [("fleet", "Fleet Now", "what is running on each machine, the games, the model pools"),
          ("solo", "Solo Now", "every HanSolo run, running and finished: its state, bars, account and spend"),
-         ("code", "Code Status Now", "how much of the RimMandrake code is read clean"),
-         ("mods", "Mods Now", "the old address of the mod pages: it opens the mod roadmap"),
          ("ops", "Ops Now", "open alarms and flags of the pipeline's health watch")]
+
+
+# Code Status Now: "Keep it, pause the scan and page update. For later review when we're much more advanced and mature."
+# (his card, December 27, 2026). The last page made stays on the site; gather_code and render_code stay for its return. To
+# bring it back: put its row in PAGES again and start rm-codebase-now.timer.
+PAUSED = [("code", "Code Status Now", "how much of the RimMandrake code is read clean", "paused since December 27, 2026")]
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1089,13 +1093,6 @@ def render_code(c, now):
 CODE_DOC = ""   # marks a body that is a whole document (build() publishes it as it is)
 
 
-def render_mods(m, now):
-    """The old address of the retired pipeline's page: it sends a reader to the mod roadmap."""
-    return ('<p>This page showed the stage of each mod in the Maturation Pipeline, which was retired on December 27, 2026. '
-            'The <a href="roadmap.html">mod roadmap</a> shows every mod now.</p>'
-            '<script>location.replace("roadmap.html")</script>')
-
-
 def render_ops(o, now):
     if o.get("could_not"):
         return cnl("the ops watch", o["could_not"])
@@ -1120,6 +1117,8 @@ def render_index(gen, results):
                      T(results["roadmap"])])
     for key, title, q in PAGES:
         rows.append(['<a href="%s.html">%s</a>' % (key, html.escape(title)), html.escape(q), T(results.get(key, ""))])
+    for key, title, q, why in PAUSED:
+        rows.append(['<a href="%s.html">%s</a>' % (key, html.escape(title)), html.escape(q), T(why)])
     body = "<h2>MONITORS</h2>" + table(["page", "what it answers", "this pass"], rows) + (
         '<p class="m">Each page shows its source as it is on Archmagi.</p>')
     return page("index", "RimMandrake monitors", "the public status pages of the RimMandrake agent factory", gen, body)
@@ -1153,9 +1152,10 @@ def refresh_roadmap(now, state_dir, site):
 
 def build(now, state_dir, site, extra=None):
     data, gathered, results, pages_out = {}, {}, dict(extra or {}), {}
-    gatherers = {"fleet": gather_fleet, "solo": lambda t: gather_solo(t, state_dir), "code": lambda t: gather_code(t, state_dir),
-                 "mods": lambda t: {}, "ops": gather_ops}
-    renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "mods": render_mods, "ops": render_ops}
+    gatherers = {"fleet": gather_fleet, "solo": lambda t: gather_solo(t, state_dir), "ops": gather_ops}
+    if any(key == "code" for key, _, _ in PAGES):
+        gatherers["code"] = lambda t: gather_code(t, state_dir)
+    renderers = {"fleet": render_fleet, "solo": render_solo, "code": render_code, "ops": render_ops}
     for key, fn in gatherers.items():
         try:
             data[key] = fn(now)

@@ -3830,7 +3830,7 @@ def _close(args, seat, evs, w):
         ev["form_notes"] = form_notes
     ev.update(rest[0])
     if no_code and it is not None and it.open and os.environ.get("RM_ROLE_UNIT") in (
-            "rm-list-dispatch.service", "rm-list-effect.service"):
+            "rm-list-dispatch.service", "rm-list-effect.service", "rm-ticket-close.service"):
         line, pending, refusal = _check_close_live(args, it, evs, seat)
         if pending is not None:
             if refusal:
