@@ -2394,3 +2394,4 @@
 {"at": "2026-12-28T03:48:22Z", "by": "BENCH", "eid": "S20261228T034511Z-a97d-b-4bbddd", "ev": "bind", "key": "S20261228T034511Z-a97d", "to": ["item:RIMMANDRAKE_REPAIR_GAMORREAN_HELMET_AND_GARMENTS_HE_WALKED"]}
 {"at": "2026-12-28T03:48:31Z", "by": "BENCH", "eid": "S20261228T034528Z-cbd4-b-7437b0", "ev": "bind", "key": "S20261228T034528Z-cbd4", "to": ["item:RIMMANDRAKE_REPAIR_GAMORREAN_HELMET_AND_GARMENTS_HE_WALKED"]}
 {"at": "2026-12-28T03:50:01Z", "eid": "S20261228T035001Z-a3ec", "ev": "said", "host": "Archmagi", "key": "S20261228T035001Z-a3ec", "session": "92e9e4a7-a2d0-4c80-8611-bdef82ebc493", "source": "typed", "words": "Guardian remains underutilized"}
+{"at": "2026-12-28T03:52:55Z", "by": "BENCH", "eid": "S20261228T035001Z-a3ec-b-f4f84f", "ev": "bind", "key": "S20261228T035001Z-a3ec", "to": ["item:RIMMANDRAKE_DEEP_DIVE_HOW_JAWA_LOOK_AND_WEAR_THINGS"]}
