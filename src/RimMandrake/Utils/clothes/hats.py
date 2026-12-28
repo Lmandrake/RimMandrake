@@ -47,7 +47,7 @@ CHINCLOTH = {"RebelEngineer/hat": 0, "headwrap/openheadwrap": 16}           # fr
 BROAD = {"GenericMilitaryFatigues/hat": (1.10, 20), "Headbands/bandana": (1.04, 10, .72), "Republic/officer/hat": (1.08, 0), "Sith/uniform/hat": (1.08, 0), "Sith/uniform/ensign/hat": (1.08, 0)}
 #   a head with the highest brow is broad too: there the cap is wider by the first number, and from behind it sits lower by the second; the band is narrower by the
 #   third, so that the horns and the crown stand above it
-PEAKS = {"Republic/officer/hat": 36, "Sith/uniform/hat": 20}             # from the side the peak hung before the eye: its tip goes up by so much more
+PEAKS = {"Republic/officer/hat": (33, 26), "Sith/uniform/hat": (12, 14)}  # from the side: its tip, that hung before the eye, goes up by so much more, and its back by so much, or the cap stood tipped back
 
 
 @lru_cache(maxsize=None)
@@ -125,8 +125,8 @@ def up_to(ims, eyes, brows, path=""):
     try: sy = fit.lift(ims["south"], min(int(np.where(right(im) >= 0)[0][0]) for im in ims.values()))
     finally: fit.EYES, fit.BROWS = old
     if sy is None: return None
-    y, x = np.mgrid[0:S, 0:S]; out = {}
-    for v, im in ims.items(): out[v] = remap(im, np.interp(y + (PEAKS.get(path, 0) * np.clip((x - 220) / 150, 0, 1) if v == "east" else 0), y[:, 0], sy), x)
+    y, x = np.mgrid[0:S, 0:S]; out = {}; peak, back = PEAKS.get(path, (0, 0))
+    for v, im in ims.items(): out[v] = remap(im, np.interp(y + (peak * np.clip((x - 220) / 150, 0, 1) + back * np.clip((250 - x) / 150, 0, 1) if v == "east" else 0), y[:, 0], sy), x)
     return out, float(np.interp(300, sy, np.arange(S)) * -1 + 300)
 
 
