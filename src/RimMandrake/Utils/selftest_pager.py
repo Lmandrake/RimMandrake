@@ -283,9 +283,12 @@ def t_failed_send_stays_pending():
 
 
 def t_four_outcomes_apart():
-    check(len(set(P.EXIT.values())) == 5 and P.EXIT[P.SENT] == 0, "five outcomes, five exit codes, 0 only for SENT")
+    expected = {P.SENT: 0, P.REFUSED: 1, P.REPEAT: 2, P.COULD_NOT_SEND: 3, P.DRY_RUN: 4}
+    check(P.EXIT == expected, "exact exit codes for all five outcomes: %s" % P.EXIT)
     cases = [
         ((200, json.dumps({"status": 1, "receipt": "Rabc"}), None), P.SENT, "sent"),
+        ((200, json.dumps({"status": 0, "receipt": "Rabc"}), None), P.COULD_NOT_SEND,
+         "without status 1 and a receipt"),
         ((200, json.dumps({"status": 1, "request": "r"}), None), P.COULD_NOT_SEND, "without status 1 and a receipt"),
         ((400, json.dumps({"status": 0, "errors": ["application token is invalid"]}), "HTTP 400"), P.COULD_NOT_SEND,
          "application token is invalid"),
