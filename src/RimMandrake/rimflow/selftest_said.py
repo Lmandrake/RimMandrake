@@ -282,6 +282,22 @@ def t_repeated_queued_words_match_once_each():
         return good, evs
 
 
+def t_queued_words_that_differ_in_spacing_stay_distinct():
+    with Box() as box:
+        missed, captured = "Paint it  blue.", "Paint it blue."
+        at = S.iso()
+        entry(box, captured, at=at)
+        records = [{"type": "attachment", "uuid": uid, "timestamp": at,
+                    "attachment": {"type": "queued_command", "commandMode": "prompt",
+                                   "origin": {"kind": "human"}, "prompt": words}}
+                   for uid, words in (("missed", missed), ("captured", captured))]
+        path = _transcript(box, records)
+        S.sweep(path, "sess-1")
+        S.sweep(path, "sess-1")
+        got = [(e["words"], e.get("uuid")) for e in box.spool_events()]
+        return got == [(captured, None), (missed, "missed")], got
+
+
 # ---------------------------------------------------------------------------------------------------------- landing
 
 def t_a_failed_landing_loses_nothing_and_retries():
@@ -710,6 +726,7 @@ def t_a_message_the_said_record_holds_is_not_printed_twice():
 def main():
     tests = (t_unicode_separators_survive_landing, t_repeated_submissions_stay_distinct,
              t_same_second_repeat_after_landing, t_repeated_queued_words_match_once_each,
+             t_queued_words_that_differ_in_spacing_stay_distinct,
              t_a_typed_message_is_on_disk_before_the_model_starts, t_hook_text_and_restart_prompts_are_not_captured,
              t_a_run_s_message_is_not_his_words, t_pasted_text_is_kept_apart_from_his_words, t_the_hook_never_blocks_a_turn, t_the_hook_adds_under_300_ms,
              t_a_failed_landing_loses_nothing_and_retries, t_a_queued_message_is_captured_at_the_reply_end,

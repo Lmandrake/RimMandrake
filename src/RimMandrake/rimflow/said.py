@@ -389,16 +389,11 @@ def entry_event(words, session, at=None, source="typed", uuid=None):
     return ev
 
 
-def _norm(s):
-    return re.sub(r"\s+", " ", s or "").strip()
-
-
 def _match_submission(pending, session, words, at):
     """Consume one hook capture for a transcript record that has no known UUID match."""
     t = epoch(at)
-    normalized = _norm(words)
     for key, e in pending.items():
-        if e.get("session") != session or _norm(e.get("words")) != normalized:
+        if e.get("session") != session or e.get("words") != words:
             continue
         te = epoch(e.get("at"))
         if t is None or te is None or abs(te - t) <= SAME_MESSAGE_S:
