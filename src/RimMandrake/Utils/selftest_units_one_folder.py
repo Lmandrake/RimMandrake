@@ -188,6 +188,9 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
                   and "LEFTOVERS_ARCHIVE_ROOT=/mnt/d/ClaudeWork/backups/leftovers" in service["Environment"],
                   "the SteveDesktop service uses the runner and archives unlanded clones on the mounted D: (a kept "
                   "clone filled the work disk, 2026-12-02)", service)
+            pressure = [e for e in service["Environment"] if e.startswith("SCRATCH_REAP_PRESSURE_GB=")]
+            check(pressure[-1:] == ["SCRATCH_REAP_PRESSURE_GB=12"],
+                  "SteveDesktop reaps largest first below the 12 GB pool floor", pressure)
             startup = service.get("ExecStartPre", [])
             check(startup[:2] == [
                 "/usr/bin/mountpoint -q /mnt/d",

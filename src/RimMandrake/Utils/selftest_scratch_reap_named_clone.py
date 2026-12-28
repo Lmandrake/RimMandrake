@@ -49,10 +49,15 @@ def a_family_by_pattern(td: Path, origin: Path):
     (disk / "scratch").mkdir(parents=True)
     old = [clone(origin, disk / n) for n in ("lander-a", "lander-g", "lander-b-pass", ".reaping-4242-lander-c")]
     young = clone(origin, disk / "lander-h")
-    for c in old:
+    families = [
+        ("archive-*", clone(origin, disk / "archive-idle"), clone(origin, disk / "archives-idle")),
+        ("worker-[ab]", clone(origin, disk / "worker-a"), clone(origin, disk / "worker-c")),
+    ]
+    for c in old + [c for _, match, neighbor in families for c in (match, neighbor)]:
         age(c)
     os.environ.update(SCRATCH_REAP_ROOTS=str(disk / "scratch"), SCRATCH_REAP_SCAN=str(disk),
-                      SCRATCH_REAP_CLONES=str(disk / "lander-?"))
+                      SCRATCH_REAP_CLONES=os.pathsep.join(str(disk / pattern)
+                                                          for pattern in ["lander-?", *(p for p, _, _ in families)]))
     rc, rows = run_reaper("--apply")
     v = {k: r["verdict"] for k, r in rows.items()}
     os.environ.pop("SCRATCH_REAP_CLONES")
@@ -60,6 +65,9 @@ def a_family_by_pattern(td: Path, origin: Path):
           f"a pattern judges each clone of the family, and one renamed aside (rc={rc}, {v})")
     check(v.get("lander-h") == "YOUNG" and young.exists(), f"the age rule holds for a clone a pattern finds ({v})")
     check("lander-b-pass" not in v and old[2].exists(), f"a folder the pattern does not match is not judged ({v})")
+    for pattern, match, neighbor in families:
+        check(v.get(match.name) == "DELETED" and not match.exists(), f"{pattern} reaps its idle match ({v})")
+        check(neighbor.name not in v and neighbor.exists(), f"{pattern} leaves its idle nonmatching neighbor ({v})")
 
 
 def own_unit_line(td: Path, origin: Path):
