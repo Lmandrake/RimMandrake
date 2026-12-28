@@ -69,10 +69,13 @@ def swim(walk, facing, row):
     ys, xs = np.nonzero(solid)
     top, tall = float(ys.min()), float(ys.max() + 1 - ys.min())
     big = _resample(_premultiplied(walk), (w * ss, h * ss), Image.LANCZOS)
-    if facing == "east" and row["tip"]:
+    tipped = facing == "east" and row["tip"]
+    if tipped:
         big = _turn(big, row["tip"], (w * ss / 2.0, (top + tall / 2) * ss))
     big = np.clip(big, 0, 255)
-    sink = int(round(row["sink"] * tall * ss))
+    offset = row["sink"] * tall
+    # An unrotated facing can retain the original pixels at an integral translation.
+    sink = int(round(offset * ss)) if tipped else int(round(offset)) * ss
     big = np.roll(big, sink, 0)
     big[:sink] = 0
 
@@ -105,7 +108,14 @@ def swim(walk, facing, row):
     a = out[..., 3]
     a = np.where(a < 6, 0, a)                      # no invisible dust round the body
     c = np.where(a[..., None] > 0, out[..., :3] * 255.0 / np.maximum(a[..., None], 1e-3), 0)
-    return Image.fromarray(np.clip(np.rint(np.dstack([c, a])), 0, 255).astype(np.uint8), "RGBA")
+    pixels = np.clip(np.rint(np.dstack([c, a])), 0, 255).astype(np.uint8)
+    if not tipped:
+        dry = (depth <= -FOAM_HALF).reshape(h, ss, w, ss).all(axis=(1, 3))
+        shift = sink // ss
+        translated = np.roll(np.asarray(walk), shift, axis=0)
+        translated[:shift] = 0
+        pixels[dry] = translated[dry]
+    return Image.fromarray(pixels, "RGBA")
 
 
 def render(tex):

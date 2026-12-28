@@ -52,13 +52,15 @@ def main(argv) -> int:
         print(__doc__)
         return 2
     import artledger as A
+    rendered = []
     for view in ("south", "north"):
         body, pack = Path(f"{argv[1]}_{view}.png"), Path(f"{argv[1]}Pack_{view}.png")
         if not body.is_file() or not pack.is_file():
             print(f"NOT FITTED {view}: {body.name if not body.is_file() else pack.name} is not there")
             return 1
         with Image.open(body) as b, Image.open(pack) as p:
-            new = fit(b, p)
+            rendered.append((pack, fit(b, p)))
+    for pack, new in rendered:
         print(A.install_image(pack, new, reason="script:src/RimMandrake/Utils/art/pack_fit.py bags at the sides")["status"], pack)
     return 0
 

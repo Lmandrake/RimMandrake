@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """selftest_pack_fit.py — the bags go to the sides of a wider body, stay on a body that they fit, and stay in the picture."""
 import sys
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 from PIL import Image
@@ -42,5 +44,14 @@ got = bags(PF.fit(pic((0, 10, 100, 90)), pack))
 check(got == ((0, 30, 8, 45), (42, 30, 50, 45)), "a bag never leaves the picture", got)
 got = PF.box(PF.fit(pic((20, 60, 80, 90)), pack))
 check(got == PF.box(pack), "no body at the height of the bags: nothing moves", got)
+with tempfile.TemporaryDirectory() as tmp:
+    base = Path(tmp) / "Animal"
+    body = pic((20, 10, 80, 90))
+    body.save(f"{base}_south.png")
+    body.save(f"{base}_north.png")
+    pack.save(f"{base}Pack_south.png")
+    with patch("artledger.install_image", return_value={"status": "installed"}) as install:
+        rc = PF.main(["fit", str(base)])
+    check(rc == 1 and not install.called, "missing north Pack leaves south untouched", install.call_args_list)
 print("ALL PASS" if not FAILS else f"{len(FAILS)} FAIL")
 sys.exit(1 if FAILS else 0)

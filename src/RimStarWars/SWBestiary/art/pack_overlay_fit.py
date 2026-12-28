@@ -371,6 +371,10 @@ def sheet(outdir, overs, per=14, cell=170, only=None):
         print(p, [r[1].rsplit("/", 1)[-1] for r in chunk])
 
 
+def keep_facing(row, facing, ours):
+    return row[1] not in ours and drawn_pack(row[3], row[1], facing)
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("verb", nargs="?", default="plan", choices=("plan", "sheet"))
@@ -391,9 +395,12 @@ def main(argv):
             and (not args.tex or r[1] == args.tex)]
     print("%d graphics, %d facing files" % (len(rows), sum(4 if is_single(r[3], r[1]) else 3 for r in rows)))
     if args.export:
+        ours = fitted()
         os.makedirs(args.export, exist_ok=True)
         for row in rows:
             for f, (_b, pack) in render(row, overs).items():
+                if keep_facing(row, f, ours):
+                    continue
                 pack.save(os.path.join(args.export, row[1].rsplit("/", 1)[-1] + "Pack_%s.png" % f), optimize=True)
         return 0
     if not args.apply:
@@ -408,7 +415,7 @@ def main(argv):
     mixed = set()
     for row in rows:
         for f, (_body, pack) in render(row, overs).items():
-            if row[1] not in ours and drawn_pack(row[3], row[1], f):
+            if keep_facing(row, f, ours):
                 mixed.add(row[1])                  # someone's drawn facing beside a missing one: never ours
                 continue
             buf = io.BytesIO()
