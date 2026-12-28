@@ -8,7 +8,7 @@ No game, no bridge. Checks:
      REAL RM_TidalLockPresetKernel.cs and sweeps its truth table), the setting
      tidalLockPresetGuard defaults on, is saved, and has a checkbox; the guard writes the line the readers parse.
   1b. the truth table is RUN: selftest_sun_heat.py builds and runs the C# SelfTest, and its tidal lock preset guard
-     case must print PASS. A build that broke, a crash or no such line is a FAIL; a run the machine stopped before the
+     case must print PASS and the child must exit 0. A build that broke, a crash or no such line is a FAIL; a run the machine stopped before the
      table (no dotnet, rsync ENOMEM, WSL could not launch the exe, the inner cap) is UNMEASURED. Neither is ever a pass.
   1c. that routing is run, not assumed: kernel() and main() of a private copy of this file meet a stubbed subprocess.run,
      and source mutants of the copy (the unmeasured block deleted, the cap, stderr, exit code, summary) must each go red.
@@ -83,15 +83,15 @@ UNMEASURED_KERNEL = []
 KERNEL_WHAT = "C# SelfTest RAN the PresetToRestore truth table and it passed"
 
 
-def kernel_verdict(out, timed_out=False):
-    """stdout+stderr of selftest_sun_heat.py -> "pass" | "fail" | "unmeasured"."""
+def kernel_verdict(out, timed_out=False, returncode=0):
+    """Output and exit status of selftest_sun_heat.py -> "pass" | "fail" | "unmeasured"."""
     lines = out.splitlines()
     passed = [l for l in lines if l.startswith("PASS ") and KERNEL_CASE in l]
     failed = [l for l in lines if l.startswith("FAIL ") and KERNEL_CASE in l]
     if failed or len(passed) > 1:
         return "fail"
     if passed:
-        return "pass"
+        return "fail" if returncode else "pass"
     if BUILD_BROKE.search(out):
         return "fail"
     last = out.strip().splitlines()[-1] if out.strip() else ""
@@ -126,13 +126,15 @@ def kernel_verdicts():
 def kernel():
     """Build and run the C# SelfTest (it compiles the real RM_TidalLockPresetKernel.cs) and require its sweep to pass."""
     timed_out = False
+    returncode = 0
     try:
         res = subprocess.run([sys.executable, os.path.join(HERE, "selftest_sun_heat.py")],
                              capture_output=True, text=True, timeout=480)
         out = res.stdout + "\n" + res.stderr
+        returncode = res.returncode
     except subprocess.TimeoutExpired:
         out, timed_out = "", True
-    verdict = kernel_verdict(out, timed_out)
+    verdict = kernel_verdict(out, timed_out, returncode)
     what = KERNEL_WHAT
     if verdict == "unmeasured":
         UNMEASURED_KERNEL.append(what)
@@ -143,7 +145,7 @@ def kernel():
             print("      " + l[:400])
     check(verdict == "pass", what)
     if verdict != "pass":
-        print("      (no passing tidal lock case in the C# SelfTest output; tail: %r)" % out.strip()[-400:])
+        print("      (C# SelfTest did not pass; child exit %s; tail: %r)" % (returncode, out.strip()[-400:]))
 
 
 LOCKED_OK = ("[RM CreatureBehaviors] planet lock at load: saved=TidallyLocked preset=(none) backend=Worldbuilder "
@@ -400,7 +402,7 @@ def _routed(source, stub):
     return ns, shown.getvalue(), rc
 
 
-def _route_problems(source, stdout, stderr, cap, want):
+def _route_problems(source, stdout, stderr, cap, want, returncode=0):
     """Why the copy from `source` routed this stubbed C# run wrongly; empty when it answered `want`."""
     calls = []
 
@@ -408,7 +410,7 @@ def _route_problems(source, stdout, stderr, cap, want):
         calls.append((cmd, kw))
         if cap:
             raise subprocess.TimeoutExpired(cmd, kw.get("timeout"))
-        return types.SimpleNamespace(stdout=stdout, stderr=stderr, returncode=0)
+        return types.SimpleNamespace(stdout=stdout, stderr=stderr, returncode=returncode)
 
     try:
         ns, shown, rc = _routed(source, stub)
@@ -459,6 +461,9 @@ def kernel_routing():
         ("the case is gone", "Build succeeded.\nPASS  other case\n", "", False, "fail"))
     source = read(os.path.abspath(__file__))
     before = len(FAILS)
+    problems = _route_problems(source, ok, "Unhandled exception. Boom\n", False, "fail", returncode=1)
+    check(not problems, "kernel routing fail: child crashed after PASS%s" %
+          (" -> " + "; ".join(problems) if problems else ""))
 
     def wrong(text):
         return [name for name, out, err, cap, want in routes if _route_problems(text, out, err, cap, want)]
