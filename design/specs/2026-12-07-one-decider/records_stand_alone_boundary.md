@@ -84,13 +84,6 @@ None. Writer checks run at the writer and return repairs; readers never refuse a
   `job_result.read_for_end`, `handoff_record.write`, `handoff_record.read_events`, `handoff_record.inbox`,
   `detached_helper.write_end_record`, `whole_jobs.record_end`, `left_open_continue.end_facts`, `cli.cmd_wait`) never
   refuse a record for a language fault or legacy `COULD NOT LOOK`; language faults are noted without blocking work.
-- **work_desktop_receipt_not_read_names_plain_git_cause.** `gemini_lane.desktop_read` reports an unpublished receipt
-  (`fatal: path '...' does not exist in 'origin/main'`) or failed `git fetch` as `NOT READ: <plain cause>` with plain
-  git/repository wording (no `COULD NOT LOOK` and no `fatal: path`), passing `check_status_line`.
 - **end_records_stand_alone_without_pronoun_or_could_not_look.** `detached_helper.end_raw` writes `run last words`
   (no bare pronoun `its`) and `NOT READ: <plain cause>` for missing ticket/closer/final-message readings;
   `whole_jobs.record_end` writes `NOT READ: <plain cause>` for unmeasured outcome checks; both pass `check_end_record`.
-- **done_md_prompts_and_writer_check_enforce_template.** `whole_jobs.job_prompt` and
-  `gemini_worker.build_whole_job_prompt` tell Gemini jobs to write `DONE.md` in `result_template.md` form and run
-  `job_result.py check` before ending, and `job_result.py check` enforces fixed lists, `NOT READ: <plain cause>`, and
-  binding language on `DONE.md`.

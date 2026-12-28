@@ -90,27 +90,6 @@ def t_run_suite():
         runner.northstar_for, runner.visual_floor, runner._default_anchor = real
 
 
-def t_sweep_never_sends_a_refused_full():
-    import testq as T
-    sent = []
-    real = (T.held_fill, T.preview, T.retest_stop, T.records, T.cmd_submit, T.subprocess.run, T.ensure_dirs)
-    T.held_fill = lambda mod: ""
-    T.preview = lambda mod, sel: {"refusal": None, "rows": None, "drivers": [], "chains": ["c0", "c1"],
-                                  "driver_chains": {}, "floor_uncovered": ["b"]}
-    T.retest_stop = lambda mod: set()
-    T.records = lambda st: []
-    T.cmd_submit = lambda sub: sent.append(sub) or 0
-    T.ensure_dirs = lambda: None
-    T.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, "abc1234\n", "")
-    try:
-        rc = T.cmd_sweep(argparse.Namespace(mod="Demo", by="t", for_item=None, priority=None))
-    finally:
-        (T.held_fill, T.preview, T.retest_stop, T.records, T.cmd_submit, T.subprocess.run, T.ensure_dirs) = real
-    ok(rc == 0 and len(sent) == 1 and not sent[0].full and sent[0].chains == "c0,c1",
-       "the sweep of a mod with an uncovered line queues its chains, not a full run the worker refuses",
-       [(s.full, s.chains) for s in sent])
-
-
 def t_live_flowworks_preview():
     """The real input: a targeted FlowWorks preview on the repo as it stands (red on 03fb15bf28: REFUSED)."""
     cli = os.path.join(HERE, "cli.py")
@@ -121,7 +100,7 @@ def t_live_flowworks_preview():
 
 
 def main():
-    for t in (t_refusal, t_run_suite, t_sweep_never_sends_a_refused_full, t_live_flowworks_preview):
+    for t in (t_refusal, t_run_suite, t_live_flowworks_preview):
         t()
     print("selftest_floor_targeted: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0

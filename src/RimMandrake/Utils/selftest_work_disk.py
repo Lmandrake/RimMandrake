@@ -19,8 +19,6 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
 import work_disk as WD          # noqa: E402
 import scratch_clone as SC      # noqa: E402
 import detached_helper as DH    # noqa: E402
-import list_dispatch as LD      # noqa: E402
-import work_router as WR        # noqa: E402
 
 FAILS = []
 ENV_KEYS = ("RM_BIG_ROOT", "RM_BIG_KINDS", "RM_DETACHED_POOL", "RM_POOL_ROOT", "RM_SCRATCH_ROOT", "RM_POOL_FLOOR_GB",
@@ -191,27 +189,6 @@ def t_a_run_owns_its_clone_in_either_root(fx):
           w + "the return evicts through the one store, in the clone's own root (%s)" % seen)
 
 
-def t_the_refusal_names_the_disk(fx):
-    w = "the-refusal-names-the-disk: "
-    host = {"live_account": "lukas", "load_open": True, "gate": True, "free_slots": 0, "slots_stale": False,
-            "pool_wait": "SteveDesktop, read now: disk floor: 3.2 GB free on the filesystem for /x"}
-    quota = {"left": 50, "line": 10, "session": {}}
-    said = WR._claude_wait_reason("SteveDesktop", host, quota, {}, None) or ""
-    check("disk floor" in said and "no free Claude slots" not in said, w + "the wait text is the disk floor (%s)" % said)
-    host2 = dict(host, free_slots=2, pool_wait=None, pool_more_mod=0,
-                 pool_why_mod="SteveDesktop, read now: disk floor: 3 GB free on the filesystem for /home/mandrake/rm/runs/clones")
-    said = WR._claude_wait_reason("SteveDesktop", host2, quota, {"mod": "Pyrelands"}, None) or ""
-    check("disk floor" in said and "/home/mandrake/rm" in said, w + "a mod run waits on the fast disk's floor (%s)" % said[:70])
-    check(WR._claude_wait_reason("SteveDesktop", host2, quota, {}, None) is None, w + "a helper still starts then")
-    probe = {"refusal": None, "margin_bytes": int(40e9), "refusal_mod": "disk floor: 3 GB free on the filesystem for /f",
-             "margin_bytes_mod": -1, "timer": {"new_clone_gb": 2.0}}
-    fake = lambda argv, **kw: types.SimpleNamespace(returncode=0, stdout=json.dumps(probe), stderr="")  # noqa: E731
-    pr = LD.pool_room("SteveDesktop", runner=fake)
-    v = pr.value if pr.ok else {}
-    check(v.get("more") == 21 and v.get("more_mod") == 0 and "disk floor" in (v.get("why_mod") or ""),
-          w + "the host probe reads the helper disk and the mod disk apart (%s)" % v)
-
-
 def t_a_scratch_clone_is_returned_from_either_root(fx):
     w = "a-scratch-clone-is-returned-from-either-root: "
     check(WD.scratch_roots() == [fx.F / "scratch", fx.B / "scratch"], w + "both scratch folders are scratch roots")
@@ -226,37 +203,6 @@ def t_a_scratch_clone_is_returned_from_either_root(fx):
     r = J.return_clone(str(c), job, item="ITEM")
     check("outside the job's scratch clones" not in str(r.get("reason", "")),
           w + "a Codex job clone in the big scratch root passes the return's place guard (%s)" % str(r)[:120])
-    import clone_park
-    import outside_reviewer_keeper as ORK
-    import run_store as R
-    rev_big = fx.B / "scratch" / "BENCH" / "gemini-outside-reviewer-1"
-    rev_fast = fx.F / "scratch" / "BENCH" / "gemini-outside-reviewer-2"
-    rev_out = fx.B / "elsewhere" / "gemini-outside-reviewer-3"
-    for p in (rev_big, rev_fast, rev_out):
-        (p / ".git").mkdir(parents=True)
-    removed = []
-
-    class FakeEffects:
-        def __init__(self, rules, store):
-            pass
-
-        def bundle_clone(self, unit, path, upstream="origin/main"):
-            return None
-
-    saved = R.Effects, R.Store, clone_park.remove_tree
-    R.Effects, R.Store, clone_park.remove_tree = FakeEffects, (lambda: None), (lambda p: removed.append(p) or None)
-    try:
-        rb = ORK._default_return_clone(str(rev_big), "unit-big")
-        rf = ORK._default_return_clone(str(rev_fast), "unit-fast")
-        ro = ORK._default_return_clone(str(rev_out), "unit-out")
-    finally:
-        R.Effects, R.Store, clone_park.remove_tree = saved
-    check(rb.get("status") == "freed" and str(rev_big.resolve()) in removed,
-          w + "outside_reviewer_keeper accepts a scratch clone in the big root (%s)" % rb)
-    check(rf.get("status") == "freed" and str(rev_fast.resolve()) in removed,
-          w + "outside_reviewer_keeper accepts a scratch clone in the fast root (%s)" % rf)
-    check(ro.get("status") == "kept" and "outside scratch clones" in str(ro.get("reason", "")),
-          w + "outside_reviewer_keeper still refuses a clone outside both scratch roots (%s)" % ro)
 
 
 def t_a_check_writes_its_temp_files_on_the_fast_disk(fx):
@@ -274,7 +220,7 @@ def main():
     tests = (t_a_kind_on_the_big_list_goes_to_the_big_root, t_no_big_root_changes_nothing, t_an_unknown_kind_is_refused,
              t_the_floor_reads_the_disk_the_clone_goes_to, t_the_floor_reserves_the_largest_clone,
              t_the_count_cap_counts_both_roots,
-             t_a_clone_is_found_in_either_root, t_a_run_owns_its_clone_in_either_root, t_the_refusal_names_the_disk,
+             t_a_clone_is_found_in_either_root, t_a_run_owns_its_clone_in_either_root,
              t_a_check_writes_its_temp_files_on_the_fast_disk, t_a_scratch_clone_is_returned_from_either_root)
     for t in tests:
         with tempfile.TemporaryDirectory(prefix="selftest_work_disk_") as td:

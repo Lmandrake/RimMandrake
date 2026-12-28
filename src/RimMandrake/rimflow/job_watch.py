@@ -670,13 +670,16 @@ def real_fx(runner=subprocess.run, act=True):
     def hands(now):
         done = {r["unit"] for r in read_rows(os.path.join(ROOT, "hand_starts.jsonl"))}
         out = []
-        for r in read_rows(os.path.join(DATA, "dispatcher", "route_journal.jsonl")):
-            if r.get("launch_source") == "detached_helper" and r["kind"] in ("direct", "hand_launch") and r.get("unit") not in done \
-                    and r.get("started_at") and 0 <= now - epoch(r["started_at"]) < 3 * 86400:
-                got = runner(["grep", "-rhF", '"id":"%s"' % r["job"], os.path.join(REPO, "infrastructure/state/ledger/events")],
-                             capture_output=True, text=True, timeout=SSH_S)
-                times = [epoch(json.loads(ln)["ts"]) for ln in got.stdout.splitlines()]
-                out.append(hand_row(r, min(times, default=None)))
+        import detached_helper as DH
+        for rec in DH.all_records():
+            if rec.get("by_program") or rec.get("unit") in done or not 0 <= now - float(rec.get("at") or 0) < 3 * 86400:
+                continue
+            r = {"job": rec["item"], "unit": rec["unit"], "machine": rec.get("host") or "Archmagi",
+                 "started_at": dt.datetime.fromtimestamp(rec["at"], dt.timezone.utc).isoformat()}
+            got = runner(["grep", "-rhF", '"id":"%s"' % r["job"], os.path.join(REPO, "infrastructure/state/ledger/events")],
+                         capture_output=True, text=True, timeout=SSH_S)
+            times = [epoch(json.loads(ln)["ts"]) for ln in got.stdout.splitlines()]
+            out.append(hand_row(r, min(times, default=None)))
         return out
 
     def tell(text, now):

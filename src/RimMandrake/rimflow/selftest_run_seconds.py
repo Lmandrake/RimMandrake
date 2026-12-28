@@ -34,6 +34,7 @@ class RunSecondsTest(unittest.TestCase):
         contexts.enter_context(patch.object(DH, "stop_scope", return_value="scope stopped"))
         contexts.enter_context(patch.object(DH, "filing_refusal_lines", return_value=[]))
         contexts.enter_context(patch("run_alive.run_line", return_value=""))
+        contexts.enter_context(patch.object(DH, "wake_conductor", return_value="wake: none in this test"))
         self.log = folder / "conductor.md"
         clone = folder / "gone-clone"
         projects = Path(DH.project_dir(clone, config / "projects"))
@@ -43,8 +44,7 @@ class RunSecondsTest(unittest.TestCase):
         self.out = folder / "result.json"
         self.out.write_text(json.dumps({"session_id": SESSION, "result": "Finished"}), encoding="utf-8")
         self.record = {"unit": UNIT, "status": "running", "at": START, "seat": "BENCH", "item": "RUN_SECONDS",
-                       "clone": str(clone), "model": "sonnet", "out": str(self.out), "err": str(folder / "err"),
-                       "next_act_owner": "quiet_scan"}
+                       "clone": str(clone), "model": "sonnet", "out": str(self.out), "err": str(folder / "err")}
 
     def finish(self, now=END, env=SUCCESS):
         def unexpected_command(*args, **kwargs):

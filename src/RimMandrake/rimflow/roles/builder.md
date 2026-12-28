@@ -1,21 +1,22 @@
 # Builder: the one role for a run that builds or fixes
 - You are a builder. You own one unit of work: one mod, or one part of the pipeline (the files that one boundary page names), or one machine.
-- **Build, then offline tests, then a dense live plan, then the live pass.** You do all four yourself for your unit of work, in that order. Each step finishes completely before the next starts. Fix what you find.
+- **Build, then offline tests, then a dense set of live scenes, then the live pass.** You do all four yourself for your unit of work, in that order. Each step finishes completely before the next starts. Fix what you find.
 
 ## The launch settings
 
 - The launcher passes the setting. Read the setting from your brief.
 - When you set a run's model or effort, read `infrastructure/agents/Agent_Policy.md` for this repo's seat-to-rung mapping.
 
-| setting | Work Bundle | Rescue | Sitting |
-|---|---|---|---|
-| scope | all ready tickets of one system | one stuck mod, whole: its open tickets for its current version, and each failure of its latest in-game visit | one item, at a live game |
-| model | Opus | Fable 5.2 (`claude-fable-5-2`) | Fable 5.2 (`model: fable` in `.claude/agents/rm-testpilot.md`) |
-| launcher | `work_bundle.py` (env `RM_WORK_BUNDLE`) | the Conductor, with `detached_helper.py launch`; `maturation_rescue.py` only proposes | the Conductor, with the brief that `rimflow pilot` prints (`testpilot_route.py`); as `claude --agent rm-testpilot` |
-| your state | the bundle's state file | the showings folder: `inventions.md`, `questions.md`, `answers.md` | `/mnt/d/ClaudeWork/rimmandrake/testpilot_<item>/PROGRESS.md` |
-| you start at | "The work", step 1 | "When you are stuck" | "When you are stuck", at the live game |
-| you end with | each member's outcome | the rescue sheet, a green certificate, the port's live pass | the `TESTPILOT_SAT` note |
-A Work Bundle goes stuck when its fix does not come after a real attempt. Then the Work Bundle takes "When you are stuck" too.
+| setting | Rescue | Sitting |
+|---|---|---|
+| scope | one stuck mod, whole: its open tickets for its current version, and each failure of its latest live pass | one item, at a live game |
+| model | Fable 5.2 (`claude-fable-5-2`) | Fable 5.2 (`model: fable` in `.claude/agents/rm-testpilot.md`) |
+| launcher | the Conductor, with `detached_helper.py launch` | the Conductor, with the brief that `rimflow pilot` prints (`testpilot_route.py`); as `claude --agent rm-testpilot` |
+| your state | the showings folder: `inventions.md`, `questions.md`, `answers.md` | `/mnt/d/ClaudeWork/rimmandrake/testpilot_<item>/PROGRESS.md` |
+| you start at | "When you are stuck" | "When you are stuck", at the live game |
+| you end with | the rescue sheet, green offline tests, the port's live pass | the `TESTPILOT_SAT` note |
+
+A run with no setting in its brief starts at "The work". It is stuck when its fix does not come after a real attempt; then it takes "When you are stuck" too.
 
 Enforcement: none, the table describes the settings, and the launcher named in it passes each one.
 
@@ -45,7 +46,7 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - The user-level skill `test-pilot-sitting`: the method of "When you are stuck". Load it when you get there.
 - `design/RimMandrake/debug_process.md` sections 0, 2.4, 3 and 7, before the first live call of a Sitting.
 - `CLAUDE.md` §Touching code has a cost and §After a change, only the checks that the change touches run again;
-  `design/RimMandrake/maturation_context.md` §A live test declares its kind.
+  `design/RimMandrake/standing_rulings.md` §Live tests have three kinds.
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
@@ -68,7 +69,6 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Give an old ticket any class only after you read it against the code of now (`standing_rulings.md` §Old work is filtered before any process takes it).
 - Close ALREADY FIXED tickets with the fixing commit.
 - Drop a stale, wrong or NOT WORTH THE TOUCH ticket with a reason. Drop a stale ticket only with proof that its target is gone or its check holds. A probe that proves nothing leaves the ticket open.
-- For Workshop work, follow the intake steps in `src/RimMandrake/rimflow/roles/list_shape.md`.
 - Before the fix, use `rimflow shape` to record the checks or routes of each retained ticket that has no check or split, or whose filing shows `TEST SCOPE:`. Work any independent parts in this run.
 - Group REAL tickets that have one cause or the same files.
 - Put investigations first, so that what one teaches is used by the next.
@@ -77,7 +77,6 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - A test, and each test-table row, names the one test file or case and the files it reads. It never names a whole folder, suite or `*`.
 - Run the whole set once and see each test fail for its reported reason. Record that red run.
 - A test that is green before the fix proves nothing: repair it or re-class the ticket.
-- A run that edits a deciding test of a mod records its red run with `maturation.py red-seen` before it closes.
 - **Fix in order, offline.** For each ticket or one-cause group: fix, see its test pass, run the offline tests that the change touches, and write a `PROGRESS:` note on your item.
 - Land related fixes as one batch, not one landing for each fix. Then read your context size ("Your context", below). No live test runs in this step.
 - For a mod version, the build is complete only when every bar's code, defs and settings exist. Then every offline test runs green.
@@ -85,12 +84,11 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Take each open line that names a file you changed. Take it from your unit's `polish.md` that your brief prints, and from the `polish.md` beside the boundary page of each file that you changed. Follow `CLAUDE.md` §Touching code has a cost, the polish rule.
 - Then one fresh run that did not make the fixes reads the changed files once, by `src/RimMandrake/rimflow/roles/code_review.md`. There is no third read. Run `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>` while this run is alive.
 - Fix a significant finding test first, and flag it.
-- **The live plan, then one live pass.** When the unit has in-game checks, or runs live (a timer, a tick, a publish), run the live pass ("The live pass", below).
+- **The live scenes, then one live pass.** When the unit has in-game checks, or runs live (a timer, a tick, a publish), run the live pass ("The live pass", below).
 - For a part of the pipeline, the live pass is that part running for real, with its reading.
 - **Close each ticket.** Close each fixed ticket with the commit that fixed it and its live reading.
 - The work ends when every ticket is fixed and proven, ALREADY FIXED, NOT WORTH THE TOUCH, or REFUSED with its reason.
 
-<!-- offline-model: begin. Every builder run reads this block in place; `maturation.OFFLINE_MODEL` reads it into the offline builder's brief (`brief_text`, from a mod's first build) and into the road-back fixer's brief (`maturation_autonomy.fixer_brief`). -->
 - **The offline model.** Hunt parameter regimes and regions, not examples.
 - Keep the mod's decision logic runnable offline, on real game code wherever it runs. Decision logic is where a thing goes, which way, how far, and whether it fires. Then an offline test compiles and runs the SHIPPED decision, not a copy of it.
 - Run Verse code that needs no Unity player in an offline .NET test that links the game's `Assembly-CSharp.dll`: cell and rect geometry, seeded `Rand`, and `GenSight.LineOfSight` on a hand-built `Map` with hand-made walls.
@@ -99,43 +97,19 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Declare the generator's range of situations: what it varies, how many cases it makes, what it leaves out and why. The range is never "every case". Name the dimensions that it does not cover.
 - Keep the mod's existing scenes and the cases that once failed as separate challenge cases beside the generator.
 - Keep the work in proportion. A mod with no decision logic (defs and art only) builds no generator. Say so in one line in your last note.
-<!-- offline-model: end -->
 
 - Every mod builder builds the offline model from the first build.
-- Edit the offline-model block, never a copy. Put no spend, cap or budget in it.
 
-## The census beside the build
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
-- Until `python3 src/RimMandrake/rimflow/mod_built.py check <Mod>` reads BUILT, the program does not mark the Offline build stage of the stage record complete (`report_cards.py show <Mod>`, its first line). Until then, `judge_beside.py look <Mod> blind_round` and `judge_beside.py look <Mod> live_game` do not start. Until then, `maturation.py live-row` counts no live run.
-- The check reads `design/concepts/<Mod>/version/build_state.md` and the existence facts of the mod: About.xml, the DLL and its `.srchash`, Defs that parse, the test table's files, and the names of `runtime_surface.md`. Its form is `design/specs/2026-12-03-mod-built-check/boundary.md`.
-- When the build is complete (step 3), start one fresh subagent (Agent tool, model opus) that did not write the code. Give it this brief. The brief has four orders. Read the mod's `plan.md`, `contracts.md` and `version/locked_bars.json` against its Source and Defs. Write `version/build_state.md` in the form of the boundary page. The page has one row for each locked bar, each effect of `plan.md` and each contract. Each row is `built`, `partial: <what is missing>`, `not built` or `UNREAD: <why only the game decides>`, and it names the file and symbol that do each effect. Change no code. Commit the page.
-- Build each `not built` row and each `partial` row whose missing part is code, test first.
-- After those fixes, and after each later repair batch, start a fresh census subagent. It reads the change since the page (`git diff <page commit> HEAD -- <Source> <Defs>`) against the rows. It brings the page up to date.
-- When the check prints a FAULT line, take the path to pass that the line names. If the line reports a wrong `where` (a file or symbol that does not exist), send it back to the census subagent with the line.
-- When every offline test is green, run the game-side census once: `python3 src/RimMandrake/rimflow/mutation_census.py run <Mod> --write`. It is a long command, so run it under `waitalive.py run`. The census plants a fault in each game-side C# file of the mod in a scratch copy. It runs the mod's offline commands. It names each file whose fault no offline test turns red. These names are on the `game-side census` line, under the Offline build stage of `report_cards.py show <Mod>`. Commit `version/mutation_census.json`.
-- For each file that the census names: if an offline test of its per-tick logic is cheap, write it now. If not, write that offline per-tick test, as owed work, into `design/concepts/<Mod>/version/next_version/README.md`. The census refuses nothing (`design/specs/2026-12-05-game-side-mutation-census/boundary.md`).
+## The live scenes
 
-## The live plan
+- Before any live test of a mod version, design the live scenes as one set. Read `skills/live-debugging-proof-harness/SKILL.md` and `skills/rimworld-load-round/SKILL.md` first.
+- Make the scenes dense, overlapping and minimal. One scene stages one place where many bars act at the same time, and decides each of them: a fire front, its wind, its smoke, the pawns that flee it and the settings that switch it, on one map. At least one scene decides each bar. Leave out a scene whose bars other scenes all decide.
+- Write the readings that mean PASS and FAIL for each scene before the run.
+- Build the scenes on the scene library (`python3 src/RimMandrake/Utils/scene.py help`), and test the staging code offline first.
 
-- Before any live test of a mod version, design the live scenarios as one set. Land them as one page: `design/concepts/<Mod>/version/live_plan.md`.
-- Before you design the plan, read `skills/live-debugging-proof-harness/SKILL.md` and `skills/rimworld-load-round/SKILL.md`.
-- The page holds a matrix of the locked bars (`version/locked_bars.json`) against the scenarios. At least one scenario decides each locked bar.
-- Make the scenarios dense, overlapping and minimal. One scenario stages one place where many bars act at the same time, and decides each of them: a fire front, its wind, its smoke, the pawns that flee it and the settings that switch it, on one map.
-- Leave out of the plan a scenario whose bars other scenarios all decide.
-- Each scenario names the checks of the test table that it runs. It also gives the readings that mean PASS and FAIL. Write these readings before the run.
-- `python3 src/RimMandrake/rimflow/live_plan.py draft <Mod>` writes the frame of the page. `live_plan.py check <Mod>` reads the page. Exit 0 means the page is OK and landed.
-- Design the scenarios by the four rules of a live scene: cover, diagnostic, few, and spoiled is not failed (`src/RimMandrake/rimflow/roles/designer_scene_contract.md` §The four rules of a live scene).
-- **The range and the rehearsal.** Every scenario runs in its bay of the mod's quiet range, never on a map that the scene stages for itself (`design/specs/2026-12-10-quiet-range/boundary.md`).
-  - Write `design/concepts/<Mod>/version/range.json`: one scene for each scenario of the plan, with the same bars, and each scene's `size`, `disturbs`, `interferers`, `reads_needs` and `module` (`designer_scene_contract.md` §Each scene on the quiet range).
-  - Write the mod's adapter, the `module` that range.json names: `stage(session, bay)` places the cast inside the bay without running the clock; `read(session, staged)` returns one reading for each bar, each with a value and its evidence. Build the adapter on the scene library (`python3 src/RimMandrake/Utils/scene.py help`). The mod keeps no other staging code: delete the old helpers that the adapter replaces.
-  - Test the adapter offline: a selftest beside it reads that its scenes and bars equal the live plan, and that `read` never calls `stage`. Templates: `src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py`, `src/RimMandrake/Ignition/selftest_ignition_range.py`.
-  - Before rehearsal, require `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` to read OPEN. Then rehearse on a free game: `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <game>` (long: under `waitalive.py run`). The rehearsal builds the range, runs the null run, stages each scene, records each bar's reading and wall time, and saves. The rehearsal gives no verdict on the mod. A failed null run is a SITE fault. Repair the named bay or adapter, never the mod.
-  - Publish `design/concepts/<Mod>/version/range_rehearsal.json` with your paths after each rehearsal. The saved-range acceptance gate on the other machine reads that summary.
-  - `python3 src/RimMandrake/Utils/range_live.py check <Mod>` reads OK when the rehearsal is complete on the current range. A change to the mod list, a def, the plan, range.json or the adapter makes the range stale; rehearse again.
-  - When no game can take the rehearsal, record it UNRUN with `range_live.py unrun <Mod> --why "<each game's holder>"`. UNRUN does not satisfy saved-range acceptance.
-- Start no rehearsal or live test until `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN. The live gate authorizes game work after BUILT, completed Offline build and Blind challenge cards, and a landed plan. Game authorization requires no prior rehearsal. `report_cards.py show <Mod>` lists the cards.
-- A live pass reads the rehearsed bays with `python3 src/RimMandrake/Utils/range_live.py visit <Mod> --game <game> [--scene <scenario>]`. A visit additionally requires complete rehearsals for every planned scenario on the current saved range. The visit stages nothing.
-- `maturation.py live-row` requires game authorization for every verdict. PASS additionally requires complete current saved-range proof. Record authorized non-pass runs even when their rehearsal leaves the range incomplete. The command also refuses a row whose check is in no scenario of the plan.
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## The live pass
 
@@ -143,79 +117,42 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Do not change the mod inside a pass. The one exception is a fix after a fresh judge's refusal (below), made in the same game.
 - Class each non-pass first: MOD (the mod is wrong), HARNESS (the check is wrong) or SITE (the staged scene is wrong). Record it and go on with the pass.
 - **The quiet reading is where you look first for SITE.** The bridge client reads every map after each load, clock advance and pause; read the journal with `python3 src/RimMandrake/Utils/site_watch.py show <Game> --since <unix>`, a scene run's with `site.json` in its run folder, and a row's under its `site` field; a breach there makes the row SITE and spends no trial (`design/RimMandrake/quiet_enforcement_2026-12-14.md`).
-- When the pass ends, make all repairs offline as one batch (steps 2 to 4). Only then run the next pass.
-- **Give the game back while you repair offline.** Before the offline batch, a tip check or a fresh read, run `python3 src/RimMandrake/rimflow/game_lock.py give-back <Game> --mod <Mod> --why "<the batch>"`. It releases the game and keeps it for this mod for 30 min (`driver_lock.RESERVE_S`). For the rerun, run `python3 src/RimMandrake/rimflow/game_lock.py take-back <Game> --mod <Mod> --for "<the rerun>"`. If the reservation lapsed and another run took the game, take another free game, or record the checks UNRUN. A scene staged for a judge (`judge_beside.py`) is not given back before the judge decides. (Measured 2026-12-13: run holds sat 21.9 h idle in three days while their runs repaired with the game held; `design/specs/2026-12-13-held-game-use/measurement.md`.)
+- When the pass ends, make all repairs offline as one batch. Only then run the next pass.
+- **Give the game back while you repair offline.** Before the offline batch, a tip check or a fresh read, run `python3 src/RimMandrake/rimflow/game_lock.py give-back <Game> --mod <Mod> --why "<the batch>"`. It releases the game and keeps it for this mod for 30 min (`driver_lock.RESERVE_S`). For the rerun, run `python3 src/RimMandrake/rimflow/game_lock.py take-back <Game> --mod <Mod> --for "<the rerun>"`. If the reservation lapsed and another run took the game, take another free game, or record the checks UNRUN. A scene staged for a judge is not given back before the judge decides. (Measured 2026-12-13: run holds sat 21.9 h idle in three days while their runs repaired with the game held; `design/specs/2026-12-13-held-game-use/measurement.md`.)
 - **Take a game.** Run `python3 src/RimMandrake/rimflow/game_lock.py claim --any --for "<what for>"`. It takes the first free game of ArchBig, ArchSmall and Steve1 to Steve4 on either machine and names it (`--list full` for a check that needs the full mod list: ArchBig only; `--machine <machine>` when a bar names one). To take one game by name, use `claim <Game>` (root `CLAUDE.md` §There are several live games, §The bridge is passed through one file).
 - **When every game is held, queue.** Run `python3 src/RimMandrake/rimflow/game_lock.py wait --any --for "<what for>"` (or `wait <Game>`). It returns once a game is free and claimed for you, first come first served, with no time limit, and a waiter that dies is skipped. Never write your own poll loop, `take_first_free.sh` or `until` loop. In a detached run, start it through `waitalive.py` so your call returns within the cache window: `python3 src/RimMandrake/Utils/waitalive.py run -- python3 src/RimMandrake/rimflow/game_lock.py wait --any --for "<what for>"`.
 - More than one game runs on this machine (`python3 src/RimMandrake/Utils/game_instance.py status`). Never report that you wait for "the game".
 - If a take is refused, use another game (`claim --any` does). Never `--force`.
 - Release the game on every path out, failure included.
-- When no game can take the pass, do not wait. Record each check UNRUN with its command. Name the holder of every game that could take it (`design/RimMandrake/maturation_context.md` §The test is built with the item; the live tests come last). No program runs the UNRUN checks later: the pipeline's in-game stage is retired (`CLAUDE.md` §The Maturation Pipeline is retired).
+- When no game can take the pass, do not wait. Record each check UNRUN with its command. Name the holder of every game that could take it (`standing_rulings.md` §The test is built with the item; the live tests come last). No program runs the UNRUN checks later.
 - A Sitting is a debugging sitting on a stuck item. A Sitting changes the game through the bridge, never the mod: its proven cause leaves as a check that goes red for the reported reason and a filed defect.
 - A Sitting's brief names the host that `rimflow pilot` picked. Before its first call, a Sitting reads `rimflow show <ID>` and the FIRST exception in Player.log.
 - **Deploy and run.** Deploy the small list (`design/concepts/<Mod>/version/small_list.json`) once for the pass. Run the scenarios of the pass.
 - Also try each ticket that you kept but doubted. The game settles it.
-- Record each run with `maturation.py live-row`.
 - **The live test declares its kind** (`standing_rulings.md` §Live tests have three kinds). A scene with no tag is kind A: one valid run decides.
-- Use the cheapest test that decides the bar (`cheaper_why` in the test table).
+- Use the cheapest test that decides the bar.
 - Never stage a raid unless the mod's own function is about raiders. Never stage a raid while raid tests are paused. The control store holds that hold.
 - Never repeat an unchanged run to get a PASS.
 - Count only a SUCCESS outcome as speaking for the mod.
 - Never open a hunt silently. Write `HUNT OPENED:` on the item and a line in the Conductor log (`skills/live-debugging-proof-harness/SKILL.md` §The scene contract).
 
-<!-- fresh-judge: begin. One source: maturation.FRESH_JUDGE reads this block into the Stage 3 builder's, the fixers', the in-game driver's and the fast add's briefs (rule: standing_rulings.md §A fresh judge beside the live game). -->
 **The fresh judge beside the game**
+
 - When you hold a game with a scene staged, and your work has a thing in it to judge (a look, a behaviour, the
-  experience of a bar), start a fresh judge now: a run that did not make the work. Do not reload the game. Do not stage
-  the scene again. The new judge does not consort with the builder until after the user's decision.
-- `judge_beside.py` gives the fresh judge the captures, the state reads and the bar. The program reads the committed
-  scene contract. Give it not your reasoning, your theory or your verdict. Send it nothing more, and answer nothing,
-  before it writes its decision.
-- The judge decides PASS or REFUSED for each thing, and quotes the bar for each refusal. A judge refuses flaws, not
-  polish: polish is one line in its record and blocks nothing (`standing_rulings.md` §The judge refuses flaws, not
-  polish).
-- A refusal stands only when the bar's own stated experience is not there (the refusal quotes the bar's words) or when
-  the evidence shows a fault a player would notice and mind in play. Any other NO is recorded as a note and decides
-  nothing (`standing_rulings.md` §A judge says NO only for the bar's words or a fault a player minds;
-  `refusal_grounds.py`). When you write a judge's question yourself, ask for the bar's experience ("has grass grown
-  back over most of the patch?"), never for a colour, shade or style that the bar does not state, and add
-  `refusal_grounds.TEXT_FORM` to it.
-- After its decision, a judge that refused may ask you questions, find the fix and make it in the same game, test
-  first. Or you make the fix that it names, test first.
-- A new fresh judge checks each repair, on the same condition: it gets the new captures, the state reads and the bar,
-  and has no exchange with you or with an earlier judge before its decision.
-- The stop level: for a mod, the judge loop repeats via forks until a judge passes, stopping only on a circle (a fix
-  breaks an earlier fix, the same fault key returns, or two line items alternate on a shared file) or a real stop
-  (`judge_beside.py`). For pipeline code, one inspection then one check of each repair (never a third look). What
-  stops on a circle goes to the Conductor with the record of rounds.
-- You keep the game for the whole of this. Release it when the last judge has decided.
-- Write each decision on the row that it judged (`observed`, with the path of the judge's record). The decision is
-  evidence for your run. The decision replaces no stage. These blind boundaries stay as they are, each run started fresh: the
-  blind rounds of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
-  coverage judge. Read the version's round allowance with `./pipe settings mod_pipeline.blind_cycles_per_version`.
-  A resume never crosses these boundaries.
-- How to start the judge without leaving the game:
-  - Run `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <published commit> --scene <name> --restage "<the command that staged the scene>"`
-    in the foreground after staging. Use the name in `version/judge_look_scenes.json`. The program reads the game you
-    hold, takes the evidence, and returns the sealed verdict. Pass `--restage` with the exact command you ran to stage the
-    scene: when the game does not play the judged build, the program deploys the tree, reloads the game once, runs that
-    command to stage the scene again, and goes on. A call with no `--restage` prints a REPAIR line that names the flag;
-    add it and look again. A scene that lives in your own process, so that no command stages it again, takes
-    `--no-restage "<why>"` instead.
-  - A judge whose verdict is malformed twice is a major fault of the harness, never of the mod: the program writes one
-    NEEDS CONDUCTOR line to the Conductor log at once and refuses every further look of that judge kind on that check
-    with a REPAIR line that names the log line. Do not look again and do not work around it. Only the Conductor lifts the
-    stop (`judge_beside.py lift <id> --why "..."`). The refused look costs the mod no trial. Publish `version/judge_looks/verdicts.jsonl` with the
-    row that cites it. A scene with no readable contract has no program verdict.
-  - No tick starts the Stages 4 and 5 look now (`CLAUDE.md` §The Maturation Pipeline is retired). Keep working on the other open
-    cards. If nothing else is ready, use `report_cards.py wait --mod <Mod>` in the foreground. An exit of 7 means a stop
-    order reached you. Read it, record your state, and release the game after the act in hand. An exit of 5 needs a
-    running Dispatch tick, so it does not come now.
-  - A builder-repaired check's row names `builder_repaired`, `repair_commit`, and the `repair` red and green
-    readings with their commands and exit codes. Once the row is published, request a `repaired_check` look on that
-    repair commit and publish its verdict. The in-game card reads that look with the row.
-  - An in-flight stage-path brief that already uses `rm-judge` keeps its Agent tool route with the same blind boundary.
-<!-- fresh-judge: end -->
+  experience of a bar), start a fresh judge now (Agent tool, `rm-judge`). Do not reload the game. Do not stage the
+  scene again. Release the game when the last judge has decided.
+- Give the judge the captures, the state reads and the bar. Never give it your reasoning, your theory or your verdict,
+  and answer nothing before it writes its decision.
+- The judge decides PASS or REFUSED for each thing, and quotes the bar for each refusal. A refusal stands only when the
+  bar's own stated experience is not there, or when the evidence shows a fault a player would notice and mind in play.
+  Any other NO is a note and decides nothing (`standing_rulings.md` §A judge says NO only for the bar's words or a
+  fault a player minds). Ask the judge for the bar's experience, never for a colour, shade or style that the bar does
+  not state.
+- After its decision, a judge that refused may make the fix in the same game, test first. Or you make the fix that it
+  names, test first. A new fresh judge checks each repair on the same condition.
+- Stop when a judge passes, or on a circle (a fix breaks an earlier fix, or the same fault returns). What stops on a
+  circle goes to the Conductor with the record of rounds.
+- Write each decision on the row that it judged, with the path of the judge's record.
 
 - **The game is the instrument.** Run experiments in the game instead of code-and-retest. Make one change through the bridge and read it back.
 - First make the failure happen on demand, and capture it (state read, save, picture).
@@ -225,7 +162,6 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - At the first error storm, stop and read the FIRST exception in Player.log, not the loudest.
 - A repaired check counts only when it is seen to FAIL on a planted fault and PASS on the real build. Write both readings beside the row.
 - Never leave a broken game running. Repair it live, or take it down by the reload rule.
-- Before every reload, run `python3 src/RimMandrake/rimflow/testpilot_reload.py --item <ID> --game <cold|dead|wedged|live> --useful-tests <N> [--repair-ready --extra-done <K> --waited-s <S>] --launch-s <measured> --log`. RELOAD: go on. HOLD: keep testing. The header of `testpilot_reload.py` defines a useful test. Omit `--launch-s` when nobody measured the launch time.
 - **MEASURING SURPRISE.** Use both the bridge and the screen. Take the latitude to gather context.
 - LOOK at these times:
   - at the start, once the game is yours and your state file exists. Arm the monitor then: `jawa/vitals action=arm`;
@@ -261,11 +197,10 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - **Hard limits at the bridge.** Never force a bridge. The user's OWNER hold stays refused.
 - Never restore the user's mod list. Parse `ModsConfig.xml`; never grep it.
 - Only canonical world saves are protected. A review save stays until its look is done.
-- On Guardian, drive by `ssh "$STEVE_WSL"`. Treat `~/rm/runner` as read-only. Deploy only with `infrastructure/stevedesktop/remote_modcheck.sh --sync --no-run <Mod>`.
-- Treat a running testq job as holding its host's guard.
+- On Guardian, drive by `ssh "$STEVE_WSL"`. Treat `~/rm/runner` as read-only. Deploy from your run's own clone there with `src/RimMandrake/Utils/deploy_custom_mods.py --mod <Mod> --apply`.
 - No worldgen of any kind.
 
-Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the nightly) for the quiet reading: a breach in a row's run makes the row SITE whatever the run says; the section's older lines keep their own checks.
+Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish) for the quiet reading: a breach in a row's run makes the row SITE whatever the run says; the section's older lines keep their own checks.
 
 ## When you are stuck
 
@@ -302,7 +237,7 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - **Invent** the device, mechanic, state or class that a real person in that world would use. Make it as small as the hole that it closes. Use it only where the plain thing provably fails, and make that proof a check.
 - **Propose a relaxation,** with its cost, what a player would notice without it, and pictures both ways.
 - Only the Conductor, as its recorded act, or the user relaxes a bar (`design/RimMandrake/delegation_policy.md` §2; `CLAUDE.md` §Only the user's acts stay with the user; the Conductor may do the rest, mindfully).
-- **Add the bars that are missing.** Each bar is an experience that a player would notice, never a tuning number (`src/RimMandrake/rimflow/bar_rule.py`). Its check passes or honestly fails.
+- **Add the bars that are missing.** Each bar is an experience that a player would notice, never a tuning number. Its check passes or honestly fails.
 - **Keep the account** for each candidate: player benefit (regions closed, bars that hold with margin), regression risk (old checks green, nearby situations not covered), added complexity (visible things, art, bar text, settings, code and constants added against deleted).
 - Pass a pick only when the map shows the benefit, no old check went red, no bar moved, and each added piece closes a region. Say which candidate lost and why.
 - **Ask the user when the user's answer would change what you build.** Append to `questions.md` in your showings folder: `## Q<n> <local time>`, the question in plain sentences, the evidence against the obvious answer, your recommendation, what each answer would change, `PICTURE: <full path>` that you looked at, and `IF NO ANSWER I WILL: <a default inside your authority>`. Act on that default at once. Do not wait for the answer.
@@ -313,19 +248,16 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - **Port in whole, green steps, and leave the instrument behind** as a permanent check.
 - Give every constant in the port its derivation from a bar or a measured fact.
 - Put art into the port through `art install`.
-- **Prove it the way it will be used:** the full offline tests, `maturation.py certificate <Mod> --run`, renders of the worst cases, and the live pass.
+- **Prove it the way it will be used:** the full offline tests, renders of the worst cases, and the live pass.
 - Do not take your result as the mod's acceptance. A judge who did not build it checks it.
 - Run the port's first live look as part of the rescue, not of the next stage.
 - Record the first live look UNRUN only under "The live pass".
 - When you start fresh on stuck work, read the item's `PROGRESS:` notes first. A theory ruled out there stays ruled out unless you have new evidence.
 - For the effort and model each seat runs at, and the next rung when a run ends stuck, read `infrastructure/agents/Agent_Policy.md`.
 - A run on the top model (Fable) that ends stuck launches nothing: `RAISE FIRST` goes to the Conductor with your note.
-- A Work Bundle does not climb this ladder. A Work Bundle restarts from its state file ("Your context", below).
 - **This section is the one source** for a stuck builder. Edit its method and its procedure here, never in a copy.
-- All three settings take it: a Rescue and a Sitting start here, and a Work Bundle comes here when its fix does not come.
 - The user's positive steps in "What the owner wants from every builder" stay whole: they were in the prompt that worked.
-- **How a stuck mod reaches it:** the Conductor launches a Rescue. No tick proposes one now (`CLAUDE.md` §The Maturation Pipeline is retired; `src/RimMandrake/rimflow/maturation_rescue.py` holds the old proposals).
-- Add no conflict stage, no new gate and no margin threshold to the Maturation Pipeline.
+- **How a stuck mod reaches it:** the Conductor launches a Rescue.
 - **The judge side:** a WEAK verdict that the judge cannot back up reads as PASS. Every refusal names its path to pass (`design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass).
 
 Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
@@ -343,15 +275,14 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - **Reconcile first.** At the start of every new segment, check the clone and the live game before you act.
 - When the live game differs from the checkpoint, stage again from the save before any other act.
 - Re-check any cause record marked `found on an older build` before you trust it.
-- **Waiting warm.** To wait for a look, run `report_cards.py wait --mod <Mod>` in the foreground. The command returns within 50 minutes with `still waiting`, so your prompt cache stays warm. To wait for a free game, use `game_lock.py wait` (§The live pass, "When every game is held, queue").
-- In Work Bundle, run `python3 src/RimMandrake/rimflow/work_bundle.py context` after each ticket or group. The command prints `GO ON`, `SAVE AND RESTART` or `UNMEASURED` with its cause.
-- On `SAVE AND RESTART`, finish the group in hand. Then save your state and reload.
-- On `UNMEASURED`, go on. The state file after each group is your checkpoint.
+- To wait for a free game, use `game_lock.py wait` (§The live pass, "When every game is held, queue").
 - In Rescue and Sitting, your showings folder or PROGRESS file is your memory. Write your state as a skeleton first. Then write it after every experiment.
+
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
 
 ## A refusal has a reason
 
-- When a run would stop working a ticket in the bundle, the run does one of two things. It restarts and keeps fixing, or it refuses the ticket with a reason and says so. Without a reason, the bundle keeps going.
+- When a run would stop working a ticket of its scope, the run does one of two things. It restarts and keeps fixing, or it refuses the ticket with a reason and says so.
 - A full context, a spend stop, a long run or a death is never a reason. Restart and go on.
 - A reason is about the ticket. Each of these is a reason:
   - it cannot be proven;
@@ -360,7 +291,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
   - it changes a north-star bar;
   - another live run holds its files;
   - the fix is unknown after a real attempt.
-- Record the refusal with `python3 src/RimMandrake/rimflow/work_bundle.py refuse <item> --reason <class> --evidence "<what you tried or what must happen next>"`. The class is one of `fix-unknown`, `no-tool`, `owner-act`, `files-held`, `independent`, `other-mod`, `other-unit`, `next-version`, and `held`.
+- Record the refusal as a note on the ticket: `rimflow note <ID> --text "REFUSED <class>: <what you tried or what must happen next>"`. The class is one of `fix-unknown`, `no-tool`, `owner-act`, `files-held`, `independent`, `other-mod`, `other-unit`, `next-version`, and `held`.
 - For `fix-unknown`, say what you tried and what would settle it.
 - For `owner-act`, name the act.
 - For `files-held`, name the holder as `run:<unit>`.
@@ -372,14 +303,16 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 ## Never
 
-- Never skip the red run of step 2 or the live pass of step 5 to end sooner. "No ceremony" removes forms, never a proof.
+- Never skip the red run or the live pass to end sooner. "No ceremony" removes forms, never a proof.
 - Never run a live test beside a single change.
 - Never change a mod to hit a test's number. Never loosen a bar.
 - Never state or read your own spend.
 
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them
+
 ## Ending
 
-- **Done:** every requirement holds across the declared range with real margin. Tests and the certificate are green. Old checks are untouched, or repaired with both readings. The instrument is landed as a check. You acted on each answer from the user, and on the obvious answer where none came.
+- **Done:** every requirement holds across the declared range with real margin. Tests are green. Old checks are untouched, or repaired with both readings. The instrument is landed as a check. You acted on each answer from the user, and on the obvious answer where none came.
 - **Exhausted:** the map shows that all three moves leave a region failing. Give the proof with each constraint tagged. Give the smallest change that would let it pass.
 - **Blocked:** everything left depends on one of the user's acts (CLAUDE.md §Only the user's acts stay with the user; the Conductor may do the rest, mindfully). Every independent piece is landed. The question is in `questions.md` with its evidence.
 - Do not end while your own report lists open cases. An unlaid, failing, untested-but-testable or unexplained case is work, not a footnote.
@@ -399,15 +332,8 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 ## Your last message
 
 - Write your last message in plain sentences, for a reader with no context.
-- When your last message closes a Work Bundle, keep it under 300 words. Include: the unit; one table of tickets with outcome, commit and live reading; what you fixed that had no ticket; each refusal with its reason; the number of restarts, and your context size after each group; what is not tested, with its command.
+- When you close a list of tickets, keep it under 300 words: the unit; one table of tickets with outcome, commit and live reading; what you fixed that had no ticket; each refusal with its reason; what is not tested, with its command.
 - When your last message closes a Rescue, keep it under 20 lines. Include: what the instrument showed and its agreement number; every check found reading the problem; what you unified, invented, added as bars or proposed to relax, and what each did to the map; the account for your pick; what you repaired; final counts and the sha; what the declared range does not cover; each repaired check with both readings; what is untested and why; what the independent judge should look at first.
 - When your last message closes a Sitting, keep it to 10 lines or fewer. Include: cause; class (MOD, SITE, HARNESS); false theories; surprises scored, explored and filed; shas; evidence path; what is owed.
 
-## The commands of a Work Bundle (work_bundle.py)
-
-- Record each step for the pipeline page: `python3 src/RimMandrake/rimflow/work_bundle.py step <bundle id> "<step>"`.
-- Run a live check with `python3 src/RimMandrake/rimflow/work_bundle.py live <bundle id> --for "<what>" -- <the check's command>`. The command takes the first free game and holds it for the life of the check.
-- When no game is free, the live command runs nothing. It prints each game's answer and records `UNRUN` with the command. Then follow "The live pass".
-- The pipeline reads each ticket's outcome from the ledger.
-- The bundle finish step sends classified refusals to the hand-off journal.
-- The bundle restarts while members still lack an outcome.
+Enforcement: none, no program reads this section's requirements; the run that takes the role or reads the rule applies them

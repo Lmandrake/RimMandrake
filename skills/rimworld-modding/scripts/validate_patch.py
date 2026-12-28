@@ -2513,7 +2513,6 @@ def validate_file(path: str, docs, scanner: PatchScanner | None,
     return f.report(quiet), len(f.errors), len(f.warnings)
 
 
-_RUN: dict = {}      # filled by main() once a validation run starts; read by _record_evidence
 
 # /Defs/ThingDef[defName="X"]/...: the step before the predicate is the def's type.
 _XPATH_TYPED_RE = re.compile(r"""/(\w+)\[\s*defName\s*=\s*(?:"([^"]+)"|'([^']+)')\s*\]""")
@@ -2553,53 +2552,6 @@ def check_cut_targets(to_evaluate, f: "Findings") -> None:
         if a.verdict == "CUT":
             f.warn(f"{op_path} ({short(op.get('Class', ''))}): '{name}' is not in the game: {a.why} (Cherry Picker). "
                    f"Patch a def the list keeps, or drop this operation.\n              {xp}")
-
-
-def _ce():
-    here = os.path.dirname(os.path.realpath(__file__))
-    sys.path.insert(0, os.path.normpath(os.path.join(here, "..", "..", "..", "src", "RimMandrake", "Utils")))
-    import close_evidence
-    return close_evidence
-
-
-def _evidence_start(files: list) -> None:
-    """Snapshot each clone the targets live in BEFORE validating (review Z F2). Never fails."""
-    try:
-        ce = _ce()
-        groups = ce.by_clone(files)
-        _RUN["groups"] = groups
-        _RUN["start"] = {c: ce.snapshot(c) for c in groups if c}
-    except Exception as exc:  # noqa: BLE001
-        print(f"!!! CLOSE-EVIDENCE start snapshot failed ({type(exc).__name__}: {exc}); this run will not count",
-              file=sys.stderr)
-
-
-def _record_evidence(rc: int) -> None:
-    """One close-evidence line per validation run and clone (CLOSE_EVIDENCE_BUILD_GATES_CAN_DECIDE): exit 0 PASS,
-    1 FAIL, anything else UNMEASURED; also UNMEASURED when any target could not be read (review Z F6). Paths are the
-    files actually validated, grouped by the clone holding each, keyed by that clone's HEAD at start and end. Files in
-    the game's Mods folder live in no clone, so their line carries sha None and is never evidence for a commit. A run
-    without --defs is variant "static" (or "defnames"): xpath matching was NOT checked, so it is summarized apart.
-    Never fails."""
-    if not _RUN.get("files"):
-        return
-    try:
-        ce = _ce()
-    except Exception as exc:  # noqa: BLE001
-        print(f"!!! CLOSE-EVIDENCE unavailable ({type(exc).__name__}: {exc}); this run is not recorded",
-              file=sys.stderr)
-        return
-    a = _RUN["args"]
-    result = {0: "PASS", 1: "FAIL"}.get(rc, "UNMEASURED")
-    if _RUN.get("bad") and result == "PASS":
-        result = "UNMEASURED"
-    variant = None if a.defs else ("defnames" if (a.live or a.defnames) else "static")
-    groups = _RUN.get("groups") or {None: list(_RUN["files"])}
-    for clone, files in groups.items():
-        ce.record("validate_patch", result, files, clone=clone, start=(_RUN.get("start") or {}).get(clone),
-                  variant=variant,
-                  detail={"rc": rc, "n_files": len(files), "unreadable": list(_RUN.get("bad") or []),
-                          "live": a.live, "defs": a.defs, "defnames": a.defnames, "all_versions": a.all_versions})
 
 
 def main() -> int:
@@ -2661,9 +2613,6 @@ def main() -> int:
         return 0
 
     files, bad = collect_patch_files(args.patch)
-    _RUN.update(files=list(files), args=args, bad=list(bad))
-    if files:
-        _evidence_start(list(files))
     for b in bad:
         print(f"cannot read {b}")
     if not files:
@@ -2838,6 +2787,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    _rc = main()
-    _record_evidence(_rc)
-    sys.exit(_rc)
+    sys.exit(main())

@@ -94,10 +94,10 @@ HELP = ("\n\nNew items are SUBJECT_INTENT_TWIST: what it is, what it sets out to
         "TRUE comic aside on how it is going.\n  e.g. BRIDGE_HANG_UNSTICK_THIRD_TIME_LUCKY, GREATBOLE_CORE_RESKIN_NOT_A_DRILL\n"
         "Check a name first:  rimflow namecheck <NAME>   (the bank: rimflow namecheck --bank)")
 REFUSAL = "rimflow: %s is not a new-style item name:\n  - %s already exists — give the new item its own name" % (NAME, NAME) + HELP
-stub = TMP / "stubclone" / "src/RimMandrake/Utils/testq"
+stub = TMP / "stubclone" / "src/RimMandrake/Utils"
 stub.mkdir(parents=True)
 (TMP / "refusal.txt").write_text(REFUSAL)
-(stub / "ingest.py").write_text(
+(stub / "ledger_publish.py").write_text(
     "import json, os\n"
     "def rimflow(*a):\n"
     "    open(os.environ['STUB_LOG'], 'a').write(json.dumps(a) + '\\n')\n"

@@ -46,8 +46,7 @@ The alarm launch's shared switch promise and test are on the [report-card bounda
   that flaps inside the band, even across its alarm line (0 to 3 and back, the alarm coming and going), is not news.
 - **a-banded-count-leaving-its-band-is-news.** The same metric moving out of its band, or its reading going
   unmeasured, is news.
-- **the-five-repeat-alarms-are-program-routes-with-a-runbook.** `steve.incident_unclaimed_min`,
-  `accounts.lukas.runway`, `wrapup.debris_standing`, `maturation.idle_owed_max_min` and `disk.scratch_dirty_end` route
+- **the-repeat-alarms-are-program-routes-with-a-runbook.**   `accounts.lukas.runway`, `wrapup.debris_standing`,  and `disk.scratch_dirty_end` route
   `program` with a `runbook` line, a `band`, a `reader` and a `cause` (the item's step 2 acceptance check); their
   sibling metrics (`accounts.system.runway`, `steve.invalid_streak`, `disk.scratch_dirty_start`) still reach Operations.
 - **in-band-opens-no-incident.** `step` opens no incident for an OPEN alarm on a banded program route whose reading is

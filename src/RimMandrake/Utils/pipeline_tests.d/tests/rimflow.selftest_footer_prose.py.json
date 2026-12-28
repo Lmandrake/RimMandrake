@@ -7,7 +7,6 @@
     "src/RimMandrake/rimflow/fixer_rule.py",
     "src/RimMandrake/rimflow/form_fault.py",
     "src/RimMandrake/rimflow/cli.py",
-    "src/RimMandrake/rimflow/maturation.py",
     "src/RimMandrake/Utils/lessons.py",
     "src/RimMandrake/Utils/publish.py",
     "src/RimMandrake/Utils/guiding_prose*",

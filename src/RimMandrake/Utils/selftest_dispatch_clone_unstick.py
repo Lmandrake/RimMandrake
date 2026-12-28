@@ -70,15 +70,6 @@ def replay_ingest_at(rev):
     return mod
 
 
-def ingest_at(a):
-    if _INGEST_MOD is not None:
-        _INGEST_MOD.REPO = a
-        return _INGEST_MOD
-    import ingest
-    ingest.REPO = a
-    return ingest
-
-
 def head(a):
     return SP.sh(a, "rev-parse", "HEAD")
 
@@ -86,71 +77,6 @@ def head(a):
 def origin(a):
     SP.sh(a, "fetch", "-q", "origin")
     return SP.sh(a, "rev-parse", "origin/main")
-
-
-def t_behind_clone_with_nothing_to_push_levels_and_does_not_refuse(a, b):
-    seed(a, b)
-    SP.peer_push(b, SHARD, ev(1) + ev(2), "peer ledger line")
-    SP.peer_push(b, "f.txt", "moved on\n", "peer code")
-    ing = ingest_at(a)
-    out = ing._publish(0, shard_rel=SHARD, message="ledger: nothing new")
-    assert "publish stopped" not in out and "refuses" not in out and out.endswith("; pushed"), out
-    assert head(a) == origin(a), "the clone is still behind: %s" % out
-
-
-def t_live_mod_ledger_append_is_carried_and_the_branch_moves(a, b):
-    seed(a, b)
-    SP.peer_push(b, MODLEDGER, ev(1, "DISPATCH") + ev(3, "DISPATCH"), "a peer's mod-ledger line")
-    SP.append(a, MODLEDGER, ev(2, "DISPATCH"))                    # the tick's own append, not yet landed
-    SP.append(a, SHARD, ev(2))
-    ing = ingest_at(a)
-    out = ing._publish(1, shard_rel=SHARD, message="ledger: RUNNER 1")
-    assert out.endswith("pushed") and "did not move" not in out, out
-    assert head(a) == origin(a), "the branch did not move: %s" % out
-    got = sorted(open(os.path.join(a, MODLEDGER)))
-    assert got == sorted([ev(1, "DISPATCH"), ev(2, "DISPATCH"), ev(3, "DISPATCH")]), got
-
-
-def t_dirty_view_never_blocks_the_move(a, b):
-    seed(a, b)
-    SP.peer_push(b, VIEW, "# Mod\nstate: two (a peer regenerated it)\n", "peer view")
-    SP.write(a, VIEW, "# Mod\nstate: three (this clone regenerated it)\n")
-    SP.append(a, SHARD, ev(2))
-    ing = ingest_at(a)
-    out = ing._publish(1, shard_rel=SHARD, message="ledger: RUNNER 1")
-    assert out.endswith("pushed") and "did not move" not in out, out
-    assert head(a) == origin(a), "the branch did not move: %s" % out
-    assert ev(2) in SP.show(a, SHARD, ref="HEAD"), "the RUNNER append was lost: %s" % out
-
-
-def t_peer_fetch_between_replay_and_lint_does_not_refuse(a, b):
-    """2026-12-10 12:18-12:49 PM PST: the Dispatcher's note publish replayed onto origin/main, then another writer of
-    the shared dispatch clone fetched while a peer's BENCH line had just landed. The lint read the moved origin/main as
-    its base, found that line missing from the replayed head (NOT_APPEND) and stopped the publish; the unpushed commit
-    refused every Maturation tick's sync (clone_behind_min 17.8 > 15). The lint's base is the commit the head was
-    replayed onto; a moved origin only makes the push retry."""
-    seed(a, b)
-    bench = "infrastructure/state/ledger/events/BENCH.jsonl"
-    SP.peer_push(b, bench, ev(1, "BENCH"), "peer seeds BENCH")
-    SP.append(a, SHARD, ev(2))
-    ing = ingest_at(a)
-    real, raced = ing.replay_onto_origin, []
-
-    def replay_then_peer_lands_and_clone_fetches():
-        got = real()
-        if not raced:
-            raced.append(SP.peer_push(b, bench, ev(1, "BENCH") + ev(3, "CONDUCTOR"), "peer BENCH line"))
-            SP.sh(a, "fetch", "-q", "origin", "main")       # a peer writer of this clone fetches
-        return got
-    ing.replay_onto_origin = replay_then_peer_lands_and_clone_fetches
-    try:
-        out = ing._publish(1, shard_rel=SHARD, message="ledger: RUNNER 1")
-    finally:
-        ing.replay_onto_origin = real
-    assert raced, "the race seam never ran"
-    assert "refuses" not in out and out.endswith("pushed"), out
-    assert head(a) == origin(a), "the branch did not land: %s" % out
-    assert ev(2) in SP.show(a, SHARD) and ev(3, "CONDUCTOR") in SP.show(a, bench), out
 
 
 def t_repo_marks_mod_ledgers_union_and_views_derived(a, b):

@@ -66,7 +66,7 @@ def stage_build_calls(stage_fn, t):
             inside.pop()
     stubs = {"BUILD_ROOT": os.path.join(t, "build"), "LOCK_DIR": os.path.join(t, "locks"),
              "needed_dirs": lambda csproj, seen=None: {os.path.dirname(csproj)}, "win": lambda p: p,
-             "_ce_snapshot": lambda scope=None: None, "source_sha": lambda paths: ("0" * 40, False),
+             "source_sha": lambda paths: ("0" * 40, False),
              "built_outputs": lambda tree, since: [], "_copy_back": lambda outs, stage, record, staged_in=None: None,
              "rsync_stage": spy, "run_dotnet": lambda csproj_win, cwd, config, extra: 0}
     saved = {k: getattr(winbuild, k) for k in stubs}

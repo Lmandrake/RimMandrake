@@ -93,7 +93,7 @@ GAME_A = "a"                            # today's game: Steam's install, his
 GEN_ENV = "RM_HOST_GUARD_GEN"           # a holder's children drive under its take (host_guard.export_take)
 GAME_ENV = "RM_HOST_GUARD_GAME"         # ... of THIS game: generations are counted per game's lock, so two games can
                                         # share a number; `mine` requires the game too when it is given
-REMOTE_GAMES = game_names.keys_on("stevedesktop")   # bridge keys of Steve1-4: through their test lane, never read here
+REMOTE_GAMES = game_names.keys_on("stevedesktop")   # bridge keys of Steve1 to Steve4: read on Guardian, never here
 # budget: danger=a lock read in mid write is empty for milliseconds; ends no work: the reading says: could not look
 WRITING_WAIT_S = 1.0                    # danger: a lock read mid-write is empty for milliseconds (driver_lock
                                         # WRITING_GRACE_S); past this the answer is "could not look", never a guess
@@ -470,8 +470,7 @@ def default_seat():
 def machine_closed_text():
     """-> the user's closure of THIS machine (machine_closed.machines), or None. Only a machine that can be closed is
     asked, so a test box or Archmagi never reads the switch. A switch that cannot be read reads closed.
-    The danger: a run reached a closed SteveDesktop over ssh and ran a game there through `run` (2026-12-12), because
-    only the work router read the switch."""
+    The danger: a run reached a closed SteveDesktop over ssh and ran a game there through `run` (2026-12-12)."""
     import host_work_switch as HWS
     if HWS.host_key(game_names.machine()) != "stevedesktop":
         return None
@@ -1055,7 +1054,7 @@ def _query_main(args):
         rs, headless = query_all(), query_headless()
         here = game_names.machine()
         far = [k for _n, k, m, _l in game_names.GAMES if m != here]
-        how = ("through the Guardian test lane (infrastructure/stevedesktop/RUNBOOK.md)" if here == "archmagi"
+        how = ("on Guardian: ssh \"$STEVE_WSL\", then this same command in ~/rm/bench" if here == "archmagi"
                else "on Archmagi (ssh mandrake@archmagi-wsl)")
         if as_json:
             print(json.dumps({"games": rs, "headless": headless, "remote": {h: how for h in far}}, default=str))

@@ -28,44 +28,23 @@ import time_budget  # noqa: E402
 REPO = Path(C.REPO)
 MIGRATION_COMMAND = "python3 src/RimMandrake/rimflow/control_settings.py migrate"
 STEPS = {
-    "steering-version-rounds": 2,
     "steering-judges": 2,
     "steering-context": 2,
     "steering-rest": 2,
     "steering-testing": 2,
-    "steering-bundles": 2,
     "steering-restart": 2,
-    "steering-walk-look": 2,
-    "steering-gemini-guardian": 2,
-
     "ticket-lane-steering": 1,
-    "mod-pipeline-steering": 1,
     "holds-and-pauses": 1,
     "caps-and-limits": 2,
     "slot-allocator": 3,
     "role-schedule": 3,
     "role-caps": 3,
     "account-plan": 3,
-    "gemini-first": 2,
-    "claude-for-mod-builds": 2,
-    "mod-build-provider": 2,
-    "mod-steward-provider": 2,
-    "mod-blind-provider": 2,
-    "mod-in-game-provider": 2,
-    "local-generation-park": 2,
-    "router-waiting-starts": 2,
-    "router-binds": 2,
-    "router-reserve-work": 2,
-    "router-route-marks": 2,
-    "router-reservations": 2,
     "machine-closed": 2,
-    "mod-auto-max-live": 2,
-    "mods-at-once": 2,
     "seat-window-models": 2,
     "role-models": 2,
     "role-model-fresh-reader-claude": 2,
     "role-model-codex-art": 2,
-    "lane-flags": 2,
     "art-drawing": 2,
 }
 SCOPE = "settings"
@@ -284,54 +263,9 @@ def registry(entries, rules=None):
     return result
 
 
-# Step 1 (ticket-lane-steering) declarations: list_dispatch.json steering settings moved into control.db.
-_LANE = "src/RimMandrake/rimflow/list_dispatch.json"
-MACHINE_CLOSED = "machine_closed.machines"
-_LANE_STEP = "ticket-lane-steering"
-_NARROWED_ROW = ValueType(
-    "map",
-    keys=("setting", "now", "usual", "reach", "what", "since", "until", "said", "why"),
-    fields=(
-        ("setting", ValueType("str", bounds=(1, 120))),
-        ("now", ValueType("scalar")),
-        ("usual", ValueType("scalar")),
-        ("reach", ValueType("enum", choices=("machine", "stage", "pipeline"))),
-        ("what", ValueType("str", bounds=(1, 400))),
-        ("since", ValueType("str", bounds=(0, 64))),
-        ("until", ValueType("str", bounds=(0, 300))),
-        ("said", ValueType("str", bounds=(0, 1000))),
-        ("why", ValueType("str", bounds=(0, 1000))),
-    ),
-    required=("setting", "now", "usual", "what"),
-)
-_MOD_PIPE = "src/RimMandrake/rimflow/maturation_dispatch.json"
-_MOD_STEP = "mod-pipeline-steering"
-_BUILD_PROVIDERS = ("claude", "gemini", "codex")
-_RESERVATION_ROW = ValueType(
-    "map",
-    keys=("job", "provider", "evidence", "date"),
-    fields=(
-        ("job", ValueType("str", bounds=(1, 64))),
-        ("provider", ValueType("enum", choices=_BUILD_PROVIDERS)),
-        ("evidence", ValueType("str", bounds=(1, 1000))),
-        ("date", ValueType("str", bounds=(1, 32))),
-    ),
-    required=("job", "provider", "evidence", "date"),
-)
-DEFAULT_ROUTER_RESERVATIONS = (
-    {
-        "job": "graphics",
-        "provider": "codex",
-        "evidence": "Owner ruling 2026-12-07: only Codex makes graphics (design/specs/2026-12-07-one-decider/design.md §2).",
-        "date": "2026-12-07",
-    },
-    {
-        "job": "audio",
-        "provider": "gemini",
-        "evidence": "Owner ruling 2026-12-07: a job that listens to audio goes to Gemini (design/specs/2026-12-07-one-decider/design.md §2).",
-        "date": "2026-12-07",
-    },
-)
+_SEED = "src/RimMandrake/rimflow/steering_numbers.seed.json"
+
+
 def _reset_day_line_ok(vals):
     floor = max(1.0, float(vals["account_plan.numbers.floor_pct"]))
     for kind, target in vals["account_plan.numbers.reset_day.line"].items():
@@ -362,17 +296,7 @@ ROLE_SEEDS = {
     "operations": ("opus", "high"),
     "operations-alarm": ("sonnet", None),
     "operations-revisit": ("sonnet", None),
-    "designer": ("opus", "high"),
-    "builder": ("opus", "high"),
-    "fixer": ("sonnet", "high"),
-    "mod-steward": ("opus", "high"),
-    "in-game-driver": ("opus", "high"),
-    "judge": ("opus", "high"),
     "scene-look-judge": ("opus", "high"),
-    "coverage-judge": ("opus", "high"),
-    "set-down-judge": ("opus", "high"),
-    "tweak-reader": ("opus", "high"),
-    "codex-lander": ("sonnet", "high"),
     "guiding-prose-reader": ("opus", "high"),
     "fresh-reader": ("gpt-6.2-sol", None),
     "fresh-reader-claude": ("sonnet", "high"),
@@ -380,7 +304,6 @@ ROLE_SEEDS = {
     # leverage the awesome abilities of the recently released Astra, so please utilize that model when calling Codex for art."
     "codex-art": ("gpt-6.3-astra", None),
     "gemini-lane": ("gemini-4-neon-high", None),
-    "outside-reviewer": ("gemini-4-neon-high", None),
     "art-image": ("gemini-3-pro-image", None),
     "rm-bridge": ("opus", None),
     "rm-builder": ("opus", None),
@@ -424,7 +347,7 @@ RULES = {
 }
 _SCHED = "src/RimMandrake/rimflow/dispatcher_schedule.json"
 _TOKENS = ValueType("int", bounds=(1, 200_000_000))
-_LOCAL_TIMES = ValueType("list", bounds=(1, 24), item=ValueType("str", bounds=(5, 5)))
+_LOCAL_TIMES = ValueType("list", bounds=(0, 24), item=ValueType("str", bounds=(5, 5)))
 
 
 def _role_cap(key, item, danger, evidence):
@@ -435,222 +358,36 @@ def _role_cap(key, item, danger, evidence):
 
 
 DECLARATIONS = registry((
-    Declaration("mod_pipeline.blind_cycles_per_version", ValueType("int", bounds=(1, 100)), 2,
-                "A per-visit retry change must not silently raise the total blind rounds allowed for a version.",
-                "Former maturation.CYCLE_LIMIT=1 limits version totals; visit automation has a separate counter and setting.",
-                "steering-version-rounds", "src/RimMandrake/rimflow/steering_numbers.seed.json",
-                ("mod_pipeline.blind_cycles_per_version",)),
 
-    Declaration('ticket_lane.gemini_max_live', ValueType("int", bounds=(0, 1000)), 2,
-                "Operational capacity and alarm lines can starve work or overload a machine.",
-                "Preserves the currently deployed routing and load alarm settings.",
-                "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.gemini_max_live',)),
-    Declaration('ticket_lane.gemini_desktop_max_live', ValueType("int", bounds=(0, 1000)), 2,
-                "Operational capacity and alarm lines can starve work or overload a machine.",
-                "Preserves the currently deployed routing and load alarm settings.",
-                "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.gemini_desktop_max_live',)),
-    # Its own step: a declaration added to a migrated step has no row and stops every reader of that step.
-    Declaration('ticket_lane.gemini_guardian_max_live', ValueType("int", bounds=(0, 1000)), 2,
-                "More Gemini jobs at once on Guardian than its memory carries end each other's processes (ENOMEM on Archmagi "
-                "2026-11-29); too few leave Guardian idle while Gemini work waits.",
-                "agy on Guardian since 2026-12-23. Guardian has 27 GiB of memory, as Archmagi has, and Archmagi's "
-                "measured cap is 4 (design/specs/2026-12-01-work-router-gemini/boundary.md).",
-                "steering-gemini-guardian", "src/RimMandrake/rimflow/steering_numbers.seed.json",
-                ('ticket_lane.gemini_guardian_max_live',)),
     Declaration('ticket_lane.alarm_load_per_core', ValueType("float", bounds=(0.0, 20.0)), 2,
                 "Operational capacity and alarm lines can starve work or overload a machine.",
                 "Preserves the currently deployed routing and load alarm settings.",
-                "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.alarm_load_per_core',)),
+                "steering-rest", _SEED, ('ticket_lane.alarm_load_per_core',)),
 
-    Declaration('mod_pipeline.ingame_continue_on_cap', ValueType("int", bounds=(0, 1000000)), 2,
-                "Repeated or delayed work consumes capacity without a new result.",
-                "Preserves the operational policy recorded in the steering-number inventory.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.ingame_continue_on_cap',)),
-    Declaration('testq.tier_stay_bonus', ValueType("int", bounds=(0, 1000000)), 2,
-                "Repeated or delayed work consumes capacity without a new result.",
-                "Preserves the operational policy recorded in the steering-number inventory.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.tier_stay_bonus',)),
-    Declaration('testq.estimate_default_s', ValueType("int", bounds=(1, 1000000)), 2,
-                "Repeated or delayed work consumes capacity without a new result.",
-                "Preserves the operational policy recorded in the steering-number inventory.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.estimate_default_s',)),
-    Declaration('testq.fill_dry_runs', ValueType("int", bounds=(1, 1000000)), 2,
-                "Repeated or delayed work consumes capacity without a new result.",
-                "Preserves the operational policy recorded in the steering-number inventory.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.fill_dry_runs',)),
-    Declaration('testq.fill_dry_retry_s', ValueType("int", bounds=(0, 1000000)), 2,
-                "Repeated or delayed work consumes capacity without a new result.",
-                "Preserves the operational policy recorded in the steering-number inventory.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.fill_dry_retry_s',)),
-    Declaration('testq.fill_drop_rounds', ValueType("int", bounds=(0, 1000000)), 2,
-                "Repeated or delayed work consumes capacity without a new result.",
-                "Preserves the operational policy recorded in the steering-number inventory.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.fill_drop_rounds',)),
-    Declaration('judge.room_repairs', ValueType("int", bounds=(0, 100)), 2,
-                'A missing input makes a judge retry the same room.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.room_repairs',)),
-    Declaration('judge.fault_retakes', ValueType("int", bounds=(0, 100)), 2,
-                'A broken launch repeats without a new reading.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.fault_retakes',)),
-    Declaration('judge.bar_refusals', ValueType("int", bounds=(1, 1000000)), 2,
-                'Repeated refusals consume fixes without convergence.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.bar_refusals',)),
-    Declaration('judge.fixer_context_tokens', ValueType("int", bounds=(1, 2000000)), 2,
-                'A fixer resumes an oversized context.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.fixer_context_tokens',)),
-    Declaration('judge.dead_forks', ValueType("int", bounds=(0, 1000000)), 2,
-                'Dead judge forks launch without a usable verdict.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.dead_forks',)),
     Declaration('judge.malformed_limit', ValueType("int", bounds=(1, 1000000)), 2,
                 'A broken brief repeatedly produces malformed refusals.',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.malformed_limit',)),
-    # Its own step: a declaration added to a migrated step has no row and stops every reader of that step.
-    Declaration('walk_look.passes', ValueType("int", bounds=(1, 9)), 2,
-                'Fewer passes: a walk look is a sample of about three in five of the defects, so each fix run is followed '
-                'by a look that names what the last look missed and the loop reads no progress from the judge\'s own '
-                'spread. More passes: each pass costs about 3 million weighted tokens.',
-                'design/RimMandrake/walk_look_judge_repeat_2026-12-13.md: three passes on the same FlowWorks pictures '
-                'named 142 defects, 54 by all three, 38 by two, 50 by one; the Conductor chose three (2026-12-14).',
-                'steering-walk-look', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('walk_look.passes',)),
-    Declaration('coverage.not_covered', ValueType("int", bounds=(1, 1000000)), 2,
-                'Coverage repeatedly refuses an unchanged concept.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.not_covered',)),
-    Declaration('coverage.runs', ValueType("int", bounds=(1, 1000000)), 2,
-                'Coverage launches too many looks.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.runs',)),
-    Declaration('coverage.faults', ValueType("int", bounds=(1, 1000000)), 2,
-                'Dead coverage calls repeat without useful evidence.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.faults',)),
-    Declaration('coverage.spend_tokens', ValueType("int", bounds=(1, 1000000000000000)), 2,
-                'Coverage consumes the stage allowance before it converges.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.spend_tokens',)),
-    Declaration('coverage.row_reasks', ValueType("int", bounds=(0, 100)), 2,
-                'Malformed records trigger repeated model requests.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.row_reasks',)),
+                'steering-judges', _SEED, ('judge.malformed_limit',)),
     Declaration('context.resume_max_tokens', ValueType("int", bounds=(1, 2000000)), 2,
                 'An ordinary continuation rereads too much context.',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-context', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('context.resume_max_tokens',)),
+                'steering-context', _SEED, ('context.resume_max_tokens',)),
     Declaration('context.checkpoint_resume_max_tokens', ValueType("int", bounds=(1, 2000000)), 2,
                 'A saved continuation rereads too much context.',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-context', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('context.checkpoint_resume_max_tokens',)),
-    Declaration('context.holder_max_tokens', ValueType("int", bounds=(1, 2000000)), 2,
-                'A holder continues past its context rotation line.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-context', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('context.holder_max_tokens',)),
-    Declaration('ticket_lane.gemini_tries', ValueType("int", bounds=(1, 100)), 2,
-                'A failing provider repeats work instead of handing it on.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.gemini_tries',)),
-    Declaration('mod_pipeline.whole_job_max_fails', ValueType("int", bounds=(1, 100)), 2,
-                'A whole-job failure repeats unattended.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.whole_job_max_fails',)),
-    Declaration('mod_pipeline.repair_launch_most', ValueType("int", bounds=(1, 100)), 2,
-                'A refused repair launch repeats at each tick.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.repair_launch_most',)),
-    Declaration('mod_pipeline.fault_repairs_most', ValueType("int", bounds=(1, 100)), 2,
-                'Repeated repairs do not clear the system fault.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.fault_repairs_most',)),
-    Declaration('mod_pipeline.look_cal_tries', ValueType("int", bounds=(1, 100)), 2,
-                'Repeated calibration launches return no usable brief.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.look_cal_tries',)),
-    Declaration('modledger.packet_budget_tokens', ValueType("int", bounds=(1, 2000000)), 2,
-                'Large holder packets are read on every request.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('modledger.packet_budget_tokens',)),
-    Declaration('modledger.lease_idle_minutes', ValueType("int", bounds=(1, 1440)), 2,
-                'A dead holder retains a lease.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('modledger.lease_idle_minutes',)),
+                'steering-context', _SEED, ('context.checkpoint_resume_max_tokens',)),
     # Retired by RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK (2026-12-11): no program read these four, so a set of
-    # them changed nothing. testing.mutation.max_full_runs_per_target_per_week (nightly mutates only changed targets,
-    # gated by full_min_stable_days), testing.selftest.slow_test_flag_s (run_selftests --slowest names slow tests),
-    # testing.code_review.full_review_quiet_hours (quiet_scan.quiet_days is the quiet line of full-file reviews) and
+    # them changed nothing. testing.mutation.max_full_runs_per_target_per_week, testing.selftest.slow_test_flag_s (run_selftests --slowest names slow tests),
+    # testing.code_review.full_review_quiet_hours (no program reads quiet files) and
     # testing.gpt_review.max_rounds_before_conditional_pass (no program counts GPT review rounds). Their rows stay.
-    Declaration('testing.mutation.full_min_stable_days', ValueType("int", bounds=(0, 1000000)), 2,
-                "a FULL run only after the file's logic is unchanged >= 3 days; 10-27..10-28 every target was re-mutated 2-3x while it changed (dispatcher 2071->2283->2321 mutants), 32.3 CPU-h in 2 days",
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.mutation.full_min_stable_days',)),
-    Declaration('testing.mutation.workers', ValueType("int", bounds=(0, 1000000)), 2,
-                'run_mutation.py default; during runs testq cold reload went +12..+21 s on 81 s (n=2) and WSL python +34..39%',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.mutation.workers',)),
-    Declaration('testing.selftest.nightly_catchup_attempts', ValueType("int", bounds=(0, 1000000)), 2,
-                'NIGHTLY_SWEEP_HARDEN_DIED_AT_SIXTY: a killed sweep re-runs on its own, but one that keeps dying must not be restarted for ever',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.nightly_catchup_attempts',)),
-    Declaration('testing.selftest.known_red_after_nights', ValueType("int", bounds=(0, 1000000)), 2,
-                'the nightly sweep was RED 14 of 14 nights (2026-10-15..28); 14 tests red >= 5 nights, selftest_handoff red 14/14, so RED carries no news. A test red this many nights must hold an open item and be listed as known-red, so a new red stands out',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.known_red_after_nights',)),
-    Declaration('testing.selftest.known_red_max_age_days', ValueType("int", bounds=(0, 1000000)), 2,
-                'TE1: each entry names its item with an age limit, and an entry past it alarms. 14 days is the window the policy measured (2026-10-15..28): a red older than that on an open item is an item nobody is working',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.known_red_max_age_days',)),
-    Declaration('testing.selftest.red_fix_deadline_h', ValueType("int", bounds=(0, 1000000)), 2,
-                'build cop (RED_COP_BUILD_NO_ORPHAN_REDS, design/RimMandrake/build_system_practices_2026-11-03.md #4): every unparked red gets an item at once and a deadline; past it the red alarms, owned or not. 72 h is three nights: the third red night is the first a red may be parked (known_red_after_nights), so parking stays possible before the alarm',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.red_fix_deadline_h',)),
-    Declaration('testing.selftest.red_new_items_per_pass', ValueType("int", bounds=(0, 1000000)), 2,
-                "each new group costs a spawn and a raise (testq ingest, up to 120 s each) inside rm-ops-watch's 420 s TimeoutStartSec; 56 groups on the 2026-11-03 night file over 7 passes (under 2 h at 15 min), biggest group first",
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.red_new_items_per_pass',)),
-    Declaration('testing.selftest.red_rerun_budget_s', ValueType("int", bounds=(0, 1000000)), 2,
-                "NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING: about half the nightly-red items worked by 2026-11-04 closed 'no code change, passes now', some at 4-5M tokens each; one plain rerun (no LLM) costs seconds. Inside rm-ops-watch's 420 s TimeoutStartSec beside the filings (red_new_items_per_pass); a group the budget cannot reach waits for the next pass, a rerun that overruns it files as before",
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.red_rerun_budget_s',)),
     Declaration('testing.art_eval.regen_rounds_before_escalate', ValueType("int", bounds=(0, 1000000)), 2,
                 'rimworld-art-evaluation pipeline: 3 rounds, then escalate',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.art_eval.regen_rounds_before_escalate',)),
-    Declaration('testing.testq.fill_cap', ValueType("int", bounds=(0, 1000000)), 2,
-                'testq.py backstop',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.testq.fill_cap',)),
-    Declaration('ticket_lane.kind_bundles.N_INSTALL', ValueType("int", bounds=(1, 1000)), 2,
-                'The sixth install costs more in carry than a fresh run.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_INSTALL',)),
-    Declaration('ticket_lane.kind_bundles.N_MECH', ValueType("int", bounds=(1, 1000)), 2,
-                'The fourth move costs more in carry than a fresh run. The third is near even.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_MECH',)),
-    Declaration('ticket_lane.kind_bundles.heavy', ValueType("int", bounds=(1, 1000)), 2,
-                'A second redraw costs about 0.5M to 0.9M more in carry than a fresh run.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.heavy',)),
-    Declaration('ticket_lane.kind_bundles.hold_hours', ValueType("int", bounds=(0, 1000)), 2,
-                'A hold delays a ready ticket without filling a bundle.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.hold_hours',)),
-    Declaration('ticket_lane.kind_bundles.N_T2', ValueType("int", bounds=(1, 1000)), 2,
-                'One long context. A six-member analog cost 18.13M weighted tokens and peaked at 440k context.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_T2',)),
-    Declaration('ticket_lane.kind_bundles.N_T3', ValueType("int", bounds=(1, 1000)), 2,
-                'One long context with separate reading for each mod.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_T3',)),
+                'steering-testing', _SEED, ('testing.art_eval.regen_rounds_before_escalate',)),
     Declaration('role_schedule.seat_restart.bench.backstop_quiet_tokens', ValueType("int", bounds=(1, 2000000)), 2,
                 'A quiet restart interrupts a reading or waits for a hard context restart.',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
-                'steering-restart', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('role_schedule.seat_restart.bench.backstop_quiet_tokens',)),
+                'steering-restart', _SEED, ('role_schedule.seat_restart.bench.backstop_quiet_tokens',)),
     Declaration('role_schedule.seat_restart.bench.backstop_quiet_idle_s', ValueType("int", bounds=(1, 2000000)), 2,
                 'A short wait interrupts the user reading or typing; a long wait reaches the hard context line during conversation.',
                 "Recorded measurement: MEASURED 2026-12-05 by quiet_restart_replay.py over 210 Conductor windows. "
@@ -658,74 +395,12 @@ DECLARATIONS = registry((
                 "hard-line kills. The user kept the measured policy by card on 2026-12-07. "
                 "Reading: design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md. "
                 "The current value lives only in the control store.",
-                'steering-restart', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('role_schedule.seat_restart.bench.backstop_quiet_idle_s',)),
+                'steering-restart', _SEED, ('role_schedule.seat_restart.bench.backstop_quiet_idle_s',)),
 
-    Declaration("ticket_lane.enabled", ValueType("bool"), 1,
-                "The ticket lane keeps launching after a fleet load hold.",
-                "The Conductor switched the lane off at load 50 on 14 cores on 2026-11-23.",
-                _LANE_STEP, _LANE, ("enabled",)),
-    Declaration("ticket_lane.code_review_pause.on", ValueType("bool"), 1,
-                "Fix reviews use account room needed for pipeline repairs.",
-                "The owner paused fix reviews until the system account reset on 2026-11-29.",
-                _LANE_STEP, _LANE, ("code_review_pause", "on")),
-    Declaration("ticket_lane.code_review_pause.reason", ValueType("str", bounds=(0, 2000)), 1,
-                "Operators lose the owner's words and reason for the code review pause.",
-                "The owner paused fix reviews by card on 2026-11-29 and status pages quote the reason.",
-                _LANE_STEP, _LANE, ("code_review_pause", "reason")),
-    Declaration("ticket_lane.code_review_pause.since", ValueType("str", bounds=(0, 64)), 1,
-                "The Restricted-now section cannot show when the code review pause began.",
-                "Restricted-now displays pause start timestamps from list_dispatch settings.",
-                _LANE_STEP, _LANE, ("code_review_pause", "since")),
-    Declaration("ticket_lane.code_review_pause.until", ValueType("str", bounds=(0, 200)), 1,
-                "The Restricted-now section cannot show when the code review pause ends.",
-                "The owner's card of 2026-11-29 paused fix reviews until the Wed Dec 2 reset.",
-                _LANE_STEP, _LANE, ("code_review_pause", "until")),
-    Declaration("ticket_lane.game_work_pause.on", ValueType("bool"), 1,
-                "Game tickets use the account room reserved for pipeline cleanup.",
-                "A crown-shadow game ticket launched on 2026-11-27 after the owner ordered a throttle.",
-                _LANE_STEP, _LANE, ("game_work_pause", "on")),
-    Declaration("ticket_lane.game_work_pause.reason", ValueType("str", bounds=(0, 2000)), 1,
-                "Operators lose the owner's words and reason for the game work pause.",
-                "The owner's orders of 2026-11-27 and 2026-11-29 set the game work pause words.",
-                _LANE_STEP, _LANE, ("game_work_pause", "reason")),
-    Declaration("ticket_lane.game_work_pause.since", ValueType("str", bounds=(0, 64)), 1,
-                "The Restricted-now section cannot show when the game work pause began.",
-                "Restricted-now displays pause start timestamps from list_dispatch settings.",
-                _LANE_STEP, _LANE, ("game_work_pause", "since")),
-    Declaration("ticket_lane.max_live", ValueType("int", bounds=(0, 14)), 1,
-                "Guaranteed ticket slots crowd out mod work even before the lane considers spare room.",
-                "On 2026-11-24 the ticket lane counted toward mod slots and held the GimmeSomeSlack walk.",
-                _LANE_STEP, _LANE, ("max_live",)),
-    Declaration("ticket_lane.steve_slots", ValueType("int", bounds=(0, 6)), 1,
-                "Too many ticket runs on Guardian contend with its two test-lane games and spend the account.",
-                "Its documented usual limit was six. The owner held it at two on 2026-11-29 to preserve account room.",
-                _LANE_STEP, _LANE, ("hosts", "SteveDesktop", "max_live")),
-    Declaration("ticket_lane.load_line", ValueType("float", bounds=(0, 28)), 1,
-                "Admitting work into spare slots under heavy load makes timing checks fail.",
-                "On 2026-11-29 load 37 to 50 on 14 cores coincided with ENOMEM. The line was lowered from 28 to 14.",
-                _LANE_STEP, _LANE, ("load_line",)),
     Declaration("ticket_lane.machine_load_per_core", ValueType("float", bounds=(0, 2)), 1,
                 "Launching at high load makes timing checks fail even at the guaranteed slots.",
                 "Timing checks failed at load 50 on 14 cores. The owner lowered the gate from two to one per core.",
-                _LANE_STEP, _LANE, ("machine_load_per_core",)),
-    Declaration("ticket_lane.narrowed", ValueType("list", bounds=(0, 50), item=_NARROWED_ROW), 1,
-                "Temporarily lowered settings disappear from the Restricted-now status view.",
-                "Restricted-now displays dated narrowings so operators see active limits and restore them.",
-                _LANE_STEP, _LANE, ("narrowed",)),
-    # Step 2 (mod-pipeline-steering): maturation_dispatch.json on/off, advancing list (synced to queue table), slots.
-    Declaration("mod_pipeline.enabled", ValueType("bool"), 1,
-                "The Maturation Pipeline tick keeps launching mod runs after an operator disables it.",
-                "maturation_dispatch.json enabled is the pipeline-wide on/off switch for mod stage launches.",
-                _MOD_STEP, _MOD_PIPE, ("enabled",)),
-    Declaration("mod_pipeline.advancing",
-                ValueType("list", bounds=(0, 50), item=ValueType("str", bounds=(1, 64))), 1,
-                "The advancing mod list had two homes (maturation_dispatch.json and control.db queue table).",
-                "census.md measured 7 steering acts in 14 days and an uncreated queue table in the live store.",
-                _MOD_STEP, _MOD_PIPE, ("advancing",)),
-    Declaration("mod_pipeline.max_live", ValueType("int", bounds=(0, 12)), 1,
-                "Too many concurrent mod runs push machine load over its line and cause false timing reds.",
-                "At load 50 on 14 cores with 10 runs live on 2026-11-23 timing checks failed; owner tuned max_live 5 times.",
-                _MOD_STEP, _MOD_PIPE, ("max_live",)),
+                "ticket-lane-steering", _SEED, ("ticket_lane.machine_load_per_core",)),
     # Step 3 (holds-and-pauses): mod_owner_hold (owner layer one home), host_work_switch, raid_pause, red/quiet on/off.
     Declaration("owner_holds.mods",
                 ValueType("list", bounds=(0, 200), item=ValueType(
@@ -788,194 +463,22 @@ DECLARATIONS = registry((
                 "Allow-list exemptions lose their recorded authority and justification.",
                 "Each Conductor raid_pause allow records its standing-ruling authority and undo path.",
                 "holds-and-pauses", "src/RimMandrake/rimflow/raid_pause.json", ("allow_why",)),
-    Declaration("red_dispatch.enabled", ValueType("bool"), 1,
-                "Nightly red-fix runs keep launching after an operator switches the red-fix lane off.",
-                "red_dispatch.json enabled governs the nightly red-fix side lane.",
-                "holds-and-pauses", "src/RimMandrake/rimflow/red_dispatch.json", ("enabled",)),
-    Declaration("quiet_scan.enabled", ValueType("bool"), 1,
-                "Quiet-file scans keep launching or taking files after an operator switches the scan off.",
-                "quiet_scan.json enabled governs the standing quiet-file scan lane.",
-                "holds-and-pauses", "src/RimMandrake/rimflow/quiet_scan.json", ("enabled",)),
-    # Step 5 (caps-and-limits, group 2): run caps, stage ceiling, runs per visit, bundle sizes and retry bounds.
     Declaration("ticket_lane.load_per_run", ValueType("float", bounds=(0.0, 10.0)), 2,
-                "Burst launches before the load average reflects them overload Archmagi and cause timing reds.",
+                "Runs started before the load average shows them overload the machine (stop_resume.load_wait).",
                 "Measured 2026-11-24: load 14 with 8 live runs (1.75 each, rounded up to 2).",
-                "caps-and-limits", _LANE, ("load_per_run",)),
+                "caps-and-limits", _SEED, ("ticket_lane.load_per_run",)),
     Declaration("ticket_lane.load_lag_s", ValueType("int", bounds=(0, 3600)), 2,
-                "A short dip admits work before 1-min and 5-min load averages see recent launches.",
+                "A short dip admits work before the 1-min and 5-min load averages see recent launches.",
                 "On 2026-11-24 one dip left 10 lane runs live for 2 slots and load 42.5; 300 s reserves load.",
-                "caps-and-limits", _LANE, ("load_lag_s",)),
-    Declaration("ticket_lane.bundle_hold_h", ValueType("float", bounds=(0.0, 48.0)), 2,
-                "With no hold every ticket starts alone and median bundle stays 1; too long delays small homes.",
-                "bundle_replay.py sweep 2026-11-27: 4 h is the shortest hold reaching median bundle size 5.",
-                "caps-and-limits", _LANE, ("bundle_hold_h",)),
-    Declaration("ticket_lane.bundle_full_n", ValueType("int", bounds=(1, 25)), 2,
-                "Too small misses the owner's median-5 bundle goal; too large prevents bundles of 5 from forming.",
-                "Owner outcome of 2026-11-27: median of 5 or more tickets per bundle.",
-                "caps-and-limits", _LANE, ("bundle_full_n",)),
-    Declaration("ticket_lane.max_runs_per_item", ValueType("int", bounds=(1, 10)), 2,
-                "Unbounded reruns on one ticket create an automatic churn loop spending the account.",
-                "Owner condition 2026-11-14: no automatic loops after the 2026-11-05 automatic rerun churn.",
-                "caps-and-limits", _LANE, ("max_runs_per_item",)),
-    Declaration("ticket_lane.max_chain_depth", ValueType("int", bounds=(0, 10)), 2,
-                "Lane runs filing follow-up items that the lane then launches create an unbounded self-feeding chain.",
-                "Coordination plan §Shares caps caused_by ancestor lane-run depth at 2.",
-                "caps-and-limits", _LANE, ("max_chain_depth",)),
-    Declaration("ticket_lane.chain_take", ValueType("bool"), 2,
-                "Tickets stopped at max_chain_depth sit idle for days waiting for a hand judgment.",
-                "Measured 2026-11-22 to 29: four tickets waited 26 to 52 h at chain_stop.",
-                "caps-and-limits", _LANE, ("chain_take",)),
-    Declaration("ticket_lane.max_never_started", ValueType("int", bounds=(1, 10)), 2,
-                "A launch that cannot start is resent unchanged on every tick without stopping.",
-                "CLAUDE.md fault of form: stop after 2 consecutive never-started launches.",
-                "caps-and-limits", _LANE, ("max_never_started",)),
-    Declaration("ticket_lane.blind_repair_passes", ValueType("int", bounds=(1, 20)), 2,
-                "Too small spends repair runs on transient blind checks; too large holds ready work past alarm line.",
-                "Measured 2026-11-26/27: transient blind episodes cleared in 1-2 passes, real ones lasted 3-11.",
-                "caps-and-limits", _LANE, ("blind_repair_passes",)),
-    Declaration("ticket_lane.max_adopt_check_s", ValueType("int", bounds=(10, 600)), 2,
-                "Slow acceptance checks attached to tickets exhaust timer memory and time budgets every 10-15 min.",
-                "Measured 2026-11-23: modledger_cutover_accept.py ran >3 min and hit the unit's 2 GB cap.",
-                "caps-and-limits", _LANE, ("max_adopt_check_s",)),
-    Declaration("ticket_lane.sonnet_cap_usd", ValueType("float", bounds=(1.0, 200.0)), 2,
-                "Runaway spend by one Sonnet ticket helper drains the account without an external watchdog cap.",
-                "Matches red_dispatch and quiet_scan Sonnet watchdog cap ($50 list USD).",
-                "caps-and-limits", _LANE, ("sonnet_cap_usd",)),
+                "caps-and-limits", _SEED, ("ticket_lane.load_lag_s",)),
     Declaration("ticket_lane.opus_cap_usd", ValueType("float", bounds=(1.0, 500.0)), 2,
                 "Runaway spend by one Opus ticket helper drains the account without an external watchdog cap.",
-                "Matches red_dispatch Opus watchdog cap ($120 list USD).",
-                "caps-and-limits", _LANE, ("opus_cap_usd",)),
-    Declaration("ticket_lane.onboard_classes",
-                ValueType("map", keys=("pipeline", "machine", "mod", "game"),
-                          item=ValueType("enum", choices=("on", "off"))), 2,
-                "Onboarding old game tickets consumes account room needed for pipeline repairs before resets.",
-                "Owner card 2026-11-26 set game onboarding off while pipeline, machine and mod stay on.",
-                "caps-and-limits", _LANE, ("onboard_classes",)),
-    Declaration("ticket_lane.block_idle_days", ValueType("int", bounds=(1, 30)), 2,
-                "Stale blocks whose needs window opened sit unseen for weeks if never aged to Shape.",
-                "Measured 2026-11-24: 30 items blocked >3 days, 18 with open windows up to 21.6 days idle.",
-                "caps-and-limits", _LANE, ("block_idle_days",)),
-    Declaration("ticket_lane.block_window_min", ValueType("int", bounds=(1, 20)), 2,
-                "A single brief window opening triggers unnecessary Shape runs on still-valid blocks.",
-                "Requiring 2 openings since last event avoids single-blip Shape churn.",
-                "caps-and-limits", _LANE, ("block_window_min",)),
-    Declaration("ticket_lane.no_home_shape_per_day", ValueType("int", bounds=(0, 100)), 2,
-                "Unbounded Shape runs on testless old tickets drain account room before resets.",
-                "Measured 2026-11-26: 44 Shape runs median 535k weighted tokens; 5/day bounds burn to ~2.7M/day.",
-                "caps-and-limits", _LANE, ("no_home_shape_per_day",)),
-    Declaration("ticket_lane.codex_lane.enabled", ValueType("bool"), 2,
-                "Codex lane keeps dispatching tickets when an operator needs to route all work elsewhere.",
-                "codex_lane.enabled is the one-switch kill for Codex lane launches.",
-                "caps-and-limits", _LANE, ("codex_lane", "enabled")),
-    Declaration("ticket_lane.codex_lane.max_live", ValueType("int", bounds=(0, 16)), 2,
-                "Too many concurrent Codex builds exhaust the 16-clone pool and push machine load over its line.",
-                "Owner card 2026-12-01 burn mode: 6 concurrent builds leaves 10 scratch clones for other writers.",
-                "caps-and-limits", _LANE, ("codex_lane", "max_live")),
-    Declaration("ticket_lane.codex_lane.max_live_reviews", ValueType("int", bounds=(0, 16)), 2,
-                "Too many concurrent Codex reviews push machine load over its line alongside build units.",
-                "Owner card 2026-12-01 burn mode: 6 review units beside 6 build units.",
-                "caps-and-limits", _LANE, ("codex_lane", "max_live_reviews")),
-    Declaration("ticket_lane.codex_lane.max_voids_per_item", ValueType("int", bounds=(1, 10)), 2,
-                "Repeated voided Codex launches resend the same system failure on every tick.",
-                "CLAUDE.md fault of form: cap voided retries at 2 per ticket before handing back.",
-                "caps-and-limits", _LANE, ("codex_lane", "max_voids_per_item")),
-    # Its own step: a declaration added to a migrated step has no row and stops every overlay_step reader of that step.
-    Declaration("ticket_lane.codex_lane.gemini_first", ValueType("bool"), 2,
-                "Easy tickets and fresh reads keep going to Gemini when an operator needs today's routes back.",
-                "The owner's order of 2026-12-05: easy code work and reads drain Gemini first; one switch turns it off.",
-                "gemini-first", _LANE, ("codex_lane", "gemini_first")),
-    # Its own step (lane-flags), for the same reason as gemini-first: the last list_dispatch.json switches outside the
-    # store (item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS, the tunables census of 2026-12-09).
-    Declaration("ticket_lane.claude_pause.on", ValueType("bool"), 2,
-                "Claude starts go on while the owner or the Conductor ordered the lane to start none until a reset.",
-                "The owner's order of 2026-12-08 paused Claude starts on both hosts until the system account reset.",
-                "lane-flags", _LANE, ("claude_pause", "on")),
-    Declaration("ticket_lane.claude_pause.reason", ValueType("str", bounds=(0, 2000)), 2,
-                "Operators lose the words and the reason of the Claude start pause.",
-                "The lane's wait rows and `list_dispatch.py status` quote the pause's reason.",
-                "lane-flags", _LANE, ("claude_pause", "reason")),
-    Declaration("ticket_lane.claude_pause.since", ValueType("str", bounds=(0, 64)), 2,
-                "The Restricted-now section cannot show when the Claude start pause began.",
-                "`list_dispatch.py pause claude on` stamps the start, as the other two pauses do.",
-                "lane-flags", _LANE, ("claude_pause", "since")),
-    Declaration("ticket_lane.claude_pause.until", ValueType("str", bounds=(0, 300)), 2,
-                "Operators cannot see when the Claude start pause is meant to end.",
-                "The 2026-12-08 pause named its end: the pace that lasts to the resets, at latest the system reset.",
-                "lane-flags", _LANE, ("claude_pause", "until")),
-    Declaration("ticket_lane.codex_lane.whole_first", ValueType("bool"), 2,
-                "Build tickets wait for a Claude slot while Codex or a host has room to take them whole.",
-                "The Codex lane sends a whole build job first when the machine is over its load line (codex_lane.plan).",
-                "lane-flags", _LANE, ("codex_lane", "whole_first")),
-    Declaration("ticket_lane.codex_lane.gemini", ValueType("bool"), 2,
-                "Fresh reads stay on Claude and Codex while Gemini on Archmagi has room for them.",
-                "codex_lane sends fresh reads to Gemini on Archmagi only while this switch is on.",
-                "lane-flags", _LANE, ("codex_lane", "gemini")),
-    Declaration("ticket_lane.codex_lane.climb", ValueType("bool"), 2,
-                "A failed route never climbs to the next provider or model, so a ticket circles on one route.",
-                "list_dispatch.climb_enabled reads it, default on; off keeps every ticket on its first route.",
-                "lane-flags", _LANE, ("codex_lane", "climb")),
-    # Its own step, for the same reason as gemini-first.
-    Declaration("ticket_lane.claude_for_mod_builds_only", ValueType("bool"), 2,
-                "The Claude account runs out before its reset when list tickets that Gemini could take start Claude runs.",
-                "The owner's answer of 2026-12-05 about 10:30 PM PST: Claude for mod builds; list tickets go to Gemini "
-                "first, also with no test, or wait (codex_lane.claude_keeps names the cases Claude keeps).",
-                "claude-for-mod-builds", _LANE, ("claude_for_mod_builds_only",)),
-    # Its own step, for the same reason as gemini-first. Ships off; the Conductor switches it on.
-    Declaration("router.waiting_starts", ValueType("bool"), 2,
-                "Lane timers let independent reviews overtake a judge holding a live game.",
-                "Dec 10 2026: GimmeSomeSlack judge refused from 06:38 while later reviews started.",
-                "router-waiting-starts", _LANE, ("waiting_starts",)),
-    Declaration("router.start_share_c", ValueType("float", bounds=(0.0, 1.0), nullable=True), 2,
-                "Lower work fills the machine before a live holder's judge can start.",
-                "Dec 9/10 recorded replay: design/specs/2026-12-10-who-starts-next/dec9-dec10.json; Conductor sets the share.",
-                "router-waiting-starts", _LANE, ("start_share_c",)),
-    Declaration("router.start_share_d", ValueType("float", bounds=(0.0, 1.0), nullable=True), 2,
-                "Lower work fills the machine before a live holder's judge can start.",
-                "Dec 9/10 recorded replay: design/specs/2026-12-10-who-starts-next/dec9-dec10.json; Conductor sets the share.",
-                "router-waiting-starts", _LANE, ("start_share_d",)),
-    Declaration("router.start_share_e", ValueType("float", bounds=(0.0, 1.0), nullable=True), 2,
-                "Lower work fills the machine before a live holder's judge can start.",
-                "Dec 9/10 recorded replay: design/specs/2026-12-10-who-starts-next/dec9-dec10.json; Conductor sets the share.",
-                "router-waiting-starts", _LANE, ("start_share_e",)),
-    Declaration("router.review_freeze_wait_s", ValueType("float", bounds=(0.0, 86400.0), nullable=True), 2,
-                "Freezing for brief load swings churns review sessions; long waits keep a game idle.",
-                "Dec 9/10 replay compares load-wait durations; Conductor sets the wait before enablement.",
-                "router-waiting-starts", _LANE, ("review_freeze_wait_s",)),
-    Declaration("router.reserve_work", ValueType("map",
-                keys=("enabled", "max_queued", "stalled_s", "entries"),
-                fields=(("enabled", ValueType("bool")),
-                        ("max_queued", ValueType("int", bounds=(1, 100))),
-                        ("stalled_s", ValueType("int", bounds=(1, 86400))),
-                        ("entries", ValueType("list", bounds=(0, 100), item=ValueType("map",
-                            keys=("key", "task", "sources", "providers", "max_queued"),
-                            fields=(("key", ValueType("str", bounds=(1, 20))),
-                                    ("task", ValueType("str", bounds=(1, 4000))),
-                                    ("sources", ValueType("list", bounds=(0, 100), item=ValueType("str", bounds=(1, 400)))),
-                                    ("providers", ValueType("list", bounds=(1, 3), item=ValueType("enum", choices=_BUILD_PROVIDERS))),
-                                    ("max_queued", ValueType("int", bounds=(1, 100)))),
-                            required=("key", "task", "sources", "providers", "max_queued"))))),
-                required=("enabled", "max_queued", "stalled_s", "entries")), 2,
-                "Expiring allowance is unused; unbounded generators make a review backlog; a stalled queue stays silent.",
-                "The December 7 one-decider design section 10 and this direct line require useful, bounded reserve work and Operations alarms.",
-                "router-reserve-work", "src/RimMandrake/rimflow/reserve_work_seed.json", ("reserve_work",)),
-    Declaration("router.binds", ValueType("bool"), 2,
-                "Five programs and the Conductor each place work by their own rule, so a ticket starts on a route that "
-                "the router's plan did not choose, or two lanes take one ticket.",
-                "Measured 2026-12-07: work_router.py plan placed 7 ready tickets and no program launched from it; "
-                "on 2026-12-01 four Codex-ordered tickets started on Claude (tripped_us.md, order-*). Step 1 of the "
-                "one decider (design/specs/2026-12-07-one-decider/step1_lanes_launch_the_plan.md).",
-                "router-binds", _LANE, ("router_binds",)),
-    # Its own step, for the same reason as router-binds. Ships on; `./pipe set router.route_marks false --why "..."` turns it off.
-    Declaration("router.route_marks", ValueType("bool"), 2,
-                "A broken route (missing program, missing sign-in, or failed start canary) voids jobs one by one with no "
-                "alarm, and silent runs risk double-starting.",
-                "Measured 2026-12-07: 110 Gemini jobs were voided one by one over several days because agy was not found "
-                "(design/specs/2026-12-07-one-decider/tickets.md, RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM).",
-                "router-route-marks", _LANE, ("router_route_marks",)),
+                "The Opus watchdog cap ($120 list USD).",
+                "caps-and-limits", _SEED, ("ticket_lane.opus_cap_usd",)),
     Declaration("machine_closed.machines",
                 ValueType("list", bounds=(0, 4), item=ValueType(
                     "map",
-                    keys=("machine", "reason", "ends_when", "date", "said", "per_ruling", "why", "slots_before"),
+                    keys=("machine", "reason", "ends_when", "date", "said", "per_ruling", "why"),
                     fields=(
                         ("machine", ValueType("enum", choices=("SteveDesktop",))),
                         ("reason", ValueType("str", bounds=(1, 4000))),
@@ -984,7 +487,6 @@ DECLARATIONS = registry((
                         ("said", ValueType("str", bounds=(1, 4000))),
                         ("per_ruling", ValueType("str", bounds=(1, 128))),
                         ("why", ValueType("str", bounds=(1, 4000))),
-                        ("slots_before", ValueType("int", bounds=(1, 6))),   # ticket_lane.steve_slots at the close
                     ),
                     required=("machine", "reason", "ends_when", "date"),
                 )), 2,
@@ -993,214 +495,19 @@ DECLARATIONS = registry((
                 "Owner order 2026-12-12: do NOT launch anything else on SteveDesktop until its disks are reconfigured "
                 "(design/specs/2026-12-12-machine-disk-layout/study.md); before this setting no switch carried it "
                 "(design/specs/2026-12-12-machine-closed/boundary.md).",
-                "machine-closed", _LANE, ("machines_closed",)),
-    # Its own step, for the same reason as router-binds. Holds evidenced provider reservations (graphics->codex, audio->gemini).
-    Declaration("router.reservations", ValueType("list", bounds=(0, 50), item=_RESERVATION_ROW), 2,
-                "A job reserved to one provider (graphics on Codex, audio listening on Gemini) gets routed to a provider "
-                "that cannot do it, or is refused without citing its recorded evidence.",
-                "Owner ruling 2026-12-07 (design/specs/2026-12-07-one-decider/design.md §2 and §6.6): only Codex makes "
-                "graphics; a job that listens to audio goes to Gemini. Each reservation names its job, provider, evidence and date.",
-                "router-reservations", _LANE, ("router_reservations",)),
+                "machine-closed", _SEED, ("machine_closed.machines",)),
     # How the art daemon draws (design/specs/2026-12-25-art-drawn-together/boundary.md). Read by drawtogether.Way while the
     # daemon runs; no restart.
     Declaration("art.program_finishes", ValueType("bool"), 2,
                 "The Codex agent spends three to five turns on each picture to copy, resize and look at it.",
                 "Measured 2026-12-25 over 1571 pictures: 64 s and 89k input tokens for each, of which the image tool took 38 s. "
                 "Off: the agent finishes each picture itself, one picture to a request.",
-                "art-drawing", _LANE, ("art", "program_finishes")),
+                "art-drawing", _SEED, ("art.program_finishes",)),
     Declaration("art.pictures_per_request", ValueType("int", bounds=(1, 8)), 2,
                 "Each request pays for its start and its context again; and a request that dies early sends its later pictures back.",
                 "Measured 2026-12-25 with 4 to a request: design/specs/2026-12-25-art-drawn-together/measured.md. 1: one picture "
                 "to a request. It counts only while art.program_finishes is on.",
-                "art-drawing", _LANE, ("art", "pictures_per_request")),
-    Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
-                "Runaway unattended builder burn spends an entire account in one run.",
-                "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
-                "caps-and-limits", _MOD_PIPE, ("cap_tokens",)),
-    Declaration("mod_pipeline.build_batch_bars", ValueType("int", bounds=(0, 50)), 2,
-                "Sending dozens of refused bars to one builder stalls it before finishing any bar.",
-                "One Graffiti builder given 33 refused bars spent $7.15 of $8 and stalled; batches of 6 converge.",
-                "caps-and-limits", _MOD_PIPE, ("build_batch_bars",)),
-    Declaration("mod_pipeline.stage_ceiling_tokens", ValueType("int", bounds=(10_000_000, 1_000_000_000)), 2,
-                "A non-converging stage launches capped runs repeatedly until the account is spent.",
-                "ExplosiveKnockback spent ~90M overnight on 2026-11-12; FlowWorks converged at 253.8M; ceiling 250M.",
-                "caps-and-limits", _MOD_PIPE, ("stage_ceiling_tokens",)),
-    Declaration("mod_pipeline.settle_s", ValueType("int", bounds=(0, 1800)), 2,
-                "Judging a run before its published files reach the dispatch clone triggers duplicate launches.",
-                "Dispatch tick runs every 60 s; 180 s settle waits for published files to reach dispatch.",
-                "caps-and-limits", _MOD_PIPE, ("settle_s",)),
-    Declaration("mod_pipeline.idle_alarm_min", ValueType("int", bounds=(5, 1440)), 2,
-                "An advancing mod owing work sits idle unseen if the alarm threshold is too loose.",
-                "maturation_dispatch alarms when an owed mod sits idle past 60 min.",
-                "caps-and-limits", _MOD_PIPE, ("idle_alarm_min",)),
-    Declaration("mod_pipeline.blind_enabled", ValueType("bool"), 2,
-                "Blind challenge judges keep launching when an operator needs Stage 4/5 paused.",
-                "blind_enabled gates automatic blind challenge judge launches.",
-                "caps-and-limits", _MOD_PIPE, ("blind_enabled",)),
-    Declaration("mod_pipeline.blind_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
-                "A runaway blind judge burns excessive weighted tokens on a single round.",
-                "50M weighted_v2 tokens bounds one blind challenge judge run.",
-                "caps-and-limits", _MOD_PIPE, ("blind_cap_tokens",)),
-    Declaration("mod_pipeline.blind_auto_cycles_per_visit", ValueType("int", bounds=(0, 10)), 2,
-                "Multiple automatic blind cycles create a reject-and-retry loop.",
-                "Owner card 2026-11-29 ('One round, new tests only') set blind_auto_cycles_per_visit to 1.",
-                "caps-and-limits", _MOD_PIPE, ("blind_auto_cycles_per_visit",)),
-    Declaration("mod_pipeline.ingame_enabled", ValueType("bool"), 2,
-                "Live in-game drivers launch automatically when an operator holds Stage 6.",
-                "ingame_enabled gates automatic Stage 6 in-game driver launches.",
-                "caps-and-limits", _MOD_PIPE, ("ingame_enabled",)),
-    Declaration("mod_pipeline.ingame_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
-                "A runaway live in-game driver burns excessive tokens while holding a RimWorld game.",
-                "75M weighted_v2 tokens matches hand launches (Pyrelands visit 1 spent ~$18, cap $30).",
-                "caps-and-limits", _MOD_PIPE, ("ingame_cap_tokens",)),
-    Declaration("mod_pipeline.ingame_auto_runs_per_visit", ValueType("int", bounds=(0, 10)), 2,
-                "Repeating automatic in-game runs on one visit creates an unattended loop.",
-                "Owner condition 2026-11-14: 1 automatic driver per visit before steward/Conductor reads exit.",
-                "caps-and-limits", _MOD_PIPE, ("ingame_auto_runs_per_visit",)),
-    Declaration("mod_pipeline.ingame_share", ValueType("bool"), 2,
-                "Free games sit idle while one game runs 40 visit checks sequentially.",
-                "Measured 2026-11-28: ArchSmall sat FREE for 2.5 h during FlowWorks visit 14; share splits checks.",
-                "caps-and-limits", _MOD_PIPE, ("ingame_share",)),
-    Declaration("mod_pipeline.steward_enabled", ValueType("bool"), 2,
-                "Steward runs keep launching when an operator needs autonomy paused.",
-                "steward_enabled gates automatic steward hand-step resolution runs.",
-                "caps-and-limits", _MOD_PIPE, ("steward_enabled",)),
-    Declaration("mod_pipeline.steward_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
-                "A runaway steward run burns excessive tokens reading a single stage transition.",
-                "20M weighted_v2 tokens bounds one Opus steward run.",
-                "caps-and-limits", _MOD_PIPE, ("steward_cap_tokens",)),
-    Declaration("mod_pipeline.fix_cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
-                "A runaway road-back fixer burns excessive tokens on one steward-filed ticket.",
-                "25M weighted_v2 tokens bounds one road-back fixer run.",
-                "caps-and-limits", _MOD_PIPE, ("fix_cap_tokens",)),
-    Declaration("mod_pipeline.steward_max_per_version", ValueType("int", bounds=(1, 500)), 2,
-                "A non-converging steward chain on one mod version spends an account with no end.",
-                "12 real steward runs reached Stage 6 exit on ExplosiveKnockback/Pyrelands 2026-11-24; 120 is 10x.",
-                "caps-and-limits", _MOD_PIPE, ("steward_max_per_version",)),
-    Declaration("mod_pipeline.stalled_min", ValueType("int", bounds=(1, 1440)), 2,
-                "A stalled mod waiting on nothing goes unseen without an alarm.",
-                "OPS_MATURATION_MOD_STALLED fires after 10 min waiting on nothing.",
-                "caps-and-limits", _MOD_PIPE, ("stalled_min",)),
-    Declaration("mod_pipeline.stage_hosts", ValueType("bool"), 2,
-                "Offline mod stages cannot offload to Guardian when Archmagi is over its load line.",
-                "Owner 2026-11-29 released Guardian to take offline mod stages when Archmagi is busy.",
-                "caps-and-limits", _MOD_PIPE, ("stage_hosts",)),
-    # Its own step: a declaration added to a migrated step has no row and stops every overlay_step reader of that step.
-    Declaration("mod_pipeline.build_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
-                "Stage 3 offline mod builds keep launching Claude builders and draining Claude accounts unless switched "
-                "by one setting.",
-                "Owner order 12:05 AM PST 2026-12-06 moved the majority of work to Gemini after four hand Stage 3 sends "
-                "(DirectSun, FlowWorks, Ignition, Explosive Knockback).",
-                "mod-build-provider", _MOD_PIPE, ("build_provider",)),
-    Declaration("mod_pipeline.steward_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
-                "Maturation tick steward, route-back, form-repair and offline fix runs keep launching Opus and draining "
-                "Claude accounts unless routed to Gemini or Codex as whole jobs.",
-                "Measured 2026-12-06 3:13-6:04 PM PST: 8 of 14 Opus runs started by the tick had no Gemini path "
-                "(RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI).",
-                "mod-steward-provider", _MOD_PIPE, ("steward_provider",)),
-    Declaration("mod_pipeline.blind_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
-                "Maturation blind cycle runs (Stages 4 and 5) start only as Claude runs and wait on full Claude "
-                "run slots unless routed to Gemini or Codex as whole jobs.",
-                "Measured 2026-12-12 8:23 PM PST: LeaningScrub read slots_full for 303 min with blind cycle 1 owed "
-                "while both Claude slots drove games and Gemini on Archmagi had room "
-                "(RIMMANDRAKE_ROUTE_BLIND_CYCLE_TO_ANY_PROVIDER).",
-                "mod-blind-provider", _MOD_PIPE, ("blind_provider",)),
-    Declaration("mod_pipeline.in_game_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
-                "Maturation in-game visits (Stage 6 driver, share runs, and live fixers/holders) start only as Claude "
-                "runs and wait on full Claude run slots unless routed outside Claude (for value gemini: an agy claude- "
-                "model on Archmagi).",
-                "Measured 2026-12-12 10:43 PM PST: GimmeSomeSlack, WreckedMachines and ExplosiveKnockback read "
-                "in_game slots_full while ArchBig stood FREE, agy claude+gpt read 98% week / 97% 5h left, and "
-                "Archmagi had load room for 1 more run (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER).",
-                "mod-in-game-provider", _MOD_PIPE, ("in_game_provider",)),
-    Declaration("mod_pipeline.agy_bridge_min_5h_pct", ValueType("float", bounds=(0.0, 100.0)), 2,
-                "Starting an in-game or bridge job on the agy claude+gpt pool when its 5-hour window is short empties "
-                "the pool mid-visit and stalls a live game session.",
-                "Measured 2026-12-12 (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): two Opus-high jobs empty the "
-                "agy 5-hour pool in about 25 min (~50% per job). Ends no work: the route waits until the pool recovers.",
-                "mod-in-game-provider", _MOD_PIPE, ("agy_bridge_min_5h_pct",)),
-    Declaration("router.launch_providers",
-                ValueType("map", bounds=(0, 64), key_type=ValueType("str", bounds=(1, 64)),
-                          item=ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True)), 2,
-                "Launch kinds in maturation_dispatch.py and list_dispatch.py fall back to Claude only when they lack "
-                "a provider route; one table maps any canonical launch kind to claude, gemini, or codex.",
-                "Conductor order 10:55 PM PST 2026-12-12 (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): fix the "
-                "fourth missing-provider class with one launch-kind-to-provider table covering every kind in both "
-                "dispatchers (ships empty {} so nothing changes until switched on).",
-                "mod-in-game-provider", _LANE, ("launch_providers",)),
-    # Its own step: a declaration added to a migrated step has no row and stops that step's readers. The park lives only here (card 2026-12-07 11:26 AM PST:
-    # "This belongs only in the control store"); no prose rule restates it.
-    Declaration("mod_pipeline.local_generation", ValueType("enum", choices=("parked", "allowed")), 2,
-                "An agent runs or relaunches local generation (ComfyUI, Flux, any on-box image or text model) without "
-                "his word: model downloads and on-box inference crowd the machine the seats and games share.",
-                "Owner 2026-09-05: \"Let's stop the local hardware graphics exploration for now if that's what keeps "
-                "doing this.\" Owner 2026-12-07: \"No, we're not going to be using local models I don't think.\" "
-                "Parked: nobody runs or relaunches local generation until he sets this to allowed.",
-                "local-generation-park", _MOD_PIPE, ("local_generation",)),
-    # Its own step: switches on the account manager's supply/load/demand live-run count (mod_live_count.py).
-    # Ships on; `./pipe set mod_pipeline.auto_max_live false --why "..."` reverts to static mod_pipeline.max_live.
-    Declaration("mod_pipeline.auto_max_live", ValueType("bool"), 2,
-                "Operators hand-edit mod_pipeline.max_live against account levels, load and waiting mods instead of "
-                "letting the account manager size live Claude mod runs automatically.",
-                "Evidence: five hand edits of mod_pipeline.max_live on 2026-12-07 (4->1->2->3->4->2; "
-                "RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND).",
-                "mod-auto-max-live", _MOD_PIPE, ("auto_max_live",)),
-    Declaration("mod_pipeline.auto_max_live_ceiling", ValueType("int", bounds=(1, 12)), 2,
-                "Unbounded automatic live-run sizing opens too many concurrent Claude mod runs on 14 cores.",
-                "Historical max_live ceiling of 4 across 2026-11-15 to 2026-12-07; 10 runs at load 50 on 14 cores "
-                "caused false timing reds on 2026-11-23.",
-                "mod-auto-max-live", _MOD_PIPE, ("auto_max_live_ceiling",)),
-    # The count of mods at once (design/specs/2026-12-15-temporary-stop/boundary.md): a control parameter, never a stop
-    # (his words of 8:28 AM PST 2026-12-15); the tick works the first N advancing mods that are neither stopped nor
-    # held, and a mod after them reads WAITING. Its first row works every advancing mod (12), today's behaviour. 0 works
-    # no mod: every unfinished advancing mod reads WAITING (his order of 6:24 PM PST 2026-12-16, an experimental phase).
-    Declaration("mod_pipeline.mods_at_once", ValueType("int", bounds=(0, 50)), 2,
-                "Too many mods worked at once crowd the machines and the accounts, and a count kept with `pipe off` "
-                "switches reads as a ban: his words of 8:28 AM PST 2026-12-15 \"It's not a ban, stop, or pause when "
-                "we set it to 1, 2, 3, etc. It's just a control parameter.\"",
-                "On 2026-12-13 the Conductor switched five biome mods off again on his words \"before we just admit "
-                "more into the pipeline\" (acts ct_001008 to ct_001012): the count at work, written as switch-offs.",
-                "mods-at-once", _MOD_PIPE, ("mods_at_once",)),
-    Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
-                "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
-                "Capped at 2 live detached runs on red-fix items at once.",
-                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("max_live",)),
-    Declaration("red_dispatch.max_launches_per_night", ValueType("int", bounds=(0, 50)), 2,
-                "A broken night with dozens of red alarms floods the account with fixer launches.",
-                "Bounded at 6 launches per night (03:00 to 03:00 Pacific).",
-                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("max_launches_per_night",)),
-    Declaration("red_dispatch.sonnet_cap_usd", ValueType("float", bounds=(1.0, 200.0)), 2,
-                "Runaway spend by one Sonnet red-fix helper drains the account.",
-                "Matches list_dispatch and quiet_scan Sonnet cap ($50 list USD).",
-                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("sonnet_cap_usd",)),
-    Declaration("red_dispatch.opus_cap_usd", ValueType("float", bounds=(1.0, 500.0)), 2,
-                "Runaway spend by one Opus red-fix helper drains the account.",
-                "Matches list_dispatch Opus cap ($120 list USD).",
-                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("opus_cap_usd",)),
-    Declaration("red_dispatch.detail_lines", ValueType("int", bounds=(10, 500)), 2,
-                "Huge test failure outputs bloat red-fix briefs and context costs; too few hide the root cause.",
-                "60 detail lines per red test keeps briefs focused while showing the failure traceback.",
-                "caps-and-limits", "src/RimMandrake/rimflow/red_dispatch.json", ("detail_lines",)),
-    Declaration("quiet_scan.quiet_days", ValueType("int", bounds=(1, 90)), 2,
-                "Scanning actively rewritten files creates endless review churn.",
-                "Measured 2026-11-19: scan converged at median 0.75 commits/week and failed at 11.3; owner set 7 days.",
-                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("quiet_days",)),
-    Declaration("quiet_scan.files_per_run", ValueType("int", bounds=(1, 50)), 2,
-                "Too many files in one scan run grows context cost quadratically across later files.",
-                "Bounded at 4 files per fresh scan run before the next tick starts a clean context.",
-                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("files_per_run",)),
-    Declaration("quiet_scan.reading_max_age_s", ValueType("int", bounds=(60, 7200)), 2,
-                "A stopped mod pipeline reading looks like an idle machine and launches scans into live work.",
-                "Mod pipeline ticks every minute (943-1438/day measured 2026-11-18 to 23); 600 s flags stale.",
-                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("reading_max_age_s",)),
-    Declaration("quiet_scan.system_wait_s", ValueType("int", bounds=(60, 86400)), 2,
-                "A failed launch is resent into the same system refusal on every tick.",
-                "3600 s wait matches list_dispatch.SYSTEM_WAIT_S after the 2026-11-20 repair-launch storm.",
-                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("system_wait_s",)),
-    Declaration("quiet_scan.sonnet_cap_usd", ValueType("float", bounds=(1.0, 200.0)), 2,
-                "Runaway spend by one quiet-scan helper drains the account.",
-                "Matches list_dispatch and red_dispatch Sonnet watchdog cap ($50 list USD).",
-                "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("sonnet_cap_usd",)),
+                "art-drawing", _SEED, ("art.pictures_per_request",)),
     # Step 6 (slot-allocator, group 3): rules of src/RimMandrake/Utils/slot_rules.json.
     Declaration("slot_allocator.conductor_window.open_min", ValueType("int", bounds=(1, 240)), 3,
                 "Too long leaves the Conductor window uncapped after the owner steps away; too short caps live work.",
@@ -1743,10 +1050,6 @@ DECLARATIONS = registry((
     _role_cap("slot_late_s", ValueType("int", bounds=(60, 43200)),
               "A slot launched too late runs at the wrong time of day; too short drops a slot after a busy tick.",
               "3600 s for every role; role_launch.validate_role refuses a window that crosses local midnight."),
-    _role_cap("pre_launch_max_s", ValueType("int", bounds=(60, 86400)),
-              "The pre-launch steps eat the role's run_max_s and the run is cut, or a hung pre-step holds the slot.",
-              "6000 s for the Designer roles: the coverage judge pre-step's own 1500 s bound plus slack "
-              "(ARBITER_MEASURE_PRELAUNCH_EVIDENCE_TIME)."),
     _role_cap("runs_local", _LOCAL_TIMES,
               "Wrong run times leave the fleet unwatched for a half day, or double the role's daily spend.",
               "Operations runs at 07:30 and 19:30 local (v3.2, twice a day plus alarms)."),
@@ -1768,13 +1071,6 @@ DECLARATIONS = registry((
     _role_cap("alarm_run_gap_s", ValueType("int", bounds=(60, 86400)),
               "Alarm runs back to back read the same state twice; a gap too long leaves a new alarm waiting.",
               "3600 s between two alarm runs of a role (role_launch review W, W1)."),
-    _role_cap("chain_stages", ValueType("bool"),
-              "Off: every finished Designer stage waits for a hand-pressed run-now.",
-              "Before chaining, finished stages sat ready until queues.designer.stalled_min alarmed "
-              "(OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV: 3 concepts, 60+ min)."),
-    _role_cap("chain_max_per_day", ValueType("int", bounds=(1, 48)),
-              "A stage loop chains runs without end and spends unwatched.",
-              "8 chained launches per concept a day: stages 0-5 plus two returns; a loop past it alarms."),
     Declaration("role_schedule.alarm_worse",
                 ValueType("list", bounds=(0, 32),
                           item=ValueType("map", keys=("match", "factor"),
@@ -2208,28 +1504,11 @@ def _check_revision(conn, expected):
         raise C.Refused(f"stale --rev {expected}, current revision is {current}. {between}Read pipe settings and retry.")
 
 
-def _sync_queue(conn, mods, act, *, imported=False):
-    """On an explicit set/undo of `mod_pipeline.advancing`, clear older `queue` overrides so the new list is one home."""
-    if imported:
-        return
-    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='queue'").fetchone():
-        conn.execute("DELETE FROM queue")
-
-
 def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None, undoes=None,
            imported=None, idem=None, now=None, decls=None, check_rules=True):
     if imported:
         changes = {name: value for name, value in changes.items() if name not in SETTING_ALIASES}
     changes = _validate(changes, decls=decls)
-    if not imported and any(k.startswith("router.start_share_") or k in
-                            ("router.waiting_starts", "router.review_freeze_wait_s") for k in changes):
-        import waiting_starts as WS
-        vals = {k: changes[k] if k in changes else setting(k, conn=conn) for k in WS.KEYS}
-        if vals["router.waiting_starts"]:
-            try:
-                WS.validate(dict(zip(("enabled", "c_share", "d_share", "e_share", "freeze_wait_s"), vals.values())))
-            except ValueError as exc:
-                raise C.Refused(str(exc)) from exc
     before = {} if imported else {name: setting(name, conn=conn) for name in changes}
     if check_rules:
         _check_rules(conn, changes)
@@ -2248,8 +1527,6 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
         if canonical in changes:
             conn.execute("UPDATE settings SET value=?,rev=?,act=? WHERE name=?",
                          (_json(changes[canonical] * factor), act["rev"], act["id"], alias))
-    if "mod_pipeline.advancing" in changes:
-        _sync_queue(conn, changes["mod_pipeline.advancing"], act, imported=bool(imported))
     return act
 
 
@@ -2259,7 +1536,7 @@ def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None,
         raise C.Refused('--why is required. Give the reason with --why "..." and retry.')
     if isinstance(values, dict) and "owner_holds.mods" in values:
         raise C.Refused("owner_holds.mods lives in the store's owner layer; use "
-                        "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift|allow-design")
+                        "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift")
     import control_snapshot as SNAP
     if p is None and SNAP.use_snapshot():
         # SteveDesktop's readers read Archmagi's copy only: a row written to the local db would change nothing they read
@@ -2278,7 +1555,7 @@ def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ru
     for name, after in json.loads(act["after"]).items():
         if name == "owner_holds.mods":
             raise C.Refused("owner_holds.mods lives in the store's owner layer; use "
-                            "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift|allow-design")
+                            "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift")
         if name in SETTING_ALIASES:
             canonical, _ = SETTING_ALIASES[name]
             raise C.Refused(f"{name} is a compatibility alias of {canonical}; "
@@ -2291,14 +1568,6 @@ def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ru
         if latest != act["id"] or _json(current) != _json(_validate({name: after})[name]):
             raise C.Refused(f"{name} is no longer at {act['id']} (current act {latest}). "
                             "Read pipe log and use pipe set to restore an older value.")
-        if name == "mod_pipeline.advancing":
-            qrow = conn.execute(
-                "SELECT id, rev FROM acts WHERE kind='queue' AND rev > ? ORDER BY rev DESC LIMIT 1",
-                (act["rev"],),
-            ).fetchone()
-            if qrow is not None:
-                raise C.Refused(f"{name} was changed by queue act {qrow['id']} at rev {qrow['rev']} after {act['id']}. "
-                                "Read pipe queue / pipe settings and use pipe set or pipe queue.")
     return _write(conn, json.loads(act["before"]), why, owner_said=owner_said, by_card=by_card,
                   per_ruling=per_ruling, undoes=act["id"], now=now)
 
@@ -2364,54 +1633,6 @@ def _clean_numbers(obj):
 _OPTIONAL_SOURCE_DEFAULTS = {
     ("account_plan/plan.json", ("machines",)): {},
     ("account_plan/plan.json", ("ledger_item",)): None,
-    # The first row of a switch declared after its file's keys moved: the rule ships on (the owner's order of
-    # 2026-12-05); `./pipe set ticket_lane.codex_lane.gemini_first false` turns it off.
-    (_LANE, ("codex_lane", "gemini_first")): True,
-    # The same for Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS): on
-    # from its landing; `./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off.
-    (_LANE, ("claude_for_mod_builds_only",)): True,
-    # The count of mods at once (step mods-at-once): its first row works every advancing mod, as before the count.
-    (_MOD_PIPE, ("mods_at_once",)): 12,
-    # A Claude start pause that was never turned on from off carries no `since` (list_dispatch.set_pause stamps it).
-    (_LANE, ("claude_pause", "since")): "",
-    # The router binds the ticket lanes (step 1 of the one decider): ships off; `./pipe set router.binds true --why "..."`
-    # turns it on, and `./pipe set router.binds false --why "..."` gives every lane its own rule back.
-    (_LANE, ("router_binds",)): False,
-    (_LANE, ("waiting_starts",)): False,
-    (_LANE, ("start_share_c",)): None,
-    (_LANE, ("start_share_d",)): None,
-    (_LANE, ("start_share_e",)): None,
-    (_LANE, ("review_freeze_wait_s",)): None,
-    # Route-down marks and one-alarm protection (RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM): ships on;
-    # `./pipe set router.route_marks false --why "..."` gives every lane its previous behaviour back.
-    (_LANE, ("router_route_marks",)): True,
-    # Evidenced provider reservations (RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO): graphics->codex, audio->gemini.
-    (_LANE, ("router_reservations",)): [dict(r) for r in DEFAULT_ROUTER_RESERVATIONS],
-    # How the art daemon draws: both ship on; `./pipe set art.program_finishes false --why "..."` gives the old way back.
-    (_LANE, ("art", "program_finishes")): True,
-    (_LANE, ("art", "pictures_per_request")): 4,
-    # Closed machines (design/specs/2026-12-12-machine-closed/boundary.md): ships empty; machine_closed.py close/open writes it.
-    (_LANE, ("machines_closed",)): [],
-    # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
-    # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
-    (_MOD_PIPE, ("build_provider",)): None,
-    # Steward, route-back, form-repair and offline fix provider (RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI):
-    # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.steward_provider gemini --why "..."` routes them.
-    (_MOD_PIPE, ("steward_provider",)): None,
-    # Blind cycle (Stages 4 and 5) provider (RIMMANDRAKE_ROUTE_BLIND_CYCLE_TO_ANY_PROVIDER):
-    # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.blind_provider gemini --why "..."` routes them.
-    (_MOD_PIPE, ("blind_provider",)): None,
-    # In-game visit (Stage 6) provider, 5h pool floor, and unified launch-kind provider table
-    # (RIMMANDRAKE_ROUTE_IN_GAME_VISIT_TO_ANY_PROVIDER): ships unset (null / {}), never switched on by this change.
-    (_MOD_PIPE, ("in_game_provider",)): None,
-    (_MOD_PIPE, ("agy_bridge_min_5h_pct",)): 50.0,
-    (_LANE, ("launch_providers",)): {},
-    # Local generation park (owner 2026-09-05 and 2026-12-07): ships parked; only his word sets it to allowed.
-    (_MOD_PIPE, ("local_generation",)): "parked",
-    # Automatic live-run count from supply, load and waiting work (RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND):
-    # ships on with ceiling 4; `./pipe set mod_pipeline.auto_max_live false --why "..."` reverts to static max_live.
-    (_MOD_PIPE, ("auto_max_live",)): True,
-    (_MOD_PIPE, ("auto_max_live_ceiling",)): 4,
     # Seat window model and effort (RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH): Conductor and Messenger.
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "model")): "claude-fable-5-2",
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "conductor", "effort")): "medium",
@@ -2553,9 +1774,6 @@ def settings(name=None, p=None):
                 rows = {r["name"]: r for r in conn.execute(
                     "SELECT s.name, s.value, s.act, s.rev, a.who, a.at, a.at_pacific, a.why "
                     "FROM settings s LEFT JOIN acts a ON a.id=s.act AND a.rev=s.rev")}
-            qrows = C._queue_rows(conn)
-            qact = (conn.execute("SELECT id, rev, who, at, at_pacific, why FROM acts WHERE kind='queue' "
-                                 "ORDER BY rev DESC LIMIT 1").fetchone() if qrows else None)
             owner_holds_live = _owner_holds_from_switches(conn)
             owner_act = conn.execute(
                 "SELECT id, rev, who, at, at_pacific, why FROM acts "
@@ -2576,12 +1794,7 @@ def settings(name=None, p=None):
                     val = _decode(d, row)
                     who, at, at_pac, why_s, act_id, rev_n = (
                         row["who"], row["at"], row["at_pacific"], row["why"], row["act"], row["rev"])
-                    if d.name == "mod_pipeline.advancing" and qrows:
-                        val = C._queue_order(qrows, [C.key(m) for m in val])
-                        if qact is not None and qact["rev"] > rev_n:
-                            who, at, at_pac, why_s, act_id, rev_n = (
-                                qact["who"], qact["at"], qact["at_pacific"], qact["why"], qact["id"], qact["rev"])
-                    elif d.name == "owner_holds.mods":
+                    if d.name == "owner_holds.mods":
                         val = owner_holds_live
                         if owner_act is not None and owner_act["rev"] > rev_n:
                             who, at, at_pac, why_s, act_id, rev_n = (
@@ -2611,8 +1824,7 @@ def copy_settings(decls, SNAP):
             lines.append(str(_missing(d)))
             continue
         try:
-            val = SNAP.snapshot_advancing(doc=doc) if d.name == "mod_pipeline.advancing" else \
-                d.value_type.checked(doc["settings"][d.name])
+            val = d.value_type.checked(doc["settings"][d.name])
         except (ValueError, TypeError, OverflowError) as exc:
             lines.append(f"{d.name}: UNREADABLE in the copy: {exc}")
             continue
@@ -2668,31 +1880,6 @@ def read_snapshot(names, p=None, *, with_rev=False):
     except (C.Unreadable, sqlite3.Error) as exc:
         cause = C._err(exc) if isinstance(exc, sqlite3.Error) else str(exc)
         raise SettingUnreadable(f"{', '.join(names)}: {cause}") from exc
-
-
-def read_snapshot_and_advancing(names, p=None):
-    """Read declared settings and the advancing list (`mod_pipeline.advancing` in `pipe queue` order and membership)
-    from one SQLite snapshot transaction (or one validated pushed snapshot copy on SteveDesktop)."""
-    decls = [_declaration(n) for n in names]
-    if p is None:
-        import control_snapshot as SNAP
-        if SNAP.use_snapshot():
-            doc = SNAP.read_copy()
-            return _snapshot_values(names, SNAP, doc), SNAP.snapshot_advancing(doc=doc)
-    try:
-        with closing(C.read(p, timeout=READ_WAIT_S)) as db:
-            db.execute("BEGIN")
-            vals, _ = _stored_many([*decls, _declaration("mod_pipeline.advancing")], db)
-            base = [C.key(m) for m in vals["mod_pipeline.advancing"]]
-            vals = {d.name: vals[d.name] for d in decls}
-            rows = C._queue_rows(db)
-            adv = C._queue_order(rows, base) if rows else base
-            return vals, adv
-    except (SettingUnreadable, SettingMissing):
-        raise
-    except (C.Unreadable, sqlite3.Error) as exc:
-        cause = C._err(exc) if isinstance(exc, sqlite3.Error) else str(exc)
-        raise SettingUnreadable(f"{', '.join(names)}, mod_pipeline.advancing: {cause}") from exc
 
 
 def overlay_step(step, raw, p=None, *, source=None):
@@ -2795,389 +1982,19 @@ def _python_sources(root, tracked, needles):
             yield path, tree
 
 
-_SETTING_CALLS = frozenset({"setting", "overlay_step", "read_snapshot", "read_snapshot_and_advancing"})
+_SETTING_CALLS = frozenset({"setting", "overlay_step", "read_snapshot"})
 
 
 def setting_readers(root):
     """Tracked production Python callers of setting(), read_snapshot() or overlay_step(), for the boundary checks."""
     root = Path(root)
     for path, tree in _python_sources(root, _tracked(root),
-                                      ("setting(", "overlay_step(", "read_snapshot(",
-                                       "read_snapshot_and_advancing(", "control_settings")):
+                                      ("setting(", "overlay_step(", "read_snapshot(", "control_settings")):
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and (isinstance(node.func, ast.Name) and node.func.id in _SETTING_CALLS
                     or isinstance(node.func, ast.Attribute) and node.func.attr in _SETTING_CALLS):
                 yield path
                 break
-
-
-def _key_matches(accessed, declared):
-    return len(accessed) == len(declared) and all(a == b or a == "*" for a, b in zip(accessed, declared))
-
-
-def _key_overridden(key, overridden):
-    return any(_key_matches(key, ov) for ov in overridden)
-
-
-_PATH_FUNCS = frozenset({"open", "Path", "settings_path", "join", "abspath", "normpath", "realpath", "read_text",
-                         "with_name", "fspath"})
-_JSON_LOADERS = frozenset({"load", "loads", "_json", "_read", "load_json", "read_json"})
-
-
-def _legacy_readers(root, tracked, decls):
-    """Find file-backed nested-key access by following source values across imports and calls."""
-    filenames = {Path(d.source).name for d in decls}
-    step_keys = {}
-    for d in DECLARATIONS.values():
-        step_keys.setdefault((d.step, Path(d.source).name), set()).add(d.key)
-
-    # First find files naming a source file directly, then add files that import them (fast and exact).
-    candidates = {}
-    for path in sorted(tracked):
-        file = Path(path)
-        if (file.suffix != ".py" or file.name.startswith(("test_", "selftest_"))
-                or "acceptance" in file.parts or file.name == Path(__file__).name):
-            continue
-        try:
-            candidates[path] = (root / file).read_text(encoding="utf-8")
-        except FileNotFoundError:
-            continue
-
-    # Select files that mention a source filename directly (word-bounded so plan.json != scene_plan.json),
-    # plus files that explicitly import them.
-    fn_pats = [re.compile(r"(?<![A-Za-z0-9_])" + re.escape(fn) + r"(?![A-Za-z0-9_])") for fn in filenames]
-    selected = {p for p, text in candidates.items() if any(pat.search(text) for pat in fn_pats)}
-    for _ in range(2):
-        stems_now = sorted({Path(p).stem for p in selected})
-        if not stems_now:
-            break
-        imp_pat = re.compile(r"\b(?:import|from)\s+[\w.]*\b(?:" + "|".join(re.escape(s) for s in stems_now) + r")\b")
-        added = {p for p, text in candidates.items() if p not in selected and imp_pat.search(text)}
-        if not added:
-            break
-        selected |= added
-
-    parsed = []
-    for path in sorted(selected):
-        tree = ast.parse(candidates[path], filename=path)
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                if ast.get_docstring(node, clean=False) is not None:
-                    node.body.pop(0)
-        parsed.append((path, tree))
-    del candidates
-
-    stems = {Path(path).stem for path, _ in parsed}
-    exports = {stem: {} for stem in stems}       # stem -> {var_name: set of taints}
-    func_returns = {stem: {} for stem in stems}  # stem -> {func_name: set of taints}
-    str_consts = {stem: {} for stem in stems}    # stem -> {var_name: str}
-
-    def overlay_taints(node, taints):
-        step = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
-        source = next((kw.value.value for kw in node.keywords if kw.arg == "source"
-                       and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str)), None)
-        return {("dict", t[1], t[2], t[3] | frozenset(step_keys.get((step, t[1]), ())))
-                if source is None or Path(source).name == t[1] else t
-                for t in taints if t[0] == "dict"}
-
-    def _call_name(node):
-        if isinstance(node, ast.Name):
-            return node.id
-        if isinstance(node, ast.Attribute):
-            return node.attr
-        return ""
-
-    def _str_key(node, stem, local_consts):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            return node.value
-        if isinstance(node, ast.Name):
-            return local_consts.get(node.id) or str_consts.get(stem, {}).get(node.id)
-        return None
-
-    def _run_block(stmts, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink=None):
-        def eval_expr(node):
-            if node is None:
-                return set()
-            if isinstance(node, ast.Constant) and isinstance(node.value, str):
-                name = Path(node.value).name
-                return {("path", name)} if name in filenames else set()
-            if isinstance(node, ast.Name):
-                return set(env.get(node.id, ()))
-            if isinstance(node, ast.Attribute):
-                base = eval_expr(node.value)
-                if isinstance(node.value, ast.Name) and node.value.id in mod_aliases:
-                    target_stem = mod_aliases[node.value.id]
-                    return set(exports.get(target_stem, {}).get(node.attr, ()))
-                return {t for t in base if t[0] == "path"} if node.attr in _PATH_FUNCS else set()
-            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-                left, right = eval_expr(node.left), eval_expr(node.right)
-                return {t for t in (left | right) if t[0] == "path"}
-            if isinstance(node, ast.BoolOp):
-                out = set()
-                for v in node.values:
-                    out |= eval_expr(v)
-                return out
-            if isinstance(node, ast.IfExp):
-                eval_expr(node.test)
-                return eval_expr(node.body) | eval_expr(node.orelse)
-            if isinstance(node, ast.Dict):
-                out = set()
-                explicit = {k.value for k in node.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)}
-                for k, v in zip(node.keys, node.values):
-                    if k is None:
-                        for t in eval_expr(v):
-                            if t[0] == "dict":
-                                out.add(("dict", t[1], t[2], t[3] | frozenset((ek,) for ek in explicit)))
-                    else:
-                        eval_expr(k)
-                        eval_expr(v)
-                return out
-            if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
-                for elt in node.elts:
-                    eval_expr(elt)
-                return set()
-            if isinstance(node, ast.Subscript):
-                base = eval_expr(node.value)
-                eval_expr(node.slice)
-                k = _str_key(node.slice, stem, local_consts)
-                if k is not None:
-                    out = set()
-                    for t in base:
-                        if t[0] == "dict":
-                            full = t[2] + (k,)
-                            if not _key_overridden(full, t[3]):
-                                accesses.add((t[1], full))
-                            out.add(("dict", t[1], full, t[3]))
-                    return out
-                return set()
-            if isinstance(node, ast.Compare):
-                eval_expr(node.left)
-                lk = _str_key(node.left, stem, local_consts)
-                for comp in node.comparators:
-                    ct = eval_expr(comp)
-                    if lk is not None and any(isinstance(op, (ast.In, ast.NotIn)) for op in node.ops):
-                        for t in ct:
-                            if t[0] == "dict":
-                                full = t[2] + (lk,)
-                                if not _key_overridden(full, t[3]):
-                                    accesses.add((t[1], full))
-                return set()
-            if isinstance(node, ast.Call):
-                cname = _call_name(node.func)
-                arg_taints = [eval_expr(a) for a in node.args]
-                kw_taints = {kw.arg: eval_expr(kw.value) for kw in node.keywords}
-                all_arg = set().union(*arg_taints, *kw_taints.values()) if (arg_taints or kw_taints) else set()
-                if isinstance(node.func, ast.Attribute):
-                    obj = eval_expr(node.func.value)
-                    if cname in ("get", "setdefault", "pop") and node.args:
-                        k = _str_key(node.args[0], stem, local_consts)
-                        out = set()
-                        if k is not None:
-                            for t in obj:
-                                if t[0] == "dict":
-                                    full = t[2] + (k,)
-                                    if not _key_overridden(full, t[3]):
-                                        accesses.add((t[1], full))
-                                    out.add(("dict", t[1], full, t[3]))
-                        if len(arg_taints) >= 2:
-                            out |= arg_taints[1]
-                        return out
-                    if cname in ("items", "values"):
-                        return {("items", t[1], t[2] + ("*",), t[3]) for t in obj if t[0] == "dict"}
-                    if cname == "read_text":
-                        return {t for t in obj if t[0] == "path"}
-                    if cname == "overlay_step" and len(node.args) >= 2:
-                        return overlay_taints(node, arg_taints[1])
-                    if cname in _JSON_LOADERS:
-                        return {("dict", t[1], (), frozenset()) for t in (obj | all_arg) if t[0] == "path"}
-                    if cname in _PATH_FUNCS:
-                        return {t for t in (obj | all_arg) if t[0] == "path"}
-                    if isinstance(node.func.value, ast.Name) and node.func.value.id in mod_aliases:
-                        target_stem = mod_aliases[node.func.value.id]
-                        return set(func_returns.get(target_stem, {}).get(cname, ()))
-                    return set()
-                if cname == "overlay_step" and len(node.args) >= 2:
-                    return overlay_taints(node, arg_taints[1])
-                if cname == "dict" and arg_taints:
-                    kw_ov = frozenset((k,) for k in kw_taints if k)
-                    return {("dict", t[1], t[2], t[3] | kw_ov) for t in arg_taints[0] if t[0] == "dict"}
-                if cname in _JSON_LOADERS:
-                    return {("dict", t[1], (), frozenset()) for t in all_arg if t[0] == "path"}
-                if cname in _PATH_FUNCS:
-                    return {t for t in all_arg if t[0] == "path"}
-                if cname in sym_imports:
-                    tstem, tsym = sym_imports[cname]
-                    return set(func_returns.get(tstem, {}).get(tsym, ()))
-                if cname in func_returns.get(stem, {}):
-                    return set(func_returns[stem][cname])
-                return set()
-            for child in ast.iter_child_nodes(node):
-                eval_expr(child)
-            return set()
-
-        def bind_target(target, taints, value_node=None):
-            if isinstance(target, ast.Name):
-                env[target.id] = set(taints)
-                if isinstance(value_node, ast.Constant) and isinstance(value_node.value, str):
-                    local_consts[target.id] = value_node.value
-            elif isinstance(target, (ast.Tuple, ast.List)):
-                for idx, elt in enumerate(target.elts):
-                    if isinstance(elt, ast.Name):
-                        if idx == len(target.elts) - 1:
-                            env[elt.id] = {("dict", t[1], t[2], t[3]) for t in taints if t[0] == "items"}
-                        else:
-                            env[elt.id] = set()
-            elif isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name):
-                k = _str_key(target.slice, stem, local_consts)
-                if k is not None:
-                    updated = set()
-                    for t in env.get(target.value.id, ()):
-                        if t[0] == "dict":
-                            updated.add(("dict", t[1], t[2], t[3] | frozenset((t[2] + (k,),))))
-                        else:
-                            updated.add(t)
-                    env[target.value.id] = updated
-
-        for stmt in stmts:
-            if isinstance(stmt, ast.Import):
-                for a in stmt.names:
-                    m = a.name.rsplit(".", 1)[-1]
-                    if m in stems:
-                        mod_aliases[a.asname or m] = m
-            elif isinstance(stmt, ast.ImportFrom):
-                parent = stmt.module.rsplit(".", 1)[-1] if stmt.module else ""
-                for a in stmt.names:
-                    local = a.asname or a.name
-                    if a.name in stems:
-                        mod_aliases[local] = a.name
-                    elif parent in stems:
-                        sym_imports[local] = (parent, a.name)
-                        if a.name in exports[parent]:
-                            env[local] = set(exports[parent][a.name])
-            elif isinstance(stmt, ast.Assign):
-                val = eval_expr(stmt.value)
-                for tgt in stmt.targets:
-                    bind_target(tgt, val, stmt.value)
-            elif isinstance(stmt, ast.AnnAssign):
-                val = eval_expr(stmt.value) if stmt.value else set()
-                bind_target(stmt.target, val, stmt.value)
-            elif isinstance(stmt, ast.Return):
-                val = eval_expr(stmt.value)
-                if return_sink is not None:
-                    return_sink |= val
-            elif isinstance(stmt, ast.With):
-                for item in stmt.items:
-                    ct = eval_expr(item.context_expr)
-                    if item.optional_vars is not None:
-                        bind_target(item.optional_vars, ct)
-                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-            elif isinstance(stmt, ast.For):
-                it = eval_expr(stmt.iter)
-                if isinstance(stmt.target, ast.Name):
-                    env[stmt.target.id] = ({("dict", t[1], t[2], t[3]) for t in it if t[0] == "items"}
-                                           | {("dict", t[1], t[2] + ("*",), t[3]) for t in it if t[0] == "dict"})
-                else:
-                    bind_target(stmt.target, it)
-                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-                _run_block(stmt.orelse, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-            elif isinstance(stmt, ast.If):
-                eval_expr(stmt.test)
-                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-                _run_block(stmt.orelse, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-            elif isinstance(stmt, ast.Try):
-                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-                for h in stmt.handlers:
-                    _run_block(h.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-                _run_block(stmt.orelse, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-                _run_block(stmt.finalbody, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-            elif isinstance(stmt, ast.While):
-                eval_expr(stmt.test)
-                _run_block(stmt.body, env, mod_aliases, sym_imports, local_consts, stem, accesses, return_sink)
-            elif isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                fn_env = dict(env)
-                fn_mods = dict(mod_aliases)
-                fn_syms = dict(sym_imports)
-                fn_consts = dict(local_consts)
-                for arg, default in zip(reversed(stmt.args.args), reversed(stmt.args.defaults)):
-                    fn_env[arg.arg] = eval_expr(default)
-                sink = set()
-                _run_block(stmt.body, fn_env, fn_mods, fn_syms, fn_consts, stem, accesses, sink)
-                if sink:
-                    func_returns[stem].setdefault(stmt.name, set()).update(sink)
-            elif isinstance(stmt, ast.ClassDef):
-                _run_block(stmt.body, dict(env), dict(mod_aliases), dict(sym_imports), dict(local_consts), stem, accesses)
-            elif isinstance(stmt, ast.Expr):
-                eval_expr(stmt.value)
-
-    # Fixed-point pass over all parsed modules so cross-module exports and function returns settle.
-    all_accesses = {}
-    for _ in range(4):
-        prev_exports = {s: {k: frozenset(v) for k, v in m.items()} for s, m in exports.items()}
-        prev_returns = {s: {k: frozenset(v) for k, v in m.items()} for s, m in func_returns.items()}
-        all_accesses = {}
-        for path, tree in parsed:
-            stem = Path(path).stem
-            env, mod_aliases, sym_imports, local_consts, accesses = {}, {}, {}, {}, set()
-            _run_block(tree.body, env, mod_aliases, sym_imports, local_consts, stem, accesses)
-            for k, v in env.items():
-                if v:
-                    exports[stem].setdefault(k, set()).update(v)
-            str_consts[stem].update(local_consts)
-            all_accesses[path] = accesses
-        cur_exports = {s: {k: frozenset(v) for k, v in m.items()} for s, m in exports.items()}
-        cur_returns = {s: {k: frozenset(v) for k, v in m.items()} for s, m in func_returns.items()}
-        if cur_exports == prev_exports and cur_returns == prev_returns:
-            break
-
-    decls_by_source = {}
-    for d in sorted(decls, key=lambda d: d.name):
-        decls_by_source.setdefault(Path(d.source).name, []).append(d)
-
-    for path, accesses in sorted(all_accesses.items()):
-        if not accesses:
-            continue
-        by_file = {}
-        for fn, acc in accesses:
-            by_file.setdefault(fn, []).append(acc)
-        matched = []
-        for fn, fn_accesses in by_file.items():
-            for d in decls_by_source.get(fn, ()):
-                if any(_key_matches(acc, d.key) for acc in fn_accesses):
-                    matched.append(d)
-        for d in sorted(matched, key=lambda d: d.name):
-            yield f"{path}: legacy settings reader for {d.name} ({d.source}:{'.'.join(d.key)})"
-
-
-def census(step=None, *, root=None):
-    """Report keys and legacy source references in the tracked working tree, without opening control.db."""
-    root = Path(REPO if root is None else root)
-    if step is not None:
-        _lookup(step, STEPS, "migration step")
-    steps = STEPS if step is None else (step,)
-    decls = [d for d in DECLARATIONS.values() if d.step in steps]
-    sources = {d.source for d in decls}
-    lines = [f"{s}: no setting declared" for s in steps if not any(d.step == s for d in decls)]
-    try:
-        tracked = _tracked(root)
-        raw = {}
-        for source in sorted(sources & tracked):
-            try:
-                raw[source] = _source_json(root / source)
-            except FileNotFoundError:
-                continue  # a tracked source removed by the proposed migration
-        for d in sorted(decls, key=lambda d: d.name):
-            if d.source == "src/RimMandrake/rimflow/steering_numbers.seed.json":
-                continue  # archived migration input; no runtime consumer reads this source
-            try:
-                _source_value(raw[d.source], d.key)
-            except KeyError:
-                continue
-            lines.append(f"{d.name}: unmoved key {d.source}:{'.'.join(d.key)} ({d.step})")
-        if decls:
-            lines.extend(_legacy_readers(root, tracked, decls))
-    except (OSError, ValueError, SyntaxError, subprocess.SubprocessError) as exc:
-        return 2, [f"census cannot look: {exc}"]
-    return (1, lines) if lines else (0, ["census: no unmoved keys, legacy readers or empty steps"])
 
 
 # ---------------------------------------------------------------- restore (the-store-is-restored-from-the-acts-file)
@@ -3505,7 +2322,6 @@ def pipe(argv):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("census").add_argument("--step")
     commands.add_parser("migrate").add_argument("step")
     unmig = commands.add_parser("unmigrate", help="write current store values of a step back into its old file form")
     unmig.add_argument("step")
@@ -3522,8 +2338,6 @@ def main(argv=None):
                 lines.append(f"{len(legacy)} switch row(s) rebuilt from acts that did not carry the whole row: their "
                              f"extra (design_allowed, design_ok, end) is unknown and left empty, so each holds as a "
                              f"plain switch: {', '.join(legacy)}")
-        elif args.command == "census":
-            code, lines = census(args.step)
         elif args.command == "unmigrate":
             res = unmigrate(args.step, root=args.root)
             code = C.OK

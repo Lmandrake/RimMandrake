@@ -11,7 +11,6 @@ a non-art call keeps the model it was given (the floor stays Sol).
   store     the seeded role is gpt-6.3-astra; a change in the store reaches the next read (no copy in code)
   call      agent_runner.run of kind art passes the art model to the door, whatever model it was given; other kinds keep theirs
   picture   artpipe/imagecall.call (the art daemon) always passes --model <art model>; a job that names Sol does not lower it
-  whole     whole_jobs.art_job_files writes model.txt and kind.txt for an art ticket and nothing for another
   routes    no hand-script route (the files that build a codex_image argv) holds a model literal of its own
   ladder    the climb never reaches the art model (it is on no rung)
   mutants   each decision is mutated in a shadow copy of its file, and this test run against the copy goes red
@@ -51,9 +50,6 @@ import codex_art_model as CAM  # noqa: E402
 import effort as EF  # noqa: E402
 import imagecall  # noqa: E402
 import role_models as RM  # noqa: E402
-import whole_jobs as WJ  # noqa: E402
-import codex_lane as CL  # noqa: E402
-import json  # noqa: E402
 
 ASTRA, SOL = "gpt-6.3-astra", "gpt-6.1-sol"
 FAILS = []
@@ -180,50 +176,9 @@ def run():
         check(i >= 0 and argv[i + 1] == ASTRA and argv.count("--model") == 1,
               "imagecall: a picture of a job that names %r goes with --model gpt-6.3-astra" % (given,), argv)
 
-    # whole
-    for kind_item, art in (({"title": "Chronicle pass 1 picture of span 09 made alone by Codex", "home": "game:art-sprites"}, True),
-                           ({"title": "fix a parser", "home": "pipeline:x", "effect": "cmd:true"}, False)):
-        job = Path(tempfile.mkdtemp(dir=TMP))
-        got = WJ.art_job_files(job, kind_item, SOL)
-        files = sorted(x.name for x in job.iterdir())
-        check(got == (ASTRA if art else SOL) and files == (["kind.txt", "model.txt"] if art else []),
-              "whole_jobs.art_job_files: %s ticket -> model %s, files %s" % ("an art" if art else "a non-art", got, files),
-              (got, files))
-        if art:
-            check((job / "model.txt").read_text().strip() == ASTRA and (job / "kind.txt").read_text().strip() == "art",
-                  "whole_jobs.art_job_files: model.txt names the art model and kind.txt names art")
-
-    # launch: the control launch spec of a whole Codex job carries its kind, or the art-only stop (his order S20261221T065703Z-
-    # a67b) refuses the art job like any other (seen 2026-12-20 11:56 PM PST: both Astra span jobs voided twice)
-    def launch_spec(request):
-        job = Path(tempfile.mkdtemp(dir=TMP))
-        (job / "job.json").write_text(json.dumps(dict(request, direct=True, whole=True, provider="codex",
-                                                      attempt="X-0123456789abcdef", mod=None)), encoding="utf-8")
-        seen = {}
-
-        class R:
-            returncode, stdout, stderr, refused, why = 0, "", "", False, ""
-
-        def fake(args, spec, **kw):
-            seen.update(spec)
-            return R()
-        real = C.launch_unit
-        C.launch_unit = fake
-        try:
-            CL.launch_work("X", str(job))
-        finally:
-            C.launch_unit = real
-        return seen
-    art_req = {"title": "Chronicle pass 1 picture of span 09 drawn again by Codex", "effect": "cmd:test -n chronicle/art/pass1/09/frame_sol.png"}
-    other_req = {"title": "fix a parser", "effect": "cmd:true"}
-    check(launch_spec(art_req).get("work") == "art", "launch: the control spec of an art whole job names work art",
-          launch_spec(art_req))
-    check(launch_spec(other_req).get("work") in (None, "other"), "launch: the control spec of a non-art whole job is not art",
-          launch_spec(other_req))
-
     # routes
     for rel in ("Utils/art/facing_regen.py", "Utils/art/diagonal_front_back.py", "Utils/artpipe/imagecall.py",
-                "FlowWorks/art_source/BridgeRedraw/bridge_redraw.py", "rimflow/whole_jobs.py", "rimflow/codex_art_model.py"):
+                "FlowWorks/art_source/BridgeRedraw/bridge_redraw.py", "rimflow/codex_art_model.py"):
         lits = model_literals(os.path.join(ROOT, rel))
         check(not lits, "%s holds no model literal of its own" % rel, lits)
 
@@ -243,10 +198,6 @@ MUTANTS = [
      'cmd += ["--model", codex_art_model.art_model()]', 'cmd += ["--model", model or "gpt-6.1-sol"]'),
     ("imagecall passes no model", "Utils/artpipe/imagecall.py",
      'cmd += ["--model", codex_art_model.art_model()]', 'cmd += []'),
-    ("the launch spec names no kind", "rimflow/codex_lane.py",
-     '    if item_kind(request) == "art":     # the art-only', '    if False:     # the art-only'),
-    ("the whole job keeps the model it was sent with", "rimflow/whole_jobs.py",
-     "    if CL.item_kind(item) != CAM.KIND:\n        return model\n", "    return model\n"),
     ("the reader names a model of its own", "rimflow/codex_art_model.py",
      "    return RM.model(ROLE, p)", '    return "gpt-6.1-sol"'),
     ("the kind test never says art", "rimflow/codex_art_model.py",

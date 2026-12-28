@@ -15,12 +15,10 @@ inactive, that is the alarm.
     timers_guard.py pause --hours H --all                every enabled watched timer
     timers_guard.py hold --until COND --per-ruling ID --why "..." TIMER...   an indefinite planned stop: record it THEN
                                                          stop; each `run` starts them again once COND no longer waits
-                                                         (COND: finished-mod, or stop:<kind>:<name>, a control-store stop)
+                                                         (COND: stop:<kind>:<name>, a control-store stop)
 
 A hold (timers_held.json beside the pauses) is a stop with no due time, tied to a ruling and a condition in CONDITIONS:
-covered while the condition waits, started again by `run` the pass after it stops waiting (finished-mod: the nightly and
-what feeds on it, until a mod's Design Version has passed; owner by card 2026-11-15, nightly_scope.py). A hold whose
-condition is unknown or cannot be read covers nothing: an outage stays an outage.
+covered while the condition waits, started again by `run` the pass after it stops waiting. A hold whose condition is unknown or cannot be read covers nothing: an outage stays an outage.
 
 A held timer is DISABLED, not only stopped: a reboot starts each enabled timer again (2026-12-25 6:53 PM PST: four timers
 held on 2026-12-20 ran for two days under a guard that still printed them as held). Each `run` also puts back a held timer
@@ -67,12 +65,7 @@ def held_file():
     return ops_dir() / "timers_held.json"
 
 
-def _finished_mod_waits():
-    import nightly_scope
-    return nightly_scope.held()
-
-
-CONDITIONS = {"finished-mod": _finished_mod_waits}   # name -> () -> True while the hold still waits
+CONDITIONS = {}     # name -> () -> True while the hold still waits (a test adds its own; the live ones are stop:<kind>:<name>)
 # A hold may also wait on a switch of the control store: `stop:<kind>:<name>` (kind family, mod, role, item) waits
 # while `control.blocked({kind: name})` names a stop, and ends when that stop is lifted, so a timer of a stopped family
 # starts again by itself when he turns it back on (RIMMANDRAKE_RETUNE_CONDUCTOR_AND_MACHINERY_FOR_SOLO_RUNS, his words
@@ -81,7 +74,7 @@ STOP_KINDS = ("family", "mod", "role", "item")
 
 
 def _stop_spec(until):
-    """'stop:family:quiet_scan' -> {'family': 'quiet_scan'}, or None for any other form."""
+    """'stop:family:list_dispatch' -> {'family': 'list_dispatch'}, or None for any other form."""
     parts = (until or "").split(":", 2)
     if len(parts) != 3 or parts[0] != "stop" or parts[1] not in STOP_KINDS or not parts[2].strip():
         return None
@@ -132,13 +125,6 @@ def held_covered(conds=None):
     """-> timers a recorded hold still covers (its condition still waits)."""
     conds = CONDITIONS if conds is None else conds
     return {t for t, r in load_held().items() if _waits(r, conds) is True}
-
-
-def hold_waits(until, conds=None):
-    """True while a recorded hold on UNTIL still waits: what the gates read (ops_watch, red_dispatch, nightly_catchup),
-    so they follow the one record the timers follow, and a test's own ops dir holds nothing."""
-    conds = CONDITIONS if conds is None else conds
-    return any(isinstance(r, dict) and r.get("until") == until and _waits(r, conds) is True for r in load_held().values())
 
 
 def hold(names, until, per_ruling, why, runner=subprocess.run, conds=None):

@@ -6,7 +6,6 @@
     ".claude/agents/rm-builder.md",
     ".claude/agents/rm-fixer.md",
     "src/RimMandrake/rimflow/roles/builder.md",
-    "src/RimMandrake/rimflow/maturation.py",
     "src/RimMandrake/rimflow/testpilot_route.py",
     "design/specs/2026-11-19-positive-steps-one-source/boundary.md"
   ]

@@ -417,20 +417,33 @@ def t_unreadable_store_fails_closed_at_launch():
                   "%s raises SettingMissing when seat-window-models is missing" % rname, got_miss)
 
 
-def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
-    import control as C
+def t_bare_cli_tier_is_kept_for_the_store_rule():
+    """Only bare `fable` resolves to an id; a bare `sonnet`/`opus` stays the alias the store rule
+    seat_windows.known_claude_models accepts, even where the environment names a provider id for that tier."""
+    import control_settings as CS
+    import role_launch as RL
+    import seat_model as SM
+
+    ids = {"sonnet": "us.anthropic.claude-sonnet-5", "opus": "us.anthropic.claude-opus-5-5", "fable": "claude-fable-5-2"}
+    with patch.object(RL, "model_id", lambda alias, env=None: ids.get(alias)):
+        for seat, name in (("conductor", "sonnet"), ("messenger", "opus"), ("messenger", "default")):
+            got = SM.validate_model(name, seat=seat)
+            want = SM.SEATS[seat]["default_model"] if name == "default" else name
+            other = "messenger" if seat == "conductor" else "conductor"
+            vals = {SM.SEATS[seat]["model_setting"]: got, SM.SEATS[other]["model_setting"]: "sonnet"}
+            check(got == want and CS._seat_window_models_ok(vals),
+                  "bare %s for %s stays %r and passes the store rule with a provider id in the env" % (name, seat, want),
+                  got)
+        check(SM.validate_model("fable") == "claude-fable-5-2", "bare fable still resolves to its full id",
+              SM.validate_model("fable"))
+
+
+def t_non_seat_windows_stay_unchanged():
     import effort as EF
     import install_wt_seat_profiles as W
     import seat_restart as SR
 
     db = _fresh_db("stays_green")
-    rc, out, _ = _run_pipe(db, "model", "Pyrelands", "fable", "--why", "mod pin still works")
-    check(rc == C.OK and C.mod_models(db) == {"Pyrelands": "fable"},
-          "existing ./pipe model <Mod> fable still pins mod builders", (rc, out, C.mod_models(db)))
-    rc2, out2, _ = _run_pipe(db, "model", "Pyrelands", "default", "--why", "lift pin")
-    check(rc2 == C.OK and C.mod_models(db) == {},
-          "existing ./pipe model <Mod> default still lifts mod pin", (rc2, out2, C.mod_models(db)))
-
     with patch.dict(os.environ, {"RM_CONTROL_DB": db}), \
             patch.object(SR, "hard_stop_reason", lambda: None):
         # Non-window effort floors unchanged
@@ -462,27 +475,6 @@ def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
               "non-store tile HESTIA keeps opus / high", h_line)
 
 
-def t_bare_cli_tier_is_kept_for_the_store_rule():
-    """Only bare `fable` resolves to an id; a bare `sonnet`/`opus` stays the alias the store rule
-    seat_windows.known_claude_models accepts, even where the environment names a provider id for that tier."""
-    import control_settings as CS
-    import role_launch as RL
-    import seat_model as SM
-
-    ids = {"sonnet": "us.anthropic.claude-sonnet-5", "opus": "us.anthropic.claude-opus-5-5", "fable": "claude-fable-5-2"}
-    with patch.object(RL, "model_id", lambda alias, env=None: ids.get(alias)):
-        for seat, name in (("conductor", "sonnet"), ("messenger", "opus"), ("messenger", "default")):
-            got = SM.validate_model(name, seat=seat)
-            want = SM.SEATS[seat]["default_model"] if name == "default" else name
-            other = "messenger" if seat == "conductor" else "conductor"
-            vals = {SM.SEATS[seat]["model_setting"]: got, SM.SEATS[other]["model_setting"]: "sonnet"}
-            check(got == want and CS._seat_window_models_ok(vals),
-                  "bare %s for %s stays %r and passes the store rule with a provider id in the env" % (name, seat, want),
-                  got)
-        check(SM.validate_model("fable") == "claude-fable-5-2", "bare fable still resolves to its full id",
-              SM.validate_model("fable"))
-
-
 def main():
     tests = (
         t_bare_cli_tier_is_kept_for_the_store_rule,
@@ -491,8 +483,8 @@ def main():
         t_seat_restart_launch_line_carries_store_model_and_effort,
         t_unknown_seat_model_or_effort_is_refused_by_name,
         t_unreadable_store_fails_closed_at_launch,
-        t_mod_model_pins_and_non_seat_windows_stay_unchanged,
-    )
+                 t_non_seat_windows_stay_unchanged,
+        )
     try:
         for fn in tests:
             try:

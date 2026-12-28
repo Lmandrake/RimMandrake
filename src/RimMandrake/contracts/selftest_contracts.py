@@ -1,44 +1,19 @@
 #!/usr/bin/env python3
-# C2/C8 run replay_worker.py as `python -E -P`, which the coverage trace cannot see (evidence_covers.HEADER):
-# selftest-covers: src/RimMandrake/contracts/replay_worker.py
-"""selftest_contracts -- the contracts package (CONTRACTS_BUILD_COMMON_READER_FIVE_RECORDS,
-CONTRACTS_REPLAY_HARDEN_OK_WITHOUT_PROOF).
+"""selftest_contracts -- the contracts package (CONTRACTS_BUILD_COMMON_READER_FIVE_RECORDS).
 
-stdlib (always run):
-  C1  jsonl.decode never raises and every line lands as exactly one Row or Fault (fixtures + hostile lines)
-  C9  jsonl exact outcomes (review #6, #7, #8, #14): nested overflow / NaN, duplicate keys, bad bytes inside a string,
-      distinct byte fingerprints, BOM, CRLF, huge integers, a text stream that raises, scan_bytes accounting
-  C10 compat.ledger_ts is the dispatcher's operand; falsey ts values are passed over without a crash (review #9)
-  C6  the stdlib layers and the hot readers (close_evidence, dispatcher, testq) import nothing outside
-      the standard library and src/RimMandrake (no pydantic). A module living in the interpreter's own stdlib dir is
-      stdlib even when sys.stdlib_module_names omits it: dispatcher -> login_watch -> zoneinfo -> zoneinfo._tzpath ->
-      sysconfig -> _sysconfigdata__linux_x86_64-linux-gnu (login_watch's `import zoneinfo`, 2814d1d50e, 2026-10-31)
-      tripped C6 on every interpreter until 972734f20e (CONTRACTS_IMPORT_DIAGNOSE_SYSCONFIG_TRIPWIRE)
-needs pydantic:
-  C3  AuditRecord == audits.schema.json: required, properties, enums, pattern, and every property's JSON type
-  C7  close_evidence_kind on a v4 line never mutates the dict (the mac is over the raw dict)
-  C11 model rules (review #10-#12): legacy version types, attempt ids, impossible timestamps
-  C12 strict replay works on BYTES: a duplicate key and bytes that are not UTF-8 are refused (review #5)
-  C13 a replay base that is not a commit on HEAD's history (no such object, a blob) is refused before any tree is built:
-      exit 2, UNMEASURED, the sha and its fix named, every family listed UNMEASURED; BASE itself resolves
-      (RIMMANDRAKE_REVIVE_REPLAY_BASE_SHA_GREEN_HID_THREE_UNRUN: BASE named no object on main, so C2/C4/C8 never ran)
-needs pydantic and the base commit (old readers come from git):
-  C2  replay fixtures: two isolated trees, every expectation in expected.json holds, every old/new difference is
-      exactly its allowances.json entry
-  C4  audits.problems() decides like the old interpreter at BASE on 3000 mutated records (old run in its own tree)
-  C8  the replay can see: a NEW tree with a broken audits reader and a broken testq collect path FAILS the replay
-      (review #1, #2, #4); a worker running the wrong code is an instrument error; a blanket crash->skip is refused
+  C1  jsonl.decode never raises and every line lands as exactly one Row or Fault (hostile lines)
+  C9  jsonl exact outcomes: nested overflow / NaN, duplicate keys, bad bytes inside a string, distinct byte
+      fingerprints, BOM, CRLF, huge integers, a text stream that raises, scan_bytes accounting
+  C10 compat.ledger_ts is the dispatcher's operand; falsey ts values are passed over without a crash
+  C6  the stdlib layers and the dispatcher import nothing outside the standard library and src/RimMandrake (no
+      pydantic). A module living in the interpreter's own stdlib dir is stdlib even when sys.stdlib_module_names omits it
+  C3  (needs pydantic) AuditRecord == audits.schema.json: required, properties, enums, pattern, every property's JSON type
 
-A check that cannot run is reported with the UNMEASURED phrase and the run never ends ALL PASS (review #15).
+A check that cannot run is reported with the UNMEASURED phrase and the run never ends ALL PASS.
 """
-import contextlib
-import copy
-import glob
 import io
 import json
 import os
-import random
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -94,13 +69,13 @@ def foreign_imports(code):
 
 # ------------------------------------------------------------------ stdlib checks
 
-def c1(CJ, FX, families):
-    hostile = ["", "  ", "{", "[1]", "null", "1e999", '{"a": NaN}', '{"a":1,"a":2}', "\ufffd", "\x00", FX.DEEP_LINE,
+def c1(CJ):
+    deep = '{"a":' * 100000 + "1" + "}" * 100000
+    hostile = ["", "  ", "{", "[1]", "null", "1e999", '{"a": NaN}', '{"a":1,"a":2}', "\ufffd", "\x00", deep,
                b"\xff\xfe{}", '{"x": "' + "y" * 100000 + '"}']
-    lines = hostile + [b for fam in families for b, _ in FX.load_bytes(fam)]
     raised = 0
     for strict in (False, True):
-        for i, ln in enumerate(lines):
+        for i, ln in enumerate(hostile):
             try:
                 r = CJ.decode(ln, i, strict=strict)
                 check("C1 one outcome", (r.ok and hasattr(r, "value")) or (not r.ok and r.code), repr(ln)[:60])
@@ -109,7 +84,7 @@ def c1(CJ, FX, families):
     check("C1 decode never raises", raised == 0, "%d raised" % raised)
     rows, faults = CJ.scan(hostile)
     check("C1 scan accounts every line", len(rows) + len(faults) == len(hostile))
-    check("C1 deep is too_deep", CJ.decode(FX.DEEP_LINE).code == CJ.TOO_DEEP)
+    check("C1 deep is too_deep", CJ.decode(deep).code == CJ.TOO_DEEP)
 
 
 def c9(CJ):
@@ -206,9 +181,7 @@ def c10(CC):
 
 def c6():
     for code in ("from contracts import jsonl, compat, blind_core",
-                 "import sys; sys.path.insert(0, 'Utils'); import close_evidence",
-                 "import sys; sys.path.insert(0, 'rimflow'); import dispatcher",
-                 "import sys; sys.path.insert(0, 'Utils/testq'); import testq"):
+                 "import sys; sys.path.insert(0, 'rimflow'); import dispatcher"):
         ok, bad = foreign_imports(code)
         check("C6 stdlib + RimMandrake only: " + code.split(";")[-1].strip(), ok, bad)
     ok, bad = foreign_imports("import zoneinfo")
@@ -262,211 +235,6 @@ def c3(CM):
     check("C3 type checks ran", typed >= 50, typed)
 
 
-def c7(CM, FX):
-    ev = [json.loads(b) for b, e in FX.load_bytes("close_evidence") if e["class"] in ("valid_v4", "valid_v4_fail")]
-    check("C7 has a v4 fixture", bool(ev))
-    for d in ev:
-        before = json.dumps(d, sort_keys=True)
-        kind, _ = CM.close_evidence_kind(d)
-        check("C7 kind v4", kind == "v4", kind)
-        check("C7 dict unchanged", json.dumps(d, sort_keys=True) == before)
-    return ev
-
-
-def c11(CM, FX, v4):
-    leg = {"ts": "2026-09-01T00:00:00+00:00", "tool": "t", "sha": "0" * 40, "result": "PASS"}
-    for v, ok in ((1, True), (2, True), (3, True), ("absent", True), (1.0, False), (True, False), (None, False),
-                  ("1", False), (4.0, False), (0, False)):
-        d = dict(leg) if v == "absent" else dict(leg, v=v)
-        kind, e = CM.close_evidence_kind(d)
-        check("C11 legacy v=%r" % (v,), (kind != "fault") == ok, (kind, e[:1] if kind == "fault" else ""))
-    for v in (4.0, True, "4"):
-        kind, e = CM.close_evidence_kind(dict(v4[0], v=v))
-        check("C11 v4 v=%r refused" % (v,), kind == "fault", kind)
-    tq = json.loads(FX.load_bytes("testq_results")[0][0])
-    job = tq["job"]
-    for att, ok in ((job + ".a1", True), (job + ".a12", True), (job + ".a", False), (job + ".aanything", False),
-                    (job + ".a0", False), (job + ".a1x", False), (job + ".a\uff11", False), ("other.a1", False),
-                    (job + ".a1\n", False)):
-        e = CM.errors(CM.TestqResult, dict(tq, attempt=att))
-        check("C11 attempt %r" % att[len(job):] if att.startswith(job) else "C11 attempt %r" % att, (not e) == ok, e[:1])
-    for ts, ok in (("2026-10-27T12:00:00Z", True), ("2026-99-99T99:99:99Z", False), ("2026-02-30T00:00:00Z", False),
-                   ("2026-10-27T24:00:00Z", False), ("2026-10-27T12:00:60Z", False), ("2026-13-01T00:00:00Z", False)):
-        check("C11 ledger ts %s" % ts, (not CM.errors(CM.LedgerEventMin, {"ts": ts, "seat": "B", "event": "e"})) == ok)
-    for off, ok in (("+00:00", True), ("+05:30", True), ("Z", True), ("+25:00", False), ("+05:99", False)):
-        e = CM.errors(CM.LedgerEventMin, {"ts": "2026-09-01T00:00:00" + off})
-        check("C11 ledger ts offset %s" % off, (not e) == ok, e[:1])
-
-
-def c12(RP):
-    dup = b'{"ts": "2026-10-27T12:00:00Z", "seat": "BENCH", "event": "close", "event": "note"}'
-    st, why = RP.strict("ledger_events", dup)
-    check("C12 duplicate key refused on the bytes", (st, why) == ("refuse", "dup_key"), (st, why))
-    st, why = RP.strict("ledger_events", b'{"ts": "2026-10-27T12:00:00Z", "seat": "\xff", "event": "e"}')
-    check("C12 bytes that are not UTF-8 refused", (st, why) == ("refuse", "not_utf8"), (st, why))
-    check("C12 input class not_utf8", RP.input_class("ledger_events", b'{"a": "\xff"}') == "not_utf8")
-    check("C12 input class ts_nonstr", RP.input_class("ledger_events", b'{"ts": 5}') == "ts_nonstr")
-
-
-def c13(RP):
-    blob = subprocess.run(["git", "-C", RP.REPO, "rev-parse", "HEAD:README.md"], capture_output=True, text=True).stdout.strip()
-    for bad, what in (("0000000deadbeef0", "no such object"), (blob, "a blob, not a commit")):
-        out_dir = tempfile.mkdtemp(prefix="c13_")
-        buf = io.StringIO()
-        try:
-            with contextlib.redirect_stdout(buf):
-                code = RP.main(["fixtures", "--base", bad, "--out", out_dir])
-            rep = json.load(open(glob.glob(os.path.join(out_dir, "replay_fixtures_*.json"))[0]))
-        finally:
-            shutil.rmtree(out_dir, ignore_errors=True)
-        out = buf.getvalue()
-        check("C13 a base that is %s: exit 2, UNMEASURED, the sha and the fix named" % what,
-              code == 2 and bad[:10] in out and "UNMEASURED" in out and "--base" in out, (code, out[-300:]))
-        check("C13 ... and every family is listed UNMEASURED in the report",
-              sorted(rep.get("unmeasured_families") or []) == sorted(RP.FAMILIES), rep.get("unmeasured_families"))
-    sha, why = RP.resolve_base(RP.BASE)
-    check("C13 BASE resolves to a commit on HEAD's history", bool(sha), why)
-    try:
-        with contextlib.redirect_stderr(io.StringIO()):
-            RP.main(["commission", "-n", "0", "--out", tempfile.gettempdir()])
-        code = 0
-    except SystemExit as e:
-        code = e.code
-    check("C13 a commission of 0 records is refused (exit 2), never an OK that measured nothing", code == 2, code)
-    was = dict(RP.STORES)
-    d = tempfile.mkdtemp(prefix="c13_snap_")
-    try:
-        RP.STORES.update(shards=os.path.join(d, "no_such_shards"), evidence=os.path.join(d, "none"),
-                         audits=os.path.join(d, "none.jsonl"), testq=os.path.join(d, "none_q"),
-                         sessions=os.path.join(d, "none.json"))
-        snap = RP.snapshot(os.path.join(d, "snap"))
-        recs, _src = RP.real_records(snap)
-        check("C13 an absent ledger shard store snapshots empty (ledger_events UNMEASURED), not a traceback",
-              not [r for r in recs if r[0] == "ledger_events"], len(recs))
-    finally:
-        RP.STORES.clear()
-        RP.STORES.update(was)
-        shutil.rmtree(d, ignore_errors=True)
-
-
-# ------------------------------------------------------------------ replay checks (pydantic + git)
-
-def c2(RP, tmp):
-    trees = RP.make_trees(os.path.join(tmp, "c2"), RP.BASE)
-    allow = RP.load_allowances()
-    work = os.path.join(tmp, "c2", "work")
-    os.makedirs(work)
-    rep = RP.run_fixtures(trees, work, allow)
-    with open(os.path.join(HERE, "fixtures", "expected.json"), encoding="utf-8") as f:
-        want = sum(len(rows) for rows in json.load(f).values())
-    check("C2 fixture lines: every expected.json row replayed", want >= 50 and rep["lines"] == want, (rep["lines"], want))
-    check("C2 every family present", sorted(rep["families"]) == sorted(RP.FAMILIES), rep["families"])
-    check("C2 expectations", not rep["expectation_misses"], rep["expectation_misses"][:3])
-    check("C2 no unexplained diff", not rep["unexplained"], [(d["family"], d["class"]) for d in rep["unexplained"]])
-    check("C2 every allowance exercised", sorted(rep["allowed_diffs"]) == sorted(allow), rep["allowed_diffs"])
-    return trees
-
-
-def c4(RP, CM, tmp, trees):
-    sys.path.insert(0, os.path.join(RM, "rimflow"))
-    import audits
-    rng = random.Random(4)
-    base = {"ts": "2026-10-27T00:00:00Z", "item": "X_Y_Z", "sha": "abcdef1", "run": "r1", "why_picked": "rank",
-            "flags": [], "verdict": "SOUND", "defect_class": None, "evidence": ["D:\\a"]}
-    vals = [None, "", "x", "DEFECT", "UNRESOLVED", "SOUND", "ABCDEF1", 0, 1.5, True, [], ["a"], [1],
-            {}, "random", "mandatory"]
-    docs = []
-    for _ in range(3000):
-        d = copy.deepcopy(base)
-        for _k in range(rng.randrange(1, 4)):
-            key = rng.choice(sorted(base) + ["waiting_for", "extra"])
-            if rng.random() < 0.15:
-                d.pop(key, None)
-            else:
-                d[key] = rng.choice(vals)
-        docs.append(d)
-    p = os.path.join(tmp, "c4_docs.json")
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(docs, f)
-    old_tree = trees["old"][0]
-    code = ("import sys, json; sys.path.insert(0, %r); import audits; "
-            "assert audits.__file__.startswith(%r), audits.__file__; "
-            "print(json.dumps([bool(audits.problems(d)) for d in json.load(open(%r))]))"
-            % (os.path.join(old_tree, "src", "RimMandrake", "rimflow"), old_tree, p))
-    r = subprocess.run([sys.executable, "-E", "-P", "-c", code], capture_output=True, text=True, timeout=120, cwd=tmp)
-    if r.returncode != 0:
-        check("C4 old audits ran in its own tree", False, r.stderr[-300:])
-        return
-    old = json.loads(r.stdout)
-    new = [bool(audits.problems(d)) for d in docs]
-    differ = [i for i in range(len(docs)) if old[i] != new[i]]
-    for i in differ[:3]:
-        print("  C4 differ:", json.dumps(docs[i]), old[i], new[i])
-    nl = dict(base, sha="abcdef1\n")
-    check("C4 sha with trailing newline refused (AUDITS_SHA_HARDEN_TRAILING_NEWLINE_MATCH)", bool(audits.problems(nl)))
-    check("C4 audits decision unchanged", not differ, "%d of 3000 differ" % len(differ))
-    check("C4 the mutations both pass and fail (instrument sees)", 100 < sum(new) < 2900, sum(new))
-
-
-def c8(RP, tmp, trees):
-    allow = RP.load_allowances()
-    # a NEW tree whose audits reader accepts nothing and whose testq collect path reads every result as readable
-    broken = os.path.join(tmp, "c8_src")
-    shutil.copytree(trees["new"][0], broken)
-    ap = os.path.join(broken, "src", "RimMandrake", "rimflow", "audits.py")
-    with open(ap, "a", encoding="utf-8") as f:
-        f.write("\n_c8_parse = parse\nparse = lambda text: _c8_parse(text)[:0]   # selftest C8 sabotage\n")
-    tp = os.path.join(broken, "src", "RimMandrake", "Utils", "testq", "testq.py")
-    src = open(tp, encoding="utf-8").read()
-    check("C8 testq sabotage site exists", "if not CC.testq_result_readable(res):" in src)
-    with open(tp, "w", encoding="utf-8") as f:
-        f.write(src.replace("if not CC.testq_result_readable(res):", "if False:"))
-    t2 = RP.make_trees(os.path.join(tmp, "c8"), RP.BASE, new_tree=broken)
-    work = os.path.join(tmp, "c8", "work")
-    os.makedirs(work)
-    rep = RP.run_fixtures(t2, work, allow)
-    fams = {(d["family"], d["fixture_class"]) for d in rep["unexplained"]}
-    check("C8 broken audits reader is an unexplained difference", ("audits", "valid") in fams, sorted(fams)[:6])
-    check("C8 broken testq collect path is an unexplained difference",
-          ("testq_results", "unsupported_version") in fams, sorted(fams)[:6])
-    check("C8 testq orphan path untouched by the sabotage",
-          not any(f == "testq_orphans" for f, _c in fams), sorted(fams)[:6])
-    # a worker that ran other code than its tree's is an instrument error, not a result
-    t3 = {"old": trees["old"], "new": (trees["new"][0], dict(trees["new"][1], audits="0" * 64))}
-    w3 = os.path.join(tmp, "c8", "w3")
-    os.makedirs(w3)
-    try:
-        RP.run_sides(t3, [RP.job(0, "audits", b"{}")], w3, chunks=1)
-        check("C8 module hash mismatch is an instrument error", False)
-    except RP.InstrumentError as e:
-        check("C8 module hash mismatch is an instrument error", "audits" in str(e), str(e))
-    # allowances are exact: the old blanket rule (any crash -> refuse/skip) is gone
-    o = {"d": "crash", "exc": "RecursionError", "out": None}
-    check("C8 crash->skip not allowed where the family's allowance says refuse",
-          RP.compare(allow, "close_evidence", "too_deep", o, {"d": "skip", "exc": None, "out": "x"}) == "UNEXPLAINED")
-    check("C8 crash->refuse not allowed for another input class",
-          RP.compare(allow, "close_evidence", "not_json", o, {"d": "refuse", "exc": None, "out": "x"})
-          == "UNEXPLAINED")
-    check("C8 equal decisions with different results are a difference",
-          RP.compare(allow, "audits", "ok", {"d": "accept", "exc": None, "out": "a"},
-                     {"d": "accept", "exc": None, "out": "b"}) == "UNEXPLAINED")
-    ta = {"d": "accept", "exc": None, "out": "a"}
-    tb = {"d": "accept", "exc": None, "out": "b"}
-    check("C8 a well-formed ok testq result whose digest drifts is NOT allowed",
-          RP.compare(allow, "testq_results", "ok", ta, tb) == "UNEXPLAINED")
-    check("C8 a tagged-malformed testq result's digest change is the named allowance",
-          RP.compare(allow, "testq_results", "tagged_malformed", ta, tb) == "TESTQ_RESULT_BREAKING_RECORDED_INVALID")
-    from contracts.fixtures import make_fixtures as FX
-    good = json.loads(FX.load_bytes("testq_results")[0][0])
-    check("C8 input_class: well-formed testq result is ok",
-          RP.input_class("testq_results", json.dumps(good).encode()) == "ok")
-    check("C8 input_class: tagged result breaking testq.result/1 is tagged_malformed",
-          RP.input_class("testq_results", json.dumps(dict(good, outcome="INVALID")).encode()) == "tagged_malformed")
-    check("C8 the named allowance matches",
-          RP.compare(allow, "close_evidence", "too_deep", o, {"d": "refuse", "exc": None, "out": "x"})
-          == "CE_TOO_DEEP")
-
-
 def guard(name, fn, *a):
     try:
         return fn(*a)
@@ -478,42 +246,17 @@ def guard(name, fn, *a):
 
 def main():
     from contracts import jsonl as CJ, compat as CC
-    from contracts.fixtures import make_fixtures as FX
-    families = ("close_evidence", "audits", "ledger_events", "sessions", "testq_results", "testq_orphans")
-    guard('C1', c1, CJ, FX, families)
+    guard('C1', c1, CJ)
     guard('C9', c9, CJ)
     guard('C10', c10, CC)
     guard('C6', c6)
     try:
         import pydantic  # noqa: F401
     except ImportError:
-        for c in ("C2", "C3", "C4", "C7", "C8", "C11", "C12"):
-            skip(c, "pydantic missing (pip install --user -r src/RimMandrake/contracts/requirements.lock)")
+        skip("C3", "pydantic missing (pip install --user -r src/RimMandrake/contracts/requirements.lock)")
         return finish()
-    from contracts import models as CM, replay as RP
+    from contracts import models as CM
     guard('C3', c3, CM)
-    v4 = guard('C7', c7, CM, FX) or []
-    if v4:
-        guard('C11', c11, CM, FX, v4)
-    else:
-        check('C11 has v4 fixtures', False)
-    guard('C12', c12, RP)
-    guard('C13', c13, RP)
-    base, why = RP.resolve_base(RP.BASE)
-    if not base:
-        for c in ("C2", "C4", "C8"):
-            skip(c, why)
-        return finish()
-    tmp = tempfile.mkdtemp(prefix="selftest_contracts_")
-    try:
-        trees = guard('C2', c2, RP, tmp)
-        if trees:
-            guard('C4', c4, RP, CM, tmp, trees)
-            guard('C8', c8, RP, tmp, trees)
-        else:
-            check('C2 built the trees', False)
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
     return finish()
 
 

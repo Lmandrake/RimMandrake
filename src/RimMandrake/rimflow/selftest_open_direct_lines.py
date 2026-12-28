@@ -286,7 +286,7 @@ def t_the_short_wake_prints_the_count_and_the_command_beside_cut_words():
 def t_full_wake_lists_a_line_until_closed():
     import selftest_wake_reads_once as W
     from unittest.mock import patch
-    from rimflow import cli, conductor_stops
+    from rimflow import cli
     item = line("FULL_WAKE_DIRECT")
     w = world(item)
 
@@ -298,7 +298,6 @@ def t_full_wake_lists_a_line_until_closed():
     W.fixture()
     with W.window("W-full-direct"), patch.object(O, "wake_lines", queue_lines), \
             patch.object(cli, "load", return_value=([], w)), patch.object(cli, "_owed", return_value=O), \
-            patch.multiple(conductor_stops, load=lambda: [], asks=lambda *args: []), \
             patch.multiple(O, read_holds=lambda: ({}, None), known_mods=lambda *args: [],
                            view=lambda *args, **kwargs: ["OWED"], read_live_runs=lambda: ({}, None)):
         shown = W.restart_wake(full=True)

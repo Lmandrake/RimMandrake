@@ -193,11 +193,6 @@ def retired_sane(status, metric):
     pts = (status or {}).get("points") or {}
     if removed_readings.removed(metric):
         return True
-    # a nightly red group's key exists only while the group is red: absent while the collector reports the night (or the
-    # held nightly reads 0) is the group cleared, as ops_watch.andon reads it (testing-20261101162433: 145 such keys)
-    k = pts.get("testing.nightly_known_reds") or {}
-    if metric.startswith("testing.red_") and metric not in pts and k.get("m") == "MEASURED" and k.get("v") is not None:
-        return True
     return None
 
 

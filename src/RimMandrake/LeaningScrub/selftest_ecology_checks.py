@@ -267,7 +267,7 @@ class Instruments(unittest.TestCase):
             record=dict(look_id='look1',kind='live_game',scene='sc_'+kind,scene_fp='fp1',scope=C.BARS[kind],passed=C.BARS[kind])
             records=[record]
             judge=types.SimpleNamespace(valid_seal=lambda r:r.get('seal_ok',True),picture_look_valid=lambda r,b,m:b=='build1' and m=='list1',read_sealed_verdicts=lambda *a:records)
-            with patch.dict(sys.modules,judge_beside=judge):
+            with patch.dict(sys.modules,sealed_looks=judge):
                 self.assertTrue(C.sealed_look(kind,packet))
                 for field,value in dict(look_id='other',kind='offline',scene='other',scene_fp='other',scope=[],passed=[],void=True,seal_ok=False).items():
                     records[:]=[dict(record,**{field:value})];self.assertFalse(C.sealed_look(kind,packet),(kind,field))

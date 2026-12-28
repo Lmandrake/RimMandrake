@@ -93,8 +93,6 @@ The first version reads and reports only. It ends no hold, alarms nothing and po
 - **give-back-touches-only-this-runs-hold.** `give-back` of a game another live process holds exits 75 and changes
   nothing; of a free game it exits 0 and reserves nothing; with no mod (no `--mod`, no `RM_CONTROL_MOD`) it exits 2 and
   changes nothing.
-- **a-live-look-marks-its-game.** `judge_beside.live_look` holds the look marker of its game from before its first
-  bridge call to its end, error included, and removes it after.
 - **the-held-reading-tells-working-idle-and-undecided-holds.** A run hold silent 2 min reads WORKING, 23 min UNDECIDED,
   40 min IDLE; a hold taken 40 min ago with no call since reads IDLE; status polls do not count as calls; another game's
   port does not count for this game; a call before a rotation (`.1`) is found; of calls appended out of order the
@@ -107,11 +105,7 @@ The first version reads and reports only. It ends no hold, alarms nothing and po
   with the cause and the command exits 2; a game whose lock cannot be read reads COULD NOT LOOK. Neither reads WORKING or
   IDLE. With no game held the reading is empty and exits 0.
 - **the-held-reading-ends-no-hold.** After a reading, every lock and reservation is byte for byte as before.
-- **now-and-the-idle-assets-record-carry-the-held-reading.** `./now` has the reader `held games`; the idle-assets
-  `read` and `tick` print one `held games:` line before the verdict line and keep it in the record's `lines`; a reading
-  without the `held` source prints no such line.
-- **the-briefs-carry-give-back-and-take-back.** `maturation.FIX_IN_SITTING_RULE`, the rendered in-game driver's brief
-  and `roles/builder.md` name both commands and that a scene staged for a judge is not given back.
+- **now-carries-the-held-reading.** `./now` has the reader `held games`.
 - **query-all-names-the-other-machines-games.** `query all` on SteveDesktop names ArchBig and ArchSmall as the games not
   read from here; on Archmagi it names Steve1, Steve2 and Steve3.
 

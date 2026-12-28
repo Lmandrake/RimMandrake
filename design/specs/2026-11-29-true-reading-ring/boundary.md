@@ -95,36 +95,5 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   `--evidence` (or `--no-code` words) and a clear reading, and refuses with the path to pass when either is missing;
   with both, it closes a guard-owing alarm item with no guard and records `ringClass` on the event. `--ring-class
   tool-fault` still names `rimflow guard`.
-- **the-lane-closes-a-true-alarm-once-ops-watch-clears.** The ticket lane (`list_dispatch.py`) reads an item that an
-  alarm rang (`alarm_facts`: a RUNNER `live` broken) whose check holds and whose `rimflow close` was refused for the
-  died-N guard, for no clear reading since the newest ring, or (on a `reading_settled` alarm item) for a stale prior
-  guard (`is not the test shown failing`). Until ops_watch's cleared note comes after the newest
-  ring, the row reads `alarm_clear_wait`: no close, no close-fix run and no Needs Conductor line. Once ops_watch's
-  cleared note is on the item (whether or not a sweep `kept` arrived between the ring and the clear note), the lane
-  closes it `--ring-class true-reading` carrying the clear reading in its `--no-code` evidence. When the alarm has not
-  read clear `ALARM_CLEAR_TELL_S` after the refused close, the row reads `stopped` and rings the Conductor once, saying
-  the alarm has not read clear. A true-reading close that the gate refused is not sent again unchanged; any other
-  refusal keeps the lane's close-fix route. A sweep's `kept` alone is not this clear reading, except for an outage that
-  only the live sweep rang (a-sweep-ring-clears-on-the-sweeps-kept).
-- **a-settled-ring-not-yet-clear-gets-no-plain-close.** An open alarm item that a true-reading close settled, whose
-  check holds and whose newest ring has no clear reading, gets no close from `list_dispatch` or `list_effect`: the row
-  reads `alarm_clear_wait`, with no run and no Needs Conductor line (`settled_ring_waits`; the alarm's own incident tells
-  a reader). Once the alarm reads clear, `list_dispatch` closes it `--ring-class true-reading`.
-- **the-lane-closes-a-no-check-alarm-once-it-reads-clear.** An open alarm item with no outcome check whose alarm read
-  clear since its newest ring gets a lane row (`listed`), past any route left on it. When no run holds it, the lane
-  closes it `--ring-class true-reading` once, with the clear reading in its `--no-code` evidence, and with the live line
-  `ALARM_ONCE_LINE` when the item holds none. A live run or a live claim on it owns its close; a run that cannot be seen
-  holds it too. A true-reading close of the same ring that `rimflow close` refused is not sent again: the row reads
-  `stopped` and tells the Conductor once. An alarm item whose ring has no clear reading gets no close.
-- **cleared-alarm-closes-past-a-walk-wait.** An open alarm item homed on a mod whose alarm read clear since its newest
-  ring, and that has no outcome check or whose check holds, is closed by the lane `--ring-class true-reading`, past the
-  mod's walk (`walk_wait`), the mod's own pipeline (`mod_work`) and a stop on the mod (a stop holds new starts, and the
-  close starts nothing). The lane's own switches still hold it (its family, the item, the pause). The lane launches no
-  run on it: a refused true-reading close reads `stopped` and tells the Conductor once. With no clear reading, or a check
-  that fails or could not be read, the item stays the mod's.
-- **a-sweep-ring-clears-on-the-sweeps-kept.** The live sweep writes `--by sweep` on each reading. When every ring of an
-  outage came from the live sweep, the sweep's `kept` since the newest ring is the clear reading the lane reads
-  (`alarm_facts`), and the lane's close carries it as evidence. A ring from another writer in the same outage, not yet
-  cleared by an ops_watch note, keeps the sweep's `kept` from counting; a ring of a done item starts a new outage.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

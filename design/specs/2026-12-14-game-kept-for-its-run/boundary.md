@@ -82,9 +82,6 @@ temporary file stands in for; no game, bridge or unit is needed to decide it.
   launch (the ledger read, the origin gate, the clone hold: 18 s on 2026-12-14, when a testq job took Steve2 at 9:50:41
   AM PST, 13 s after a continuation's launch began and 5 s before its keep), passes the attempt to those steps, and
   drops the keep when the launch is refused.
-- **the-dispatch-step-keeps-before-it-files.** The in-game launch of `execute` keeps its chosen game before
-  `launch_counted` files the item, passes the attempt to the run (`RM_ATTEMPT_ID`), and drops the keep when no run
-  started; a launch stand-in keeps nothing live.
 
 ## LIMITS
 

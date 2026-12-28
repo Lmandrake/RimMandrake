@@ -31,19 +31,6 @@ a voided judge and the hard-stop recovery of runs that never wrote a result have
   before session selection. The fresh retry gets the original assignment and no earlier attempt's notes or verdict.
 - **a-drain-at-launch-parks-the-checkpoint-again.** If the account gate closes between the continuation's check
   and the launch door's check, the launch refusal puts the continuation back in the existing wait sweep.
-- **a-bundle-restart-resumes-its-session.** A work bundle restart (after a success, a spend stop or an account end
-  with a member open) resumes the ended run's session when three things hold: its transcript is found, its context is
-  measured under the current checkpoint line, and the run did not ask for a fresh context. A run asks for a fresh context when its own guard
-  (`work_bundle.context_reading`, the `work_bundle.py context` verdict) reads SAVE AND RESTART on that session, or
-  when its result says "state saved, restart me".
-- **a-resumed-bundle-reads-its-members-from-the-restart.** The bundle record holds the one list of members. A
-  restart can add the home's new tickets (`note_restart`), and members can end between runs. The prompt of a resumed
-  session names the members that are open now. It says that this list replaces the member list of the first brief.
-  It names each joined ticket with the command that shows it, and it names the state file. No earlier brief is added
-  to a resumed session's prompt.
-- **a-bundle-that-asked-for-a-fresh-context-restarts-fresh.** A bundle restart is fresh, from its state file and its
-  first brief, when its guard reads SAVE AND RESTART, its result says "state saved, restart me", its context is at or
-  over the current checkpoint line or UNMEASURED, or its transcript is gone.
 - **a-builder-heading-about-blindness-keeps-its-checkpoint.** A builder's title can mention the blind boundary
   as a subject. This leaves its checkpoint in the successor's brief on both the resumed and fresh paths.
 

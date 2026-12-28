@@ -380,10 +380,6 @@ def t_readers_read_each_games_own_log():
                                                        % SHARED),
             "game_instance.a_player_log a": _py("import game_instance as G; print(G.a_player_log())",
                                                 RM_GAME_A_LOGDIR=SHARED),
-            "worker.game_log_path a": _py("import importlib.util as U; s=U.spec_from_file_location('w', %r); "
-                                          "w=U.module_from_spec(s); s.loader.exec_module(w); print(w.game_log_path())"
-                                          % os.path.join(REPO, "infrastructure", "stevedesktop", "worker.py"),
-                                          RM_GAME_LOGDIR=SHARED),
         }
         rw = os.path.join(REPO, "infrastructure", "stevedesktop", "rw_game.sh")
         r = subprocess.run(["bash", "-c", 'eval "$(sed -n \'/^newest_log()/,/^}/p\' "$1")"; RM_GAME_LOGDIR="$2"; '
@@ -391,10 +387,6 @@ def t_readers_read_each_games_own_log():
         got["rw_game.sh newest_log a"] = r.stdout.strip() or "<none: %s>" % r.stderr.strip()[-200:]
         got_b = {
             "game_paths.PLAYER_LOG b": _py("import game_paths; print(game_paths.PLAYER_LOG)", RM_GAME_INSTANCE="b"),
-            "worker.game_log_path b": _py("import importlib.util as U; s=U.spec_from_file_location('w', %r); "
-                                          "w=U.module_from_spec(s); s.loader.exec_module(w); print(w.game_log_path())"
-                                          % os.path.join(REPO, "infrastructure", "stevedesktop", "worker.py"),
-                                          RM_GAME_LOGDIR=os.path.join(INST, "b")),
         }
     want_a = os.path.realpath(os.path.join(A_DIR, "Player.log"))
     for k, v in got.items():

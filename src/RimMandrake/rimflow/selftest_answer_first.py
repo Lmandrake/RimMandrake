@@ -124,7 +124,7 @@ def t_digest_line_reaches_the_page():
           and f.get("over_one_min") == 1 and f.get("no_answer") == 0,
           "digest: the closed fields of the day (%s)" % f)
     cut = dt.datetime(2026, 12, 5, 16, 0, tzinfo=dt.timezone.utc)
-    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=f))
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, answer=f))
     sec = text_.split("## Answer first")[-1][:400] if "## Answer first" in text_ else ""
     check("2026-12-04" in sec and "2 typed message" in sec and "median 105 s" in sec and "over one minute 1" in sec
           and "not answered 0." in sec, "digest: the page carries the line (%s)" % sec)
@@ -133,12 +133,12 @@ def t_digest_line_reaches_the_page():
     sec = text_.split("## Answer first")[-1]
     check("3 typed message" in sec and "not answered UNMEASURED." in sec,
           "digest: a missing unanswered count stays UNMEASURED (%s)" % sec)
-    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=None))
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, answer=None))
     sec = text_.split("## Answer first")[-1][:300] if "## Answer first" in text_ else ""
     check("UNMEASURED" in sec, "digest: an unread measure reads UNMEASURED on the page (%s)" % sec)
     e, _ = write([text(ts(0), "no message of his")])
     f = AF.digest_fields("2026-12-04", e, peers=[])
-    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, None, answer=f))
+    text_ = BL.render_digest(BL.project_digest("2026-12-05", None, cut, [], {}, None, None, None, answer=f))
     sec = text_.split("## Answer first")[-1][:300] if "## Answer first" in text_ else ""
     check(f.get("state") == "measured" and f.get("messages") == 0 and "no typed message" in sec,
           "digest: no message of his is a measured zero, never UNMEASURED (%s %s)" % (f, sec))

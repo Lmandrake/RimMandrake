@@ -48,11 +48,6 @@ has a test of its name in `src/RimMandrake/rimflow/selftest_item_packet.py`. Acc
 - **a-stale-ledger-is-said.** A clone whose ledger is behind origin/main reads BEHIND in the packet, with the count.
 - **no-spend-in-the-text.** Each text that a person wrote goes through `spend_talk.strip`, line by line. Each part that
   lost a sentence is in `left_out`, by name.
-- **blind-roles-get-none.** The brief of a blind judge, a fresh reader, an examiner, a challenger and a coverage judge holds
-  no packet and no `show` command from this module, and neither does its resume or its continuation (the first launch leaves
-  the role on the run's env as `RM_FRESH_ROLE`). A manual resume converted to a fresh session carries that role from the
-  earlier run and omits the packet and its `show` command. The pipeline stages `blind_challenge` and `pre_human` hold none
-  either. An automatic continuation from `blind_challenge` following a `LEFT OPEN:` note starts fresh and omits both.
 - **every-detached-launch-carries-the-packet.** `detached_helper.brief_message` holds the packet of every other run, and
   `_launch_locked` makes its message with it.
 - **a-launch-never-fails-on-the-packet.** When `gather` or `packet` raises, the brief still goes out. It says could not look,

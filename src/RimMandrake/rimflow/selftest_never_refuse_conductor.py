@@ -264,28 +264,6 @@ def t_replay_pipe_undo_stop_and_on_unit():
           "pipe replay: undo of a scope stop lifts that scope's switch", (sw_before, u7, sw_after))
 
 
-def t_replay_fold_before_the_act_is_recorded():
-    import maturation_hands as MH
-    real = MH._sdir
-    sdir = os.path.join(TMP, "hands")
-    os.makedirs(sdir)
-    MH._sdir = lambda: sdir
-    try:
-        fx = {"known": lambda: {"RIMMANDRAKE_PROBE_FOLLOW_UP_ITEM"}}
-        rc, text = MH.fold(REPO, "clear-Graffiti-1795250000", item="RIMMANDRAKE_PROBE_FOLLOW_UP_ITEM", why="x", fx=fx)
-        check(rc == 0 and "KEPT" in text, "fold replay: a fold of an act the tick has not recorded yet is kept", text)
-        MH._append(MH.ACTS, MH._act("clear-Graffiti-1795250000", time.time(), "clear", "Graffiti", "cleared"))
-        acts = MH.read_acts()
-        open_ = [a for a in acts if a["id"] not in MH.read_folds()]
-        check(any(a["id"] == "clear-Graffiti-1795250000" for a in acts) and not open_,
-              "fold replay: once the tick records it, the act reads folded", (acts, open_))
-        rc, text = MH.fold(REPO, "clear-Graffiti-1795250001", item="RIMMANDRAKE_NOT_ON_THE_LEDGER", fx=fx)
-        check(rc == 2 and "not an item on the ledger" in text, "fold replay: an item off the ledger is still refused",
-              text)
-    finally:
-        MH._sdir = real
-
-
 class FakeSys:
     """A fake runner for detached_helper: origin/main is a list of event lines that `./publish` extends with the local
     shard's; systemd and git answer as a quiet host does. `calls` keeps every argv. Nothing real runs."""
@@ -506,8 +484,7 @@ def main():
     control.init(os.environ["RM_CONTROL_DB"])     # the test's own store (admission reads it on every launch)
     tests = [t_principal_is_the_conductor_window_or_the_owner, t_a_planted_form_gate_waives_for_the_conductor_only,
              t_replay_close_no_code_free_text, t_replay_long_names_file_spawn_namecheck, t_replay_note_positional_text,
-             t_replay_pipe_undo_stop_and_on_unit, t_replay_fold_before_the_act_is_recorded,
-             t_replay_launch_publishes_the_ledger_shard,
+             t_replay_pipe_undo_stop_and_on_unit, t_replay_launch_publishes_the_ledger_shard,
              t_replay_launch_continues_when_the_item_is_already_published, t_replay_resume_takes_a_fresh_clone_and_restores_the_bundle,
              t_real_ledger_unchanged]
     only = sys.argv[1:]

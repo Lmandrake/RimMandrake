@@ -112,39 +112,6 @@ def test_parse_peek():
     check(D.OPEN_STATES == model.OPEN_STATES, "peek: OPEN_STATES pinned to model.OPEN_STATES")
 
 
-def test_wake_and_owner():
-    sch = sched()
-    st = D.load_state(os.path.join(TMP, "s1"))
-    check(kinds(D.decide(sch, st, obs(), 1000.0, True)) == [], "idle under the stall window: nothing")
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    acts = stall(sch, st, obs())
-    r = [a for a in acts if a["do"] == "ring"]
-    check(len(r) == 1 and r[0]["seat"] == "FOUNDRY" and "owner present" not in r[0]["message"]
-          and "cli.py next --seat FOUNDRY" in r[0]["message"], "stalled + work + owner idle: ring FOUNDRY, no owner line")
-    check(not any(a.get("seat") == "BENCH" for a in acts), "BENCH (wake false) is never rung")
-    check(st["seats"]["FOUNDRY"]["ring"]["ticket"] == "SOME_ITEM_DO_IT", "ring is pending verification")
-
-    for need in D.GAME_NEEDS:
-        st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-        r = [a for a in stall(sch, st, obs(ticket={"id": "GAME_THING_DO_IT", "needs": need})) if a["do"] == "ring"]
-        check(len(r) == 1 and st["seats"]["FOUNDRY"]["ring"]["ticket"] == "GAME_THING_DO_IT"
-              and "owner" not in r[0]["message"].lower(),
-              "ticket needs %s: rung like any other, no owner line, presence never read" % need)
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    check(kinds(stall(sch, st, obs(ticket={}))) == [], "empty queue: an idle window is left alone")
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    a = stall(sch, st, obs(armed=False))
-    check(kinds(a) == ["alarm"] and a[0]["kind"] == "unwakeable:FOUNDRY", "no doorbell armed: UNWAKEABLE alarm")
-    check(a[0]["raise_first"] == "FOUNDRY cannot be woken: no doorbell.",
-          "an unwakeable alarm does not claim work is waiting")
-    check(a[0].get("note") and a[0].get("conductor_log"), "UNWAKEABLE reaches the ledger and the Conductor, not only the journal")
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    check(kinds(stall(sch, st, obs(sessions=[sess(status="busy")]))) == [], "busy window: nothing")
-    code = open(os.path.join(HERE, "dispatcher.py")).read().split('"""', 2)[2]     # the code, not the docstring
-    check(not any(x in code for x in ('"bridge", "take"', 'cli, "bridge"', '"restart"', "./game", "game.py", "deploy_custom_mods", "refresh.py")),
-          "the dispatcher has no bridge/game/deploy call of its own")
-
-
 def test_blind_pause_roles_caps():
     sch = sched()
     st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
@@ -510,113 +477,6 @@ def test_never_adopt_or_resume_a_stranger():
     check("recovered" not in kinds(a), "another session under the seat's name is not the recovered one")
 
 
-def test_review_fixes():
-    sch = sched()
-    # armed doorbell of another session: no ring
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    o = obs()
-    o["armed"] = lambda seat: {"pid": 4242, "session_id": "a-claude-p-child"}
-    a = stall(sch, st, o)
-    check(kinds(a) == ["alarm"] and "not ringing a stranger" in a[0]["why"],
-          "doorbell armed by another session (claude -p child): alarm, no ring")
-    o["armed"] = lambda seat: {"pid": 4242, "session_id": "sid-1"}
-    a = stall(sch, {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}, o)
-    check([x for x in a if x["do"] == "ring"][0]["session_id"] == "sid-1", "the ring names the observed session")
-    # PAUSE withdraws a ring still in an inbox
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    stall(sch, st, obs())
-    a = D.decide(sch, st, obs(paused="stop"), 2000.0, True)
-    check(kinds(a) == ["skip", "withdraw"] and "ring" not in st["seats"]["FOUNDRY"], "PAUSE withdraws a queued ring")
-    # a hand-off in the same second as the ring is not after it
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    stall(sch, st, obs())
-    p = st["seats"]["FOUNDRY"]["ring"]
-    sc = os.path.join(TMP, "sameclone")
-    sh = os.path.join(sc, "infrastructure", "state", "ledger", "events", "FOUNDRY.jsonl")
-    os.makedirs(os.path.dirname(sh), exist_ok=True)
-    with open(sh, "w") as f:
-        f.write(json.dumps({"seat": "FOUNDRY", "event": "claim", "id": "X_Y", "ts": p["rung_iso"]}) + "\n")
-    check(D.seat_events_since(sc, "FOUNDRY", p["rung_iso"]) == [],
-          "an event stamped in the ring's own second is not a hand-off (it may predate the ring)")
-    # LEDGER_TS_HARDEN_NONISO_AFTER_CUTOFF: a non-ISO ts string sorted after every cutoff and counted as new
-    with open(sh, "a") as f:
-        f.write(json.dumps({"seat": "FOUNDRY", "event": "claim", "id": "BAD_TS", "ts": "yesterday"}) + "\n")
-        f.write(json.dumps({"seat": "FOUNDRY", "event": "claim", "id": "GOOD_TS", "ts": "2999-01-01T00:00:00Z"}) + "\n")
-    skipped = []
-    got = D.seat_events_since(sc, "FOUNDRY", p["rung_iso"], on_skip=skipped.append)
-    check([e["id"] for e in got] == ["GOOD_TS"], "a non-ISO ts is never counted as new: %r" % [e["id"] for e in got])
-    check([x["id"] for x in skipped] == ["BAD_TS"], "the skipped non-ISO ts is reported to the journal hook: %r" % skipped)
-    # busy during verification is not stall time; success resets the retry count
-    st["seats"]["FOUNDRY"]["ring"]["attempt"] = 2
-    st["seats"]["FOUNDRY"]["attempt"] = 1
-    lease = {"seat": "FOUNDRY", "event": "lease", "action": "take", "id": "X_Y", "ts": D.iso(p["rung_at"] + 10)}
-    busy = [sess(status="busy"), sess("AGENT BENCH", "busy", "b")]
-    a = D.decide(sch, st, obs(sessions=busy, consumed={"consumed_at": 1}, events=[lease]), p["rung_at"] + 60, True)
-    check(kinds(a) == ["verified"] and st["seats"]["FOUNDRY"]["attempt"] == 0
-          and "idle_since" not in st["seats"]["FOUNDRY"], "verified: attempt reset, busy cleared idle_since")
-    check(kinds(D.decide(sch, st, obs(), p["rung_at"] + 120, True)) == [],
-          "idle again right after a busy verification: waits a full stall window, no immediate re-ring")
-    # withdraw that lost the race to the doorbell keeps verifying, never rings twice
-    st = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}
-    root = os.path.join(TMP, "race")
-    stall(sch, st, obs())
-    p = dict(st["seats"]["FOUNDRY"]["ring"])
-    a = D.decide(sch, st, obs(), p["rung_at"] + sch["verify_s"], True)
-    D.execute(a, sch, st, root, True, p["rung_at"] + sch["verify_s"],
-              {"withdraw": lambda *x: "gone (the doorbell took it)", "lock": lambda: None})
-    check(st["seats"]["FOUNDRY"].get("ring", {}).get("ring_id") == p["ring_id"],
-          "withdraw lost to the doorbell: the ring stays pending (delivered), no second ring")
-    # a side effect that raises still saves the caps; the next ticks are capped
-    # (review dispatcher-full #9: the lock is ACQUIRED and ledger notes are on, so the note really is called and raises)
-    sch3 = sched(caps={"wakes_per_seat_hour": 1}, ledger_notes=True)
-    sch3["max_retries"] = 0
-    note_calls = []
-
-    def raising_note(i, t):
-        note_calls.append(i)
-        raise subprocess.TimeoutExpired("rimflow", 120)
-    boom = {"note": raising_note, "ring": lambda *x: None, "withdraw": lambda *x: "withdrawn",
-            "publish": lambda n: "pushed", "lock": lambda: open(os.devnull)}
-    os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state_boom")
-    try:
-        t0 = 10000.0
-        acts = D.tick(sch3, True, obs=obs(), now=t0, fx=boom)
-        acts += D.tick(sch3, True, obs=obs(), now=t0 + 240, fx=boom)
-        rings = []
-        for i in range(2, 12):
-            more = D.tick(sch3, True, obs=obs(), now=t0 + 240 * i, fx=boom)
-            acts += more
-            rings += [x for x in more if x["do"] == "ring"]
-        failed = [x for x in acts if str(x.get("ledger", "")).startswith("note failed: TimeoutExpired")]
-        check(note_calls and failed and len(failed) == len(note_calls),
-              "M9 the note callback ran and raised, and each failure is recorded (%d call(s), %r)"
-              % (len(note_calls), [(x["do"], x.get("kind"), x.get("ledger")) for x in acts if x.get("note")]))
-        st = D.load_state(D.state_root(True))
-        check(len(st["wakes"]) == 1 and not rings, "caps survive a raising note: 1 wake/hour holds (%d extra rings)"
-              % len(rings))
-        with open(os.path.join(D.state_root(True), "state.json"), "w") as f:
-            f.write("{torn")
-        a = D.tick(sch3, True, obs=obs(), now=t0 + 9999, fx=boom)
-        check(kinds(a) == ["skip"] and "UNREADABLE" in a[0]["why"], "unreadable state: skip (fail closed), not reset")
-    finally:
-        os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
-    # testq's ingest.lock busy: no ledger note (unstaged lines would break RUNNER's pull --rebase), journal says so
-    noted = []
-    acts = [{"do": "verified", "seat": "FOUNDRY", "ticket": "X_Y", "note": True, "ring_id": "r"}]
-    D.execute(acts, sch, {"seats": {}, "wakes": [], "recovers": [], "alarms": {}}, os.path.join(TMP, "lk"), True,
-              1.0, {"note": lambda i, t: noted.append(i) or (True, ""), "lock": lambda: None, "publish": lambda n: "p"})
-    check(not noted and "ingest.lock busy" in acts[0]["ledger"], "ingest.lock busy: no note, journal records why")
-    import testq
-    testq.ensure_dirs()
-    with open(testq.q("ingest.lock"), "w") as held:
-        import fcntl
-        fcntl.flock(held, fcntl.LOCK_EX)
-        check(D.git_lock(wait_s=0) is None, "git_lock sees testq's ingest.lock held")
-    lk = D.git_lock(wait_s=0)
-    check(lk is not None, "git_lock takes a free ingest.lock")
-    lk.close()
-
-
 def test_doorbell():
     root = os.path.join(TMP, "bell")
     res = {}
@@ -800,7 +660,6 @@ def test_review_s():
     for t in (20.0, 80.0):
         D.execute([], sch2, st, root, True, t, fx2)
     check(len(noted) == 1 and "index.lock" in noted[0], "a stuck index.lock raises one rate-limited alarm: %r" % noted)
-
 
 
 def test_publish_young_lock_is_traffic():
@@ -1128,8 +987,6 @@ def test_schedule_keeps_no_unread_helper_keys():
     hits = subprocess.run(["git", "-C", root, "grep", "-l", "-E", "|".join(PRUNED_SCHEDULE_KEYS), "--", "*.py"],
                           capture_output=True, text=True).stdout.split()
     code = [h for h in hits if h.startswith(("src/", ".claude/")) and not h.endswith("selftest_dispatcher.py")]
-    check("src/RimMandrake/Utils/sim/process_sim.py" in code, "reader scan sees the simulator's own key (sanity probe)")
-    code.remove("src/RimMandrake/Utils/sim/process_sim.py")
     check(not code, "no code reads a pruned key: %s" % code)
 
 
@@ -1331,10 +1188,8 @@ def test_role_execute_and_dry():
     D.recover({"seat": "FOUNDRY", "clone": TMP}, "sid", "m",
               runner=lambda argv, **kw: seen.update(kw) or subprocess.CompletedProcess(argv, 0, "", ""))
     check(os.path.dirname(D.claude_exe()) in seen["env"]["PATH"].split(":"), "recover: claude's dir on PATH")
-    # the shipped schedule: at most the wave-1 set enabled (runbook step 14 enables it), Conductor and Operations
-    # launchable once enabled
+    # the shipped schedule: Conductor and Operations are launchable
     real = D.load_schedule()
-    check(not wave1_problems(real), "shipped schedule within wave 1: %s" % (wave1_problems(real) or "ok"))
     for name in ("Conductor", "Operations"):
         r = next(x for x in real["roles"] if x["name"] == name)
         check(all(r.get(k) for k in RL.LAUNCH_KEYS) and r.get("off_file"), "shipped schedule: %s has launch keys" % name)
@@ -1437,12 +1292,9 @@ def test_review_q():
     here = os.path.dirname(os.path.abspath(__file__))
     real = {r["name"]: r for r in json.load(open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"))["roles"]}
     ops_md = open(os.path.join(here, "roles", "operations.md"), encoding="utf-8").read()
-    con_md = open(os.path.join(here, "roles", "conductor_cards", "scheduled_check.md"), encoding="utf-8").read()
     check("07:30 and 19:30 local" not in ops_md and "skips this whole run" not in ops_md,
           "Q6 operations.md: no band skips the 07:30 run (the bands are retired)")
-    check(real["Conductor"].get("after_role") == "Operations" and "after_role" in con_md,
-          "Q7 Conductor runs after Operations (schedule + the scheduled-check card)")
-    rc = dict(real["Conductor"], **CON_CAPS_PINNED, enabled=True, clone=os.path.join(TMP, "clone"),
+    rc = dict(real["Conductor"], **CON_CAPS_PINNED, after_role="Operations", enabled=True, clone=os.path.join(TMP, "clone"),
               off_file=os.path.join(TMP, "CQ_OFF"))
     ro = dict(real["Operations"], **OPS_CAPS_PINNED, caps_advisory=False, enabled=True, clone=os.path.join(TMP, "clone"), off_file=os.path.join(TMP, "OQ_OFF"))
     c8 = at_local("08:00")
@@ -1850,18 +1702,6 @@ def test_role_weekday_slots():
           "an unreadable weekday slot: alarm, no launch")
 
 
-def test_role_pre_launch_max_s():
-    """ARBITER_MEASURE_PRELAUNCH_EVIDENCE_TIME: pre_launch_max_s is the pre-steps' own bound."""
-    t = at_local("11:00")
-    st = fresh()
-    st["roles"] = {"Arbiter": {"done": {}, "runs": []}}
-    arb2 = arbiter(run_max_s=2700, pre_launch_max_s=1200)
-    la = [x for x in role_acts(rdecide([arb2], st, robs(ops_status(t)), t)) if x["do"] == "role_launch"]
-    check(la and la[0]["run_max_s"] == 3900, "pre_launch_max_s: the launch records run_max_s 2700 + 1200")
-    check(RL.max_s_of({}, arb2) == 3900 and RL.max_s_of({"run_max_s": 3900}, arb2) == 3900
-          and RL.max_s_of({}, arbiter(run_max_s=2700)) == 2700, "pre_launch_max_s: max_s_of sums it, absent = 0")
-
-
 def test_role_zero_daily_cap():
     """Review night r2: daily_token_cap 0 is a cap of zero, not no cap."""
     now = at_local("08:00")
@@ -1873,7 +1713,7 @@ def test_role_zero_daily_cap():
 
 def test_role_review_night_r3():
     """Review night r3 (role_launch.py): a zero quick/economy cap is a cap, not a fall-back; one status.json read per
-    tick; after_role chains decided in order; the unit's wall bound adds pre_launch_max_s to the DEFAULT run_max_s."""
+    tick; after_role chains decided in order; the unit's wall bound."""
     day = RL.day_of(at_local("08:00"))
     sl = RL.slots(conductor(quick_token_cap=0, run_token_cap=10000), day)
     check(sl and all(c == 0 for _, _, c in sl), "quick_token_cap 0: the slots carry cap 0, not run_token_cap %r" % sl)
@@ -1894,8 +1734,7 @@ def test_role_review_night_r3():
     order = [r["name"] for r in RL.decide_order([{"name": "X", "after_role": "Y"}, {"name": "Y", "after_role": "X"},
                                                  {"name": "Z"}])]
     check(sorted(order) == ["X", "Y", "Z"], "after_role cycle: every role still decided %r" % order)
-    check(RL.scope_bound_s({"run_max_s": 1800, "pre_launch_max_s": 1200}) == 1800 + 1200 + RL.SCOPE_GRACE_S,
-          "unit bound: the role's run_max_s + pre_launch_max_s, as decide counts it")
+    check(RL.scope_bound_s({"run_max_s": 1800}) == 1800 + RL.SCOPE_GRACE_S, "unit bound: the role's run_max_s")
 
 
 def test_role_read_ledger():
@@ -1918,8 +1757,6 @@ def test_role_real_schedule_triggers():
     for r in sch["roles"]:
         for t in r.get("runs_local") or r.get("quick_checks_local") or []:
             RL.parse_slot(t)
-    check(not wave1_problems(sch), "schedule: only the wave-1 roles may be enabled, recovery off, every slot parses: "
-          "%s" % (wave1_problems(sch) or "ok"))
 
 
 # ---------------------------------------------------------------- review T (launcher findings)
@@ -2052,9 +1889,8 @@ def test_review_u_notes():
     a = D.execute([dict(acts[0])], sch2, fresh(), root, True, 100.0, fx)
     check(not noted and a[0]["ledger"].startswith("not noted"), "N2: no token_notes_item -> not noted, journalled")
     real = D.load_schedule()
-    check(real.get("token_notes_item") and real["token_notes_item"] not in D.blind_items(real)
-          and "CONCEPT_AGENT_DESIGN_ARGUES_BEFORE_BUILDING" in D.blind_items(real),
-          "N2 real schedule: token notes go to Operations' own item; the Designer's item is blind")
+    check(real.get("token_notes_item") and real["token_notes_item"] not in D.blind_items(real),
+          "N2 real schedule: token notes go to Operations' own item, which is not blind")
     # decide: a blind role's launch note_text carries no term; the journal's why keeps the budget
     now = at_local("08:00")
     st = fresh()
@@ -2192,7 +2028,6 @@ def test_review_u_group4():
             check(True, "real schedule: %s validates" % r.get("name"))
         except ValueError as e:
             check(False, "real schedule: %s validates (%s)" % (r.get("name"), e))
-
 
 
 def test_review_v():
@@ -2472,100 +2307,9 @@ def test_review_x_alarm_flap():
           and "alarm_day" not in st["roles"]["Operations"], "X1: a launch that did not happen gives back the day's count")
 
 
-# ---------------------------------------------------------------- go-live review (DISPATCHER_GOLIVE_FIX_THREE_BLOCKERS_FOUND)
-# go-live wave 1 (design/RimMandrake/dispatcher_golive_wave1.md): the owner's switch may enable these and no others,
-# unless the schedule's golive block names the set (trial night: the flip adds the role to golive.roles in the same file)
-WAVE1_ROLES = ("Conductor", "Operations")
-
-
 def shipped_schedule():
     with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         return json.load(f)
-
-
-def wave1_problems(sch):
-    """-> the ways a schedule exceeds its go-live set: a role not in golive.roles (default WAVE1_ROLES) that is not
-    `enabled: false`, or a seat not in golive.recover_dead (default none) whose recover_dead is not false.
-    [] = within the set (a listed role may be enabled or not)."""
-    g = sch.get("golive") or {}
-    roles = list(g["roles"]) if isinstance(g.get("roles"), list) else list(WAVE1_ROLES)
-    rec = list(g["recover_dead"]) if isinstance(g.get("recover_dead"), list) else []
-    bad = ["role %s must stay disabled (go-live set: %s)" % (r.get("name"), "/".join(roles))
-           for r in sch.get("roles") or [] if r.get("name") not in roles and r.get("enabled") is not False]
-    bad += ["seat %s recover_dead must stay false (go-live recover_dead: %s)" % (k, "/".join(rec) or "none")
-            for k, v in sorted((sch.get("seats") or {}).items()) if k not in rec and v.get("recover_dead") is not False]
-    return bad
-
-
-def wave1_base(sch):
-    """The fixed wave-1 baseline the mutation probes start from, whatever the shipped schedule has since flipped:
-    golive = Conductor/Operations and no recovery, every other role off, every seat's recover_dead false."""
-    x = copy.deepcopy(sch)
-    x["golive"] = {"roles": list(WAVE1_ROLES), "recover_dead": []}
-    for r in x["roles"]:
-        r["enabled"] = r.get("name") in WAVE1_ROLES
-    for v in x["seats"].values():
-        v["recover_dead"] = False
-    return x
-
-
-def test_golive_b3_wave1_config():
-    """dispatcher-full #3: the config assertions accept the wave-1 enabled set (runbook step 14 then reaches GREEN)
-    and still refuse any other role or recovery being enabled."""
-    real = shipped_schedule()
-    check(not wave1_problems(real), "B3 the shipped schedule is within its go-live set: %s" % (wave1_problems(real),))
-    on = wave1_base(real)
-    check(not wave1_problems(on), "B3 Conductor + Operations enabled is within wave 1")
-    for name in ("Designer", "DesignerCodex"):
-        x = copy.deepcopy(on)
-        next(r for r in x["roles"] if r["name"] == name)["enabled"] = True
-        check(wave1_problems(x) == ["role %s must stay disabled (go-live set: Conductor/Operations)" % name],
-              "B3 %s enabled is refused" % name)
-        del next(r for r in x["roles"] if r["name"] == name)["enabled"]
-        check(wave1_problems(x), "B3 %s with no enabled key is refused (only an explicit false passes)" % name)
-    check({r["name"] for r in real["roles"]} >= set(WAVE1_ROLES) | {"Designer", "DesignerCodex"},
-          "B3 the probe roles exist in the schedule")
-    for seat in sorted(real["seats"]):
-        x = copy.deepcopy(on)
-        x["seats"][seat]["recover_dead"] = True
-        check(wave1_problems(x) == ["seat %s recover_dead must stay false (go-live recover_dead: none)" % seat],
-              "B3 recover_dead on %s is refused" % seat)
-
-
-def test_golive_trial_set_from_schedule():
-    """trial night (design/RimMandrake/dispatcher_trial_night_2026-10-28.md): the set the owner's switch may enable is
-    read from the schedule's golive block, not pinned in this test, so a flip is one file: the role's `enabled` and
-    its name in golive.roles (recover_dead likewise: the seat in golive.recover_dead). Unlisted stays refused.
-    The probes start from the fixed wave-1 baseline, so they hold after any valid flip of the shipped file."""
-    g = shipped_schedule().get("golive") or {}
-    check(isinstance(g.get("roles"), list) and set(WAVE1_ROLES) <= set(g["roles"])
-          and isinstance(g.get("recover_dead"), list),
-          "TN the shipped schedule names its go-live set (golive.roles >= wave 1, golive.recover_dead a list): %s" % (g,))
-    base = wave1_base(shipped_schedule())
-    x = copy.deepcopy(base)
-    next(r for r in x["roles"] if r["name"] == "Designer")["enabled"] = True
-    check(wave1_problems(x) == ["role Designer must stay disabled (go-live set: Conductor/Operations)"],
-          "TN Designer enabled but not in golive.roles is refused: %s" % (wave1_problems(x),))
-    x["golive"]["roles"].append("Designer")
-    check(not wave1_problems(x), "TN Designer enabled AND listed in golive.roles passes (the trial flip): %s"
-          % (wave1_problems(x),))
-    next(r for r in x["roles"] if r["name"] == "DesignerCodex")["enabled"] = True
-    check(wave1_problems(x) == ["role DesignerCodex must stay disabled (go-live set: Conductor/Operations/Designer)"],
-          "TN listing Designer does not let DesignerCodex through: %s" % (wave1_problems(x),))
-    y = copy.deepcopy(base)
-    y["seats"]["FOUNDRY"] = {"enabled": True, "wake": True, "recover_dead": False, "session_name": "AGENT FOUNDRY", "clone": "/home/mandrake/rm/foundry", "model": "sonnet"}      # a worker seat: the live schedule has none since 2026-11-02
-    y["seats"]["FOUNDRY"]["recover_dead"] = True
-    check(wave1_problems(y) == ["seat FOUNDRY recover_dead must stay false (go-live recover_dead: none)"],
-          "TN recover_dead on FOUNDRY not in golive.recover_dead is refused: %s" % (wave1_problems(y),))
-    y["golive"]["recover_dead"] = ["FOUNDRY"]
-    check(not wave1_problems(y), "TN FOUNDRY recover_dead listed in golive.recover_dead passes: %s"
-          % (wave1_problems(y),))
-    z = copy.deepcopy(base)
-    z.pop("golive")
-    check(not wave1_problems(z), "TN no golive block -> wave 1 is the set (Conductor/Operations pass)")
-    next(r for r in z["roles"] if r["name"] == "Designer")["enabled"] = True
-    check(wave1_problems(z) == ["role Designer must stay disabled (go-live set: Conductor/Operations)"],
-          "TN no golive block -> Designer refused: %s" % (wave1_problems(z),))
 
 
 def test_golive_b1_busy_until_ended():
@@ -2879,90 +2623,6 @@ def test_golive_m4_disabled_parent_holds():
                   and st["roles"]["Conductor"]["waiting"][1] == "Operations is not enabled",
                   "M4 Operations disabled after its 19:30 run: the Conductor's 20:00 waits (%r)" % (
                       [a.get("why") for a in holds],))
-
-
-def test_golive_m5_malformed_obs():
-    """dispatcher-full #5, through tick() with persisted state: a malformed `claude agents` reading is UNMEASURED and
-    the overtime stop still executes; a seat whose processing raises is alarmed and the launch and the stop still
-    execute; a tick that raises gives back the launch it decided and never executed, and journals it."""
-    t8 = at_local("08:00")
-    state = os.path.join(TMP, "state_m5")
-    sch = sched(roles=[conductor(after_role=None), operations(alarm_runs=False, runs_local=["23:00"],
-                                                                economy_pass_local=None)], ledger_notes=False)
-
-    def start(seats=None):
-        if os.path.isdir(state):
-            shutil.rmtree(state)
-        os.makedirs(state)
-        st = fresh()
-        st["seats"] = seats or {}
-        st["roles"] = {"Operations": {"done": {}, "runs": [
-            {"state": "running", "unit": "rm-role-operations-5", "at": t8 - 20000, "run_max_s": 600, "mode": "run",
-             "scope": "claude-seat-BENCH-rm-role-operations-5.scope", "marker": "rm-role-operations-5",
-             "item": "ROLES_ITEM_X", "seat": "BENCH"}]}}
-        D.S.dump(st, os.path.join(state, "state.json"))
-    launched, stopped = [], []
-    fx = {"role_launch": lambda *a: launched.append(a[1]) or (True, "ok", {}),
-          "role_stop": lambda *a, **k: stopped.append(a[0]) or "stopped", "note": lambda i, t: (True, ""),
-          "publish": lambda n: "p", "lock": lambda: open(os.devnull), "off": lambda p: None, "paused": lambda: None,
-          "ring": lambda *x: None, "withdraw": lambda *x: "withdrawn"}
-
-    def o(sessions, consumed=None):
-        x = obs(sessions=sessions)
-        x["roles"] = robs(ops_status(t8))
-        if consumed:
-            x["consumed"] = consumed
-        return x
-    os.environ["RM_DISPATCHER_STATE"] = state
-    real_exec = D.execute
-    try:
-        for bad in ([None], [sess(), "AGENT FOUNDRY"], [sess(), 7]):
-            start()
-            del launched[:], stopped[:]
-            acts = D.tick(sch, True, obs=o(bad), now=t8, fx=fx)
-            st = D.load_state(state)
-            check(stopped == ["rm-role-operations-5"] and any(a["do"] == "skip" and "UNMEASURED" in a["why"]
-                                                              for a in acts)
-                  and not launched and not st["roles"].get("Conductor", {}).get("pending_launch"),
-                  "M5 sessions %r: UNMEASURED, the overtime stop executes, nothing reserved" % (bad,))
-        check(D.sessions_ok([sess()]) and D.sessions_ok([]) and not D.sessions_ok({"a": 1})
-              and not D.sessions_ok([sess(), None]), "M5 sessions_ok: a list of objects only")
-
-        def raises(seat, rid):
-            raise KeyError("consumed_at")
-        start({"FOUNDRY": {"ring": {"ring_id": "r1", "rung_at": t8 - 100, "rung_iso": "2026-01-01T00:00:00Z",
-                                    "ticket": "T"}}})
-        del launched[:], stopped[:]
-        acts = D.tick(sch, True, obs=o(None, raises), now=t8, fx=fx)
-        st = D.load_state(state)
-        check(any(a.get("kind") == "decide:FOUNDRY" for a in acts) and stopped == ["rm-role-operations-5"]
-              and len(launched) == 1 and launched[0].startswith("rm-role-conductor-")
-              and st["roles"]["Conductor"]["runs"] and not st["roles"]["Conductor"].get("pending_launch"),
-              "M5 a seat that raises is alarmed; the stop and the Conductor launch still execute")
-
-        def boom(*a, **k):
-            raise RuntimeError("execute died")
-        start()
-        D.execute = boom
-        raised = False
-        try:
-            D.tick(sch, True, obs=o(None), now=t8, fx=fx)
-        except RuntimeError:
-            raised = True
-        D.execute = real_exec
-        st = D.load_state(state)
-        cr = st["roles"].get("Conductor") or {}
-        jr = open(os.path.join(state, "journal.jsonl")).read()
-        check(raised and not cr.get("pending_launch") and not (cr.get("done") or {}) and "tick:raised" in jr
-              and "rm-role-conductor-" in jr,
-              "M5 a tick that raises gives back the launch it never executed and journals it (%r)" % (cr,))
-        st2 = fresh()
-        D.decide(sch, st2, o(None), t8, True)
-        check(st2["roles"]["Conductor"].get("pending_launch") and st2["roles"]["Conductor"]["done"],
-              "M5 probe: the same tick does reserve a Conductor launch (the give-back above is real)")
-    finally:
-        D.execute = real_exec
-        os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 
 
 def test_golive_m8_ring_withdraw_and_pause():
@@ -3366,7 +3026,6 @@ def test_review_e_incident_gates_and_torn_denied():
             setattr(D.IN, k, v)
 
 
-
 def test_only_rejects_helper():
     result = subprocess.run([sys.executable, __file__, "--only", "fresh"],
                             capture_output=True, text=True, timeout=30)
@@ -3597,7 +3256,6 @@ def test_planned_fleet_stop_voids_role_exit_143():
           "role_obs wires unit_exit and fleet_stop_for (%r)" % sorted(ro.keys()))
 
 
-
 def test_dry_tick_moves_no_role_clone():
     """A dry tick (no --apply) decides with role observers whose clone sync moves nothing (polish line of
     design/specs/2026-11-29-level-idle-designer-clone/polish.md: level_idle_clone ran ./sync on a dry tick)."""
@@ -3612,21 +3270,20 @@ def test_dry_tick_moves_no_role_clone():
 
 TESTS = (
     test_dry_tick_moves_no_role_clone,
-    test_conductor_log_guard_blocks_real_path, test_parse_peek, test_wake_and_owner, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
+    test_conductor_log_guard_blocks_real_path, test_parse_peek, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
     test_no_handoff_rering_and_escalation, test_new_ticket_skips_the_backoff, test_alarm_delivery_and_lock, test_answered_ring_is_not_no_handoff, test_dead_recover,
-    test_never_adopt_or_resume_a_stranger, test_review_fixes, test_ts_skip_journalled_once, test_doorbell, test_end_to_end, test_dry_run, test_alarm_rate, test_review_s, test_publish_young_lock_is_traffic, test_seat_rule, test_ringed_next_withholds_nothing,
+    test_never_adopt_or_resume_a_stranger, test_ts_skip_journalled_once, test_doorbell, test_end_to_end, test_dry_run, test_alarm_rate, test_review_s, test_publish_young_lock_is_traffic, test_seat_rule, test_ringed_next_withholds_nothing,
     test_role_reading, test_role_gates, test_role_economy_and_alarms,
     test_role_real_schedule_caps, test_schedule_keeps_no_unread_helper_keys, test_role_execute_and_dry, test_review_q,
     test_review_r, test_account_pick_rule, test_account_pick_dispatch,
-    test_role_weekday_slots, test_role_pre_launch_max_s,
-    test_role_zero_daily_cap,
+    test_role_weekday_slots, test_role_zero_daily_cap,
     test_role_review_night_r3,
     test_role_read_ledger, test_role_real_schedule_triggers, test_review_t,
     test_account_hold_dispatch, test_review_u_notes,
     test_review_u_lent_unmeasured, test_review_u_group4, test_review_v, test_review_w_alarm_rearm, test_slot_run_covers_open_alarms, test_review_x_alarm_flap,
     test_golive_b1_busy_until_ended, test_golive_b2_blind_fixed_outcomes,
-    test_golive_b3_wave1_config, test_golive_trial_set_from_schedule, test_golive_m4_disabled_parent_holds,
-    test_golive_m5_malformed_obs, test_golive_m8_ring_withdraw_and_pause,
+    test_golive_m4_disabled_parent_holds,
+    test_golive_m8_ring_withdraw_and_pause,
     test_golive_m6_weekday_slot_keys, test_long_helper_alarm, test_unring_gives_back_a_backoff_and_bad_roles_are_skipped, test_golive_m7_dst_yesterday, test_review_night_n1,
     test_schedule_names_no_retired_seat, test_retired_seat_dead_since_raises_nothing,
     test_review_e_incident_gates_and_torn_denied, test_only_rejects_helper,

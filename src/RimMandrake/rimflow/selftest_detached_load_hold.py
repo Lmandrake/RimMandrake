@@ -11,7 +11,6 @@ import io
 import os
 import sys
 import tempfile
-from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_detached_load_hold_")
@@ -28,8 +27,7 @@ import hand_queue as HQ  # noqa: E402
 HQ.DRAINER_CHECK = lambda: (False, "no drainer in this selftest")
 
 FAILS = []
-FIXTURE = Path(__file__).resolve().parent / "fixtures/settings/rimflow/list_dispatch.json"
-PER = float(ML.lane_cfg(FIXTURE)["machine_load_per_core"])
+PER = 1.0
 LINE = PER * 14
 
 
@@ -106,26 +104,6 @@ def t_a_programs_launch_is_never_held():
           "program: a --by-program launch starts at a load over the line (rc %s, %r)" % (rc, text[:160]))
 
 
-def t_the_mod_ticks_own_launch_is_a_programs_launch():
-    # 2026-11-29: the Maturation tick's local steward and fixer launches (maturation_autonomy.launch_brief, no --host)
-    # carried no --by-program, so the hand hold refused Pyrelands's road-back fixer at 14.9 on 14 cores after the
-    # tick's own load gate had placed it (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_NINE)
-    os.environ.setdefault("MATURATION_BRIEF_DIR", os.path.join(TMP, "briefs"))
-    import maturation_autonomy as MA
-    local = None
-    for host in (None, "SteveDesktop"):
-        seen = []
-        MA.launch_brief("SOME_ITEM_TO_BUILD", "b", "sonnet", 1000, runner=lambda argv, **k: seen.append(argv) or
-                        type("R", (), {"returncode": 0, "stdout": "DETACHED stub", "stderr": ""})(), host=host)
-        argv = seen[0] if seen else []
-        check(argv[argv.index("--by-program") + 1:][:1] == ["maturation"] if "--by-program" in argv else False,
-              "tick: the mod tick's launch (host %s) names --by-program maturation (%r)" % (host, argv[2:]))
-        local = argv if host is None else local
-    rc, text, calls = cli_argv((local or [None, None, "launch"])[2:], reading(LINE + 20, LINE + 20))
-    check(rc == 0 and len(calls) == 1 and "HELD" not in text,
-          "tick: the mod tick's local launch starts at a load over the line (rc %s, %r)" % (rc, text[:200]))
-
-
 def cli_argv(argv, reader):
     """main(argv) with launch() and the load reader stood in -> (rc, text, [launch kwargs])."""
     calls = []
@@ -199,7 +177,6 @@ def main():
     t_a_named_reason_starts_it_and_the_record_keeps_it()
     t_the_load_note_waits_for_no_publish()
     t_a_programs_launch_is_never_held()
-    t_the_mod_ticks_own_launch_is_a_programs_launch()
     t_under_the_line_a_hand_launch_starts()
     t_a_load_that_cannot_be_read_is_said_and_the_launch_goes_on()
     t_a_host_launch_carries_the_reason_to_the_host()

@@ -6,9 +6,7 @@
     "src/RimMandrake/rimflow/game_lock.py",
     "src/RimMandrake/rimflow/driver_lock.py",
     "src/RimMandrake/rimflow/now.py",
-    "src/RimMandrake/rimflow/idle_assets_check.py",
     "src/RimMandrake/rimflow/judge_beside.py",
-    "src/RimMandrake/rimflow/maturation.py",
     "src/RimMandrake/rimflow/roles/builder.md",
     "src/RimMandrake/rimflow/selftest_held_game_use.py"
   ],

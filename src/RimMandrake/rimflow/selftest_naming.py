@@ -71,10 +71,6 @@ def t_project_name_and_stable_id_both_work():
                 assert model.parse_name(iid) == ([slot], "FROBNICATE", ["BRIDGE", "THIRD", "TIME", "LUCKY"])
                 assert model.is_named_id(iid), iid
                 assert gitindex.ids_in(iid) == [iid], iid
-                assert model.with_project_slot(iid) == iid, iid  # never rename an existing id
-            minted = model.with_project_slot("FROBNICATE_BRIDGE_THIRD_TIME_LUCKY")
-            assert minted == "RIMMANDRAKE_FROBNICATE_BRIDGE_THIRD_TIME_LUCKY", minted
-            assert model.with_project_slot(minted) == minted
             assert model.mint_problems("UNREGISTERED_FROBNICATE_BRIDGE_THIRD_TIME", set(), strict=True)
             # Name changes invalidate the cache without changing the stable Id.
             registry.write_text("| Name | Id |\n|---|---|\n| New Project | rimmaster |\n",
@@ -200,23 +196,6 @@ def t_gitindex_sees_new_ids_not_constants():
     got = gitindex.ids_in("Fix MAX_FLIGHT_TIME for TPS_TIMERS_AUDIT_WATCHING_THE_WATCH "
                           "and SANDSTORM_WEATHER_TUNING_1 (CLAUDE_MD, ID_RE)")
     assert got == ["TPS_TIMERS_AUDIT_WATCHING_THE_WATCH", "SANDSTORM_WEATHER_TUNING_1"], got
-
-
-def t_harness_repair_names_mint():
-    """RIMMANDRAKE_RENAME_INGEST_REPAIR_ITEMS_MINT_REFUSES_THEM: testq ingest spawns retest.repair_base(cause) and its
-    _N generations; strict mint refused every one from 2026-11-05 on, so no harness repair was filed (10 jobs)."""
-    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils", "testq"))
-    import retest                                            # noqa: E402
-    for cause in ("bridge timeout at step 3", "x", "the 17704C88 cause"):
-        base = retest.repair_base(cause)
-        for name in (base, "%s_2" % base, "%s_13" % base):
-            probs = model.mint_problems(name, set(), strict=True)
-            assert probs == [], "%s refused: %s" % (name, probs)
-    all_digits = "HARNESS_REPAIR_CAUSE_12345678"             # a hex digest with no letter in it
-    assert model.mint_problems(all_digits, set(), strict=True) == [], model.mint_problems(all_digits, set(), strict=True)
-    for human in ("HARNESS_REPAIR_THE_BRIDGE_AGAIN", "HARNESS_REPAIR_CAUSE_ABCD123", "HARNESS_REPAIR_CAUSE_abcd1234"):
-        assert model.mint_problems(human, set(), strict=True), "%s is not the machine shape, yet it minted" % human
-    assert model.mint_problems(base, {base}, strict=True), "an existing repair name still collides"
 
 
 def t_item_heading_recognises_new_ids():

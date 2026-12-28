@@ -10,9 +10,9 @@ import publish as P
 
 TOP = Path(__file__).resolve().parents[3]
 LANE = "src/RimMandrake/rimflow/"
-LIVE = LANE + "list_dispatch.json"
-FIXTURE = LANE + "fixtures/settings/rimflow/list_dispatch.json"
-CODE = LANE + "list_dispatch.py"
+LIVE = LANE + "dispatcher_schedule.json"
+FIXTURE = LANE + "fixtures/settings/rimflow/dispatcher_schedule.json"
+CODE = LANE + "fixture_cap.py"
 READER = LANE + "selftest_fixture_reader.py"
 EXPLICIT = LANE + "selftest_explicit_input.py"
 SCENE = "src/RimMandrake/Utils/selftest_scene_library.py"
@@ -39,7 +39,7 @@ def fixture_case(root):
     write(LIVE, json.dumps(before))
     write(FIXTURE, json.dumps(before))
     write(CODE, "def cap(cfg):\n    return cfg['hosts']['SteveDesktop']['max_live']\n")
-    write(READER, "from list_dispatch import cap\n")
+    write(READER, "from fixture_cap import cap\n")
     write(EXPLICIT, "pass\n")
     git("init", "-q")
     git("add", "--", LIVE, FIXTURE, CODE, READER, EXPLICIT)

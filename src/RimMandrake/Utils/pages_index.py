@@ -14,10 +14,6 @@ import html
 KEPT = {
     "fleet": ("FLEET_NOW", r"D:\ClaudeWork\augur\dashboard\FLEET_NOW.md",
               "what is running, each account, each machine"),
-    "maturation": ("MATURATION_NOW", r"D:\ClaudeWork\rimmandrake\conductor\MATURATION_NOW.md",
-                   "what needs you, what each mod is doing"),
-    "detail": ("MATURATION_DETAIL", r"D:\ClaudeWork\rimmandrake\conductor\MATURATION_DETAIL.md",
-               "the lists behind MATURATION_NOW"),
     "codebase": ("CODEBASE_NOW", r"D:\ClaudeWork\rimmandrake\conductor\CODEBASE_NOW.html",
                  "which code is clean"),
     "ops": ("ops digest", r"D:\ClaudeWork\rimmandrake\ops_watch\digest.md",
@@ -32,7 +28,6 @@ PUBLIC = {
     "fleet": PUBLIC_BASE + "fleet.html",
     "solo": PUBLIC_BASE + "solo.html",
     "codebase": PUBLIC_BASE + "code.html",
-    "maturation": PUBLIC_BASE + "mods.html",
     "ops": PUBLIC_BASE + "ops.html",
 }
 

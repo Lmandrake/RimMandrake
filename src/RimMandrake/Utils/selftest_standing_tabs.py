@@ -15,7 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rule_prose import is_rule_prose, warning  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-NAMES = ["CODEBASE_NOW.html", "MATURATION_NOW.html"]
+import pages_open  # noqa: E402
+
+NAMES = ["CODEBASE_NOW.html"]
 
 
 def run_pages(root, *args, env_extra=None):
@@ -42,16 +44,18 @@ def t_two_tabs_in_order():
     u = urls(r.stdout)
     assert r.returncode == 0, (r.returncode, r.stderr[-300:])
     assert [x.rsplit("/", 1)[1] for x in u] == NAMES, u
-    assert len(r.stdout.splitlines()) >= 2 and sum(1 for l in r.stdout.splitlines() if "file:///" in l) == 2
+    lines = [l.strip() for l in r.stdout.splitlines()]
+    assert pages_open.SOLO in lines and lines.index(pages_open.SOLO) < lines.index(u[0]), r.stdout
     assert "--new-window" in r.stdout
     assert "chrome" in r.stdout.lower() and "edge" not in r.stdout.lower(), r.stdout
 
 
 def t_missing_page_named_others_open():
-    r = run_pages(folder([NAMES[0]]))
+    r = run_pages(folder([]))
     assert r.returncode == 2, r.returncode
-    assert "MISSING" in r.stdout and "MATURATION_NOW.html" in r.stdout.split("MISSING", 1)[1], r.stdout
-    assert [x.rsplit("/", 1)[1] for x in urls(r.stdout)] == [NAMES[0]], r.stdout
+    assert "MISSING" in r.stdout and NAMES[0] in r.stdout.split("MISSING", 1)[1], r.stdout
+    assert [x.rsplit("/", 1)[1] for x in urls(r.stdout)] == [], r.stdout
+    assert pages_open.SOLO in r.stdout, r.stdout
 
 
 def t_folder_from_rmpaths():
@@ -64,7 +68,7 @@ def t_folder_from_rmpaths():
 
 def t_never_fullscreen_never_steal_focus():
     r = run_pages(folder(NAMES))
-    cmd = " ".join(l for l in r.stdout.splitlines() if "file:///" not in l).lower()
+    cmd = " ".join(l for l in r.stdout.splitlines() if "file:///" not in l and "https://" not in l).lower()
     assert "/min" in cmd, cmd
     for bad in ("fullscreen", "kiosk", "--app", "/max"):
         assert bad not in cmd, (bad, cmd)
@@ -73,7 +77,6 @@ def t_never_fullscreen_never_steal_focus():
 
 
 def t_dry_run_opens_nothing():
-    import pages_open
     called = []
     root = folder(NAMES)
     os.environ["RM_DATA_ROOT"] = root
@@ -83,16 +86,6 @@ def t_dry_run_opens_nothing():
     assert rc == 0 and len(called) == 1, (rc, called)
     rc = pages_open.main([], launcher=lambda cmd: 1)
     assert rc == 3, rc
-
-
-def t_maturation_page_reloads_and_shows_build_time():
-    out = tempfile.mkdtemp(prefix="mat_")
-    r = subprocess.run([sys.executable, os.path.join(HERE, "maturation_now.py"), "--no-live", "--no-phone",
-                        "--out", out], capture_output=True, text=True, timeout=300, cwd=REPO)
-    assert r.returncode == 0, r.stderr[-400:]
-    html = open(os.path.join(out, "MATURATION_NOW.html"), encoding="utf-8").read()
-    assert '<meta http-equiv="refresh" content="300">' in html, "no 300 s reload line"
-    assert re.search(r'id="built"[^>]*>[^<]*Built [^<]*\d', html[:6000]), "no visible build time near the top"
 
 
 def t_no_rimmandrake_fleet_page():
@@ -129,8 +122,7 @@ def t_no_retired_status_page_or_board():
 
 def main():
     tests = [t_no_retired_status_page_or_board, t_no_rimmandrake_fleet_page, t_two_tabs_in_order, t_missing_page_named_others_open, t_folder_from_rmpaths,
-             t_never_fullscreen_never_steal_focus, t_dry_run_opens_nothing,
-             t_maturation_page_reloads_and_shows_build_time]
+             t_never_fullscreen_never_steal_focus, t_dry_run_opens_nothing]
     failed = 0
     for t in tests:
         try:

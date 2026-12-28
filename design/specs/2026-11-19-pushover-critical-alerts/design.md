@@ -161,21 +161,18 @@ Conductor window may call it too. Every trigger is OFF until the Conductor windo
     python3 src/RimMandrake/Utils/pager_triggers.py status
     python3 src/RimMandrake/Utils/pager_triggers.py on <name> --why "<why>"
 
-Two triggers cannot ring as designed (measured 2026-11-24):
+One trigger cannot ring as designed (measured 2026-11-24):
 
-- **`steve_stuck`**: the fault monitor is PASSIVE (advisory), and a passive monitor never sets STUCK. The trigger reads
-  COULD_NOT_LOOK.
 - **`fleet_stop`**: while the fleet is stopped, no Operations run and no Conductor window runs, so nobody calls the
   pager. It needs a sender with no AI, which §2 refuses; that is the Conductor's choice. The log holds 4 stops from
   2026-11-11 to 2026-11-20; a switch ended the last one after 5 min.
 
-The names are `whea_severe`, `steve_stuck`, `disk_root`, `disk_c`, `disk_d`, `switch_failed` and `fleet_stop`.
+The names are `whea_severe`, `disk_root`, `disk_c`, `disk_d`, `switch_failed` and `fleet_stop`.
 `GOAL_SHOCK` has no trigger. Last readings are from the ops watch pass of 2026-11-20T03:01Z unless stated.
 
 | class | cause (the reading) | fires when | last reading | why this line |
 |---|---|---|---|---|
 | HARDWARE_FAILURE | `disk.whea_severe_24h` (WHEA-Logger 18 or 20, Critical or Error, on the D: NVMe) | > 0, MEASURED | 0; 0 of 793 readings since 2026-11-06 were above 0 | a fatal hardware error is data at risk now |
-| HARDWARE_FAILURE | `steve.fault_stuck` (`D:\ClaudeWork\rimmandrake\testq\fault_state.json`, phase `STUCK`) | phase is STUCK | PASSIVE (2026-11-20T03:16Z) | SteveDesktop's SIMD fault is back after a reboot, or the reboot cap is spent: a reboot no longer clears it |
 | HARDWARE_FAILURE | `disk.root_free_gb`, `disk.c_free_gb`, `disk.d_free_gb` | < 50, MEASURED | 564.8, 2228.0, 1625.3 | the worst measured day grew scratch by 207 GB (2026-10-26); 50 GB is about 6 h at that rate, so a write fails soon. The 210/200 GB lines stay Operations' ordinary alarm |
 | ACCOUNT_SWITCH_FAILURE | `switching_plan:<marker>` (`D:\ClaudeWork\rimmandrake\switching_plan\markers\*.json`) | a marker in phase `failed`, under 6 h old, with no later `done` marker of any transition (the plan writes the time again at each retry) | 4 markers, all `done`, 0 `failed` | the plan tried to switch and could not: every window on the spent account stops |
 | ACCOUNT_SWITCH_FAILURE | `switching_plan:fleet_stop` (`switching_plan\state.json`) | `stopped` is set (a `do: stop` log line stays after the stop ends) | none seen | the fleet is dark: no account is left to run on |

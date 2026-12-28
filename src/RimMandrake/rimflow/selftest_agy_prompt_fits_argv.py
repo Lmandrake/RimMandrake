@@ -89,26 +89,5 @@ with tempfile.TemporaryDirectory() as tmp:
         check("run_gemini_job: the named file holds the whole brief with {job} and {clone} filled",
               bool(p) and Path(p).read_bytes() == expected)
 
-    # the lane's single-call runner
-    import gemini_lane as GL
-    calls = []
-
-    def lane_runner(argv, **kw):
-        calls.append(list(argv))
-        return types.SimpleNamespace(returncode=0, stdout="ok", stderr="")
-
-    model = GL.DEFAULT_MODEL
-    try:
-        GL.run(clone, BIG, model, job, None, runner=lane_runner, check=lambda *a, **k: (True, "ok"))
-    except Exception as exc:  # noqa: BLE001 - the argv is what this test reads; what follows the call is not its subject
-        print("note: gemini_lane.run after the call: %s: %s" % (type(exc).__name__, str(exc)[:200]))
-    agy_calls = [c for c in calls if "--print" in c]
-    check("gemini_lane.run: agy was called", bool(agy_calls), calls[:1])
-    if agy_calls:
-        check("gemini_lane.run: no argument at or over the bound", longest(agy_calls[0]) < AT.ARG_PROMPT_MAX,
-              longest(agy_calls[0]))
-        p = named_file(agy_calls[0][agy_calls[0].index("--print") + 1])
-        check("gemini_lane.run: the named file holds the whole brief", bool(p) and open(p, encoding="utf-8").read() == BIG)
-
 print("selftest_agy_prompt_fits_argv: %s" % ("FAIL: " + ", ".join(fails) if fails else "all green"))
 sys.exit(1 if fails else 0)

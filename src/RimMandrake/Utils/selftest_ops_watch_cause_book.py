@@ -6,7 +6,7 @@ items in 13 minutes on tests that no longer exist: 3 alarm ids (two build-cop re
 successor twists from held-filing passes killed after the spawn and before the save.
 
 Real ops_watch.run_alarms / settle_filing / real_filer, real cause_book, jam_classes and incident.step, over a fake
-ledger (a stub filer) and a fake ingest module; temp dirs only. Sections:
+ledger (a stub filer) and a fake ledger_publish module; temp dirs only. Sections:
   A  cause_key: exact signature by default; "gone|<root>" only on a tree that lacks every path the reading names
   B  replay, collapse corpus (selftest_ops_watch_cause_book_corpus.json): 9 spawns on 3 ids -> ONE item
   C  replay, distinct corpus: 20 build-cop reds on 20 present tests stay 20 items; with B beside them, 21
@@ -73,7 +73,10 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
-CORPUS = json.loads((HERE / "selftest_ops_watch_cause_book_corpus.json").read_text(encoding="utf-8"))
+# the corpus was recorded on the nightly test's red alarms, whose family is gone (removed_readings.py drops it): the same
+# readings run here under two rows of this test's own
+CORPUS = json.loads((HERE / "selftest_ops_watch_cause_book_corpus.json").read_text(encoding="utf-8")
+                    .replace(":testing.nightly_reds_overdue", ":disk.reds_overdue").replace(":testing.red_", ":disk.red_"))
 PRESENT = set(CORPUS["present"])
 
 
@@ -83,6 +86,10 @@ def recorded_tree(p):
 
 
 RULES = OW.load_rules()
+_ROW = {"op": ">", "value": 0, "alarm": True, "marks": ["MEASURED"], "title_field": "said", "note_field": "news"}
+RULES["targets"] = list(RULES.get("targets") or []) + [
+    dict(_ROW, key="disk.red_*", tag="NIGHTLY_RED", name="NIGHTLY_COP_FIX"),
+    dict(_ROW, key="disk.reds_overdue", tag="NIGHTLY_RED_OVERDUE", name="OPS_RED_OVERDUE_CHASE")]
 for _t in RULES.get("targets") or []:
     if isinstance(_t, dict):
         _t.pop("conductor_log", None)       # never the real Conductor log from a fixture
@@ -94,7 +101,7 @@ def epoch(s):
 
 def red_pt(tests, said="1 red since 2026-11-01, due 2026-11-04T11:00: FAIL x", due="2026-11-04T11:00"):
     return OW.M(len(tests), "nightly reds with one first error line", night="2026-11-06T04:00:00Z",
-                subject=OW.red_subject(tests), said=said, news=["%s (due %s)" % (t, due) for t in tests], due=due)
+                said=said, news=["%s (due %s)" % (t, due) for t in tests], due=due)
 
 
 def overdue_pt(tests):
@@ -187,12 +194,12 @@ def sec_a():
     gone = red_pt(["src/RimMandrake/Utils/arena/selftest_arena_judge.py"])
     here = red_pt(["src/RimMandrake/Utils/selftest_stun_scaling.py"])
     mixed = overdue_pt(["src/RimMandrake/Utils/arena/selftest_arena_judge.py", "src/RimMandrake/Utils/selftest_stun_scaling.py"])
-    check("A: no tree given, every alarm is its own cause (its id)", JC.cause_key("NIGHTLY_RED:testing.red_a", gone) == "NIGHTLY_RED:testing.red_a")
+    check("A: no tree given, every alarm is its own cause (its id)", JC.cause_key("NIGHTLY_RED:disk.red_a", gone) == "NIGHTLY_RED:disk.red_a")
     check("A: every named test gone: the removed subtree is the cause",
-          JC.cause_key("NIGHTLY_RED:testing.red_a", gone, recorded_tree) == "gone|src/RimMandrake/Utils/arena")
-    check("A: a present test is its own exact signature", JC.cause_key("NIGHTLY_RED:testing.red_b", here, recorded_tree) == "NIGHTLY_RED:testing.red_b")
+          JC.cause_key("NIGHTLY_RED:disk.red_a", gone, recorded_tree) == "gone|src/RimMandrake/Utils/arena")
+    check("A: a present test is its own exact signature", JC.cause_key("NIGHTLY_RED:disk.red_b", here, recorded_tree) == "NIGHTLY_RED:disk.red_b")
     check("A: one present test among gone ones keeps the alarm its own",
-          JC.cause_key("NIGHTLY_RED_OVERDUE:testing.nightly_reds_overdue", mixed, recorded_tree) == "NIGHTLY_RED_OVERDUE:testing.nightly_reds_overdue")
+          JC.cause_key("NIGHTLY_RED_OVERDUE:disk.reds_overdue", mixed, recorded_tree) == "NIGHTLY_RED_OVERDUE:disk.reds_overdue")
     check("A: a reading naming no path is its own cause", JC.cause_key("DISK:disk.full", OW.M(97, "%"), recorded_tree) == "DISK:disk.full")
     # sanity probe: the live reader sees this clone's committed tree (a sparse checkout is not a deletion)
     ex = JC.tree_exists(str(HERE.parent.parent.parent))
@@ -274,7 +281,7 @@ def sec_d():
     check("D: no second spawn; the alarm finds its item filed", len(L.spawns) == 1 and rec.get("state") == "open"
           and any(x["event"] == "found_filed" for x in rows_), (L.spawns, rec))
     # a record whose lead stopped filing that name (cleared unfiled) is dropped, not completed into a ghost
-    book = {"gone|x": {"state": "filing", "item": "OPS_GHOST_ABCD", "aids": ["NIGHTLY_RED:testing.red_gh"]}}
+    book = {"gone|x": {"state": "filing", "item": "OPS_GHOST_ABCD", "aids": ["NIGHTLY_RED:disk.red_gh"]}}
     out = CB.reconcile(book, {"OTHER"}, set(), {}, t)
     check("D: a filing record whose alarm no longer files it is dropped", book == {} and out[0]["event"] == "cause_dropped_unfiled", out)
 
@@ -363,9 +370,9 @@ def sec_g():
 # H ----------------------------------------------------------------------------------------------------------------
 def sec_h():
     clone = TMP / "clone"
-    ing = clone / "src/RimMandrake/Utils/testq"
+    ing = clone / "src/RimMandrake/Utils"
     ing.mkdir(parents=True)
-    (ing / "ingest.py").write_text('''import json, os
+    (ing / "ledger_publish.py").write_text('''import json, os
 D = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(D, "cfg.json")))
 def rimflow(*a):
@@ -397,7 +404,7 @@ def publish(n, message=""):
         return res, [json.loads(x) for x in cp.read_text().splitlines()]
 
     def reopen():
-        return [{"aid": "NIGHTLY_RED:testing.red_wariwe", "name": base, "title": "t", "reopen": True, "expedite": None}]
+        return [{"aid": "NIGHTLY_RED:disk.red_wariwe", "name": base, "title": "t", "reopen": True, "expedite": None}]
     res, calls = run([base], [tw[0]], reopen())
     spawns = [c for c in calls if c[0] == "spawn"]
     check("H: a twist an earlier killed pass spawned is adopted, not a new one",

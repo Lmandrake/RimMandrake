@@ -231,8 +231,6 @@ def test_chain_and_limits():
     # no reset named: RESUME_WAIT_S
     rec, why = RL.resume_record({"unit": "U", "tokens": 9, "session": "s"}, {"result": "rate limited"}, "429", 100.0, {})
     check("no reset in the text: due after RESUME_WAIT_S", rec["due"] == 100.0 + RL.RESUME_WAIT_S)
-    check("a stage-machine run is not resumed", RL.resume_record({"unit": "U", "tokens": 9, "session": "s",
-                                                                  "concept": "c"}, {}, "429", 1.0, {})[0] is None)
     check("no session, not resumed", RL.resume_record({"unit": "U", "tokens": 9}, {}, "429", 1.0, {})[0] is None)
     # a stale resume, or a disabled role, is dropped and said
     rs["resume"] = {"unit": "U", "session": "s", "at": 0.0, "due": 0.0, "n": 1, "error": "429", "of": "U"}

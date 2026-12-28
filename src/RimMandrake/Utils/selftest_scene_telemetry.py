@@ -494,22 +494,6 @@ def t_the_census_reads_split_declarations():
     _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_the_census_reads_split_declarations")
 
 
-def t_the_live_packet_carries_the_telemetry_record():
-    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_the_live_packet_carries_the_telemetry_record")
-
-
-def t_a_live_refusal_names_its_fault_source():
-    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_a_live_refusal_names_its_fault_source")
-
-
-def t_a_mod_fault_against_a_test_fault_reading_names_the_fact():
-    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_a_mod_fault_against_a_test_fault_reading_names_the_fact")
-
-
-def t_a_test_fault_spends_no_trial():
-    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_a_test_fault_spends_no_trial")
-
-
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = argv[argv.index("--only") + 1] if "--only" in argv else None    # one test, for the page's tests file
@@ -544,11 +528,7 @@ def main(argv=None):
              t_an_unread_bar_carries_its_error,
              t_a_step_error_is_a_rehearsal_fault,
              t_each_split_reader_loses_only_the_raised_steps_bars,
-             t_the_census_reads_split_declarations,
-             t_the_live_packet_carries_the_telemetry_record,
-             t_a_live_refusal_names_its_fault_source,
-             t_a_mod_fault_against_a_test_fault_reading_names_the_fact,
-             t_a_test_fault_spends_no_trial)
+             t_the_census_reads_split_declarations)
     bad = 0
     for fn in tests:
         if only and fn.__name__ != only:

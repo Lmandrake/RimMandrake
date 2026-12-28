@@ -27,7 +27,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 LIST = os.path.join(HERE, "failure_counter_list.json")
 ROOTS = ("src/RimMandrake/rimflow/*.py", "src/RimMandrake/Utils/testq/*.py", "src/RimMandrake/Utils/maturation*.py",
          "src/RimMandrake/Utils/artpipe/*.py", "src/RimMandrake/Utils/art_eval/*.py", "src/RimMandrake/Utils/publish.py",
-         "src/RimMandrake/Utils/art/facing_regen_batch.py", "src/RimMandrake/Utils/nightly_catchup.py",
+         "src/RimMandrake/Utils/art/facing_regen_batch.py",
          "src/RimMandrake/Utils/deadman_check.py", "infrastructure/stevedesktop/*.py")
 WORD = re.compile(r"(?i)(fail|tries\b|attempt|streak|strike|refus|retr(?:y|ies)|\bdied|\bdead\b|deaths|\bfaults?\b|fault_|_fault|"
                   r"outage|relaunch|never|resume_n\b|reruns?\b|rerun_|invalid|crash|reopens|bounce|trial|redispatch|give_?up|"

@@ -185,14 +185,6 @@ Range reads in steps (`selftest_split_read.py`). A scene module that reads in `s
   scene stays whole.
 
 Judge (`selftest_judge_fault_source.py`):
-- **the-live-packet-carries-the-telemetry-record.** The live look's evidence holds the newest record of the scene's
-  game that ended before the look started, with how it was matched.
-- **a-live-refusal-names-its-fault-source.** Every refusal of a `live_game` look carries `fault_source`: `MOD FAULT`,
-  `TEST FAULT` (with `test_fault_kind`: staging, instrument, harness, timing) or `CANNOT TELL` (with `missing_fact`).
-- **a-mod-fault-against-a-test-fault-reading-names-the-fact.** When the program's reading is TEST FAULT, a `MOD FAULT`
-  refusal must name in `fault_source_why` the fact of the reading that it overrules.
-- **a-test-fault-spends-no-trial.** A REFUSE whose refusals are all TEST FAULT starts no mod fix; it is recorded for
-  the instrument's repair (`instrument_repair`).
 
 ## The cost
 

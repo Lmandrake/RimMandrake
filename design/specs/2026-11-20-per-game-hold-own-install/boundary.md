@@ -42,11 +42,6 @@ A game's name (ArchBig, ArchSmall, Steve1, Steve2) and the map from its letter a
   no game. A steward run at stage `in_game` names no game, so `pipe off game:ArchBig` does not refuse it; if it needs a game
   later, `game_lock` refuses the held one.
   (2026-11-21: his walk hold on ArchBig refused Pyrelands' offline steward run eight times in 51 minutes.)
-- **a-held-game-is-never-picked-and-game-b-takes-the-run.** `pick_game` never returns a held game, whatever its bridge
-  reading says, so his walk is kept when the Conductor's bridge hold lapses; the next free game takes the run. A store
-  that cannot be read holds the game.
-- **a-full-list-only-visit-waits-for-game-a-and-says-so-by-name.** A visit whose every owed stage-6 check (its `to_run`,
-  the checks not counted from an earlier visit) needs the full list is offered ArchBig only; while ArchBig is held it waits, and the tick's reason names those checks and the hold.
 - **the-askers-own-hold-is-a-hold-for-a-new-run.** `crossing(new_run=True)` reads a live driver lock as held even when
   the holder is the asker's own window; without `new_run` it does not (the holder may drive its own game).
 - **leftovers-never-offers-a-held-game.** `leftovers` never lists a game that is held, or whose driver lock has any
@@ -64,8 +59,6 @@ A game's name (ArchBig, ArchSmall, Steve1, Steve2) and the map from its letter a
   and prints the equivalent WSL command so that the authoritative hold store is consulted. Native Windows dry runs are allowed.
 - **a-companion-build-for-game-b-writes-only-under-game-b.** `bridgetools/build.py` aimed at ArchSmall deploys into ArchSmall's
   own `BridgeTools/JawaBench`; aimed at ArchBig it keeps Steam's.
-- **the-in-game-gate-reads-the-runs-own-game.** `companion_current(game=b)` reads ArchSmall's own companion DLL, and
-  `mod_deployed(game=b)` runs the deploy plan with `--instance ArchSmall`.
 - **install-writes-only-under-the-named-game.** `install` writes only under the named game's own install folder, copies
   the game's files and `Mods` and not the rest of ArchBig's folder, keeps an install that exists (copying only a top-level
   game file it lacks), and refuses an install folder that overlaps ArchBig's.

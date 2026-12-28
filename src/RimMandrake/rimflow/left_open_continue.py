@@ -11,9 +11,6 @@ never hand-walked.
   run     `left_open_continue.py run --unit U`, its own unit (<U>-continue, --no-block) started by finish: it waits
           for the run's clone to be given back (detached_helper.launch does), checks the gates again and launches ONE
           continuation of the same work, same model, seat, budget and env, with a header quoting what was left
-  carry   `left_open_continue.py carry --unit U --json`, the Maturation tick's own launch for a stopped visit's driver
-          (on the machine of U's record): it follows the chain to its newest run and kicks `run`'s unit only when
-          run's own checks would let it launch now (design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md)
 
 A run is continued when it ended success (exit 0) and either its item is still open with a `LEFT OPEN:` note written
 since the run began, or its brief is a lane (it says "lane" and bullets ticket ids) with tickets still open: the
@@ -24,10 +21,6 @@ dated wait is not running. A run that ended success with its item open and nothi
 its result text, no open lane ticket) is continued ONCE, kind `owed`, to close the item on its published sha or say
 what is left; an owed continuation that ends the same way is the alarm (RIMMANDRAKE_CLOSE_DETACHED_ITEM_AT_RUN_END:
 13 such runs were closed by hand in five days, 6 of them with work left, so a close from the exit alone is wrong).
-A run that carries RM_WORK_BUNDLE follows the bundle's rule instead (work_bundle.loc_plan; page
-design/specs/2026-11-24-work-bundles/boundary.md): it restarts FRESH from the bundle's state file while a member has no
-outcome, after a success, a spend stop or a death; a restart that ended no member is the alarm; the daily count does not
-apply; these gates still bind.
 A run that a writing stop order ended (`pipe stop --at-easy-spot | --write-now`) has its trial voided, but the void
 does not bar its carry-on (control.carry_stop): it is planned like any run that ended success, and its continuation
 starts only once the cause of the stop is gone: the stop's scope switch is lifted (the step waits, and the timed pass
@@ -43,12 +36,6 @@ Conductor's close is left"). The Conductor log gets one line saying so
 (RIMMANDRAKE_FIX_LEFT_OPEN_CONTINUE_RELAUNCHES_FINISHED_RUN_AS_INTERRUPTED: 2026-12-04, a gather run and a review run
 wrote that note, were continued as owed, and the reviewer's brief began "An earlier attempt was interrupted"). The
 first line of every relaunch brief says what the record shows (record_says).
-An offline fixer whose item now needs the game is not continued either (live_work_only): its brief forbids a live
-test (maturation.NO_LIVE_MARK, the offline road-back fixer's brief and every continuation of it), its LEFT OPEN note
-leaves the item with `needs` game-up or bridge (maturation_autonomy.offline_close tells it to end so), and the rest is
-Stage 6 work that the Maturation tick gives to a run that holds a game. On 2026-12-11 the fixer of
-RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES ended so and was continued one effort step up with the same brief,
-which could not run the one live criterion left.
 Boundary: design/specs/2026-11-19-run-end-continue/boundary.md. Never continued:
 any other killed run, a voided (but see above) or failed run, a closed item (a lane with every ticket closed), an owner-held mod, a paused pipeline,
 a `pipe off` switch on its scope; a gate that cannot be read is a named no. A continuation that landed no work commit
@@ -112,7 +99,7 @@ HANDOFF_RX = re.compile(
     r"|waits for " + _THEIRS + " " + _ACT +
     r"))", re.I)
 CONDUCTOR_PROJECTS = None      # the transcripts' projects dir for conductor_resume (None: detached_helper's default)
-BLIND_VERBS = ("JUDGE", "CHALLENGE", "PILOT", "EXAMINE")     # maturation_dispatch.JUDGE_VERBS, and the exam's
+BLIND_VERBS = ("JUDGE", "CHALLENGE", "PILOT", "EXAMINE")
 ROLE_RX = re.compile(r"\byou are (?:a|an|the)\s+(?:[\w-]+\s+){0,2}?(judge|reviewer|reader|examiner|challenger)\b", re.I)
 # A heading that assigns the role can identify an old launch. A heading about fixing its code cannot.
 TITLE_RX = re.compile(r"^#+\s*(?:(?:a|the|one)\s+)?(blind (?:judge|challenge|read(?:er)?|review|round)|"
@@ -234,7 +221,7 @@ def handed_over(notes, item, rec):
 
 def last_reload_note(notes, item, since):
     """-> the newest PROGRESS:/LEFT OPEN: note on `item` since `since` requesting a context reload
-    ('state saved, restart me', report_cards.RELOAD_PHRASE), or None."""
+    ('state saved, restart me', RELOAD_PHRASE), or None."""
     best = None
     for e in notes or []:
         t = DH._epoch(e.get("ts")) if isinstance(e, dict) else None
@@ -267,8 +254,7 @@ def _held(mod):
 
 def _voided(unit):
     import control as C
-    import run_void
-    return bool(C.voided([unit])) or unit in run_void.active()
+    return bool(C.voided([unit]))
 
 
 def _blocked(spec):
@@ -279,25 +265,10 @@ def _blocked(spec):
 def _stopped(unit):
     """-> the writing stop order that voided the unit and leaves it to be carried on, or None (control.carry_stop)."""
     import control as C
-    import run_void
-    return C.carry_stop(unit, books=run_void.active().get(unit))
+    return C.carry_stop(unit)
 
 
-def _not_advancing(mod):
-    """-> refusal when `mod` is not on the advancing list (control.advancing_mods), else None. A non-mod/art run
-    carries no RM_CONTROL_MOD and passes (design/specs/2026-12-02-noon-holds-off/boundary.md)."""
-    if not mod:
-        return None
-    import control as C
-    listed = C.advancing_mods()
-    if C.key(mod) not in {C.key(m) for m in listed}:
-        return ("%s is not on the advancing list (mod_pipeline.advancing: %s); to add it: ./pipe set "
-                "mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)"
-                % (mod, ", ".join(listed) or "none"))
-    return None
-
-
-GATES = {"paused": _paused, "held": _held, "not_advancing": _not_advancing,
+GATES = {"paused": _paused, "held": _held,
          "voided": _voided, "blocked": _blocked, "stopped": _stopped}
 SWITCH_WAIT = "switch: "    # recheck's answer for a stopped run whose stop's switch (or another) still blocks it
 
@@ -305,11 +276,11 @@ SWITCH_WAIT = "switch: "    # recheck's answer for a stopped run whose stop's sw
 def gate_why(rec, item, gates, seen=None, carry=True):
     """-> (the gate's name, why no continuation may start now), or (None, None). A run voided only by a writing stop
     that carries it on (the `stopped` gate) passes the voided gate; `seen["stopped"]` then holds that stop. carry
-    False: every void is a no (a work bundle's restart, which waits for no stop's cause)."""
+    False: every void is a no (a run that a machine restart killed, which waits for no stop's cause)."""
     g = dict(GATES, **(gates or {}))
     mod = (rec.get("env") or {}).get("RM_CONTROL_MOD")
-    spec = {"family": "detached", "item": item, "mod": mod, "stage": (rec.get("env") or {}).get("RM_CONTROL_STAGE")}
-    for name, arg in (("voided", rec.get("unit")), ("held", mod), ("paused", mod), ("not_advancing", mod), ("blocked", spec)):
+    spec = {"family": "detached", "item": item, "mod": mod}
+    for name, arg in (("voided", rec.get("unit")), ("held", mod), ("paused", mod), ("blocked", spec)):
         try:
             v = g[name](arg)
             if name == "voided" and v and carry:
@@ -326,153 +297,24 @@ def gate_why(rec, item, gates, seen=None, carry=True):
 
 
 def gate_no(rec, item, gates):
-    """-> why no continuation may start now, or None. Every void is a no here: work_bundle.loc_plan's gate, whose
-    restart does not wait for a stop's cause to go."""
+    """-> why no continuation may start now, or None. Every void is a no here."""
     return gate_why(rec, item, gates, carry=False)[1]
 
 
 def continuation_switch(rec, item, gates=None):
     if "ticket_switch" in (gates or {}):
         return gates["ticket_switch"](rec, item)
-    import report_cards as RC
-    return RC.ticket_switch(item, (rec.get("env") or {}).get("RM_CONTROL_MOD"))
-
-
-# ---------------------------------------------------------------- an in-game run's game
-# An in-game run (a visit's driver or share) needs a game for all its work. Its continuation starts only when a game it
-# may take is free, and one that took no game and had none free is not counted as landing nothing
-# (RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS: on 2026-12-13 DirectSun's continuation 1 started at
-# 6:57 PM PST with ArchBig and ArchSmall both held, landed nothing, and the landed guard closed the visit's chain).
-GAME_WAIT = "game: "    # recheck's answer for an in-game run's continuation while no game it may take is free
-
-
-def in_game_run(rec):
-    """True when the run's item is an in-game run's (DH.INGAME_ITEM: a visit's driver or share), whose work needs a game."""
-    return bool(DH.INGAME_ITEM.search(str((rec or {}).get("item") or "")))
-
-
-def run_games(rec):
-    """-> the letters of the games this machine's in-game run may take: the game its record or launch names, else every
-    game of this machine (a hand-launched driver takes whichever is free). Raises for a game of another machine."""
-    import game_lock as GL
-    g = rec.get("game") or (rec.get("env") or {}).get("RM_GAME_INSTANCE")
-    return [GL.check_game(g)] if g else list(GL.games())
-
-
-def free_games(rec):
-    """-> (free, why): the games (shown names) the run may take now and, when none is, why. free is None when it could
-    not look (why names it): a game whose lock or pipe hold cannot be read is never read as free. A game a deploy keeps
-    for another mod's visit, his hold and a closed machine are not free (game_lock.claim refuses each)."""
-    import game_lock as GL
-    try:
-        games = run_games(rec)
-        shut = GL.machine_closed_text()
-    except Exception as e:  # noqa: BLE001
-        return None, "the games it may take could not be read (%s: %s)" % (type(e).__name__, e)
-    if shut:
-        return [], "this machine is closed: %s" % shut
-    mod = (rec.get("env") or {}).get("RM_CONTROL_MOD")
-    free, held, blind = [], [], []
-    for g in games:
-        r = GL.query(g)
-        kept = (r.get("kept_for") or {}).get("mod")
-        if r.get("code") == GL.EX_FREE and not (kept and kept != mod):
-            free.append(GL.game_names.show(g))
-        else:
-            (blind if r.get("code") == GL.EX_BLIND else held).append(r.get("line") or "%s: %s" % (g, r.get("state")))
-    if free:
-        return free, None
-    if blind:
-        return None, "; ".join(blind + held)
-    return [], "no game it may take is free (%s)" % "; ".join(held)
-
-
-def game_gate(rec, gates=None):
-    """-> (free, why) for a visit driver or game-only bundle restart; (None, None) for other work.
-    Bundle member needs are the finish reading, including tickets joining the restart (work_bundle.loc_plan).
-    """
-    p = rec.get("continue_plan") or {}
-    if not in_game_run(rec) and not (p.get("bundle") and p.get("bundle_game_only")):
-        return None, None
-    try:
-        return ((gates or {}).get("games") or free_games)(rec)
-    except Exception as e:  # noqa: BLE001  could not look is a named no, never a free game
-        return None, "the free games could not be read (%s: %s)" % (type(e).__name__, e)
-
-
-def holds_in_life(rec, since, until):
-    """-> {shown game: the hold history rows of [since, until], or None when unread} for the games the run may take."""
-    import game_lock as GL
-    import driver_lock
-    return {GL.game_names.show(g): driver_lock.holds(GL.lock_path(g), since, until) for g in run_games(rec)}
-
-
-def held_at_launch(rec, shown, t):
-    """-> the take row of the hold that stood on the run's game `shown` (its shown name) at epoch t, or None when the
-    game was free then. Raises when that cannot be known (driver_lock.held_at)."""
-    import game_lock as GL
-    import driver_lock
-    for g in run_games(rec):
-        if GL.game_names.show(g) == shown:
-            return driver_lock.held_at(GL.lock_path(g), t)
-    raise ValueError("%s is not a game this run may take" % shown)
-
-
-def _own_take(row, rec):
-    """-> True when a take row is this run's (its unit, or its clone), None when no run is named on it (it may be)."""
-    if not (row.get("role_unit") or row.get("clone")):
+    import control as C
+    from item_identity import item_mod
+    mod = (rec.get("env") or {}).get("RM_CONTROL_MOD") or item_mod(item, C.known_mods())
+    if not (item and mod):
         return None
-    import driver_lock
-    return row.get("role_unit") == rec.get("unit") or (
-        bool(rec.get("clone")) and driver_lock.clone_key(row.get("clone")) == driver_lock.clone_key(rec.get("clone")))
-
-
-def no_game(rec, now, gates=None):
-    """-> (why, reading): why is set when an in-game run had no game in its whole life, so landing nothing is not its
-    failure: it took none (its games' hold history), and none was free for it at its launch (continue_games_free empty,
-    or each game it lists was taken by another holder before the run ended, or the run was launched before that reading
-    existed). Otherwise why is None and reading says why the guard stands: it took a game, a game was free for it, it
-    is no in-game run, or the history could not be read."""
-    if not in_game_run(rec):
-        return None, "it is not an in-game run"
-    start, end = rec.get("at") or 0, rec.get("ended") or now
     try:
-        hist = ((gates or {}).get("holds") or holds_in_life)(rec, start, end)
-    except Exception as e:  # noqa: BLE001
-        return None, "its games' hold history could not be read (%s: %s)" % (type(e).__name__, e)
-    unread = sorted(g for g, rows in hist.items() if rows is None)
-    if unread or not hist:
-        return None, "the hold history of %s could not be read" % (", ".join(unread) or "its games")
-    for g, rows in sorted(hist.items()):
-        for x in rows:
-            if x.get("event") == "take" and _own_take(x, rec) is not False:
-                return None, "it held %s (a take at %s%s)" % (g, x.get("at"), "" if _own_take(x, rec) else
-                                                               ", not attributed to a run, so it may be its own")
-    at_launch = rec.get("continue_games_free")
-    if at_launch is None:
-        return ("it took no game in its life, and no free game was read at its launch (it started before the game "
-                "gate)"), None
-    lost = []
-    for g in at_launch:
-        other = [x for x in hist.get(g) or [] if x.get("event") == "take"]
-        if not other:
-            # No take in the run's life is not "free": a holder from before the launch has no row in that span
-            # (2026-12-14: ArchSmall, held since 5:27 AM, read "free" for a run of 8:37 AM and Pyrelands was stopped).
-            try:
-                # a test that gives its own hold history (gates["holds"]) never reads the real locks here
-                probe = (gates or {}).get("held_at") or (
-                    (lambda *_: None) if (gates or {}).get("holds") else held_at_launch)
-                before = probe(rec, g, start)
-            except Exception as e:  # noqa: BLE001  could not look keeps the guard
-                return None, "the hold of %s at its launch could not be read (%s: %s)" % (g, type(e).__name__, e)
-            if before is None:
-                return None, "%s was free at its launch and no other holder took it in its life" % g
-            lost.append("%s was held at its launch, since %s by %s (%s)" % (
-                g, before.get("at"), before.get("seat"), before.get("purpose")))
-            continue
-        lost.append("%s, free at its launch, was taken at %s by %s (%s)" % (
-            g, other[0].get("at"), other[0].get("seat"), other[0].get("purpose")))
-    return "it took no game in its life: %s" % ("; ".join(lost) or "no game it may take was free at its launch"), None
+        hold = C.blocked({"mod": mod})
+    except C.Unreadable:     # could not look is a wait, never "no switch"
+        return ("Launch waits: the switches could not be read (the control store, or on Guardian Archmagi's copy); "
+                "it starts when they can be read (`./pipe why %s` names the cause)." % mod)
+    return "Launch waits for %s. `./pipe why %s` names what lifts it." % (" ".join(hold.split()), mod) if hold else None
 
 
 def landed(rec, now, repo=None, fetch=True, runner=subprocess.run):
@@ -518,27 +360,12 @@ def landed(rec, now, repo=None, fetch=True, runner=subprocess.run):
         (" (" + ", ".join(shas[:5]) + ")") if shas else "", stale), shas
 
 
-# A visit's share run (maturation_dispatch._is_share_item's names) works beside the visit's driver, never in its place.
-SHARE_ITEM = re.compile(r"_IN_GAME_VISIT_[A-Z]+_SHARE(_[A-Z]+)?$", re.I)
-
-
-def visit_driver_mod(r):
-    """-> the mod whose in-game visit the run drives (an in-game item that is not a share run's), or None."""
-    item = str((r or {}).get("item") or "")
-    if not in_game_run(r) or SHARE_ITEM.search(item):
-        return None
-    return ((r or {}).get("env") or {}).get("RM_CONTROL_MOD") or None
-
-
 def relaunched(rec, targets, now, root=None):
     """-> the unit of a run of one of `targets` (the item, its lane's open tickets) launched after this run began (a
-    hand relaunch, another continuation), or None. For a visit's driver, a later driver of the same mod's visit under
-    another item (the Dispatch step's next RUN_<N>) is a relaunch too: one visit takes one driver (Pyrelands visit 6,
-    2026-12-14: RUN_FOUR drove it on Steve3 from 9:13 AM PST, and RUN_THREE's continuation launched at 9:50)."""
+    hand relaunch, another continuation), or None."""
     import stop_resume as SR
-    mod = visit_driver_mod(rec)
     later = sorted((r for r in SR.recent_records(root, now) if r.get("unit") != rec.get("unit")
-                    and (r.get("item") in set(targets) or (mod and visit_driver_mod(r) == mod))
+                    and r.get("item") in set(targets)
                     and (r.get("at") or 0) > (rec.get("at") or 0)
                     and r.get("status") not in ("launch_failed", "refused")), key=lambda r: r.get("at") or 0)
     return later[0]["unit"] if later else None
@@ -556,19 +383,6 @@ def waiting(got, now):
         return "its park could not be read (%s), so it is treated as parked" % st["unreadable"]
     p = SC.check_facts(st if isinstance(st, dict) else {"wait_until": g.get("wait_until")}, now)
     return None if p is None else "%s, so a continuation now has nothing to do" % p.why
-
-
-def live_work_only(rec, got):
-    """-> why a run whose brief forbids a live test is not continued, or None. The brief holds maturation.NO_LIVE_MARK
-    (the offline road-back fixer's, which a continuation's brief carries on) and the item read says it now needs the
-    game (`needs` in maturation.LIVE_NEEDS): what is left is Stage 6 work, which the Maturation tick gives to a run that
-    holds a game. A read with no `needs` (made before the field) is None: the run is continued as before."""
-    import maturation as M
-    needs = got.get("needs") if isinstance(got, dict) else None
-    if needs not in M.LIVE_NEEDS or M.NO_LIVE_MARK not in brief_of(rec):
-        return None
-    return ("its brief runs no live test and %s now needs %s: the rest is Stage 6 work, which the Maturation tick "
-            "gives to a run that holds a game; a continuation of this brief may not do it" % (rec.get("item"), needs))
 
 
 # ---------------------------------------------------------------- the stuck-worker ladder
@@ -711,95 +525,6 @@ def ladder_step(rec, why, tried=None, providers=None, usable=None):
 # 2026-12-07-one-decider/climb_boundary.md). The writer of a run's end states the facts below in its hand-off record's
 # evidence, in this one spelling; the climb reads the record, never the run's prose.
 
-def _clean(x):
-    return " ".join(str(x).replace(";", ",").split())
-
-
-def end_evidence(unit, ended_by, provider, model, effort, check=None, refused=(), finding=()):
-    """-> the evidence text of a run's end: the run, how it ended, its route, the outcome check's reading, each filing
-    refusal left unanswered, and each file with a reader's significant finding still on it. A fact the writer could not
-    read is written "not read" (never as a failure)."""
-    import effort as EF
-    parts = ["run:%s" % unit, "ended by: %s" % _clean(ended_by),
-             "route: %s" % (EF.route_key(provider, model, effort) or "unnamed"),
-             "check: %s" % (_clean(check) if check else "not read")]
-    parts += ["refused, left unanswered: %s" % _clean(x) for x in refused or ()]
-    parts += ["reader finding left: %s" % _clean(x) for x in finding or ()]
-    return "; ".join(parts)
-
-
-def end_facts(evidence):
-    """-> {ended_by, route, check, refused: [ids], finding: [paths]} read from an end's evidence; a fact that is not
-    there reads "not read" or an empty list."""
-    out = {"ended_by": "not read", "route": None, "check": "not read", "refused": [], "finding": []}
-    for seg in str(evidence or "").split("; "):
-        if seg.startswith("ended by: "):
-            out["ended_by"] = seg[len("ended by: "):]
-        elif seg.startswith("route: "):
-            out["route"] = seg[len("route: "):]
-        elif seg.startswith("check: "):
-            out["check"] = seg[len("check: "):]
-        elif seg.startswith("refused, left unanswered: "):
-            out["refused"].append(seg[len("refused, left unanswered: "):])
-        elif seg.startswith("reader finding left: "):
-            out["finding"].append(seg[len("reader finding left: "):])
-    return out
-
-
-def end_signature(facts):
-    """-> (name | None, why). A failure signature of the WORK, on a run that ended by itself: the outcome check failed;
-    a filing refusal about the work has no answer; a reader's significant finding is still there after the repair. Not a
-    signature, ever: a red test during the work, a fault of the system (a kill, a hang guard, a missing program, a
-    sign-in fault: the run did not end by itself), a wrong check, a check that could not look, a stop by a person."""
-    ended = str(facts.get("ended_by") or "")
-    if not (ended.startswith("done") or ended.startswith("success")):
-        return None, "the run did not end by itself (%s): a fault of the system or a stop, not of the work" % (ended or "not read")
-    check = str(facts.get("check") or "")
-    if check == "fails":
-        return "check-failed", "the outcome check failed after the run"
-    if facts.get("refused"):
-        return "refusal-open", "a filing refusal about the work has no answer (%s)" % ", ".join(facts["refused"])
-    if facts.get("finding"):
-        return "finding-open", "a reader's significant finding is still there after the repair (%s)" % ", ".join(facts["finding"])
-    return None, "no failure signature of the work (check: %s)" % (check or "not read")
-
-
-def climb_for_end(record, rec, tried=None, usable=None):
-    """-> {act: none | climb | conductor, why, ...}: the one step a job climbs when a run of any provider ended. record:
-    the end's hand-off record (its evidence); rec: the run (provider, model, effort, unit, item, env); tried: the job's
-    list of routes. A climb that is not decided is act none with its reason: the job keeps its end."""
-    facts = end_facts((record or {}).get("evidence"))
-    name, why = end_signature(facts)
-    if name is None:
-        return {"act": "none", "why": why}
-    if blind_role(rec, rec.get("item")):
-        return {"act": "none", "why": "a blind judge does not climb: its refusal is about the maker's work"}
-    import effort as EF
-    step = ladder_step(rec, why, tried, providers=EF.PROVIDERS, usable=usable)
-    if step is None:
-        return {"act": "none", "why": "its model has no rung in effort.py: no step is guessed"}
-    return dict(step, act="conductor" if step["step"] == "conductor" else "climb", signature=name)
-
-
-def climb_conductor(rec, decision, now, log_path=None):
-    """One line in the Conductor log for a job whose climb is at its end (every route tried) or cannot be done (act waits),
-    once per job and cause. The line carries the list of the routes tried."""
-    waits = decision.get("act") == "waits"
-    lead = "CLIMB WAITS" if waits else "STUCK JOB at the ladder's end"
-    text = ("%s: %s on %s (last route %s). %s. Routes tried: %s. Nothing is filed." % (
-        lead, rec.get("unit"), rec.get("item"), (decision.get("tried") or ["?"])[-1], decision.get("why"),
-        ", ".join(decision.get("tried") or [])))
-    path = log_path or DH.conductor_log_path()
-    try:
-        with open(path, encoding="utf-8") as f:
-            if "EFFORT LADDER: %s: %s on %s " % (lead, rec.get("unit"), rec.get("item")) in f.read():
-                return path
-    except OSError:
-        pass
-    DH.conductor_line(text, now, log_path, head="EFFORT LADDER")
-    return path
-
-
 def raise_first(rec, p, now, log_path=None, root=None):
     """The ladder's end: one RAISE FIRST line in the Conductor log, with the note, once per run. Nothing is launched
     and nothing is filed. -> plan with act raised | raise_failed | none."""
@@ -832,11 +557,6 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     base = {"unit": rec.get("unit"), "item": item}
     if rec.get("continued_by"):
         return dict(base, act="none", why="already continued as %s" % rec["continued_by"])
-    if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):     # a work bundle: its own rule (work_bundle.py), these gates
-        import work_bundle as WB
-        return WB.loc_plan(rec, lane_states, now, gates, base, gate_no)
-    if rec.get("next_act_owner"):     # list_dispatch counts its own runs (design/specs/2026-11-23-list-dispatch)
-        return dict(base, act="none", why="its next act belongs to %s, which launched it" % rec["next_act_owner"])
     if res.startswith("killed"):
         boot = (gates or {}).get("boot")
         restart, unread = DH.restart_kill(rec, boot() if boot else None)
@@ -876,13 +596,7 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     kind = None
     newer_reload = reloaded and (not noted or (noted.get("ts") != "its result text" and
                                               DH._epoch(reloaded.get("ts")) >= DH._epoch(noted.get("ts"))))
-    if item_open and noted and not newer_reload and not cap and not [t for t in open_lane if t != item]:
-        left_live = live_work_only(rec, got)
-        if left_live and not refused_why(rec)[0]:
-            return dict(base, act="none", live_left=True, why=left_live)
     if item_open and newer_reload:
-        if (rec.get("env") or {}).get("RM_REPORT_CARDS") == "1" and not cap:
-            return dict(base, act="none", why="the builder's unit handled its own context reload")
         target, kind, noted = item, "reload", reloaded
     elif item_open and (noted or open_lane or cap):
         target = item
@@ -921,14 +635,11 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if ladder and ladder["step"] == "conductor" and not switch:
         return dict(base, act="raise", why=ladder["why"], ladder=ladder,
                     note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None)
-    nogame = None
     if kind != "reload" and rec.get("continued_from") and not ladder and not switch:
         n, lwhy, _ = ((gates or {}).get("landed") or landed)(rec, now)
-        nogame, reading = no_game(rec, now, gates) if n == 0 else (None, None)
-        if not n and not nogame:       # 0 landed, or a look that failed: a named no
+        if not n:       # 0 landed, or a look that failed: a named no
             return dict(base, act="alarm", why="continuation %s of %s landed no work commit, so the next one does not "
-                        "start: %s" % (rec.get("continue_n") or "?", rec.get("continue_root_item") or item, lwhy),
-                        **({"game": reading} if reading else {}))
+                        "start: %s" % (rec.get("continue_n") or "?", rec.get("continue_root_item") or item, lwhy))
     progress = progress_record(got.get("notes"), [x for x in (item, rec.get("continue_root_item")) if x],
                                chain_start(rec, root))
     if said:
@@ -938,15 +649,12 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     return dict(base, act="continue", target=target, open_lane=open_lane, capped=cap, kind=kind, progress=progress,
                 ladder=ladder, stopped=stopped, waits_on=(SWITCH_WAIT + no) if no else None,
                 **({"switch_hold": switch} if switch else {}),
-                **({"no_game": nogame} if nogame else {}),
                 **({"owed_alarm": owed_alarm} if owed_alarm else {}),
                 note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None,
                 n=int(rec.get("continue_n") or 0) + 1,
                 why=("stopped from outside; --continue-on-cap %d" % opt) if cap else
                     ("ended by stop order %s (%s), carried on once its cause is gone" % (
                         stopped["act"], stopped["mode"])) if stopped else
-                    ("it landed nothing because it had no game (%s): carried on when a game is free" % nogame)
-                    if nogame else
                     "context reload requested ('state saved, restart me')" if kind == "reload" else
                     "ended success with its item open and nothing said (OWED)" if kind == "owed" else
                     ("LEFT OPEN note" + (" in its result" if said else "") if noted and target == item
@@ -1035,36 +743,8 @@ def ended_transcript(rec, projects=None):
     return sid, (DH.find_transcript(sid, projects) if sid else None)
 
 
-def bundle_resume_choice(rec, p, projects=None):
-    """A work bundle's restart (warm-runs page, a-bundle-restart-resumes-its-session). It resumes the ended run's
-    session unless the run asked for a fresh context (its result says 'state saved, restart me', or its own guard,
-    `work_bundle.context_reading`, reads SAVE AND RESTART), its transcript is gone, or its context is UNMEASURED or at
-    the control store's checkpoint context line. Else it restarts fresh from its state file and its first brief. The member list
-    may change at a restart: the resumed header names the members open now (a-resumed-bundle-reads-its-members-from-
-    the-restart). -> resume_choice's triple."""
-    fresh = "the bundle restarts fresh from its state file %s: " % (p.get("state_file") or "-")
-    if result_reload(rec):
-        return None, fresh + "its run asked for a fresh context ('%s')" % RELOAD_PHRASE, None
-    sid, t = ended_transcript(rec, projects)
-    if not t:
-        return None, fresh + "no transcript of its session was found", None
-    import work_bundle as WB
-    g = WB.context_reading(t, DH.runs_dir())
-    if g["verdict"] == "SAVE AND RESTART":
-        return None, fresh + "its context guard reads SAVE AND RESTART (%s)" % g["why"], None
-    ctx, limit = g["tokens"], CS.setting("context.checkpoint_resume_max_tokens")
-    if ctx is None:
-        return None, fresh + "its context is UNMEASURED (%s)" % g["why"], None
-    if ctx >= limit:
-        return None, fresh + "its context of %d tokens is at or over %d" % (ctx, limit), None
-    return sid, None, "its context of %d tokens is under %d and its guard reads %s: the bundle resumes its session" % (
-        ctx, limit, g["verdict"])
-
-
 def resume_choice(rec, p, now, projects=None):
     """-> (session id, None, why it resumes) to resume the ended run's session, or (None, why it starts fresh, None)."""
-    if p.get("bundle"):
-        return bundle_resume_choice(rec, p, projects)
     if p.get("kind") == "reload":
         return None, "context reload ('state saved, restart me'): starting fresh from saved state and progress record", None
     role = blind_role(rec, p.get("target"))
@@ -1129,50 +809,9 @@ def record_says(rec, p):
     return "ended with work left"
 
 
-def decision_lead(rec):
-    """-> the Conductor's decision on the alarm LONG ON ONE CHECK that paused this run (run_peek.decide), as the first
-    lines of its continuation's brief, or "" (no decision, or end: no continuation)."""
-    dec = rec.get("long_check_decision") if isinstance(rec, dict) else None
-    if not isinstance(dec, dict) or dec.get("decision") == "end":
-        return ""
-    import run_peek
-    try:
-        return run_peek.order_text(dec) + "\n"
-    except (KeyError, TypeError, ValueError) as e:  # a torn record: said, never a header that hides it
-        return "THE CONDUCTOR'S DECISION on the alarm LONG ON ONE CHECK could not be read (%s: %s): %s\n" % (
-            type(e).__name__, e, json.dumps(dec, default=str)[:400])  # cut-ok: a torn record's head
-
-
 def header(rec, p, now):
-    """The continuation's brief header, after the Conductor's decision on a paused run (decision_lead)."""
-    return decision_lead(rec) + _header(rec, p, now)
-
-
-def _header(rec, p, now):
     """The continuation's brief header. Its first line says what the record shows (record_says). Never a word on spend,
     its cap, what is left of one or why a run was stopped (RIMMANDRAKE_HIDE_CAP_STOP_FROM_RESUMED_RUN_READER_TRIMMED)."""
-    joined = ("Joined at this restart, new ready tickets of the bundle's home (read each with `python3 "
-              "src/RimMandrake/rimflow/cli.py show <ID>`): %s. Each one is a member now, with its own test and its own "
-              "outcome.\n" % ", ".join("`%s`" % t for t in p["bundle_join"])) if p.get("bundle_join") else ""
-    if p.get("bundle") and p.get("resumed"):
-        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s (the previous run %s), "
-                "in the same session, resumed: everything above is your own earlier work.\n"
-                "Members still open now: %s. This list replaces the member list of your brief: a member that it leaves "
-                "out has its outcome already. Work `%s` first.\n%s"
-                "Your clone is a new one on origin/main: what you had not published is not in it. Read `git log "
-                "--oneline -15`, and the bundle's state file %s where it differs from what you remember; do not redo "
-                "published work. Carry on, and write the state file after each group as before.\n" % (
-                    local(now), p["n"], p["bundle"], record_says(rec, p), ", ".join("`%s`" % t for t in p.get("open_lane") or []),
-                    p["target"], joined, p.get("state_file") or "-"))
-    if p.get("bundle"):
-        return ("WORK BUNDLE RESTART (left_open_continue.py, %s): restart %d of work bundle %s (the previous run %s), in "
-                "a fresh context.\n"
-                "Members still open: %s. Work `%s` first.\n%s"
-                "This is a fresh session with no memory of the previous one. Your clone stands on origin/main. First read "
-                "the bundle's state file %s, then `git log --oneline -15`; do not redo work that is already published. "
-                "Then carry on from the state file's Next.\n" % (
-                    local(now), p["n"], p["bundle"], record_says(rec, p), ", ".join("`%s`" % t for t in p.get("open_lane") or []),
-                    p["target"], joined, p.get("state_file") or "-"))
     if p.get("kind") == "reload":
         lines = ["CONTEXT RELOAD (left_open_continue.py, %s): segment %d for %s (the previous segment %s)." % (
             local(now), p["n"] + 1, rec.get("continue_root_item") or rec["item"], record_says(rec, p))]
@@ -1275,10 +914,9 @@ def read_target(target):
     return DH.read_item(DH.REPO, target)
 
 
-def recheck(rec, now, gates=None, root=None, reader=None, seen=None):
+def recheck(rec, now, gates=None, root=None, reader=None):
     """The continuation step's own look, minutes after finish planned it: the plan still stands? -> why not, or None.
-    The target is read again (a close or a new dated wait since finish stops the launch), then, for an in-game run on
-    its own item, its games: none free is GAME_WAIT and why; the free ones go in seen["games_free"]."""
+    The target is read again (a close or a new dated wait since finish stops the launch)."""
     p = rec.get("continue_plan") or {}
     if p.get("act") != "continue":
         return "no continuation planned"
@@ -1304,29 +942,14 @@ def recheck(rec, now, gates=None, root=None, reader=None, seen=None):
     st = got.get("state")
     if not st or st in TERMINAL:
         return "the target %s is now %s" % (p["target"], st or "absent from the ledger")
-    parked = waiting(got, now)
-    if parked or (p["target"] != rec.get("item") and not p.get("bundle")):
-        return parked
-    free, gwhy = game_gate(rec, gates)
-    if free is None and gwhy:       # could not look: a named no, never a wait that reads as fine
-        return "its free games could not be read: %s" % gwhy
-    if free is not None and not free:
-        return GAME_WAIT + gwhy
-    if seen is not None and free is not None:
-        seen["games_free"] = free
-    return None
+    return waiting(got, now)
 
 
 def continued_line(unit, rec, p, new, lad, sid, fresh_why):
-    """The Conductor's line for a continuation that launched. Neither a continuation nor a work bundle's restart has a
-    daily count (the guard of each is progress), so no line names one: the FlowWorks bundle
-    WB-mod-FlowWorks-20261126-113858 logged "5 of at most 3 today"."""
+    """The Conductor's line for a continuation that launched. A continuation has no daily count (its guard is
+    progress), so no line names one."""
     how = "%s, %s" % (("EFFORT LADDER: " + lad["why"]) if lad else "same model %s" % rec.get("model"),
                       "its session resumed" if sid else "fresh: " + str(fresh_why))
-    if p.get("bundle"):
-        return "%s on %s ended with work left (%s); continued as %s on %s, %s (restart %d of work bundle %s; a bundle " \
-               "has no daily limit, its guard is progress)" % (unit, rec["item"], p.get("why"), new, p["target"], how,
-                                                               p["n"], p["bundle"])
     if p.get("kind") == "reload":
         return "%s on %s requested a context reload (%s); continued as %s on %s, %s (reload %d; a reload spends no " \
                "daily continuation slot)" % (unit, rec["item"], p.get("why"), new, p["target"], how, p["n"])
@@ -1342,14 +965,12 @@ def wait_for_account(rec, now, why, root):
 
 
 def wait_for_ticket_switch(rec, item, now, why, root):
-    import report_cards as RC
     old = rec.get("continue_waits") or {}
     if old.get("why") != why:
         rec["continue_waits"] = {"at": now, "why": why, "on": "switch"}
         DH.write_record(rec, root)
         journal({"at": DH.iso(now), "unit": rec["unit"], "item": item, "act": "waits", "why": why}, root)
-    ok, said = RC.note_switch_wait(item, why)
-    return {"unit": rec["unit"], "act": "none", "why": why if ok else "%s Note owed (%s)." % (why, said)}
+    return {"unit": rec["unit"], "act": "none", "why": why}
 
 
 def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, reader=None, projects=None,
@@ -1365,15 +986,7 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         switch = continuation_switch(rec, p["target"], gates)
         if switch:
             return wait_for_ticket_switch(rec, p["target"], now, switch, root)
-    seen = {}
-    why = recheck(rec, now, gates, root, reader, seen)
-    if why and why.startswith(GAME_WAIT):       # an in-game run with no game free: the tick's carry step, or the
-        old = rec.get("continue_waits") or {}   # timed pass, starts it when one frees
-        if old.get("why") != why:
-            rec["continue_waits"] = {"at": now, "why": why, "on": "game"}
-            DH.write_record(rec, root)
-            journal({"at": DH.iso(now), "unit": unit, "item": rec.get("item"), "act": "waits", "why": why}, root)
-        return {"unit": unit, "act": "none", "why": "waits for a free game: " + why[len(GAME_WAIT):][:200]}  # cut-ok: terminal display
+    why = recheck(rec, now, gates, root, reader)
     if why and why.startswith(SWITCH_WAIT):      # a stopped run: its stop's cause (a switch) is not gone yet
         rec["continue_waits"] = {"at": now, "why": why, "on": "switch"}
         DH.write_record(rec, root)
@@ -1384,8 +997,6 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
             rec["continue_skipped"] = {"at": now, "why": why}
             DH.write_record(rec, root)
             journal({"at": DH.iso(now), "unit": unit, "item": rec.get("item"), "act": "skipped", "why": why}, root)
-            if p.get("bundle") and not why.startswith(("already continued", "another continuation step")):
-                bundle_unstarted(p["bundle"], "the continuation step refused: " + why, now)
         return {"unit": unit, "act": "none", "why": why}
     if p.get("owed_alarm"):
         return alarm(rec, dict(p, why=p["owed_alarm"]), now, log_path, root)
@@ -1405,7 +1016,7 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
             "writes the whole context again, so it starts fresh from the worker's progress record" % (
                 rec.get("model"), lad.get("model")), None
     model = lad.get("model") if lad.get("step") == "model" else rec.get("model")
-    role = None if p.get("bundle") else blind_role(rec, p["target"])
+    role = blind_role(rec, p["target"])
     import stop_resume as SR
 
     def written(resumed):
@@ -1425,8 +1036,6 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         extra["continue_new_account_gate"] = True
     if p.get("kind"):
         extra["continue_kind"] = p["kind"]
-    if "games_free" in seen:
-        extra["continue_games_free"] = seen["games_free"]     # what no_game reads at this continuation's end
     extra["effort"] = lad.get("effort") or DH.effort_of(rec)      # not stuck: the same effort as the run it carries on
     if lad:
         extra["ladder_step"] = lad["step"]
@@ -1467,9 +1076,6 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
     if code == 0 and m:
         rec.update(continued_by=m.group(1), continued_at=now)
         DH.write_record(rec, root)
-        if p.get("bundle"):
-            import work_bundle as WB
-            WB.note_restart(p["bundle"], m.group(1), now, int(p.get("bundle_ended_now") or 0), join=p.get("bundle_join"))
         line = continued_line(unit, rec, p, m.group(1), lad, sid, fresh_why)
         try:
             DH.conductor_line(line, now, log_path, head=HEAD)
@@ -1486,18 +1092,7 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
     except Exception:  # noqa: BLE001
         pass
     journal({"at": DH.iso(now), "unit": unit, "item": rec["item"], "act": "refused", "why": str(out)}, root)
-    if p.get("bundle"):
-        bundle_unstarted(p["bundle"], "the restart's launch was refused: " + " ".join(str(out).split()), now)
     return {"unit": unit, "act": "refused", "why": str(out)[:300]}  # cut-ok: terminal display
-
-
-def bundle_unstarted(bid, why, now):
-    """A planned bundle restart that never started: the bundle leaves `restarting` (work_bundle.note_unstarted)."""
-    try:
-        import work_bundle as WB
-        WB.note_unstarted(bid, why, now)
-    except Exception as e:  # noqa: BLE001 - the step's own answer stands; the miss is said on stderr
-        print("work bundle %s not marked gated: %s: %s" % (bid, type(e).__name__, e), file=sys.stderr)
 
 
 def account_end_wait(now, plan_dir=None, carried=True):
@@ -1535,11 +1130,6 @@ def kick_waiting(now=None, root=None, runner=subprocess.run, plan_dir=None, gate
             rs = wait_for_ticket_switch(r, q["target"], now, switch, root)
             said.append("left_open: %s waits (%s)" % (r["unit"], rs["why"]))
             continue
-        if (r.get("continue_waits") or {}).get("on") == "game":
-            free, gwhy = game_gate(r, gates)
-            if not free:
-                said.append("left_open: %s waits (%s)" % (r["unit"], " ".join(str(gwhy).split())[:160]))  # cut-ok: terminal display
-                continue
         if needs_new_account_gate(q):
             if not looked:
                 new_gate, looked = account_end_wait(now, plan_dir, carried=False), True
@@ -1623,35 +1213,18 @@ def say_handed_over(rec, p, now):
 
 def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, states_reader=None, gates=None):
     """finish's whole step: plan, then alarm or kick. -> (plan, step line). gates: a test's fakes for plan."""
-    bundle = (rec.get("env") or {}).get("RM_WORK_BUNDLE")
     try:
-        if bundle:      # a work bundle's members, as the run's clone folds them (work_bundle.read_members)
-            import work_bundle as WB
-            members = WB.members_of_run(rec)
-            states = (states_reader or WB.read_members)(clone, members) if members else {}
-        else:
-            lane = lane_tickets_of(rec)
-            states = (states_reader or read_states)(clone, lane) if lane else {}
+        lane = lane_tickets_of(rec)
+        states = (states_reader or read_states)(clone, lane) if lane else {}
     except Exception as e:  # noqa: BLE001
-        if bundle:      # could not look: the Conductor is told, the bundle is not left silent
-            p = {"act": "alarm", "unit": rec.get("unit"), "item": rec.get("item"), "bundle": bundle,
-                 "why": "work bundle %s: its members could not be read (%s)" % (bundle, e)}
-            alarm(DH.read_record(rec["unit"]) or rec, p, now)
-            return p, "continue: ALARM %s (%s)" % (ALARM_ID, p["why"])
         return {"act": "none", "why": "lane tickets unreadable: %s" % e}, "continue: lane tickets UNMEASURED (%s)" % e
     try:
         p = plan(rec, got, states, now=now, gates=gates)
     except Exception as e:  # noqa: BLE001
         return {"act": "none", "why": "plan failed: %s" % e}, "continue: plan FAILED (%s: %s)" % (type(e).__name__, e)
     fresh = DH.read_record(rec["unit"]) or rec
-    fresh["continue_plan"] = {k: v for k, v in p.items() if k != "bundle_plan"} if p.get("bundle") else p
+    fresh["continue_plan"] = p
     DH.write_record(fresh)          # written before the kick: the continuation step reads it
-    if p.get("bundle_plan"):        # the bundle's record takes what this end decided (work_bundle.note_end)
-        import work_bundle as WB
-        q = p["bundle_plan"]
-        WB.note_end(p["bundle"], q, rec["unit"], now)
-        if q.get("act") == "end":   # the bundle's one fresh reader, filed from the run's clone (work_bundle.reader_step)
-            p["reader"] = WB.reader_step(p["bundle"], clone, now)
     if p["act"] == "alarm":
         alarm(fresh, p, now)
         return p, "continue: ALARM %s (%s)" % (ALARM_ID, p["why"])
@@ -1661,129 +1234,11 @@ def at_finish(rec, got, clone, now, runner=subprocess.run, continuer=None, state
         r = raise_first(fresh, p, now)
         return p, "continue: RAISE FIRST, the effort ladder's end (%s; %s)" % (p["why"], r.get("act"))
     if p["act"] != "continue":
-        return p, "continue: none (%s)%s" % (p["why"], "; " + p["reader"] if p.get("reader") else "")
+        return p, "continue: none (%s)" % p["why"]
     if p.get("switch_hold"):
         held = wait_for_ticket_switch(fresh, p["target"], now, p["switch_hold"], None)
         return p, held["why"]
-    line = (continuer or (lambda r, q: kick(r, q, runner)))(fresh, p)
-    if p.get("bundle") and not kick_started(line):    # no step will start the restart
-        bundle_unstarted(p["bundle"], line, now)
-    return p, line
-
-
-LIVE_STATUS = ("running", "launching")
-CHAIN_MAX = 50      # budget: danger=a continued_by loop between two records spins the step for ever; a chain of 15 ran (Ignition, 2026-12-03)
-
-
-def _is_live(rec):
-    """A run record whose unit is live: its status says running and the unit is not dead (detached_helper.killed)."""
-    if rec.get("status") not in LIVE_STATUS:
-        return False
-    try:
-        return not DH.killed(rec)
-    except Exception:  # noqa: BLE001  could not look at the unit: read as live, so nothing starts beside it
-        return True
-
-
-def stop_resume_of(rec, root=None, plan_dir=None, now=None):
-    """The carry step's door to stop_resume for a killed run: {scan: unit -> rows, kick: unit -> line}."""
-    import stop_resume as SR
-    kw = {"root": root, "plan_dir": plan_dir, "now": now}
-    return {"scan": lambda u: SR.scan(only=u, **kw), "kick": lambda u: SR.kick(only=u, **kw)}
-
-
-def carry_killed(rec, via, resumer):
-    """A killed run that stop_resume may carry on (detached_helper.stop_resume_may_carry): stop_resume decides, here as at
-    its return and at each pass. -> the carry step's answer: started when its sweep starts for it, waits while it parks
-    or waits (no headroom, a return not done, a claim), none when stop_resume owes it nothing (named)."""
-    u = rec["unit"]
-    rows = resumer["scan"](u) or []
-    row = next((x for x in rows if x.get("unit") == u), None)
-    act = (row or {}).get("act")
-    why = (row or {}).get("why") or "stop_resume owes it nothing (no logged stop covers its end)"
-    if act == "resume":
-        line = resumer["kick"](u)
-        return {"act": "started" if "sweep unit started" in str(line) else "none", "unit": u,
-                "why": "%s%s: killed (%s); %s" % (u, via, rec.get("result"), line)}
-    if act in ("park", "parked", "wait", "say_refused"):
-        return {"act": "waits", "unit": u, "why": "%s%s: stop_resume %s: %s" % (u, via, act, why)}
-    return {"act": "none", "unit": u, "why": "%s%s: killed (%s); stop_resume %s: %s" % (
-        u, via, rec.get("result"), act or "nothing", why)}
-
-
-def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_dir=None, live=None, resumer=None):
-    """The tick's carry step for a stopped visit's driver (maturation_dispatch.carry_step; design/specs/
-    2026-12-13-tick-carries-stopped-visit-on/boundary.md). -> {act: live|started|waits|none, unit, why}. Follows
-    continued_by, then a later run of the same item, to the chain's newest run; a live one answers live. Otherwise it
-    asks run's own checks (continuation_switch, recheck, the account gate) and kicks the -continue step only when they
-    would let run launch now: run checks them again, and its fence stops a second start. Decides nothing of its own."""
-    now = now or time.time()
-    live = live or _is_live
-    rec = DH.read_record(unit, root)
-    if not rec:
-        return {"act": "none", "unit": unit, "why": "no record of %s on this machine" % unit}
-    seen = [unit]
-    while len(seen) < CHAIN_MAX:
-        nxt = rec.get("continued_by") or relaunched(rec, [rec.get("item")], now, root)
-        if not nxt or nxt in seen:
-            break
-        got = DH.read_record(nxt, root)
-        if not got:
-            return {"act": "none", "unit": nxt, "why": "%s was carried on as %s, whose record is not on this machine"
-                    % (rec["unit"], nxt)}
-        rec = got
-        seen.append(nxt)
-    u = rec["unit"]
-    via = "" if len(seen) == 1 else " (the chain %s)" % " -> ".join(seen)
-    if live(rec):
-        return {"act": "live", "unit": u, "why": "%s is live%s" % (u, via)}
-    import role_launch as RL
-    if rec.get("status") == "finished" and DH.stop_resume_may_carry(
-            rec.get("result"), RL.read_result({"out": rec.get("out") or "", "err": rec.get("err")})):
-        return carry_killed(rec, via, resumer or stop_resume_of(rec, root, plan_dir, now))
-    p = rec.get("continue_plan") or {}
-    if before_game_rule(rec, p):
-        p = replan(rec, now, root, gates, reader)
-    if p.get("act") != "continue":
-        return {"act": "none", "unit": u, "why": "%s%s: %s" % (u, via, p.get("why") or "its finish wrote no plan to carry "
-                                                                "it on (act %s)" % (p.get("act") or "none"))}
-    switch = continuation_switch(rec, p["target"], gates)
-    if switch:
-        return {"act": "waits", "unit": u, "why": "%s%s: %s" % (u, via, switch)}
-    why = recheck(rec, now, gates, root, reader)
-    if why and why.startswith("another continuation step"):
-        return {"act": "started", "unit": u, "why": "%s%s: %s" % (u, via, why)}
-    if why:
-        return {"act": "waits" if why.startswith((SWITCH_WAIT, GAME_WAIT)) else "none", "unit": u,
-                "why": "%s%s: %s" % (u, via, why)}
-    hold = account_end_wait(now, plan_dir, carried=not needs_new_account_gate(p))
-    if hold:
-        return {"act": "waits", "unit": u, "why": "%s%s: the account gate: %s" % (u, via, hold)}
-    line = (kicker or kick)(rec, p)
-    if kick_started(line):
-        return {"act": "started", "unit": u, "why": "%s%s: %s" % (u, via, line)}
-    return {"act": "none", "unit": u, "why": "%s%s: %s" % (u, via, line)}
-
-
-def before_game_rule(rec, p):
-    """True for an in-game run whose finish raised the landed guard's alarm before no_game was read (its plan has no
-    `game` reading): the carry step plans it once again with that rule (DirectSun's ...1797217044, 2026-12-13)."""
-    return (p.get("act") == "alarm" and "game" not in p and in_game_run(rec) and bool(rec.get("continued_from"))
-            and "landed no work commit" in str(p.get("why")))
-
-
-def replan(rec, now, root=None, gates=None, reader=None):
-    """The carry step's one new plan of a run whose alarm came before the game rule: plan_again with the step's gates,
-    written to the record (the old plan kept in continue_replanned), so the next step reads it and plans nothing."""
-    q = plan_again(rec, now, gates, reader)
-    if q.get("act") == "alarm" and "game" not in q:
-        q["game"] = "planned again by the carry step at %s" % local(now)
-    rec["continue_replanned"] = {"at": now, "was": rec.get("continue_plan")}
-    rec["continue_plan"] = q
-    DH.write_record(rec, root)
-    journal({"at": DH.iso(now), "unit": rec["unit"], "item": rec.get("item"), "act": "replanned",
-             "now": q.get("act"), "why": q.get("why")}, root)
-    return q
+    return p, (continuer or (lambda r, q: kick(r, q, runner)))(fresh, p)
 
 
 def plan_again(rec, now=None, gates=None, reader=None):
@@ -1791,8 +1246,6 @@ def plan_again(rec, now=None, gates=None, reader=None):
     -> plan, or act none with why it could not plan."""
     if not rec:
         return {"act": "none", "why": "no record"}
-    if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
-        return {"act": "none", "why": "a work bundle's run: its plan is work_bundle.loc_plan, read at finish only"}
     got = (reader or read_target)(rec.get("item"))
     lane = lane_tickets_of(rec)
     return plan(rec, got, read_states(DH.REPO, lane) if lane else {}, now=now, gates=gates)
@@ -1803,19 +1256,11 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="the continuation unit's step (finish starts it)")
     r.add_argument("--unit", required=True)
-    c = sub.add_parser("carry", help="the tick's carry step for a stopped visit's driver: follow its chain, start its "
-                       "continuation step when run's own checks would let it launch now")
-    c.add_argument("--unit", required=True)
-    c.add_argument("--json", action="store_true", help="one JSON line (the tick reads it)")
     s = sub.add_parser("plan", help="read-only: what finish would plan for a finished run, from its record alone")
     s.add_argument("--unit", required=True)
     s.add_argument("--again", action="store_true", help="plan it again now with this code, read-only: the item from "
                    "this clone's ledger, the landing from origin/main; writes no record and launches nothing")
     a = ap.parse_args(argv)
-    if a.cmd == "carry":
-        x = carry(a.unit)
-        print(json.dumps(x) if a.json else "%s %s: %s" % (x.get("act"), x.get("unit"), x.get("why")))
-        return 0
     if a.cmd == "run":
         x = run(a.unit)
     elif a.again:

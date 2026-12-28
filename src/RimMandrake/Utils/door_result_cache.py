@@ -61,8 +61,8 @@ LEASE_POLL_S = 0.05
 ENV_PER_RUN = frozenset((
     "TMPDIR", "TMP", "TEMP", TRACE_ENV, CACHE_MODE_ENV, CACHE_DIR_ENV,
     "RM_DOOR_READS", "RM_DOOR_READS_ROOT", "RM_TEST_LIVE_SETTINGS_REPORT",
-    "RM_PUBLISH_CHECK_SLOT_HELD", "RM_SELFTEST_TRACE", "RM_SELFTEST_CACHE_DIR",
-    "RM_SELFTEST_NESTED", "RM_SELFTEST_ARM", "RM_SELFTEST_STATE_DIR", "RM_SELFTEST_LOCK",
+    "RM_PUBLISH_CHECK_SLOT_HELD", "RM_SELFTEST_CACHE_DIR",
+    "RM_SELFTEST_NESTED",
     "PWD", "OLDPWD", "SHLVL", "_", "LS_COLORS", "CLAUDE_CODE_SSE_PORT",
     *selftest_env.STORE_VARS,
 ))
@@ -425,11 +425,9 @@ def analyse_trace(trace_dir, tree, own_tmp, test_rel, args, env, interpreter, pl
                 read.add(mfile)
 
     read |= exec_files
-    outer_trace = env.get("RM_SELFTEST_TRACE")
     outer_reads = env.get("RM_DOOR_READS")
     outer_settings = env.get("RM_TEST_LIVE_SETTINGS_REPORT")
-    mine = [os.path.realpath(p) for p in (own, tdir, outer_trace, outer_reads, outer_settings) if p]
-    suite_trace_real = os.path.realpath(os.path.join(HERE, "suite_trace"))
+    mine = [os.path.realpath(p) for p in (own, tdir, outer_reads, outer_settings) if p]
     tmp_roots = [r for r in ("/tmp", "/var/tmp", os.path.realpath(tempfile.gettempdir())) if r]
     if own:
         tmp_roots.append(os.path.dirname(own))
@@ -437,7 +435,7 @@ def analyse_trace(trace_dir, tree, own_tmp, test_rel, args, env, interpreter, pl
     def keep(p):
         if not os.path.isabs(p):
             return False
-        if _under(p, mine) or _under(p, (hook_real, suite_trace_real)):
+        if _under(p, mine) or _under(p, (hook_real,)):
             return False
         if "/__pycache__/" in p + "/" or p.endswith(".pyc"):
             return False

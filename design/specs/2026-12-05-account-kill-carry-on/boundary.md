@@ -75,11 +75,6 @@ a complete result), `stop_resume.own_stop`, `control.ACCOUNT_END_KILL`, the `kic
   `kick_waiting` ran, and a run the account end killed there was kicked once, at its return, while no account had
   headroom (parked), then by nothing.
 
-- **stop-resume-leaves-the-tick-s-own-runs-to-the-tick.** `stop_resume` skips a killed run that the Maturation tick's
-  books on this machine name (`<state>/maturation/state.json`, the `ingame_auto` and `blind_auto` entries and the kills
-  they carry: `tick_book_units`), because the tick retries it (`maturation_dispatch.retriable`); a unit that the file
-  names only in prose is no entry. Red on the base: the skip read only the stage records, which have named no driver or
-  judge unit since the books moved, so `stop_resume` and the tick's retry could both relaunch one killed driver.
 
 ## Offline simulation: yes
 

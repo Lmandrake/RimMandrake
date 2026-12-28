@@ -1,8 +1,7 @@
 {
   "test": "src/RimMandrake/Utils/selftest_modset_stale_swap_marker.py",
   "inputs": [
-    "src/RimMandrake/Utils/modset_builder.py",
-    "infrastructure/stevedesktop/preflight.py"
+    "src/RimMandrake/Utils/modset_builder.py"
   ],
   "seconds": 0.2
 }

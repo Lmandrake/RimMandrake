@@ -72,8 +72,9 @@ def sweeps():
     # already reopened: nothing to say, the ledger is the state
     calls.clear()
     items["A_FIX_1"] = It(state="ready", live=DEAD, live_broken="it died", live_repeats=1)
-    DM.sweep(NOW, filer, items, [], {}, chk)
+    r = DM.sweep(NOW + 900, filer, items, [], {}, chk)
     check(not calls, "still dead: no second event")
+    check([b["since"] for b in r["broken"]] == [NOW], "still dead: the report keeps the time the outage began")
     # recovery puts it back
     items["A_FIX_1"].live = GOOD
     DM.sweep(NOW, filer, items, [], {}, chk)
@@ -174,26 +175,14 @@ def sweeps():
     p = DM.promises({"I": It(live=JRN)}, [])
     check(p == [{"item": "I", "line": JRN.replace("journal.jsonl", "tick_steps.jsonl")}],
           "a promise on the Dispatcher's event journal is swept against its per-tick heartbeat: %r" % p)
-    # testq's tick.log is an event log too: it sat quiet 6.3 h while testq-tick.timer ran each minute with game work
-    # paused (RIMMANDRAKE_ADMIT_LIVE_MOD_TESTS_STEVEDESKTOP_GAMES_SAT_IDLE rang twice); steward.json is written every tick
-    TQ = "unit=testq-tick.timer reading=/mnt/d/ClaudeWork/rimmandrake/testq/tick.log max_age=6h"
-    p = DM.promises({"I": It(live=TQ)}, [])
-    check(p == [{"item": "I", "line": TQ.replace("tick.log", "steward.json")}],
-          "a promise on testq's event tick.log is swept against the steward.json each tick writes: %r" % p)
     # Cadence floors (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS):
-    # rm-codebase-now.timer moved to daily (floor 36h); rm-maturation-page.timer moved to 15min fallback (floor 45m).
+    # rm-codebase-now.timer moved to daily (floor 36h).
     CB = "unit=rm-codebase-now.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/CODEBASE_NOW.html max_age=1h"
     check(DM.promises({"I": It(live=CB)}, []) == [{"item": "I", "line": CB.replace("max_age=1h", "max_age=36h")}],
           "rm-codebase-now.timer max_age=1h is raised to its 36h daily floor")
-    MP5 = "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/owner_view/view.json max_age=5m"
-    MP30 = "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md max_age=30m"
-    MP1H = "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md max_age=1h"
-    check(DM.promises({"I": It(live=MP5)}, []) == [{"item": "I", "line": MP5.replace("max_age=5m", "max_age=45m")}],
-          "rm-maturation-page.timer max_age=5m is raised to its 45m floor")
-    check(DM.promises({"I": It(live=MP30)}, []) == [{"item": "I", "line": MP30.replace("max_age=30m", "max_age=45m")}],
-          "rm-maturation-page.timer max_age=30m is raised to its 45m floor")
-    check(DM.promises({"I": It(live=MP1H)}, []) == [{"item": "I", "line": MP1H}],
-          "rm-maturation-page.timer max_age=1h stays 1h (floor never tightens a looser limit)")
+    CB40 = CB.replace("max_age=1h", "max_age=40h")
+    check(DM.promises({"I": It(live=CB40)}, []) == [{"item": "I", "line": CB40}],
+          "rm-codebase-now.timer max_age=40h stays 40h (floor never tightens a looser limit)")
     # an old pause record excuses nothing; a pending restart does
     (TMP / "ops/timers_pauses.json").write_text(json.dumps({"timer-resume-1.timer": ["rm-dead.timer"]}))
     import subprocess as SP
@@ -569,13 +558,13 @@ def phones():
 
 
 def receivers():
-    """T2 (ALARMS_REWIRE_OFF_RETIRED_BENCH): the real live_filer against a stub ingest in a stub clone."""
-    stub = TMP / "stubclone/src/RimMandrake/Utils/testq"
+    """T2 (ALARMS_REWIRE_OFF_RETIRED_BENCH): the real live_filer against a stub ledger_publish.py in a stub clone."""
+    stub = TMP / "stubclone/src/RimMandrake/Utils"
     stub.mkdir(parents=True, exist_ok=True)
     (TMP / "q").mkdir(exist_ok=True)
     log = TMP / "stub.log"
     os.environ["STUB_LOG"] = str(log)
-    (stub / "ingest.py").write_text("import json, os\ndef rimflow(*a):\n    open(os.environ['STUB_LOG'], 'a').write("
+    (stub / "ledger_publish.py").write_text("import json, os\ndef rimflow(*a):\n    open(os.environ['STUB_LOG'], 'a').write("
                                     "json.dumps(a) + '\\n')\n    return 0, ''\ndef publish(n, message=''):\n    return 'ok'\n")
     conf = {"clone": str(TMP / "stubclone"), "parent": "P", "for": "BENCH", "needs": "offline", "lock_wait_s": 1}
     todo = [{"item": "LIVE_RESTORE_X", "spawn": True, "title": "t", "result": "broken", "detail": "d"},
@@ -616,9 +605,9 @@ def waits_out_a_long_publish():
     conf's, and the wait still ends."""
     import fcntl
     import threading
-    stub = TMP / "stubclone/src/RimMandrake/Utils/testq"
+    stub = TMP / "stubclone/src/RimMandrake/Utils"
     stub.mkdir(parents=True, exist_ok=True)
-    (stub / "ingest.py").write_text("def rimflow(*a):\n    return 0, ''\ndef publish(n, message=''):\n    return 'ok'\n")
+    (stub / "ledger_publish.py").write_text("def rimflow(*a):\n    return 0, ''\ndef publish(n, message=''):\n    return 'ok'\n")
     conf = {"clone": str(TMP / "stubclone"), "parent": "P", "for": "BENCH", "needs": "offline", "lock_wait_s": 1}
     todo = [{"item": "LIVE_RESTORE_Y", "result": "kept", "detail": "back"}]
     OW.qhome().mkdir(parents=True, exist_ok=True)

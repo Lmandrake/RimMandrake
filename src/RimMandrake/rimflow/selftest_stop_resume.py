@@ -3,7 +3,7 @@
 unresumed (RIMMANDRAKE_CHECKPOINT_HARD_STOP_NOT_KILL, 2026-11-17: the 03:35 hard stop killed a 3 h 40 min Fable run
 and nothing brought it back until a hand relaunch at 05:57).
 
-Hermetic: a temp run-record dir, plan log, claude-account log, plan notice, repo (items, maturation books), projects
+Hermetic: a temp run-record dir, plan log, claude-account log, plan notice, repo (items), projects
 dir and conductor log; a fake launch and a fake systemctl. Cases:
   A  resumable run killed by a switch           -> relaunched once, same session, note names the stop and the bundle
   B  run with no transcript, brief saved        -> relaunched from its brief plus the note, no session
@@ -11,7 +11,7 @@ dir and conductor log; a fake launch and a fake systemctl. Cases:
   D  run killed but already relaunched by hand  -> not relaunched; marked resumed_by the later run
   E  hard stop, no headroom                     -> parked (one conductor line), then resumed by a pass with headroom
   F  a second sweep                             -> launches nothing (no double launch)
-  G  maturation-owned run, closed item, kill not on a stop, stop before the cutoff -> never relaunched
+  G  closed item, kill not on a stop, stop before the cutoff -> never relaunched
   H  no spend, cap or remainder in any note; unit dead with finish never run counts as killed
 """
 import json
@@ -155,9 +155,6 @@ def main():
     h = rec("h", "ITEM_H", at + 40, status="running", resume_session="55555555-aaaa-bbbb-cccc-000000000005")
     write(os.path.join(PROJECTS, "-x", "55555555-aaaa-bbbb-cccc-000000000005.jsonl"), '{"type":"user"}\n')
     # G: never relaunched
-    g_mat = rec("gmat", "RIMMANDRAKE_JUDGE_X_BLIND_CYCLE", at + 50, ended=T_STOP - 2, result="killed: x", returned=T_STOP)
-    write(os.path.join(REPO, "design/concepts/ModX/version/stage_record.json"), json.dumps({"boxes": {"b": {"runs": [
-        {"unit": g_mat}]}}}))
     g_closed = rec("gclosed", "ITEM_CLOSED", at + 51, brief_src=bsrc, ended=T_STOP - 2,
                    result="killed: x", returned=T_STOP)
     # The live reading reopened a closed item without moving its prose back.
@@ -239,7 +236,7 @@ def main():
     check("D: marked resumed_by the later run", (DH.read_record(d, STATE) or {}).get("resumed_by") == d_new)
     check("H: dead unit, finish never ran -> finished first; it waits for its return step", h in FINISHED
           and by.get(h, {}).get("act") == "wait" and "return step" in by[h]["why"], str(by.get(h)))
-    for u, why in ((g_mat, "maturation-owned"), (g_closed, "closed item"), (g_off, "kill not on a stop"),
+    for u, why in ((g_closed, "closed item"), (g_off, "kill not on a stop"),
                    (g_old, "stop before the cutoff")):
         it = (DH.read_record(u, STATE) or {}).get("item")
         check("G: %s never relaunched" % why, it not in launched)

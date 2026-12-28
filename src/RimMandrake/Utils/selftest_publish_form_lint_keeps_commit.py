@@ -184,39 +184,6 @@ def t_a_failed_repair_advises(a, b):
     assert "PUBLISHED %s" % sha in log and "FORM:" in log, log
 
 
-def t_nightly_checks_all(a, b):
-    retired = "selftest_retired_word_gone.py"
-    behaviour = "selftest_some_behaviour.py"
-    pipeline = "selftest_pipeline_only.py"
-    door(a, (retired, "bad.txt", "rename it", True),
-         (behaviour, "bad.txt", "fix the behaviour", False))
-    SP.write(a, "bad.txt", "bad\n")
-    marker = Path(a, "calls")
-    Path(a, retired).write_text(Path(a, retired).read_text().replace(
-        "if os.path.exists", "open(%r, 'a').write('retired ran\\n')\nif os.path.exists" % str(marker)))
-    SP.write(a, pipeline, FAILS_IF % "bad.txt")
-    sha = P.commit(a, ["bad.txt", retired, pipeline], "plant three failures")
-    SP.sh(a, "push", "-q", "origin", "HEAD:main")
-    def mod_summary(_args):
-        assert not alarm.called, "the alarm write must wait until the main tests finish"
-        assert marker.read_text().splitlines() == ["retired ran"]
-        print("RESULT: GREEN (fixture mod summary)")
-        return 0
-
-    with patch.object(RS, "REPO_ROOT", Path(a)), \
-            patch.object(RS, "suite_lock", side_effect=contextlib.nullcontext), \
-            patch.object(RS, "_suite", side_effect=mod_summary), \
-            patch.dict(os.environ, {"RM_SELFTEST_NESTED": "", "RM_SELFTEST_SKIP_DISK_GUARD": "1"}), \
-            patch.object(P, "pipeline_cfg", return_value={"tests": [{"test": retired}, {"test": pipeline}]}), \
-            patch.object(P, "nightly_red_alarm") as alarm, \
-            patch.object(TB, "workers_now", return_value=(6, "fixture: no live load read")):
-        code, log = SP.quiet(RS.main, ["--nightly"])
-    assert code == 1 and alarm.call_count == 1, (code, log, alarm.call_args_list)
-    tested_sha, reds = alarm.call_args.args[1:3]
-    assert tested_sha == sha and sorted(reds) == sorted([retired, behaviour, pipeline]), (tested_sha, reds)
-    assert log.splitlines()[-1].startswith("RESULT: RED (nightly publish door red"), log
-
-
 def t_retry_preserves_writers(a, b):
     SP.write(a, "shared.txt", "base\n")
     SP.quiet(P.publish, a, ["shared.txt"], "parent")
@@ -259,10 +226,6 @@ def t_persistent_conflict_preserves_both_writers(a, b):
 
 
 def t_a_mixed_check_keeps_its_behaviour_result(a, b):
-    path = "infrastructure/state/judge_calibration/fixture.json"
-    row = {"brief": ["file.py"], "free_check": ["probe.py"], "status": "UNTESTED",
-           "hash": "stale", "last_run": {"cases": "old"}}
-    SP.write(a, path, json.dumps(row))
     note = "FAIL fixture's file carries no generated field"
     wrong = "FAIL fixture reads CALIBRATED from its free check now"
     config = {"form_diagnostic": "^FAIL .+ file carries no generated field"}
@@ -270,44 +233,10 @@ def t_a_mixed_check_keeps_its_behaviour_result(a, b):
     assert P.form_diagnostics(config, note + "\n" + wrong) == (note, True)
     assert P.form_diagnostics(config, note + "\nFAILS: 1") == (note, False)
     assert P.form_diagnostics(config, note + "\nTraceback (most recent call last):\nValueError: bad") == (note, True)
-    assert P._repair_calibration(a, note) == [path]
-    assert json.loads(Path(a, path).read_text()) == {"brief": ["file.py"], "free_check": ["probe.py"]}
 
-
-def t_the_ledger_view_repair_reads_only_stale_or_missing_views(a, b):
-    out = ("FAIL  VIEW_STALE src/x/ledger/views/state.md:0 built from shards a (reducer 1), the ledger is now b "
-           "(reducer 2): modledger.py views --mod Graffiti\n"
-           "FAIL  VIEW_MISSING src/y/ledger/views/history.md:0 regenerate: modledger.py views --mod FlowWorks\n"
-           "FAIL  VIEW_EDITED src/z/ledger/views/state.md:0 the view was edited by hand; a view is printed from the "
-           "ledger, never written. Append the fact as an event, then: modledger.py views --mod Pyrelands\n")
-    assert P.stale_view_mods(out) == ["FlowWorks", "Graffiti"], P.stale_view_mods(out)
-    assert P.stale_view_mods("FAIL  STALE_TOKEN x:1 why\n") == []
-
-
-def t_the_nightly_alarm_files_with_a_verb_its_seat_may_use(a, b):
-    """The alarm is written as RUNNER, so its verb must be one the ledger lets RUNNER write (2026-12-02 3:46 AM PST:
-    `file` was refused, rc 2, and the red door reached nobody). Its parent is the ops alarm parent of the rules file."""
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
-    import model as LM
-    SP.write(a, "src/RimMandrake/Utils/ops_watch_rules.json", json.dumps({"alarm": {"parent": "FIXTURE_ALARM_PARENT"}}))
-    calls = []
-
-    class Done:
-        returncode, stdout, stderr = 0, "", ""
-
-    with patch.object(P.subprocess, "run", side_effect=lambda argv, **kw: calls.append((argv, kw)) or Done()):
-        P.nightly_red_alarm(a, "52319848d05b83f37ee1807858b823ad8a84dae7", ["selftest_x.py"], {})
-    assert len(calls) == 1, calls
-    argv, kw = calls[0]
-    verb = argv[2]
-    assert kw["env"]["RIMFLOW_SEAT"] == "RUNNER", kw["env"].get("RIMFLOW_SEAT")
-    assert verb in LM.RUNNER_VERBS, "RUNNER may not %r (it may %s)" % (verb, ", ".join(LM.RUNNER_VERBS))
-    assert verb != "spawn" or argv[argv.index("--from") + 1] == "FIXTURE_ALARM_PARENT", argv
-    assert "RIMMANDRAKE_FIX_NIGHTLY_DOOR_C52319848D05B" in argv, argv
 
 # These read no git history: each gets a plain folder, not SP.world()'s 6-git-call bare remote and two clones.
-NO_REPO = ("t_a_mixed_check_keeps_its_behaviour_result", "t_the_ledger_view_repair_reads_only_stale_or_missing_views",
-           "t_the_nightly_alarm_files_with_a_verb_its_seat_may_use", "t_pure_checks_build_no_git_world")
+NO_REPO = ("t_a_mixed_check_keeps_its_behaviour_result", "t_pure_checks_build_no_git_world")
 
 
 def fixture(t):
@@ -334,12 +263,11 @@ def t_pure_checks_build_no_git_world(a, b):
 
 
 def main():
-    tests = (t_form_advises, t_behaviour_refuses, t_a_failed_repair_advises, t_nightly_checks_all,
+    tests = (t_form_advises, t_behaviour_refuses, t_a_failed_repair_advises,
              t_retry_preserves_writers, t_persistent_conflict_preserves_both_writers,
              t_a_mixed_check_keeps_its_behaviour_result,
              t_generated_repair_follows_the_pushed_tree, t_new_form_does_not_make_an_old_behaviour_red_new,
-             t_the_ledger_view_repair_reads_only_stale_or_missing_views,
-             t_the_nightly_alarm_files_with_a_verb_its_seat_may_use, t_pure_checks_build_no_git_world)
+             t_pure_checks_build_no_git_world)
     ok = 0
     for t in tests:
         d, a, b = fixture(t)

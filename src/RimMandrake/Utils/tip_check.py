@@ -42,7 +42,6 @@ import fcntl
 import hashlib
 import json
 import os
-import shlex
 import subprocess
 import sys
 import time
@@ -315,7 +314,8 @@ def _append_record(root, line):
 
 # ---- tip_check_rescues_a_held_pointer_at_once -------------------------------------------------------------------
 
-RESCUE_UNIT = "rm-tip-rescue-"
+# budget: danger=a launcher that hangs holds the tip check; its reach is a "not started" line in the Conductor log; no record of its run
+RESCUE_LAUNCH_S = 1800
 RESCUE_DANGER = ("danger: the dispatcher and the runner clones run the pointer's code, so every repair that needs a "
                  "later commit (a mod's owed build, a settings change) waits until the pointer passes it")
 
@@ -335,42 +335,28 @@ def rescue(top, root, test, item, pointer, first, say=print):
     return start_rescue(top, root, test, item, pointer, first, say=say)
 
 
+def rescue_brief(test, pointer):
+    """-> the brief of the one run that repairs a red that holds the verified pointer."""
+    return ("The check %s is red on origin/main and holds the verified pointer at %s: the timers' programs run older code "
+            "until it is green. Run it (`python3 src/RimMandrake/Utils/run_selftests.py --only %s`), find the landing "
+            "that made it red, and repair the code or the check, test first. Land the repair with ./publish and close "
+            "the ticket with its sha." % (test, (pointer or "none")[:12], test))
+
+
 def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None, say=print):
-    """The fix run of a red that holds the pointer, with no wait for a lane pick: in one transient user unit launched
-    through control.launch_unit (family list_dispatch, reuse_name), the stop lifted and the ticket raised (first reading
-    of this red and pointer only), then the Workshop Pipeline's run-now on the ticket (every gate of the lane still
-    applies). Then one Conductor log line with the pointer's age and the danger it guards. -> what the start did (one
-    line)."""
-    rimflow = os.path.join(top, "src", "RimMandrake", "rimflow")
-    ld, cli = os.path.join(rimflow, "list_dispatch.py"), os.path.join(rimflow, "cli.py")
-    why = "tip check: the new red %s holds the verified pointer at %s" % (test, (pointer or "none")[:12])
-    steps = []
-    if first:
-        steps += [[sys.executable, ld, "clear", item, "--why", why],
-                  [sys.executable, cli, "raise", item, "--why", why, "--publish"]]
-    steps.append([sys.executable, os.path.join(rimflow, "list_dispatch.py"), "tick", "--apply", "--only", item])
-    script = "; ".join(shlex.join(s) for s in steps)
-    unit = RESCUE_UNIT + hashlib.sha1(item.encode()).hexdigest()[:8]
-    args = ["--user", "--collect", "--working-directory", top,
-            "-p", "MemoryMax=2G", "-E", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "-E", "PYTHONUNBUFFERED=1",
-            "-E", "RM_ROLE_UNIT=rm-list-dispatch.service", "-E", "RIMFLOW_SEAT=RUNNER",
-            "-E", "RM_FILING_PROGRAM=tip_check", "--", "/bin/sh", "-c", script]
-    rf = os.path.join(HERE, "..", "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import control as C
-    spec = {"family": "list_dispatch", "unit": unit, "item": item, "reuse_name": True}
+    """The one fix run of a red that holds the pointer: a detached run on the ticket, at the first reading of this red on
+    this pointer only. A later pass starts nothing: a run that left the red standing is the Conductor's to read, and a
+    start each pass would launch runs without end. Then one Conductor log line with the pointer's age and the danger it
+    guards. -> what the start did (one line), or None."""
+    if not first:
+        return None
+    argv = [sys.executable, os.path.join(top, "src", "RimMandrake", "rimflow", "detached_helper.py"), "launch", "--seat",
+            "BENCH", "--item", item, "--by-program", "tip_check", "--model", "opus", "--budget-usd", "0", "--brief",
+            rescue_brief(test, pointer)]
     try:
-        r = C.launch_unit(args, spec, runner=run, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
-        if getattr(r, "refused", False):
-            why_ref = getattr(r, "why", None) or ((r.stderr or r.stdout or "").strip().splitlines() or ["refused"])[-1]
-            did = "not started: refused by control: %s" % str(why_ref)[:200]   # cut-ok: one line
-        elif r.returncode == 0:
-            did = "started %s (%s)" % (unit, "stop lifted, raised, run-now" if first else "run-now")
-        else:
-            did = "not started: systemd-run exited %d: %s" % (r.returncode,
-                                                              ((r.stderr or r.stdout or "").strip().splitlines()
-                                                               or ["no output"])[-1][:200])   # cut-ok: one line
+        r = (run or subprocess.run)(argv, cwd=top, capture_output=True, text=True, timeout=RESCUE_LAUNCH_S)
+        last = ((r.stdout or r.stderr or "").strip().splitlines() or ["no output"])[-1]
+        did = ("started: %s" if r.returncode == 0 else "not started (exit %d): %%s" % r.returncode) % last[:300]   # cut-ok: one line
     except (OSError, subprocess.SubprocessError) as e:
         did = "not started: %s" % e
     doc, _why = VP.read(root)
@@ -389,7 +375,7 @@ def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None,
 
 
 def _rescue_held(top, root, state, newest, say, rescue_fn, tip=None):
-    """Every new red that holds the pointer starts (or starts again) its fix run; an entry ends when its check is no
+    """Every new red that holds the pointer starts its one fix run; an entry ends when its check is no
     longer alarmed, is red on main, or the pointer reached the tip. A red measured on a stale pinned tip that strictly
     predates the ticket's closing fix commit starts no rescue."""
     pointer = VP.sha(root)
@@ -494,23 +480,21 @@ def _range_selected(tree, changed, base, tip, state, rec, root, *, extra=(), kee
     for what, listed in (("tree check", (cfg or {}).get("checks") or []),
                          ("pipeline check", (pcfg or {}).get("tests") or [])):
         for c in listed:
-            if c["test"] in always and not (what == "tree check" and c.get("nightly_only")):
+            if c["test"] in always:
                 rows.setdefault(c["test"], (what, c))
     selected = len(rows)
-    to_nightly = []
+    unearned = []
     if TB.setting(root)[0]:
-        kept, _why, to_nightly = TB.landing_selection(
+        kept, _why, unearned = TB.landing_selection(
             rows, rec, changed, always | set(keep) | set(state.get("new_reds") or {})
             | set(state.get("deadline_cut") or ()))
         rows = {t: rows[t] for t in kept}
-        if to_nightly:
-            werr = TB.note_landing_left(to_nightly, base, tip, root)
-            say("tip_check: %d of %d selected check(s) earn a place at this landing (ever red or cheap); %d go to "
-                "the nightly%s" % (len(rows), selected, len(to_nightly),
-                                   "" if not werr else " (the day's list was not written: %s)" % werr))
+        if unearned:
+            say("tip_check: %d of %d selected check(s) earn a place at this landing (ever red or cheap); %d not run"
+                % (len(rows), selected, len(unearned)))
     if reading is not None:
         reading["read_rule_selected"] = selected
-        reading["to_nightly"] = sorted(to_nightly)
+        reading["unearned"] = sorted(unearned)
     return rows, cfg, pcfg
 
 
@@ -955,7 +939,7 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
                len(reading["ran"]), len(reading["green"]), len(reading["red_on_main"]), len(reading["new_reds"]),
                len(reading.get("ejected") or {}), len(reading["unmeasured"]), reading["left"], "MOVED" if reading["moved"] else "stays",
                "; COULD NOT LOOK: %s" % reading["could_not_look"] if reading["could_not_look"] else "",
-               "; read rule %d, %d to the nightly" % (reading["read_rule_selected"], len(reading["to_nightly"]))
+               "; read rule %d, %d not run" % (reading["read_rule_selected"], len(reading["unearned"]))
                if reading.get("read_rule_selected") is not None else "",
                reading["seconds"]))
         return reading

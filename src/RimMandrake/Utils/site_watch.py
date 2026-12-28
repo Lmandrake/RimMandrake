@@ -23,7 +23,7 @@ How it closes the hole:
     downed included; a manhunter; a hostile lord; a fire; a downed or mental colonist; a game condition other than the
     calm's forced weather), each with its map and cell, minus what the scene's contract declares.
   * GATE. `gate(outcome, judgement, ...)` turns a would-be pass or fail into SITE (a breach) or into could-not-look (no
-    complete reading). It never spends a trial. scene_judge, judge_beside and walk_look call it.
+    complete reading). It never spends a trial. scene_judge and walk_stage call it.
 
 The storyteller and the incident queue are part of the reading: a storyteller that is not held (on) and a queued incident
 are breaches too (kinds `storyteller` and `incident`), because either one can put an interferer on the map between two
@@ -313,6 +313,14 @@ def excused(row, declared):
             continue
         return d
     return None
+
+
+# What a walk's site may hold (judge's `declared`): walk_stage takes every capture paused and refuses a tick that moved,
+# so no incident can fire between the reading and the pictures. Every other interferer is a breach.
+WALK_DECLARED = (
+    {"kind": "storyteller", "why": "the user's walk save plays with its storyteller; the captures are taken paused"},
+    {"kind": "incident", "why": "the user's walk save keeps its queue; the captures are taken paused, tick unmoved"},
+)
 
 
 def judge(readings, declared=()):

@@ -477,7 +477,6 @@ def check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12():
     """walk_look_arrival_1 (2026-12-16): Ignition's walk_stage.json still pointed at the Dec 12 multi-map save
     (map 0 had 17 hostiles/lords/threats) and declared neither its intentional walk fires nor RM_SmokySky."""
     import site_watch as SW
-    import walk_look as WL
     cfg = WS.load_config("Ignition")
     check("ignition_walk_save_bumped_past_dec12_dirty_save",
           cfg.get("save") not in (
@@ -507,15 +506,15 @@ def check_walk_stage_declares_fires_and_smoky_sky_and_rebuilds_past_dec12():
              "conditions": [{"def": "RM_SmokySky", "forcedWeather": False}]},
         ],
     }
-    res = WL.site_check({"stations": [], "site": reading, "declared": list(WL.WALK_DECLARED) + list(decl)})
+    res = SW.judge([reading], list(SW.WALK_DECLARED) + list(decl))
     check("ignition_clean_walk_reading_is_quiet_with_declared",
           res["state"] == SW.QUIET and not res["breaches"],
           repr(res))
     bad_wc = dict(reading, maps=[reading["maps"][0], dict(reading["maps"][1], conditions=[
         {"def": "RM_SmokySky", "forcedWeather": False}, {"def": "WeatherController", "forcedWeather": False}])])
-    res_wc = WL.site_check({"stations": [], "site": bad_wc, "declared": list(WL.WALK_DECLARED) + list(decl)})
+    res_wc = SW.judge([bad_wc], list(SW.WALK_DECLARED) + list(decl))
     check("ignition_walk_still_breaches_on_weather_controller",
-          res_wc["state"] == SW.BREACH and any("WeatherController" in b for b in res_wc["breaches"]),
+          res_wc["state"] == SW.BREACH and any("WeatherController" in str(b) for b in res_wc["breaches"]),
           repr(res_wc))
 
 

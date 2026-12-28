@@ -1,8 +1,7 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_list_shape.py",
   "inputs": [
-    "design/specs/2026-11-23-list-shape/boundary.md",
-    "src/RimMandrake/rimflow/roles/list_shape.md"
+    "design/specs/2026-11-23-list-shape/boundary.md"
   ],
   "seconds": 3
 }

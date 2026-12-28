@@ -1,7 +1,7 @@
 """Acquire untouched genuine base-composition saves; never strips save history.
 
 Offline scan and preparation plans contact no game. The transport functions are
-called only after the landed live gate, under the named game's actual lease.
+called only under the named game's actual lease.
 """
 from pathlib import Path
 import argparse,hashlib,json,os,re,xml.etree.ElementTree as ET
@@ -155,9 +155,8 @@ def scan(folders):
 
 def preparation_plan(game,output):
     need(game in ('ArchBig','ArchSmall','Steve1','Steve2'),'name the actual free game')
-    return dict(schema=1,state='PREPARATION',game=game,gate='python3 src/RimMandrake/rimflow/report_cards.py live-gate LeaningScrub',
-                base_composition=sorted(BASE),composition_note='Core+all fiveDLC; harness/UI instrumentation only; no LS/Biomes/gameplay packages',
-                steps=['Take the free named game, honor OWNER holds and pipe off, and read the OPEN live gate before preparation.',
+    return dict(schema=1,state='PREPARATION',game=game,base_composition=sorted(BASE),composition_note='Core+all fiveDLC; harness/UI instrumentation only; no LS/Biomes/gameplay packages',
+                steps=['Take the free named game, honor OWNER holds and pipe off before preparation.',
                        'FAST PATH for an existing genuine base source: inspect its untouched XML/classes/fields/original identities and SHA offline; copy the exact unchanged bytes under a new disposable name into the actual game Saves folder. No base-tier swap or new base-world creation is needed.',
                        'Use the authorized main small tier and normal deployment/restart rules, then open that installed disposable source. Observe the real native load, source identities/defaults and complete living log before staging the range. The original base source bytes remain unchanged.',
                        'If a scene session already has a disposable map, install_source(session,record,name) additionally proves native/local host agreement. A preparation driver starting at menu can install verified unchanged bytes through the actual registered game_paths Saves path before Scene.open(name); it must preserve the original source SHA and provenance.',
@@ -194,15 +193,6 @@ def _identities(session):
     return dict(map=_call(session,'jawa/map_info'),game=_call(session,'rimworld/get_game_info'),digest=R._digest(bridge))
 
 
-def _gate():
-    import sys
-    root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root/'src/RimMandrake/rimflow'))
-    import report_cards
-    # makes_save: this preparation is a step of the rehearsal that makes the standing save (range_live.py passes the same)
-    gate=report_cards.live_gate(str(root),'LeaningScrub',makes_save=True);need(gate['state']=='OPEN','live gate closed before prior-save preparation: '+str(gate.get('why')))
-    return gate
-
-
 def _host(session,native,path):
     import uuid
     marker=path.parent/('prior_source_host_'+uuid.uuid4().hex+'.probe');token=uuid.uuid4().hex
@@ -215,7 +205,6 @@ def _host(session,native,path):
 
 
 def prepare(session,name,output):
-    gate=_gate()
     loaded=_call(session,'jawa/running_mods',details=True,loadedOf='ours');mods={str(x).lower() for x in loaded['packageIds']}
     need(OFFICIAL<=mods and mods<=BASE,'actual loaded composition is not base-only before LS')
     from loaded_payload_range import Port
@@ -232,7 +221,7 @@ def prepare(session,name,output):
 
 def install_source(session,record,name):
     """Gated byte-copy into the actual named game's Saves; no game load."""
-    _gate();native,path=_native_file(session,name);_host(session,native,path)
+    native,path=_native_file(session,name);_host(session,native,path)
     candidates=[record['path']]
     if record.get('origin',{}).get('path'):candidates.append(record['origin']['path'])
     originals=[Path(p) for p in candidates if Path(p).is_file() and digest(p)==record['sha256']]
@@ -253,7 +242,6 @@ def reload_source(session,name):
 
 
 def add_to_loaded_small(session,record,output):
-    gate=_gate()
     source=inspect_source(record['path']);need(source['loadable'] and source['sha256']==record['sha256'],'original genuine source bytes changed before LS load')
     loaded=_call(session,'jawa/running_mods',details=True,loadedOf='ours');mods={str(x).lower() for x in loaded['packageIds']}
     need(OFFICIAL<=mods and ('mandrake.rm.biomes' in mods or 'mandrake.rm.leaningscrub' in mods),'actual LS main small tier not loaded')
