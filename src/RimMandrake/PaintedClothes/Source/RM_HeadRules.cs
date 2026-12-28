@@ -36,6 +36,10 @@ namespace RimMandrake.PaintedClothes
             public float Lift(float up, bool fromBehind) => any && strange && !closed && !overFace && !fromBehind ? up : 0f;
         }
 
+        // How much wider than its picture a body is drawn. painted: the factor of the painted bodies of the mod Faces. asked: what the head asks of a lean body under
+        // it. youngPicture: the mod Faces painted this body for somebody under 18, clothes and all. The greater one counts, never both.
+        public static float BodyWidth(float painted, float asked, bool lean, bool youngPicture) => lean && !youngPicture && asked > painted ? asked : painted;
+
         // covers: the garment lies over the crown, the eyes or the whole head. airtight: it keeps a person alive in a vacuum, so it goes on every head.
         public static bool Fits(bool noHats, bool noMasks, bool closed, bool overMouth, bool covers, bool airtight) =>
             closed || !(noMasks && overMouth) && !(noHats && covers && !airtight);

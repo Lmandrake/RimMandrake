@@ -31,6 +31,7 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 - A head on which no hat can sit well refuses it (switch `A hat needs a head that it can sit on`): `noHats` takes only helmets that shut the whole head in, collars, and what keeps
   a person alive in a vacuum; `noMasks` refuses a garment with the extension `OverTheMouth`. The menu of a right click gives the reason.
 - The width of the woman and of the thin person is a factor at the time of drawing (`Figure`: about a third), not a change of a picture; a garment cut for the game's own woman gets a part of it.
+  A head type can ask the same for a lean body under a great head (`bodyFront`, `bodySide` of `HeadShape`): the Rakatan does, because his neck was a stalk under his cone.
   Each of these rules has a switch in the Mod Settings.
 - How the pictures are made: `../Utils/clothes/README.md`.
 

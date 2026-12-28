@@ -19,6 +19,7 @@ namespace RimMandrake.PaintedClothes
         public bool noMasks;                                        // a snout, a trunk, tusks: no mask over the mouth fits
         public bool noHats;                                         // no hat sits on it: only a helmet that shuts the whole head in
         public float up;                                            // cells: a hat that nobody painted for high eyes goes up by so much
+        public float bodyFront = 1f, bodySide = 1f;                 // the lean body under this head is drawn so much wider, with all that hangs on it: a great head on a thin neck
         public List<ThingDef> madeForIt = new List<ThingDef>();     // painted for this very head: stays where it is
     }
 

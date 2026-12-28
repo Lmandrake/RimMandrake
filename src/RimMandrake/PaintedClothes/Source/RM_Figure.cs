@@ -15,12 +15,13 @@ namespace RimMandrake.PaintedClothes
     // The rules of the figure, for every garment of every mod. They hang on the game's own render tree as sub-workers.
     //   * The painted woman and the painted thin person of the mod Faces are far slimmer than the game's under a head of the same size, and in clothes
     //     they looked like a post. Their body is drawn wider, and with it all that hangs on it: clothes, belts, packs, wounds.
+    //   * A head type whose head is too great for a lean body asks for the same with HeadShape.bodyFront and bodySide.
     //   * Under a ClosedHelmet the head and the parts that genes put on it are left out.
     // The drawing asks from worker threads: only plain values are read here.
     public static class Figure
     {
         public const float WomanFront = 1.32f, WomanSide = 1.32f, ThinFront = 1.38f, ThinSide = 1.3f;
-        private const string Bodies = "RM_Faces/Bodies/";
+        private const string Bodies = "RM_Faces/Bodies/", Young = Bodies + "Kid/";
         private static readonly ConcurrentDictionary<string, int> shape = new ConcurrentDictionary<string, int>();     // body picture -> 0 stays, 1 woman, 2 thin
         private static readonly ConcurrentDictionary<string, bool> gameWide = new ConcurrentDictionary<string, bool>();  // garment picture -> cut for the game's woman
         private static readonly FieldInfo made = AccessTools.Field(typeof(PawnRenderNodeProperties), "subWorkersInt");
@@ -73,6 +74,16 @@ namespace RimMandrake.PaintedClothes
             return s == 1 ? (side ? WomanSide : WomanFront) : s == 2 ? (side ? ThinSide : ThinFront) : 1f;
         }
 
+        // The same with what the head of this person asks for.
+        public static float Width(PawnRenderNode body, PawnDrawParms parms)
+        {
+            float painted = Width(body, parms.facing);
+            HeadShape head = PaintedClothesSettings.fuller ? Heads.Shape(parms.pawn) : null;
+            if (head == null) return painted;
+            return HeadRules.BodyWidth(painted, parms.facing.IsHorizontal ? head.bodySide : head.bodyFront, parms.pawn.story.bodyType == BodyTypeDefOf.Thin,
+                body.PrimaryGraphic?.path?.StartsWith(Young) == true);
+        }
+
         // A garment cut for the game's own woman is nearly wide enough already: on the wider body it needs this much, or her sides show beside it.
         public const float CutForHerFront = 1.22f, CutForHerSide = 1.12f;
 
@@ -98,7 +109,7 @@ namespace RimMandrake.PaintedClothes
 
     public class WiderBody : PawnRenderSubWorker
     {
-        public override void TransformScale(PawnRenderNode node, PawnDrawParms parms, ref Vector3 scale) => scale.x *= Figure.Width(node, parms.facing);
+        public override void TransformScale(PawnRenderNode node, PawnDrawParms parms, ref Vector3 scale) => scale.x *= Figure.Width(node, parms);
     }
 
     public class HigherHat : PawnRenderSubWorker

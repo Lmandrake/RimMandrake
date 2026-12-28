@@ -62,7 +62,7 @@ namespace RimMandrake.PaintedClothes
             bool fuller = PaintedClothesSettings.fuller, closed = PaintedClothesSettings.closedHelmets;
             l.CheckboxLabeled("Fuller women and thin people", ref PaintedClothesSettings.fuller,
                 "The painted women and thin people of the mod Faces are drawn a little wider, together with everything they wear, so that the body "
-                + "carries its head. Off = as slim as they were painted. Without the mod Faces nothing changes. Takes effect at once.");
+                + "carries its head. So is the lean body of a people with a great head, the Rakatan. Off = as slim as they were painted. Takes effect at once.");
             l.CheckboxLabeled("A closed helmet hides the head", ref PaintedClothesSettings.closedHelmets,
                 "Ears, snouts and long skulls do not come through the shell of a helmet that shuts the whole head in. Off = the head is drawn "
                 + "under it. Only for helmets that say they are closed. Takes effect at once.");

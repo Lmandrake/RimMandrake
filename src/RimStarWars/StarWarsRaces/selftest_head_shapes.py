@@ -84,6 +84,19 @@ class Shapes(unittest.TestCase):
         for n in [n for n in said if "Gamorrean" in n]: self.assertIn("highBrows", said[n]); self.assertNotIn("manlikeChin", said[n])
         for n, marks in said.items(): self.assertFalse({"manlikeChin", "noMasks"} <= marks, n)
 
+    def test_the_rakatan_neck_carries_his_head(self):
+        """The visible neck of the lean body is 30 of 512 wide from the side under a jaw of 100. Drawn as wide as the painted thin person of the mod Faces it carries the head. Only he asks for it."""
+        asks = {n: (float(li.findtext("bodyFront", "1")), float(li.findtext("bodySide", "1"))) for x, li in groups() for n in heads() if takes(x, n)}
+        self.assertEqual({n for n, w in asks.items() if w != (1, 1)}, {"RSW_Rakatan"})
+        for w in asks["RSW_Rakatan"]: self.assertTrue(1.25 <= w <= 1.4, w)
+
+    def test_the_neck_lies_in_the_shade_of_the_jaw(self):
+        """The skin of the lean body was a third brighter than the jaw above it, so the neck of a Rakatan looked like another colour. The neck shows at 238 to 252 of the body."""
+        bright = lambda path, rows: (lambda a: a[rows][..., 0][a[rows][..., 1] > 250].mean())(np.asarray(Image.open(HERE / "Textures/RimMandrakeSW" / f"{path}.png").convert("LA")).astype(float))
+        for v in VIEWS[:2]:
+            jaw, neck = bright(f"OR/Things/Pawn/Humanlike/Heads/Rakatan/Normal_{v}", slice(330, 356)), bright(f"SWX/Pawn/BodyType/Gaunt_{v}", slice(238, 253))
+            self.assertTrue(.8 <= neck / jaw <= 1.12, f"{v}: neck {neck:.0f}, jaw {jaw:.0f}")
+
 
 class Hats(unittest.TestCase):
     """The mouth of a head lies at 300 to 350, its chin at 358; the middle of the face is x 210 to 302 from the front, from x 262 on from the side."""

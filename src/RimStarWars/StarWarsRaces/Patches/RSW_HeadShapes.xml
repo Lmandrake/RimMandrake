@@ -6,15 +6,30 @@
          highBrows     the eyes lie right under the crown: the picture of a hat that stands highest.
          manlikeChin   a strap or a chin bar has its place under this chin. Every other head wears the helmet without it.
          noMasks       a snout, a trunk, tusks or tentacles where a man has his mouth: no mask over the mouth fits.
-         noHats        no hat sits here at all: a tall cone, or eyes on top of the skull. Only a helmet that shuts the whole head in. -->
+         noHats        no hat sits here at all: a tall cone, or eyes on top of the skull. Only a helmet that shuts the whole head in.
+         bodyFront, bodySide   the lean body under this head is drawn so much wider. -->
 
   <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/HeadTypeDef[defName="RSW_Rakatan" or contains(defName,"Gungan")]</xpath>
+    <xpath>Defs/HeadTypeDef[contains(defName,"Gungan")]</xpath>
     <value>
       <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
         <highEyes>true</highEyes>
         <noMasks>true</noMasks>
         <noHats>true</noHats>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- His lean body is drawn wider, with his clothes: its neck was a stalk under the great cone. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[defName="RSW_Rakatan"]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+        <noMasks>true</noMasks>
+        <noHats>true</noHats>
+        <bodyFront>1.35</bodyFront>
+        <bodySide>1.3</bodySide>
       </li>
     </value>
   </Operation>

@@ -184,6 +184,15 @@ def gaunt():
         yield "StarWarsRaces", f"{GAUNT}_{v}", Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
 
 
+def under_chin():
+    """The neck of the gaunt body lies in the shade of the jaw above it. It was as bright as the chest, and under a head painted with its own shade it looked like another skin."""
+    for v in ("south", "east"):
+        a = np.asarray(get("StarWarsRaces", f"{GAUNT}_{v}")).astype(np.float32).copy(); neck = a[238:253][a[238:253, :, 3] > 250][:, 0].mean()
+        if neck < 200: continue                                                                    # done before
+        a[..., :3] *= (1 - (1 - 182 / neck) * np.clip((295 - np.arange(S)) / 42, 0, 1))[:, None, None]
+        yield "StarWarsRaces", f"{GAUNT}_{v}", Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
+
+
 def pack():
     """From the front the pack shows its own tanks at both sides of the wearer, in his shade, and is no wider than the back view."""
     p = "SWApparel/Accessories/backpacks/backpack_scorch"; a = np.asarray(get("Armoury", f"{p}_north").transpose(Image.FLIP_LEFT_RIGHT)).astype(np.float32).copy()
@@ -314,7 +323,7 @@ def weapons():
         o = Image.new("RGBA", (S, S)); o.alpha_composite(new, ((b[0] + b[2] - new.width) // 2, max(0, (b[1] + b[3] - new.height) // 2))); yield "Armoury", path, o
 
 
-ALL = (hats, cloaks, straps, gaunt, pack, ground, armholes, belly, snug, weapons)
+ALL = (hats, cloaks, straps, gaunt, under_chin, pack, ground, armholes, belly, snug, weapons)
 
 
 def pictures(only=()):

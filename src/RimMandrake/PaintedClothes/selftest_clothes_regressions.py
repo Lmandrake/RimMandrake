@@ -79,6 +79,14 @@ static class Test
         Is(HeadRules.Fits(false, true,   false, true,     true,  false), false, "a mask on a snout");
         Is(HeadRules.Fits(false, true,   false, false,    true,  false), true,  "a cap over a snout");
         Is(HeadRules.Fits(false, false,  false, true,     true,  false), true,  "a mask on a man");
+
+        //                       painted asked lean  youngPicture
+        Is(HeadRules.BodyWidth(1f,    1.35f, true,  false), 1.35f, "a lean body under a great head");
+        Is(HeadRules.BodyWidth(1f,    1f,    true,  false), 1f,    "a body whose head asks nothing");
+        Is(HeadRules.BodyWidth(1.38f, 1f,    true,  false), 1.38f, "the painted thin body of the mod Faces");
+        Is(HeadRules.BodyWidth(1.38f, 1.35f, true,  false), 1.38f, "two reasons never add up");
+        Is(HeadRules.BodyWidth(1f,    1.35f, false, false), 1f,    "a child, and a body that is broad already");
+        Is(HeadRules.BodyWidth(1f,    1.35f, true,  true),  1f,    "a youth in the clothes that the mod Faces painted");
     }
 }
 """, "RM_HeadRules.cs")
