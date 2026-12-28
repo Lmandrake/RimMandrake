@@ -127,8 +127,11 @@ check("Postfix's first statement is the early-return guard", gm is not None)
 cond = gm.group("cond") if gm else ""
 check("guard is exactly `!Owned || Time.realtimeSinceStartup < LeaseUntil`",
       re.sub(r"\s+", " ", cond).strip() == "!Owned || Time.realtimeSinceStartup < LeaseUntil", cond)
-off = post_code.find("__instance.Active = false")
-check("guard precedes the switch-off", gm is not None and off > 0 and gm.end() < off)
+# An extra return after the guard can leave the HUD hidden after expiry.
+expiry_path = post_code[gm.end():] if gm else ""
+check("expiry falls through to the HUD switch-off",
+      re.match(r"\s*Owned\s*=\s*false\s*;\s*LeaseUntil\s*=\s*0f\s*;\s*"
+               r"__instance\.Active\s*=\s*false\s*;", expiry_path) is not None)
 am = re.search(r"if\s*\(\s*Owned\s*\)\s*LeaseUntil\s*=\s*(?P<rhs>[^;]+);", take_code)
 check("Take extends LeaseUntil under `if (Owned)`", am is not None)
 rhs = am.group("rhs") if am else ""
