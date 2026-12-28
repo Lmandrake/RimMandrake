@@ -231,6 +231,19 @@ static class Test
             apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "painted" }
         };
         DefDatabase<ThingDef>.AllDefsListForReading.Add(hat);
+        var fittedHat = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "unknown" }
+        };
+        var head = new HeadTypeDef
+        {
+            modExtensions = new List<DefModExtension>
+            {
+                new HeadShape { up = .2f, madeForIt = new List<ThingDef> { fittedHat } }
+            }
+        };
+        DefDatabase<ThingDef>.AllDefsListForReading.Add(fittedHat);
+        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(head);
         Heads.Install();
         var pawn = new Pawn();
         var draw = new PawnDrawParms(pawn, Rot4.South);
@@ -239,6 +252,14 @@ static class Test
         pawn.apparel.WornApparel.Add(new Apparel { def = hat });
         if (RM_Faces.RM_HatSubWorker.RunFit(draw) || RM_Faces.RM_HatSubWorker.Calls != 1)
             throw new Exception("Faces ran its hat worker on a painted hat");
+
+        pawn.story = new Story { headType = head };
+        pawn.apparel.WornApparel.Clear();
+        pawn.apparel.WornApparel.Add(new Apparel { def = fittedHat });
+        if (Heads.HatUp(draw) != 0f)
+            throw new Exception("Painted Clothes lifted a hat made for this head");
+        if (RM_Faces.RM_HatSubWorker.RunFit(draw) || RM_Faces.RM_HatSubWorker.Calls != 1)
+            throw new Exception("Faces ran its hat worker on a hat made for this head");
     }
 }
 """, "RM_Heads.cs", "RM_HeadRules.cs")

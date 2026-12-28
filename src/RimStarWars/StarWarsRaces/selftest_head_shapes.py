@@ -105,8 +105,10 @@ class Hats(unittest.TestCase):
         for name in STRAPPED:
             for where in CHINLESS:
                 front, side = (hat(where, name, v) for v in VIEWS[:2])
-                if front is None: continue
-                self.assertEqual(front[300:, 210:302].sum(), 0, f"{where}{name}: over the mouth"); self.assertEqual(side[300:, 268:].sum(), 0, f"{where}{name}: over the mouth from the side")
+                if front is not None:
+                    self.assertEqual(front[300:, 210:302].sum(), 0, f"{where}{name}: over the mouth")
+                if side is not None:
+                    self.assertEqual(side[300:, 268:].sum(), 0, f"{where}{name}: over the mouth from the side")
 
     def test_the_strap_lies_under_the_chin_and_not_over_the_mouth(self):
         for where in CHINS:
