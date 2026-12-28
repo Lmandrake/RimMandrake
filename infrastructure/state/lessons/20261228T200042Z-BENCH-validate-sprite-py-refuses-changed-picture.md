@@ -1,0 +1,1 @@
+validate_sprite.py refuses a changed picture (an art job with a reference) for a drift of a few pixels, so such a job in the art queue's failed folder can hold a usable picture in _artsrc. Look at the picture before you ask for it again; builder_wishes.py puts the drift back and judges it.

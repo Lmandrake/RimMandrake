@@ -1,0 +1,1 @@
+A picture delivered to a HanSolo run's inbox is not a picture in the mod: most pictures delivered on 2026-12-25 and 2026-12-26 were not installed in any mod folder two days later. Before you order art, run python3 ~/hansolo/concepts/ArtDemand/census.py and read CENSUS.md for what is drawn and waits.
