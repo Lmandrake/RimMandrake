@@ -442,6 +442,9 @@
         </li>
       </options>
     </colorGenerator>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.OverTheMouth" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="guy762_HeadbandBase">
@@ -779,6 +782,9 @@
         </li>
       </options>
     </colorGenerator>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.OverTheMouth" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="KotORArmorModdable_hard">

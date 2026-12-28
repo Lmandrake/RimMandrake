@@ -1,0 +1,40 @@
+using System.Collections.Generic;
+
+namespace RimMandrake.PaintedClothes
+{
+    // The rules of RM_Heads.cs in plain values, without the game, so that a test can run them (selftest_clothes_regressions.py).
+    public static class HeadRules
+    {
+        public const string Chins = "OnManChins/", Low = "OnPaintedBodies/", High = "OnHighBrows/";
+        public static readonly string[] AllSets = { Chins + High, Chins + Low, Chins, High, Low };
+
+        // The sets of pictures that fit a head, the best first. A head without the chin of a man never gets a strap or a chin bar.
+        public static IEnumerable<string> Sets(bool manlikeChin, bool highEyes, bool highBrows)
+        {
+            foreach (string set in AllSets)
+                if ((manlikeChin || !set.StartsWith(Chins)) && (highBrows || !set.EndsWith(High)) && (highEyes || !set.EndsWith(Low))) yield return set;
+        }
+
+        // What a person has on the head, garment by garment.
+        public struct Worn
+        {
+            private bool any, closed, overFace, strange;
+
+            // closed: shuts the whole head in. overFace: covers the eyes or the whole head. painted: its picture was made for heads like this one.
+            public void Add(bool closed, bool overFace, bool painted)
+            {
+                any = true; this.closed |= closed; this.overFace |= overFace; strange |= !painted;
+            }
+
+            // Every hat lies where it was painted, so nothing may move it.
+            public bool LiesAsPainted => any && !closed && !strange;
+
+            // A hat that nobody painted for this head goes up so that the eyes show. From behind there are no eyes to clear, and a lifted hat shows the bare skull.
+            public float Lift(float up, bool fromBehind) => any && strange && !closed && !overFace && !fromBehind ? up : 0f;
+        }
+
+        // covers: the garment lies over the crown, the eyes or the whole head. airtight: it keeps a person alive in a vacuum, so it goes on every head.
+        public static bool Fits(bool noHats, bool noMasks, bool closed, bool overMouth, bool covers, bool airtight) =>
+            closed || !(noMasks && overMouth) && !(noHats && covers && !airtight);
+    }
+}

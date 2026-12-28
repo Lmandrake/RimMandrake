@@ -86,7 +86,11 @@
    "facing_height_tol": 0.17
   },
   "Rakatan": {
+   "_why": "BENCH 2026-12-28, the owner's cone head: the cone leans back past the crown and the eyes stand out on stalks.",
    "height_ratio_min": 0.77,
+   "height_ratio_max": 1.38,
+   "width_ratio_max": 1.41,
+   "center_x_tol": 0.075,
    "top_overhang_max": 0.49,
    "facing_height_tol": 0.27,
    "north_width_tol": 0.25,

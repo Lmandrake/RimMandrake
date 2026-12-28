@@ -41,73 +41,44 @@ def run_csharp(program, *sources):
 
 
 class ClothesRegressions(unittest.TestCase):
-    def test_hat_lift_leaves_closed_helmets_and_back_views_in_place(self):
-        code = (selftest.HERE / "Source/RM_Figure.cs").read_text()
-
-        def section(start, end):
-            return start + code.split(start, 1)[1].split(end, 1)[0]
-
-        figure = "".join((
-            section("public class ClosedHelmet", "    // The rules of the figure"),
-            "static class Figure {",
-            section("private static readonly Dictionary<HeadTypeDef", "            MethodInfo garment"),
-            "}",
-            section("public static float HatUp", "        public static bool HeadShutIn"),
-            "}",
-        ))
+    def test_the_rules_of_heads_and_hats(self):
+        """A strap only under the chin of a man; a painted hat is never moved; a hat that no head can wear is refused."""
         run = run_csharp("""
 using System;
-using System.Collections.Generic;
-
-public class DefModExtension { }
-class HeadTypeDef
-{
-    public HatsSitHigher Rule;
-    public T GetModExtension<T>() where T : DefModExtension => Rule as T;
-}
-public class ThingDef
-{
-    public ApparelProperties apparel = new();
-    public ClosedHelmet Extension;
-    public bool HasModExtension<T>() where T : DefModExtension => Extension is T;
-}
-public class ApparelProperties { public List<int> bodyPartGroups = new(); }
-static class BodyPartGroupDefOf { public const int FullHead = 1, Eyes = 2, UpperHead = 3; }
-static class DefDatabase<T> { public static List<T> AllDefsListForReading = new(); }
-enum Rot4 { South, North }
-class Story { public HeadTypeDef headType; }
-class Apparel { public ThingDef def; }
-class ApparelTracker { public List<Apparel> WornApparel = new(); }
-class Pawn { public Story story = new(); public ApparelTracker apparel = new(); }
-class PawnDrawParms { public Pawn pawn = new(); public Rot4 facing; }
+using System.Linq;
+using RimMandrake.PaintedClothes;
 
 static class Test
 {
+    static void Is(object got, object want, string what) { if (!got.Equals(want)) throw new Exception(what + ": " + got + ", not " + want); }
+    static HeadRules.Worn On(params (bool closed, bool overFace, bool painted)[] hats) { var w = new HeadRules.Worn(); foreach (var h in hats) w.Add(h.closed, h.overFace, h.painted); return w; }
+
     static void Main()
     {
-        var parms = new PawnDrawParms();
-        var head = new HeadTypeDef { Rule = new HatsSitHigher { up = .2f } };
-        var hat = new ThingDef();
-        var helmet = new ThingDef { Extension = new ClosedHelmet() };
-        foreach (var def in new[] { hat, helmet })
-        {
-            def.apparel.bodyPartGroups.Add(BodyPartGroupDefOf.UpperHead);
-            DefDatabase<ThingDef>.AllDefsListForReading.Add(def);
-        }
-        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(head);
-        parms.pawn.story.headType = head;
-        var worn = new Apparel { def = hat };
-        parms.pawn.apparel.WornApparel.Add(worn);
-        Figure.Install();
-        if (Figure.HatUp(parms) != .2f) throw new Exception("The open hat should rise from the front");
-        parms.facing = Rot4.North;
-        if (Figure.HatUp(parms) != 0) throw new Exception("The open hat should stay from behind");
-        parms.facing = Rot4.South;
-        worn.def = helmet;
-        if (Figure.HatUp(parms) != 0) throw new Exception("The closed UpperHead helmet should stay");
+        string Sets(bool chin, bool eyes, bool brows) => string.Join(" ", HeadRules.Sets(chin, eyes, brows));
+        Is(Sets(false, true, true), "OnHighBrows/ OnPaintedBodies/", "a Gamorrean");
+        Is(Sets(true, true, false), "OnManChins/OnPaintedBodies/ OnManChins/ OnPaintedBodies/", "a painted man");
+        Is(Sets(true, false, false), "OnManChins/", "a man as the game draws him");
+        Is(Sets(false, false, false), "", "a head of unknown shape");
+
+        var painted = (false, false, true); var drawn = (false, false, false); var helmet = (true, true, true); var goggles = (false, true, false);
+        Is(On(painted).LiesAsPainted, true, "a painted hat lies"); Is(On(painted).Lift(.2f, false), 0f, "nobody lifts a painted hat");
+        Is(On(drawn).LiesAsPainted, false, "a drawn hat may be moved"); Is(On(drawn).Lift(.2f, false), .2f, "a drawn hat clears the eyes");
+        Is(On(drawn).Lift(.2f, true), 0f, "from behind it stays"); Is(On(painted, drawn).LiesAsPainted, false, "two hats, one drawn");
+        Is(On(helmet).Lift(.2f, false), 0f, "a closed helmet stays"); Is(On(helmet).LiesAsPainted, false, "a closed helmet is left to the mod Faces");
+        Is(On(goggles).Lift(.2f, false), 0f, "what covers the eyes stays"); Is(On().LiesAsPainted, false, "a bare head");
+
+        //                noHats noMasks closed overMouth covers airtight
+        Is(HeadRules.Fits(true,  true,   false, false,    true,  false), false, "a cap on a cone");
+        Is(HeadRules.Fits(true,  true,   true,  false,    true,  false), true,  "a closed helmet on a cone");
+        Is(HeadRules.Fits(true,  true,   false, false,    true,  true),  true,  "a vacuum helmet on a cone");
+        Is(HeadRules.Fits(true,  true,   false, false,    false, false), true,  "a collar on a cone");
+        Is(HeadRules.Fits(false, true,   false, true,     true,  false), false, "a mask on a snout");
+        Is(HeadRules.Fits(false, true,   false, false,    true,  false), true,  "a cap over a snout");
+        Is(HeadRules.Fits(false, false,  false, true,     true,  false), true,  "a mask on a man");
     }
 }
-""" + figure)
+""", "RM_HeadRules.cs")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_between_uses_the_painted_source_body(self):
@@ -457,6 +428,11 @@ static class PaintedPeople
     public static bool Torso(Pawn p) => painted;
     public static bool Head(Pawn p) => painted;
 }
+static class Heads
+{
+    public static bool AnySet(string path) => path == "robe";
+    public static string Picture(Pawn p, string path) => PaintedPeople.painted && path == "robe" ? "RM_PaintedClothes/OnPaintedBodies/robe" : path;
+}
 static class ShaderDatabase
 {
     public const string Cutout = "plain", CutoutComplex = "masked";
@@ -497,10 +473,10 @@ static class Wardrobe
     private static void Work(Job job) => job.Done = job.Image.Zip(job.Mask,
         (image, mask) => new Unline.Result(1, image, mask)).ToArray();
 
-    private static ApparelGraphicRecord Get(string shader, string path = "coat")
+    private static ApparelGraphicRecord Get(string shader, string path = "coat", Apparel worn = null)
     {
         var record = new ApparelGraphicRecord(new Graphic_Multi { path = path, Shader = shader }, null);
-        AfterGetter(null, false, true, ref record);
+        AfterGetter(worn, false, true, ref record);
         return record;
     }
     public static void Main()
@@ -518,7 +494,7 @@ static class Wardrobe
         foreach (bool person in new[] { false, true, false })
         {
             PaintedPeople.painted = person;
-            string want = person ? "RM_PaintedClothes/OnPaintedBodies/robe" : "robe", got = Get(ShaderDatabase.Cutout, "robe").graphic.path;
+            string want = person ? "RM_PaintedClothes/OnPaintedBodies/robe" : "robe", got = Get(ShaderDatabase.Cutout, "robe", new Apparel { Wearer = new Pawn() }).graphic.path;
             if (got != want) throw new Exception("The robe on " + (person ? "a painted" : "another") + " person has the pictures " + got + ", not " + want);
         }
     }

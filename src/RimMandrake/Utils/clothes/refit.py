@@ -1,10 +1,10 @@
 """refit.py: worn pictures of our Star Wars mods that sat badly on a person, set right by program from the painting that is there (no new order).
     python3 refit.py <out>       writes every picture below <out>/<mod>/Textures
-    python3 refit.py --install   writes them into the mods, through the art ledger
+    python3 refit.py --install   writes them into the mods, through the art ledger. A name after it (hats, cloaks, ...) does only that repair
 What was wrong, seen in the game on 11 people (Dec 27 2026): caps lay over the eyes of every painted head; four cloaks had no picture for a fat body, so he and
 every Gamorrean wore a red cross; straps stood out beside the shoulder like wings; the gaunt body of seven peoples had the game's thick black line; the
 flamethrower's pack showed a blank slab behind the head; an open armhole was a black hole into an empty man; the bellies of fat people stood out of three
-suits, and a vest and a coat stood out like boards; four hand weapons still had the black line. A second run finds nothing left to do but the caps, the cloaks,
+suits, and a vest and a coat stood out like boards; four hand weapons still had the black line. A second run finds nothing left to do but the hats, the cloaks,
 the pack and the pictures for the ground, which it makes the same again."""
 import io, sys
 from pathlib import Path
@@ -15,14 +15,12 @@ from scipy import ndimage as N
 from scipy.spatial import ConvexHull
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fit import S, SLIM, VIEWS, lift, remap, right
-from own_cuts import between, body_mask
+from fit import S, SLIM, VIEWS, remap
+from own_cuts import between, body_mask, frame
 
 SRC = Path(__file__).resolve().parents[3] / "RimStarWars"
 ARM = "Armoury", "RM_PaintedClothes/" + SLIM + "/"
-CAPS = ("GenericMilitaryFatigues/hat", "Headbands/bandana", "Republic/officer/hat", "Sith/uniform/ensign/hat", "Sith/uniform/hat", "Helmets/CombatHelmet")
-PEAKS = {"Republic/officer/hat": 36, "Sith/uniform/hat": 20}             # from the side the peak hung before the eye: its tip goes up by so much more
-CLOAKS = ("JediRevan", "Nihilus", "Revan")
+CLOAKS = dict(JediRevan="starforge", Nihilus="nihilus", Revan="revan"); WINDOW = 60, 62, 392
 STRAPS = ("bandolier_double", "bandolier_traveler", "bandolier_chewbacca", "bandolier_knife")
 GAUNT = "RimMandrakeSW/SWX/Pawn/BodyType/Gaunt"
 
@@ -31,22 +29,63 @@ def get(mod, path): return Image.open(SRC / mod / "Textures" / f"{path}.png").co
 def there(mod, path): return (SRC / mod / "Textures" / f"{path}.png").exists()
 
 
-def caps():
-    """A cap goes up until the brows show, as the game's own hats do on the painted heads."""
-    y, x = np.mgrid[0:S, 0:S]
-    for c in CAPS:
-        ims = {v: get("Armoury", f"SWApparel/{c}_{v}") for v in VIEWS}
-        tops = [int(np.where(right(im) >= 0)[0][0]) for im in ims.values()]; sy = lift(ims["south"], min(tops))
-        if sy is None: raise SystemExit(f"{c}: sits well already; take it off the list")
-        for v, im in ims.items():
-            peak = PEAKS.get(c, 0) * np.clip((x - 220) / 150, 0, 1) if v == "east" else 0
-            yield ARM[0], f"{ARM[1]}SWApparel/{c}_{v}", remap(im, np.interp(y + peak, y[:, 0], sy), x)
+def hats():
+    """Every open hat for each kind of head: up to its brow, and with its strap or chin bar only on the chin of a man."""
+    from hats import sets
+    for path, ims in sets(lambda p: get("Armoury", p)).items():
+        for v, im in ims.items(): yield "Armoury", f"{path}_{v}", im
 
 
 def cloaks():
-    for c in CLOAKS:
-        p = f"SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/{c}/apparel"
-        for v in VIEWS: yield "Armoury", f"{p}_Fat_{v}", carried(get("Armoury", f"{p}_Male_{v}"), "Male", "Fat", v)
+    """The three long cloaks, new (the owner, Dec 28 2026: they "fit VERY strangely": two rags hung beside the body like wings). Each lies over both shoulders,
+    closes at the throat and falls in one sheet. One painted sheet per cloak (orders cloak_*_v1 in the art queue: front, side, back; a cell shows the window WINDOW
+    of the canvas of the Male body); every other body and the bodies of the painted people get it carried over."""
+    x0, y0, w = WINDOW
+    for c, name in CLOAKS.items():
+        f = Path(f"/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/cloak_{name}_v1/cloak_{name}_v1.png"); p = f"SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/{c}/apparel"
+        if not f.exists(): continue                                             # made on the machine that holds the painted sheet
+        sheet = Image.open(f).convert("RGBA")
+        for i, v in enumerate(VIEWS):
+            a = np.asarray(sheet.crop((512 * i, 0, 512 * i + 512, 518))).copy()     # the hem hangs a little below the cell
+            lab, n = N.label(a[..., 3] > 60); keep = lab == 1 + int(np.argmax(N.sum(lab > 0, lab, range(1, n + 1)))); a[~N.binary_dilation(keep, iterations=2)] = 0
+            im = Image.new("RGBA", (S, S)); k = w / 512; cell = Image.fromarray(a, "RGBA").resize((w, round(518 * k)), Image.LANCZOS); im.alpha_composite(cell, (x0, y0))
+            for b in ("Male", "Female", "Thin", "Fat", "Hulk"):
+                yield "Armoury", f"{p}_{b}_{v}", im if b == "Male" else hung(im, b, v)
+                if b in ("Female", "Thin", "Hulk"): yield "Armoury", f"{ARM[1]}{p}_{b}_{v}", hung(im, b, v, True)
+            if v == "south": yield "Armoury", p, lying(im)
+
+
+def hanging(b, v, faces=False):
+    """How a cloth hangs from the shoulders of a body: the ends of each row. It falls straight past a waist and a small back, and never comes in again below."""
+    _, y0, h, mid, half = frame(b, v, faces, "skin" if b == "Hulk" else ""); top, low = int(y0 + .22 * h), min(int(y0 + h), S - 1); half = np.maximum(half, HUNG[v]); ends = []
+    for sign in (-1, 1):
+        e = sign * mid + half; k = np.arange(top, low + 1); q = np.c_[k, e[top:low + 1]]; line = [q[0]]
+        for p in q[1:]:                                                        # the outer hull of the edge
+            while len(line) > 1 and (line[-1] - line[-2])[0] * (p - line[-2])[1] >= (line[-1] - line[-2])[1] * (p - line[-2])[0]: line.pop()
+            line.append(p)
+        line = np.array(line); e = e.copy(); e[top:low + 1] = np.maximum.accumulate(np.interp(k, line[:, 0], line[:, 1])); e[low + 1:] = e[low]; ends.append(sign * N.gaussian_filter1d(e, 8, mode="nearest"))
+    return y0, h, (ends[0] + ends[1]) / 2, (ends[1] - ends[0]) / 2
+
+
+HUNG = dict(south=84., north=84., east=62.)                                 # a cloth over the shoulders is never narrower than this
+
+
+def hung(im, b, v, faces=False):
+    """The cloak of the Male body on another body. Its hem and its train end inside the canvas."""
+    (y0, h, mid, half), (Y0, H, Mid, Half) = hanging("Male", v), hanging(b, v, faces); Y, X = np.mgrid[0:S, 0:S].astype(float); row = np.arange(S)
+    low = (np.where(np.asarray(im)[..., 3].max(1) > 60)[0][-1] - y0) / h; H = min(H, (S - 8 - Y0) / low)
+    u = np.where(Y > Y0, (Y - Y0) / H, (Y - Y0) / 254.); at = np.clip(y0 + u * np.where(u > 0, h, 254.), 0, S - 1); k = np.interp(at, row, half) / Half[:, None]; dx = X - Mid[:, None]
+    for train in np.arange(1, 1.6, .02):                                       # a wide body in the side view: the train is laid closer
+        out = remap(im, at, np.clip(np.interp(at, row, mid) + np.where(dx < 0, dx * train, dx) * k, 0, S - 1)); on = np.asarray(out)[..., 3]
+        if not (on[:, :6] > 60).any(): break
+    if (on[:, -4:] > 60).any(): raise SystemExit(f"a cloak leaves the canvas: {b} {v}")
+    return edge(out)
+
+
+def lying(im):
+    """What nobody wears lies there as the front of what is worn."""
+    im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()); k = 216 / max(im.size); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    o = Image.new("RGBA", (256, 256)); o.alpha_composite(im, ((256 - im.width) // 2, (256 - im.height) // 2)); return o
 
 
 def carried(im, first, second, v, faces=False):
@@ -98,10 +137,9 @@ def pack():
 
 
 def ground():
-    """What nobody wears lies there as the front of what is worn: the wraps and the cape had the old outlined drawing."""
+    """The wraps and the cape had the old outlined drawing when nobody wears them."""
     for p in ("DesertWraps/Spiral/Wraps", "DesertWraps/Banded/Wraps", "DesertWraps/Draped/Wraps", "DesertWraps/Segmented/Wraps", "CharacterOutfits/Immortalus_SithLords/Capes/Malak/apparel"):
-        im = get("Armoury", f"SWApparel/{p}_Male_{'north' if 'Malak' in p else 'south'}"); im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()); k = 216 / max(im.size); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-        o = Image.new("RGBA", (256, 256)); o.alpha_composite(im, ((256 - im.width) // 2, (256 - im.height) // 2)); yield "Armoury", f"SWApparel/{p}", o
+        yield "Armoury", f"SWApparel/{p}", lying(get("Armoury", f"SWApparel/{p}_Male_{'north' if 'Malak' in p else 'south'}"))
 
 
 ARMHOLES = ("CharacterOutfits/Immortalus_SithLords/Nihilus/apparel", "CharacterOutfits/Immortalus_SithLords/Revan/apparel", "CharacterOutfits/Jolee/Apparel", "CharacterOutfits/Visas/Apparel",
@@ -221,31 +259,32 @@ def weapons():
         o = Image.new("RGBA", (S, S)); o.alpha_composite(new, ((b[0] + b[2] - new.width) // 2, max(0, (b[1] + b[3] - new.height) // 2))); yield "Armoury", path, o
 
 
-ALL = (caps, cloaks, straps, gaunt, pack, ground, armholes, belly, snug, weapons)
+ALL = (hats, cloaks, straps, gaunt, pack, ground, armholes, belly, snug, weapons)
 
 
-def pictures():
+def pictures(only=()):
     armhole_repairs = {}
-    for repair in ALL:
+    if not set(only) <= {r.__name__ for r in ALL}: raise SystemExit("the repairs: " + " ".join(r.__name__ for r in ALL))
+    for repair in ALL if not only else [r for r in ALL if r.__name__ in only]:
         if repair is armholes:
             for mod, path, im in repair():
                 armhole_repairs[path] = im
                 yield mod, path, im
         elif repair is snug:
-            yield from snug(armhole_repairs)
+            yield from snug(None if only else armhole_repairs)
         else:
             yield from repair()
 
 
-def main(out):
+def main(out, *only):
     if out != "--install":
-        for mod, path, im in pictures(): o = Path(out) / mod / "Textures" / f"{path}.png"; o.parent.mkdir(parents=True, exist_ok=True); im.save(o, optimize=True)
+        for mod, path, im in pictures(only): o = Path(out) / mod / "Textures" / f"{path}.png"; o.parent.mkdir(parents=True, exist_ok=True); im.save(o, optimize=True)
         return
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
     from artwrite import TextureWriter
-    tw = TextureWriter(__file__); done = list(pictures())                    # all are made before the first is written: some are read again
+    tw = TextureWriter(__file__); done = list(pictures(only))                    # all are made before the first is written: some are read again
     for mod, path, im in done: b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), SRC / mod / "Textures" / f"{path}.png")
     tw.report()
 
 
-if __name__ == "__main__": main(sys.argv[1])
+if __name__ == "__main__": main(*sys.argv[1:])

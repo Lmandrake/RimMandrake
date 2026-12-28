@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace RimMandrake.PaintedClothes
+{
+    // On a head type: what a hat must know of this head. A head without it is one of the game's own (the chin of a man, eyes low in the face) when the game or an
+    // expansion brings it, and a head of unknown shape when another mod does.
+    public class HeadShape : DefModExtension
+    {
+        public bool highEyes;                                       // the eyes lie higher than on the game's own heads
+        public bool highBrows;                                      // ... and right under the crown
+        public bool manlikeChin;                                    // a strap or a chin bar has its place under this chin
+        public bool noMasks;                                        // a snout, a trunk, tusks: no mask over the mouth fits
+        public bool noHats;                                         // no hat sits on it: only a helmet that shuts the whole head in
+        public float up;                                            // cells: a hat that nobody painted for high eyes goes up by so much
+        public List<ThingDef> madeForIt = new List<ThingDef>();     // painted for this very head: stays where it is
+    }
+
+    // The first name of HeadShape. Copies of our Star Wars races that are still in work name it.
+    public class HatsSitHigher : HeadShape { }
+
+    // On a garment for the head: it lies over the mouth of a man.
+    public class OverTheMouth : DefModExtension { }
+
+    // One place decides how a hat sits. A hat comes in up to six pictures (Utils/clothes/hats.py makes them), each painted for one kind of head and laid one to one
+    // on that head: then nothing moves it, not HigherHat here and not the mod Faces, which moves every hat on some of its heads. Two movers together let the hats
+    // float a hand's breadth above a Gamorrean (the owner, Dec 28 2026). And a head on which no hat can sit well refuses it.
+    public static class Heads
+    {
+        private static readonly Dictionary<HeadTypeDef, HeadShape> shapes = new Dictionary<HeadTypeDef, HeadShape>();
+        private static readonly HashSet<ThingDef> hats = new HashSet<ThingDef>(), closed = new HashSet<ThingDef>(), overFace = new HashSet<ThingDef>(), ours = new HashSet<ThingDef>(), gamesOwn = new HashSet<ThingDef>();
+        private static readonly Dictionary<ApparelProperties, ThingDef> worn = new Dictionary<ApparelProperties, ThingDef>();
+        private static readonly ConcurrentDictionary<string, bool> there = new ConcurrentDictionary<string, bool>();
+
+        public static void Install()
+        {
+            foreach (HeadTypeDef head in DefDatabase<HeadTypeDef>.AllDefsListForReading) if (Mark(head) is HeadShape shape) shapes[head] = shape;
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (d.apparel == null || !(d.apparel.LastLayer == ApparelLayerDefOf.Overhead || d.apparel.LastLayer == ApparelLayerDefOf.EyeCover)) continue;
+                hats.Add(d); worn[d.apparel] = d;
+                if (d.HasModExtension<ClosedHelmet>()) closed.Add(d);
+                if (d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes)) overFace.Add(d);
+                switch (Wardrobe.PaintedBy(d.apparel.wornGraphicPath)) { case Wardrobe.Painter.Us: gamesOwn.Add(d); break; case Wardrobe.Painter.ItsMod: ours.Add(d); break; }
+            }
+            var harmony = new Harmony(Wardrobe.HarmonyId + ".heads");
+            harmony.CreateClassProcessor(typeof(HatFits)).Patch();
+            harmony.CreateClassProcessor(typeof(HatFitsReason)).Patch();
+            Type mover = AccessTools.TypeByName("RM_Faces.RM_HatSubWorker");
+            if (mover == null) return;
+            MethodInfo fit = AccessTools.Method(mover, "Fit");
+            if (fit == null || fit.ReturnType != typeof(bool)) Log.Warning(Wardrobe.LogTag + " the mod Faces has no RM_HatSubWorker.Fit; it moves hats that are painted for its heads, and they stand too high.");
+            else harmony.Patch(fit, prefix: new HarmonyMethod(typeof(Heads), nameof(BeforeFacesMoves)));
+        }
+
+        private static HeadShape Mark(HeadTypeDef head)
+        {
+            if (head.modExtensions != null) foreach (DefModExtension e in head.modExtensions) if (e is HeadShape shape) return shape;
+            return null;
+        }
+
+        public static HeadShape Shape(Pawn p) => p?.story?.headType != null && shapes.TryGetValue(p.story.headType, out HeadShape shape) ? shape : null;
+
+        private static bool ManlikeChin(Pawn p, HeadShape shape) => shape != null ? shape.manlikeChin : p.story?.headType?.modContentPack?.IsOfficialMod == true;
+
+        // The picture of a hat for the head of `p`: the first set that fits this head and has the hat. `path`: where the pictures of the garment are.
+        public static string Picture(Pawn p, string path)
+        {
+            HeadShape shape = Shape(p);
+            foreach (string set in HeadRules.Sets(ManlikeChin(p, shape), shape?.highEyes == true || PaintedPeople.Head(p), shape?.highBrows == true))
+                if (Has(set, path)) return Wardrobe.Ours + set + path;
+            return null;
+        }
+
+        public static bool AnySet(string path) => HeadRules.AllSets.Any(set => Has(set, path));
+
+        private static bool Has(string set, string path) => there.GetOrAdd(set + path, p => Wardrobe.Drawn(Wardrobe.Ours + p));
+
+        private static HeadRules.Worn On(Pawn p, HeadShape shape)
+        {
+            var on = new HeadRules.Worn();
+            List<Apparel> worn = p?.apparel?.WornApparel;
+            if (worn != null) for (int i = 0; i < worn.Count; i++)
+            {
+                ThingDef d = worn[i].def;
+                if (hats.Contains(d)) on.Add(closed.Contains(d), overFace.Contains(d), Painted(d) || shape != null && shape.madeForIt.Contains(d));
+            }
+            return on;
+        }
+
+        // How far (cells) this mod lifts the hats of a person.
+        public static float HatUp(PawnDrawParms parms)
+        {
+            HeadShape shape = Shape(parms.pawn);
+            return shape == null || shape.up == 0f ? 0f : On(parms.pawn, shape).Lift(shape.up, parms.facing == Rot4.North);
+        }
+
+        public static bool LieAsPainted(Pawn p) => On(p, Shape(p)).LiesAsPainted;
+
+        private static bool Painted(ThingDef d) => ours.Contains(d) || PaintedClothesSettings.painted && gamesOwn.Contains(d);
+
+        private static bool BeforeFacesMoves(PawnDrawParms parms, ref bool __result)
+        {
+            if (!LieAsPainted(parms.pawn)) return true;
+            __result = false;
+            return false;
+        }
+
+        public static bool Fits(ApparelProperties garment, Pawn p)
+        {
+            if (!PaintedClothesSettings.hatsMustFit || !worn.TryGetValue(garment, out ThingDef d)) return true;
+            HeadShape shape = Shape(p);
+            return shape == null || HeadRules.Fits(shape.noHats, shape.noMasks, closed.Contains(d), d.HasModExtension<OverTheMouth>(), Covers(d),
+                d.equippedStatOffsets.GetStatOffsetFromList(StatDefOf.VacuumResistance) > 0f);
+        }
+
+        // A collar round the neck asks nothing of the head above it.
+        private static bool Covers(ThingDef d) => d.apparel.bodyPartGroups.Any(g => g == BodyPartGroupDefOf.UpperHead || g == BodyPartGroupDefOf.FullHead || g == BodyPartGroupDefOf.Eyes);
+    }
+
+    // The game asks this before a person is dressed by the generator, by an outfit, by an order or by a rack.
+    [HarmonyPatch(typeof(ApparelProperties), nameof(ApparelProperties.PawnCanWear), typeof(Pawn), typeof(bool))]
+    internal static class HatFits
+    {
+        private static void Postfix(ApparelProperties __instance, Pawn pawn, ref bool __result) => __result = __result && Heads.Fits(__instance, pawn);
+    }
+
+    // And this for the menu of a right click, which shows the reason.
+    [HarmonyPatch(typeof(EquipmentUtility), nameof(EquipmentUtility.CanEquip), new[] { typeof(Thing), typeof(Pawn), typeof(string), typeof(bool) },
+        new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+    internal static class HatFitsReason
+    {
+        private static void Postfix(Thing thing, Pawn pawn, ref string cantReason, ref bool __result)
+        {
+            if (!__result || !thing.def.IsApparel || Heads.Fits(thing.def.apparel, pawn)) return;
+            __result = false;
+            cantReason = "RM_HatDoesNotFit".Translate(pawn.Named("PAWN"));
+        }
+    }
+}

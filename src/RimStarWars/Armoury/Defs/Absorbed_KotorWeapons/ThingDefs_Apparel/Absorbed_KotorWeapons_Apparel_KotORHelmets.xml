@@ -310,6 +310,9 @@
     </colorGenerator>
     <comps>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.OverTheMouth" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="guy762_HelmetModdable_hard">

@@ -1094,6 +1094,7 @@ UPGRADE SLOTS:
       <li>guy762TT_KotORLegendary</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.OverTheMouth" MayRequire="mandrake.rm.paintedclothes" />
       <li MayRequire="guy762.StarWarsXenotypes" Class="EBSGFramework.EquipRestrictExtension">
         <forbiddenGenesToEquip>
           <li>guy762_HeadAttachment_keldormask</li>
@@ -1169,6 +1170,7 @@ UPGRADE SLOTS:
       <li>guy762TT_KotORLegendary</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.OverTheMouth" MayRequire="mandrake.rm.paintedclothes" />
       <li MayRequire="guy762.StarWarsXenotypes" Class="EBSGFramework.EquipRestrictExtension">
         <forbiddenGenesToEquip>
           <li>guy762_HeadAttachment_keldormask</li>

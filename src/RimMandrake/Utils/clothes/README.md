@@ -14,6 +14,8 @@ bodies and heads, and offer to take the thick black line off the garments of oth
 | in the game | `live_looks.py` | each look on five people of five bodies in a running game, near and at play zoom |
 | our own garments | `own_looks.py`, `own_cuts.py`; `orders.py file own`, `fit.py own`, `fit.py --install-own` | garments that no picture of the game stands behind (the mod RimStarWars: Garments): words, outlines, ground pictures |
 | pictures that sit badly | `refit.py <out>`, `refit.py --install` | worn pictures of the Armoury and one body picture set right by program from the painting that is there; a second run finds nothing to do |
+| hats on heads | `hats.py`, installed by `refit.py --install hats` | every open hat of the Armoury in the sets of pictures for the kinds of heads: strap under the chin, no strap, high brow |
+| nothing missing | `selftest_every_garment_picture.py` | asks for the picture of each garment, body and side of all our mods as the game does; red when one would be a red cross |
 | other mods | `unline.py` | the Python twin of the program in the mod that takes the black line off |
 
 What the first set taught:
@@ -50,5 +52,8 @@ What the first set taught:
 - The game never draws trousers, so there is no picture of trousers to repaint.
 - A helmet that shuts the whole head in is a `shell` in `own_looks.py`: its size and its collar, one picture for every head, because the mod hides the head under it.
 - An open armhole in a side view is a black hole into an empty man, because no arm is ever drawn. `refit.py armholes` closes the cloth over it. The armholes of a vest worn over a shirt stay open.
+- Start a hat at the chin. A strap that ends under the chin of a man (y 358 of 512) crosses the mouth of a head that is moved, lifted or has a snout, so such a head gets the
+  helmet without its strap. Never lift a strapped hat: the shell goes up and the strap with it, over the mouth.
+- A cloak hangs from the shoulders: its outline is the hanging hull of the body (`refit.hanging`), not the body's own waist, or it reads as two rags at the sides. It closes at the throat.
 - Judge a garment on people of every body, from three sides, in the game: a cloak without a fat picture is a red cross, and only a fat person shows it.
   `src/RimStarWars/Armoury/selftest_worn_pictures.py` measures what was found so.

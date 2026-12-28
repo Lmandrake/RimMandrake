@@ -14,7 +14,7 @@ namespace RimMandrake.PaintedClothes
     [StaticConstructorOnStartup]
     public static class PaintedClothesStartup
     {
-        static PaintedClothesStartup() { Wardrobe.Install(); Figure.Install(); }
+        static PaintedClothesStartup() { Wardrobe.Install(); Figure.Install(); Heads.Install(); }
     }
 
     // The painted people of the mod Faces: the woman and the Hulk have a torso slimmer than the game's, and the eyes of every
@@ -23,7 +23,7 @@ namespace RimMandrake.PaintedClothes
     internal static class PaintedPeople
     {
         private static readonly MethodInfo gene = Door("RM_FaceLookup", "ByGene"), head = Door("RM_FaceLookup", "ByHead"), torso = Door("RM_PawnRenderNode_Body", "Own");
-        private static readonly FieldInfo eyes = Field("paintedEyes"), hatFront = Field("hatSouth"), hatSide = Field("hatEast");
+        private static readonly FieldInfo eyes = Field("paintedEyes");
 
         private static MethodInfo Door(string type, string method)
         {
@@ -43,10 +43,7 @@ namespace RimMandrake.PaintedClothes
 
         public static bool Torso(Pawn p) => torso != null && Record(p) is object def && torso.Invoke(null, new[] { p, def }) != null;
 
-        // A head for which Faces moves every hat itself keeps the hat of the game's place.
-        public static bool Head(Pawn p) => eyes != null && Record(p) is object def && true.Equals(eyes.GetValue(def)) && Still(hatFront, def) && Still(hatSide, def);
-
-        private static bool Still(FieldInfo f, object def) => f == null || f.GetValue(def) is Vector3 v && v == Vector3.zero;
+        public static bool Head(Pawn p) => eyes != null && Record(p) is object def && true.Equals(eyes.GetValue(def));
     }
 
     // Which picture a worn garment gets. The game builds one graphic for a garment and a body in
@@ -57,13 +54,15 @@ namespace RimMandrake.PaintedClothes
     //   * they are another mod's, and that mod brings the second set for the painted people itself (Textures/RM_PaintedClothes/OnPaintedBodies/<path>)
     //     -> they get it, and everybody else gets the mod's first set;
     //   * else the garment stays as drawn.
+    // A hat of the first or the third kind has more sets than two: RM_Heads.cs picks the one for the head that wears it.
     // Main thread only, apart from the worker's queue.
     public static class Wardrobe
     {
         public const string HarmonyId = "mandrake.rm.paintedclothes";
         public const string LogTag = "[RimMandrake Painted Clothes]";
         internal const string Slim = Ours + "OnPaintedBodies/";
-        private const string Ours = "RM_PaintedClothes/", Made = "RM_LinesOff";
+        internal const string Ours = "RM_PaintedClothes/";
+        private const string Made = "RM_LinesOff";
         private static readonly string[] Sides = { "_north", "_east", "_south", "_west" };
 
         private enum State { AsDrawn, Painted, Waiting, LinesOff }
@@ -73,7 +72,7 @@ namespace RimMandrake.PaintedClothes
             public State State;
             public string Path;                                        // where the pictures to use are
             public bool Mask;                                          // painted: a mask says which parts the dye leaves alone
-            public string Slim;                                        // painted: the same for the painted people of the mod Faces, or null
+            public string Slim;                                        // painted, for the body: the same for the painted people of the mod Faces, or null
             public List<Pawn> Wearers;                                 // who is to be drawn anew when the worker is ready
         }
 
@@ -130,7 +129,7 @@ namespace RimMandrake.PaintedClothes
                 if (g.State == State.Painted && !forStatue) shader = g.Mask ? ShaderDatabase.CutoutComplex : ShaderDatabase.Cutout;
                 Pawn p = forStatue ? null : apparel?.Wearer;
                 bool fitted = p?.story?.bodyType != null && path.EndsWith("_" + p.story.bodyType.defName);      // a garment of the body; else a hat
-                string own = g.Slim != null && (fitted ? PaintedPeople.Torso(p) : PaintedPeople.Head(p)) ? g.Slim : g.Path;
+                string own = p == null ? g.Path : fitted ? (g.Slim != null && PaintedPeople.Torso(p) ? g.Slim : g.Path) : Heads.Picture(p, path) ?? g.Path;
                 rec = new ApparelGraphicRecord(GraphicDatabase.Get<Graphic_Multi>(own, shader, rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo), rec.sourceApparel);
             }
             catch (Exception e)
@@ -151,7 +150,7 @@ namespace RimMandrake.PaintedClothes
             if (PaintedClothesSettings.painted && owner == null && Sides.Any(s => Tex(Ours + path + s) != null))
                 g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null),
                     Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
-            else if (owner != null && Sides.Any(s => Tex(Slim + path + s) != null))                     // a mod of painted clothes with its own set for the painted people
+            else if (owner != null && Heads.AnySet(path))                                      // a mod of painted clothes with its own set for the painted people
                 g = new Garment { State = State.Painted, Path = path, Mask = Sides.Any(s => Tex(path + s + "m") != null), Slim = Slim + path };
             else if (owner != null && OutlineAnswers.On(owner.PackageId))
                 g = Start(path, wearer);
@@ -161,6 +160,19 @@ namespace RimMandrake.PaintedClothes
         }
 
         private static Dictionary<string, Texture2D> Mine => PaintedClothesMod.Pack.GetContentHolder<Texture2D>().contentList;
+
+        internal static bool Drawn(string path) => Sides.Any(s => Tex(path + s) != null);
+
+        // Who painted the hat at this path: we (a hat of the game), or its own mod, which brings sets for our heads. Nobody: it is a drawing.
+        internal enum Painter { Nobody, Us, ItsMod }
+
+        internal static Painter PaintedBy(string path)
+        {
+            if (path.NullOrEmpty()) return Painter.Nobody;
+            ModContentPack owner = Owner(path);
+            if (owner == null) return Drawn(Ours + path) ? Painter.Us : Painter.Nobody;
+            return owner.GetContentHolder<Texture2D>().contentList.Keys.Any(k => k.StartsWith(Slim)) ? Painter.ItsMod : Painter.Nobody;
+        }
 
         private static Texture2D Tex(string path) => ContentFinder<Texture2D>.Get(path, reportFailure: false);
 

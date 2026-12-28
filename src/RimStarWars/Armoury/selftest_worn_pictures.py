@@ -3,9 +3,9 @@
 
 Run bare: python3 src/RimStarWars/Armoury/selftest_worn_pictures.py [pictures]   (exit 0 = clean)
 
-Each check can go red: an item without a picture for one body is a red cross on that person; a garment with an open armhole, a shelf or a bare belly is found
+Each check can go red: a garment with an open armhole, a shelf or a bare belly is found
 by the same programs that repaired them (Utils/clothes/refit.py), which must find nothing more to do; an item gated on a mod that our lists no longer hold
-is in no game, and the game logs nothing about it.
+is in no game, and the game logs nothing about it. That no picture is missing: Utils/clothes/selftest_every_garment_picture.py, for all our mods.
 """
 import re
 import sys
@@ -19,21 +19,12 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 RSW = HERE.parent
 sys.path.insert(0, str(RSW.parent / "RimMandrake/Utils/clothes"))
+import fit                                                     # noqa: E402
+import hats                                                    # noqa: E402
 import refit                                                   # noqa: E402
 
 TEX = HERE / "Textures"
 BODIES, VIEWS = ("Male", "Female", "Thin", "Fat", "Hulk"), ("south", "east", "north")
-# These packs use shared directional art across all body types.
-SHARED_BODY_ART = {
-    "SWApparel/Accessories/backpacks/backpack_small",
-    "SWApparel/Accessories/backpacks/backpack_scorch",
-    "SWApparel/Accessories/backpacks/backpack_big",
-    "SWApparel/Accessories/backpacks/Rebel/backpack",
-    "SWApparel/Accessories/backpacks/Rebel/bedrollbackpack",
-    "SWApparel/Jetpacks/jetpack_light",
-    "SWApparel/Jetpacks/jetpack_heavy",
-    "SWApparel/Jetpacks/jetpack_mid",
-}
 CLOSED = "RimMandrake.PaintedClothes.ClosedHelmet"
 
 
@@ -49,28 +40,13 @@ def rim(path):
 
 
 class WornPictures(unittest.TestCase):
-    def test_every_garment_has_a_picture_for_every_body_and_side(self):
-        missing, seen = [], 0
-        for _, d in defs("Armoury"):
-            if d.tag != "ThingDef" or d.find("apparel") is None: continue
-            path = d.findtext("apparel/wornGraphicPath"); layers = {x.text for x in d.findall("apparel/layers/li")}
-            if not path or layers & {"Overhead", "EyeCover", "Belt"}: continue
-            if path in SHARED_BODY_ART: continue
-            seen += 1
-            missing.extend(
-                f"{path}_{body}_{view}" for body in BODIES for view in VIEWS[:2]
-                if not (TEX / f"{path}_{body}_{view}.png").exists()
-            )
-        # without a back view the game shows the front from behind: right for a cross belt
-        self.assertGreater(seen, 50); self.assertEqual(missing, [])
-
     def test_no_open_armhole_shelf_or_bare_belly_is_left(self):
         for find in (refit.armholes, refit.belly, refit.snug, refit.gaunt): self.assertEqual([p for _, p, _ in find()], [], find.__name__)
 
     def test_caps_sit_above_the_eyes_of_the_painted_heads(self):
-        for c in refit.CAPS:
-            game, ours = (refit.get("Armoury", f"{base}SWApparel/{c}_south") for base in ("", refit.ARM[1])); self.assertIsNotNone(refit.lift(game, 150), c)
-            up = refit.lift(ours, 150); self.assertTrue(up is None or np.abs(up - np.arange(refit.S)).max() < 12, f"{c} still lies over the eyes")
+        for c in hats.CAPS:
+            game, ours = (refit.get("Armoury", f"{base}SWApparel/{c}_south") for base in ("", refit.ARM[1])); self.assertIsNotNone(fit.lift(game, 150), c)
+            up = fit.lift(ours, 150); self.assertTrue(up is None or np.abs(up - np.arange(refit.S)).max() < 12, f"{c} still lies over the eyes")
 
     def test_her_sides_do_not_show_beside_clothes_cut_for_the_games_woman(self):
         """Painted Clothes draws the painted woman wider; a garment without a cut of its own for her must be drawn wide enough to cover her. Points of 512 x 512."""
@@ -108,7 +84,7 @@ class Items(unittest.TestCase):
         self.assertTrue([d for _, d in defs("Armoury") if wants & {x.text for x in d.findall("weaponTags/li")}], wants)
 
     def test_hats_named_as_made_for_the_gamorrean_exist(self):
-        rule = ET.parse(RSW / "StarWarsRaces/Patches/RSW_Gamorrean_HatsSitHigher.xml").getroot(); names = {x.text for x in rule.iter("li") if x.get("MayRequire") == "mandrake.rsw.armoury"}
+        rule = ET.parse(RSW / "StarWarsRaces/Patches/RSW_HeadShapes.xml").getroot(); names = {x.text for x in rule.iter("li") if x.get("MayRequire") == "mandrake.rsw.armoury"}
         self.assertTrue(names); self.assertLessEqual(names, {d.findtext("defName") for _, d in defs("Armoury")})
 
 

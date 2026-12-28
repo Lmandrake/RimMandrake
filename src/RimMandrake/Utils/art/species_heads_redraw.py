@@ -144,9 +144,9 @@ SPECIES = {
         "The head of a Dathomirian Zabrak: an ordinary near-human face and a bald, smooth scalp (horns, where the "
         "pawn has them, are a separate layer drawn over it).")),
     # ------ the species the first redraw did not name (RIMMANDRAKE_FEED_ART_QUEUE_WITH_WEAK_PEOPLE_AND_GEAR)
-    "Rakatan": dict(canon="rakata", ref="wookieepedia_legends_infobox.jpg", text=(
-        "The head of a Rakata: a narrow vertical wedge of a face under a tall, backswept, blade-like cranial crest that "
-        "rises to a point; two short thick stalks stand out sideways from the skull just above the cheeks, each ending "
+    "Rakatan": dict(canon="rakata", ref="owner_side_view_sculpt.png", text=(
+        "The head of a Rakata: a narrow face under a long smooth cone of a skull that leans straight back in one line "
+        "from the brow and is blunt at the top, with a thick fold of flesh round the back of the skull; two short thick stalks stand out sideways from the skull just above the cheeks, each ending "
         "in a forward-facing eye with a visible iris and lid; small nostril slits, a small low downturned mouth; "
         "hairless moist amphibian skin with fine darker speckling.")),
     "Geonosian": dict(canon="geonosian", ref="wookieepedia_sunfac_swctp.png", text=(

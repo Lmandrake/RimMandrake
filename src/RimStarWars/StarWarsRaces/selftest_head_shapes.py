@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""selftest_head_shapes.py: each head of ours says what a hat must know of it, and each open hat of ours keeps to that.
+
+    ~/.venvs/rwgfx/bin/python3 src/RimStarWars/StarWarsRaces/selftest_head_shapes.py [-v]
+
+The owner, Dec 28 2026: "The white chin-strap cap hovers over gammorrean and rakatan such that their mouths are obscured... the chin should be one place to focus on
+where it must attach properly. It is also on side profile going through the gammorrean's face". Points are those of the 512 canvas on which a hat lies on a head."""
+import re
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent; SRC = HERE.parents[1]; ARM = HERE.parent / "Armoury"
+sys.path.insert(0, str(SRC / "RimMandrake/Utils/clothes"))
+import hats                                                    # noqa: E402
+
+VIEWS = ("south", "east", "north")
+CHINLESS = ("", "OnPaintedBodies/", "OnHighBrows/"); CHINS = ("OnManChins/", "OnManChins/OnPaintedBodies/")
+STRAPPED = (hats.STRAP, *hats.BARS)
+MASKS = {"guy762_HelmetMilitary_rebel", "guy762_MalgusMask", "guy762_MalgusHood", "guy762_SithHood_masked", "guy762_Hat_onderon", "guy762_Headwrap_masked"}
+
+
+def groups(): return [(op.findtext("xpath"), op.find("value/li")) for op in ET.parse(HERE / "Patches/RSW_HeadShapes.xml").getroot()]
+
+
+def takes(xpath, name):
+    """What the xpath of the patch says of a def name; it holds only names joined by `or`."""
+    inside = re.fullmatch(r"Defs/HeadTypeDef\[(.*)\]", xpath)[1].split(" or "); hit = False
+    for t in inside:
+        whole, part = re.fullmatch(r'defName="(\w+)"', t), re.fullmatch(r'contains\(defName,"(\w+)"\)', t)
+        if not (whole or part): raise ValueError(t)
+        hit |= name == whole[1] if whole else part[1] in name
+    return hit
+
+
+def heads():
+    out = {}
+    for f in sorted((HERE / "Defs").rglob("*.xml")):
+        for d in ET.parse(f).getroot().iter("HeadTypeDef"):
+            path = d.findtext("graphicPath")
+            if d.findtext("defName") and path: out[d.findtext("defName")] = path
+    return out
+
+
+def alpha(root, path):
+    f = root / "Textures" / f"{path}.png"
+    return np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128 if f.exists() else None
+
+
+def hat(where, name, v): return alpha(ARM, f"{'RM_PaintedClothes/' + where if where else ''}SWApparel/{name}_{v}")
+
+
+class Shapes(unittest.TestCase):
+    def test_every_head_stands_in_exactly_one_group(self):
+        ours = {n: p for n, p in heads().items() if alpha(HERE, p + "_south") is not None}; self.assertGreater(len(ours), 100)
+        wrong = {n: k for n in ours if (k := sum(takes(x, n) for x, _ in groups())) != 1}; self.assertEqual(wrong, {})
+
+    def test_every_group_is_about_a_head_that_exists(self):
+        for x, _ in groups():
+            for word in re.findall(r'"(\w+)"', x): self.assertTrue([n for n in heads() if word in n], word)
+
+    def test_the_peoples_of_the_owners_words(self):
+        said = {n: {e.tag for e in li if e.text == "true"} for x, li in groups() for n in heads() if takes(x, n)}
+        self.assertIn("noHats", said["RSW_Rakatan"])
+        for n in [n for n in said if "Gamorrean" in n]: self.assertIn("highBrows", said[n]); self.assertNotIn("manlikeChin", said[n])
+        for n, marks in said.items(): self.assertFalse({"manlikeChin", "noMasks"} <= marks, n)
+
+
+class Hats(unittest.TestCase):
+    """The mouth of a head lies at 300 to 350, its chin at 358; the middle of the face is x 210 to 302 from the front, from x 262 on from the side."""
+
+    def test_a_helmet_for_a_head_without_a_mans_chin_leaves_the_mouth_free(self):
+        for name in STRAPPED:
+            for where in CHINLESS:
+                front, side = (hat(where, name, v) for v in VIEWS[:2])
+                if front is None: continue
+                self.assertEqual(front[300:, 210:302].sum(), 0, f"{where}{name}: over the mouth"); self.assertEqual(side[300:, 268:].sum(), 0, f"{where}{name}: over the mouth from the side")
+
+    def test_the_strap_lies_under_the_chin_and_not_over_the_mouth(self):
+        for where in CHINS:
+            front, side = (hat(where, hats.STRAP, v) for v in VIEWS[:2])
+            self.assertEqual(front[290:346, 225:288].sum(), 0, where); self.assertGreater(front[352:372, 250:262].sum(), 60, where)
+            self.assertEqual(side[290:344, 290:].sum(), 0, where); self.assertGreater(side[350:372, 296:310].sum(), 60, where)
+
+    def test_no_strap_shows_from_behind(self):
+        for where in CHINS: self.assertEqual(hat(where, hats.STRAP, "north")[310:].sum(), 0, where)
+
+    def test_a_shell_sits_on_the_skull(self):
+        """It hovers when a strip of air lies between skull and shell; it cuts through when much of the skull stands out behind or above it."""
+        for path, places in (("RimMandrakeSW/Heads/Gamorrean/Gamorrean_Head", ("OnHighBrows/", "")),):
+            for name in (*STRAPPED, *(c for c in hats.CAPS if c != "Headbands/bandana")):      # a headband leaves the crown bare
+                for v in VIEWS:
+                    skull = alpha(HERE, f"{path}_{v}"); on = next(h for w in places if (h := hat(w, name, v)) is not None); brow = 190
+                    cover = (skull & on)[:brow].sum() / skull[:brow].sum(); self.assertGreater(cover, .80, f"{name} {v}: {cover:.2f} of the skull above the brows is under it")
+                    columns = np.flatnonzero(skull[:brow].any(0) & on.any(0)); low = on.shape[0] - 1 - np.argmax(on[::-1], 0); top = np.argmax(skull, 0)
+                    self.assertLess((low[columns] < top[columns]).mean(), .05, f"{name} {v}: air between hat and skull")
+
+    def test_the_masks_over_the_mouth_are_marked(self):
+        marked = {d.findtext("defName") for f in (ARM / "Defs").rglob("*.xml") for d in ET.parse(f).getroot() for x in d.findall("modExtensions/li") if x.get("Class", "").endswith(".OverTheMouth")}
+        self.assertEqual(marked, MASKS)
+
+
+if __name__ == "__main__": unittest.main()

@@ -12,14 +12,6 @@ namespace RimMandrake.PaintedClothes
     // On a garment for the head that shuts the whole head in: the head under it is not drawn, so no ear, snout or long skull comes through its shell.
     public class ClosedHelmet : DefModExtension { }
 
-    // On a head type whose eyes lie higher than a man's: an open hat sits this much higher (in cells), so that the eyes show. Not a garment that covers the eyes
-    // or the whole head, and not one of `madeForIt`, which was painted for this head.
-    public class HatsSitHigher : DefModExtension
-    {
-        public float up;
-        public List<ThingDef> madeForIt = new List<ThingDef>();
-    }
-
     // The rules of the figure, for every garment of every mod. They hang on the game's own render tree as sub-workers.
     //   * The painted woman and the painted thin person of the mod Faces are far slimmer than the game's under a head of the same size, and in clothes
     //     they looked like a post. Their body is drawn wider, and with it all that hangs on it: clothes, belts, packs, wounds.
@@ -34,14 +26,8 @@ namespace RimMandrake.PaintedClothes
         private static readonly FieldInfo made = AccessTools.Field(typeof(PawnRenderNodeProperties), "subWorkersInt");
         private static readonly HashSet<ThingDef> closed = new HashSet<ThingDef>();
 
-        private static readonly Dictionary<HeadTypeDef, HatsSitHigher> higher = new Dictionary<HeadTypeDef, HatsSitHigher>();
-        private static readonly HashSet<ThingDef> masks = new HashSet<ThingDef>();
-
         public static void Install()
         {
-            foreach (HeadTypeDef head in DefDatabase<HeadTypeDef>.AllDefsListForReading) if (head.GetModExtension<HatsSitHigher>() is HatsSitHigher rule) higher[head] = rule;
-            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
-                if (d.apparel != null && (d.HasModExtension<ClosedHelmet>() || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes))) masks.Add(d);
             MethodInfo garment = AccessTools.Method(typeof(PawnRenderNodeWorker_Apparel_Body), nameof(PawnRenderNodeWorker_Apparel_Body.ScaleFor));
             if (made == null || garment == null) { Log.Error(Wardrobe.LogTag + " the game's drawing of people has changed; people keep their painted width, and heads show through closed helmets."); return; }
             new Harmony(Wardrobe.HarmonyId + ".figure").Patch(garment, postfix: new HarmonyMethod(typeof(Figure), nameof(AfterGarmentScale)));
@@ -100,16 +86,6 @@ namespace RimMandrake.PaintedClothes
             if (wide > 1f) __result.x *= (parms.facing.IsHorizontal ? CutForHerSide : CutForHerFront) / wide;
         }
 
-        public static float HatUp(PawnDrawParms parms)
-        {
-            if (higher.Count == 0 || parms.pawn?.story?.headType == null || !higher.TryGetValue(parms.pawn.story.headType, out HatsSitHigher rule)) return 0f;
-            List<Apparel> worn = parms.pawn.apparel?.WornApparel;
-            if (worn == null) return 0f;
-            for (int i = 0; i < worn.Count; i++) if (masks.Contains(worn[i].def) || rule.madeForIt.Contains(worn[i].def)) return 0f;
-            // From behind there are no eyes to clear, and a lifted hat shows the bare skull under it.
-            return parms.facing == Rot4.North ? 0f : rule.up;
-        }
-
         public static bool HeadShutIn(PawnDrawParms parms)
         {
             if (!PaintedClothesSettings.closedHelmets || closed.Count == 0) return false;
@@ -127,7 +103,7 @@ namespace RimMandrake.PaintedClothes
 
     public class HigherHat : PawnRenderSubWorker
     {
-        public override void TransformOffset(PawnRenderNode node, PawnDrawParms parms, ref Vector3 offset, ref Vector3 pivot) => offset.z += Figure.HatUp(parms);
+        public override void TransformOffset(PawnRenderNode node, PawnDrawParms parms, ref Vector3 offset, ref Vector3 pivot) => offset.z += Heads.HatUp(parms);
     }
 
     // The head node must stay in the drawing, because the helmet hangs on it: it gets the game's empty material.

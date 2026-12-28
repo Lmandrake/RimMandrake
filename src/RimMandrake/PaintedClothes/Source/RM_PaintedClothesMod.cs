@@ -11,7 +11,7 @@ namespace RimMandrake.PaintedClothes
 
         public static bool painted = true;                  // owner, 2026-12-26: "Paint the game's own, program for the rest"
         public static bool ask = true;                      // owner, 2026-12-27: the black line off other mods' clothes is an offer, once for each new mod
-        public static bool fuller = true, closedHelmets = true;
+        public static bool fuller = true, closedHelmets = true, hatsMustFit = true;
         public static float fold = FoldDefault;
         public static float round = RoundDefault;
 
@@ -22,6 +22,7 @@ namespace RimMandrake.PaintedClothes
             Scribe_Values.Look(ref ask, "ask", true);
             Scribe_Values.Look(ref fuller, "fuller", true);
             Scribe_Values.Look(ref closedHelmets, "closedHelmets", true);
+            Scribe_Values.Look(ref hatsMustFit, "hatsMustFit", true);
             Scribe_Values.Look(ref fold, "fold", FoldDefault);
             Scribe_Values.Look(ref round, "round", RoundDefault);
             Scribe_Collections.Look(ref OutlineAnswers.answered, "outlineAnswered", LookMode.Value);
@@ -65,6 +66,10 @@ namespace RimMandrake.PaintedClothes
             l.CheckboxLabeled("A closed helmet hides the head", ref PaintedClothesSettings.closedHelmets,
                 "Ears, snouts and long skulls do not come through the shell of a helmet that shuts the whole head in. Off = the head is drawn "
                 + "under it. Only for helmets that say they are closed. Takes effect at once.");
+            l.CheckboxLabeled("A hat needs a head that it can sit on", ref PaintedClothesSettings.hatsMustFit,
+                "A Rakatan with his tall cone and a Gungan with his eyes on top of the skull put on no hat, only a helmet that shuts the whole head in, "
+                + "and nobody with a snout, a trunk or tusks puts on a mask that lies over the mouth. Off = everybody can. Takes effect at once; "
+                + "nobody takes off a hat that is already on.");
             l.GapLine();
             l.Label("Take the black outline off the clothes of these mods:", tooltip:
                 "The thick black line takes the colour of the cloth beside it, inner lines become soft folds and the flat drawing gets a round "

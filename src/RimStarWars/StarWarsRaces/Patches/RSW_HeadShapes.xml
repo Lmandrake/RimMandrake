@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- What the mod Painted Clothes must know of each head of ours, so that hats sit on it. Every head type with a picture of ours stands in exactly one of these
+       groups (selftest_head_shapes.py). Without that mod nothing changes.
+         highEyes      the eyes lie higher than those of the game's own heads: a hat comes in the picture that shows them.
+         highBrows     the eyes lie right under the crown: the picture of a hat that stands highest.
+         manlikeChin   a strap or a chin bar has its place under this chin. Every other head wears the helmet without it.
+         noMasks       a snout, a trunk, tusks or tentacles where a man has his mouth: no mask over the mouth fits.
+         noHats        no hat sits here at all: a tall cone, or eyes on top of the skull. Only a helmet that shuts the whole head in. -->
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[defName="RSW_Rakatan" or contains(defName,"Gungan")]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+        <noMasks>true</noMasks>
+        <noHats>true</noHats>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- A hat that nobody painted for this head goes up by so many cells. The cap of the Gamorrean's own guard was painted for him. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[contains(defName,"Gamorrean")]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+        <highBrows>true</highBrows>
+        <noMasks>true</noMasks>
+        <up>0.115</up>
+        <madeForIt>
+          <li MayRequire="mandrake.rsw.armoury">guy762_Hat_gamorrean</li>
+        </madeForIt>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[contains(defName,"Defel") or contains(defName,"ChadraFan") or contains(defName,"Togorian") or contains(defName,"Kaleesh")]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+        <highBrows>true</highBrows>
+        <noMasks>true</noMasks>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[contains(defName,"Cerean") or contains(defName,"Dathomirian") or contains(defName,"Devaronian") or contains(defName,"Falleen") or contains(defName,"Iridonian") or contains(defName,"Kaminoan") or contains(defName,"HeavyBone") or contains(defName,"Mirialan") or contains(defName,"Pantoran") or contains(defName,"Togruta") or contains(defName,"Twilek") or contains(defName,"Zygerrian")]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+        <manlikeChin>true</manlikeChin>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[contains(defName,"Abednedo") or contains(defName,"Aqualish") or contains(defName,"Cathar") or contains(defName,"Feeorin") or contains(defName,"Gand") or contains(defName,"Geonosian") or contains(defName,"Herglic") or contains(defName,"Ithorian") or contains(defName,"KelDor") or contains(defName,"Kubaz") or contains(defName,"Lasat") or contains(defName,"MonCalamari") or contains(defName,"Nelvaanian") or contains(defName,"Nikto") or contains(defName,"Ortolan") or contains(defName,"Pyke") or contains(defName,"Quarren") or contains(defName,"Rodian") or contains(defName,"Selkath") or contains(defName,"Snivvian") or contains(defName,"Trandoshan") or contains(defName,"Yoda")]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+        <noMasks>true</noMasks>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[contains(defName,"Bith") or contains(defName,"Bothan") or contains(defName,"Chagrian") or contains(defName,"Devolved") or contains(defName,"Duros") or contains(defName,"Egghead") or contains(defName,"Ewok") or contains(defName,"Fathead") or contains(defName,"Fivehead") or contains(defName,"Iktotchi") or contains(defName,"Klatoonian") or contains(defName,"Mimbanese") or contains(defName,"Nautolan") or contains(defName,"Sullustan") or contains(defName,"Taung") or contains(defName,"Ugnaught") or contains(defName,"Weequay") or contains(defName,"Wookiee")]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HeadShape" MayRequire="mandrake.rm.paintedclothes">
+        <highEyes>true</highEyes>
+      </li>
+    </value>
+  </Operation>
+</Patch>
