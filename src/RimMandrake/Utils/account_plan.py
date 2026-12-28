@@ -3683,9 +3683,11 @@ def flush_ledger(plan) -> None:
             return
         if str(HERE) not in sys.path:
             sys.path.insert(0, str(HERE))
+        import clock_times
         import ledger_publish as ing
         for h in owed:
-            text = "ACCOUNT PLAN rev %s: %s. %s" % (h["rev"], h.get("cmd"), h.get("owner_said") or h.get("by_card") or "")
+            text = clock_times.mark_copied("ACCOUNT PLAN rev %s: %s. %s" % (
+                h["rev"], h.get("cmd"), h.get("owner_said") or h.get("by_card") or ""))
             rc, out = ing.rimflow("note", item, "--text", text, "--why", "account plan change (account_plan.py, no AI)")
             if rc:
                 print("account_plan: ledger note refused: %s" % str(out), file=sys.stderr)

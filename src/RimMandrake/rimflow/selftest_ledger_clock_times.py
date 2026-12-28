@@ -157,6 +157,16 @@ def t_principal_noted_not_refused():
               and all(time in waiver[0] for time in UNMARKED_TIMES), stderr)
 
 
+def t_copied_words_marked():
+    """A program's copy of someone's words carries a marker at each unmarked time, and only there."""
+    import clock_times as CT
+    got = CT.mark_copied("at 9:05 PM PST [measured], then at 9:05 PM PST and ~9:30 PM PST")
+    check("copied: each unmarked time is marked, the marked one is left alone",
+          got == "at 9:05 PM PST [measured], then at 9:05 PM PST [UNMEASURED: copied] and ~9:30 PM PST [UNMEASURED: copied]", got)
+    check("copied: the ledger's form check then passes", CT.unmarked(got) == [], CT.unmarked(got))
+    check("copied: text with no time stands as typed", CT.mark_copied("lower it") == "lower it")
+
+
 def t_forms_read():
     """The text reader: which forms are an unmarked estimate, and which are not."""
     import clock_times as CT
@@ -197,7 +207,7 @@ def t_close_fields_read():
 
 
 def main():
-    for t in (t_estimate_returned_with_repair, t_measured_time_passes, t_no_clock_time_passes,
+    for t in (t_copied_words_marked, t_estimate_returned_with_repair, t_measured_time_passes, t_no_clock_time_passes,
               t_file_title_and_why_checked, t_principal_noted_not_refused, t_forms_read, t_close_fields_read):
         try:
             t()

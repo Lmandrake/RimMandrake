@@ -45,6 +45,9 @@ their own write, in 48 hours. Measured at the build: 274 of the 5,836 note, file
   names each unmarked time, so a reader of the ledger sees that the time carries no marker.
 - **forms-read.** `unmarked` returns each unmarked time in the forms above and no other; a marker serves only its own
   time.
+- **copied-words-marked.** A program that writes a person's or an agent's words into its own note passes them through
+  `mark_copied`: each unmarked time gets `[UNMEASURED: copied]` after it, and every other character stands as typed. So
+  `account_plan.flush_ledger` is never refused for a time in an order, and the orders after it are not held back.
 - **close-fields-read.** `unmarked_in_args` reads `close` on `--evidence`, `--reason`, `--no-code` and `--why`, and reads
   no verb outside note, file and close.
 

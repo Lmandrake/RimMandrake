@@ -34,9 +34,8 @@ FIELDS = {"note": (("text", "--text"), ("agent_why", "--why")),
 DATE_CMD = "TZ=America/Los_Angeles date '+%-I:%M %p %Z %Y-%m-%d'"
 
 
-def unmarked(text):
-    """-> the clock times in text with no marker beside them, each as matched ('about 9:05 PM PST'); [] when none."""
-    text = str(text or "")
+def _unmarked_matches(text):
+    """-> the regex matches of the clock times in text (a string) that no marker serves, in order."""
     out = []
     claimed = set()
     for m in _TIME.finditer(text):
@@ -48,8 +47,23 @@ def unmarked(text):
         if markers - claimed:
             claimed.update(markers)
         else:
-            out.append(m.group(0).strip())
+            out.append(m)
     return out
+
+
+def unmarked(text):
+    """-> the clock times in text with no marker beside them, each as matched ('about 9:05 PM PST'); [] when none."""
+    return [m.group(0).strip() for m in _unmarked_matches(str(text or ""))]
+
+
+def mark_copied(text):
+    """-> text with each unmarked clock time marked as copied: `at 1:57 PM PST [UNMEASURED: copied]`. For a program that
+    puts words of a person or of an agent into its own ledger note: the program cannot know where the time came from,
+    and a refusal has nobody to answer it (31 account orders waited behind one refused note, 2026-12-15 to 12-28)."""
+    text = str(text or "")
+    for m in reversed(_unmarked_matches(text)):         # from the end, so an earlier match keeps its place
+        text = text[:m.end()] + " [UNMEASURED: copied]" + text[m.end():]
+    return text
 
 
 def unmarked_in_args(args):

@@ -3814,6 +3814,33 @@ def t_scan_machine_switch_handles_unmeasured_stop():
               (stops, sw))
 
 
+def t_a_copied_clock_time_never_blocks_the_ledger():
+    """An order whose words hold a clock time goes to the ledger with the time marked as copied, and the orders after it
+    follow. One refused note held 31 orders back from 2026-12-15 to 2026-12-28."""
+    from types import SimpleNamespace
+    import clock_times as CT
+    n = "a-copied-clock-time-never-blocks-the-ledger"
+    fresh()
+    rows = [{"rev": 1, "ledger": "owed", "cmd": "./acct line x 15 --why read at 1:57 PM PST: 22% left", "owner_said": "at 2:10 PM PST"},
+            {"rev": 2, "ledger": "owed", "cmd": "./acct line x 40", "owner_said": "lower it"}]
+    notes = []
+
+    def rimflow(*a):                                    # the ledger's own form check, on the text it is given
+        if CT.unmarked(a[3]):
+            return 2, "REFUSED (form)"
+        notes.append(a[3])
+        return 0, "noted"
+    ing = SimpleNamespace(rimflow=rimflow, publish=lambda *a, **k: "published")
+    with patch.object(AP, "history", lambda after_rev=0: [r for r in rows if r["rev"] > after_rev]), \
+         patch.dict(sys.modules, ledger_publish=ing):
+        AP.flush_ledger({**BASE, "rev": 2, "ledger_item": "fixture"})
+    check(n + ": both orders are written, in order", ["rev 1:" in notes[0], "rev 2:" in notes[1]] == [True, True]
+          if len(notes) == 2 else False, notes)
+    check(n + ": the words stand as typed beside the marker", notes and "read at 1:57 PM PST [UNMEASURED: copied]: 22% left"
+          in notes[0] and "at 2:10 PM PST [UNMEASURED: copied]" in notes[0], notes)
+    check(n + ": nothing stays owed", AP.read_json(AP.plan_dir() / "ledger_sent.json", {}).get("rev") == 2)
+
+
 def t_scan_flush_ledger_isolates_progress_write_error():
     n = "scan_flush_ledger_isolates_progress_write_error"
     fresh()
@@ -3929,7 +3956,7 @@ def t_can_use_is_the_one_answer_for_a_new_run():
 
 
 def main():
-    for t in (t_a_switch_is_recorded_only_after_its_login_is_read_back, t_the_fleet_windows_leave_an_account_at_its_end_line, t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_a_copied_clock_time_never_blocks_the_ledger, t_a_switch_is_recorded_only_after_its_login_is_read_back, t_the_fleet_windows_leave_an_account_at_its_end_line, t_scan_flush_ledger_isolates_progress_write_error, t_scan_machine_switch_handles_unmeasured_stop, t_scan_cli_gathers_only_when_needed, t_scan_own_log_reads_only_window, t_scan_push_machines_reuses_decision, t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
