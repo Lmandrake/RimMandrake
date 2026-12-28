@@ -172,6 +172,16 @@ def t_hook_text_and_restart_prompts_are_not_captured():
         return none == [] and len(one) == 1, (none, one)
 
 
+def t_a_run_s_message_is_not_his_words():
+    bad = []
+    for n in ("DETACHED BENCH RIMMANDRAKE_LIVING_WATER_THE_FOUNTAIN", "ROLE Operations rm-role-operations-1", "SOLO: MovingDunes review"):
+        words, why = said.his_words('<cross-session-message from="uds:/x" from-name="%s" from-mode="bypass">\nThe line is closed.\n</cross-session-message>' % n, peers=[])
+        if words is not None:
+            bad.append((n, why))
+    kept, _ = said.his_words('<cross-session-message from-name="HESTIA">He says: paint it blue.</cross-session-message>', peers=[])
+    return not bad and kept is not None, (bad, kept)
+
+
 def t_pasted_text_is_kept_apart_from_his_words():
     with Box() as box:
         hook(box, "Why did this fail?\n<pasted_content id=\"a\">Traceback (most recent call last):\n  boom</pasted_content>")
@@ -701,7 +711,7 @@ def main():
     tests = (t_unicode_separators_survive_landing, t_repeated_submissions_stay_distinct,
              t_same_second_repeat_after_landing, t_repeated_queued_words_match_once_each,
              t_a_typed_message_is_on_disk_before_the_model_starts, t_hook_text_and_restart_prompts_are_not_captured,
-             t_pasted_text_is_kept_apart_from_his_words, t_the_hook_never_blocks_a_turn, t_the_hook_adds_under_300_ms,
+             t_a_run_s_message_is_not_his_words, t_pasted_text_is_kept_apart_from_his_words, t_the_hook_never_blocks_a_turn, t_the_hook_adds_under_300_ms,
              t_a_failed_landing_loses_nothing_and_retries, t_a_queued_message_is_captured_at_the_reply_end,
              t_an_entry_bound_to_a_run_clears_only_when_its_result_reads_done,
              t_a_closed_direct_line_clears_its_entry_with_its_outcome, t_a_filed_ticket_never_clears_an_entry,

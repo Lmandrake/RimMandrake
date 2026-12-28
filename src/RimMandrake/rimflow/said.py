@@ -356,6 +356,8 @@ def his_words(text, peers=None):
     if t.startswith("<cross-session-message"):
         m = SR._FROM_NAME.search(t)
         name = m.group(1) if m else None
+        if (name or "").startswith(("DETACHED ", "ROLE ", "SOLO:")):  # a launched run; 24 such messages were filed as his by 2026-12-27
+            return None, "a message from a launched run"
         import session_match as SM
         if peers is None:
             peers = _peers()
