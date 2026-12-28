@@ -1,0 +1,3 @@
+A blind judge can use a banned word as a comparison for another part of the picture: judges of a fountain wrote 'like a hose or a burst pipe in a gale' of the burst of spray while they called the column a white plume. Read which part of the picture the word names before you count a pass or a fail, and report the sentence whole. The word came from three sets that showed only gales and from none of the two sets that mixed calm and wind; that is few judges, so treat the mix of a set as a possible cause.
+item: RIMMANDRAKE_RIMMANDRAKE_BEND_AND_BREAK_THE_TALL_JET_IN_A_3
+home: design/RimMandrake/standing_rulings.md
