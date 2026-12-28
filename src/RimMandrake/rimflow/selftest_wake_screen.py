@@ -369,6 +369,18 @@ def t_solo_unreadable_entry_never_hides_the_other_runs():
         os.utime(os.path.join(old, p), (now - 7200, now - 7200))
     check("Old-1" not in solo(), "solo dead link: the time read is the link's own, so an old link does not read running")
 
+    target = os.path.join(root, "recent-target")
+    with open(target, "w") as f:
+        f.write("x")
+    os.utime(target, (now - 60, now - 60))
+    recent_target_link = os.path.join(old, "recent-target-link")
+    os.symlink(target, recent_target_link)
+    os.utime(recent_target_link, (now - 7200, now - 7200), follow_symlinks=False)
+    os.utime(old, (now - 7200, now - 7200))
+    out = solo()
+    check("running 1: Linked-1" in out and "Old-1" not in out,
+          "solo link: an old link to a recent target does not make its run look active (%r)" % out)
+
     dead_link(os.path.join(run("BadOut-1", ()), "outbox", "questions.md"))   # its size cannot be read
     dead_link(os.path.join(runs, "Gone-1"))                                  # the run folder itself
     locked = run("Locked-1", ())
