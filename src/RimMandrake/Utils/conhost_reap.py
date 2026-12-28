@@ -150,13 +150,22 @@ def read_processes() -> tuple[dict | None, str]:
 
 
 def end_script(row: dict) -> str:
-    """The id is checked again in the same call that ends it: a reused id is left alone."""
-    return ("$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'\n"
-            "$p = Get-CimInstance Win32_Process -Filter 'ProcessId=%d'\n"
-            "if (-not $p) { 'GONE'; exit 0 }\n"
-            "if ($p.Name -ne '%s' -or $p.CreationDate.ToUniversalTime().Ticks -ne %d) { 'CHANGED'; exit 0 }\n"
-            "Stop-Process -Id %d -Force\n"
-            "'ENDED'\n") % (int(row["pid"]), NAME, int(row["ticks"]), int(row["pid"]))
+    """Check the identity and end it using the process object's retained Windows handle."""
+    # Process.Handle opens and retains a handle that StartTime and Kill reuse on Windows.
+    # Win32_Process.CreationDate carries microseconds, so compare at that precision.
+    return (r"""$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+$p = Get-Process -Id %d -ErrorAction SilentlyContinue
+if (-not $p) { 'GONE'; exit 0 }
+try {
+  $null = $p.Handle
+  $ticks = $p.StartTime.ToUniversalTime().Ticks
+  if ($p.ProcessName -ne '%s' -or ($ticks - ($ticks %% 10)) -ne %d) { 'CHANGED'; exit 0 }
+  $p.Kill()
+  'ENDED'
+} finally {
+  $p.Dispose()
+}
+""" % (int(row["pid"]), NAME.removesuffix(".exe"), int(row["ticks"])))
 
 
 def end_process(row: dict) -> tuple[str, str]:

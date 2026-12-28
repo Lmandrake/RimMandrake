@@ -51,6 +51,9 @@ def answer(text: str, chain: list[list[str]], wsl: bool) -> dict | None:
         return None
     if not any(SKIP in argv and any(os.path.basename(a) == "agy" for a in argv[:2]) for argv in chain):
         return None
+    # A brace group must contain a command. Bash ignores only spaces and tabs before a line comment.
+    if all(not line or line.startswith("#") for line in (line.lstrip(" \t") for line in cmd.split("\n"))):
+        return None
     # A group, not a subshell: cd and exit keep their meaning. The newline ends a heredoc or a comment.
     return {"decision": "allow", "overwrite": {"CommandLine": "{ %s\n} </dev/null" % cmd}}
 

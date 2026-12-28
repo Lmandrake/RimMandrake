@@ -75,6 +75,9 @@ def t_the_rewrite_keeps_the_command():
                        ("a redirected line", "printf 'olleh' | rev")):
         rc, out = on_a_terminal(rewritten(cmd))
         ok(rc == 0 and out.strip() == "hello", "the-rewrite-keeps-the-command: " + label)
+    comment = "# note"
+    ok(on_a_terminal(rewritten(comment) or comment) == (0, ""),
+       "the-rewrite-keeps-the-command: a comment with no command")
     ok(on_a_terminal(rewritten("false"))[0] == 1, "the-rewrite-keeps-the-command: the exit code")
     ok(on_a_terminal(rewritten("exit 7"))[0] == 7, "the-rewrite-keeps-the-command: exit")
 

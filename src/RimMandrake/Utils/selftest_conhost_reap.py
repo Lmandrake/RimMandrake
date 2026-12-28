@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest for conhost_reap.py: the decision, the two readings, the record. No Windows call is made.
+"""Selftest for conhost_reap.py: the decision, the two readings, the record. The end script is also exercised with fake processes when PowerShell is available.
 
 Rows are recorded from Guardian: the four spinning hosts of 2026-12-27 (children of wslhost.exe 53528), and idle
 hosts of the same evening. Planted breaks it must catch: a busy young console ended, an old idle one ended, a console
@@ -9,8 +9,11 @@ reading that failed reading as "nothing to end".
 
 Each test is named for its promise in design/specs/2026-12-27-conhost-reap/boundary.md.
 """
+import base64
 import contextlib
 import io
+import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import datetime
@@ -174,8 +177,37 @@ def t_a_failed_end_fails_the_run():
 def t_the_end_names_the_process_it_read():
     r = SPINNING[0]
     script = C.end_script(r)
-    ok("ProcessId=80752" in script and r["ticks"] in script and "conhost.exe" in script,
-       "the-end-names-the-process-it-read: pid, name and start time are checked again before Stop-Process")
+    ps = shutil.which("pwsh") or shutil.which("powershell.exe")
+    if ps is None:
+        print("SKIP the-end-names-the-process-it-read: PowerShell is unavailable")
+        return
+    fake = r"""
+$ErrorActionPreference = 'Stop'
+$original = [pscustomobject]@{
+    Id = 80752; Name = 'conhost.exe'; ProcessName = 'conhost'; Handle = 42
+    CreationDate = [datetime]::new(READ_TICKS, [DateTimeKind]::Utc)
+    StartTime = [datetime]::new(READ_TICKS, [DateTimeKind]::Utc)
+}
+$original | Add-Member ScriptMethod Kill { 'ENDED ORIGINAL' }
+$original | Add-Member ScriptMethod Dispose {}
+$replacement = $original.PSObject.Copy()
+$replacement.CreationDate = $replacement.StartTime = $original.StartTime.AddSeconds(1)
+$replacement | Add-Member -Force ScriptMethod Kill { 'ENDED REPLACEMENT' }
+function Get-CimInstance($ClassName, $Filter) { $candidate }
+function Get-Process($Id) { $candidate }
+function Stop-Process($Id, [switch]$Force) { 'ENDED REPLACEMENT' }
+""".replace("READ_TICKS", r["ticks"])
+    for label, candidate, expected in (
+        ("reuse after lookup", "$original", ["ENDED ORIGINAL", "ENDED"]),
+        ("reuse before lookup", "$replacement", ["CHANGED"]),
+    ):
+        command = fake + "\n$candidate = " + candidate + "\n" + script
+        encoded = base64.b64encode(command.encode("utf-16-le")).decode()
+        result = subprocess.run([ps, "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=C.PS_TIMEOUT_S)
+        actual = result.stdout.splitlines()
+        ok(result.returncode == 0 and actual == expected,
+           "the-end-names-the-process-it-read: %s, got %r" % (label, actual))
 
 
 def t_guardian_runs_it_after_each_reap():
