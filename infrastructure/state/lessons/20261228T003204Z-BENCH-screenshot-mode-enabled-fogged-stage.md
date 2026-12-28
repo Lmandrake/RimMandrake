@@ -1,0 +1,3 @@
+The bridge tool jawa/screenshot_mode takes the parameter 'enabled'; a call with 'active' is accepted and changes nothing, so the game's messages and alerts stay in every captured frame. A second trap of the same sitting (Steve1, 2026-12-27): the staged area of a new debug map can lie under fog, and then jawa/frame_burst and jawa/artboard_capture show bare ground though jawa/list_things lists the buildings (artboard_capture says 'WARNING N fogged cells'). Call jawa/set_fog with action unfogAll at staging, and look at one frame before a long film batch: 35 films of bare soil were shot once.
+item: RIMMANDRAKE_LIVING_WATER_THE_FOUNTAIN_MOVES_AND_THE_WIND_CAN
+home: skills/rimbridge

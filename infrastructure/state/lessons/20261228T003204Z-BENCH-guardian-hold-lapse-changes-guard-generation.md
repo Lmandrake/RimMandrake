@@ -1,0 +1,5 @@
+A hold on a Guardian game that runs past its stated time lapses (the game reads FREE) and the next claim gets a new generation. A script on Guardian that exports the old RM_HOST_GUARD_GEN is then refused: rw_game.sh waits (20 minutes were lost once) and each bridge call returns DriverHeldError, while a staging script still prints its summary lines. Read the generation from the claim's own output each time, and state more time (game_lock.py more-time) before a long step, not after it.
+
+A claim on a Guardian game made with game_lock.py claim lapsed three times inside its stated time during one long run (living water, Steve1, 2026-12-27), also after more-time said 90 min. The third time the game was FREE in the middle of a film shoot, and RUNNER stopped the game (rw_game.sh down): 2 of 36 films and most timings of that shoot were lost. Claim again immediately before each long command, put the new generation in the command, and read game_lock.py query on Guardian when a bridge call returns DriverHeldError.
+item: RIMMANDRAKE_LIVING_WATER_THE_FOUNTAIN_MOVES_AND_THE_WIND_CAN
+home: skills/using-stevedesktop

@@ -1,0 +1,3 @@
+The game's Transparent shader never tiles a picture: texture coordinates outside 0..1 smear the picture's edge row, also for a Texture2D made at run time with wrapMode Repeat, also with mainTextureScale on the material; TransparentPostLight, Mote and MoteGlow tile. Measured 2026-12-27 on Steve1 (FlowWorks 0.4.2) with a row of test squares, one a shader. A mesh that scrolls a tiling picture (a stream's threads, a pool's crests) on Transparent shows smooth smears and no detail, with no error. Use TransparentPostLight (it is drawn after the game's light, so multiply the colours by the place's light yourself) or MoteGlow (additive).
+item: RIMMANDRAKE_LIVING_WATER_THE_FOUNTAIN_MOVES_AND_THE_WIND_CAN
+home: skills/rimworld-modding/references/project-engine-facts.md
