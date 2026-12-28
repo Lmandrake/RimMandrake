@@ -5,8 +5,9 @@ It read both machines (Archmagi and Guardian), all 269 HanSolo runs, the rule fi
 no helper and changed no rule, timer or run. It used the free game ArchSmall for ten minutes for one check, then stopped it.
 
 Every number is **MEASURED**, **ESTIMATE** or **UNMEASURED**. A small mark like [n4] points to the note at the end that
-names the source. "M" is million weighted tokens (`weighted_v2`). No fresh judge has read this page: the brief allowed no
-helper, so the Conductor owes that read before it trusts a line.
+names the source. "M" is million weighted tokens (`weighted_v2`). The Conductor read this page whole at 7:10 PM and corrected
+three statements: Guardian's load, "nothing was ever loaded together", and the mark of the pipeline's minute tick. The other
+figures are the worker's own and were not measured a second time.
 
 ---
 
@@ -47,7 +48,8 @@ helper, so the Conductor owes that read before it trusts a line.
 
 | What | It costs today | Safe? |
 |---|---|---|
-| The stopped pipeline's minute tick and its page | 8.1 processor-hours a day [n10] | SAFE NOW |
+| The stopped pipeline's status page | 2.3 processor-hours a day [n10] | SAFE NOW |
+| The stopped pipeline's minute tick. It also writes the helper budget that live launches read | 5.9 processor-hours a day [n10] | NEEDS A LOOK |
 | The timers of three things you turned off on Dec 17 and 18 (quiet scan, outside reviewer, its lander) | they wake every 10 to 15 minutes to do nothing | SAFE NOW |
 | The six models of our own process from October | tests and reading time; you called them "useless in my eyes" | SAFE NOW |
 | The test lane tick that looks for tests while no mod may run | 9.6 processor-hours a day [n10] | NEEDS A LOOK |
@@ -72,7 +74,8 @@ unrun. Section 7 has the full list.
 
 1. **Your walk hours.** 56 mods have a build run; 16 have been walked; 5 parts have a passed walk on record [n14]. More
    builders do not change this.
-2. **Nothing has been loaded together.** Every mod was built alone on its own small list.
+2. **The new builds have not been loaded together.** Each was built alone on its own small list. The full list last ran on
+   Dec 19 and 20, with about 61 of our mods, before most of these builds existed.
 3. **The Conductor's load**: 1,245 record entries, 407 open items, about 890 commits a day, 80% of them ledger lines [n3].
 
 ---
@@ -128,7 +131,7 @@ copy first, and lists the game methods each mod patches and the shared map state
 - **Five mods each patch the wind tick**: Abyss and Sleeping Ice hold the air still, Leaning Scrub runs a wind calendar,
   Terminal Biomes adds a shore wind, and Moving Dunes writes "the one wind" back for every reader. I read all five in the
   source: all five are real. A research note of Dec 22 said that no mod of ours patched the wind manager. Five days later
-  five do, and none knows of the others, because each was built alone.
+  five do, and none names the others in what the worker read, because each was built alone.
 - Shared map state: 64 mods set terrain, 22 change the weather, 18 touch wind, 18 start fire, 79 interrupt pawn jobs.
 
 **The check against the real game.** I started ArchSmall on its present list (25 mods, five of ours with patches), asked
@@ -307,7 +310,7 @@ it. So the true wait for a game is between 81 and 329 hours: UNMEASURED inside t
 2. **It cannot judge look.** 23 of 25 walks.
 3. **It stages walks badly.** A quarter of first reviews.
 4. **It designs weakly when left alone.** Your words, Dec 24: "Many of the biomes are weak in design and it shows in their walks."
-5. **It never meets another mod.** 201 shared methods; nobody has loaded two biomes and the wind mod together.
+5. **It never meets another mod.** 201 shared methods; nobody has loaded the new biomes and the wind mod together.
 6. **Review loops run long.** 13 mods have six or more reviews, though the guard says two after all bars pass. (The guard
    starts again at each walk; how many loops it truly allowed is UNMEASURED.)
 7. **Its builds do not come home by themselves.** Two builds that you accepted on Dec 21 had not reached RimMandrake on Dec 24 [n8].
@@ -391,7 +394,7 @@ of today's "dumb things" repair landed inside that day, so tomorrow's figures wi
 
 | Thing | Costs today | What breaks if it goes | Undo | Mark |
 |---|---|---|---|---|
-| `rm-maturation-dispatch.timer` (every minute) | 5.9 h | Nothing starts today either: 18 stops stand and the count of mods at once is 0. The deadman check may ring: tell it first | `systemctl --user enable --now` | **SAFE NOW** |
+| `rm-maturation-dispatch.timer` (every minute) | 5.9 h | No mod starts today either: 18 stops stand and the count of mods at once is 0. But the same tick writes the helper budget file that live launches read: that part must move first | `systemctl --user enable --now` | **NEEDS A LOOK** |
 | `rm-maturation-page.timer` | 2.3 h | The pipeline status page goes stale | same | **SAFE NOW** |
 | `rm-quiet-scan.timer`, `rm-outside-reviewer-keep.timer`, `rm-outside-review-land.timer` | small, UNMEASURED each | Nothing: all three are stopped by your orders until December 2027 | same | **SAFE NOW** |
 | The six process models and their six tests in `src/RimMandrake/Utils/sim` (not the account sweep) | test time; reading time | Nothing reads them | `git revert` | **SAFE NOW** |
@@ -420,7 +423,7 @@ Ranked by cost.
    new work, so the queue grows: 40 mods with a build run have never been walked [n2]. You also answered 93 cards in one
    night and write 190 to 330 messages a day [n24]. The hours for one walk are UNMEASURED; the walk tool logs each
    begin, and nobody sums them.
-2. **Nothing has met anything.** 56 mods, each alone on a small list. The joined game is where the 201 shared methods,
+2. **The new builds have not met.** 56 mods, each alone on a small list since the full list last ran on Dec 19 and 20. The joined game is where the 201 shared methods,
    the five winds and the sum of all tick costs will show, all in the same week, if we do not look sooner.
 3. **The Conductor's load.** 1,245 entries in its record (822 KB) [n3]; 407 open items; 92 open lines by its own count; a
    window that you reset by hand ("Before you ask me more cards, please reset your window"); your words bound to the
@@ -429,7 +432,8 @@ Ranked by cost.
 5. **The machinery's daily cost.** 55 processor-hours a day of timers on Archmagi, 18 on Guardian [n10]; about 890
    commits a day, 80% ledger lines [n3]; 28 hook entries that run before the tool calls of each agent in the repo.
 6. **Disks.** Archmagi is fine: 369 GB free, though 117 GB is role clones and kept trees [n11]. **Guardian is the
-   problem, and it is not the processor.** Its load is 5 of 18, as you saw. Its fast disk is nearly full: 13 GB free of
+   problem.** Its Linux side reads a load of 5 of 18, but the whole machine, with four games on the Windows side, read 71 to 91% busy
+   at 6:43 PM. Its fast disk is nearly full: 13 GB free of
    79 on one work disk and 54 of 295 on the other. The 864 GB that looks free is the slow disk, where git is five times
    slower and work is forbidden for that reason. More work on Guardian needs a second fast disk, which is a purchase.
    HanSolo's own repository is 54 GB, 9.3 GB of it history, with one file over the 50 MB limit [n8].
@@ -466,13 +470,13 @@ Ranked by cost.
 ### Where you are wrong, and where we are
 
 **You.** The rules did not hold the creativity back; the split did, and the creativity is mostly yours. The machinery
-is not unrun. Guardian has processor room but no fast disk room. Not all the simulators were useful: the ones about us
+is not unrun. Guardian looked idle, but four stuck console programs and four games were filling its processor, and its fast disk is nearly full. Not all the simulators were useful: the ones about us
 were not, by your own words in November.
 
 **We (the Conductor and its workers).** We answer faults with programs: 271 harness commits in 11 days under a rule
 that says to wait for the second cost. We let review loops reach 15. We left two accepted builds unlanded for three
 days. We left the stopped pipeline's timers running for eight days until you asked about waste. We hold finished pages
-as "ready to show, not shown" while you wait for cards. And we built 56 mods without once loading two of them together.
+as "ready to show, not shown" while you wait for cards. And we built 56 mods and have not loaded the new builds together.
 
 ---
 
