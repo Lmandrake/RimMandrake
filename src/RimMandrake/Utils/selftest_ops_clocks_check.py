@@ -76,7 +76,7 @@ check(OC.judge(plan_unit + "[Service]\nEnvironment=RM_SWITCH_PLAN_DIR=/tmp/out\n
       "RM_SWITCH_PLAN_DIR (the output dir) is not the plan file")
 
 # --- classify
-units = {"rm-ops-watch", "rm-relentless-work-abc-g1", "testq-tick", "rm-new-thing", "rm-account-handover-x"}
+units = {"rm-ops-watch", "rm-relentless-work-abc-g1", "rm-idle-play", "rm-new-thing", "rm-account-handover-x"}
 check(OC.classify(units, conf, set(OC.owned_timers())) == ["rm-new-thing"],
       "an unclassified rm-* unit is named; globs in outside match; an owned old timer is classified")
 
@@ -95,7 +95,6 @@ check(runs == {"rm-codex-job-red_publish_checks", "rm-gemini-outside-reviewer", 
 check(OC.classify(set(kinds), conf, (), runs) == ["rm-made-by-hand", "rm-on-calendar"],
       "a one-time run is not named; a service from a unit file and a transient timer still are")
 check(OC.one_time_runs(kinds, None) == set(), "an unread Transient property exempts nothing")
-check("rm-outside-review-land" in conf["clocks"], "the outside reviewer lander (a 15-min timer from the deploy) is a clock")
 
 # --- cut-over clocks (OPS_METRONOME_MIGRATE_CLOCKS_FENCED): the old timer a phase owns has no second life
 owned = OC.owned_timers()

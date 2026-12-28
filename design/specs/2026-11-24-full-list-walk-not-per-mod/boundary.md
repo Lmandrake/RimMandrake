@@ -48,16 +48,6 @@ exit still reads its own walk savegame against its own small list.
 - **could-not-look-exits-two.**
 - **a-walk-save-on-the-small-list-passes.** A walk savegame with more or fewer mods is refused at the Stage 6 exit. The refusal
   names the tier to stage on.
-- **a-visit-that-opened-before-the-ruling-keeps-its-save.**
-- **the-walk-game-holds-the-save.** He walks on the game whose Saves folder holds the walk savegame, ArchSmall included. The walk build, its
-  deploy and his hold are read on that game.
-- **a-stale-walk-build-is-deployed-to-the-walk-game.**
-- **his-hold-is-read-on-the-walk-game.**
-- **the-exit-reads-the-list-too.** The Stage 6 exit of a visit that opened after the ruling is not met while the small list lacks a mod
-  that the mod needs.
-- **a-list-that-cannot-be-read-is-said.**
-- **an-opening-time-that-cannot-be-read-is-said.**
-
 ## LIMITS
 
 None. The one date, `SMALL_LIST_FROM`, is the ruling's: it keeps the rule off a visit that was live when he ruled.

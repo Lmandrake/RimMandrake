@@ -860,11 +860,6 @@ def is_named_id(iid):
 PROJECT_SLOT = "RIMMANDRAKE"    # current project Name; the stable registry Id remains rimmaster
 
 
-def with_project_slot(name):
-    """A machine-minted name gets slot 1 if it lacks one: OPS_FIX_X -> RIMMANDRAKE_OPS_FIX_X. Idempotent."""
-    return name if str(name).split("_")[0] in project_slots()[0] else PROJECT_SLOT + "_" + name
-
-
 # Machine-generated id families whose FORMAT other code parses (first_touch.SUFFIX, owner_queue):
 # the machines that mint them predate the owner's 2026-11-05 grammar and their regexes would all have to move with a rename.
 # Closed list, each entry a whole shape; a human-chosen name never matches one. Move a family out by changing its minter
@@ -929,7 +924,7 @@ def refusing_name_problems(iid, known_ids):
     UPPER_SNAKE ASCII. Both are identity, not grammar: the ledger cannot hold two items with one id, and other code
     splits ids on `_`. Every other mint_problems line is a NAME NOTE the door prints and records on the event, never a
     refusal (owner by card 2026-11-20, RIMMANDRAKE_ENACT_GPT_STREAMLINE_REVIEW_TRUST_NOT_SUSPICION: "Keep grammar, never
-    refuse"; design/specs/2026-11-20-tick-names-never-refused/boundary.md)."""
+    refuse"; old-pipeline:design/specs/2026-11-20-tick-names-never-refused/boundary.md)."""
     s = str(iid or "")
     if s in known_ids:
         return ["%s already exists — give the new item its own name" % s]
@@ -1517,13 +1512,6 @@ def game_a_lock_record(g="a", machine=None):
             "role_unit": r.get("role_unit"), "alive": bool(r.get("alive"))}
 
 
-def touched_age_seconds(d):
-    try:
-        return max(0, int(time.time() - calendar.timegm(time.strptime(d["touched"], "%Y-%m-%dT%H:%M:%SZ"))))
-    except (KeyError, TypeError, ValueError):
-        return None
-
-
 def append(ev, path=None):
     """Validate, then write ONE line under an exclusive lock. Returns the byte offset.
 
@@ -1871,7 +1859,7 @@ def canonical_order(events):
     field of that key, so the events are first sorted on the key without its canonical JSON, and the canonical JSON is
     made only inside a run of events equal on the rest: the order and the collapse are the same, and the ledger's
     canonical JSON is no longer held whole at once (278 MB of a 175 MB ledger's read, 2026-12-11;
-    design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
     if not isinstance(events, (list, tuple)):     # indexed below: a one-pass iterable (ops_ledger) is listed first
         events = list(events)
     keyed = sorted(((_order_key(ev, ""), i) for i, ev in enumerate(events)), key=lambda t: t[0])
@@ -1995,7 +1983,7 @@ class Item(object):
 
     __slots__ = ("id", "title", "kind", "owner", "row", "target", "needs", "state",
                  "blocked", "blocked_reason", "blocked_on", "blocked_until", "blocked_kind", "blocked_also",
-                 "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "wakes", "started_at",
+                 "blocked_lift_at", "wait_until", "wait_reason", "wakes", "started_at",
                  "provider", "provider_reason", "provider_user",
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
@@ -2022,8 +2010,6 @@ class Item(object):
         self.wait_until = self.wait_reason = None   # a dated wait (RO2)
         self.provider = self.provider_reason = None  # the mark "this runs on <provider>" (start_check: PROVIDERS)
         self.provider_user = False  # True: the mark's event carries his words (ownerSaid / byCard) = an ORDER; else a preference
-        self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
-        self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
         self.wakes = None           # an owed line's timer or class: `file --wakes`, then the newest WAKES: note (owed.py)
         # the direct line (boundary 2026-12-05-direct-line): (ts, text, mark, unit). mark "mine" (the Conductor works it;
         # no lane starts it), "open" (one free worker may start it on the short path), "taken" (a run started an open
@@ -2661,9 +2647,8 @@ def as_true_reading(item):
 
 def _provider_is_order(ev, provider):
     """-> True when a provider mark is an ORDER: its event carries his words (`ownerSaid`) or his card (`byCard`). Any
-    other mark (a filer's, a program's, a standing ruling's `perRuling`) is a preference that the router leaves when its
-    provider has been out of room for over a day (work_router.stale_order). Page: standing_rulings.md §Any provider can do
-    any pipeline job."""
+    other mark (a filer's, a program's, a standing ruling's `perRuling`) is a preference and parks nothing
+    (start_check.ordered_park)."""
     return bool(provider) and bool(ev.get("ownerSaid") or ev.get("byCard"))
 
 
@@ -3040,9 +3025,9 @@ def _apply_item_verb(ev, index, item, seat, world):
         if item.state not in ("proposed", "ready", "doing"):
             raise TransitionError("%s is `%s`: only open, unfinished work waits (proposed, ready or doing)."
                                   % (item.id, item.state))
-        item.wait_until, item.wait_reason, item.wait_at = ev["until"], ev["reason"], ev.get("ts")
+        item.wait_until, item.wait_reason = ev["until"], ev["reason"]
     elif verb == "unwait":
-        item.wait_until = item.wait_reason = item.wait_at = None
+        item.wait_until = item.wait_reason = None
     elif verb == "block":
         # 🔑 TERMINAL MEANS TERMINAL, and this guard named ONE of the three terminal
         # states. `block` does not route through `_transition` (blocked is a flag, not a
@@ -3214,8 +3199,6 @@ def _apply_item_verb(ev, index, item, seat, world):
             item.ring_clear = True
             item.ring_clear_note = (ev.get("ts"), str(ev.get("text") or "").strip())
         _fold_direct_note(item, ev)
-        if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
-            item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)
         if str(ev.get("text") or "").lstrip().startswith("WAKES:"):          # owed.WAKES_NOTE: the line's timer or
             item.wakes = str(ev["text"]).strip()                            # class, read by owed.wakes_of
     elif verb == "reconcile":
@@ -3503,7 +3486,7 @@ def link_parent_homes(world):
     """Set each item's `parent_home` to {id, home, group} of its nearest caused_by ancestor with a placed home (not
     `unplaced`), or None. mod_work.of reads it for a ticket with no home and no mod evidence of its own, so the hold and
     the game work pause see it before the lane offers it (RIMMANDRAKE_SEE_MOD_WORK_WITHOUT_MOD_HOME_BEFORE_LANE_OFFERS_IT;
-    design/specs/2026-12-02-noon-holds-off/boundary.md, a-homeless-child-reads-its-parents-home). A caused_by that names
+    old-pipeline:design/specs/2026-12-02-noon-holds-off/boundary.md, a-homeless-child-reads-its-parents-home). A caused_by that names
     no item ends the walk; a loop ends it too."""
     items = world.items
     for it in items.values():

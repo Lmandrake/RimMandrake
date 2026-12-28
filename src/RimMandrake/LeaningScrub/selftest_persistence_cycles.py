@@ -178,11 +178,10 @@ class Persistence(unittest.TestCase):
                     if tool=='jawa/static_call' and a['method']=='ReadAllText':return dict(success=True,result=Path(a['args']).read_text())
                     raise AssertionError(tool)
             session=Session()
-            with patch.object(A,'_gate',return_value=dict(state='OPEN')):
-                installed=A.install_source(session,record,'native_copy')
-                self.assertEqual(installed['sha256'],record['sha256']);self.assertEqual((saves/'native_copy.rws').read_bytes(),source.read_bytes())
-                wrong=dict(record,sha256='0'*64)
-                with self.assertRaises(ValueError):A.install_source(session,wrong,'not_created')
+            installed=A.install_source(session,record,'native_copy')
+            self.assertEqual(installed['sha256'],record['sha256']);self.assertEqual((saves/'native_copy.rws').read_bytes(),source.read_bytes())
+            wrong=dict(record,sha256='0'*64)
+            with self.assertRaises(ValueError):A.install_source(session,wrong,'not_created')
             self.assertFalse((saves/'not_created.rws').exists());self.assertTrue(all(t=='jawa/static_call' for t,a in session.calls))
     def test_only_actual_waiting_originals_are_released_no_false_noop_refusal(self):
         import persistence_cycles as C
@@ -317,17 +316,6 @@ class Persistence(unittest.TestCase):
         self.assertEqual(A._call(session,'jawa/map_info')['mapId'],7)
         self.assertEqual([r[0] for r in session.calls if r[0]!='receipt'],['end','load','settle','arm'])
         with self.assertRaises(ValueError):A.reload_source(object(),'original_base')
-    def test_closed_gate_refuses_before_prior_save_bridge_or_mutation(self):
-        import prior_save_acquisition as A
-        from unittest.mock import patch
-        class Forbidden:
-            def _look(self,*a,**kw):raise AssertionError('no native access before gate')
-        with patch.object(A,'_gate',side_effect=ValueError('live gate closed')):
-            with self.assertRaises(ValueError):A.prepare(Forbidden(),'new_source','unused.json')
-            with self.assertRaises(ValueError):A.add_to_loaded_small(Forbidden(),{},'unused.json')
-            with self.assertRaises(ValueError):A.install_source(Forbidden(),{},'new_source')
-
-
 def t_native_thirty_production_cycles():
     t=Persistence();t.test_native_cycle_requires_actual_original_harvest_craft_claim_and_mature()
     t.test_thirty_original_cycles_no_replay_or_partial_window()
@@ -340,7 +328,7 @@ def t_genuine_prior_source():
     t.test_load_wipe_excuses_only_filth_under_a_non_standable_thing()
     t.test_protected_base_save_yields_only_an_unchanged_disposable_copy()
     t.test_actual_host_install_checks_original_hash_before_any_load_or_save()
-    t.test_closed_gate_refuses_before_prior_save_bridge_or_mutation()
+    
     t.test_prior_reload_releases_old_hand_and_arms_loaded_original_before_reads()
 
 

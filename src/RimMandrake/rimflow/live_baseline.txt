@@ -1,7 +1,6 @@
 # The running system's live promises (LIVE_PROOF_ENFORCE_DONE_MEANS_RUNNING): deadman_check.py sweeps them.
 # A failed line files or reopens LIVE_RESTORE_<NAME>. To retire one, move it to live_retired.txt.
 unit=rm-account-usage.timer max_age=2h
-unit=rm-arteval-autojudge.timer max_age=2h
 unit=rm-artpipe-idle-fill.timer max_age=2h
 unit=rm-deadman.timer max_age=2h
 unit=rm-deploy-update.timer max_age=2h
@@ -16,8 +15,6 @@ unit=rm-scratch-reap.timer reading=/home/mandrake/.local/state/rm-scratch-reap/l
 # SteveDesktop's Screenshots cleaner (RIMMANDRAKE_PRUNE_STEVE_LANE_SCREENSHOTS_HALF_GIG_A_DAY_ONTO_FULL_C: the list_effect tick
 # closed it when its outcome check held, so its close carries no live line); check_ok.txt is written only when check holds
 unit=rm-family-clean.timer reading=/home/mandrake/.local/state/rm-family-clean/check_ok.txt max_age=30h host=stevedesktop
-unit=rm-selftests-nightly-catchup.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/nightly_catchup.json max_age=3h
-unit=rm-selftests-nightly.timer max_age=75h
 unit=rm-status-mirror.timer max_age=2h
 unit=rm-streams-collect.timer max_age=2h
 unit=rm-telemetry-export.timer max_age=2h

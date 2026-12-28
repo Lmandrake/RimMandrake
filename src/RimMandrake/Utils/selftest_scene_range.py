@@ -711,8 +711,7 @@ class RangeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             production = Path(tmp) / 'rehearsal.json'
             production.write_text('{"production": true}', encoding='utf-8')
-            with patch('report_cards.live_gate',return_value={'state':'OPEN','why':[]}), \
-                 patch.object(range_live, 'config', return_value=spec()), \
+            with patch.object(range_live, 'config', return_value=spec()), \
                  patch.object(range_live, 'input_hash', return_value='current'), \
                  patch.object(range_live, 'record_path', return_value=production), \
                  patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}) as loaded, \
@@ -766,7 +765,6 @@ class RangeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             record = Path(tmp) / 'rehearsal.json'
             with (patch.dict(os.environ, ENV),
-                  patch('report_cards.live_gate', return_value={'state': 'OPEN'}),
                   patch.object(range_live, 'config', return_value=configuration),
                   patch.object(range_live, 'input_hash', return_value='current'),
                   patch.object(range_live, 'record_path', return_value=record),
@@ -1720,7 +1718,6 @@ class RangeTests(unittest.TestCase):
         from types import SimpleNamespace
         import range_live, scene
         with tempfile.TemporaryDirectory() as tmp, \
-             patch('report_cards.live_gate',return_value={'state':'OPEN','why':[]}), \
              patch.object(range_live,'config',return_value=spec()), \
              patch.object(range_live,'input_hash',return_value='source'), \
              patch.object(range_live,'record_path',return_value=Path(tmp)/'record.json'), \
@@ -1760,42 +1757,6 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(driver.read({}, {'aliases': {}, 'data': {}}), 'Step')
         self.assertEqual(session.run(), 'Normal')
 
-    def test_report_cards_reads_rehearsal(self):
-        import sys
-        from unittest.mock import patch
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'rimflow'))
-        import report_cards as RC
-        states = {card: (RC.COMPLETE, 'done') for card in RC.CARDS}
-        plan = dict(state='OK', runs={'check': 'quiet'})
-        with patch.object(RC, 'rehearsal_read', return_value=dict(state='REFUSED', why=['UNRUN quiet'], path='rehearse')):
-            red = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan, fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''})
-        with patch.object(RC, 'rehearsal_read', return_value=dict(state='OK', why=[])):
-            green = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan, fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''})
-        self.assertEqual(red['state'], RC.GATE_REFUSED)
-        self.assertIn('UNRUN quiet', ' '.join(red['why']))
-        self.assertEqual(green['state'], RC.GATE_OPEN)
-
-    def test_gate_names_the_command_for_a_missing_rehearsal(self):
-        import sys
-        from unittest.mock import patch
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'rimflow'))
-        import range_live
-        import report_cards as RC
-
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            version = root / 'design' / 'concepts' / 'Example' / 'version'
-            version.mkdir(parents=True)
-            (version / 'live_plan.md').write_text('', encoding='utf-8')
-            plan = dict(state='OK', runs={'a': 'quiet', 'b': 'quiet', 'c': 'burn'})
-            with patch.object(range_live, 'config', return_value=spec()), \
-                 patch('live_plan.parse', return_value={'scenarios': spec()['scenes']}), \
-                 patch.object(range_live, 'input_hash', return_value='same'), \
-                 patch.object(range_live, 'record_path', return_value=root / 'rehearsal.json'):
-                result = RC.acceptance_gate(root, 'Example', fast_add=True, fx_plan=lambda mod: plan, fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''})
-        self.assertEqual(result['state'], RC.GATE_REFUSED)
-        self.assertEqual(result['path'],
-                         'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')
 
     def test_unrelated_mod_xml_keeps_the_range_current(self):
         # A def edit in a mod the range never loads leaves the fingerprint; the mod's own and its listed dependency's do not.
@@ -1883,26 +1844,6 @@ class RangeTests(unittest.TestCase):
                 with patch.object(range_live, 'record_path', return_value=here.with_name('none.json')):
                     self.assertEqual(range_live.read_gate(root, 'Example')['state'], 'REFUSED')
 
-    def test_a_homed_mod_loads_its_homes(self):
-        # A mod built inside other mods' folders (code_home.json) has no package of its own: the range loads the folder
-        # of each home, never the mod's name (DirectSun, 2026-12-12: MOD_NOT_LOADED: not in the loaded list: DirectSun).
-        import json
-        import range_live
-        import rerun_relation
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / 'src' / 'RimMandrake' / 'Own').mkdir(parents=True)
-            self.assertEqual(range_live.range_mods(root, 'Own', {'scenes': [{'needs_mods': ['Other', 'Own']}]}),
-                             ['Own', 'Other'])
-            real = rerun_relation.code_homes
-            rerun_relation.code_homes = lambda mod, root=None: ([{'folder': 'src/RimMandrake/CreatureBehaviors'},
-                                                                 {'folder': 'src/RimMandrake/SolarMirrors/'}]
-                                                                if mod == 'Homed' else None)
-            try:
-                self.assertEqual(range_live.range_mods(root, 'Homed', {'scenes': [{}]}),
-                                 ['CreatureBehaviors', 'SolarMirrors'])
-            finally:
-                rerun_relation.code_homes = real
 
     def test_absent_range_names_the_port(self):
         # A mod with a live plan and no range.json cannot pass by `rehearse`: the path names the port.

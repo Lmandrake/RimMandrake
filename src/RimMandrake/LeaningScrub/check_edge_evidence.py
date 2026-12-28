@@ -252,7 +252,7 @@ def sealed_look(packet):
     rimflow=str(ROOT/'src/RimMandrake/rimflow')
     if rimflow not in sys.path:
         sys.path.insert(0,rimflow)
-    import judge_beside as J
+    import sealed_looks as J
     wanted=packet['scene']
     bars={'sc_shedding':{'shedding'},'sc_shokka':{'shokka','shokka_ambush'},
           'sc_shirrel_flight':{'shirrel_glide','shirrel_flight','shirrel_flight_art'}}[wanted]

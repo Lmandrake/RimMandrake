@@ -6,8 +6,6 @@ has a test of its name. Item RIMMANDRAKE_ENACT_WALK_MAY_HOLD_SEVERAL_MODS_AT_ONC
 Offline: fake installs and fake tiers for the list; a temp tree with two mods at his_walk for the verdicts (the real
 walk_result writes; a pass is a recorded call, because a real pass needs a whole version's evidence). The refusal store,
 ops and dispatcher folders are isolated into the temp tree."""
-import contextlib
-import io
 import json
 import os
 import shutil
@@ -20,7 +18,6 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 for _p in (HERE, UTILS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-import maturation as M          # noqa: E402
 import modset_builder as MB     # noqa: E402
 import small_list as SL         # noqa: E402
 import walk_stage as WS         # noqa: E402
@@ -191,32 +188,6 @@ def append(root, seat, ev):
         f.write(json.dumps(ev) + "\n")
 
 
-def walk_tree(tmp):
-    root = os.path.join(tmp, "walkrepo")
-    shutil.rmtree(root, ignore_errors=True)
-    body = "".join("## %s\nselftest text under %s\n\n" % (h, h) for h in M.WALK_BRIEF_HEADINGS)
-    for mod in (A, B):
-        d = os.path.join(root, "design", "concepts", mod)
-        os.makedirs(os.path.join(d, "version", "walk_brief"))
-        with open(os.path.join(d, "version", "VERSION.json"), "w") as f:
-            json.dump({"version": "0.1.0"}, f)
-        with open(os.path.join(d, "version", "stage_record.json"), "w") as f:
-            json.dump({"mod": mod, "version": "0.1.0", "stage": "his_walk", "pre_human_arrivals": 1, "moves": [],
-                       "cycles": {"visit": 0, "total": 0}}, f, indent=1)
-        with open(os.path.join(d, "journal.md"), "w") as f:
-            f.write("# %s journal\n\n- **Stage now:** his walk.\n- **Waiting on:** his walk.\n" % mod)
-        with open(os.path.join(d, "version", "walk_brief", "arrival_1.md"), "w") as f:
-            f.write("written_by: fresh-reader-1\n\n%s" % body)
-        with open(os.path.join(d, "version", "test_table.json"), "w") as f:
-            json.dump({"version": "0.1.0", "tests": {}}, f)
-    append(root, "OWNER", {"seat": "OWNER", "event": "file", "id": ROUTE_A, "tsn": RELEASE, "title": "route the walk",
-                           "ownerSaid": "Ok, release my joint walk."})
-    for i in (ROUTE_B, FIX_A, FIX_B):
-        append(root, "OWNER", {"seat": "OWNER", "event": "file", "id": i, "title": "selftest %s" % i,
-                               "tsn": 4243000000000001000})
-    return root
-
-
 def fail_of(item, fix, owner=True):
     v = {"verdict": "not_passed", "to": "in_game", "item": item, "fix": [fix]}
     if owner:
@@ -224,91 +195,6 @@ def fail_of(item, fix, owner=True):
     else:
         v["conductor"] = "selftest: the Conductor routes it back"
     return v
-
-
-def result_file(root, mod):
-    return os.path.join(root, "design", "concepts", mod, M.WALK_BRIEF_DIR, "walk_1_result.json")
-
-
-def t_joint_walk_records_each_verdict(tmp):
-    root = walk_tree(tmp)
-    calls = []
-
-    def fake_advance(root_, mod, to, by, why, **kw):
-        calls.append((mod, to, kw.get("owner"), (kw.get("confirmed_extra") or {}).get("joint_walk")))
-        return {"ok": True}
-    res = M.joint_walk(root, SAVE, {A: fail_of(ROUTE_A, FIX_A), B: {"verdict": "passed", "owner": "OWNER:%d" % RELEASE}},
-                       by="BENCH", why="selftest joint walk", advance_fn=fake_advance,
-                       build_why=lambda r, m, s: None)
-    got = json.load(open(result_file(root, A))) if os.path.isfile(result_file(root, A)) else {}
-    jw = got.get("joint_walk") or {}
-    check(res.get(A, {}).get("ok") and M.load(root, A)["stage"] == "his_walk" and got.get("verdict") == "not_passed"
-          and jw.get("mods") == [A, B] and jw.get("save") == SAVE and res.get(B, {}).get("ok")
-          and calls and calls[0][:3] == (B, "passed", "OWNER:%d" % RELEASE) and (calls[0][3] or {}).get("mods") == [A, B],
-          "joint-walk-records-each-verdict", {"res": res, "calls": calls, "joint": jw, "file": got})
-
-
-def t_a_fail_of_one_mod_leaves_the_other(tmp):
-    root = walk_tree(tmp)
-    bad = dict(fail_of(ROUTE_A, "RIMMANDRAKE_NEVER_FILED_JOINTMODA_SELFTEST"))
-    res = M.joint_walk(root, SAVE, {A: bad, B: fail_of(ROUTE_B, FIX_B, owner=False)}, by="BENCH", why="selftest")
-    first = (M.load(root, A)["stage"], os.path.exists(result_file(root, A)), res.get(A, {}).get("ok"))
-    second = (M.load(root, B)["stage"], os.path.exists(result_file(root, B)), res.get(B, {}).get("ok"))
-    # an exception on the first mod: the second is still applied
-    root2 = walk_tree(tmp)
-
-    def boom(*a, **k):
-        raise RuntimeError("selftest boom")
-    res2 = M.joint_walk(root2, SAVE, {A: {"verdict": "passed", "owner": "OWNER:%d" % RELEASE},
-                                      B: fail_of(ROUTE_B, FIX_B, owner=False)},
-                        by="BENCH", why="selftest", advance_fn=boom, build_why=lambda r, m, s: None)
-    check(first == ("his_walk", False, False) and second == ("his_walk", True, True)
-          and res2.get(A, {}).get("ok") is False and "boom" in str(res2.get(A, {}).get("why"))
-          and M.load(root2, B)["stage"] == "his_walk"
-          and res2.get(B, {}).get("ok") is True and os.path.exists(result_file(root2, B)),
-          "a-fail-of-one-mod-leaves-the-other", {"first": first, "second": second, "res2": res2})
-
-
-def t_a_pending_verdict_moves_nothing(tmp):
-    root = walk_tree(tmp)
-    res = M.joint_walk(root, SAVE, {A: fail_of(ROUTE_A, FIX_A), B: {"verdict": "pending"}}, by="BENCH", why="selftest")
-    check(M.load(root, A)["stage"] == "his_walk" and M.load(root, B)["stage"] == "his_walk"
-          and res.get(B, {}).get("pending") and not os.path.exists(result_file(root, B)),
-          "a-pending-verdict-moves-nothing", res)
-
-
-def t_each_mod_keeps_its_build_check(tmp):
-    root = walk_tree(tmp)
-    calls = []
-
-    def fake_advance(root_, mod, to, by, why, **kw):
-        calls.append(mod)
-        return {"ok": True}
-    why = lambda r, m, s: "the build of %s in the joint save differs" % m if m == B else None    # noqa: E731
-    res = M.joint_walk(root, SAVE, {A: {"verdict": "passed", "owner": "OWNER:%d" % RELEASE},
-                                    B: {"verdict": "passed", "owner": "OWNER:%d" % RELEASE}},
-                       by="BENCH", why="selftest", build_why=why)
-    note = M.read_json(root, B, "%s/0.1.0.json" % M.PASS_RECORD_DIR)[0]
-    # The build check still measures a mismatch, which belongs on this mod's pass note.
-    ident = lambda root_, mod, rec_: {"mod_hash": "h-%s" % mod, "why": []}                     # noqa: E731
-    same = M.joint_build_why(root, A, SAVE, identity=ident, walk_build=lambda r, m, s: {"mod_hash": "h-%s" % m, "why": []})
-    other = M.joint_build_why(root, A, SAVE, identity=ident, walk_build=lambda r, m, s: {"mod_hash": "h-new", "why": []})
-    check(res.get(A, {}).get("ok") and res.get(B, {}).get("ok") and M.load(root, B)["stage"] == "passed"
-          and note and "differs" in str(note["unchecked"]["notes"]) and same is None and other and "h-new" in other,
-          "each-mod-keeps-its-build-check", {"calls": calls, "res": res, "same": same, "other": other})
-
-
-def t_joint_cli_reports_an_untagged_pass(tmp):
-    root = walk_tree(tmp)
-    p = os.path.join(root, "joint.json")
-    with open(p, "w") as f:
-        json.dump({"save": SAVE, "mods": {A: {"verdict": "passed", "owner": "OWNER:%d" % RELEASE},
-                                         B: {"verdict": "pending"}}}, f)
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        rc = M.main(["--root", root, "joint-walk", p])
-    check(rc == 5 and "PASSED BUT NOT TAGGED" in out.getvalue() and "pending" in out.getvalue(),
-          "joint-cli-reports-an-untagged-pass", (rc, out.getvalue()))
 
 
 # --- the grid key ---------------------------------------------------------------------------------------------------
@@ -364,31 +250,15 @@ def t_joint_walk_is_offered_only_at_two(tmp):
 
 
 # --- one mod, as before (passes on the code before this change) ------------------------------------------------------
-def t_a_walk_of_one_mod_is_unchanged(tmp):
-    with fake_tiers():
-        root = list_root(tmp)
-        faults = SL.check(root, A, installed(), full(), set())[0]
-        tl = SL.resolve(TA, installed())[0]
-    p = os.path.join(tmp, "walk_stage_a.json")
-    with open(p, "w") as f:
-        json.dump(CFG_A, f)
-    cfg = WS.load_config(A, p)
-    wroot = walk_tree(tmp)
-    r = M.walk_result(wroot, A, to="in_game", by="BENCH", why="selftest one mod", owner="OWNER:%d" % RELEASE,
-                      item=ROUTE_A, fix=[FIX_A])
-    check(faults == [] and PA in tl and DEPA in tl and len(cfg["stations"]) == 2 and r.get("ok")
-          and M.load(wroot, A)["stage"] == "his_walk" and M.load(wroot, B)["stage"] == "his_walk",
-          "a-walk-of-one-mod-is-unchanged", {"faults": faults, "walk": r.get("why") or r.get("ok")})
 
 
 def main():
     TESTS = [t_joint_list_is_the_union, t_joint_list_passes_the_small_list_check, t_a_list_without_cherry_picker_is_refused,
              t_joint_list_names_a_dropped_need,
-             t_joint_tier_refuses_an_unknown_part, t_joint_tier_takes_a_mods_tier_part, t_joint_walk_records_each_verdict, t_a_fail_of_one_mod_leaves_the_other,
-             t_a_pending_verdict_moves_nothing, t_each_mod_keeps_its_build_check, t_joint_cli_reports_an_untagged_pass,
+             t_joint_tier_refuses_an_unknown_part, t_joint_tier_takes_a_mods_tier_part,
              t_grid_key_names_each_mod,
              t_station_numbers_do_not_change, t_joint_config_refuses_overlap, t_joint_walk_is_offered_only_at_two,
-             t_a_walk_of_one_mod_is_unchanged]
+             ]
     tmp = tempfile.mkdtemp(prefix="joint_walk_")
     keys = ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE", "RM_JUDGE_CALIBRATION")
     saved = {k: os.environ.get(k) for k in keys}

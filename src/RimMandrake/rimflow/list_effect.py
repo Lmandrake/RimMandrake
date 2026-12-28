@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""list_effect.py: an outcome check on a list item, and the timed beat that closes an item whose check passes.
+"""list_effect.py: the outcome check of a ledger item: its form, its run and the close on it. ticket_close.py runs the pass.
 
-Item RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED, step 1 of
-design/specs/2026-11-22-coordination-every-agent-must-use/plan.md. Page: design/specs/2026-11-22-list-outcome-checks/
-boundary.md; selftest: selftest_list_effect.py. Why: 7 of the 48 Conductor debts in the census of 2026-11-22 were done
-and never closed. No model, no tokens. It LAUNCHES NOTHING and files nothing (step 2 adds the launch).
+Page: design/specs/2026-11-22-list-outcome-checks/boundary.md; selftest: selftest_list_effect.py. No model, no launch.
 
 A check is one string on the item (`rimflow file --effect`, `rimflow effect <ID> --check`):
     path-has:<repo path>::<text>     the file holds the text            (a missing file: fails)
@@ -12,31 +9,6 @@ A check is one string on the item (`rimflow file --effect`, `rimflow effect <ID>
     cmd:<shell command>              bash -c from the clone root: exit 0 holds, 1 fails, anything else unmeasured
 A check is accepted only when it is seen failing: now, or (a path check) at the commit where the item was filed, or the
 filer states why it cannot be (`--holds-why`). A vacuous command is refused always.
-
-    python3 src/RimMandrake/rimflow/list_effect.py tick [--apply]    one beat; closes only with --apply
-    python3 src/RimMandrake/rimflow/list_effect.py status            the last reading
-    python3 src/RimMandrake/rimflow/list_effect.py check "<check>"   run one check here: holds|fails|unmeasured, output
-    python3 src/RimMandrake/rimflow/list_effect.py closed [--started] ID...   a check's helper: exit 0 every ID is
-            done, dropped or superseded (--started: or taken up: doing, built, validated); 1 one is not (named, never
-            filed included); 2 the ledger could not be read
-            (a check reads `cmd:python3 src/RimMandrake/rimflow/list_effect.py closed A B`)
-
-Per open item that carries a check, one decision:
-    pipeline_paused | off | blind   the pause, a `pipe off` (all, family:list_effect, item:<ID>), or an unreadable store
-    work            the check fails (step 2 launches one helper; this step does nothing)
-    blind           the check could not be run: nothing
-    alarm_clear_wait the check holds, but the item's alarm still rings (list_dispatch.settled_ring_waits): no close until
-                    it reads clear
-    run_live        the check holds, but a run holds the item (run_hold: its live unit, its live bundle or its lease): no
-                    close until that run ends; could not look whether a run holds it: blind
-    closed_by_check the check holds: `rimflow close --no-code` with the check, head sha and output (seat BENCH,
-                    role_unit rm-list-effect.service: the pipeline's act, never his or the Conductor's)
-    close_refused   `rimflow close` refused: said once on the Needs Conductor line per refusal cause at one state of
-                    the open item, never while a live run works it; no second close until the item or its check
-                    changes (a program never sends the same refused input again unchanged)
-    would_close     a dry beat
-Runs on rm-list-effect.timer from the dispatch clone. Reading: <RM_DISPATCHER_STATE>/list_effect/reading.json
-(RM_LIST_EFFECT_DIR overrides); evidence/<ID>-<epoch>.txt beside it holds each close's whole output.
 """
 import argparse
 import datetime as dt
@@ -59,19 +31,20 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 
 import handoff_record as HR  # noqa: E402
 
-ITEM = "RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED"
-UNIT = "rm-list-effect.service"
-FAMILY = "list_effect"
+UNIT = "rm-ticket-close.service"
+
+
 CLOSED = ("done", "dropped", "superseded")
+
+
 FORMS = "path-has:<repo path>::<text>, path-lacks:<repo path>::<text>, cmd:<shell command>"
-PAC = dt.timezone(dt.timedelta(hours=-8), "PST")
 # Hang guard (the class of call_deadline_lint.py): a check command that never ends would hold this beat's lock and stop
 # every later check. Set far above a real check (a grep or one selftest: seconds), never a speed bar.
 # budget: danger=a check command that never ends holds this beat's lock and stops every later check; never reached in the 14
 # budget: days to 2026-11-24; no record of its run
 CMD_TIMEOUT_S = 600
 
-# A list_dispatch tick has a bare PATH, so a `cmd:python.exe ...` check exited 127 and held its item as unmeasured
+# A timer's unit has a bare PATH, so a `cmd:python.exe ...` check exited 127 and held its item as unmeasured
 # (OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ, 2026-11-26, 3 episodes). On WSL a cmd: check gets the Windows dirs.
 WSL_FLAG = "/proc/sys/fs/binfmt_misc/WSLInterop"
 WIN_DIRS = ("/mnt/c/Windows/System32", "/mnt/c/Windows", "/mnt/c/Windows/System32/WindowsPowerShell/v1.0")
@@ -94,6 +67,8 @@ def cmd_path(base, wsl=None, isdir=os.path.isdir, globber=None):
 OUT_IN_EVENT = 400
 # Hang guard for the `rimflow close` subprocess (a publish retries a push; minutes at worst).
 CLOSE_TIMEOUT_S = 21600  # budget: class=publish
+
+
 VACUOUS = re.compile(r"^\s*(?:true|/bin/true|/usr/bin/true|:|exit(?:\s+0)?|(?:echo|printf)\b[^|&;$`]*|test\s+1|\[\s+1\s+\])"
                      r"\s*;?\s*$")
 
@@ -217,20 +192,6 @@ def run(text, root, timeout=None, env_extra=None):
     except OSError:
         body = None
     return _path_verdict(p["kind"], p["text"], body, True)
-
-
-def holds(text, root):
-    """-> "holds" | "fails" | "unmeasured"."""
-    return run(text, root)[0]
-
-
-def decide(item, verdict):
-    """-> close | work | blind | no_effect | closed. item = {"state", "effect"}."""
-    if (item or {}).get("state") in CLOSED:
-        return "closed"
-    if not (item or {}).get("effect"):
-        return "no_effect"
-    return {"holds": "close", "fails": "work"}.get(verdict, "blind")
 
 
 def _git(root, *args):
@@ -366,27 +327,9 @@ def sdir(create=True):
     return d
 
 
-def _read(p, default):
-    try:
-        with open(p, encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return default
-
-
-def _write(p, obj):
-    with open(p + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=1, ensure_ascii=False)
-    os.replace(p + ".tmp", p)
-
-
-def pac(t):
-    return dt.datetime.fromtimestamp(t, PAC).strftime("%Y-%m-%d %I:%M %p %Z").replace(" 0", " ")
-
-
 def _world(observe=None):
     """-> the World of the ledger, folded with `observe` (replay's observer). An observer marked `world_free` (it reads
-    only the events and their `ok`, as list_dispatch.Openings) is called over the finished fold instead
+    only the events and their `ok`) is called over the finished fold instead
     (model.replay_observer), so that the World can be the machine's kept one when this program shares it
     (ledger_index.share)."""
     import model as LM
@@ -403,32 +346,15 @@ def _world(observe=None):
     return world
 
 
-def _events():
-    import model as LM
-    if os.environ.get("RIMFLOW_LEDGER"):
-        LM.EVENTS = os.environ["RIMFLOW_LEDGER"]
-    return LM.read()
-
-
-def _pause(now):
-    import pipeline_pause as PP     # an unreadable pause store reads paused (its own rule)
-    return PP.blocks(None, now)
-
-
-def _blocked(iid):
-    import control as C
-    return C.blocked({"family": FAMILY, "item": iid})
-
-
-LIVE_WAIT, LIVE_BLIND = 5, 6          # shared close results for both ticks, separate from a refused close
+LIVE_WAIT, LIVE_BLIND = 5, 6          # close results separate from a refused close
 LIVE_WAIT_PREFIX = "close: live promise pending: "
 
 
 def close_item(iid, text, why, publish, ring_class=None, live=None):
     """`rimflow close <iid> --no-code <text>` as the pipeline's act. -> (rc, output). An item that is already done is
     closed (rc 0): its own run closed it between the tick's read and this close. ring_class: `--ring-class` for an alarm
-    item whose ring read real state truly (list_dispatch closes such an item once its alarm reads clear). live: the
-    `--live` line, for an alarm item that holds none (list_dispatch.ALARM_ONCE_LINE)."""
+    item whose ring read real state truly (the upkeep pass closes such an item once its alarm reads clear). live: the
+    `--live` line, for an alarm item that holds none."""
     argv = [sys.executable, os.path.join(HERE, "cli.py"), "close", iid, "--no-code", text, "--seat", "BENCH",
             "--why", why] + (["--publish"] if publish else []) + (["--ring-class", ring_class] if ring_class else []) \
         + (["--live", live] if live else [])
@@ -457,6 +383,8 @@ def close_item(iid, text, why, publish, ring_class=None, live=None):
 
 
 WRITTEN_NOT_LANDED = 4      # a rimflow write's --publish exit: the event stands, its landing failed (ledger_landing.py)
+
+
 # The publish wrapper's line after a verb that wrote nothing: a consequence of the refusal, never its cause.
 NOTHING_TO_PUBLISH = "nothing to publish: this command wrote no ledger or prose path"
 # Match specific gates first. The close gate uses "has not earned its close" for guards and commit faults too.
@@ -534,37 +462,6 @@ def _refusal_head(why):
     return m.group(1) if m else None
 
 
-def run_can_repair(why):
-    """-> the cause of a refused close's line (refusal_line) when a run can do its repair (RUN_REPAIRS), else None."""
-    match = _close_cause(_refusal_text(why))
-    return match[0] if match else None
-
-
-def same_run_refusal(iid, said):
-    """-> form_fault.refusal(...) ('REFUSED (form): ...\\nREPAIR: ...') returning a repairable close refusal with its
-    concrete path to pass directly to the closing run so the same run repairs and runs `cli.py close` again (CLAUDE.md
-    §A fault of form is repaired where it is found). -> None for an unknown cause or empty input. Never raises."""
-    item = str(iid or "").strip() or "<ID>"
-    match = close_repair(item, said)
-    if not match:
-        return None
-    cause, repair = match
-    import form_fault as FF
-    return FF.refusal("%s: %s: %s" % (item, cause, _refusal_text(said)), repair)
-
-
-def lane_takes(it, mods=None):
-    """-> True when the Workshop Pipeline's lane works the item (it is no one mod's work by mod_work), False when it is a
-    mod's. Raises when that could not be read (the caller rings, as before). Only a lane item's refusal goes to a lane
-    run."""
-    import model as LM
-    import mod_work as MW
-    r = MW.reading(it, MW.mods() if mods is None else mods, LM.ITEMS)
-    if not isinstance(r, dict) or r.get("unreadable"):
-        raise RuntimeError("mod_work could not read it: %s" % (r.get("unreadable") if isinstance(r, dict) else r))
-    return not r.get("mod")
-
-
 def refusal_line(said):
     """-> 'close refused (<cause>): <the close's own words>; repair: <repair>'. The publish wrapper's line is dropped."""
     text = _refusal_text(said)
@@ -575,196 +472,8 @@ def refusal_line(said):
     return "close refused (a cause this tool does not know): %s" % (text or "(the close printed nothing)")
 
 
-def refusal_cause(why):
-    """-> the cause a refused close's line names (refusal_line), else the whole line: the ring's key."""
-    head = _refusal_head(why)
-    return head if head is not None else " ".join(str(why or "").split())
-
-
-def live_runs_on(iid, records=None, lane_status=None):
-    """Return live detached and Workshop worker units on the item. An unreadable run state raises."""
-    import detached_helper as DH
-    units = [rec["unit"] for rec in (DH.all_records() if records is None else records) if rec.get("item") == iid
-             and rec.get("status") in ("launching", "running") and DH.live_status(rec) in ("launching", "running")]
-    if units:
-        return units
-
-    import codex_lane as CL
-    try:
-        lane = (lane_status or CL.saved_status)()
-    except FileNotFoundError:
-        return []
-    rec = lane.get("items", {}).get(iid)
-    if not rec or rec.get("state") != "sent":
-        return []
-    # The lane records a remote attempt before sending it. Read the current receipt, even if
-    # Workshop has yet to record the end (or the launch acknowledgement) in its saved state.
-    CL.sync_host_results({"items": {iid: rec}})
-    alive = CL.sent_alive(rec)
-    if alive is False:
-        return []
-    if alive is True and rec.get("unit"):
-        return [rec["unit"]]
-    import game_names
-    raise RuntimeError("Workshop cannot confirm unit state for %s on %s" %
-                       (rec.get("unit") or rec.get("attempt"), game_names.show_machine(rec.get("host") or "this host")))
-
-
-def live_bundle_of(iid):
-    """-> the id of a live work bundle that holds the item as a member, or None. Raises when the store cannot be read."""
-    import work_bundle as WB
-    return _bundle_items(WB.all_bundles()).get(iid)
-
-
-def _bundle_items(bundles):
-    import work_bundle as WB
-    grouped = {}
-    for bid, rec in sorted(bundles.items()):
-        if rec.get("state") in WB.LIVE_STATES:
-            for item in rec.get("members") or []:
-                grouped.setdefault(item, bid)
-    return grouped
-
-
-class _BeatReads:
-    """Lazy store snapshots for one beat; a close invalidates holds before the next item is read."""
-
-    def __init__(self):
-        self.holds = {}
-        self.mods = None
-
-    def invalidate(self):
-        self.holds.clear()
-
-    def _kept(self, key, load):
-        if key not in self.holds:
-            self.holds[key] = load()
-        return self.holds[key]
-
-    def live_runs(self, iid):
-        import detached_helper as DH
-        import codex_lane as CL
-
-        def records():
-            grouped = {}
-            for rec in DH.all_records():
-                grouped.setdefault(rec.get("item"), []).append(rec)
-            return grouped
-
-        def lane():
-            try:
-                return CL.saved_status()
-            except FileNotFoundError:
-                return {"items": {}}
-
-        return self._kept(("runs", iid), lambda: live_runs_on(
-            iid, self._kept("records", records).get(iid, []), lambda: self._kept("lane", lane)))
-
-    def bundle_of(self, iid):
-        import work_bundle as WB
-
-        def bundles():
-            return _bundle_items(WB.all_bundles())
-
-        return self._kept("bundles", bundles).get(iid)
-
-    def lane_takes(self, it):
-        import mod_work as MW
-        if self.mods is None:
-            self.mods = MW.mods()
-        return lane_takes(it, self.mods)
-
-
-def run_hold(it, now, ended, units=(), bundle=None):
-    """-> why a run holds the item, else None. Pure over its inputs. A run holds it when its unit is live (units), a live
-    work bundle holds it (bundle), or its lease holds it (work_bundle.lease_hold: a live lease, or a launched run's lapsed
-    lease while no end note names its unit, `ended`; also a live lease on any open state such as built/validated). Item
-    RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES and RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX."""
-    import model as LM
-    import work_bundle as WB
-    if units:
-        return "run %s is live on it" % ", ".join(units)
-    if bundle:
-        return "the live work bundle %s holds it" % bundle
-    lh = WB.lease_hold(it, now, ended)
-    if lh is True:
-        ls = getattr(it, "lease", None) or {}
-        return "its lease is live to %s (%s)" % (ls.get("expires"), ls.get("role_unit") or ls.get("seat") or "a window")
-    if lh:
-        return lh
-    if getattr(it, "state", None) not in CLOSED and LM.lease_status(it, now) == "live":
-        ls = getattr(it, "lease", None) or {}
-        return "its lease is live to %s (%s)" % (ls.get("expires"), ls.get("role_unit") or ls.get("seat") or "a window")
-    return None
-
-
-HOLD_TAIL = "; the tick closes it after that run ends (or that run closes it)"
-
-
-def close_handoff(iid, row, now, evidence, ring=None):
-    """Record the result against the ledger after the close command has returned."""
-    ticket_state = None
-    try:
-        ticket_state = HR.ledger_state(iid)
-        record = {"writer": "list_effect", "ticket": iid, "ticket_state": ticket_state, "evidence": evidence}
-        if ring is None:
-            record.update(kind="check holds and item closed, still told", outcome="done")
-        else:
-            closed = ticket_state in HR.CLOSED
-            record.update(kind="check holds, close refused", outcome="refused",
-                          reason="already-closed" if closed else "close-refused",
-                          text=f"NEEDS CONDUCTOR (list_effect): {ring['text']}")
-        row["handoff_record"] = HR.write(record, now=dt.datetime.fromtimestamp(now, dt.timezone.utc))[0]
-    except (OSError, HR.Refused) as exc:
-        row["handoff_failed"] = str(exc)
-    return ticket_state
-
-
-# One ring per refusal cause at one state of the item (its check, its state word): a run's note changes the item, so
-# the beat sends the close again, and the same refusal then rang again each beat. No ring while a live run works the
-# item: the run's own end line reaches the Conductor, and the ring waits for it. Why: item
-# RIMMANDRAKE_RING_REFUSED_CLOSE_ONCE_FOUR_RINGS_ONE_ITEM, four lines for TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO
-# (one owed criterion) on 2026-11-27 while run rm-detached-bench-telemetry-colony-vitals-build-spec-said-1795778940
-# worked to earn it.
-def ring_once(iid, s, row, fx, do_need, now):
-    """Say the item's pending ring (s["ring"]) on the Needs Conductor line unless the same cause at the same state was
-    said already (s["rung"]) or a live run works the item (the ring stays pending for a later beat)."""
-    ring = s.get("ring")
-    if not ring:
-        return
-    rung = s.get("rung") or {}
-    if rung.get("key") == ring["key"]:
-        s.pop("ring", None)
-        row["why"] = "%s | no ring: this cause at this state was said to the Conductor at %s" % (
-            row.get("why"), pac(rung.get("at") or now))
-        return
-    try:
-        units = fx.get("live_runs", live_runs_on)(iid)
-    except Exception as e:  # noqa: BLE001 - could not look whether a run is live: it rings, as before
-        units = []
-        row["live_could_not_look"] = "could not look whether a run is live on it: %s: %s" % (type(e).__name__,
-                                                                                           _one(e, 200))
-    if units:
-        row["why"] = ("%s | no ring while run %s works the item: it rings once after that run ends, if this refusal "
-                      "still stands" % (row.get("why"), ", ".join(units)))
-        return
-    ticket_state = close_handoff(iid, row, now, ring.get("evidence"), ring)
-    if ticket_state in HR.CLOSED:
-        row["why"] = "%s | no ring: the ticket is %s" % (row.get("why"), ticket_state)
-        s.pop("ring", None)
-        return
-    try:
-        if HR.old_line_owed(row.pop("handoff_record", None)):   # live: a program takes the record (§7 step 3)
-            do_need(ring["text"], now)
-    except Exception as e:  # noqa: BLE001 - said on the row; the ring stays pending for the next beat
-        row["need_failed"] = "%s: %s" % (type(e).__name__, e)
-        return
-    s["rung"] = {"key": ring["key"], "at": now}
-    s.pop("ring", None)
-
-
 def conductor_need(text, now, path=None, source="list_effect"):
-    """One Needs Conductor line in the Conductor log (the guards red_dispatch.conductor_need uses), labelled by source."""
+    """One Needs Conductor line in the Conductor log (guarded from a test process), labelled by source."""
     import detached_helper as DH
     import doorbell
     import conductor_log_guard
@@ -775,256 +484,3 @@ def conductor_need(text, now, path=None, source="list_effect"):
     conductor_log_guard.refuse_if_test(path)
     conductor_log_guard.append(path, "\n%s — NEEDS CONDUCTOR (%s): %s\n" % (DH.iso(now), source, text))
     return path
-
-
-def _one(s, n):
-    s = " ".join(str(s or "").split())
-    return s if len(s) <= n else s[: n - 1] + "…"
-
-
-def tick(apply=False, publish=True, root=None, fx=None, now=None):
-    """One beat. -> the reading. fx (tests): pause(now), blocked(iid), close(iid, text, why, publish), need(text, now),
-    run_many(texts, root, world, write) (check_once.run_many), lane_takes(it), live_runs(iid) (live_runs_on),
-    bundle_of(iid) (live_bundle_of), events() (the ledger's events, for the end notes of runs)."""
-    fx = fx or {}
-    root = root or check_root()
-    now = time.time() if now is None else now
-    d = sdir(create=apply)
-    lock = None
-    if apply:
-        lock = open(os.path.join(d, "tick.lock"), "w")
-        fcntl.flock(lock, fcntl.LOCK_EX)
-    try:
-        return _tick(apply, publish, root, fx, now, d)
-    finally:
-        if lock:
-            lock.close()
-
-
-def _tick(apply, publish, root, fx, now, d):
-    reads = _BeatReads()
-    fx = dict(fx)
-    for name in ("live_runs", "bundle_of", "lane_takes"):
-        fx.setdefault(name, getattr(reads, name))
-    st = _read(os.path.join(d, "state.json"), {}) if apply else {}
-    items_st = st.setdefault("items", {})
-    w = _world()
-    pause = fx.get("pause", _pause)
-    blocked = fx.get("blocked", _blocked)
-    do_close = fx.get("close", close_item)
-    do_need = fx.get("need", conductor_need)
-    try:
-        paused = pause(now)
-    except Exception as e:  # noqa: BLE001 - a pause that cannot be read is a pause
-        paused = "the pause store could not be read (%s: %s)" % (type(e).__name__, e)
-    got = _git(root, "rev-parse", "--short=12", "HEAD")
-    head = got.value.strip() if got.ok else "UNMEASURED (%s)" % got.cause
-    rows, todo = {}, []
-    for iid in sorted(w.items):
-        it = w.items[iid]
-        eff = getattr(it, "effect", None)
-        if not eff or it.state in CLOSED:
-            continue
-        row = rows[iid] = {"effect": eff, "state": it.state}
-        if paused:
-            row["decision"], row["why"] = "pipeline_paused", paused
-            continue
-        try:
-            off = blocked(iid)
-        except Exception as e:  # noqa: BLE001 - a store that cannot be read is never "nothing is off"
-            row["decision"] = "blind"
-            row["why"] = "the control store could not be read (%s: %s)" % (type(e).__name__, e)
-            continue
-        if off:
-            row["decision"], row["why"] = "off", off
-            continue
-        todo.append(iid)
-    # each check once, in parallel under a bound, a kept result where its reads are unchanged (check_once.py)
-    import check_once
-    ran, cstats = fx.get("run_many", check_once.run_many)([rows[i]["effect"] for i in todo], root, world=w,
-                                                          write=apply)
-    ended = None        # the units whose end note is on the ledger, read once at the first item whose check holds
-    for iid in todo:
-        it, row = w.items[iid], rows[iid]
-        eff = row["effect"]
-
-        def put(decision, why, row=row):
-            row["decision"], row["why"] = decision, why
-        verdict, out = ran.get(eff) or ("unmeasured", "the check was not run")
-        row["verdict"] = verdict
-        dec = decide({"state": it.state, "effect": eff}, verdict)
-        if dec == "work":
-            put("work", "the check fails: %s" % _one(out, 200))
-            continue
-        if dec != "close":
-            put("blind", "the check is unmeasured: %s" % _one(out, 200))
-            continue
-        fp = [eff, len(it.history)]
-        s = items_st.setdefault(iid, {})
-        ref = s.get("refused") or {}
-        if ref.get("fp") == fp:
-            put("close_refused", ref.get("why") or "refused")
-            if ref.get("close_repair"):
-                row["close_repair"] = ref["close_repair"]
-            ring_once(iid, s, row, fx, do_need, now)       # a ring that a live run held back
-            continue
-        try:
-            units = fx.get("live_runs", live_runs_on)(iid)
-            bundle = None if units else fx.get("bundle_of", live_bundle_of)(iid)
-            import model as LM
-            import work_bundle as WB
-            if (ended is None and not units and not bundle and it.state == "doing"
-                    and LM.lease_status(it, now) == "lapsed" and (it.lease or {}).get("role_unit")):
-                ended = WB.ended_runs(fx["events"]() if "events" in fx else _events())
-            held = run_hold(it, now, ended or set(), units=units, bundle=bundle)
-        except Exception as e:  # noqa: BLE001 - could not look whether a run holds it: never "no run", so no close
-            put("blind", "the check holds, but the tick could not look whether a run holds the item (%s: %s), so it "
-                         "sends no close" % (type(e).__name__, _one(e, 200)))
-            continue
-        if held:
-            put("run_live", "the check holds and %s%s" % (held, HOLD_TAIL))
-            continue
-        import list_dispatch as LD
-        waits = LD.settled_ring_waits(LD.alarm_facts(it))
-        if waits:
-            put("alarm_clear_wait", waits)
-            continue
-        if not apply:
-            put("would_close", "the check holds: %s" % _one(out, 200))
-            continue
-        evid = os.path.join(d, "evidence")
-        os.makedirs(evid, exist_ok=True)
-        epath = os.path.join(evid, "%s-%d.txt" % (iid, int(now)))
-        with open(epath, "w", encoding="utf-8") as f:
-            f.write("check: %s\nroot: %s\nhead: %s\nat: %s\nverdict: holds\n\n%s\n" % (eff, root, head, pac(now), out))
-        text = "outcome check holds at %s: %s | output: %s | evidence %s" % (
-            head, eff, _one(out, OUT_IN_EVENT) or "(none)", epath)
-        rc, said = do_close(iid, text, "pipeline act (list_effect tick, %s): the item's outcome check holds" % UNIT,
-                            publish)
-        reads.invalidate()
-        ended = None
-        row["evidence"] = epath
-        if rc in (0, WRITTEN_NOT_LANDED):
-            close_handoff(iid, row, now, epath)
-            put("closed_by_check", ("closed: %s" % _one(out, 200)) if rc == 0 else
-                ("closed; the event is written, not landed yet: %s" % _one(said, 200)))
-            for k in ("refused", "ring", "rung"):
-                s.pop(k, None)
-            continue
-        if rc in (LIVE_WAIT, LIVE_BLIND):
-            os.unlink(epath)
-            row.pop("evidence", None)
-            put("blind" if rc == LIVE_BLIND else "close_refused", _one(said, 600))
-            continue
-        why = _one(said, 600) or "rc %s" % rc
-        s["refused"] = {"fp": fp, "why": why, "at": now}
-        put("close_refused", why)
-        takes = False
-        if run_can_repair(why):
-            try:
-                takes = fx.get("lane_takes", lane_takes)(it)
-            except Exception as e:  # noqa: BLE001 - could not look whether the lane works it: it rings, as before
-                row["lane_could_not_look"] = "%s: %s" % (type(e).__name__, _one(e, 200))
-        if takes:
-            import form_fault as FF
-            s.pop("ring", None)
-            repair_msg = same_run_refusal(iid, why)
-            if repair_msg:
-                row["close_repair"] = repair_msg
-            repair_tail = _one(FF.repair_of(repair_msg), 200) if repair_msg else ""
-            row["why"] = ("%s | no ring: the closing run repairs this in the same run%s; list_dispatch starts one cold "
-                          "close-fix fallback only if the closing run has already ended without closing, and rings the "
-                          "Conductor only if that run ends without it"
-                          % (why, " (%s)" % repair_tail if repair_tail else ""))
-            s["refused"].update(why=row["why"], close_repair=repair_msg)
-            continue
-        s["ring"] = {"key": [eff, it.state, refusal_cause(why)], "evidence": epath,
-                     "text": "%s: its outcome check holds (%s) but `rimflow close` refused: %s. The list_effect tick sends "
-                             "no second close until the item or its check changes, and says this cause once." % (
-                                 iid, eff, _one(why, 300))}
-        ring_once(iid, s, row, fx, do_need, now)
-    counts = {}
-    for r in rows.values():
-        counts[r["decision"]] = counts.get(r["decision"], 0) + 1
-    rd = {"schema": 1, "at": now, "at_pac": pac(now), "root": root, "head": head, "apply": apply, "counts": counts,
-          "checks": cstats, "items": rows}
-    for iid in list(items_st):
-        if not items_st[iid] or (iid in w.items and w.items[iid].state in CLOSED):
-            del items_st[iid]
-    if apply:
-        _write(os.path.join(d, "state.json"), st)
-        _write(os.path.join(d, "reading.json"), rd)
-        with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
-            f.write(json.dumps({"at": now, "counts": counts,
-                                "closed": [i for i, r in rows.items() if r["decision"] == "closed_by_check"]}) + "\n")
-    return rd
-
-
-STARTED = ("doing", "built", "validated")
-
-
-def closed_main(ids, started=False):
-    """-> exit code: 0 every id is terminal (started: or doing, built, validated), 1 one is not or was never filed, 2 the
-    ledger could not be read or no id was given."""
-    if not ids:
-        print("closed: name at least one item")
-        return 2
-    try:
-        w = _world()
-    except Exception as e:  # noqa: BLE001 - could not look is its own exit
-        print("UNMEASURED: the ledger could not be read (%s: %s)" % (type(e).__name__, e))
-        return 2
-    open_ = []
-    for i in ids:
-        it = w.items.get(i)
-        st = "never filed" if it is None else it.state
-        print("%-12s %s" % (st, i))
-        if it is None or it.state not in CLOSED + (STARTED if started else ()):
-            open_.append(i)
-    print("%d of %d %s" % (len(ids) - len(open_), len(ids), "started or closed" if started else "closed"))
-    return 1 if open_ else 0
-
-
-def _print(rd):
-    for iid, r in sorted(rd["items"].items()):
-        print("%-64s %-16s %s" % (iid, r["decision"], _one(r.get("why"), 160)))
-    print("list_effect %s at %s: %d item(s) with a check; %s" % (
-        "beat" if rd.get("apply") else "dry beat", rd["at_pac"], len(rd["items"]),
-        ", ".join("%s %d" % kv for kv in sorted(rd["counts"].items())) or "nothing to do"))
-
-
-def main(argv=None):
-    import ledger_index     # the ledger's reads and folds here are the machine's kept current state, equal to a
-    ledger_index.share()    # whole read and fold (design/specs/2026-12-12-ledger-current-state/boundary.md)
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    t = sub.add_parser("tick")
-    t.add_argument("--apply", action="store_true", help="close and write state; without it, a dry beat")
-    sub.add_parser("status")
-    c = sub.add_parser("check")
-    c.add_argument("text")
-    k = sub.add_parser("closed")
-    k.add_argument("ids", nargs="*")
-    k.add_argument("--started", action="store_true", help="an item taken up (doing, built, validated) also passes")
-    o = ap.parse_args(argv)
-    if o.cmd == "closed":
-        return closed_main(o.ids, o.started)
-    if o.cmd == "tick":
-        _print(tick(apply=o.apply))
-        return 0
-    if o.cmd == "status":
-        rd = _read(os.path.join(sdir(create=False), "reading.json"), None)
-        if not rd:
-            print("UNMEASURED: no reading yet at %s" % os.path.join(sdir(create=False), "reading.json"))
-            return 2
-        _print(rd)
-        return 0
-    v, out = run(o.text, check_root())
-    print(v)
-    if out:
-        print(out)
-    return {"holds": 0, "fails": 1}.get(v, 2)
-
-
-if __name__ == "__main__":
-    sys.exit(main())

@@ -4,7 +4,7 @@
 The owner, about 9:05 AM PST 2026-12-03: "The build should completely finish. Then the offline tests should completely
 finish. Then live testing. ... I want dense overlapping minimal live test scenarios as a prerequisite before any live
 testing." (item RIMMANDRAKE_ENACT_BUILD_FINISHES_THEN_OFFLINE_THEN_DENSE_LIVE_PLAN_BEFORE_ANY_LIVE_TEST; page of promises:
-design/specs/2026-12-03-live-plan-before-live-card/boundary.md; tests: selftest_live_plan_gate.py.)
+old-pipeline:design/specs/2026-12-03-live-plan-before-live-card/boundary.md; tests: selftest_live_plan_gate.py.)
 
 The page is design/concepts/<Mod>/version/live_plan.md: a `version:` line, a `## Scenarios` table (scenario | runs |
 bars | PASS reads | FAIL reads) and a `## Matrix` table (bar | decided by). `check` refuses a plan that leaves a locked

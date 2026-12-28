@@ -6,21 +6,14 @@ Usage:
   python3 src/RimMandrake/rimflow/direct_record.py count [--days 14 | --since YYYY-MM-DD] [--until YYYY-MM-DD]
 
 `count` prints the direct commits of the window (a `Direct:` trailer, or a done direct line's closed sha) per mod and
-per pipeline component, each with what it says the pipeline did not find; then the table of Workshop tickets closed
-in the window: ledger events per ticket, runs per ticket, and the runs that ended with a new run started on the same
-item, by the cause the ending run's record carries (restart_cause). Exit 2 when a part could not be looked at.
+per pipeline component, each with what it says the pipeline did not find. Exit 2 when a part could not be looked at.
 
 A <sha> may be a full or short sha, HEAD, a ref, or a range a..b; commas and spaces between them are read as
 separators. That is the one repair it makes: the form of its arguments. It never refuses a commit.
 
-For the commits named it prints four parts, each OWED, NOTHING OWED or COULD NOT LOOK:
+For the commits named it prints three parts, each OWED, NOTHING OWED or COULD NOT LOOK:
   changed    the paths the commits changed
   tickets    the open tickets whose title, notes or items/<ID>.md name a changed path: each is closed or corrected
-  mods       for each mod whose files changed: its version and state, its locked bars' test rows
-             (code_review_status.mod_page_state), the in-game checks its next visit runs again
-             (maturation.ingame_to_run, the rerun relation), and the patch version owed when the fix was made on a
-             passed version (CLAUDE.md: "A fix on a passed version is a patch version of that mod.") and
-             version/VERSION.json has not changed since
   pipeline   for each changed code file outside a mod: the boundary pages that name it in their Code: sentence, or NO
              PAGE, with the `code_review_status.py check` command; and the fresh read a code change owes (the owner's
              card of 2026-12-05, "Code yes, the rest no"; direct_line.read_owed)
@@ -154,121 +147,6 @@ def mod_of(path, mods):
     return None
 
 
-def _version(root, mod, at="HEAD"):
-    rel = "design/concepts/%s/version/VERSION.json" % mod
-    try:
-        return json.loads(DL.git(root, "show", "%s:%s" % (at, rel))), rel
-    except CouldNotLook as e:
-        if "does not exist" in str(e) or "exists on disk, but not in" in str(e) or "invalid object name" in str(e):
-            return None, rel
-        raise
-    except ValueError as e:
-        raise CouldNotLook("%s is not JSON: %s" % (rel, e))
-
-
-def next_patch(version):
-    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", str(version or ""))
-    return "%s.%s.%d" % (m.group(1), m.group(2), int(m.group(3)) + 1) if m else None
-
-
-def _page_state(mod):
-    import code_review_status as CRS
-    return CRS.mod_page_state(mod)
-
-
-def _rerun(root, mod):
-    """-> [check: why the next visit runs it again] by the rerun relation; [] when the mod has no in-game check."""
-    import code_review_status as CRS
-    import maturation as M
-    tt, err = CRS._mod_json(mod, "test_table.json")
-    if err == "no file":
-        return []
-    if err:
-        raise CouldNotLook(err)
-    ns = M.visit_numbers(root, mod)
-    reasons = {}
-    run, _counted = M.ingame_to_run(root, mod, (max(ns) if ns else 0) + 1, tt, reasons=reasons)
-    return ["%s (%s)" % (k, reasons.get(k, "runs")) for k in run]
-
-
-def mods_part(root, paths, mods, page_state=None, rerun=None, commits_by_path=None):
-    """-> (status, lines) for each mod whose files changed. commits_by_path: path -> the named commits that changed it
-    (the version a fix was made on is read at its parent)."""
-    commits_by_path = commits_by_path or {}
-    page_state = page_state or _page_state
-    rerun = rerun or (lambda m: _rerun(root, m))
-    touched = {}
-    for p in paths:
-        m = mod_of(p, mods)
-        if m:
-            touched.setdefault(m[0], []).append((p, m[1]))
-    if not touched:
-        return NOTHING, ["no mod file changed"]
-    lines, owed, blind = [], False, False
-    for mod in sorted(touched):
-        ps = touched[mod]
-        shipping = [p for p, s in ps if s]
-        try:
-            v, vrel = _version(root, mod)
-        except CouldNotLook as e:
-            lines.append("%s: its version could not be read: %s" % (mod, e))
-            blind = True
-            continue
-        if v is None:
-            lines.append("%s: no version/VERSION.json; %d files changed" % (mod, len(ps)))
-            continue
-        ver, st = v.get("version"), str(v.get("state") or "")
-        head = "%s %s %s" % (mod, ver, st.split(":")[0] or "(no state)")
-        lines.append("%s: %d files changed (%d shipping)" % (head, len(ps), len(shipping)))
-        shipping_commits = dict.fromkeys(sha for path in shipping for sha in commits_by_path.get(path, ()))
-        if shipping and not shipping_commits:
-            lines.append("  patch version: COULD NOT LOOK: no named commit is known to change %s" % shipping[0])
-            blind = True
-        for fix in shipping_commits:
-            try:
-                was, _r = _version(root, mod, fix + "^")
-                moved = DL.git(root, "log", "--format=%h", fix + "^..HEAD", "--", vrel)
-            except CouldNotLook as e:
-                lines.append("  patch version: COULD NOT LOOK: %s" % e)
-                blind = True
-                continue
-            wst = str((was or {}).get("state") or "")
-            if was and re.match(r"passed\b", wst) and not moved:
-                owed = True
-                lines.append("  OWED: a fix on a passed version is a patch version of that mod (CLAUDE.md); %s was "
-                             "made on passed %s and %s has not changed since, so version %s is owed"
-                             % (fix[:11], was.get("version"), vrel,
-                                next_patch(was.get("version")) or "(the next patch)"))
-                break
-        if not re.match(r"(locked|passed)\b", st):
-            continue
-        try:
-            state, detail = page_state(mod)
-        except Exception as e:  # noqa: BLE001
-            state, detail = "UNREADABLE", "%s: %s" % (type(e).__name__, e)
-        lines.append("  test rows: %s: %s" % (state, detail))
-        if state == "UNREADABLE":
-            blind = True
-        elif state != "CLEAN" and shipping:
-            owed = True
-        if not shipping:
-            continue
-        try:
-            again = rerun(mod)
-        except Exception as e:  # noqa: BLE001 - a relation that cannot be read is said, never "nothing to rerun"
-            lines.append("  rerun: COULD NOT LOOK: %s: %s" % (type(e).__name__, e))
-            blind = True
-            continue
-        if again:
-            owed = True
-            lines.append("  rerun: its next visit runs %d in-game checks again: %s%s"
-                         % (len(again), "; ".join(again[:SHOWN]),
-                            "; +%d more" % (len(again) - SHOWN) if len(again) > SHOWN else ""))
-        else:
-            lines.append("  rerun: no in-game check runs again")
-    return (BLIND if blind else OWED if owed else NOTHING), lines
-
-
 def _pages(root, tracked):
     """-> {page: set of files its Code: sentence names, or the Unreadable}."""
     import boundary_check as BC
@@ -334,13 +212,11 @@ def check(root, args, **inject):
         worst = 2
     if not shas:
         return 2, out + ["DIRECT RECORD: COULD NOT LOOK: no commit named"]
-    paths, blind, commits_by_path = [], [], {}
+    paths, blind = [], []
     for s, _w in shas:
         try:
             got = DL.changed_paths(root, s)
             paths += [p for p in got if p not in paths]
-            for p in got:
-                commits_by_path.setdefault(p, []).append(s)
         except CouldNotLook as e:
             blind.append("%s: %s" % (s[:11], e))
     out.append("DIRECT RECORD of %s" % " ".join(s[:11] for s, _w in shas))
@@ -351,12 +227,10 @@ def check(root, args, **inject):
         tracked = inject.get("tracked") or _tracked(root)
         mods = inject.get("mods") if inject.get("mods") is not None else _mods(root)
     except CouldNotLook as e:
-        parts.append(("tickets, mods, pipeline", BLIND, ["the tree could not be read: %s" % e]))
+        parts.append(("tickets, pipeline", BLIND, ["the tree could not be read: %s" % e]))
     else:
         parts.append(("tickets",) + tickets_part(paths, tracked, inject.get("events"), inject.get("items"),
                                                  inject.get("prose")))
-        parts.append(("mods",) + mods_part(root, paths, mods, inject.get("page_state"), inject.get("rerun"),
-                                          commits_by_path))
         parts.append(("pipeline",) + pipeline_part(root, [s for s, _w in shas], paths, mods, tracked,
                                                    inject.get("pages"), inject.get("read_owed")))
     for name, status, lines in parts:
@@ -378,8 +252,7 @@ def landed_direct(root, base, sha):
 
 
 # ---- count: the direct fixes per mod and per pipeline component (the principle: "A program counts them for each
-# mod.") and the table of closed Workshop tickets the owner and the Conductor weigh the find-out process by (his card
-# of 2026-12-05, "Known now, rest measured") ------------------------------------------------------------------------
+# mod.") ------------------------------------------------------------------------
 def component_of(path, mods):
     """-> "mod <Mod>" for a path in a mod; else the pipeline component: src/<tier>/<folder>, or the first two
     segments of the path (design/specs, infrastructure/agents), or a top-level file's own name."""
@@ -458,133 +331,6 @@ def count(root, since, until, items=None, mods=None):
     return rc, head + lines + (body if said else [])
 
 
-def restart_cause(prev):
-    """-> why a run ended so that its item was run again, read from that run's record (status, result, spend, the
-    helper's continue plan). Each cause is a field the record carries; no field, no cause guessed."""
-    st = prev.get("status")
-    if st in ("refused", "launch_failed", "launching"):
-        return "the launch was refused or failed"
-    if st == "dead":
-        return "the run died"
-    if st == "running":
-        return "a second run while the first was live"
-    try:    # before the kill reasons: the spend watchdog's stop is a kill
-        if float(prev["cost_usd"]) >= 0.95 * float(prev["budget_usd"]) > 0:
-            return "spend stop (its cost reached 95% of its budget)"
-    except (KeyError, TypeError, ValueError):
-        pass
-    res = str(prev.get("result") or "")
-    if res.startswith("killed: killed by pipe stop"):
-        return "killed by pipe stop --kill"
-    if res.startswith(("killed", "timeout", "exit-code")):
-        return "killed or failed exit (%s)" % re.split(r"[ :(/]", res)[0]
-    why = str((prev.get("continue_plan") or {}).get("why") or "")
-    m = re.search(r"its next act belongs to (\S+?),", why)
-    for test, cause in (("LEFT OPEN" in why, "the run left it open (LEFT OPEN note)"),
-                        ("voided" in why, "the run was voided"),
-                        ("waits until" in why, "it waited (rimflow wait), then ran again"),
-                        ("continuations of" in why, "the continue alarm stopped its continuations"),
-                        ("(OWED)" in why, "it ended with its item open and said nothing"),
-                        (bool(m), "relaunched by %s" % (m.group(1) if m else "")),
-                        (" is done" in why or "every member" in why or "work bundle" in why,
-                         "its work bundle moved on")):
-        if test:
-            return cause
-    return "ran again; its record names no cause"
-
-
-def _stats(xs):
-    if not xs:
-        return ["0", "0.0", "0"]
-    s = sorted(xs)
-    return [str(s[len(s) // 2]), "%.1f" % (sum(s) / len(s)), str(s[-1])]
-
-
-def workshop_table(since, until, items=None, events=None, records=None, of=None, prose=None, modset=None):
-    """-> (rc, lines): the Workshop tickets (ledger items outside a mod, mod_work.of) closed in since..until (the ts of
-    their last close, drop or supersede), split into pipeline tickets and direct lines: ledger events per ticket, runs
-    per ticket (the run records naming it, any date), and the tickets a run ended on and a new run restarted, by the
-    cause the ending run's record carries. `records` is a callable returning the run records."""
-    import model as LM
-    import mod_work
-    rc, notes = 0, []
-    if events is None:
-        events = LM.read()
-    if items is None:
-        items = LM.replay(events).items
-    of = mod_work.of if of is None else of
-    prose = mod_work.prose_of if prose is None else prose
-    modset = mod_work.mods() if modset is None else modset
-    if records is None:
-        import detached_helper as DH
-        records = lambda: DH.all_records(create=False)  # noqa: E731
-    n_ev, closed = {}, {}
-    for e in events:
-        iid = e.get("id")
-        if not iid:
-            continue
-        n_ev[iid] = n_ev.get(iid, 0) + 1
-        if e.get("event") in ("close", "drop", "supersede"):
-            closed[iid] = max(closed.get(iid, ""), str(e.get("ts") or ""))
-    in_mod, blind, groups = 0, [], {"pipeline tickets": [], "direct lines": []}
-    for iid, when in sorted(closed.items()):
-        it = items.get(iid)
-        if it is None or getattr(it, "state", None) not in LM.TERMINAL or not since <= when <= until:
-            continue
-        body, cause = prose(iid)
-        if body is None:
-            blind.append("%s (%s)" % (iid, cause))
-            continue
-        if of(it, modset, body).get("mod"):
-            in_mod += 1
-            continue
-        groups["direct lines" if _direct_kind(it) else "pipeline tickets"].append(iid)
-    runs = {}
-    try:
-        for r in (records() if callable(records) else records):
-            if isinstance(r, dict) and r.get("item"):
-                runs.setdefault(r["item"], []).append(r)
-    except Exception as e:  # noqa: BLE001 - records that cannot be read are could not look, never 0 runs
-        runs, rc = None, 2
-        notes.append("COULD NOT LOOK at the run records: %s: %s" % (type(e).__name__, e))
-    if blind:
-        rc = 2
-    head = ["WORKSHOP TICKETS closed %s .. %s: %s; %d in a mod left out; %d could not be placed%s"
-            % (since, until, ", ".join("%d %s" % (len(v), k) for k, v in groups.items()), in_mod, len(blind),
-               (": " + "; ".join(blind[:SHOWN])) if blind else ""),
-            "  %-18s %4s  %-18s  %-18s  %-12s %s" % ("", "n", "events med/mean/max", "runs med/mean/max",
-                                                     "ran again", "restarts")]
-    causes = {}
-    for name, ids in groups.items():
-        evs = [n_ev.get(i, 0) for i in ids]
-        if runs is None:
-            head.append("  %-18s %4d  %-18s  %-18s  %-12s %s" % (name, len(ids), " ".join(_stats(evs)), "? ? ?",
-                                                                  "?", "?"))
-            continue
-        nruns, again, restarts = [], 0, 0
-        for i in ids:
-            rs = sorted(runs.get(i, []), key=lambda r: r.get("at") or 0)
-            nruns.append(len(rs))
-            if len(rs) > 1:
-                again += 1
-                restarts += len(rs) - 1
-                seen = set()
-                for prev in rs[:-1]:
-                    cz = restart_cause(prev)
-                    t_r = causes.setdefault((name, cz), [0, 0])
-                    t_r[1] += 1
-                    if cz not in seen:
-                        t_r[0] += 1
-                        seen.add(cz)
-        head.append("  %-18s %4d  %-18s  %-18s  %-12d %d" % (name, len(ids), " ".join(_stats(evs)),
-                                                             " ".join(_stats(nruns)), again, restarts))
-    if causes:
-        head.append("  restarts by the cause the ending run's record carries (tickets, restarts):")
-        for (name, cz), (t, n) in sorted(causes.items(), key=lambda kv: (kv[0][0], -kv[1][1], kv[0][1])):
-            head.append("    %-16s %-58s %d %d" % (name, cz, t, n))
-    return rc, head + notes
-
-
 def _day(s, end=False):
     return s if "T" in s else s + ("T23:59:59Z" if end else "T00:00:00Z")
 
@@ -596,8 +342,7 @@ def main(argv=None):
     c = sub.add_parser("check", help="print what the named commits still owe")
     c.add_argument("shas", nargs="*")
     c.add_argument("--root", default=REPO)
-    n = sub.add_parser("count", help="count the direct commits per mod and per pipeline component, and print the "
-                                     "table of closed Workshop tickets")
+    n = sub.add_parser("count", help="count the direct commits per mod and per pipeline component")
     n.add_argument("--days", type=int, default=14, help="the window when --since is not given (default 14)")
     n.add_argument("--since", help="YYYY-MM-DD, the first day counted")
     n.add_argument("--until", help="YYYY-MM-DD, the last day counted (default today, UTC)")
@@ -610,10 +355,9 @@ def main(argv=None):
     if a.cmd == "count":
         until = a.until or time.strftime("%Y-%m-%d", time.gmtime())
         since = a.since or time.strftime("%Y-%m-%d", time.gmtime(time.time() - a.days * 86400))
-        rc1, l1 = count(a.root, since, _day(until, True))
-        rc2, l2 = workshop_table(_day(since), _day(until, True))
-        print("\n".join(l1 + [""] + l2))
-        return max(rc1, rc2)
+        rc, lines = count(a.root, since, _day(until, True))
+        print("\n".join(lines))
+        return rc
     ap.print_help()
     return 2
 

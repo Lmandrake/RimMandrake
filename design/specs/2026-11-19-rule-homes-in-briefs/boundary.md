@@ -25,7 +25,5 @@ in `src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py`. This page covers 
 - **the-footer-names-each-rule-home.** The formatted `FOOTER` names `design/RimMandrake/biome_rulings.md`,
   `design/RimMandrake/standing_rulings.md`, §The judge refuses flaws, not polish and §A refusal carries its path to
   pass. It names no spend word (`selftest_spend_blind_agents.py` reads the same text).
-- **the-designer-core-names-each-rule-home.** `roles/designer.md` names the same two files and each moved heading of
-  `standing_rulings.md`.
 
 Later lists beside this page: none yet.

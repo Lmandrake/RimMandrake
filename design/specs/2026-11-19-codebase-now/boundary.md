@@ -55,10 +55,6 @@ answers one question only: which code files a cold read found clean, and which c
   UNREADABLE, from `page_states()`) with a ring of that state's colour. A file that no page names and no mod holds
   shows no ring.
   Tested by `t_page_state_where_a_page_names_it`.
-- **a-mod-file-takes-its-mod-bar-state.** A file inside a mod (`code_review_status.mod_of`: under
-  `src/RimMandrake/<Mod>/` with `design/concepts/<Mod>/`) is asked whether or not a page names it, and shows its
-  mod's bar state (`mod_page_state`, read once per mod) with its ring. Since version 0.2.0 (item
-  `RIMMANDRAKE_SHOW_MOD_BAR_STATE_ON_CLEAN_MAP`, 2026-11-26). Tested by `t_a_mod_file_takes_its_mod_bar_state`.
 - **tests-cache-reused-only-when-unchanged.** A tests file runs again when the page, the tests file or a file the
   page names changed, or when its cached verdict is older than 24 hours. Otherwise the cached verdict is used, and
   the page says how old it is. Tested by `t_tests_cache_reused_only_when_unchanged`.

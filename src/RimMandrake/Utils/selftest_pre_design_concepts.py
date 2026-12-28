@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """selftest_pre_design_concepts.py: the Pre-Design Concepts store (design/pre_design_concepts/), its program
-pre_design_concepts.py, and its line on MATURATION_NOW. Promises: design/specs/2026-11-26-pre-design-concepts/boundary.md.
+pre_design_concepts.py, and its count. Promises: design/specs/2026-11-26-pre-design-concepts/boundary.md.
 Item RIMMANDRAKE_BUILD_IDEAS_LIST_AT_INTAKE_TWO_IDEAS_SAT_UNPLACED.
 
     python3 src/RimMandrake/Utils/selftest_pre_design_concepts.py
 
-Each check first proves that it can see (a planted fault inside the test is caught), then reads the real store and the
-real page. Offline: no ledger, no network (the page runs with --no-live).
+Each check first proves that it can see (a planted fault inside the test is caught), then reads the real store.
+Offline: no ledger, no network.
 """
 import datetime as DT
 import os
@@ -20,7 +20,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 STORE = os.path.join(REPO, "design", "pre_design_concepts")
 PROG = os.path.join(HERE, "pre_design_concepts.py")
-PAGE = os.path.join(HERE, "maturation_now.py")
 sys.path.insert(0, HERE)
 import time_budget  # noqa: E402
 CHILD_TIMEOUT_S = time_budget.CALL_S     # the hang guard of one child run (class call)
@@ -54,20 +53,6 @@ def tmp_root(copy_real=True):
     return t, d
 
 
-def page(root):
-    rc, out = run([PAGE, "--root", root, "--no-live", "--no-phone", "--print", "--print-detail"])
-    assert rc == 0, "maturation_now.py could not build the page: rc=%d %s" % (rc, out[-400:])
-    return out
-
-
-def page_line(text):
-    line = next((x for x in text.splitlines() if x.startswith("Pre-design concepts: ")), None)
-    assert line, "the page has no 'Pre-design concepts:' line"
-    m = re.match(r"Pre-design concepts: (\S+?)(?:\.| · (.*?))(?: \(`|$)", line)
-    assert m, "the page line has no count: %s" % line[:200]
-    return m.group(1), (m.group(2) or ""), line
-
-
 def t_check_passes_on_the_real_store():
     """`check` exits 0 on the real store; a concept file that lacks a field fails by the file's name and the field."""
     P = lib()
@@ -92,28 +77,10 @@ def t_check_passes_on_the_real_store():
         assert re.search(r'"[^"]{8,}"', c["body"]), "%s: the body quotes no owner words" % c["file"]
 
 
-def t_page_count_equals_store_count():
-    """The page's count of concepts that wait, and each plain name, equal the store's; a concept added moves both."""
-    P = lib()
-    r = P.read_store(STORE)
-    t, d = tmp_root()
-    try:
-        n, names, _ = page_line(page(t))
-        assert n == str(r["count"]), "the page says %s concepts, the store holds %s" % (n, r["count"])
-        for nm in r["names"]:
-            assert nm in names, "the page does not name %r: %r" % (nm, names)
-        open(os.path.join(d, "planted_one.md"), "w", encoding="utf-8").write(concept("Planted one", "2026-01-01"))
-        open(os.path.join(d, "planted_gone.md"), "w", encoding="utf-8").write(
-            concept("Planted gone", "2026-01-01", went="a mod at the intake"))
-        n2, names2, _ = page_line(page(t))
-        assert n2 == str(r["count"] + 1) and "Planted one" in names2 and "Planted gone" not in names2, (n2, names2)
-    finally:
-        shutil.rmtree(t)
-
-
 def t_unreadable_store_reads_unmeasured():
-    """A store that cannot be read gives UNMEASURED with its cause on the page, never 0: a missing folder, a file in
+    """A store that cannot be read gives UNMEASURED with its cause, never 0: a missing folder, a file in
     the folder's place, a concept file that cannot be read. An empty store reads 0, a measured zero."""
+    P = lib()
     cases = []
     t, d = tmp_root(copy_real=False)
     shutil.rmtree(d)
@@ -127,17 +94,17 @@ def t_unreadable_store_reads_unmeasured():
     cases.append((t, "a_folder.md"))
     for t, cause in cases:
         try:
-            n, _, line = page_line(page(t))
+            r = P.read_store(os.path.join(t, "design", "pre_design_concepts"))
         finally:
             shutil.rmtree(t)
-        assert n == "UNMEASURED", "an unreadable store (%s) gave %r on the page" % (cause, n)
-        assert cause in line, "the UNMEASURED line does not name %r: %s" % (cause, line[:300])
+        assert r["count"] == P.UNM == "UNMEASURED", "an unreadable store (%s) gave %r" % (cause, r["count"])
+        assert cause in str(r["why"]), "the UNMEASURED reading does not name %r: %s" % (cause, str(r["why"])[:300])
     t, d = tmp_root(copy_real=False)
     try:
-        n, _, _ = page_line(page(t))
+        n = P.read_store(d)["count"]
     finally:
         shutil.rmtree(t)
-    assert n == "0", "an empty store did not read a measured 0: %r" % n
+    assert n == 0, "an empty store did not read a measured 0: %r" % n
 
 
 def t_due_puts_never_offered_first():
@@ -212,7 +179,7 @@ def t_charter_routes_concepts_to_store():
 
 
 def main():
-    tests = [t_check_passes_on_the_real_store, t_page_count_equals_store_count, t_unreadable_store_reads_unmeasured,
+    tests = [t_check_passes_on_the_real_store, t_unreadable_store_reads_unmeasured,
              t_due_puts_never_offered_first, t_a_moved_record_is_not_a_concept, t_charter_routes_concepts_to_store]
     failed = 0
     for t in tests:

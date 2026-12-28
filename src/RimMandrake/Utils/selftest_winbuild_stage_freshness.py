@@ -45,7 +45,6 @@ class Freshness(unittest.TestCase):
             with contextlib.ExitStack() as stack:
                 for name, value in {"ROOT": repo, "BUILD_ROOT": build,
                                     "LOCK_DIR": str(root / "locks"),
-                                    "_ce_snapshot": lambda scope=None: None,
                                     "source_sha": lambda paths: ("0" * 40, False),
                                     "rsync_stage": coarse}.items():
                     stack.enter_context(patch.object(W, name, value))
@@ -109,7 +108,6 @@ class Freshness(unittest.TestCase):
             with contextlib.ExitStack() as stack:
                 for name, value in {"ROOT": repo, "BUILD_ROOT": str(root / "build"),
                                     "LOCK_DIR": str(root / "locks"), "win": lambda p: p,
-                                    "_ce_snapshot": lambda scope=None: None,
                                     "source_sha": lambda paths: ("0" * 40, False),
                                     "rsync_stage": sync, "run_dotnet": compile_,
                                     "built_outputs": lambda stage, since: []}.items():

@@ -985,34 +985,6 @@ def t_a_kept_return_records_why():
         os.environ.pop("RM_DETACHED_POOL", None)
 
 
-def t_a_launch_failed_record_whose_unit_came_up_holds_its_clone():
-    """RIMMANDRAKE_FIND_SIX_RUNS_SHARED_ONE_PYRELANDS_CLONE: on 2026-11-21 six runs of one item shared one pool clone.
-    launch() writes `launch_failed` when systemd-run does not answer and systemd reads the unit dead at that instant;
-    the unit may still come up after. clone_holders then skipped the record, so the next tick launched into the clone a
-    live run held. A launch_failed record counts as a holder exactly when systemd reads its unit up."""
-    os.environ["RM_DETACHED_POOL"] = POOL
-    try:
-        cases = 0
-        for st, held_want in (("active", True), ("activating", True), ("deactivating", True), ("reloading", True),
-                              ("inactive", False), ("failed", False), (None, False), ("absent", False)):
-            item = "LAUNCH_FAILED_UNIT_" + st.upper() if st else "LAUNCH_FAILED_UNIT_COLLECTED"
-            unit, clone = det_clone(item, status="launch_failed")
-            states = {} if st in (None, "absent") else {unit: st}
-            if st is None:
-                states = {unit: None}       # systemd: Unit not found
-            held = DH.clone_holders(clone, units_runner(states)[1], now=T0 + 20)
-            mine = [h for h in held if h[0] == unit]
-            ok = bool(mine) == held_want and (not mine or (not mine[0][1] and " in it; " in mine[0][2]))
-            live = DH.live_holders(clone, units_runner(states)[1], now=T0 + 20)
-            ok = ok and ((unit in live) == held_want)
-            check(ok, "launch_failed+unit %s: clone held=%s (want %s), live_holders=%s: %s"
-                  % (st, bool(mine), held_want, unit in live, mine[0][2][:120] if mine else "-"))
-            cases += 1
-        print("launch_failed holder sweep: %d cases read" % cases)
-    finally:
-        os.environ.pop("RM_DETACHED_POOL", None)
-
-
 def _mr_launch(item, run, sleep=None, clone=None):
     kw = {} if sleep is None else {"sleep": sleep}
     try:
@@ -1316,91 +1288,6 @@ def test_hook_points_here():
     with open(hook, encoding="utf-8") as f:
         src = f.read()
     check("detached_helper.py launch" in src, "hook: the drain refusal names detached_helper.py launch")
-
-
-def test_owed_close():
-    """RIMMANDRAKE_FLAG_DETACHED_SUCCESS_LEAVING_ITEM_OPEN: a run that ends success with its item still open says so."""
-    foot = DH.brief_message("b", "SOME_ITEM_TO_BUILD", "BENCH", "C")
-    check("cli.py claim SOME_ITEM_TO_BUILD" in foot and "cli.py close SOME_ITEM_TO_BUILD --sha" in foot
-          and DH.LEFT_OPEN in foot, "owed: the brief says claim at start, close or note LEFT OPEN: at the end")
-    check("cli.py wait SOME_ITEM_TO_BUILD --until" in foot and "left_open_continue.py" in foot,
-          "owed: the brief says to put a dated wait on an item whose left work is the owner's or the Conductor's "
-          "(RIMMANDRAKE_TEACH_HELPER_WAIT_OWNERS_TURN_RELAUNCHED_FABLE)")
-    ok_env = {"SERVICE_RESULT": "success", "EXIT_CODE": "exited", "EXIT_STATUS": "0"}
-
-    def ended(state, notes, env=None, item="SOME_ITEM_TO_BUILD", unreadable=False, report=None, rest=None):
-        unit, _ = det_clone(item, status="running", path=CLONE)
-        with open(os.path.join(TMP, unit + ".out"), "w") as f:
-            json.dump({"result": report or "Fixed 17 gaps; PUBLISHED abc.", "usage": {"input_tokens": 1, "output_tokens": 1}}, f)
-        open(os.environ["RM_CONDUCTOR_LOG"], "w").close()
-        calls, run = recorder(out="PUBLISHED abcdef1234567")
-        seen = []
-
-        def reader(clone, it):
-            seen.append((clone, it))
-            return None if unreadable else {"state": state, "notes": notes, "rest": dict(rest, unit=unit) if rest else {}}
-        DH.finish(unit, now=T0 + 900, env=ok_env if env is None else env, runner=run, item_reader=reader)
-        note = [c[0] for c in non_systemctl(calls) if c[0][2:4] == ["note", item]]
-        with open(os.environ["RM_CONDUCTOR_LOG"]) as f:
-            log = f.read()
-        return unit, (note[0][note[0].index("--text") + 1] if note else ""), log, DH.read_record(unit), seen
-
-    line = "item SOME_ITEM_TO_BUILD is still proposed: close it with its published sha or say what is left"
-    unit, nt, log, rec, seen = ended("proposed", [])
-    check(seen == [(CLONE, "SOME_ITEM_TO_BUILD")], "owed: finish reads the item in the run's clone (%s)" % seen)
-    check(("run %s ended success; " % unit) + line in nt, "owed: the note names the open item (%s)" % nt[-160:])
-    check(line in log and ("run %s ended success" % unit) in log, "owed: the Conductor log line names it (%s)" % log[-200:])
-    check(line in (rec.get("owed_close") or ""), "owed: the record carries the line for the status page")
-    for what, args in (("a closed item", ("done", [])),
-                       ("a LEFT OPEN note since the start", ("claimed", [
-                           {"event": "note", "id": "SOME_ITEM_TO_BUILD", "ts": DH.iso(T0 + 60),
-                            "text": "LEFT OPEN: the live test is UNRUN (command in the item)"}])),
-                       ("an unreadable ledger", ("proposed", [], None, "SOME_ITEM_TO_BUILD", True))):
-        _, nt, log, rec, _ = ended(*args)
-        check("is still" not in nt and "is still" not in log and not rec.get("owed_close"),
-              "owed: %s flags nothing (%s)" % (what, nt[-120:]))
-    _, nt, log, rec, _ = ended("proposed", [{"event": "note", "id": "SOME_ITEM_TO_BUILD", "ts": DH.iso(T0 - 3600),
-                                             "text": "LEFT OPEN: an older run's note"}])
-    check(rec.get("owed_close"), "owed: a LEFT OPEN note from before this run does not excuse it")
-    _, nt, log, rec, _ = ended("proposed", [], env={"SERVICE_RESULT": "exit-code", "EXIT_CODE": "exited", "EXIT_STATUS": "1"})
-    check(not rec.get("owed_close") and "is still" not in nt, "owed: a failed run is not flagged as an owed close")
-    _, _, _, rec, _ = ended("proposed", [])
-
-    class It:
-        def __init__(self, state):
-            self.state = state
-    # page 2026-11-24-close-files-its-remainder: finish files the remainder that a closed run's report declares
-    said = "I closed the item.\n\n- **Not built:** the boundary page.\n"
-    _, nt, log, rd, _ = ended("done", [], report=said, rest={"linked": "", "name": "RIMMANDRAKE_FINISH_SOME_UNBUILT_PARTS", "held": []})
-    check("Remainder filed: RIMMANDRAKE_FINISH_SOME_UNBUILT_PARTS" in nt and "remainder filed" in " ".join(rd["steps"]),
-          "remainder: finish files it and the note and the record say so (%s | %s)" % (nt[-160:], rd["steps"]))
-    _, nt, log, rd, _ = ended("done", [], report=said, rest={"linked": "RIMMANDRAKE_X_Y_Z", "name": "N", "held": []})
-    check("emainder" not in nt, "remainder: a linked remainder files nothing (%s)" % nt[-160:])
-    _, nt, log, rd, _ = ended("done", [], report=said)
-    check("could not look" in nt and rd["status"] == "finished", "remainder: an unread ledger is said and the finish goes on")
-
-    lines = DH.owed_lines([rec, dict(rec, unit="other", owed_close="")], {"SOME_ITEM_TO_BUILD": It("proposed")}, [])
-    check(len(lines) == 1 and line in lines[0], "owed: the status page line stands while the item is open (%s)" % lines)
-    check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": It("done")}, []) == [],
-          "owed: the status page line goes once the item closes")
-    check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": It("claimed")}, [
-        {"event": "note", "id": "SOME_ITEM_TO_BUILD", "ts": DH.iso(T0 + 2000), "text": "LEFT OPEN: the live half"}]) == [],
-        "owed: the status page line goes once a LEFT OPEN note names what is left")
-    # RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR: on 2026-12-04 three of four owed-close lines under
-    # "Needs Conductor" named items that wait (a dated wait to 2026-12-10, set by the run itself); the no-home count calls
-    # such a run's end homed (no_home.ended_runs), so the page asked the Conductor for an act already done.
-    waiting = It("doing")
-    waiting.wait_until = DH.iso(time.time() + 6 * 86400)
-    check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": waiting}, []) == [],
-          "owed: an item with a dated wait ahead has a home: no owed line")
-    parked = It("proposed")
-    parked.blocked = True
-    check(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": parked}, []) == [],
-          "owed: a blocked item has a home: no owed line")
-    lapsed = It("doing")
-    lapsed.wait_until = DH.iso(time.time() - 86400)
-    check(len(DH.owed_lines([rec], {"SOME_ITEM_TO_BUILD": lapsed}, [])) == 1,
-          "owed: a dated wait that has ended is no home: the line stands")
 
 
 def t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod():
@@ -2104,87 +1991,6 @@ def t_a_resume_whose_earlier_cap_cannot_be_read_is_refused():
               % (why, rc, text[:160]))
 
 
-def t_remote_host_launch_refuses_local_only_or_invalid_flags():
-    """`launch --host SteveDesktop` must refuse --resume, --clone, non-RM_ --env, missing --budget-usd, and negative
-    --budget-usd locally (rc 2) before probing the remote host or writing any run record."""
-    import contextlib
-    import io
-    real_inner, real_park = DH._launch_on_host, DH.PARK_READER
-    real_claim = DH.router_claim_refusal
-    real_state, real_pool = os.environ["RM_DISPATCHER_STATE"], os.environ.get("RM_DETACHED_POOL")
-    remote_calls = []
-
-    def spy_inner(*a, **k):
-        remote_calls.append((a, k))
-        return 0
-
-    DH._launch_on_host = spy_inner
-    DH.PARK_READER = lambda: {}
-    DH.router_claim_refusal = lambda *a, **k: None
-    os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="host_flags_", dir=TMP)
-    os.environ["RM_DETACHED_POOL"] = tempfile.mkdtemp(prefix="host_pool_", dir=TMP)
-    try:
-        cases = (
-            (["--host", "SteveDesktop", "--budget-usd", "5", "--resume", "sess-local-1"], "--resume"),
-            (["--host", "SteveDesktop", "--budget-usd", "5", "--clone", "/tmp/local_clone"], "--clone"),
-            (["--host", "SteveDesktop", "--budget-usd", "5", "--env", "BAD_VAR=1"], "--env"),
-            (["--host", "SteveDesktop", "--budget-usd", "-5"], "--budget-usd"),
-            (["--host", "SteveDesktop"], "--budget-usd"),
-        )
-        for extra, word in cases:
-            remote_calls.clear()
-            buf = io.StringIO()
-            with contextlib.redirect_stdout(buf):
-                rc = DH.main(["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_BUILD", "--brief", "b"] + extra)
-            out = buf.getvalue()
-            check(rc == 2 and remote_calls == [] and DH.record_units() == [] and word in out,
-                  "host-flags: %s refused locally before SSH/record (rc %s, calls %d, out %r)"
-                  % (extra, rc, len(remote_calls), out[:160]))
-    finally:
-        DH._launch_on_host, DH.PARK_READER = real_inner, real_park
-        DH.router_claim_refusal = real_claim
-        os.environ["RM_DISPATCHER_STATE"] = real_state
-        if real_pool is None:
-            os.environ.pop("RM_DETACHED_POOL", None)
-        else:
-            os.environ["RM_DETACHED_POOL"] = real_pool
-
-
-def t_launch_host_guardian_is_that_machine():
-    """`launch --host Guardian` (any letter case) and `--host SteveDesktop` reach one machine: one ssh door, one stored
-    name; the words printed say Guardian. RIMMANDRAKE_SHOW_THE_MACHINE_NAME_GUARDIAN_IN_PLACE_OF, 2026-12-22."""
-    import contextlib
-    import io
-    import run_host
-    real = DH.launch_on_host, DH.PARK_READER, DH.router_claim_refusal
-    env_before, got = dict(os.environ), []
-    facts = {"reachable": True, "claude": True, "account": "a", "picked_account": "a", "push": True, "launcher": True,
-             "clone": "~/rm/runs/clones/SOME_ITEM_TO_BUILD.det", "free_gb": 50}
-
-    def spy(args, *a, **k):
-        got.append(args.host)
-        return 0
-
-    DH.launch_on_host, DH.PARK_READER, DH.router_claim_refusal = spy, (lambda: {}), (lambda *a, **k: None)
-    os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="host_name_", dir=TMP)
-    os.environ["RM_DETACHED_POOL"] = tempfile.mkdtemp(prefix="host_name_pool_", dir=TMP)
-    try:
-        for name in ("Guardian", "guardian", "SteveDesktop"):
-            del got[:]
-            with contextlib.redirect_stdout(io.StringIO()) as out:
-                rc = DH.main(["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_BUILD", "--brief", "b",
-                              "--host", name, "--budget-usd", "5"])
-            check(rc == 0 and got == ["SteveDesktop"], "host-name: --host %s is stored as SteveDesktop (rc %s, %s, %r)"
-                  % (name, rc, got, out.getvalue()[:200]))
-            pl = run_host.plan(name, "SOME_ITEM_TO_BUILD", "/tmp/b.md", facts, budget=5)
-            check(pl["verdict"] == "REMOTE" and run_host.HOSTS["stevedesktop"] in pl["argv"] and "Guardian" in pl["why"],
-                  "host-name: %s starts through that machine's door and is called Guardian (%s)" % (name, pl["why"]))
-    finally:
-        DH.launch_on_host, DH.PARK_READER, DH.router_claim_refusal = real
-        os.environ.clear()
-        os.environ.update(env_before)
-
-
 def t_an_offline_run_at_the_in_game_stage_names_no_game():
     """RIMMANDRAKE_FIX_OFFLINE_STEWARD_REFUSED_BY_GAME_A_WALK_HOLD (2026-11-21, 12:27 PM to 1:18 PM PST: eight launches of
     Pyrelands' offline steward run were refused by his walk hold on game a). Game a is stamped on an in-game run only:
@@ -2360,68 +2166,6 @@ def t_a_return_step_says_failed_only_for_a_failure():
           "publish: nothing to publish runs no publish and the step says so (%s)" % steps)
 
 
-def t_live_builder_reloads_under_one_unit():
-    import game_lock
-
-    with tempfile.TemporaryDirectory(dir=TMP) as root:
-        unit = "rm-cards-fixture"
-        brief = os.path.join(root, "brief.md")
-        with open(brief, "w", encoding="utf-8") as fh:
-            fh.write("Build Fixture 0.1.0")
-        rec = {"unit": unit, "clone": root, "seat": "BENCH", "item": "FIXTURE", "state": root,
-               "brief_file": brief, "out": brief + ".out", "err": brief + ".err", "budget_usd": 0,
-               "model": "opus", "env": {"RM_REPORT_CARDS": "1", "RM_CONTROL_MOD": "Fixture"}}
-        cmd = DH.launch_argv(rec, "", "claude")
-        check("segments" in cmd, "the production unit body wraps the builder command")
-        if "segments" not in cmd:
-            return
-        calls, released = [], []
-        import control
-        db = os.path.join(root, "control.sqlite")
-        control.init(db)
-        def session(argv, **kw):
-            calls.append((kw["cwd"], kw["env"]["RM_DRIVER_PID"], kw["input"], list(argv)))
-            if len(calls) == 1:
-                with open(kw["env"]["RM_CARDS_STATE"] + ".json", "w", encoding="utf-8") as fh:
-                    json.dump({"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}, fh)
-            result = "state saved, restart me" if len(calls) <= 2 else "cards complete"
-            return subprocess.CompletedProcess(argv, 0, json.dumps({"result": result, "session_id": argv[-1]}))
-
-        with patch.dict(os.environ, {"RM_CONTROL_DB": db}), \
-             patch.object(game_lock, "query_all", return_value=[{"game": "b", "holder": {"pid": os.getpid()}}]), \
-             patch.object(game_lock, "release", side_effect=lambda game: released.append(game)), \
-             patch.object(game_lock, "aim_env", side_effect=lambda _, env: env):
-            rc = DH.run_card_unit(rec, cmd[cmd.index("segments") + 4:], runner=session)
-        check(rc == 0 and len(calls) == 3 and all(row[:2] == (root, str(os.getpid())) for row in calls)
-              and len({row[3][-1] for row in calls}) == 3 and released == ["b"],
-              "one unit keeps one staged game, clone and sole lock holder across three fresh sessions")
-        check(len(calls) == 3 and all("Reconcile first" in row[2] for row in calls[1:]),
-              "each next session takes the staged checkpoint")
-        import report_cards as RC
-        check(RC.run_session(unit, record=lambda _: rec) == calls[-1][3][-1],
-              "the tick sees the second session under the original unit")
-
-
-def t_holder_checkpoint_reads_its_earlier_dispatch_grant():
-    from datetime import datetime, timezone
-
-    import modledger
-
-    now = int(time.time())
-    def epoch(seconds):
-        return datetime.fromtimestamp(seconds, timezone.utc).isoformat()
-
-    events = [
-        {"id": "grant", "writer": "DISPATCH", "ts": epoch(now - 10), "kind": "lease.grant",
-         "body": {"lease": "u1", "token": 1}},
-        {"id": "save", "writer": "HOLDER.u1", "ts": epoch(now + 1), "kind": "session.checkpoint", "token": 1,
-         "body": {"game": "ArchSmall", "deployed_build": "fixture-build", "scene_save": "fixture-save"}},
-    ]
-    with patch.object(modledger, "read", return_value=events):
-        checkpoint, _, _ = DH.card_segment_evidence(TMP, "Fixture", "HOLDER.u1", now)
-    check(checkpoint and checkpoint["scene_save"] == "fixture-save", "the holder checkpoint keeps its grant")
-
-
 def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     """RIMMANDRAKE_RECORD_DESPITE_LOAD_LAUNCH_IN_LEDGER_NOT_RUN_FILE_ONLY: a launch started over the machine's load
     line with --despite-load ALSO writes one ledger `note` event on the run's item holding the reason and all three
@@ -2484,7 +2228,6 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
         def wrapped_launch(*a, **k):
             k["runner"] = fake_runner
             k["known"] = {item}
-            k["admit"] = None
             return DH.OWN_LAUNCH(*a, **k)
 
         DH.launch = wrapped_launch
@@ -2574,6 +2317,7 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
     import contextlib
     import io
     import control as C
+    import control_settings as S
     import run_host as RH
     seen = []
 
@@ -2597,6 +2341,8 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
             rc = e.code
         return rc, buf.getvalue()
     try:
+        C.init(db)                # Guardian reads its closure (machine_closed) from this store at each launch
+        S.seed_fixture_store(db, steps={"machine-closed"})
         os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-some-helper-1796035934"
         rc, out = main_out(argv + ["--despite-off", "a helper tries it"])
         check(rc == 2 and not seen and "launched run" in out, "a helper's launch with --despite-off is refused "
@@ -2612,7 +2358,6 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
         rec = dict(seen[0]["extra"] if seen else {}, env={})
         sp = DH.control_spec(rec, "rm-detached-bench-conductor-probe-1", "SOME_ITEM_TO_BUILD", "sonnet", "BENCH")
         check(sp.get("despite_off") == why, "the control spec carries the pass (%r)" % sp)
-        C.init(db)
         C.switch("all", True, "his order: the lanes stop", p=db)
         a = C.admit(sp, p=db)
         check(a["ok"] and a.get("despite_off_act"), "with all off, control admits the Conductor's launch by its own "
@@ -2643,6 +2388,7 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
     import contextlib
     import io
     import control as C
+    import control_settings as S
     import run_host as RH
     seen = []
 
@@ -2667,6 +2413,8 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
             rc = e.code
         return rc, buf.getvalue()
     try:
+        C.init(db)                # Guardian reads its closure (machine_closed) from this store at each launch
+        S.seed_fixture_store(db, steps={"machine-closed"})
         os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-some-helper-1796035934"
         rc, out = main_out(argv + ["--ordered-fix", "a helper orders itself"])
         check(rc == 2 and not seen and "launched run" in out, "a helper's launch with --ordered-fix is refused "
@@ -2683,9 +2431,6 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         rec = dict(seen[0]["extra"] if seen else {}, env={"RM_CONTROL_MOD": "Pyrelands"})
         sp = DH.control_spec(rec, "rm-detached-bench-ordered-probe-1", "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
         check(sp.get("ordered_fix") == order, "the control spec carries the order (%r)" % sp)
-        C.init(db)
-        import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
         C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet", p=db)
         a = C.admit(sp, p=db)
         check(a["ok"], "with Pyrelands off, control admits the ordered launch (%r)" % a)
@@ -2696,21 +2441,6 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         t = C.admit(plain, p=db)
         check(not t["ok"] and "mod:Pyrelands" in (t["why"] or ""), "planted: the same launch with no order is "
               "refused by the off (%r)" % t)
-        # the same pair for the one-mod rule's NOT ADVANCING refusal (item
-        # RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION): the launch's order passes it by its own act
-        S.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "ordered fix launch test", p=db)
-        C.switch("mod:Pyrelands", False, "lifted for the one-mod rule case", p=db)
-        sp2 = DH.control_spec(rec, "rm-detached-bench-ordered-probe-2", "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
-        a2 = C.admit(sp2, p=db)
-        acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
-        check(a2["ok"] and "NOT ADVANCING" in acts[-1]["before"] and acts[-1]["why"] == why,
-              "off the advancing list, the ordered launch is admitted by an ordered_fix act that names NOT ADVANCING "
-              "(%r; %r)" % (a2, acts[-1:]))
-        plain2 = DH.control_spec({"env": {"RM_CONTROL_MOD": "Pyrelands"}}, "rm-detached-bench-plain-probe-2",
-                                 "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
-        t2 = C.admit(plain2, p=db)
-        check(not t2["ok"] and "NOT ADVANCING" in (t2["why"] or ""), "planted: the same launch with no order is "
-              "refused by the one-mod rule (%r)" % t2)
         facts = {"reachable": True, "claude": True, "account": "x", "picked_account": "x", "push": True,
                  "launcher": True, "clone": "/home/x/rm/bench", "free_gb": 50}
         pl = RH.plan("stevedesktop", "SOME_ITEM_TO_FIX", "/tmp/b.md", facts, budget=1, ordered_fix=why)
@@ -2793,7 +2523,7 @@ def t_a_brief_naming_an_off_mod_is_said_at_launch():
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, out = main_out(argv)
         check(rc == 0 and len(seen) == 1 and "NOTE: the brief names files of Pyrelands" in out,
@@ -2879,7 +2609,7 @@ def t_a_conductor_launch_carries_its_own_order_for_its_gates():
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, out = main_out(argv)
         lo = seen[-1]["extra"].get("launch_order") if seen else None
@@ -3045,7 +2775,7 @@ def t_a_launch_on_another_host_carries_the_order_of_its_caller():
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, extra = host_launch({})
         lo = (extra or {}).get("launch_order")
@@ -3138,8 +2868,7 @@ def t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record(
         sent.append(argv[-1])
         return subprocess.CompletedProcess(argv, 0, "DETACHED rm-detached-bench-gss-remote-probe-1\n", "")
     state = tempfile.mkdtemp(prefix="ordered_remote_", dir=TMP)
-    with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state}), \
-            patch.object(DH, "_journal_detached_start", lambda *a, **k: None):
+    with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state}):
         with contextlib.redirect_stdout(io.StringIO()):
             rc = DH._launch_on_host(args, "Gimme Some Slack walk fault", {"RM_ATTEMPT_ID": "ordprobe"}, host,
                                     lambda *a: facts, extra={"ordered_fix": order})
@@ -3155,7 +2884,7 @@ def t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record(
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack", p=db)
         unit = "rm-detached-bench-order-gap-probe-1"
         rec2 = {"env": {}, "ordered_fix": {"why": "his walk fault", "by": "conductor"}}
@@ -3194,9 +2923,7 @@ def t_a_return_unit_is_not_ended_by_the_clock_while_it_works():
 
 
 def main():
-    t_holder_checkpoint_reads_its_earlier_dispatch_grant()
     if sys.argv[1:] == ["--cards-only"]:
-        t_live_builder_reloads_under_one_unit()
         return bool(FAILS)
     if sys.argv[1:] == ["--despite-load-only"]:
         t_a_despite_load_launch_notes_the_item_in_the_ledger()
@@ -3224,10 +2951,8 @@ def main():
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
     if sys.argv[1:] == ["--host-flags-only"]:
-        t_remote_host_launch_refuses_local_only_or_invalid_flags()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
-    t_live_builder_reloads_under_one_unit()
     t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
     t_an_ordered_fix_launch_passes_its_mod_off()
     t_a_brief_naming_an_off_mod_is_said_at_launch()
@@ -3256,7 +2981,6 @@ def main():
     t_a_brief_never_rides_in_a_wrappers_argv()
     t_a_run_carries_its_machines_settings()
     t_a_run_carries_its_machines_game_paths()
-    test_owed_close()
     t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod()
     test_hook_points_here()
     test_windows_path()
@@ -3273,14 +2997,11 @@ def main():
     t_a_resume_carries_the_earlier_cap()
     t_a_resume_with_a_cap_takes_the_stated_cap()
     t_a_resume_whose_earlier_cap_cannot_be_read_is_refused()
-    t_remote_host_launch_refuses_local_only_or_invalid_flags()
-    t_launch_host_guardian_is_that_machine()
     t_an_offline_run_at_the_in_game_stage_names_no_game()
     t_a_kept_clone_is_returned_by_the_launch()
     t_a_return_that_keeps_again_is_refused_with_its_reason()
     t_a_live_or_dead_holder_is_never_returned_by_the_launch()
     t_a_kept_return_records_why()
-    t_a_launch_failed_record_whose_unit_came_up_holds_its_clone()
     t_a_returned_clone_takes_its_lock_file_with_it()
     t_a_return_step_says_failed_only_for_a_failure()
     t_a_launch_never_holds_an_unlinked_lock_file()

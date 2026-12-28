@@ -41,6 +41,16 @@ fixtures only, never the machine's environment or `~/.claude/settings.json`. The
 
 ## PROMISES (each one is owed a test of the same name)
 
+- **the-pilot-reads-its-tier-once.** `run_store.pilot_tier` reads the agent file's `model:` line.
+  `pilot_model` launches that tier through `launch_model`. `maturation_autonomy.pilot_run_model` hands the helper the
+  tier itself, which the H4 gate takes.
+- **haiku-is-never-a-tier.** `haiku` is not in `TIERS` and cannot pin a mod. `resolve_model` still prices a Haiku id
+  for a record, so a spend is never UNMEASURED only because its model is banned.
+- **an-unset-variable-raises-by-name.** With `ANTHROPIC_DEFAULT_FABLE_MODEL` set in neither the environment nor the
+  settings file, `resolve_model('fable')`, `launch_model('fable')` and `pin_id('fable')` each raise `UnknownModel` and
+  name that variable.
+- **one-alias-table.** `MODEL_VARS` names the variable of `fable`, `opus`, `sonnet` and `haiku`. `resolve_model('fable')`
+  reads `ANTHROPIC_DEFAULT_FABLE_MODEL`, and `mod_model.pin_id('fable')` equals it.
 - **one-unit-reader.** `stored_unit(rec)` gives the record's `token_unit` when it is a non-empty string, else
   weighted_v1. `maturation.row_unit` is this function. No reader decides a unit by the time of a record.
 - **one-weigher.** `tokens_v2` gives a weighted_v2 figure as it is. It converts a weighted_v1 figure from its per-model
@@ -50,25 +60,13 @@ fixtures only, never the machine's environment or `~/.claude/settings.json`. The
   or a figure whose model `MODEL_PRICES` cannot price counts its budget. `run_spend` reads role runs, and every role
   run carries a budget (81 of 81, measured 2026-11-22). `tokens_v2` raises `UnknownModel` for such a model and names it. It
   never reads 0.
-- **a-run-row-takes-its-run-unit.** The maturation_now run view carries its record's `token_unit`. So `_spend_row`
-  (the seed and `record_run_spend`) stamps the run's own unit, and stamps weighted_v1 for a run record with none.
 - **every-committed-row-is-stamped.** Every row of each committed `version/run_spend.jsonl` and each
   `version/stage_record.json` `spend` list carries a `token_unit`.
-- **one-alias-table.** `MODEL_VARS` names the variable of `fable`, `opus`, `sonnet` and `haiku`. `resolve_model('fable')`
-  reads `ANTHROPIC_DEFAULT_FABLE_MODEL`, and `mod_model.pin_id('fable')` equals it.
-- **an-unset-variable-raises-by-name.** With `ANTHROPIC_DEFAULT_FABLE_MODEL` set in neither the environment nor the
-  settings file, `resolve_model('fable')`, `launch_model('fable')` and `pin_id('fable')` each raise `UnknownModel` and
-  name that variable.
 - **the-cli-resolves-opus-and-sonnet.** `launch_model('opus')` with no variable set gives `opus`, because the CLI
   resolves that alias itself. With the variable set, it gives the variable's id. `launch_model('fable')` never gives
   the bare alias `fable`: the CLI resolved it to claude-fable-5-1 (measured 2026-11-12 and 2026-11-16).
 - **a-full-id-is-repaired-to-its-tier.** `tier` maps a full id, a prefixed id or any case to its tier. A name that
   holds no tier, or holds two, comes back as given. So the H4 gate (`model in TIERS`) still refuses `haiku` and a typo.
-- **haiku-is-never-a-tier.** `haiku` is not in `TIERS` and cannot pin a mod. `resolve_model` still prices a Haiku id
-  for a record, so a spend is never UNMEASURED only because its model is banned.
-- **the-pilot-reads-its-tier-once.** `run_store.pilot_tier` reads the agent file's `model:` line.
-  `pilot_model` launches that tier through `launch_model`. `maturation_autonomy.pilot_run_model` hands the helper the
-  tier itself, which the H4 gate takes.
 - **the-profile-installer-reads-the-environment.** The BENCH profile's `--model` is `launch_model('fable')`. It is
   read at install time and is never a typed id.
 

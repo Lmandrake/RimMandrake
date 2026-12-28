@@ -20,7 +20,7 @@ questions of `src/RimMandrake/rimflow/roles/conductor_cards/diagnosis.md`. Take 
 "<next>"`; a read is not an ack. When the trigger says that the incident reaches the user next, write the user's line with
 `rimflow incident-line <id> "<line>"`: what happened, what was done, what needs the user, in plain words.
 
-## Trigger: the scheduled check (08:00 and 20:00, each after a finished Operations run)
+## Trigger: the scheduled check (08:00 and 20:00)
 - **(a) Rulings:** each enact item of the user's rulings has a builder ticket, or gets one.
 - **(b) Canon:** for each finding of the canon check (`D:\ClaudeWork\rimmandrake\canon_sweep\findings.md`), fix the doc
   to canon when the fix is a wording edit in one file; never fix canon to the doc. Else fix it in this run. An
@@ -49,8 +49,6 @@ A round, zero or alarming number is a query bug until a probe shows that the ins
 
 ## The schedule
 The Dispatcher launches this run from the `Conductor` row of `src/RimMandrake/rimflow/dispatcher_schedule.json`
-(`after_role`) at the times of the store setting `role_schedule.roles.quick_checks_local`. A check that finds no
-finished Operations run by `role_schedule.roles.slot_late_s` is missed. The
-Dispatcher may refuse or stop a run, and the allocator may give it fewer helpers: those acts are theirs. Say a refusal
+at the times of the store setting `role_schedule.roles.quick_checks_local`. The Dispatcher may refuse or stop a run, and the allocator may give it fewer helpers: those acts are theirs. Say a refusal
 once in the report, and go on. Two things switch the scheduled checks off: `Conductor` false in the store setting
 `role_schedule.roles_enabled` (`./pipe set`), or the file `D:\ClaudeWork\rimmandrake\conductor\CONDUCTOR_OFF` (its first line says why). A file never stops the window.

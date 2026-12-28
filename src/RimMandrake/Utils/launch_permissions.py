@@ -696,7 +696,7 @@ def title_scan(root=ROOT, paths=None):
 # module followed that is not listed here.
 FOLLOWED = ("src/RimMandrake/rimflow/effort.py", "src/RimMandrake/rimflow/job_title.py",
             "src/RimMandrake/rimflow/detached_helper.py", "src/RimMandrake/rimflow/role_launch.py",
-            "src/RimMandrake/rimflow/coverage_judge.py", "src/RimMandrake/Utils/art_eval/runner.py")
+            "src/RimMandrake/Utils/art_eval/runner.py")
 
 
 def launch_scan(root=ROOT, paths=None, followed=None):

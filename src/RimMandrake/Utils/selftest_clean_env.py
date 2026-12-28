@@ -130,12 +130,9 @@ def _run_via_run_selftests(tmp):
     env.update(_parent_sentinels(out_file))
     env.update({
         "RM_SELFTEST_REPO_ROOT": str(repo),
-        "RM_SELFTEST_STATE_DIR": str(tmp / "rs_state"),
-        "RM_SELFTEST_LOCK": str(tmp / "rs.lock"),
         "RM_SELFTEST_CACHE_DIR": str(tmp / "rs_cache"),
         "RM_SELFTEST_SKIP_DISK_GUARD": "1",
         "RM_SELFTEST_NO_HARNESS": "1",
-        "RM_SELFTEST_KNOWN_RESULTS": "0",
     })
     env.pop("RM_SELFTEST_NESTED", None)
     r = subprocess.run(
@@ -342,21 +339,12 @@ def t_caches_ignore_per_test_store_paths():
         check(False, "selftest_env module missing: %s" % exc)
         return
     import door_result_cache as DRC
-    import known_results as KR
 
     missing_drc = sorted(set(SE.STORE_VARS) - set(DRC.ENV_PER_RUN))
-    missing_kr = sorted(set(SE.STORE_VARS) - set(KR.ENV_PER_RUN))
     check(
         not missing_drc,
         "door_result_cache.ENV_PER_RUN includes every STORE_VARS key (missing: %s)" % (missing_drc or "none"),
     )
-    check(
-        not missing_kr,
-        "known_results.ENV_PER_RUN includes every STORE_VARS key (missing: %s)" % (missing_kr or "none"),
-    )
-    with mock.patch.dict(os.environ, {"RM_ACCOUNT_ROUTE": SENTINEL_ACCOUNT_ROUTE}):
-        got = KR._env_value("RM_ACCOUNT_ROUTE")
-    check(got is None, "known_results._env_value ignores dropped RM_ variables (got %r)" % (got,))
 
 
 def t_probe_check_catches_leaked_sentinel():

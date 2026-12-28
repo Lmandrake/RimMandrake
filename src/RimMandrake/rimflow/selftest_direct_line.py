@@ -7,7 +7,7 @@ known job is opened in one line and closed in one line, and no lane launches on 
 
 Each t_ function is one promise of the page, by name. Offline: folds built in memory, and the cli driven as a real
 subprocess against a throwaway ledger (RIMFLOW_LEDGER / RIMFLOW_ITEMS). Written before the code; seen failing on the base
-(no `direct` verb, no `direct` / `window_claim` fold, filer_owns blind to both).
+(no `direct` verb, no `direct` / `window_claim` fold).
 """
 import json
 import os
@@ -26,7 +26,6 @@ sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
 
 import model as LM  # noqa: E402
-import list_shape as LS  # noqa: E402
 
 FAILS, CASES = [], [0]
 NOW = 1796500000.0          # 2026-12-05, after every ts below
@@ -97,7 +96,7 @@ def t_each_line_carries_mine_or_open():
     w = fold([filed("D", kind="direct")])
     chk(lambda: w["D"].direct[2] == "mine", "a direct line with no word is mine (%r)" % (w["D"].direct,))
     w = fold([dict(filed("D", kind="direct"), mark="open")])
-    chk(lambda: w["D"].direct[2] == "open" and LS.filer_owns(w["D"]) is None,
+    chk(lambda: w["D"].direct[2] == "open",
         "an open line is the lane's to start (%r)" % (w["D"].direct,))
     for text, want in (("DIRECT LINE: open - any free worker", "open"), ("DIRECT LINE: mine", "mine"),
                        ("DIRECT LINE: Open.", "open"), ("DIRECT LINE: I do this now", "mine"), ("DIRECT LINE:", "mine")):
@@ -105,60 +104,17 @@ def t_each_line_carries_mine_or_open():
         chk(lambda w=w, want=want: w["B"].direct[2] == want, "note %r marks %s (%r)" % (text, want, w["B"].direct))
     w = fold([dict(filed("D", kind="direct"), mark="open"),
               ev("BENCH", "claim", "D", "2026-12-05T10:05:00Z", role_unit="rm-detached-bench-d-1")])
-    chk(lambda: w["D"].direct[2] == "taken" and w["D"].direct[3] == "rm-detached-bench-d-1" and LS.filer_owns(w["D"]),
+    chk(lambda: w["D"].direct[2] == "taken" and w["D"].direct[3] == "rm-detached-bench-d-1",
         "a run's claim takes an open line: it is that run's to its end (%r)" % (w["D"].direct,))
     w = fold([dict(filed("D", kind="direct"), mark="open"),
               ev("BENCH", "claim", "D", "2026-12-05T10:05:00Z", role_unit="rm-detached-bench-d-1"),
               ev("BENCH", "claim", "D", "2026-12-05T10:09:00Z", role_unit="rm-detached-bench-d-2")])
     chk(lambda: w["D"].direct[3] == "rm-detached-bench-d-1", "a second run's claim does not take it over")
     w = fold([dict(filed("D", kind="direct"), mark="open"), ev("BENCH", "claim", "D", "2026-12-05T10:05:00Z")])
-    chk(lambda: w["D"].direct[2] == "open" and LS.filer_owns(w["D"]),
+    chk(lambda: w["D"].direct[2] == "open",
         "the Conductor's own claim of an open line holds it as his (window claim)")
     w = fold([filed("D", kind="direct"), ev("BENCH", "note", "D", "2026-12-05T10:05:00Z", text="DIRECT LINE: open")])
     chk(lambda: w["D"].direct[2] == "open", "one note changes the mark: mine -> open")
-
-
-# ---- the guard ------------------------------------------------------------------------------------------------------
-def t_filer_owns_reads_the_mark_and_the_window_claim():
-    w = fold([filed("D", kind="direct"), filed("B"), filed("P"),
-              ev("BENCH", "note", "B", "2026-12-05T10:01:00Z", text="DIRECT LINE: mine"),
-              filed("C"), ev("BENCH", "claim", "C", "2026-12-05T10:01:00Z"), ev("BENCH", "start", "C", "2026-12-05T10:01:05Z")])
-    for iid in ("D", "B", "C"):
-        chk(lambda i=iid: bool(LS.filer_owns(w[i])), "filer_owns: item %s is its filer's own" % iid)
-    chk(lambda: LS.filer_owns(w["P"]) is None, "control: a plain bug is the lane's")
-    chk(lambda: bool(LS.filer_owns({"kind": "direct"})), "filer_owns: a dict of kind direct with no mark key")
-    chk(lambda: LS.filer_owns({"kind": "direct", "direct": None}) is None, "filer_owns: a row whose mark was released")
-    chk(lambda: bool(LS.filer_owns({"kind": "bug", "direct": "DIRECT LINE: x"})), "filer_owns: a marked row")
-    chk(lambda: bool(LS.filer_owns({"kind": "bug", "state": "doing", "window_claim": True})), "filer_owns: a window-claimed row")
-    chk(lambda: LS.filer_owns({"kind": "bug", "state": "proposed", "window_claim": True}) is None,
-        "filer_owns: a window claim that no longer holds (the item went back to proposed) holds nothing")
-    chk(lambda: bool(LS.filer_owns({"kind": "owed"})), "control: an owed act stays its filer's own")
-    cfg = {"shape_from": NOW - 86400}
-    for iid in ("D", "B", "C"):
-        chk(lambda i=iid: not LS.due(LS.facts(w[i]), cfg, NOW)[0],
-            "Shape status facts keep held item %s off intake" % iid)
-    released = fold([filed("D", kind="direct"),
-                     ev("BENCH", "note", "D", "2026-12-05T10:02:00Z", text="DIRECT LINE RELEASED: to the lane")])
-    chk(lambda: LS.due(LS.facts(released["D"]), cfg, NOW)[0],
-        "Shape status facts keep a released direct line eligible for intake")
-
-
-def t_the_maturation_tick_starts_nothing_on_a_direct_line():
-    import visit_first as VF
-    w = fold([filed("D", kind="direct"), filed("P"),
-              filed("C"), ev("BENCH", "claim", "C", "2026-12-05T10:01:00Z"), ev("BENCH", "start", "C", "2026-12-05T10:01:05Z")])
-    chk(lambda: bool(VF.cannot_start(w["D"], NOW)), "visit_first.cannot_start: a direct line (%r)" % VF.cannot_start(w["D"], NOW))
-    chk(lambda: bool(VF.cannot_start(w["C"], NOW)), "visit_first.cannot_start: a window-claimed ticket")
-    chk(lambda: VF.cannot_start(w["P"], NOW) is None, "control: a plain bug can start")
-    w = fold([dict(filed("O", kind="direct"), mark="open")])
-    chk(lambda: bool(VF.cannot_start(w["O"], NOW)), "visit_first.cannot_start: an open line is the list lane's alone")
-
-
-def t_a_direct_line_joins_no_bundle():
-    import work_bundle as WB
-    w = fold([filed("D", kind="direct"), filed("P")])
-    chk(lambda: WB.is_old(w["D"]) is False, "work_bundle.is_old: a direct line is no old ticket to onboard")
-    chk(lambda: WB.is_old(w["P"]) is True, "control: a plain bug with no check is old")
 
 
 # ---- the cli --------------------------------------------------------------------------------------------------------
@@ -271,7 +227,7 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
         chk(lambda: not any(k.startswith("preflight") for k in (opened[0] if opened else {})),
             "direct open: no preflight ran")
         chk(lambda: not os.listdir(os.path.join(td, "items")), "direct open: no prose file asked or written")
-        chk(lambda: w.items[iid].direct[2] == "mine" and bool(LS.filer_owns(w.items[iid])),
+        chk(lambda: w.items[iid].direct[2] == "mine",
             "direct open: the mark is mine by default, and the lane leaves it alone")
         rc2, out2, _ = cli(td, "direct", "open", line, git_cwd=repo)
         evs, w = world(td)
@@ -281,11 +237,11 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
         rc, out, err = cli(td, "direct", "open", "open", "redraw the montral taller", git_cwd=repo)
         evs, w = world(td)
         op = [e["id"] for e in evs if e.get("event") == "file" and e.get("title") == "redraw the montral taller"]
-        chk(lambda: rc == 0 and op and w.items[op[0]].direct[2] == "open" and LS.filer_owns(w.items[op[0]]) is None,
+        chk(lambda: rc == 0 and op and w.items[op[0]].direct[2] == "open",
             "direct open open: one word marks it open, and the lane may start it (rc %s; %s)" % (rc, (err or out)[-200:]))
         if op:
             rc, w = _mark(td, repo, op[0], "mine", "I take it myself")
-            chk(lambda: rc == 0 and w.items[op[0]].direct[2] == "mine" and LS.filer_owns(w.items[op[0]]),
+            chk(lambda: rc == 0 and w.items[op[0]].direct[2] == "mine",
                 "direct mark ID mine: one command changes the mark (rc %s)" % rc)
             rc, w = _mark(td, repo, op[0], "open")
             chk(lambda: rc == 0 and w.items[op[0]].direct[2] == "open", "direct mark ID open: and back (rc %s)" % rc)
@@ -480,9 +436,6 @@ def main():
         t_the_fold_carries_the_mark,
         t_the_fold_carries_the_window_claim,
         t_each_line_carries_mine_or_open,
-        t_filer_owns_reads_the_mark_and_the_window_claim,
-        t_the_maturation_tick_starts_nothing_on_a_direct_line,
-        t_a_direct_line_joins_no_bundle,
         t_the_cli_opens_and_closes_a_direct_line_in_one_line_each,
         t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear,
         t_a_later_read_of_the_current_content_clears_an_earlier_commit_and_the_other_machines_read_counts,

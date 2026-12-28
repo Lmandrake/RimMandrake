@@ -5,10 +5,9 @@ Page: design/specs/2026-11-24-walk-save-start-twin/boundary.md. Why: on 2026-11-
 14 of the Explosive Knockback walk ("these are hard tests to evaluate given I can't see their initial states").
 
     python3 src/RimMandrake/Utils/walk_twins.py check <save name or path, .rws>     one save
-    python3 src/RimMandrake/Utils/walk_twins.py check --mod <Mod>                    the save the newest visit's Exit block names
 
 Exit 0 every aftermath station has its twin (or the save has stations and none is an aftermath); 1 one has not, each named,
-or the save is marked tuned; 2 could not look (no such save, no station sign in it, no visit).
+or the save is marked tuned; 2 could not look (no such save, no station sign in it).
 
 A walk save marked tuned is refused too: JawaBench writes <jawaBenchTuned> and <jawaBenchSaveDirty> into the game element of
 each save (JawaBenchDeviations.SaveMarkPostfix), True when the process that wrote it carried a settings deviation. A scene's
@@ -80,11 +79,7 @@ def _read_save(path):
         st = os.stat(path)
     except OSError as e:
         raise CouldNotLook("%s could not be read (%s: %s)" % (path, type(e).__name__, e))
-    try:        # inside a Dispatch tick scope the reading is kept across ticks while the save keeps its size and time
-        import tick_scope as TS     # (design/specs/2026-12-11-dispatch-tick-reads/boundary.md); outside one: read here
-    except ImportError:
-        return _of_save(path, st.st_size, st.st_mtime_ns)
-    return TS.across("walk_saves", path, lambda: _of_save(path, st.st_size, st.st_mtime_ns))
+    return _of_save(path, st.st_size, st.st_mtime_ns)
 
 
 @functools.lru_cache(maxsize=None)
@@ -200,23 +195,13 @@ def find(name):
     return hits[0]
 
 
-def of_mod(mod):
-    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
-    import maturation as M
-    for k in reversed(M.visit_numbers(REPO, mod)):
-        blk = M.ingame_exit_block(M.read_text(REPO, mod, "%s/visit_%d/SUMMARY.md" % (M.INGAME_DIR, k)))
-        if blk and blk.get("savegame"):
-            return M.native_to_here(blk["savegame"])
-    raise CouldNotLook("no in-game visit of %s names a savegame in its Exit block" % mod)
-
-
 def main(argv=None):
     a = list(sys.argv[1:] if argv is None else argv)
-    if len(a) < 2 or a[0] != "check" or (a[1] == "--mod" and len(a) < 3):
+    if len(a) < 2 or a[0] != "check":
         print(__doc__)
         return 2
     try:
-        p = of_mod(a[2]) if a[1] == "--mod" else find(a[1])
+        p = find(a[1])
         st = of_save(p)
         if not st:
             raise CouldNotLook("%s holds no station sign" % p)

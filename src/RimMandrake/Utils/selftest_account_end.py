@@ -523,8 +523,8 @@ def t_an_order_spends_no_trial_and_blocks_nothing():
     act, err = o.send([u], "at_easy_spot", text)
     check("%s: the order is written" % n, bool(act) and err is None, err)
     with C.txn() as c:
-        left = {t: c.execute("SELECT COUNT(*) FROM %s" % t).fetchone()[0] for t in ("switches", "voids", "reservations")}
-    check("%s: no OFF switch, no void, no reservation touched" % n, not any(left.values()), left)
+        left = {t: c.execute("SELECT COUNT(*) FROM %s" % t).fetchone()[0] for t in ("switches", "voids")}
+    check("%s: no OFF switch and no void touched" % n, not any(left.values()), left)
     code, said = C.hook(unit=u)
     check("the-order-tells-the-numbers: the run's own stop hook says it, numbers whole", code == 2 and text in said
           and "STOP ORDER" in said and "RIMMANDRAKE_PROBE_ITEM" in said, said)
@@ -671,36 +671,6 @@ def t_the_reading_is_fresh_at_the_end():
     check("%s: each 60 s repeat reads the meter again" % n, polled == [1], polled)
 
 
-def t_the_dark_notice_starts_nothing():
-    import detached_helper as DH
-    n = "no-new-work-at-the-line"
-    f = Fake(live="lukas", runs=[])
-    f.go({**OFF, "system": R(0.5, 100), "lukas": R(1, 120)})
-    p = str(ACT.OUT / "notice.json")
-    for what, a in (("a new run", ({}, None)), ("a continuation", ({"continued_from": "rm-x"}, None)), ("a resume", ({}, "s"))):
-        check("%s: %s is refused while the fleet is stopped" % (n, what), f.notice()["state"] == "stop"
-              and bool(DH.drain_refusal(f.t + 30, *a, path=p)), f.notice())
-    import maturation_autonomy as MA
-    check("%s: the tick reads that refusal as a wait, not a fault" % n,
-          bool(MA.WAIT_REFUSAL.search(DH.drain_refusal(f.t + 30, {}, None, path=p) or "")))
-    check("%s: a stop notice 30 min old refuses nothing" % n, DH.drain_refusal(f.t + 1800, {}, None, path=p) is None)
-    f.go({**OFF, "system": R(0.5, 100), "lukas": R(100, 167)})
-    check("%s: after the reset all start again" % n, DH.drain_refusal(f.t + 30, {}, None, path=p) is None)
-    # while the switcher runs (about 13 s) the notice refuses a continuation too
-    f = Fake(runs=[])
-    seen, real = [], ACT.armed_call
-
-    def call(*a, **k):
-        seen.append(DH.drain_refusal(f.t + 1, {"continued_from": "rm-x"}, None, path=p))
-        return real(*a, **k)
-    ACT.armed_call = call
-    try:
-        f.go(m(1))
-    finally:
-        ACT.armed_call = real
-    check("%s: nor does a continuation start inside the switch" % n, f.acts() == ["use"] and seen and bool(seen[0]), seen)
-
-
 def t_the_latch_ends_with_a_lowered_line():
     n = "the-warning-is-latched"
     f = Fake(live="steven")
@@ -770,7 +740,7 @@ def main():
               t_an_order_spends_no_trial_and_blocks_nothing, t_a_wrapped_run_is_carried_on_after_the_switch,
               t_a_switch_never_lands_on_an_ending_account, t_the_hold_file_stops_it,
               t_the_pass_repeats_while_an_account_ends, t_the_reading_is_fresh_at_the_end,
-              t_the_dark_notice_starts_nothing, t_the_latch_ends_with_a_lowered_line, t_a_level_that_cannot_be_read_is_stale,
+              t_the_latch_ends_with_a_lowered_line, t_a_level_that_cannot_be_read_is_stale,
               t_the_burn_is_only_of_the_time_it_was_live):
         try:
             t()

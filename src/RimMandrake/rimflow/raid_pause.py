@@ -26,14 +26,8 @@ SWITCH = os.path.join(HERE, "raid_pause.json")
 _DEFAULT_SWITCH = SWITCH
 _RAID_SOURCE = "src/RimMandrake/rimflow/raid_pause.json"
 WORD = "PAUSED: raid tests wait for the tools"
-STANDS = "PASS stands"
 FOR_ENV = "RM_RAID_FOR"      # the item whose work builds the raid tools; from WSL to python.exe pass it with WSLENV=RM_RAID_FOR
 TAG = "stages_raid"
-RULE = ("- The cheapest test that decides the bar is the test (owner, 2026-11-23; standing_rulings.md §The cheapest test that decides "
-        "the bar). A dearer check or scene says in `cheaper_why` (its test-table entry) why a cheaper, faster, simpler test cannot "
-        "decide the same bar. Write no scene that stages a raid (hostile pawns that attack by their own will) unless the mod's own "
-        "function is about raiders; tag one that must with `stages_raid`. Raid tests are paused: nothing starts them, they hold "
-        "no exit, and their bars stay open on the record.")
 RAID_INCIDENT = re.compile(r"raid|siege|mechcluster", re.I)
 RAID_JOB = re.compile(r"assault|siege|breach|sapper|stageThenAttack|kidnap", re.I)
 DRY_BY_DEFAULT = {"jawa/fire_raid": True, "jawa/raid_shape_fire": True, "jawa/storyteller_fire": True,
@@ -91,10 +85,6 @@ def switch(path=None):
             "allow": allow if isinstance(allow, list) else [],
             "allow_why": allow_why if isinstance(allow_why, dict) else {},
             "chains": chains if isinstance(chains, dict) else {}, "unreadable": None}
-
-
-def paused(path=None):
-    return switch(path)["paused"]
 
 
 def _true(v):
@@ -168,60 +158,6 @@ def scenes(tt):
     """-> [(id, spec)]: the table's stage-6 in-game raid scenes, the pause on or off."""
     return [(k, t) for k, t in ((tt or {}).get("tests") or {}).items()
             if isinstance(t, dict) and str(t.get("kind", "")).startswith("live") and str(t.get("stage")) == "6" and stages(t)]
-
-
-def read_scenes(root, mod, n, tt, path=None):
-    """-> {id: {read, why, bars, last, open}}: what each raid scene reads after visit n. `read` is STANDS, or WORD while the
-    pause is on, or None (the pause is off and no pass stands: the exit reads the scene)."""
-    sc = scenes(tt)
-    if not sc:
-        return {}
-    import build_match as BM
-    import live_kinds as LK
-    on, out, rel, runs, last, bad = paused(path), {}, {}, {}, {}, None
-    try:
-        last, runs = BM.carried_rows(root, mod, n), BM.check_runs(root, mod, n)
-        rel = BM.RR.relate(root, mod, dict(sc), {t: r for t, r in last.items() if t in dict(sc)})["rows"]
-    except Exception as e:      # noqa: BLE001  unread relates nothing: no pass stands, and the cause is named
-        bad = "%s: %s" % (type(e).__name__, e)
-    for t, spec in sc:
-        r = last.get(t)
-        k = LK.reading(spec, runs.get(t)) if r else None
-        v = None if r is None else str(r.get("verdict")).upper()
-        if bad:
-            why = "its rows or the change relation could not be read (%s)" % bad
-        elif r is None:
-            why = "it has no row"
-        elif v != "PASS" or (k is not None and not (k["passes"] and k["count"] in (None, "pass"))):
-            why = "its last row reads %s%s" % (v, "; " + "; ".join(k["why"]) if k and k["why"] else "")
-        elif "mod_fix" not in r and ((k is not None and k["mod"]) or any(
-                LK.norm(old.get("verdict")) == "FAIL" and LK.norm(old.get("class")) == "MOD"
-                and LK.same_build(old, r) and LK.outcome(old, spec)[0] is None and not LK.spoiled(old)
-                for _, old in runs.get(t, ()))):
-            why = "an earlier run on that build is a MOD FAILURE"
-        elif (rel.get(t) or {}).get("state") != "untouched":
-            why = "the change since its PASS touches what it reads (%s)" % ((rel.get(t) or {}).get("why") or "not read")
-        else:
-            why = None
-        out[t] = {"read": STANDS if why is None else WORD if on else None, "why": why, "stages": stages(spec), "open": why is not None,
-                  "bars": [b.get("id") for b in (tt or {}).get("bars") or [] if isinstance(b, dict) and t in (b.get("decides") or [])],
-                  "last": None if r is None else {"verdict": v, "visit": r.get("_visit"), "mod_sha": r.get("mod_sha")}}
-    return out
-
-
-def open_bars(readings):
-    """-> {bar: [scene]}: the bars that a raid scene with no standing pass decides."""
-    out = {}
-    for t, x in (readings or {}).items():
-        for b in x["bars"] if x["open"] else ():
-            out.setdefault(b, []).append(t)
-    return out
-
-
-def said(readings):
-    """-> one line for a page or a reason: the paused scenes and their open bars, or ''."""
-    p = sorted(t for t, x in (readings or {}).items() if x["read"] == WORD)
-    return "%s: %s; open bars: %s" % (WORD, ", ".join(p), ", ".join(sorted(open_bars(readings))) or "none") if p else ""
 
 
 # ---- the census ------------------------------------------------------------------------------------------------------

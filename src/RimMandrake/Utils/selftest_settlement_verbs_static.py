@@ -51,26 +51,6 @@ LIVE = os.path.join(REPO, "infrastructure", "state", "live_proofs", "SETTLEMENT_
 CLAUSES = ("A1", "A2", "A3", "A4", "A5", "A6")
 
 
-def live_faults(path):
-    """-> faults in the live-proof file: a clause missing, or a line the live gate would refuse."""
-    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
-    import json
-    import proof_lint as RL
-    rules_fixture = os.path.join(os.path.dirname(RL.RULES), "fixtures/settings/rimflow/run_rules.json")
-    rules = RL.live_rules(json.load(open(rules_fixture, encoding="utf-8")))
-    lines = {}
-    for ln in open(path, encoding="utf-8").read().splitlines():
-        m = re.match(r"^live-proof (\w+): (.+)$", ln)
-        if m:
-            lines[m.group(1)] = m.group(2)
-    out = ["%s: no live-proof line" % c for c in CLAUSES if c not in lines]
-    for c, cmd in sorted(lines.items()):
-        why = RL.refused_proof(rules, "settlement verbs", "", cmd)
-        if why:
-            out.append("%s: gate refuses: %s" % (c, why))
-    return out
-
-
 def verdict_faults():
     sys.path.insert(0, MOD)
     import settlement_verbs_live_proof as P
@@ -120,8 +100,8 @@ def dll_faults(dll):
 def main():
     bad = []
     g, lf, df = compile_gaps(SRC), label_faults(SRC), dll_faults(DLL)
-    lv, vd = live_faults(LIVE), verdict_faults()
-    for name, got in (("compile list", g), ("labels", lf), ("dll", df), ("live gate", lv), ("verdict", vd)):
+    vd = verdict_faults()
+    for name, got in (("compile list", g), ("labels", lf), ("dll", df), ("verdict", vd)):
         print("%-12s %s" % (name, "ok" if not got else "FAIL " + "; ".join(got)))
         bad += got
     with tempfile.TemporaryDirectory() as tmp:
@@ -144,12 +124,6 @@ def main():
         open(fake, "wb").write(b"MZ nothing here")
         if not dll_faults(fake):
             bad.append("planted bare DLL not caught")
-        # planted: a live line that builds its command at run time
-        lp = os.path.join(tmp, "live.txt")
-        open(lp, "w", encoding="utf-8").write(open(LIVE, encoding="utf-8").read().replace(
-            "settlement_verbs_live_proof.py A3", "settlement_verbs_live_proof.py $(echo A3)"))
-        if not any(f.startswith("A3: gate refuses") for f in live_faults(lp)):
-            bad.append("planted run-time live line not caught")
     print("planted breaks %s" % ("caught" if not any(b.startswith("planted") for b in bad) else "MISSED"))
     print("PASS" if not bad else "FAIL")
     return 0 if not bad else 1

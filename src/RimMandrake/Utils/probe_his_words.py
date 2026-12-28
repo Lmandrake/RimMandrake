@@ -2,7 +2,7 @@
 """probe_his_words.py: which messages that the owner typed into the Conductor window have a home in the ledger?
 
 Written as a probe for design/specs/2026-11-22-one-view-of-open-work/proposal.md; moved here on 2026-11-23 because
-no_home.py (the count beside his one view, design/specs/2026-11-23-owner-one-view/boundary.md) reads its rule:
+no_home.py (the count beside his one view, old-pipeline:design/specs/2026-11-23-owner-one-view/boundary.md) reads its rule:
 no_home_rows(since, until, evs) and cards(since, until). No model call.
 
 Inputs:

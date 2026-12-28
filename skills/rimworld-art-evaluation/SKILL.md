@@ -83,8 +83,6 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
     `art.py install --by-card`, and cite the card.
   - The spec must hold `owner_kept`. Without that field, the runner turns a REGEN into `HOLD_INPUT`.
     `fauna_spec.py` writes the field from the art ledger.
-- **No timer judges finished renders.** `rm-arteval-autojudge.timer` is stopped and disabled. After an art job ends, run
-  `src/RimMandrake/Utils/art_eval/auto_judge.py run`. That pass judges the finished art-eval renders.
 - **Fresh rounds and the user's prompts** (the user's card 2026-10-24, "After round 3 fate → 1 + user improved prompts"):
   - Never hand-edit `regen_rounds.json` or decision logs.
   - To start a fresh series of rounds, run `fauna_drive.py reset <DEF>... --source-run <run> --by-card "…"`.

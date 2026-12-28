@@ -13,7 +13,7 @@
 
 ## The Maturation Pipeline is retired
 
-- The user retired the Maturation Pipeline and its machinery on his word; HanSolo runs build the mods (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`). Never start, repair or extend a part of it. Enforced by: `src/RimMandrake/rimflow/control.py` (`admit` refuses a start) until the code is gone.
+- The user retired the Maturation Pipeline, the Workshop Pipeline, the nightly test run, the Guardian test lane and the Mods Now page on his word; HanSolo runs build the mods (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`). Never build a part of them again. Enforced by: the code is gone from main, and `src/RimMandrake/rimflow/live_retired.txt` names their hooks and units.
 - To see any part of it as it stood, run `./old-pipeline` (`find WORD`, `show PATH`, `open`): it reads the git tag `old-pipeline`. Never move or delete that tag.
 
 ## Where the full text lives
@@ -54,7 +54,7 @@ These rules apply in every session, whatever the work.
 
 ### Mods keep their own state; all other work goes in the one list
 
-- Keep a mod's open work in its mod folder, all other owed work in the rimflow ledger, and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.
+- Keep a mod's open work in its mod folder, all other owed work in the rimflow ledger (the Conductor starts the run that works it), and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list.
 
 ### Old work is filtered before any process takes it
 
@@ -70,7 +70,7 @@ These rules apply in every session, whatever the work.
 
 ### A ban he states is a Temporary Stop
 
-- Record a ban or a limitation that the user states as a Temporary Stopᴸ (`./pipe off <target...> --why --until --ages-out`; it ages out in 1 day unless he states another), keep a hold under a long-standing rule as a standing hold (`--standing "<rule>"`), and set the count of mods at once as a control parameter, never a stop: a mod after the count reads WAITING. Enforced by: `src/RimMandrake/rimflow/temporary_stop.py`. Full text: `design/RimMandrake/standing_rulings.md` §A ban he states is a Temporary Stop.
+- Record a ban or a limitation that the user states as a Temporary Stopᴸ (`./pipe off <target...> --why --until --ages-out`; it ages out in 1 day unless he states another), keep a hold under a long-standing rule as a standing hold (`--standing "<rule>"`). Enforced by: `src/RimMandrake/rimflow/temporary_stop.py`. Full text: `design/RimMandrake/standing_rulings.md` §A ban he states is a Temporary Stop.
 
 ### The Conductor speaks with the user's authority
 
@@ -86,7 +86,7 @@ These rules apply in every session, whatever the work.
 
 ### Stops that the work did not cause: system failures, pipeline defects and asks for the user
 
-- System failures spend no trial (`maturation_dispatch.py void`), the pipeline fixes its own known defects, and agents apply Evidence-for-Ask instead of pausing.
+- System failures spend no trial (`./pipe void`), and agents apply Evidence-for-Ask instead of pausing.
 - Pause for the user only with concrete evidence against the obvious answer that shows the user would answer much better than the Conductor. Put that evidence in the question. Full text: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause and `design/RimMandrake/delegation_policy.md` §1.
 
 ### A fault of form is repaired where it is found; it never stops the work
@@ -111,7 +111,7 @@ These rules apply in every session, whatever the work.
 
 ### Any provider can do any pipeline job
 
-- Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`, recording any evidence-backed provider reservation where enforced. A ticket's `provider` field is the user's order only with the user's words (`--owner-said`, `--by-card`). The router leaves a `provider` field without the user's words when that provider has a measured meter with no room above its line and its reset is more than 24 hours away. Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
+- Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`, recording any evidence-backed provider reservation where enforced. A ticket's `provider` field is the user's order only with the user's words (`--owner-said`, `--by-card`). Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
 
 ### A record that a pipeline component writes stands alone
 
@@ -175,7 +175,7 @@ python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, stage
 ./mirror sync | status                              D:\…\RimMandrake as a writer-free origin/main export
 python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined
 python3 src/RimMandrake/Utils/picture_judge.py "q" -i <png>...  judge pictures: Gemini, then Claude; Codex only draws
-./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)
+./pipe show|why|log|off|on|stop|void|settings ...  the switches, holds and settings of every run, in one line (control.py; standing_rulings.md §One control store and pipe)
 ./sound help                                        the sound roster: every needed SoundDef, its candidate samples, the
                                                     locked official one, publish into the mods (design/specs/2026-12-19-sound-roster/)
 python3 src/RimMandrake/Utils/truestore.py count     the Truestore (design/truestore/): facts workers did not find, page repairs;
@@ -198,8 +198,8 @@ rimflow …                                           the ledger: file/claim/clo
                                                     command: python3 src/RimMandrake/rimflow/cli.py …
 rimflow pilot [<ID>]                                Test Pilot: 3 non-pass runs in a row or live-only defect → launch an rm-testpilot detached run
 python3 src/RimMandrake/Utils/run_selftests.py --only <tests>   before a commit: only the tests for what you changed;
-                                                     the nightly checks FINISHED mods only (`nightly_scope.py show`);
-                                                     pipeline tests run at ./publish (pipeline_tests.d/)
+                                                     no nightly run; the tests of rimflow and Utils run at ./publish
+                                                     (pipeline_tests.d/)
 python3 src/RimMandrake/Utils/system_screenshot.py <out.bmp>   OS desktop capture; always allowed, do not ask
 python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click for dialogs a
                                                      bridge call can't reach
@@ -323,7 +323,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### Code is clean when its promises are tested
 
 - Review code against `CODE_REVIEW_STANDARD.md` (promises kept and tested; work that grows only as the answer needs; no redundant decider or retired code; little waiting, tokens, processor, memory and disk), by the method in `src/RimMandrake/rimflow/roles/code_review.md`.
-- Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code. The Gemini scan of unread files is paused until the user says on (`./pipe show`).
+- Code is CLEAN only when a boundary page names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code.
 - Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed files once: `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...` (start it with a limit longer than 10 minutes). A reader that also fixes runs `code_review_status.py flag <path> --why "…"`, and nobody reviews a FLAGGED file again; there is no third read.
 - Code with no page reads NO PAGE, not DIRTY, and pipeline code gets its page only when someone next extends it. A one-line fix owes no page.
 - A code review also reads for waste and rot (wasteful work, growth with no bound, dead code, two deciders of one fact, a requirement that is gone), each finding with a count or a measurement (`src/RimMandrake/rimflow/roles/code_review.md` §Waste and rot).

@@ -55,16 +55,11 @@ _DUNDER_ATTRS = frozenset({
 class OverlayRefused(RuntimeError):
     """Raised when verified_pointer refuses to lay an overlay whose Python files do not import together."""
 # A rules file that its code cannot run without, by name: held with that code, never alone. No pause or hold file goes here.
-# 2026-12-08: testing_policy.json moved its values to the control store (store_setting) at 88faedc870 while the runner
-# clone's testing_policy.py was held at the older verified bytes; the old code read the new file as "missing value" and
-# rm-selftests-nightly-catchup failed every hour. list_dispatch.json carries the same store_setting form.
-# 2026-12-08 (blind read of 88faedc870): modledger.json (held modledger.py raised KeyError on lease_idle_minutes) and
-# dispatcher_schedule.json (held seat_restart.py took backstop_quiet_tokens=0, the quiet restart silently off) had no pair.
+# 2026-12-08: a rules file moved its values to the control store (store_setting) while the runner clone's code was held at the
+# older verified bytes; the old code read the new file as "missing value" and its timer failed every hour. The same day the held
+# seat_restart.py read dispatcher_schedule.json's backstop_quiet_tokens as 0, the quiet restart silently off.
 # A file with several readers names them all: a change to any one holds the file.
 RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": ("src/RimMandrake/Utils/ops_watch.py",),
-            "src/RimMandrake/rimflow/testing_policy.json": ("src/RimMandrake/rimflow/testing_policy.py",),
-            "src/RimMandrake/rimflow/list_dispatch.json": ("src/RimMandrake/rimflow/list_dispatch.py",),
-            "src/RimMandrake/rimflow/modledger.json": ("src/RimMandrake/rimflow/modledger.py",),
             "src/RimMandrake/Utils/mod_roadmap.json": ("src/RimMandrake/Utils/mod_roadmap.py",),
             "src/RimMandrake/Utils/mod_roadmap.html": ("src/RimMandrake/Utils/mod_roadmap.py",),
             "src/RimMandrake/rimflow/dispatcher_schedule.json": ("src/RimMandrake/rimflow/dispatcher.py",
@@ -287,8 +282,8 @@ def laid_paths(repo):
 def held_absent(repo, paths):
     """-> (the paths of `paths` that a runner clone holds absent because they are absent at the pointer, the pointer's
     sha), or (set(), None) when no overlay is laid or its record cannot be read. A check that names such a path cannot
-    run on this clone until the tip check passes a commit that has it: list_dispatch reads that as a wait for the
-    pointer, not as a fault of the check (OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ, 2026-12-10)."""
+    run on this clone until the tip check passes a commit that has it: that is a wait for the
+    pointer, not a fault of the check (OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ, 2026-12-10)."""
     try:
         doc, why = _read_json(_overlay_path(repo))
     except (OSError, RuntimeError, subprocess.SubprocessError):

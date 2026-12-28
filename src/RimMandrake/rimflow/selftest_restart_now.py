@@ -429,7 +429,6 @@ def _run_request(sch, ctx, extra, unpub):
 def test_docs_name_now_once():
     # Conductor names it twice since b483dac198: its close-out, and the HANDOFF READY Stop hook's request.
     docs = {"Conductor": ("src/RimMandrake/rimflow/roles/conductor_cards/restart.md", 2),
-            "Designer": ("src/RimMandrake/rimflow/roles/designer.md", 1),
             "Operations": ("src/RimMandrake/rimflow/roles/operations.md", 1)}
     for label, (rel, want) in docs.items():
         with open(os.path.join(REPO, rel), encoding="utf-8") as f:

@@ -424,11 +424,11 @@ def stop_root(name, state_runs=None, reg_runs=None, torn_state=False, torn_reg=F
     if torn_state:
         open(os.path.join(root, "state.json"), "w").write("{torn")
     elif state_runs is not None:
-        D.S.dump(dict(fresh(), roles=state_runs), os.path.join(root, "state.json"))
+        D.dump(dict(fresh(), roles=state_runs), os.path.join(root, "state.json"))
     if torn_reg:
         open(D.runs_path(root), "w").write("{torn")
     elif reg_runs is not None:
-        D.S.dump({"roles": reg_runs, "saved_at": 1}, D.runs_path(root))
+        D.dump({"roles": reg_runs, "saved_at": 1}, D.runs_path(root))
     return root
 
 
@@ -1259,7 +1259,7 @@ def test_main():
     os.makedirs(os.path.join(root, "dry"), exist_ok=True)
     with open(os.path.join(root, "state.json"), "w") as f:       # keys deliberately out of order
         json.dump({"zzz": 1, "marker": "LIVE", "aaa": 2}, f)
-    D.S.dump(dict(fresh(), marker="DRY"), os.path.join(root, "dry", "state.json"))
+    D.dump(dict(fresh(), marker="DRY"), os.path.join(root, "dry", "state.json"))
     rc, out, _ = run_main(["status", "--schedule", sp, "--apply"])
     check(rc == 0 and json.loads(out)["marker"] == "LIVE" and out == json.dumps(json.loads(out), indent=1, sort_keys=True) + "\n"
           and out.index('"aaa"') < out.index('"marker"') < out.index('"zzz"'),
@@ -1328,7 +1328,7 @@ def test_execute_lock_and_alarms():
     noted = []
     a = noted_act()
     ex([a], lock=lambda: None, note=lambda i, t: noted.append(i) or (True, ""))
-    check(not noted and a["ledger"] == "not noted: testq ingest.lock busy (the journal holds it)", "busy lock: %r" % a.get("ledger"))
+    check(not noted and a["ledger"] == "not noted: ingest.lock busy (the journal holds it)", "busy lock: %r" % a.get("ledger"))
     # lock closed after
     lk = _Lk()
     ex([noted_act()], lock=lambda: lk)

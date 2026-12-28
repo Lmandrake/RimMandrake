@@ -71,7 +71,7 @@ def t_parallel_first_reads_see_seeded_control():
             readings = [reader.result(timeout=WAIT_S) for reader in readers]
         assert not read_before_seed.is_set(), "a publish reader queried settings before fixture seeding committed"
         assert all(cap == 1 for cap, _ in readings), readings
-        assert control_settings.setting("ticket_lane.enabled") is True
+        assert control_settings.setting("ticket_lane.alarm_load_per_core") is not None
 
 
 def main():

@@ -45,15 +45,6 @@ mods at `his_walk`. The live part (deploy, load, captures) is the code of the on
   the line names that mod.
 - **joint-tier-refuses-an-unknown-part.** A `joint__` name with a part that is no tier, or with fewer than two parts, is
   no tier.
-- **joint-walk-records-each-verdict.** `joint_walk` applies each mod's verdict by itself: a `not_passed` verdict writes
-  that mod's walk result and road back; a `passed` verdict moves that mod to `passed`. Each move's `confirmed.joint_walk`
-  names the save and every mod of the sitting.
-- **a-fail-of-one-mod-leaves-the-other.** A fail, a refusal or an exception on one mod leaves the stage of the other mod
-  unchanged, and that mod's own verdict is still applied.
-- **a-pending-verdict-moves-nothing.** A mod with verdict `pending` stays at `his_walk`.
-- **each-mod-keeps-its-build-check.** For a `passed` verdict, `joint_build_why` checks the mod's build in the joint
-  savegame against its own walk identity. A mismatch does not refuse the owner's pass; it is recorded on that mod's
-  pass note (`version/passes/<version>.json`, `unchecked.notes`) through `record_owner_pass`.
 - **grid-key-names-each-mod.** The grid key of a joint savegame has one row per station, each row with its mod. The
   stations of one mod stay together, in the order of the mods named.
 - **station-numbers-do-not-change.** Each station's number in the joint grid key equals its number in its mod's own
@@ -62,8 +53,6 @@ mods at `his_walk`. The live part (deploy, load, captures) is the code of the on
   twice, or fewer than two mods: refused, with the fault named.
 - **joint-walk-is-offered-only-at-two.** `joint_offer` returns the mods at `his_walk` when two or more stand there, and
   nothing otherwise. Nothing else waits on it.
-- **a-walk-of-one-mod-is-unchanged.** One mod's small-list check, walk config and walk result behave as before.
-
 ## LIMITS
 
 None.

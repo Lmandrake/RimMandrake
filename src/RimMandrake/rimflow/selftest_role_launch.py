@@ -298,9 +298,6 @@ def test_validate_role():
     RL.validate_role(dict(good(), slot_late_s=3600, runs_local=["20:00"]))
     check(raises(lambda: RL.validate_role(dict(good(), throttle_bands={})), "throttle_bands"), "a retired throttle band is refused")
     check(raises(lambda: RL.validate_role(dict(good(), slot_when="pending_work")), "retired"), "slot_when retired")
-    check(raises(lambda: RL.validate_role(dict(good(), pre_launch_max_s=0)), "pre_launch_max_s 0 is not a number > 0"), "pre 0")
-    RL.validate_role(dict(good(), pre_launch_max_s=1))
-    RL.validate_role(dict(good(), pre_launch_max_s=0.5))
     for k in ("run_token_cap", "quick_token_cap", "economy_token_cap", "daily_token_cap"):
         RL.validate_role(dict(good(), **{k: 0}))
         RL.validate_role(dict(good(), **{k: 0.5}))
@@ -370,112 +367,6 @@ def test_ops_reading_points_not_mapping():
         r = None
     check(r is not None and r.get("state") == "UNMEASURED" and "mapping" in r.get("why", ""),
           "a status.json whose points is a list reads UNMEASURED, not a crash: %r" % (r,))
-
-
-# ---------------------------------------------------------------- a run the stage-5 coverage judge stopped
-def test_judge_stopped_run_charged_nothing():
-    """RIMMANDRAKE_CHARGE_NOTHING_FOR_JUDGE_STOPPED_RUN: the judge stops a concept (coverage_stop) and the unit exits
-    before claude starts. No result, no transcript, the stop inside the run window: 0 tokens, closed at 0, one alarm
-    naming the stop and its release, no re-chain. The same run with the stop before it opened: harvested as before."""
-    import selftest_designer_chain as SC
-    row = dict(RL.ROLE_DEFAULTS, **SC.designer_row())
-
-    def harvest(stop_at, runner=None):
-        rs = {"runs": [dict({"state": "running", "unit": "u-judge", "at": SC.T - 600, "day": RL.day_of(SC.T),
-                             "budget": 400000, "mode": "run", "item": "X_ITEM", "concept": SC.C1, "scope": "S.scope",
-                             "marker": "M"}, **({"runner": runner} if runner else {}))]}
-        closes, acts, stops = [], [], []
-        st = {"stage": 5, "status": "blocked", "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: stopped",
-              "coverage_stop": {"at": RL.iso(stop_at), "why": "judge spend over its limit"}}
-        obs = {"unit_state": lambda u: "inactive", "result": lambda r: None, "procs": lambda *a, **k: [],
-               "transcript": lambda r: None, "program_closed": lambda c, u: None,
-               "stage_close": lambda c, u, t: (closes.append((u, t)), (False, ["no result.json"]))[1],
-               "stage_stop": lambda c, u, why: stops.append((u, why)) or True,
-               "stage_land": lambda c, u: None, "stage_turn": lambda c: None, "stage_status": lambda c: st}
-        RL._supervise_one("Designer", rs, row, obs, SC.T, lambda **kw: acts.append(kw), set())
-        return rs, closes, acts, stops
-
-    for runner in (None, "codex"):
-        rs, closes, acts, stops = harvest(SC.T - 300, runner)
-        run = rs["runs"][0]
-        alarms = [a.get("kind") for a in acts if a["do"] == "alarm"]
-        # RIMMANDRAKE_REPAIR_DESIGNER_LOOP_BRAKES_TRIPPED_BY_OLD_COUNTS: no model started, so the run is dropped
-        # (designer_stage.abort_run), never closed as a rejection: Cauldron 2026-12-10 read "no result.json; Codex
-        # transport failed: no Codex transport result" for a Codex run the judge stopped before Codex started
-        check(run["tokens"] == 0 and run["raw_tokens"] == 0 and closes == [] and len(stops) == 1
-              and "coverage judge stopped it" in stops[0][1],
-              "a judge-stopped %s run is charged 0 tokens and dropped, never closed as a rejection: tokens %r, "
-              "closes %r, stops %r" % (runner or "claude", run.get("tokens"), closes, stops))
-        check(alarms == ["role:Designer:coverage_stop"]
-              and "coverage_judge.py release" in next(a["why"] for a in acts if a["do"] == "alarm"),
-              "one alarm, the judge's stop, naming its release: %r" % alarms)
-        check(not rs.get("run_now") and not rs.get("run_now_queue"),
-              "a judge-stopped run is not re-chained: %r" % (rs.get("run_now") or rs.get("run_now_queue")))
-    rs, closes, acts, stops = harvest(SC.T - 900)
-    run = rs["runs"][0]
-    alarms = [a.get("kind") for a in acts if a["do"] == "alarm"]
-    check(run["state"] == "failed" and run["tokens"] is None and closes == [("u-judge", None)]
-          and "role:Designer:failed" in alarms and "role:Designer:stage_rejected" in alarms,
-          "a stop from before the run opened: harvested as before (failed, counted at its budget): %r %r %r" % (
-              run.get("state"), closes, alarms))
-
-
-# ---------------------------------------------------------------- the orphan sweep never starts a new concept
-def test_new_concept_not_orphan_swept():
-    """RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS, the probe's case: a concept fresh from designer_stage init,
-    ready an hour (past the grace), its mod unknown to the control store (nothing holds it), the Designer row as the
-    schedule ships it (enabled false). The sweep asks no run. Control: the same concept once a run has opened on it
-    (that run died: its `open` row stays) is asked once, so the check can see an ask."""
-    import json
-    import shutil
-    import tempfile
-    import time
-    import designer_stage as DS
-    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
-        role = [r for r in json.load(f)["roles"] if r.get("name") == "Designer"][0]
-    cfg = dict(RL.ROLE_DEFAULTS, **role)
-    tmp = tempfile.mkdtemp(prefix="selftest-role-launch-")
-    d = os.path.join(tmp, "WreckedMachines")
-    DS.init(d, "WreckedMachines", item="RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS")
-    st = DS.load_state(d)
-    now = time.time()
-    held, RL.owner_held = RL.owner_held, lambda *a: False     # unknown to the store: no hold of any kind
-    try:
-        acts, rs = [], {}
-        asked = RL.chain_sweep("Designer", rs, cfg, now, lambda **k: acts.append(k), lambda: [(d, st, now - 3600)])
-        check(role.get("enabled") is False and asked == [] and not rs.get("run_now"),
-              "a concept no run has opened is not swept into a Designer run (enabled %r): asked %d, run_now %r"
-              % (role.get("enabled"), len(asked), rs.get("run_now")))
-        opened = dict(st, history=st["history"] + [{"at": "2026-11-19T16:00:00Z", "stage": 0, "what": "open",
-                                                     "why": "run rm-role-designer-1, stage 0"}])
-        rs = {}
-        asked = RL.chain_sweep("Designer", rs, cfg, now, lambda **k: acts.append(k), lambda: [(d, opened, now - 3600)])
-        check(len(asked) == 1 and (rs.get("run_now") or {}).get("chained_from") == "orphan-sweep",
-              "control: a stage-0 concept whose first run opened (and died) is still swept: asked %d" % len(asked))
-    finally:
-        RL.owner_held = held
-        shutil.rmtree(tmp, ignore_errors=True)
-
-
-def test_chain_sweep_one_blind_read_does_not_alarm():
-    """A single refused read of the concepts (ENOMEM on /mnt/d) does not alarm; two blind ticks in a row alarm once,
-    a third does not repeat it, and a clean read resets the count (incident roles-20261203040118)."""
-    import errno
-
-    def blind():
-        raise OSError(errno.ENOMEM, "Cannot allocate memory")
-    cfg, acts, rs = {"chain_stages": True}, [], {}
-    alarms = lambda: [a for a in acts if a.get("kind") == "role:Designer:chain_sweep"]
-    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
-    check(not alarms() and rs.get("sweep_blind"), "one blind tick: no alarm, the blindness kept (%d alarms)" % len(alarms()))
-    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
-    check(len(alarms()) == 1, "two blind ticks in a row alarm once (%d alarms)" % len(alarms()))
-    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
-    check(len(alarms()) == 1, "a third blind tick does not alarm again (%d alarms)" % len(alarms()))
-    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), lambda: [])
-    RL.chain_sweep("Designer", rs, cfg, 0, lambda **k: acts.append(k), blind)
-    check(len(alarms()) == 1 and "sweep_blind_n" in rs and rs["sweep_blind_n"] == 1,
-          "a clean read resets the count: the next single blind tick does not alarm (%d alarms)" % len(alarms()))
 
 
 def test_codex_run_ignores_claude_daily_token_cap():
@@ -555,47 +446,6 @@ def test_decide_roles_codex_observer_and_hold():
         RL.codex_reading = orig
 
 
-def test_non_concept_resume_counts_own_tokens():
-    previous = {"session": "s", "tokens": 200000}
-    run = {"session": "s", "resume_of": "old"}
-    rs = {"runs": [previous, run]}
-    check(RL.session_part(rs, run, 250000, {}) == 50000,
-          "a non-concept resume charges 50000, not the cumulative 250000 tokens")
-    run2 = {"session": "s", "resume_of": "next", "token_source": "transcript"}
-    rs["runs"].append(run2)
-    check(RL.session_part(rs, run2, 10000, {}) == 10000 and run2.get("session_tokens") == 260000,
-          "a transcript already counts this launch and preserves the cumulative session total")
-    check(RL.session_part(rs, {}, 123, {}) == 123 and RL.session_part(rs, run, None, {}) is None,
-          "fresh and unmeasured runs keep their token readings")
-    failed = {"session": "s", "resume_of": "failed"}
-    check(RL.session_part(rs, failed, 0, {"is_error": True}) == 0 and failed.get("session_tokens") == 260000,
-          "a zero-usage account failure charges zero and retains the earlier session total")
-
-
-def test_codex_judge_look_has_no_transport_failure():
-    from unittest.mock import patch
-    import designer_stage as DS
-    closes, marked, landed = [], [], []
-    run = {"unit": "u", "concept": "/concept", "runner": "codex", "by": "judge_look", "state": "done"}
-    obs = {"stage_judge_look": lambda *a: marked.append(a) or True,
-           "stage_land": lambda *a: landed.append(a)}
-    def close(*a, **kw):
-        closes.append(kw)
-        return False, ["no result.json"]
-    with patch.object(DS, "close_run", close):
-        RL.close_concept("Designer", {}, {}, run, {}, 0, 1793200000, lambda **kw: None, obs)
-    check(len(closes) == 1 and closes[0]["transport_error"] is None,
-          "a Codex judge look never reports a transport failure for a model that never started")
-    check(len(marked) == len(landed) == 1 and "close_owed" not in run,
-          "a judge look still marks and lands its no-result rejection")
-    closes.clear()
-    with patch.object(DS, "close_run", close), patch.object(RL, "void_cause", return_value=None), \
-            patch.object(RL, "route_rejection"):
-        RL.close_concept("Designer", {}, {}, dict(run, by="result", state="failed"),
-                         {"is_error": True, "result": "transport broke"}, 0, 1793200000, lambda **kw: None, obs)
-    check(closes[0]["transport_error"] == "transport broke", "real Codex transport errors still reach close_run")
-
-
 def scan_alarm_case(*, covered=False, alarms=None, seen=(), role_extra=None, initial=None):
     import selftest_dispatcher as SD
     now = SD.at_local("13:00")
@@ -660,114 +510,6 @@ def test_program_answered_alarm_survives_slot_completion():
         check(not launches, "the same crossing launches no second alarm run")
 
 
-def test_builtin_void_probe_starts_no_python():
-    from unittest.mock import patch
-    probe = RL.void_probe_argv("relative/concept", "the unit ended with no claude result of its own")
-    for rc in (0, 1, 2):
-        with patch.object(RL, "prelaunch_dry", return_value=(rc, "dry verdict")) as dry, \
-                patch.object(RL.subprocess, "run", return_value=cp(rc, "dry verdict\n")) as child:
-            answer = RL.read_void_probe(probe)
-        check(answer == (rc, "dry verdict"), "the in-process dry probe keeps exit %s and its explanation" % rc)
-        check(child.call_count == 0 and dry.call_count == 1,
-              "built-in void probe starts zero Python subprocesses (observed %d)" % child.call_count)
-        if dry.called:
-            check(dry.call_args.args == (os.path.join(RL.ROLE_REPO, "relative/concept"),),
-                  "a relative probe concept resolves in the tick clone, as in the subprocess")
-    with patch.object(RL.subprocess, "run", return_value=cp(1, "first\nlast\n")) as child:
-        check(RL.read_void_probe(["external-check"]) == (1, "last") and child.call_count == 1,
-              "external probes retain the bounded subprocess and last-line result")
-
-
-def test_tick_shares_concept_reads():
-    import tempfile
-    import designer_stage as DS
-    from unittest.mock import patch
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        source = root / "tick/design/concepts/Mod/stage.json"
-        source.parent.mkdir(parents=True)
-        source.write_text('{"stage": 3, "status": "ready"}')
-        roles = []
-        for name in ("One", "Two"):
-            clone = root / name
-            f = clone / "design/concepts/Mod/stage.json"
-            f.parent.mkdir(parents=True)
-            f.write_bytes(source.read_bytes())
-            roles.append({"name": name, "enabled": False, "chain_stages": True,
-                          "stage_machine": "designer_stage", "clone": str(clone)})
-        real_open, reads = open, []
-        def counted_open(path, *a, **kw):
-            if os.fspath(path) == str(source):
-                reads.append(path)
-            return real_open(path, *a, **kw)
-        obs = {"off": lambda p: None, "stage_concepts": lambda: []}
-        with patch.object(DS, "REPO", str(root / "tick")), \
-                patch.object(RL.role_clones, "is_role_clone", return_value=True), \
-                patch("builtins.open", counted_open), patch.object(RL, "stage_concepts", return_value=[]) as scans:
-            obs.pop("stage_concepts")
-            RL.decide_roles({"roles": roles}, {}, obs, 1793200000, lambda **kw: None, busy=set())
-        check(len(reads) == 1 and scans.call_count == 1,
-              "two unchanged lanes share one source hash and one concept scan (observed %d, %d)" %
-              (len(reads), scans.call_count))
-        # A successful sync can change the inputs: discard the concept snapshot before the next sweep.
-        with patch.object(RL, "level_idle_clone", side_effect=[None, True]), \
-                patch.object(RL, "stage_concepts", return_value=[]) as scans:
-            RL.decide_roles({"roles": roles}, {}, obs, 1793200000, lambda **kw: None, busy=set())
-        check(scans.call_count == 2, "a sync invalidates the shared concept scan")
-
-
-def test_sweep_reads_holds_once():
-    from unittest.mock import patch
-    import mod_owner_hold as OH
-    import pipeline_pause as PP
-    import control as C
-    now = 1793200000
-    state = {"status": "ready", "stage": 3, "history": [{"what": "opened"}], "results": [{"outcome": "done"}]}
-    rows = [("/concept/One", state, now - 1000), ("/concept/Two", state, now - 1000)]
-    cfg = dict(RL.ROLE_DEFAULTS, chain_stages=True, chain_max_per_day=1)
-    rs, acts = {}, []
-    with patch.object(OH, "held", return_value=None) as holds, \
-            patch.object(PP, "state", return_value={"all": None, "mods": {}}) as pauses, \
-            patch.object(C, "switches", return_value=[]) as switches, \
-            patch.object(RL, "chain_cap", return_value=(10, 1)):
-        asked = RL.chain_sweep("Designer", rs, cfg, now, lambda **kw: acts.append(kw), lambda: rows,
-                               owner_parked=lambda *a: None)
-    check(not asked and sum(a.get("kind") == "role:Designer:chain_cap" for a in acts) == 2,
-          "both capped concepts still raise their own loop alarms and ask no runs")
-    check((holds.call_count, pauses.call_count, switches.call_count) == (2, 1, 1),
-          "two concepts read owner holds twice, pause once and role switch once (observed %r)" %
-          ((holds.call_count, pauses.call_count, switches.call_count),))
-    with patch.object(OH, "held", return_value={"why": "owner hold"}), \
-            patch.object(PP, "state", return_value={"all": None, "mods": {}}), \
-            patch.object(OH, "status", return_value="owner hold"):
-        asked = RL.chain_sweep("Designer", {}, cfg, now, lambda **kw: None, lambda: rows,
-                               owner_parked=lambda *a: None)
-    check(not asked, "an owner hold still prevents every swept request")
-
-
-def test_chain_cap_reads_once_per_decision():
-    from unittest.mock import patch
-    import pipeline_control as PC
-    now, concept = 1793200000, "/concept/Mod"
-    key = "%s %s" % (RL.day_of(now), concept)
-    cfg = dict(RL.ROLE_DEFAULTS, chain_max_per_day=1)
-    for stage, capped in ((3, True), (4, False)):
-        rs = {"chain_day": {key: 1}, "chain_stages_day": {key: ["3"]}}
-        with patch.object(PC, "used", return_value=1) as used, patch.object(PC, "limit", return_value=1) as limit:
-            answer = RL.chain_capped(rs, cfg, concept, stage, now)
-        check(answer == capped, "the shared cap still distinguishes loop from forward progress")
-        check((used.call_count, limit.call_count) == (1, 1),
-              "chain_capped reads usage and limit once (observed %r)" % ((used.call_count, limit.call_count),))
-        with patch.object(PC, "used", return_value=1) as used, patch.object(PC, "limit", return_value=1) as limit, \
-                patch.object(RL, "owner_held", return_value=False), \
-                patch.object(RL, "role_switched_off", return_value=False):
-            request = RL.chain_ask("Designer", rs, cfg, concept, stage, now, lambda **kw: None,
-                                   "old", "ITEM", "run", "test", "after")
-        check(bool(request) == (not capped), "chain_ask agrees with chain_capped on the same snapshot")
-        check((used.call_count, limit.call_count) == (1, 1),
-              "chain_ask reads usage and limit once (observed %r)" % ((used.call_count, limit.call_count),))
-
-
 def test_quiet_alarm_tick_reads_no_routes():
     from unittest.mock import patch
     alarms = {"a": {"state": "OPEN", "item": "ITEM"}}
@@ -829,32 +571,8 @@ def test_covering_run_reads_covered_mode_model():
           "the covering run still launches with the slot's economy mode and cap")
 
 
-def test_launch_selftests_remove_temp_dirs():
-    import tempfile
-    import shutil
-    from unittest.mock import patch
-    import selftest_designer_chain  # initialize shared fixtures before tracking this test's directories
-    mkdtemp, created = tempfile.mkdtemp, []
-    def tracked(*a, **kw):
-        p = mkdtemp(*a, **kw)
-        if os.path.basename(p).startswith("selftest_role_launch_"):
-            created.append(p)
-        return p
-    try:
-        with patch.object(tempfile, "mkdtemp", tracked):
-            test_launch_result()
-            test_model_id()
-            test_model_id_without_home()
-        leaked = [p for p in created if os.path.exists(p)]
-        check(len(created) == 3 and not leaked,
-              "launch and model selftests remove all three temp dirs (observed %d leaks)" % len(leaked))
-    finally:
-        for p in created:
-            shutil.rmtree(p, ignore_errors=True)
-
-
-TESTS = (test_program_answered_alarm_survives_slot_completion, test_launch_selftests_remove_temp_dirs, test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
-         test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
+TESTS = (test_program_answered_alarm_survives_slot_completion, test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_covered_slot_preserves_switch_held_alarms, test_codex_run_ignores_claude_daily_token_cap,
+         test_decide_roles_codex_observer_and_hold, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
          test_validate_role)

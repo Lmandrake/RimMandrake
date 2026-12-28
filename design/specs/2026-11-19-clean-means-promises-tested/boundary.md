@@ -88,35 +88,6 @@ in-game decider has a PASS that no change since touched counts green. The reader
   this page (CLEAN when the recorded hash matches the bytes, else DIRTY; exit 0 or 1), for callers that track a
   review round and not cleanliness.
 
-- **a-mod-file-reads-its-locked-bars.** A mod file whose VERSION.json state is `locked` or `passed` and whose
-  `locked_bars.json` records that version reads its mod's locked bars as its promises. It reads CLEAN (exit 0) only
-  when every locked bar is in the test table with at least one decider, and every decider is green: a test of any
-  kind but the game's, whose `runs_today` ran on the build that `judge_certificate.test_build` gives now, with the
-  table's command, rc 0 and result PASS, and which carries no `known_red`. The detail names the mod, its version and
-  `bars green N of N`.
-- **a-mod-without-locked-bars-has-no-page.** A mod file reads `NO PAGE` (exit 4) when its mod has no VERSION.json,
-  its state is not `locked` or `passed`, or it has no `locked_bars.json`; the detail says which. A file under
-  `src/RimMandrake/<X>/` with no `design/concepts/<X>/` reads as before this version.
-- **a-bar-without-a-green-test-is-dirty.** A mod file reads DIRTY (exit 1) when a locked bar is not in the test table,
-  decides on no test, or names a decider that the table does not hold, or an offline decider with no command (a test that runs in
-  the game, his walk's `look` included, needs none); when the mod has no
-  test table; or when a decider ran on the current build and its run is red (rc not 0 or result not PASS), or it
-  carries `known_red`. The detail names each bar and test.
-- **an-unrun-or-stale-mod-test-is-unreadable.** A decider with no recorded run, a run on another build or with another
-  command, an in-game test with no PASS that stands, or his walk (`look`), makes the file read `UNREADABLE` (exit 3),
-  never CLEAN, with the count of bars UNRUN and STALE. It reads DIRTY instead when another bar of the mod reads DIRTY.
-- **an-unreadable-mod-store-is-unreadable.** When VERSION.json, `locked_bars.json` or `test_table.json` cannot be read
-  or parsed, `locked_bars.json` records another version than VERSION.json, holds no list of unique ids, or the test
-  table is another version's, the file reads `UNREADABLE` (exit 3) with the cause, never CLEAN or NO PAGE.
-- **an-ingame-pass-that-stands-counts-green.** An in-game decider (kind `live_minimal` or `live_full`) is green when
-  `maturation.ingame_to_run`, asked as the next visit would ask it, counts it: its last in-game row (a visit's or a
-  `live-row`) is a PASS that no change since touched. One it does not count reads UNRUN; in-game runs that cannot be
-  read make the bar UNREADABLE with the cause. The runs are read at most once per mod in one `check`, and not at all
-  for a mod with no in-game decider.
-- **a-mod-file-on-a-page-takes-the-worse.** A mod file that a boundary page also names reads the worse of the two
-  answers (DIRTY, then UNREADABLE, then CLEAN), and the detail names both.
-- **each-mod-store-is-read-once.** One `check` call reads each mod's store, and computes each test's build, at most
-  once, however many of the mod's files it is given.
 
 - **flag-records-why-and-sticks.** `flag` appends one record (path, why, seat, time, the file's hash) to
   `infrastructure/state/code_review/flags/<SEAT>.jsonl`, and the path stays FLAGGED however its bytes change, until

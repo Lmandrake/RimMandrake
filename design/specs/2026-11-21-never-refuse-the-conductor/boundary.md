@@ -42,9 +42,6 @@ the name, dashes as underscores) in `src/RimMandrake/rimflow/selftest_never_refu
   switch is lifted. An obeyed one (its run ended) says so and prints the resume command. His stop (`--owner-said`) is
   withdrawn only with his words. `pipe on|off` accept `unit:<unit>` and a bare `rm-…` unit as `stop` does; `on` also
   withdraws the scope's unobeyed stop orders.
-- **replay-fold-before-the-act-is-recorded.** `maturation_hands.py fold <id> --item <ID>` for an id the tick has not
-  recorded yet keeps the fold (`pending_act`), and the act reads folded once the tick records it. An item off the
-  ledger is still refused (that is substance: the follow-up does not exist).
 - **replay-launch-publishes-the-ledger-shard.** `detached_helper.py launch` of an item filed only in this clone's
   shard (OWNER.jsonl from a ruling, say): for the Conductor the launcher runs the exact `./publish -m "ledger: <ITEM>
   filed" <shards> --ledger` itself (it waits for no peer's publish: design/specs/2026-11-22-ledger-write-lands-its-shard/boundary.md), notes it, checks origin again and goes on; a helper run is refused with the command, as

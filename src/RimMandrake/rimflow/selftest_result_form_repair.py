@@ -20,12 +20,29 @@ os.environ["RM_UNDER_SELFTEST"] = "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import selftest_detached_end_record as E  # noqa: E402  (finish on a fake end; its fixtures)
-import selftest_joint_checks_red as J  # noqa: E402  (a complete RESULT)
 
 T, DH, TMP, check, FAILS = E.T, E.DH, E.TMP, E.check, E.FAILS
 import result_form_repair as RFR  # noqa: E402
 
-GOOD = J.GOOD_RESULT
+GOOD = "\n".join([
+    "RESULT: RIMMANDRAKE_CENSUS_FIXTURE",
+    "STATUS: DONE",
+    "SUMMARY: The census page lists every pipeline module.",
+    "LANDED: none",
+    "ACCEPTANCE: python3 a.py | RED at before the change | GREEN at abc1234",
+    "UNIT: a.py::t_one | The checker goes red on a planted fault. | RED FIRST: yes",
+    "STAYS GREEN: a.py::t_two | A complete record stays green.",
+    "PROMISE PAGE: none",
+    "CHANGED: none",
+    "SWITCH: none",
+    "LIVE: none",
+    "NOT SEEN LIVE: none",
+    "UNTESTED: none",
+    "DIFFERENT FROM THE TICKET: none",
+    "FRESH READ: NOT RUN: no code changed",
+    "IF IT BREAKS: none",
+    "NEXT: none",
+]) + "\n"
 BAD = GOOD.replace("STATUS: DONE", "STATUS: FINISHED")
 SID = "0f3c2a9e-1b2c-4d5e-8f90-123456789abc"
 PROJECTS = os.path.join(TMP, "projects")

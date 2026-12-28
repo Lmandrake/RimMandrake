@@ -55,10 +55,6 @@ throwaway ledger on disk with the real `cli.py`), and runs the real decision cod
   over a wait.
 - **the tick facts give the same answer**: `check_facts(facts(items, it, now), now)` equals `check(items, it, now)` in
   kind and reason, for every case of the promise above.
-- **a passed wait is read through the one check**: `passed_wait(facts, now)` returns the date of a wait that has passed,
-  and None for a wait still ahead, a date that cannot be read and an absent wait. A launcher that acts on a passed wait
-  (the ticket lane's take run, second look and reshape in `ready_bundles`) takes the date from it and never reads
-  `wait_until` by its own code. Test: `t_a_passed_wait_is_read_through_the_one_check`.
 - **every launcher asks the one check**: each launcher in the census list of the selftest calls `start_check`, defines
   no private `parked` or `block_facts`, and reads no `blocked`, `waits_on` or `wait_until` in its start decision
   except at a use that the census list names with its reason. Every program that launches a run with
@@ -78,24 +74,7 @@ throwaway ledger on disk with the real `cli.py`), and runs the real decision cod
   on, its record keeps the why, and the run's own `rimflow claim` of that one ticket passes the door (the launch
   carries the Conductor's act to the run as `RM_START_DESPITE_PARK`, the ticket id and the why).
 
-- **a lane pass reaches the run's claim**: the ticket lane launches a parked ticket only by its own two rules (an
-  aged block with no end goes to its run, which settles the block first; the steward's lane-cause offer). Such a launch
-  carries the pass for that one ticket (`RM_START_DESPITE_PARK`), so the run's own `rimflow claim` is not refused. A
-  launch of a ticket that is not parked carries no pass.
 
-- **an order to codex parks every other starter**: a ticket may carry the order "this runs on <provider>" (`codex`,
-  `gemini`, `claude`), set at filing (`rimflow file ... --provider codex`) or on an open ticket (`rimflow provider <ID>
-  --to codex|gemini|claude|none`). `check` returns the park `ordered` for every starter that is not that provider,
-  before any other park; a starter is `claude` unless it names another. So `rimflow claim` and `rimflow start`, every
-  `detached_helper.py launch` (a hand launch, a program's launch such as the ticket lane, a work bundle or a Shape run,
-  and a launch for SteveDesktop, refused here and again by the host's own launcher after its `./sync`), the ticket
-  lane (row `ordered`), the list offer, the red fixer launch and the continuation of a LEFT OPEN run leave it
-  unstarted. Neither `--despite-park` nor a carried pass passes an order; the refusal names `rimflow provider`. The
-  Codex lane asks as `codex` and takes a ticket ordered to Codex. The lane repairs unfinished checks on these
-  orders as described in `design/specs/2026-12-03-codex-order-waits-moves/boundary.md`. Other Codex orders keep
-  their existing gates and stopped states. A Claude run on the Codex route of one ticket (the Codex lane's
-  lander) carries `RM_START_ROUTE="<ID>: codex"`, and its claim and launch pass. Seen 2026-12-01: four Claude Opus
-  runs started on SteveDesktop on tickets whose order to Codex or Gemini lived only in their words.
 
 ## LIMITS
 

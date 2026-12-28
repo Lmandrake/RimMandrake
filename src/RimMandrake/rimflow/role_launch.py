@@ -272,36 +272,11 @@ def _load_model_prices():
 
 
 TOKEN_UNIT, REF_MODEL, PRICE_FIELDS, MODEL_PRICES = _load_model_prices()
-# The ONE dollar<->token rate (RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS): one list dollar buys
-# 1e6 / (REF_MODEL's input price) uncached reference input tokens, 250,000 at Opus 5.5's 4 $/MTok. The pipeline counts
-# weighted_v2 tokens everywhere; dollars appear only at two edges, each through this rate: a legacy record with no
-# weighted_v2 tokens but a measured list cost_usd (or a legacy dollar release), and the launch boundary where a cap
-# reaches a `--budget-usd` argument (spend_watchdog keeps dollars).
-WT_PER_LIST_USD = Fraction(1_000_000) / MODEL_PRICES[REF_MODEL]["input_tokens"]
-
-
-def list_usd_to_weighted(usd):
-    """-> the weighted_v2 tokens (int) that `usd` list dollars buy at the reference model's input rate. Only for a
-    legacy figure: a record or release written in dollars before 2026-11-26."""
-    return int(round(Fraction(str(float(usd))) * WT_PER_LIST_USD))
-
-
-def weighted_to_list_usd(tokens):
-    """-> the list dollars (float) of `tokens` weighted_v2 tokens: the launch boundary only (a `--budget-usd` cap)."""
-    return float(Fraction(int(tokens)) / WT_PER_LIST_USD)
-
-
-# Standard-speed, global-inference rates: fast mode's premium and the US-inference 1.1x are price modifiers, not
-# tokens, and are not weighed (every run in the records reads usage.speed "standard").
-# weighted_v1, for converting records stamped with it (tokens_v2) and nothing else.
-TOKEN_WEIGHTS = {"input_tokens": Fraction(1), "cache_write_5m": Fraction(5, 4), "cache_write_1h": Fraction(2),
-                 "cache_read_input_tokens": Fraction(1, 10), "output_tokens": Fraction(5)}
 # run-now (V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE): a one-shot run asked for by hand, held in the dispatcher state as
 # st["roles"][R]["run_now"] and launched by the next tick through every gate a scheduled run passes. A request the
 # ticks could not launch for this long (busy, account hold) expires, said; refusals (off, ops, cap) consume it.
 # budget: danger=a hand request starts a run that nobody waits for any more; ends no work: the request expires, said
 RUN_NOW_TTL_S = 3600
-RUN_NOW_MODES = ("run", "quick", "economy")
 # The one alias table (design/specs/2026-11-22-run-spend-and-model-alias/boundary.md): the variable that names each
 # alias's model id, as genai_env.py's MODEL_VARS (~/dev/Lodestar/bin/lib/genai_env.py) names it. resolve_model prices an alias through it; launch_model gives the id a tier launches as.
 MODEL_VARS = {"fable": "ANTHROPIC_DEFAULT_FABLE_MODEL", "opus": "ANTHROPIC_DEFAULT_OPUS_MODEL",
@@ -403,8 +378,6 @@ def validate_role(role):
         raise ValueError("slot_when is retired with the Arbiter (CONCEPT_LOCK_UNBLOCK_SIGNER_NEVER_CALLED): remove the key")
     if "cover_window_s" in role and not (_num(role["cover_window_s"]) and role["cover_window_s"] >= 0):
         raise ValueError("cover_window_s %r is not a number >= 0" % (role["cover_window_s"],))
-    if "pre_launch_max_s" in role and not (_num(role["pre_launch_max_s"]) and role["pre_launch_max_s"] > 0):
-        raise ValueError("pre_launch_max_s %r is not a number > 0" % (role["pre_launch_max_s"],))
     for k in ("run_token_cap", "quick_token_cap", "economy_token_cap", "daily_token_cap", "incident_token_cap"):
         if role.get(k) is not None and not (_num(role[k]) and role[k] >= 0):
             raise ValueError("%s %r is not a number >= 0" % (k, role[k]))
@@ -476,22 +449,6 @@ def codex_stop(cfg, r):
     if cfg.get("runner") != "codex" or r.get("state") != "MEASURED" or r.get("degraded") or not r.get("at_line"):
         return None
     return "%s; held until the plan's line or the reading lets it run" % r["at_line"]
-
-
-def codex_held(rs, mod):
-    """Pure. -> the standing codex_stop why when this role state's Codex hold keeps a run-now asked for concept `mod`
-    (a folder name; the pending request or one queued behind it), else None. The one rule for "this concept waits on
-    the Codex leave line, not on a forgotten chain": maturation_autonomy.designer_hold and ops_watch's designer stall
-    reader (queues-20261210073517) both read it."""
-    stop = (rs or {}).get("codex_stop")
-    if not stop:
-        return None
-    asked = [rs.get("run_now")] + list(rs.get("run_now_queue") or [])
-    want = os.path.basename(os.path.normpath(str(mod)))
-    if any(isinstance(a, dict) and os.path.basename(os.path.normpath(str(a.get("concept") or ""))) == want
-           for a in asked):
-        return stop[1] if isinstance(stop, (list, tuple)) and len(stop) > 1 else str(stop)
-    return None
 
 
 def parse_slot(s):
@@ -731,13 +688,6 @@ def run_tokens(result, model=None):
         return 0
     return int(math.ceil(_weigh(resolve_model(model), v["input_tokens"], w5, w1, v["cache_read_input_tokens"],
                                 v["output_tokens"])))
-
-
-def covers_subagents(result):
-    """True when run_tokens(result) read modelUsage, which already holds the run's subagents: a caller adding their
-    transcripts on top would count them twice."""
-    mu = result.get("modelUsage") if isinstance(result, dict) else None
-    return isinstance(mu, dict) and bool(mu) and _model_usage_tokens(mu) is not None
 
 
 def model_usage_of(result):
@@ -1009,6 +959,24 @@ def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, re
 
 # ---------------------------------------------------------------- decide (pure but for obs)
 
+def session_part(rs, run, tok, res):
+    """-> the weighted tokens `run` itself spent, when it resumed another run's session (any run with resume_of). A
+    claude result of a resumed session is the whole session so far (detached_helper.own_part, 26 of 26); a transcript
+    measure and a spend_watchdog stop already count this launch only: the run keeps the session's total (the earlier
+    total plus its own part), so a later resume of the same session is charged its own part only. None = UNMEASURED."""
+    if not run.get("resume_of") or tok is None:
+        return tok
+    import detached_helper as DH
+    had = [r.get("session_tokens") if finite(r.get("session_tokens")) else r.get("tokens")
+           for r in rs.get("runs") or [] if r is not run and r.get("session") and r.get("session") == run.get("session")]
+    had = [x for x in had if finite(x)]
+    this_launch = run.get("token_source") == "transcript" or (
+        isinstance(res, dict) and (res.get("stopped_by") == "spend_watchdog"
+                                  or (tok == 0 and res.get("is_error"))))
+    part, run["session_tokens"] = DH.session_part(tok, max(had) if had else None, this_launch)
+    return part
+
+
 def supervise_roles(sch, st, obs, now, act):
     """Every persisted run still `running`, of every role (enabled or not, in the schedule or not), checked on every
     tick BEFORE anything can end the tick early: PAUSE, a blind `claude agents`, a disabled role (review Q 1). A run
@@ -1078,15 +1046,10 @@ def decide_order(roles):
 
 
 def max_s_of(run, cfg):
-    """A run's wall-time bound: its recorded run_max_s, else the role's run_max_s + pre_launch_max_s, whichever is
+    """A run's wall-time bound: its recorded run_max_s, else the role's run_max_s, whichever is
     first a positive number (a None or 0 from an older schedule never reaches a comparison: review V, V3); neither
-    raises ValueError, never a default (the role's run_max_s has one home, the control store's step role-caps).
-    pre_launch_max_s (ARBITER_MEASURE_PRELAUNCH_EVIDENCE_TIME) is the pre-steps' own budget: the bound counts from
-    launch, so without it the pre-steps would eat the role's run_max_s."""
-    role_max = cfg.get("run_max_s")
-    if _num(role_max) and role_max > 0 and _num(cfg.get("pre_launch_max_s")):
-        role_max += cfg["pre_launch_max_s"]
-    for v in (run.get("run_max_s"), role_max):
+    raises ValueError, never a default (the role's run_max_s has one home, the control store's step role-caps)."""
+    for v in (run.get("run_max_s"), cfg.get("run_max_s")):
         if _num(v) and v > 0:
             return v
     raise ValueError("no run_max_s: neither the run record nor the role row names one (control store step role-caps)")
@@ -1096,14 +1059,6 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
     """One role's persisted runs (supervise_roles' body, guarded per role there)."""
     for run in rs.get("runs") or []:
         if run.get("state") != "running":
-            if run.get("close_owed") and run.get("concept"):
-                # its stage close raised after the run was marked finished: retried every tick until it returns
-                try:
-                    res = obs["result"](run)
-                except Exception:  # noqa: BLE001 - the close needs only the run; the result only shapes a route
-                    res = None
-                close_concept(name, rs, cfg, run, res if isinstance(res, dict) else {}, run.get("tokens"), now, act,
-                              obs)
             continue
         ustate = obs["unit_state"](run["unit"])
         if ustate in ACTIVE and not run.get("scope") and obs.get("scope"):
@@ -1181,59 +1136,6 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                     name, run["unit"], refusal, pk.get("why") if fixed else "its launch is given back" if back else "nothing repaired it (%s: %s): repair "
                     "the clone %s as the refusal says" % (pk.get("state"), pk.get("why"), cfg.get("clone"))))
             continue
-        if run.get("concept") and not isinstance(res, dict):
-            # no model output: stage5_program may have closed the run itself (no model started, nothing charged)
-            try:
-                pc = (obs.get("program_closed") or program_closed)(run["concept"], run["unit"])
-            except Exception as e:  # noqa: BLE001 - unread: the run is harvested as before (a failed run, alarmed)
-                pc = ("error", "its stage.json could not be read: %s" % e)
-            if pc and pc[0] == "closed":
-                run.update(state="done", tokens=0, raw_tokens=0, token_unit=TOKEN_UNIT, by="program")
-                act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
-                    why="%s run %s closed by program at stage 5 (%s%s): no model started, 0 tokens" % (
-                        name, run["unit"], pc[1].get("outcome"),
-                        " to stage %s" % pc[1].get("to") if pc[1].get("outcome") == "return" else ""),
-                    blind=blind(name, "completed", run.get("mode"), run["unit"]))
-                finish_slot_alarms(rs, run)
-                close_concept(name, rs, cfg, run, {}, 0, now, act, obs)
-                continue
-            cs = judge_stopped(run, now, obs)
-            if cs:
-                # RIMMANDRAKE_CHARGE_NOTHING_FOR_JUDGE_STOPPED_RUN: the coverage judge stopped the concept and the unit
-                # exited STOP_EXIT before claude started; charged 0, closed at 0, and its alarm is the stop's own
-                run.update(state="done", tokens=0, raw_tokens=0, token_unit=TOKEN_UNIT, by="judge_stop",
-                           coverage_stop=cs)
-                act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
-                    why="%s run %s stopped by the stage-5 coverage judge at %s (%s): no model started, 0 tokens" % (
-                        name, run["unit"], cs.get("at"), cs.get("why") or "?"),
-                    blind=blind(name, "completed", run.get("mode"), run["unit"]))
-                finish_slot_alarms(rs, run)
-                close_concept(name, rs, cfg, run, {}, 0, now, act, obs)
-                continue
-            look = judge_looked(run, now, obs)
-            if look:
-                # RIMMANDRAKE_CLASS_UNSIGNED_JUDGE_LOOK_AS_VERDICT_FOURTH_VOID: the unit ended at its stage-5 judge,
-                # which answered (Wrecked Machines 2026-11-27: not_covered, the judge's own fix, STOP_EXIT). That is
-                # the judge's result, never void_system: 0 tokens here (coverage_judge charges its own look)
-                run.update(state="done", tokens=0, raw_tokens=0, token_unit=TOKEN_UNIT, by="judge_look",
-                           judge_look=look)
-                act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
-                    why="%s run %s ended at the stage-5 coverage judge %s (%s, not signed): the judge's look, no "
-                        "system fault; no model started, 0 tokens; next: %s" % (
-                            name, run["unit"], look["judge"], look["verdict"], look["next"]),
-                    blind=blind(name, "completed", run.get("mode"), run["unit"]))
-                finish_slot_alarms(rs, run)
-                close_concept(name, rs, cfg, run, {}, 0, now, act, obs)
-                continue
-        if run.get("concept") and isinstance(res, dict):
-            try:
-                pc = (obs.get("program_closed") or program_closed)(run["concept"], run["unit"])
-            except Exception:  # noqa: BLE001 - only the alarm below reads it
-                pc = None
-            if pc and pc[0] == "error":
-                act(do="alarm", kind="role:%s:stage5_program" % name, ticket=run.get("item"), note=True,
-                    why="%s run %s on %s: the stage-5 program step did not run, the Designer ran as today: %s" % (
-                        name, run["unit"], run["concept"], pc[1]))
         is_codex = run.get("runner") == "codex" or (isinstance(res, dict) and res.get("runner") == "codex")
         if is_codex:
             run["runner"] = "codex"
@@ -1258,7 +1160,7 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                 tok, raw = weigh(transcript_result(tu)), raw_tokens({"usage": tu})
                 mu = tu.get("model_usage")
                 run["token_source"] = "transcript"
-        tok = session_part(rs, run, tok, res)   # a resumed mend: its own part of the session (designer_mend)
+        tok = session_part(rs, run, tok, res)   # a resumed run: its own part of the session
         run["tokens"] = tok                     # weighted_v2 (MODEL_PRICES): what caps and spend read
         run["raw_tokens"] = raw                 # the unweighted sum, for the record only
         run["token_unit"] = TOKEN_UNIT          # a run without it predates the weighting (its tokens are raw)
@@ -1302,8 +1204,6 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
         finish_slot_alarms(rs, run)
         if act_reading and not act_reading.startswith("OK"):
             act(**act_record_alarm(name, run, act_reading))
-        if run.get("concept"):
-            close_concept(name, rs, cfg, run, res, tok, now, act, obs)
         daily = cfg.get("daily_token_cap")
         if cfg.get("caps_advisory") is True and daily is not None and spent_today(rs, now) > daily:
             overspend_day(name, rs, run.get("item") or cfg.get("ledger_item"), daily, spent_today(rs, now), 0, now,
@@ -1373,8 +1273,7 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                                         if res and tok is None else "")
                     + (text or ("no result text" if res else "no result file"))))
         run.pop("consumed", None)                        # read only just above; runs stay in state for 2 days
-    rs["runs"] = [r for r in rs.get("runs") or [] if r.get("state") == "running" or r.get("close_owed")
-                  or now - r["at"] < 2 * 86400]
+    rs["runs"] = [r for r in rs.get("runs") or [] if r.get("state") == "running" or now - r["at"] < 2 * 86400]
 
 
 def account_death(res):
@@ -1443,8 +1342,6 @@ def resume_record(run, res, err, now, cfg, account=None):
         return None, "it used no tokens, so the next scheduled run starts fresh"
     if not (res.get("session_id") or run.get("session")):
         return None, "no session id on record to resume"
-    if run.get("concept"):
-        return None, "a stage-machine run is reopened by its stage, never resumed"
     import failure_class as FC
     worked = bool(run.get("tokens")) and not FC.read(FC.ACCOUNT, err).counts
     if n >= RESUME_MAX and not worked:
@@ -1584,11 +1481,6 @@ if _SRC not in sys.path:
     sys.path.append(_SRC)
 from contracts import blind_core as _BC  # noqa: E402
 
-BLIND_ROLES = _BC.NOTE_ROLES
-BLIND_MODES = _BC.NOTE_MODES
-BLIND_OUTCOMES = _BC.NOTE_OUTCOMES
-
-
 def blind(role, outcome, mode=None, unit=None):
     """An action's blind-note fields (dispatcher.route_note renders them with blind_note)."""
     return {"role": role, "outcome": outcome, "mode": mode, "unit": unit}
@@ -1700,15 +1592,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
     rst = st.setdefault("roles", {})
     by_name = roles_by_name(sch)
     reading_cache = {}
-    sweep_cache = {}      # one tick only; a clone sync invalidates the concept snapshot
-
-    def tick_concepts():
-        if "concepts" not in sweep_cache:
-            sweep_cache["concepts"] = list((obs.get("stage_concepts") or stage_concepts)())
-        return sweep_cache["concepts"]
-
-    def tick_behind(clone):
-        return concepts_behind(clone, tick_cache=sweep_cache)
     tick_launch = {}      # role -> the unit decide is launching now, until its role_launch action is built (V7)
 
     def reading(model=None):
@@ -1741,20 +1624,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
     roles = decide_order([r for r in sch.get("roles") or [] if role_shape_error(r) is None])
     def one(role):
         name = role.get("name", "?")
-        # a role switched off asks nothing: its request would be refused and its chain given back, every tick
-        if role.get("chain_stages") is True and (obs.get("off") or (lambda p: None))(
-                wsl_path(role.get("off_file") or "")) is None:
-            # the sweep reads the role clone: level it first when it is idle and behind (level_idle_clone)
-            levelled = level_idle_clone(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), act,
-                                       obs.get("clone_sync") or role_clones.sync,
-                                       obs.get("concepts_behind") or tick_behind)
-            if levelled:
-                sweep_cache.pop("concepts", None)
-            chain_sweep(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), now, act,
-                        tick_concepts, obs.get("rejection_parked"),
-                        obs.get("owner_parked"))
-        if isinstance(rst.get(name), dict):
-            chain_pop(rst[name], now)
         req = (rst.get(name) or {}).get("run_now") if isinstance(rst.get(name), dict) else None
         if not role.get("enabled") and not req:
             old = rst[name].pop("resume", None) if isinstance(rst.get(name), dict) else None
@@ -1791,11 +1660,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 blind=blind(name, "schedule_unreadable"),
                 why="role %s NOT RUN: its schedule entry is unreadable: %s" % (name, e))
             return
-        # ---- the pipeline's pause: a pipeline role (chain_stages) starts nothing, a resume or a slot included; a
-        # run-now on a paused concept is refused at its own check below (owner_held)
-        if cfg.get("chain_stages") is True and pipeline_held(
-                name, rs, (rs.get("resume") or {}).get("concept") if isinstance(rs.get("resume"), dict) else None, now, act):
-            return
         # ---- a run the account cut off after real work goes first, resumed in its own session (account_death)
         if rs.get("resume") and not req and obs["off"](wsl_path(role.get("off_file") or "")) is None \
                 and resume_due(name, rs, cfg, now, act, busy, gate, resume_account(obs), tick_launch):
@@ -1815,7 +1679,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 continue
             due.append({"key": key, "slot": hhmm, "first": i == 0, "mode": mode, "cap": cap,
                         "item": role["ledger_item"], "trigger": "slot %s local" % hhmm})
-        switch_held = set()
         if role.get("alarm_runs") and not req:
             # alarms_seen holds the OPEN alarms a run already covered (or a cap/off switch passed over). It is
             # pruned to what is open now, so an alarm that clears is eligible again when it re-crosses (review W, W1).
@@ -1867,9 +1730,8 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                     reading_cache["s"]["alarms"])} if fresh else {}
                 holds = alarm_switch_holds(alarm_items.get(k) for k in fresh) if fresh else {}
                 for item, why in holds.items():
-                    act(**alarm_switch_note(name, item, why))
-                switch_held = {k for k in fresh if alarm_items.get(k) in holds}
-                fresh = [k for k in fresh if k not in switch_held]
+                    act(do="role_hold", role=name, ticket=item, note=True, switch_wait=True, why=why)
+                fresh = [k for k in fresh if alarm_items.get(k) not in holds]
                 # daily limits, held as data in the schedule (review X, X1): at most alarm_runs_per_alarm_per_day runs
                 # for one alarm key and alarm_runs_per_day alarm runs in all, so a flapping alarm cannot make a paid
                 # run every cycle. Absent = no limit. Limited keys stay unseen: they wait for tomorrow (or clearing).
@@ -1917,13 +1779,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 refuse_now(rs, "expired", now)
                 act(do="role_hold", role=name, why="%s run-now by %s (%s) expired: not launchable for %d s (busy or "
                     "held); ask again" % (name, req.get("by"), req.get("why"), RUN_NOW_TTL_S))
-                return
-            if req.get("concept") and owner_held(name, rs, req["concept"], now, act):
-                import pipeline_pause as PP     # a request asked before the hold or pause, or by hand: consumed, not run
-                refuse_now(rs, "pipeline paused" if PP.blocks(req["concept"], now) else "owner hold", now)
-                return
-            if req.get("concept") and judge_waited(name, rs, concept_dir(cfg, req["concept"]), now, act, req.get("item")):
-                refuse_now(rs, "judge wait", now)       # consumed, said once: a unit would end at stage5-judge
                 return
             due = [run_now_job(cfg, req, now)]
         if not due:
@@ -2049,37 +1904,14 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             return
         rs.pop("account_hold", None)
         unit = "rm-role-%s-%d" % (name.lower(), int(now))
-        concept = (job.get("manual") or {}).get("concept")
-        packet = None
-        mend = {}
-        if concept:
-            # a stage-machine role (the Designer): the launcher, not the model, picks the instructions, holds the
-            # task budget and refuses a run the state does not allow (designer_stage.py; GPT review 2026-11-03 §2-3)
-            try:
-                packet, budget = (obs.get("stage_open") or stage_open)(concept, unit, budget)
-            except Exception as e:  # noqa: BLE001 - designer_stage.Refused, or an unreadable state: said, not run
-                refuse_now(rs, "stage machine: %s" % e, now, job)
-                act(do="alarm", kind="role:%s:stage_refused" % name, ticket=job["item"], note=True,
-                    why="%s run-now on %s REFUSED by designer_stage: %s" % (name, concept, str(e)))
-                return
-            pre = (obs.get("coverage_pre") or coverage_pre)(concept)
-            if pre:
-                job = dict(job, pre_launch=pre)
-            else:       # after the coverage judge's refusal: the session that holds the design mends it (designer_mend)
-                mend = mend_plan(rs, cfg, job, concept, now, obs.get("projects"))
         # built before anything is consumed: a raise here leaves the slot due (review V, V7)
         message = prompt(cfg, job["mode"], job["trigger"], r, budget, job["cap"] or 0, spent, unit,
                          rows=job.get("rows"), reasons=job.get("reasons"),
                          scope=launch_scope(job), packets=job.get("packets"))
-        if packet:
-            message += "\n\n" + packet
         # the record the run owes and the program that reads it at its end (act_record.py; census gaps 3 and 4)
         act_kind = AR.kind_for(name, job["mode"], job["key"])
         if act_kind:
             message += "\n\n" + "\n".join(AR.prompt_lines(act_kind, unit, job.get("seen") or []))
-        if mend.get("session"):
-            import designer_mend as DM
-            message = DM.head(mend, unit) + "\n\n" + message
         tick_launch[name] = unit
         # what the launch consumes, so execute can give it back if the launch does not happen (review U, N6)
         rs["pending_launch"] = {"unit": unit, "mode": job["mode"], "key": job["key"],
@@ -2095,7 +1927,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 rs["pending_launch"]["covered"] = [ck, rs["done"].get(ck), ck in rs["done"]]
                 rs["done"][ck] = "covered by " + job["key"]
             rs["pending_launch"]["run_now"] = rs.get("run_now")
-            note_chain_unit(rs, unit, rs.get("run_now"), now)
             rs["run_now_last"] = dict(rs.pop("run_now"), outcome="launched", unit=unit, decided=now)
         mark(rs, job, "launch")
         if (job.get("slot") or cv is not None) and role.get("alarm_runs") and reading()["state"] == "MEASURED":
@@ -2103,9 +1934,9 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             # finish_slot_alarms: what this scheduled run diagnoses, marked when it finishes done
             alarms = (reading_cache["s"] or {}).get("alarms")
             alarm_items = {k: row.get("item") for k, _aid, row in _open_alarms(alarms)}
-            holds = alarm_switch_holds(alarm_items.values())
             # In-band program answers must stay eligible for a run when the reading leaves the band.
             answered = program_answered(reading_cache["s"]) if alarm_items else {}
+            holds = alarm_switch_holds(alarm_items.values())
             keys = [k for k, item in alarm_items.items() if item not in holds and k not in answered]
             if keys:
                 rs["slot_alarms"] = {"unit": unit, "keys": keys}
@@ -2117,24 +1948,20 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             for k in job.get("seen") or []:
                 ad["keys"][k] = ad["keys"].get(k, 0) + 1
             rs["alarm_day"] = ad
-        # `seen`: every alarm item the run works, kept on its run record (dispatcher.execute -> runs.json), so red_dispatch
-        # starts no second fixer on one (RIMMANDRAKE_CLAIM_ALARM_AT_ONCE_LANE_FIXED_IT_TWICE)
+        # `seen`: every alarm item the run works, kept on its run record (dispatcher.execute -> runs.json)
         seen = [str(k).split(ALARM_WORSE_SEP)[0] for k in job.get("seen") or []] if job["mode"] == "alarm" else []
         act(do="role_launch", role=name, unit=unit, ticket=job["item"], note=True, mode=job["mode"], budget=budget,
             slot=job["key"], seat=role["seat"], run_max_s=max_s_of({}, cfg), account=pk.get("account"),
             **({"seen": seen} if seen else {}),
             why="%s %s, budget %d, %d used today, unit %s, model %s%s" % (
                 name, job["trigger"], budget, spent, unit, job_model(cfg, job),
-                (", account %s (%s)" % (pk["account"], pk["state"])) if pk.get("account") else "") + (
-                    "" if not mend.get("owed") else "; mend resumes session %s: %s" % (mend["session"], mend["why"])
-                    if mend.get("session") else "; the mend starts fresh: %s" % mend["why"]),
-            **({"resume": mend["session"], "resume_of": mend["of"]} if mend.get("session") else {}),
+                (", account %s (%s)" % (pk["account"], pk["state"])) if pk.get("account") else ""),
             **({"act_kind": act_kind} if act_kind else {}),
             # the blind item's note: role, mode, unit and a fixed outcome; execute swaps the outcome for the true one
             # (held / failed: review V, V4), never for a reason or an error text (review dispatcher-full #2)
             blind=blind(name, "launched", job["mode"], unit),
-            message=message, **dict({"run_now": job["manual"], "pre_launch": job.get("pre_launch")} if job.get("manual")
-                                     else {}, **({"concept": concept} if concept else {})))
+            message=message, **({"run_now": job["manual"], "pre_launch": job.get("pre_launch")} if job.get("manual")
+                                else {}))
         tick_launch.pop(name, None)
         busy.add(name)            # launched this tick: a role that runs after it waits for it (R, B)
 
@@ -2205,14 +2032,25 @@ def _open_alarms(alarms):
 
 
 def alarm_switch_holds(items):
-    """Read each actual alarm item once. Operations-only alarms carry no item switch."""
-    import report_cards as RC
-    return {item: why for item in sorted(set(i for i in items if i and not i.startswith(ALARM_KEY_PREFIX)))
-            if (why := RC.ticket_switch(item, check_item=True))}
-
-
-def alarm_switch_note(role, item, why):
-    return dict(do="role_hold", role=role, ticket=item, note=True, switch_wait=True, why=why)
+    """-> {ledger item: why} for the alarm items whose own switch is off (`./pipe off <item>`): such an alarm buys no
+    run. Switches that could not be read are a wait too, never "no switch". Reads nothing when no alarm names an item."""
+    items = sorted(set(i for i in items if i and not i.startswith(ALARM_KEY_PREFIX)))
+    if not items:
+        return {}
+    import control as C
+    out = {}
+    try:
+        c = C.read()
+        try:
+            for item in items:
+                rows = C.blocking(c, ["item:" + item])
+                if rows:
+                    out[item] = "Launch waits for %s. Lift with `./pipe on %s --why \"...\"`." % (C.describe(rows[0]), item)
+        finally:
+            c.close()
+    except (C.Unreadable, C.sqlite3.Error):
+        return {i: "Launch waits: the switches could not be read (`./pipe why %s` names the cause)." % i for i in items}
+    return out
 
 
 def program_answered(status, table=None):
@@ -2303,72 +2141,17 @@ def run_now_cap(cfg, mode):
     return cfg.get("run_token_cap") if mode == "run" else None
 
 
-
-
-def level_for_concept(st, name):
-    """-> the leveller a run-now hands run_now_request: (clone) -> (ok, words). It holds while a run of role `name` is
-    live in the dispatcher state `st` (the clone is that run's working tree: nothing moves under it), else syncs the
-    clone (role_clones.sync)."""
-    live = [x.get("unit") or "?" for x in ((st.get("roles") or {}).get(name) or {}).get("runs") or []
-            if isinstance(x, dict) and x.get("state") == "running"]
-
-    def bring(clone):
-        if live:
-            return False, "a %s run is live in it (%s); ask again when it ends" % (name, ", ".join(live))
-        return role_clones.sync(clone)
-    return bring
-
-
-def run_now_request(sch, a, now, bring=None):
-    """A run-now request from its CLI fields (role, by, why, mode, concept) -> the
-    record kept in st["roles"][role]["run_now"]. Raises ValueError naming the bad field. bring (level_for_concept):
-    a concept on origin/main that the role's own clone does not hold yet levels that clone first (the Designer's
-    clone moves only at a unit's own ./sync, so a concept admitted after the last run could never start: 2026-11-26,
-    WreckedMachines); with no bring, nothing is levelled."""
+def run_now_request(sch, a, now):
+    """A run-now request (role, by, why, mode) -> the record kept in st["roles"][role]["run_now"], which the next tick
+    launches through every gate of an alarm run. Raises ValueError naming the bad field."""
     role = next((r for r in sch.get("roles") or [] if isinstance(r, dict) and r.get("name") == a.get("role")), None)
     if role is None:
         raise ValueError("no role %r in the schedule" % (a.get("role"),))
-    by, why = str(a.get("by") or "").strip(), str(a.get("why") or "").strip()
-    if not by:
-        raise ValueError("--by: say which seat asks")
-    if not why:
-        raise ValueError("--why: say why this run is asked for")
     cfg = dict(ROLE_DEFAULTS, **role)
     mode = a.get("mode") or ("quick" if "quick_token_cap" in cfg else "run")
-    if mode not in RUN_NOW_MODES or run_now_cap(cfg, mode) is None:    # 0 is a cap; the launch applies it (g2r4)
-        raise ValueError("mode %r: a run-now runs one of %s that %s has a token cap for" % (
-            mode, "/".join(RUN_NOW_MODES), role["name"]))
-    concept = str(a.get("concept") or "").strip() or None
-    if cfg.get("stage_machine") == "designer_stage":
-        if not concept:
-            raise ValueError("--concept: %s runs one concept's recorded stage (design/concepts/<Mod>)" % role["name"])
-        if role_clones.is_role_clone(cfg.get("clone")) and role_clones.missing_why(cfg["clone"]):
-            raise ValueError(role_clones.missing_why(cfg["clone"]))     # not "no stage.json": nothing was looked in
-        sj = os.path.join(concept_dir(cfg, concept), "stage.json")
-        if not os.path.isfile(sj) and bring is not None and role_clones.is_role_clone(cfg.get("clone")):
-            ok, words = bring(cfg["clone"])
-            if not ok:
-                raise ValueError("--concept %s has no stage.json in the role clone %s, and levelling the clone with "
-                                 "origin/main failed: %s" % (concept, cfg["clone"], words))
-        if not os.path.isfile(sj):
-            raise ValueError("--concept %s has no stage.json%s (designer_stage.py init it first, and land it on "
-                             "origin/main)" % (concept, " in the role clone, levelled with origin/main" if bring else ""))
-        concept = concept_dir(cfg, concept)
-    elif concept:
-        raise ValueError("--concept is for a stage-machine role, not %s" % role["name"])
-    selected = a.get("runner")
-    if selected is not None and selected not in ("claude", "codex"):
-        raise ValueError("runner must be claude or codex")
-    return dict({"at": now, "by": by, "why": why, "mode": mode},
-                **({"runner": selected} if selected else {}), **({"concept": concept} if concept else {}))
-
-
-def with_parent(req, env):
-    """Pure. A run-now asked from inside a detached run carries that run's unit as `parent` (RM_DETACHED_UNIT): the
-    launch records it on the run and in stage.json, so a void of the detached run takes exactly the Designer runs and
-    judges it launched (run_void.children; RIMMANDRAKE_EXTEND_VOID_TO_JUDGE_DESIGNER_AND_PILOT_COUNTERS)."""
-    p = str((env or {}).get("RM_DETACHED_UNIT") or "").strip()
-    return dict(req, parent=p) if p else req
+    if run_now_cap(cfg, mode) is None:    # 0 is a cap; the launch applies it (g2r4)
+        raise ValueError("mode %r: %s has no token cap for it" % (mode, role["name"]))
+    return {"at": now, "by": a.get("by"), "why": a.get("why"), "mode": mode}
 
 
 def run_now_job(cfg, req, now):
@@ -2406,432 +2189,17 @@ def covered_slot(rs, today, now, window_s=COVER_WINDOW_S):
     return None
 
 
-# a chained run-now consumed with no launch for one of these gives its chain back (it never started: no trial spent,
-# owner 2026-11-18); chain_ask asks nothing while a hold or pause stands, and the sweep nothing while the role is off,
-# so none is re-asked in a loop. Every other refusal (the stage machine, caps, ops reading) keeps its chain: the
-# sweep re-asks a ready concept every tick, and the daily chain cap is the brake on that ask-and-refuse loop
-# (design/specs/2026-11-19-void-counters/boundary.md)
-CHAIN_BACK_ON = ("expired", "pipeline paused", "owner hold", "off switch", "judge wait")
-
-
 def refuse_now(rs, how, now, job=None):
     """A run-now refused (or expired) is consumed, said once: one-shot, never retried by the ticks. A no-op for
-    a scheduled job. One refused for a CHAIN_BACK_ON cause gives its chain back."""
+    a scheduled job."""
     if job is not None and not job.get("manual"):
         return
     req = rs.pop("run_now", None)
     if req is not None:
         rs["run_now_last"] = dict(req, outcome="refused: " + how, decided=now)
-        if how in CHAIN_BACK_ON and isinstance(req, dict) and req.get("chain_key"):
-            give_back_req(rs, req)
-
-
-def concept_dir(cfg, concept):
-    """A run-now's concept folder, resolved against the role's own clone (where the Designer writes it)."""
-    return concept if os.path.isabs(concept) else os.path.join(cfg.get("clone") or os.path.dirname(os.path.dirname(_SRC)), concept)
-
-
-def catch_up_fetch(repo, runner=subprocess.run):
-    """LIVE_RESTORE_DISPATCHER_4D3A102C: a clone whose fetch cannot finish inside the beat catches up outside it, in
-    a transient user unit of its own (its own cgroup, no step deadline, no 1 GB beat cap). One unit per clone: a second
-    start while one runs is refused by systemd and said. Other failures include the command output. -> a note."""
-    unit = "rm-catchup-fetch-%s" % hashlib.sha1(os.path.realpath(repo).encode()).hexdigest()[:10]
-    argv = ["systemd-run", "--user", "--collect", "--unit", unit, "--property=Nice=5",
-            "git", "-C", repo, "fetch", "-q", "origin", "main"]
-    try:
-        # budget: danger=a hung systemd-run holds the beat; evidence=none seen; longest=0.023s (3 starts, Archmagi 2026-12-06)
-        r = runner(argv, capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
-    except (OSError, subprocess.SubprocessError) as e:
-        return "catch-up fetch not started (%s)" % e
-    if r.returncode == 0:
-        return "catch-up fetch started in %s" % unit
-    err = (r.stderr or "").strip()
-    service = "Unit %s.service " % unit
-    if service + "already exists" in err or service + "was already loaded or has a fragment file" in err:
-        return "catch-up fetch already running in %s" % unit
-    output = "\n".join(filter(None, ((r.stdout or "").strip(), err)))
-    return "catch-up fetch not started (systemd-run exited %d: %s)" % (r.returncode, output)
-
-
-# budget: danger=a hung fetch holds the designer's judge; longest=3.7s (15 fetches sampled at load 20 to 52, 2026-11-24)
-def judge_sync(concept, timeout=45, repos=None, catch_up=catch_up_fetch):
-    """Fetch origin into every clone the judge reads before judging a concept: the Dispatcher's own (designer_stage's
-    REPO, ~/rm/dispatch) and the concept's (the Designer's clone). designer_stage reads OWNER.jsonl from each working
-    tree AND its origin/main (concept_tree.owner_lines), so a fetched ref is enough: no working tree is moved under a
-    running Designer. DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP: ~/rm/dispatch was behind origin and refused
-    "WAITING_OWNER: no new owner event" with his answer already published. -> [notes] (a failed fetch is said, and the
-    judge goes on with what is on disk: refusing every run because the network blinked is not better).
-    LIVE_RESTORE_DISPATCHER_4D3A102C: the fetch runs in its own session, and a fetch past its timeout (or cut with
-    the beat's step) is killed as a whole process group: killing `git fetch` alone left its index-pack running in the
-    beat's 1 GB cgroup, and the Dispatcher tick starved. A clone too far behind to fetch in the timeout catches up
-    outside the beat (catch_up)."""
-    import designer_stage as DS
-    import progress_guard
-    notes = []
-    if os.environ.get("RM_JUDGE_SYNC") == "0":     # a selftest's fixture concept: no network fetch of a real clone
-        return notes
-    for repo in dict.fromkeys(r for r in (repos or (DS.REPO, DS.clone_of(concept))) if r):
-        try:
-            p = subprocess.Popen(["git", "-C", repo, "fetch", "-q", "origin", "main"], stdout=subprocess.PIPE,
-                                 stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, start_new_session=True)
-        except OSError as e:
-            notes.append("fetch %s: %s" % (repo, e))
-            continue
-        try:
-            _, err = p.communicate(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            progress_guard.kill_session(p)
-            notes.append("fetch %s: past its %d s, its process group killed; %s" % (repo, timeout, catch_up(repo)))
-            continue
-        except BaseException:
-            progress_guard.kill_session(p)
-            raise
-        if p.returncode != 0:
-            notes.append("fetch %s exited %d: %s" % (repo, p.returncode, (err or "").strip()))
-    return notes
-
-
-def stage_open(concept, unit, budget, commit=False, sync=True, parent=None):
-    """designer_stage.open_run: (packet, run budget) or raises. decide previews (commit False, nothing written);
-    execute commits just before systemd-run (DESIGNER_STAGES_REBUILD_LAUNCHER_HOLDS_LEASH). Fetches first (judge_sync)."""
-    import designer_stage as DS
-    notes = judge_sync(concept) if sync else []
-    try:
-        return DS.open_run(concept, unit, budget or None, repo=DS.REPO, commit=commit,
-                           **({"parent": parent} if parent else {}))
-    except DS.Refused as e:
-        if notes:
-            raise DS.Refused("%s (judged without a fresh origin: %s)" % (e, "; ".join(notes)))
-        raise
-
-
-def stage_runner(concept, unit, selected):
-    """Persist the runner before a process can start, including interrupted runs."""
-    import designer_stage as DS
-    st = DS.load_state(concept)
-    if (st.get("running") or {}).get("run") != unit:
-        raise DS.Refused("stage runner does not name the open run")
-    st["runner"] = st["running"]["runner"] = selected
-    DS.write_json(DS.state_path(concept), st)
-
-
-def coverage_pre(concept):
-    """The pre-launch step of a Designer run on a concept at stage 5: the coverage judge (coverage_judge.py), so the lock
-    run starts signed or with the judge's verdict on file (CONCEPT_LOCK_UNBLOCK_SIGNER_NEVER_CALLED: nothing used to start
-    the signer). None at any other stage. The step itself is a no-op when already signed or the exam does not pass."""
-    import designer_stage as DS
-    try:
-        st = DS.load_state(concept)
-    except Exception:  # noqa: BLE001 - stage_open already read it; an unreadable state here adds no step
-        return None
-    if st.get("stage") != 5 or st.get("status") == "locked":
-        return None
-    return [["python3", "src/RimMandrake/rimflow/role_launch.py", "stage5-judge", concept],
-            ["python3", "src/RimMandrake/rimflow/role_launch.py", "stage5-program", concept]]
-
-
-def mend_plan(rs, cfg, job, concept, now, projects=None):
-    """designer_mend.plan for the Designer run `job` asks on `concept`: the session it resumes after the coverage judge's
-    refusal, or why it starts fresh. Never raises: a state it cannot read starts the run fresh, and the launch says so."""
-    import designer_mend as DM
-    import designer_stage as DS
-    try:
-        st = DS.load_state(concept)
-        last = ([r for r in st.get("results") or [] if isinstance(r, dict)] or [{}])[-1]
-        if last.get("stage") != DM.JUDGE or last.get("outcome") != "return":
-            return {"owed": False}
-        runner = (job.get("manual") or {}).get("runner") or cfg.get("runner", "claude")
-        import concept_tree as CT
-        try:
-            tree = CT.tree_hash(CT.load(concept))
-        except (OSError, ValueError):
-            tree = None     # the verdict then stands unchecked against the tree, as program_result reads it
-        verdict = DS.read_json(os.path.join(concept, "coverage_verdict.json"))
-        if runner != "claude":
-            return dict(DM.plan([], concept, st, verdict, now, None, tree=tree), session=None,
-                        why="a %s run has no claude session to resume" % runner)
-        import mod_model as MM
-        role = MM.role_for(dict(cfg, model=job_model(cfg, job)), os.path.basename(os.path.normpath(str(concept))))
-        return DM.plan(rs.get("runs"), concept, st, verdict, now, role["model"], projects=projects, tree=tree)
-    except Exception as e:  # noqa: BLE001 - said on the launch; the run starts fresh, as before
-        if not os.path.exists(os.path.join(str(concept), "stage.json")):
-            return {"owed": False}
-        return {"owed": True, "session": None, "why": "could not look: %s: %s" % (type(e).__name__, e)}
-
-
-def session_part(rs, run, tok, res):
-    """-> the weighted tokens `run` itself spent, when it resumed another run's session (any run with resume_of). A
-    claude result of a resumed session is the whole session so far (detached_helper.own_part, 26 of 26); a transcript
-    measure and a spend_watchdog stop already count this launch only: the run keeps the session's total (the earlier
-    total plus its own part), so a later resume of the same session is charged its own part only. None = UNMEASURED."""
-    if not run.get("resume_of") or tok is None:
-        return tok
-    import detached_helper as DH
-    had = [r.get("session_tokens") if finite(r.get("session_tokens")) else r.get("tokens")
-           for r in rs.get("runs") or [] if r is not run and r.get("session") and r.get("session") == run.get("session")]
-    had = [x for x in had if finite(x)]
-    this_launch = run.get("token_source") == "transcript" or (
-        isinstance(res, dict) and (res.get("stopped_by") == "spend_watchdog"
-                                  or (tok == 0 and res.get("is_error"))))
-    part, run["session_tokens"] = DH.session_part(tok, max(had) if had else None, this_launch)
-    return part
-
-
-JUDGE_TIMEOUT_S = 5400  # budget: class=judge
-
-
-def stage5_judge(concept, runner=None, dry=False):
-    """The first pre-launch step at stage 5: `coverage_judge.py run` only while the concept is still at stage 5 when the
-    unit runs. The steps are fixed when the run is asked; a run asked at stage 5 can reopen stage 3 at its open (inputs
-    changed), and the judge's skip there handed back an old advisory verdict and exited STOP_EXIT, so the stage-3
-    Designer never started (Contagion 2026-11-16, RIMMANDRAKE_UNSTICK_FIVE_STILL_MODS_TWO_OF_TWELVE_MOVING). The check
-    lives here, not in coverage_judge.py: that file is part of the judge's calibrated brief. -> the step's exit code.
-    dry=True is the void hold's dry check (void_probe_argv): the same reads, and no judge and no write. Where the step
-    would start `coverage_judge.py run`, its exit is read from coverage_judge.plan as `main` and `run` answer it (no
-    edit of that file: it is the calibrated brief): a plan of judge starts a look, the judge's result and never a void
-    (0); error exits 2, and stopped, parked and ceiling exit STOP_EXIT (1); a skip exits STOP_EXIT only when an earlier
-    advisory verdict on unchanged inputs stands (1), else 0."""
-    import designer_stage as DS
-    try:
-        stage = (DS.load_state(concept) or {}).get("stage")
-    except Exception:  # noqa: BLE001 - the judge reads the concept itself and says why it cannot
-        stage = 5
-    if stage != 5:
-        print("stage5-judge: %s is at stage %s, not 5: no judge, nothing held" % (os.path.basename(concept), stage))
-        return 0
-    # A tree that is already signed needs no judge, and coverage_judge.run would hand back its old advisory verdict on that
-    # skip and exit STOP_EXIT: the unit ended before stage5-program and the Designer, and was voided void_system, in a loop
-    # (ExplosiveKnockback 2026-11-26, OPS_DESIGNER_STAGE5_ALREADY_SIGNED_JUDGE_STOPS_THE_RUN). Exit 0 lets the chain go on.
-    try:
-        import coverage_judge as CJ
-        what, why = CJ.plan(concept)
-    except Exception:  # noqa: BLE001 - the judge reads the concept itself and says why it cannot
-        what, why = None, None
-    if what == "skip" and str(why).startswith("already signed"):
-        print("stage5-judge: %s: %s: no judge, nothing held" % (os.path.basename(concept), why))
-        return 0
-    if dry:
-        ends = what != "judge"
-        if what == "skip":
-            try:
-                prior = CJ.prior_verdict(concept)
-            except Exception:  # noqa: BLE001 - an unread prior: the step may end the unit, so it reads as ending it
-                prior = {"advisory": "could not read the prior verdict"}
-            ends = bool(prior and not prior.get("stale_inputs") and (prior.get("advisory") or (
-                prior.get("contract") or {}).get("advisory")))
-        print("stage5-judge --dry: %s: the judge would %s (%s): %s" % (
-            os.path.basename(concept), what or "not read its plan", why,
-            "the step would end the unit" if ends else "the step lets the unit go on"))
-        return 1 if ends else 0
-    run = runner or subprocess.run
-    judge = os.path.join(os.path.dirname(os.path.abspath(__file__)), "coverage_judge.py")
-    # the judge bounds its own claude (coverage_judge.TIMEOUT_S); this bound only stops a hung step from holding the unit
-    # --timeout: coverage_judge.TIMEOUT_S (1500 s) is 3.2 times the longest judge (462 s); its file is the calibrated brief,
-    # and an edit of one number there costs a paid calibration
-    return run(["python3", judge, "run", concept, "--timeout", str(JUDGE_TIMEOUT_S)], stdin=subprocess.DEVNULL, timeout=6 * 3600).returncode  # budget: danger=a hung step holds the unit; evidence=none; longest=462s (the longest coverage judge run, 2026-11-24)
-
-
-def judge_wait(concept):
-    """-> None, or the one line that says why `concept` waits and what moves it. At stage 5 (not locked) the coverage
-    judge's plan is the skip for an advisory verdict on unchanged inputs: a unit asked now would end at stage5-judge
-    before any model, and its harvest would class it void_system (claude) or a transport failure (codex) and run it
-    again (Contagion and GelatinousSlime 2026-12-13: four units in 26 min). Only a CALIBRATED coverage brief or a change
-    of the concept's inputs ends that skip, so it is a wait, never a launch
-    (RIMMANDRAKE_FIX_DESIGNER_UNITS_END_AT_ADVISORY_JUDGE_SKIP). The plan is read, not copied: the skip's reason must be
-    the advisory wait's own. An unreadable concept, plan or registry is None: the launch goes on and its steps say why."""
-    import designer_stage as DS
-    try:
-        st = DS.load_state(concept)
-        if not isinstance(st, dict) or st.get("stage") != 5 or st.get("status") == "locked":
-            return None
-        import coverage_judge as CJ
-        prior = CJ.prior_verdict(concept)
-        if not prior or prior.get("stale_inputs"):
-            return None
-        what, why = CJ.plan(concept)
-        if what != "skip" or why != "advisory verdict %s waits for a calibrated coverage brief" % prior.get("judge"):
-            return None
-        import refusal_contract as RC
-        fam = CJ.CONTRACT_FAMILY
-        cal = RC.status(fam)
-        last = (RC.load_calibration()["families"].get(fam) or {}).get("last_run") or {}
-        stale = RC.stale(fam)
-    except Exception:  # noqa: BLE001 - could not look: no wait is claimed, the launch goes on as before
-        return None
-    if cal == "FAILED" and not stale:
-        mover = ("a repair of the brief's words or its planted cases (alarm REFUSAL_NOTHING_COULD_EVER_PASS "
-                 "calibration:%s, routed to the Conductor), then judge_calibration_watch's calibration unit" % fam)
-    else:
-        mover = "judge_calibration_watch's calibration unit at the brief's current words"
-    return ("the %s verdict %s (%s) is advisory on unchanged inputs, so a unit would end at stage5-judge before any "
-            "model; it waits for the coverage brief to read CALIBRATED (%s %s%s). Moved by %s, or by a change of the "
-            "concept's inputs (the judge then looks again)" % (
-                prior.get("verdict") or "unread", prior.get("judge"), "unsigned" if not prior.get("signed") else "signed",
-                fam, cal, ", last calibration %s: %s" % (last.get("at"), last.get("cases")) if last.get("at") else "",
-                mover))
-
-
-def judge_waited(name, rs, concept, now, act, item=None):
-    """True when `concept` waits on a calibrated coverage brief (judge_wait): nothing is chained or launched on it. The
-    wait is kept in rs["judge_waits"] (run-status shows it) and said once a day per concept as a role_hold note, never
-    an alarm: the calibration's own alarm already stands."""
-    line = judge_wait(concept)
-    waits = {k: v for k, v in (rs.get("judge_waits") or {}).items() if k != concept}
-    if not line:
-        if rs.get("judge_waits"):
-            rs["judge_waits"] = waits
-        return False
-    old = (rs.get("judge_waits") or {}).get(concept) or {}
-    waits[concept] = {"since": old.get("since") if old.get("why") == line else now, "why": line}
-    rs["judge_waits"] = waits
-    day = day_of(now)
-    mark = "%s %s" % (day, concept)
-    said = [k for k in rs.get("judge_wait_said") or [] if str(k).startswith(day + " ")]
-    if mark not in said:
-        act(do="role_hold", role=name, ticket=item, note=True, why="%s: %s waits, not chained or launched: %s" % (
-            name, os.path.basename(os.path.normpath(str(concept))), line))
-        said.append(mark)
-    rs["judge_wait_said"] = said
-    return True
 
 
 PRE_DONE_EXIT = 79     # a pre-step that did the run's work itself: the unit ends 0 and the model never starts
-
-
-def prelaunch_dry(concept):
-    """The void hold's dry check (void_probe_argv): the concept's pre-launch steps as a run asked now would get them
-    (coverage_pre), each read without a judge or a model. -> (0, line) every step lets the unit go on | (1, line) a
-    step would end it | (2, line) could not look: no readable stage, or no pre-launch step at this stage (then nothing
-    here can tell; void_held's trial rule decides). stage5-program never ends a unit (it exits 0 or PRE_DONE_EXIT)."""
-    import designer_stage as DS
-    try:
-        stage = DS.load_state(concept).get("stage")
-    except Exception as e:  # noqa: BLE001 - could not look
-        return 2, "could not look: %s: %s" % (type(e).__name__, e)
-    steps = coverage_pre(concept)
-    if not steps:
-        return 2, "no pre-launch step at stage %s: no dry check" % stage
-    rc = stage5_judge(concept, dry=True)
-    return (0 if rc == 0 else 1), "stage5-judge --dry exited %d" % rc
-
-
-def stage5_program(concept, unit=None, sync=True):
-    """The second pre-launch step at stage 5, after the judge (RIMMANDRAKE_CARRY_STAGE_FIVE_BY_PROGRAM_TEN_RELAY_RUNS):
-    when designer_stage.program_result has the run's result from the verdict alone, write that result.json and close the
-    open run through designer_stage.close_run with no model and 0 tokens. -> ("closed", line) | ("designer", why).
-    A close that rejects it puts stage.json back as it was (the run open, nothing recorded but one history line) and the
-    Designer runs as today. Raises only on an unreadable concept (main says "did not run" and lets the Designer run)."""
-    import designer_stage as DS
-    import concept_tree as CT
-    st = DS.load_state(concept)
-    run = (st.get("running") or {}).get("run")
-    if not run or (unit and run != unit):
-        return "designer", "the open run is %r, not this unit %r" % (run, unit)
-    try:
-        tree_now = CT.tree_hash(CT.load(concept))
-    except (OSError, ValueError) as e:
-        return "designer", "the tree is unreadable (%s)" % e
-    verdict = DS.read_json(os.path.join(concept, "coverage_verdict.json"))
-    res = DS.program_result(dict(st, tree_now=tree_now), verdict, run)
-    if res is None:
-        return "designer", "the verdict leaves something to decide (%s)" % (
-            (verdict or {}).get("verdict") if isinstance(verdict, dict) else "no verdict")
-    if sync:
-        judge_sync(concept)            # the same fresh origin stage_close reads OWNER.jsonl from
-    sp = DS.state_path(concept)
-    with open(sp, "rb") as f:
-        before = f.read()
-    rp = os.path.join(concept, "result.json")
-    DS.write_json(rp, res)
-    ok, errs = DS.close_run(concept, run, 0, repo=DS.REPO)
-    if ok:
-        return "closed", "run %s closed by program: stage 5 %s%s, no model started" % (
-            run, res["outcome"], " to stage 3" if res["outcome"] == "return" else "")
-    with open(sp, "wb") as f:
-        f.write(before)
-    rej = os.path.join(concept, "result.%s.rejected.json" % DS.safe(run))
-    if os.path.exists(rej):
-        os.replace(rej, os.path.join(concept, "result.%s.program-rejected.json" % DS.safe(run)))
-    st = DS.load_state(concept)
-    DS.hist(st, "program_rejected", "run %s: the program's result was rejected (%s); the Designer runs" % (
-        run, "; ".join(errs[:3])))
-    DS.write_json(sp, st)
-    return "designer", "close rejected the program's result: %s" % "; ".join(errs[:3])
-
-
-def judge_stopped(run, now, obs):
-    """-> the concept's coverage_stop ({at, why}) when the stage-5 coverage judge stopped it inside this run's window
-    [run.at, now] and no model started (no transcript), else None: the run is harvested as before. An unreadable
-    stage.json is None too (a failed run, alarmed, as before)."""
-    try:
-        st = (obs.get("stage_status") or stage_status)(run["concept"])
-    except Exception:  # noqa: BLE001 - unread: harvested as before
-        return None
-    cs = st.get("coverage_stop") if isinstance(st, dict) else None
-    at = utc_epoch(cs.get("at")) if isinstance(cs, dict) else None
-    if at is None or st.get("status") != "blocked" or not int(run["at"]) <= at <= now:
-        return None
-    if obs.get("transcript") and obs["transcript"](run) is not None:
-        return None
-    return cs
-
-
-def coverage_verdict(concept):
-    """-> the concept's coverage_verdict.json (None when absent)."""
-    import designer_stage as DS
-    return DS.read_json(os.path.join(concept, "coverage_verdict.json"))
-
-
-def judge_looked(run, end, obs):
-    """-> the look {judge, verdict, at, next, chain} when the unit's stage-5 coverage judge answered inside this run's
-    window [run.at, end] with an unsigned verdict and no model started (no transcript), else None (harvested as
-    before: a unit killed before any verdict, a verdict an EARLIER unit left, and a judge round that died of a system
-    cause, coverage_judge.void_cause, stay void_system). `next` is the act the verdict names; `chain` says whether a
-    stage-5 run is that act (RIMMANDRAKE_CLASS_UNSIGNED_JUDGE_LOOK_AS_VERDICT_FOURTH_VOID)."""
-    import coverage_judge as CJ
-    try:
-        v = (obs.get("coverage_verdict") or coverage_verdict)(run["concept"])
-    except Exception:  # noqa: BLE001 - unread: harvested as before
-        return None
-    at = utc_epoch(v.get("at")) if isinstance(v, dict) else None
-    if at is None or v.get("signed") or CJ.void_cause(v) or not int(run["at"]) <= at <= end:
-        return None
-    if obs.get("transcript") and obs["transcript"](run) is not None:
-        return None
-    if v.get("stopped") or v.get("parked"):
-        nxt, chain = "nothing chained: the judge %s the concept" % ("stopped" if v.get("stopped") else "parked"), False
-    elif CJ.own_fix_only(v):
-        nxt, chain = "a fresh judge look (the judge fixed %s itself)" % ", ".join(v["judge_fixed"]["files"]), True
-    elif v.get("advisory") or (v.get("contract") or {}).get("advisory"):
-        nxt, chain = "nothing chained: the advisory verdict waits for a calibrated coverage brief", False
-    else:
-        nxt, chain = "the Designer's mend (stage5-program reads the refusal)", True
-    return {"judge": v.get("judge"), "verdict": v.get("verdict"), "at": v.get("at"), "next": nxt, "chain": chain}
-
-
-def stage_judge_look(concept, unit, look):
-    """designer_stage.judge_look_rejection: the run's no-result rejection marked judge_look -> True when marked."""
-    import designer_stage as DS
-    return DS.judge_look_rejection(concept, unit, look)
-
-
-def program_closed(concept, unit):
-    """-> ("closed", its stage.json result entry) when stage5_program closed `unit`, ("error", why) when that step did
-    not run on it, else None (the Designer ran, as today)."""
-    import designer_stage as DS
-    st = DS.load_state(concept)
-    hit = next((r for r in st.get("results") or [] if isinstance(r, dict) and r.get("run") == unit
-                and r.get("by") == "program" and r.get("outcome") != "rejected"), None)
-    if hit:
-        return "closed", hit
-    err = next((h for h in reversed(st.get("history") or []) if isinstance(h, dict) and h.get("what") == "program_error"
-                and str(h.get("why") or "").startswith("run %s:" % unit)), None)
-    return ("error", err["why"]) if err else None
-
-
-# budget: danger=a stage close that raises on each tick is tried for ever; ends no work: the close is given up, said to the
-# budget: Conductor
-CLOSE_OWED_MAX_S = 2 * 86400     # a stage close still raising after this long is given up, said to the Conductor
 
 
 def codex_usage(run, res):
@@ -2848,952 +2216,6 @@ def codex_usage(run, res):
     return AR.usage_of_files(run["out"] + ".spend.json", run["out"] + ".events.jsonl")
 
 
-def close_concept(name, rs, cfg, run, res, tok, now, act, obs):
-    """A finished stage-machine run's close: the stage machine charges the task budget and judges result.json (a
-    closing message advances nothing). run["close_owed"] is set BEFORE designer_stage's close and cleared the moment it
-    returns, so a close that raises (a transient stage.json read) is retried by every later supervision instead of
-    being abandoned behind the run's done/failed state (RELENTLESS_ROLE_LAUNCH_HARDEN_CAUSE_BOOK); a raise after the
-    close returned is only said, since a second close would refuse the already-closed run."""
-    owed = run.get("close_owed") if isinstance(run.get("close_owed"), dict) else {"since": now, "tries": 0}
-    if run.get("runner"):
-        cfg = dict(cfg, runner=run["runner"])
-    run["close_owed"] = owed
-    try:
-        if run.get("by") == "program":     # stage5_program closed it in the unit through close_run: accepted there
-            ok, errs = True, []
-        elif run.get("by") == "judge_stop":
-            # no model started, so there is no result to judge: the open run is dropped (designer_stage.abort_run), no
-            # rejection and no retry. Closed as a run, it read "no result.json; Codex transport failed: no Codex
-            # transport result" (Cauldron 2026-12-10), a stage retry for work that never ran
-            cs = run.get("coverage_stop") or {}
-            (obs.get("stage_stop") or stage_stop)(run["concept"], run["unit"], "never started its model: the stage-5 "
-                                                  "coverage judge stopped it at %s (%s)" % (
-                                                      cs.get("at") or "?", cs.get("why") or "?"))
-            ok, errs = True, []
-        elif (run.get("runner") == "codex" or res.get("runner") == "codex") and not obs.get("stage_close"):
-            import designer_stage as DS
-            ok, errs = DS.close_run(run["concept"], run["unit"], repo=DS.REPO,
-                                   runner="codex", usage=codex_usage(run, res),
-                                   transport_error=(res.get("result") or "no Codex transport result")
-                                   if run.get("by") != "judge_look" and (res.get("is_error") or not res or run.get("state") == "failed") else None)
-        else:
-            ok, errs = (obs.get("stage_close") or stage_close)(run["concept"], run["unit"], tok)
-    except Exception as e:  # noqa: BLE001 - said, and owed: the next tick closes it again
-        owed["tries"] = int(owed.get("tries") or 0) + 1
-        owed["why"] = "%s: %s" % (type(e).__name__, str(e))
-        # designer_stage.Refused (the run is no longer the concept's open run: reopened, or closed another way) is
-        # final, and so is a close still failing after CLOSE_OWED_MAX_S: both are said once and stop retrying
-        final = type(e).__name__ == "Refused" or now - owed["since"] >= CLOSE_OWED_MAX_S
-        if final:
-            run.pop("close_owed", None)
-        act(do="alarm", kind="role:%s:stage_close" % name, ticket=run.get("item"), note=True,
-            conductor_log=final or None,
-            why="%s run %s on %s: designer_stage close failed: %s; %s (try %d, owed since %s)" % (
-                name, run["unit"], run["concept"], str(e),
-                "NOT retried: refused by the stage machine" if type(e).__name__ == "Refused" else
-                "given up after %d h: a person closes it (designer_stage.py)" % (CLOSE_OWED_MAX_S // 3600)
-                if final else "retried next tick", owed["tries"], iso(owed["since"])))
-        return
-    run.pop("close_owed", None)
-    if run.get("by") == "judge_stop":
-        # the judge's designed stop: one alarm naming it and its release; no rejection route, so no re-chain onto the
-        # blocked concept (whose launch the next tick would refuse as role:<name>:stage_refused)
-        cs = run.get("coverage_stop") or {}
-        act(do="alarm", kind="role:%s:coverage_stop" % name, ticket=run.get("item"), note=True,
-            why="%s run %s on %s: the stage-5 coverage judge stopped it at %s before any model started (%s); not "
-                "re-chained. `python3 src/RimMandrake/rimflow/coverage_judge.py release %s --why \"...\"` grants one "
-                "more look" % (name, run["unit"], run["concept"], cs.get("at") or "?", cs.get("why") or "?",
-                               run["concept"]))
-        try:
-            (obs.get("stage_land") or stage_land)(run["concept"], run["unit"])
-        except Exception as e:  # noqa: BLE001 - said; the files stay on disk and the next close lands them
-            act(do="alarm", kind="role:%s:stage_land" % name, ticket=run.get("item"), note=True,
-                why="%s run %s on %s: its stage state did not land on origin/main: %s" % (
-                    name, run["unit"], run["concept"], str(e)))
-        return
-    if run.get("by") == "judge_look" and not ok:
-        judge_look_close(name, rs, cfg, run, now, act, obs)
-        return
-    void = None if ok else void_cause(run, res, errs)
-    if void:
-        try:
-            if not (obs.get("stage_void") or stage_void)(run["concept"], run["unit"], void):
-                void = None     # nothing to mark: the rejection counts, as before
-        except Exception as e:  # noqa: BLE001 - said: the rejection then counts as before
-            act(do="alarm", kind="role:%s:stage_void" % name, ticket=run.get("item"), note=True,
-                why="%s run %s on %s: its system cause (%s) could not be marked void_system: %s: %s; the rejection "
-                    "counts" % (name, run["unit"], run["concept"], void, type(e).__name__, str(e)))
-            void = None
-    try:
-        if void:
-            act(do="alarm", kind="role:%s:stage_void" % name, ticket=run.get("item"), note=True,
-                why="%s run %s on %s: stage result VOID (void_system: %s): no retry or rejection is spent" % (
-                    name, run["unit"], run["concept"], void))
-        else:
-            act(do="alarm" if not ok else "role_stage", kind="role:%s:stage_rejected" % name,
-                ticket=run.get("item"), note=True,
-                why="%s run %s on %s: %s" % (name, run["unit"], run["concept"], "stage result accepted" if ok
-                                             else "stage result REJECTED: " + "; ".join(errs[:4]) + (
-                                             " (+%d more)" % (len(errs) - 4) if len(errs) > 4 else "")))
-        # DESIGNER_STAGE_FIX_COMMIT_ITS_OWN_STATE: the advanced stage.json and renamed result files land on
-        # origin/main now; before, they sat in the Designer's clone until a person committed them
-        try:
-            (obs.get("stage_land") or stage_land)(run["concept"], run["unit"])
-        except Exception as e:  # noqa: BLE001 - said; the files stay on disk and the next close lands them
-            act(do="alarm", kind="role:%s:stage_land" % name, ticket=run.get("item"), note=True,
-                why="%s run %s on %s: its stage state did not land on origin/main: %s" % (
-                    name, run["unit"], run["concept"], str(e)))
-        t = (obs.get("stage_turn") or stage_turn)(run["concept"]) if ok else None
-        if t:
-            escalate_turn(name, run, t, act)
-        if ok:
-            forget_rejections(rs, run["concept"])
-            chain_next(name, rs, cfg, run, now, act, obs.get("stage_status") or stage_status)
-        elif void:
-            void_route(name, rs, cfg, run, void, now, act, obs)
-        else:
-            route_rejection(name, rs, cfg, run, res, list(errs or []), now, act, obs)
-    except Exception as e:  # noqa: BLE001 - the close itself happened: said, never retried (it would refuse)
-        act(do="alarm", kind="role:%s:stage_close" % name, ticket=run.get("item"), note=True,
-            why="%s run %s on %s: after its designer_stage close: %s: %s" % (name, run["unit"], run["concept"],
-                                                                      type(e).__name__, str(e)))
-
-
-def judge_look_close(name, rs, cfg, run, now, act, obs):
-    """The close of a run that ended at its stage-5 judge's look (judge_looked): its no-result rejection is marked
-    judge_look (no retry, no rejection route, no void fault), the stage state lands, and stage 5 is chained again
-    when that is the act the verdict names. -> the chained request or None."""
-    look = run.get("judge_look") or {}
-    try:
-        if not (obs.get("stage_judge_look") or stage_judge_look)(run["concept"], run["unit"], look):
-            act(do="alarm", kind="role:%s:stage_judge_look" % name, ticket=run.get("item"), note=True,
-                why="%s run %s on %s: its judge look found no no-result rejection to mark; the record stands as the "
-                    "stage machine wrote it" % (name, run["unit"], run["concept"]))
-    except Exception as e:  # noqa: BLE001 - said: the rejection then counts as a retry, as before
-        act(do="alarm", kind="role:%s:stage_judge_look" % name, ticket=run.get("item"), note=True,
-            why="%s run %s on %s: its judge look could not be marked: %s: %s; the rejection counts" % (
-                name, run["unit"], run["concept"], type(e).__name__, str(e)))
-    try:
-        (obs.get("stage_land") or stage_land)(run["concept"], run["unit"])
-    except Exception as e:  # noqa: BLE001 - said; the files stay on disk and the next close lands them
-        act(do="alarm", kind="role:%s:stage_land" % name, ticket=run.get("item"), note=True,
-            why="%s run %s on %s: its stage state did not land on origin/main: %s" % (
-                name, run["unit"], run["concept"], str(e)))
-    req = None
-    if look.get("chain") and cfg.get("chain_stages") is True:
-        try:
-            st = (obs.get("stage_status") or stage_status)(run["concept"])
-        except Exception as e:  # noqa: BLE001 - said; a hand run-now still works
-            st = None
-            act(do="alarm", kind="role:%s:chain" % name, ticket=run.get("item"), note=True,
-                why="%s run %s on %s: not chained, its stage.json is unreadable: %s" % (
-                    name, run["unit"], run["concept"], str(e)))
-        if isinstance(st, dict) and st.get("status") == "ready":
-            req = chain_ask(name, rs, dict(cfg, runner=run.get("runner", cfg.get("runner", "claude"))),
-                            run["concept"], st.get("stage"), now, act, run["unit"], run.get("item"),
-                            run.get("mode") or "run",
-                            "%s run %s was the stage-5 judge's look (%s %s): next, %s" % (
-                                name, run["unit"], look.get("judge"), look.get("verdict"), look.get("next")),
-                            "after its judge look %s" % run["unit"])
-    act(do="role_stage", kind="role:%s:judge_look" % name, ticket=run.get("item"), note=True,
-        why="%s run %s on %s: the stage-5 judge's look (%s %s), not a system fault; next: %s%s" % (
-            name, run["unit"], run["concept"], look.get("judge"), look.get("verdict"), look.get("next"),
-            "; chained" if req else ""))
-    return req
-
-
-def reclass_judge_look(rs, unit, why, now, obs):
-    """A run an earlier harvest classed void_system that was its stage-5 judge's look (judge_looked, over the window
-    [run.at, the void's time]): its void fault comes off the day's count, the run reads done by judge_look at 0 tokens,
-    and its stage.json rejection is re-marked judge_look (designer_stage.reclass_judge_look), then landed.
-    -> (look, None) or (None, refusal); a refusal writes nothing."""
-    if not str(why or "").strip():
-        return None, "a reclass says why (--why)"
-    run = next((r for r in rs.get("runs") or [] if isinstance(r, dict) and r.get("unit") == unit), None)
-    if not run or not run.get("concept"):
-        return None, "no concept run %s in the role's runs" % unit
-    fault = next((f for f in rs.get("void_faults") or [] if isinstance(f, dict) and f.get("unit") == unit), None)
-    if not fault:
-        return None, "run %s is not classed void_system (no void fault names it)" % unit
-    look = judge_looked(run, fault.get("at") or now, obs)
-    if not look:
-        return None, "run %s left no unsigned verdict of its own judge in [%s, %s]: it stays void_system" % (
-            unit, iso(run["at"]), iso(fault.get("at") or now))
-    import designer_stage as DS
-    if not (obs.get("stage_reclass") or DS.reclass_judge_look)(run["concept"], unit, look):
-        return None, "run %s has no void_system no-result rejection in its stage.json to reclass" % unit
-    rs["void_faults"] = [f for f in rs.get("void_faults") or [] if f is not fault]
-    run.update(state="done", tokens=0, raw_tokens=0, token_unit=TOKEN_UNIT, by="judge_look", judge_look=look,
-               reclassed={"at": now, "why": why.strip(), "was": fault.get("cause")})
-    (obs.get("stage_land") or stage_land)(run["concept"], unit)
-    return look, None
-
-
-def void_cause(run, res, errs):
-    """Pure. -> the system cause of a rejected stage close, or None (RIMMANDRAKE_EXTEND_VOID_TO_JUDGE_DESIGNER_AND_PILOT_
-    COUNTERS, run_void.py's rule): every reason is designer_stage's "no result.json" AND the machine stopped the run
-    before it could write one: stopped at run_max_s (a timeout), or the unit ended with no claude result of its own. A
-    claude result (an is_error, a cap, the agent's own end) is the run's: it counts."""
-    if not errs or not all(str(e).startswith("no result.json") for e in errs):
-        return None
-    if res:     # claude answered (an is_error, a cap, the agent's own end), whatever stop was asked: it counts
-        return None
-    out = run.get("out")
-    if out and os.path.exists(out) and not os.access(out, os.R_OK):
-        return None     # could not look at its output: never read as "no result" (it counts, as the books had it)
-    if run.get("void_cause"):
-        return run["void_cause"]
-    if run.get("stop_tries"):
-        return "stopped at run_max_s after %d stop(s), before it wrote result.json" % run["stop_tries"]
-    return "the unit ended with no claude result of its own"
-
-
-def stage_void(concept, unit, cause):
-    """designer_stage.void_rejection: the run's no-result rejection marked void_system -> True when marked."""
-    import designer_stage as DS
-    return DS.void_rejection(concept, unit, cause)
-
-
-def note_chain_unit(rs, unit, req, now):
-    """A chained run-now launched as `unit`: its chain count is recorded against the unit (rs["chain_units"]), so a
-    void_system end can give that one chain back (give_back_chain). Entries older than two days are dropped."""
-    if not isinstance(req, dict) or not req.get("chain_key"):
-        return
-    book = {u: e for u, e in (rs.get("chain_units") or {}).items() if isinstance(e, dict)
-            and now - (e.get("at") or 0) < 2 * 86400}
-    book[unit] = {"key": req["chain_key"], "stage": req.get("chain_stage"), "at": now}
-    rs["chain_units"] = book
-
-
-def give_back_chain(rs, unit):
-    """-> True when the chain that launched `unit` was given back: today's count for its day and concept less one, and
-    its stage off the day's stage list (chain_cap_view's forward rule reads both)."""
-    e = (rs.get("chain_units") or {}).pop(unit, None)
-    return give_back_req(rs, {"chain_key": e.get("key"), "chain_stage": e.get("stage")}) if isinstance(e, dict) else False
-
-
-def give_back_req(rs, req):
-    """-> True when the chain a request was charged (its chain_key and chain_stage) was given back."""
-    e = {"key": req.get("chain_key"), "stage": req.get("chain_stage")}
-    counts = rs.get("chain_day") or {}
-    if not counts.get(e.get("key")):
-        return False
-    counts[e["key"]] -= 1
-    st = (rs.get("chain_stages_day") or {}).get(e["key"])
-    if isinstance(st, list) and e.get("stage") in st:
-        st.reverse()
-        st.remove(e["stage"])
-        st.reverse()
-    return True
-
-
-# RIMMANDRAKE_REARM_BREAKER_BY_PROBE_KNOCKBACK_SAT_105_MIN: a hold that only a done run lifts never lifts, because it
-# chains no run (Explosive Knockback 2026-11-26: the cause was fixed at 9:10 PM PST and the concept sat held until a
-# hand run-now at 10:55 PM PST). The hold now ends by itself: its dry check reads the failed step again, or one trial
-# run goes through after a wait that doubles after each trial that voided.
-# budget: danger=a loop of void runs (evidence: 3 void runs in 13 min, each 8 to 11 s and no model tokens, Explosive
-# budget: Knockback 2026-11-26); ends no work: one trial run waits this long after the last void, twice as long after each
-# budget: trial that voided, and the day's turn ends the hold
-VOID_TRIAL_WAIT_S = 1800
-# budget: danger=a hung dry check holds the Dispatcher's decide tick; evidence=a hang guard, none seen; longest=0.34s
-# budget: (role_launch.py prelaunch-dry on GelatinousSlime at stage 5, 2026-11-27); never a speed bar
-VOID_PROBE_DEADLINE_S = 300
-VOID_PROBE_CAUSES = ("the unit ended with no claude result of its own",)   # a pre-launch step can end such a unit
-
-
-def void_probe_argv(concept, cause):
-    """-> the dry check of a void fault, or None: a unit that ended with no claude result of its own may have ended at
-    a pre-launch step (stage5-judge), and `role_launch.py prelaunch-dry` reads that step again without a judge or a
-    model. A stop at run_max_s has no dry check (only a trial run tells)."""
-    if str(cause) not in VOID_PROBE_CAUSES:
-        return None
-    return ["python3", "src/RimMandrake/rimflow/role_launch.py", "prelaunch-dry", concept]
-
-
-def read_void_probe(argv):
-    """-> (exit code, its last line) of a dry check. The built-in read runs here; external probes run in this clone's
-    root under VOID_PROBE_DEADLINE_S. A hang, or a check that cannot start, is (None, why): could not look."""
-    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-    if len(argv) == 4 and argv[:3] == ["python3", "src/RimMandrake/rimflow/role_launch.py", "prelaunch-dry"]:
-        return prelaunch_dry(os.path.abspath(os.path.join(root, argv[3])))
-    try:
-        r = subprocess.run(argv, cwd=root, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL,
-                           timeout=VOID_PROBE_DEADLINE_S)
-    except subprocess.TimeoutExpired:
-        return None, "the dry check ran past its %d s deadline" % VOID_PROBE_DEADLINE_S
-    except OSError as e:
-        return None, "the dry check could not start: %s" % e
-    lines = [x for x in ((r.stdout or "") + (r.stderr or "")).splitlines() if x.strip()]
-    return r.returncode, (lines[-1] if lines else "(no output)")
-
-
-VOID_PROBE_READ = read_void_probe     # the decide's reader of a dry check; a selftest stands in its own
-
-
-def void_held(rs, concept, now):
-    """True when `concept` met run_void.SYSTEM_FAULT_LIMIT void_system runs today (void_route): nothing chains it,
-    harvest or sweep. The hold ends by itself, recorded as a `void_lifts` row:
-      * the day turns;
-      * a run on it launched after the last void finishes done (queues-20261121133600: Pyrelands sat ready 4.6 h);
-      * the last void's dry check (void_probe_argv) exits 0: the failed step passes now. Exit 1 holds; any other
-        reading is could not look, and the trial rule decides. A dry check whose lift a void followed lied once: it is
-        not read again that day;
-      * else one trial run goes through VOID_TRIAL_WAIT_S x 2^k after the last void, k = today's lifts that a void
-        followed.
-    After a lift one void holds the concept again at once: the lift lets one run through, never a fresh count."""
-    import run_void as RV
-    day = day_of(now)
-    voids = [f for f in rs.get("void_faults") or [] if isinstance(f, dict) and f.get("day") == day
-             and f.get("concept") == concept]
-    if len(voids) < RV.SYSTEM_FAULT_LIMIT:
-        return False
-    last = max((f.get("at") or 0) for f in voids)
-    lifts = [x for x in rs.get("void_lifts") or [] if isinstance(x, dict) and x.get("day") == day
-             and x.get("concept") == concept]
-    if lifts and (lifts[-1].get("at") or 0) >= last:
-        return False                    # lifted, and no void since: the run it let through may still come
-    void_units = {f.get("unit") for f in voids}
-    if any(isinstance(r, dict) and r.get("concept") == concept and r.get("state") == "done"
-           and r.get("unit") not in void_units and (r.get("at") or 0) > last for r in rs.get("runs") or []):
-        return False
-    probe = next((f.get("probe") for f in voids if (f.get("at") or 0) == last and f.get("probe")), None)
-    if probe and not any(x.get("how") == "probe" for x in lifts):
-        try:
-            rc, line = VOID_PROBE_READ(probe)
-        except Exception as e:  # noqa: BLE001 - a reader that raises is could not look; the trial rule decides
-            rc, line = None, "%s: %s" % (type(e).__name__, e)
-        rs.setdefault("void_probe_reads", {})[concept] = {"at": now, "rc": rc, "line": str(line)}
-        if rc == 0:
-            void_lift(rs, concept, now, "probe", "the dry check `%s` exited 0: %s" % (" ".join(probe[-2:]), line))
-            return False
-        if rc == 1:
-            return True                 # the failed step still fails: no trial
-    wait = VOID_TRIAL_WAIT_S * 2 ** len(lifts)
-    if now >= last + wait:
-        void_lift(rs, concept, now, "trial", "one trial run, %d min after the last void (%d earlier lift(s) voided)" % (
-            wait // 60, len(lifts)))
-        return False
-    return True
-
-
-def void_lift(rs, concept, now, how, reading):
-    """The void hold on `concept` ends: one `void_lifts` row (pruned to two days), read by void_held."""
-    keep = [x for x in rs.get("void_lifts") or [] if isinstance(x, dict) and now - (x.get("at") or 0) < 2 * 86400]
-    rs["void_lifts"] = keep + [{"day": day_of(now), "concept": concept, "at": now, "how": how, "reading": reading}]
-
-
-def void_route(name, rs, cfg, run, cause, now, act, obs):
-    """A void_system stage close (void_cause): no rejection is remembered (no arbiter on a second one), the chain that
-    launched the dead run is given back, and the stage is chained again. At run_void.SYSTEM_FAULT_LIMIT void runs on
-    one concept in a day it stops as a system fault (alarm role:<Role>:system_fault): nothing is chained and nothing is
-    spent. -> "rechained" | "not_chained" | "system_fault"."""
-    import run_void as RV
-    concept, item, day = run["concept"], run.get("item"), day_of(now)
-    vf = [f for f in rs.get("void_faults") or [] if isinstance(f, dict) and f.get("day") == day]
-    fault = {"day": day, "concept": concept, "unit": run["unit"], "cause": cause, "at": now}
-    probe = void_probe_argv(concept, cause)
-    if probe:
-        fault["probe"] = probe      # void_held reads it at the limit: the hold ends when the failed step passes
-    vf.append(fault)
-    rs["void_faults"] = vf
-    n = sum(1 for f in vf if f.get("concept") == concept)
-    gave = give_back_chain(rs, run["unit"])     # the dead run's own chain, at the limit too
-    head = "%s run %s on %s: VOID (void_system: %s)" % (name, run["unit"], os.path.basename(os.path.normpath(concept)),
-                                                        cause)
-    if n >= RV.SYSTEM_FAULT_LIMIT:
-        act(do="alarm", kind="role:%s:system_fault" % name, ticket=item, note=True, conductor_log=True,
-            raise_first="%s: %d runs on %s died of a system cause today; nothing is chained until the cause is read." % (
-                name, n, os.path.basename(os.path.normpath(concept))),
-            why="%s; %d void_system runs on it today (limit %d, %s): not chained, no retry spent" % (
-                head, n, RV.SYSTEM_FAULT_LIMIT, RV.ALARM_ID))
-        return "system_fault"
-    req = None
-    if cfg.get("chain_stages") is True:
-        status = obs.get("stage_status") or stage_status
-        try:
-            stage = (status(concept) or {}).get("stage")
-        except Exception:  # noqa: BLE001 - the stage only labels the request
-            stage = None
-        req = chain_ask(name, rs, cfg, concept, stage, now, act, run["unit"], item, run.get("mode") or "run",
-                        "%s run %s was void_system (%s): the stage runs again" % (name, run["unit"], cause),
-                        "after its void run %s" % run["unit"])
-    act(do="role_hold", role=name, ticket=item, note=True, why="%s -> %s%s" % (
-        head, "re-chained" if req else "not chained (no chain_stages, cap reached or already asked)",
-        "; its chain given back" if gave else ""))
-    return "rechained" if req else "not_chained"
-
-
-def stage_close(concept, unit, tokens, sync=True):
-    """designer_stage.close_run: the run's charge, then its result.json validated -> (accepted, reasons)."""
-    import designer_stage as DS
-    if sync:
-        judge_sync(concept)
-    return DS.close_run(concept, unit, tokens, repo=DS.REPO)
-
-
-def stage_stop(concept, unit, why):
-    """designer_stage.abort_run: drop the open run no model ever worked, saying why -> True when it was the open run."""
-    import designer_stage as DS
-    return DS.abort_run(concept, unit, why=why)
-
-
-def stage_land(concept, unit):
-    """designer_stage.land_state: the harvest's stage.json and result files onto origin/main -> its one line."""
-    import designer_stage as DS
-    return DS.land_state(concept, unit)
-
-
-# DESIGNER_STAGES_WIRE_NOBODY_PRESSED_GO: a stage-machine role whose row sets chain_stages true chains its own next
-# stage. A run whose close is ACCEPTED and leaves the concept at status=ready (stage N done -> N+1, or a return to an
-# earlier stage) queues a run-now for that concept, by the Dispatcher, launched by the next decide through every gate a
-# hand-pressed run-now passes (off file, account pick, stage_open's refusals). waiting_owner, blocked and
-# locked chain nothing (the owner, the dependency or nobody moves them); a REJECTED result chains nothing (its alarm
-# stands, and a retry loop would spend unwatched). run_now is one slot per role: a chain that finds it taken waits in
-# rs["run_now_queue"] (one entry per concept) and takes the slot once it frees. Before this, every finished stage sat
-# ready until queues.designer.stalled_min alarmed (OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV: 3 concepts, 60+ min).
-
-
-def stage_status(concept):
-    """-> the concept's stage.json (designer_stage.load_state)."""
-    import designer_stage as DS
-    return DS.load_state(concept)
-
-
-def chain_next(name, rs, cfg, run, now, act, status):
-    """After an accepted stage close: queue the concept's next run (see the role's chain_max_per_day). -> the queued request or
-    None. status(concept) -> its stage.json; an unreadable one is said and chains nothing."""
-    if cfg.get("chain_stages") is not True or not run.get("concept"):
-        return None
-    concept = run["concept"]
-    try:
-        st = status(concept)
-    except Exception as e:  # noqa: BLE001 - said; a hand run-now still works
-        act(do="alarm", kind="role:%s:chain" % name, ticket=run.get("item"), note=True,
-            why="%s run %s on %s: next stage NOT chained, its stage.json is unreadable: %s" % (
-                name, run["unit"], concept, str(e)))
-        return None
-    if not isinstance(st, dict) or st.get("status") != "ready":
-        return None
-    cfg = dict(cfg, runner=run.get("runner", cfg.get("runner", "claude")))
-    return chain_ask(name, rs, cfg, concept, st.get("stage"), now, act, run["unit"], run.get("item"),
-                     run.get("mode") or "run", "%s run %s closed" % (name, run["unit"]),
-                     "after run %s" % run["unit"])
-
-
-def owner_held(name, rs, concept, now, act, pause_state=None):
-    """True when the owner holds `concept`'s mod (mod_owner_hold.json; item RIMMANDRAKE_HOLD_SIX_BIOME_MODS_ONLY_PYRELANDS_
-    STAYS): nothing is chained or launched on it. Said once a day per concept as a role_hold note, never an alarm. An
-    unreadable hold file holds every concept (nothing can be proved unheld), alarmed once per outage."""
-    import mod_owner_hold as OH
-    try:
-        h = OH.held(concept)
-    except OH.Unreadable as e:
-        if not rs.get("hold_blind"):
-            act(do="alarm", kind="role:%s:mod_owner_hold" % name, note=True, conductor_log=True,
-                why="%s: the owner hold file cannot be read, so NO concept is chained or launched: %s" % (name, e))
-        rs["hold_blind"] = str(e)
-        return True
-    rs.pop("hold_blind", None)
-    if pipeline_held(name, rs, concept, now, act, pause_state=pause_state):
-        return True
-    import control as C
-    if h and h.get("control") and h.get("design_ok") and name in C.DESIGNER_ROLES:
-        return False    # `pipe off <Mod> --design-ok`: its Designer runs; control admits it (control.design_passes)
-    if not h:
-        return False
-    mark = "%s %s" % (day_of(now), OH.key(concept))
-    said = [k for k in rs.get("hold_said") or [] if str(k).startswith(day_of(now) + " ")]
-    if mark not in said:
-        act(do="role_hold", role=name, note=True, why="%s: %s is not chained or launched: %s" % (
-            name, OH.key(concept), OH.status(h)))
-        said.append(mark)
-    rs["hold_said"] = said
-    return True
-
-
-def pipeline_held(name, rs, concept, now, act, pause_state=None):
-    """True when the pipeline's pause (pipeline_pause.py; item RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED) stands on
-    `concept`'s mod, or on the whole pipeline (concept None: pause all only): nothing is chained, resumed or launched.
-    A planned stop: said once a day per scope as a role_hold note, never an alarm. An unreadable pause store holds
-    everything (a pause that cannot be proved lifted is never read as running), alarmed once per outage."""
-    import pipeline_pause as PP
-    import control as C
-    pst = PP.state(now) if pause_state is None else pause_state
-    why = PP.reason(pst, concept)
-    if (why and concept and name in C.DESIGNER_ROLES and not pst.get("error") and not pst.get("all")
-            and ((pst.get("mods") or {}).get(PP.key(concept)) or {}).get("design_ok")):
-        why = None      # `pipe off <Mod> --design-ok`: the mod's Designer runs; its builds stay off
-    if not why:
-        rs.pop("pause_blind", None)
-        return False
-    if pst.get("error") and not rs.get("pause_blind"):
-        act(do="alarm", kind="role:%s:pipeline_pause" % name, note=True, conductor_log=True,
-            why="%s: %s" % (name, why))
-        rs["pause_blind"] = why
-    scope = PP.key(concept) if concept else "all"
-    mark = "%s %s" % (day_of(now), scope)
-    said = [k for k in rs.get("pause_said") or [] if str(k).startswith(day_of(now) + " ")]
-    if mark not in said:
-        act(do="role_hold", role=name, note=True, why="%s: %s not chained or launched: %s" % (
-            name, "%s is" % scope if concept else "nothing is", why))
-        said.append(mark)
-    rs["pause_said"] = said
-    return True
-
-
-def _chain_cap_view(rs, cfg, concept, stage, now):
-    """(today's chain counts, today's chain stages, forward, n, cap) for `concept` at `stage`: THE chain-cap rule, shared by
-    chain_ask and by ops_watch's stall reader (chain_capped), so the alarm and the hold cannot disagree. The cap brakes
-    loops, not progress (RIMMANDRAKE_PASS_FORWARD_STAGES_PAST_DESIGNER_CHAIN_CAP: on 2026-11-15 Graffiti met it at
-    stage 3 and the Conductor pressed stages 3, 4 and 5 by hand): a stage this concept has not been chained at today is
-    forward progress and is chained past the cap, up to twice the cap; a stage chained before is a return, and past
-    the cap that is the loop the alarm names. (The stage history must cover every chained run of the day: counts with
-    no history, as on the day this landed, prove nothing about progress and keep the plain cap.)"""
-    day = day_of(now)
-    counts = {k: v for k, v in (rs.get("chain_day") or {}).items() if k.startswith(day + " ")}
-    key = "%s %s" % (day, concept)
-    n, cap = chain_cap(cfg, concept, counts.get(key, 0))
-    stages = {k: list(v) for k, v in (rs.get("chain_stages_day") or {}).items() if k.startswith(day + " ")}
-    forward = (n >= cap and stage is not None and str(stage) not in stages.get(key, [])
-               and len(stages.get(key, [])) == counts.get(key, 0) and n < 2 * cap)
-    return counts, stages, forward, n, cap
-
-
-def chain_cap_view(rs, cfg, concept, stage, now):
-    """Compatibility view: today's counts, stages and forward-progress decision."""
-    return _chain_cap_view(rs, cfg, concept, stage, now)[:3]
-
-
-def chain_cap(cfg, concept, n):
-    """-> (today's chained runs on `concept`, chain_max_per_day) through the control store: `pipe set|add|reset|limit
-    <Mod> chain_runs_day ...` moves both (the account is the concept folder's name). An unreadable store reads the raw
-    count and cap: chain_ask's owner_held read refuses on that store first, so nothing is chained on it."""
-    import pipeline_control as PC
-    mod = os.path.basename(os.path.normpath(str(concept)))
-    cap = cfg["chain_max_per_day"]
-    try:
-        return PC.used(mod, "chain_runs_day", n), PC.limit(mod, "chain_runs_day", cap)
-    except PC.Unreadable:
-        return n, cap
-
-
-def chain_capped(rs, cfg, concept, stage, now):
-    """True when chain_ask would HOLD `concept` on the per-concept daily chain cap right now (a deliberate hold that
-    raised role:<Role>:chain_cap once, or whose role is switched off, so the stall reader must not count it too)."""
-    _counts, _stages, forward, n, cap = _chain_cap_view(rs, cfg, concept, stage, now)
-    return n >= cap and not forward
-
-
-def role_switched_off(name, now):
-    """True when a live switch stands on role:<name> (`pipe off role:<name>`). An unreadable store reads False, so the
-    chain_cap alarm still rings. Only the switch rows are read: a rule that refuses a bare role spec is not a switch."""
-    import control as C
-    try:
-        return any(row["scope"] == "role:%s" % name for row in C.switches(now=now))
-    except C.Unreadable:
-        return False
-
-
-def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode, cause, after, reasons=None,
-              *, owner_checked=False, switch_read=None):
-    """Ask (or queue behind the taken slot) one run-now for `concept`, under the per-concept daily cap. -> the request
-    or None. Shared by the harvest's chain_next and the decide tick's chain_sweep. `reasons` (a rejected close's, every
-    one in full) ride on the request into the launch message (run_now_job, prompt). A concept the owner holds is never
-    asked (owner_held)."""
-    if not owner_checked and owner_held(name, rs, concept, now, act):
-        return None
-    if judge_waited(name, rs, concept, now, act, item):
-        return None     # a unit would end at stage5-judge: only a calibrated coverage brief moves it (judge_wait); read
-                        # before the void hold, which those very ends raised, so the tick names the true wait
-    if void_held(rs, concept, now):
-        return None     # role:<Role>:system_fault was raised once by void_route; the sweep asks nothing either
-    day = day_of(now)
-    key = "%s %s" % (day, concept)
-    counts, stages, forward, n, cap = _chain_cap_view(rs, cfg, concept, stage, now)
-    rs["chain_stages_day"] = stages
-    if n >= cap and not forward:
-        if (switch_read or role_switched_off)(name, now):
-            rs["chain_day"] = counts
-            return None                           # nothing of a switched-off role can loop; not marked as said
-        said = [k for k in rs.get("chain_cap_said") or [] if str(k).startswith(day + " ")]
-        rs["chain_day"] = counts
-        if key in said:
-            rs["chain_cap_said"] = said
-            return None                           # said once today; the sweep re-meets it every tick
-        rs["chain_cap_said"] = said + [key]
-        act(do="alarm", kind="role:%s:chain_cap" % name, ticket=item, note=True, conductor_log=True,
-            raise_first="%s chained %s %d times today: it is looping; look at its stage history." % (
-                name, os.path.basename(os.path.normpath(concept)), n),
-            why="%s on %s: stage %s ready but NOT chained (%s), %d chained runs today (chain_max_per_day %d)" % (
-                name, concept, stage, cause, n, cap))
-        rs["chain_day"] = counts
-        return None
-    rs["chain_day"] = counts
-    pending = rs.get("run_now")
-    if isinstance(pending, dict) and pending.get("concept") == concept:
-        return None                               # already asked for: the pending request runs this stage
-    counts[key] = counts.get(key, 0) + 1
-    stages.setdefault(key, []).append(str(stage))
-    req = {"at": now, "by": "Dispatcher", "mode": mode, "concept": concept, "chained_from": chained_from,
-           "chain_key": key, "chain_stage": str(stage),    # a void_system end of its run gives this chain back
-           "why": "chain: %s, stage %s ready%s" % (cause, stage, (
-               "; delegated: past the daily chain cap of %d on forward progress (stage %s not chained today, run %d "
-               "of at most %d)" % (cap, stage, counts[key], 2 * cap)) if forward else "")}
-    if cfg.get("runner"):
-        req["runner"] = cfg["runner"]
-    if reasons:
-        req["reasons"] = [str(r) for r in reasons]
-    if isinstance(pending, dict):
-        queue = [q for q in rs.get("run_now_queue") or [] if isinstance(q, dict) and q.get("concept") != concept]
-        rs["run_now_queue"] = queue + [req]
-        how = "queued behind the pending run-now on %s" % pending.get("concept")
-    else:
-        rs["run_now"] = req
-        how = "run-now asked"
-    act(do="role_hold", role=name, ticket=item, note=True,
-        why="%s: %s stage %s ready %s: next stage chained (%s)" % (
-            name, os.path.basename(os.path.normpath(concept)), stage, after, how))
-    return req
-
-
-# OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV (3rd recurrence): chain_next fires only when a run's close is harvested,
-# so a concept left ready any other way (closed before chain_stages existed, a hand close, a run the harvest never saw,
-# a waiting_owner he has answered) sat until queues.designer.stalled_min rang: GimmeSomeSlack and Pyrelands, 4 h+.
-# Each decide tick of a chain_stages role now sweeps every concept the stall alarm counts as pending (the same rule:
-# designer_stage's ready, or waiting_owner answered) and asks its run once it has waited CHAIN_SWEEP_GRACE_S, through
-# chain_ask's cap and slot. Skipped: a concept no run has opened (never_opened), an open run, a last result REJECTED and PARKED (designer_stage.rejection_parked:
-# a retry cannot help; parked_record says so, ops_watch's stall reader skips it by the same rule), a concept
-# already holding the slot or a queue place, and one a running run of this role works on. A rejected concept that is
-# not parked (the path its rejection cited has landed since, or an unlabelled rejection not yet met twice) is
-# re-chained with the rejection's reasons (RELAPSE_QUEUES_FIX_DIED_TWICE: GSS sat 6 h after its missing file landed).
-# budget: danger=the sweep chains a concept that a harvest is about to chain; ends no work: the sweep leaves it for a later
-# budget: sweep
-CHAIN_SWEEP_GRACE_S = 600    # a harvest chains at once; the sweep is for what no harvest will ever see
-
-
-def never_opened(st):
-    """True for a concept no run has opened: stage 0, no result, no open run, no `open` row in its history (what
-    designer_stage init leaves). The sweep and the Designer stall reader (ops_watch._q_designer) skip it: a new concept
-    moves only on a hand run-now, once its mod's readiness list reads READY and `pipe on <Mod>` cites it
-    (RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS: init on a new mod was swept into an opus Designer run 10
-    min later; the role's enabled false means run-now only and stops no request). A first run that opened and died
-    leaves its `open` row, so that concept is swept as before."""
-    return (isinstance(st, dict) and st.get("stage") == 0 and not st.get("results") and not st.get("running")
-            and not any(isinstance(h, dict) and h.get("what") == "open" for h in st.get("history") or []))
-
-
-def _concept_names(root):
-    with os.scandir(root) as entries:
-        return sorted(entry.name for entry in entries if not entry.name.startswith("."))
-
-
-def stage_concepts(repo=None):
-    """-> [(concept dir, stage.json, pending-since epoch or None)] over designer_stage.concepts_root(), pending as
-    ops_watch's queues.designer reader counts it: ready -> the later of its last history row and its open run's start;
-    waiting_owner -> his answer (designer_stage.owner_answered_at), None while he has not answered; else None. An
-    unreadable dir, stage.json or OWNER shard raises (the sweep alarms; never a calm nothing)."""
-    import designer_stage as DS
-    root = DS.concepts_root()
-    out = []
-    # glob hides directory read errors. A failed scan must reach chain_sweep as a blind tick.
-    for name in retry_read(_concept_names, root):
-        d = os.path.join(root, name)
-        try:
-            retry_read(os.lstat, DS.state_path(d))
-        except (FileNotFoundError, NotADirectoryError):
-            continue
-        st = DS.load_state(d)
-        run_at = DS.epoch((st.get("running") or {}).get("at")) if isinstance(st.get("running"), dict) else None
-        since = None
-        if st.get("status") == "waiting_owner":
-            since = DS.owner_answered_at(st, d, repo or DS.REPO)
-        elif st.get("status") == "ready":
-            hs = [h for h in (st.get("history") or []) if isinstance(h, dict)]
-            ts = [t for t in ((DS.epoch(hs[-1].get("at")) if hs else None), run_at) if t is not None]
-            since = max(ts) if ts else None
-        out.append((d, st, since))
-    return out
-
-
-def concepts_behind(clone, repo=None, tick_cache=None):
-    """-> {concept name: [sha of the tick clone's stage.json, sha of the role clone's or None]} for every concept whose
-    stage.json in the tick's own clone (repo, default designer_stage.REPO, which the dispatcher keeps level with origin/main)
-    differs from the role clone's, or that the role clone lacks. A concept only the role clone holds is not behind.
-    Raises OSError when a folder or file cannot be read (level_idle_clone says so; never a calm 'level')."""
-    import glob
-    import designer_stage as DS
-    repo = repo or DS.REPO
-    root = os.path.join(repo, "design", "concepts")
-    if not os.path.isdir(root):
-        raise OSError("tick clone concepts dir missing: %s" % root)
-    source = (tick_cache or {}).get("concept_hashes")
-    if source is None:
-        source = {}
-        for f in sorted(glob.glob(os.path.join(root, "*", "stage.json"))):
-            with open(f, "rb") as a:
-                source[os.path.basename(os.path.dirname(f))] = hashlib.sha256(a.read()).hexdigest()[:16]
-        if tick_cache is not None:
-            tick_cache["concept_hashes"] = source
-    out = {}
-    for mod, theirs in source.items():
-        try:
-            with open(os.path.join(clone, "design", "concepts", mod, "stage.json"), "rb") as b:
-                mine = hashlib.sha256(b.read()).hexdigest()[:16]
-        except FileNotFoundError:
-            mine = None
-        if mine != theirs:
-            out[mod] = [theirs, mine]
-    return out
-
-
-def level_idle_clone(name, rs, cfg, act, sync=None, behind=None, catch_up=None):
-    """Level a stage-machine role's own clone when no run of the role is live in it and its concept states differ from
-    the tick clone's (found under RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE; page
-    design/specs/2026-11-29-level-idle-designer-clone/boundary.md). The role clone moves only at its own units' ./sync,
-    and the orphan sweep (chain_sweep) reads it, so state landed from another clone (a Conductor's
-    `coverage_judge.py release`, an `unblock`) never reached the sweep: DirectSun read 'blocked' 14 h after its
-    release (2026-11-28 18:14Z to 2026-11-29 08:10Z) and nothing ran. One sync per distinct difference: a difference
-    the sync did not remove (newer unlanded state in the role clone, or a tick clone behind it) is not synced again
-    each tick. A sync whose fetch timed out (a clone too far behind to fetch in the beat: the Designer's, 4 days, 2026-12-06,
-    LIVE_RESTORE_DISPATCHER_4D3A102C) starts catch_up_fetch, so the next sync is small.
-    -> True levelled, False the sync failed (alarmed), None nothing done."""
-    clone = cfg.get("clone")
-    if cfg.get("stage_machine") != "designer_stage" or not role_clones.is_role_clone(clone):
-        return None
-    if not os.path.isdir(clone):
-        return None     # no clone yet (the role's first launch makes it): not stale, nothing to level, no alarm
-    if any(isinstance(r, dict) and r.get("state") == "running" for r in rs.get("runs") or []):
-        return None     # a live run's working tree: nothing moves under it (level_for_concept)
-    try:
-        diff = (behind or concepts_behind)(clone)
-    except OSError as e:
-        if rs.get("level_blind") != str(e):
-            act(do="alarm", kind="role:%s:clone_level" % name, note=True, ticket=cfg.get("ledger_item"),
-                why="%s: cannot compare the role clone %s with the tick clone, so a state landed from another clone "
-                "may not reach the orphan sweep: %s" % (name, clone, e))
-        rs["level_blind"] = str(e)
-        return None
-    rs.pop("level_blind", None)
-    if not diff:
-        rs.pop("level_sig", None)
-        return None
-    sig = hashlib.sha256(json.dumps(diff, sort_keys=True).encode("utf-8")).hexdigest()[:16]
-    if rs.get("level_sig") == sig:
-        return None
-    rs["level_sig"] = sig
-    ok, words = (sync or role_clones.sync)(clone)
-    if not ok:
-        if "TimeoutExpired" in str(words) or "timed out" in str(words):
-            words = "%s; %s" % (words, (catch_up or catch_up_fetch)(clone))
-        act(do="alarm", kind="role:%s:clone_level" % name, note=True, conductor_log=True, ticket=cfg.get("ledger_item"),
-            why="%s: the idle role clone %s differs from origin/main on %s and ./sync failed, so the orphan sweep reads "
-            "stale concept states: %s" % (name, clone, ", ".join(sorted(diff)), words))
-    return ok
-
-
-def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=None):
-    """Ask a run for every orphaned pending concept (see CHAIN_SWEEP_GRACE_S). -> the requests asked. parked(st) ->
-    why a rejected concept is parked, or None (default designer_stage.rejection_parked against designer_stage.REPO).
-    owner_parked(st, concept) -> why the open would refuse it as parked on his word, or None (default
-    designer_stage.owner_parked; incident roles-20261210041937)."""
-    if cfg.get("chain_stages") is not True:
-        return []
-    import monitor_read as MR
-    ans = MR.read_with_retry(lambda: list(concepts()), retries=1, label="%s concepts" % name)
-    if not ans.ok:
-        # One blind tick is not an outage: after monitor_read retries once inside the tick, a lasting
-        # 9p read failure (ENOMEM on /mnt/d, 2026-12-03 03:58Z, incident roles-20261203040118) alarms on the
-        # second blind tick in a row, keeping COULD NOT LOOK apart from FAILED.
-        n = int(rs.get("sweep_blind_n") or 0) + 1
-        cause = str(ans)
-        if n == 2:
-            act(do="alarm", kind="role:%s:chain_sweep" % name, ticket=cfg.get("ledger_item"), note=True,
-                why="%s: orphaned ready concepts NOT swept, the concepts cannot be read on two ticks in a row (%s); "
-                "alarmed once per outage" % (name, cause))
-        rs["sweep_blind"], rs["sweep_blind_n"] = cause, n
-        return []
-    rows = ans.value
-    rs.pop("sweep_blind", None)
-    rs.pop("sweep_blind_n", None)
-    grace = cfg.get("chain_sweep_grace_s", CHAIN_SWEEP_GRACE_S)
-    held = {q.get("concept") for q in [rs.get("run_now")] + list(rs.get("run_now_queue") or []) if isinstance(q, dict)}
-    held |= {r.get("concept") for r in rs.get("runs") or [] if isinstance(r, dict) and r.get("state") == "running"}
-    asked = []
-    still_parked = set()
-    lane = cfg.get("sweeps_runner")     # a runner lane (Designer: claude, DesignerCodex: codex) sweeps only its own
-    pause_state = None
-    switch_state = {}
-
-    def sweep_switch(role, at):
-        if "off" not in switch_state:
-            switch_state["off"] = role_switched_off(role, at)
-        return switch_state["off"]
-
-    for concept, st, since in rows:
-        if since is None or not isinstance(st, dict) or st.get("running") or concept in held or now - since < grace:
-            continue
-        if never_opened(st):
-            continue                    # a new concept: only a hand run-now starts it (never_opened)
-        if lane and (st.get("runner") or "claude") != lane:
-            continue
-        if pause_state is None:
-            import pipeline_pause as PP
-            pause_state = PP.state(now)
-        if owner_held(name, rs, concept, now, act, pause_state):
-            continue                    # held by the owner: not swept, not parked, no alarm (mod_owner_hold.py)
-        if owner_parked is None:
-            import designer_stage as DS
-            owner_parked = DS.owner_parked
-        try:
-            pw = owner_parked(st, concept)
-        except Exception:  # noqa: BLE001 - swept as before: the open itself still refuses a park, said by stage_refused
-            pw = None
-        if pw:                          # its open is refused until his word: asking a run only spends the chain cap
-            parked_record(name, rs, cfg, concept, st, None, pw, now, act)
-            still_parked.add(concept)
-            continue
-        if judge_waited(name, rs, concept, now, act, cfg.get("ledger_item")):
-            continue                    # its true wait (judge_wait): rejections left by units that ended at
-                                        # stage5-judge are no reason to park it for the arbiter (GelatinousSlime)
-        res = [r for r in st.get("results") or [] if isinstance(r, dict)]
-        reasons = None
-        if res and res[-1].get("outcome") == "rejected":
-            if parked is None:
-                import designer_stage as DS
-                parked = DS.rejection_parked
-            try:
-                why = parked(st)
-            except Exception as e:  # noqa: BLE001 - an unreadable cause is parked (no blind retry); the stall reader
-                why = "parked rule raised: %s" % str(e)   # meets the same raise and reports itself blind
-            if why:
-                parked_record(name, rs, cfg, concept, st, res[-1], why, now, act)
-                still_parked.add(concept)
-                continue
-            reasons = [str(w) for w in res[-1].get("why") or []]
-        mins = int((now - since) // 60)
-        selected = dict(cfg, runner=st["runner"]) if st.get("runner") else cfg
-        req = chain_ask(name, rs, selected, concept, st.get("stage"), now, act, "orphan-sweep", cfg.get("ledger_item"),
-                        "run", "orphan sweep, %s %d min with nothing chained%s" % (
-                            st.get("status"), mins, ", its rejection's cause gone" if reasons is not None else ""),
-                        "for %d min with no run chained (orphan sweep)" % mins, reasons=reasons,
-                        owner_checked=True, switch_read=sweep_switch)
-        if req:
-            held.add(concept)
-            asked.append(req)
-    said = {c: v for c, v in (rs.get("parked_said") or {}).items() if c in still_parked}
-    if said:
-        rs["parked_said"] = said                  # one no longer parked leaves: a later parking is said afresh
-    else:
-        rs.pop("parked_said", None)
-    return asked
-
-
-def parked_record(name, rs, cfg, concept, st, last, why, now, act):
-    """A concept the sweep parks leaves a record: an alarm on the ledger and in the Conductor's log, once per day and
-    per distinct parking (DESIGNER_RECHAIN_FIX_REJECTS_WAIT_FOREVER). The stall reader skips a parked concept by the
-    same rule and the stage_rejected alarm is one kind shared by every concept, rate-limited, so without this a
-    concept could wait for good with no line anywhere saying so. The kind carries a hash of stage and masked reasons:
-    another concept's parking, or this one's for a new reason, is never swallowed by the repeat limit. last None: a
-    concept parked on his word (designer_stage.owner_parked), not on a rejection; its why is the reason."""
-    why_list = last.get("why") if last else [why]
-    sig = "%s|%s" % (st.get("stage"), " ; ".join(sorted(_RUN_RX.sub("#", str(w)) for w in why_list or [])))
-    mark = "%s %s" % (day_of(now), hashlib.sha256(sig.encode("utf-8")).hexdigest()[:10])
-    book = rs.setdefault("parked_said", {})
-    if book.get(concept) == mark:
-        return
-    book[concept] = mark
-    mod = os.path.basename(os.path.normpath(concept))
-    act(do="alarm", kind="role:%s:parked:%s:%s" % (name, mod, mark.split()[1]),
-        ticket=st.get("item") or cfg.get("ledger_item"), note=True, conductor_log=True,
-        why="%s: %s stage %s is PARKED, the orphan sweep will not re-chain it: %s%s" % (
-            name, mod, st.get("stage"), why, ". Rejected run %s at %s: %s" % (
-                last.get("run"), last.get("at"), "; ".join(str(w) for w in (last.get("why") or [])[:4])) if last else ""))
-
-
-def chain_pop(rs, now):
-    """A free run-now slot takes the oldest chained request waiting for it, stamped now (its TTL starts here)."""
-    if rs.get("run_now") is None and rs.get("run_now_queue"):
-        q = [x for x in rs["run_now_queue"] if isinstance(x, dict)]
-        if q:
-            rs["run_now"] = dict(q[0], at=now)
-        rs["run_now_queue"] = q[1:]
-        if not rs["run_now_queue"]:
-            rs.pop("run_now_queue")
-
-
-def stage_turn(concept):
-    """-> the concept's turn that waits on him (designer_stage.pending_turn), or None."""
-    import designer_stage as DS
-    return DS.pending_turn(concept, repo=DS.REPO)
-
-
-# ROLES_FIX_REJECTED_STAGE_ROUTES_BY_CAUSE (WP-15, redesign_final.md §2 G21, §5 row 15). A REJECTED stage close chained
-# nothing whatever its cause (its alarm stood until a person re-pressed the same role), so a defect in the CHECK or the
-# ENVIRONMENT came back to the role that could not fix it. Now the rejection's cause class routes it:
-#   module       -> builder: the same role re-chained once, its run told the full reasons (chain_ask, under its cap)
-#   check | bar  -> the alarm stands for the checker's owner (RIMMANDRAKE_RETIRE_SETTER_ARBITER_SEAMS_EVERY_LAUNCH_REFUSED:
-#                   the Setter seam resat Relentless-era exams only, and every Setter unit it started was refused)
-#   environment  -> the cause book: attached to the live cause record (cause_book.attach), never a new item and never
-#                   a re-chain; with no live record the alarm stands and Operations' incident files it once
-#   unknown / mixed -> builder, with the full reasons (the owner of the work reads them first)
-# and a rejection IDENTICAL to the concept's previous one (same stage, class and reasons, run names masked) is not
-# looped a second time: its alarm stands (the Relentless-era arbiter is retired with the Setter).
-# The class is the Marker's when one labelled the reasons
-# (a "[cause:<class>]" tag, evidence.py marker `classes`); unlabelled, it is read off the run: an account death, an
-# is_error result or a stopped run is environment; a run that finished and was refused by the program check is module;
-# a failed run with nothing more said is unknown.
-CAUSE_CLASSES = ("module", "check", "bar", "environment")
-CAUSE_ROUTE = {"module": "builder", "check": "setter", "bar": "setter", "environment": "cause_book",
-               "unknown": "builder", "mixed": "builder"}
-CAUSE_TAG_RX = re.compile(r"\[cause:([a-z]+)\]")
-REJECTION_KEEP = 4            # signatures remembered per concept (only the last decides "identical")
-_RUN_RX = re.compile(r"rm-role-[a-z]+-\d+|\b\d{6,}\b")
-
-
-def rejection_cause(errs, run=None, res=None, classes=None):
-    """Pure. -> (class, why). class is one of CAUSE_CLASSES, 'mixed' (two or more labelled classes) or 'unknown'."""
-    labels = {str(c).lower() for c in (classes or [])}
-    labels |= {m.group(1) for e in errs or [] for m in CAUSE_TAG_RX.finditer(str(e))}
-    known = labels & set(CAUSE_CLASSES)
-    if len(known) > 1:
-        return "mixed", "labelled %s" % "+".join(sorted(known))
-    if known:
-        return next(iter(known)), "labelled %s" % next(iter(known))
-    run = run or {}
-    acct = account_death(res)
-    if acct:
-        return "environment", "account death %s" % acct
-    if isinstance(res, dict) and res.get("is_error"):
-        return "environment", "is_error result (%s)" % (res.get("terminal_reason") or res.get("subtype") or "?")
-    if run.get("stop_tries"):
-        return "environment", "run stopped after run_max_s (%d stop(s))" % run["stop_tries"]
-    if run.get("state") == "done":
-        return "module", "the run finished and the program check refused its result"
-    return "unknown", "run %s with no result and no environment signal" % (run.get("state") or "?")
-
-
-def rejection_sig(stage, cls, errs):
-    """Pure. Two rejections are identical when stage, class and reasons agree with run names and long ids masked."""
-    return "%s|%s|%s" % (stage, cls, " ; ".join(sorted(_RUN_RX.sub("#", str(e)) for e in errs or [])))
-
-
-def remember_rejection(rs, concept, sig, unit, now):
-    """-> True when `sig` repeats the concept's previous rejection. Records it either way (rs["rejections"])."""
-    book = rs.setdefault("rejections", {})
-    rows = [r for r in book.get(concept) or [] if isinstance(r, dict)]
-    again = bool(rows) and rows[-1].get("sig") == sig
-    book[concept] = (rows + [{"sig": sig, "unit": unit, "at": now}])[-REJECTION_KEEP:]
-    return again
-
-
-def forget_rejections(rs, concept):
-    """An accepted close ends the concept's rejection run: the next rejection is a first again."""
-    if concept in (rs.get("rejections") or {}):
-        rs["rejections"].pop(concept)
-        if not rs["rejections"]:
-            rs.pop("rejections")
-
-
 # RELENTLESS_ROLE_LAUNCH_HARDEN_CAUSE_BOOK: the cause-book seam DECIDES only. It returns the action that carries its
 # route out (role_cause_attach), which dispatcher.execute performs through cause_attach, so a dry run (and any decision
 # collected without --apply) writes no book.
@@ -3808,17 +2230,6 @@ def cause_book_path():
         sys.path.append(utils)
     import ops_watch
     return ops_watch.ops_dir() / "causes.json"
-
-
-def to_cause_book(key, said, now, role=None, path=None):
-    """The cause-book seam (WP-05 cause_book.py, ops_watch's causes.json). Reads only. -> the role_cause_attach action
-    that attaches to the live record of `key`, or None when there is no live record (nothing filed here: the alarm
-    stands and Operations files it once). An unreadable book raises (the route says so; the alarm stands)."""
-    import cause_book as CB
-    if CB.live(CB.load(path or cause_book_path()), key) is None:
-        return None
-    return dict(do="role_cause_attach", role=role, key=key, said=said, at_s=now, note=False,
-                why="%s rejection: attach to cause %s" % (role or "role", key))
 
 
 def cause_attach(key, said, at_s, path=None, wait_s=CAUSE_ATTACH_WAIT_S):
@@ -3868,80 +2279,6 @@ def owe_cause_attach(st, a):
     return dropped
 
 
-def env_cause_key(name, cls_why):
-    """Pure. The cause-book key of an environment rejection: one per role and environment signal."""
-    return "role-env|%s|%s" % (name, _RUN_RX.sub("#", cls_why))
-
-
-def route_rejection(name, rs, cfg, run, res, errs, now, act, obs, classes=None):
-    """A rejected stage close -> its route (see CAUSE_ROUTE). Says the route on the ledger; -> the route taken, one of
-    builder / setter / cause_book / arbiter / alarm (the seam had nowhere to send it: the stage_rejected alarm stands)."""
-    concept, item = run["concept"], run.get("item")
-    cls, cls_why = rejection_cause(errs, run, res, classes)
-    status = obs.get("stage_status") or stage_status
-    try:
-        stage = (status(concept) or {}).get("stage")
-    except Exception:  # noqa: BLE001 - the stage is only part of the signature here
-        stage = None
-    sig = rejection_sig(stage, cls, errs)
-    again = remember_rejection(rs, concept, sig, run["unit"], now)
-    route = "arbiter" if again else CAUSE_ROUTE[cls]
-    head = "%s run %s on %s: rejection cause %s (%s)" % (name, run["unit"], os.path.basename(
-        os.path.normpath(concept)), cls, cls_why)
-    said, taken = None, route
-    try:
-        if route == "arbiter":
-            said, taken = "a 2nd identical rejection: not looped again, no arbiter (retired); alarm stands", "alarm"
-        elif route == "setter":
-            said, taken = "a %s rejection: the checker's owner owes the fix (no Setter: retired); alarm stands" % cls, \
-                "alarm"
-        elif route == "cause_book":
-            key = env_cause_key(name, cls_why)
-            todo = (obs.get("cause_book") or to_cause_book)(key, head, now, role=name)
-            if todo is not None:
-                act(**todo)
-                said = "attached to cause %s (no new item; role_cause_attach)" % key
-            else:
-                said, taken = "no live cause record %s: alarm stands for Operations to file once" % key, "alarm"
-        else:
-            req = None
-            if cfg.get("chain_stages") is True:
-                req = chain_ask(name, rs, cfg, concept, stage, now, act, run["unit"], item, run.get("mode") or "run",
-                                "%s run %s rejected (%s): %s%s" % (name, run["unit"], cls, "; ".join(errs[:4]),
-                                                                   " (%d reasons in full in the launch message)"
-                                                                   % len(errs) if len(errs) > 4 else ""),
-                                "after its rejected run %s" % run["unit"], reasons=errs)
-            said = "re-chained to %s with the reasons" % name if req else "builder route; not chained (no " \
-                "chain_stages, cap reached or already asked): alarm stands"
-            taken = "builder" if req else "alarm"
-    except Exception as e:  # noqa: BLE001 - said; the stage_rejected alarm already stands
-        said, taken = "route %s failed: %s: %s" % (route, type(e).__name__, str(e)), "alarm"
-    act(do="role_hold", role=name, ticket=item, note=True, why="%s -> %s: %s" % (head, route, said))
-    return taken
-
-
-def escalate_turn(name, run, t, act):
-    """A turn just closed waiting_owner: a Dispatcher escalation line in the Conductor's log, so a live Conductor puts
-    each ask to him as a question card now, not when he asks (DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP)."""
-    import designer_stage as DS
-    act(do="alarm", kind="role:%s:waiting_owner" % name, ticket=t.get("item") or run.get("item"), note=True,
-        conductor_log=True,
-        raise_first="%s's turn on %s waits on him: %d ask(s) in %s. Put each to him as a question card now." % (
-            name, t["mod"], len(t["asks"]), t.get("turn") or t["dir"]),
-        why=DS.turn_line(t))
-
-
-def stage_abort(concept, unit):
-    import designer_stage as DS
-    return DS.abort_run(concept, unit)
-
-
-def stage_unopen(concept, unit):
-    """A launch the control store refused: designer_stage.unopen_run (no abort row; the open row is taken back)."""
-    import designer_stage as DS
-    return DS.unopen_run(concept, unit)
-
-
 def mode_model(role, mode):
     """The model alias a run of `mode` gets: the schedule's `model_by_mode[mode]`, else its `model`
     (OPS_ROLE_SHRINK_RUN_COST: Operations triages alarms on sonnet, owner e7069d65ba "cheaper triage model")."""
@@ -3962,8 +2299,7 @@ def job_model(role, job):
 
 def launch_role(role, a):
     """The schedule entry execute launches for action `a`: the entry itself, or a copy carrying the model for this
-    run's mode (mode_model); for a run-now, a copy that is enabled for this one launch and runs the request's
-    pre-steps (a Designer run at stage 5: coverage_pre)."""
+    run's mode (mode_model); for a run-now, a copy that is enabled for this one launch."""
     selected = (a.get("run_now") or {}).get("runner")
     if selected:
         role = dict(role, runner=selected)
@@ -3977,27 +2313,8 @@ def launch_role(role, a):
     out = dict(role, enabled=True)
     if a["run_now"].get("escalation_of"):    # an Opus continuation: launch_argv marks it, so it escalates no further
         out["escalation_of"] = a["run_now"]["escalation_of"]
-    if a.get("concept"):          # a stage-machine run: its concept folder arms the Stop hook role_result_before_stop
-        out["designer_dir"] = a["concept"]
-        # its mod, so control admits it under that mod (a `pipe off <Mod>` refuses it at its start check), and that
-        # mod's builder model pin, read now: a run asked by run-now, the harvest's chain or the orphan sweep alike
-        # (mod_model.role_for; design/specs/2026-11-19-mod-model-pin/boundary.md)
-        out["mod"] = os.path.basename(os.path.normpath(str(a["concept"])))
-        import mod_model as MM
-        import control as C
-        try:
-            pinned = MM.role_for(out, out["mod"])
-        except (C.Unreadable, KeyError) as e:   # could not look, or a pin it cannot price: launch() refuses it, said
-            out["pin_refused"] = "the builder model pin of %s: %s: %s" % (out["mod"], type(e).__name__, e)
-        else:
-            if pinned.get("pin"):
-                a["why"] = "%s; model pinned for %s: %s, run budget x%g (pipe model)" % (
-                    a.get("why") or "", out["mod"], pinned["model"], pinned["pin"]["cap_x"])
-            out = pinned
     if a.get("pre_launch"):
         out["pre_launch"] = a["pre_launch"]
-    if (a.get("run_now") or {}).get("parent"):     # the unit env names it for the pre-launch judge (RM_PARENT_UNIT)
-        out["parent_unit"] = a["run_now"]["parent"]
     return out
 
 
@@ -4275,12 +2592,7 @@ def launch_argv(role, unit, msg, out, err, claude, session=None, tmpdir=None, pr
             "--setenv", "RM_ROLE_UNIT=" + unit,
             # the run's model and, for an Opus continuation, whose: `rimflow ops-escalate` stamps both (ops_escalate.py)
             "--setenv", "RM_ROLE_MODEL=" + str(role.get("model") or "")] + (
-            ["--setenv", "RM_ROLE_CONTINUATION=" + role["escalation_of"]] if role.get("escalation_of") else []) + (
-            # a Designer (Claude) stage run: .claude/hooks/role_result_before_stop.py checks result.json before it ends
-            ["--setenv", "RM_DESIGNER_DIR=" + role["designer_dir"]] if role.get("designer_dir") and selected == "claude"
-            else []) + (
-            # the detached run that asked for this run: the coverage judge in its pre-launch records it (with_parent)
-            ["--setenv", "RM_PARENT_UNIT=" + role["parent_unit"]] if role.get("parent_unit") else []) + [
+            ["--setenv", "RM_ROLE_CONTINUATION=" + role["escalation_of"]] if role.get("escalation_of") else []) + [
             # the run's own wall-time bound, independent of the Dispatcher (review r2 #2): claude_bounded sets it on
             # the scope (RuntimeMaxSec, TERM, then KILL after SCOPE_STOP_S), and the unit gets the same bound; so a
             # run is ended even if no tick ever supervises it again (timer off, dry-run root, unreadable state)
@@ -4360,21 +2672,6 @@ def prepare_clone(role, runner=subprocess.run, level=None):
     return {"refused": None, "lv": lv}
 
 
-def waiting_route(role):
-    """A scheduled role's new process joins the same order as hand launches and ticket lanes."""
-    import waiting_starts as WS
-    if not WS.policy().get('enabled'): return None
-    import work_router as WR
-    import machine_route as MR
-    design=str(role.get('name') or '').lower().startswith('designer')
-    mod=role.get('mod') or (os.path.basename(os.path.normpath(role['concept'])) if role.get('concept') else None)
-    return WR.route_start(dict(item='role:'+str(role.get('name'))+':'+str(mod or ''),
-        kind='design' if design else 'build', family='role', role=role.get('name'),
-        work='design' if design else 'pipeline', mod=mod,
-        stage='designer' if design else None, needs='offline', model=role.get('model'), keep_model=True,
-        provider_order=role.get('runner','claude'), pins={'machine':MR.this_machine()}),binds=True)
-
-
 def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
     """-> (ok, out, run-record fields). Starts the transient unit and returns at once. ok False only when
     systemd-run itself said no; a raise (a timeout) leaves the caller's run record in place, since the unit may be up.
@@ -4382,9 +2679,6 @@ def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
     A role clone is levelled first (role_clones.level; a test's fake runner gets none unless it passes `level`): a
     stranded ledger-only commit is landed and the launch goes on; any other is refused `STRANDED:` with its fix line,
     before a unit or a run record exists (RIMMANDRAKE_LAND_STRANDED_ROLE_COMMIT_OPERATIONS_DEAD_FOUR_HOURS)."""
-    route = waiting_route(role)
-    if route is not None and not route.get("provider"):
-        return False, "REFUSED by control: work router: " + str(route.get("why")), {}
     out, err = run_paths(root, unit)
     prep = role.get("_prepared") or prepare_clone(role, runner=runner, level=level)
     if prep.get("refused"):
@@ -4399,13 +2693,10 @@ def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
             return False, str(e), {}
     session = role.get("resume_session") or str(uuid.uuid4())     # claude -p --resume keeps the session id
     # a real launch owns a TMPDIR (run_tmp.py; TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP); a test's fake runner makes no dir
-    if role.get("pin_refused"):     # launch_role could not read or price the mod's model pin: nothing starts
-        return False, "REFUSED by control: %s" % role["pin_refused"], {}
     tmpdir = run_tmp.prepare(unit) if runner is subprocess.run else None
     import control as C     # the one admission point (control.py)
-    mod = role.get("mod") or (os.path.basename(os.path.normpath(role["concept"])) if role.get("concept") else None)
     r = C.launch_unit(launch_argv(role, unit, msg, out, err, claude, session, tmpdir, prompt_file=prompt_path(out)),
-                      {"family": "role", "unit": unit, "role": role.get("name"), "mod": mod, "model": role.get("model"),
+                      {"family": "role", "unit": unit, "role": role.get("name"), "model": role.get("model"),
                        "extra_units": [role_scope(role["seat"], unit)]},
                       runner=runner, clone=role.get("clone"), capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)  # budget: danger=a hung launch holds the Dispatcher's tick; longest=1.3s (admission to start of 1057 runs, control.db)
     text = ((r.stdout or "") + (r.stderr or "")).strip()
@@ -4623,10 +2914,10 @@ def planned_fleet_stop_void(run, now, obs):
 
 
 def sync_refusal(run, res):
-    """Pure. -> the ./sync refusal that ended a run before any model started, or None. A non-concept run with no claude
+    """Pure. -> the ./sync refusal that ended a run before any model started, or None. A run with no claude
     result whose stderr begins with seat_sync's `REFUSED:` line: launch_argv's first step is `./sync 1>&2 || exit
-    SYNC_FAILED_EXIT`, so a good sync's first line is SYNCED or IN SYNC. A concept run keeps its own void rule."""
-    if isinstance(res, dict) or run.get("concept"):
+    SYNC_FAILED_EXIT`, so a good sync's first line is SYNCED or IN SYNC."""
+    if isinstance(res, dict):
         return None
     first = next((ln.strip() for ln in str(run.get("err_tail") or "").splitlines() if ln.strip()), "")
     return first if first.startswith("REFUSED:") else None
@@ -4760,171 +3051,3 @@ def resolve_account():
     except Exception:  # noqa: BLE001
         return None
 
-
-# budget: danger=a hung tick holds a hand command with no end; longest=97s (a real --apply tick, 2026-11-06)
-def _cli_state(root, wait_s=1000):
-    """The live state under the tick's own lock (dispatcher.stop_runs's pattern): a request written beside a tick
-    would be lost to its save. -> (lock file, D, state)."""
-    import fcntl
-    import dispatcher as D
-    os.makedirs(root, exist_ok=True)
-    lk = open(os.path.join(root, "tick.lock"), "w")
-    t0 = time.time()
-    while True:
-        try:
-            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            break
-        except BlockingIOError:
-            if time.time() - t0 > wait_s:
-                lk.close()
-                raise OSError("tick.lock at %s held for %d s" % (root, wait_s))
-            time.sleep(2)
-    try:
-        st = D.load_state(root) if os.path.exists(os.path.join(root, "state.json")) else {}
-    except Exception:
-        lk.close()
-        raise
-    return lk, D, st
-
-
-def main(argv=None):
-    """run-now: ask for one run of a role by hand (it need not be enabled); the next dispatcher tick launches it
-    through every gate a scheduled run passes (off switch, PAUSE, busy, ops reading, caps, account).
-    run-status: what a role's last run-now did."""
-    import argparse
-    p = argparse.ArgumentParser(prog="role_launch.py")
-    sub = p.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run-now")
-    r.add_argument("--schedule", help="the dispatcher schedule (default dispatcher_schedule.json)")
-    r.add_argument("--root", help="the dispatcher state dir (default the live one)")
-    r.add_argument("--role", required=True)
-    r.add_argument("--runner", choices=("claude", "codex"), help="override the schedule runner for this run only")
-    r.add_argument("--by")
-    r.add_argument("--why")
-    r.add_argument("--mode", help="/".join(RUN_NOW_MODES) + " (default the role's own scheduled mode)")
-    r.add_argument("--concept", help="design/concepts/<Mod> (a stage-machine role, the Designer: required)")
-    r.add_argument("--covers-slot", action="store_true", help="this run IS the role's next scheduled run today (its slot is marked covered, the daily cap is asked for one run)")
-    r.add_argument("--cancel", action="store_true")
-    r.add_argument("--apply", action="store_true")
-    s = sub.add_parser("run-status")
-    s.add_argument("--root")
-    s.add_argument("--role", required=True)
-    g = sub.add_parser("stage5-program", help="the stage-5 pre-launch step after the judge (stage5_program)")
-    g.add_argument("concept")
-    j = sub.add_parser("stage5-judge", help="the stage-5 pre-launch judge step, only while still at stage 5 (stage5_judge)")
-    j.add_argument("concept")
-    j.add_argument("--dry", action="store_true", help="read the step without a judge: exit 0 it lets the unit go on, 1 it "
-                   "would end it (the void hold's dry check)")
-    pd = sub.add_parser("prelaunch-dry", help="the void hold's dry check: the concept's pre-launch steps read without a "
-                        "judge or a model; exit 0 pass, 1 a step would end the unit, 2 could not look (prelaunch_dry)")
-    pd.add_argument("concept")
-    k = sub.add_parser("reclass-judge-look", help="a run classed void_system that was its stage-5 judge's look: "
-                       "reclass it (reclass_judge_look)")
-    k.add_argument("unit")
-    k.add_argument("--role", default="Designer")
-    k.add_argument("--root", help="the dispatcher state dir (default the live one)")
-    k.add_argument("--why", required=True)
-    a = p.parse_args(argv)
-    if a.cmd == "reclass-judge-look":
-        import dispatcher as D
-        try:
-            lk, D, st = _cli_state(a.root or D.state_root(True))
-        except Exception as e:  # noqa: BLE001
-            print("UNMEASURED: %s; nothing written" % e, file=sys.stderr)
-            return 2
-        try:
-            rs = (st.get("roles") or {}).get(a.role) or {}
-            look, refused = reclass_judge_look(rs, a.unit, a.why, time.time(), {"transcript": transcript_usage})
-            if refused:
-                print("REFUSED: %s" % refused, file=sys.stderr)
-                return 1
-            D.save(st, a.root or D.state_root(True))
-            print("reclassed %s: the stage-5 judge's look (%s %s), not void_system; next: %s" % (
-                a.unit, look["judge"], look["verdict"], look["next"]))
-            return 0
-        finally:
-            lk.close()
-    if a.cmd == "stage5-judge":
-        return stage5_judge(os.path.abspath(a.concept), dry=a.dry)
-    if a.cmd == "prelaunch-dry":
-        rc, line = prelaunch_dry(os.path.abspath(a.concept))
-        print("prelaunch-dry: %s" % line)
-        return rc
-    if a.cmd == "stage5-program":
-        concept = os.path.abspath(a.concept)
-        try:
-            how, line = stage5_program(concept, os.environ.get("RM_ROLE_UNIT") or None)
-        except Exception as e:  # noqa: BLE001 - a guard that cannot run lets the Designer run, and says so
-            line = "stage5-program DID NOT RUN: %s: %s; the Designer runs as today" % (type(e).__name__, e)
-            print(line, file=sys.stderr)
-            try:
-                import designer_stage as DS
-                st = DS.load_state(concept)
-                DS.hist(st, "program_error", "run %s: %s" % ((st.get("running") or {}).get("run"), line))
-                DS.write_json(DS.state_path(concept), st)
-            except Exception:  # noqa: BLE001 - the err file keeps the line
-                pass
-            return 0
-        print("stage5-program: %s" % line)
-        return PRE_DONE_EXIT if how == "closed" else 0
-    import dispatcher as D
-    root = a.root or D.state_root(True)
-    if a.cmd == "run-status":
-        try:
-            st = D.load_state(root) if os.path.exists(os.path.join(root, "state.json")) else {}
-        except Exception as e:  # noqa: BLE001
-            print("UNMEASURED: state unreadable: %s" % e, file=sys.stderr)
-            return 2
-        rs = (st.get("roles") or {}).get(a.role) or {}
-        print(json.dumps({"pending": rs.get("run_now"), "last": rs.get("run_now_last"),
-                          "running": [x for x in rs.get("runs") or [] if x.get("state") == "running"],
-                          "judge_waits": rs.get("judge_waits") or {}}, indent=1))
-        return 0
-    now = time.time()
-    if not a.cancel:
-        try:
-            sch = D.load_schedule(a.schedule)
-            bring = None
-            if a.concept and a.apply:      # only a run-now that writes may move the role's clone (a dry run reads)
-                st0 = D.load_state(root) if os.path.exists(os.path.join(root, "state.json")) else {}
-                bring = level_for_concept(st0, a.role)
-            req = run_now_request(sch, {"role": a.role, "by": a.by, "why": a.why, "mode": a.mode,
-                                        "concept": a.concept, "runner": a.runner}, now, bring=bring)
-            if a.covers_slot:
-                req["covers_slot"] = True
-            req = with_parent(req, os.environ)
-        except (OSError, ValueError) as e:
-            print("REFUSED: %s" % e, file=sys.stderr)
-            return 2
-        print(json.dumps(req))
-    if not a.apply:
-        print("dry run: nothing written (--apply writes it)")
-        return 0
-    try:
-        lk, D, st = _cli_state(root)
-    except Exception as e:  # noqa: BLE001
-        print("UNMEASURED: %s; nothing written" % e, file=sys.stderr)
-        return 2
-    try:
-        rs = st.setdefault("roles", {}).setdefault(a.role, {})
-        if a.cancel:
-            gone = rs.pop("run_now", None)
-            if gone is not None:
-                rs["run_now_last"] = dict(gone, outcome="cancelled", decided=now)
-            D.save(st, root)
-            print("cancelled" if gone else "no request pending")
-            return 0
-        if rs.get("run_now"):
-            print("REFUSED: a run-now is already pending for %s (%s); --cancel it first" % (
-                a.role, json.dumps(rs["run_now"])), file=sys.stderr)
-            return 1
-        rs["run_now"] = req
-        D.save(st, root)
-        print("requested: the next dispatcher tick decides it (role_launch.py run-status --role %s)" % a.role)
-        return 0
-    finally:
-        lk.close()
-
-
-if __name__ == "__main__":
-    sys.exit(main())

@@ -1,8 +1,7 @@
 # BOUNDARY: one control store for the settings of both pipelines, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
-the stop, the census, the migration steps and the restore), `src/RimMandrake/rimflow/work_starters.py` (the list of the
-starters of work and their census), `src/RimMandrake/rimflow/control_snapshot.py` (the one copy that Archmagi sends
+the stop, the migration steps and the restore), `src/RimMandrake/rimflow/control_snapshot.py` (the one copy that Archmagi sends
 to SteveDesktop, and its reader there). The store that these extend is
 `src/RimMandrake/rimflow/control.py` (page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`). The page of
 the account plan that group 3 rewires is `design/specs/2026-11-24-account-plan-one-file/boundary.md`.
@@ -128,9 +127,6 @@ Deterministic Python (his requirement):
   the fleet, is red at the door. The census test lists every such read in the tests.
   While the typed store is planned, `src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py` checks the legacy
   file boundary and exercises the door's refusal of live reads.
-- **the-census-names-each-unmoved-setting.** `control_settings.py census [--step S]` reads only the repo. It names each
-  declared setting whose key is still in a file in git, each reader that reads such a key from a file, and each step
-  that declares no setting. Exit 0 when there is none; 1 when there is one, each named; 2 when it cannot look.
 - **every-setting-has-a-reader.** Each declared setting is read by a program that is not a test: a set of it changes
   what the fleet does. A setting that no program reads is wired to its reader or its declaration is deleted (its rows
   stay), unless the test's EXEMPT names it with the reason and its evidence. `selftest_store_keys_have_readers.py`
@@ -168,27 +164,6 @@ Deterministic Python (his requirement):
 Each starter of work obeys the store (his question of 2026-11-30: "Will SteveDesktop filler be connected into the 'one
 authority' system we're building so that our decisions will be honored by such automated systems?"):
 
-- **each-starter-of-work-reads-what-binds-it.** A starter of work is a program that starts a run, a job or a game visit
-  with no person at the command. One list in code, `STARTERS` in `src/RimMandrake/rimflow/work_starters.py`, names each
-  starter, its file and its path (the functions where its decision to start begins). The kinds of decision that stop work
-  are eight (`KINDS`): his hold on a mod, the game work pause, the code review pause, the raid pause, `pipe off`, the
-  SteveDesktop work switch, the load line and the account line. Each kind has its readers at its home (`READERS`). For
-  each starter and each kind, the list says one of two things: the reader that the starter reads the decision through,
-  or why the decision does not apply. The census (`work_starters.py census`) reads the call graph from the source, and
-  is red for a starter with neither entry or both, for a named function that is not a reader of the kind, for a reader
-  that the starter's path never calls, and for a function that makes a start call (a detached launch, a systemd unit
-  start, a test queue job, a game launch, a call of a launch door) that no starter's path reaches, in a file that
-  `NOT_STARTERS` does not name with its reason. A stale `NOT_STARTERS` entry is red too. The store gives a decision one
-  home. The store does not make a program read the decision. This promise does. The case behind it: the idle filler never
-  read the game work pause, and queued one Scarlands test 37 times in two days
-  (`RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`); on the commit before its repair (cfcc983735) the census
-  reads the filler and the fault-window rerun blind to the game work pause. Its first run found three more starters blind
-  to a decision that applies to them, each fixed with the decision's own reader: the quiet scan (the code review pause
-  and the game work pause), the nightly red dispatcher (the game work pause) and the test lane steward's repair wake (the
-  account line). Tests: `src/RimMandrake/rimflow/selftest_work_starters_census.py`, which the test of this name runs.
-
-The copy to SteveDesktop (his answer to decision 3):
-
 - **archmagi-sends-one-whole-copy.** At each act and each minute, `control_snapshot.py push` sends SteveDesktop one file
   that holds every setting, the store's revision and the time of the send. The file is written whole (a temp file,
   then a rename), so a reader never reads half a copy. The same document (`control_snapshot.build`) also carries every
@@ -207,11 +182,6 @@ The copy to SteveDesktop (his answer to decision 3):
 
 The migration (each step in §MIGRATION):
 
-- **each-migration-step-keeps-every-launch-decision.** Before a step lands, the offline sweeps run the real tick code
-  against a fake clock twice, once with the old file and once with the store after the step. The launch decisions are
-  equal (§OFFLINE SIMULATION). A step whose decisions differ does not land.
-- **a-migrated-key-leaves-its-file-in-the-same-commit.** The commit of a step removes each key of the step from its old
-  file, and moves each reader of the key to `setting()`. The census of the step then exits 0.
 
 Group 3 (his answer to decision 2: all three groups):
 
@@ -350,7 +320,6 @@ replay is equal, with its undo tested.
 | every-act-is-a-program, a-setting-is-declared-in-code, a-write-is-checked-against-its-declaration, a-write-checks-rules-across-settings, a-stale-write-is-refused, an-act-binds-at-the-next-launch-decision, one-act-one-record, undo-is-a-new-act, an-unreadable-store-starts-nothing, a-missing-row-is-a-stop, no-reader-falls-back-to-a-default, only-a-migration-step-writes-a-first-row, the-census-names-each-unmoved-setting, one-command-shows-every-value | `RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME` |
 | a-test-never-reads-a-live-value | `RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` |
 | every-setting-has-a-reader | `RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK` |
-| each-starter-of-work-reads-what-binds-it | `RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT` |
 | every-act-is-copied-to-git, the-store-is-restored-from-the-acts-file | `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE` |
 | every-act-reaches-the-digest-with-its-undo | `RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO` |
 | each-migration-step-keeps-every-launch-decision, a-migrated-key-leaves-its-file-in-the-same-commit | each move ticket: `RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE`, `RIMMANDRAKE_MOVE_MOD_PIPELINE_STEERING_INTO_STORE`, `RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME`, `RIMMANDRAKE_MOVE_CAPS_AND_LIMITS_INTO_STORE_SECOND_GROUP` |

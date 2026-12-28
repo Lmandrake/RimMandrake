@@ -11,8 +11,8 @@ per-prompt notice, .claude/hooks/conductor_goodbye.py), `evidence_ok()` the disc
 
   OWED <n> (actionable <a>, waiting <w>), oldest <age> <ID>
     <age>  [LATE]  <ID>  <title>  [for <caused_by>]       actionable, oldest first; LATE past 2 h
-  YOURS BY A WAIT (<k>): ... <j> window acts             not owed items: a dated wait that names the Conductor
-    until|PASSED <date>  <ID>  <title>: <reason>  [WINDOW ACT | a run takes it]   (a lane take run at the date, else)
+  YOURS BY A WAIT (<k>): ...                             not owed items: a dated wait that names the Conductor
+    until|PASSED <date>  <ID>  <title>: <reason>   no program starts it: the window acts at the date
   WAITING (<w>):
     <age>  <ID>  <title>  until <date>: <reason>         under a running `rimflow wait`
   … <k> more: rimflow queue CONDUCTOR --owed --all        at most 40 lines in all
@@ -42,7 +42,6 @@ NAMES_CONDUCTOR = re.compile(r"\bConductor\b", re.I)     # the launcher's wait l
 # (design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md); "nobody but the Conductor" still names it
 NEGATED = re.compile(r"\b(?:nothing|nobody|no one|not)\b(?:\s+(?!but\b|except\b|than\b|save\b)\w+){0,3}?\s+(?:for\s+)?"
                      r"the\s+Conductor\b", re.I)
-WINDOW_NOTE = "WINDOW ACT:"     # a note that keeps a wait for the window: a looser bar, one of his acts, a hold lift
 LATE_S = 2 * 3600
 MAX_LINES = 40
 TITLE_MAX = 110
@@ -58,7 +57,7 @@ SHAPES = "; ".join(n for n, _ in EVIDENCE)
 
 # What wakes an owed line (RIMMANDRAKE_CLASS_EACH_OWED_LINE_OR_NAME_ITS_WAKING_PROGRAM; boundary
 # design/specs/2026-11-24-owed-view-named-waits/boundary.md §Each owed line names what wakes it). No program works an
-# owed line (list_shape.filer_owns), so a line names a trigger a program reads (a dated wait, an outcome check, a timer)
+# owed line, so a line names a trigger a program reads (a dated wait, an outcome check, a timer)
 # or its class: SHOW (a look the owner owes) or HIS (only the owner decides). On 2026-12-10 34 lines named none of these
 # and sat, 19 of them 7 to 24 days late.
 CLASSES = ("SHOW", "HIS")
@@ -223,42 +222,10 @@ def names_conductor(reason):
     return bool(NAMES_CONDUCTOR.search(NEGATED.sub(" ", str(reason or ""))))
 
 
-def window_act(it):
-    """-> the text of the item's newest `WINDOW ACT:` note when it was written at or after its wait was set, else None.
-    Such a wait stays for the window; every other wait that names the Conductor is taken by a lane run at its date
-    (list_dispatch.py, kind take). Pure."""
-    note = getattr(it, "window_note", None)
-    if not note:
-        return None
-    at, text = note
-    set_at = getattr(it, "wait_at", None)
-    if set_at:
-        a, b = model.iso_epoch(str(at)), model.iso_epoch(str(set_at))
-        if a is None or b is None or a < b:
-            return None
-    return text
-
-
-def take_late(world, attempts, seat="BENCH", now=None):
-    """-> [item]: the seat's waits that name the Conductor whose date passed, with no `WINDOW ACT:` note since the wait
-    and no lane run launched since the date. attempts: {item: [lane attempt]} from list_dispatch/state.json. Pure."""
-    now = model.epoch_now() if now is None else now
-    out = []
-    for i in named_waits(world, seat, now):
-        e = model.iso_epoch(str(i.wait_until))
-        if e is None or e > now or window_act(i):
-            continue
-        ran = [a for a in (attempts.get(i.id) or []) if isinstance(a, dict) and not a.get("failed")
-               and not a.get("void") and (a.get("at") or 0) >= e]
-        if not ran:
-            out.append(i)
-    return out
-
-
 def named_waits(world, seat="BENCH", now=None):
     """-> [item], the soonest date first: the seat's open items that are not owed items and whose dated wait names the
-    Conductor. Nothing else starts such an item: the Workshop Pipeline reads a wait as Waiting, and no owed item exists.
-    seat None: every seat's (the take check, as the lane's take row reads every open item). Pure."""
+    Conductor. No program starts such an item, and no owed item exists.
+    seat None: every seat's (the take check). Pure."""
     seat = model.canonical(seat) if seat else None
     return sorted((i for i in world.items.values()
                    if (seat is None or i.owner == seat) and i.open and i.kind not in (KIND, "standing") and i.wait_until
@@ -426,9 +393,9 @@ def _blind(cause):
     return c if c.startswith("could not look") else "could not look (%s)" % (c or "no cause given")
 
 
-def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None, holds=None, mods=()):
+def view(world, seat="BENCH", now=None, show_all=False, asks=None, holds=None, mods=()):
     """-> [line]: the owed view, at most MAX_LINES unless `show_all`. Pure.
-    stops, asks: (rows, cause) from conductor_stops.load and conductor_stops.asks (None: not read, no block).
+    asks: (rows, cause) from owner_queue.unvetted (None: not read, no block).
     holds: (rows, cause) from read_holds (None: not read); mods: the names a hold can be on (known_mods). An item line
     whose wait or block names a hold that the store lists as no owner hold ends `STALE HOLD: <mod> (<store>)`; an owed
     line that names no trigger ends `NO TRIGGER`."""
@@ -448,14 +415,6 @@ def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None, h
             s = stale_holds(i, hold_rows, mods)
             out += ("  STALE HOLD: " + ", ".join(s)) if s else ""
         return out
-    if stops is not None:       # the stops no program ends: the Conductor is told first (conductor_stops.py)
-        rows, cause = stops
-        if rows is None:
-            body.append((None, "STOPS FOR YOU: " + _blind(cause)))
-        elif rows:
-            body.append((None, "STOPS FOR YOU (%d): no program ends these; you decide, or route to him" % len(rows)))
-            for r in rows:
-                body.append((r, "  %-6s %-15s %s  %s" % (r["age"], r["kind"], ",".join(r["items"]), r["why"])))
     if asks is not None:        # lane asks to him that nobody read against now (owner_queue lane-ask-filter)
         rows, cause = asks
         if rows is None:
@@ -473,15 +432,12 @@ def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None, h
         body.append((i, "  %-6s %s  %s  %s%s%s" % (age, late, i.id, _title(i), extra, marks(i, owed_line=True))))
     named = named_waits(world, seat, now)
     if named:
-        nwin = sum(1 for i in named if window_act(i))
-        body.append((None, "YOURS BY A WAIT (%d): a ticket whose dated wait names the Conductor; %d window act%s (one card: "
-                           "a looser bar, his acts, a hold lift); a lane run takes each other one at its date"
-                     % (len(named), nwin, "" if nwin == 1 else "s")))
+        body.append((None, "YOURS BY A WAIT (%d): a ticket whose dated wait names the Conductor: no program starts it, "
+                           "act or launch a run at its date" % len(named)))
         for i in named:
             e = model.iso_epoch(str(i.wait_until))
-            body.append((i, "  %s%s  %s  %s: %s  [%s]%s" % ("PASSED " if e is not None and e <= now else "until ",
-                                                           str(i.wait_until)[:10], i.id, _title(i), i.wait_reason,
-                                                           "WINDOW ACT" if window_act(i) else "a run takes it", marks(i))))
+            body.append((i, "  %s%s  %s  %s: %s%s" % ("PASSED " if e is not None and e <= now else "until ",
+                                                           str(i.wait_until)[:10], i.id, _title(i), i.wait_reason, marks(i))))
     if wait:
         body.append((None, "WAITING (%d):" % len(wait)))
         for i in wait:
@@ -608,40 +564,6 @@ def check_pointers_main(path):
     return 1 if bad else 0
 
 
-def _lane_attempts(lane_dir=None):
-    """-> {item: [attempt]} from the Workshop lane's state.json. Raises when it cannot be read (could not look)."""
-    import json
-    if lane_dir is None:
-        lane_dir = os.environ.get("RM_LIST_DISPATCH_DIR")
-        if not lane_dir:
-            if HERE not in sys.path:
-                sys.path.insert(0, HERE)
-            import doorbell     # the same folder list_dispatch.sdir reads
-            lane_dir = os.path.join(doorbell.state_dir(), "list_dispatch")
-    with open(os.path.join(lane_dir, "state.json"), encoding="utf-8") as f:
-        st = json.load(f)
-    return {k: (v or {}).get("attempts") or [] for k, v in (st.get("items") or {}).items()}
-
-
-def take_check_main(world=None, lane_dir=None, now=None, seat=None):
-    """`take_check.py` (the item's outcome check): 0 no wait that names the Conductor sits past its date untaken (a lane run since the date,
-    or a `WINDOW ACT:` note since the wait), 1 one or more do (one line each), 2 could not look (the ledger or the
-    lane's state.json unreadable; nothing was judged)."""
-    try:
-        if world is None:
-            world = _replay_live(bind_env=True)
-        attempts = _lane_attempts(lane_dir)
-    except Exception as e:                      # noqa: BLE001 - said, never silent
-        print("take-check could not look: %s: %s" % (type(e).__name__, e))
-        return 2
-    late = take_late(world, attempts, seat, now)
-    for i in late:
-        print("UNTAKEN  %s  passed %s: %s" % (i.id, str(i.wait_until)[:10], " ".join(str(i.wait_reason).split())[:200]))  # cut-ok: a terminal line; the reason stays on the ticket
-    print("take-check: %d wait(s) that name the Conductor passed with no take run and no WINDOW ACT: note" % len(late)
-          if late else "take-check: every passed wait that names the Conductor was taken by a run or is a window act")
-    return 1 if late else 0
-
-
 if __name__ == "__main__":
     if sys.argv[1:2] == ["check-pointers"]:
         if len(sys.argv) != 3:
@@ -649,9 +571,9 @@ if __name__ == "__main__":
             sys.exit(2)
         sys.exit(check_pointers_main(sys.argv[2]))
     if sys.argv[1:] not in ([], ["--all"]):     # an unknown verb (the retired sync-sources too) never reads as a view
-        print("owed.py: unknown command %r. Commands: owed.py [--all] | owed.py check-pointers <handoff.md> (the take check "
-              "is take_check.py). The Dispatcher "
-              "files no owed item (design/specs/2026-11-23-owed-sources-retired/boundary.md)" % " ".join(sys.argv[1:]))
+        print("owed.py: unknown command %r. Commands: owed.py [--all] | owed.py check-pointers <handoff.md>"
+              ". The Dispatcher "
+              "files no owed item (old-pipeline:design/specs/2026-11-23-owed-sources-retired/boundary.md)" % " ".join(sys.argv[1:]))
         sys.exit(2)
     try:
         w = _replay_live(bind_env=True)

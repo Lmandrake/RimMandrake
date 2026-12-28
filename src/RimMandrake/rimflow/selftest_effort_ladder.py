@@ -28,8 +28,6 @@ os.environ["RM_SWITCH_PLAN_DIR"] = os.path.join(TMP, "switching_plan")
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 sys.path.insert(0, HERE)
 sys.path.insert(1, UTILS)
-import selftest_maturation as _SM  # noqa: E402  # the ledger and run records of its own: no live state (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
-_SM.own_world(tempfile.mkdtemp(prefix="effort_ladder_world_"))
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")   # this test's own state folder, as before
 import effort as EF  # noqa: E402
 import launch_permissions as LP  # noqa: E402
@@ -216,48 +214,7 @@ def shv(src):
 E, NE = "EFFORT", "NO EFFORT"
 
 
-def t_a_launch_without_effort_is_red():
-    F = LP.FLAG
-    check("an argv with no --effort is red", pyv('run(["claude", "-p", q, "%s"])' % F) == [NE], pyv('run(["claude", "-p", q])'))
-    check("an argv with it is green", pyv('run(["claude", "-p", q, "--effort", "high", "%s"])' % F) == [E])
-    check("an argv that adds the table's words is green",
-          pyv('import effort as EF\nrun(["claude", "-p", q, "%s"] + EF.effort_args("opus"))' % F) == [E]
-          and pyv('def f(m):\n cmd = ["claude", "-p", q, "%s"]\n cmd += EF.effort_args(m)\n run(cmd)' % F) == [E])
-    check("words added on one branch only are red",
-          pyv('def f(a):\n cmd = ["claude", "-p", q]\n if a:\n  cmd += EF.effort_args(m)\n run(cmd)') == [NE])
-    check("a command text with no --effort is red, with it green",
-          pyv('exe = shutil.which("claude")\nc = "%s -p \\"$(cat %s)\\" ' + F + '" % (exe, b)') == [NE]
-          and pyv('exe = shutil.which("claude")\nc = "%s -p \\"$(cat %s)\\" --effort %s ' + F + '" % (exe, b, EF.level())')
-          == [E], (pyv('exe = shutil.which("claude")\nc = "%s -p \\"$(cat %s)\\" ' + F + '" % (exe, b)')))
-    check("a shell line with no --effort is red, with it green",
-          shv('claude -p "$x" %s\n' % F) == [NE] and shv('claude -p "$x" --effort "$(python3 e.py level)" %s\n' % F) == [E])
-    check("auth, /usage and the remote-control server are not counted",
-          pyv('run(["claude", "auth", "status"])\nrun(["claude", "-p", "/usage"])') == []
-          and shv("claude_bounded.sh remote-control --name 'S' --permission-mode bypassPermissions\n") == [])
-    check("exit: no effort 1, could not look 3, all good 0",
-          (LP.effort_code([E, NE]), LP.effort_code([E, LP.BLIND]), LP.effort_code([E])) == (1, 3, 0))
-
-
 ROWS = []
-
-
-def t_every_launch_in_this_tree_states_effort():
-    # the tree is read by the style door on each change and by the row `launch_permissions.py launches` (whole when the
-    # reader or a FOLLOWED module changes, and in the nightly); here the reader reads the launches the brief named
-    KNOWN = {"src/RimMandrake/" + x for x in ("rimflow/detached_helper.py", "rimflow/role_launch.py",
-                                             "rimflow/modledger_reader.py", "rimflow/stop_rule_calibration.py",
-                                             "Utils/guiding_prose.py")}
-    if not ROWS:
-        ROWS.extend(LP.effort_scan(LP.ROOT, sorted(KNOWN)))
-    bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (E, LP.EXCEPTION)]
-    check("every launch the brief named states --effort (fix: add EF.effort_args(model) to the line named)", not bad, bad)
-    seen = {p for p, _l, v, _w in ROWS if v == E}
-    check("the reader sees the launches the brief named (a reader gone blind is red)", KNOWN <= seen, KNOWN - seen)
-    for p in sorted(seen):
-        with open(os.path.join(LP.ROOT, p), encoding="utf-8") as f:
-            mut = re.sub(r"\beffort_args\(", "other_args(", f.read()).replace("--effort", "--verbose")
-        vs = [v for _l, v in (LP.Py(mut, p).effort_sites() if p.endswith(".py") else LP.shell_effort_sites(mut))]
-        check("with --effort taken out, %s is red" % p, E not in vs and NE in vs, vs)
 
 
 def t_the_detached_record_keeps_effort():
@@ -507,22 +464,6 @@ def t_then_the_conductor_raise_first():
     check("a Fable run at any effort goes to the Conductor", p.get("act") == "raise", p)
 
 
-def t_a_ladder_step_spends_no_counted_run():
-    """A stuck continuation lands nothing by its nature: the landing guard (left_open_continue.landed) does not stop
-    the ladder, whose own end is the Conductor."""
-    plant_session()
-    import maturation_hands as MH
-    rec = make_run(continued_from="rm-detached-bench-ladder-root", continue_root_item=None, continue_n=4)
-    p, res = go(rec, STUCK)
-    check("a stuck continuation that landed nothing still climbs the ladder", res.get("act") == "continued",
-          (p.get("why"), res))
-    new = res.get("new")
-    check("a ladder step reads as a program's launch, not a hand run", new and MH.continued_from(new) == rec["unit"],
-          (new, MH.continued_from(new) if new else None))
-    src = open(os.path.join(HERE, "left_open_continue.py"), encoding="utf-8").read()
-    check("the ladder writes no verify and files nothing", not re.search(r"[\"']verify[\"']|cli\.py[\"']?,\s*[\"']file", src))
-
-
 def t_a_window_launch_reads_the_store_once():
     """Waste read 82: level(window=...) read the window's effort from the control store twice (floor, then checked)."""
     import seat_model as SEAT_M
@@ -542,16 +483,55 @@ def t_a_window_launch_reads_the_store_once():
           (got, reads_level_and_args, explicit, reads_explicit))
 
 
+def t_a_launch_without_effort_is_red():
+    F = LP.FLAG
+    check("an argv with no --effort is red", pyv('run(["claude", "-p", q, "%s"])' % F) == [NE], pyv('run(["claude", "-p", q])'))
+    check("an argv with it is green", pyv('run(["claude", "-p", q, "--effort", "high", "%s"])' % F) == [E])
+    check("an argv that adds the table's words is green",
+          pyv('import effort as EF\nrun(["claude", "-p", q, "%s"] + EF.effort_args("opus"))' % F) == [E]
+          and pyv('def f(m):\n cmd = ["claude", "-p", q, "%s"]\n cmd += EF.effort_args(m)\n run(cmd)' % F) == [E])
+    check("words added on one branch only are red",
+          pyv('def f(a):\n cmd = ["claude", "-p", q]\n if a:\n  cmd += EF.effort_args(m)\n run(cmd)') == [NE])
+    check("a command text with no --effort is red, with it green",
+          pyv('exe = shutil.which("claude")\nc = "%s -p \\"$(cat %s)\\" ' + F + '" % (exe, b)') == [NE]
+          and pyv('exe = shutil.which("claude")\nc = "%s -p \\"$(cat %s)\\" --effort %s ' + F + '" % (exe, b, EF.level())')
+          == [E], (pyv('exe = shutil.which("claude")\nc = "%s -p \\"$(cat %s)\\" ' + F + '" % (exe, b)')))
+    check("a shell line with no --effort is red, with it green",
+          shv('claude -p "$x" %s\n' % F) == [NE] and shv('claude -p "$x" --effort "$(python3 e.py level)" %s\n' % F) == [E])
+    check("auth, /usage and the remote-control server are not counted",
+          pyv('run(["claude", "auth", "status"])\nrun(["claude", "-p", "/usage"])') == []
+          and shv("claude_bounded.sh remote-control --name 'S' --permission-mode bypassPermissions\n") == [])
+    check("exit: no effort 1, could not look 3, all good 0",
+          (LP.effort_code([E, NE]), LP.effort_code([E, LP.BLIND]), LP.effort_code([E])) == (1, 3, 0))
+
+
+def t_every_launch_in_this_tree_states_effort():
+    # the tree is read by the style door on each change and by the row `launch_permissions.py launches` (whole when the
+    # reader or a FOLLOWED module changes, and in the nightly); here the reader reads the launches the brief named
+    KNOWN = {"src/RimMandrake/" + x for x in ("rimflow/detached_helper.py", "rimflow/role_launch.py", "Utils/guiding_prose.py")}
+    if not ROWS:
+        ROWS.extend(LP.effort_scan(LP.ROOT, sorted(KNOWN)))
+    bad = ["%s:%s %s %s" % r for r in ROWS if r[2] not in (E, LP.EXCEPTION)]
+    check("every launch the brief named states --effort (fix: add EF.effort_args(model) to the line named)", not bad, bad)
+    seen = {p for p, _l, v, _w in ROWS if v == E}
+    check("the reader sees the launches the brief named (a reader gone blind is red)", KNOWN <= seen, KNOWN - seen)
+    for p in sorted(seen):
+        with open(os.path.join(LP.ROOT, p), encoding="utf-8") as f:
+            mut = re.sub(r"\beffort_args\(", "other_args(", f.read()).replace("--effort", "--verbose")
+        vs = [v for _l, v in (LP.Py(mut, p).effort_sites() if p.endswith(".py") else LP.shell_effort_sites(mut))]
+        check("with --effort taken out, %s is red" % p, E not in vs and NE in vs, vs)
+
+
 def main():
-    for t in (t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_the_conductor_window_is_medium,
+    for t in (t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
+              t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_the_conductor_window_is_medium,
               t_a_window_launch_reads_the_store_once,
               t_a_hard_fable_run_starts_high,
               t_the_window_launch_lines_state_their_level, t_the_effort_skills_set_their_level,
-              t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
               t_the_detached_record_keeps_effort, t_the_one_launcher_adds_a_forgotten_effort,
               t_a_refused_set_down_is_stuck, t_a_stuck_worker_climbs_effort_first,
               t_then_a_higher_model_fresh_from_the_note,
-              t_then_the_conductor_raise_first, t_a_ladder_step_spends_no_counted_run):
+              t_then_the_conductor_raise_first):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that crashes is red, by name

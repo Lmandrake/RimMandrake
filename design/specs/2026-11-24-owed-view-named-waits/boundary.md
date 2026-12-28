@@ -31,6 +31,11 @@ items of that shape, seven of them with a date that had passed, and 6 of the 15 
   its date, id, title and reason, the soonest date first. The first line of the view ends with the count.
 - **only-an-open-wait-of-this-seat-that-names-the-conductor.** An item of another seat, a closed item, an item with no
   wait or no reason, a reason that does not name the Conductor, an owed item and a standing notice are not in the block.
+- **a-dated-wait-that-names-the-conductor-is-the-windows.** The block's head says that no program starts such a ticket:
+  the window acts, or launches a run, at its date.
+- **a-negated-mention-is-not-a-conductor-wait.** "nothing waits for the Conductor", "nobody waits for the Conductor" and
+  "not the Conductor" do not name the Conductor as the one who acts next.
+- **a-missing-ledger-is-could-not-look.** With no ledger to read, the view and `check-pointers` exit 2, never 0 and never 1.
 - **a-passed-date-is-said.** A line whose date has passed says `PASSED <date>`.
 - **the-first-line-says-the-count-even-when-the-lines-are-cut.** The 40-line cap can cut the block; the first line still
   says how many waits name the Conductor. With none, the first line is as it was.

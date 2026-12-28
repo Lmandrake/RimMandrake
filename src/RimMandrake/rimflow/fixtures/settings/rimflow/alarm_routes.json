@@ -24,7 +24,6 @@
   },
   "_drainers": "incident.receiver_problem (RIMMANDRAKE_FIX_ALARM_RECEIVER_TRUSTS_RETIRED_RELENTLESS_POOL): a live program that works through alarm items filed --for seat --needs needs, and, when tags is set, only alarms of those ops_watch tags. The retired Relentless pool was the old drainer of every BENCH offline alarm; since RIMMANDRAKE_NAME_RECEIVER_FOR_SEAT_ALARMS_PENDING_WITH_NONE (Conductor's decision, 2026-11-19) the Conductor seat is: each alarm files or reopens its one fixed item, raised first in the BENCH queue, and a rule naming conductor_log writes its line to the Conductor log.",
   "drainers": [
-    {"by": "red_dispatch.py on rm-red-dispatch.timer: one capped detached fixer per build-cop red item", "seat": "BENCH", "needs": ["offline"], "tags": ["NIGHTLY_RED"]},
     {"by": "the Conductor seat (key BENCH, name CONDUCTOR): it works its raised BENCH items and reads conductor/log.md at every wake", "seat": "BENCH", "needs": ["offline"]}
   ],
   "readers": {
@@ -35,13 +34,9 @@
   },
   "routes": [
     {"match": "reserve-work:*", "route": "role", "reader": "Operations"},
-    {"match": "roles.*.acted_share", "route": "program", "_why": "RO1: report-only and coarse, nothing rings; the Conductor reads it in role_use"},
     {"match": "restore_incomplete", "route": "role", "reader": "Operations", "cause": "work_belt", "_why": "run_store restore_bundle could not bring a put-down clone's carried commits back into a fresh clone; the bundle stays on disk and the alarm names it (ALARM_ROUTE_FIX_RESTORE_INCOMPLETE_ORPHAN)"},
     {"match": "queues.*", "route": "role", "reader": "Operations", "cause": "queues"},
-    {"match": "process.*", "route": "role", "reader": "Operations", "cause": "process", "_why": "no target or ranges row yet, so nothing rings; the census reads every point a collector builds, so a row added later lands on a route"},
     {"match": "production.*", "route": "role", "reader": "Operations", "cause": "production", "_why": "as process.*"},
-    {"match": "v3.*", "route": "role", "reader": "Operations", "cause": "v3", "_why": "as process.*"},
-    {"match": "roles.*", "route": "role", "reader": "Operations", "cause": "roles", "_why": "as process.*; roles.*.acted_share above is program"},
     {"match": "*._collector", "route": "role", "reader": "Operations", "cause": "ops_watch", "_why": "a collector that raised reads UNMEASURED, which rings nothing; as process.*"},
     {"match": "seats.*", "route": "role", "reader": "Operations", "cause": "work_belt"},
     {"match": "disk.pool_breach", "route": "role", "reader": "Operations", "cause": "work_belt"},
@@ -60,7 +55,6 @@
     {"match": "login:back:*", "route": "program"},
     {"match": "login:*", "route": "role", "reader": "Operations", "cause": "accounts", "class": "emergency"},
     {"match": "evidence.*", "route": "role", "reader": "Operations", "cause": "evidence", "class": "emergency"},
-    {"match": "steve.incident_unclaimed_min", "route": "program", "band": {"max": 1440}, "reader": "Operations", "cause": "steve", "runbook": "The steward raises each SteveDesktop steward item first in the BENCH queue, and that queue works it. From 2026-11-24 to 2026-11-26, each item that waited unclaimed over 30 min was a real steward or lane defect, and the BENCH queue fixed each one in about 3 h or less. Past a day unclaimed, Operations is called.", "_why": "RIMMANDRAKE_QUIET_OPS_REPEATS_AGING_COUNTS_AS_NEWS (owner's card 2026-11-19, 'Program answers 5 repeat alarms'): Operations answered this alarm 'nothing to fix' every time (analysis 2026-11-17 section 3); the program notes the runbook line, an agent is called once the reading leaves its band (incident.program_answer). Band: up to 1440 min; measured 2026-10-28..2026-11-19, 805 nonzero readings, p90 1084 min, max 2887."},
     {"match": "steve.*", "route": "role", "reader": "Operations", "cause": "steve"},
     {"match": "companion.*", "route": "role", "reader": "Operations", "cause": "companion"},
     {"match": "flow.*", "route": "role", "reader": "Operations", "cause": "flow"},
@@ -69,8 +63,6 @@
     {"match": "wrapup.debris_standing", "route": "program", "band": {"max": 12}, "reader": "Operations", "cause": "wrapup", "runbook": "Standing wrap-up debris has so far always resolved by itself (wrapup.py list empty, sweep clears 0, the alarm clears next tick); above 12 rows Operations is called.", "_why": "RIMMANDRAKE_QUIET_OPS_REPEATS_AGING_COUNTS_AS_NEWS (owner's card 2026-11-19, 'Program answers 5 repeat alarms'): Operations answered this alarm 'nothing to fix' every time (analysis 2026-11-17 section 3); the program notes the runbook line, an agent is called once the reading leaves its band (incident.program_answer). Band: up to 12 rows; measured 2026-11-04..2026-11-19, 300 nonzero readings, p90 11, max 86. The same band grades its revisit news (incident.reading_moved): a flap inside it is not news."},
     {"match": "wrapup.*", "route": "role", "reader": "Operations", "cause": "wrapup", "_why": "AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED added wrapup.debris_standing and wrapup.records_24h with no route; selftest_incident went red on origin (found by OPS_CHURN_MEASURE_RETURNS_ARE_NOT_PROGRESS)"},
     {"match": "pager.*", "route": "role", "reader": "Operations", "cause": "pager", "_why": "076003f070 (the Pushover pager, RIMMANDRAKE_DESIGN_PUSHOVER_ALERTS_CRITICAL_ONLY_TWO_SENDERS) added pager.could_not_send, pager.refused_24h and pager.sent_7d with no route; its design says Operations reads them in the ops digest; selftest_incident went red on origin"},
-    {"match": "maturation.stalled", "route": "role", "reader": "Operations", "cause": "maturation", "_why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING: a mod waiting on nothing named for 10 min (OPS_MATURATION_MOD_STALLED); maturation.paused rides the family line below"},
-    {"match": "maturation.idle_owed_max_min", "route": "program", "band": {"max": 240}, "reader": "Operations", "cause": "maturation", "runbook": "An idle advancing mod over 60 min has so far always been paused mods or full slots waiting on a Conductor step (maturation_dispatch.py status names the mod and why); past 240 min Operations is called.", "_why": "RIMMANDRAKE_QUIET_OPS_REPEATS_AGING_COUNTS_AS_NEWS (owner's card 2026-11-19, 'Program answers 5 repeat alarms'): Operations answered this alarm 'nothing to fix' every time (analysis 2026-11-17 section 3); the program notes the runbook line, an agent is called once the reading leaves its band (incident.program_answer). Band: up to 240 min; measured 2026-11-15..2026-11-19, 74 nonzero readings, p90 54, p99 754; the one real fix (RIMMANDRAKE_SKIP_PAUSED_MODS_IN_IDLE_OWED_PYRELANDS_WAITS) came at 245."},
     {"match": "maturation.*", "route": "role", "reader": "Operations", "cause": "maturation", "_why": "the Maturation Dispatch step added maturation.idle_owed_max_min and maturation.needs_conductor with no route; selftest_incident went red"},
     {"match": "timers.*", "route": "role", "reader": "Operations", "cause": "timers"},
     {"match": "timer:*", "route": "role", "reader": "Operations", "cause": "timers"},
@@ -123,7 +115,6 @@
     {"match": "stalled:*", "route": "role", "reader": "Operations", "cause": "replay"},
     {"match": "twice_dead:*", "route": "role", "reader": "Operations", "cause": "replay"},
     {"match": "game_watcher.stopped", "route": "role", "reader": "Conductor", "cause": "game_stopped", "_why": "game_watch_tick.py stopped (or failed to stop) a broken game; the row names the game, the state and the evidence"},
-    {"match": "outside_reviewer:*", "route": "role", "reader": "Operations", "cause": "outside_reviewer", "_why": "outside_reviewer_keeper.py: the Archmagi Gemini outside reviewer is stopped or signed out (agy models failed, systemd unread, unit failed, or launch failed)"},
     {"match": "REFUSAL_NOTHING_COULD_EVER_PASS", "route": "role", "reader": "Conductor", "cause": "refusals", "_why": "refusal contract (spec 2026-11-12): one fixed id for a refusal loop no fix can end; one row per subject in refusal_contract.py alarms.json, a repeat trip updates it (RIMMANDRAKE_STOP_COVERAGE_LOOP_AT_THIRD_REFUSAL)"}
   ]
 }

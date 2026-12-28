@@ -124,7 +124,8 @@ def store_and_counts(root, ops):
     allpass["refusals"] = []
     allpass["passed"].append({"clause": "C1", "evidence": ["scene.log:2"]})
     rp = RC.submit(allpass, g, now=1793999000)
-    row = RC._row_at(rp.get("pointer")) if rp.get("pointer") else None
+    row = (json.loads(open(RC.records_path()).read().splitlines()[int(rp["pointer"].rsplit(":", 1)[1]) - 1])
+           if rp.get("pointer") else None)
     check("an all-pass verdict is stored whole (RIMMANDRAKE_CHECK_PASSED_CONTRACT_EVIDENCE)",
           rp["ok"] and isinstance(row, dict) and row.get("kind") == "pass" and row.get("verdict") == allpass,
           (rp, row))
@@ -156,11 +157,7 @@ def store_and_counts(root, ops):
     check("repeat: same clause, criterion, evidence and sha -> answered from the cache, not counted",
           r["ok"] and r["cached"] == ["C1"] and not r["counted"]
           and RC.counters()["items"]["ITEM_A"]["refused"] == 1, (r, RC.counters()["items"]["ITEM_A"]))
-    pj = RC.prejudge("ITEM_A", "abc123", g)
-    check("prejudge: the cached clause is not judged again", list(pj) == ["C1"], pj)
-    check("prejudge: another sha has nothing cached", RC.prejudge("ITEM_A", "def456", g) == {})
     write(root, "scene.log", "BlastAt 10,10\npawn Kira displaced 2 cells\nend\n")
-    check("prejudge: changed evidence content is judged again", RC.prejudge("ITEM_A", "abc123", g) == {})
     r = RC.submit(v2, g, now=1794003000)
     check("changed evidence: a new refusal, counted", r["counted"] and not r["cached"]
           and RC.counters()["items"]["ITEM_A"]["clauses"]["C1"] == 2, r)

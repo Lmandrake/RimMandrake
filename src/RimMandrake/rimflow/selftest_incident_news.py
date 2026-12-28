@@ -25,8 +25,7 @@ import selftest_dispatcher as SD  # noqa: E402
 
 FAILS = []
 SHIPPED = IN.load_table(IN.ROUTES)
-FIVE = ("steve.incident_unclaimed_min", "accounts.lukas.runway", "wrapup.debris_standing",
-        "maturation.idle_owed_max_min", "disk.scratch_dirty_end")
+PROGRAM = ("accounts.lukas.runway", "wrapup.debris_standing", "disk.scratch_dirty_end")
 T0 = 1800000000.0
 
 
@@ -110,19 +109,18 @@ def t_a_banded_count_leaving_its_band_is_news():
           "a-banded-count-leaving-its-band-is-news: a fired signal is still news")
 
 
-def t_the_five_repeat_alarms_are_program_routes_with_a_runbook():
+def t_the_repeat_alarms_are_program_routes_with_a_runbook():
     ok = []
-    for k in FIVE:
+    for k in PROGRAM:
         r = IN.route_of(SHIPPED, k) or {}
         b = r.get("band") or {}
         ok.append(r.get("route") == "program" and bool(r.get("runbook")) and isinstance(b, dict)
                   and any(isinstance(b.get(x), (int, float)) for x in ("min", "max"))
                   and r.get("reader") == "Operations" and bool(r.get("cause")))
-    check(all(ok), "the-five-repeat-alarms-are-program-routes-with-a-runbook: %d of 5" % sum(ok), dict(zip(FIVE, ok)))
+    check(all(ok), "the-repeat-alarms-are-program-routes-with-a-runbook: %d of 3" % sum(ok), dict(zip(PROGRAM, ok)))
     sib = [(k, (IN.route_of(SHIPPED, k) or {}).get("route")) for k in (
-        "accounts.system.runway", "steve.invalid_streak", "disk.scratch_dirty_start", "wrapup.records_24h",
-        "maturation.stalled")]
-    check(all(r == "role" for _, r in sib), "the-five-repeat-alarms-are-program-routes-with-a-runbook: siblings stay role",
+        "accounts.system.runway", "disk.scratch_dirty_start", "wrapup.records_24h")]
+    check(all(r == "role" for _, r in sib), "the-repeat-alarms-are-program-routes-with-a-runbook: siblings stay role",
           sib)
 
 
@@ -134,12 +132,12 @@ def status(metric, v, m="MEASURED", alarm_open=True):
 
 def t_in_band_opens_no_incident():
     opened = {}
-    for k in FIVE:
+    for k in PROGRAM:
         b = band_of(k)
         v = b.get("max", b.get("min")) if b else None      # the band's own edge: inclusive
         res = IN.step(SHIPPED, [], status(k, v), T0)
         opened[k] = [r["ev"] for r in res["rows"]]
-    check(all(not v for v in opened.values()), "in-band-opens-no-incident: none of the five at its band edge", opened)
+    check(all(not v for v in opened.values()), "in-band-opens-no-incident: none of the three at its band edge", opened)
 
 
 def out_of_band(k):
@@ -149,12 +147,12 @@ def out_of_band(k):
 
 def t_out_of_band_opens_the_routes_incident():
     got = {}
-    for k in FIVE:
+    for k in PROGRAM:
         res = IN.step(SHIPPED, [], status(k, out_of_band(k)), T0)
         op = [r for r in res["rows"] if r["ev"] == "opened"]
         rt = IN.route_of(SHIPPED, k)
         got[k] = bool(op) and op[0]["cause"] == rt["cause"] and op[0]["reader"] == rt["reader"] and bool(res["keys"])
-    check(all(got.values()), "out-of-band-opens-the-routes-incident: all five open their cause's incident", got)
+    check(all(got.values()), "out-of-band-opens-the-routes-incident: all three open their cause's incident", got)
 
 
 def t_an_unmeasured_reading_calls_the_agent():
@@ -272,7 +270,7 @@ def main():
     t_a_clock_reset_is_news()
     t_a_banded_count_inside_its_band_is_not_news()
     t_a_banded_count_leaving_its_band_is_news()
-    t_the_five_repeat_alarms_are_program_routes_with_a_runbook()
+    t_the_repeat_alarms_are_program_routes_with_a_runbook()
     t_in_band_opens_no_incident()
     t_out_of_band_opens_the_routes_incident()
     t_an_unmeasured_reading_calls_the_agent()

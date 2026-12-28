@@ -224,17 +224,16 @@ def t_a_proposed_bridge_item_says_how_to_take_it_too():
 
 
 def t_file_asks_for_prose_only_on_the_expensive_list():
-    """infrastructure/agents/CHARTER.md §The expensive list: only those items get spec/verify prose. Before 2026-12-05
-    `rimflow file` printed FAIL E1 (no ## spec/verify/criteria) and FAIL E12 (no ## refs) for every offline build or
-    task ticket, so a known job filed in one line read as a failed filing (the direct-line brief, finding 2)."""
+    """infrastructure/agents/CHARTER.md §The expensive list: only those items get spec/verify prose. An offline
+    known job filed in one line must not read as a failed filing (the direct-line brief, finding 2)."""
     fresh()
     out = ok("file", "OFFLINE_THIN_PROSE_PROBE_FIXTURE", "--for", "BUILD", "--title", "rename a helper",
              "--kind", "build")
-    assert " E1 " not in out and " E12 " not in out and "worth adding" not in out, (
+    assert "worth adding" not in out, (
         "an offline ticket off the expensive list is asked for no prose: %s" % out)
     out = ok("file", "BRIDGE_THIN_PROSE_PROBE_FIXTURE", "--for", "CHECK", "--title", "drive the bridge",
              "--needs", "bridge", "--kind", "build")
-    assert re.search(r"FAIL\s+E1 ", out) and re.search(r"FAIL\s+E12 ", out) and "worth adding" in out, (
+    assert "worth adding" in out, (
         "a ticket that needs the game (a cold-load slot) is still asked for its prose: %s" % out)
 
 

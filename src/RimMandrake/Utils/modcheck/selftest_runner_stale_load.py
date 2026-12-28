@@ -213,13 +213,6 @@ for keep_c in (False, True):
        "uninstalled composed mod (keep composed=%d): no FULL restore, no STALE_LOAD line" % keep_c, buf.getvalue())
     ok(rec == [] and len(sheets) == 1, "uninstalled composed mod: no status entry, the UNMEASURED sheet is written")
     import re  # noqa: E402
-    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE)))),
-                            "infrastructure", "stevedesktop", "worker.py"), encoding="utf-8").read()
-    pat = re.search(r'NOT_INSTALLED_RE = re\.compile\(r"(.+?)", re\.M\)', src)
-    ok(pat and re.search(pat.group(1), err.getvalue(), re.M) and not re.search(
-        r"HARNESS UNMEASURED: the running load is not the composed list", err.getvalue()),
-       "the runner's log line is what the Steve worker reads as mod_not_installed (and not as stale_load)",
-       err.getvalue())
 # the same gap with the mod installed (just not yet loaded) stays stale_load: a restart can load it
 res, hit, _, _, _ = attempt(composed, composed + [CAM], installed=on_host + [CAM])
 ok(res["ToyMod"].get("unmeasured") == "stale_load", "installed but not loaded: still stale_load", res.get("ToyMod"))
@@ -331,8 +324,6 @@ ok(r.get("unmeasured") == "stale_load" and r.get("refused", "").startswith("UNME
 ok("launch gate REFUSES" not in r.get("refused", ""), "that refusal does not carry the other load's gate fault", r)
 ok(not hit and starts == [], "no map is started on the other load", starts)
 ok(restores == [] and "STALE_LOAD: ToyMod:" in out, "ModsConfig left on the composed list for the restart", (restores, out))
-wre = re.search(r'STALE_LOAD_RE = re\.compile\(r"(.+?)", re\.M\)', src)
-ok(wre and re.search(wre.group(1), err, re.M), "the Steve worker reads that log as stale_load (it restarts on it)", err)
 # the same with a log the gate cannot read as a load at all (no bridge token line)
 r, raised, hit, starts, _, _, _ = at_menu(ANOTHER_LIST, composed, "old log\n")
 ok(raised is None and r.get("unmeasured") == "stale_load" and starts == [],

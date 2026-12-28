@@ -472,20 +472,6 @@ def _bind_when_landing_fails():
         return r.returncode == 0 and len(binds) == 1 and "landing" in r.stdout, (r.stdout, r.stderr, binds)
 
 
-def t_a_direct_line_of_said_bind_is_never_offered_to_a_lane():
-    import list_home as LH
-    with Box() as box:
-        box.led({"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_SHOW_HIM_THE_GRASS", "kind": "direct",
-                 "title": "show him the grass", "for": "BENCH", "mark": "mine"},
-                {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_FIX_SOME_PIPE_BUG", "kind": "bug",
-                 "title": "a pipe bug", "for": "BENCH"})
-        _, w = ledger_of(box)
-        o = LH.offer(w.items, ["RIMMANDRAKE_SHOW_HIM_THE_GRASS", "RIMMANDRAKE_FIX_SOME_PIPE_BUG"], set(),
-                     reading=lambda it: {"home": "pipeline:rimflow"}, game_pause={"on": False})
-        good = "RIMMANDRAKE_SHOW_HIM_THE_GRASS" not in o["offer"] and "RIMMANDRAKE_FIX_SOME_PIPE_BUG" in o["offer"]
-        return good, o
-
-
 def t_the_reply_end_prints_an_unbound_entry_then_holds_it():
     with Box() as box:
         env = box.window(RM_SAID_NO_LAND="1")
@@ -568,7 +554,7 @@ def t_launch_said_binds_the_run_and_carries_his_words():
         buf = io.StringIO()
         with patch.object(DH, "launch", return_value=(0, "DETACHED " + UNIT)) as launch, \
                 patch.object(DH, "PARK_READER", lambda: {}), \
-                patch.object(DH, "HAND_ROUTER_FX", {"router_binds": False}), redirect_stdout(buf):
+                redirect_stdout(buf):
             refused = DH.main(argv + ["S20990101T000000Z-ffff"])
             launch.assert_not_called()
             rc = DH.main(argv + [e["key"][:14]])
@@ -733,7 +719,7 @@ def main():
              t_an_entry_bound_to_a_run_clears_only_when_its_result_reads_done,
              t_a_closed_direct_line_clears_its_entry_with_its_outcome, t_a_filed_ticket_never_clears_an_entry,
              t_only_answered_and_noted_release_by_hand, t_bind_with_no_target_opens_a_direct_line_marked_mine,
-             t_a_direct_line_of_said_bind_is_never_offered_to_a_lane, t_the_reply_end_prints_an_unbound_entry_then_holds_it,
+             t_the_reply_end_prints_an_unbound_entry_then_holds_it,
              t_a_wake_prints_every_open_entry_of_any_window, t_the_list_for_him_is_plain_words,
              t_launch_said_binds_the_run_and_carries_his_words, t_a_split_card_records_each_answer_once,
              t_the_audit_page_backfills_open_entries, t_the_switch_off_holds_nothing_and_prints_nothing,

@@ -172,7 +172,7 @@ Run a visit with
 The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
 visit with `--scene` reads only the selected scenes' code stamps and the null readings that touch them. Every scene
 must still have its timed attempt in the rehearsal record (a44ed666ff;
-`design/specs/2026-12-12-range-check-acceptance/boundary.md`). Use standalone
+`old-pipeline:design/specs/2026-12-12-range-check-acceptance/boundary.md`). Use standalone
 scene commands in the live plan as recipes and context for individual collectors.
 Use the visit's separate bar readings and captures in the existing live judgement
 process. Give the fresh judge the evidence and the bar through `judge_beside.py`

@@ -465,22 +465,6 @@ def read_json(path, default=None):
         return default
 
 
-def _demand_mod():
-    rimflow_dir = str(HERE.parent / "rimflow")
-    if rimflow_dir not in sys.path:
-        sys.path.insert(0, rimflow_dir)
-    import demand_line as DL
-    return DL
-
-
-def _live_count_mod():
-    rimflow_dir = str(HERE.parent / "rimflow")
-    if rimflow_dir not in sys.path:
-        sys.path.insert(0, rimflow_dir)
-    import mod_live_count as MLC
-    return MLC
-
-
 def _rimflow_mods():
     rimflow_dir = str(HERE.parent / "rimflow")
     if rimflow_dir not in sys.path:
@@ -3006,17 +2990,6 @@ def status_text(plan, f):
     for a, v in bm["accounts"].items():
         out.append("BURN MODE %s: %s. %s" % (a, v["state"].upper(), v["why"]))
     out.append("      a raise of load is %s: %s" % ("allowed" if bm["raise_ok"] else "NOT allowed", bm["load_why"]))
-    try:
-        DL = _demand_mod()
-        out += DL.status_lines(plan, f, DL.read_demand(plan_dir()))
-    except Exception as exc:  # noqa: BLE001  an unreadable demand line never breaks status
-        out.append("DEMAND waiting: COULD NOT LOOK (%s: %s)" % (type(exc).__name__, exc))
-        out.append("DEMAND expiring: COULD NOT LOOK (%s: %s)" % (type(exc).__name__, exc))
-    try:
-        MLC = _live_count_mod()
-        out.append(MLC.status_line(plan, f, MLC.read_live_count(plan_dir())))
-    except Exception as exc:  # noqa: BLE001  an unreadable live-run count never breaks status
-        out.append("MOD LIVE COUNT: COULD NOT LOOK (%s: %s)" % (type(exc).__name__, exc))
     out += end_lines(plan, f, d)
     out.append("ACCOUNTS (what is LEFT)")
     out += account_lines(plan, f)
@@ -3560,7 +3533,7 @@ def tick(dry=False, seams=None) -> int:
 
         rc = ACT.check(decide_brake, numbers_brake, dry=dry,
                        **({"passes": 5} if not seams else {k: v for k, v in seams.items()
-                                                           if k not in ("machines", "demand", "live_count")}))
+                                                           if k != "machines"}))
         if "decision" in last:
             f, d = last["frame"], last["decision"]
             rec_plan = last.get("plan")
@@ -3614,7 +3587,7 @@ def tick(dry=False, seams=None) -> int:
                            if rows is not None else gather_light(ACT))
     rc = ACT.check(decide_now, numbers_now, dry=dry,
                    **({"passes": 5} if not seams else {k: v for k, v in seams.items()
-                                                       if k not in ("machines", "demand", "live_count")}))
+                                                       if k != "machines"}))
     if "decision" in last:
         f, d = last["frame"], last["decision"]
         if last["plan"] is None:
@@ -3630,24 +3603,7 @@ def tick(dry=False, seams=None) -> int:
             rec["machines"] = push_machines(last["plan"], f, pass_now(seams), **(seams.get("machines") or {}))
         log(rec)
         if not dry:
-            bm = publish_state(last["plan"], f, d)
-            if not seams or "demand" in seams:
-                try:
-                    DL = _demand_mod()
-                    dseams = (seams or {}).get("demand") or {}
-                    DL.timed_pass(plan=last["plan"], frame=f, out_dir=plan_dir(), now=f["now"], **dseams)
-                except Exception as exc:  # noqa: BLE001  demand pass failure never breaks the account pass
-                    print("account_plan: demand line pass failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr)
-            if not seams or "live_count" in seams:
-                try:
-                    MLC = _live_count_mod()
-                    lcseams = (seams or {}).get("live_count") or {}
-                    MLC.timed_pass(
-                        plan=last["plan"], frame=f, decision=d, bm=bm,
-                        out_dir=plan_dir(), now=f["now"], **lcseams,
-                    )
-                except Exception as exc:  # noqa: BLE001  live-count pass failure never breaks the account pass
-                    print("account_plan: mod live count pass failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr)
+            publish_state(last["plan"], f, d)
             flush_ledger(last["plan"])
     return rc
 
@@ -3725,10 +3681,9 @@ def flush_ledger(plan) -> None:
         if not owed:
             write_atomic(d / "ledger_sent.json", {"rev": plan.get("rev", 0)})
             return
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("account_plan_ingest", str(HERE / "testq" / "ingest.py"))
-        ing = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(ing)
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import ledger_publish as ing
         for h in owed:
             text = "ACCOUNT PLAN rev %s: %s. %s" % (h["rev"], h.get("cmd"), h.get("owner_said") or h.get("by_card") or "")
             rc, out = ing.rimflow("note", item, "--text", text, "--why", "account plan change (account_plan.py, no AI)")
@@ -3753,8 +3708,6 @@ THE OPERATOR'S PAGE: an account end, with no other file open
 
 LOOK
   ./acct status              now and next, the end of the live account, each account as LEFT, each machine, holds
-  ./acct demand              the demand line: waiting jobs with end events, exclusive account waits, allowance expiring
-  ./acct live-count          the Maturation Pipeline live-run count from account supply, machine load and waiting work
   ./acct next                one line: what the next pass does, and why
   ./acct forecast            the week ahead: each switch and reset, the points that a reset erases
   ./acct readings            each account: what is left, its reset in Pacific time, the age of the reading
@@ -3823,10 +3776,6 @@ def parser():
             p.add_argument("--replace", action="store_true")
     p = sub.add_parser("forecast")
     p.add_argument("--rate", type=float, default=None, help="points an hour (default: the last 24 h)")
-    p = sub.add_parser("demand", help="the demand line: waiting jobs, exclusive account waits, allowance expiring")
-    p.add_argument("--json", dest="as_json", action="store_true")
-    p = sub.add_parser("live-count", help="the Maturation Pipeline live-run count from supply, machine load and waiting work")
-    p.add_argument("--json", dest="as_json", action="store_true")
     p = sub.add_parser("measures")
     p.add_argument("--weeks", type=int, default=4)
     p = sub.add_parser("can-use", help="may a job go to this account now; with no account: may a new run start here")
@@ -4017,28 +3966,6 @@ def run(argv) -> int:
         for ln in schedule_lines(new, f):
             print("       " + ln)
         return OK
-    if a.cmd == "demand":
-        DL = _demand_mod()
-        reading = DL.read_demand(plan_dir())
-        if reading is None:
-            reading = DL.build_demand_line(plan, gather(now), None, now=now)
-            rc = COULD_NOT_LOOK
-        else:
-            rc = OK
-        print(json.dumps(reading, indent=1) if a.as_json else DL.format_demand(reading, now=now))
-        return rc
-    if a.cmd == "live-count":
-        MLC = _live_count_mod()
-        reading = MLC.read_live_count(plan_dir())
-        rc = OK if (reading is not None and reading.get("status") == "MEASURED") else COULD_NOT_LOOK
-        if a.as_json:
-            payload = reading if reading is not None else {
-                "status": "COULD NOT LOOK", "max_live": None, "why": f"{MLC.LIVE_COUNT_FILE} absent",
-            }
-            print(json.dumps(payload, indent=1))
-        else:
-            print(MLC.format_live_count(reading, now=now))
-        return rc
     if a.cmd == "can-use":
         if dig(plan, "accounts.%s.kind" % a.account) == "meter":
             rc, text = meter_answer(a.account, now=now, slow=True, plan=plan, kind=a.kind,

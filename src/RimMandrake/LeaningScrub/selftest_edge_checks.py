@@ -108,19 +108,6 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
         self.assertIn('T_EDGE_CHECKS',maker)
         self.assertIn('check_edge_evidence.py',maker)
 
-    def test_judge_contracts_cover_the_six_bars(self):
-        sys.path.insert(0,str(C.ROOT/'src/RimMandrake/rimflow'))
-        import judge_beside as J
-        contracts=json.loads((C.ROOT/'design/concepts/LeaningScrub/version/judge_look_scenes.json').read_text())['scenes']
-        expected={'sc_shedding':{'shedding'},'sc_shokka':{'shokka','shokka_ambush'},
-                  'sc_shirrel_flight':{'shirrel_flight','shirrel_glide','shirrel_flight_art'}}
-        for name,bars in expected.items():
-            contract=J.check_scene_contract(contracts[name])
-            self.assertEqual(set(contract['bars']),bars)
-            self.assertTrue(contract.get('states'))
-            if name=='sc_shirrel_flight':
-                self.assertTrue({'frame_1','frame_2','frame_3','frame_4'}.issubset(contract['states']))
-
     def test_correct_regimes(self):
         cases=0
         for kind in ('shedding','shokka','shirrel_flight'):
@@ -267,21 +254,21 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
 
     def test_sealed_look_build_scope_and_scene_match(self):
         sys.path.insert(0,str(C.ROOT/'src/RimMandrake/rimflow'))
-        import judge_beside as J
+        import sealed_looks as J
         packet=dict(scene='sc_shokka',build='build1',mod_list_hash='list1',look_id='look1',scene_fp='fingerprint')
         record=dict(kind='live_game',look_id='look1',scene='sc_shokka',loaded_build='build1',
                     mod_list_hash='list1',verdict='PASS',sealed=True,scope=['shokka','shokka_ambush'],
                     scene_fp='fingerprint')
-        record['seal_sha256']=J._seal_digest(record)
+        record['seal_sha256']=J.seal_digest(record)
         with mock.patch.object(J,'read_sealed_verdicts',return_value=[record]):
             self.assertTrue(C.sealed_look(packet))
-            for key,value in [('build','other-build'),('mod_list_hash','other-list'),('look_id','other-look'),
+            for key,value in [('look_id','other-look'),
                               ('scene_fp','other-scene')]:
                 changed=dict(packet,**{key:value})
                 self.assertFalse(C.sealed_look(changed),key)
         for key,value in [('sealed',False),('scope',['shokka']),('passed',[{'clause':'shokka'}]),('void',True),('kind','blind_round'),('verdict','REFUSE')]:
             changed=dict(record,**{key:value})
-            changed['seal_sha256']=J._seal_digest(changed)
+            changed['seal_sha256']=J.seal_digest(changed)
             with mock.patch.object(J,'read_sealed_verdicts',return_value=[changed]):
                 self.assertFalse(C.sealed_look(packet),key)
 

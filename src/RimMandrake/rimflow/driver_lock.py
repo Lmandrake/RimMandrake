@@ -43,7 +43,7 @@ FENCE_WAIT_S = 15.0
 # How long a deploy's game is kept for the mod it served (reserve). Danger: a mod whose driver never starts (no run slot,
 # a hold, a launch refusal) keeps a game from every other mod. Evidence: tick_steps.jsonl on Archmagi, 5,319 ticks over
 # 210 h to 2026-12-13: gap median 133 s, longest 1,245 s; a visit launch after the tick takes about 1 min
-# (design/specs/2026-11-24-game-deploy-own-unit/boundary.md LIMITS). When it ends the tick frees the game and says so.
+# (old-pipeline:design/specs/2026-11-24-game-deploy-own-unit/boundary.md LIMITS). When it ends the tick frees the game and says so.
 RESERVE_S = 1800  # budget: danger=a mod whose driver never starts keeps a game from all others; ends no work, frees a game
 
 

@@ -4,7 +4,7 @@
 A docstring, a comment or a blank line between code lines of a `.py` file is not brief text: no model reads it, so its
 edit must not reset the judge to UNTESTED. A brief entry `path.py::root,root` counts only the module-level statements that
 those roots reach by name, so an edit of code that the judge never runs (a fixer's prompt beside the look) keeps the
-calibration. Pages: design/specs/2026-11-24-brief-text-hash/boundary.md, design/specs/2026-12-02-look-judge-calibration/boundary.md."""
+calibration. Pages: design/specs/2026-11-24-brief-text-hash/boundary.md, old-pipeline:design/specs/2026-12-02-look-judge-calibration/boundary.md."""
 import ast
 import io
 import sys

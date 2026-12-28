@@ -1,7 +1,6 @@
-# BOUNDARY: the Pre-Design Concepts store, its program and its line on MATURATION_NOW, Design Version 0.1.0
+# BOUNDARY: the Pre-Design Concepts store and its program, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/pre_design_concepts.py`, and its calls in `maturation_now.py` (`read_concepts`,
-`concepts_line`) and in `crystallize_weekly.py` (`concepts_card`). Item:
+Code: `src/RimMandrake/Utils/pre_design_concepts.py`, and its call in `crystallize_weekly.py` (`concepts_card`). Item:
 `RIMMANDRAKE_BUILD_IDEAS_LIST_AT_INTAKE_TWO_IDEAS_SAT_UNPLACED`. The store and its rules:
 `design/pre_design_concepts/README.md`. The rule: `design/RimMandrake/standing_rulings.md` §Mods keep their own state,
 "Pre-Design Concepts".
@@ -13,17 +12,14 @@ Code: `src/RimMandrake/Utils/pre_design_concepts.py`, and its calls in `maturati
   Last offered, His answer, and an optional Went to. Added is a date `YYYY-MM-DD`. Last offered is `never` or a date.
 
 ## DOES NOT SURVIVE
-- A plain name that holds ` (` or `·`: the page line still prints it, but a reader of the page line cannot split it.
 - Two concepts with the same Name: `offered <name>` writes the first one in file order.
 - Two writers of one concept file at the same moment: `offered` replaces the file whole; the later write wins.
 
 ## PROMISES (tests of the same name in `src/RimMandrake/Utils/selftest_pre_design_concepts.py`)
 - **check_passes_on_the_real_store**: `check` exits 0 on the real store, and each concept's body quotes his words. A
   concept file that lacks a field fails `check` (exit 1) with the file's name and the field.
-- **page_count_equals_store_count**: MATURATION_NOW's line `Pre-design concepts: N · names` holds the count of concepts
-  with no `Went to`, and each of their plain names. A concept added moves the page; a concept that went is not counted.
 - **unreadable_store_reads_unmeasured**: a missing store, a file in the store's place, or a concept file that cannot be
-  read gives `UNMEASURED` with its cause on the page line, never 0. An empty store reads a measured 0.
+  read gives `UNMEASURED` with its cause, never 0. An empty store reads a measured 0.
 - **due_puts_never_offered_first**: `due` lists the concepts never offered first (oldest added first), then the ones
   offered longest ago; at most four; never one that went. `offered <name> --answer` writes today's date and his answer
   into the head and keeps the offer in `## Offers`, so the concept moves back in `due`. An unknown name is refused by

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tick_scope.py: the Dispatch tick's shared reads.
 
-Page: design/specs/2026-12-11-dispatch-tick-reads/boundary.md. Item (direct line):
+Page: old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md. Item (direct line):
 RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND.
 
 One Dispatch tick asked the ledger the same questions again and again: 8 whole scans of every shard, 5 parses and 5

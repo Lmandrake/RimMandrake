@@ -2,8 +2,8 @@
 """mod_park.py: an item that a run gave to its mod is parked on that mod, by a program, with no hand.
 
 Item RIMMANDRAKE_PARK_ITEM_GIVEN_TO_MOD_TWO_WAKES_OWED_A_HAND. Why: 2026-11-25 8:26 PM and 8:28 PM PST, two Shape runs of
-the lane's age line (list_dispatch.py) gave a stale-blocked item to its mod (`rimflow home --home mod:<Mod>`) and stopped,
-because one mod's work waits for that mod's Maturation Pipeline run (CLAUDE.md §Mods keep their own state). Each left
+the retired Workshop Pipeline's age line gave a stale-blocked item to its mod (`rimflow home --home mod:<Mod>`) and stopped,
+because one mod's work waits for that mod's own build run (CLAUDE.md §Mods keep their own state). Each left
 the item in state `doing`, so the run-end wake printed `OWED:` and the Conductor window wrote the `LEFT OPEN:` note and
 the wait by hand, twice. The route is any run that writes a `home mod:<Mod>` event and ends with the item still open,
 so the fix is at the run's end (detached_helper.finish), not in one brief.
@@ -13,7 +13,7 @@ so the fix is at the run's end (detached_helper.finish), not in one brief.
   sweep       `mod_park.py sweep [--apply]`: every open `doing` item with a mod home (dry run unless --apply)
 
 After a park: a note that starts `LEFT OPEN:`, a dated wait that names the mod and its Design Version, and the item
-in state `ready` (reclaim: the wait stays). The wait is not the Conductor's: its reason names the mod's pipeline.
+in state `ready` (reclaim: the wait stays). The wait is not the Conductor's: its reason names the mod's build run.
 """
 import argparse
 import datetime
@@ -29,8 +29,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 LEFT_OPEN = "LEFT OPEN:"
 PROGRAM = "mod_park"
 # The wait must lie ahead (cmd_wait refuses a past date). 14 days is the Conductor's own hand choice of 2026-11-25
-# (wait until 2026-12-09 on both items). Danger guarded: a date too near re-offers the item to the lane before its mod's
-# run; the lane's age line then sends a Shape run that parks it again, so a short date costs one run, not a loss.
+# (wait until 2026-12-09 on both items). Danger guarded: a date too near offers the item again before its mod's run.
 WAIT_DAYS = 14
 CLI_TIMEOUT_S = 300     # hang guard of one rimflow write; the longest measured write is about 5 s (cmd_home's comment)
 
@@ -102,11 +101,11 @@ def _one(s, n):
 
 def texts(item, mod, home, vline, who):
     """-> (note text, wait reason): the words, one place."""
-    note = ("%s %s is the work of mod %s (%s; home %s, group %s): %s. Next act: the Maturation Pipeline run of %s takes "
-            "it; nothing is left for the lane. Parked by mod_park.py at the end of %s."
+    note = ("%s %s is the work of mod %s (%s; home %s, group %s): %s. Next act: the next build run of %s takes "
+            "it. Parked by mod_park.py at the end of %s."
             % (LEFT_OPEN, item, mod, vline, home.get("home"), home.get("group") or "-", _one(home.get("reason"), 300),
                mod, who))
-    reason = ("until the Maturation Pipeline works mod %s (%s); the item is that mod's work, and the pipeline takes it then"
+    reason = ("until a build run works mod %s (%s); the item is that mod's work, and that run takes it"
               % (mod, vline))
     return note, reason
 

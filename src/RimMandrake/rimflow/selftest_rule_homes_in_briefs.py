@@ -14,8 +14,6 @@ import detached_helper as DH  # noqa: E402
 
 BIOME = "design/RimMandrake/biome_rulings.md"
 RULINGS = "design/RimMandrake/standing_rulings.md"
-RULING_HEADS = ("In-game LLM access", "A pit is a SUPERDEEP cell", "Direct Sun", "If it flies in the fiction",
-                "The judge refuses flaws, not polish", "A refusal carries its path to pass")
 SPEND = re.compile(r"\b(spend|budget|usd|dollars?|cost|cap)\b|\$\d", re.I)
 fails = []
 
@@ -43,14 +41,8 @@ def t_the_footer_names_each_rule_home():
     check(not SPEND.search(line), "the-footer-names-each-rule-home: the line names a spend word")
 
 
-def t_the_designer_core_names_each_rule_home():
-    core = flat(read("src/RimMandrake/rimflow/roles/designer.md"))
-    for want in (BIOME, RULINGS) + RULING_HEADS:
-        check(want in core, "the-designer-core-names-each-rule-home: roles/designer.md does not name %s" % want)
-
-
 def main():
-    for t in (t_the_footer_names_each_rule_home, t_the_designer_core_names_each_rule_home):
+    for t in (t_the_footer_names_each_rule_home,):
         t()
     if fails:
         print("FAIL selftest_rule_homes_in_briefs: %d" % len(fails))

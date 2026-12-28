@@ -2,7 +2,7 @@
 """mod_work.py: is this ticket the work of one mod? The one rule that keeps mod tickets off the Workshop Pipeline.
 
 Item RIMMANDRAKE_KEEP_MOD_TICKETS_OFF_LIST_PIPELINE_HUGETHINGS_WENT_TO_CODEX; page
-design/specs/2026-11-23-list-dispatch/boundary.md (promise a-mod-ticket-is-not-the-list-pipelines); selftest
+old-pipeline:design/specs/2026-11-23-list-dispatch/boundary.md (promise a-mod-ticket-is-not-the-list-pipelines); selftest
 selftest_list_dispatch.py. Why: measured 2026-11-24, the Codex lane built two HugeThings tickets (home mod:HugeThings),
 because HugeThings has no version folder and the page counted its tickets as work that is not mod work. CLAUDE.md
 §Mods keep their own state: the open work of a mod stays with that mod, and the Maturation Pipeline works it.
@@ -23,7 +23,7 @@ The rule, in order:
 "heading" (rule 4 only) lists the one mod whose heading opens the title (`LeaningScrub (held, locked): ...`,
 heading_mod), when no path names a mod. It never makes the ticket a mod's ("mod" stays None); a hold and the one-mod
 rule read it as that mod's game work (hold_reading, list_dispatch.game_work; page
-design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-single-mod-heading-is-game-work).
+old-pipeline:design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-single-mod-heading-is-game-work).
 "parent" (rule 4 only, no heading, and no repo path in its title or prose) is the home of its nearest caused_by ancestor
 with a placed home (model.link_parent_homes): {"id", "home", "mods"}. Like the heading, it never makes the ticket a
 mod's; a hold and the game work pause read it (promise a-homeless-child-reads-its-parents-home).
@@ -102,8 +102,6 @@ def of(item, modset, prose=""):
         return {"mod": None, "why": "could not look: its prose could not be read",
                 "unreadable": "its prose could not be read"}
     if home is not None:
-        from list_home import is_art_work, is_tweak_work
-
         if is_art_work(home):
             return {"mod": None, "why": "its ledger home group is art", "unreadable": None}
         if kind == "mod" and is_tweak_work(home):
@@ -162,11 +160,6 @@ def _spaced_mod_name(mod):
 _HEADING_RE = re.compile(r"[ \t]*([A-Za-z0-9]+(?:[ \t]+[A-Za-z0-9]+){0,3})(?:[ \t]+\([^()\n]+\))?[ \t]*:")
 
 
-# A heading that a mod's name opens, for the hold reading: up to six words, a word may hold `_` or `-`
-# (`FlowWorks walk_look arrival 4:`).
-_HEAD_LEAD_RE = re.compile(r"[ \t]*([A-Za-z0-9][\w-]*(?:[ \t]+[\w-]+){0,5})(?:[ \t]+\([^()\n]+\))?[ \t]*:")
-
-
 def heading_mod(title, modset):
     """-> [the one mod whose heading opens `title`] or []: `Mod:`, `Mod (words):`, or spaced CamelCase `Wrecked Machines:`
     at the start, and that mod is the only mod the title names as a whole word (or spaced form). A title that only
@@ -194,24 +187,6 @@ def heading_mod(title, modset):
     return []
 
 
-def heading_head(title, modset):
-    """-> [the mod whose name opens `title`'s heading] or [], whatever other mods the title mentions: `Mod: ... Other
-    ...` and `Mod walk_look arrival 4: ...` give [Mod]. The hold reading uses it, because a stop on the heading's mod
-    holds that mod's ticket (item RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE was launched under
-    `pipe off UtilityCreatures` because its title also named FlowWorks; item
-    RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX was launched under `pipe off FlowWorks` because its
-    heading went on past the mod's name). game_work keeps heading_mod, where a title that names two mods stays
-    eligible."""
-    heading = _HEAD_LEAD_RE.match(str(title or ""))
-    if not heading:
-        return []
-    for mod in sorted((m for m in modset if m), key=lambda m: (-len(m), m)):
-        for form in dict.fromkeys((mod, _spaced_mod_name(mod))):
-            if re.match(re.escape(form).replace(r"\ ", r"[ \t]+") + r"(?!\w)", heading[1], re.I):
-                return [mod]
-    return []
-
-
 def reading(item, modset, items_dir=None):
     """-> of(item) with its prose read from disk."""
     prose, cause = prose_of(_g(item, "id"), items_dir)
@@ -221,17 +196,31 @@ def reading(item, modset, items_dir=None):
     return r
 
 
-def hold_reading(item, modset, items_dir=None):
-    """Read hold targets from the home and paths, with a mod heading as a fallback for unplaced work."""
-    prose, cause = prose_of(_g(item, "id"), items_dir)
-    title = _g(item, "title")
-    paths = of({"title": title, "effect": _g(item, "effect"), "parent_home": _g(item, "parent_home")}, modset, prose)
-    home = _g(item, "home")
-    # Read the install destination independently of the ticket's work class.
-    destination = {"home": home.get("home")} if isinstance(home, dict) else home
-    reading = of({"home": destination}, modset, "")
-    names = paths.get("names", ())
-    if not names and not cause and (destination is None or destination == {"home": "unplaced"}):
-        names = heading_head(title, modset) or list((paths.get("parent") or {}).get("mods") or [])
-    return {"mod": reading["mod"], "names": names,
-            "unreadable": reading["unreadable"] or cause}
+def is_art_work(home):
+    """The exact group on the ticket's own home record marks art work."""
+    return isinstance(home, dict) and home.get("group") == "art"
+
+
+def is_tweak_work(home):
+    """A Tweak belongs to one mod."""
+    return isinstance(home, dict) and home.get("group") == "tweak"
+
+
+def game_mods(iid, it, reading):
+    """-> the mods whose game work ledger item `it` is, sorted: [] for art work, an Ops alarm item, a live promise item and
+    a pipeline:, machine: or game: home; a fix:<Mod> home's mod; else the reading's mod (`of`), the mods whose files it
+    names and, with no home, its heading's mod or its parent's mods. Raises ValueError when the reading could not be made."""
+    h = getattr(it, "home", None)
+    home = str((h.get("home") if isinstance(h, dict) else None) or "")
+    if (is_art_work(h) or str(iid).startswith("OPS_") or getattr(it, "live", None) or getattr(it, "live_broken", None)
+            or home.startswith(("pipeline:", "machine:", "game:"))):
+        return []
+    if home.startswith("fix:") and home.partition(":")[2]:
+        return [home.partition(":")[2]]
+    if not isinstance(reading, dict) or reading.get("unreadable"):
+        raise ValueError("its mod reading could not be made (%s)" % (
+            reading.get("unreadable") if isinstance(reading, dict) else "no mod reading was given"))
+    bare = home in ("", "unplaced")
+    heading = list(reading.get("heading") or []) if bare else []
+    parent = list((reading.get("parent") or {}).get("mods") or []) if bare else []
+    return sorted(set(([reading["mod"]] if reading.get("mod") else []) + list(reading.get("names") or []) + heading + parent))

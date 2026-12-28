@@ -24,10 +24,10 @@ and the contract's record (spec section 1). A verdict is one JSON object:
 it never counts against the item. `submit` checks, stores every record whole (refusals.jsonl, a pointer per repeat key),
 answers a repeat (same item, clause, criterion hash, evidence content and sha) from the cache uncounted, and counts:
 
-  the 3rd refusal of one clause on one item      -> repair_due (the neutral fixer, T5) and the item's alarm row
+  the 3rd refusal of one clause on one item      -> repair_due and the item's alarm row
   the 4th refused verdict on one item            -> the item's alarm row; may_judge(item) reads False until it is cleared
                                                     (no production caller asks may_judge: the alarm TELLS, it blocks
-                                                    nothing; maturation_advance is pinned alarm-only, FAMILY_TUNING)
+                                                    nothing)
   a 2nd malformed verdict from one brief         -> the family's alarm row (brief FAILED); a verdict whose only fault is
                                                     `first` on an item refused before is refused with its REPAIR and not
                                                     counted (two subjects under one item id: the launcher's fault)
@@ -38,21 +38,16 @@ answers a repeat (same item, clause, criterion hash, evidence content and sha) f
                                     (a judge's file whose verdict is its `contract` block is read as that block)
     python3 src/RimMandrake/rimflow/refusal_contract.py counters [<item>]                            the counts
     python3 src/RimMandrake/rimflow/refusal_contract.py alarms          the open alarm rows, one line each
-    python3 src/RimMandrake/rimflow/refusal_contract.py diffguard <old.json> <new.json> [--bars a,b] [--card R]
-                                    [--second-read R]   classify a criteria change {clause: text}; exit 1 if refused
     python3 src/RimMandrake/rimflow/refusal_contract.py calibrate [--no-run | --model <family>]   the judge calibration
                                     registry (infrastructure/state/judge_calibration/, one file per family; a
                                     free_check family's status is generated where read, never committed): an edited brief resets nothing
-                                    (the row keeps the status its last run earned and reads `stale`; the tick's watch,
-                                    judge_calibration_watch.py, starts the new run; a .py docstring or comment is not
-                                    brief text: brief_text.py),
+                                    (the row keeps the status its last run earned and reads `stale`; a .py docstring or
+                                    comment is not brief text: brief_text.py),
                                     free deterministic checks run (--model runs a family's model_check, which
                                     spends); a check must show every planted case ran and came out as planted, both
                                     ways (a row's `tolerate` and `abstain`, each set by a named ruling, bend this:
                                     judge_cases). Only a CALIBRATED brief's verdict, either way, has a consequence.
                                     --no-run is a read-only status (writes nothing) and flags signatures made under an unproven brief
-    python3 src/RimMandrake/rimflow/refusal_contract.py repair <case.json>   the neutral fixer (roles/criteria_fixer.md,
-                                    one fresh Opus run), guarded by diffguard, recorded whole; exit 1 if refused
 
 The rows live in RM_REFUSAL_DIR, default /mnt/d/ClaudeWork/rimmandrake/refusal_contract (a program reads them: scratch,
 not the repo). The told row goes through incident.signal when dispatcher_schedule.json has the incident ledger on.
@@ -295,60 +290,6 @@ def _evidence(rec):
     if isinstance(ev, str):
         return [ev]
     return [str(e) for e in ev] if isinstance(ev, list) else []
-
-
-def _joined(parts, sep=" | "):
-    out = []
-    for part in parts:
-        text = str(part or "").strip()
-        if text and text not in out:
-            out.append(text)
-    return sep.join(out)
-
-
-def merge_repeated_clauses(verdict):
-    """A fault of form is repaired where it is found (standing_rulings.md): two refusal records of one clause that give
-    the same criterion_verdict are one refusal said twice, so they become one record that loses nothing: the evidence
-    of both (in order), the observed, would_pass, criterion_why and fix of each joined, the heavier fix cost, 'no' when
-    either fix is unattainable, and the key of the first (the other keys stay in `also_keyed`). Records that give
-    different criterion_verdict stay as they are: no verdict is invented, `check` returns them to the judge.
-    -> (the verdict with the merged list, notes 'clause X: merged N records ...'). The input is not changed."""
-    refs = verdict.get("refusals") if isinstance(verdict, dict) else None
-    if not isinstance(refs, list):
-        return verdict, []
-    groups = {}
-    for i, rec in enumerate(refs):
-        if isinstance(rec, dict) and str(rec.get("clause") or ""):
-            groups.setdefault((str(rec["clause"]), str(rec.get("criterion_verdict") or ""),
-                               str(rec.get("criterion_hash") or "")), []).append(i)
-    merge = {g: ix for g, ix in groups.items() if len(ix) > 1}
-    if not merge:
-        return verdict, []
-    drop, into, notes = set(), {}, []
-    for (clause, said, _), ix in merge.items():
-        recs = [refs[i] for i in ix]
-        one = dict(recs[0])
-        evs = []
-        for r in recs:
-            evs.extend(e for e in _evidence(r) if e not in evs)
-        one["evidence"] = evs
-        for f in ("observed", "would_pass", "criterion_why"):
-            one[f] = _joined(r.get(f) for r in recs)
-        fixes = [r.get("smallest_fix") for r in recs if isinstance(r.get("smallest_fix"), dict)]
-        if fixes:
-            costs = [f.get("cost") for f in fixes if f.get("cost") in COSTS]
-            one["smallest_fix"] = {"what": _joined(f.get("what") for f in fixes),
-                                   "attainable": "no" if any(f.get("attainable") == "no" for f in fixes) else
-                                   fixes[0].get("attainable"),
-                                   "cost": max(costs, key=COSTS.index) if costs else fixes[0].get("cost")}
-        keys = [r.get("key") for r in recs[1:] if isinstance(r.get("key"), dict) and r.get("key") != recs[0].get("key")]
-        if keys:
-            one["also_keyed"] = keys
-        into[ix[0]] = one
-        drop.update(ix[1:])
-        notes.append("clause %s: merged %d records of one criterion_verdict (%s) into one" % (clause, len(ix), said or "none"))
-    out = dict(verdict, refusals=[into.get(i, r) for i, r in enumerate(refs) if i not in drop])
-    return out, notes
 
 
 def _passed(verdict):
@@ -612,15 +553,6 @@ def _store(row, after=None):
     return "%s:%d" % (os.path.basename(path), n + 1)
 
 
-def _row_at(pointer):
-    name, line = pointer.rsplit(":", 1)
-    with open(os.path.join(state_dir(), name), encoding="utf-8") as f:
-        for i, x in enumerate(f, 1):
-            if i == int(line):
-                return json.loads(x)
-    return None
-
-
 def counters():
     c = _read(counters_path())
     for k in ("items", "families", "cache"):
@@ -630,22 +562,6 @@ def counters():
 
 def _item(c, item):
     return c["items"].setdefault(item, {"refused": 0, "verdicts": 0, "clauses": {}, "malformed": {}})
-
-
-def prejudge(item, sha, given):
-    """Before a judge is spent: -> {clause: the stored refusal} for each clause already refused on this item at this
-    sha whose criterion and evidence are unchanged. Those clauses are not judged again."""
-    c = counters()
-    crit = {str(k): v for k, v in (given.get("criteria") or {}).items()}
-    out = {}
-    for key, ent in c["cache"].items():
-        if ent.get("item") != item or ent.get("sha") != sha or ent.get("clause") not in crit:
-            continue
-        rec = _row_at(ent["pointer"])["record"]
-        if rec.get("criterion_hash") == criterion_hash(crit[ent["clause"]]) and \
-                repeat_key(item, rec, given, sha) == key:
-            out[ent["clause"]] = rec
-    return out
 
 
 def may_judge(item):
@@ -753,11 +669,6 @@ def submit(verdict, given=None, now=None):
             _write(counters_path(), c)
             why = []
             most = ITEM_ALARM_AT
-            import pipeline_control as PC      # the item's account: `pipe set|add|reset|limit <Mod> refusals ...`
-            try:
-                n_refused, most = PC.used(item, "refusals", n_refused), PC.limit(item, "refusals", ITEM_ALARM_AT)
-            except PC.Unreadable as e:  # the alarm tells and blocks nothing: the raw count still tells, said so
-                res["control"] = "UNMEASURED: the control store cannot be read (%s); the raw count was used" % e
             if refused and n_refused >= most:
                 why.append("%d refused verdicts%s (limit %d)" % (
                     n_refused, " in %d h" % (tune["window_s"] // 3600) if tune else "", most))
@@ -891,7 +802,7 @@ def free_status(family, row, run=True, root=None):
 def status(family):
     """-> the family's calibration status now: a generated row's status from its free check (cached), else the status
     that its last calibration earned, else UNTESTED. An edit of a file near the brief does not move it
-    (design/specs/2026-12-07-keep-judge-authority/boundary.md): `stale` says that a new run is due, and only a run that ends
+    (old-pipeline:design/specs/2026-12-07-keep-judge-authority/boundary.md): `stale` says that a new run is due, and only a run that ends
     FAILED removes a status."""
     row = load_calibration()["families"].get(family)
     if generated(row):
@@ -1087,174 +998,6 @@ def calibrate(path=None, root=None, run_free=True, now=None, model=()):
     return reg
 
 
-# ---- the neutral criteria fixer and its guard (T5, spec section 2) ------------------------------------------------
-
-FIXER_BRIEF = os.path.join(HERE, "roles", "criteria_fixer.md")
-REPAIR_CLASSES = ("tighten", "clarify", "replace", "fixture", "loosen")
-LOWER = ("at least", "no fewer than", "minimum", ">=", "more than", "greater than", "over", "above", ">")
-UPPER = ("at most", "no more than", "maximum", "within", "<=", "fewer than", "less than", "under", "below", "<")
-BOUND_RE = re.compile(r"(at least|no fewer than|minimum|at most|no more than|maximum|within|more than|greater than|"
-                      r"fewer than|less than|over|above|under|below|>=|<=|>|<)\s*(\d+(?:\.\d+)?)", re.I)
-# the trailing form, "5 m/s or more", "3 trials or fewer": up to two unit words between the number and its bound
-TRAIL_LOWER = ("or more", "or above", "or higher", "or greater", "and up", "and above")
-TRAIL_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:[^\d\s,;.]+\s+){0,2}?(or more|or above|or higher|or greater|and up|"
-                      r"and above|or fewer|or less|or below|or lower)\b", re.I)
-NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
-CONTROL_WORDS = ("control", "assert", "must", "never", "each", "every", "only")
-# budget: danger=a fixer call that never returns holds the repair of the criterion; longest=17s (1 CRITERIA FIXER session, agent
-# budget: transcripts, 14 days to 2026-11-24)
-FIXER_TIMEOUT_S = 1200
-
-
-def _bound_matches(text):
-    """-> [(kind, value, span)] of every bound the text states, leading ("at least 3") or trailing ("3 or more"), in
-    text order."""
-    text = str(text or "")
-    out = [("lower" if m.group(1).lower() in LOWER else "upper", float(m.group(2)), m.span())
-           for m in BOUND_RE.finditer(text)]
-    taken = [sp for _, _, sp in out]
-    for m in TRAIL_RE.finditer(text):
-        if not any(a <= m.start(1) < b for a, b in taken):
-            out.append(("lower" if m.group(2).lower() in TRAIL_LOWER else "upper", float(m.group(1)), m.span()))
-    return sorted(out, key=lambda r: r[2][0])
-
-
-def _bounds(text):
-    return [(k, v) for k, v, _ in _bound_matches(text)]
-
-
-def _free_numbers(text):
-    """-> the numbers of the text that no bound states (a count, a speed, a zoom), as strings."""
-    text = str(text or "")
-    spans = [sp for _, _, sp in _bound_matches(text)]
-    return [m.group(0) for m in NUMBER_RE.finditer(text) if not any(a <= m.start() < b for a, b in spans)]
-
-
-def _controls(text):
-    w = _words(text)
-    return {c: w.count(c) for c in CONTROL_WORDS}
-
-
-def classify(old, new):
-    """-> (class, why) for one clause's text change, read from the text alone (the fixer's own word is not trusted)."""
-    if new is None:
-        return "loosen", "the clause was removed"
-    if old is None:
-        return "tighten", "a clause was added"
-    if " ".join(str(old).split()) == " ".join(str(new).split()):
-        return None, "unchanged"
-    ob, nb = _bounds(old), _bounds(new)
-    for k in ("lower", "upper"):
-        o, n = [v for kk, v in ob if kk == k], [v for kk, v in nb if kk == k]
-        if len(n) < len(o):
-            return "loosen", "a %s bound was removed" % k
-        for a, b in zip(o, n):
-            if (k == "lower" and b < a) or (k == "upper" and b > a):
-                return "loosen", "a %s bound moved from %g to %g" % (k, a, b)
-    left = list(_free_numbers(new))
-    gone = [x for x in _free_numbers(old) if not (x in left and not left.remove(x))]
-    if gone:    # a number with no bound word: its direction is not read, so the guard reads the worst case
-        return "loosen", "a number was removed or changed (%s); with no bound word its direction is not read" % ", ".join(gone)
-    oc, nc = _controls(old), _controls(new)
-    dropped = [c for c in CONTROL_WORDS if nc[c] < oc[c]]
-    if dropped:
-        return "loosen", "a control was dropped (%s)" % ", ".join(dropped)
-    if len(nb) > len(ob) or any((k == "lower" and b > a) or (k == "upper" and b < a)
-                                for (k, a), (k2, b) in zip(ob, nb) if k == k2):
-        return "tighten", "a bound was added or moved toward stricter"
-    if set(_content(old)) <= set(_content(new)):
-        return "clarify", "wording was added; the numbers and controls are unchanged"
-    return "replace", "the clause was rewritten; its numbers and controls are kept"
-
-
-def diffguard(old, new, owner_bars=(), card=None, second_read=None, bad_passes=None, good_passes=None):
-    """Guard a criteria repair. `old`/`new` are {clause_id: text}. -> {ok, changes: [{clause, class, why}], errors}.
-    Refused: an owner bar touched (it goes to the Conductor, whatever reference is given); a loosen with no card or
-    second-read reference; a repair after which the known-bad case passes or the known-good case fails."""
-    changes, errs = [], []
-    for c in sorted(set(old) | set(new)):
-        cls, why = classify(old.get(c), new.get(c))
-        if cls is None:
-            continue
-        changes.append({"clause": c, "class": cls, "why": why})
-        if c in set(owner_bars):
-            errs.append("%s is an owner bar: a change to it is his word or the Conductor's recorded act, never a repair" % c)
-        elif cls == "loosen" and not (str(card or "").strip() or str(second_read or "").strip()):
-            errs.append("%s: loosen (%s) with no card or second-read reference" % (c, why))
-    if bad_passes:
-        errs.append("the known-bad calibration case passes the repaired criteria")
-    if good_passes is False:
-        errs.append("the known-good calibration case fails the repaired criteria")
-    return {"ok": not errs, "changes": changes, "errors": errs}
-
-
-def fixer_prompt(case):
-    """The fixer's packet: its brief, the clause, its source line, the refusals, the evidence and the calibration cases.
-    Nothing else in `case` reaches it (no builder's arguments, no stakes, no priority)."""
-    with open(FIXER_BRIEF, encoding="utf-8") as f:
-        brief = f.read()
-    c = case["clause"]
-    text = case["criteria"][c]
-    return "\n".join([brief, "", "## The clause", "%s (criterion_hash %s): %s" % (c, criterion_hash(text), text), "",
-                      "## The line it serves", str(case.get("source") or "(none given: say so in why)"), "",
-                      "## The refusals against it", json.dumps(case.get("refusals") or [], ensure_ascii=False, indent=1),
-                      "", "## The evidence they cite"] + ["- %s" % e for e in case.get("evidence") or []] +
-                     ["", "## Calibration cases", json.dumps(case.get("calibration") or {}, ensure_ascii=False,
-                                                             indent=1)])
-
-
-FIXER_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["new_text", "class", "why"],
-                "properties": {"new_text": {"type": "string"}, "class": {"enum": list(REPAIR_CLASSES)},
-                               "why": {"type": "string"}, "second_read": {"type": "string"}}}
-
-
-def default_fixer(prompt, timeout):
-    """One fresh Opus run with the fixer's schema. -> its structured answer, or None."""
-    import shutil
-    import subprocess
-    claude = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
-    p = subprocess.run([claude, "-p", prompt, "--model", "opus", "--output-format", "json",
-                        "--json-schema", json.dumps(FIXER_SCHEMA, separators=(",", ":")),
-                        *JT.title_args("Criteria fixer", "rewrite refused criteria to the contract"),
-                        "--dangerously-skip-permissions"] + EF.effort_args("opus"),
-                       capture_output=True, text=True, timeout=timeout)
-    try:
-        return json.loads(p.stdout or "null").get("structured_output")
-    except (ValueError, AttributeError):
-        return None
-
-
-def repair(case, runner=default_fixer, calibrate=None, now=None, timeout=FIXER_TIMEOUT_S):
-    """Repair one clause by the neutral fixer. `case`: item, clause, criteria {id: text}, owner_bars, source, refusals,
-    evidence, calibration, and optionally card / second_read (references the CALLER holds; the fixer's own claim of a
-    second read counts for nothing). `calibrate(new_text)` -> (good_passes, bad_passes) when the caller can run it.
-    -> {ok, class, errors, new_text, pointer, note, rejudge} or {ok: False, card} for an owner bar (no fixer launched)."""
-    now = time.time() if now is None else now
-    c, crit, bars = case["clause"], case["criteria"], case.get("owner_bars") or ()
-    if c in set(bars):
-        return {"ok": False, "card": "%s is an owner bar: put the clause, its refusals and the evidence that nothing "
-                                     "could pass to him by card, with options" % c, "errors": ["owner bar"]}
-    ans = runner(fixer_prompt(case), timeout)
-    if not isinstance(ans, dict) or not str(ans.get("new_text") or "").strip():
-        return {"ok": False, "class": None, "errors": ["the fixer gave no repaired text"]}
-    new = dict(crit, **{c: ans["new_text"]})
-    good, bad = calibrate(ans["new_text"]) if calibrate else (None, None)
-    g = diffguard(crit, new, bars, card=case.get("card"), second_read=case.get("second_read"), bad_passes=bad,
-                  good_passes=good)
-    cls = next((x["class"] for x in g["changes"] if x["clause"] == c), None)
-    res = {"ok": g["ok"], "class": cls, "fixer_said": ans.get("class"), "errors": g["errors"], "new_text": ans["new_text"]}
-    with _locked():
-        res["pointer"] = _store({"at": iso(now), "kind": "repair", "item": case.get("item"), "clause": c,
-                                 "old": crit[c], "new": ans["new_text"], "class": cls, "fixer_said": ans.get("class"),
-                                 "why": ans.get("why"), "guard": g, "calibration": {"good": good, "bad": bad}})
-    res["note"] = "criteria repair %s: %s; refusal %s; calibration good=%s bad=%s%s" % (
-        c, cls, res["pointer"], {True: "PASS", False: "FAIL"}.get(good, "UNMEASURED"),
-        {True: "PASS", False: "FAIL"}.get(bad, "UNMEASURED"), "" if g["ok"] else "; REFUSED: " + "; ".join(g["errors"]))
-    if g["ok"]:
-        res["rejudge"] = "fresh instance, same brief"
-    return res
-
-
 def _load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -1328,16 +1071,6 @@ def main(argv=None):
         res = submit(verdict, given)
         print(json.dumps(res, indent=1, sort_keys=True))
         return 0 if res["ok"] else 1
-    if cmd == ["diffguard"] and len(argv) >= 3:
-        bars = argv[argv.index("--bars") + 1].split(",") if "--bars" in argv else ()
-        ref = lambda k: argv[argv.index(k) + 1] if k in argv else None  # noqa: E731
-        g = diffguard(_load(argv[1]), _load(argv[2]), bars, card=ref("--card"), second_read=ref("--second-read"))
-        print(json.dumps(g, indent=1, sort_keys=True))
-        return 0 if g["ok"] else 1
-    if cmd == ["repair"] and len(argv) >= 2:
-        res = repair(_load(argv[1]))
-        print(json.dumps(res, indent=1, sort_keys=True))
-        return 0 if res["ok"] else 1
     if cmd == ["calibrate"]:
         model = argv[argv.index("--model") + 1].split(",") if "--model" in argv else ()
         reg = calibrate(run_free="--no-run" not in argv and not model, model=model)
@@ -1346,13 +1079,6 @@ def main(argv=None):
             late = " (stale: its brief changed since this run; a calibration is due)" if row.get("hash") and stale(
                 fam, row) and row.get("status") in ("CALIBRATED", "FAILED") else ""
             print("%-24s %-10s %s%s" % (fam, row.get("status", "UNTESTED"), lr.get("cases") or lr.get("out", ""), late))
-        try:
-            import coverage_judge
-            for f in coverage_judge.unproven_signatures(calibration_root()):
-                print("FLAGGED %s signed by %s at %s under an unproven brief (%s); not voided" % (
-                    f["concept"], f["signed_by"], f["at"], f["why"]))
-        except Exception as e:  # noqa: BLE001 - the status table stands; the scan's failure is said by name
-            print("FLAGGED UNMEASURED: %s: %s" % (type(e).__name__, e))
         return 0
     if cmd == ["counters"]:
         c = counters()

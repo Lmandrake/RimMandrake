@@ -49,11 +49,5 @@ write this page (the helper that wrote it could start none).
 - **helper-ruling-take-holds-as-its-seat.** A launched helper (`RM_ROLE_UNIT` set) whose one owner flag is
   `--per-ruling` takes the bridge as its own seat, never as his OWNER hold, with a note, and releases that take at
   once. Found 2026-12-02: a detached BENCH run's ruling-cited take became his 45-minute hold on ArchSmall.
-- **repin-takes-conductor-act.** `designer_stage.repin` (the hand re-pin of a LOCKED concept) takes as a source
-  `OWNER:<tsn>@<commit>` whose event is the Conductor's act of loosening a bar (`is_conductor_event(ev, act="loosen a
-  bar")`: this ruling, a tagged why with `lost:` and `undo:`, hands BENCH or CONDUCTOR, no `role_unit`), tied to its
-  commit as a card is (`change_tied`). It still refuses, stage.json byte-identical, an OWNER event that is neither his
-  word nor that act: another ruling, a why with no `lost:`/`undo:`, an event a launched run wrote. Found 2026-11-29: the
-  Conductor's signed long-play cuts of the locked Gimme Some Slack were refused ("carries no byCard or ownerSaid").
 - **digest-note-written-first.** `digest_note` writes the note through `rimflow note`, and raises when it is not
   written, so a gate that acts after it acts only on a recorded act.

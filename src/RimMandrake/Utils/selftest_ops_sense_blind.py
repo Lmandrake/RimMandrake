@@ -3,10 +3,8 @@
 (RIMMANDRAKE_WATCH_OPS_SENSE_OVERRUN_MOST_FAMILIES_BLIND). Page: design/specs/2026-11-22-sense-families-cheap/boundary.md;
 each check is named for its promise. Fixture-only: stub collectors, temp dirs, a temp git repo, no live store."""
 import atexit
-import calendar
 import json
 import os
-import re
 import shutil
 import signal
 import subprocess
@@ -116,8 +114,8 @@ def t_the_alarm_family_joins_when_it_is_blind():
     check("the-alarm-family-joins-when-it-is-blind: a pass measures flow when flow is unread past the bound",
           sorted(joined) == ["accounts", "flow"], joined)
     calls.clear()
-    OW.run(now=t2 + 60, rules=rules, families=["v3"], compose=True)
-    check("the-alarm-family-joins-when-it-is-blind: once flow reads, it no longer joins", calls == ["v3"], calls)
+    OW.run(now=t2 + 60, rules=rules, families=["disk"], compose=True)
+    check("the-alarm-family-joins-when-it-is-blind: once flow reads, it no longer joins", calls == ["disk"], calls)
 
 
 def t_a_killed_pass_leaves_its_stage():
@@ -184,79 +182,6 @@ def t_tps_reads_only_the_recent_segments():
                        capture_output=True, text=True, timeout=60)
     check("tps-reads-only-the-recent-segments: the --recent flag reads on the command line",
           r.returncode == 0 and json.loads(r.stdout)["summary"]["coverage"] == "FRESH", (r.returncode, r.stderr[-300:]))
-
-
-def t_the_week_of_commits_is_read_once():
-    repo = _TMP / "repo"
-    repo.mkdir()
-    G = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
-    subprocess.run(G + ["init", "-q", "-b", "main"], check=True)
-
-
-    def commit(path, msg, when):
-        (repo / path).parent.mkdir(parents=True, exist_ok=True)
-        (repo / path).write_text("%s %s\n" % (msg, when))
-        subprocess.run(G + ["add", path], check=True)
-        env = dict(os.environ, GIT_COMMITTER_DATE="@%d" % when, GIT_AUTHOR_DATE="@%d" % when)
-        subprocess.run(G + ["commit", "-q", "-m", msg], check=True, env=env)
-
-
-    os.environ["RM_STREAMS_BENCH"] = str(repo)
-    now = time.time()
-    commit("src/RimMandrake/Utils/a.py", "tools: one", now - 3 * 86400)
-    commit("design/x.md", "content: two", now - 2 * 86400)
-    commit("infrastructure/state/ledger/events/BENCH.jsonl", "ledger: three", now - 86400)
-    rx = rules["process_regex"]
-    gl = []
-    _run = subprocess.run
-
-
-    def spy(argv, *a, **k):
-        if argv[:1] == ["git"] and "log" in argv:
-            gl.append(argv)
-        return _run(argv, *a, **k)
-
-
-    subprocess.run = spy
-    w1 = OW.git_window(now - 7 * 86400, rx, now=now)
-    commit("src/RimMandrake/Utils/b.py", "tools: four", now - 60)
-    gl.clear()
-    w2 = OW.git_window(now - 7 * 86400, rx, now=now)
-    inc = list(gl)
-    cache = ops / "git_window_cache.json"
-    cache.unlink()
-    gl.clear()
-    w3 = OW.git_window(now - 7 * 86400, rx, now=now)
-    subprocess.run = _run
-    check("the-week-of-commits-is-read-once: a new head reads only the commits since the cached one",
-          len(inc) == 1 and any(".." in str(x) for x in inc[0]) and len(w2) == 4, (inc, len(w2)))
-    check("the-week-of-commits-is-read-once: the incremental answer equals a whole read", w2 == w3, (w2, w3))
-    subprocess.run(G + ["reset", "-q", "--hard", "HEAD~2"], check=True)
-    commit("design/y.md", "content: five", now - 30)
-    w4 = OW.git_window(now - 7 * 86400, rx, now=now)
-    cache.unlink()
-    w5 = OW.git_window(now - 7 * 86400, rx, now=now)
-    check("the-week-of-commits-is-read-once: a head not descended from the cached one reads whole", w4 == w5
-          and len(w4) == 3, (w4, w5))
-    wx = OW.git_window(now - 7 * 86400, "^design/", now=now)
-    check("the-week-of-commits-is-read-once: a changed process regex reads whole",
-          [c[2] for c in wx] == [False, True, True], wx)
-    old_rr, old_rx = OW.RECORD_REGEX, OW._RECORD_RX
-    gl.clear()
-    subprocess.run = spy
-    try:
-        OW.RECORD_REGEX = "^design/"
-        OW._RECORD_RX = re.compile(OW.RECORD_REGEX)
-        wr = OW.git_window(now - 7 * 86400, "^design/", now=now)
-    finally:
-        OW.RECORD_REGEX, OW._RECORD_RX = old_rr, old_rx
-        subprocess.run = _run
-    check("the-week-of-commits-is-read-once: a changed record set (RECORD_REGEX) reads whole",
-          len(gl) == 1 and not any(".." in str(x) for x in gl[0]) and [c[1] for c in wr] == [1, 0, 0], (gl, wr))
-    OW.COLLECTORS = dict(REAL)
-    pp = OW.c_process(now, rules, {})
-    check("the-week-of-commits-is-read-once: process reads from it",
-          pp["process.share_7d"].get("m") == "MEASURED" and pp["process.share_7d"]["x"].get("commits") == 3, pp["process.share_7d"])
 
 
 def t_few_old_progress_names_are_restatted():
@@ -328,82 +253,17 @@ def t_codex_reads_the_servers_own_percent():
           (got["v"], got["m"]) == (84.0, "ESTIMATE"), got)
 
 
-def t_the_ledger_and_the_stamps_are_read_once():
-    import role_use as RU  # noqa: E402
-    import wrapup as WU  # noqa: E402
-    st_calls = []
-    _strp = time.strptime
-    time.strptime = lambda *a: (st_calls.append(a), _strp(*a))[1]
-    vals = [RU.epoch("2026-11-22T10:00:00Z") for _ in range(5)] + [RU.epoch("2026-11-22T10:00:00.123+00:00"), RU.epoch(None),
-                                                                    RU.epoch("garbage")]
-    time.strptime = _strp
-    check("the-ledger-and-the-stamps-are-read-once: role_use.epoch parses a stamp once, same answers",
-          len([c for c in st_calls if c[0] == "2026-11-22T10:00:00"]) <= 1
-          and vals[:6] == [float(calendar.timegm((2026, 11, 22, 10, 0, 0)))] * 6 and vals[6:] == [None, None], (st_calls, vals))
-    import model as MODEL  # noqa: E402
-    reads = []
-    _mr, _mp = MODEL.read, MODEL.replay
-    MODEL.read = lambda *a, **k: (reads.append(1), [])[1]
-    MODEL.replay = lambda evs: type("W", (), {"items": {}})()
-    w = WU.World()
-    a1 = w.doing_claims("BENCH", "2026-11-22T00:00:00Z")
-    a2 = w.doing_claims("BENCH", "2026-11-22T00:00:00Z")
-    MODEL.read, MODEL.replay = _mr, _mp
-    check("the-ledger-and-the-stamps-are-read-once: one World reads the ledger once", len(reads) == 1 and a1 == a2 == [],
-          (reads, a1, a2))
+def t_a_failed_series_read_is_retried_never_an_alarm():
+    """OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC: the three cases (good read, one ENOMEM then good, always ENOMEM) live in
+    their own guard file, which keeps its own store; this check runs it whole."""
+    r = subprocess.run([sys.executable, str(HERE / "selftest_ops_watch_series_enomem.py")], capture_output=True,
+                       text=True, timeout=600)   # hang guard: the guard runs in under 1 s
+    last = (r.stdout.strip().splitlines() or [""])[-1]
+    check("a-failed-series-read-is-retried-never-an-alarm: the guard passes", r.returncode == 0 and last.endswith("PASS"),
+          "rc=%s %s" % (r.returncode, "\n".join(ln for ln in r.stdout.splitlines() if ln.startswith("FAIL"))[:600]))
 
 
-def t_the_alarm_pass_files_in_its_own_pass():
-    """The sense phase runs apart from the beat under a 1,300 s hang guard (design/specs/2026-11-23-sense-apart-from-beat),
-    so its alarm pass files in the pass: no second unit holds an alarm for a 15 s beat that is gone. The production argv
-    runs through main()."""
-    import metronome
-    os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops_alarm_pass")
-    od = _TMP / "ops_alarm_pass"
-    OW.COLLECTORS = {f: stub(f) for f in OW.ORDER}
-    now = time.time()
-    OW.run(now=now - 3 * bound, rules=rules)
-    for i, f in enumerate(OW.ORDER):            # all read again but pager: pager is blind, and the target crosses
-        if f not in ("pager", "flow"):
-            OW.run(now=now - 200 + i, rules=rules, families=[f], compose=True)
-    filed, spawned = [], []
-    _rf, _ma, _sp = OW.real_filer, metronome.may_act, getattr(OW, "spawn_held_filer", None)
-    OW.real_filer = lambda todo, conf: (filed.append((OW.beat_deadline(), sorted(a["name"] for a in todo))),
-                                        dict({a["name"]: None for a in todo}, _publish="published"))[1]
-    metronome.may_act = lambda *a, **k: (True, "")
-    if _sp is not None:
-        OW.spawn_held_filer = lambda argv: (spawned.append(argv), "started")[1]
-    os.environ["METRONOME_DEADLINE"] = "%.3f" % (time.time() + 1300)
-    argv = ["run", "--compose", "--file-alarms", "--metronome-gen", "1"]
-    try:
-        rc = OW.main(argv + ["--family", "flow"])
-        st = json.loads((od / "alarms.json").read_text())
-        cur = [v for k, v in st.items() if k.endswith(":sense.families_blind")]
-        check("the-alarm-pass-files-in-its-own-pass: the crossing is filed by the pass, inside its deadline, and OPEN",
-              rc == 0 and len(filed) == 1 and filed[0][0] is not None
-              and any(n.startswith("OPS_SENSE_FAMILY_READING_RESTORE_") for n in filed[0][1])
-              and cur and cur[0].get("state") == "OPEN" and cur[0].get("item") and not spawned, (rc, filed, cur, spawned))
-        held = {"MATURATION_PAUSED:maturation.paused": {"state": "PENDING", "name": "OPS_SELFTEST_HELD_ITEM_ABCD",
-                                                         "title": "held a", "tries": 0}}
-        st.update(held)
-        (od / "alarms.json").write_text(json.dumps(st))
-        del filed[:]
-        rc = OW.main(argv + ["--family", "companion"])
-        check("the-alarm-pass-files-in-its-own-pass: a pass that does not measure the alarm family files and starts nothing",
-              rc == 0 and filed == [] and not spawned
-              and json.loads((od / "alarms.json").read_text())["MATURATION_PAUSED:maturation.paused"]["state"] == "PENDING",
-              (rc, filed, spawned))
-        try:
-            OW.main(["file-held"])
-            gone = False
-        except SystemExit:
-            gone = True
-        check("the-alarm-pass-files-in-its-own-pass: there is no file-held command and no held-filer unit",
-              gone and not hasattr(OW, "start_held_filer") and not hasattr(OW, "file_held"), (gone,))
-    finally:
-        OW.real_filer, metronome.may_act = _rf, _ma
-        os.environ.pop("METRONOME_DEADLINE", None)
-        os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
+_SHARE = {}
 
 
 def t_an_unreadable_series_is_not_blind():
@@ -459,105 +319,70 @@ def t_an_unreadable_series_is_not_blind():
     os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
 
 
-def t_a_failed_series_read_is_retried_never_an_alarm():
-    """OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC: the three cases (good read, one ENOMEM then good, always ENOMEM) live in
-    their own guard file, which keeps its own store; this check runs it whole."""
-    r = subprocess.run([sys.executable, str(HERE / "selftest_ops_watch_series_enomem.py")], capture_output=True,
-                       text=True, timeout=600)   # hang guard: the guard runs in under 1 s
-    last = (r.stdout.strip().splitlines() or [""])[-1]
-    check("a-failed-series-read-is-retried-never-an-alarm: the guard passes", r.returncode == 0 and last.endswith("PASS"),
-          "rc=%s %s" % (r.returncode, "\n".join(ln for ln in r.stdout.splitlines() if ln.startswith("FAIL"))[:600]))
-
-
-_SHARE = {}
-
-
-def _share_guard():
-    """The share guard keeps its own repo and store; it runs once for both promises below."""
-    if "r" not in _SHARE:
-        _SHARE["r"] = subprocess.run([sys.executable, str(HERE / "selftest_ops_watch_process_share_records.py")],
-                                     capture_output=True, text=True, timeout=600)   # hang guard: the guard runs in ~3 s
-    return _SHARE["r"]
-
-
-def _share_cases(name, prefixes):
-    r = _share_guard()
-    lines = r.stdout.splitlines()
-    last = (r.stdout.strip().splitlines() or [""])[-1]
-    done = (r.returncode == 0 and last == "ALL PASS") or (r.returncode == 1 and last.startswith("FAILED: "))
-    rows = [ln for ln in lines if ln.split(" ", 1)[-1].startswith(prefixes)]
-    seen = {p for p in prefixes if any(ln.split(" ", 1)[-1].startswith(p) for ln in rows)}
-    ok = bool(done and seen == set(prefixes) and all(ln.startswith("PASS ") for ln in rows))
-    check("%s: the guard's cases pass" % name, ok,
-          "rc=%s last=%r seen=%s %s" % (r.returncode, last, sorted(seen),
-                                        "\n".join(ln for ln in rows if not ln.startswith("PASS "))[:600] or r.stderr[-300:]))
-
-
-def t_the_share_counts_chosen_commits():
-    """RIMMANDRAKE_REPAIR_OPS_READING_PROCESS_SHARE_7D_IT_COUNTS: record-only commits count on neither side."""
-    _share_cases("the-share-counts-chosen-commits", ("records:", "mixed:", "process:"))
-
-
-def _probe_share_cases(proc, prefixes):
-    """Run _share_cases against a synthetic guard result without printing or mutating FAILS; -> bool (passed)."""
-    global check
-    saved_r, saved_check = dict(_SHARE), check
-    seen = []
-    _SHARE["r"] = proc
-    check = lambda name, cond, detail="": seen.append(bool(cond))
+def t_the_alarm_pass_files_in_its_own_pass():
+    """The sense phase runs apart from the beat under a 1,300 s hang guard (design/specs/2026-11-23-sense-apart-from-beat),
+    so its alarm pass files in the pass: no second unit holds an alarm for a 15 s beat that is gone. The production argv
+    runs through main()."""
+    import metronome
+    os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops_alarm_pass")
+    od = _TMP / "ops_alarm_pass"
+    OW.COLLECTORS = {f: stub(f) for f in OW.ORDER}
+    now = time.time()
+    OW.run(now=now - 3 * bound, rules=rules)
+    for i, f in enumerate(OW.ORDER):            # all read again but pager: pager is blind, and the target crosses
+        if f not in ("pager", "flow"):
+            OW.run(now=now - 200 + i, rules=rules, families=[f], compose=True)
+    filed, spawned = [], []
+    _rf, _ma, _sp = OW.real_filer, metronome.may_act, getattr(OW, "spawn_held_filer", None)
+    OW.real_filer = lambda todo, conf: (filed.append((OW.beat_deadline(), sorted(a["name"] for a in todo))),
+                                        dict({a["name"]: None for a in todo}, _publish="published"))[1]
+    metronome.may_act = lambda *a, **k: (True, "")
+    if _sp is not None:
+        OW.spawn_held_filer = lambda argv: (spawned.append(argv), "started")[1]
+    os.environ["METRONOME_DEADLINE"] = "%.3f" % (time.time() + 1300)
+    argv = ["run", "--compose", "--file-alarms", "--metronome-gen", "1"]
     try:
-        _share_cases("probe", prefixes)
+        rc = OW.main(argv + ["--family", "flow"])
+        st = json.loads((od / "alarms.json").read_text())
+        cur = [v for k, v in st.items() if k.endswith(":sense.families_blind")]
+        check("the-alarm-pass-files-in-its-own-pass: the crossing is filed by the pass, inside its deadline, and OPEN",
+              rc == 0 and len(filed) == 1 and filed[0][0] is not None
+              and any(n.startswith("OPS_SENSE_FAMILY_READING_RESTORE_") for n in filed[0][1])
+              and cur and cur[0].get("state") == "OPEN" and cur[0].get("item") and not spawned, (rc, filed, cur, spawned))
+        held = {"MATURATION_PAUSED:maturation.paused": {"state": "PENDING", "name": "OPS_SELFTEST_HELD_ITEM_ABCD",
+                                                         "title": "held a", "tries": 0}}
+        st.update(held)
+        (od / "alarms.json").write_text(json.dumps(st))
+        del filed[:]
+        rc = OW.main(argv + ["--family", "companion"])
+        check("the-alarm-pass-files-in-its-own-pass: a pass that does not measure the alarm family files and starts nothing",
+              rc == 0 and filed == [] and not spawned
+              and json.loads((od / "alarms.json").read_text())["MATURATION_PAUSED:maturation.paused"]["state"] == "PENDING",
+              (rc, filed, spawned))
+        try:
+            OW.main(["file-held"])
+            gone = False
+        except SystemExit:
+            gone = True
+        check("the-alarm-pass-files-in-its-own-pass: there is no file-held command and no held-filer unit",
+              gone and not hasattr(OW, "start_held_filer") and not hasattr(OW, "file_held"), (gone,))
     finally:
-        check = saved_check
-        _SHARE.clear()
-        _SHARE.update(saved_r)
-    return len(seen) == 1 and seen[0]
-
-
-def t_the_share_target_waits_while_no_mod_may_run():
-    """With mod_pipeline.mods_at_once 0 the share's target reads not applicable and no flag rises."""
-    _share_cases("the-share-target-waits-while-no-mod-may-run", ("no mods:", "unread:"))
-    crashed = subprocess.CompletedProcess([], 1, "PASS no mods: the share is still read\n", "Traceback: boom\n")
-    late_crash = subprocess.CompletedProcess([], 1, "PASS no mods: ok\nPASS unread: ok\n", "Traceback: late boom\n")
-    missing_prefix = subprocess.CompletedProcess([], 0, "PASS no mods: the share is still read\nALL PASS\n", "")
-    other_failed = subprocess.CompletedProcess(
-        [], 1, "FAIL records: bad\nPASS no mods: ok\nPASS unread: ok\nFAILED: records: bad\n", "")
-    check("the-share-target-waits-while-no-mod-may-run: _share_cases fails when the guard crashes mid-run",
-          not _probe_share_cases(crashed, ("no mods:", "unread:"))
-          and not _probe_share_cases(late_crash, ("no mods:", "unread:")))
-    check("the-share-target-waits-while-no-mod-may-run: _share_cases fails when a required prefix is missing",
-          not _probe_share_cases(missing_prefix, ("no mods:", "unread:")))
-    check("the-share-target-waits-while-no-mod-may-run: _share_cases passes its own group when another group failed cleanly",
-          _probe_share_cases(other_failed, ("no mods:", "unread:")))
-
-
-def t_the_bridge_hours_count_every_door():
-    """Incident ops_watch-20261222081547: the hours come from the games' hold histories, not the ledger."""
-    for guard, end in (("selftest_bridge_hours.py", "selftest_bridge_hours: OK"),
-                       ("selftest_ops_watch_process_one_ledger.py", "0 failed")):
-        r = subprocess.run([sys.executable, str(HERE / guard)], capture_output=True, text=True, timeout=600)   # hang guard
-        last = (r.stdout.strip().splitlines() or [""])[-1]
-        check("the-bridge-hours-count-every-door: %s passes" % guard, r.returncode == 0 and last == end,
-              "rc=%s %s %s" % (r.returncode, r.stdout[-600:], r.stderr[-300:]))
+        OW.real_filer, metronome.may_act = _rf, _ma
+        os.environ.pop("METRONOME_DEADLINE", None)
+        os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
 
 
 def main():
-    for t in (t_a_family_left_unread_raises_the_blind_alarm,
+    for t in (t_an_unreadable_series_is_not_blind, t_the_alarm_pass_files_in_its_own_pass,
+              t_a_family_left_unread_raises_the_blind_alarm,
               t_a_blind_familys_points_say_why,
               t_the_alarm_family_joins_when_it_is_blind,
               t_a_killed_pass_leaves_its_stage,
               t_tps_reads_only_the_recent_segments,
-              t_the_week_of_commits_is_read_once,
               t_few_old_progress_names_are_restatted,
               t_codex_skips_day_folders_past_the_lookback,
               t_codex_reads_the_servers_own_percent,
-              t_the_ledger_and_the_stamps_are_read_once,
-              t_the_alarm_pass_files_in_its_own_pass,
-              t_an_unreadable_series_is_not_blind,
-              t_a_failed_series_read_is_retried_never_an_alarm,
-              t_the_share_counts_chosen_commits,
-              t_the_share_target_waits_while_no_mod_may_run,
-              t_the_bridge_hours_count_every_door):
+              t_a_failed_series_read_is_retried_never_an_alarm):
         try:
             t()
         except (Exception, SystemExit) as e:  # noqa: BLE001  a test that raises is a red, named

@@ -90,8 +90,6 @@ def queue_head(load=None, rank=None, n=QUEUE_HEAD_N, seat=SEAT):
 def readers():
     """-> the readers of the screen, in print order."""
     r = dict(W.default_readers())
-    from to_his_eye import counts
-    r["to his eye"] = counts
     import held_idle            # which held game does no bridge work (design/specs/2026-12-13-held-game-use/boundary.md)
     r["held games"] = held_idle.lines
     r["runs"] = live_runs

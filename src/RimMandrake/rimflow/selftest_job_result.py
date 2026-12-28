@@ -190,95 +190,6 @@ def t_read_marks_absent_field_could_not_look():
               f"absent/empty key {key!r} must be {JR.COULD_NOT_LOOK!r}, got {got[key]!r}")
 
 
-def t_end_step_never_refuses_on_template():
-    import detached_helper as DH
-    import handoff_record as HR
-    import job_result as JR
-    import model as LM
-    import whole_jobs as WJ
-
-    with tempfile.TemporaryDirectory(prefix="unit_job_result_end_") as tmp:
-        root = Path(tmp)
-        ledger = root / "ledger.jsonl"
-        journal = root / "handoffs.jsonl"
-        writers = root / HR.WRITERS_FILE
-        log = root / "conductor.log"
-        table = HR.load_routes()
-        writers.write_text(json.dumps({
-            "writers": {w: {"state": "live", "since": HR.iso(HR.utcnow()), "why": "test", "by": "selftest"}
-                        for w in table["writers"]},
-            "last": {},
-        }), encoding="utf-8")
-        ledger.write_text(json.dumps({
-            "event": "file", "id": ITEM, "seat": "BENCH", "ts": LM.stamp(NOW),
-            "title": "Unit fixture", "kind": "task", "for": "BENCH",
-        }) + "\n", encoding="utf-8")
-
-        malformed = root / "RESULT.md"
-        malformed.write_text("STATUS: BOGUS\nACCEPTANCE: green only\n", encoding="utf-8")
-        good = root / "GOOD_RESULT.md"
-        good.write_text("\n".join(BASE_LINES) + "\n", encoding="utf-8")
-
-        with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
-                patch.object(WJ, "local_host", return_value=WJ.ARCH), \
-                patch.object(WJ, "request", side_effect=AssertionError("local template fixture used SSH")), \
-                patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
-                           RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
-                           RM_CONDUCTOR_LOG=str(log), RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):
-            # whole_jobs.record_end on malformed template
-            ended = WJ.record_end(
-                ITEM,
-                {"unit": "rm-codex-job-badtpl", "host": WJ.ARCH, "request": {"provider": "codex"}},
-                {"outcome": "done", "state": "whole_returned", "result_path": str(malformed)},
-                {}, NOW, path=log,
-            )
-            form = ended["handoff"].get("result_form", "")
-            check(form.startswith("RESULT FORM: ") and "fault" in form and "MALFORMED STATUS" in form,
-                  f"whole_jobs.record_end missed the malformed status: {form!r}")
-            recs = [r for r in HR.state(HR.read_events(journal)).values()
-                    if r.get("about") == "run:rm-codex-job-badtpl"]
-            check(len(recs) == 1, f"whole_jobs.record_end refused malformed template: {recs}")
-            if recs:
-                parsed = JR.parse_evidence(recs[0].get("evidence") or "")
-                check(parsed.get("STATUS") == "BOGUS" and parsed.get("UNTESTED") == JR.COULD_NOT_LOOK,
-                      f"whole_jobs.record_end evidence mismatch: {parsed!r}")
-
-            # whole_jobs.record_end on complete template
-            good_end = WJ.record_end(
-                ITEM,
-                {"unit": "rm-codex-job-goodtpl", "host": WJ.ARCH, "request": {"provider": "codex"}},
-                {"outcome": "done", "state": "whole_returned", "result_path": str(good)},
-                {}, NOW, path=log,
-            )
-            good_form = good_end["handoff"].get("result_form", "")
-            check(good_form.startswith("RESULT FORM: OK ("), f"complete whole-job result: {good_form!r}")
-            good_recs = [r for r in HR.state(HR.read_events(journal)).values()
-                         if r.get("about") == "run:rm-codex-job-goodtpl"]
-            check(len(good_recs) == 1, f"whole_jobs.record_end missing good record: {good_recs}")
-            if good_recs:
-                parsed = JR.parse_evidence(good_recs[0].get("evidence") or "")
-                check(parsed.get("RESULT") == ITEM and parsed.get("LANDED") == "1234567abcdef",
-                      f"whole_jobs.record_end good evidence mismatch: {parsed!r}")
-
-            # detached_helper.write_end_record on malformed template
-            raw = DH.end_raw(
-                {"unit": "rm-detached-bench-badtpl-1", "item": ITEM},
-                "success (exited 0)",
-                {"state": "open", "notes": [], "rest": {}},
-                [], False, False, None, "none", "malformed prose", NOW,
-            )
-            drec, step = DH.write_end_record(raw, HR.parse_iso(LM.stamp(NOW)), result_path=str(malformed))
-            check(drec is not None, f"detached_helper.write_end_record refused malformed template: {step}")
-            if drec is not None:
-                parsed = JR.parse_evidence(drec.get("evidence") or "")
-                check(parsed.get("STATUS") == "BOGUS" and parsed.get("RESULT") == JR.COULD_NOT_LOOK,
-                      f"detached_helper.write_end_record evidence mismatch: {parsed!r}")
-
-            # Ensure ended dict also kept its handoff evidence
-            check("result_fields:" in (ended.get("handoff") or {}).get("evidence", ""),
-                  f"ended['handoff']['evidence'] missing result_fields: {ended!r}")
-
-
 def t_repeated_key_reads_as_a_list():
     import job_result as JR
 
@@ -763,6 +674,51 @@ def t_a_fault_that_a_rewrite_only_rewords_needs_no_writer():
           f"a language check that broke is no fault of the job, got {broke!r}")
 
 
+def t_end_step_never_refuses_on_template():
+    import detached_helper as DH
+    import handoff_record as HR
+    import job_result as JR
+    import model as LM
+
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_end_") as tmp:
+        root = Path(tmp)
+        ledger = root / "ledger.jsonl"
+        journal = root / "handoffs.jsonl"
+        writers = root / HR.WRITERS_FILE
+        log = root / "conductor.log"
+        table = HR.load_routes()
+        writers.write_text(json.dumps({
+            "writers": {w: {"state": "live", "since": HR.iso(HR.utcnow()), "why": "test", "by": "selftest"}
+                        for w in table["writers"]},
+            "last": {},
+        }), encoding="utf-8")
+        ledger.write_text(json.dumps({
+            "event": "file", "id": ITEM, "seat": "BENCH", "ts": LM.stamp(NOW),
+            "title": "Unit fixture", "kind": "task", "for": "BENCH",
+        }) + "\n", encoding="utf-8")
+
+        malformed = root / "RESULT.md"
+        malformed.write_text("STATUS: BOGUS\nACCEPTANCE: green only\n", encoding="utf-8")
+        with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
+                patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
+                           RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
+                           RM_CONDUCTOR_LOG=str(log), RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):
+            # detached_helper.write_end_record on malformed template
+            raw = DH.end_raw(
+                {"unit": "rm-detached-bench-badtpl-1", "item": ITEM},
+                "success (exited 0)",
+                {"state": "open", "notes": [], "rest": {}},
+                [], False, False, None, "none", "malformed prose", NOW,
+            )
+            drec, step = DH.write_end_record(raw, HR.parse_iso(LM.stamp(NOW)), result_path=str(malformed))
+            check(drec is not None, f"detached_helper.write_end_record refused malformed template: {step}")
+            if drec is not None:
+                said = (drec.get("evidence") or "").split(JR.EVIDENCE_PREFIX, 1)[-1]
+                parsed, _ = json.JSONDecoder().raw_decode(said)
+                check(parsed.get("STATUS") == "BOGUS" and parsed.get("RESULT") == JR.COULD_NOT_LOOK,
+                      f"detached_helper.write_end_record evidence mismatch: {parsed!r}")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -770,7 +726,6 @@ def main():
         t_check_accepts_none_as_a_value,
         t_read_never_raises_on_bad_input,
         t_read_marks_absent_field_could_not_look,
-        t_end_step_never_refuses_on_template,
         t_end_step_checks_the_result_form,
         t_a_faulty_result_form_resumes_the_run_once_for_form_only,
         t_repeated_key_reads_as_a_list,
@@ -788,6 +743,7 @@ def main():
         t_acceptance_none_outside_this_repository_is_said_not_silent,
         t_none_with_a_reason_is_none_on_every_key_that_takes_none,
         t_a_fault_that_a_rewrite_only_rewords_needs_no_writer,
+                 t_end_step_never_refuses_on_template,
     ):
         try:
             fn()

@@ -200,20 +200,6 @@ def t_pipe_stop_routes_a_remote_unit():
     assert control.remote_stop("rm-not-remote", "kill", "w", root=d, runner=runner) is None
 
 
-def t_host_room_for_the_lane():
-    """list_dispatch places on a host only under its max_live and while its account has more than min_left_pct."""
-    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
-    import list_dispatch as LD
-    cfg = {"hosts": {"SteveDesktop": {"max_live": 6, "min_left_pct": 5}}}
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": 5, "left": 40.0}}, 0)[0] == "SteveDesktop"
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": 5, "left": 40.0}}, 1)[0] is None, "a same-tick launch counts"
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": 6, "left": 40.0}}, 0)[0] is None
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": 0, "left": 5.0}}, 0)[0] is None
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": 0, "left": None}}, 0)[0] is None, "unread left is no room"
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": None, "left": 50}}, 0)[0] is None, "unread live is no room"
-    assert LD.host_room({}, {"SteveDesktop": {"live": 0, "left": 50}}, 0)[0] is None, "no host configured"
-
-
 def t_status_reads_a_remote_run_from_its_host():
     """`detached_helper.py status` on Archmagi reads a remote run's state from its host, never from local systemd
     (measured 2026-11-24 6:33 PM PST: a live SteveDesktop run read "DEAD ... finish never ran" on Archmagi)."""
@@ -234,50 +220,6 @@ def t_status_reads_a_remote_run_from_its_host():
     line = out.splitlines()[0]
     assert "DEAD" not in line and "running" in line and "Guardian" in line, line
     assert "COULD NOT LOOK" in unknown and "running" not in unknown, unknown
-
-
-def t_host_live_counts_every_claude_run_there():
-    """The host's live count is its own count of live rm-detached units, every run there, not only the lane runs this
-    machine recorded (measured 2026-11-24 7:32 PM PST: 9 Claude runs on SteveDesktop, max_live 6, load 25 on 18 cores);
-    a count that cannot be read is no room."""
-    import list_dispatch as LD
-    units = "\n".join("rm-detached-bench-x%d.service loaded active running x" % i for i in range(9))
-    units += "\nrm-detached-bench-x0-return.service loaded active running finish"
-    assert R.live_units("SteveDesktop", runner=Fake([(r"list-units", units)])) == 9
-    assert R.live_units("SteveDesktop", runner=Fake([])) is None, "unreachable is could not look"
-    cfg = {"hosts": {"SteveDesktop": {"max_live": 6, "min_left_pct": 5}}}
-    host = Fake([(r"list-units", units), (r"claude-account", json.dumps({"live": "a"}))])
-    f = LD.host_facts(cfg, {"SteveDesktop": 2}, runner=host)["SteveDesktop"]
-    assert f["live"] == 9, f
-    assert LD.host_room(cfg, {"SteveDesktop": dict(f, left=50.0)}, 0)[0] is None
-    f = LD.host_facts(cfg, {"SteveDesktop": 2}, runner=Fake([]))["SteveDesktop"]
-    assert f["live"] is None, f
-
-
-def t_host_room_reads_the_hosts_own_account_gate():
-    """The lane gives a host room only while the host's own `./acct can-use` lets a new run start there. Measured
-    2026-11-26 3:38 AM to 7:11 AM PST: 27 bundle launches on SteveDesktop read launch_failed, each refused by the host's
-    own gate ("the account steven is draining"), while the lane read 50% left over its 5% line and sent one again each
-    tick. A gate that cannot be read is no room."""
-    import list_dispatch as LD
-    drain = ("NO: the account steven is draining (notice since 2026-11-26T03:13:24-08:00): live runs finish on it and "
-             "no new run starts until the switch")
-    assert R.host_gate("SteveDesktop", runner=Fake([(r"acct can-use", "yes: the notice refuses nothing")])) == (
-        True, "yes: the notice refuses nothing")
-    no = R.host_gate("SteveDesktop", runner=Fake([(r"acct can-use", (1, drain))]))
-    assert no[0] is False and "draining" in no[1], no
-    cnl = R.host_gate("SteveDesktop", runner=Fake([(r"acct can-use", (2, "COULD NOT LOOK: no notice"))]))
-    assert cnl[0] is None and "COULD NOT LOOK" in cnl[1], cnl
-    assert R.host_gate("SteveDesktop", runner=Fake([]))[0] is None, "unreachable is could not look"
-    cfg = {"hosts": {"SteveDesktop": {"max_live": 6, "min_left_pct": 5}}}
-    host = Fake([(r"list-units", ""), (r"claude-account", json.dumps({"live": "steven"})), (r"acct can-use", (1, drain))])
-    f = LD.host_facts(cfg, {}, runner=host)["SteveDesktop"]
-    assert f.get("gate") is False and "draining" in (f.get("gate_why") or ""), f
-    got = LD.host_room(cfg, {"SteveDesktop": dict(f, live=0, left=50.0)}, 0)
-    assert got[0] is None and "draining" in got[1], got
-    got = LD.host_room(cfg, {"SteveDesktop": {"live": 0, "left": 50.0, "gate": None, "gate_why": "COULD NOT LOOK: x"}}, 0)
-    assert got[0] is None and "could not be read" in got[1], got
-    assert LD.host_room(cfg, {"SteveDesktop": {"live": 0, "left": 50.0, "gate": True}}, 0)[0] == "SteveDesktop"
 
 
 def _host_home(sync_rc):
@@ -345,14 +287,6 @@ def t_a_failed_sync_is_could_not_launch():
     out = buf.getvalue().lower()
     assert rc == 5 and not remaining, (rc, remaining)
     assert "could not launch" in out and "seat clone could not sync" in out and "the clone is dirty" in out, out
-
-
-def t_both_remote_launchers_share_the_sync():
-    """The bundle path (work_bundle.remote_argv) builds its command through run_host.in_bench, the same text."""
-    import work_bundle as WB
-    cmd = WB.remote_argv("stevedesktop", ["A"], "w")[-1]
-    assert R.in_bench("./pipe bundle A --why w") in cmd, cmd
-    assert cmd.index("./sync") < cmd.index("./pipe bundle"), cmd
 
 
 def t_host_ends_reach_the_conductor_log():
@@ -984,7 +918,6 @@ def t_status_reconciles_an_old_attempt_with_no_host_receipt():
         assert DH.item_holders("X", runner=empty), "a launch can still be writing its first receipt"
 
 
-
 def t_a_failed_host_clone_ends_launch_failed():
     """The host's launcher exits 1 before it writes any record (its pool refused the clone), and its attempt lookup reads
     empty: this machine's attempt record reads launch_failed at once, with the host's line, and holds the item no longer,
@@ -1035,10 +968,8 @@ def t_a_failed_host_clone_ends_launch_failed():
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
              t_launchers_bind_the_picked_account_and_stamp_the_run, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_a_remote_launch_carries_its_caller, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
-             t_stop_runs_the_hosts_pipe, t_pipe_stop_routes_a_remote_unit, t_host_room_for_the_lane, t_host_room_reads_the_hosts_own_account_gate,
-             t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
-             t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
-             t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
+             t_stop_runs_the_hosts_pipe, t_pipe_stop_routes_a_remote_unit, t_status_reads_a_remote_run_from_its_host, t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
+             t_host_ends_reach_the_conductor_log,
              t_host_end_wakes_the_conductor_here_once, t_one_host_run_end_makes_one_wake,
              t_a_host_message_not_fetched_still_wakes_once, t_one_item_one_live_run_across_machines,
              t_a_scope_stop_reaches_each_host_run, t_a_refused_remote_launch_leaves_the_item_free,

@@ -29,7 +29,6 @@ TMP = tempfile.mkdtemp(prefix="selftest_quiet_self_close_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 sys.path.insert(0, HERE)
-from acceptance import steve_ends_in_conductor_log_accept as SteveAccept  # noqa: E402
 import detached_helper as DH  # noqa: E402
 import handoff_record as HR  # noqa: E402
 import run_end_wake as RW  # noqa: E402
@@ -156,46 +155,6 @@ def t_a_quiet_end_on_another_host_is_not_relayed():
           "a-quiet-end-on-another-host-is-not-relayed: the host's end reader leaves out a quiet_end record")
 
 
-STEVE_UNIT = "rm-detached-bench-steve-1800000010"
-
-
-def steve_acceptance(quiet_end, log_text):
-    log_path = os.path.join(TMP, "steve-conductor.md")
-    with open(log_path, "w", encoding="utf-8") as f:
-        f.write(log_text)
-    record = {"unit": STEVE_UNIT, "status": "finished",
-              "ended": T0 - SteveAccept.GRACE_S - 1, "quiet_end": quiet_end}
-    output = io.StringIO()
-    with (patch.object(SteveAccept.R, "door", return_value="SteveDesktop"),
-          patch.object(SteveAccept.R, "_ssh", return_value=["ssh"]),
-          patch.object(SteveAccept.subprocess, "run", return_value=R(out=json.dumps([record]))),
-          patch.object(SteveAccept.time, "time", return_value=T0),
-          patch.dict(os.environ, {"RM_CONDUCTOR_LOG": log_path}),
-          contextlib.redirect_stdout(output)):
-        rc = SteveAccept.main()
-    return rc, output.getvalue()
-
-
-def t_steve_log_check_leaves_out_quiet_ends():
-    rc, output = steve_acceptance(True, "")
-    check(rc == 0, "a quiet SteveDesktop run needs no log entry (%d, %s)" % (rc, output.strip()))
-    rc, output = steve_acceptance(False, "")
-    check(rc == 1 and "MISSING " + STEVE_UNIT in output,
-          "a reporting SteveDesktop run needs its log entry (%d, %s)" % (rc, output.strip()))
-
-
-def t_steve_log_check_matches_the_entry_unit():
-    head = "2027-01-15T08:00:00Z — DETACHED RUN ENDED: "
-    other = "rm-detached-bench-other-1800000011"
-    log = head + other + " on OTHER_ITEM (BENCH seat): mentioned " + STEVE_UNIT + "\n"
-    rc, output = steve_acceptance(False, log)
-    check(rc == 1 and "MISSING " + STEVE_UNIT in output,
-          "another run mentioning the SteveDesktop unit cannot count (%d, %s)" % (rc, output.strip()))
-    log += head + STEVE_UNIT + " on SOME_ITEM (BENCH seat): finished\n"
-    rc, output = steve_acceptance(False, log)
-    check(rc == 0, "the SteveDesktop unit's own entry counts (%d, %s)" % (rc, output.strip()))
-
-
 def t_a_launched_claim_prints_no_renew():
     import cli
     held = {"id": "SOME_ITEM", "token": "BENCH.pid1.abcdef12", "expires": "2026-12-03T15:47:52Z"}
@@ -212,12 +171,6 @@ def t_a_launched_claim_prints_no_renew():
     check("rimflow renew" not in run_text and "held for this launched run" in run_text,
           "a-launched-claim-prints-no-renew: one line that says the run holds it (%r)" % run_text.strip())
     check("rimflow renew" in window_text, "a-window-claim-keeps-its-renew-line: a window still renews")
-
-
-def t_the_judge_brief_asks_for_the_attempt():
-    src = open(os.path.join(HERE, "maturation.py"), encoding="utf-8").read()
-    check("three theories" not in src and "the fix is unknown after a real attempt" in src,
-          "the-judge-brief-asks-for-the-attempt: no three-theories clause in maturation.py")
 
 
 def main():

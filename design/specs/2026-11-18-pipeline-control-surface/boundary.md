@@ -114,22 +114,11 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 ## PROMISES (each one is owed a test of the same name)
 
 - **off-blocks-starts.** After `pipe off` returns, nothing that had not begun can begin. Tested by `t_race`.
-- **a-design-only-switch-admits-the-designer-alone.** `pipe off <Mod> --design-ok` writes the mod's control switch with a
-  design-only allowance (`extra.design_ok`). Admission, the start check, `blocked` and the cancel at `off` let through
-  the mod's Designer (family `role`, a role of `DESIGNER_ROLES`: Designer, DesignerCodex; `design_passes`), and
-  `role_launch.owner_held` and `pipeline_held` do not hold it (the hold row of `mod_holds` and the pause entry of
-  `pipeline_pause.store_entries` carry the allowance). Every other run of the mod (a build, a deploy, an in-game run,
-  another role) is refused as before, and `pipeline_pause.blocks` still reads the mod paused. A plain `pipe off` over it
-  drops the allowance and cancels an admitted Designer; `--design-ok` on a scope that is not one mod is refused. His
-  owner hold is never opened by it, whatever its row carries. Why: a switch on the whole mod refused the Designer too
-  (DirectSun, `design/concepts/DirectSun/admission_proposal.md`), and the Conductor lifted the switch by hand for design
-  text (act ct_000302). Item RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS. Tested by
-  `t_a_design_only_switch_admits_the_designer_alone`.
 - **a-conductor-launch-passes-all-off-by-its-own-act.** A launch spec that carries `despite_off` (the Conductor's
   WHY, from `detached_helper.py launch --despite-off`) passes the control-layer off of `all` and of the run's own family
   at admission, at the start check and at a later off's cancel (`despite_off_passes`). Admission writes one act of kind
   `despite_off` on `unit:<unit>` that names the offs it passed; no switch moves, so a tick's launch beside it is still
-  refused. His owner hold, the one-mod rule and every narrow off (a mod, a game, an item, a unit, a stage, a role) still
+  refused. His owner hold and every narrow off (a mod, a game, an item, a unit, a stage, a role) still
   refuse it. Admission refuses a `despite_off` spec from a launched run (`RM_ROLE_UNIT` set). Why: a hand launch was
   refused by `all` off (2026-11-29 12:03 PM PST), so the Conductor switched `all` on, launched and switched it off, and
   in those two gaps the ticket lane started two runs his order had stopped. Item
@@ -141,9 +130,9 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_a_conductor_launch_passes_all_off_by_its_own_act`.
 - **an-ordered-fix-passes-its-mod-off-by-its-own-act.** A launch spec that carries `ordered_fix` ({why, by}: the
   Conductor window's or the owner's order, from `detached_helper.py launch --ordered-fix "<why>"`) passes the
-  control-layer off of the mods the spec names, of `all` and of its own family, and the one-mod rule, at admission and
+  control-layer off of the mods the spec names, of `all` and of its own family, at admission and
   at the start check (`ordered_fix_passes`, `blocking_run`). Admission writes one act of kind `ordered_fix` on
-  `unit:<unit>` that names who ordered it, why and the offs and rule it passed; no switch moves. Inside that run a gate
+  `unit:<unit>` that names who ordered it, why and the offs it passed; no switch moves. Inside that run a gate
   (./tweak, the fresh reader) gets the same order from the run's admitted spec in the store (`gate_order`, by
   `RM_DETACHED_UNIT`/`RM_ROLE_UNIT`), only for the mods the spec names; a principal's hand WHY passes the same way; a
   launched run's hand WHY is refused with the path to pass. Each gate's pass is its own `ordered_fix` act
@@ -194,27 +183,21 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `t_a_launch_on_another_host_carries_the_order_of_its_caller` in `src/RimMandrake/rimflow/selftest_detached_helper.py`;
   the assertion's half is `t_only_the_conductor_or_its_order_asserts` in
   `src/RimMandrake/rimflow/selftest_conductor_assert.py`. Tested by `t_a_conductor_launch_is_its_own_order`.
-- **every-gate-reads-the-run-order-and-says-what-it-covers.** A look of `judge_beside.py` inside a run whose order
-  (an ordered fix or a launch order) covers the look's mod passes that mod's control off by the order, and the pass is
-  one `ordered_fix` act (`blocked_with_order`, gate `judge_beside`). A gate (./tweak, the fresh reader, the look)
-  inside a run whose order does not cover the mod names what the order covers (`order_gap`), never the launch flag as
-  if the run carried no order; a run with no order is refused as before. The launcher's half: the brief's mods also
-  count a mod folder written with its trailing slash (`src/RimMandrake/Ignition/`) and a switched-off mod named in
-  prose by its name or its CamelCase words, any case (`Gimme Some Slack`; `ignitions` names no mod) (`brief_mods`,
-  `_names_mod`); a launch with `--ordered-fix` whose order covers no switched-off mod while some are off prints a
-  WARNING that names the offs; the record that this machine keeps of a run launched on another host carries the order
-  (`HOST_RECORD_PASSES`: `ordered_fix`, `despite_off`, `despite_park`)
+- **every-gate-reads-the-run-order-and-says-what-it-covers.** A gate (./tweak, the fresh reader) inside a run whose
+  order (an ordered fix or a launch order) does not cover the mod names what the order covers (`order_gap`), never the
+  launch flag as if the run carried no order; a run with no order is refused as before. The launcher's half: the
+  brief's mods also count a mod folder written with its trailing slash (`src/RimMandrake/Ignition/`) and a switched-off
+  mod named in prose by its name or its CamelCase words, any case (`brief_mods`, `_names_mod`); a launch with
+  `--ordered-fix` whose order covers no switched-off mod while some are off prints a WARNING that names the offs; the
+  record that this machine keeps of a run launched on another host carries the order (`HOST_RECORD_PASSES`)
   (`t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record` in
-  `src/RimMandrake/rimflow/selftest_detached_helper.py`, and `t_ordered` in
-  `src/RimMandrake/rimflow/selftest_judge_beside_despite_hold.py`). Why: three ordered runs on SteveDesktop on
-  2026-12-15 (1797348177, 1797348499, 1797348384) had their fresh reads and looks refused by the mod's `pipe off`:
-  their orders covered no mod, the looks never read an order, the refusals told the workers they carried none, and
-  Archmagi's records held no trace of the flag. Item RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE.
-  Tested by `t_every_gate_reads_the_run_order_and_says_what_it_covers`.
+  `src/RimMandrake/rimflow/selftest_detached_helper.py`). Item
+  RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE. Tested by
+  `t_every_gate_reads_the_run_order_and_says_what_it_covers`.
 - **a-refusal-names-the-ordered-fix-path.** A refusal that an ordered fix would pass names that path. Admission adds
   `ORDER_PATH` (the launch flag `--ordered-fix "<why>"`, and the hand flags of ./tweak and the fresh reader) to the
   refusal of a run with no order, when the refusing row is a control off of `all`, of the run's family or of one of
-  its mods, or the one-mod rule's row (`order_path`). A refusal that no order passes (his owner hold, a narrow off)
+  its mods (`order_path`). A refusal that no order passes (his owner hold, a narrow off)
   does not name the path. ./tweak and the fresh reader add the same text to their refusals (their own promises). Why:
   on 2026-12-05 the launcher refused two fixes that the owner had ordered (FlowWorks "OFF", the Oddu "NOT ADVANCING")
   and named only how to switch the mod on; after the flag was built (`ac5ca8b0c949`) it stood in no refusal and on no
@@ -238,16 +221,8 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   unreadable. Tested by `t_review_claims_round_two`.
 - **killed-run-needs-no-hand-step.** A killed detached run's record is closed and its clone returned by the command.
   Tested by `t_killed_run_needs_no_hand_step`, `t_kill_bookkeeping`.
-- **stopped-run-spends-no-trial.** A stopped or voided run charges nothing, in the store and in the dispatch books.
-  Tested by `t_stopped_run_spends_no_trial`, `t_stop_review_fixes`, `t_void_books_by_run_id`.
-- **look-charged-only-on-a-verdict.** A granted look is held before its judge runs and charged only on a valid
-  verdict. Of two judges racing for the last look, one gets it. A judge that dies gives it back, even if its PID
-  remains as a zombie or is reused. An unstarted admission also recognizes a dead launcher. Rows written before
-  process identity was recorded can only check PID liveness. Tested by `t_look`, `t_coverage_look`,
-  `t_dead_holders_do_not_keep_a_reservation_or_an_admission`.
-- **void-gives-back-once.** A voided run's charges come back exactly once. Tested by `t_look`.
-- **void-never-moves-a-stage.** A void moves no stage. `pipe show` flags a stage that advanced on a voided run, and
-  flags no other run. Tested by `t_void_stage`.
+- **a-void-is-written-once.** A second void of one run writes no second act and gives the first act back; both names of
+  the run (run id and unit) read void. Tested by `t_a_void_is_written_once`.
 - **unreadable-store-launches-nothing.** With the store missing, corrupt or locked, nothing launches. `pipe show`
   says `CONTROL UNREADABLE` with the cause, or `STORE LOCKED` before the last saved state. Tested by `t_unreadable`.
 - **show-on-stevedesktop-reads-archmagis-copy.** On SteveDesktop (`control_snapshot.use_snapshot`), `pipe show` prints
@@ -256,10 +231,8 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   makes each mod's switch read UNMEASURED, never ON. Before the fix, `pipe show` printed MachineLooks ON from the local
   store at rev 39 while `pipe why` read OFF (2026-12-05). Tested by `t_show_on_stevedesktop_reads_archmagis_copy`.
 - **gates-on-stevedesktop-read-archmagis-copy.** On SteveDesktop (`control_snapshot.use_snapshot`), the switch read
-  of every door (`control.blocking`: `blocked`, `pipe why`, admission, the start check, the fresh reader, `./tweak`), the
-  one-mod rule (`one_mod_rule.not_advancing`) and the pause reader (`pipeline_pause.store_entries`) read Archmagi's
-  copy: its switches and its advancing list. A hold, an off or an advancing list that only SteveDesktop's own store keeps
-  refuses nothing. The local store's stops of its own runs (`item:`, `unit:` scopes) still bind beside the copy. A copy
+  of every door (`control.blocking`: `blocked`, `pipe why`, admission, the start check, the fresh reader, `./tweak`), read
+  Archmagi's copy: its switches. A hold or an off that only SteveDesktop's own store keeps refuses nothing. The local store's stops of its own runs (`item:`, `unit:` scopes) still bind beside the copy. A copy
   that is missing, unreadable or stale raises Unreadable, never falls back to the local store. On Archmagi the store's
   own rows bind as before. Before the fix, SteveDesktop's store kept his Graffiti hold (ct_000030) after the Conductor
   lifted it on Archmagi (ct_000630), and the launcher and the fresh reader there refused Graffiti work (2026-12-05).
@@ -280,10 +253,6 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `t_review_round_four_p1`.
 - **same-command-twice.** A void, a settlement, an import or a keyed command sent twice has the effect of once.
   Tested by `t_same_command_twice`, `t_look`, `t_scope`, `t_owner_import`.
-- **why-names-a-list-tickets-row.** `pipe why <ticket>` gives a list ticket the ticket lane's newest row for it: when the
-  tick wrote it, its decision and its why (a ticket that the switch `ticket_lane.claude_for_mod_builds_only` holds for
-  Gemini room says so; item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS). A name with no row, or a
-  reading that cannot be read, is read as a mod, as before (`list_dispatch.ticket_line`, the lane's one reader of its reading).
 - **every-change-is-an-act.** Each change is one record: who, when (Pacific), why, before, after. A write prints at
   most 3 lines. `pipe undo` reverses an act or refuses with the later acts in its way. Tested by
   `t_every_change_is_an_act`, `t_verbs`, `t_accounts`.
@@ -308,13 +277,6 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   Graffiti), an input the test does not control. Readings, 2026-12-06, 28 CPU burners on top of load 17 to 43: old
   wall-time check RED (p95 9.7 s, max 15 s); this check GREEN (worst p95 0.42 s, max 0.63 s); the same check RED with
   a 1.1 s sleep planted in `control.main` (p95 1.17 to 1.24 s).
-- **queue-order-is-the-store's.** `pipe queue` sets the order the tick advances mods in, and every view of the
-  queue reads it (`pipeline_control.py show` too: slice review 18). Tested by `t_queue`.
-- **counts-and-limits-are-adjustments.** `pipe set`, `add`, `reset` and `limit` write a change at a moment; a run
-  that finishes afterwards still counts. A look count binds at admission as it reads: a look `pipe set|add` gives
-  back can be reserved, and an undone look grant reports the balance admission reads (slice review 7, 8).
-  `subjects(res)` lists exactly the accounts holding a live adjustment of `res`, for a reader that judges many in one
-  read (`testpilot_route.routed`). Tested by `t_accounts`.
 - **a-test-never-touches-the-live-store.** Tested by `t_stop_review_fixes`.
 - **a-test-process-starts-no-real-unit.** A test process is defined in one place, `rimflow/test_process.py`: a
   program named `selftest*.py` or `run_selftests.py`, a process with `RM_UNDER_SELFTEST`, or any descendant of one.
@@ -353,11 +315,6 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 - **undo-disarms-escalation.** `pipe undo` of a write-now stop withdraws its order and disarms that order's timer,
   including when creation of the timer crosses the undo. Other orders keep their timers. If stopping the timer
   fails, the command reports it and the withdrawn order stays ineligible for escalation. Tested by `t_undo_disarms_escalation`.
-- **next-fits-a-screen.** `pipe next` prints fewer than 1,500 characters: each start with its time and rule (five at
-  most, then a count), one line per reason the other mods wait naming every mod, and each UNMEASURED part and role cut
-  to one short line. `pipe next --full` prints the dispatch tree's text whole. An unreadable forecast is a failure
-  named. Added 2026-11-19 by `RIMMANDRAKE_DRILL_REAL_AGENT_WRITING_STOP_ONLY_STANDIN_TESTED` (the default printed 3,894
-  characters). Tested by `t_next_fits_a_screen`.
 
 - **hold-file-mirrors-the-store.** `mod_owner_hold.py hold`, `lift` and `allow-design` write the store first, then
   rewrite `mod_owner_hold.json` from the store's rows of his hold (his order kept, his lifts recorded with his
@@ -383,8 +340,8 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 - **mirror-failure-is-an-alarm.** A mirror that cannot be written raises the alarm `control:owner_hold_mirror`, says
   ALARM and exits 5. It lifts nothing: a new hold holds from the store, the file is left whole, a lift lifts only the
   mod he named. The next mirror that is written clears the alarm. Tested by `t_mirror_failure_is_an_alarm`.
-- **an-unseeded-mod-can-be-switched-off.** `pipe off <Mod>` on a mod with a shipping folder but no concept folder and
-  no place on the advancing list writes its OFF row, which every hold reader (`mod_owner_hold.load`) and every launch
+- **an-unseeded-mod-can-be-switched-off.** `pipe off <Mod>` on a mod with a shipping folder but no concept folder
+  writes its OFF row, which every hold reader (`mod_owner_hold.load`) and every launch
   check honours at once; `pipe on <Mod>` then lifts it. A name with neither a concept nor a shipping folder is still
   refused with the nearest names, and `pipe queue` and `pipe grant` still refuse an unseeded mod. Added 2026-11-19 by
   `RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS`. Tested by `t_an_unseeded_mod_can_be_switched_off`.

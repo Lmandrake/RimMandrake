@@ -12,10 +12,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import build_match as BM  # noqa: E402
-import game_lock as GL  # noqa: E402
-import maturation as M  # noqa: E402
-import maturation_autonomy as AUT  # noqa: E402
+sys.path.insert(1, os.path.join(HERE, "..", "Utils"))
 import small_list as SL  # noqa: E402
 
 BAD, N = [], [0]
@@ -44,7 +41,6 @@ class Patch:
     def __exit__(self, *a):
         for k, v in self.old.items():
             setattr(self.obj, k, v)
-
 
 
 BASE = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, SL.CHERRY, *SL.every_list_mods.EVERY, "our.mod"]
@@ -208,74 +204,6 @@ def t_a_walk_save_on_the_small_list_passes():
         check("cannot be built" in (SL.walk_save_why(root, "M", ["a.mod"], {}) or ""), "...a refused tier says so")
 
 
-def t_the_walk_game_holds_the_save():
-    import game_instance
-    with Patch(game_instance, root=lambda: "/mnt/d/ClaudeWork/rimmandrake/instances"):
-        check(BM.walk_letter(B_SAVE) == "b", "the-walk-game-holds-the-save: an ArchSmall save is walked on ArchSmall")
-        check(BM.walk_letter(B_SAVE.replace("D:\\", "/mnt/d/").replace("\\", "/")) == "b", "...in the WSL spelling too")
-        check(BM.walk_letter(A_SAVE) == "a" and BM.walk_letter(None) == "a" and BM.walk_letter("X_WALK.rws") == "a",
-              "...an ArchBig save, no save and a bare name read ArchBig")
-        check("instances/b/" in BM.walk_paths(B_SAVE)[0].replace("\\", "/"), "...and the Mods folder read is that game's own")
-    with Patch(game_instance, root=lambda: (_ for _ in ()).throw(RuntimeError("no root"))):
-        check(BM.walk_letter(B_SAVE) == "a", "...a machine with no instance root reads ArchBig")
-
-
-def t_a_stale_walk_build_is_deployed_to_the_walk_game():
-    calls, row = [], {"mod": "FlowWorks", "aut": "autodeploy", "steward_key": "k"}
-    with Patch(M, walk_letter=lambda r, m: "b"):
-        AUT.execute("/r", {}, {"mods": {"FlowWorks": {}}}, [row], ["FlowWorks"], 1.0, {
-            "known": lambda: set(), "game_deploy": lambda mod, game, kind, purpose, seat="BENCH": (
-                calls.append((mod, game, kind)) or (0, "STARTED", "rm-game-deploy-x"))})
-    check(calls == [("FlowWorks", "b", "walk")] and row["decision"] == "live",
-          "a-stale-walk-build-is-deployed-to-the-walk-game (%s)" % calls)
-
-
-def t_his_hold_is_read_on_the_walk_game():
-    asked = []
-    with Patch(GL, query=lambda g, **k: asked.append(g) or {"code": GL.EX_HIS, "line": "HIS HOLD"}):
-        got = AUT.walk_game("b")
-    check(asked == ["b"] and got == "HIS HOLD", "his-hold-is-read-on-the-walk-game (%s)" % asked)
-
-
-def t_a_visit_that_opened_before_the_ruling_keeps_its_save():
-    walk = {"active_mods": ["a", "b"]}
-    said = []
-    with Patch(SL, list_faults=lambda r, m: [], walk_save_why=lambda r, m, mods: said.append(list(mods)) or "not on the small list"):
-        for at, want in ((M.SMALL_LIST_FROM, True), ("2026-11-24T07:14:54-08:00", False)):
-            with Patch(M, load=lambda r, m, at=at: {"moves": [{"to": "in_game", "at": at}]}):
-                got = M.walk_small_list_why("/r", "M", 1, walk)
-            check(bool(got) is want, "a-visit-that-opened-before-the-ruling-keeps-its-save: opened %s reads %s" % (at, got))
-        with Patch(M, load=lambda r, m: {"moves": [{"to": "in_game", "at": M.SMALL_LIST_FROM}]}):
-            check(M.walk_small_list_why("/r", "M", 1, dict(walk, standin="x")) is None
-                  and M.walk_small_list_why("/r", "M", 1, None) is None, "...a stand-in and an absent reading are not judged")
-
-
-def t_the_exit_reads_the_list_too():
-    with Patch(SL, list_faults=lambda r, m: ["x.mod is needed"], walk_save_why=lambda r, m, mods: None), \
-            Patch(M, load=lambda r, m: {"moves": [{"to": "in_game", "at": M.SMALL_LIST_FROM}]}):
-        got = M.walk_small_list_why("/r", "M", 1, {"active_mods": ["a"]})
-    check(got == "x.mod is needed", "the-exit-reads-the-list-too (%s)" % got)
-    check(SL.list_faults("/nowhere", "M") == [], "...and a mod with no small list has no fault of it")
-
-
-def t_an_opening_time_that_cannot_be_read_is_said():
-    walk = {"active_mods": ["a", "b"]}
-    with Patch(SL, list_faults=lambda r, m: [], walk_save_why=lambda r, m, mods: None):
-        for at in (None, "yesterday"):
-            with Patch(M, load=lambda r, m, at=at: {"moves": [{"to": "in_game", "at": at}]}):
-                check("could not be read" in (M.walk_small_list_why("/r", "M", 1, walk) or ""),
-                      "an-opening-time-that-cannot-be-read-is-said: %r" % at)
-
-
-def t_a_list_that_cannot_be_read_is_said():
-    walk = {"active_mods": ["a", "b"]}
-
-    def boom(*a):
-        raise SL.CouldNotLook("planted")
-    with Patch(SL, list_faults=boom), Patch(M, load=lambda r, m: {"moves": [{"to": "in_game", "at": M.SMALL_LIST_FROM}]}):
-        check("could not be read" in (M.walk_small_list_why("/r", "M", 1, walk) or ""), "a-list-that-cannot-be-read-is-said")
-
-
 def t_a_homed_mod_needs_what_its_own_files_need():
     """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in code_home.json: it needs
     what each home's About.xml and its own `only` files need, never what the rest of that folder needs (item
@@ -349,13 +277,7 @@ def main():
               t_an_about_that_fails_once_is_read_again,
               t_could_not_look_exits_two,
               t_a_walk_save_on_the_small_list_passes,
-              t_the_walk_game_holds_the_save,
-              t_a_stale_walk_build_is_deployed_to_the_walk_game,
-              t_his_hold_is_read_on_the_walk_game,
-              t_a_visit_that_opened_before_the_ruling_keeps_its_save,
-              t_the_exit_reads_the_list_too,
-              t_an_opening_time_that_cannot_be_read_is_said,
-              t_a_list_that_cannot_be_read_is_said, t_a_homed_mod_needs_what_its_own_files_need,
+              t_a_homed_mod_needs_what_its_own_files_need,
               t_an_undeployed_repo_mod_resolves_its_small_list):
         t()
     print("%d of %d checks failed" % (len(BAD), N[0]))

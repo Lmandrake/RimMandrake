@@ -490,10 +490,6 @@ def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, co
     elif os.path.exists(os.path.join(stage, rel_proj)):
         pending.add("@existing stage: no compiler-content provenance")
     stage_lines = []
-    # close evidence (review Z F2/F7): the build reads the STAGE, so the tree it tested is the clone between these two
-    # snapshots, scoped to what was staged; the DLLs copied back afterwards never make the record dirty
-    record["ev_scope"] = rels
-    record["ev_start"] = _ce_snapshot(rels)
     # -R keeps repo-relative layout; --delete prunes files removed from the clone (excludes kept).
     # A transient rsync exit is not a build verdict: rsync_retry_wait says which ones go again.
     # review night r3: staging reads the clone's dll/stamp pairs, so it holds the copy-back lock too (a peer build's
@@ -521,7 +517,6 @@ def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, co
         record["staged"] = False                   # nothing was built: UNMEASURED, not FAIL (review Z F7)
         return r.returncode, record
     record["staged"] = True
-    record["ev_end"] = _ce_snapshot(rels)
     # what rsync wrote into the stage's dll/stamp files: inputs, unless the build changes them (see _copy_back)
     staged_in = {}
     for line in stage_lines:
@@ -581,53 +576,6 @@ def staged_win(record, repo_path):
     return win(os.path.join(record["stage"], os.path.relpath(os.path.realpath(repo_path), ROOT)))
 
 
-def _ce():
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import close_evidence
-    return close_evidence
-
-
-def _ce_snapshot(scope=None):
-    """close_evidence tree snapshot of ROOT (scoped to `scope` pathspecs); None when unavailable. Never raises."""
-    try:
-        return _ce().tree_state(ROOT, scope)
-    except Exception as exc:  # noqa: BLE001
-        print("!!! CLOSE-EVIDENCE snapshot failed (%s: %s)" % (type(exc).__name__, exc), file=sys.stderr)
-        return None
-
-
-def evidence_report(csproj, rc, config, rec=None, start=None):
-    """One close-evidence line per build (CLOSE_EVIDENCE_BUILD_GATES_CAN_DECIDE): PASS on exit 0, FAIL on a build
-    failure, UNMEASURED when staging failed and nothing was built. Staged builds are keyed by the tree between the
-    snapshots taken around the rsync, scoped to the staged dirs (review Z F2/F7); in-place builds by `start` and the
-    tree at the end. Never fails the build."""
-    try:
-        ce = _ce()
-    except Exception as exc:  # noqa: BLE001
-        print("!!! CLOSE-EVIDENCE unavailable (%s: %s); this build is not recorded" % (type(exc).__name__, exc),
-              file=sys.stderr)
-        return
-    rec = rec or {}
-    result = "UNMEASURED" if rec.get("staged") is False else ("PASS" if rc == 0 else "FAIL")
-    scope = rec.get("ev_scope")
-    # covers = what this build provably COMPILED (review AD F3): the csproj plus the .cs items its own .srchash stamp
-    # (copied back from this build) lists with the clone's current hash -- never the staged folders, which would
-    # credit every file under src/. No stamp (in-place build, SelfTest project) -> the csproj alone.
-    covers = None
-    try:
-        import evidence_covers as EC
-        rel = os.path.relpath(os.path.realpath(csproj), os.path.realpath(ROOT)).replace(os.sep, "/")
-        stamps = [o for o in rec.get("outputs", []) if str(o).endswith(".srchash")]
-        covers = sorted(EC.stamped_sources(ROOT, rel, stamps))
-    except Exception as exc:  # noqa: BLE001 -- a coverage claim is optional; the build line is not
-        print("!!! winbuild covers unavailable (%s: %s); recording the csproj only" % (type(exc).__name__, exc),
-              file=sys.stderr)
-    ce.record("winbuild", result, [csproj], clone=ROOT, start=rec.get("ev_start", start), end=rec.get("ev_end"),
-              scope=scope, covers=[os.path.join(ROOT, c) for c in covers] if covers else [csproj],
-              detail={"rc": rc, "configuration": config, "outputs": rec.get("outputs", []),
-                      "staged_dirs_dirty": rec.get("dirty"), "source_sha": rec.get("source_sha")})
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -645,14 +593,10 @@ def main(argv=None):
             return 0
         # one in-place build per clone at a time: they share obj/, bin/ and Assemblies/ in this tree (review night r4)
         with _flock("inplace-%s" % hashlib.sha1(os.path.realpath(ROOT).encode()).hexdigest()[:10]):
-            start = _ce_snapshot()
             rc = run_dotnet(win(csproj), os.path.dirname(csproj), a.configuration, extra)
-        evidence_report(csproj, rc, a.configuration, start=start)
         return rc
 
     rc, rec = stage_build(csproj, a.configuration, extra, dry_run=a.dry_run)
-    if not a.dry_run:
-        evidence_report(csproj, rc, a.configuration, rec)
     if rc or a.dry_run:
         return rc
     if not rec["outputs"]:

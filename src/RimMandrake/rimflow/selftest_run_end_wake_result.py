@@ -311,7 +311,7 @@ def t_standing_conductor_log_watcher():
             with open(log, "a", encoding="utf-8") as f:
                 f.write(
                     "2026-12-05T23:10:00Z — NEEDS CONDUCTOR (door): MESSAGE_43_WAKE\n"
-                    "2026-12-05T23:11:00Z — CEILING SPENT: Pyrelands stage 3\n"
+                    "2026-12-05T23:11:00Z — DISPATCHER ESCALATION (worker): Pyrelands stage 3\n"
                     "2026-12-05T23:12:00Z — DISPATCHER ESCALATION (restart:BENCH): SELF_SKIP\n"
                 )
 
@@ -330,7 +330,7 @@ def t_standing_conductor_log_watcher():
 
     # 3. Log truncation resets offset and delivers new lines
     with open(log, "w", encoding="utf-8") as f:
-        f.write("2026-12-05T23:20:00Z — HUNT OPENED: FlowWorks scene_x\n")
+        f.write("2026-12-05T23:20:00Z — NEEDS CONDUCTOR (door): FlowWorks scene_x\n")
     t3 = iter(range(0, 10)).__next__
     code3, text3 = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3(), sleep=lambda s: None,
                            max_wait=4, alive=lambda pid: True, log_path=log)  # budget: fixture

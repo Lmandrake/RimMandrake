@@ -49,14 +49,6 @@ with patch.object(RC, "build", side_effect=lambda: acted.append("build") or {"mo
         ok(rc == 0 and "required_checks" in out, "required_checks.py %s exits 0 and prints its usage" % flag)
 ok(acted == [], "required_checks.py --help neither builds nor writes the manifest (did %s)" % acted)
 
-import steward as ST  # noqa: E402
-acted = []
-with patch.object(ST, "steward_pass", side_effect=lambda: acted.append("pass")), \
-        patch.object(ST, "cmd_watch", side_effect=lambda a: acted.append("watch")):
-    rc, out = quiet(getattr(ST, "main", lambda argv: ST.cmd_steward(None)), ["--help"])
-ok(rc == 0 and "steward" in out, "steward.py --help exits 0 and prints its usage")
-ok(acted == [], "steward.py --help runs no steward pass (did %s)" % acted)
-
 with tempfile.TemporaryDirectory() as td:
     csv = os.path.join(td, "census.csv")
     r = subprocess.run([sys.executable, os.path.join(HERE, "art", "flyer_census.py"), "--help", "--out", csv],

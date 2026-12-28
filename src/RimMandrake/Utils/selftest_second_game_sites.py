@@ -63,18 +63,12 @@ def picks(w):
     check("UNMEASURED" in r.stdout and r.returncode == 0, "coldstart_crashes when blind says UNMEASURED")
     w.clear()
 
-    code = "import sys; sys.path.insert(0, 'src/RimMandrake/Utils/testq'); import archmagi_phases as M; print(repr(M.game_pid()))"
-    a, b = w.start_a(), w.start_b()
-    check(w.py(code, cwd=w.repo).stdout.strip() == repr(str(a)), "archmagi_phases.game_pid, nothing set, is game a's")
-    check(w.py(code, cwd=w.repo, instance="b").stdout.strip() == repr(str(b)), "archmagi_phases.game_pid under b is b's")
-    check(w.py(code, cwd=w.repo, FAKE_PS_MODE="fail").stdout.strip() == "None", "archmagi_phases.game_pid blind is None, never ''")
     w.clear()
 
 
 def any_game(w):
     rows = [("modset_builder.game_running", "import modset_builder as M; print(M.game_running())"),
-            ("load_policy.game_alive", "import load_policy as M; print(M.game_alive())"),
-            ("preflight_bridge.win_processes", "import preflight_bridge as M; print(bool(M.win_processes()))")]
+            ("load_policy.game_alive", "import load_policy as M; print(M.game_alive())")]
     for name, code in rows:
         for inst, mine, other in ((None, "a", "b"), ("b", "b", "a")):
             w.start_b() if other == "b" else w.start_a()
@@ -88,7 +82,6 @@ def any_game(w):
     r = w.py("import modset_builder as M; print(M.game_running())", FAKE_PS_MODE="fail")
     check(r.stdout.strip().endswith("True") and "assuming it is live" in r.stderr, "modset_builder when blind assumes live: %s" % r.stderr[-120:])
     check(w.py("import load_policy as M; print(M.game_alive())", FAKE_PS_MODE="fail").stdout.strip() == "None", "load_policy when blind is UNKNOWN")
-    check(w.py("import preflight_bridge as M; print(M.win_processes())", FAKE_PS_MODE="fail").stdout.strip() == "None", "preflight when blind is None")
     w.clear()
     # a deploy writes the one Mods folder both games load, so these two stay on ANY game: the shim's tasklist sees either
     for rel, fn in (("src/RimMandrake/Utils/art/enact.py", "enact"), ("src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py", "prep_wsl")):
@@ -156,15 +149,6 @@ def ready_lines(w):
     check(w.py(code % (PORT, PORT), cwd=w.repo, GABP_TOKEN="ENVTOK").stdout.strip() == "ENVTOK 5175", "launch_ready: the port line reads with the given token")
     check(w.py(code % (TOKEN, TOKEN), cwd=w.repo, GABP_TOKEN="ENVTOK").stdout.strip() == "AAA 5174", "launch_ready: a token line still wins")
     check(w.py(code % (PORT, PORT), cwd=w.repo).stdout.strip() == "None 5175", "launch_ready, game a: a port line with no token given is not ready")
-
-    os.makedirs(w.b_dir, exist_ok=True)
-    w.gi("env", "b")
-    with open(os.path.join(w.b_dir, "Player.log"), "w") as f:
-        f.write(PORT)
-    b = w.start_b()
-    code = "import preflight_bridge as M; ctx = {'procs': [(%d, None)]}; print(vars(M.c_live_identity(ctx)))" % b
-    r = w.py(code, instance="b")
-    check("listening on 5175" in r.stdout, "preflight c_live_identity passes on the port line: %s %s" % (r.stdout[-120:], r.stderr[-120:]))
     w.clear()
 
 

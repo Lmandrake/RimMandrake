@@ -174,7 +174,7 @@ def t_read_statuses_survives_an_unreachable_steve():
 def t_each_host_brief_carries_its_own_take():
     v = {"id": IT, "kind": "streak", "why": "3 non-pass runs in a row"}
     steve, arch = R.brief(v, "stevedesktop"), R.brief(v, "archmagi")
-    assert "--host stevedesktop" in steve and "STEVE_WSL" in steve and "rm-testpilot" in steve, steve
+    assert "--host stevedesktop" in steve and "from a run's own clone there" in steve and "rm-testpilot" in steve, steve
     assert "--host archmagi" in arch and "--idle-ok" in arch and R.SAT in arch, arch
 
 

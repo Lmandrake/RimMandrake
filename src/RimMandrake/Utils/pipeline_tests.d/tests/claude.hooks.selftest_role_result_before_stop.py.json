@@ -1,4 +1,0 @@
-{
-  "test": ".claude/hooks/selftest_role_result_before_stop.py",
-  "seconds": 0.2
-}

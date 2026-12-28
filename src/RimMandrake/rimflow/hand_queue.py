@@ -39,7 +39,7 @@ DRAINER_TIMER = "rm-metronome.timer"
 # Hang guard for one replayed launch: a launch reads its brief and may wait on a model.
 LAUNCH_TIMEOUT_S = 10800  # budget: class=launch
 SYSTEMCTL_TIMEOUT_S = 60  # budget: danger=a hung systemctl holds a refused hand launch; longest=0.01s (three runs on Archmagi, 2026-12-15)
-# a machine's clause of the router's wait (work_router._claude_wait_reason) that room ends: a full slot count or a
+# a machine's clause of a wait that room ends: a full slot count or a
 # load line; and this machine's own hand load hold (machine_line.hand_hold)
 CAPACITY = re.compile(r"no free Claude slots|is at or over the machine's line|machine over its load line|"
                       r"^(?:REFUSED: )?HELD: the load on ")

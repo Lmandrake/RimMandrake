@@ -3,7 +3,7 @@
 every `finally` (SIGKILL) cannot leave the fault in the tree unnamed. The next `red-seen`, `certificate` or `./publish` on
 the clone calls check(), which reverses a leftover plant and says so in one line.
 Item RIMMANDRAKE_RESTORE_TREE_WHEN_RED_SEEN_IS_KILLED_PLANT_STAYED_APPLIED; page
-design/specs/2026-11-27-red-seen-plant-record/boundary.md.
+old-pipeline:design/specs/2026-11-27-red-seen-plant-record/boundary.md.
 
 check(root) -> {"state", "line", "files"}. The states:
   clean           no record, or the record's files already hold their original bytes (the record is removed)
