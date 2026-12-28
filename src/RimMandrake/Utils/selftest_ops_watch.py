@@ -141,14 +141,14 @@ fl = OW.andon({"z.r": M(5.0)}, {"z.r": rise["k.r"]}, {}, rr, NOW)
 check("run: a key not listed is not run-checked", not any(f["rule"] == "run" for f in fl), fl)
 
 sr = rules(targets=[])
-fl = OW.andon({"steve.state": OW.U("steward.json missing")}, {}, {"steve.state": NOW - 3 * H}, sr, NOW)
+fl = OW.andon({"steve.lane_word": OW.U("steward.json missing")}, {}, {"steve.lane_word": NOW - 3 * H}, sr, NOW)
 check("silent: MEASURED 3 h ago, now UNMEASURED, limit 2 h -> flag",
-      any(f["rule"] == "silent" and f["key"] == "steve.state" for f in fl), fl)
-fl = OW.andon({"steve.state": OW.U("x")}, {}, {"steve.state": NOW - 1 * H}, sr, NOW)
+      any(f["rule"] == "silent" and f["key"] == "steve.lane_word" for f in fl), fl)
+fl = OW.andon({"steve.lane_word": OW.U("x")}, {}, {"steve.lane_word": NOW - 1 * H}, sr, NOW)
 check("silent: within its hours no flag", not any(f["rule"] == "silent" for f in fl), fl)
 fl = OW.andon({"tps.ratio_median": OW.U("game off")}, {}, {"tps.ratio_median": NOW - 30 * H}, sr, NOW)
 check("silent: tps.* (game off is normal) never flags", not any(f["rule"] == "silent" for f in fl), fl)
-fl = OW.andon({"steve.state": OW.U("x")}, {}, {}, sr, NOW)
+fl = OW.andon({"steve.lane_word": OW.U("x")}, {}, {}, sr, NOW)
 check("silent: never MEASURED in the baseline -> no flag (nothing went blind)", not fl, fl)
 
 tr = rules(band={**RULES["band"], "keys": []})
@@ -569,17 +569,17 @@ fl = OW.andon({}, {}, {"disk.d_free_gb": NOW - 5 * H}, rules(targets=[]), NOW)
 check("silent: a key its collector stopped reporting still goes silent",
       any(f["rule"] == "silent" and f["key"] == "disk.d_free_gb" for f in fl), fl)
 # a key UNMEASURED longer than series_days keeps its silent flag (last_measured.json outlives the series)
-_pts = {"steve.state": {"m": "UNMEASURED", "why": "x"}, "disk.d_free_gb": {"v": 5.0, "m": "MEASURED"}}
-_lm, _sv = OW.carry_last_measured({}, {"steve.state": NOW - 40 * 24 * H, "old.key": NOW - 400 * 24 * H}, _pts, NOW)
+_pts = {"steve.lane_word": {"m": "UNMEASURED", "why": "x"}, "disk.d_free_gb": {"v": 5.0, "m": "MEASURED"}}
+_lm, _sv = OW.carry_last_measured({}, {"steve.lane_word": NOW - 40 * 24 * H, "old.key": NOW - 400 * 24 * H}, _pts, NOW)
 check("silent outlives series: the saved last MEASURED fills a key the loaded history lost",
-      _lm.get("steve.state") == NOW - 40 * 24 * H, _lm)
+      _lm.get("steve.lane_word") == NOW - 40 * 24 * H, _lm)
 check("silent outlives series: a measured key is stamped now; a key past the retire horizon is dropped",
-      _sv.get("disk.d_free_gb") == NOW and "old.key" not in _sv and "steve.state" in _sv, _sv)
+      _sv.get("disk.d_free_gb") == NOW and "old.key" not in _sv and "steve.lane_word" in _sv, _sv)
 check("silent outlives series: a retired key not reported is not handed to the 'gone' rule",
       "old.key" not in _lm and "gone.key" not in OW.carry_last_measured({}, {"gone.key": NOW - H}, {}, NOW)[0])
 fl = OW.andon(_pts, {}, _lm, rules(targets=[]), NOW)
 check("silent outlives series: the flag fires for a key blind past the series window",
-      any(f["rule"] == "silent" and f["key"] == "steve.state" for f in fl), fl)
+      any(f["rule"] == "silent" and f["key"] == "steve.lane_word" for f in fl), fl)
 os.environ["RM_OPS_DISKS"] = "d=/mnt/zz_ops_watch_not_mounted"
 _du, OW.shutil.disk_usage = OW.shutil.disk_usage, lambda p: type("U", (), {"total": 1e12, "used": 0, "free": 1e12})
 s = OW.c_disk(NOW, RULES, {})       # df would answer here: only the mount guard can refuse
@@ -1693,34 +1693,34 @@ check("run: a target key matching no reading is said aloud", "matches no reading
 _sp = OW.series_path("steve")
 _sp.parent.mkdir(parents=True, exist_ok=True)
 _T0 = NOW + 7200
-OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.state": OW.M("RUNNING", "steward state")}
+OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.M("RUNNING", "steward state")}
 _rq = copy.deepcopy(RULES)
 _rq["targets"] = []
-_rq["silent"] = {"keys": ["steve.state"], "skip": [], "per_key": {}, "default_h": 1}
+_rq["silent"] = {"keys": ["steve.lane_word"], "skip": [], "per_key": {}, "default_h": 1}
 OW.run(now=_T0, rules=_rq, families={"steve"})
-OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.state": OW.U("gone")}
+OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.U("gone")}
 OW.run(now=_T0 + 3 * 3600, rules=_rq, families={"steve"})
 OW.COLLECTORS.update(_cs)
 _txt = (OW.ops_dir() / "flags.json").read_text(encoding="utf-8")
-check("silent: a state string that went unmeasured raises the flag, through run", '"silent"' in _txt and "steve.state" in _txt, _txt[:300])
+check("silent: a state string that went unmeasured raises the flag, through run", '"silent"' in _txt and "steve.lane_word" in _txt, _txt[:300])
 # the string's own first pass must reach last_measured.json: a later pass past series_days has nothing else to read
 _ops_keep = os.environ["RM_OPS_WATCH_DIR"]
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops_silence_persist")
 try:
-    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.state": OW.M("RUNNING", "steward state")}
+    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.M("RUNNING", "steward state")}
     OW.run(now=_T0, rules=_rq, families={"steve"})
-    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.state": OW.U("gone")}
+    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.U("gone")}
     OW.run(now=_T0 + (_rq.get("series_days", 8) + 2) * 86400, rules=_rq, families={"steve"})
     OW.COLLECTORS.update(_cs)
     _txt = (OW.ops_dir() / "flags.json").read_text(encoding="utf-8")
     check("silent: a state string measured once, then blind past series_days, raises the flag",
-          '"silent"' in _txt and "steve.state" in _txt, _txt[:300])
+          '"silent"' in _txt and "steve.lane_word" in _txt, _txt[:300])
 finally:
     os.environ["RM_OPS_WATCH_DIR"] = _ops_keep
 _fp = OW.series_path("steve")
 with open(_fp, "a", encoding="utf-8") as _fh:
-    _fh.write(json.dumps({"t": _T0 + 400 * 86400, "ts": "x", "points": {"steve.state": OW.M("RUNNING", "s")}}) + "\n")
-OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.state": OW.U("gone")}
+    _fh.write(json.dumps({"t": _T0 + 400 * 86400, "ts": "x", "points": {"steve.lane_word": OW.M("RUNNING", "s")}}) + "\n")
+OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.U("gone")}
 OW.run(now=_T0 + 4 * 3600, rules=_rq, families={"steve"})
 OW.COLLECTORS.update(_cs)
 _txt = (OW.ops_dir() / "flags.json").read_text(encoding="utf-8")

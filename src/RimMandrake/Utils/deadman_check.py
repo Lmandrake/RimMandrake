@@ -280,6 +280,21 @@ def item_id(line):
     return "LIVE_RESTORE_" + re.sub(r"\W+", "_", name).upper()
 
 
+def fixed_ids(lines):
+    """-> [(id, line)] of the baseline. The first promise of a unit has its item_id; a later one of the same unit adds the name of
+    its reading. Danger guarded: rm-metronome.timer had two promises on one item (2026-12-27), so the good one closed what the bad one opened."""
+    import live_line
+    out, seen = [], set()
+    for line in lines:
+        iid = item_id(line)
+        if iid in seen:
+            stem = Path(live_line.parse(line).get("reading") or "").stem
+            iid += "_" + re.sub(r"\W+", "_", stem).upper() if stem else ""
+        seen.add(iid)
+        out.append((iid, line))
+    return out
+
+
 _WIN_PATH_RX = re.compile(r"""(?<![A-Za-z0-9_.-])([A-Za-z]):(?:\\|/(?!/))([^\s)'"]*)""")
 
 
@@ -496,10 +511,9 @@ def promises(items, baseline, retired=()):
     is ignored; an item being worked holds its own promise until it closes again; a retired item holds none, and
     nor does any promise whose subject or reading is in `retired` (a unit/hook/role/program removed on purpose)."""
     out = []
-    for line in baseline:
+    for iid, line in fixed_ids(baseline):
         if retired_line(line, retired):
             continue
-        iid = item_id(line)
         it = items.get(iid)
         if not (it is not None and it.state in RETIRED):
             out.append({"item": iid, "line": line})
@@ -901,7 +915,7 @@ def main(argv=None):
         gone = load_retired()
         lines = [x for x in generate_baseline() if subject(x) not in gone]
         fresh = {item_id(x) for x in lines}
-        lines += [x for x in load_baseline() if item_id(x) not in fresh and subject(x) not in gone]   # only a hand removes a promise
+        lines += [x for i, x in fixed_ids(load_baseline()) if i not in fresh and subject(x) not in gone]   # only a hand removes a promise
         if a.write:
             BASELINE.write_text("# The running system's live promises (LIVE_PROOF_ENFORCE_DONE_MEANS_RUNNING): "
                                 "deadman_check.py sweeps them.\n# A failed line files or reopens LIVE_RESTORE_<NAME>. "

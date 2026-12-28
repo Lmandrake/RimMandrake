@@ -16,7 +16,8 @@ KEYS = ("companion.grant_hours_left",
         "maturation.ingame_visit_*", "maturation.idle_owed_max_min", "maturation.paused", "maturation.stalled",
         "maturation.list_*", "maturation.hand_acts_overdue", "maturation.needs_conductor", "maturation.tick_peak_mb",
         "queues.testq.*", "queues.designer.*",
-        "steve.unowned_stall_min", "steve.incident_unclaimed_min", "steve.idle_with_takeable_min")
+        "steve.unowned_stall_min", "steve.incident_unclaimed_min", "steve.idle_with_takeable_min",
+        "steve.fault_min", "steve.state", "production.G1")      # read from the steward's steward.json
 
 
 def removed(key):

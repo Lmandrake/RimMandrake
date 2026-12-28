@@ -204,7 +204,10 @@ def sweeps():
     check(DM.duration_s("{ OnBootUSec=3min ; x }\n{ OnUnitInactiveUSec=1h 30min ; next }") == 5400, "timer period parsed")
     check(DM.duration_s("{ OnBootUSec=3min ; x }") is None, "no period is unknown")
     base = DM.load_baseline()
-    names = [DM.item_id(x) for x in base]
+    names = [i for i, _ in DM.fixed_ids(base)]
+    check(names.count("LIVE_RESTORE_RM_METRONOME") == 1 and "LIVE_RESTORE_RM_METRONOME_TEMPORARY_STOP_SWEEP" in names,
+          "two promises of one timer have two ids")
+    check([r["item"] for r in DM.promises({}, base)] == names, "the sweep reads the baseline under those ids")
     check(len(base) > 30 and len(set(names)) == len(names), "baseline: %d lines, one id each" % len(base))
     bad = TMP / "bad.txt"
     bad.write_text("unit=rm-x.timer\n")

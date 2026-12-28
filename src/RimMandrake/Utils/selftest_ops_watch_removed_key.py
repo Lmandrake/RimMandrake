@@ -44,6 +44,14 @@ points = {"companion.grant_test": ow.M(1, "")}      # the family still reports; 
 silent = {f["key"] for f in ow.andon(points, {}, lm, R, NOW) if f["rule"] == "silent"}
 ok(GONE not in silent, "1: %s, taken out of its collector, raises no silent flag" % GONE, sorted(silent))
 ok(SIB in silent, "2: %s, gone from a family that still runs, is still silent" % SIB, sorted(silent))
+# 2b: the collector of a stopped lane still writes the key (2026-12-28: 11 such flags stood 9 h after the readings were taken out)
+STILL, LIVE = "maturation.paused", "disk.root_free_gb"
+got = {f["key"] for f in ow.andon({STILL: ow.U("not ticking"), LIVE: ow.U("no answer")}, {}, {STILL: NOW - 48 * HOUR, LIVE: NOW - 48 * HOUR},
+                                 R, NOW)}
+ok(STILL not in got, "2b: a removed key that is still written raises no flag", sorted(got))
+ok(LIVE in got, "2b: a live key that reads UNMEASURED is still silent", sorted(got))
+for k in ("steve.fault_min", "steve.state", "production.G1"):
+    ok(ow.removed_key(k), "2c: %s, a reading of the stopped steward, is removed" % k)
 ok(om.retired_key(GONE), "3: ops_memory.retired_key(%s) is True" % GONE)
 ok(not om.retired_key(SIB), "3: ops_memory.retired_key(%s) is False" % SIB)
 
