@@ -35,10 +35,11 @@
   there. This def's own extras stay under Textures/swanimals/Fambaa/:
   `Fambaa_Dessicated`, `Fambaa_Swimming_{south,east,north}`,
   `Fambaa_j_{south,east,north}`, `Fambaa_j_Dessicated`,
-  `Fambaa_j_Swimming_{south,east,north}`. The donor's own
-  `FambaaPack_*`/`Fambaa_jPack_*` variants (pack-saddle recolors) are
-  unreferenced by this species' own def and excluded, same precedent as
-  Falumpaset/Jamel's excluded "Pack" files.
+  `Fambaa_j_Swimming_{south,east,north}`. No def names the
+  `FambaaPack_*`/`Fambaa_jPack_*` files, but the engine draws them: a loaded
+  pack animal shows <body texPath>Pack over its body (PawnRenderNode_AnimalPack),
+  at every age. They come from art/pack_overlay_fit.py; the young one's
+  swimming pictures come from its walking ones by art/swim_from_walk.py.
 
   Art: 11 PNGs extracted this pass via extract_bundle.py against the same
   AssetBundle every prior wave used (workshop folder 3497316713,

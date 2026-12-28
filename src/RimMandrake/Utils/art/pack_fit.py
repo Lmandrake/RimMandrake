@@ -5,6 +5,10 @@ The game draws <name>Pack_<view>.png over <name>_<view>.png at the same place. A
 front and back views in the middle of its chest (kybuck, 2026-12-25). Each half of the overlay moves outward until the
 middle of its bag lies on the edge of the body at the height of the bag. The side view needs no move.
 
+A body listed in src/RimStarWars/SWBestiary/art/pack_overlay_installed.json takes its pack from pack_overlay_fit.py
+there (`--apply --refit --tex <texPath>`, with overrides in pack_overlay_groups.json); selftest_swbestiary_pack_overlays.py
+refuses this tool's output on such a body.
+
     pack_fit.py fit <body base>      e.g. src/RimStarWars/SWBestiary/Textures/swanimals/Kybuck/Kybuck
 """
 from __future__ import annotations

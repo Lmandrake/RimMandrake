@@ -1,0 +1,151 @@
+{
+ "judge_model": "claude-opus-5-6 (picture_judge.py; Gemini had no room)",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "RSW_Fambaa swimming and pack views, young and grown",
+ "given": [
+  "a true-scale sheet of each age beside a vanilla human: walking (the approved standard), swimming, carrying, three facings, and a 32 px a cell copy",
+  "the canon pictures wookieepedia_factfile.webp and wookieepedia_shieldgenerator.jpg"
+ ],
+ "verdicts": [
+  {
+   "sheet": "young",
+   "row": "swimming",
+   "facing": "side",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "Same olive-tan spotted hide, humped back, eye, open jaw and small teeth as walking, at matching length. The belly sits in the water and the legs fade out below a thin foam line. The tail tip dips in with its own small patch of foam. The head is clear of the water. The foam has a gap between tail and body, but it reads as the tail arching over the surface, not as an error.",
+   "fix": "",
+   "picture": "Fambaa_j_Swimming_east.png",
+   "sha256": "de58d92d49f1e569eb8202a84ac96c78ac2f57be26209f8745c7fe40f6281cba"
+  },
+  {
+   "sheet": "young",
+   "row": "swimming",
+   "facing": "front",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "Same blunt head, eyes, two small tusks and domed back. The head sits a little lower against the body, just above the foam. The front legs show faintly below. The width matches walking within a few pixels. No halo or hard cut.",
+   "fix": "",
+   "picture": "Fambaa_j_Swimming_south.png",
+   "sha256": "e07783c50f4eb9ed31fd0529077e5641e78b85f37dba088603dcb17b0184ad1b"
+  },
+  {
+   "sheet": "young",
+   "row": "swimming",
+   "facing": "back",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "Same warm tan rump, with the tail curving to the left and its tip going under at the foam line. The back of the head shows at the top with no face. The hind legs fade out below the water. Size matches walking.",
+   "fix": "",
+   "picture": "Fambaa_j_Swimming_north.png",
+   "sha256": "418d1d1e66decfc0fe1c97ccb8490e1e6d8de3c5c39fa260127fd5f6061dc082"
+  },
+  {
+   "sheet": "young",
+   "row": "carrying",
+   "facing": "side",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "The walking animal is unchanged. A bag with a bed roll lies on the hip and a bag with a crate lies on the shoulder, joined by a rope along the flank. Eye, mouth and tail are clear. The bags rest on the body and do not float.",
+   "fix": "",
+   "picture": "Fambaa_jPack_east.png",
+   "sha256": "24493a4be95bf0a9b5104ead1f5fbf2805201b33da319c5d5a3bbd110a3b09bb"
+  },
+  {
+   "sheet": "young",
+   "row": "carrying",
+   "facing": "front",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "The walking animal is unchanged. One bag hangs on each side of the head, with eyes, mouth and tusks fully clear. The bags bulge slightly past the body outline, as side bags would, and still overlap the shoulders. No strap is visible between them, but they do not read as floating.",
+   "fix": "",
+   "picture": "Fambaa_jPack_south.png",
+   "sha256": "5dd54c075410317c683c40f2d20de68f5604512d5fbf99aa47921949672478ff"
+  },
+  {
+   "sheet": "young",
+   "row": "carrying",
+   "facing": "back",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "The walking animal is unchanged. The bags lie on both sides of the rump and the tail passes correctly in front of the left bag. No face shows. The inner edge of the right pack is rather straight beside the tail base, but it reads as the side of the crate and bag.",
+   "fix": "",
+   "picture": "Fambaa_jPack_north.png",
+   "sha256": "72fd0988990914978f818ef9980c1dcfa91df79841facef0f34b1dbd60b125c0"
+  },
+  {
+   "sheet": "grown",
+   "row": "swimming",
+   "facing": "side",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "Same green-brown blotched hide, spine ridge, amber eye, tusks and pale belly as walking, at matching length. The tail is lowered so that it trails along the surface, which suits swimming. The legs fade out below a continuous foam line that ends under the neck, and the head is held clear of the water.",
+   "fix": "",
+   "picture": "Fambaa_Swimming_east.png",
+   "sha256": "ced9284481dbb61cc7df5d3b981da4ac178954e5e92d57bb6f254e84f903fd71"
+  },
+  {
+   "sheet": "grown",
+   "row": "swimming",
+   "facing": "front",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "Same broad head, amber eyes, open tusked mouth and patterned shoulders, at the same width as walking. The water line crosses just below the chin, and the chest and legs are faint below it. The mouth is clear. It reads as a wading or swimming animal.",
+   "fix": "",
+   "picture": "Fambaa_Swimming_south.png",
+   "sha256": "be9aa7799b331abe0924bd908778bc76ad1e121bd996c0f10c1e563c7bb6e1d5"
+  },
+  {
+   "sheet": "grown",
+   "row": "swimming",
+   "facing": "back",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "Same spine ridge, blotched back and pale haunches, at the same width as walking. The tail runs down the middle and carries on faintly under the water with the legs. No face shows. The foam line is thin and slightly wavy, not a hard cut.",
+   "fix": "",
+   "picture": "Fambaa_Swimming_north.png",
+   "sha256": "286e24ffb14a828bc00086af4dd4d52f9c16a7da7d1258fad36f23107c5eeee7"
+  },
+  {
+   "sheet": "grown",
+   "row": "carrying",
+   "facing": "side",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "The walking animal is unchanged. The bed roll and bag lie on the hip and the crate and bag on the shoulder, joined by a rope across the flank. Head, eye, mouth and tail are clear. The gear sits within the body outline with clean edges.",
+   "fix": "",
+   "picture": "FambaaPack_east.png",
+   "sha256": "319de1d79613cd711a9f061d81b33e750ec05b729fb390d67d9884eae8cf47d5"
+  },
+  {
+   "sheet": "grown",
+   "row": "carrying",
+   "facing": "front",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "The walking animal is unchanged. The packs sit on both shoulders behind the head, which correctly overlaps the bed roll and the crate. The gear comes close to the cheeks, but eyes, mouth and tusks are all clear. The bags rest on the shoulders and front legs.",
+   "fix": "",
+   "picture": "FambaaPack_south.png",
+   "sha256": "036359d6b8115fa8b30d39c03905bebe06298faf837a2657b30d0a27ff182614"
+  },
+  {
+   "sheet": "grown",
+   "row": "carrying",
+   "facing": "back",
+   "same_animal": "yes",
+   "verdict": "KEEP",
+   "seen": "The walking animal is unchanged. One pack lies on each side of the spine, and the ridge and tail run clear between and in front of them. No face shows. The gear stays within the body outline and does not float.",
+   "fix": "",
+   "picture": "FambaaPack_north.png",
+   "sha256": "685691abd93bb0ae60a2abd22b41d79ee7c1356107fc291d0059abc59a5bda23"
+  }
+ ],
+ "proposals": [
+  "Carrying, all views on both sheets: add a girth strap, or a rope over the back or chest, so it is clear what holds the bags up. This matters most in the front and back views, where nothing visibly joins the two sides.",
+  "Young carrying front: move the bags a few pixels inward so they bulge less past the body outline.",
+  "Young carrying back: soften the straight inner edge of the right pack beside the tail base, or add a small contact shadow there.",
+  "Carrying, both sheets: add a soft contact shadow under the bags so they sit more firmly on the hide.",
+  "Young swimming side: add a faint ripple between the tail-tip foam and the body foam so the water line reads as one surface.",
+  "Grown swimming side: let the right end of the foam taper off under the neck so it stops less abruptly."
+ ]
+}

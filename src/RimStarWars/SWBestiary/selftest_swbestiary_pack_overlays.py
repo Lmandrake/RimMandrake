@@ -6,7 +6,9 @@ Run bare: python3 src/RimStarWars/SWBestiary/selftest_swbestiary_pack_overlays.p
 
 Rule, per adult graphic and facing: <texPath>Pack_<facing>.png exists, is not the transparent placeholder,
 is not a byte copy of the body, has the body's aspect (same quad), and its gear lies mostly on the
-body's silhouette. Juvenile `_j` and `*Young` looks and `*_Swimming` bodies are waived by the item. Break probes prove each
+body's silhouette. Juvenile `_j` and `*Young` looks and `*_Swimming` bodies are waived by the item, except the
+juveniles listed under `young` in art/pack_overlay_groups.json. No gear pixel covers an outlined `front` part (a
+head or a tail). Break probes prove each
 check can fail; the census must see at least 50 races and Ronto, and the group table must hold them all.
 
 Shared, fitted: every graphic the fit installed (art/pack_overlay_installed.json) must be pixel-equal to
@@ -15,6 +17,9 @@ pack_overlay_fit.render() of its group's shared render packoverlay_<group>_v1_<f
 on the body as it is NOW. A hand-painted or flat-filled Pack fails, and so does a Pack fitted to a body that
 was redrawn after the fit (re-run `pack_overlay_fit.py --apply --refit`). Every other adult Pack is named
 donor art in DONOR_PACK, so nothing reaches the gear checks by being neither.
+
+Swimming pictures made from the walking ones (art/swim_from_walk.py BODIES) must equal its render of the walking
+pictures as they are NOW (a row marked `waits` is not installed yet), so an animal whose walking set is redrawn never keeps an older look in the water.
 """
 import json
 import os
@@ -26,6 +31,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "art"))
 import pack_overlay_fit as fit  # noqa: E402
+import swim_from_walk as swim  # noqa: E402
 
 FAILS = []
 MIN_ON_BODY = 0.35     # share of gear pixels over opaque body; winged bodies keep gear on a thin trunk
@@ -65,6 +71,20 @@ def same(a, b):
     return a.size == b.size and np.array_equal(np.array(a.convert("RGBA")), np.array(b.convert("RGBA")))
 
 
+def covered(pack, polygon):
+    """Share of an outlined front part that gear covers, its one-pixel rim left out."""
+    full = Image.new("RGBA", pack.size, (0, 0, 0, 255))
+    inside = np.array(fit.part_in_front(full, polygon).getchannel("A")) == 0
+    for axis in (0, 1):
+        inside &= np.roll(inside, 1, axis) & np.roll(inside, -1, axis)
+    return float((np.array(pack.getchannel("A")) > 0)[inside].mean()) if inside.any() else None
+
+
+def close(a, b):
+    """Same picture; a resampler may round one step differently between library versions."""
+    return a.size == b.size and int(np.abs(np.array(a).astype(int) - np.array(b).astype(int)).max()) <= 2
+
+
 def main():
     rows = fit.census()
     races = {r for r, _t in rows}
@@ -86,6 +106,34 @@ def main():
     check("probe: placeholder reddens", judge(Image.new("RGBA", (4, 4)), body) == "placeholder")
     check("probe: body copy reddens", judge(body, body) == "byte copy of the body")
     check("probe: off-body gear reddens", "off the body" in (judge(off, body) or ""))
+
+    square = [[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]]
+    check("probe: gear over a front part is seen", covered(gear, square) > 0.2, covered(gear, square))
+    check("probe: the cut clears a front part", covered(fit.part_in_front(gear, square), square) == 0)
+    check("probe: the cut leaves gear beside a front part", fit.part_in_front(off, square).getpixel((4, 4))[3] == 255)
+
+    for tex, by_facing in cfg["overrides"].items():
+        for f, ov in by_facing.items():
+            if ov.get("front"):
+                pack = Image.open(os.path.join(fit.tex_root(tex), tex + "Pack_%s.png" % f)).convert("RGBA")
+                check("%s %s: no gear over the head or tail" % (tex, f), covered(pack, ov["front"]) == 0,
+                      covered(pack, ov["front"]))
+
+    walk = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    walk.paste((90, 60, 40, 255), (10, 10, 54, 50))
+    pose = dict(tip=0.0, sink=0.0, line=dict(south=0.5))
+    wet = np.array(swim.swim(walk, "south", pose))
+    check("probe: above the water the walking pixels stay", wet[18, 32].tolist() == [90, 60, 40, 255], wet[18, 32])
+    check("probe: under the water the body thins and ends", 0 < wet[36, 32, 3] < 160 and wet[48, 32, 3] == 0,
+          (wet[36, 32], wet[48, 32]))
+    check("at least one swimming set is made from its walking set", any(not r.get("waits") for r in swim.BODIES.values()))
+    for tex, row in swim.BODIES.items():
+        if row.get("waits"):
+            continue
+        for f, want in swim.render(tex).items():
+            have = Image.open(os.path.join(swim.TEXTURES, tex + "_%s.png" % f)).convert("RGBA")
+            check("%s %s is made from the walking picture of now" % (tex, f), close(have, want),
+                  "re-run art/swim_from_walk.py and install its output")
 
     ours = fit.fitted()
     by_race = {r: g for g, rs in cfg["groups"].items() for r in rs}
@@ -159,7 +207,7 @@ def main():
             checked += 1
             if why:
                 check("%s %s" % (tex, f), False, why)
-    check("%d adult Pack facings of %d races are real gear" % (checked, len(races)), checked >= 120 and not FAILS,
+    check("%d Pack facings of %d races are real gear" % (checked, len(races)), checked >= 120 and not FAILS,
           "%d checked" % checked)
     if FAILS:
         print("\n%d pack-overlay check(s) FAILED" % len(FAILS))

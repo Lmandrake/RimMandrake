@@ -11,7 +11,10 @@ body's own quad, Cutout shader, white, drawn over the body. So a plain copy of o
 at a different place on every animal: the fit reads each body facing's silhouette and places the shared
 gear on its back and flanks, in that body's own canvas. Alpha is binarised because Cutout clips anyway.
 
-Waived (item text): juvenile `_j` and `*_Swimming` bodies keep their transparent placeholder.
+Waived (item text): juvenile `_j` and `*_Swimming` bodies keep their transparent placeholder, except the
+juveniles that the groups file lists under `young`: the engine gives every age of a pack animal a load.
+Part in front: an override key `front` (a polygon in canvas fractions, by facing) outlines the head or the tail
+of the body picture; the gear is cut away there, so a head-on animal keeps its eyes and mouth.
 Kept: existing drawn Pack art (real_pack_exists) is left alone. Ronto's Pack is a byte copy of the body,
 the very defect, so it is replaced.
 
@@ -29,7 +32,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -111,7 +114,15 @@ def tex_root(tex):
     return None
 
 
+def young():
+    """Juvenile texPaths that carry drawn gear, from the groups file."""
+    with open(GROUPS, encoding="utf-8") as fh:
+        return json.load(fh).get("young", [])
+
+
 def waived(tex):
+    if tex in young():
+        return False
     leaf = tex.rsplit("/", 1)[-1]
     return leaf.endswith(("_j", "Young")) or "_Swimming" in leaf
 
@@ -183,6 +194,15 @@ def binarise(img):
     arr = np.array(img)
     arr[..., 3] = np.where(arr[..., 3] >= 128, 255, 0)
     return Image.fromarray(arr, "RGBA")
+
+
+def part_in_front(pack, polygon):
+    """The gear with the outlined part cut out of it: the body picture's own head or tail shows there."""
+    if not polygon:
+        return pack
+    mask = Image.new("L", pack.size, 0)
+    ImageDraw.Draw(mask).polygon([(x * pack.width, y * pack.height) for x, y in polygon], fill=255)
+    return Image.composite(Image.new("RGBA", pack.size, (0, 0, 0, 0)), pack, mask)
 
 
 def gear(over):
@@ -320,7 +340,9 @@ def render(row, overs):
     for f in ("south", "north"):
         b = body_image(root, tex, f)
         # a Graphic_Single body never turns, so its pack is the side view on every facing
-        res[f] = (b, side.copy() if single else fit_front(overs[group, f], b, group, s_side, ov.get(f, {})))
+        fov = ov.get(f, {})
+        res[f] = (b, side.copy() if single else
+                  part_in_front(fit_front(overs[group, f], b, group, s_side, fov), fov.get("front")))
     if single:                                     # Graphic_Multi would flip east for west; the body does not
         res["west"] = (body, side.copy())
     return res

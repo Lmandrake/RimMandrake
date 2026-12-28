@@ -1,0 +1,103 @@
+{
+ "judge_model": "claude-opus-5-6 (picture_judge.py; Gemini had no room)",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "placement of the shared pack on four redrawn animals, old beside new",
+ "verdicts": [
+  {
+   "facing": "side",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "Two large bags with bedroll and bundle sit high on the rump and shoulder, joined by a strap. They rest on the back line and stay clear of head and tail. OLD was one tiny bag lost in the fur, with a barely visible strap.",
+   "fix": "",
+   "animal": "Jerba"
+  },
+  {
+   "facing": "front",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "The bags hang on both shoulders against the body. Eyes and mouth are clear. The right-hand bundle crowds the ear and comes close to the open mouth but does not cover it. OLD bags stuck out at the sides, nearly detached.",
+   "fix": "",
+   "animal": "Jerba"
+  },
+  {
+   "facing": "back",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "The bags lie on both sides of the rump with the tail hanging clear between them. OLD had tiny bags floating off the flanks.",
+   "fix": "",
+   "animal": "Jerba"
+  },
+  {
+   "facing": "side",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "The saddlebag and bedroll sit on the back and hindquarter, with the strap running to a harness at the shoulder. The size suits the animal, and head and tail are clear. OLD pack was undersized.",
+   "fix": "",
+   "animal": "Kybuck"
+  },
+  {
+   "facing": "front",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "The bags rest against both shoulders, overhanging the outline slightly. The skull face and muzzle are fully clear. OLD bags hung off the sides, barely touching the body.",
+   "fix": "",
+   "animal": "Kybuck"
+  },
+  {
+   "facing": "back",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "The bags lie on both sides of the rump with the tail clear between them. The bedrolls look narrow and trimmed at their inner edge, which is minor at game size. OLD bags floated beside the shoulders.",
+   "fix": "",
+   "animal": "Kybuck"
+  },
+  {
+   "facing": "side",
+   "verdict": "KEEP",
+   "against_old": "equal",
+   "seen": "Two bags sit at the rump and shoulder with a strap across the hump side, firmly on the body. Head and neck are clear. It looks the same as OLD.",
+   "fix": "",
+   "animal": "Falumpaset"
+  },
+  {
+   "facing": "front",
+   "verdict": "KEEP",
+   "against_old": "equal",
+   "seen": "The bags sit on both sides of the lowered neck, and the head shows in front of them with eyes and mouth clear. It looks the same as OLD.",
+   "fix": "",
+   "animal": "Falumpaset"
+  },
+  {
+   "facing": "back",
+   "verdict": "KEEP",
+   "against_old": "better",
+   "seen": "Larger bags lie evenly on both sides of the rump with the tail clear between them. They match the size of the side and front views. OLD bags were smaller and bunched toward the middle.",
+   "fix": "",
+   "animal": "Falumpaset"
+  },
+  {
+   "facing": "side",
+   "verdict": "KEEP",
+   "against_old": "equal",
+   "seen": "The pack sits on the lower back with the strap running to a chest harness. It is attached to the body, and head, arms and tail are clear. It looks the same as OLD.",
+   "fix": "",
+   "animal": "Tauntaun_Canon"
+  },
+  {
+   "facing": "front",
+   "verdict": "KEEP",
+   "against_old": "equal",
+   "seen": "Two small bags lie on the chest above the forearms, within the body outline. The face is clear. It looks the same as OLD.",
+   "fix": "",
+   "animal": "Tauntaun_Canon"
+  },
+  {
+   "facing": "back",
+   "verdict": "KEEP",
+   "against_old": "equal",
+   "seen": "Two bags lie on both sides of the spine at the shoulders, on the body, with the tail clear. The bedrolls have a straight inner edge beside the spine, which is minor and also present in OLD.",
+   "fix": "",
+   "animal": "Tauntaun_Canon"
+  }
+ ]
+}
