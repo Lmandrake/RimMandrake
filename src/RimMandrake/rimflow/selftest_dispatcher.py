@@ -517,13 +517,26 @@ def test_doorbell():
           "doorbell with no Claude Code ancestor: exits 0 without arming (fail closed, no orphan)")
     check(not os.path.exists(doorbell.armed_path("FOUNDRY", root)), "doorbell disarms after a ring")
 
+    waiting, replaced = threading.Event(), threading.Event()
+
+    def wait_for_replacement(_poll):
+        waiting.set()
+        replaced.wait(10)
+
     def superseded():
-        res["s"] = doorbell.wait("FOUNDRY", "sid", root=root, max_wait=20, poll=0.05)
+        time.sleep(0.6)  # Exercise a waiter that starts after the old fixed delay.
+        res["s"] = doorbell.wait("FOUNDRY", "sid", root=root, max_wait=20, sleep=wait_for_replacement)
     th = threading.Thread(target=superseded)
     th.start()
-    time.sleep(0.3)
-    doorbell._write_json_atomic(doorbell.armed_path("FOUNDRY", root), {"pid": -7})
-    D.ring(root, "FOUNDRY", "R7", "for the newer doorbell")
+    try:
+        armed = waiting.wait(10)
+        check(armed, "doorbell: the original waiter armed before replacement")
+        if not armed:
+            return
+        doorbell._write_json_atomic(doorbell.armed_path("FOUNDRY", root), {"pid": -7})
+        D.ring(root, "FOUNDRY", "R7", "for the newer doorbell")
+    finally:
+        replaced.set()
     th.join(10)
     check(res.get("s", (None,))[0] == 0 and "superseded" in res["s"][1], "doorbell: a newer arm supersedes the old")
     check(os.path.exists(doorbell.inbox_path("FOUNDRY", root)),

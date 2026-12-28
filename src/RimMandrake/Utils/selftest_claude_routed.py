@@ -59,16 +59,20 @@ def run_shim(*args, env_extra=None):
         "CLAUDE_CONFIG_DIR", "RM_CLAUDE_ACCOUNT", "RM_UNDER_SELFTEST", "RM_DOOR_NO_LIVE_READS", "RM_SWITCH_PLAN_DIR",
         "RM_ACCOUNT_ROUTE")}
     env.update(RM_ACCOUNT_ROUTE_FILE=str(TMP / "route.json"), RM_ACCOUNTS_DIR=str(ACC), RM_CLAUDE_HOME=str(HOME),
-               RM_CLAUDE_JSON=str(HOME.parent / ".claude.json"), RM_REAL_CLAUDE=str(FAKE), **(env_extra or {}))
+               RM_CLAUDE_JSON=str(HOME.parent / ".claude.json"), RM_REAL_CLAUDE=str(FAKE))
+    env.update(env_extra or {})
     r = subprocess.run([str(SHIM), *args], capture_output=True, text=True, env=env, timeout=60)
     return r.stdout.strip(), r.returncode
 
 
 def test_a_direct_launch_gets_the_route_account():
     world("lukas")
-    out, rc = run_shim("-p", "hi there")
-    check("a-direct-launch-gets-the-route-account", rc == 0 and out == "dir=%s args=-p hi there" % (ACC / "lukas"),
-          (rc, out))
+    worker = TMP / "record_claude_argv"
+    worker.write_text('#!/usr/bin/env bash\nprintf "%s\\n" "$CLAUDE_CONFIG_DIR" "$@"\n')
+    worker.chmod(0o755)
+    out, rc = run_shim("-p", "hi there", env_extra={"RM_REAL_CLAUDE": str(worker)})
+    check("a-direct-launch-gets-the-route-account",
+          rc == 0 and out.splitlines() == [str(ACC / "lukas"), "-p", "hi there"], (rc, out))
 
 
 def test_the_login_route_adds_no_config_dir():

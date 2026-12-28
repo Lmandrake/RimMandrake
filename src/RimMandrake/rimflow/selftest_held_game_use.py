@@ -376,7 +376,7 @@ def t_query_all_names_the_other_machines_games():
     tail_a = on_arch.stdout.strip().splitlines()[-1] if on_arch.stdout.strip() else ""
     check("ArchBig" in tail_s and "ArchSmall" in tail_s and "Steve1" not in tail_s,
           "on SteveDesktop query all names ArchBig and ArchSmall as not read from here", on_steve.stdout)
-    check("Steve1" in tail_a and "Steve3" in tail_a and "ArchBig" not in tail_a,
+    check(all(name in tail_a for name in ("Steve1", "Steve2", "Steve3")) and "ArchBig" not in tail_a,
           "on Archmagi query all names the Steve games as not read from here", on_arch.stdout)
 
 

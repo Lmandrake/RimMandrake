@@ -111,9 +111,17 @@ def run():
     check(CAM.art_model() == ASTRA, "the store reads gpt-6.3-astra for Codex art", CAM.art_model())
     check(RM.pair_fault("codex-art", ASTRA, None) is None, "the store accepts gpt-6.3-astra for role codex-art")
     check(bool(RM.pair_fault("codex-art", "opus", None)), "the store refuses a Claude model for role codex-art")
+    seeded_argv = worker_argv(SOL)
+    check(seeded_argv.count("--model") == 1 and
+          seeded_argv[seeded_argv.index("--model") + 1:][:1] == [ASTRA],
+          "imagecall: the worker starts on the seeded art model", seeded_argv)
     RM.set_role("codex-art", model_name="gpt-6.2-sol", why="selftest: a change in the store reaches the next read")
     check(CAM.art_model() == "gpt-6.2-sol" and model_of_call("art", None) == "gpt-6.2-sol",
           "a change in the store reaches the next art call (no copy in code)", (CAM.art_model(), model_of_call("art", None)))
+    updated_argv = worker_argv(SOL)
+    check(updated_argv.count("--model") == 1 and
+          updated_argv[updated_argv.index("--model") + 1:][:1] == ["gpt-6.2-sol"],
+          "imagecall: a store change reaches the next worker", updated_argv)
     RM.set_role("codex-art", model_name="default", why="selftest: back to the seed")
     check(CAM.art_model() == ASTRA, "`default` restores the seed", CAM.art_model())
     check(CAM.model_for("art", SOL) == ASTRA and CAM.model_for("other", SOL) == SOL,
@@ -196,6 +204,9 @@ MUTANTS = [
      "        model = CAM.model_for(kind, model)\n", "        pass\n"),
     ("imagecall passes the job's own model", "Utils/artpipe/imagecall.py",
      'cmd += ["--model", codex_art_model.art_model()]', 'cmd += ["--model", model or "gpt-6.1-sol"]'),
+    ("imagecall keeps the first store model after a change", "Utils/artpipe/imagecall.py",
+     'cmd += ["--model", codex_art_model.art_model()]',
+     'cmd += ["--model", globals().setdefault("_first_model", codex_art_model.art_model())]'),
     ("imagecall passes no model", "Utils/artpipe/imagecall.py",
      'cmd += ["--model", codex_art_model.art_model()]', 'cmd += []'),
     ("the reader names a model of its own", "rimflow/codex_art_model.py",

@@ -51,7 +51,14 @@ def t_two_tabs_in_order():
 
 
 def t_missing_page_named_others_open():
-    r = run_pages(folder([]))
+    from unittest.mock import patch
+
+    root = folder([])
+    r = run_pages(root)
+    called = []
+    with patch.dict(os.environ, RM_DATA_ROOT=root):
+        rc = pages_open.main([], launcher=lambda cmd: called.append(cmd) or 0)
+    assert rc == 2 and len(called) == 1 and pages_open.SOLO in called[0], (rc, called)
     assert r.returncode == 2, r.returncode
     assert "MISSING" in r.stdout and NAMES[0] in r.stdout.split("MISSING", 1)[1], r.stdout
     assert [x.rsplit("/", 1)[1] for x in urls(r.stdout)] == [], r.stdout

@@ -16,7 +16,9 @@ def t_only_the_works_own_outcome_counts(F):
     assert set(LK.OUTCOMES) <= set(F.WORDS), "the outcomes are live_kinds' own"
     assert len(F.WORDS) == len(set(F.WORDS)) == 16
     assert not F.read(LK.TO_HIS_EYE).counts and F.read("to_his_eye").classed, "a question for his walk is no failure"
-    assert F.read("mod_failure").counts and not F.read("could-not look").counts, "any letter case, _ or - for a space"
+    assert F.read("mod_failure").counts, "any letter case and _ for a space"
+    no_look = F.read("could-not look")
+    assert (no_look.word, no_look.classed, no_look.counts) == ("COULD NOT LOOK", True, False), no_look
 
 
 def t_an_outcome_nobody_can_class_does_not_count_and_is_named(F):

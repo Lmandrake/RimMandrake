@@ -176,6 +176,9 @@ SECTIONS = {"picks": picks, "any": any_game, "launches": launches, "ready": read
 
 def main():
     only = [s for s in os.environ.get("GI_ONLY", "").split(",") if s]
+    unknown = sorted(set(only) - SECTIONS.keys())
+    if unknown:
+        sys.exit("GI_ONLY: unknown section(s): " + ", ".join(unknown))
     w = F.World(F.REPO)
     try:
         for name, fn in SECTIONS.items():

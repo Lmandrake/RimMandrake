@@ -145,12 +145,14 @@ _rlq = OW.load_rules()
 # the stragglers (QUEUE_STALL_ALARM_FINISH_THE_STRAGGLERS): every claim/lease queue is a rules entry read by a named reader
 check("queues: an unknown reader is blind, not 0", OW.c_queues(_qn, {"queues": [{"name": "z", "reader": "nope"}]}, {})
       ["queues.blind"]["v"] == 1)
-_ids = {t["key"]: t["name"] for t in _rlq["targets"] if t["key"].startswith("queues.") and t.get("alarm")}
+_alarms = [t for t in _rlq["targets"] if t["key"].startswith("queues.") and t.get("alarm")]
+_ids = {t["key"]: t["name"] for t in _alarms}
 _qnames = [q["name"] for q in _rlq["queues"]]
 check("queues: every wired queue has exactly one fixed-id alarm target and a range",
       all(_ids.get("queues.%s.stalled_min" % n) for n in _qnames)
       and all(("queues.%s.stalled_min" % n) in _rlq["ranges"] for n in _qnames)
-      and len(set(_ids.values())) == len(_ids) and "queues.blind" in _ids, (_qnames, _ids))
+      and len(_alarms) == len(_ids) and len(set(_ids.values())) == len(_ids)
+      and "queues.blind" in _ids, (_qnames, _alarms))
 # census (QUEUE_STALL_ALARM_FINISH_THE_STRAGGLERS): the claim/lease queues are exactly these; a new one joins the census here
 _CENSUS = {"artpipe"}
 check("queues: the wired set is exactly the claim/lease census (none dropped, none unaccounted)",

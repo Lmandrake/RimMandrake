@@ -278,6 +278,14 @@ class Instruments(unittest.TestCase):
                 raw.write_text(json.dumps(fixture(kind)));packet.update(observations=raw.name,sha256=hashlib.sha256(raw.read_bytes()).hexdigest());path.write_text(json.dumps(packet))
                 with patch.object(C,'sealed_look',return_value=True):self.assertEqual(C.evaluate(kind,path)['outcome'],'PASS')
                 with patch.object(C,'sealed_look',return_value=False):self.assertEqual(C.evaluate(kind,path)['outcome'],'UNMEASURED')
+                if kind == 'tree_bank':
+                    arms = fixture(kind)
+                    next(a for a in arms if a['name'] == 'success')['items'] = []
+                    raw.write_text(json.dumps(arms))
+                    packet['sha256'] = hashlib.sha256(raw.read_bytes()).hexdigest()
+                    path.write_text(json.dumps(packet))
+                    with patch.object(C, 'sealed_look', return_value=True):
+                        self.assertEqual(C.evaluate(kind, path)['outcome'], 'FAIL')
                 raw.write_text('[]')
                 with patch.object(C,'sealed_look',return_value=True):self.assertEqual(C.evaluate(kind,path)['outcome'],'UNMEASURED')
 
