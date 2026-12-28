@@ -1,8 +1,0 @@
-# POLISH: work bundles (one line each, no ticket; beside `boundary.md`)
-
-- risk: in `launch_remote`, a host bundle id equal to the held placeholder's id (the same second) lets `store_write` overwrite the live record.
-- Nothing writes `rec["sort_closed"]`, so an onboarding "done already" close reads `fixed` instead of `already_fixed`; both count as done.
-
-## (fresh read, WB-pipeline-read-rimflow-20261128-232156, 2026-11-28)
-
-- `src/RimMandrake/rimflow/selftest_work_bundle.py` leaves its `TMP` and `wb-polish-` temporary folders on disk at exit (no `atexit` or `finally` cleanup).

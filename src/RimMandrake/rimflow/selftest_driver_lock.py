@@ -145,7 +145,7 @@ def main():
 
 
 def reserve_cases():
-    """A deploy's game is kept for the mod it served (design/specs/2026-11-24-game-deploy-own-unit/boundary.md,
+    """A deploy's game is kept for the mod it served (old-pipeline:design/specs/2026-11-24-game-deploy-own-unit/boundary.md,
     a-deployed-game-is-kept-for-the-mod-it-served): the lock layer's half, on real files."""
     good = []
     keep = {k: os.environ.pop(k, None) for k in ("RM_CONTROL_MOD",)}

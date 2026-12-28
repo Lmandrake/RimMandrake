@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """live_kinds.py -- what the kind of a live scene and the outcomes of its runs mean at the Stage 6 exit (owner, 2026-11-23,
 design/RimMandrake/standing_rulings.md §Live tests have three kinds). Pure: it reads rows and one test of the table, and
-touches no file. Page: design/specs/2026-11-23-live-kinds-exit-reader/boundary.md. Tests: selftest_live_kinds.py.
+touches no file. Page: old-pipeline:design/specs/2026-11-23-live-kinds-exit-reader/boundary.md. Tests: selftest_live_kinds.py.
 
 A check with no tag whose rows carry no `outcome` and no `forbidden` has no reading here (`reading` -> None): the exit
 reads it by its verdict and class, as it did before the kinds."""

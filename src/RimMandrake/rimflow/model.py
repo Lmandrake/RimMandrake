@@ -924,7 +924,7 @@ def refusing_name_problems(iid, known_ids):
     UPPER_SNAKE ASCII. Both are identity, not grammar: the ledger cannot hold two items with one id, and other code
     splits ids on `_`. Every other mint_problems line is a NAME NOTE the door prints and records on the event, never a
     refusal (owner by card 2026-11-20, RIMMANDRAKE_ENACT_GPT_STREAMLINE_REVIEW_TRUST_NOT_SUSPICION: "Keep grammar, never
-    refuse"; design/specs/2026-11-20-tick-names-never-refused/boundary.md)."""
+    refuse"; old-pipeline:design/specs/2026-11-20-tick-names-never-refused/boundary.md)."""
     s = str(iid or "")
     if s in known_ids:
         return ["%s already exists — give the new item its own name" % s]
@@ -1859,7 +1859,7 @@ def canonical_order(events):
     field of that key, so the events are first sorted on the key without its canonical JSON, and the canonical JSON is
     made only inside a run of events equal on the rest: the order and the collapse are the same, and the ledger's
     canonical JSON is no longer held whole at once (278 MB of a 175 MB ledger's read, 2026-12-11;
-    design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
     if not isinstance(events, (list, tuple)):     # indexed below: a one-pass iterable (ops_ledger) is listed first
         events = list(events)
     keyed = sorted(((_order_key(ev, ""), i) for i, ev in enumerate(events)), key=lambda t: t[0])
@@ -3486,7 +3486,7 @@ def link_parent_homes(world):
     """Set each item's `parent_home` to {id, home, group} of its nearest caused_by ancestor with a placed home (not
     `unplaced`), or None. mod_work.of reads it for a ticket with no home and no mod evidence of its own, so the hold and
     the game work pause see it before the lane offers it (RIMMANDRAKE_SEE_MOD_WORK_WITHOUT_MOD_HOME_BEFORE_LANE_OFFERS_IT;
-    design/specs/2026-12-02-noon-holds-off/boundary.md, a-homeless-child-reads-its-parents-home). A caused_by that names
+    old-pipeline:design/specs/2026-12-02-noon-holds-off/boundary.md, a-homeless-child-reads-its-parents-home). A caused_by that names
     no item ends the walk; a loop ends it too."""
     items = world.items
     for it in items.values():

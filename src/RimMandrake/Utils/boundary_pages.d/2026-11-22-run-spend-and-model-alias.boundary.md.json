@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-run-spend-and-model-alias/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_run_spend_and_model_alias.py"
+}

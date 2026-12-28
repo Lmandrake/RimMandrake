@@ -223,7 +223,7 @@ opportunity at the deciding moment (example: the carrier stands inside the blast
   food. This run is an ENVIRONMENT FAULT. With no trace, the run is UNRESOLVED.
 - The tag is on the scene in `design/concepts/<Mod>/version/test_table.json`: `tests.<id>.test_kind`, `tag_evidence`, `budget`, `x_of_y`, `x_of_y_mark`. The Stage 6 exit
   reads the tags and the outcomes, and it works out INCONCLUSIVE itself (`src/RimMandrake/rimflow/live_kinds.py`; page
-  `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`). A row with no `outcome` is read by its verdict and class.
+  `old-pipeline:design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`). A row with no `outcome` is read by its verdict and class.
 
 **A spoiled environment is repaired.** Trace the spoiled run to its source. Then try to remove the source: hold or place
 the thing inside the scene, use the calm test environment (a named bridge profile that reports which controls it switched

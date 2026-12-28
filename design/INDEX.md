@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **4113 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3824 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -6694,12 +6694,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `06-codex-first-three-reviews-20261124.md` | The first three Codex reviews of pipeline code after the 2026-11-23 restart, counted (2026-11-24, about 12:05 AM PST) | — |
 | `07-blind-relabel-four-20261125.md` | Blind relabel of four control-store claims, 2026-11-25 | — |
 
-### `design/specs/2026-11-19-asks-on-empty-game/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the certificate's asks_on_empty_game clause, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-19-brief-skill-paths/`
 
 | doc | title | status |
@@ -6751,43 +6745,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: who may do an act that once needed the owner, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-19-consumable-readers/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the consumables' readers and `pipe set|add|reset|limit`, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-19-control-acts-export/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the control acts export to git, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-coverage-signoff-and-slots/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: what a coverage sign-off resets, and what closes a repaired slot, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-designer-stage-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: designer_stage.py's reads, Design Version 0.1.0 | — |
-| `polish.md` | Polish: designer stage (fresh read of designer_stage.py, 2026-11-28; none reached by ordinary operation) | — |
-
-### `design/specs/2026-11-19-exam-expect-verdict/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: exam_errors and the verdict word of a scenario's expect, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-failed-before-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the reads of four files where a could-not-look bug was seen, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside design/specs/2026-11-19-failed-before-reads/boundary.md | — |
 
 ### `design/specs/2026-11-19-incident-clerk/`
 
@@ -6801,13 +6763,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: incident revisit news and the program-answered repeat alarms, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-judge-gates-and-designer-close/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Designer's close, its blocks and open preview, the coverage judge's stale refusals and preview, the bar detector, and the gate blocks a filer writes, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside the judge-gates and Designer-close boundary page | — |
 
 ### `design/specs/2026-11-19-launch-spend-cap/`
 
@@ -6826,52 +6781,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the logon shortcut for `./pages`, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-maturation-dispatch-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation_dispatch.py's reads, Design Version 0.1.0 | — |
-| `polish.md` | Polish: maturation dispatch reads | — |
-
-### `design/specs/2026-11-19-maturation-game-only-blind-exit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the blind exit on a game-only move (maturation.py read_exit, exit_met_clause, evaluate), Design Version 0.1.0 | — |
-| `polish.md` | — | — |
-
-### `design/specs/2026-11-19-maturation-launch-twin/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation.py launch_mod's twin-run guard, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-maturation-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation.py's reads, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-maturation-record/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation.py's stage record (spend, version rollover, the offline build's facts), Design Version 0.1.0 | — |
-| `polish.md` | POLISH: maturation.py's stage record (beside `boundary.md`) | — |
-
-### `design/specs/2026-11-19-maturation-tripwires/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tuning tripwires T1 and T2 (maturation.py next, certificate --run), Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-mod-model-pin/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: one mod's builders on a pinned model, Design Version 0.3.0 | — |
-| `polish.md` | Polish beside `design/specs/2026-11-19-mod-model-pin/boundary.md` | — |
 
 ### `design/specs/2026-11-19-one-fault-one-ticket/`
 
@@ -6966,7 +6875,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: probe results and the could-not-look lint, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: probe results, Design Version 0.2.0 | — |
 | `polish.md` | Polish: probe results | — |
 
 ### `design/specs/2026-11-19-pushover-critical-alerts/`
@@ -7011,38 +6920,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: seat_restart.py's reads, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-19-stage-ceiling/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the stage ceiling's spend count, Design Version 0.1.0 | — |
-| `polish.md` | Polish: the stage ceiling's spend count | — |
-
 ### `design/specs/2026-11-19-standing-status-tabs/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the standing status tabs (`./pages` and the self-reload of MATURATION_NOW), Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: the standing status tabs (`./pages`), Design Version 0.1.0 | — |
 | `proposal.md` | Proposal: one standing browser for the status pages (CODEBASE_NOW, FLEET_NOW, MATURATION_NOW) | — |
-
-### `design/specs/2026-11-19-tick-pauses/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Maturation tick's Designer-block pause, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-void-counters/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the void rule on the pipeline's counters, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-19-vv-negative-control/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the shipped-settings matrix's negative control, Design Version 0.1.0 | — |
-| `polish.md` | — | — |
 
 ### `design/specs/2026-11-20-account-drain/`
 
@@ -7057,30 +6940,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `report.md` | Context kept, not reloaded: where the pipeline throws away a loaded context (scan of 2026-11-20) | — |
 
-### `design/specs/2026-11-20-coverage-judge-reads-only/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the coverage judge's second reader reads and never edits (coverage_judge.py judge_tail), Design Version 0.2.0 | — |
-
 ### `design/specs/2026-11-20-detached-game-env/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a detached run's unit carries the whole environment of the game it names, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-20-launch-refusal-wait-and-deploy/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a refused launch that waits is not a fault; an in-game visit deploys what the game loads, Design Version 0.1.0 | — |
-| `polish.md` | Polish: launch refusal waits and the deploy before a visit | — |
-
-### `design/specs/2026-11-20-maturation-pass-tag/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation.py's pass tag (each passed mod version gets a git tag), Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-20-owner-words-not-refused/`
 
@@ -7095,43 +6959,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: the per-game hold and ArchSmall's own install, Design Version 0.1.0 | — |
 | `polish.md` | Polish: the per-game hold and game b's own install (a record; nobody takes lines from it) | — |
 
-### `design/specs/2026-11-20-red-seen-owner/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the red-seen proof has an owner (maturation_dispatch.py red_seen_owed, cert_red_decide, cert_launch, editing_session), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-20-reviewmap-game-saves/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the review-map keeper watches the Saves folder of the game it drives, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-20-road-back-holder-first/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the road back starts from the driver's items, and a pilot's holder goes first (maturation_dispatch.py pilot_holders, maturation_autonomy.py _road_back_ids), Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-20-tick-game-only-exit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tick takes the game-only exit itself, after the version's offline Problems (maturation_autonomy.py _road_back, version_bugs, gameonly_and_land, execute; maturation_dispatch.py pilot_holders; Stage 6 game items), Design Version 0.2.0 | — |
-| `polish.md` | Polish: the tick's game-only exit and the offline holder on a free game | — |
-
-### `design/specs/2026-11-20-tick-live-steward-and-card-brief/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tick waits on its own live steward run, and its briefs carry a by-card item's card (maturation_autonomy.py _gate, resolve, card_brief, launch_brief), Design Version 0.1.0 | — |
-| `polish.md` | polish: tick live steward and card brief | — |
-
-### `design/specs/2026-11-20-tick-names-never-refused/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: every name the tick builds is valid, and no filing is refused for its name, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-20-vanilla-electrical-art-home/`
 
@@ -7146,12 +6978,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `judge_prompt.md` | — | — |
-
-### `design/specs/2026-11-20-wrong-check-fixed-in-sitting/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a wrong check is repaired or removed in the sitting (maturation.py read_ingame_exit, read_exit, the stage briefs), Design Version 0.2.0 | — |
 
 ### `design/specs/2026-11-21-crystallize-rule-files/`
 
@@ -7172,13 +6998,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: designer_stage.py hands a mod's universal-mechanics conversion to its next version, Design Version 0.1.0 | — |
 | `census_code_gates.md` | Census of shipped mod code that gates a mechanic by biome (read-only helper, 2026-11-21) | — |
 | `census_rulings.md` | Census of written rulings that conflict with the universal-mechanics ruling (read-only helper, 2026-11-21) | — |
 | `concept_draft.md` | Guiding principles: concept draft (not a ruling yet) | — |
 | `conversion_list.md` | Universal-mechanics conversion list, per mod (2026-11-21) | — |
 | `gpt_review.md` | — | — |
-| `polish.md` | Polish: the universal-mechanics ruling (a record; nobody takes lines from it) | — |
 | `results.md` | Results: the universal-mechanics ruling written into the rule texts (2026-11-21) | — |
 
 ### `design/specs/2026-11-21-launch-returns-a-kept-clone/`
@@ -7202,12 +7026,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: a gate of form never refuses the owner or the Conductor window, Design Version 0.1.0 | — |
 | `polish.md` | Polish: never refuse the Conductor (a record; nobody takes lines from it) | — |
 
-### `design/specs/2026-11-21-next-step-stage-moved/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation.py `gate_step` (the stage-record part of `next_step`) when the stage moves during its read, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-21-northstar-run-exit-codes/`
 
 | doc | title | status |
@@ -7227,22 +7045,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a fault of form is repaired where it is found; the fault loop counts substance only, Design Version 0.1.0 | — |
 | `census.md` | Census: refusal sites a pipeline path can reach, 2026-11-21 | — |
-| `polish.md` | Polish: repair at the refusal (a record; nobody takes lines from it) | — |
-
-### `design/specs/2026-11-21-rerun-only-related/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the change relation (`rerun_relation.py`) and the build match that uses it, Design Version 0.1.0 | — |
-| `polish.md` | Polish: the change relation (no ticket; a record) | — |
-
-### `design/specs/2026-11-21-visit-wait-cited-items/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the road back after a visit waits on the items its failed lines cite, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-22-art-pipeline-and-dispatch/`
 
@@ -7379,7 +7182,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: outcome checks on list items, and the tick that closes what passes, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: outcome checks on list items, Design Version 0.2.0 | — |
 | `owed_checks_20261122.md` | The Conductor's owed list, given outcome checks: 2026-11-22, about 11:40 PM PST | — |
 | `polish.md` | Polish for the list outcome checks (`src/RimMandrake/rimflow/list_effect.py`) | — |
 
@@ -7395,27 +7198,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a login's fixed deadline is warned before it kills the machine's sessions, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-22-mod-next/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: `mod_next.py`, the one home of what a mod does next and whether it may run now, Design Version 0.1.0 | — |
-| `polish.md` | Polish: mod_next (a record; nobody takes lines from it) | — |
-
-### `design/specs/2026-11-22-needs-conductor-list/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the "Needs Conductor" list on MATURATION_NOW, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside design/specs/2026-11-22-needs-conductor-list/boundary.md | — |
-
-### `design/specs/2026-11-22-non-mod-pipeline-section/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the "Pipeline for work that is not mod work" section of MATURATION_NOW, Design Version 0.5.0 | — |
-| `polish.md` | Polish beside design/specs/2026-11-22-non-mod-pipeline-section/boundary.md | — |
 
 ### `design/specs/2026-11-22-one-view-of-open-work/`
 
@@ -7480,25 +7262,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `polish.md` | Polish: the stepped pit (a record; nobody takes lines from it) | — |
 
-### `design/specs/2026-11-22-steve-idle-takeable/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Steve lane idle while in-game checks wait for it, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside `design/specs/2026-11-22-steve-idle-takeable/boundary.md` | — |
-
 ### `design/specs/2026-11-22-units-one-folder/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: every systemd unit text has one home, Design Version 0.1.0 | — |
 | `polish.md` | Polish: units in one folder (a record; nobody takes lines from it) | — |
-
-### `design/specs/2026-11-22-walk-result/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a Stage 8 walk that does not pass is recorded and sent back with its findings, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-23-agent-work-to-code/`
 
@@ -7741,20 +7510,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: the item packet in each detached brief (item_packet.py), Design Version 0.1.0 | — |
 | `polish.md` | Polish: the item packet (nobody works these lines) | — |
 
-### `design/specs/2026-11-23-lane-cause-once/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: one SteveDesktop ticket per lane cause | — |
-| `polish.md` | — | — |
-
-### `design/specs/2026-11-23-lane-stops-name-their-end/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: every stop of the SteveDesktop lane names its end, Design Version 0.1.0 | — |
-| `polish.md` | Polish: lane stops name their end, beside `boundary.md` | — |
-
 ### `design/specs/2026-11-23-launch-permissions/`
 
 | doc | title | status |
@@ -7762,33 +7517,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: every Claude session is launched with permissions skipped, Design Version 0.1.0 | — |
 | `polish.md` | — | — |
 
-### `design/specs/2026-11-23-list-dispatch/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Workshop Pipeline's Waiting, Ready and Work stages (list_dispatch.py), Design Version 0.1.0 | — |
-| `polish.md` | polish: the Workshop Pipeline's Waiting, Ready and Work stages (list_dispatch.py) | — |
-
 ### `design/specs/2026-11-23-list-shape/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the Workshop Pipeline's ticket split (list_shape.py), Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: the split of a ticket (list_shape.py), Design Version 0.2.0 | — |
 | `polish.md` | Polish: the List Pipeline's Shape stage (a record; nobody works it) | — |
-
-### `design/specs/2026-11-23-list-stage-view/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Workshop Pipeline's one stage function and its stage view, Design Version 0.1.0 | — |
-| `polish.md` | Polish of list_pipeline (a record; nobody fixes these lines) | — |
-
-### `design/specs/2026-11-23-live-kinds-exit-reader/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Stage 6 exit reads the three test kinds and the eight outcomes (live_kinds.py, hunt_open.py, shortfall.py), Design Version 0.2.0 | — |
-| `polish.md` | Polish: the kinds and outcomes at the Stage 6 exit (a record; nobody works it) | — |
 
 ### `design/specs/2026-11-23-loaded-receipt/`
 
@@ -7816,7 +7550,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the home of a list ticket (list_home.py, `rimflow home`), Design Version 0.1.0 | — |
 | `one_page.md` | The old tickets by home (2026-11-23, 9:45 PM PST) | — |
 
 ### `design/specs/2026-11-23-one-failure-classifier/`
@@ -7833,13 +7566,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Boundary for the landing and close command | — |
 
-### `design/specs/2026-11-23-one-live-run-per-mod/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: one live ledger run per mod, Design Version 0.1.0 | — |
-| `polish.md` | Polish: one live ledger run per mod | — |
-
 ### `design/specs/2026-11-23-one-test-call/`
 
 | doc | title | status |
@@ -7847,31 +7573,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: one test call across parent, fix, and planted faults (`redgreen.py`), Design Version 0.1.0 | — |
 | `polish.md` | Polish | — |
 
-### `design/specs/2026-11-23-owed-sources-retired/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Dispatcher files no owed item by itself, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-23-owner-one-view/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the owner's one view and the count of needs not filed anywhere, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside design/specs/2026-11-23-owner-one-view/boundary.md | — |
-
 ### `design/specs/2026-11-23-raid-tests-paused/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: raid tests are paused (raid_pause.py), Design Version 0.1.0 | — |
 | `polish.md` | Polish: raid tests paused | — |
-
-### `design/specs/2026-11-23-resume-voided-blind-judge/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a voided blind judge run is resumed, never read as a verdict, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-23-retire-census/`
 
@@ -7886,7 +7593,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a run's sign of life and its lease come from the running process, Design Version 0.2.3 | — |
+| `boundary.md` | BOUNDARY: a run's sign of life comes from the running process, Design Version 0.3.0 | — |
 | `polish.md` | Polish of run_alive (a record; nobody fixes these lines) | — |
 
 ### `design/specs/2026-11-23-scene-judge/`
@@ -7930,19 +7637,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the review stager's light, weather and chunk clear, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-23-stale-red-rerun-first/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a red decider whose red run is stale is rerun before a builder is spent, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-23-steve-two-games-lane/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the SteveDesktop lane drives Steve1 to Steve4 at once, Design Version 0.3.0 | — |
-| `polish.md` | Polish: the two-game lane of SteveDesktop | — |
-
 ### `design/specs/2026-11-23-stevedesktop-work-to-code/`
 
 | doc | title | status |
@@ -7978,30 +7672,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `scenes_GimmeSomeSlack.md` | GimmeSomeSlack 0.2.0: the live scenes sorted into kind A, B or C (proposal) | — |
 | `scenes_Pyrelands.md` | Pyrelands 0.1.0: the live scenes sorted into kind A, B or C (proposal) | — |
 
-### `design/specs/2026-11-23-tick-names-steve-games/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a visit's wait names SteveDesktop's two games, and its model driver may hold them, Design Version 0.2.0 | — |
-
-### `design/specs/2026-11-23-tick-page-own-unit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tick builds no page; the page has its own unit, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-23-ticket-trend-graph/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the graph of tickets by hour on MATURATION_NOW, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-23-visit-and-cycle-kits/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: live visit kit and blind cycle lane-2 kit (`visit_kit.py`, `cycle_kit.py`), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-23-wake-carries-result/`
 
 | doc | title | status |
@@ -8013,7 +7683,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: wake_words.py, the Conductor wake's reading of his words, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: wake_words.py, the Conductor wake's reading of his words, Design Version 0.2.0 | — |
 | `polish.md` | — | — |
 
 ### `design/specs/2026-11-23-weak-reader-trial/`
@@ -8044,23 +7714,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `polish.md` | Polish list: the account plan (a record; nobody works these lines) | — |
 | `replay.md` | Replay Tue Nov 10 12:00 AM PST to Tue Nov 24 2:00 PM PST | — |
 
-### `design/specs/2026-11-24-art-auto-judge/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the art judge's follow-ups (auto_judge.py) | — |
-
 ### `design/specs/2026-11-24-art-daemon-over-the-one-door/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the art daemon asks the one Codex door for each picture | — |
-
-### `design/specs/2026-11-24-ask-lane-after-host-facts/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary for asking the SteveDesktop lane after the host's facts | — |
 
 ### `design/specs/2026-11-24-bridge-order-waits/`
 
@@ -8090,19 +7748,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `gpt_moat_cause.md` | — | — |
 | `gpt_test_consolidation.md` | — | — |
 
-### `design/specs/2026-11-24-declaration-check/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the declaration check (`declaration_check.py`), Design Version 0.1.0 | — |
-| `polish.md` | Polish: the declaration check (no ticket; a record) | — |
-
-### `design/specs/2026-11-24-designer-mends-in-its-session/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Designer mends the coverage judge's gaps in the session that holds them, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-24-dispatcher-soon-timers/`
 
 | doc | title | status |
@@ -8113,15 +7758,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the filing gate (`filing_gate.py`) and its set-down judge (`set_down_judge.py`), Design Version 0.4.0 | — |
-| `judge_agreement.md` | The set-down judge on the 26 real set-downs: agreement with the Conductor's classes | — |
+| `boundary.md` | BOUNDARY: the filing gate (`filing_gate.py`), Design Version 1.0.0 | — |
 | `polish.md` | — | — |
-
-### `design/specs/2026-11-24-first-pass-calibration/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the calibration check of the art-eval first pass | — |
 
 ### `design/specs/2026-11-24-fleet-now-stevedesktop/`
 
@@ -8147,24 +7785,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `polish.md` | — | — |
 | `proposal.md` | The full mod list is not a step of each mod's road | — |
 
-### `design/specs/2026-11-24-game-deploy-own-unit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the deploy of a mod's game copy runs in its own unit, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-24-game-watch-tick/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: game watch tick | — |
 | `live_proof.md` | Live proof: the game watcher reads each state, and the tick stops a broken game | — |
-
-### `design/specs/2026-11-24-ingame-visit-owed/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: an in-game visit owed a driver | — |
 
 ### `design/specs/2026-11-24-jev-study/`
 
@@ -8178,18 +7804,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `design.md` | Explosive Knockback 0.2.0: the blast show (design study, 2026-11-24) | — |
-
-### `design/specs/2026-11-24-lane-job-follows-companion/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary for a lane job whose companion left origin/main | — |
-
-### `design/specs/2026-11-24-live-checks-in-builder-run/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: early live rows, and when a builder or fixer runs an in-game check (since 2026-12-03: only in the live pass of a landed plan) (maturation.py `brief_text`, `LIVE_IN_RUN_RULE`, `FIXER_LIVE_RULE`, `record_early_row`, `record_unrun`, `read_ingame_exit`, `ingame_to_run`, `unclassed_lines`; build_match.py `carried_rows`, `check_runs`, `early_rows`; maturation_autonomy.py `OFFLINE_CLOSE`, `STAGE6_ROAD`, `fixer_brief`), Design Version 0.2.0 | — |
 
 ### `design/specs/2026-11-24-live-gate-on-pipeline-host/`
 
@@ -8248,12 +7862,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `one_page.md` | The Pyrelands season walk: one page | — |
 
-### `design/specs/2026-11-24-quiet-scan/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the standing scan of quiet files (quiet_scan.py), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-24-record-readers/`
 
 | doc | title | status |
@@ -8267,20 +7875,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | run_host.py boundary: a detached list run on SteveDesktop | — |
 | `polish.md` | Polish beside design/specs/2026-11-24-run-on-steve/boundary.md | — |
-
-### `design/specs/2026-11-24-scene-size/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the scene size check (scene_size.py), Design Version 0.1.0 | — |
-| `polish.md` | polish: the scene size check | — |
-
-### `design/specs/2026-11-24-stage-six-checks-to-steve/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a Stage 6 check goes to a Steve game by its own script, Design Version 0.1.0 | — |
-| `polish.md` | — | — |
 
 ### `design/specs/2026-11-24-ste-briefs-trial/`
 
@@ -8318,20 +7912,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `clone3.md` | — | — |
 | `clone4.md` | — | — |
 
-### `design/specs/2026-11-24-wait-lane-job/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary for waiting on one testq lane job | — |
-| `polish.md` | Polish beside design/specs/2026-11-24-wait-lane-job/boundary.md | — |
-
-### `design/specs/2026-11-24-walk-owes-its-checks/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a mod does not stand at his walk with in-game checks owed (maturation.py walk_owed, unrun_owed; maturation_autonomy.py the act `autovisit`), Design Version 0.1.0 | — |
-| `polish.md` | Polish: a mod does not stand at his walk with in-game checks owed | — |
-
 ### `design/specs/2026-11-24-walk-pens/`
 
 | doc | title | status |
@@ -8348,11 +7928,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: work bundles (work_bundle.py and its hooks in the two pipelines), Design Version 0.1.0 | — |
 | `build_state.md` | Build state of the work-bundles build (the first bundle-shaped run) | — |
 | `design.md` | Work bundles: one worker takes all ready tickets of one system (draft for the owner, 2026-11-24) | — |
 | `large_bundles_check_2026-11-27.md` | Check of the large-bundles report, 2026-11-27 | — |
-| `polish.md` | POLISH: work bundles (one line each, no ticket; beside `boundary.md`) | — |
 
 ### `design/specs/2026-11-24-wrapup-game-debts/`
 
@@ -8373,12 +7951,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: the sweep of the account plan over burn regimes, Design Version 0.1.0 | — |
 | `polish.md` | Polish beside design/specs/2026-11-25-account-plan-sweep/boundary.md | — |
 | `regime_map.md` | Regime map of the account plan, 2026-11-25 | — |
-
-### `design/specs/2026-11-25-blind-readers-fix/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a blind reader fixes the fault it sees, and a new fresh reader validates the fix (maturation.py review_state; coverage_judge.py judge_fix), Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-25-card-reask-gate/`
 
@@ -8424,12 +7996,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: one fixer statement and one test-2 list, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-25-ledger-follows-version-bars/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: a mod ledger follows its Design Version's bars and its set-aside evidence | — |
-
 ### `design/specs/2026-11-25-park-item-given-to-mod/`
 
 | doc | title | status |
@@ -8449,32 +8015,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: ./publish returns a helper's polish line about its own changed file, Design Version 0.1.0 | — |
 | `polish.md` | Polish beside design/specs/2026-11-25-polish-door/boundary.md | — |
 
-### `design/specs/2026-11-25-road-back-holds-stage-exit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: a road back holds the stage it sends a mod to | — |
-| `polish.md` | Polish beside design/specs/2026-11-25-road-back-holds-stage-exit/boundary.md | — |
-
-### `design/specs/2026-11-25-run-peek/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the peek at what each live mod run spends its time on, and the pause at an hour on one check, Design Version 0.2.0 | — |
-| `polish.md` | Polish: run peek | — |
-
 ### `design/specs/2026-11-25-sleep-and-resume/`
 
 | doc | title | status |
 |---|---|---|
 | `findings.md` | When to resume a session, and when to start a fresh run | — |
-
-### `design/specs/2026-11-25-steve-idle-game-stop/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a SteveDesktop game that no job uses is stopped, Design Version 0.2.0 | — |
-| `polish.md` | Polish beside the idle-stop page | — |
 
 ### `design/specs/2026-11-25-stevedesktop-work-vetted/`
 
@@ -8495,10 +8040,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Temporary Work Bundle Monitor: the page of promises | — |
 | `calibration.md` | Sincerity judge: agreement with the Conductor on the 25 set-downs | — |
 | `planted_faults.md` | Planted faults: each turned its selftest case red (measured 2026-11-25) | — |
-| `polish.md` | Polish beside the work bundle monitor page | — |
 
 ### `design/specs/2026-11-25-test-pilot-vs-fable-rescue/`
 
@@ -8511,13 +8054,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `findings.md` | The fixer is you: where the rule texts let an agent defer, and where the principle should stand | — |
-
-### `design/specs/2026-11-25-tick-launches-road-back-hold/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the tick launches the holder bundle on a road-back hold | — |
-| `polish.md` | Polish | — |
 
 ### `design/specs/2026-11-25-treecheck-kept-tree/`
 
@@ -8543,12 +8079,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the calibration check of the code-review brief | — |
-
-### `design/specs/2026-11-26-conductor-stops/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the stops that only the Conductor ends (`src/RimMandrake/rimflow/conductor_stops.py`) | — |
 
 ### `design/specs/2026-11-26-defdump-db-tick/`
 
@@ -8603,24 +8133,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | Boundary: the fixing run files the fresh reader of its fix (`src/RimMandrake/rimflow/fresh_reader.py`) | — |
 | `polish.md` | Polish beside design/specs/2026-11-26-fresh-reader-ticket/boundary.md | — |
 
-### `design/specs/2026-11-26-lane-proofs-site/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a lane proofs job runs each clause's site before its proof, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-26-look-changed-labels/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a review save labels each cell changed since his last look (look_changed_labels.py), Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-26-look-notes-moved-pins/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the notes of his next look list every pinned pass that a fix moved, Design Version 0.1.0 | — |
-| `polish.md` | Polish: look notes of moved pins (page: boundary.md beside this file) | — |
 
 ### `design/specs/2026-11-26-modcheck-restart-onto-list/`
 
@@ -8664,14 +8181,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the Pre-Design Concepts store, its program and its line on MATURATION_NOW, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-26-preflight-stops-at-pickup/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Ticket pickup preflight compatibility | — |
-| `polish.md` | Polish beside the preflight page | — |
+| `boundary.md` | BOUNDARY: the Pre-Design Concepts store and its program, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-26-ruling-fast-path/`
 
@@ -8720,12 +8230,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `evidence.md` | Evidence: the census of offline simulations (2026-11-26) | — |
 | `one_page.md` | Offline simulations: what we have, and where one would pay (census, 2026-11-26) | — |
 
-### `design/specs/2026-11-26-six-part-definition-gate/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the door into the build reads the six-part bar, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-26-slow-actions/`
 
 | doc | title | status |
@@ -8750,18 +8254,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `conductor_decisions.md` | The Conductor's decisions on the three questions of the testless-tickets page | — |
 | `one_page.md` | Open tickets with no test: where each one stands, and the holes | — |
-
-### `design/specs/2026-11-26-testq-stop-ends-windows-tree/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a stopped or killed testq attempt leaves no Windows process of its own alive, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-26-tick-clone-sync/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tick keeps its own clone level, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-26-tree-crowns/`
 
@@ -8814,29 +8306,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `ops_rules.md` | Line schedules: what the sweep found, and the rules that follow | — |
 | `regime_map.md` | Regime map: the account plan's line schedules, swept 2026-11-27 | — |
 
-### `design/specs/2026-11-27-brief-new/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the standing parts of a helper brief, from one source (`src/RimMandrake/rimflow/brief_new.py`) | — |
-
 ### `design/specs/2026-11-27-canary-plant-only-cell/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the vanilla canary's choice of cell, Design Version 0.2.0 | — |
-
-### `design/specs/2026-11-27-cap-for/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the spend cap of a launch, read from its verb's measured cost (`src/RimMandrake/rimflow/cap_for.py`) | — |
-
-### `design/specs/2026-11-27-card-note/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: a note by card in one command (`src/RimMandrake/rimflow/card_note.py`) | — |
 
 ### `design/specs/2026-11-27-check-once/`
 
@@ -8851,12 +8325,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: a check tree names its owner and goes when its owner ends, Design Version 0.1.0 | — |
 | `polish.md` | Polish beside `design/specs/2026-11-27-check-tree-owner/boundary.md` | — |
 
-### `design/specs/2026-11-27-codex-lane/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | The Codex lane: test-proven list tickets go to Codex whenever Codex has room | — |
-
 ### `design/specs/2026-11-27-comparison-strictness/`
 
 | doc | title | status |
@@ -8869,13 +8337,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Deploy listing: boundary page | — |
 | `polish.md` | Polish beside design/specs/2026-11-27-deploy-listing/boundary.md | — |
-
-### `design/specs/2026-11-27-fault-monitor-survives-a-failed-write/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: one failed write does not kill the SteveDesktop fault monitor's unit, Design Version 0.1.0 | — |
-| `polish.md` | Polish: the fault monitor's failed writes | — |
 
 ### `design/specs/2026-11-27-fluid-thin-sheets/`
 
@@ -8894,12 +8355,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `design.md` | Explosive Knockback, next version: the whoosh of a blast bigger than one cell (design, 2026-11-27) | — |
-
-### `design/specs/2026-11-27-lane-bundle-sweep/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the sweep of the ticket lane and the work bundles, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-27-lane-rows-waiting-for-conductor/`
 
@@ -8920,18 +8375,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the list a launch loads, against modset_builder's last write, Design Version 0.1.0 | — |
 | `polish.md` | Polish beside design/specs/2026-11-27-list-drift-at-launch/boundary.md | — |
-
-### `design/specs/2026-11-27-lock-commit-is-landed/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the lock commit of a Design Version is a commit that every clone can read | — |
-
-### `design/specs/2026-11-27-maturation-convergence-asks/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation_convergence.py's Needs Conductor asks, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-27-now/`
 
@@ -8958,12 +8401,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: an apply run of the scratch reap waits out a dry run that holds its lock, Design Version 0.1.0 | — |
 | `polish.md` | Polish beside design/specs/2026-11-27-reap-apply-waits-out-dry-run/boundary.md | — |
 
-### `design/specs/2026-11-27-red-seen-plant-record/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a planted fault never outlives the red-seen that planted it (plant_record.py, red_seen, certify, publish), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-27-restart-alarm-reads-progress/`
 
 | doc | title | status |
@@ -8977,23 +8414,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the return step of a detached run names a publish by what it did, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-27-road-back-holds-own-work/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a mod's road back holds only the mod's own work, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-27-role-launch-prompt-by-file/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a role run's prompt rides the unit's stdin, never the systemd-run argv, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-27-ruling-search/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: `ruling_search` finds the lines that may say the opposite of a new ruling (`src/RimMandrake/rimflow/ruling_search.py`) | — |
 
 ### `design/specs/2026-11-27-scheduled-infrastructure/`
 
@@ -9001,24 +8426,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `one_page.md` | Scheduled infrastructure: one row per piece (2026-11-27) | — |
 
-### `design/specs/2026-11-27-steve-lane-sweep/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the sweep of the SteveDesktop test lane, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside design/specs/2026-11-27-steve-lane-sweep/boundary.md | — |
-
 ### `design/specs/2026-11-27-tar-smoke-gas-on-wind/`
 
 | doc | title | status |
 |---|---|---|
 | `design.md` | Tar smoke and gas on the wind (FlowWorks 0.2.0 design) | — |
-
-### `design/specs/2026-11-27-tick-sweep/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the sweep of the Maturation Pipeline tick, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-27-timer-clone-packing/`
 
@@ -9031,13 +8443,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the vitals proof's exit and its proof JSON | — |
-
-### `design/specs/2026-11-28-fast-add-lane/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the fast add lane, Design Version 0.1.0 | — |
-| `polish.md` | Polish: the fast add lane | — |
 
 ### `design/specs/2026-11-28-joint-walk/`
 
@@ -9085,20 +8490,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Detached run records: a read makes no folder, boundary page | — |
 
-### `design/specs/2026-11-28-red-dispatch-rerun-and-live-build/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a nightly red reruns before its fixer, and waits for a live run of its own mod (red_dispatch.py), Design Version 0.1.0 | — |
-| `polish.md` | Polish beside the red_dispatch rerun and live-build page | — |
-
-### `design/specs/2026-11-28-refused-start-leaves-no-stage-entry/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a Designer stage run around its launch, Design Version 0.1.0 | — |
-| `polish.md` | Polish: refused start leaves no stage entry | — |
-
 ### `design/specs/2026-11-28-scale-panel-style-defs/`
 
 | doc | title | status |
@@ -9113,12 +8504,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | Installed-mod scan: boundary page | — |
 | `polish.md` | Polish: scan-shares-folders | — |
 
-### `design/specs/2026-11-28-seal-steward-section/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: maturation.py's sealed "Steward's decisions" stay out of a blind judge's brief file | — |
-
 ### `design/specs/2026-11-28-serve-off-helper-clones/`
 
 | doc | title | status |
@@ -9131,76 +8516,17 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the hook refuses a review-sheet server started outside serve_gated.py, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-28-visit-first/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the visit goes first (visit_first.py), Design Version 0.1.0 | — |
-| `polish.md` | Polish: visit first (and other lines on maturation_autonomy.py from its fresh read of 2026-11-28) | — |
-
-### `design/specs/2026-11-28-visit-share-free-game/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A free game takes a share of an open visit's undecided checks | — |
-| `polish.md` | Polish: design/specs/2026-11-28-visit-share-free-game | — |
-
-### `design/specs/2026-11-28-vv-red-is-no-failed-unit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the vv matrix clock's exit code and its red alarm, Design Version 0.1.0 | — |
-| `polish.md` | polish beside the vv matrix clock's page | — |
-
 ### `design/specs/2026-11-29-art-sheet-sibling-keeps/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a review sheet row's sibling context, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-29-ceiling-raise-free-game/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a spent ceiling with a free game is raised to the Conductor, Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-29-check-rows-carry-time/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: each in-game check row carries the time it was written (maturation.py `record_visit_row`, the `visit-row` command, `ingame_brief_text`, `share_lines`, `record_early_row`; testq/visit_rows.py `write`), Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-29-conductor-waits-taken-by-run/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: a dated wait that names the Conductor is taken by a run | — |
-| `polish.md` | Polish beside the page `boundary.md` (a dated wait that names the Conductor is taken by a run) | — |
-
-### `design/specs/2026-11-29-deploy-small-list-mods/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a visit deploys every repo mod of the mod's small list, and a row records the build of each, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside design/specs/2026-11-29-deploy-small-list-mods/boundary.md | — |
-
-### `design/specs/2026-11-29-dispatch-game-item-prose/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A game-up item that the Dispatch step files carries its prose | — |
-
 ### `design/specs/2026-11-29-dispatcher-grill/`
 
 | doc | title | status |
 |---|---|---|
 | `one_page.md` | The Dispatcher and the two pipeline ticks, 7 days: what was lost, what waited, what was fixed | — |
-
-### `design/specs/2026-11-29-exit-reasons-shown-whole/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: an exit's reasons, shown with what they leave out, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-11-29-flowworks-works-footprints/`
 
@@ -9220,12 +8546,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: a helper's notice defers a hard-limit restart, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-29-his-word-passes-build-match/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: his word passes the build match (`maturation.py evaluate`, clauses `build_match` and `walk_checks_stand`), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-29-ignition-exploration/`
 
 | doc | title | status |
@@ -9234,13 +8554,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `ignition_gpt_critique.md` | — | — |
 | `ignition_gpt_narrow_2026-11-30.md` | Ignition: the GPT critique of the narrowed plan (2026-11-30) | — |
 | `ignition_gpt_pass.md` | Ignition: the GPT pass, word for word | — |
-
-### `design/specs/2026-11-29-level-idle-designer-clone/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the orphan sweep reads a role clone that holds what landed from other clones, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside the page `boundary.md` (level an idle role clone) | — |
 
 ### `design/specs/2026-11-29-machine-load-watch/`
 
@@ -9290,9 +8603,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a stage ceiling release stays a reading of the spend while its live runs spend, Design Version 0.1.0 | — |
 | `next_version.md` | Next version beside design/specs/2026-11-29-release-live-run/boundary.md | — |
-| `polish.md` | Polish beside design/specs/2026-11-29-release-live-run/boundary.md | — |
 
 ### `design/specs/2026-11-29-remote-run-spend/`
 
@@ -9300,13 +8611,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Remote run spend: a run on another host keeps the host's measurement, boundary page | — |
 | `polish.md` | Polish: remote run spend | — |
-
-### `design/specs/2026-11-29-restricted-now-section/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the "Restricted now" section of MATURATION_NOW, Design Version 0.1.0 | — |
-| `polish.md` | polish: the "Restricted now" section of MATURATION_NOW | — |
 
 ### `design/specs/2026-11-29-reviewer-not-maker/`
 
@@ -9320,13 +8624,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `census.md` | Smoke as a visible entity: every place the game engages smoke, and where smoke should live | — |
-
-### `design/specs/2026-11-29-stage-host/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Stage host: a Maturation run that needs no game starts on SteveDesktop while Archmagi is at its load line, boundary page | — |
-| `polish.md` | Polish: stage-host | — |
 
 ### `design/specs/2026-11-29-stuck-work-hunt/`
 
@@ -9346,12 +8643,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: a check at the door that reads the live machine is red at its first run | — |
 
-### `design/specs/2026-11-30-early-look/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the opportunistic early look on a version heavy in visuals or UI, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-30-file-carries-its-order/`
 
 | doc | title | status |
@@ -9359,42 +8650,17 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | A ticket is filed with its order: `rimflow file --blocked-on`, `--wait-until`, `--independent`, `file-set` | — |
 | `polish.md` | polish: design/specs/2026-11-30-file-carries-its-order | — |
 
-### `design/specs/2026-11-30-judge-calibration-folder/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the judge calibration registry, one file per family, free rows generated where read | — |
-
 ### `design/specs/2026-11-30-old-rulings-census/`
 
 | doc | title | status |
 |---|---|---|
 | `one_page.md` | Census of older owner rulings | — |
 
-### `design/specs/2026-11-30-one-blind-round-new-tests/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: one blind round per mod version, new tests only, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-30-one-start-check/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | One check decides if work may start on a ticket | — |
-
-### `design/specs/2026-11-30-outside-review-lander/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the outside reviewer's branches land by a program | — |
-| `polish.md` | Polish: outside review lander | — |
-
-### `design/specs/2026-11-30-overmeasure/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A program finds a run or a brief that measures more than its change touches | — |
 
 ### `design/specs/2026-11-30-relentless-names-gone/`
 
@@ -9433,12 +8699,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: SteveDesktop's hourly pool room reading, Design Version 0.1.0 | — |
 
-### `design/specs/2026-11-30-testq-filler/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the test queue's idle filler, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-11-30-wrapup-seat-window-claims/`
 
 | doc | title | status |
@@ -9451,24 +8711,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `one_page.md` | One mod version through the Maturation Pipeline | — |
 
-### `design/specs/2026-12-01-close-repaired-in-run/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: Same-run repair of a refused close (`list_dispatch.py`, `list_effect.py`), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-01-conductor-jobs/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Conductor jobs | — |
 | `polish.md` | — | — |
-
-### `design/specs/2026-12-01-dead-ticket-drop/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Dead Ticket Drop Boundary | — |
 
 ### `design/specs/2026-12-01-door-form/`
 
@@ -9553,12 +8801,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `one_page.md` | How broad are the in-game reruns? | — |
 | `polish.md` | — | — |
 
-### `design/specs/2026-12-01-mod-level-badges/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: mod level badges on MATURATION_NOW, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-01-old-rulings-contradictions/`
 
 | doc | title | status |
@@ -9578,7 +8820,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Pass and walk boundary | — |
 | `brief.md` | Pass and walk | — |
 | `slack-0.3.0-program.md` | GimmeSomeSlack 0.3.0 walk brief | — |
 | `slack-0.3.0-reader.md` | — | — |
@@ -9609,13 +8850,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a reap pass reads its archive root once, and its cgroup keeps a memory line, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-01-router-simulator/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Work Router simulation | — |
-| `polish.md` | Polish beside boundary.md (no promise broken; not part of passing) | — |
 
 ### `design/specs/2026-12-01-rule-prose-tests/`
 
@@ -9664,11 +8898,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `02a-gpt-blind.md` | — | — |
 | `02a-prompt.md` | The problem, as sent to the outside reviewer before any design of ours (blind step) | — |
 | `blind_review.md` | Blind review: "stages are report cards", Design Version 0.1.0 | — |
-| `boundary.md` | BOUNDARY: a stage is a report card, one builder run completes the cards, judges are started beside it, Design Version 0.1.0 | — |
 | `design.md` | One run, report cards, and judges beside it: the improved Maturation Pipeline as one design | — |
 | `merge_2026-12-01.md` | Merge of the owner answers, 2026-12-01 | — |
 | `one_page.md` | One page: one run, report cards, and judges beside it | — |
-| `polish.md` | Polish beside boundary.md (no promise broken; not part of passing) | — |
 | `review_brief.md` | Brief for the blind reviewer of this design | — |
 | `reviews.md` | What the reviewers said, and what was done with each point | — |
 | `status.md` | Status of this design run (deep-design-3x2, as far as one run can do it) | — |
@@ -9677,10 +8909,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Tweak boundary | — |
 | `design.md` | Tweak process | — |
 | `one_page.md` | Tweak | — |
-| `polish.md` | Tweak polish | — |
 | `publish_door.md` | Publish door examination for Tweak | — |
 
 ### `design/specs/2026-12-01-waiting-tickets/`
@@ -9693,22 +8923,18 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Whole-job routing | — |
 | `brief.md` | Send a whole item to a machine with room | — |
 
 ### `design/specs/2026-12-01-work-desktop-gemini-worker/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Work Desktop Gemini Worker — Boundary | — |
 | `plan.md` | The Gemini worker on the Work Desktop: plan | — |
-| `polish.md` | Polish: Work Desktop Gemini Worker | — |
 
 ### `design/specs/2026-12-01-work-router/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Work router slice 1 | — |
 | `design.md` | Work router design | — |
 | `fable_reading.md` | Fable 5.2 reading of the work router design (third reader) | — |
 | `gemini_reading.md` | Gemini reading of the Work Router design | — |
@@ -9716,31 +8942,15 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `invariants.md` | Router invariants | — |
 | `one_page.md` | The work router | — |
 | `page_now_example.md` | Work router · Tue Dec 01 11:29 PST | — |
-| `polish.md` | — | — |
 | `questions_for_readers.md` | Questions for Gemini and Fable 5.2 | — |
 | `tripped_us.md` | What tripped the Router and its predecessors | — |
 | `trust_report.md` | Work router trust report | — |
-
-### `design/specs/2026-12-01-work-router-codex-host/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Codex on SteveDesktop | — |
-
-### `design/specs/2026-12-01-work-router-gemini/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Gemini and Claude work on Archmagi (`agy` lane) | — |
-| `polish.md` | — | — |
 
 ### `design/specs/2026-12-01-workshop-intake/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Workshop ticket intake boundary | — |
 | `one_page.md` | Workshop ticket intake in the work run | — |
-| `polish.md` | Polish | — |
 
 ### `design/specs/2026-12-02-brittle-tools-cleanup/`
 
@@ -9752,7 +8962,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Kind bundles in the Workshop Pipeline | — |
 | `evaluation.md` | How to bundle art tickets and Tweaks: an evaluation from the history of runs | — |
 
 ### `design/specs/2026-12-02-deploy-slim-clone/`
@@ -9761,18 +8970,10 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Deploy from a slim clone: boundary page | — |
 
-### `design/specs/2026-12-02-look-judge-calibration/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the calibration of the `blind_round`, `live_game`, `code_fix` and `repaired_check` look judges | — |
-| `polish.md` | Later list: polish for the look-judge calibration | — |
-
 ### `design/specs/2026-12-02-noon-holds-off/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the one-mod rule (his ruling of 9:28 AM PST 2026-12-02) | — |
 | `runbook.md` | Noon runbook: all holds off, only Ignition advances (his ruling of 9:28 AM PST 2026-12-02) | — |
 
 ### `design/specs/2026-12-02-publish-wait-measured/`
@@ -9786,12 +8987,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a repack of a clone's object store does not make the clone young, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-02-red-supporting-test-routed/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a red offline test that decides no bar gets one owner, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-02-stevedesktop-scratch-reap/`
 
@@ -9819,35 +9014,17 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `measurement.md` | What makes the Windows file bridge (dllhost.exe, Plan9FileSystem) burn a core on Archmagi | — |
 
-### `design/specs/2026-12-02-work-router-withdraw/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Whole-job send to a host that cannot take it, and withdraw | — |
-
 ### `design/specs/2026-12-03-art-eval-kept-facings/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: art_eval's kept facings of a view-only redraw | — |
 
-### `design/specs/2026-12-03-codex-order-waits-moves/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Repair Codex orders with an unfinished check | — |
-
 ### `design/specs/2026-12-03-control-copy-by-git/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the control store's copy in git and its reader, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-03-designer-old-rulings-feed/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: designer_stage.py lists his old BARE rulings on a mod's subject in the Designer's packet, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-03-easy-spot-stop-delivery/`
 
@@ -9874,18 +9051,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | The census of pipeline files that the outside reviewer has not read — Boundary | — |
-
-### `design/specs/2026-12-03-live-plan-before-live-card/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a live card opens only after the build card, the offline card and a landed live plan (live_plan.py; report_cards.py `live_card_gate`, `live_gate`, `live-gate`; maturation.py `live-row`; maturation_autonomy.py the move into in-game acceptance), Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-03-mod-built-check/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a mod is built before its Offline build card completes, before a blind or live look, and before a live run (mod_built.py; report_cards.py `reread_met`, `read_states`, `live_gate`; maturation.py the Stage 3 exit clause `mod_built`; judge_beside.py `look`), Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-03-one-def-list-after-cherry-picker/`
 
@@ -9975,18 +9140,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | Scene run identity | — |
 | `polish.md` | Polish | — |
 
-### `design/specs/2026-12-03-sealed-dispatch-test-repairs/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Sealed dispatch test repairs | — |
-
-### `design/specs/2026-12-03-spend-line-at-lock/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a version's stage spend lines are set at its lock from measurement, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-03-swap-sheet-on-any-machine/`
 
 | doc | title | status |
@@ -10005,12 +9158,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a clone's commit on GitHub's main is landed while the mirror lags, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-04-codex-host-outcome-hold/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Hold an outcome close during a Codex host job | — |
 
 ### `design/specs/2026-12-04-conductor-context/`
 
@@ -10092,7 +9239,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Boundary: pipeline stops per mod version, and the Conductor's measures by date range | — |
 | `ignition_0_1_0.md` | Ignition 0.1.0: pipeline stops from its lock to 2026-12-04 | — |
 
 ### `design/specs/2026-12-04-publish-testing-review/`
@@ -10113,12 +9259,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Boundary: the class of each ended run, written silently beside today's delivery | — |
 
-### `design/specs/2026-12-04-runner-unreadable-fallbacks/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Selftest headers and unreadable fallback review | — |
-
 ### `design/specs/2026-12-04-test-time-budgets/`
 
 | doc | title | status |
@@ -10131,7 +9271,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: tests name their part (`tests_name_their_part.py`), Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: tests name their part (`tests_name_their_part.py`), Design Version 0.2.0 | — |
 | `census.md` | Census: test declarations that name a whole unit (2026-12-04) | — |
 | `polish.md` | Polish: tests name their part | — |
 
@@ -10140,26 +9280,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a detached run that an account switch kills is carried on at once, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-05-art-walk-look-calibration/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the calibration of the `art` and `walk_brief` look judges | — |
-| `polish.md` | Later list: polish for the art and walk_brief look-judge calibration | — |
-
-### `design/specs/2026-12-05-batch-fix-before-counted-pass/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: one batch-fix run takes the whole open set before an in-game counted pass | — |
-| `polish.md` | Polish: batch-fix-before-counted-pass | — |
-
-### `design/specs/2026-12-05-build-id-reads-once/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | build_id reads a file again only when its stat stamp moved | — |
 
 ### `design/specs/2026-12-05-conductor-crisis-replay/`
 
@@ -10176,12 +9296,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary_card_away.md` | Boundary: the card held back while he is away, Design Version 0.1.0 | — |
 | `boundary_first_line.md` | Boundary: the first line before the first tool call, Design Version 0.1.1 | — |
 | `boundary_quiet_replay.md` | Boundary: the replay of Conductor transcripts through the real restart decision, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-05-coverage-calibration/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Coverage calibration | — |
 
 ### `design/specs/2026-12-05-direct-launch/`
 
@@ -10207,12 +9321,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | The record of a direct commit, and the count of direct work | — |
 
-### `design/specs/2026-12-05-game-side-mutation-census/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the game-side mutation census on the Offline build card (mutation_census.py; report_cards.py `show`), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-05-game-ticket-filter/`
 
 | doc | title | status |
@@ -10224,12 +9332,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `predictions.md` | Graffiti 0.1.0: an adversary predicts how its pipeline run can fail | — |
-
-### `design/specs/2026-12-05-idle-assets-wake/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the idle assets check wakes the Conductor window, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-05-ignition-handoffs/`
 
@@ -10255,30 +9357,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: a picture, page or folder opened for the owner comes to the front, Design Version 0.1.0 | — |
 
-### `design/specs/2026-12-05-outside-reviewer-keeper/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: the Archmagi outside reviewer keeper | — |
-
 ### `design/specs/2026-12-05-owed-facing-redraw/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the redraw of refused owed facings | — |
-
-### `design/specs/2026-12-05-preflight-one-program/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the preflight, one program for every mod (`preflight.py`), Design Version 0.1.0 | — |
-| `polish.md` | Polish: preflight.py (`2026-12-05-preflight-one-program`) | — |
-
-### `design/specs/2026-12-05-read-cache-slow-drive-only/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | The maturation read cache keeps only slow-drive files | — |
 
 ### `design/specs/2026-12-05-vanilla-art-reader/`
 
@@ -10292,13 +9375,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `measurement.md` | Archmagi Load Measurement and Largest Cause (2026-12-06) | — |
 
-### `design/specs/2026-12-06-certificate-stamps-production/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A certificate stamp covers the production code a test runs | — |
-| `polish.md` | POLISH: the certificate's stamps (`judge_certificate.py` test_paths and build_id, beside `boundary.md`) | — |
-
 ### `design/specs/2026-12-06-close-handoff/`
 
 | doc | title | status |
@@ -10310,12 +9386,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Boundary for close-refused hand-off dispatch | — |
-
-### `design/specs/2026-12-06-cut-fetch-kills-its-group/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a fetch that the beat cuts leaves nothing running, and a clone too far behind catches up outside the beat, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-06-flier-body-equality/`
 
@@ -10329,12 +9399,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: a timer's run in flight is alive (`live_line.check`), Design Version 0.3.0 | — |
 | `polish.md` | Polish: `live_line.check` run-in-flight and on-demand runs | — |
-
-### `design/specs/2026-12-06-mod-build-provider/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: Stage 3 offline build provider (`mod_pipeline.build_provider`), Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-06-pipeline-integration/`
 
@@ -10364,19 +9428,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Boundary for job-end and outcome-check hand-offs | — |
 
-### `design/specs/2026-12-06-preflight-own-unit/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tick runs the preflight of a newly opened version in its own unit, Design Version 0.1.0 | — |
-| `polish.md` | Polish: preflight own unit | — |
-
-### `design/specs/2026-12-06-ticket-runs-bundle/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a road back counts a live work bundle that holds its item as a live run, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-07-any-provider/`
 
 | doc | title | status |
@@ -10396,25 +9447,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Boundary: tagged code-review records commit without helper collisions, Design Version 0.1.0 | — |
 
-### `design/specs/2026-12-07-filing-shape-handoff/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary for filing a ticket that needs Shape | — |
-
-### `design/specs/2026-12-07-keep-judge-authority/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a judge keeps the authority its last calibration earned; a file edit near it does not switch it off | — |
-| `polish.md` | Later list: polish for judge authority and narrowed calibration briefs | — |
-
-### `design/specs/2026-12-07-later-stage-exit-deferral/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: later-stage deferral at the blind and in-game exits (maturation.py read_exit, read_ingame_exit, ingame_debts, briefs), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-07-limits-ten-times/`
 
 | doc | title | status |
@@ -10426,7 +9458,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `all_checks_reading_2026-12-07.md` | Every pipeline check on main: the reading of 2026-12-07 and what repaired each red | — |
-| `boundary.md` | One decider, step 1: the ticket lanes launch what the router chose | — |
 | `climb_boundary.md` | BOUNDARY: a job whose run ended with a failure signature of the work climbs one step, for a run of any provider, Design Version 0.1.0 | — |
 | `closed_dependency_boundary.md` | BOUNDARY: clear blocks on finished tickets and show waits with no end event | — |
 | `codex_review.md` | — | — |
@@ -10437,7 +9468,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `job_result_boundary.md` | Job result template check and non-refusing end-step read | — |
 | `mod_live_count_boundary.md` | BOUNDARY: the account manager sets the Maturation Pipeline's live-run count | — |
 | `parameters.md` | Pipeline behaviour parameters: values, files, evidence and confidence | — |
-| `polish.md` | Polish: one decider | — |
 | `records_stand_alone_boundary.md` | Pipeline component records stand alone | — |
 | `reserve_work_boundary.md` | BOUNDARY: useful reserve work before an allowance reset | — |
 | `result_template.md` | The result template: what every job of this plan writes at its end | — |
@@ -10461,31 +9491,17 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the camera on each automated test site | — |
 
-### `design/specs/2026-12-07-tick-steward-provider/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: Maturation tick steward, route-back, form-repair and fix provider (`mod_pipeline.steward_provider`), Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-07-work-desktop-door/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | The Work Desktop door — Boundary | — |
 
-### `design/specs/2026-12-08-restamp-parked-mod-certificates/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Parked advancing mods restamp stale certificates and replay applicable red proofs without tokens | — |
-
 ### `design/specs/2026-12-08-steering-numbers/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: steering numbers have one home, Design Version 0.1.0 | — |
 | `inventory.md` | Steering-number inventory | — |
-| `polish.md` | polish: steering numbers have one home | — |
 
 ### `design/specs/2026-12-09-complete-input-key-reuse/`
 
@@ -10574,42 +9590,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Building subjects on art sheets | — |
 
-### `design/specs/2026-12-10-bundle-route-holds/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a work bundle never takes a ticket that a routed whole job holds on Archmagi | — |
-
-### `design/specs/2026-12-10-cert-rerun-at-tick-code/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | The zero-token certificate rerun stamps at the code the tick runs | — |
-
-### `design/specs/2026-12-10-conductor-asserts-passed-checks/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | conductor_assert.py boundary: the Conductor asserts that a check which passed passes again | — |
-
 ### `design/specs/2026-12-10-delta-rerun-cause/`
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Visit reruns and an unreadable walk | — |
 | `findings.md` | Visit reruns after one fix | — |
-
-### `design/specs/2026-12-10-designer-loop-brakes/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Designer loop's brakes count only evidence of the loop they guard, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-10-exam-repair-repins-stage-three/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a stage 4 exam repair re-pins the accepted stage 3 result, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-10-kind-bundle-readings/`
 
@@ -10632,18 +9617,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | Quiet ranges and scene rehearsals, version 0.1.0 | — |
 | `polish.md` | Polish: quiet-range | — |
 
-### `design/specs/2026-12-10-to-his-eye/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | TO HIS EYE | — |
-
-### `design/specs/2026-12-10-visit-fix-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Visit fix reads beside the visit | — |
-
 ### `design/specs/2026-12-10-walk-order/`
 
 | doc | title | status |
@@ -10654,9 +9627,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Waiting starts ranked by what each holds up | — |
 | `design.md` | Who starts next: a waiting start is ranked by what it holds up | — |
-| `polish.md` | Later list: polish for waiting starts ranked by what each holds up | — |
 | `replay.md` | Recorded replay and switch-on evidence | — |
 
 ### `design/specs/2026-12-11-clockgate-chunk-advance/`
@@ -10664,13 +9635,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the clock gate, the one owner of how much game time a live test spends, and the chunk advance through jawa/safe_advance (clockgate.py), Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-11-dispatch-tick-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: What the Dispatch tick reads, and reads once (`tick_reads.py`, the tick's shared reads), Design Version 0.1.0 | — |
-| `polish.md` | Polish: dispatch-tick-reads | — |
 
 ### `design/specs/2026-12-11-leaningscrub-log-reader/`
 
@@ -10721,13 +9685,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: shared reading helper for alarm monitors, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-11-stage-act-lands-on-its-base/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Boundary: a tick act lands a stage move only on the record it read | — |
-| `polish.md` | Polish beside design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md | — |
 
 ### `design/specs/2026-12-11-stevedesktop-two-disks/`
 
@@ -11131,24 +10088,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | Canonical copied build metadata | — |
 
-### `design/specs/2026-12-12-card-external-reads/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A card cannot carry an external read through a Git delta | — |
-
-### `design/specs/2026-12-12-composed-live-identity/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A composed mod has one complete live identity | — |
-
-### `design/specs/2026-12-12-entry-media-scope/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: media reads follow a proven offline Python entry | — |
-
 ### `design/specs/2026-12-12-fauna-current-owned-targets/`
 
 | doc | title | status |
@@ -11162,23 +10101,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | Original saved grounded Ripple instrument | — |
 | `targeting.md` | Player targetability of actual psychological Ripple concealment | — |
 
-### `design/specs/2026-12-12-judge-provider-route/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A judge uses its routed provider | — |
-
 ### `design/specs/2026-12-12-ledger-current-state/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: One kept current state of the ledger for every reader on a machine (`ledger_index.current`), Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-12-live-look-input-reuse/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A sealed live look stands for what it looked at | — |
 
 ### `design/specs/2026-12-12-machine-closed/`
 
@@ -11193,19 +10120,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `readings.md` | Readings: the commands and the raw values behind the disk layout study (2026-12-12) | — |
 | `steve_desktop_new_configuration_note.md` | SteveDesktop's disks since 2026-12-13: the simple note | — |
 | `study.md` | Study: where the work lives on SteveDesktop's two disks, and why the answer flipped four times | — |
-
-### `design/specs/2026-12-12-mod-blind-provider/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: Maturation blind cycle provider (`mod_pipeline.blind_provider`), Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-12-mod-in-game-provider/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: Maturation in-game visit provider and unified launch-kind provider routing (`mod_pipeline.in_game_provider`, `router.launch_providers`), Design Version 0.1.0 | — |
-| `polish.md` | Polish — `design/specs/2026-12-12-mod-in-game-provider/boundary.md` | — |
 
 ### `design/specs/2026-12-12-native-hatcher-progress/`
 
@@ -11230,19 +10144,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Owner-close tests use their own Git context | — |
-
-### `design/specs/2026-12-12-paused-alarm-line/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the MATURATION_PAUSED alarm line, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-12-phase-observation-look/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a phase observation cannot accept a locked bar | — |
-| `polish.md` | Polish beside design/specs/2026-12-12-phase-observation-look/boundary.md | — |
 
 ### `design/specs/2026-12-12-production-persistence/`
 
@@ -11274,19 +10175,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Saved quiet ranges with explicit map slots | — |
-
-### `design/specs/2026-12-12-range-check-acceptance/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Saved range proof for one recorded check | — |
-| `polish.md` | Polish | — |
-
-### `design/specs/2026-12-12-range-fixture-visits/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Visit an intact original fixture after an unread observation | — |
 
 ### `design/specs/2026-12-12-range-source-preparation/`
 
@@ -11392,44 +10280,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: a mount root's lost+found does not globally hold the scratch reaper, Design Version 0.1.0 | — |
 
-### `design/specs/2026-12-13-stage-six-pauses-records-decide/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a Stage 6 pause that the records decide does not wait for the Conductor, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-13-steve-worker-wsl-interop/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: SteveDesktop worker and SSH shell resolve a live WSL interop socket, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-13-tick-carries-stopped-visit-on/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the tick carries a stopped visit on, and the carry-on takes the stopped run's work, Design Version 0.1.0 | — |
-| `polish.md` | Polish beside `design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md` | — |
-
-### `design/specs/2026-12-13-walk-brief-card-needs-the-look/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: the Walk brief card stages the walk and needs a fresh judge's look READY before his walk | — |
-
-### `design/specs/2026-12-13-walk-needs-a-judged-look/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: no walk reaches the user before a fresh judge has looked at close captures of every station | — |
-| `polish.md` | Polish: walk needs a judged look | — |
-
-### `design/specs/2026-12-14-a-judge-no-needs-grounds/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a judge's NO stands only on the bar's words or on a fault a player would mind | — |
-
 ### `design/specs/2026-12-14-bridge-split-record/`
 
 | doc | title | status |
@@ -11450,18 +10300,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `brief.md` | Brief: the user's words are captured by a program the moment he sends them, and stay open until the work is done | — |
 | `polish.md` | polish: his words stay open | — |
 
-### `design/specs/2026-12-14-judge-loop-preflight/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A judge loop checks the loaded build and its prompt size before it starts, and repairs a malformed verdict | — |
-
-### `design/specs/2026-12-14-judge-malformed-alert/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | A judge whose verdict is malformed twice alerts the Conductor at once and is not asked again | — |
-
 ### `design/specs/2026-12-14-keeper-check/`
 
 | doc | title | status |
@@ -11480,12 +10318,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a fixed wait or a long clock advance in live test code names what it is for, Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-14-owner-row/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | The user's verdict on a check is recorded by one command | — |
 
 ### `design/specs/2026-12-14-queued-game-wait/`
 
@@ -11525,12 +10357,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: one picture grid for art picks | — |
 
-### `design/specs/2026-12-15-blind-check-pass/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | One planted-fault pass per check, then validation of the original repair | — |
-
 ### `design/specs/2026-12-15-dispatch-sync-cost/`
 
 | doc | title | status |
@@ -11548,18 +10374,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Hand launch queue: a hand launch refused for machine load or full slots waits, and the dispatcher starts it | — |
-
-### `design/specs/2026-12-15-judge-investigation/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Judges investigate the standing live scene | — |
-
-### `design/specs/2026-12-15-provider-scoped-stops/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | Provider-scoped control stops | — |
 
 ### `design/specs/2026-12-15-scene-telemetry/`
 
@@ -11593,36 +10407,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `analysis.md` | Can the tip check verify a range in pieces? | — |
 
-### `design/specs/2026-12-16-coverage-waste/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: shared coverage input readings | — |
-
-### `design/specs/2026-12-16-judge-held-game/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a judge look on a game held for the user's walk | — |
-
-### `design/specs/2026-12-16-modledger-static-metadata/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: static mod-ledger metadata does not reread operational controls | — |
-
 ### `design/specs/2026-12-16-old-companion-claim-guard/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a game with an old JawaBench companion refuses a claim, Design Version 0.1.0 | — |
 | `polish.md` | Polish: old companion claim guard (a record; nobody works it) | — |
-
-### `design/specs/2026-12-16-refusal-store-reading/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: refusal record appends share one line count | — |
 
 ### `design/specs/2026-12-16-scene-paused-reading/`
 
@@ -11668,12 +10458,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `boundary.md` | BOUNDARY: the root disk's two-days line has one decider, set from the measured falls, Design Version 0.1.0 | — |
 | `polish.md` | Polish: root disk two-days line (a record; nobody works it) | — |
 
-### `design/specs/2026-12-17-run-cache-leak-sweep/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: a selftest runner removes the run caches that killed runs left, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-18-public-monitors/`
 
 | doc | title | status |
@@ -11709,12 +10493,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `table.md` | What the door checks, how often, and why (2026-12-20) | — |
-
-### `design/specs/2026-12-20-maturation-tests-off/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | The Maturation Pipeline's tests are switched off at the door, the tip check and the nightly | — |
 
 ### `design/specs/2026-12-20-per-process-accounts/`
 
@@ -11916,23 +10694,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: append to a file that several programs write, and lose no record | — |
 
-### `design/specs/2026-12-25-worker-deploy-prune/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: SteveDesktop worker prunes foreign game-only files on deploy and surfaces traceback causes, Design Version 0.1.0 | — |
-
 ### `design/specs/2026-12-26-his-words-in-the-truestore/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: his own words stand in the Truestore, whole (truestore_words.py), Design Version 0.1.0 | — |
-
-### `design/specs/2026-12-26-worker-attest-enomem/`
-
-| doc | title | status |
-|---|---|---|
-| `boundary.md` | BOUNDARY: SteveDesktop worker attest and deploy memo handle transient drvfs ENOMEM, Design Version 0.1.0 | — |
 
 ### `design/specs/2026-12-27-agy-no-tty/`
 

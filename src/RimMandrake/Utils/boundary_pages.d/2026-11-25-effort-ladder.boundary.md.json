@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-effort-ladder/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_effort_ladder.py"
+}

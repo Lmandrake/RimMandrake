@@ -207,7 +207,7 @@ Enforced by: `src/RimMandrake/SouthDrawsFront/selftest_south_draws_front.py` (th
   - A run that changed a file does that file's polish before its fresh read so polish adds no second read.
   - A new `polish.md` line is allowed only in three cases: it names an untouched file, it names a concrete risk after `risk:`, or it would move a bar, add a feature, or require one of the user's acts. A line recording a completed act starts with `record:`. `./publish` refuses a helper's new polish line naming an edited file without `risk:` or `record:` (`src/RimMandrake/Utils/polish_door.py`, `design/specs/2026-11-25-polish-door/boundary.md`).
   - A blind judge that sees a fault fixes it test-first in its run, and a new blind judge validates the fix; a judge that fixed is no longer blind to that fix. Polish never moves a bar and never blocks a pass on untouched files.
-- **A fault is fixed in the sitting; a wrong check is repaired or removed there; neither sends the mod back** (`design/specs/2026-11-20-wrong-check-fixed-in-sitting/boundary.md`):
+- **A fault is fixed in the sitting; a wrong check is repaired or removed there; neither sends the mod back** (`old-pipeline:design/specs/2026-11-20-wrong-check-fixed-in-sitting/boundary.md`):
   - Class every failed or unmeasured check first in `class`: `MOD` (mod is wrong), `HARNESS` (check is wrong), or `SITE` (staged scene is wrong).
   - Repair a wrong check or scene only if a bar would go undecided without it; if no bar needs the check, remove it from `version/test_table.json` (and delete it if nothing else names it), recording one `record:` polish line with no ticket. A check's own failure does not by itself satisfy Test 1.
   - The agent that classes a check or scene wrong repairs it in the same sitting and re-runs it while the game is up. "Independent verdict" and "long task" do not excuse handing off a check/scene repair.
@@ -720,7 +720,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 ## A fault of form is repaired where it is found; it never stops the work
 
 - **Definitions:** a **fault of form** is a presentation error (name, flag, missing paste or section, stale stamp, tool-generatable file, format, wrong slot count). A **fault of substance** is a work error (wrong mod, wrong test, dead run, unplanned machine/account failure). A **wait** ends by itself (planned account drain, held bridge, user game hold) and is neither fault.
-- **Two repair routes, in order (`src/RimMandrake/rimflow/form_fault.py`, `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`):**
+- **Two repair routes, in order (`src/RimMandrake/rimflow/form_fault.py`, `old-pipeline:design/specs/2026-11-21-repair-at-the-refusal/boundary.md`):**
   1. **Repair and continue:** the tool repairs the input itself, prints `NOTE (form, repaired): <what> -> <how>`, logs the note, and continues (exit 0).
   2. **Return to the agent:** when only the agent can repair it, print `REFUSED (form): <what>` plus `REPAIR: <command or text to add>`. The same agent repairs and retries at once in its own context. Every launched brief states that a refusal naming its repair is an instruction to repair and repeat, never to stop or hand off.
 - **Program callers:** never resend refused input unchanged; apply the named repair. A fault of form never voids a run, spends a trial, or waits for a hand, and never makes a run's verdict unknown.
@@ -742,7 +742,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 - **Structured refusal record (`refusal_contract.py check`):** every refusal carries its evidence, what the evidence shows, `would_pass`, `smallest_fix` (attainable and cost), and `criterion_verdict`. A malformed refusal does not count against the item or send it back.
 - **Repairing wrong checks or criteria:** a judge repairs a wrong check or scene it finds, fairly, whether or not the evidence in hand then passes, and proves PASS and FAIL at relevant thresholds. No judge edits an owner bar (`## north star` or anything tagged `L4`, the level of the user's own review); changing an owner bar requires the user or Conductor (`delegation_policy.md` §2, naming `lost:` and `undo:` if looser).
-- **Only a `CALIBRATED` brief's refusal binds (`infrastructure/state/judge_calibration/`, `design/specs/2026-12-07-keep-judge-authority/boundary.md`):** a brief keeps its last earned calibration status across nearby edits; only a `FAILED` calibration run removes it. An `UNTESTED` brief's refusal is stored and shown only.
+- **Only a `CALIBRATED` brief's refusal binds (`infrastructure/state/judge_calibration/`, `old-pipeline:design/specs/2026-12-07-keep-judge-authority/boundary.md`):** a brief keeps its last earned calibration status across nearby edits; only a `FAILED` calibration run removes it. An `UNTESTED` brief's refusal is stored and shown only.
 - **Loop stops:** the third refusal of one clause triggers repair of the criterion; the fourth refused verdict on one item goes to the Conductor.
 - Scope: all judges, refusal gates, and calibration records (`design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md`).
 - Enforced by: `src/RimMandrake/rimflow/refusal_contract.py` (the form of a refusal).

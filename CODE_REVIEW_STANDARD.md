@@ -148,6 +148,6 @@ These instruments are for runs that can execute safely. A static scan may cite s
 - **Large artifacts:** `~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure`.
 - **Growing stores:** ledger events, dispatcher run records, `ops_watch` series, clone pool and tip-check history.
 - **Constraints:** account leave lines, machine load lines, `MemoryMax`, disk floor, last-verified lag and timer semantics.
-- **Worked evidence:** `design/specs/2026-12-11-waste-reads/` and `design/specs/2026-12-11-dispatch-tick-reads/boundary.md`.
+- **Worked evidence:** `design/specs/2026-12-11-waste-reads/` and `old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md`.
 
 Preserve each reading's date, input, mode and scope. Keep observations, attributed causes and estimated savings separate.

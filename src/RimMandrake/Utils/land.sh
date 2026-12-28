@@ -18,7 +18,7 @@
 # LAND_RACE_PAUSE_MAX_S (4), LAND_UNCONFIRMED_MAX (5).
 # LAND_EXPECT (optional): lines "<blob> <path>", the content the caller made its change from (`absent`: no such path).
 # Each build checks origin's tip: a path whose blob there is another one is REFUSED (exit 2) and nothing lands, so
-# a change made on a stale clone never overwrites a newer origin. Page: design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md.
+# a change made on a stale clone never overwrites a newer origin. Page: old-pipeline:design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md.
 set -eu
 die() { echo "REFUSED: $*" >&2; exit 2; }
 cnl() { echo "COULD NOT LOOK: $*" >&2; exit 5; }

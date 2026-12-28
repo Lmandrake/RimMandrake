@@ -802,7 +802,7 @@ def free_status(family, row, run=True, root=None):
 def status(family):
     """-> the family's calibration status now: a generated row's status from its free check (cached), else the status
     that its last calibration earned, else UNTESTED. An edit of a file near the brief does not move it
-    (design/specs/2026-12-07-keep-judge-authority/boundary.md): `stale` says that a new run is due, and only a run that ends
+    (old-pipeline:design/specs/2026-12-07-keep-judge-authority/boundary.md): `stale` says that a new run is due, and only a run that ends
     FAILED removes a status."""
     row = load_calibration()["families"].get(family)
     if generated(row):

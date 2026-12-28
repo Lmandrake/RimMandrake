@@ -2,7 +2,7 @@
 """mod_work.py: is this ticket the work of one mod? The one rule that keeps mod tickets off the Workshop Pipeline.
 
 Item RIMMANDRAKE_KEEP_MOD_TICKETS_OFF_LIST_PIPELINE_HUGETHINGS_WENT_TO_CODEX; page
-design/specs/2026-11-23-list-dispatch/boundary.md (promise a-mod-ticket-is-not-the-list-pipelines); selftest
+old-pipeline:design/specs/2026-11-23-list-dispatch/boundary.md (promise a-mod-ticket-is-not-the-list-pipelines); selftest
 selftest_list_dispatch.py. Why: measured 2026-11-24, the Codex lane built two HugeThings tickets (home mod:HugeThings),
 because HugeThings has no version folder and the page counted its tickets as work that is not mod work. CLAUDE.md
 §Mods keep their own state: the open work of a mod stays with that mod, and the Maturation Pipeline works it.
@@ -23,7 +23,7 @@ The rule, in order:
 "heading" (rule 4 only) lists the one mod whose heading opens the title (`LeaningScrub (held, locked): ...`,
 heading_mod), when no path names a mod. It never makes the ticket a mod's ("mod" stays None); a hold and the one-mod
 rule read it as that mod's game work (hold_reading, list_dispatch.game_work; page
-design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-single-mod-heading-is-game-work).
+old-pipeline:design/specs/2026-12-02-noon-holds-off/boundary.md, promise a-single-mod-heading-is-game-work).
 "parent" (rule 4 only, no heading, and no repo path in its title or prose) is the home of its nearest caused_by ancestor
 with a placed home (model.link_parent_homes): {"id", "home", "mods"}. Like the heading, it never makes the ticket a
 mod's; a hold and the game work pause read it (promise a-homeless-child-reads-its-parents-home).

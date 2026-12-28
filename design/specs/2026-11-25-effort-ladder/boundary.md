@@ -81,6 +81,13 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
 
 ## PROMISES (each one is owed a check)
 
+- **every-launch-in-this-tree-states-effort.** At `./publish` the style door reads the changed files' launches
+  (`style_door.launches`); a change to `launch_permissions.py` or to a module the launches call into for their flags
+  (`launch_permissions.FOLLOWED`) runs the whole-tree row `launch_permissions.py launches`, which the nightly also runs.
+  Each is red on a NO EFFORT or a COULD NOT LOOK. The selftest reads the launches its brief named; with `--effort` taken
+  out of a file whose launches state it, that file reads red.
+- **a-launch-without-effort-is-red.** A launch that is not sure to carry `--effort` reads NO EFFORT, exit 1. The planted
+  launches of 2026-11-25 (no `--effort`) read NO EFFORT; the same launches with it read EFFORT.
 - **one-table-fable-low-others-high.** `effort.py` holds the one table. Fable reads low. Opus, Sonnet and a model of no
   tier read high, and a level under high for them is refused by name, in the table and at a call. The floor of high for
   Opus, Sonnet and the default is itself checked: a table that lowers it is refused.
@@ -99,13 +106,6 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
 - **the-effort-skills-set-their-level.** `skills/effort-high`, `skills/effort-medium` and `skills/effort-low` each set
   `effort:` in their frontmatter to the level of their name, are linked in `.claude/skills/`, and say that they are for
   Fable 5.2 runs only.
-- **a-launch-without-effort-is-red.** A launch that is not sure to carry `--effort` reads NO EFFORT, exit 1. The planted
-  launches of 2026-11-25 (no `--effort`) read NO EFFORT; the same launches with it read EFFORT.
-- **every-launch-in-this-tree-states-effort.** At `./publish` the style door reads the changed files' launches
-  (`style_door.launches`); a change to `launch_permissions.py` or to a module the launches call into for their flags
-  (`launch_permissions.FOLLOWED`) runs the whole-tree row `launch_permissions.py launches`, which the nightly also runs.
-  Each is red on a NO EFFORT or a COULD NOT LOOK. The selftest reads the launches its brief named; with `--effort` taken
-  out of a file whose launches state it, that file reads red.
 - **the-detached-record-keeps-effort.** `detached_helper.py launch --effort L` puts `--effort L` on the run's command
   and `effort: L` on its record. With no `--effort`, the level comes from the table. A level under the floor of the
   run's model is refused.
@@ -123,11 +123,6 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
   header of the xhigh step asks the worker to write that record.
 - **then-the-conductor-raise-first.** A Fable run that ended stuck launches nothing. One line that starts `RAISE FIRST`
   goes to the Conductor log, with the note. Nothing files a ticket before this step.
-- **a-ladder-step-spends-no-counted-run.** A ladder step is a continuation (`continued_from`, read by
-  `maturation_hands.continued_from` as a program's launch). It writes no failed verify on the item, and the landing
-  guard of `left_open_continue.plan` (a continuation that landed no work commit is not continued again) does not stop
-  it: a stuck run lands nothing by its nature, and the ladder's own end is the Conductor.
-
 ## LIMITS
 
 - The ladder's end is its own guard. Danger: a run that climbs without end on a fault that needs the owner. The ladder

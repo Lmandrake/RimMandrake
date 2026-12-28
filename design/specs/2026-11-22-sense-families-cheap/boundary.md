@@ -55,9 +55,11 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **a-family-left-unread-raises-the-blind-alarm.** A compose pass counts in `sense.families_blind` every family whose
-  newest series record is older than the blind bound, and names each one. The alarm pass files it on one fixed item,
-  `OPS_SENSE_FAMILY_READING_RESTORE_<twist>`. A family inside the bound does not count.
+- **the-alarm-pass-files-in-its-own-pass.** The compose pass that measures the alarm family files each crossing, note
+  and queued block through the pass's filer, inside the pass's deadline, and the alarm is OPEN on its item when the pass
+  ends. A filing the deadline leaves out stays PENDING (counted in `deferred_n`, no try) and the next alarm pass files it.
+  Every other compose pass decides and files nothing, and no pass starts a second unit: there is no `file-held` command.
+  Guard: `selftest_ops_sense_blind.py` (the production argv through `main`) and `selftest_ops_watch_deferred_filing.py`.
 - **an-unreadable-series-is-not-blind.** A family whose series file cannot be read in a compose pass (any `OSError`
   but a missing file, e.g. `ENOMEM` on the 9p read of `/mnt/d`) is never counted blind and never reads "no record in
   the series window": `sense.families_blind` reads UNMEASURED, naming each such family with its error and the blind
@@ -66,6 +68,9 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   (`seats.blind`, `disk.scratch_outside_blind`) as UNMEASURED. A missing series file is
   the empty set and still counts as blind. Item: `OPS_SENSE_FAMILY_READING_RESTORE_XAOE` (2026-11-24 8:18 AM PST, 5
   fresh families alarmed while the box returned `ENOMEM` on `/mnt/c` and `/mnt/d` reads).
+- **a-family-left-unread-raises-the-blind-alarm.** A compose pass counts in `sense.families_blind` every family whose
+  newest series record is older than the blind bound, and names each one. The alarm pass files it on one fixed item,
+  `OPS_SENSE_FAMILY_READING_RESTORE_<twist>`. A family inside the bound does not count.
 - **a-failed-series-read-is-retried-never-an-alarm.** `read_series` reads again a read that fails with `ENOMEM`
   (`deploy_index._read_retry`), so one refused read gives the records. A read that still fails is "could not look":
   in a compose pass the carried `disk.scratch_outside_blind` and `seats.blind` read UNMEASURED with the cause, and no
@@ -80,27 +85,6 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   bound, a compose pass measures it too, so the alarms still run.
 - **tps-reads-only-the-recent-segments.** `tps_record.py --recent` opens only the segments written within the window
   and its slack, and its summary of a fresh session equals the whole read's.
-- **the-week-of-commits-is-read-once.** `git_window` reads only the commits since its cached head, and its answer
-  equals a whole `git log` read. A head that does not descend from the cached head, a changed process regex or a
-  changed record set (`RECORD_REGEX`) reads whole. process takes its commits from it.
-- **the-share-counts-chosen-commits.** `process.share_24h` and `process.share_7d` are the share of chosen commits that
-  touch process paths only (`process_regex`). A commit whose every file is a record a program writes (`RECORD_REGEX`
-  in `ops_watch.py`: ledger shards, item prose, said, control, code-review state, conversations, the outside-reviewer
-  log, a mod's ledger and stage records) counts on neither side; a record file beside other files is dropped and the
-  rest decide. A window with no chosen commit reads UNMEASURED with the count it left out, never 100. Why: on
-  2026-12-17 8406 of 11821 commits in 7 days were record-only and held the share at 91.5 (73.8 without them), so no run
-  could move it. Guard: `src/RimMandrake/Utils/selftest_ops_watch_process_share_records.py`, run whole by this page's
-  test.
-- **the-share-target-waits-while-no-mod-may-run.** With `mod_pipeline.mods_at_once` at 0 the share is still read, but
-  its point carries `na` with the cause: no target flag rises on it (`andon`), an alarm target on it reads clear
-  (`target_state`), and the digest row says "target not applicable" with the cause, so nothing escalates. A setting
-  that cannot be read leaves the target applicable and says why on the reading. Guard: the same selftest.
-- **the-bridge-hours-count-every-door.** `process.bridge_h_24h` and `process.bridge_h_7d` are the hours in which at least
-  one game of this machine was held, from the hold history beside each game's driver lock (`bridge_hours.py`), never from
-  the ledger's `bridge` events, which `game_lock.py claim` and `run` do not write. A history that does not cover the
-  window reads UNMEASURED with the game's name, never a low count. Why: on 2026-12-22 the ledger gave 20 h for a week in
-  which the histories gave 109 h, and BRIDGE_LANE_LOW stood 72 h on it. Guard:
-  `src/RimMandrake/Utils/selftest_bridge_hours.py` and `src/RimMandrake/Utils/selftest_ops_watch_process_one_ledger.py`.
 - **few-old-progress-names-are-restatted.** A pass stats every new name in a progress folder and at most
   `PROGRESS_RESTAT` old ones; a rewrite in place under an old name is still seen once the cursor reaches it.
 - **codex-skips-day-folders-past-the-lookback.** `readings(newer_than=…)` stats no rollout in a day folder older than
@@ -110,12 +94,3 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   poll with no answer, another limit's meter and a row from the future are no reading. Why: a rollout is written only
   when Codex runs here, so an idle Codex read ESTIMATE 84 for 7.8 h on 2026-12-23 while the server said 85. Guard:
   `selftest_ops_sense_blind.py` and `selftest_ops_watch.py`.
-- **the-alarm-pass-files-in-its-own-pass.** The compose pass that measures the alarm family files each crossing, note
-  and queued block through the pass's filer, inside the pass's deadline, and the alarm is OPEN on its item when the pass
-  ends. A filing the deadline leaves out stays PENDING (counted in `deferred_n`, no try) and the next alarm pass files it.
-  Every other compose pass decides and files nothing, and no pass starts a second unit: there is no `file-held` command.
-  Guard: `selftest_ops_sense_blind.py` (the production argv through `main`) and `selftest_ops_watch_deferred_filing.py`.
-- **the-ledger-and-the-stamps-are-read-once.** `World.doing_claims` reads and replays the ledger once for a whole
-  `standing()`, and `role_use.epoch` parses each stamp once, with the same answers as before.
-
-Later lists beside this page: `polish.md`.

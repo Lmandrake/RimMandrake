@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-joint-walk/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_joint_walk.py"
+}

@@ -87,7 +87,7 @@ def known_items(repo=REPO):
     """Every id the ledger has a `file` or `spawn` event for, read from every file of the ledger (ledger_paths: the legacy
     `events.jsonl` an old item is filed in, and the shards). A cheap line filter stands in for model.read(), which would
     parse and order all of it at each launch. The instrument: a set of 0 means blind. Inside a tick scope the ledger's
-    one index answers (ledger_index.py; design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    one index answers (ledger_index.py; old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
     import ledger_index as LI
     import tick_scope as TS
     if TS.active():

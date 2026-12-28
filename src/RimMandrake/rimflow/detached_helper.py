@@ -1913,7 +1913,7 @@ def run_session(unit, root=None, projects=None):
     """-> (session id, context tokens, how) of a run, also one KILLED before it wrote a result (session_of then reads
     nothing): the transcript in its clone's project folder written during the run (from its start to 10 min after its
     end), the newest one. (None, None, why) when none is found (resume a voided judge:
-    design/specs/2026-11-23-resume-voided-blind-judge/boundary.md)."""
+    old-pipeline:design/specs/2026-11-23-resume-voided-blind-judge/boundary.md)."""
     sid, ctx = session_of(unit, root, projects)
     if sid:
         return sid, ctx, "its result file"
@@ -4630,7 +4630,7 @@ def hand_game_mods(args, env, reader=None, modset=None, prose=None):
     mod (RM_CONTROL_MOD) nor its kind of work (RM_CONTROL_WORK) records the mods whose game work its ticket is
     (mod_work.game_mods) as game_mods; control_spec hands them to control's one read (the one-mod rule, a hold, a
     `pipe off <Mod>`), which decides the launch. A ticket whose mod reading cannot be made is refused here, with its
-    path to pass. Page: design/specs/2026-12-02-noon-holds-off/boundary.md, promise
+    path to pass. Page: old-pipeline:design/specs/2026-12-02-noon-holds-off/boundary.md, promise
     a-hand-launch-carries-its-ticket-mods-to-the-one-read."""
     env = env or {}
     if getattr(args, "by_program", None) or env.get("RM_CONTROL_MOD") or env.get("RM_CONTROL_WORK"):

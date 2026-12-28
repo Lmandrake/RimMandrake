@@ -4,7 +4,7 @@
 The ruling: design/RimMandrake/standing_rulings.md §A fault of form is repaired where it is found (owner, 2026-11-20
 about 11:50 PM PST: "Any agent doing "something wrong" should be given the chance to fix it and redo it right now
 without any delay. Period. No more large consequences for trivialities."). Promises and their tests:
-design/specs/2026-11-21-repair-at-the-refusal/boundary.md (selftest_repair_at_refusal.py).
+old-pipeline:design/specs/2026-11-21-repair-at-the-refusal/boundary.md (selftest_repair_at_refusal.py).
 
 A fault of FORM is in how work is presented (a name, a flag, a missing paste, a missing section, a stale stamp, a file a
 tool can make, a format). A fault of SUBSTANCE is in the work (the mod is wrong, the test is wrong, the run died, the

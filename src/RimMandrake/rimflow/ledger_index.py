@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ledger_index.py: the ledger's shards read once, for the questions the Dispatch tick asks of them.
 
-Page: design/specs/2026-12-11-dispatch-tick-reads/boundary.md. Item (direct line):
+Page: old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md. Item (direct line):
 RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND.
 
 maturation.py's ledger questions (ledger_ended, ledger_items_caused_by, ledger_needs, ledger_homes, ledger_caused_by,

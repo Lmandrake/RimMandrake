@@ -573,7 +573,7 @@ if __name__ == "__main__":
     if sys.argv[1:] not in ([], ["--all"]):     # an unknown verb (the retired sync-sources too) never reads as a view
         print("owed.py: unknown command %r. Commands: owed.py [--all] | owed.py check-pointers <handoff.md>"
               ". The Dispatcher "
-              "files no owed item (design/specs/2026-11-23-owed-sources-retired/boundary.md)" % " ".join(sys.argv[1:]))
+              "files no owed item (old-pipeline:design/specs/2026-11-23-owed-sources-retired/boundary.md)" % " ".join(sys.argv[1:]))
         sys.exit(2)
     try:
         w = _replay_live(bind_env=True)

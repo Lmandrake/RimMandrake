@@ -1439,7 +1439,7 @@ _ABSENT = object()
 
 
 class _AboutsKept:
-    """read_about's answers kept across Dispatch ticks (design/specs/2026-12-11-dispatch-tick-reads/boundary.md): inside a
+    """read_about's answers kept across Dispatch ticks (old-pipeline:design/specs/2026-12-11-dispatch-tick-reads/boundary.md): inside a
     tick scope that keeps values (tick_scope.kept_dir()), an About.xml whose size and modification time are those it had
     when it was parsed is not parsed again (1,893 files on /mnt/c, 6.5 s of a 48 s tick on Archmagi, 2026-12-11). A
     file that cannot be stat'ed, or one that failed to parse, is read as before; outside a tick scope nothing is kept."""
