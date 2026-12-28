@@ -199,3 +199,8 @@ FOUNDRY deploying and live-verifying Armoury fixes against the full campaign
 list across multiple 2026-09-04/05 sessions. Do not trust this doc's enabled/
 disabled claims without checking `ModsConfig.xml` yourself — this file drifted
 out of sync with reality without anyone updating it.
+
+## Open: garments that stay undyed
+
+The 21 worn garments with the shader `BS_CutoutThreeColor` have no worn mask pictures, so the colour of their stuff does not show on people. On 2026-12-27 the
+Gamorrean leathers (pure grey art) got masks, seen in a game. The other garments have colours of their own; each needs a look at which part the stuff dyes.

@@ -22,3 +22,9 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 
 Tests: `selftest_painted_clothes.py` (the program), `selftest_painted_clothes.py --pictures` (every picture and mask).
 `Source/RM_ClothesStage.cs` dresses people for a live test through the bridge.
+
+## Open
+
+- The painted Hulk of the mod Faces has a neck; the clothes of the second set are only narrowed for that body, so shirts, coats and armour
+  (38 garments) stand up beside his neck like a hump. A blind judge named it on 2026-12-27. A shift by `DOWN["Hulk"]` in `../Utils/clothes/fit.py` was
+  tried at 60 and at 85: hoods, collars and armour become cones. The garments need a fit by the measure of the body (`own_cuts.between`), then a judge.
