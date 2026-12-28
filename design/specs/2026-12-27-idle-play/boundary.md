@@ -55,7 +55,8 @@ run them on small repositories and records. A play itself needs a live headless 
   says only what a patch does there.
 - **a-waiting-run-gets-the-game.** A lane asks the lock's queue at each game day's end, and gives the game back at that stop.
 - **a-held-game-is-never-taken.** A lane starts only on a game of its two lists that nobody holds and nobody waits for.
-- **the-game-goes-back-as-it-was.** At its end a lane puts back the game's own mod list and the mod folders that it had moved aside.
+- **the-game-goes-back-as-it-was.** At its end a lane puts back the game's own mod list and the mod folders that it had moved aside. When a lane
+  died, the next one never writes the old list over one that another run has written since.
 - **his-laptop-comes-first.** No further lane starts on Nomad at a 5-minute load of 10 or more, or with 15 GB of free disk or less, or beside another
   lane while the user is at the laptop. A lane that ends a play under one of these conditions stops.
 - **no-play-passes-ten-days.** One colony plays at most 9.75 days and its timing, by the user's rule against long waits.

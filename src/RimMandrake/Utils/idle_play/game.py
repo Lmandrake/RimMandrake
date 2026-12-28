@@ -132,16 +132,26 @@ class Game:
     def put_list(self, pids):
         with open(self.cfg, encoding="utf-8") as fh:
             text = fh.read()
-        kept = os.path.join(os.path.dirname(self.cfg), KEPT)
-        if not os.path.exists(kept):
-            with open(kept, "w", encoding="utf-8") as fh:
-                json.dump({"list": text, "at": time.time()}, fh)
+        kept, was = self.before()
+        first = was["list"] if was and was.get("ours") == self.active() else text
         body = "<activeMods>\n" + "".join("    <li>%s</li>\n" % p for p in dict.fromkeys(pids)) + "  </activeMods>"
         text, n = re.subn(r"<activeMods>.*?</activeMods>", lambda _m: body, text, flags=re.S)
         if n != 1:
             raise Fault("%s has no <activeMods> list" % self.cfg)
+        with open(kept, "w", encoding="utf-8") as fh:
+            json.dump({"list": first, "ours": [p.lower() for p in dict.fromkeys(pids)], "at": time.time()}, fh)
         with open(self.cfg, "w", encoding="utf-8") as fh:
             fh.write(text)
+
+    def before(self):
+        """-> (the file that keeps the list of before the first play, what it holds, None). `ours` in it is the list that a play wrote:
+        when another list stands in the game now, a lane died before it could give the list back and another run has written its own."""
+        kept = os.path.join(os.path.dirname(self.cfg), KEPT)
+        try:
+            with open(kept, encoding="utf-8") as fh:
+                return kept, json.load(fh)
+        except (OSError, ValueError):
+            return kept, None
 
     def put_mods(self, folders):
         """folders: {name in Mods: (source folder, tree)}. Each stands there whole. A folder of ours that this play does not use waits in
@@ -206,12 +216,11 @@ class Game:
         for n in os.listdir(aside) if os.path.isdir(aside) else []:
             if not os.path.exists(os.path.join(self.mods, n)):
                 shutil.move(os.path.join(aside, n), os.path.join(self.mods, n))
-        kept = os.path.join(os.path.dirname(self.cfg), KEPT)
-        if os.path.isfile(kept):
-            with open(kept, encoding="utf-8") as fh:
-                text = json.load(fh)["list"]
+        kept, was = self.before()
+        if was and was.get("ours") == self.active():        # the ids, not the text: the game writes the file again in its own form
             with open(self.cfg, "w", encoding="utf-8") as fh:
-                fh.write(text)
+                fh.write(was["list"])
+        if os.path.exists(kept):
             os.remove(kept)
 
     # ---------------------------------------------------------------- start, stop

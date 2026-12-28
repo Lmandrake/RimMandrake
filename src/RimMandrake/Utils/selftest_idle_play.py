@@ -429,6 +429,23 @@ def t_the_game_goes_back_as_it_was(self):
         self.assertEqual(sorted(os.listdir(g.mods)), ["123", "Demo"])
         with open(os.path.join(g.mods, "Demo", "About", "About.xml")) as fh:
             self.assertIn("another run's", fh.read())
+        # a lane that died (the crash of 2026-12-27) gives no old list to a run that wrote its own since
+        g.put_list(["ludeon.rimworld", "x.demo"])
+        theirs = before.replace("ludeon.rimworld", "their.mod")
+        put(d, "Config/ModsConfig.xml", theirs)
+        g.put_list(["ludeon.rimworld", "x.lib"])
+        with open(g.cfg) as fh:
+            text = fh.read()
+        put(d, "Config/ModsConfig.xml", text.replace("\n", "\r\n"))    # the game's own writing of the same list
+        g.restore()
+        with open(g.cfg) as fh:
+            self.assertEqual(fh.read(), theirs)
+        g.put_list(["ludeon.rimworld", "x.demo"])
+        put(d, "Config/ModsConfig.xml", theirs)
+        g.restore()
+        with open(g.cfg) as fh:
+            self.assertEqual(fh.read(), theirs)
+        self.assertEqual(os.listdir(os.path.join(d, "Config")), ["ModsConfig.xml"])
 
 
 def t_stop_failure_blocks_mod_changes(self):
