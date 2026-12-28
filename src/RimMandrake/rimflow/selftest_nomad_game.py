@@ -95,10 +95,14 @@ if me == "colima":
         open(UP, "w").close(); open(os.path.join(box, "made" + end_), "w").close()
         if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "full_disk")):
             os.remove(os.path.join(box, "full_disk"))           # the disk grows when its virtual machine starts
+        if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "dead_engine")):
+            os.remove(os.path.join(box, "dead_engine"))
     elif a[0] == "stop":
         end(); os.path.exists(UP) and os.remove(UP); open(os.path.join(box, "stopped" + end_), "w").close()
     sys.exit(0)
 if not os.path.exists(UP): sys.stderr.write("no engine\n"); sys.exit(1)
+if os.path.exists(os.path.join(box, "dead_engine")):                        # the machine runs and its docker never started
+    sys.stderr.write('error during connect: Get "http://%2Fdocker.sock/v1.56/containers/json": EOF\n'); sys.exit(1)
 a = a[2:]
 if a[0] == "ps": os.path.exists(CONT) and print("HAS nomadh" + (end_ or "1"))
 elif a[0] == "inspect":
@@ -235,7 +239,7 @@ def fresh():
             pass
     if os.path.exists(os.path.join(INST, "nomad_answer.json")):
         os.remove(os.path.join(INST, "nomad_answer.json"))
-    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
+    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "dead_engine", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -450,6 +454,18 @@ def t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on():
     rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
     check(rc == 0 and "disk was full" in text, "the start goes on after a restart of the machine, and says so", (rc, text))
     check(not os.path.exists(os.path.join(BOX, "full_disk")), "the machine was stopped and started")
+
+
+def t_a_start_on_a_machine_with_no_docker_restarts_it_and_goes_on():
+    """NomadH2, 2026-12-28: its virtual machine booted with a full disk, so docker never started; a start reads the state
+    through docker first, and so it never reached the step that restarts a full machine."""
+    fresh()
+    claim()
+    write(os.path.join(BOX, "up"), "")
+    write(os.path.join(BOX, "dead_engine"), "")
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    check(rc == 0 and "docker did not answer" in text, "the start restarts the machine, goes on, and says so", (rc, text))
+    check(not os.path.exists(os.path.join(BOX, "dead_engine")), "the machine was stopped and started")
 
 
 def t_the_log_is_a_file_on_archmagi():
@@ -788,6 +804,7 @@ def main():
               t_a_full_disk_ends_the_launch_wait_with_its_cause,
               t_a_start_with_little_room_deletes_the_texture_cache,
               t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on,
+              t_a_start_on_a_machine_with_no_docker_restarts_it_and_goes_on,
               t_the_log_is_a_file_on_archmagi,
               t_a_stop_brings_back_what_the_game_wrote,
               t_no_hold_no_game_on_the_mac,

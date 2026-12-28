@@ -79,6 +79,9 @@ The promises below say NomadH1 and hold for each of them.
   `/rw/save/TextureCache` before the copy, and its line says so. No save and no game file is deleted. The game makes the cache again.
 - **a-start-on-a-full-disk-restarts-the-machine-and-goes-on.** A full disk refuses every new container, and the step that makes
   room runs in one. The start then stops the game's virtual machine and starts it, so its disk grows to the size in `VM`.
+- **a-start-on-a-machine-with-no-docker-restarts-it-and-goes-on.** A virtual machine that booted with a full disk runs with no
+  docker engine, so its state cannot be read. The start then stops that virtual machine and starts it, and says so. Danger:
+  NomadH2 read "could not look" for 4.5 hours and no start could reach the step that grows its disk (2026-12-28).
 - **the-log-is-a-file-on-archmagi.** `<instances root>/j/Player.log` grows while the game runs, goes on at the right byte
   after a lost connection, and is whole after the stop.
 - **a-stop-brings-back-what-the-game-wrote.** A stop copies back each setting and save that the game wrote, but never over a

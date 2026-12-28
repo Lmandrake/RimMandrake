@@ -52,6 +52,7 @@ CACHE_ROOM_KB = 4 << 20
 # Less than this is a full disk: a write of some MB fails before the last KB is gone.
 FULL_KB = 16 << 10
 NO_SPACE = "No space left on device"
+NO_ENGINE = ("error during connect", "Cannot connect to the Docker daemon")    # docker's words for an engine that is not there
 PAGE = "design/specs/2026-12-23-more-test-games/NOMAD_TRIAL.md"
 
 # budget: danger=a closed laptop holds a query or a claim; evidence=0.5 s for a call to an awake Nomad (2026-12-23)
@@ -520,6 +521,22 @@ class Far:
         self._up_profile("stopped", say)
         return self._make_room()
 
+    def _state_or_restart(self, say):
+        """state(), at a start. A virtual machine that booted with a full disk has no docker engine, so nothing on it can be
+        read and state() is Blind for ever. A start holds the game and removes its container anyway, so the machine is
+        stopped here: the start that follows grows its disk to VM's size and starts docker again."""
+        try:
+            return self.state()
+        except NoAnswer:
+            raise
+        except game_instance.Blind as e:
+            if not any(words in str(e) for words in NO_ENGINE):
+                raise
+        say("docker did not answer on its running virtual machine (a full disk stops docker's start): the machine was "
+            "stopped and started")
+        self.far("c stop 1>&2", timeout=CALL_S * 4)
+        return {"profile": "stopped"}
+
     def _full_disk(self, told):
         """-> the cause and the repair when the game's disk is full, else None. told: the log says so. Raises NoAnswer."""
         try:
@@ -623,7 +640,7 @@ class Far:
             old = self._load(SESSION)
             if old:
                 self._end_keeper()
-            s = self.state()
+            s = self._state_or_restart(say)
             learn_lan(self.far("for i in 0 1 2 3 4 5 6 7 8 9; do ipconfig getifaddr en$i 2>/dev/null; done; true"))
             self._up_profile(s["profile"], say)
             self.far("d rm -f %s >/dev/null 2>&1; true" % self.container)
