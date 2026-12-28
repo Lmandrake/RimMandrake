@@ -11,10 +11,10 @@
 - Read `infrastructure/agents/Agent_Policy.md` for this repo's model ladder (held only there; never restate it).
 - Before you design or judge, read `GUIDING_PRINCIPLES.md`, which states what is always true of the game.
 
-## The Maturation Pipeline is stopped; its rules load only on need
+## The Maturation Pipeline is retired
 
-- The Maturation Pipeline is stopped by the user's order; HanSolo runs build the mods now (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`). Enforced by: `src/RimMandrake/rimflow/control.py` (`admit` refuses a start under the Temporary Stops on the Maturation families and mods; `./pipe show` lists them).
-- Before you build, run, judge, test, advance or walk a mod through the Maturation Pipeline, read `design/RimMandrake/maturation_context.md`: it holds the Maturation rules that were in this file.
+- The user retired the Maturation Pipeline and its machinery on his word; HanSolo runs build the mods (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`). Never start, repair or extend a part of it. Enforced by: `src/RimMandrake/rimflow/control.py` (`admit` refuses a start) until the code is gone.
+- To see any part of it as it stood, run `./old-pipeline` (`find WORD`, `show PATH`, `open`): it reads the git tag `old-pipeline`. Never move or delete that tag.
 
 ## Where the full text lives
 

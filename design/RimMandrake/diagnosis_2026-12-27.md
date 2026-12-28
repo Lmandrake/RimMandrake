@@ -49,7 +49,7 @@ figures are the worker's own and were not measured a second time.
 | What | It costs today | Safe? |
 |---|---|---|
 | The stopped pipeline's status page | 2.3 processor-hours a day [n10] | SAFE NOW |
-| The stopped pipeline's minute tick. It also writes the helper budget that live launches read | 5.9 processor-hours a day [n10] | NEEDS A LOOK |
+| The stopped pipeline's minute tick. It also keeps the clone level that every timer runs from, and ends stops at their time | 5.9 processor-hours a day [n10] | NEEDS A LOOK |
 | The timers of three things you turned off on Dec 17 and 18 (quiet scan, outside reviewer, its lander) | they wake every 10 to 15 minutes to do nothing | SAFE NOW |
 | The six models of our own process from October | tests and reading time; you called them "useless in my eyes" | SAFE NOW |
 | The test lane tick that looks for tests while no mod may run | 9.6 processor-hours a day [n10] | NEEDS A LOOK |
@@ -394,7 +394,7 @@ of today's "dumb things" repair landed inside that day, so tomorrow's figures wi
 
 | Thing | Costs today | What breaks if it goes | Undo | Mark |
 |---|---|---|---|---|
-| `rm-maturation-dispatch.timer` (every minute) | 5.9 h | No mod starts today either: 18 stops stand and the count of mods at once is 0. But the same tick writes the helper budget file that live launches read: that part must move first | `systemctl --user enable --now` | **NEEDS A LOOK** |
+| `rm-maturation-dispatch.timer` (every minute) | 5.9 h | No mod starts today either: 18 stops stand and the count of mods at once is 0. But the same tick keeps the clone that every timer runs from level with main, and ends stops and pauses at their time: those parts must move first | `systemctl --user enable --now` | **NEEDS A LOOK** |
 | `rm-maturation-page.timer` | 2.3 h | The pipeline status page goes stale | same | **SAFE NOW** |
 | `rm-quiet-scan.timer`, `rm-outside-reviewer-keep.timer`, `rm-outside-review-land.timer` | small, UNMEASURED each | Nothing: all three are stopped by your orders until December 2027 | same | **SAFE NOW** |
 | The six process models and their six tests in `src/RimMandrake/Utils/sim` (not the account sweep) | test time; reading time | Nothing reads them | `git revert` | **SAFE NOW** |
