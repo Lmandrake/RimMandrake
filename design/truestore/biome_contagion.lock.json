@@ -12,6 +12,12 @@
    "changed": [
     "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Source/RM_ContagionMod.cs"
    ]
+  },
+  {
+   "at": "2026-12-28T23:28:23Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md"
+   ]
   }
  ],
  "statements": [
@@ -575,10 +581,10 @@
     "ECO:319-322": {
      "file": "/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md",
      "text": [
-      "Both are on the page for you (`look_ecosystem.html`), each with its picture and my pick.",
+      "You said yes to both picks on Dec 25 2026 (\"1 pale tree: yes. 2: yes.\"), and you asked for darker, volcanic ground.",
       "",
-      "1. **Is there a pale tree?** My pick: yes, a pale stand on dry rock on about one map in three.",
-      "2. **Is the dry foot of the sunward wall a fair refuge?** My pick: yes, keep what the sun's geometry gives. The other"
+      "1. **Is there a pale tree?** Yes, a pale stand on dry rock on about one map in three.",
+      "2. **Is the dry foot of the sunward wall a fair refuge?** Yes, keep what the sun's geometry gives."
      ]
     }
    }

@@ -124,7 +124,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]
 - Refused by the woken Rakata in the battle for the ship, they threaten to turn to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." The Rakatans open fire on them for it, and the alliance is over (2026-12-26; `deep_history.md`, "The Reclamation"). [FACTIONS:150-153] [RECL:7]
-- Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192] The machines read them as no enemy. The Cathedral can take this from them if it chooses to show itself, and it can give the same to the clan's Jawas (2026-09-12). [HWFAC:2161]
+- Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192] The machines read them as no enemy. The Cathedral can take this from them if it chooses to show itself, and it can give the same to the clan's Jawas (2026-09-12). [HISWORDS:840]
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
 - PROPOSED: a lesser line that the Helix bred to labour does its work, and the Helix despises it. Some of them run and reach the clan thirsty and sick; the Helix comes to take them back, and that is the only attack it makes. [BIGROSTER:1833-1840]
 - They are on the Forge, "studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players" (2026-12-26). Inside they race the crew to the war mind of the Spire (his word was "the military mind"), because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]
@@ -257,4 +257,3 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | BIGROSTER | `old-designs:design/Jawa/worldbuilding/faction_roster_v2.md` |
 | TECHCARDS | `old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md` |
 | PLACES | `old-designs:design/Jawa/bridge/INHABITED_DESIGN.md` |
-| HWFAC | `design/truestore/his_words/factions.md` |

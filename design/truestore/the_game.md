@@ -46,7 +46,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:132]
 - The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]
 - Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]
-- What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). DELEGATED (a card of the same day): the desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time. [HWGAME:1918] [VISIB:446-449]
+- What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). The desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time (his card of the same day). [HISWORDS:547] [VISIB:446-449]
 
 ## How it ships and how it ends
 
@@ -89,5 +89,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | SCAV | `old-designs:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md` |
 | LADDER | `old-designs:design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` |
-| HWGAME | `design/truestore/his_words/the_game.md` |
 | VISIB | `old-designs:design/Jawa/worldbuilding/colony_visibility_stat.md` |

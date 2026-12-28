@@ -472,12 +472,12 @@
    }
   },
   {
-   "statement": "What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). DELEGATED (a card of the same day): the desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time. [HWGAME:1918] [VISIB:446-449]",
+   "statement": "What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). The desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time (his card of the same day). [HISWORDS:547] [VISIB:446-449]",
    "sources": {
-    "HWGAME:1918": {
-     "file": "design/truestore/his_words/the_game.md",
+    "HISWORDS:547": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "> THREAT-SCOPED patching. The global-vs-threat-scoped fork is closed: the Postfix replaces threat points for HOSTILE events only. Quest budgets, herd sizing and friendly arrivals stay on vanilla wealth scaling."
+      "{\"id\": \"doc:infrastructure/state/items/closed/COLONY_VISIBILITY_BUILD_1.md:5.w1\", \"at\": \"2026-08-31T20:00:00Z\", \"kind\": \"concept\", \"words\": \"THREAT-SCOPED patching. The global-vs-threat-scoped fork is closed: the Postfix replaces threat points for HOSTILE events only. Quest budgets, herd sizing and friendly arrivals stay on vanilla wealth scaling.\", \"subjects\": [\"the_game\", \"jawa_clan\"], \"about\": \"colony visibility sets only hostile threats, the rest follows wealth\", \"context\": \"His ruling on the colony visibility number, which replaces wealth for raids.\"}"
      ]
     },
     "VISIB:446-449": {
