@@ -21,6 +21,7 @@ from own_cuts import between, body_mask
 SRC = Path(__file__).resolve().parents[3] / "RimStarWars"
 ARM = "Armoury", "RM_PaintedClothes/" + SLIM + "/"
 CAPS = ("GenericMilitaryFatigues/hat", "Headbands/bandana", "Republic/officer/hat", "Sith/uniform/ensign/hat", "Sith/uniform/hat", "Helmets/CombatHelmet")
+PEAKS = {"Republic/officer/hat": 36, "Sith/uniform/hat": 20}             # from the side the peak hung before the eye: its tip goes up by so much more
 CLOAKS = ("JediRevan", "Nihilus", "Revan")
 STRAPS = ("bandolier_double", "bandolier_traveler", "bandolier_chewbacca", "bandolier_knife")
 GAUNT = "RimMandrakeSW/SWX/Pawn/BodyType/Gaunt"
@@ -37,7 +38,9 @@ def caps():
         ims = {v: get("Armoury", f"SWApparel/{c}_{v}") for v in VIEWS}
         tops = [int(np.where(right(im) >= 0)[0][0]) for im in ims.values()]; sy = lift(ims["south"], min(tops))
         if sy is None: raise SystemExit(f"{c}: sits well already; take it off the list")
-        for v, im in ims.items(): yield ARM[0], f"{ARM[1]}SWApparel/{c}_{v}", remap(im, np.broadcast_to(sy[:, None], (S, S)), x)
+        for v, im in ims.items():
+            peak = PEAKS.get(c, 0) * np.clip((x - 220) / 150, 0, 1) if v == "east" else 0
+            yield ARM[0], f"{ARM[1]}SWApparel/{c}_{v}", remap(im, np.interp(y + peak, y[:, 0], sy), x)
 
 
 def cloaks():

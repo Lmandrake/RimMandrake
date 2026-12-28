@@ -27,7 +27,7 @@ namespace RimMandrake.PaintedClothes
     // The drawing asks from worker threads: only plain values are read here.
     public static class Figure
     {
-        public const float WomanFront = 1.2f, WomanSide = 1.25f, ThinFront = 1.25f, ThinSide = 1.22f;
+        public const float WomanFront = 1.32f, WomanSide = 1.32f, ThinFront = 1.38f, ThinSide = 1.3f;
         private const string Bodies = "RM_Faces/Bodies/";
         private static readonly ConcurrentDictionary<string, int> shape = new ConcurrentDictionary<string, int>();     // body picture -> 0 stays, 1 woman, 2 thin
         private static readonly ConcurrentDictionary<string, bool> gameWide = new ConcurrentDictionary<string, bool>();  // garment picture -> cut for the game's woman
@@ -88,7 +88,7 @@ namespace RimMandrake.PaintedClothes
         }
 
         // A garment cut for the game's own woman is nearly wide enough already: on the wider body it needs this much, or her sides show beside it.
-        public const float CutForHerFront = 1.1f, CutForHerSide = 1.04f;
+        public const float CutForHerFront = 1.22f, CutForHerSide = 1.12f;
 
         internal static void AfterGarmentScale(PawnRenderNode n, PawnDrawParms parms, ref Vector3 __result)
         {

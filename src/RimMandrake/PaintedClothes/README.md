@@ -24,7 +24,7 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 - A head type whose eyes lie higher than a man's has the extension `HatsSitHigher`: `up` in cells, and `madeForIt`, the hats that were painted for that head
   and stay where they are. A garment that covers the eyes or the full head stays too, and from behind no hat goes up. The Gamorrean has it
   (RimStarWars: Races).
-- The width of the woman and of the thin person is a factor at the time of drawing (`Figure`), not a change of a picture; a garment cut for the game's own woman keeps its width.
+- The width of the woman and of the thin person is a factor at the time of drawing (`Figure`: about a third), not a change of a picture; a garment cut for the game's own woman gets a part of it.
   Both rules have a switch in the Mod Settings.
 - How the pictures are made: `../Utils/clothes/README.md`.
 

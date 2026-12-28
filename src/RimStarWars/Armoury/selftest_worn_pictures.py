@@ -7,6 +7,7 @@ Each check can go red: an item without a picture for one body is a red cross on 
 by the same programs that repaired them (Utils/clothes/refit.py), which must find nothing more to do; an item gated on a mod that our lists no longer hold
 is in no game, and the game logs nothing about it.
 """
+import re
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -56,6 +57,19 @@ class WornPictures(unittest.TestCase):
         for c in refit.CAPS:
             game, ours = (refit.get("Armoury", f"{base}SWApparel/{c}_south") for base in ("", refit.ARM[1])); self.assertIsNotNone(refit.lift(game, 150), c)
             up = refit.lift(ours, 150); self.assertTrue(up is None or np.abs(up - np.arange(refit.S)).max() < 12, f"{c} still lies over the eyes")
+
+    def test_her_sides_do_not_show_beside_clothes_cut_for_the_games_woman(self):
+        """Painted Clothes draws the painted woman wider; a garment without a cut of its own for her must be drawn wide enough to cover her. Points of 512 x 512."""
+        code = (RSW.parent / "RimMandrake/PaintedClothes/Source/RM_Figure.cs").read_text(); k = {n: float(re.search(rf"\b{n} = ([\d.]+)f", code)[1]) for n in ("WomanFront", "WomanSide", "CutForHerFront", "CutForHerSide")}
+        seen = 0; X = np.arange(refit.S)[None]; wide = lambda m, by: m[:, np.clip(np.round(256 + (X[0] - 256) / by), 0, refit.S - 1).astype(int)]
+        for f in sorted(TEX.glob("SWApparel/**/*_Female_south.png")):
+            base = str(f.relative_to(TEX))[:-len("_south.png")]
+            if (TEX / refit.ARM[1] / f"{base}_south.png").exists(): continue                   # this one has a cut for her
+            for v in VIEWS:
+                side = "Side" if v == "east" else "Front"; cloth = wide(np.asarray(refit.get("Armoury", f"{base}_{v}"))[..., 3] > 128, k["CutForHer" + side]); her = wide(refit.body_mask("Female", v, True), k["Woman" + side])
+                full = cloth.sum(1) > 150; first, last = np.argmax(cloth, 1)[:, None], refit.S - 1 - np.argmax(cloth[:, ::-1], 1)[:, None]; seen += 1
+                self.assertLess((her & ((X < first) | (X > last)))[full].sum(), 450, f"{base}_{v}: her sides show beside it")
+        self.assertGreater(seen, 100)
 
     def test_no_repainted_weapon_and_no_gaunt_body_has_the_black_line(self):
         for f in [TEX / f"{w}.png" for w in refit.WEAPONS] + [RSW / "StarWarsRaces/Textures" / f"{refit.GAUNT}_{v}.png" for v in VIEWS]: self.assertGreater(rim(f), 25, f.name)
