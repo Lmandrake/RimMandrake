@@ -47,6 +47,7 @@ for _p in (str(HERE), str(UTILS), str(UTILS / "art"), str(UTILS.parent / "rimflo
     if _p not in sys.path:
         sys.path.append(_p)
 import state_dir  # noqa: E402
+import time_budget  # noqa: E402
 
 LIST, MD = "art_wanted.json", "art_wanted.md"
 PREFIX = "wish_"
@@ -215,7 +216,7 @@ def file_rows(root: Path, new: list[dict], dry: bool) -> tuple[int, int, str]:
     try:
         r = subprocess.run([sys.executable, str(HERE / "fill_queue.py"), "--input", fh.name] + (["--dry-run"] if dry else []),
                            env=dict(os.environ, ARTPIPE_STATE_DIR=str(root), ARTPIPE_STATE=str(root)), capture_output=True,
-                           text=True, timeout=1200)     # hang guard: filing 200 rows takes about a minute
+                           text=True, timeout=time_budget.CALL_S)
     finally:
         os.unlink(fh.name)
     m = FILED_RE.search(r.stdout)
@@ -289,7 +290,7 @@ def make_ground_repeat(p: Path) -> Path:
     """The run kit's seamless_tile.py makes the drawn ground repeat; -> the finished file beside the drawing."""
     out = p.with_name("tile.png")
     r = subprocess.run([sys.executable, str(hansolo() / "harness/run_tools/seamless_tile.py"), str(p), str(out)],
-                       capture_output=True, text=True, timeout=600)     # hang guard: one tile takes seconds
+                       capture_output=True, text=True, timeout=time_budget.CALL_S)
     if r.returncode not in (0, 1, 3) or not out.is_file():             # 1 and 3 are its words on a seam: the judge looks
         raise RuntimeError("seamless_tile.py rc=%d: %s" % (r.returncode, (r.stderr or r.stdout).strip()[-300:]))
     return out
