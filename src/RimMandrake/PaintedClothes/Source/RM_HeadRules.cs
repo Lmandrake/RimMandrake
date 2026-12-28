@@ -8,6 +8,9 @@ namespace RimMandrake.PaintedClothes
         public const string Chins = "OnManChins/", Low = "OnPaintedBodies/", High = "OnHighBrows/";
         public static readonly string[] AllSets = { Chins + High, Chins + Low, Chins, High, Low };
 
+        // marked: what the head says of itself; null when it says nothing. The heads of the painted men and women come from the mod Faces, not from the game.
+        public static bool ManlikeChin(bool? marked, bool gamesOwn, bool paintedPerson) => marked ?? (gamesOwn || paintedPerson);
+
         // The sets of pictures that fit a head, the best first. A head without the chin of a man never gets a strap or a chin bar.
         public static IEnumerable<string> Sets(bool manlikeChin, bool highEyes, bool highBrows)
         {

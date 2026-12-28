@@ -61,6 +61,9 @@ static class Test
         Is(Sets(true, false, false), "OnManChins/", "a man as the game draws him");
         Is(Sets(false, false, false), "", "a head of unknown shape");
 
+        Is(HeadRules.ManlikeChin(null, false, true), true, "the painted man of the mod Faces"); Is(HeadRules.ManlikeChin(null, true, false), true, "the man of the game");
+        Is(HeadRules.ManlikeChin(false, false, true), false, "a head that says no"); Is(HeadRules.ManlikeChin(null, false, false), false, "a head of another mod");
+
         var painted = (false, false, true); var drawn = (false, false, false); var helmet = (true, true, true); var goggles = (false, true, false);
         Is(On(painted).LiesAsPainted, true, "a painted hat lies"); Is(On(painted).Lift(.2f, false), 0f, "nobody lifts a painted hat");
         Is(On(drawn).LiesAsPainted, false, "a drawn hat may be moved"); Is(On(drawn).Lift(.2f, false), .2f, "a drawn hat clears the eyes");

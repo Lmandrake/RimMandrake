@@ -67,7 +67,7 @@ namespace RimMandrake.PaintedClothes
 
         public static HeadShape Shape(Pawn p) => p?.story?.headType != null && shapes.TryGetValue(p.story.headType, out HeadShape shape) ? shape : null;
 
-        private static bool ManlikeChin(Pawn p, HeadShape shape) => shape != null ? shape.manlikeChin : p.story?.headType?.modContentPack?.IsOfficialMod == true;
+        private static bool ManlikeChin(Pawn p, HeadShape shape) => HeadRules.ManlikeChin(shape?.manlikeChin, p.story?.headType?.modContentPack?.IsOfficialMod == true, PaintedPeople.Head(p));
 
         // The picture of a hat for the head of `p`: the first set that fits this head and has the hat. `path`: where the pictures of the garment are.
         public static string Picture(Pawn p, string path)
