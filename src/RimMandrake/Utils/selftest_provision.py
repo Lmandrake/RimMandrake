@@ -9,6 +9,7 @@ provision phase by default and passes the opt-out; walk_stage._stage provisions 
 import contextlib
 import glob
 import io
+import json
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -192,10 +193,13 @@ def t_a_stuffed_thing_names_its_stuff():
         def order(self, *a, **kw):
             return {}
 
+    output = io.StringIO()
     with patch.object(scenelib, "Scene", Fake), patch.object(scenelib, "run", lambda *a, **kw: None), \
             patch.object(scenelib, "setting", lambda *a, **kw: contextlib.nullcontext()), \
-            contextlib.redirect_stdout(io.StringIO()):
+            contextlib.redirect_stdout(output):
         scenarios.glow_tank_fed()
+    results = [json.loads(line)["result"] for line in output.getvalue().splitlines()]
+    check("glow_tank_evidence_has_an_unmeasured_result", results == ["UNMEASURED"] * 3, results)
     bottles = [(d, st) for d, st in puts if d in STUFFED]
     check("a_scene_never_puts_a_stuffed_thing_without_stuff", bottles and all(st for _, st in bottles), bottles)
 
@@ -254,23 +258,52 @@ def t_four_answers():
 
 def t_scene_open_provisions():
     import scene
-    seen = []
+    steps = []
 
     def fake(call, days=P.DAYS, off=None):
-        seen.append(off)
+        steps.append(("provision", off))
         return {"state": P.OFF if off else P.PROVISIONED, "why": off, "colonists": 1, "want": {}, "have": {}, "did": []}
-    check("scene_phases_name_provision_before_arm", scene.PHASES.index("provision") == scene.PHASES.index("arm") - 1, scene.PHASES)
 
-    class S(object):
+    class S:
         _call = None
         _provision = scene.Session._provision
-    rec = scene.Receipt("scene.open", None)
-    with patch.object(P, "provide", fake):
-        p = {"did": []}
-        S()._provision(p, scene._provision_off(None), rec)
-        S()._provision(p, scene._provision_off("off: tests hunger"), rec)
-    check("scene_open_provisions_when_needs_say_nothing", seen[:1] == [None], seen)
-    check("scene_open_passes_the_opt_out_with_its_why", seen[1:] == ["tests hunger"], seen)
+
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def _receipt(self, operation):
+            return scene.Receipt(operation, None)
+
+        def _finish(self, rec, **kwargs):
+            return rec
+
+        def _lock(self, *args):
+            pass
+
+        _identify = _load = _settle = _lock
+
+        def _calm(self, *args):
+            steps.append("calm")
+
+        def _arm(self, *args):
+            steps.append("arm")
+
+        def _put_back(self):
+            return []
+
+    with patch.object(scene, "_world", return_value=None), \
+            patch.object(scene, "_game_key", return_value=("Fixture", "fixture", "F")), \
+            patch.object(scene, "Session", S), patch.object(P, "provide", fake):
+        for needs, name, reason in (
+            ({}, "scene_open_provisions_when_needs_say_nothing", None),
+            ({"provision": "off: tests hunger"}, "scene_open_passes_the_opt_out_with_its_why", "tests hunger"),
+        ):
+            steps.clear()
+            opened = scene.open("Fixture", needs=needs).opened
+            phases = [p["phase"] for p in opened if p["state"] == "done"]
+            check(name, steps == ["calm", ("provision", reason), "arm"], steps)
+            check("scene_phases_name_provision_before_arm",
+                  phases[-3:] == ["calm", "provision", "arm"], phases)
     for state, rep in ((P.SHORT, {"state": P.SHORT, "colonists": 1, "want": {P.MEAL: 14}, "have": {P.MEAL: 0}, "did": []}),
                        (P.COULD_NOT_LOOK, {"state": P.COULD_NOT_LOOK, "why": "planted read failure", "did": []})):
         rec2, p2 = scene.Receipt("scene.open", None), {"did": []}

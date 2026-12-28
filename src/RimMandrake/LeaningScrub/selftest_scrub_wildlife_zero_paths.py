@@ -254,11 +254,8 @@ check("Z4 value red on a narrow band", band_value_bad(_v("<ComfyTemperatureMax>%
 check("Z4 value red on no band", band_value_bad(_v(""), _B))
 check("Z4 value red on the other band", band_value_bad(_v("<ComfyTemperatureMin>-50</ComfyTemperatureMin>"), _B))
 
-patch_hits, patch_seen, comfy_ok = [], 0, 0
-for path in glob.glob(os.path.join(SRC, "**", "Patches", "**", "*.xml"), recursive=True):
-    root = parse(path)
-    if root is None:
-        continue
+def scan_patch(path, root):
+    patch_hits, patch_seen, comfy_ok = [], 0, 0
     parents = {c: p for p in root.iter() for c in p}
     for xp in root.iter("xpath"):
         text = (xp.text or "").strip()
@@ -288,6 +285,13 @@ for path in glob.glob(os.path.join(SRC, "**", "Patches", "**", "*.xml"), recursi
         scope = band_scope(text)
         risky = re.search(r"!=|\bor\b|\||[<>]|\(|\.\.|::|\w//|\]//", scope.replace("text()", "").replace("[", " [")) \
             or len(names) != 1
+        if cls == "PatchOperationAdd" and (BIOME in names or risky) and _val is not None:
+            prevents = _val.findall("preventGenSteps/li")
+            if re.search(r"/preventGenSteps(?:\[|$)", text):
+                prevents += _val.findall("li")
+            if any((entry.text or "").strip() == "Animals" for entry in prevents):
+                patch_hits.append("%s: %s prevents the Animals genstep on %s" % (rel, cls, text))
+                continue
         if NATIVE_RX.search(text) and cls not in ADDS and not re.search(r"ComfyTemperature(?:Min|Max)$", scope) and (
                 re.search(r"(?:statBases|race|\])$", scope) or re.search(r"/statBases/?$|/race(?:/|$)", scope)):
             patch_hits.append("%s: %s on a native's def/statBases/race %s" % (rel, cls, text))
@@ -306,6 +310,30 @@ for path in glob.glob(os.path.join(SRC, "**", "Patches", "**", "*.xml"), recursi
                 patch_hits.append("%s: %s on %s" % (rel, cls, text))
         elif cls not in ADDS and risky:
             patch_hits.append("%s: unscoped %s %s" % (rel, cls, text))
+    return patch_hits, patch_seen, comfy_ok
+
+
+# A single-biome Add can still suppress the entire wildlife generation step.
+_animals_add = ET.fromstring("""
+<Patch>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/BiomeDef[defName="RM_LeaningScrub"]/preventGenSteps</xpath>
+        <value><li>Animals</li></value>
+    </Operation>
+</Patch>
+""")
+check("Z4 rejects adding Animals to the Scrub's preventGenSteps",
+      bool(scan_patch("animals_add.xml", _animals_add)[0]))
+
+patch_hits, patch_seen, comfy_ok = [], 0, 0
+for path in glob.glob(os.path.join(SRC, "**", "Patches", "**", "*.xml"), recursive=True):
+    root = parse(path)
+    if root is None:
+        continue
+    hits, seen, ok = scan_patch(path, root)
+    patch_hits.extend(hits)
+    patch_seen += seen
+    comfy_ok += ok
 INFO["patch_hits"], INFO["patch_xpaths_on_scrub"], INFO["native_band_patches"] = len(patch_hits), patch_seen, comfy_ok
 check("Z4 sanity", patch_seen >= 1, "the patch scan saw no xpath on %s (WildAnimals_LeaningScrub.xml adds one); the "
       "instrument is blind" % BIOME)

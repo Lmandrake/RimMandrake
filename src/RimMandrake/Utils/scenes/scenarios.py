@@ -27,7 +27,7 @@ def glow_tank_fed(*liquids):
             after = (sc.inspect(gt["id"]), sc.inspect(lt["id"]))
             with S.setting(LP, tankNeedsWater="False"):
                 S.run(120); off = sc.inspect(gt["id"])
-            out("glow_tank_fed", {"SaltWater": "A2", "FreshWater": "A3", "Brine": "A3b"}[liquid], "?",
+            out("glow_tank_fed", {"SaltWater": "A2", "FreshWater": "A3", "Brine": "A3b"}[liquid], "UNMEASURED",
                 dict(liquid=liquid, gt_before=before[0][-420:], lt_before=before[1][-200:], gt_after=after[0][-420:], lt_after=after[1][-200:], gt_setting_off=off[-300:]))
 
 
@@ -53,7 +53,7 @@ def abyss_dark():
             with S.setting(AB, darkSparesDeepfire="False"):
                 S.run(700); rows.append(rd("spare_off"))
             S.run(700); rows.append(rd("spare_on_again"))
-            out("abyss_dark", "DEEPFIRE_A2", "?", rows)
+            out("abyss_dark", "DEEPFIRE_A2", "UNMEASURED", rows)
     finally:
         S.drop_map(mid, 114470)
 
@@ -67,7 +67,7 @@ def tank_control():
         for i in range(4):
             rows.append(sc.comp("RM_GlowTank", "Glower", "GlowRadius,Glows")); S.run(500)
         rows.append(sc.inspect(tk["id"])[-300:]); rows.append(sc.inspect(sc.find("WoodFiredGenerator")["id"])[-200:]); rows.append(sc.netsize("RM_GlowTank"))
-        out("tank_control", "DEEPFIRE_A2_control", "?", rows)
+        out("tank_control", "DEEPFIRE_A2_control", "UNMEASURED", rows)
 
 def abyss_dark2():
     """Isolate the tank: seeded+powered tank in the Abyss, read radius with Clear weather (no Dark), then the Dark with
@@ -86,7 +86,7 @@ def abyss_dark2():
             with S.setting(AB, darkEnabled="False"):
                 S.run(800); rows.append(rd("darkEnabled_off"))
             S.run(800); rows.append(rd("darkEnabled_restored"))
-            out("abyss_dark2", "DEEPFIRE_A2", "?", rows)
+            out("abyss_dark2", "DEEPFIRE_A2", "UNMEASURED", rows)
     finally:
         S.drop_map(mid, 114470)
 
@@ -119,7 +119,7 @@ def greentide_heat(hours=6):
                     S.run(500); S.call("jawa/kill_hostiles")
                 rows.append(rd("h%d" % (h + 1)))
             room.clear()
-            out("greentide_heat", "WETBULB_A3", "?", rows)
+            out("greentide_heat", "WETBULB_A3", "UNMEASURED", rows)
     finally:
         S.drop_map(mid, 114480)
 
@@ -134,7 +134,7 @@ def sealed_suit(stuff="Cloth"):
         after = comfy()
         ts = S.call("jawa/thing_stats", thing=suit["id"], stats="Insulation_Heat,StuffEffectMultiplierInsulation_Heat")
         st = S.call("jawa/get_defs", defs="ThingDef/%s" % stuff, fields="stuffProps")
-        out("sealed_suit", "WETBULB_A4", "?", dict(before=before, after=after, suit_stats=ts, order=str(r)[:150], stuff=str(st)[:500]))
+        out("sealed_suit", "WETBULB_A4", "UNMEASURED", dict(before=before, after=after, suit_stats=ts, order=str(r)[:150], stuff=str(st)[:500]))
 
 def chill_pump():
     """CHILL_AIR_PUMP_1 A2/A3/A4 on a Chill seabed map (RM_SeabedLayer under a RM_TheChill surface tile): a fuelled stove lights only
@@ -167,7 +167,7 @@ def chill_pump():
             # A4: an unroofed room: strip the roof over the interior and switch one pump on
             rows.append(dict(note="unroof_and_on", after=setp(a, True), roof=str(S.call("jawa/set_roof_batch", ops="%d,%d,6,6" % (sc.x + 1, sc.z + 1), roofDef="none"))[:120])); S.run(600)
             rd(sc, stove, "A4_unroofed_pump_on", pumps)
-            out("chill_pump", "CHILL_A2_A3_A4", "?", rows)
+            out("chill_pump", "CHILL_A2_A3_A4", "UNMEASURED", rows)
     finally:
         S.drop_map(mid, 114490)
 
@@ -191,7 +191,7 @@ def piinnok_fire():
                 x, z = b["pos"]["x"], b["pos"]["z"]; S.call("jawa/map_fire", action="start", rect="%d,%d,1,1" % (x, z), fireSize=1.8)
             S.run(30); rows.append(dict(tag="fire%d" % i, piinnok=st(pk), muffalo=st(mf)))
         S.run(300); rows.append(dict(tag="end", piinnok=st(pk), muffalo=st(mf)))
-        out("piinnok_fire", "WATCHERS_D4_fire", "?", rows)
+        out("piinnok_fire", "WATCHERS_D4_fire", "UNMEASURED", rows)
 
 if __name__ == "__main__":
     globals()[sys.argv[1]](*sys.argv[2:])
