@@ -1,0 +1,2 @@
+# mentions.sh <regex> : live (non-test, non-record) lines that name it
+grep -rnE "$1" src infrastructure/stevedesktop infrastructure/agents/*.md .claude skills pipe game acct bridge publish sound CLAUDE.md --include=*.py --include=*.sh --include=*.json --include=*.ps1 --include=*.md --include=pipe --include=game --include=publish 2>/dev/null | grep -vE "selftest|art_source|/fixtures/|modledger_readings|outside_review|pipeline_tests\.d|boundary_pages\.d|roles/spec|skills/.*traps|$2" | cut -c1-${3:-190}

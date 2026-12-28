@@ -1,0 +1,32 @@
+Retire the old pipelines: their code, tests, roles, timers and pages leave main
+
+The user's word, 7:20 PM PST Dec 27, 2026: "Yes ,we will retire ALL the old pipeline stuff including Maturation. Of
+course we'll keep the pieces we're literally still using! [...] Then start stripping down anything we don't use anymore.
+Be careful around things we still do, but they need a skeptical eye. Trimming them to the core that we actually need is
+the order of the day." His card answers of the same evening: Workshop Pipeline "Remove it, fix the mod starter"; nightly
+test "Remove it completely"; Operations "Alarms only"; Mods Now "Remove the page"; the daily prose check and the art
+autojudge timer "Remove both"; Code Status Now "Keep it, pause the scan and page update. For later review when we're much
+more advanced and mature."
+
+What leaves: the Maturation Pipeline (tick, stages, report cards, walk brief, Designer passes), the Workshop Pipeline
+(list dispatch, work router, work bundles, outcome-check timer), the Guardian test lane (testq), the nightly and weekly
+test runs with their repair helpers, the quiet scan, the outside reviewer keeper, the findings judge, the retired pages,
+and every test, role text, setting, hook and unit that only they used. About 1,690 files.
+Any part can be read again: ./old-pipeline (it reads the git tag old-pipeline, which nobody moves).
+
+What stays: detached runs and queued launches, ./publish and its checks, the game lock, the account plan, the art and
+sound pipelines, the bridge, his recorded words, phone alerts, the public pages, the control store, and what HanSolo runs
+call. The live acts that sat inside the old ticks moved first (upkeep.py on the metronome).
+
+Census with a caller for each part: design/specs/2026-12-27-stop-idle-machinery/census.md.
+
+Three silent faults found and repaired on the way: a run that ended badly was handed to a receiver that no longer
+existed, so nobody was told (handoff_routes.json now names the Conductor); the watch on lost window restarts refused
+every pass from Dec 25 to Dec 28 after a crash filled its state with NUL bytes (it now starts a new state); a live
+promise that stands broken for 30 minutes now rings an Operations alarm (timers.promises_broken), because the ticket
+alone reached nobody.
+
+The way back: revert this commit.
+
+Direct: the strip of the retired pipelines, ordered by the user on Dec 27, 2026; no pipeline found it.
+Co-Authored-By: Claude Code <noreply@anthropic.com>
