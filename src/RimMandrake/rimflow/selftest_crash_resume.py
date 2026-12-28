@@ -26,6 +26,7 @@ os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(TMP, "voids.jsonl")
 os.environ["RM_DETACHED_POOL"] = os.path.join(TMP, "pool")
 os.environ["RM_HAND_QUEUE_DIR"] = os.path.join(TMP, "hand_queue")
+os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "state", "maturation")     # the landing door sets its own
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 import left_open_continue as LOC  # noqa: E402

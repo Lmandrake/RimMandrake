@@ -345,6 +345,10 @@
    "n": 1,
    "why": "an alarm that the filer itself is broken; the filing is tried again each pass"
   },
+  "src/RimMandrake/rimflow/stop_resume.py::crash_stop::end - last > CRASH_QUIET_S": {
+   "n": 1,
+   "why": "a time in seconds, not a count: how long the run gave no sign of life before its machine went down; it judges no outcome and spends no try"
+  },
   "src/RimMandrake/rimflow/stop_resume.py::classify::n >= MAX_TRIES": {
    "n": 1,
    "why": "counts launch refusals of a resume, which spend nothing: past MAX_TRIES the refusal is said once and the resume is tried again every REFUSED_WAIT_S; nothing gives up"
