@@ -1,8 +1,7 @@
 # The Flood-Witness Invitation — Utinni campaign quest spec
 
 _Prose spec per `skills/rimworld-quests/SKILL.md` §2, authored 2026-09-12.
-Downstream of the RULED design in
-`design/Jawa/worldbuilding/flood_witness_event_design.md` (owner rulings
+Downstream of `design/truestore/biome_cracked_lands.md` (owner rulings
 2026-09-10: declinable Moisture Farmer invitation with a re-offer scheduler,
 never a forced interception; impact and drowning can kill;
 one canonical fixed authored Cracked Lands tile; trigger = the player's first
@@ -241,9 +240,9 @@ asker-faction reward dependency the fiction doesn't have.
   RNG never delivers a lesser version first.
 - **Natural afterwards:** post-witness floods are the dependency's standing
   mechanic (incident-driven, long refire ⚙, full chime ladder every time,
-  same injury-ceiling law). The quest itself never re-offers; the *flood*
+  same rule: impact and drowning can kill). The quest itself never re-offers; the *flood*
   recurs as a designed moment. Honest consequences apply: floor structures
-  and pawns that ignore the ladder take the (capped, non-lethal) hit.
+  and pawns that ignore the ladder are hit: most are badly hurt and few die.
 - Abandoned or expired instances end `Unknown` and cost nothing; each
   re-offer is fictionally a new storm, so repetition reads as weather, not
   as a stuck quest log.

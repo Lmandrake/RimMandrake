@@ -1,6 +1,6 @@
 # The Grey Sea
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -14,12 +14,38 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Small patches of brine lie round the sea, because it slowly dries away, "like the Dead Sea" (2026-08-22). [HISWORDS:395]
 - PROPOSED (the design of the shores): salt grows on whatever stands still in the wind, a sleeper too, who wakes stiff and never dead; a person who works or walks does not crust. Each dome grew round something: a crate, a beast, a person, a machine. [SHORES:33-38]
 - PROPOSED (the design of 2026-11-18): it is a salt sea with no way out, shrinking, and all that it holds settles to the bottom. Salt falls through the water like snow, and pools of heavier brine lie in the hollows with their own surfaces and shores. Everything that enters dies, and everything that dies there keeps: what holds still is jacketed in crystal and stands for good, the losses of the war among it. Stillness is death. Two animals own the place: something enormous and crusted that moves between the pillars in a temper, and a skeletal thing the size of a person that watches. [DESIGN:53-60] [DESIGN:63-65] [DESIGN:67-68]
+- What the salt encases never rots: it stands until somebody chisels it out. Tar keeps the soft, and the brine keeps the shape. [SHEET:77-80] [SHEET:451-452]
+- A person who is encased is a thing on the map and not an illness: the others mine the person out alive. The air inside runs out slowly, and an alert counts it down; if nobody comes, the body stays in the block (his ruling of 2026-09-26). [SHEET:307-312] [DESIGN:136-139]
+- The pools and the plumes take people and droids, and never animals. [DESIGN:291-294]
+- The plume of a chimney encases too, at a shorter range and in plain sight; a pool gives no warning except its stillness. Channels of heavy brine run downhill from the chimneys into the pools, so the slope of the floor points at the danger (2026-09-26). [SHEET:239-241] [SHEET:261-265] [DESIGN:132-135]
+- The murk is only a picture: nobody loses the way in it and nobody walks slower (his card of 2026-09-27). [SHEET:97-100]
+- The pillars are built by a living film, the pillar-mason, which grows upward to a light that it never reaches. [SHEET:90-93]
+- The crust on the ship grows faster under salt snow, and beside a chimney field or a brine channel (his card of 2026-09-27). [DESIGN:165-169]
+- A crusted ship can always tear itself free at once, at the price of damage to the whole hull (his card of 2026-10-08). [DESIGN:170-173]
+- The salt of the shore is not harvested; the salt of the floor is the prize (2026-09-26). [SHEET:271-274]
+- PROPOSED (the design): nobody raids here, and no ancient machine wakes. [DESIGN:303-307]
+
+## What lives here
+
+- Nothing here schools or swarms; each animal lives alone. [SHEET:443-446]
+- Nothing here glows, except the one mark of the crusted giant and the instant of an Elder's discharge. [SHEET:449-450] [SHEET:352-355]
+- The crusted giant was bred in the Miasma and came back for centuries alone. It is ill-tempered and wears the salt as armour, so it looks like a pillar until it moves. It scrapes its crust off on the pillars: a fresh scrape says that it is near. In the murk its one coloured mark is seen before anything else. [SHEET:101-110]
+- The fessk is the undertaker: a skeletal thing like a shrimp, as large as a man, clever, nimble and shy. It works the freshly dead before the salt takes them, and it watches people from behind a pillar. It never attacks, and nobody tames it. [SHEET:111-117] [SHEET:447-448]
+- The orruhmu looks like a salt dome at the edge of a pool. One person can work beside it; when two or more people stand near it, it swells, and then it squirts and encases the nearest (his ruling of 2026-09-27). [SHEET:162-166] [DESIGN:455]
+- A pale ribbon without eyes, the essarn, swims above the pools; a clam, a mussel and a shrimp as large as a hand work the litter. The line brings up few kinds, and every one of them is alive on the floor. [DESIGN:153-157]
+- Ten small grey plants grow between the crystal plants, and each is another answer to salt. [DESIGN:146-152]
+- The masonmat grows at the feet of the pillars, the rimebeard on the formations, the milkwell makes the water round it gentler, the saltswoon is a puddle for most of its life, salt cannot take the neverset, and the murkblush has colour only while a lamp is on it. [FLORA:99] [FLORA:120] [FLORA:160] [FLORA:204] [FLORA:268] [FLORA:289] [DESIGN:146-152]
+- The stillbloom is a white pool lily: seen through the murk it says that a pool is there, and it always grows just out of reach. [DESIGN:151-152]
+- An Elder's discharge is its defence when its pool is disturbed, and a rare event by itself. The sign before it is motion, crackle and sound, never a light (2026-09-27). [SHEET:343-355]
+- Each Elder has seen its own things, so what one has already taken is still new to the next (2026-09-26). [SHEET:336-342]
+- "The Reshapers" is the Elders' own word for the Rakata (2026-09-26). [SHEET:356-358]
 
 ## What a crew takes away
 
 - Its crystal salt has four colours: white, pink, violet and amber. [VISIT:43]
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, that crystal salt. [VISIT:43]
 - PROPOSED (the design): raw salt by the sack; wrecks mined out of crystal; a rare catch (a salt cameo, a ring in its jacket). There is life to catch here too: "There should be fish" (2026-09-26). [DESIGN:332] [DESIGN:336] [DESIGN:340-341] [HISWORDS:1241]
+- Wrecks from the war stand encased where they sank: the crew mines the crystal first and then strips the wreck. [DESIGN:128-130]
 
 ## What stays
 
@@ -59,3 +85,5 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| SHEET | `old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md` |
+| FLORA | `old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md` |

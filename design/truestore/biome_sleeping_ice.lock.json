@@ -93,6 +93,54 @@
    }
   },
   {
+   "statement": "The ice is dirty white, never blue: hard ground to every edge, with no plant, no water in any form, no wind and no weather at its heart. [DESIGN:380]",
+   "sources": {
+    "DESIGN:380": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- The land: hard dirty-white ice, no plants, no water, no weather, the aurora overhead. (built) Hoarfrost forms as"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The surface stays nearly empty: no ordinary animal lives here, and the natives of the ice carry the place (his sitting of 2026-09-24). [ROSTER:72]",
+   "sources": {
+    "ROSTER:72": {
+     "file": "design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json",
+     "text": [
+      "      \"reason\": \"owner ruling at NIGHTSIDE_ICE_DESIGN_SITTING_1, 2026-09-24: all donor residents evicted — they don't make sense here; the surface stays near-empty and the authored natives (shivven/dhorrumak/wyrmlets/frissim/sohl/catalytic sheets) carry the biome; owner: 'Summit crab should be adapted into the weeping stones as a whole canyon filling crab' — adaptation row added to weeping_stones.json new_defs\","
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No walking giant lives or passes here. [CHOICES:299]",
+   "sources": {
+    "CHOICES:299": {
+     "file": "old-designs:design/concepts/SleepingIce/rewrite_choices.md",
+     "text": [
+      "| No giant can live here; no titan passage | titan calls | kept | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The full dark gives a ship one step of cover from orbit, and this place has no other cover (his card of 2026-11-19). [DESIGN:78-82]",
+   "sources": {
+    "DESIGN:78-82": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "",
+      "**Cover from orbit: one step, from the dark.** His card of 2026-11-19: *\"Full dark is one step, like fog; canopy,",
+      "steam, fog and rock walls one step each, added\"*, and nothing pauses the search for good. The plateau never sees",
+      "the sun, so every ship here has that one step. It has no canopy, no steam, no fog and no weather; it is open white",
+      "ice under a bright aurora. The sheet also has *\"Buried and bermed structures, exteriors at ambient — thermal"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]",
    "sources": {
     "DESIGN:35-38": {
@@ -154,6 +202,26 @@
    }
   },
   {
+   "statement": "PROPOSED (the design): the wrecks are few and nothing replaces them. A frozen cylinder may hold some fuel, and that is the only fuel here; the droids lower down, at the propane lakes, sell it. [DESIGN:254-263]",
+   "sources": {
+    "DESIGN:254-263": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "biome allows has almost nothing to work on here, because there are no plants; it runs on carcasses and on what the",
+      "crew carried in. The one local find is salvage: a frost-locked cylinder can hold chemfuel (the tank salvage table in",
+      "`src/RimMandrake/Wreckage/Defs/ThingSetMakerDefs/RM_SalvageLoot.xml` lists it), a few to a map and never renewed.",
+      "That is a very Jawa way to refuel and it is not a supply. The rich fuel of the deep night is the next biome down the",
+      "slope, the propane sea, and it belongs to that design. **Where fuel is bought:** from the droids. His words of",
+      "2026-08-30 (`infrastructure/state/canon.yml`, quoted in the closed item `FDE_NIGHTSIDE_VERIFY_1`): the nightside",
+      "droids *\"generate fuel they sell to the Junkers via long-distance pipes.\"* That item found the two fuel",
+      "settlements he meant are *The Cracking Station* and *Coldfire*, on the propane lakes below this plateau; *The",
+      "Trade Socket* and *Vent Nine* sit out here for neutrality, not fuel. So the nearest shop is downslope and it",
+      "already sells; whether droids who sell to Junkers will sell to a Jawa crew with the Empire behind it, and at"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Off since 2026-12-22: ice that hardens as it is cut; the Abyss's Dark drifting in; the Cold Ledger rite; machines that run on cold (superconductors, heat dumping, the aurora power tap); raiders and packs drawn by warmth. [OFF:56]",
    "sources": {
     "OFF:56": {
@@ -177,13 +245,297 @@
    }
   },
   {
-   "statement": "Some ideas for this place were refused on 2026-10-01: \"I don't like any of these. We should likely just pass this.\" [WORDS:14-15]",
+   "statement": "Refused on 2026-10-01, with \"I don't like any of these. We should likely just pass this\": a choir of breath that makes the ice sing, a rite of witness, a crust that grows on the warm hull, and a press that breaks the ice with the weight of the cargo. A ridge that bargains or creeps toward heat was not chosen. [WORDS:14-15] [DESIGN:437-441]",
    "sources": {
     "WORDS:14-15": {
      "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
      "text": [
       "- 2026-10-01, on ideas that are dropped (`design.md`): \"I don't like any of these. We should likely just pass",
       "  this.\""
+     ]
+    },
+    "DESIGN:437-441": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- The kesshet and the Keel-Press stay down by his answer of 2026-11-19 on declined ship ideas; he can bring either",
+      "  back by name.",
+      "- The Breath-Choir, the Witness Method, the kesshet and the Keel-Press (*\"I don't like any of these. We should",
+      "  likely just pass this.\"*, 2026-10-01). The two ship ideas among them stay down (`Answered on 2026-11-19` 2).",
+      "- The ridge that bargains and the ridge that creeps toward heat (not chosen 2026-10-01)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The shivven, the hunters under the ice, are blind and hairless and as big as a dog. They travel inside the ice, where only a moving seam and a low grumble show them. [DESIGN:137-140]",
+   "sources": {
+    "DESIGN:137-140": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- **The shivven.** Blind, dog-sized, hairless tunnelers that travel *inside* the ice. The player never sees one",
+      "  travel. What shows is a seam running across the ice with a low grumble under it, heading for the warmest thing it",
+      "  can reach. It surfaces to bite that thing and goes for whoever hits it. The sheet's first paragraph already had",
+      "  them: *\"inside the dirty ice, unseen, something is tunneling toward the warmth of whatever just lay down to die.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The first crack that they open is taught by a letter; each later one comes with no time and no direction. A crew that breaks a crack, or lays a floor over it, stops what would come out. [DESIGN:132-136]",
+   "sources": {
+    "DESIGN:132-136": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- **The first crack.** Somewhere in the open ice beside the ship, a crack appears, and a letter explains it once:",
+      "  the ship's warmth has softened the ice around it, something below is coming up through that crack, and there is a",
+      "  countdown. The crack is a thing on the map that can be attacked. Break it and nothing comes. *\"The colony's",
+      "  first-ever breach is precisely timed — it teaches the mechanic; every later breach is vaguely warned, direction",
+      "  unknown.\"* The cleanse's line for the second one: *\"The next warning is a knock without an arrow.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (the Conductor's decision, from his question about a timer on the crack: \"Otherwise how would anyone know?\"): no crack tells the hour at which it opens. It shows in growing steps how near it is. [HISWORDS:3831] [WALK2:7-9]",
+   "sources": {
+    "HISWORDS:3831": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T053742Z-a49e\", \"at\": \"2026-12-25T05:37:42Z\", \"kind\": \"typed\", \"words\": \"Why is there a \\\"crack in the ice, breaks in 18 hours?\\\" Is that timer just for debug testing? Otherwise how would anyone know? And what IS this?\", \"subjects\": [\"biome_sleeping_ice\", \"voice_of_the_texts\"], \"about\": \"why a crack in the ice shows a timer of 18 hours\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The zhissa is a pale goat with six eyes that sees nothing and reads the world by heat, with a pale blue aura round it. It gives milk, and it shocks whoever handles it roughly. [DESIGN:123-125] [ROSTER:130]",
+   "sources": {
+    "DESIGN:123-125": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- **The pale goat.** A zhissa or two cross the plain, six-eyed and seeing nothing, reading the world by heat. They",
+      "  give milk. They discharge static when handled roughly, and a Jawa is rough with everything. The shock is built",
+      "  with teeth: it drops a pawn's consciousness, and repeated shocks carry a rising risk of a stopped heart."
+     ]
+    },
+    "ROSTER:130": {
+     "file": "design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json",
+     "text": [
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): Refashion into nightside biomes, your choice of extreme cold area, make pale blue aura around it | NATIVE: thermal-only sensing line owed in the refashion/rename (owner ruling 2026-09-10: nightside visitor law)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tellurox is a beast of burden that the crew can own, and the plates of its shell make the floor. [DESIGN:387] [OFF:57-58]",
+   "sources": {
+    "DESIGN:387": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- The zhissa with its milk; the tellurox as a pack beast the crew can own; the campaign's dying visitors where the"
+     ]
+    },
+    "OFF:57-58": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** blistering crust (saallen); frost that points at leaks (neshkoll); crevasses that open and collapse; radiation storm in the aurora; rime weather at the edges; insects falling from the sky; floor from a tellurox shell.",
+      "- **Stays, with no tick on the question:** frissim bugs; dhorrumak and its nest; wyrmlets; zhissa's shock."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]",
+   "sources": {
+    "DESIGN:120-122": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- **The ridge is alive and does not care.** The hessarund is *\"a ridge, by every measure you can take of it. It is",
+      "  also one living thing.\"* It mines like stone and gives a chalky, rose-tinted catalyst crust. It never moves and",
+      "  never answers, by the owner's ruling of 2026-10-01 (*\"only a landform\"*)."
+     ]
+    },
+    "WORDS:13": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
+     "text": [
+      "- 2026-10-01, on the ridge (`design.md`): \"only a landform\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tauntaun, the wampa and the mahllik (a big, silky cave lemming) are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:137-151]",
+   "sources": {
+    "ROSTER:137-151": {
+     "file": "design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json",
+     "text": [
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): ice sheet, rename | NATIVE: thermal-only sensing line owed in the refashion/rename (owner ruling 2026-09-10: nightside visitor law); ROSTER_DEAD_BMT_NAMES_SWEEP_1: renamed from BMT_CaveLemming to the ported RSW_ name and WIRED into RUT_SleepingIce at 0.03 on the owner's ruling 2026-09-21. He was shown the cost first: bodySize 1.0 = LARGE, so this takes the biome from ~69% to ~42% small-weighted commonality and BREAKS ECOSYSTEM_PYRAMID_LAW_1 deliberately — not a defect, do not lower or remove it. The rename + thermal-only sensing refashion is still owed on the creature\"",
+      "    },",
+      "    {",
+      "      \"action\": \"import\",",
+      "      \"band\": \"visitor\",",
+      "      \"commonality\": 0.03,",
+      "      \"def\": \"Tauntaun\",",
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): white ice night biome | VISITOR-DYING, never native: margin herds straying in at LOW commonality, radiating heat they cannot afford; feeds the tunnelers (owner ruling 2026-09-10: nightside visitor law)\"",
+      "    },",
+      "    {",
+      "      \"action\": \"import\",",
+      "      \"band\": \"visitor\",",
+      "      \"commonality\": 0.03,",
+      "      \"def\": \"Wampa\",",
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): Ice plains | VISITOR-DYING, never native: follows the straying herds in, low commonality (owner ruling 2026-09-10: nightside visitor law)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (the judging of 2026-11-03): the sohl is a low mound that lunges once at the warmest thing near it, and then lies where it stopped for ever. [DRAFT:55-68]",
+   "sources": {
+    "DRAFT:55-68": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
+     "text": [
+      "### 1.1 sohl (`RM_Sohl`): the one-move animal: DRAFT",
+      "",
+      "- **Kind:** a building-like dormant body (`RM_Sohl_Dormant`, mineable-looking, `Building` with a",
+      "  comp) that becomes a pawn for exactly one move, then a permanent inert body.",
+      "- **Scale:** 4×3 cells dormant; the move covers 8–20 cells in a few seconds; the spent body lies",
+      "  4×3 where it stops, forever.",
+      "- **In play:** placed by map generation as 0–2 per map, on open ice, never on a floor. It reads",
+      "  the heat dial. When a strong heat source (a fire, a heater, a warm pawn lying downed) stays within",
+      "  its reach for long enough, it **commits**: one sudden lunge onto the source's cell, crushing what",
+      "  is there (big blunt damage, no second strike). Then it is spent: a 4×3 body that never moves",
+      "  again, can be cut apart for a large yield of catalyst crust (shared resource with the hessarund)",
+      "  and dense hide-plate. Insulate, and it never moves. There is no fleeing it and no fighting it",
+      "  twice. A sohl that commits at a seam rather than a pawn leaves a fragment behind (the clonal rule,",
+      "  §4: it moved to reproduce); see the oolm, §2.2."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until a thaw frees them, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125]",
+   "sources": {
+    "DRAFT:97-125": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
+     "text": [
+      "### 1.3 frissim (`RM_Frissim`): the icy insects of the inclusions: DRAFT",
+      "",
+      "- **Kind:** tiny pawn swarm, dormant inside the ice; appears only as an incident-borne release.",
+      "- **Scale:** bs 0.05 each; a release is a 3×3 to 5×5 cell cloud of 10–30 on the ground, never in",
+      "  the air.",
+      "- **In play:** they live in the bubbles of dirty ice and never appear on their own. A thaw pulse, a",
+      "  slab-fall, a calving delivery or an insect-fall releases a patch. Harmless one at a time (a nip,",
+      "  no disease); they crawl toward warmth, and die off as the ice re-freezes (a few hours). Their",
+      "  presence draws wyrmlets (§1.4) and stirs the warren. Whether their bodies may be gathered as a",
+      "  tiny food item is a sitting question: §7 says the biome is *\"not food\"*.",
+      "- **Reads in-game:** a pale crawling scatter on the ice around a fresh crack; hover \"frissim\".",
+      "- **Description:** *\"Insects the size of a fingernail that live inside the ice, in its bubbles and",
+      "  its veins of mineral dust, asleep for years at a time. A thaw wakes them. They crawl toward warmth,",
+      "  slowly, and when the ice closes again they stop.\"*",
+      "- **Art:** done (`RM_Frissim_*`). ⚠️ The prompt gave them *\"folded transparent wing-cases\"*. They",
+      "  must never fly (§6). Wing-cases that stay folded are fine; the sheet should check they read as",
+      "  flightless.",
+      "- **Build cost:** **XML + small C#.** The pawn is XML (a vanilla insect body, no flight stat); the",
+      "  release is a spawn hook on whatever thaw/calving event lands (backlog row 2), and a die-off when",
+      "  the local temperature falls back (a hediff or comp). Small.",
+      "",
+      "### 1.4 wyrmlet (`RM_Wyrmlet`): the apex's young: DRAFT",
+      "",
+      "- **Kind:** pawn; surfaces only where frissim are stirring.",
+      "- **Scale:** forearm-long, bs 0.3.",
+      "- **In play:** the foreshadow rung (§4c.6): when frissim are released, 1–3 wyrmlets surface beside",
+      "  them within an hour, eat them, and go back under. They bite only if cornered. Seeing them is the",
+      "  letter-free warning that the map is dhorrumak country. Killable, and their bodies are a rare",
+      "  scale-plate yield."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED: the dhorrumak is the great worm of the ice, blind and plated. It comes when a crew stays warm for days, or when somebody takes its eggs, and it does not cross a floor. [DRAFT:135-146]",
+   "sources": {
+    "DRAFT:135-146": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
+     "text": [
+      "### 1.5 dhorrumak (`RM_Dhorrumak`): the apex ice wyrm: DRAFT",
+      "",
+      "- **Kind:** pawn, an incident-borne set-piece; never on the wild roster.",
+      "- **Scale:** surfaces through a 5×5 burst; the body occupies 3×3 on the surface, the rest is under.",
+      "- **In play:** the top of the ladder (frissim → wyrmlets → nest → dhorrumak). It comes only under",
+      "  **sustained** high heat dial (days above a threshold) or when its nest's eggs are taken or broken.",
+      "  It breaches at the base's edge in open ice (hull rule), strikes, and goes under again; it does not",
+      "  chase across floors. Killing it is a colony-scale fight; driving it off means cooling the base.",
+      "  Canon anchor: the ice wyrm (blind snow-driller), routed via the Utinni layer if canon text or name",
+      "  is used; `dhorrumak` itself is an invented `RM_` name (Q11a).",
+      "- **Reads in-game:** the rumble-tell scaled up, then a 5×5 crater of burst slabs with a vast plated",
+      "  length reared out of it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED: neshkoll is frost whose plumes all lean toward the leak that feeds them, and nobody can say whether it is alive; hoarfrost is only frost, and stands straight. [DRAFT:247-257] [DRAFT:297-300]",
+   "sources": {
+    "DRAFT:247-257": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
+     "text": [
+      "### 2.3 neshkoll (`RM_Neshkoll`): the frost that leans toward heat: DRAFT",
+      "",
+      "- **Kind:** scatter formation (a small walk-over building, short-lived), spawned on the cold",
+      "  side of heat.",
+      "- **Scale:** single 1×1 growths in fans of 3–12 on open ice, 4–10 cells out from a heat source.",
+      "- **In play:** the chemical-frost formation that may or may not be alive. On any map with a heat",
+      "  dial above zero, neshkoll grows on open ice near the colony's hottest leaks, and **every growth",
+      "  points its plumes at the source that fed it.** It is the one native thing that tells the player",
+      "  which of their buildings is the loud one: the same thing the shivven read. Break it and it is gone",
+      "  (a little catalyst crust); leave it and it marks the leak until the heat drops, then sublimes in a",
+      "  day. Nobody, in game or out, can say whether it is alive; the inspect text says so."
+     ]
+    },
+    "DRAFT:297-300": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
+     "text": [
+      "### Pointer: the hoarfrost forms (not an organism)",
+      "",
+      "Ruled terrain features, never plants, never alive (§4c.7). Art done, four kinds. They are the",
+      "plateau's scenery and the neshkoll's foil: hoarfrost stands straight up in still air; neshkoll leans."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED: the dead of the ice lie whole under clear panes, alone or as a party roped together, and a crew can cut them out with their gear. [DRAFT:271-283]",
+   "sources": {
+    "DRAFT:271-283": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
+     "text": [
+      "### 2.4 the ice-kept dead (`RM_IceKeptDead`): corpses and the lost: DRAFT",
+      "",
+      "- **Kind:** incident-borne and map-generated building: a body held in clear ice, cut out by a work",
+      "  job. Not a creature; plain English name on purpose.",
+      "- **Scale:** 2×1 (one body) or 3×3 (a party roped together); 1–4 per map from generation, more from",
+      "  calving deliveries.",
+      "- **In play:** the sheet's real population (§4 second pass). A dark shape under a pane of clearer",
+      "  ice: a lost traveller, a Junker crystal expedition member, someone from orbit. Cutting it out (a",
+      "  mining-like job, slow) yields the **perfectly preserved corpse with its gear** (`ThingSetMaker`",
+      "  of period kit and a chance at a ledger tablet for the ruled Cold Ledger rite, bedazzle §6 R1).",
+      "  Warming it is the catch: an exposed or thawing body is a warm signal; the shivven come for it to",
+      "  stock the larder. Cut it out cold, or lose it to them.",
+      "- **Reads in-game:** a pale rectangular pane of clearer ice set in the dirty white, with a dark"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the hessarn, the watcher of this place, is a small thing with a pitted face that sits in the cracks, turns toward warm bodies, and draws down when somebody comes near. [DESIGN:189-193]",
+   "sources": {
+    "DESIGN:189-193": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "12. *(0.2.0)* **Faces in the cracks.** *On screen:* along a fracture line, small pit-faced things sit half out of",
+      "    the ice, and every one of them is turned toward the Jawa walking past; when the Jawa steps closer they draw",
+      "    down into the crack, in place, without fleeing. This is the hessarn, the ice's watcher: *\"a seam-grazer in ice",
+      "    cracks that turns a heat-pit face toward warm bodies and draws down into the crack.\"* *Why it lands:* the crew",
+      "    learns it is the warm thing by being looked at."
      ]
     }
    }

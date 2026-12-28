@@ -16,22 +16,19 @@ this), and it should sell both faces at once — disaster and fertilizer; death,
 soil, then the bloom. Timing rides the plot, not weather RNG. Quest/plot machinery
 per `rimworld-quests` skill when it reaches authoring.
 
-## Design state 2026-09-12 (corrected)
-The design already existed:
-`design/Jawa/worldbuilding/flood_witness_event_design.md` (2026-09-10) —
-including OWNER-RULED choices: lethality has an injury+knockdown ceiling (no
-outright deaths), and the witness route is the declinable Moisture Farmer
-INVITATION with a re-offering scheduler (not a forced interception). A
-duplicate draft made 2026-09-12 in ignorance of those rulings was deleted; its
-one real salvage (vanilla Odyssey `Flood.cs` machinery, CONFIRMED against 1.6
-source) is now the canonical file's machinery addendum.
+## The design
+`design/truestore/biome_cracked_lands.md` holds what is true of the flood: water in the canyons can kill, by impact or by
+drowning; most people caught in it are badly hurt and few die. The witness route is the declinable INVITATION of the
+Moisture Farmers, offered again by a scheduler, not a forced interception. The quest is
+`design/Jawa/quests/flood_witness_invitation_quest.md`. The vanilla Odyssey `Flood.cs` machinery is confirmed against the
+1.6 source.
 
 ## Restructured 2026-09-12 (owner): mechanism moves to a standalone mod
 Owner's word (verbatim on FLOOD_CANYON_BIOME_1's filing event): the flood
 mechanism becomes its own RimMandrake-tier biome mod — periodically flooded
 canyons, chime mechanic included, not Star Wars specific. Filed as
 FLOOD_CANYON_BIOME_1 (FOUNDRY). THIS item keeps the campaign plot beat per
-the canonical design above (ruled invitation route, ruled lethality ceiling),
+the design above,
 consuming that mod as a dependency.
 
 ## Quest spec authored 2026-09-12 (night belt, Fable agent)

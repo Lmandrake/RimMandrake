@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"Endless leaning grass, endless motion, endless venomvine. Power is free here, but footing is not.\" [DESIGN:42-43]",
    "sources": {
     "DESIGN:42-43": {
-     "file": "design/concepts/LeaningScrub/design.md",
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
      "text": [
       "> *\"Endless leaning grass, endless motion, endless venomvine. Power is free here, but footing is not.\"*",
       "> (owner, picked by card, `biome_experiences_2026-10-20.md`)"
@@ -132,12 +132,62 @@
    }
   },
   {
-   "statement": "The bark-wardens on a sweetline tree are not hostile to a colonist who walks up: \"they watch you, visibly\" (2026-10-03). [HISWORDS:1472]",
+   "statement": "Nothing guards the sweetline tree. There are no bark-wardens (cut on 2026-10-23, by his card \"I cut, you veto\"). [CUTS:86-87]",
    "sources": {
-    "HISWORDS:1472": {
+    "CUTS:86-87": {
+     "file": "design/RimMandrake/fluff_cuts_2026-10-23.md",
+     "text": [
+      "### Leaning Scrub: sweetline bark-wardens (`86b7eaaa9`)",
+      "- **What:** the guardian roost, its rage, the `RM_Barkwarden` race and five settings. The sweetline tree, its wool and the scratching tree all stay."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sweetline tree is huge, ten cells wide or more, and every tree has its own look (2026-09-18). [HISWORDS:1021] [HISWORDS:1009]",
+   "sources": {
+    "HISWORDS:1021": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"doc:design/RimMandrake/biome_bars_sitting_2026-10-20.md:55.1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"walk-up is NOT hostile (they watch you, visibly)\", \"subjects\": [\"biome_leaning_scrub\", \"creatures\"], \"about\": \"bark-wardens watch a colonist who walks up, not hostile\", \"context\": \"The bark-wardens that sleep on a sweetline tree in the Leaning Scrub.\"}"
+      "{\"id\": \"doc:infrastructure/state/items/closed/TREE_GRAPHICS_OWNERSHIP_1.md:116.w1\", \"at\": \"2026-09-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Make that sweetline tree ten cells wide\", \"subjects\": [\"art_and_look\", \"the_world\"], \"about\": \"make the sweetline tree ten cells wide\"}"
+     ]
+    },
+    "HISWORDS:1009": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-18T16:31:00Z@9276:ownerSaid\", \"at\": \"2026-09-18T16:31:00Z\", \"kind\": \"ledger\", \"words\": \"I absolutely love ALL of them. Please accept them all as alternative art that it rotates between.\", \"subjects\": [\"art_and_look\"], \"about\": \"all sweetline pictures are loved and rotate as alternatives\", \"context\": \"The ticket is the art of the sweetline trees.\", \"ticket\": \"ASHKARR_FLORA_SWEETLINE_ART_UNWIRED_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the sweetline tree is rare: most maps have none, a few have one or two. Each has a name in the plain speech of the road, such as \"Morrara the Leaner\" or \"Where the Wind Stood Still\". A harvest takes the felt from the bark, and the tree stays. [TREE:11] [TREE:31-32]",
+   "sources": {
+    "TREE:11": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Tree.md",
+     "text": [
+      "- It is not felled by a harvest: the harvest takes the felt in the bark and the tree stays [S11, S20]."
+     ]
+    },
+    "TREE:31-32": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Tree.md",
+     "text": [
+      "| on a map | gen step `RM_SweetlineTrees`: chance 25% (setting `sweetlineTreeMapChance`); 1 tree, sometimes 2; 15 cells from the edge, 40 apart. Never by wild growth |",
+      "| name | `RM_NamerSweetlineTree`: road-folk names like \"Gomaun\", \"Morrara the Leaner\", \"Where the Wind Stood Still\" [S10] |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): any wild animal that is sick or has parasites comes to the tree, and one with a coat leaves wool too. The giants do not come. [TREE:41-44]",
+   "sources": {
+    "TREE:41-44": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Tree.md",
+     "text": [
+      "mod alone nothing rubs, no healing shows, and bar 14 cannot pass. Default (WAITS: WHO RUBS THE TREE): any wild animal above 0.3 in size that has an infection or a",
+      "parasite walks to the tree and rubs for the healing alone; the coated ones leave wool too. That is what his words say. Read the",
+      "sick state (`RM_SweetlineHealing.Family` knows it), never a list of animals. So the shirrel, vurra, durrok and chikka come by themselves. Giants do not come: the thunderstep does not rub (settled",
+      "2026-11-19), so set an upper size of 1.5."
      ]
     }
    }
@@ -177,12 +227,26 @@
    }
   },
   {
-   "statement": "The vaporator people trade first, and they can be angered (2026-10-15). [HISWORDS:1732]",
+   "statement": "PROPOSED (built so): what people left here are dead farmsteads with a row of wrecked vaporators and the plans on the floor, fields smothered under old blankets, and homesteads inside a ring of thorn. The people who live here now are scavengers in small camps, and they are not hostile. [PEOPLE:21-24]",
    "sources": {
-    "HISWORDS:1732": {
+    "PEOPLE:21-24": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_People.md",
+     "text": [
+      "| dead farmstead | 3 ruins a map in total (setting `scrubRuinsPerMap`, 0 to 8), spread over the three kinds | broken timber hut 5x5, three wrecked vaporators in a row on its north side, rubble, and the plans (techprint) on the floor while they are not yet learned |",
+      "| smothered field | | 9x9 cells, 60% grown thicket under blankets, each part of the way to dead cane; half of them have a spare blanket. In a brand-new game the clocks start fresh, so none is near its end |",
+      "| hedge homestead | | timber hut in a square ring of thicket, 11x11, with one gap in it |",
+      "| scavenger camp | one, if a faction is found | fire, four bedrolls, 40 steel, slag, 3 to 5 people. They come only from a faction that is not hostile; if it turns hostile later, they attack. They get food and rest by the code |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wind vaporator is a plain machine that combs a little water out of the wind. It leaves no scar on the ground (2026-10-16). [HISWORDS:1721]",
+   "sources": {
+    "HISWORDS:1721": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"ledger:OWNER:1792115159518246130:byCard\", \"at\": \"2026-10-16T01:45:59Z\", \"kind\": \"ledger\", \"words\": \"How should the new vaporator people behave → Trade-first, can be angered\", \"subjects\": [\"biome_leaning_scrub\", \"factions\"], \"about\": \"the vaporator people trade first and can be angered\", \"ticket\": \"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\"}"
+      "{\"id\": \"ledger:OWNER:1792111546358402235:byCard\", \"at\": \"2026-10-16T00:45:46Z\", \"kind\": \"ledger\", \"words\": \"Vaporator scope → Plain vaporator, no scar\", \"subjects\": [\"biome_leaning_scrub\", \"trade_fuel_and_water\"], \"about\": \"a plain vaporator that leaves no scar\", \"ticket\": \"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\"}"
      ]
     }
    }
@@ -199,21 +263,10 @@
    }
   },
   {
-   "statement": "On 2026-12-14 the user saw it in the game and said: \"Leaning scrub seems totally messed up. Tell me why we shouldn't shut it down.\" No later word of his on this is in the sources of this page. [WORDS:10]",
-   "sources": {
-    "WORDS:10": {
-     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
-     "text": [
-      "- 2026-12-14 15:30Z (ledger, RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE): \"Leaning scrub seems totally messed up. Tell me why we shouldn't shut it down.\""
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED (the design of 2026-11-18): the wind never stops and no rain falls; the only water is fog on the ground-wind. The fuzz is a canopy at the knee that splits the place into two floors: giants walk above it, and small things live their whole lives in tunnels below it. A person is exactly the wrong size: too large to hide, too small to be safe. A Jawa can slowly thread a sparse stand of venomvine; no larger people can. [DESIGN:48-58] [DESIGN:61-64]",
+   "statement": "PROPOSED (the design of 2026-11-18): the wind always blows, but for the short Stall, and no rain falls; the only water is clean fog on the ground-wind. The fuzz is a canopy at the knee that splits the place into two floors: giants walk above it, and small things live their whole lives in tunnels below it. A person is exactly the wrong size: too large to hide, too small to be safe. A Jawa can slowly thread a sparse stand of venomvine; no larger people can. [DESIGN:48-58] [DESIGN:61-64]",
    "sources": {
     "DESIGN:48-58": {
-     "file": "design/concepts/LeaningScrub/design.md",
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
      "text": [
       "No rain falls. The only water is fog carried on the ground-wind from the stormwall, thinning with every metre",
       "toward the sun. *\"It is mild here — the first ground on the dayside that is not trying to kill you — and that is",
@@ -229,12 +282,356 @@
      ]
     },
     "DESIGN:61-64": {
-     "file": "design/concepts/LeaningScrub/design.md",
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
      "text": [
       "line of that survives. The one thing here that stands as tall as a person is **venomvine**: near-black islands of",
       "thorn, *\"nearly impossible to cut down\"*, where *\"a scratch carries venom with serious results.\"* The sheet:",
       "*\"Small creatures pass through easily; larger ones simply cannot\"*; *\"sparser stands let a Jawa slowly thread them",
       "— no larger race can\"*; a hedge-fort's wall is something *\"a Jawa can sometimes walk through\"*; and inside the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the fuzz is silver-green and stands at an eerily even distance, plant from plant. Each shrub throws a light-shadow one way and a fog-shadow the other, so the plain looks like \"an orchard nobody planted\". [DESIGN:45-46] [CHOICES:136]",
+   "sources": {
+    "DESIGN:45-46": {
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
+     "text": [
+      "> *\"Knee-high silver-green fuzz at eerily even spacing, running unbroken to every horizon, all of it leaning the",
+      "> same way, all of it moving — because the wind never, ever stops.\"* (`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §1)"
+     ]
+    },
+    "CHOICES:136": {
+     "file": "old-designs:design/concepts/LeaningScrub/rewrite_choices.md",
+     "text": [
+      "4. **The quincunx and the two shadows.** *\"An orchard nobody planted.\"* Every shrub casts a light-shadow one way"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old sheet of the place): toward the sun the fuzz is dry and sparse, and toward the dark it is silvery and dim. Between them runs the sweetline, where light and fog balance; the bushes stand densest there, and only there grow the trees that have its name. The colour of the fuzz tells how far the dark is. [SHEET:119-123]",
+   "sources": {
+    "SHEET:119-123": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/inspiration/arid_shrubland.md",
+     "text": [
+      "optimum the flora is **water-starved** (sparse, waxy, armored); darkward it is",
+      "**light-starved** (fog-fat, silvery, dim); between them runs the **sweetline**, the contour",
+      "where the trade balances, the bushes stand densest, and the biome's only trees grow. You can",
+      "tell how far you are from the stormwall by the colour of the fuzz at your feet, and the",
+      "sweetline wanders with the seas and the mountains, never a circle."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old sheet): where the ground is too dry for fuzz, the small animals must cross in the open, and there the hunters wait. [SHEET:139-140]",
+   "sources": {
+    "SHEET:139-140": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/inspiration/arid_shrubland.md",
+     "text": [
+      "interface, by the three routes only: **ambush where a runway is forced to surface** (the",
+      "fog-shadow barrens — ground too dry to grow cover — are this biome's deadly crossings);"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fog slows the search from orbit by one step (his card of 2026-11-19). [DESIGN:101-102] PROPOSED: here it counts only while the fog is in. On a clear day nothing on this plain hides a landed ship. [DESIGN:103-107]",
+   "sources": {
+    "DESIGN:101-102": {
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
+     "text": [
+      "- **From orbit: fog, and only while it is in.** His card names fog: *\"Canopy, steam and fog slow the search by one",
+      "  step.\"* The Scrub has no canopy and no steam. Its water is ground fog on the wind, and wind-fog is the commonest"
+     ]
+    },
+    "DESIGN:103-107": {
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
+     "text": [
+      "  weather in the biome's built list (weight 40 of 85, read from the biome definition). This design gives the Scrub",
+      "  one visibility band of slowing on fog days and nothing on clear ones, which makes it the weakest cover of any",
+      "  covered biome. Whether fog that comes and goes counts is `Answered on 2026-11-19` 3.",
+      "- **On the ground: none for the ship, and for the crew only what the vine's size gate gives.** Anything bigger than",
+      "  the crew cannot follow them into a thicket; that is built. Being *unseen* in there is not: no venomvine"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plants lean and dust and torn fuzz drive before the wind. The calm days have the wind of the Scrub too (2026-10-20). [HISWORDS:1994]",
+   "sources": {
+    "HISWORDS:1994": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792525009391726212:byCard\", \"at\": \"2026-10-20T19:36:49Z\", \"kind\": \"ledger\", \"words\": \"Biome bars 1-3 → keep lean+build draw; driven dust and fuzz; give calm days the Scrub's wind\", \"subjects\": [\"biome_leaning_scrub\", \"weather_and_moving_sand\"], \"about\": \"Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days\", \"context\": \"The ticket is about the wind and the lean of the Leaning Scrub.\", \"ticket\": \"SCRUB_WIND_BUILD_LEAN_ON_PURPOSE\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wind has one average heading. Gusts and storms turn it for a while (2026-12-24). [HISWORDS:3691]",
+   "sources": {
+    "HISWORDS:3691": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Re267yzZqerw5rLbHbjMgW#4\", \"at\": \"2026-12-24T09:37:18Z\", \"kind\": \"card\", \"words\": \"The winds point inward on average but there are gusty variations and storms that change it temporarily.\", \"subjects\": [\"weather_and_moving_sand\", \"the_world\"], \"about\": \"winds point inward on average, with gusts and storms\", \"question\": \"Wind direction, for the whole planet. No lore page says which way the wind blows. The wind study you ordered on Dec 22 finds that on the day side it blows toward the point under the sun. If that becomes lore, every dune walks sunward, and the kind of dune tells a crew how near the sun they are. Should the ground wind blow toward the sun?\", \"options\": [[\"Yes, everywhere on the day side (Recommended)\", \"Why: one compass for the whole world. Dunes and drifts point the same way, and the Stillsand gets a reason for its name: the winds meet and stop there. Costs a new lore rule that other desert places must follow. Pick: it matches the study.\"], [\"No, each map keeps its own direction\", \"Why: freedom, with no rule to keep. The dunes look just as good and each map keeps today's direction. Costs the compass: the wind tells a crew nothing about where they are.\"], [\"Only in the dune country\", \"Why: the dunes get their compass and no other place has to change. Costs consistency: a crew that learned to read the wind there would be misled elsewhere.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): in the Stall everything stops at once and without a sign: the plants, the sound and the turbines. Small animals hold their breath, and the zellik hunts whatever moves. [WIND:37-42]",
+   "sources": {
+    "WIND:37-42": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Wind.md",
+     "text": [
+      "- Wild animals up to body size 0.5 hold still. The plants stop. The sound stops: \"Hours of held breath\" [S7].",
+      "- Only the animals that hold still stay hidden. A moving one shows.",
+      "- Zellik hunt: every 500 ticks an idle zellik takes the nearest wild animal that shows, up to 0.65 in size, within 45 cells",
+      "  (`RM_StallHunt.cs`).",
+      "- Turbines stop. The batteries must carry the ship: that is the cost of free power.",
+      "- It comes with no sign before it. That is wanted."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): in the Gale the air is full of dust, whoever stands outdoors goes deaf for a while, the turbines give more power and can break, the walking vine walks, and raiders like to ride in with it. [WIND:46-52]",
+   "sources": {
+    "WIND:46-52": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Wind.md",
+     "text": [
+      "- Everyone in the open is deafened (`RM_GaleDeafened`: hearing -50%, talking -35%; gone after 1 hour).",
+      "- The player's wind turbines give 1.3 times as much, and break about once in 3 days of Gale each. A turbine that is not the",
+      "  player's gets neither: a test turbine must belong to the colony.",
+      "- Raids weigh double among the threats that the storyteller can pick. It adds no raid.",
+      "- Dust and torn fuzz drive across the screen (`RM_WeatherOverlay_GaleDust.cs`). Its own pictures are installed",
+      "  (`Textures/Weather/RM_GaleDust_A.png`, `_B.png`). \"Install dust art, then look\" [S20]: he has not looked yet.",
+      "- Walking vine walks, shedding vine sheds, shirrels glide, hidden animals up to 1.2 in size are hidden."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): nothing here burns by itself, and lightning lights no fire. A fire means that somebody lit it. [WIND:13] [DESIGN:549-550]",
+   "sources": {
+    "WIND:13": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Wind.md",
+     "text": [
+      "- No rain. No common lightning. Fire here means that someone lit it [S7]."
+     ]
+    },
+    "DESIGN:549-550": {
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
+     "text": [
+      "   *Delegated call.*",
+      "8. **[locked-tree] The locked tree promises a home.** *His ruling:* his word of 2026-11-18, *\"Let's rewrite them all"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vine is the strange showpiece of the place, rich and varied. One kind drips venom that can be harvested; another, the twitcher, lashes out once at whoever comes near (2026-09-29). He likes the different kinds: \"Might need even more\" (2026-09-30). [HISWORDS:1332] [HISWORDS:1359]",
+   "sources": {
+    "HISWORDS:1332": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LeaningScrub/WORDS:26.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The art for the venomvine should be especially rich, varied, interesting... its the strange showpiece here. Maybe one variant of it can be a dripping kind that is overproducing the venom and thus can be harvested. Another kind could be a Twitcher, that when you get near lashes out and strikes you once.\", \"subjects\": [\"biome_leaning_scrub\", \"art_and_look\"], \"about\": \"venomvine is the rich showpiece; one variant drips venom, one lashes out\"}"
+     ]
+    },
+    "HISWORDS:1359": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LeaningScrub/WORDS:27.0\", \"at\": \"2026-09-30T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I really like the different kinds of venom vine. Might need even more.\", \"subjects\": [\"biome_leaning_scrub\"], \"about\": \"he likes the kinds of venom vine, maybe even more\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "All the kinds stay. They stand as rooms inside the islands (2026-10-17). [HISWORDS:1848]",
+   "sources": {
+    "HISWORDS:1848": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792214340734750172:byCard\", \"at\": \"2026-10-17T05:19:00Z\", \"kind\": \"ledger\", \"words\": \"Q4 forms → all stay, as rooms inside islands; install existing renders; Strangler, Weeper, Lure go wild\", \"subjects\": [\"biome_leaning_scrub\"], \"about\": \"all forms of venomvine stay, as rooms inside islands\", \"ticket\": \"VENOMVINE_BUILD_SCRUB_GROWS_TEETH\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the size of the body decides who gets through. Small animals slip through the thorns, a person goes slowly and is scratched and sick, and a giant cannot enter. The soft rust-coloured young edge has no venom. [VINE:22-24] [VINE:33]",
+   "sources": {
+    "VINE:22-24": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Vine.md",
+     "text": [
+      "| up to 0.8 | passes freely | the plant's own 90 ticks |",
+      "| over 0.8, up to 1.5 | threads through slowly | 300 ticks |",
+      "| over 1.5 | cannot enter; can walk out if already inside | 450 ticks |"
+     ]
+    },
+    "VINE:33": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Vine.md",
+     "text": [
+      "- A vine under half grown has no venom. Its look: rust-ochre, soft, no thorns. Trimming the young edge is safe work [S3]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): living vine hardly burns, so an island stops a fire. [VINE:13]",
+   "sources": {
+    "VINE:13": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Vine.md",
+     "text": [
+      "- Fire hardly burns it (flammability 0.1). An island is a firebreak [S3, S21]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the hollow vine has no venom and makes streets through an island. The hoard vine takes in lost things and the gear of the dead. The rearing vine stands up and so tells who is inside. The walking vine moves downwind in a Gale and leaves dead cane behind it. [VINEKINDS:24-27]",
+   "sources": {
+    "VINEKINDS:24-27": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_VineKinds.md",
+     "text": [
+      "| Hollow | interior | no venom, and everybody up to its wide band walks through: streets | open tubes | ash grey |",
+      "| Rearing | edge | stands up for 2 hours when something pushes in: it tells who is in the vine. In a Gale it cannot be read | flat / raised, pale side out | bone-grey |",
+      "| Walking | downwind | each Gale it lays 1 to 2 new cells downwind and dies at the tail, which leaves dead cane. At most 120 cells a map | soft front / dead tail | rust-ochre |",
+      "| Hoard | interior | takes in loose things and the gear of the dead beside it after 4 hours; lists them; cut it and all come back | metal glints | metal |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the quench vine foams a fire out, the shedding vine throws thorns downwind in a Gale, the strangler wraps walls and trees, and the weeper pools venom at its foot. [VINEKINDS:28-31]",
+   "sources": {
+    "VINEKINDS:28-31": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_VineKinds.md",
+     "text": [
+      "| Quench | interior | puts out a fire near it once with foam; ready again in 3 days | swollen / slack | wet slate-blue |",
+      "| Shedding | downwind | each Gale throws thorn litter in a V, 8 cells downwind; the litter scratches until swept | ragged / bare | rust litter |",
+      "| Strangler | edge | wraps the wall or tree beside it and damages it until someone trims it (auto-trim is a setting) | loose / gripping | ochre |",
+      "| Weeper | interior | pools venom at its foot; the ground becomes polluted (setting) | | violet-black pool |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the sleeper looks like dead cane until somebody touches it. The lure drops pale fruit that draws animals in. The crown is the largest and has the only flower, and the dustflutters gather round it in a Stall. [VINEKINDS:32-34]",
+   "sources": {
+    "VINEKINDS:32-34": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_VineKinds.md",
+     "text": [
+      "| Sleeper | interior | looks dead. A body of 0.5 or more beside it wakes it: it turns black and lashes. `RM_SleeperVenomvineAwake` | bleached / black, red joints | deep red |",
+      "| Lure | edge | drops pale fruit `RM_LureFruit` that draws animals in; people can eat it too | fruit / none | pale gold |",
+      "| Crown | alone, weight 0.002 | the largest, 2.2 to 2.4 cells, hit points 800, the only flower. In a Stall up to 30 dustflutters within 40 cells gather round it | | violet flower |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the sworn hedge is the only vine that people plant. It spares whoever wears its sap mark, and raiders can steal a mark. [VINEKINDS:35]",
+   "sources": {
+    "VINEKINDS:35": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_VineKinds.md",
+     "text": [
+      "| Sworn | at hedge homesteads | the only kind that can be sown, after research `RM_SwornHedgecraft`. Spares whoever wears the sap mark. Raiders can steal a mark | | pale fibre knots |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The thornhold stands its ground at its den, against the one that attacks it (2026-10-26). [HISWORDS:2300]",
+   "sources": {
+    "HISWORDS:2300": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793026308267200510:byCard\", \"at\": \"2026-10-26T14:51:48Z\", \"kind\": \"ledger\", \"words\": \"Thornhold: how hard should it forbid its den? → Stand its ground\", \"subjects\": [\"creatures\", \"biome_leaning_scrub\"], \"about\": \"The Thornhold stands its ground at its den\", \"ticket\": \"THORNHOLD_DECIDE_DEN_AND_STAND\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rollbug takes any corpse in reach, a dead crew member too (2026-10-26). [HISWORDS:2301] PROPOSED: it rolls the body off and leaves the clothes and the weapon in a neat pile. [DESIGN:230-232]",
+   "sources": {
+    "HISWORDS:2301": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793026311920217783:byCard\", \"at\": \"2026-10-26T14:51:51Z\", \"kind\": \"ledger\", \"words\": \"Rollbug: which carrion may it take? → Any corpse in reach\", \"subjects\": [\"creatures\", \"biome_leaning_scrub\"], \"about\": \"The Rollbug takes any corpse in reach\", \"ticket\": \"ROLLBUG_DECIDE_CARRION_BALL\"}"
+     ]
+    },
+    "DESIGN:230-232": {
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
+     "text": [
+      "13. **Where did he go.** *On screen:* a crew member dies out in the fuzz. By the time anyone comes for the body, a",
+      "    beetle the size of a boot is rolling it away in a ball, and the robes and the ion blaster are lying in a neat",
+      "    pile outside a hole. (Built, live rows owed.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The truffle mole lives here, in the fuzz (2026-10-04). [HISWORDS:1498]",
+   "sources": {
+    "HISWORDS:1498": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LeaningScrub/WORDS:33.0\", \"at\": \"2026-10-04T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Move this to the biome with all the Fuzz (Leaning?), Rim Mandrake level.\", \"subjects\": [\"biome_leaning_scrub\", \"creatures\"], \"about\": \"the truffle mole moves to the biome with the Fuzz\", \"context\": \"Said of the truffle mole on the sheet of the Long Shade.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the dustflutter, the shirrel and the zellik are true flyers. The ribbonwhip rides on top of the fuzz, the yanker lies coiled in the one gap of a thicket, and the tikkits click in chorus. [ANIMALS:28-39]",
+   "sources": {
+    "ANIMALS:28-39": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Animals.md",
+     "text": [
+      "| `RM_Dustflutter` | 0.08, flies | 0.5 | grey clouds that lift and land about 40 cells off; gather on a crown stand in a Stall |",
+      "| `RM_Tikkit` | 0.04 | 0.5 | clicks in chorus; silent in a Stall |",
+      "| `RM_TunnelSnake` \"yanker\" | 1.2 | 0.5 | lies coiled in the one gap of a thicket; wakes at contact |",
+      "| `RM_TruffleMole` | | 0.5 | **missing from this mod**, see below |",
+      "| `RM_Thornhold` | 0.4 | 0.4 | dens inside vine, immune to it; at its den it stands its ground against the one that hit it, never against a passer-by |",
+      "| `RM_Surrik` | 0.5 | 0.4 | swims under the crust and strikes from below; \"hunkered down onto the surface\" is how it looks at rest |",
+      "| `RM_Rollbug` | 0.06 | 0.4 | rolls a corpse to its larder: \"Any corpse in reach\", the crew's dead too; leaves the gear in a pile |",
+      "| `RM_Zellik` | 0.9, flies | 0.3 | folded umbrella on a turbine or a branch; hunts only in a Stall |",
+      "| `RM_Fuzzviper` | 0.3 | 0.3 | lies in a tunnel wall like a root; bites what passes |",
+      "| `RM_Ribbonwhip` | 0.25 | 0.3 | a ribbon that rides the top of the fuzz; always seen; it never hides |",
+      "| `RM_Chikka` | 0.5 | 0.25 | round quilled ball; medicinal quills |",
+      "| `RM_Shirrel` | 0.7, glides | 0.25 | in a Gale it launches from a tree, glides 10 to 16 cells downwind, walks home to its sweetline tree |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the animals are small or they are giants, with almost nothing between. Nothing hunts the crew on purpose: the danger is to stand where the prey was, near the young, or beside a fire. [ANIMALS:8-9] [ANIMALS:15]",
+   "sources": {
+    "ANIMALS:8-9": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Animals.md",
+     "text": [
+      "- Two floors. Above the fuzz: the giants, and people, who stand out. Below it, in tunnels: small things. Between them, nothing:",
+      "  body sizes 1.5 to 3.5 are empty but for the giants' young [S7]."
+     ]
+    },
+    "ANIMALS:15": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_Animals.md",
+     "text": [
+      "- Nothing hunts the crew on purpose. The danger is to stand where the prey was, near the young, or beside a fire [S1]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (built so): the thunderstep walks its line and does not look down. Whoever comes near its calf is charged without a warning. [FIRE:13-15]",
+   "sources": {
+    "FIRE:13-15": {
+     "file": "old-designs:/home/mandrake/hansolo/concepts/LeaningScrub/DIGEST_FireGiants.md",
+     "text": [
+      "- Near the young there is no warning: \"approach is attack\" [S7].",
+      "- A thunderstep has no coat and does not rub the tree (settled 2026-11-19) [S1].",
+      "- Thundersteps are calm otherwise. They walk their line and do not look down."
      ]
     }
    }
@@ -254,7 +651,7 @@
    "statement": "PROPOSED (the design): scrap from the hoard stands and the nests; raw venom from the dripping stands; sweetline felt; cane, the dead venomvine; pelts and meat; the shed arms of the vissler. [DESIGN:306-321]",
    "sources": {
     "DESIGN:306-321": {
-     "file": "design/concepts/LeaningScrub/design.md",
+     "file": "old-designs:design/concepts/LeaningScrub/design.md",
      "text": [
       "- **A full charge,** and whatever the crew builds with a week of power nobody had to pay for.",
       "- **Scrap from the hoard stands and the nests:** wire, lens-glass, hull chips, and whatever gear died in there.",

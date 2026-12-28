@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it leaves.\" [DESIGN:36-37]",
    "sources": {
     "DESIGN:36-37": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "> *\"Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it",
       "> leaves.\"* (owner, by card, 2026-10-20)"
@@ -63,7 +63,7 @@
    "statement": "The river can kill, by drowning and by impact: of those whom it catches most are badly hurt and few die, and the survivors wash up downstream, broken (his card of 2026-12-23). The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61] [HISWORDS:3576]",
    "sources": {
     "DESIGN:59-61": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "His answers of 2026-11-10 fix the three things that matter: the river *\"can kill\"*, by drowning and by impact,",
       "*\"death not guaranteed but damage that may be lethal is\"*; the warning saves people, and *\"you should never rely",
@@ -178,7 +178,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): canyon country under the only mountains of the day side that get rain: mesas, hoodoos, slot canyons, pans of clay split into polygons. The water is the runoff of the Contagion, cleaned by the sun on the way down, and its crud is the Contagion's dead, which is why it fertilizes. It leaves the only real soil of the dry lands, in the shade. The animals are divided by when they are alive: the Sealed sleep under the clay through the dry years, the Spenders live a whole life in the weeks of flood, and the Patient wait in the line of shade. [DESIGN:41-50]",
    "sources": {
     "DESIGN:41-50": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "Canyon country below the only dayside mountains that rain: mesas, hoodoos, slot canyons, clay pans split into",
       "polygons. *\"Most of the time it is dry, cracked, shadowed and still.\"* Then the water comes down: *\"violent downward",
@@ -198,7 +198,7 @@
    "statement": "The warning comes in a known order: the wind in the slots changes, the flats tick as the sleepers wake under the clay, the tarruq fall silent, and then the chimes ring, far, then nearer, then near. Then comes the roar. [DESIGN:147-149]",
    "sources": {
     "DESIGN:147-149": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The warning.** It comes in a known order. The wind in the slots changes. The flats begin to *tick* as the",
       "  sleepers wake under the clay. The tarruq go silent. Then the chimes: *\"their tones ring not from wind but the",
@@ -211,14 +211,14 @@
    "statement": "The chimes hang on lines up the canyons and ring by the tugs of the water, not by wind and not by magic (2026-09-28). The ship has no chime of its own. [DESIGN:148-149] [DESIGN:303-304]",
    "sources": {
     "DESIGN:148-149": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  sleepers wake under the clay. The tarruq go silent. Then the chimes: *\"their tones ring not from wind but the",
       "  tugs of water coursing down... far overhead\"*, far, then nearer, then near. Then the roar."
      ]
     },
     "DESIGN:303-304": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **A ship-mounted chime was rejected by him** (2026-09-28: chimes work *\"by being strung on lines up the canyons,",
       "  not magic\"*), and so was the wax tank. The ship hears the canyon's chimes like everyone else."
@@ -230,7 +230,7 @@
    "statement": "The old stain lines high on the walls show how far the water reaches. Above them are the refuge ledges, with steps up from the bed. A roof on the floor gives shade but does not raise anybody out of the water. [DESIGN:109-112] [DESIGN:126-127]",
    "sources": {
     "DESIGN:109-112": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "the shade and nowhere else, runs a thin line of living colour. The walls carry old stain lines well above head",
       "height, and above the stains there are ledges cut by somebody, with steps. Along the stain line itself sits a",
@@ -239,7 +239,7 @@
      ]
     },
     "DESIGN:126-127": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The ledges.** Refuges cut into the cliff above the stain line, reachable from the bed. A roof on the floor is",
       "  shade and nothing more: *\"a roof shades but does not elevate.\"*"
@@ -251,7 +251,7 @@
    "statement": "The river fills the open bed from wall to wall. When it drops, the wetted bed is soft, dark and fertile for a short time, and a fresh line of salvage lies where the water left it. [DESIGN:150-156]",
    "sources": {
     "DESIGN:150-156": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The river.** It fills the open canyon bed from wall to wall. Anyone still on the floor is hit and may drown.",
       "  Prompt climbing gets people clear. Slow freight is a gamble, and so is one more trip to the wreck.",
@@ -265,7 +265,7 @@
    }
   },
   {
-   "statement": "The witnessed flood of the campaign (2026-09-10): a Moisture Farmer invites the crew by letter, and the crew may decline. It happens at one fixed, hand-made place in the Cracked Lands, and the first landing of the ship within range starts it. [WITNESS:310-316] [QUEST:85-105]",
+   "statement": "The witnessed flood of the campaign (2026-09-10): a Moisture Farmer invites the crew by letter, and the crew may decline; a new letter comes until the crew has seen one flood. It happens at one fixed, hand-made place in the Cracked Lands, and the first landing of the ship within range starts it. [WITNESS:310-316] [QUEST:85-105]",
    "sources": {
     "WITNESS:310-316": {
      "file": "old-designs:design/Jawa/worldbuilding/flood_witness_event_design.md",
@@ -282,7 +282,6 @@
     "QUEST:85-105": {
      "file": "design/Jawa/quests/flood_witness_invitation_quest.md",
      "text": [
-      "### The re-offer scheduler",
       "",
       "The guarantee of \"at least one witnessed flood\" is not one offer — it is",
       "**offers until one witnessing completes.** The scheduler re-fires the",
@@ -302,7 +301,8 @@
       "is characterization, and the punishment for refusing is only ever missing",
       "the show. Mid-quest abandonment is equally free: `Unknown`, never `Fail`.",
       "",
-      "---"
+      "---",
+      ""
      ]
     }
    }
@@ -311,7 +311,7 @@
    "statement": "The first stop always meets the flood (his card of 2026-11-19). [DESIGN:434-437]",
    "sources": {
     "DESIGN:434-437": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "1. **[cover] Does a deep cut count as cover from orbit?** *His card of 2026-11-19 (cover):* yes. Rock walls are one",
       "   step, added to any other kind on the tile; on the canyon floor only, as this design had it.",
@@ -348,7 +348,7 @@
    "statement": "The little open water of the slots has no truce between hunter and hunted, because nothing can see anything come in a slot. [DESIGN:132-134]",
    "sources": {
     "DESIGN:132-134": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The patient ones.** Ambushers at the seep and the shade line, and a plant with fangs. There is *\"no truce",
       "  here and there cannot be\"*: the little open water this country has is *\"the planet's ONE lethal water\"*, because",
@@ -361,14 +361,14 @@
    "statement": "The muttavaq is a giant that sleeps for years under a pan of clay whose pattern is a little too regular. It is neutral and cannot be stopped: it never hunts and never raids. The flood wakes it and does not hurt it; it wades and feeds, and at the dry it digs in where it stands and seals itself in a new place. [DESIGN:114-115] [DESIGN:157-160]",
    "sources": {
     "DESIGN:114-115": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "One pan near the landing site is *\"slightly out of pattern — the polygons a touch too regular, the mounding a",
       "touch too high.\"*"
      ]
     },
     "DESIGN:157-160": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The pan gets up.** The muttavaq, a giant that has slept for years under a pan the crew took for ground, wakes",
       "  when the water reaches it, wades the wet floor feeding, and at the dry digs in wherever it stands and seals,",
@@ -382,14 +382,14 @@
    "statement": "The irqit hatch as a carpet of palm-sized life on the wetted mud and die at the dry. Fliers come to feed on them and leave again; nothing nests here. [DESIGN:155-156] [DESIGN:161]",
    "sources": {
     "DESIGN:155-156": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  player watches. Irqit hatch as *\"a sudden carpet of small frantic life between the roar and the dry.\"* A fresh",
       "  line of salvage lies where the water left it, and half-buried hulls and speeders that were not there before."
      ]
     },
     "DESIGN:161": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The fliers come to feed** and leave again. They really fly. Nothing nests here."
      ]
@@ -400,7 +400,7 @@
    "statement": "The tarruq call to each other, long and low, down the network of cracks. [DESIGN:130-131]",
    "sources": {
     "DESIGN:130-131": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The voice.** Long low calls down the crack network: tarruq, each answering the next. *\"Wind, then tarruq, then",
       "  wind.\"*"
@@ -412,14 +412,14 @@
    "statement": "The uttaqar is a colossal creature of the crags without eyes. At rest it reads as fallen rock, and it fights only when something provokes it. Every wound that it survives closes as stone, so it becomes harder to kill. [DESIGN:142-143] [DESIGN:236-238]",
    "sources": {
     "DESIGN:142-143": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **The wall troll.** The uttaqar, *\"a colossal, eyeless creature\"* of the crags, at rest reads as rockfall: *\"a",
       "  'rockfall' at the crag base that was not in yesterday's survey.\"*"
      ]
     },
     "DESIGN:236-238": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  hunted crew, sell to it, or sell it out is `UNSETTLED`.",
       "- **The ambushers** of the shade line; the uttaqar under the walls, if provoked: every wound it survives closes",
@@ -432,13 +432,13 @@
    "statement": "Plants stand only in the shade, and only the veqma shows green. [DESIGN:117] [DESIGN:135]",
    "sources": {
     "DESIGN:117": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "Before the first hour is out the player should have seen: that plants grow only in shade; the high-water marks; the"
      ]
     },
     "DESIGN:135": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **None of it is green.** *\"Only the Veqma shows green.\"* The rest of the shade line is violet ink-bladders under"
      ]
@@ -449,7 +449,7 @@
    "statement": "The nabbuq has bladders like violet ink under lavender bracts that rattle: it is food, and a full bladder means that water is stored below. The ruqqal is a coral rope reed for cloth. The zennaq is a broom of copper and silver wire on the benches, which hums before dry lightning. The harrovaq is a tree without leaves that leans into the wall. The luqqim are magenta cups that glow in the deepest slots and light the ledges. [DESIGN:135-141]",
    "sources": {
     "DESIGN:135-141": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **None of it is green.** *\"Only the Veqma shows green.\"* The rest of the shade line is violet ink-bladders under",
       "  rattling lavender bracts (nabbuq, food; *\"a full bladder means water is stored underneath\"*), coral rope reed",
@@ -466,7 +466,7 @@
    "statement": "The sevvuq, a yellow globe folded like a brain, grows only at the line of the high water. The qirra is a red mat that opens only on clay that the flood has just wetted, and dies back as it dries. [DESIGN:110-112] [DESIGN:162]",
    "sources": {
     "DESIGN:110-112": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "height, and above the stains there are ledges cut by somebody, with steps. Along the stain line itself sits a",
       "row of yellow, brain-folded globes: sevvuq, which grows at the tidemark and nowhere else. A player reads it as",
@@ -474,7 +474,7 @@
      ]
     },
     "DESIGN:162": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **Red mats on the wet clay.** Qirra opens only on ground the flood has just wetted and dies back as it dries;"
      ]
@@ -493,7 +493,7 @@
      ]
     },
     "DESIGN:234-235": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  the campaign they are Jawa with a crawler, which makes them the crew's own cousins working the same strike.",
       "- **The Moisture Farmers** are the only residents: high-bench homesteads, never the floor. Whether they shelter a"
@@ -519,7 +519,7 @@
    "statement": "A rival salvage crew comes from a scavenger faction that exists already. It trades on the mud, and it is hostile only when relations have collapsed (his cards of 2026-10-08 and 2026-10-09). [DESIGN:230-232]",
    "sources": {
     "DESIGN:230-232": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  this biome supplies the ground they meet on.",
       "- **Rival salvage crews (0.2.0).** A flood is everybody's salvage strike. Other crews stake claims on the same",
@@ -529,14 +529,13 @@
    }
   },
   {
-   "statement": "DELEGATED: whether the Farmers and the road shelter a hunted ship or sell it is decided by the campaign, not by this biome. [DESIGN:425-427]",
+   "statement": "DELEGATED: whether the Farmers and the road shelter a hunted ship or sell it is decided by the campaign, not by this biome. [DESIGN:425-426]",
    "sources": {
-    "DESIGN:425-427": {
-     "file": "design/concepts/CrackedLands/design.md",
+    "DESIGN:425-426": {
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "3. **[other] Do the Farmers and the road shelter a hunted ship or sell it?** Not decided in the biome. The campaign",
-      "   layer decides (the design's default). *Delegated call.*",
-      "5. **[scope] The fossil case.** Kept, at 0.2.0 with the fossils (the design's default). *Delegated call.*"
+      "   layer decides (the design's default). *Delegated call.*"
      ]
     }
    }
@@ -545,7 +544,7 @@
    "statement": "PROPOSED: this is the place to sell cargo from other stops and to buy fuel, because the roads run through here. [DESIGN:277-281]",
    "sources": {
     "DESIGN:277-281": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **Fuel:** emergency-slow only from the land itself. But this is the place to *buy* it: the roads run through",
       "  here and the caravans sell. That is campaign-layer traffic, not this biome's own content, and none of it is",
@@ -560,7 +559,7 @@
    "statement": "Rock walls give one step of cover from the search in orbit, on the canyon floor only (his card of 2026-11-19). The benches and the flats give none. So the floor hides the ship and meets the river, and the bench is dry and in plain view. [DESIGN:73-79]",
    "sources": {
     "DESIGN:73-79": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "**Cover from orbit here: none from the sky, and one step for a ship down in the cut.** The sky is *\"clear, hot,",
       "still\"*: no canopy, no steam, no fog. What the place has is depth. The canyons are *\"cut deep enough to shade",
@@ -574,10 +573,18 @@
    }
   },
   {
-   "statement": "DELEGATED (2026-11-19): a hull on the floor takes the river aboard, and the crew inside is in the flood. The hull itself does not break, and the ship may launch on the chimes. [DESIGN:289-296] [DESIGN:152-153]",
+   "statement": "DELEGATED (2026-11-19): a hull on the floor takes the river aboard, and the crew inside is in the flood. The hull itself does not break, and the ship may launch on the chimes. [DESIGN:422-424] [DESIGN:289-296]",
    "sources": {
+    "DESIGN:422-424": {
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
+     "text": [
+      "2. **[hull] Does the river come aboard a ship parked on the floor?** Yes: crew aboard are in the flood, the hull is",
+      "   not damaged, and the ship may launch on the chimes. his shield ruling of 2026-09-02 says nothing *\"holds out",
+      "   water\"* (the design's default). *Delegated call.*"
+     ]
+    },
     "DESIGN:289-296": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  flood. A hull on the canyon floor is a roofed room on the canyon floor: the water comes aboard, and the crew",
       "  inside are hit and may drown like anyone caught on the bed. The hull itself is not broken by it. *\"Its hull is",
@@ -588,13 +595,6 @@
       "  today is less than this: the flood skips roofed cells. That it must not is owed work.",
       "- **Sandstorms wear it, and that is built.** The campaign's weather for this biome includes sandstorms *\"across"
      ]
-    },
-    "DESIGN:152-153": {
-     "file": "design/concepts/CrackedLands/design.md",
-     "text": [
-      "- **The ship.** A hull on the floor is in the river. It can take it, or it can launch on the chimes with whatever",
-      "  is aboard."
-     ]
     }
    }
   },
@@ -602,7 +602,7 @@
    "statement": "Sandstorms cross the flats and the pans and wear a ship without a screen. A light kinetic deflector answers them. [DESIGN:297-302]",
    "sources": {
     "DESIGN:297-302": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "  the flats and the pans.\"* The shared frame in `src/RimUtinni/ShipShields/` counts any weather that carries sand",
       "  as its particulate hazard: with no shield in particulate mode the things standing at the ship wear, a letter",
@@ -641,7 +641,7 @@
    "statement": "PROPOSED (the design): salvage fresh from the flood line; crack-wax; the harvest of the bloom; and fossils cut from seams that the flood lays bare. [DESIGN:259-264]",
    "sources": {
     "DESIGN:259-264": {
-     "file": "design/concepts/CrackedLands/design.md",
+     "file": "old-designs:design/concepts/CrackedLands/design.md",
      "text": [
       "- **Salvage,** fresh from the flood line: components, slag, the half-buried hulls and speeders.",
       "- **Crack-wax,** the sleepers' burrow lining, the Farmers' waterproofing.",

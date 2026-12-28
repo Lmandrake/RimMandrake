@@ -26,7 +26,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The chimes hang on lines up the canyons and ring by the tugs of the water, not by wind and not by magic (2026-09-28). The ship has no chime of its own. [DESIGN:148-149] [DESIGN:303-304]
 - The old stain lines high on the walls show how far the water reaches. Above them are the refuge ledges, with steps up from the bed. A roof on the floor gives shade but does not raise anybody out of the water. [DESIGN:109-112] [DESIGN:126-127]
 - The river fills the open bed from wall to wall. When it drops, the wetted bed is soft, dark and fertile for a short time, and a fresh line of salvage lies where the water left it. [DESIGN:150-156]
-- The witnessed flood of the campaign (2026-09-10): a Moisture Farmer invites the crew by letter, and the crew may decline. It happens at one fixed, hand-made place in the Cracked Lands, and the first landing of the ship within range starts it. [WITNESS:310-316] [QUEST:85-105]
+- The witnessed flood of the campaign (2026-09-10): a Moisture Farmer invites the crew by letter, and the crew may decline; a new letter comes until the crew has seen one flood. It happens at one fixed, hand-made place in the Cracked Lands, and the first landing of the ship within range starts it. [WITNESS:310-316] [QUEST:85-105]
 - The first stop always meets the flood (his card of 2026-11-19). [DESIGN:434-437]
 - PROPOSED: no natural flood comes to a map of the player before the witnessed one. After it, floods are a rare standing event, always with the full warning. [WITNESS:172-184]
 - The little open water of the slots has no truce between hunter and hunted, because nothing can see anything come in a slot. [DESIGN:132-134]
@@ -46,13 +46,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The Moisture Farmers are the only residents. Their homesteads stand on the high benches, never on the floor. [CHOICES:483-485] [DESIGN:234-235]
 - On the roads come Junker caravans, which sell things or threaten people, envoys of the Hutts, Jawa, and rarely, only when desperate, the tribes of the deep desert. Mostly they all stay on the roads. [CHOICES:486-489]
 - A rival salvage crew comes from a scavenger faction that exists already. It trades on the mud, and it is hostile only when relations have collapsed (his cards of 2026-10-08 and 2026-10-09). [DESIGN:230-232]
-- DELEGATED: whether the Farmers and the road shelter a hunted ship or sell it is decided by the campaign, not by this biome. [DESIGN:425-427]
+- DELEGATED: whether the Farmers and the road shelter a hunted ship or sell it is decided by the campaign, not by this biome. [DESIGN:425-426]
 - PROPOSED: this is the place to sell cargo from other stops and to buy fuel, because the roads run through here. [DESIGN:277-281]
 
 ## What it does to the ship
 
 - Rock walls give one step of cover from the search in orbit, on the canyon floor only (his card of 2026-11-19). The benches and the flats give none. So the floor hides the ship and meets the river, and the bench is dry and in plain view. [DESIGN:73-79]
-- DELEGATED (2026-11-19): a hull on the floor takes the river aboard, and the crew inside is in the flood. The hull itself does not break, and the ship may launch on the chimes. [DESIGN:289-296] [DESIGN:152-153]
+- DELEGATED (2026-11-19): a hull on the floor takes the river aboard, and the crew inside is in the flood. The hull itself does not break, and the ship may launch on the chimes. [DESIGN:422-424] [DESIGN:289-296]
 - Sandstorms cross the flats and the pans and wear a ship without a screen. A light kinetic deflector answers them. [DESIGN:297-302]
 - The Swale is a way to dig a seep canal. The crew can discover it only in this biome, and then it travels with the ship. [CHOICES:154-155]
 
@@ -79,7 +79,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/CrackedLands/design.md` |
+| DESIGN | `old-designs:design/concepts/CrackedLands/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | CHOICES | `old-designs:design/concepts/CrackedLands/rewrite_choices.md` |

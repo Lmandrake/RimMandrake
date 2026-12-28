@@ -214,7 +214,7 @@
    "statement": "An older word of his, of 2026-09-24, put green gas geysers \"near the terminator right where the sump tends to be\". His card of 2026-12-01 is newer and names only the Cauldron and the Rot, so no green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [SUMPOLD:412] [OWNER:11034] [SUMP:189-190]",
    "sources": {
     "SUMPOLD:412": {
-     "file": "design/concepts/TheSump/rewrite_choices.md",
+     "file": "old-designs:design/concepts/TheSump/rewrite_choices.md",
      "text": [
       "| The gaslight ruling in full, with green gas geysers \"supposed to be present near the terminator right where the sump tends to be\" | items (`SUMP_GASLIGHT_1`) | kept in 0.2.0; whether a geyser stands on a Sump map is `UNSETTLED` | | |"
      ]
@@ -226,7 +226,7 @@
      ]
     },
     "SUMP:189-190": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "- **Solvent is the currency.** The cleaner is a weak acid, and cleaning works by turning tar into green gas. The",
       "  local acid renders from seepwax, and seepwax comes out of the warm hives under the tar (see the mound, below)."

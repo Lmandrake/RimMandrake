@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every action.\" [DESIGN:39-40]",
    "sources": {
     "DESIGN:39-40": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "> *\"Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every",
       "> action.\"* (owner, typed, 2026-10-20: the experience line)"
@@ -421,7 +421,7 @@
      ]
     },
     "DESIGN:189-190": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "- **Solvent is the currency.** The cleaner is a weak acid, and cleaning works by turning tar into green gas. The",
       "  local acid renders from seepwax, and seepwax comes out of the warm hives under the tar (see the mound, below)."
@@ -444,7 +444,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is the lowest basin on the planet, just past the terminator on the night side, filled by slow black flows for ages: flat black pools and cooled glassy sheets under a dusk that never ends, cold and dry, where the only liquid is tar. The tar takes slowly, keeps perfectly, and sells it all back to whoever digs. Mice run the black; where they will not go, nobody should. [DESIGN:34-37] [DESIGN:42-43]",
    "sources": {
     "DESIGN:34-37": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "The planet's oil sump: the lowest basin on Ash'karr, just past the terminator on the night side, filled by every",
       "slow black flow off the twilight slopes for geological time. Flat black pools and cooled glassy sheets under",
@@ -453,7 +453,7 @@
      ]
     },
     "DESIGN:42-43": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "The sheet's handle for it is **the trap that remembers**: *\"The tar takes slowly, keeps perfectly, and sells it all",
       "back to whoever digs.\"* Its rule of thumb is five words long: *\"Mice run the black; where they won't, you don't.\"*"
@@ -631,7 +631,7 @@
    "statement": "A barrel of tar is cargo like any other: the ship should be full of strange goods. [DESIGN:391-393]",
    "sources": {
     "DESIGN:391-393": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "- **A barrel of tar.** His note on the cuisine proposal's preservation row: *\"now we know why we want to go to the",
       "  salt flats, or the tar pits, or sand dunes. Let's make everything salvageable commodities! The ship should be",
@@ -644,7 +644,7 @@
    "statement": "PROPOSED (the design): solvent and seepwax; tar-cured hide and glassy black leather; a cage of sump mice, a living detector of tar; and a disarmed trap of the old wars. [DESIGN:385-390]",
    "sources": {
     "DESIGN:385-390": {
-     "file": "design/concepts/TheSump/design.md",
+     "file": "old-designs:design/concepts/TheSump/design.md",
      "text": [
       "- **Solvent and seepwax.** The acid that cleans tar also cleans it anywhere else the crew meets it.",
       "- **Tar-cured hide and glassy black leather,** thrummel chitin, skellarn leg-spines *\"prized for awls\"*.",

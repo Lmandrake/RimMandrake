@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you.\" [DESIGN:45]",
    "sources": {
     "DESIGN:45": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "> *\"A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you.\"*"
      ]
@@ -172,7 +172,7 @@
    "statement": "The living mat warms a room with walls and a roof that stands on it, with nothing burning. It is never more than comfortable, and a hard floor laid over the mat ends the warmth. [DESIGN:111-113] [RKIT:506-509]",
    "sources": {
     "DESIGN:111-113": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The floor is the heater.** Living mat warms a room built over it. Walls and a roof on the mat are a warm",
       "  bedroom with nothing burning. Lay a hard floor over the mat and the warmth is gone. It helps a great deal and it",
@@ -194,7 +194,7 @@
    "statement": "No water rain falls here, ever. What falls is the Sheen, a sleet that the fungus throws out to spread itself. All that lies under it takes a wet gloss: \"everything sheened is being considered for colonization\". [DESIGN:119-121]",
    "sources": {
     "DESIGN:119-121": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The fall.** What comes down from the sky is the Sheen, *\"a reproductive sleet flung outward to colonize\"*. *\"No",
       "  water rain, ever.\"* In this version it is weather to look at and a shine on everything, the ship included:",
@@ -207,7 +207,7 @@
    "statement": "All useful light here is biological. It lies on the ground under the caps. [DESIGN:88-89]",
    "sources": {
     "DESIGN:88-89": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "By his card of 2026-11-22 the dark counts here although the forest floor glows (*\"All useful light is",
       "biological\"*): the glow is on the ground under the caps, not the ship's own lights. Three steps (`Answered on"
@@ -219,7 +219,7 @@
    "statement": "Every animal of the Rot is part fungus: the grazers and milkers, a wasp colony, a silk moth that truly flies, a mantis as large as a person that passes for a cap, and a six-legged colossus with a grove of caps on its back. The moth is grown from fungus and no laboratory made it (2026-10-22). [DESIGN:128-130] [RQUEST:157-180]",
    "sources": {
     "DESIGN:128-130": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The residents** are all part fungus: grazers and milkers, a wasp colony, a silk moth that really flies, a",
       "  mantis the size of a person that stands so still it passes for a cap, and a six-legged colossus with *\"its back a",
@@ -279,7 +279,7 @@
    "statement": "The slow giant is the hwelgrue. It does not hunt. It eats goods, corpses and downed people that lie in the open, and leaves what is under a roof or in a stockpile. What was metal comes back whole and clean, in a casting that cracks open. [DESIGN:134-143]",
    "sources": {
     "DESIGN:134-143": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The gut that walks.** The hwelgrue: huge, slow, tentacled, eye-spotted. It does not hunt. It grazes the open",
       "  ground and eats what is lying on it: stores, corpses, and anyone who is down. *\"It simply clears up after a",
@@ -299,7 +299,7 @@
    "statement": "A person whom the giant has swallowed knocks, and the voice through the hide grows weaker. Hurt the giant enough, in time, and they come out alive. [DESIGN:138-141]",
    "sources": {
     "DESIGN:138-141": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **Something is still alive in there.** Whoever it swallowed can be heard: *\"a muffled knocking and a voice through",
       "  the hide that grows fainter as digestion goes on. The knocking is a clock and a name.\"* Select the giant and it",
@@ -313,7 +313,7 @@
    "statement": "Two mushrooms are armed. The great agarilux gasses what comes near and feeds on what dies there; its small relative, the skulltop, does the lesser version. They stand still, and a crew can walk round them. [DESIGN:124-127]",
    "sources": {
     "DESIGN:124-127": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The armed ones.** Some mushrooms defend themselves. An Agarilux Prime *\"releas[es] large clouds of extremely",
       "  dangerous spores\"*, and when what it gassed is dead it *\"extends prehensile hyphae to feed on their rotting",
@@ -353,7 +353,7 @@
      ]
     },
     "DESIGN:144-145": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The ping.** One hwelgrue on the whole planet carries a ship's drive core in its gut, and the core answers this",
       "  ship's engine. The pitch of the ping tells how sound the core still is."
@@ -365,7 +365,7 @@
    "statement": "PROPOSED (never ruled on): Imperial salvage crews follow the giant too, and share its trail with the crew. [DESIGN:200-201]",
    "sources": {
     "DESIGN:200-201": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **They may already be following the giant.** Pitched with the hwelgrue on 2026-10-02 as a hook and never ruled",
       "  on or built: *\"Imperial salvage crews have started following it too; a trail shared with rivals.\"* `UNSETTLED`."
@@ -377,7 +377,7 @@
    "statement": "PROPOSED (never ruled): the Watcher of the Rot is the mollugh, part fungus and part animal, which pulls itself under its own cap. [DESIGN:391-392]",
    "sources": {
     "DESIGN:391-392": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- A watcher: the mollugh, *\"a fungus/animal that pulls itself under its own cap\"*, pitched under his 2026-10-08",
       "  ruling that every biome gets one and never admitted at a sitting. (unbuilt; a proposal)"
@@ -389,7 +389,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is a pale continent of fungus on the night shoulder of the storm wall: towers of bone-white and lilac under a black sky, a floor of glowing moss that is warm to lie on while the air above would kill, and milky ponds that are not water. Nothing is a plant and nothing is quite an animal; everything is connected, warm from inside, and still alive after it is taken. It is the planet's gut: it digests whatever is set down in it. Its giant digests all but metal and passes the salvage polished. [DESIGN:34-36] [DESIGN:39-41] [DESIGN:48-54]",
    "sources": {
     "DESIGN:34-36": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "> *\"A pale fungal continent on the night shoulder of the stormwall — bone-white and lilac towers under a black sky,",
       "> a glow-moss floor that is warm to lie on while the air above it would kill you, milky ponds that are not water,",
@@ -397,7 +397,7 @@
      ]
     },
     "DESIGN:39-41": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "*\"Nothing here is a plant. Nothing here is quite an animal. Everything here is connected, everything is warm from",
       "the inside, and everything — including what you take away with you — is still alive.\"* The sheet's name for it is",
@@ -405,7 +405,7 @@
      ]
     },
     "DESIGN:48-54": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "side: the floor is warm, food stands in towers, the light is soft. And *\"the gut digests whatever is set down in",
       "it.\"* Meat left out is *\"gone within a day, for certain.\"* What the crew harvests *\"keeps metabolizing after",
@@ -467,7 +467,7 @@
      ]
     },
     "DESIGN:414-416": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- Switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`): the Unjoining rite and its draught; the",
       "  Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom (a wayward Prime)",
@@ -480,7 +480,7 @@
    "statement": "Nothing brewed and no symbiont leaves the Rot. The pleasure cup is made from the crown of a guarded mushroom and drunk where it was cut, on the same day. The one living thing of this kind that may leave is the gut-mother, a sac that grows into a vat and gives implants and gear back from the dead. [DESIGN:146-148] [DESIGN:300] [DESIGN:305-306]",
    "sources": {
     "DESIGN:146-148": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The cup.** A lussa crown, guarded by its own cloud of spores, cut and brewed on the day and drunk where it was",
       "  cut: joy, and a good memory that lasts a while. *\"You want some of this, you come to the biome and prepare it in",
@@ -488,13 +488,13 @@
      ]
     },
     "DESIGN:300": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **Nothing brewed.** *\"No stockpilable teas or symbionts.\"* What the cup gave stays in the drinker."
      ]
     },
     "DESIGN:305-306": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "  cold side for as long as it is fed; a **gut-mother** sac, grown aboard into a vat that returns the implants and",
       "  gear from any corpse, with starter jars of it to sell (the one living thing he ruled may leave the Rot). *Campaign"
@@ -506,7 +506,7 @@
    "statement": "Stored native food stays alive and gives off heat, so a freezer full of it has to work harder. [DESIGN:48-50] [DESIGN:116-117]",
    "sources": {
     "DESIGN:48-50": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "side: the floor is warm, food stands in towers, the light is soft. And *\"the gut digests whatever is set down in",
       "it.\"* Meat left out is *\"gone within a day, for certain.\"* What the crew harvests *\"keeps metabolizing after",
@@ -514,7 +514,7 @@
      ]
     },
     "DESIGN:116-117": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **The harvest is alive.** Caps for food, giant stems *\"as strong as wood\"*, fibre, fungal medicine: all there for",
       "  ordinary cutting. Stored, the food stays warm. A freezer full of it has to work harder, and the game shows why."
@@ -526,7 +526,7 @@
    "statement": "In the campaign the warm fungal soil can be dug and sold by ship to moisture farms. The digging sends distress through the fungus and brings its creatures. [DESIGN:184-187]",
    "sources": {
     "DESIGN:184-187": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "13. *(0.2.0, campaign layer)* **Digging up the floor to sell it.** *On screen:* Jawa with shovels cutting warm",
       "    fungal soil for the moisture farms, and every hybrid within earshot turning toward them. The fungal-soil",
@@ -540,7 +540,7 @@
    "statement": "Nobody sells fuel in the Rot, and fuel here is for an emergency only. The wild blastpod can never be cultivated by Jawa, and lives only in hot caves. A power plant that runs on fungus is refused. [DESIGN:232-248]",
    "sources": {
     "DESIGN:232-248": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "**Fuel: the emergency route, with more to render than anywhere on the night side; and one named source that does",
       "not hold up.** The first read named wild blastpods as the Rot's richer source, on his ruling of 2026-09-06: the",
@@ -567,7 +567,7 @@
    "statement": "PROPOSED (the design): fungal timber, fibre, mushroom leather and fungal medicine; milk and silk, and the animals that give them; and nothing brewed. [DESIGN:298-300]",
    "sources": {
     "DESIGN:298-300": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- **Fungal timber, fibre, mushroom leather, fungal medicine;** food for as long as the cold room holds.",
       "- **Milk and silk,** and the animals that give them.",
@@ -636,7 +636,7 @@
    "statement": "Refused, and not to come back: a landed ship that slowly takes the Sheen, and warm mat that grows over the landing struts and holds the ship down (2026-10-02 and 2026-11-19). [DESIGN:285-292]",
    "sources": {
     "DESIGN:285-292": {
-     "file": "design/concepts/TheRot/design.md",
+     "file": "old-designs:design/concepts/TheRot/design.md",
      "text": [
       "- *Declined, and not revived here:* **the sheened hull**, in which a landed ship *\"slowly takes the Sheen\"*, pale",
       "  fruiting pockets mature along its seams and cargo bays (in the consult's harder version, late pockets cost deck",

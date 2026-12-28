@@ -142,6 +142,434 @@
    }
   },
   {
+   "statement": "What the salt encases never rots: it stands until somebody chisels it out. Tar keeps the soft, and the brine keeps the shape. [SHEET:77-80] [SHEET:451-452]",
+   "sources": {
+    "SHEET:77-80": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **The preservation register**: the planet's third — tar keeps the soft, the",
+      "  Scarlands keep the sealed, **the brine keeps the shape.** Anything not",
+      "  eaten within days is mineral-jacketed forever: the bottom is a statuary of",
+      "  everything that ever sank, from the war's vehicles to yesterday's diver."
+     ]
+    },
+    "SHEET:451-452": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "5. 🔴 **No decay of the encased** — a jacketed thing is preserved forever",
+      "   until physically chiseled; no rot-timer touches the statuary."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A person who is encased is a thing on the map and not an illness: the others mine the person out alive. The air inside runs out slowly, and an alert counts it down; if nobody comes, the body stays in the block (his ruling of 2026-09-26). [SHEET:307-312] [DESIGN:136-139]",
+   "sources": {
+    "SHEET:307-312": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **RULED 2026-09-26: a crystallised pawn is ENCASED AS AN OBJECT that must be mined",
+      "  out — not a hediff.** One mechanism for the living and the dead, matching the statuary",
+      "  and Odyssey's `SolidIce_Loot` shape (MEASURED: vanilla has no pawn-freezing hediff;",
+      "  `SolidIce` + `GenStep_FrozenRuins.EncaseStructuresInIce` is the thing-side precedent).",
+      "  Smothering is a timer on the jacket, not a second hediff. A downed pawn can be",
+      "  rescued; an encased one must be dug — which is what *\"ultra-protected\"* asks for. A"
+     ]
+    },
+    "DESIGN:136-139": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **An encased crew member is a thing on the map.** By his ruling of 2026-09-26 a crystallised pawn is *\"ENCASED AS",
+      "  AN OBJECT that must be mined out — not a hediff.\"* Air runs out slowly inside the jacket and an alert counts it",
+      "  down; friends cut them free alive. *\"A colonist standing white among the war's vehicles is this sheet's image",
+      "  exactly.\"* If nobody comes, the body stays inside the block. Nothing vanishes."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pools and the plumes take people and droids, and never animals. [DESIGN:291-294]",
+   "sources": {
+    "DESIGN:291-294": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **What the floor does to anyone who comes down** (if anyone does): the pools and plumes take whoever stands in",
+      "  them. The built trigger counts humanlike and mechanoid pawns and never animals, so a trooper or a droid that",
+      "  walks through a plume is jacketed like a Jawa. (`UNMEASURED`: whether the pursuit's probe droid is a pawn of a",
+      "  kind that counts.) Nothing here cares about blasters."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plume of a chimney encases too, at a shorter range and in plain sight; a pool gives no warning except its stillness. Channels of heavy brine run downhill from the chimneys into the pools, so the slope of the floor points at the danger (2026-09-26). [SHEET:239-241] [SHEET:261-265] [DESIGN:132-135]",
+   "sources": {
+    "SHEET:239-241": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "  Salt Chimney Vines' only host. **RULED 2026-09-26: chimneys ALSO crystallise, at",
+      "  shorter range** — the plume is a standing hazard cluster that jackets whatever walks",
+      "  into it (§4d), so the chimneys are the visible teacher of a mechanism the pools"
+     ]
+    },
+    "SHEET:261-265": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **Brine channels** — the *\"brine rivers\"* of the kelp spec. **RULED 2026-09-26: a",
+      "  brine CHANNEL TERRAIN STRIP, generated from a chimney field downhill into a pool** —",
+      "  the super-brine flows to the basin. No vanilla river machinery (the pocket map has no",
+      "  river genstep; `RM_GreySea` itself is `allowRivers false`). It gives the kelp its home and",
+      "  the floor a legible gradient toward the danger."
+     ]
+    },
+    "DESIGN:132-135": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **The chimneys teach, the pools do not.** A chimney's plume *\"jackets whatever walks into it\"*, in the open, with",
+      "  a visible cause. A pool does the same to whoever touches it, with no warning but its stillness. *\"The chimneys",
+      "  teach this in the open; the pools never warn.\"* The channels of heavier brine run downhill from the chimney fields",
+      "  into the pools, so *\"the floor's gradient always points at the danger.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The murk is only a picture: nobody loses the way in it and nobody walks slower (his card of 2026-09-27). [SHEET:97-100]",
+   "sources": {
+    "SHEET:97-100": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "  **RULED 2026-09-27 (sitting Q1): the pillar law is STORY ONLY.** The",
+      "  pillars stand (built as formations) and the waymark fiction lives in",
+      "  prose and descriptions, but navigation stays perfect — no waymark job,",
+      "  no murk penalty, no lost-diver mechanic is owed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pillars are built by a living film, the pillar-mason, which grows upward to a light that it never reaches. [SHEET:90-93]",
+   "sources": {
+    "SHEET:90-93": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **The pillar-mason** — the Grey's monoculture (the base sheet's \"different",
+      "  one,\" now named): a crystal-binding film that *builds* — mineral columns",
+      "  rising from the floor toward light they never reach. The pillars are the",
+      "  only landmarks in the murk, so **all travel below is pillar-to-pillar**:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crust on the ship grows faster under salt snow, and beside a chimney field or a brine channel (his card of 2026-09-27). [DESIGN:165-169]",
+   "sources": {
+    "DESIGN:165-169": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "  *\"the sea pays you\"* (chipped crust is salt in the hold); nothing bought ever slows it (*\"nothing purchasable",
+      "  ever\"*, card, 2026-09-27; interior heat *\"does nothing to it\"*); and where the ship sits and what is falling",
+      "  change the pace (weather and berth, same card). Under salt snow it runs faster. Beside a chimney field or a",
+      "  brine channel it runs faster. *\"Where you park and what the sky is doing are reading-the-floor skills, not",
+      "  purchases.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crusted ship can always tear itself free at once, at the price of damage to the whole hull (his card of 2026-10-08). [DESIGN:170-173]",
+   "sources": {
+    "DESIGN:170-173": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **Tearing free.** By his card of 2026-10-08 a forced launch is always there: it rips the ship loose, strips the",
+      "  crust, opens the doors and damages the whole hull. It is the answer for the day the Empire arrives and the deck is",
+      "  still white.",
+      "- **The lamp.** His typed word of 2026-09-26: *\"Actually attacking light makes more sense in the Grey and Scald"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The salt of the shore is not harvested; the salt of the floor is the prize (2026-09-26). [SHEET:271-274]",
+   "sources": {
+    "SHEET:271-274": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "  evaporite pan — right family, wrong texture. **RULED 2026-09-26: the shore = the",
+      "  white crust TERRAIN plus salt domes scattered on it** (image 03 where the mounds",
+      "  break the surface). **No harvestable shore salt** — the sea-floor salt stays the",
+      "  prize. \"Every\" is a coverage rule: no Grey Sea shore tile without the crust."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): nobody raids here, and no ancient machine wakes. [DESIGN:303-307]",
+   "sources": {
+    "DESIGN:303-307": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **Nobody raids here.** The Grey's danger was put in one line by its sentinel pass: *\"the place kills, the animals",
+      "  mostly don't.\"* The fessk *\"never attacks and is never tamed.\"* The small things are harmless. The giant is",
+      "  *\"ill-tempered\"* and answers a lamp or a wound, nothing else.",
+      "- **No ancient machine wakes.** A draft of where mechanoids may appear denies the Grey outright: the statuary is",
+      "  *\"meant to be seen, not to wake.\"* Kept."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing here schools or swarms; each animal lives alone. [SHEET:443-446]",
+   "sources": {
+    "SHEET:443-446": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "2. 🔴 **No schools or swarms** — anything that schools lives in the Twilight",
+      "   Deep. (The \"three residents, no more\" cap this ban once carried was",
+      "   released by owner ruling 2026-09-10 — §4 above; solitary added kinds are",
+      "   legal.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing here glows, except the one mark of the crusted giant and the instant of an Elder's discharge. [SHEET:449-450] [SHEET:352-355]",
+   "sources": {
+    "SHEET:449-450": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "4. 🔴 **No light-source flora, no bioluminescent dressing** — the only glow",
+      "   in the Grey Deep is the giant's mark; the murk stays blind."
+     ]
+    },
+    "SHEET:352-355": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "  not block the other three effects. **RULED 2026-09-27 (sitting Q14): the tell is",
+      "  MOTION, CRACKLE and SOUND only** — arcing animation along the limbs, an audible",
+      "  charge-whine, never a standing light; light exists only at the discharge instant",
+      "  itself. Ban 4 keeps a perfect record until the one blinding moment."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crusted giant was bred in the Miasma and came back for centuries alone. It is ill-tempered and wears the salt as armour, so it looks like a pillar until it moves. It scrapes its crust off on the pillars: a fresh scrape says that it is near. In the murk its one coloured mark is seen before anything else. [SHEET:101-110]",
+   "sources": {
+    "SHEET:101-110": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **The crusted giant** — the endemic lineage (bred at the Miasma's crèches,",
+      "  returned here for its solitary centuries), **ill-tempered** (owner): brine",
+      "  that hurts, worn as a life condition. Centuries have **encased it in its",
+      "  own mineral armor** — a living thing wearing the biome's geology,",
+      "  indistinguishable from a drifting pillar until it moves. It **scrapes** —",
+      "  grinding crust off against the columns — so *fresh scrape-sign means the",
+      "  giant is near*: the tell that lets the observant survive. And in the murk,",
+      "  the base sheet's one-saturated-mark rule turns to dread: **you see the",
+      "  mate-mark's glow before you see anything else** — one point of impossible",
+      "  color approaching through the grey."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fessk is the undertaker: a skeletal thing like a shrimp, as large as a man, clever, nimble and shy. It works the freshly dead before the salt takes them, and it watches people from behind a pillar. It never attacks, and nobody tames it. [SHEET:111-117] [SHEET:447-448]",
+   "sources": {
+    "SHEET:111-117": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- ⭐ **The ossuary shrimp** (owner): **a man-sized, skeletal-seeming shrimp,",
+      "  moving along picking at everything it can — strangely intelligent and",
+      "  nimble, but shy and evasive.** The undertaker racing the geology: it works",
+      "  the freshly dead in the narrow window before the minerals take them, and",
+      "  it has watched every diver who ever came down here from two pillars away.",
+      "  It is never caught in the open, never fights, and remembers. (Solitary,",
+      "  single-spawn, per the inherited bans.)"
+     ]
+    },
+    "SHEET:447-448": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "3. 🔴 **The shrimp never attacks and is never tamed** — shy and evasive is",
+      "   its whole def; a combat or pet variant violates it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The orruhmu looks like a salt dome at the edge of a pool. One person can work beside it; when two or more people stand near it, it swells, and then it squirts and encases the nearest (his ruling of 2026-09-27). [SHEET:162-166] [DESIGN:455]",
+   "sources": {
+    "SHEET:162-166": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "  Q13): ONE new pool-sentinel species, designed fresh — the orruhmu**",
+      "  (`RM_Orruhmu`, `grey_deep_pool_sentinel_2026-09-27.md`): a salt-dome-mimic",
+      "  bellows-sac haunting the pool shores that squirts when crowded, the squirt",
+      "  being a third trigger on the shipped encasement mechanism. The crystallising",
+      "  set is now pools, chimneys, Elders and the orruhmu — closed."
+     ]
+    },
+    "DESIGN:455": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- The orruhmu's squirt: two or more people within reach, one swell of warning, then the nearest is encased. (built)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A pale ribbon without eyes, the essarn, swims above the pools; a clam, a mussel and a shrimp as large as a hand work the litter. The line brings up few kinds, and every one of them is alive on the floor. [DESIGN:153-157]",
+   "sources": {
+    "DESIGN:153-157": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **The line brings up little.** Four kinds of catch and a rare table (a creature kept in crystal, *\"the statuary",
+      "  made portable\"*; and *\"somebody's ring, still in its jacket\"*). Every one of the four is alive on the floor:",
+      "  a pale eyeless ribbon cruising above the pools, and a clam, a mussel and a hand-sized shrimp working the litter.",
+      "  Nothing schools. The Grey is not where the crew fills the larder.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ten small grey plants grow between the crystal plants, and each is another answer to salt. [DESIGN:146-152]",
+   "sources": {
+    "DESIGN:146-152": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "  perfect or they look manufactured.\"* Between them, ten small grey soft things, each a different answer to salt: a",
+      "  mat at the pillar feet, beards on the formations that sweat salt, nets that sort food from mineral by touch, a",
+      "  sponge that makes the water gentler round itself, a coral turning itself to stone on a schedule, a plant that is",
+      "  usually a puddle (*\"a diver who steps in one is startled, unharmed, and faintly insulted\"*), combs along the",
+      "  channel beds, a sprig salt cannot take, and a cushion that has colour only while a lamp is on it.",
+      "- **The pool lily.** *\"A white flower seen through the murk means a pool is there.\"* It cannot be picked: *\"every",
+      "  stillbloom grows exactly out of reach.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The masonmat grows at the feet of the pillars, the rimebeard on the formations, the milkwell makes the water round it gentler, the saltswoon is a puddle for most of its life, salt cannot take the neverset, and the murkblush has colour only while a lamp is on it. [FLORA:99] [FLORA:120] [FLORA:160] [FLORA:204] [FLORA:268] [FLORA:289] [DESIGN:146-152]",
+   "sources": {
+    "FLORA:99": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 1. RM_Masonmat — the pillar-mason's skirt; bacterial film, pillar feet and open floor"
+     ]
+    },
+    "FLORA:120": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 2. RM_Rimebeard — filament colony on the formations"
+     ]
+    },
+    "FLORA:160": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 4. RM_Milkwell — the sponge equivalent, open sediment, solitary"
+     ]
+    },
+    "FLORA:204": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 6. RM_Saltswoon — the plant that is sometimes a puddle, hollows in the sediment"
+     ]
+    },
+    "FLORA:268": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 9. RM_Neverset — the sprig that salt cannot take; jacket rings and pool shores"
+     ]
+    },
+    "FLORA:289": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md",
+     "text": [
+      "### 10. RM_Murkblush — structural colour, everywhere and invisible"
+     ]
+    },
+    "DESIGN:146-152": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "  perfect or they look manufactured.\"* Between them, ten small grey soft things, each a different answer to salt: a",
+      "  mat at the pillar feet, beards on the formations that sweat salt, nets that sort food from mineral by touch, a",
+      "  sponge that makes the water gentler round itself, a coral turning itself to stone on a schedule, a plant that is",
+      "  usually a puddle (*\"a diver who steps in one is startled, unharmed, and faintly insulted\"*), combs along the",
+      "  channel beds, a sprig salt cannot take, and a cushion that has colour only while a lamp is on it.",
+      "- **The pool lily.** *\"A white flower seen through the murk means a pool is there.\"* It cannot be picked: *\"every",
+      "  stillbloom grows exactly out of reach.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The stillbloom is a white pool lily: seen through the murk it says that a pool is there, and it always grows just out of reach. [DESIGN:151-152]",
+   "sources": {
+    "DESIGN:151-152": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **The pool lily.** *\"A white flower seen through the murk means a pool is there.\"* It cannot be picked: *\"every",
+      "  stillbloom grows exactly out of reach.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An Elder's discharge is its defence when its pool is disturbed, and a rare event by itself. The sign before it is motion, crackle and sound, never a light (2026-09-27). [SHEET:343-355]",
+   "sources": {
+    "SHEET:343-355": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **The discharge.** *\"They accumulate charge directly from the chemically extreme",
+      "  brine … and can release it in blinding area-wide discharges powerful enough to stun",
+      "  living creatures, disable droids, collapse shields, and cripple nearby ships.\"*",
+      "  **RULED 2026-09-26: BOTH** — a defence when its pool is disturbed (harvest at the",
+      "  shore is fine; mining the jacket at the pool's edge is a disturbance) AND a rare",
+      "  unprompted event — **with a visible charge build-up on the limbs as the tell**, so",
+      "  an observant diver leaves before it lands (this sheet's own principle: the tell that",
+      "  lets the observant survive). **RULED: \"cripple nearby ships\" is filed as its own",
+      "  engine check** (what a discharge can do to an Odyssey gravship is UNMEASURED) and does",
+      "  not block the other three effects. **RULED 2026-09-27 (sitting Q14): the tell is",
+      "  MOTION, CRACKLE and SOUND only** — arcing animation along the limbs, an audible",
+      "  charge-whine, never a standing light; light exists only at the discharge instant",
+      "  itself. Ban 4 keeps a perfect record until the one blinding moment."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each Elder has seen its own things, so what one has already taken is still new to the next (2026-09-26). [SHEET:336-342]",
+   "sources": {
+    "SHEET:336-342": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **Where. RULED 2026-09-26: Grey Sea ONLY — and ONE PER GREY SEA TILE.** Owner,",
+      "  verbatim: *\"ONLY grey sea, but there's one per grey sea tile\"*. Every Grey tile's",
+      "  floor has its deepest pool, and the Elder rises from it. 🔑 Consequence: an Elder",
+      "  values a novelty ONCE, so a specimen already traded to one tile's Elder is still",
+      "  novel to the next tile's. The Grey's tiles are a **distributed market**, and \"travel",
+      "  to another Grey tile\" becomes a real reason to move. The seen-set is per Elder and",
+      "  persists in the save."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The Reshapers\" is the Elders' own word for the Rakata (2026-09-26). [SHEET:356-358]",
+   "sources": {
+    "SHEET:356-358": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **Its memory. RULED 2026-09-26: \"the Reshapers\" ARE the Rakata** — the Elders' own",
+      "  exonym for the people who terramanufactured the world (`ASHKARR_WORLD_DEFINITION.md`",
+      "  §3b, `ANCIENTS_AS_RAKATA_SPEC.md`). Recorded as THEIR word, not a new faction: they"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its crystal salt has four colours: white, pink, violet and amber. [VISIT:43]",
    "sources": {
     "VISIT:43": {
@@ -189,6 +617,19 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid\", \"at\": \"2026-09-26T17:20:50Z\", \"kind\": \"ledger\", \"words\": \"There should be fish\", \"subjects\": [\"biome_grey_sea\"], \"about\": \"there should be fish in the Grey Sea\", \"context\": \"The ticket is the floor of the Grey Sea.\", \"ticket\": \"GREYSEA_FLOOR_PASS_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wrecks from the war stand encased where they sank: the crew mines the crystal first and then strips the wreck. [DESIGN:128-130]",
+   "sources": {
+    "DESIGN:128-130": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **Salvage is chiselled out.** *\"Old ruined vehicles and skeletons stand encased in mineral where they sank.\"*",
+      "  The jacket is a block of salt that *\"can be mined through with relative ease\"*, and the wreck field on this floor",
+      "  is jacketed the same way: mine the crystal first, then strip the wreck. For a crew whose whole trade is other"
      ]
     }
    }

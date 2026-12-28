@@ -601,9 +601,9 @@
  "RM_Contagion": {
   "face_key": "Contagion",
   "mod": "RimMandrake/Contagion",
-  "sheet": "design/concepts/Contagion/design.md (line 42): A red valley on a scalded mountain, roofed by a thunderstorm'; :97 'The ship drops through a thunderstorm into red light'; :106 'a sky that is plainly a sick red storm'; :33 'red pools on the map'; :98 'Nothing outside the hatch is the colour or the shape of a plant",
+  "sheet": "design/truestore/biome_contagion.md (The place): A red valley on a scalded mountain, roofed by a thunderstorm; The ship drops through a thunderstorm into red light; a sky that is plainly a sick red storm; red pools on the map; Nothing outside the hatch is the colour or the shape of a plant",
   "forms": [
-   "red valley on a scalded mountain under a permanent thunderstorm lid (design/concepts/Contagion/design.md:42,97)",
+   "red valley on a scalded mountain under a permanent thunderstorm lid (design/truestore/biome_contagion.md)",
    "red pools of creeping 'somebody that never happened' along the low ground (design.md:99-100,124)",
    "eyebark: bark with eyes in it; half-made trees mid-way to something else (design.md:98; BiomeDef src/RimMandrake/Contagion/Defs/BiomeDefs/RM_Contagion.xml wildPlants RM_Eyebark 1.0, RM_HalfmadeTree)",
    "meatvine flexing like an unfinished limb; a carpet of small grinding teeth (toothmoss) (design.md:98-99)",
@@ -696,9 +696,9 @@
  "RM_GelatinousSlime": {
   "face_key": "Slime",
   "mod": "RimMandrake/GelatinousSlime",
-  "sheet": "design/concepts/GelatinousSlime/design.md (line 102): A wet, shining plain under low amber light. Translucent greens and ambers, membrane pinks in the rich ground.'; :84 'permanent low amber'; :72 owner 'a titanic green slime'; :104 'a hill of green glass",
+  "sheet": "design/truestore/biome_gelatinous_slime.md (The place): A wet, shining plain under low amber light. Translucent greens and ambers, membrane pinks in the rich ground.; permanent low amber; a titanic green slime; a hill of green glass",
   "forms": [
-   "wet shining slime plain, a country-sized living body with no rock or soil (design/concepts/GelatinousSlime/design.md:102; BiomeDef src/RimMandrake/GelatinousSlime/Defs/BiomeDefs/GelatinousSlime.xml description)",
+   "wet shining slime plain, a country-sized living body with no rock or soil (design/truestore/biome_gelatinous_slime.md; BiomeDef src/RimMandrake/GelatinousSlime/Defs/BiomeDefs/GelatinousSlime.xml description)",
    "hill of green glass with shapes inside it: shell, jawbone, tool haft (design.md:104-105)",
    "knee-high domed things in loose herds (design.md:103)",
    "bladder with fronds drifting overhead (design.md:103); amber bladder dwommo (design.md:140)",
@@ -917,7 +917,7 @@
  "RM_TheSump": {
   "face_key": "Sump",
   "mod": "RimMandrake/TheSump",
-  "sheet": "design/concepts/TheSump/design.md (line 34-36): Flat black pools and cooled glassy sheets under permanent dusk, ringed with low waxy plants'; :31 'Black glass under a sun that never rises, holding a million years of the unlucky, perfectly.",
+  "sheet": "design/truestore/biome_the_sump.md (The place): Flat black pools and cooled glassy sheets under permanent dusk, ringed with low waxy plants; Black glass under a sun that never rises, holding a million years of the unlucky, perfectly.",
   "forms": [
    "flat black tar pools filling the lowest basin (design.md:34-35; BiomeDef src/RimMandrake/TheSump/Defs/BiomeDefs/RM_TheSump_Biome.xml description)",
    "cooled glassy sheets of tar, the glass reaches (design.md:35; src/RimMandrake/TheSump/Defs/ThingDefs_Plants/RM_SumpFlora.xml RM_Mirrelin)",
@@ -964,7 +964,7 @@
  "RM_TheRot": {
   "face_key": "TheRot",
   "mod": "RimMandrake/TheRot",
-  "sheet": "design/concepts/TheRot/design.md (line 34-35): A pale fungal continent on the night shoulder of the stormwall — bone-white and lilac towers under a black sky, a glow-moss floor'; :100-101 'towers of pale fungus on every side ... A milk-white pond",
+  "sheet": "design/truestore/biome_the_rot.md (The place): A pale fungal continent on the night shoulder of the stormwall — bone-white and lilac towers under a black sky, a glow-moss floor; towers of pale fungus on every side ... A milk-white pond",
   "forms": [
    "bone-white and lilac fungal towers, room to walk between stems (design.md:34,100; BiomeDef src/RimMandrake/TheRot/Defs/BiomeDefs/RM_TheRot_Biome.xml description)",
    "glow-moss floor, warm to lie on (design.md:34-35; RM_TheRot_Biome.xml description)",

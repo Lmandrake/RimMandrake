@@ -1,18 +1,18 @@
 # The Rot — flora and fauna names and regen briefs
 
-**DRAFT — applied provisionally 2026-09-19 on the owner's ruling of the night before
-(`ROT_FLORA_FAUNA_VERDICTS_1`, the 55-row sheet `Transient/rot_flora_fauna_review_2026-09-18`);
-every name and every size here is his to overrule in the morning.** Nothing below changes
-a ruling in the frozen sheet `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md); it names what that sheet already admits.
+**The names were picked for him on 2026-09-19, after his ruling of the night before on a sheet of 55 rows
+(`ROT_FLORA_FAUNA_VERDICTS_1`). Every name here is his to overrule.** What is true of the place is in
+`design/truestore/biome_the_rot.md`; where this list and that page differ, the page wins.
 
-What this file is: the 46 rows he marked **regen** (40 flora, 6 fauna), each with a new
-campaign name, the mature width he ruled, a def description and a visual brief for the art
-pipeline — plus the 2 rows he marked **keep** but also wrote "rename" on (agaripod, fungal
-mimic mantis), which get a name and no art brief. One regen row (rustpuff) carries no note at
-all, so it keeps its name and size and only gets a repaint. The machine-readable copy is
-`rot_regen_briefs.json` (48 objects, `decision` = `regen` | `keep-rename`) — deliberately
-NOT under `rosters/`, which `biome_flora.py` globs as flora-roster dicts; this file is a
-LIST and broke that loader when it sat there (`BIOME_FLORA_ROSTERS_DIR_POLLUTION_1`).
+What this file is: the 46 rows he marked **regen** (40 flora, 6 fauna), each with a campaign name, the mature
+width he ruled, a def description and a visual brief for the art, plus the 2 rows he marked **keep** but also
+wrote "rename" on (agaripod, fungal mimic mantis), which get a name and no art brief. One regen row (rustpuff)
+carries no note at all, so it keeps its name and size and only gets a repaint.
+
+A program reads the rulings table near the end of this file (`src/RimMandrake/Utils/art_size_audit.py`): keep its
+header and columns as they are. This file is a list, so it stays out of `rosters/`, where every file is a roster
+(`BIOME_FLORA_ROSTERS_DIR_POLLUTION_1`).
+
 
 Inputs: his verbatim notes from the decisions file; current labels, descriptions, texPaths
 and sizes read from the defs themselves (`RUT_RotSporeKit_*.xml`, `RUT_PaleTree.xml`,
@@ -43,7 +43,7 @@ draw width is wildly out of step with bodySize the row says so.
 
 ## Style rules applied
 
-Copied from `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps page lantern deeps flora names; deleted 2026-11-28) (the owner's ruling there, 2026-09-18: *"New
+The style rules of the Lantern Deeps names (the owner's ruling there, 2026-09-18: *"New
 names please just in the style of Star Wars. No nova please."* and *"I didn't want you to
 look up specific canon"*), applied unchanged, plus three Rot-specific lines:
 
@@ -696,8 +696,7 @@ look up specific canon"*), applied unchanged, plus three Rot-specific lines:
 - **None equals an existing `<label>` anywhere in `src/`** — MEASURED 2026-09-19 against the
   5,209 distinct lowercase labels in `src/**/*.xml` (`grep -rhoE '<label>[^<]+</label>'`),
   zero hits for any new label or alternate (the one match is `rustpuff` against itself — it keeps its name).
-- **None shares a stem with the Lantern Deeps set** (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps page lantern deeps flora names; deleted 2026-11-28),
-  proposed and alternates) — checked by eye and by the same script.
+- **None shares a stem with the Lantern Deeps set** (proposed and alternates) — checked by eye and by the same script.
 - Not checked, by instruction: canon. If a stem below happens to be a real Star Wars word I
   did not remember, that is a defect to swap for its alternate, not a source.
 
