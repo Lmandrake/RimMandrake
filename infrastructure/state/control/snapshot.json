@@ -1,20 +1,6 @@
 {
- "advancing": [
-  "Ignition",
-  "Graffiti",
-  "FlowWorks",
-  "WreckedMachines",
-  "DirectSun",
-  "ColdStorage",
-  "MachineLooks",
-  "UtilityCreatures",
-  "ExplosiveKnockback",
-  "GimmeSomeSlack",
-  "Pyrelands",
-  "LeaningScrub"
- ],
  "all_switches": [],
- "last_act_at": 1798470772.2577872,
+ "last_act_at": 1798478484.0639546,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -23,30 +9,6 @@
    "date": "2026-12-15",
    "mod": "ColdStorage",
    "said": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
-  },
-  "DirectSun": {
-   "act": "ct_001246",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "control": true,
-   "date": "2026-12-19",
-   "mod": "DirectSun",
-   "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  "Graffiti": {
-   "act": "ct_001248",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "control": true,
-   "date": "2026-12-19",
-   "mod": "Graffiti",
-   "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  "Ignition": {
-   "act": "ct_001245",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "control": true,
-   "date": "2026-12-19",
-   "mod": "Ignition",
-   "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   },
   "MachineLooks": {
    "act": "ct_001173",
@@ -63,45 +25,13 @@
    "date": "2026-12-18",
    "mod": "Pyrelands",
    "said": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
-  },
-  "PyrelandsMechanics": {
-   "act": "ct_001276",
-   "at_pacific": "2026-12-21 09:45:56 PM PST",
-   "control": true,
-   "date": "2026-12-21",
-   "mod": "PyrelandsMechanics",
-   "said": "Operations, incident maturation-20261222013924: his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1) replaced the Maturation Pipeline with HanSolo; this mod escaped that order's stops only because its older faction hold still stood then, and ct_001256 lifted that hold on 12-20. HanSolo built the Tribes (0.2.3) in the Pyrelands run, whose stop says two systems must not drive one mod, and he passed Pyrelands at his walk 2026-12-21 5:02 PM PST"
-  },
-  "SacredRepair": {
-   "act": "ct_001247",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "control": true,
-   "date": "2026-12-19",
-   "mod": "SacredRepair",
-   "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  "UtilityCreatures": {
-   "act": "ct_001250",
-   "at_pacific": "2026-12-19 09:38:39 AM PST",
-   "control": true,
-   "date": "2026-12-19",
-   "mod": "UtilityCreatures",
-   "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  "WreckedMachines": {
-   "act": "ct_001249",
-   "at_pacific": "2026-12-19 09:38:39 AM PST",
-   "control": true,
-   "date": "2026-12-19",
-   "mod": "WreckedMachines",
-   "said": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   }
  },
  "owner_holds": {},
- "rev": 1396,
+ "rev": 1414,
  "schema": 1,
- "sent_at": 1798471229.7294025,
- "sent_at_utc": "2026-12-28T15:20:29Z",
+ "sent_at": 1798479333.4398685,
+ "sent_at_utc": "2026-12-28T17:35:33Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -684,10 +614,7 @@
    "Operations": 4800000
   },
   "role_schedule.roles.runs_local": {
-   "Operations": [
-    "07:30",
-    "19:30"
-   ]
+   "Operations": []
   },
   "role_schedule.roles.slot_late_s": {
    "Conductor": 3600,
@@ -1073,116 +1000,6 @@
  "source_host": "Archmagi",
  "switches": [
   {
-   "act": "ct_001238",
-   "at_pacific": "2026-12-19 09:38:37 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:card_look\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701917.84053, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:card_look\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:card_look",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001237",
-   "at_pacific": "2026-12-19 09:38:27 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on family:cert_rerun, family:card_look, family:look_cal, family:game_deploy, family:preflight, family:walk_look, family:visit_read_queue, family:designer_cleanse, mod:Ignition, mod:DirectSun, mod:SacredRepair, mod:Graffiti, mod:WreckedMachines, mod:UtilityCreatures\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701907.3410752, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:cert_rerun\", \"family:card_look\", \"family:look_cal\", \"family:game_deploy\", \"family:preflight\", \"family:walk_look\", \"family:visit_read_queue\", \"family:designer_cleanse\", \"mod:Ignition\", \"mod:DirectSun\", \"mod:SacredRepair\", \"mod:Graffiti\", \"mod:WreckedMachines\", \"mod:UtilityCreatures\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:cert_rerun",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001244",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:designer_cleanse\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.5191548, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:designer_cleanse\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:designer_cleanse",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001240",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:game_deploy\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.067986, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:game_deploy\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:game_deploy",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001239",
-   "at_pacific": "2026-12-19 09:38:37 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:look_cal\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701917.9522412, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:look_cal\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:look_cal",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001230",
-   "at_pacific": "2026-12-18 01:04:44 AM PST",
-   "date": "2026-12-18",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start of the Gemini outside reviewer (outside_reviewer_keeper.py tick, rm-outside-reviewer-keep timer)\", \"why\": \"his order 2026-12-18 (S20261218T090423Z-1478), with his quiet-scan order of 2026-12-17: the Gemini outside reviewer is off until he says on\", \"expected_end\": \"he says turn it back on\", \"expected_end_at\": null, \"ages_out_at\": 1829120684.8833392, \"started_at\": 1797584684.8833392, \"stated_by\": \"user\", \"owner_words\": \"Yes stop Gemini code review timer and process.\", \"targets\": [\"family:outside_reviewer_keep\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "Yes stop Gemini code review timer and process.",
-   "scope": "family:outside_reviewer_keep",
-   "until": 1829120684.8833392,
-   "why": "his order 2026-12-18 (S20261218T090423Z-1478), with his quiet-scan order of 2026-12-17: the Gemini outside reviewer is off until he says on"
-  },
-  {
-   "act": "ct_001241",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:preflight\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.1871367, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:preflight\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:preflight",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001229",
-   "at_pacific": "2026-12-17 11:19:28 PM PST",
-   "date": "2026-12-18",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start of the quiet-file scan (quiet_scan.py tick, rm-quiet-scan timer, Work Desktop door reads)\", \"why\": \"his order 2026-12-17 (S20261218T071911Z-84f2): turn off the quiet time clean/dirty code scan and review completely until further notice\", \"expected_end\": \"he says turn it back on\", \"expected_end_at\": null, \"ages_out_at\": 1829114368.93795, \"started_at\": 1797578368.93795, \"stated_by\": \"user\", \"owner_words\": \"Turn off the quiet time clean/dirty code scan and review completely until further notice\", \"targets\": [\"family:quiet_scan\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "Turn off the quiet time clean/dirty code scan and review completely until further notice",
-   "scope": "family:quiet_scan",
-   "until": 1829114368.93795,
-   "why": "his order 2026-12-17 (S20261218T071911Z-84f2): turn off the quiet time clean/dirty code scan and review completely until further notice"
-  },
-  {
-   "act": "ct_001243",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:visit_read_queue\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.4097195, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:visit_read_queue\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:visit_read_queue",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001242",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on family:walk_look\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.3018246, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"family:walk_look\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "family:walk_look",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
    "act": "ct_001172",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
    "date": "2026-12-15",
@@ -1192,39 +1009,6 @@
    "scope": "mod:ColdStorage",
    "until": null,
    "why": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
-  },
-  {
-   "act": "ct_001246",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:DirectSun\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.7373555, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"mod:DirectSun\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "mod:DirectSun",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001248",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:Graffiti\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.9870968, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"mod:Graffiti\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "mod:Graffiti",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001245",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:Ignition\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.6286926, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"mod:Ignition\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "mod:Ignition",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   },
   {
    "act": "ct_001173",
@@ -1247,50 +1031,6 @@
    "scope": "mod:Pyrelands",
    "until": 1798840872.384951,
    "why": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
-  },
-  {
-   "act": "ct_001276",
-   "at_pacific": "2026-12-21 09:45:56 PM PST",
-   "date": "2026-12-22",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:PyrelandsMechanics (the Maturation Designer and what follows it); HanSolo work on the Deep Desert Tribes still runs\", \"why\": \"Operations, incident maturation-20261222013924: his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1) replaced the Maturation Pipeline with HanSolo; this mod escaped that order's stops only because its older faction hold still stood then, and ct_001256 lifted that hold on 12-20. HanSolo built the Tribes (0.2.3) in the Pyrelands run, whose stop says two systems must not drive one mod, and he passed Pyrelands at his walk 2026-12-21 5:02 PM PST\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797918356.040985, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"mod:PyrelandsMechanics\"], \"missing\": []}}",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:PyrelandsMechanics",
-   "until": 1829203200.0,
-   "why": "Operations, incident maturation-20261222013924: his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1) replaced the Maturation Pipeline with HanSolo; this mod escaped that order's stops only because its older faction hold still stood then, and ct_001256 lifted that hold on 12-20. HanSolo built the Tribes (0.2.3) in the Pyrelands run, whose stop says two systems must not drive one mod, and he passed Pyrelands at his walk 2026-12-21 5:02 PM PST"
-  },
-  {
-   "act": "ct_001247",
-   "at_pacific": "2026-12-19 09:38:38 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:SacredRepair\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701918.8601968, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"mod:SacredRepair\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "mod:SacredRepair",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001250",
-   "at_pacific": "2026-12-19 09:38:39 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:UtilityCreatures\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701919.2216182, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"mod:UtilityCreatures\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "mod:UtilityCreatures",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001249",
-   "at_pacific": "2026-12-19 09:38:39 AM PST",
-   "date": "2026-12-19",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on mod:WreckedMachines\", \"why\": \"his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun\", \"expected_end\": \"he says turn the Maturation Pipeline back on\", \"expected_end_at\": null, \"ages_out_at\": 1829203200.0, \"started_at\": 1797701919.1041026, \"stated_by\": \"user\", \"owner_words\": \"The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.\", \"targets\": [\"mod:WreckedMachines\"], \"missing\": []}}",
-   "layer": "control",
-   "said": "The Maturation Pipeline, for now, should not be operational. Leave the machinery in place, but do not run it. Global stop on the mod pipeline.",
-   "scope": "mod:WreckedMachines",
-   "until": 1829203200.0,
-   "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
   }
  ]
 }
