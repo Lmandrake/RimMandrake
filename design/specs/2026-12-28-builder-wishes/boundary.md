@@ -37,7 +37,9 @@ A builders step that fails makes the tick SUBMIT_FAILED, never NOTHING_OWED (tes
   drawings of one wish.
 - **after-the-last-round-the-letter-says-refused.** With the last reason, and no picture.
 - **a-drawing-that-failed-is-asked-for-again.** It counts as one round.
-- **a-letter-waits-for-the-last-drawing-of-the-run.** Until then the verdicts are kept.
+- **a-letter-waits-for-the-last-drawing-of-the-run.** An open wish and a refused one with a round left count as still out.
+- **a-changed-picture-that-drifted-is-put-back-in-its-place.** The queue refuses a changed picture whose subject moved by a
+  few pixels. Such a drawing is scaled and moved to the old subject's box and judged; one of another shape is judged as drawn.
 - **a-run-gets-one-letter.** One page and one folder, with each file's size, facing and place.
 - **a-picture-is-delivered-once.** The page is written after the pictures, so a page means that all is there.
 

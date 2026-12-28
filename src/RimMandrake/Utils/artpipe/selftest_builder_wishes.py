@@ -240,6 +240,30 @@ def t_no_judge_is_no_verdict():
     check("the next call asks again", B.deliver(st, OK)["passed"] == 1)
 
 
+def t_a_changed_picture_that_drifted_is_put_back_in_its_place():
+    import builder_wishes as B
+    from PIL import Image
+    hs, st = queue(None)
+    old = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    old.paste((90, 90, 90, 255), (40, 60, 200, 220))
+    (hs / "runs" / RUN / "mod").mkdir()
+    old.save(hs / "runs" / RUN / "mod" / "coat.png")
+    world(hs.parent, [{"id": "coat", "thing": "coat", "draw": "it is red", "change_of": "mod/coat.png"}])
+    B.feed(st, 9, False)
+    job, new = "wish_inhabited_coat", Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    new.paste((200, 0, 0, 255), (50, 66, 190, 210))        # 160 x 160 asked for, 140 x 144 drawn
+    (st / "_artsrc" / job).mkdir()
+    new.save(st / "_artsrc" / job / f"{job}.png")
+    (st / "pending" / f"{job}.json").rename(st / "failed" / f"{job}.json")
+    (st / "failed" / f"{job}.manifest.json").write_text(json.dumps({"worker_status": "worker_reported_ok_but_invalid"}))
+    r = B.deliver(st, OK)
+    files = list((hs / "runs" / RUN / "inbox").glob("*/coat.png"))
+    box = Image.open(files[0]).getbbox() if files else None
+    check("the drawing that the queue refused for its drift is judged, and lies where the old one lay", box == (40, 60, 200, 220),
+          f"{box} {r}")
+    check("a drawing of another shape is left as it was drawn", B.put_back(Image.new("RGBA", (60, 160), (1, 1, 1, 255)), old).size == (60, 160))
+
+
 def t_a_run_gets_one_letter():
     import builder_wishes as B
     hs, st = queue([TANK, dict(TANK, id="bell", facings=["south", "east"])])
@@ -308,7 +332,7 @@ def main() -> int:
                   t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,
                   t_a_change_keeps_the_picture_it_changes, t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
                   t_a_letter_waits_for_an_unfiled_wish, t_a_letter_waits_when_filing_a_retry_fails,
-                  t_no_judge_is_no_verdict, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
+                  t_no_judge_is_no_verdict, t_a_changed_picture_that_drifted_is_put_back_in_its_place, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
                   t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge, t_after_the_last_round_the_letter_says_refused,
                   t_a_drawing_that_failed_is_asked_for_again):
             print(t.__name__)

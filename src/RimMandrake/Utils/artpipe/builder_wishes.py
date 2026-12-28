@@ -293,6 +293,38 @@ def picture(root: Path, job: str) -> Path:
     return root / "_artsrc" / job / (job + ".png")
 
 
+def finished(w: dict) -> str | None:
+    """The file beside a drawing that the run gets in its place; None: the drawing itself."""
+    return "tile.png" if w.get("kind") == "ground" else "placed.png" if w.get("change_of") else None
+
+
+def is_drawn(root: Path, w: dict, job: str, state: str | None) -> bool:
+    """The queue refuses a changed picture for a few pixels of drift from the old one; `put_back` mends that, and the judge looks."""
+    if state != "failed" or not w.get("change_of") or not picture(root, job).is_file():
+        return state == "done"
+    try:
+        told = json.loads((root / "failed" / (job + ".manifest.json")).read_text())
+    except (OSError, ValueError):
+        return False
+    return told.get("worker_status") == "worker_reported_ok_but_invalid"
+
+
+def put_back(new, old):
+    """The changed picture with its subject where the old one's lay. One that has another shape or size was meant so: as drawn."""
+    a, b = new.getbbox(), old.getbbox()
+    if not a or not b:
+        return new
+    g = new.width / old.width
+    b = [round(v * g) for v in b]
+    wide, high = (b[2] - b[0]) / (a[2] - a[0]), (b[3] - b[1]) / (a[3] - a[1])
+    if abs(wide / high - 1) > 0.12 or abs(wide - 1) > 0.25:
+        return new
+    from PIL import Image
+    out = Image.new("RGBA", new.size, (0, 0, 0, 0))
+    out.paste(new.crop(a).resize((b[2] - b[0], b[3] - b[1]), Image.LANCZOS), (b[0], b[1]))
+    return out
+
+
 def make_ground_repeat(p: Path) -> Path:
     """The run kit's seamless_tile.py makes the drawn ground repeat; -> the finished file beside the drawing."""
     out = p.with_name("tile.png")
@@ -351,6 +383,12 @@ def _judge(root: Path, run_dir: Path, w: dict, jobs: list[str], judge) -> dict:
     pics = {n: picture(root, j) for n, j in zip(names, jobs)}
     if w.get("kind") == "ground":
         pics = {n: make_ground_repeat(p) for n, p in pics.items()}
+    elif w.get("change_of"):
+        from PIL import Image
+        for n, p in pics.items():
+            old = Image.open(_changed(w, run_dir, n if n in FACINGS else None)).convert("RGBA")
+            put_back(Image.open(p).convert("RGBA"), old).save(p.with_name("placed.png"))
+        pics = {n: p.with_name("placed.png") for n, p in pics.items()}
     with tempfile.TemporaryDirectory(prefix="wish_sheet_") as t:
         return judge(sheet(root, run_dir, w, pics, Path(t) / "sheet.png"),
                      "%s. %s%s" % (w["thing"], "Only this was to change: " if w.get("change_of") else "", w["draw"]))
@@ -394,7 +432,7 @@ def deliver(root: Path, judge=None) -> dict:
             if b in book or b in seen or any(s in ("pending", "active") for s in at):
                 continue
             seen.add(b)
-            if all(s == "done" for s in at):
+            if all(is_drawn(root, w, j, s) for j, s in zip(job_ids(d, w, r), at)):
                 ready.append((d, n, w, r))
             else:
                 book[b] = dict(verdict="REDO", why=_why_failed(root, job_ids(d, w, r)), fix="", judge="the art queue")
@@ -452,7 +490,7 @@ def letter(root: Path, run_dir: Path, ended: list, book: dict) -> Path:
         box.mkdir(parents=True, exist_ok=True)
         for f, j in zip(w.get("facings") or [None], job_ids(run_dir, w, r)):
             src = picture(root, j)
-            src = src.with_name("tile.png") if w.get("kind") == "ground" else src
+            src = src.with_name(finished(w)) if finished(w) else src
             name = w["id"] + ("_" + f if f else "") + ".png"
             shutil.copyfile(src, box / name)
             with Image.open(src) as im:
