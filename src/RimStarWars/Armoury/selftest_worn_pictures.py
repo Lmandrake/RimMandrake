@@ -23,6 +23,17 @@ import refit                                                   # noqa: E402
 
 TEX = HERE / "Textures"
 BODIES, VIEWS = ("Male", "Female", "Thin", "Fat", "Hulk"), ("south", "east", "north")
+# These packs use shared directional art across all body types.
+SHARED_BODY_ART = {
+    "SWApparel/Accessories/backpacks/backpack_small",
+    "SWApparel/Accessories/backpacks/backpack_scorch",
+    "SWApparel/Accessories/backpacks/backpack_big",
+    "SWApparel/Accessories/backpacks/Rebel/backpack",
+    "SWApparel/Accessories/backpacks/Rebel/bedrollbackpack",
+    "SWApparel/Jetpacks/jetpack_light",
+    "SWApparel/Jetpacks/jetpack_heavy",
+    "SWApparel/Jetpacks/jetpack_mid",
+}
 CLOSED = "RimMandrake.PaintedClothes.ClosedHelmet"
 
 
@@ -44,9 +55,12 @@ class WornPictures(unittest.TestCase):
             if d.tag != "ThingDef" or d.find("apparel") is None: continue
             path = d.findtext("apparel/wornGraphicPath"); layers = {x.text for x in d.findall("apparel/layers/li")}
             if not path or layers & {"Overhead", "EyeCover", "Belt"}: continue
-            pictures = {(b, v) for b in BODIES for v in VIEWS if (TEX / f"{path}_{b}_{v}.png").exists()}
-            if not pictures: continue
-            seen += 1; missing += [f"{path}_{b}_{v}" for b in BODIES for v in VIEWS[:2] if (b, v) not in pictures]
+            if path in SHARED_BODY_ART: continue
+            seen += 1
+            missing.extend(
+                f"{path}_{body}_{view}" for body in BODIES for view in VIEWS[:2]
+                if not (TEX / f"{path}_{body}_{view}.png").exists()
+            )
         # without a back view the game shows the front from behind: right for a cross belt
         self.assertGreater(seen, 50); self.assertEqual(missing, [])
 
