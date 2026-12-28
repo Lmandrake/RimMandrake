@@ -53,7 +53,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - PROPOSED (an agent's guess): the second reason is now work. Thirty droids do not all find something useful to do. [HISWORDS:4070]
 - A Jawa who has seen a droid do something that nobody ordered three times names it, and then it is of the house; the player can also set Keep. It may still be sold, with a scene, ten bad days for its Jawa and less trust from the others. About one sold droid in five is heard of again, for good or bad. (his cards of 2026-12-24) [HISWORDS:3758]
 - The clan deals in droids, and they are stock with a soul: each find gets a number and a price, and the clan sells it, works it or strips it. The pain is to sell one that you know. (his card of 2026-12-24) [HISWORDS:3754]
-- A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. Battle droids and protocol droids take orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]
+- A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. A protocol droid takes orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]
 
 ## The shop
 
@@ -68,6 +68,23 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The right to build other droids is the Free Droid Enclaves' to grant. [DWORDS:77]
 - Strong hauler droids, and machines that a person rides, can move great wrecks and dig deeper than hands can. [DWORDS:85] [DWORDS:95]
 - A protocol droid gives a real advantage in trade, and going without one is a risk. [DWORDS:29]
+
+## Parts on the body, and dangerous work
+
+- Every part of a droid is drawn on its body: "But it would be epic. Very Jawa." Odd parts and tools alone would be drawn only if a trial proved it infeasible (his card of 2026-12-27). [DROIDWORKSANSWERS:118-119]
+- The trial of 2026-12-27 showed in the game that it works for all 20 droid lines that have a picture. [PATCHWORK:3-5]
+- How well a part fits is decided by its size and its maker. "Parts from the same maker and model take little skill. Differences take tinker skill but introduce idiosyncrasies and require skill." (his card of 2026-12-27) [DROIDWORKSANSWERS:117-119]
+- Simple droids do the dangerous work for the Jawa: "go do dangerous things for me, you can be fixed if you get mauled, I can't." They wander the desert and poke with probes for water. It is "a driving force in our design" (2026-12-27). [DROIDWORKSANSWERS:111]
+- One or two droids older than anyone can date turn up in a campaign as nameless relics. The other droids of the old games leave the build, and their pictures are kept (his card of 2026-12-27). [DROIDWORKSANSWERS:122]
+
+## War droids
+
+- "Combat droids should be virtually impossible to takeover. They tend to blow up. So their parts are rare and the heads are essentially impossible." A rare frame or limb is the prize, and a goofy repair droid's head on a combat frame is "gold" (his card of 2026-12-27). [DROIDWORKSANSWERS:120-121]
+- The clan has no droid army. This wins over the card of 2026-12-24 by which a battle droid took orders from its first day (ruled by the Conductor from his words of 2026-12-27). [DROIDWORKSANSWERS:126]
+- One question decides if a droid carries an anti-capture charge: would its owner rather lose it than see it captured? An army, the Empire and a raider band would; a person, a farm, a trader and a clan never. (his card of 2026-12-27) [DROIDWORKSANSWERS:142-144]
+- Ion, a flat cell in the field or a pulled head sets that charge off after the droid falls. Some war droids are hardened, and ion only stuns them for a time. Now and then a charge fails, and that dud is the rare frame or limb. [DROIDWORKSANSWERS:145-147]
+- A droid that lay in the sand for years has no charge left, so an old wreck never explodes. [DROIDWORKSANSWERS:148]
+- The Empire's attack droid is the KX only. A file of B1 attacks in three small cases (ruled by the Conductor, 2026-12-27). [DROIDWORKSANSWERS:125]
 
 ## Capture and the bolt
 
@@ -122,6 +139,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | CARDC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md` |
 | CARDD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045506Z_owner_card_droid_parts2.md` |
 | CARDE | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261223T195700Z_owner_card_answer_first_cell.md` |
+| PATCHWORK | `/home/mandrake/hansolo/concepts/Droidworks/patchwork/README.md` |
 | DROIDWORKSANSWERS | `/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md` |
 | CARDF | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` |
 | WALKA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192212Z_owner_walk_words.md` |

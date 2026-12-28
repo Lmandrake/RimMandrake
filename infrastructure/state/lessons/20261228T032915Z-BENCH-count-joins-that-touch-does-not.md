@@ -1,0 +1,1 @@
+A count of joins that touch does not say that a cut-up sprite looks whole: 97.8 per cent of joins passed the count while a judge with no hint read 7 of 12 crossed droids as pictures laid over each other. Look at each cut part alone at 4 times its size on a pink ground before the first judge; raw edges show there at once.

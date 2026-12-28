@@ -1,0 +1,1 @@
+RimWorld 1.7 draws a pawn farther away than zoom 18 from its own atlas that reaches one cell round the pawn: a pawn drawn higher than about 1 cell over its place is cut off when the player zooms out. Look at every tall pawn at zoom 40, and lower the picture in its cell (droid patchwork trial, Render.cs Floor).

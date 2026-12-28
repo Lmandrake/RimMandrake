@@ -1,0 +1,1 @@
+To measure frame cost in RimWorld 1.7 lift the frame cap first: QualitySettings.vSyncCount is a stub, Waylith.EngineWindow.SetVSyncMode(Off) works by reflection. With the cap on every scene reads the same 16.7 ms.

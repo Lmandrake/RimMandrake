@@ -1,0 +1,1 @@
+In RimWorld 1.7 (Waylith) UnityEngine.GL draws only the interface: a RenderTexture bake with GL quads comes out empty and no error is logged. Paint pawn sheets with the processor on another thread and upload on the main thread, one a frame (HanSolo concepts/Droidworks/patchwork).

@@ -526,7 +526,7 @@
    }
   },
   {
-   "statement": "A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. Battle droids and protocol droids take orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]",
+   "statement": "A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. A protocol droid takes orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]",
    "sources": {
     "DWORDS:19": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
@@ -686,6 +686,137 @@
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "2. No rogue droid faction, ever. \"The Empire will use Droids in their attacks. Stormtroopers + Attack Droids working together (and the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility droids also trying to fight alongside (badly). The Hutts mostly rely on muscle but could easily have some military droids they purchased. Junkers might have one or two atrocious, clumsy droids spewing fire and able to blow themselves up against the enemy or their structures. Many traders will come with protocol droids to help them with communication and trade advantage (there should be real trade advantage to having a protocol droid with you, dangerous not to). Then there's the free droid enclave. They won't raid you unless you're in their territory and have already made them enemies. And of course the Trade Moot loves droids of all kinds and buys/sells them, just like you. I think there should be regular events where various local friendlies come to have you repair or upgrade their droids for profit... it's just what everyone knows Jawa are supposed to do. And there should be real opportunities to use superior or inferior parts, get rid of problematic droids or parts, and otherwise be... Jawa. ... Oh, and there's the wild droids that have gone crazy from being left out in the desert after crashing. And those trapped in the torture chambers of the Hutts for displeasing them.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every part of a droid is drawn on its body: \"But it would be epic. Very Jawa.\" Odd parts and tools alone would be drawn only if a trial proved it infeasible (his card of 2026-12-27). [DROIDWORKSANSWERS:118-119]",
+   "sources": {
+    "DROIDWORKSANSWERS:118-119": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- **How much of the patchwork is seen:** his words: \"As I was saying on another I want (2) and we should try. If it becomes infeasible then move to (1). But it would be epic. Very Jawa. Parts from the same maker and model take little skill. Differences take tinker skill but introduce idiosyncrasies and require skill.\"",
+      "  So: EVERY part is drawn on the body. Try it; only if a trial proves it infeasible, draw odd parts and tools only. A part of the same maker and model takes little skill; the more it differs, the more tinker skill it takes, and it brings idiosyncrasies."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trial of 2026-12-27 showed in the game that it works for all 20 droid lines that have a picture. [PATCHWORK:3-5]",
+   "sources": {
+    "PATCHWORK:3-5": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/patchwork/README.md",
+     "text": [
+      "**Verdict: feasible for every droid line of the design that has a picture (20 of 21).** Fall back to \"odd parts only\" for none of",
+      "them. The 21st line, the Junkers' fire droid, has no picture to cut. The FX-7 stands in for the 2-1B, which has none either.",
+      "He asked for it on Dec 27 (`../ANSWERS.md`): \"I want (2) and we should try… it would be epic. Very Jawa.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How well a part fits is decided by its size and its maker. \"Parts from the same maker and model take little skill. Differences take tinker skill but introduce idiosyncrasies and require skill.\" (his card of 2026-12-27) [DROIDWORKSANSWERS:117-119]",
+   "sources": {
+    "DROIDWORKSANSWERS:117-119": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- **How well a part fits:** picked \"Its size and its maker\".",
+      "- **How much of the patchwork is seen:** his words: \"As I was saying on another I want (2) and we should try. If it becomes infeasible then move to (1). But it would be epic. Very Jawa. Parts from the same maker and model take little skill. Differences take tinker skill but introduce idiosyncrasies and require skill.\"",
+      "  So: EVERY part is drawn on the body. Try it; only if a trial proves it infeasible, draw odd parts and tools only. A part of the same maker and model takes little skill; the more it differs, the more tinker skill it takes, and it brings idiosyncrasies."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Simple droids do the dangerous work for the Jawa: \"go do dangerous things for me, you can be fixed if you get mauled, I can't.\" They wander the desert and poke with probes for water. It is \"a driving force in our design\" (2026-12-27). [DROIDWORKSANSWERS:111]",
+   "sources": {
+    "DROIDWORKSANSWERS:111": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "\"Having droids wandering the desert poking things with probes to find water sounds amazing to me as an image, especially when a bad thing happens. This is one of the uses Jawa will have for simple droids: \"go do dangerous things for me, you can be fixed if you get mauled, I can't.\" That's awesome and should be a driving force in our design.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One or two droids older than anyone can date turn up in a campaign as nameless relics. The other droids of the old games leave the build, and their pictures are kept (his card of 2026-12-27). [DROIDWORKSANSWERS:122]",
+   "sources": {
+    "DROIDWORKSANSWERS:122": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- **The 15 droids of the old games:** picked \"One or two as nameless relics\": once in a campaign, a droid older than anyone can date. The others leave the build; their pictures stay on disk."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Combat droids should be virtually impossible to takeover. They tend to blow up. So their parts are rare and the heads are essentially impossible.\" A rare frame or limb is the prize, and a goofy repair droid's head on a combat frame is \"gold\" (his card of 2026-12-27). [DROIDWORKSANSWERS:120-121]",
+   "sources": {
+    "DROIDWORKSANSWERS:120-121": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- **War droids:** his words: \"Combat droids should be virtually impossible to takeover. They tend to blow up. So their parts are rare and the heads are essentially impossible. But occasional replacement parts that could be added. Imagine a goofy pair droid rolling around on that combat frame. That's gold.\"",
+      "  So: a war droid tends to blow up; a whole one is almost never taken; its head never. A rare frame or limb is the prize, and a goofy repair droid's head on a war frame is the picture to aim at. (\"pair droid\" is read as repair droid.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan has no droid army. This wins over the card of 2026-12-24 by which a battle droid took orders from its first day (ruled by the Conductor from his words of 2026-12-27). [DROIDWORKSANSWERS:126]",
+   "sources": {
+    "DROIDWORKSANSWERS:126": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- Question 8 (a dozen B1 of the clan's own) is settled by his words on war droids: no droid army. This wins over the line of Dec 24 that a battle droid takes orders from its first day."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One question decides if a droid carries an anti-capture charge: would its owner rather lose it than see it captured? An army, the Empire and a raider band would; a person, a farm, a trader and a clan never. (his card of 2026-12-27) [DROIDWORKSANSWERS:142-144]",
+   "sources": {
+    "DROIDWORKSANSWERS:142-144": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "His words: \"Yes. Some war droids will be hardened against ion weaponry and only suffer temporary EMP. almost all war droids have anti-capture devices that detonate after improper deactivation. Simple question: would an owner rather their droid get blown up rather than captured? For almost all personal droids, absolutely not! For droid armies, of COURSE you don't want them being captured and turned against you! Easy. Boom.\"",
+      "",
+      "- One question decides for every droid: would its OWNER rather lose it than see it captured? An army, the Empire, a raider band: yes, it carries an anti-capture charge. A person, a farm, a trader, a clan: no, never. The owner decides it, not the model."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ion, a flat cell in the field or a pulled head sets that charge off after the droid falls. Some war droids are hardened, and ion only stuns them for a time. Now and then a charge fails, and that dud is the rare frame or limb. [DROIDWORKSANSWERS:145-147]",
+   "sources": {
+    "DROIDWORKSANSWERS:145-147": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- Improper deactivation (ion, a flat cell in the field, a pulled head) sets the charge off after it falls. A shot that kills it bursts it as before.",
+      "- Some war droids are hardened: ion only stuns them for a time, and they march on.",
+      "- \"Almost all\": now and then a charge fails. That dud is the rare frame or limb, and its head is as good as never whole. So the goofy repair droid's head on a war frame stays a rare prize."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A droid that lay in the sand for years has no charge left, so an old wreck never explodes. [DROIDWORKSANSWERS:148]",
+   "sources": {
+    "DROIDWORKSANSWERS:148": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- This replaces the older line that an ion-hit droid never explodes, for droids with the charge. The charge carries its own small power; a droid that lay in the sand for years has none, so an old wreck still never explodes."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire's attack droid is the KX only. A file of B1 attacks in three small cases (ruled by the Conductor, 2026-12-27). [DROIDWORKSANSWERS:125]",
+   "sources": {
+    "DROIDWORKSANSWERS:125": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- A few parts of real machines may go into a droid (question 2, A). The Empire's attack droid is the KX only (question 6, A). A file of B1 attacks in three small cases (question 7, A)."
      ]
     }
    }

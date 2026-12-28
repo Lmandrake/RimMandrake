@@ -1,0 +1,1 @@
+Ticks stepped over the bridge leave out Pawn.ProcessPostTickVisuals, so a filmed pawn walks while it faces south. Set the rotation from the path before each capture (droid patchwork trial, Proofs.Face) or the film shows a fault that the game does not have.
