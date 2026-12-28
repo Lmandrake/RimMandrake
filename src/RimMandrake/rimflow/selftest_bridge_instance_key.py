@@ -103,7 +103,7 @@ def main():
                 check("RM_GAME_INSTANCE" not in os.environ and "RIMFLOW_DRIVER_LOCK" not in os.environ, "a shell on b can name a's lock")
             check(os.environ.get("RM_GAME_INSTANCE") == "b" and os.environ.get("RIMFLOW_DRIVER_LOCK") == b_lock, "and is put back")
             os.environ.update(RIMFLOW_DRIVER_LOCK=a_lock)
-            del os.environ["RM_GAME_INSTANCE"]
+            os.environ.pop("RM_GAME_INSTANCE", None)     # an unrestored instance_env left none: the check above says so
         finally:
             os.environ.clear()
             os.environ.update(saved)

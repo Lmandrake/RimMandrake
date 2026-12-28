@@ -222,7 +222,8 @@ def main():
                 bad.append(name)
     finally:
         shutil.rmtree(tree, ignore_errors=True)
-    print("%s selftest_second_game_mutants: %d of %d not caught: %s" % ("FAIL" if bad else "PASS", len(bad), len(table), bad))
+    ran = sum(1 for m in table if not only or m[0] in only)       # GM_ONLY: the count of those that ran, never the table
+    print("%s selftest_second_game_mutants: %d of %d not caught: %s" % ("FAIL" if bad else "PASS", len(bad), ran, bad))
     return 1 if bad else 0
 
 
