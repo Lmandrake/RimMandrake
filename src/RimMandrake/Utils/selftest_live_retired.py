@@ -42,6 +42,11 @@ UPDATE_ITEM = ("unit=rm-pulse-update.timer reading=/mnt/d/ClaudeWork/rimmandrake
                "max_age=2h")
 
 
+MATURATION_PAGE = "reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.html max_age=1h"
+MATURATION_DISPATCH = "unit=rm-maturation-dispatch.timer " + MATURATION_PAGE
+MATURATION_TIMER = "unit=rm-maturation-page.timer " + MATURATION_PAGE
+
+
 def sweep_entry(retired_path=None):
     """The real entry point: `deadman_check.py run` (what rm-deadman.timer runs) must hand the sweep the real retired
     file, not just promises() when a test passes it. Drive main(["run"]) with the ledger, systemd and arms faked; record
@@ -54,6 +59,8 @@ def sweep_entry(retired_path=None):
         seen.extend(real_promises(*a, **k))
         return []
     items = {"OPS_TIMER_REPAIR_EC51": It(live=INSTANCE, live_broken="is-enabled says 'not-found'"),
+             "ON_THE_TICK": It(live=MATURATION_DISPATCH, live_broken="4368 s old"),
+             "ON_THE_PAGE": It(live=MATURATION_TIMER),
              "LIVING_FIXTURE": It(live="unit=rm-living-fixture.timer max_age=1h")}
     saved = (DM.promises, DM.read_items, DM.load_baseline, DM.stamps, DM.arm_faults, live_line.can_see, DM.RETIRED_FILE)
     base = DM.load_baseline()
@@ -75,6 +82,11 @@ def sweep_entry(retired_path=None):
           "`deadman_check.py run` reaches the sweep and still sweeps a living promise (rc=%s, %d rows)" % (rc, len(lines)))
     check(not [l for l in lines if "rm-pulse-" in l],
           "`deadman_check.py run` (the rm-deadman.timer entry point) sweeps no retired RimPulse promise, item or baseline")
+
+    maturation_subjects = {DM.subject(MATURATION_DISPATCH), DM.subject(MATURATION_TIMER)}
+    swept_maturation = maturation_subjects & {DM.subject(line) for line in lines}
+    check(not swept_maturation, "`deadman_check.py run` sweeps no retired Maturation promise (%s)"
+          % sorted(swept_maturation))
 
 
 def main(retired_path=None):
@@ -127,9 +139,8 @@ def main(retired_path=None):
                   "(FLEETWATCH_PAGE_REPAIR_BLIND_REVIEW_PARTLY)")
     # RIMMANDRAKE_PRUNE_NEEDS_CONDUCTOR_LIST_EIGHTY_TWO_MOSTLY_HISTORY: the user retired the Maturation Pipeline and its
     # timers were stopped on 2026-12-27; the sweep reopened this finished item for the page that nothing builds any more
-    page = "reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.html max_age=1h"
-    mat = DM.promises({"ON_THE_TICK": It(live="unit=rm-maturation-dispatch.timer " + page, live_broken="4368 s old"),
-                       "ON_THE_PAGE": It(live="unit=rm-maturation-page.timer " + page),
+    mat = DM.promises({"ON_THE_TICK": It(live=MATURATION_DISPATCH, live_broken="4368 s old"),
+                       "ON_THE_PAGE": It(live=MATURATION_TIMER),
                        "ON_A_LIVE_TIMER": It(live="unit=rm-metronome.timer max_age=1h")}, [], retired)
     check([r["item"] for r in mat] == ["ON_A_LIVE_TIMER"],
           "a closed item's promise on a retired Maturation timer is not swept, and one on a live timer still is (%s)"
