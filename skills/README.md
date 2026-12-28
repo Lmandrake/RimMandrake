@@ -105,6 +105,7 @@ everywhere:
 | `rimworld-layout-layers` | Assess a RimWorld structure on its INDEPENDENT LAYERS - power circuits, mod pipe networks (Helixien gas, chemfuel, deepchem… |
 | `rimworld-live-review` | Stage a live RimWorld scene through the bridge so a human can LOOK at it and judge it — a biome's plant density and colour, a… |
 | `rimworld-load-round` | How to spend a RimWorld cold load — and how to stop needing one |
+| `rimworld-menus` | Design and build a RimWorld menu that is beautiful, quick and never cut off — a main tab page, a Window or Dialog, a Mod Settings… |
 | `rimworld-modding` | Author, patch, validate and debug RimWorld mods — XML PatchOperations, custom Defs, C#/Harmony assemblies, def inheritance that… |
 | `rimworld-quests` | Design, author, validate and debug RimWorld quests |
 | `rimworld-review-sheets` | Use before building, serving, refreshing, enacting or retiring any RimMandrake review sheet, and before showing the user ANY game… |
@@ -146,6 +147,7 @@ The user, 2026-11-19: *"most of the time I invoke things quite manually in my te
 | `rimworld-debug-testing` | `D:\Luke\dev\RimMandrake\skills\rimworld-debug-testing\SKILL.md` | testing through a throwaway quicktest colony instead of a cold load | `ln -s ../../skills/rimworld-debug-testing .claude/skills/rimworld-debug-testing` |
 | `rimworld-ideoligion` | `D:\Luke\dev\RimMandrake\skills\rimworld-ideoligion\SKILL.md` | designing or authoring ideoligions (IdeoPresetDef, FactionDef ideo block) | `ln -s ../../skills/rimworld-ideoligion .claude/skills/rimworld-ideoligion` |
 | `rimworld-layout-layers` | `D:\Luke\dev\RimMandrake\skills\rimworld-layout-layers\SKILL.md` | assessing a structure by power, pipe, roof and floor layers | `ln -s ../../skills/rimworld-layout-layers .claude/skills/rimworld-layout-layers` |
+| `rimworld-menus` | `D:\Luke\dev\RimMandrake\skills\rimworld-menus\SKILL.md` | designing, building or reviewing any window, main tab, Mod Settings page, tab or offer list that a player sees | `ln -s ../../skills/rimworld-menus .claude/skills/rimworld-menus` |
 | `rimworld-modding` | `D:\Luke\dev\RimMandrake\skills\rimworld-modding\SKILL.md` | authoring, patching or debugging any mod Def, XML patch, C# or Harmony, or reading Player.log | `ln -s ../../skills/rimworld-modding .claude/skills/rimworld-modding` |
 | `rimworld-quests` | `D:\Luke\dev\RimMandrake\skills\rimworld-quests\SKILL.md` | designing or debugging a QuestScriptDef | `ln -s ../../skills/rimworld-quests .claude/skills/rimworld-quests` |
 | `rimworld-savegame` | `D:\Luke\dev\RimMandrake\skills\rimworld-savegame\SKILL.md` | reading, grepping or editing a .rws savegame | `ln -s ../../skills/rimworld-savegame .claude/skills/rimworld-savegame` |

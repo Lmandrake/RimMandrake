@@ -63,6 +63,12 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 - `skills/rimworld-deploy/SKILL.md`: a file that you write is not yet deployed.
 - `skills/rimbridge-companion/SKILL.md`: read it when the change is a bridge tool.
 
+## Menus, windows and Mod Settings pages
+- `skills/rimworld-menus/SKILL.md`: what makes a menu beautiful and quick here, how the game's drawing calls behave, short
+  code that compiles, and the reviewer's check list. Name it in every brief that builds, changes or reviews a window, a
+  main tab, a settings page or an offer. The house look and its mock pictures:
+  `~/hansolo/concepts/MenuCraft/DESIGN.md`.
+
 ## Game content by kind
 - `skills/rimworld-quests/SKILL.md`: `QuestScriptDef`s and their silent signal bugs (signal bugs that show no error).
 - `skills/rimworld-custom-incidents/SKILL.md`: `IncidentDef`s, `IncidentWorker`s and storyteller pace.
@@ -170,6 +176,7 @@ read the skill by path only.
 | `rimworld-layout-layers` | no |
 | `rimworld-live-review` | yes |
 | `rimworld-load-round` | yes |
+| `rimworld-menus` | no |
 | `rimworld-modding` | no |
 | `rimworld-quests` | no |
 | `rimworld-review-sheets` | yes |
