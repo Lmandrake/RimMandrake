@@ -2,7 +2,9 @@
 
 The user, Dec 28 2026, 2:50 PM PST: "ALL that work on weapon normalization, armor normalization, armor systems (does it absorb damage? Does it subtract or take a ratio? Types of damage, multiple layers, what about creature hides, etc.)? There's a ton already written on this, the systems are there, but they need full normalization over the creatures in the game and the weapons and armors. The weapons themselves, assignment to the factions. That whole hairy mess needs a deep Fable Solo pass on it all to produce a realistic, lore-faithful, but FUN experience that makes players WANT th different weapons, make them worth trading for, makes them recognizably different from each other, and adds the kinds of battle play we are looking for. Then produce the visual graphs we were studying to convince ourselves we did a good job and interpret that data for the outliers and patterns we know SHOULD show up there. [...] I would love Monolith to grind on this."
 
-**Who does it.** One Fable mind designs the whole. Helpers of other models only read, compute, simulate and draw. If no account on Monolith gives Fable, write that in `MONOLITH_REPORT.md` and stop: another model does not take its place.
+**Who does it.** One mind designs the whole: Opus 5.5 at high effort. The user, 3:53 PM PST, Dec 28 2026: "I authorized Opus 5.5 to try the normalization job, even though I asked for Fable." Helpers only read, compute, simulate and draw; they decide no rule and no family.
+
+**A second look by Fable, on Archmagi.** When the armour rule and the weapon families stand in `THE_FIGHT.md`, push them and say so in `MONOLITH_REPORT.md`, before you set the rows. A Fable run here reads those pages, attacks them, and answers on the same page. Go on with the simulator meanwhile; do not wait idle.
 
 ## What he added at 2:51 and 2:52 PM PST
 "The question: do we know enough about all of our beastie to do a  good first pass at a full game normalization for all these things together? As we add more beasts, it becomes easier once we have just ONE stable version to extend."
