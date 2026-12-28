@@ -325,10 +325,23 @@ def t_no_play_passes_ten_days(self):
     self.assertLess((Y.MAX_DAYS - 1) * Y.DAY + Y.LAST + 3000, 10 * Y.DAY)
     self.assertLessEqual(max(c["days"] for c in cells(pairs=[(9, "A", "B", ["x"])])), Y.MAX_DAYS)
 
+    advances, timings = [], []
+    r = quiet_play(advances, timings)
+    self.assertEqual(r["ended"], "whole")
+    self.assertEqual(len(r["daily"]), 10)
+    self.assertGreater(sum(advances), 9 * Y.DAY)
+    self.assertLessEqual(sum(advances), 9.75 * Y.DAY)
+    self.assertLess(sum(advances) + sum(timings), 10 * Y.DAY)
 
-def t_a_waiting_run_gets_the_game(self):
-    calm = {"advance": lambda _g, n: {"executed": n, "state": "done", "stepMs": 1, "maxFrameMs": 1}, "heap": lambda _g: {"usedMB": 1},
-            "pawns": lambda _g: {"colonists": 5, "all": 5, "downed": 0, "jobs": []}, "fresh": lambda *_a: [], "site": lambda *_a: {}, "settle": lambda _g: {}}
+
+def quiet_play(advances, timings, **how):
+    def advance(_g, n):
+        advances.append(n)
+        return {"executed": n, "state": "done", "stepMs": 1, "maxFrameMs": 1}
+
+    calm = {"advance": advance, "heap": lambda _g: {"usedMB": 1},
+            "pawns": lambda _g: {"colonists": 5, "all": 5, "downed": 0, "jobs": []}, "fresh": lambda *_a: [],
+            "site": lambda *_a: {}, "settle": lambda _g: {}, "save_load": lambda *_a: {}}
 
     class Quiet:
         def log(self):
@@ -337,13 +350,20 @@ def t_a_waiting_run_gets_the_game(self):
         def sc(self, *_a):
             return {}
 
-        def call(self, *_a, **_k):
+        def call(self, _tool, **kwargs):
+            if "ticks" in kwargs:
+                timings.append(kwargs["ticks"])
             return {"success": True, "messages": []}
+
     with contextlib.ExitStack() as st:
         for n, f in calm.items():
             st.enter_context(unittest.mock.patch.object(Y, n, f))
-        asked = iter([False, True])
-        r = Y.play(Quiet(), "RM_A", days=10, say=lambda _x: None, stop=lambda: next(asked))
+        return Y.play(Quiet(), "RM_A", days=10, say=lambda _x: None, **how)
+
+
+def t_a_waiting_run_gets_the_game(self):
+    asked = iter([False, True])
+    r = quiet_play([], [], stop=lambda: next(asked))
     self.assertEqual((r["days"], r["ended"][:19]), (2.0, "GIVEN BACK on day 2"))
     self.assertFalse(P.whole(r))
 
