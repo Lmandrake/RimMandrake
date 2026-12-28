@@ -1,0 +1,32 @@
+services 166 service CPU hours in 24h 55.1
+{'maturation/testq/pipeline': 38.8, 'not rm': 2.9, 'other rm': 10.8, 'hansolo': 2.7}
+  632.0 min   218 runs  rm-tip-check.service
+  578.2 min   462 runs  testq-tick.service
+  540.8 min   133 runs  rm-door-reads-refresh.service
+  347.0 min  1318 runs  rm-maturation-dispatch.service
+  187.4 min   167 runs  rm-public-monitors.service
+  153.8 min   153 runs  hansolo-sync.service
+  133.4 min   262 runs  rm-maturation-page.service
+   68.3 min     4 runs  rimmandrake-console.service
+   65.7 min  1317 runs  rm-metronome.service
+   56.9 min  1271 runs  rm-metronome-sense.service
+   53.4 min    88 runs  rm-mirror.service
+   45.1 min    96 runs  rm-streams-collect.service
+   37.7 min    93 runs  rm-account-usage.service
+   34.2 min   143 runs  rm-list-dispatch.service
+   34.0 min    96 runs  rm-deadman.service
+   31.5 min  2855 runs  augur-dashboard.service
+   31.5 min   288 runs  account-plan.service
+   25.0 min    26 runs  rm-scratch-reap.service
+   19.1 min     1 runs  xppr-pack-b.service
+   16.4 min     1 runs  xppr-pack-a.service
+   16.0 min     1 runs  rm-codebase-now.service
+   14.9 min   288 runs  rm-work-router-page.service
+   14.2 min    96 runs  rm-outside-review-land.service
+   12.2 min    95 runs  rm-seat-tidy.service
+   11.6 min    45 runs  rm-artpipe-idle-fill.service
+   11.3 min    24 runs  rm-objstore.service
+   11.1 min   144 runs  rm-quiet-scan.service
+    9.3 min    48 runs  rm-ops-census.service
+    8.5 min   355 runs  rm-telemetry-pull.service
+    7.5 min    96 runs  rm-list-effect.service

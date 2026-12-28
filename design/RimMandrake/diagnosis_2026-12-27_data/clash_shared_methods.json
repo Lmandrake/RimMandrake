@@ -1,0 +1,1615 @@
+{
+ "read": "2026-12-27 6:42 PM PST; a scan of C# source, no game; checked against the game on ArchSmall at 6:47 PM: 188 of 222 real patches named, 40 of 228 scan names not real patches",
+ "how": "for each mod of src/ and the newest HanSolo run copy: [HarmonyPatch(typeof(T), name)] attribute groups and AccessTools.Method(typeof(T), name) calls",
+ "caution": "a name can be a helper that a patch only calls; a patch made in a loop is missed; the game holds the exact list (jawa/harmony_patches, one type a call)",
+ "methods_patched_by_two_or_more": {
+  "Pawn.Kill": [
+   "Aftermath",
+   "BeskarArmorer",
+   "DivingInteraction",
+   "Factions",
+   "GizkaStowaway",
+   "Ignition",
+   "KyberTradePlot",
+   "Miasma",
+   "Rites",
+   "RustCathedral",
+   "TheBazaar"
+  ],
+  "FoodUtility.IsAcceptablePreyFor": [
+   "BlueDesert",
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "Inhabited",
+   "LanternDeeps",
+   "LongShade",
+   "Miasma",
+   "Wastes"
+  ],
+  "Pawn.GetGizmos": [
+   "CreatureBehaviors",
+   "Cuisine",
+   "EnvironmentalHazards",
+   "ExpertOffers",
+   "FlowWorks",
+   "HeatGear",
+   "Ignition",
+   "SmallThings"
+  ],
+  "TradeDeal.TryExecute": [
+   "EnvironmentalHazards",
+   "Factions",
+   "GizkaStowaway",
+   "KyberTradePlot",
+   "LuminousPigment",
+   "Rites",
+   "TheBazaar",
+   "WildsteamEggBounty"
+  ],
+  "MouseoverReadout.MouseoverReadoutOnGUI": [
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "FlowWorks",
+   "GimmeSomeSlack",
+   "Ignition",
+   "Pyrelands",
+   "UtilityCreatures"
+  ],
+  "Pawn.GetInspectString": [
+   "Cuisine",
+   "EnvironmentalHazards",
+   "Factions",
+   "LanternDeeps",
+   "Pyrelands",
+   "Scarlands",
+   "TheRot"
+  ],
+  "Plant.PlantCollected": [
+   "DivingInteraction",
+   "ExplosiveGrowth",
+   "FeverWood",
+   "HugeThings",
+   "Miasma",
+   "MovingDunes",
+   "TileFeatures"
+  ],
+  "Reachability.CanReach": [
+   "ColdStorage",
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "FirstLandingFixes",
+   "FlowWorks",
+   "LeaningScrub",
+   "TheSump"
+  ],
+  "Pawn.ExitMap": [
+   "Aftermath",
+   "CreatureBehaviors",
+   "Factions",
+   "Inhabited",
+   "RaidRedesigner",
+   "TheBazaar"
+  ],
+  "Pawn_JobTracker.StartJob": [
+   "EnvironmentalHazards",
+   "ExpertOffers",
+   "Factions",
+   "Ignition",
+   "TerminalBiomes",
+   "UtilityCreatures"
+  ],
+  "Pawn_PathFollower.TryEnterNextPathCell": [
+   "CrackedLands",
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "FlowWorks",
+   "LeaningScrub",
+   "SmallThings"
+  ],
+  "Thing.TakeDamage": [
+   "ArmsDeeds",
+   "BeskarArmorer",
+   "CathedralPass",
+   "Cauldron",
+   "EnvironmentalHazards",
+   "ExplosiveKnockback"
+  ],
+  "Explosion.StartExplosion": [
+   "EnvironmentalHazards",
+   "ExplosiveKnockback",
+   "FeverWood",
+   "Ignition",
+   "Sarlacc"
+  ],
+  "FireUtility.TryStartFireIn": [
+   "DivingInteraction",
+   "EnvironmentalHazards",
+   "Ignition",
+   "LeaningScrub",
+   "Rites"
+  ],
+  "Game.DeinitAndRemoveMap": [
+   "FirstLandingFixes",
+   "ForsakenVaults",
+   "Greentide",
+   "Inhabited",
+   "StoneBelow"
+  ],
+  "GravshipUtility.PreLaunchConfirmation": [
+   "DivingInteraction",
+   "EnvironmentalHazards",
+   "GimmeSomeSlack",
+   "Greentide",
+   "KeelHoist"
+  ],
+  "JobGiver_GetFood.TryGiveJob": [
+   "CreatureBehaviors",
+   "LeaningScrub",
+   "Scarlands",
+   "TheForge",
+   "TheRot"
+  ],
+  "Plant.Print": [
+   "Cauldron",
+   "CreatureBehaviors",
+   "ExplosiveGrowth",
+   "Ignition",
+   "LeaningScrub"
+  ],
+  "Printer_Plane.PrintPlane": [
+   "FlowWorks",
+   "LeaningScrub",
+   "MovingDunes",
+   "SouthDrawsFront",
+   "Underneath"
+  ],
+  "SkyManager.CurrentSkyTarget": [
+   "Ignition",
+   "MovingDunes",
+   "SleepingIce",
+   "TerminalBiomes",
+   "WeatherSuite"
+  ],
+  "WildPlantSpawner.CalculatePlantsWhichCanGrowAt": [
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "LongShade",
+   "LongShadeSecond",
+   "Pyrelands"
+  ],
+  "WindManager.WindManagerTick": [
+   "Abyss",
+   "LeaningScrub",
+   "MovingDunes",
+   "SleepingIce",
+   "TerminalBiomes"
+  ],
+  "Building_GravEngine.CanLaunch": [
+   "Holdfasts",
+   "StoneBelow",
+   "TerminalBiomes",
+   "Wastes"
+  ],
+  "Building_WorkTable.UsableForBillsAfterFueling": [
+   "ColdStorage",
+   "DivingInteraction",
+   "SolarMirrors",
+   "Stillsand"
+  ],
+  "GenExplosion.DoExplosion": [
+   "GimmeSomeSlack",
+   "LongHunger",
+   "Rites",
+   "Scarlands"
+  ],
+  "GlowGrid.GroundGlowAt": [
+   "GreatTrees",
+   "OneLight",
+   "SolarMirrors",
+   "WeatherSuite"
+  ],
+  "GravshipUtility.GenerateGravship": [
+   "EnvironmentalHazards",
+   "FlowWorks",
+   "RustCathedral",
+   "Visibility"
+  ],
+  "IncidentWorker.TryExecute": [
+   "Aftermath",
+   "EmpirePursuit",
+   "Stillsand",
+   "Visibility"
+  ],
+  "MentalStateHandler.TryStartMentalState": [
+   "Aftermath",
+   "Armoury",
+   "LeaningScrub",
+   "Rites"
+  ],
+  "PathFinder.CreateRequest": [
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "TheRot",
+   "TheSump"
+  ],
+  "Pawn.ButcherProducts": [
+   "Bones",
+   "HugeThings",
+   "Pyrelands",
+   "SleepingIce"
+  ],
+  "Pawn.PostApplyDamage": [
+   "Aftermath",
+   "Kept",
+   "KyberTradePlot",
+   "Pyrelands"
+  ],
+  "Pawn.SetFaction": [
+   "Factions",
+   "LeaningScrub",
+   "Rites",
+   "SithLine"
+  ],
+  "PawnRenderer.DrawShadowInternal": [
+   "CreatureBehaviors",
+   "ExplosiveKnockback",
+   "FlowWorks",
+   "TheRot"
+  ],
+  "PawnRenderer.ParallelGetPreRenderResults": [
+   "Abyss",
+   "FlowWorks",
+   "Kept",
+   "LeaningScrub"
+  ],
+  "Pawn_GuestTracker.CapturedBy": [
+   "BeskarArmorer",
+   "Factions",
+   "RaidRedesigner",
+   "Rites"
+  ],
+  "Pawn_MeleeVerbs.TryMeleeAttack": [
+   "Abyss",
+   "CreatureBehaviors",
+   "Factions",
+   "FlowWorks"
+  ],
+  "RCellFinder.CanWanderToCell": [
+   "CreatureBehaviors",
+   "Greentide",
+   "Ignition",
+   "SharedWorkSpots"
+  ],
+  "SectionLayer_ThingsGeneral.TakePrintFrom": [
+   "FlowWorks",
+   "MovingDunes",
+   "SouthDrawsFront",
+   "Underneath"
+  ],
+  "ShotReport.HitReportFor": [
+   "Abyss",
+   "FlowWorks",
+   "Ignition",
+   "LuminousPigment"
+  ],
+  "Thing.Destroy": [
+   "GizkaStowaway",
+   "Ignition",
+   "Scarlands",
+   "Stillsand"
+  ],
+  "Thing.get_AmbientTemperature": [
+   "ColdStorage",
+   "HeatGear",
+   "SolarMirrors",
+   "TheForge"
+  ],
+  "ThingWithComps.GetInspectString": [
+   "ExpertOffers",
+   "Graffiti",
+   "TerminalBiomes",
+   "UtilityCreatures"
+  ],
+  "Tradeable.GetPriceTooltip": [
+   "Droidworks",
+   "EnvironmentalHazards",
+   "Factions",
+   "TheBazaar"
+  ],
+  "Verb_LaunchProjectile.TryCastShot": [
+   "Factions",
+   "FeverWood",
+   "PropaneLakeMechanics",
+   "StoneBelow"
+  ],
+  "Verb_MeleeAttack.TryCastShot": [
+   "ArmsDeeds",
+   "Factions",
+   "Greentide",
+   "Scarlands"
+  ],
+  "AttackTargetFinder.BestAttackTarget": [
+   "FlowWorks",
+   "Ignition",
+   "TheSump"
+  ],
+  "BackCompatibility.BackCompatibleDefName": [
+   "EnvironmentalHazards",
+   "ExplosiveKnockback",
+   "FlowWorks"
+  ],
+  "Bill.PawnAllowedToStartAnew": [
+   "BeskarArmorer",
+   "ExpertOffers",
+   "Miasma"
+  ],
+  "Bill_Production.ShouldDoNow": [
+   "ColdStorage",
+   "FlowWorks",
+   "TheRot"
+  ],
+  "Building.DeSpawn": [
+   "FlowWorks",
+   "Graffiti",
+   "HugeThings"
+  ],
+  "Building.GetGizmos": [
+   "GimmeSomeSlack",
+   "Rites",
+   "TerminalBiomes"
+  ],
+  "CompDeepScanner.ChooseLumpThingDef": [
+   "DeepDrill",
+   "LanternDeeps",
+   "RustCathedral"
+  ],
+  "Corpse.DynamicDrawPhaseAt": [
+   "MovingDunes",
+   "SouthDrawsFront",
+   "Underneath"
+  ],
+  "DamageWorker.ExplosionDamageThing": [
+   "ExplosiveKnockback",
+   "HugeThings",
+   "Ignition"
+  ],
+  "Fire.SpawnSetup": [
+   "DivingInteraction",
+   "FlowWorks",
+   "SharedBiomeEngine"
+  ],
+  "Fire.TickInterval": [
+   "DivingInteraction",
+   "Ignition",
+   "Pyrelands"
+  ],
+  "FleeUtility.FleeLargeFireJob": [
+   "Ignition",
+   "LeaningScrub",
+   "Pyrelands"
+  ],
+  "FoodUtility.BestPawnToHuntForPredator": [
+   "Holdfasts",
+   "LongShade",
+   "LongShadeSecond"
+  ],
+  "ForbidUtility.IsForbidden": [
+   "Inhabited",
+   "MovingDunes",
+   "TheRot"
+  ],
+  "Frame.CompleteConstruction": [
+   "EnvironmentalHazards",
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Game.FinalizeInit": [
+   "DivingInteraction",
+   "FlowWorks",
+   "Minerals"
+  ],
+  "GenCelestial.CelestialSunGlow": [
+   "BlueDesert",
+   "CreatureBehaviors",
+   "TheSump"
+  ],
+  "GenRecipe.MakeRecipeProducts": [
+   "ColdStorage",
+   "ExpertOffers",
+   "LuminousPigment"
+  ],
+  "GenStep_GravshipMarker.Generate": [
+   "EnvironmentalHazards",
+   "GravshipLanding",
+   "Rites"
+  ],
+  "JobGiver_Wander.TryGiveJob": [
+   "LeaningScrub",
+   "LongShadeSecond",
+   "SharedWorkSpots"
+  ],
+  "JoyGiver_GoSwimming.TryGiveJob": [
+   "FlowWorks",
+   "Miasma",
+   "Sarlacc"
+  ],
+  "Mineable.DestroyMined": [
+   "CrackedLands",
+   "FungalSoilTrade",
+   "Scarlands"
+  ],
+  "PathGrid.CalculatedCostAt": [
+   "FlowWorks",
+   "GimmeSomeSlack",
+   "Ignition"
+  ],
+  "Pawn.DynamicDrawPhaseAt": [
+   "FlowWorks",
+   "SleepingIce",
+   "SouthDrawsFront"
+  ],
+  "Pawn.PreApplyDamage": [
+   "Holdfasts",
+   "Pyrelands",
+   "PyrelandsMechanics"
+  ],
+  "PawnComponentsUtility.CreateInitialComponents": [
+   "Doctrine",
+   "Droidworks",
+   "JawaRules"
+  ],
+  "PawnFlyer.RespawnPawn": [
+   "ExplosiveKnockback",
+   "FlowWorks",
+   "MovingDunes"
+  ],
+  "PawnRenderer.GetDrawParms": [
+   "Abyss",
+   "CreatureBehaviors",
+   "FlowWorks"
+  ],
+  "Pawn_JobTracker.EndCurrentJob": [
+   "CreatureBehaviors",
+   "FlowWorks",
+   "SharedBiomeEngine"
+  ],
+  "Pawn_PathFollower.StartPath": [
+   "FlowWorks",
+   "HugeThings",
+   "TheSump"
+  ],
+  "Plant.GetInspectString": [
+   "CreatureBehaviors",
+   "ExplosiveGrowth",
+   "Pyrelands"
+  ],
+  "Plant.TickLong": [
+   "CreatureBehaviors",
+   "ExplosiveGrowth",
+   "HugeThings"
+  ],
+  "Plant.get_Graphic": [
+   "ExplosiveGrowth",
+   "Ignition",
+   "TerminalBiomes"
+  ],
+  "Plant.get_GrowthRate": [
+   "ExplosiveGrowth",
+   "LuminousPigment",
+   "Sarlacc"
+  ],
+  "Printer_Shadow.PrintShadow": [
+   "CreatureBehaviors",
+   "MovingDunes",
+   "Underneath"
+  ],
+  "RegionDirtyer.Notify_WalkabilityChanged": [
+   "FlowWorks",
+   "SmallThings",
+   "TerminalBiomes"
+  ],
+  "SkyManager.SkyManagerUpdate": [
+   "BlueDesert",
+   "CreatureBehaviors",
+   "DivingInteraction"
+  ],
+  "TickManager.DoSingleTick": [
+   "EnvironmentalHazards",
+   "FlowWorks",
+   "HugeThings"
+  ],
+  "WeatherDecider.CurrentWeatherCommonality": [
+   "Abyss",
+   "Rites",
+   "Wastes"
+  ],
+  "WildAnimalSpawner.CommonalityOfAnimalNow": [
+   "DivingInteraction",
+   "Miasma",
+   "Scarlands"
+  ],
+  "WorldComponent_GravshipController.InitiateTakeoff": [
+   "DivingInteraction",
+   "KeelHoist",
+   "Rites"
+  ],
+  "WorldComponent_GravshipController.LandingEnded": [
+   "FirstLandingFixes",
+   "LongHunger",
+   "Rites"
+  ],
+  "ApparelGraphicRecordGetter.TryGetGraphicApparel": [
+   "PaintedClothes",
+   "StarWarsRaces"
+  ],
+  "AttackTargetFinder.CanSee": [
+   "CreatureBehaviors",
+   "SmallThings"
+  ],
+  "BackCompatibility.BackCompatibleTerrainWithShortHash": [
+   "EnvironmentalHazards",
+   "FlowWorks"
+  ],
+  "BeautyUtility.CellBeauty": [
+   "CreatureBehaviors",
+   "LuminousPigment"
+  ],
+  "Bill_Production.Notify_IterationCompleted": [
+   "ExpertOffers",
+   "FlowWorks"
+  ],
+  "Blueprint_Install.TryReplaceWithSolidThing": [
+   "EnvironmentalHazards",
+   "Rites"
+  ],
+  "BuildCopyCommandUtility.BuildCopyCommand": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Building.SpawnSetup": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Building_Door.PawnCanOpen": [
+   "TerminalBiomes",
+   "Webwork"
+  ],
+  "Building_TurretGun.TryFindNewTarget": [
+   "ForsakenVaults",
+   "TheSump"
+  ],
+  "CastPositionFinder.TryFindCastPosition": [
+   "FlowWorks",
+   "TheRot"
+  ],
+  "CellFinder.GetAdjacentCardinalCellsForBestStandCell": [
+   "FlowWorks",
+   "SmallThings"
+  ],
+  "CompExplosive.Detonate": [
+   "DivingInteraction",
+   "Ignition"
+  ],
+  "CompHeatPusher.ShouldPushHeatNow": [
+   "DivingInteraction",
+   "Pyrelands"
+  ],
+  "CompPowerPlantSolar.DesiredPowerOutput": [
+   "CreatureBehaviors",
+   "SleepingIce"
+  ],
+  "CompRefuelable.ShouldBeLitNow": [
+   "DivingInteraction",
+   "LuminousPigment"
+  ],
+  "CompRottable.CompInspectStringExtra": [
+   "ColdStorage",
+   "Wastes"
+  ],
+  "ConnectivitySource.ComputeAll": [
+   "FlowWorks",
+   "SmallThings"
+  ],
+  "Corpse.ButcherProducts": [
+   "BlueDesert",
+   "RustCathedral"
+  ],
+  "Corpse.IngestedCalculateAmounts": [
+   "LongShade",
+   "Scarlands"
+  ],
+  "Designator_Build.ProcessInput": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Designator_Build.get_ThingStyleDefNonPreceptSource": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Designator_Build.get_Visible": [
+   "ColdStorage",
+   "Scarlands"
+  ],
+  "Designator_Hunt.CanDesignateThing": [
+   "CrackedLands",
+   "LeaningScrub"
+  ],
+  "Designator_Tame.CanDesignateThing": [
+   "CrackedLands",
+   "LeaningScrub"
+  ],
+  "DynamicDrawManager.DrawDynamicThings": [
+   "FlowWorks",
+   "SouthDrawsFront"
+  ],
+  "Fire.DoComplexCalcs": [
+   "Ignition",
+   "LeaningScrub"
+  ],
+  "Fire.TrySpread": [
+   "Ignition",
+   "LeaningScrub"
+  ],
+  "FireUtility.TryAttachFire": [
+   "DivingInteraction",
+   "Ignition"
+  ],
+  "FishingUtility.GetCatchesFor": [
+   "SeaShores",
+   "TerminalBiomes"
+  ],
+  "FleckManager.CreateFleck": [
+   "FlowWorks",
+   "Ignition"
+  ],
+  "FoodUtility.WillEat": [
+   "LongShade",
+   "LongShadeSecond"
+  ],
+  "GameEnder.CheckOrUpdateGameOver": [
+   "Sarlacc",
+   "TheRot"
+  ],
+  "GenConstruct.PlaceBlueprintForBuild": [
+   "FlowWorks",
+   "MovingDunes"
+  ],
+  "GenGuest.PrisonerRelease": [
+   "BeskarArmorer",
+   "RaidRedesigner"
+  ],
+  "GenGuest.TryEnslavePrisoner": [
+   "FallLineArrivals",
+   "SithLine"
+  ],
+  "GenSpawn.SpawningWipes": [
+   "ExplosiveKnockback",
+   "Graffiti"
+  ],
+  "GenTypes.GetTypeInAnyAssembly": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "GenUI.ThingsUnderMouse": [
+   "CreatureBehaviors",
+   "HugeThings"
+  ],
+  "HistoryEventsManager.RecordEvent": [
+   "Rites",
+   "StoneBelow"
+  ],
+  "IncidentWorker.ChanceFactorNow": [
+   "LeaningScrub",
+   "TileFeatures"
+  ],
+  "IncidentWorker_Raid.AdjustedRaidPoints": [
+   "Factions",
+   "Graffiti"
+  ],
+  "IncidentWorker_RaidEnemy.FactionCanBeGroupSource": [
+   "EmpirePursuit",
+   "Factions"
+  ],
+  "IncidentWorker_VisitorGroup.TryExecuteWorker": [
+   "Factions",
+   "TheBazaar"
+  ],
+  "InvisibilityUtility.IsHiddenFromPlayer": [
+   "CrackedLands",
+   "LeaningScrub"
+  ],
+  "JobDriver_Deconstruct.FinishedRemoving": [
+   "Rites",
+   "Wreckage"
+  ],
+  "JobDriver_Mine.ResetTicksToPickHit": [
+   "CrackedLands",
+   "FlowWorks"
+  ],
+  "JobDriver_PredatorHunt.MakeNewToils": [
+   "BlueDesert",
+   "EnvironmentalHazards"
+  ],
+  "JobGiver_AIGotoNearestHostile.TryGiveJob": [
+   "FlowWorks",
+   "TheSump"
+  ],
+  "JobGiver_ExitMap.TryGiveJob": [
+   "Sarlacc",
+   "StoneBelow"
+  ],
+  "KidnappedPawnsTracker.Kidnap": [
+   "Factions",
+   "RaidRedesigner"
+  ],
+  "Map.Dispose": [
+   "FlowWorks",
+   "TheRot"
+  ],
+  "Map.ExposeComponents": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Mineable.TrySpawnYield": [
+   "Armoury",
+   "MovingDunes"
+  ],
+  "PathGridDoorsBlockedJob.Execute": [
+   "HugeThings",
+   "SmallThings"
+  ],
+  "Pawn.HearClamor": [
+   "CrackedLands",
+   "Inhabited"
+  ],
+  "Pawn.Strip": [
+   "Inhabited",
+   "MovingDunes"
+  ],
+  "Pawn.ThreatDisabled": [
+   "EnvironmentalHazards",
+   "Factions"
+  ],
+  "Pawn.get_BodySize": [
+   "SmallThings",
+   "TheForge"
+  ],
+  "PawnDrawUtility.CalcAnchorData": [
+   "Faces",
+   "StarWarsRaces"
+  ],
+  "PawnGenerator.IsValidCandidateToRedress": [
+   "Factions",
+   "KyberTradePlot"
+  ],
+  "PawnRenderNodeWorker_Apparel_Head.HeadgearVisible": [
+   "FlowWorks",
+   "JawaRules"
+  ],
+  "PawnRenderNode_AnimalPart.GraphicFor": [
+   "CreatureBehaviors",
+   "Pyrelands"
+  ],
+  "PawnRenderNode_Tattoo_Head.GraphicFor": [
+   "Faces",
+   "StarWarsRaces"
+  ],
+  "PawnRenderTree.Draw": [
+   "FlowWorks",
+   "Kept"
+  ],
+  "PawnRenderer.BodyAngle": [
+   "CreatureBehaviors",
+   "TerminalBiomes"
+  ],
+  "PawnRenderer.DynamicDrawPhaseAt": [
+   "CreatureBehaviors",
+   "SmallThings"
+  ],
+  "PawnRenderer.LayingFacing": [
+   "CreatureBehaviors",
+   "TerminalBiomes"
+  ],
+  "PawnRenderer.RenderPawnAt": [
+   "CreatureBehaviors",
+   "FlowWorks"
+  ],
+  "Pawn_CallTracker.TryDoCall": [
+   "Cauldron",
+   "CrackedLands"
+  ],
+  "Pawn_CarryTracker.TryStartCarry": [
+   "Inhabited",
+   "Miasma"
+  ],
+  "Pawn_DrawTracker.DrawPos": [
+   "CreatureBehaviors",
+   "SouthDrawsFront"
+  ],
+  "Pawn_EquipmentTracker.TryDropEquipment": [
+   "Greentide",
+   "MovingDunes"
+  ],
+  "Pawn_FilthTracker.GainFilth": [
+   "TheSump",
+   "Wastes"
+  ],
+  "Pawn_JobTracker.TryTakeOrderedJob": [
+   "Factions",
+   "Ignition"
+  ],
+  "Pawn_NeedsTracker.ShouldHaveNeed": [
+   "Droidworks",
+   "FlowWorks"
+  ],
+  "Pawn_PathFollower.CostToMoveIntoCell": [
+   "HugeThings",
+   "MovingDunes"
+  ],
+  "Pawn_PathFollower.GenerateNewPathRequest": [
+   "CreatureBehaviors",
+   "FlowWorks"
+  ],
+  "Pawn_PathFollower.GetPawnCellBaseCostOverride": [
+   "EnvironmentalHazards",
+   "LeaningScrub"
+  ],
+  "Pawn_PathFollower.SetupMoveIntoNextCell": [
+   "FlowWorks",
+   "SmallThings"
+  ],
+  "Plant.Graphic": [
+   "BiomesShell",
+   "Cauldron"
+  ],
+  "Plant.YieldNow": [
+   "ExplosiveGrowth",
+   "FeverWood"
+  ],
+  "RCellFinder.RandomWanderDestFor": [
+   "CreatureBehaviors",
+   "FlowWorks"
+  ],
+  "RM_ExpeditionRoute.Enter_Prefix": [
+   "EnvironmentalHazards",
+   "LeaningScrub"
+  ],
+  "RM_ExpeditionRoute.Reachability_Postfix": [
+   "EnvironmentalHazards",
+   "LeaningScrub"
+  ],
+  "RM_JobGiver_ShadeHop.TryGiveJob": [
+   "LongShade",
+   "LongShadeSecond"
+  ],
+  "RM_ShadeHop.TryFindHop": [
+   "LongShade",
+   "LongShadeSecond"
+  ],
+  "RecipeDef.get_AvailableNow": [
+   "ColdStorage",
+   "Scarlands"
+  ],
+  "Region.DangerFor": [
+   "CrackedLands",
+   "DivingInteraction"
+  ],
+  "RegionMaker.FloodFillAndAddCells": [
+   "FlowWorks",
+   "SmallThings"
+  ],
+  "RegionMaker.SweepInTwoDirectionsAndTryToCreateLink": [
+   "FlowWorks",
+   "SmallThings"
+  ],
+  "RegionTypeUtility.GetExpectedRegionType": [
+   "FlowWorks",
+   "SmallThings"
+  ],
+  "SandGrid.ctor": [
+   "CreatureBehaviors",
+   "Stillsand"
+  ],
+  "Scenario.PostGravshipLanded": [
+   "GizkaStowaway",
+   "ShipShields"
+  ],
+  "Section.TryUpdate": [
+   "FlowWorks",
+   "Ignition"
+  ],
+  "ShotReport.GetTextReadout": [
+   "FlowWorks",
+   "LuminousPigment"
+  ],
+  "Spark.Impact": [
+   "DivingInteraction",
+   "LeaningScrub"
+  ],
+  "StockGenerator_Animals.PawnKindAllowed": [
+   "Factions",
+   "TheSump"
+  ],
+  "TerrainGrid.DoTerrainChangedEffects": [
+   "FlowWorks",
+   "LuminousPigment"
+  ],
+  "Thing.AmbientTemperature": [
+   "CreatureBehaviors",
+   "Pyrelands"
+  ],
+  "Thing.DynamicDrawPhase": [
+   "FlowWorks",
+   "SouthDrawsFront"
+  ],
+  "Thing.Ingested": [
+   "Greentide",
+   "Inhabited"
+  ],
+  "Thing.SmeltProducts": [
+   "Armoury",
+   "BeskarArmorer"
+  ],
+  "Thing.get_StyleDef": [
+   "FlowWorks",
+   "GimmeSomeSlack"
+  ],
+  "Toils_LayDown.ApplyBedRelatedEffects": [
+   "CrackedLands",
+   "TheForge"
+  ],
+  "TradeDeal.InSellablePosition": [
+   "Inhabited",
+   "TheBazaar"
+  ],
+  "Tradeable.GetPriceFor": [
+   "TheBazaar",
+   "WildsteamEggBounty"
+  ],
+  "Verb.CanHitTargetFrom": [
+   "FlowWorks",
+   "LeaningScrub"
+  ],
+  "WeatherDecider.WeatherDeciderTick": [
+   "LeaningScrub",
+   "Pyrelands"
+  ],
+  "WildPlantSpawner.CheckSpawnWildPlantAt": [
+   "CreatureBehaviors",
+   "ExplosiveGrowth"
+  ],
+  "WorkGiver_HunterHunt.HasJobOnThing": [
+   "Holdfasts",
+   "LeaningScrub"
+  ],
+  "WorldComponent_GravshipController.TakeoffEnded": [
+   "FirstLandingFixes",
+   "Rites"
+  ],
+  "WorldDrawLayer_Paths.GeneratePaths": [
+   "BiomesShell",
+   "FlowWorks"
+  ]
+ },
+ "map_state_writers": {
+  "wind": [
+   "LeaningScrub",
+   "Scarlands",
+   "GimmeSomeSlack",
+   "MovingDunes",
+   "Ignition",
+   "Abyss",
+   "FlowWorks",
+   "EnvironmentalHazards",
+   "Wastes",
+   "Stillsand",
+   "Greentide",
+   "Cauldron",
+   "WeepingStones",
+   "TheForge",
+   "PropaneLakeMechanics",
+   "Miasma",
+   "LongHunger",
+   "Kept"
+  ],
+  "roof": [
+   "LongShade",
+   "SmallThings",
+   "GreatTrees",
+   "Graffiti",
+   "TheRot",
+   "Scarlands",
+   "HugeThings",
+   "ForsakenVaults",
+   "Faces",
+   "Wastes",
+   "LongShadeSecond",
+   "Holdfasts",
+   "BlueDesert",
+   "UnfinishedLine",
+   "TheForge",
+   "Stillsand",
+   "SolarMirrors",
+   "Shipworks",
+   "HeatGear",
+   "Greentide",
+   "FeverWood",
+   "Contagion",
+   "Abyss",
+   "Webwork",
+   "StructureInjectionsRUT",
+   "Light",
+   "LeaningScrub",
+   "Kept",
+   "Inhabited",
+   "Ignition",
+   "GravshipLanding",
+   "EnvironmentalHazards",
+   "Cuisine",
+   "CreatureBehaviors",
+   "Cauldron",
+   "WorkAnimations",
+   "WeepingStones",
+   "TerminalBiomes",
+   "StructureInjections",
+   "StoneBelow",
+   "SithLine",
+   "SharedBiomeEngine",
+   "Sarlacc",
+   "MovingDunes",
+   "LuminousPigment",
+   "LanternDeeps",
+   "KineticArms",
+   "IgnitionDoorTest",
+   "Factions",
+   "ExplosiveKnockback",
+   "EggReckoning",
+   "CrackedLands",
+   "BeskarArmorer"
+  ],
+  "map generation": [
+   "EnvironmentalHazards",
+   "LongShade",
+   "Scarlands",
+   "DivingInteraction",
+   "Inhabited",
+   "Webwork",
+   "LanternDeeps",
+   "LeaningScrub",
+   "Pyrelands",
+   "StructureInjections",
+   "UtinniPatches",
+   "TerminalBiomes",
+   "Contagion",
+   "Miasma",
+   "LongShadeSecond",
+   "CrackedLands",
+   "RustCathedral",
+   "Minerals",
+   "Holdfasts",
+   "TheSump",
+   "Stillsand",
+   "CreatureBehaviors",
+   "GelatinousSlime",
+   "Abyss",
+   "TheForge",
+   "FlowWorks",
+   "UnfinishedLine",
+   "Greentide",
+   "Wreckage",
+   "FeverWood",
+   "Wastes",
+   "BlueDesert",
+   "IgnitionDoorTest",
+   "ForsakenVaults",
+   "FallLineArrivals",
+   "Cauldron",
+   "TheRot",
+   "SleepingIce",
+   "TileFeatures",
+   "GreatTrees",
+   "WeepingStones",
+   "StoneBelow",
+   "StructureInjectionsRUT",
+   "Armoury",
+   "SolarMirrors",
+   "FungalSoilTrade",
+   "Sarlacc",
+   "SWBestiary",
+   "GravshipLanding",
+   "BeskarArmorer",
+   "Rites",
+   "KeelHoist",
+   "EmpirePursuit",
+   "Warcasket",
+   "LuminousPigment",
+   "SharedBiomeEngine",
+   "DeepDrill",
+   "WreckedMachines",
+   "SithLine",
+   "SeaShores",
+   "MovingDunes",
+   "FirstLandingFixes",
+   "BiomesShell",
+   "ProximityHatch",
+   "Ignition",
+   "HugeThings",
+   "GimmeSomeSlack"
+  ],
+  "pawn job interrupt": [
+   "SmallThings",
+   "FlowWorks",
+   "LanternDeeps",
+   "Contagion",
+   "LongShade",
+   "LeaningScrub",
+   "CreatureBehaviors",
+   "LongShadeSecond",
+   "Inhabited",
+   "WeepingStones",
+   "Miasma",
+   "FeverWood",
+   "Scarlands",
+   "Cuisine",
+   "EnvironmentalHazards",
+   "ExplosiveKnockback",
+   "Cauldron",
+   "TheRot",
+   "Greentide",
+   "Graffiti",
+   "CrackedLands",
+   "BlueDesert",
+   "StoneBelow",
+   "Sarlacc",
+   "MovingDunes",
+   "Factions",
+   "Abyss",
+   "TheForge",
+   "GelatinousSlime",
+   "CathedralPass",
+   "Wastes",
+   "TheSump",
+   "TheBazaar",
+   "SleepingIce",
+   "Shipworks",
+   "SharedWorkSpots",
+   "HeatGear",
+   "TerminalBiomes",
+   "RustCathedral",
+   "Ignition",
+   "DivingInteraction",
+   "Stillsand",
+   "RimProperty",
+   "PyrelandsMechanics",
+   "HugeThings",
+   "Pyrelands",
+   "LuminousPigment",
+   "GimmeSomeSlack",
+   "Faces",
+   "EggReckoning",
+   "WorkAnimations",
+   "Watchers",
+   "WasteRun",
+   "UnfinishedLine",
+   "ScavengerEvents",
+   "SWBestiary",
+   "Kept",
+   "ForsakenVaults",
+   "BrainWorms",
+   "Bacta",
+   "Armoury",
+   "WreckedMachines",
+   "Webwork",
+   "Warcasket",
+   "UtilityCreatures",
+   "SolarMirrors",
+   "ShipShields",
+   "SharedBiomeEngine",
+   "Rites",
+   "ProximityHatch",
+   "PaintedClothes",
+   "LongHunger",
+   "KyberTradePlot",
+   "KeelHoist",
+   "Holdfasts",
+   "GreatTrees",
+   "Droidworks",
+   "ColdStorage",
+   "BeskarArmorer"
+  ],
+  "weather": [
+   "EnvironmentalHazards",
+   "LeaningScrub",
+   "Contagion",
+   "GelatinousSlime",
+   "Miasma",
+   "Cauldron",
+   "BlueDesert",
+   "TerminalBiomes",
+   "Pyrelands",
+   "Rites",
+   "FeverWood",
+   "Abyss",
+   "Wastes",
+   "MovingDunes",
+   "LongHunger",
+   "Holdfasts",
+   "Webwork",
+   "TheForge",
+   "Stillsand",
+   "Kept",
+   "Greentide",
+   "CrackedLands"
+  ],
+  "glow or light": [
+   "DivingInteraction",
+   "WeatherSuite",
+   "SleepingIce",
+   "CreatureBehaviors",
+   "MovingDunes",
+   "EnvironmentalHazards",
+   "Ignition",
+   "TerminalBiomes",
+   "Scarlands",
+   "Abyss",
+   "LeaningScrub",
+   "FlowWorks",
+   "LuminousPigment",
+   "Graffiti",
+   "Cauldron",
+   "TheSump",
+   "StoneBelow",
+   "Greentide",
+   "GreatTrees",
+   "Contagion",
+   "BlueDesert",
+   "Watchers",
+   "SharedBiomeEngine",
+   "OneLight",
+   "Light",
+   "FeverWood",
+   "Faces"
+  ],
+  "terrain": [
+   "FlowWorks",
+   "TheRot",
+   "Sarlacc",
+   "GreatTrees",
+   "Graffiti",
+   "EnvironmentalHazards",
+   "FeverWood",
+   "TileFeatures",
+   "TheSump",
+   "Pyrelands",
+   "GelatinousSlime",
+   "WeepingStones",
+   "Wastes",
+   "Greentide",
+   "TheForge",
+   "Holdfasts",
+   "DivingInteraction",
+   "BlueDesert",
+   "Scarlands",
+   "Abyss",
+   "Miasma",
+   "Ignition",
+   "CrackedLands",
+   "Contagion",
+   "Stillsand",
+   "SleepingIce",
+   "Faces",
+   "Cauldron",
+   "UnfinishedLine",
+   "SmallThings",
+   "HeatGear",
+   "ForsakenVaults",
+   "StoneBelow",
+   "LongShade",
+   "LanternDeeps",
+   "IgnitionDoorTest",
+   "ExplosiveKnockback",
+   "CreatureBehaviors",
+   "WorkAnimations",
+   "WasteRun",
+   "TerminalBiomes",
+   "StructureInjections",
+   "SharedBiomeEngine",
+   "LuminousPigment",
+   "LongHunger",
+   "Inhabited",
+   "Webwork",
+   "Underneath",
+   "StructureInjectionsRUT",
+   "SolarMirrors",
+   "SithLine",
+   "Shipworks",
+   "MovingDunes",
+   "LongShadeSecond",
+   "Light",
+   "LeaningScrub",
+   "KineticArms",
+   "Kept",
+   "FirstLandingFixes",
+   "Factions",
+   "ExplosiveGrowth",
+   "EggReckoning",
+   "Cuisine",
+   "BeskarArmorer"
+  ],
+  "fog or reveal": [
+   "GreatTrees",
+   "GravshipLanding",
+   "SmallThings",
+   "Graffiti",
+   "Factions",
+   "Faces",
+   "StoneBelow",
+   "Inhabited",
+   "FeverWood",
+   "Abyss",
+   "WorkAnimations",
+   "Wastes",
+   "UnfinishedLine",
+   "Stillsand",
+   "Shipworks",
+   "Scarlands",
+   "KineticArms",
+   "Kept",
+   "HeatGear",
+   "Greentide",
+   "ExplosiveKnockback"
+  ],
+  "pawn draw": [
+   "Faces",
+   "FlowWorks",
+   "Watchers",
+   "JawaRules",
+   "TheForge",
+   "Contagion",
+   "TheSump",
+   "CreatureBehaviors",
+   "Miasma",
+   "StoneBelow",
+   "TerminalBiomes",
+   "StarWarsRaces",
+   "Kept",
+   "SmallThings",
+   "Scarlands",
+   "SouthDrawsFront",
+   "Pyrelands",
+   "GelatinousSlime",
+   "Abyss",
+   "Sarlacc",
+   "ExplosiveKnockback",
+   "EnvironmentalHazards",
+   "Cuisine",
+   "Armoury",
+   "WorkAnimations",
+   "MovingDunes",
+   "LeaningScrub",
+   "Ignition",
+   "WeepingStones",
+   "Underneath",
+   "HugeThings",
+   "BlueDesert",
+   "WreckedMachines",
+   "TheRot",
+   "SleepingIce",
+   "PaintedClothes",
+   "Garments",
+   "FeverWood",
+   "Bacta"
+  ],
+  "map mesh or section": [
+   "FlowWorks",
+   "GimmeSomeSlack",
+   "MovingDunes",
+   "Ignition",
+   "Graffiti",
+   "CreatureBehaviors",
+   "SouthDrawsFront",
+   "Scarlands",
+   "BiomesShell",
+   "LeaningScrub",
+   "Cauldron",
+   "BlueDesert",
+   "Abyss",
+   "Underneath",
+   "Wastes",
+   "Pyrelands",
+   "GreatTrees",
+   "WeepingStones",
+   "StoneBelow",
+   "SmallThings",
+   "CrackedLands",
+   "SleepingIce",
+   "OneLight",
+   "Sarlacc",
+   "IgnitionDoorTest",
+   "FeverWood",
+   "ExplosiveGrowth",
+   "TheSump",
+   "Contagion",
+   "WreckedMachines",
+   "TerminalBiomes",
+   "SolarMirrors",
+   "Miasma",
+   "Light",
+   "LanternDeeps",
+   "HugeThings",
+   "DivingInteraction"
+  ],
+  "incidents and storyteller": [
+   "EnvironmentalHazards",
+   "Stillsand",
+   "Factions",
+   "Aftermath",
+   "ScavengerEvents",
+   "Wastes",
+   "Visibility",
+   "EmpirePursuit",
+   "KyberTradePlot",
+   "TheBazaar",
+   "BeskarArmorer",
+   "RustCathedral",
+   "LeaningScrub",
+   "Greentide",
+   "CathedralPass",
+   "Graffiti",
+   "FlowWorks",
+   "UnfinishedLine",
+   "Rites",
+   "Scarlands",
+   "SWBestiary",
+   "LongShadeSecond",
+   "FallLineArrivals",
+   "ArmsDeeds",
+   "Webwork",
+   "WeatherSuite",
+   "TerminalBiomes",
+   "LongShade",
+   "HugeThings",
+   "CrackedLands",
+   "TileFeatures",
+   "RaidRedesigner",
+   "Wreckage",
+   "TheSump",
+   "Sarlacc",
+   "PyrelandsMechanics",
+   "Pyrelands",
+   "WasteRun",
+   "UtinniPatches",
+   "Shipworks",
+   "PropaneLakeMechanics",
+   "Droidworks",
+   "Cuisine",
+   "BrainWorms",
+   "WildsteamEggBounty",
+   "WeepingStones",
+   "Miasma",
+   "LongHunger",
+   "ExplosiveGrowth",
+   "EggReckoning",
+   "BlueDesert",
+   "TheRot",
+   "StructureInjectionsRUT",
+   "SithLine",
+   "ProximityHatch",
+   "LuminousPigment",
+   "FungalSoilTrade",
+   "FirstLandingFixes",
+   "Doctrine"
+  ],
+  "fire": [
+   "DivingInteraction",
+   "Ignition",
+   "FlowWorks",
+   "TheForge",
+   "Pyrelands",
+   "PropaneLakeMechanics",
+   "EnvironmentalHazards",
+   "Cauldron",
+   "Rites",
+   "LeaningScrub",
+   "LanternDeeps",
+   "IgnitionDoorTest",
+   "StoneBelow",
+   "SmallThings",
+   "PyrelandsMechanics",
+   "GimmeSomeSlack",
+   "FeverWood",
+   "Armoury"
+  ],
+  "game condition": [
+   "TerminalBiomes",
+   "FeverWood",
+   "CrackedLands",
+   "Rites",
+   "WeatherSuite",
+   "WasteRun",
+   "Scarlands",
+   "Contagion",
+   "Cauldron",
+   "EnvironmentalHazards",
+   "CreatureBehaviors",
+   "TheRot",
+   "SleepingIce",
+   "Miasma",
+   "LongHunger",
+   "Ignition",
+   "Holdfasts",
+   "Greentide",
+   "BlueDesert"
+  ],
+  "path cost": [
+   "FlowWorks",
+   "CreatureBehaviors",
+   "EnvironmentalHazards",
+   "TheRot",
+   "HugeThings",
+   "GimmeSomeSlack",
+   "TheSump",
+   "SmallThings",
+   "LeaningScrub",
+   "Ignition",
+   "MovingDunes",
+   "LanternDeeps",
+   "TheForge",
+   "TerminalBiomes",
+   "Webwork",
+   "StructureInjectionsRUT",
+   "BlueDesert"
+  ],
+  "temperature": [
+   "FlowWorks",
+   "SmallThings",
+   "Ignition",
+   "SolarMirrors",
+   "Holdfasts",
+   "Wastes",
+   "LanternDeeps",
+   "HeatGear",
+   "EnvironmentalHazards",
+   "TheRot",
+   "Stillsand",
+   "ShipShields",
+   "SharedBiomeEngine",
+   "Pyrelands",
+   "Greentide",
+   "GizkaStowaway",
+   "ForsakenVaults",
+   "DivingInteraction",
+   "Cuisine",
+   "BlueDesert"
+  ],
+  "gas": [
+   "FlowWorks",
+   "Cauldron",
+   "SmallThings",
+   "Ignition",
+   "TheForge",
+   "GelatinousSlime",
+   "Watchers",
+   "Wastes",
+   "WasteRun",
+   "TileFeatures",
+   "PropaneLakeMechanics",
+   "ExplosiveGrowth"
+  ],
+  "snow or sand depth": [
+   "Wastes",
+   "MovingDunes",
+   "Holdfasts",
+   "Stillsand",
+   "TileFeatures",
+   "Pyrelands",
+   "FlowWorks"
+  ],
+  "pollution": [
+   "Wastes",
+   "WasteRun",
+   "Scarlands",
+   "LeaningScrub"
+  ]
+ }
+}
