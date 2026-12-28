@@ -11,6 +11,8 @@ chin line. The head is drawn in grey, because the game tints it with the skin co
 
     rakatan_cone_head.py SHEET.png [--back SHEET2.png] --out DIR     look at the three pictures
     rakatan_cone_head.py SHEET.png [--back SHEET2.png] --install     install them through the art ledger
+
+The installed head: artpipe/_artsrc/rakatan_head_blunt_v15/rakatan_head_blunt_v15.png on Archmagi (D:\\ClaudeWork\\rimmandrake), all three pictures.
 """
 import argparse
 import sys

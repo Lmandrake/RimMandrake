@@ -40,6 +40,10 @@ CAPS = "Republic/officer/hat", "Sith/uniform/hat", "Sith/uniform/ensign/hat", "G
 # painted for the brow of a painted head, but too low for the highest brow
 OPEN = ("Helmets/MilitaryHelmet", "Helmets/TotJMilHelmet/MilitaryHelmet",
         "Helmets/RepPilotHelmet/MilitaryHelmet", "Jedi/cloak_1/hood", "Robes/jawa/hood", "Rebel/PaoHat/PaoHat", "Rebel/PaoHat/PaoHat_Goggles", "RebelEngineer/hat", "headwrap/openheadwrap")
+LOW = "Rebel/PaoHat/PaoHat",                                               # its brim lies over the brows of a painted man too
+FRONT = {"Headbands/bandana": (322, .25), "Helmets/MilitaryHelmet": (322, .62), "Helmets/TotJMilHelmet/MilitaryHelmet": (322, .62), "Helmets/RepPilotHelmet/MilitaryHelmet": (322, .55)}
+#   from the side the front end stood far out before the brow: what lies beyond the first number comes back to that part
+CHINCLOTH = {"RebelEngineer/hat": 16, "headwrap/openheadwrap": 16}          # from the side the cloth at the chin goes down by so much, under the chin and off the mouth
 PEAKS = {"Republic/officer/hat": 36, "Sith/uniform/hat": 20}             # from the side the peak hung before the eye: its tip goes up by so much more
 
 
@@ -69,10 +73,11 @@ def shell():
     return out
 
 
-def band(points, wide):
-    """A leather strap along a line: round across, a little lighter at its middle, with a fine seam."""
+def band(points, wide, thin=1.):
+    """A leather strap along a line: round across, a little lighter at its middle, with a fine seam. thin: how wide its last quarter becomes, where it turns away."""
     im = np.zeros((S * Z, S * Z, 4), np.float32); (tck, _) = splprep(np.array(points, float).T, s=0, k=min(3, len(points) - 1)); q = np.array(splev(np.linspace(0, 1, 900), tck)).T * Z
-    m = Image.new("L", (S * Z, S * Z)); ImageDraw.Draw(m).line([tuple(p) for p in q], fill=255, width=2); d = N.distance_transform_edt(np.asarray(m) == 0) / Z
+    m = Image.new("L", (S * Z, S * Z)); ImageDraw.Draw(m).line([tuple(p) for p in q], fill=255, width=2); d, near = N.distance_transform_edt(np.asarray(m) == 0, return_indices=True); d /= Z
+    if thin < 1: wide = wide * np.interp(near[1] / Z, (points[-1][0] - 45, points[-1][0]), (1, thin))
     t = np.clip(d / (wide / 2), 0, 1.2); rng = np.random.default_rng(7); grain = N.gaussian_filter(rng.normal(0, 1, t.shape), 5); grain *= 4 / grain.std()
     tone = 96 - 44 * t ** 2.2 + grain - 16 * np.exp(-((t - .72) / .07) ** 2)
     im[..., :3] = tone[..., None]; im[..., 3] = np.clip((wide / 2 - d) * Z / 1.6 + .5, 0, 1) * 255
@@ -91,8 +96,8 @@ def strapped(hat, up):
     for v in VIEWS:
         im = Image.new("RGBA", (S, S))
         if v == "south":
-            half = [(161, 300 - up), (177, 318 - up / 3), (197, 338), (224, 355), (256, 362)]; im.alpha_composite(band(half + [(512 - x, y) for x, y in half[-2::-1]], 13)); buckle(im, (321, 332), 49)
-        elif v == "east": im.alpha_composite(band([(196, 306 - up), (214, 324 - up / 3), (246, 342), (282, 355), (316, 361)], 13)); buckle(im, (232, 335), -31)
+            half = [(171, 268 - up), (177, 284 - up / 2), (186, 304), (199, 326), (222, 350), (256, 361)]; im.alpha_composite(band(half + [(512 - x, y) for x, y in half[-2::-1]], 13)); buckle(im, (318, 319), 58)
+        elif v == "east": im.alpha_composite(band([(192, 298 - up), (206, 317 - up / 3), (232, 338), (264, 351), (304, 357)], 13, .35)); buckle(im, (219, 329), -38)
         im.alpha_composite(hat[v]); out[v] = im
     return out
 
@@ -122,6 +127,11 @@ def up_to(ims, eyes, brows, path=""):
     return out, float(np.interp(300, sy, np.arange(S)) * -1 + 300)
 
 
+def profile(path, im):
+    y, x = grid(); far, k = FRONT.get(path, (0, 1)); down = CHINCLOTH.get(path, 0) * np.clip((y - 285) / 25, 0, 1) * np.clip((x - 215) / 60, 0, 1)
+    return remap(im, y - down, np.where(x > far, far + (x - far) / k, x)) if far or down.any() else im
+
+
 def sets(get):
     """(picture path without its side) -> pictures, for every open hat. get(path, side): the picture in the mod."""
     out = {}
@@ -133,7 +143,9 @@ def sets(get):
     high, up = up_to(plain, fit.EYES, fit.BROWS); out[f"{OURS}{CHINS}{SLIM}/SWApparel/{STRAP}"] = strapped(high, up)
     for path, (name, front, side) in BARS.items():
         jaw = open_jaw(name, front, side); out[f"SWApparel/{path}"] = jaw; fitted(path, jaw, False); out[f"{OURS}{CHINS}SWApparel/{path}"] = {v: source(name, v) for v in VIEWS}
-    for path in CAPS + OPEN: fitted(path, {v: get(f"SWApparel/{path}_{v}") for v in VIEWS}, path in CAPS)
+    for path in CAPS + OPEN:
+        ims = {v: get(f"SWApparel/{path}_{v}") for v in VIEWS}; ims["east"] = profile(path, ims["east"]); fitted(path, ims, path in CAPS + LOW)
+        if path in {**FRONT, **CHINCLOTH}: out.setdefault(f"{OURS}{SLIM}/SWApparel/{path}", ims)      # the plain path keeps the first painting, which this reads again
     return out
 
 

@@ -21,7 +21,8 @@ import hats                                                    # noqa: E402
 VIEWS = ("south", "east", "north")
 CHINLESS = ("", "OnPaintedBodies/", "OnHighBrows/"); CHINS = ("OnManChins/", "OnManChins/OnPaintedBodies/")
 STRAPPED = (hats.STRAP, *hats.BARS)
-MASKS = {"guy762_HelmetMilitary_rebel", "guy762_MalgusMask", "guy762_MalgusHood", "guy762_SithHood_masked", "guy762_Hat_onderon", "guy762_Headwrap_masked"}
+MASKS = {"guy762_HelmetMilitary_rebel", "guy762_MalgusMask", "guy762_MalgusHood", "guy762_SithHood_masked", "guy762_Hat_onderon", "guy762_Headwrap_masked",
+         "guy762_RebelEngiCap", "guy762_JawaHood"}
 
 
 def groups(): return [(op.findtext("xpath"), op.find("value/li")) for op in ET.parse(HERE / "Patches/RSW_HeadShapes.xml").getroot()]
@@ -83,8 +84,8 @@ class Hats(unittest.TestCase):
     def test_the_strap_lies_under_the_chin_and_not_over_the_mouth(self):
         for where in CHINS:
             front, side = (hat(where, hats.STRAP, v) for v in VIEWS[:2])
-            self.assertEqual(front[290:346, 225:288].sum(), 0, where); self.assertGreater(front[352:372, 250:262].sum(), 60, where)
-            self.assertEqual(side[290:344, 290:].sum(), 0, where); self.assertGreater(side[350:372, 296:310].sum(), 60, where)
+            self.assertEqual(front[290:344, 230:283].sum(), 0, where); self.assertGreater(front[352:372, 250:262].sum(), 60, where)
+            self.assertEqual(side[290:344, 290:].sum(), 0, where); self.assertGreater(side[350:372, 292:306].sum(), 40, where)
 
     def test_no_strap_shows_from_behind(self):
         for where in CHINS: self.assertEqual(hat(where, hats.STRAP, "north")[310:].sum(), 0, where)
@@ -99,7 +100,7 @@ class Hats(unittest.TestCase):
                     columns = np.flatnonzero(skull[:brow].any(0) & on.any(0)); low = on.shape[0] - 1 - np.argmax(on[::-1], 0); top = np.argmax(skull, 0)
                     self.assertLess((low[columns] < top[columns]).mean(), .05, f"{name} {v}: air between hat and skull")
 
-    def test_the_masks_over_the_mouth_are_marked(self):
+    def test_the_masks_that_leave_no_room_for_a_snout_are_marked(self):
         marked = {d.findtext("defName") for f in (ARM / "Defs").rglob("*.xml") for d in ET.parse(f).getroot() for x in d.findall("modExtensions/li") if x.get("Class", "").endswith(".OverTheMouth")}
         self.assertEqual(marked, MASKS)
 

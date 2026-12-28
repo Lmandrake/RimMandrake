@@ -48,11 +48,36 @@ def cloaks():
         for i, v in enumerate(VIEWS):
             a = np.asarray(sheet.crop((512 * i, 0, 512 * i + 512, 518))).copy()     # the hem hangs a little below the cell
             lab, n = N.label(a[..., 3] > 60); keep = lab == 1 + int(np.argmax(N.sum(lab > 0, lab, range(1, n + 1)))); a[~N.binary_dilation(keep, iterations=2)] = 0
-            im = Image.new("RGBA", (S, S)); k = w / 512; cell = Image.fromarray(a, "RGBA").resize((w, round(518 * k)), Image.LANCZOS); im.alpha_composite(cell, (x0, y0))
+            im = Image.new("RGBA", (S, S)); k = w / 512; cell = Image.fromarray(a, "RGBA").resize((w, round(518 * k)), Image.LANCZOS); im.alpha_composite(cell, (x0, y0)); im = closed(im) if v == "south" else swung(im) if v == "east" else im
             for b in ("Male", "Female", "Thin", "Fat", "Hulk"):
                 yield "Armoury", f"{p}_{b}_{v}", im if b == "Male" else hung(im, b, v)
                 if b in ("Female", "Thin", "Hulk"): yield "Armoury", f"{ARM[1]}{p}_{b}_{v}", hung(im, b, v, True)
             if v == "south": yield "Armoury", p, lying(im)
+
+
+CLASP = 281                                                                   # below the chin of every head, so that a player sees what holds the cloak
+
+
+def closed(im):
+    """The two halves meet down to a clasp under the chin and part from there."""
+    on = np.asarray(im)[..., 3] > 128; Y, X = np.mgrid[0:S, 0:S].astype(float); left, right = np.full(S, 256.), np.full(S, 256.)
+    for y in np.flatnonzero(on[:, :250].any(1) & on[:, 262:].any(1)):
+        l, r = np.flatnonzero(on[y, :257]), np.flatnonzero(on[y, 256:])
+        if len(l) and len(r): left[y], right[y] = l[-1], 256 + r[0]
+    t = np.clip((np.arange(S) - CLASP) / 100, 0, 1); part = t * t * (3 - 2 * t); left, right = (N.gaussian_filter1d(e, 3) for e in (left, right)); l2, r2 = 257 - (257 - left) * part, 255 + (right - 255) * part
+    # the cloth is stretched to the middle; its outer 40 points stay
+    x = np.where(X <= 256, np.where(X > l2[:, None], X + (left - l2)[:, None], np.minimum(X, 110) + np.clip(X - 110, 0, None) * ((left - 110) / (l2 - 110))[:, None]),
+                 np.where(X < r2[:, None], X + (right - r2)[:, None], np.maximum(X, 402) - np.clip(402 - X, 0, None) * ((402 - right) / (402 - r2))[:, None]))
+    out = remap(im, Y, np.clip(x, 0, S - 1)); a = np.asarray(out).copy(); seam = np.exp(-((X - 256) / 2.2) ** 2) * (Y < CLASP) * .45; a[..., :3] = a[..., :3] * (1 - seam)[..., None]
+    out = Image.fromarray(a, "RGBA"); k = 8; b = Image.new("RGBA", (40 * k, 40 * k)); d = ImageDraw.Draw(b)
+    for q, tone in ((13, 58), (11.5, 150), (8.5, 112), (6, 178), (3, 205)): d.ellipse([(20 - q) * k, (20 - q) * k, (20 + q) * k, (20 + q) * k], fill=(tone, tone, tone, 255))
+    b = b.resize((40, 40), Image.LANCZOS); out.alpha_composite(b, (256 - 20, CLASP - 20)); return out
+
+
+def swung(im):
+    """From the side the front edge falls from the throat in a soft line, a little back toward the hem, not like a board."""
+    on = np.asarray(im)[..., 3] > 128; Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(on.any(1)); t = np.clip((np.arange(S) - 210) / (rows[-1] - 210), 0, 1)
+    back = 26 * t ** 1.4 - 5 * np.sin(t * 2 * np.pi); near = np.clip((X - 150) / 150, 0, 1); return remap(im, Y, np.clip(X + back[:, None] * near, 0, S - 1))
 
 
 def hanging(b, v, faces=False):

@@ -374,6 +374,7 @@
       </options>
     </colorGenerator>
     <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.OverTheMouth" MayRequire="mandrake.rm.paintedclothes" />
       <li MayRequire="RedMattis.BetterPrerequisites" Class="BigAndSmall.HasCustomizableGraphics">
         <!-- Tag is not needed for apparel. -->
         <colorA>true</colorA>

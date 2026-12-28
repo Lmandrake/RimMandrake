@@ -25,7 +25,7 @@ namespace RimMandrake.PaintedClothes
     // The first name of HeadShape. Copies of our Star Wars races that are still in work name it.
     public class HatsSitHigher : HeadShape { }
 
-    // On a garment for the head: it lies over the mouth of a man.
+    // On a garment for the head: it lies over the mouth of a man, or closes right before it, so a snout has no room.
     public class OverTheMouth : DefModExtension { }
 
     // One place decides how a hat sits. A hat comes in up to six pictures (Utils/clothes/hats.py makes them), each painted for one kind of head and laid one to one
