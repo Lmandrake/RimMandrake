@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1798412422.5240712,
+ "last_act_at": 1798469807.5234778,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -98,10 +98,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1394,
+ "rev": 1395,
  "schema": 1,
- "sent_at": 1798413268.752966,
- "sent_at_utc": "2026-12-27T23:14:28Z",
+ "sent_at": 1798470329.7117355,
+ "sent_at_utc": "2026-12-28T15:05:29Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1115,6 +1115,17 @@
    "scope": "family:game_deploy",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
+  },
+  {
+   "act": "ct_001395",
+   "at_pacific": "2026-12-28 06:56:47 AM PST",
+   "date": "2026-12-28",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on family:idle_play\", \"why\": \"Archmagi goes off for the drive repair\", \"expected_end\": \"Archmagi is back\", \"expected_end_at\": null, \"ages_out_at\": 1798556207.5234778, \"started_at\": 1798469807.5234778, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"family:idle_play\"], \"missing\": [\"what\", \"ages_out\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "family:idle_play",
+   "until": 1798556207.5234778,
+   "why": "Archmagi goes off for the drive repair"
   },
   {
    "act": "ct_001239",
