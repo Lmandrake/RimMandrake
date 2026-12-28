@@ -54,7 +54,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - What people threw into a sarlacc can be dug out, "and the owners notice": "some things were thrown in for a reason. Carry one out, and somebody comes for it, or it brings bad luck" (his card of 2026-12-27; the words are the card's). Throwing a thing in stays "A rite of offering and forgetting." [HISWORDS:4067] [HISWORDS:572]
 - The inside of a living sarlacc has at least three rooms, from top to bottom: the press, the gallery, the reservoir. In the reservoir living people wait on the shore, and there is a pearl, the size of a fist. [BESTIARYANSWERS:5] [BELOW:9-18]
 - The only kill is the breach: someone cuts the wall of the reservoir from its shore, in person. Poison does not kill it, and nothing kills it from above. Then the water rises, the crew must climb out ahead of it, and the desert round the pit floods for some days and blooms. [YWORDS:48-51] [KILL:8-12]
-- PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:62-66] [BELOW:28]
+- PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:63-67] [BELOW:28]
 - It does not build a mind from what it ate. [YWORDS:23-24]
 - The flesh beasts of the Anomaly DLC are Rakatan war children who entered stasis too slowly: "weakened twisted mutants that attack those who open it", a pathetic version of the Assailant, met in ancient dangers. They do not live long in the open: strong sun kills them in about a minute. (2026-12-24 and 2026-12-25) [HISWORDS:3829]
 - A sarlacc is a great deep store of water grown in place, a cistern of living flesh. [YWORDS:35-36]

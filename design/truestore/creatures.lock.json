@@ -1,6 +1,13 @@
 {
  "page": "creatures.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-28T02:12:07Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:41]",
@@ -559,9 +566,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:62-66] [BELOW:28]",
+   "statement": "PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:63-67] [BELOW:28]",
    "sources": {
-    "BESTIARYDIGEST:62-66": {
+    "BESTIARYDIGEST:63-67": {
      "file": "/home/mandrake/hansolo/concepts/Bestiary/DIGEST.md",
      "text": [
       "## Cut, never build",
@@ -574,7 +581,7 @@
     "BELOW:28": {
      "file": "/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md",
      "text": [
-      "| the gallery | everything it ever pressed, dry and silent, in layers, the oldest deepest | the loot; droids it could never drink, still standing; beasts and people of every age, dried | how much to carry, and who carries it |"
+      "| the gallery | everything it ever pressed, dry and silent, a side room for each year (allowed: `ANSWERS.md`), the oldest deepest | the loot; droids it could never drink, still standing; beasts and people of every age, dried | how much to carry, and who carries it |"
      ]
     }
    }
