@@ -1,0 +1,18 @@
+# The filler of the idle headless games (Utils/idle_play/fill.py; line RIMMANDRAKE_PLAY_ALL_FINISHED_MODS_TOGETHER_ON_IDLE_GAMES;
+# page design/specs/2026-12-27-idle-play/boundary.md): long plays of the finished mods on Nomad's and Guardian's free headless games.
+# No model call. On Archmagi only: the tick starts Guardian's lane over ssh, from Guardian's own dispatch clone.
+# Record: D:\ClaudeWork\rimmandrake\idle_play\ (table.csv, rows.jsonl, outbox\findings\, lanes\). Reading: `fill.py status`.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-idle-play --apply --enable
+# Off:      ./pipe off family:idle_play --why "..." --until "..."
+[Unit]
+Description=RimMandrake idle play: finished mods on idle headless games (fill.py tick)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/idle_play/fill.py tick
+Nice=10
+# budget: danger=a hung tick stops this timer for good (systemd starts no second run); longest=5 min (the list of the builds on a busy disk, Archmagi 2026-12-27)
+TimeoutStartSec=1h

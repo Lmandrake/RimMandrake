@@ -129,6 +129,18 @@ STARTERS = {
                   "raid_pause": "raid_pause.chain_paused", "pipe_off": "control.switches",
                   "host_switch": "host_work_switch.switched"},
         "na": {"review_pause": _NOT_REVIEW, "load_line": _TEST_BRAKES, "account_line": _NO_MODEL}},
+    "idle_play": {
+        "file": "Utils/idle_play/fill.py", "path": ["tick", "take"],
+        "what": "the filler of the idle headless games (rm-idle-play.timer; `take` is its part on Guardian): long plays of the finished "
+                "builds, which write no mod's files",
+        "reads": {"pipe_off": "control.blocked", "host_switch": "host_work_switch.switched", "load_line": "machine_line.over_line"},
+        "na": {"owner_hold": "it plays finished builds and changes no mod; a hold stops work on a mod",
+               "game_pause": "the pause parks tickets that drive his games while he plays; it drives headless games only, which show no "
+                             "picture and which he never plays, and starts no ticket",
+               "review_pause": _NOT_REVIEW,
+               "raid_pause": "the pause is for the pipeline's raid tests; one small raid in each ten-day play is the Conductor's order of "
+                             "2026-12-27, through HanSolo's tools, which let a raid through",
+               "account_line": _NO_MODEL}},
     "testq_fault_rerun": {
         "file": "Utils/testq/fault_monitor.py", "path": ["rerun_job"],
         "what": "the fault-window rerun of the test queue (rm-steve-fault.timer): a job that a machine fault spoiled is "

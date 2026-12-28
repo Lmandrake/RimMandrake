@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_idle_play.py",
+  "seconds": 3,
+  "inputs": [
+    "design/specs/2026-12-27-idle-play/boundary.md"
+  ]
+}

@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Tests of idle_play/, one or more for each promise of design/specs/2026-12-27-idle-play/boundary.md. No game, no other machine."""
+import contextlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import traceback
+import types
+import unittest
+import unittest.mock
+
+UTILS = os.path.dirname(os.path.abspath(__file__))
+os.environ["HANSOLO_RM_TOOLS"] = os.path.abspath(os.path.join(UTILS, "..", "..", ".."))      # this tree's own tools stand in for the frozen ones
+sys.path.insert(0, os.path.join(UTILS, "idle_play"))
+import builds as B  # noqa: E402
+import fill as F  # noqa: E402
+import game as G  # noqa: E402
+import owners as O  # noqa: E402
+import plan as P  # noqa: E402
+import play as Y  # noqa: E402
+
+ABOUT = "<ModMetaData><packageId>%s</packageId><modVersion>%s</modVersion><supportedVersions><li>1.6</li></supportedVersions></ModMetaData>"
+
+
+def git(d, *a):
+    return subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], check=True, capture_output=True, text=True).stdout
+
+
+def put(root, path, text):
+    p = os.path.join(root, path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as fh:
+        fh.write(text)
+
+
+def b(folder, pid=None, tree="t1", run="main", deps=(), after=(), before=()):
+    return {"folder": folder, "pid": pid or "x." + folder.lower(), "tree": tree, "run": run, "deps": list(deps), "after": list(after),
+            "before": list(before), "version": "1"}
+
+
+def error(sig, days=(3,), count=1, ours=False, kind="Error"):
+    return {"kind": kind, "sig": sig, "text": sig, "days": list(days), "count": count, "ours": ours, "frames": ["X.Y"], "stack": sig}
+
+
+def row(c, messages=(), ended="whole", **more):
+    return dict({"key": c["key"], "kind": c["kind"], "biome": c["biome"], "name": c["name"], "ended": ended, "messages": list(messages), "at": "2026",
+                 "days": 9.75}, **more)
+
+
+ALONE = [{"name": "A", "units": ["A"], "trees": [("A", "t1"), ("Lib", "t1")], "biomes": ["RM_A"], "without": [("Lib", "t1")]},
+         {"name": "B", "units": ["B"], "trees": [("B", "t1")], "biomes": [], "without": []}]
+
+
+def trees_of(units):
+    return [(u, "t1") for u in units]
+
+
+def cells(rows=(), alone=ALONE, pairs=(), units=("A", "B")):
+    return P.cells(list(units), alone, list(pairs), list(rows), trees_of)
+
+
+def t_a_build_is_a_commit(self):
+    with tempfile.TemporaryDirectory() as d:
+        root = os.path.join(d, "h")
+        os.makedirs(root)
+        git(d, "init", "-q", root)
+        run = "runs/Demo-20261201T000000Z"
+        put(root, run + "/mod/Demo/About/About.xml", ABOUT % ("x.demo", "1.0"))
+        put(root, run + "/mod/Demo/Defs/a.xml", "<Defs/>")
+        put(root, "runs/Never-20261201T000000Z/mod/Never/About/About.xml", ABOUT % ("x.never", "1.0"))
+        put(root, run + "/DONE", "")
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "done")
+        os.remove(os.path.join(root, run, "DONE"))
+        put(root, run + "/mod/Demo/About/About.xml", ABOUT % ("x.demo", "1.1"))
+        git(root, "commit", "-qam", "goes on")
+        put(root, run + "/mod/Demo/Defs/a.xml", "<Defs>live edit</Defs>")
+        rm = os.path.join(d, "rm")
+        os.makedirs(rm)
+        git(d, "init", "-q", rm)
+        put(rm, "src/RimMandrake/Main/About/About.xml", ABOUT % ("x.main", "3"))
+        git(rm, "add", "-A")
+        git(rm, "commit", "-qm", "m")
+        git(rm, "update-ref", "refs/remotes/origin/main", "HEAD")
+        inv = B.inventory(root, rm)
+        self.assertEqual(inv["none"], ["Never-20261201T000000Z"])
+        got = inv["runs"]["Demo"]["folders"]["Demo"]
+        self.assertEqual((got["version"], inv["runs"]["Demo"]["live"]), ("1.0", True))
+        to = B.export(got, os.path.join(d, "store"))
+        with open(os.path.join(to, "Defs", "a.xml")) as fh:
+            self.assertEqual(fh.read(), "<Defs/>")
+        with open(os.path.join(to, "About", "About.xml")) as fh:
+            self.assertIn("<li>1.7</li>", fh.read())
+
+
+def t_together_plays_the_newest_copy(self):
+    inv = {"runs": {"SharedBiomeEngine": {"folders": {"HugeThings": b("HugeThings", tree="engine")}},
+                    "Demo": {"folders": {"Demo": b("Demo", tree="own"), "HugeThings": b("HugeThings", tree="new"), "Tool": b("Tool", tree="t9")}},
+                    "Old": {"folders": {"Tool": b("Tool", tree="t5"), "Demo": b("Demo", tree="carried")}}},
+           "main": {"Demo": b("Demo", tree="landed"), "Tool": b("Tool", tree="t7"), "HugeThings": b("HugeThings", tree="m")}}
+    age = {"engine": 1, "own": 5, "landed": 6, "carried": 99, "new": 99, "t5": 5, "t7": 7, "t9": 9, "m": 99}
+    one = B.one_copy(inv, when=lambda x: age[x["tree"]])
+    self.assertEqual({k: v["tree"] for k, v in one.items()}, {"HugeThings": "engine", "Demo": "landed", "Tool": "t9"})
+    age["own"] = 7
+    self.assertEqual(B.one_copy(inv, when=lambda x: age[x["tree"]])["Demo"]["tree"], "own")
+
+
+def t_the_load_order_keeps_what_the_mods_ask(self):
+    ids = [x["pid"] for x in B.order([b("Beast", after=["x.plants"]), b("Plants", deps=["x.lib"]), b("Lib"), b("First", before=["x.lib"])])]
+    self.assertEqual(ids, ["x.first", "x.lib", "x.plants", "x.beast"])
+    # c and d ask to load after each other; what stands after the ring still stands after both
+    ring = [x["pid"] for x in B.order([b("After", after=["x.c", "x.d"]), b("C", after=["x.d"]), b("D", after=["x.c"], deps=["x.lib"]), b("Lib", after=["x.c"])])]
+    self.assertEqual(ring[-1], "x.after")
+    self.assertLess(ring.index("x.lib"), ring.index("x.d"))
+
+
+def t_biomes_stands_after_its_parts(self):
+    with tempfile.TemporaryDirectory() as d:
+        text = json.dumps({"compose_wave": 1, "entries": [{"source": "Stillsand", "wave": 1}, {"source": "Later", "wave": 2}]})
+        with unittest.mock.patch.object(B, "git", lambda *a, **k: text):
+            lst = [b("Beast", after=[B.BIOMES]), b("Later"), b("Stillsand")]
+            got = [x["pid"] for x in B.order(B.biomes_stub(lst, d))]
+            self.assertEqual(B.biomes_stub([b("Beast")], d), [b("Beast")])
+        self.assertLess(got.index("x.stillsand"), got.index(B.BIOMES))
+        self.assertLess(got.index(B.BIOMES), got.index("x.beast"))
+        with open(os.path.join(d, B.STUB, "About", "About.xml"), "rb") as fh:
+            self.assertEqual(B.read_about(fh.read())["pid"], B.BIOMES)
+
+
+def t_the_next_missing_cell_plays(self):
+    cs = cells(pairs=[(9, "A", "B", ["x"])])
+    self.assertEqual([c["kind"] for c in cs], ["alone", "alone", "together", "together", "together", "without", "without", "pair"])
+    self.assertEqual((cs[0]["biome"], cs[1]["biome"]), ("RM_A", P.PLAIN))
+    self.assertNotIn(cs[0]["key"], [c["key"] for c in cells([row(cs[0])])])
+    fault = row(cs[0], ended="FAULT: the bridge")
+    self.assertIn(cs[0]["key"], [c["key"] for c in cells([fault])])
+    self.assertNotIn(cs[0]["key"], [c["key"] for c in cells([fault, fault])])
+    back = row(cs[0], ended="GIVEN BACK on day 2")
+    self.assertIn(cs[0]["key"], [c["key"] for c in cells([back] * 5)])
+    newer = [dict(ALONE[0], trees=[("A", "t2"), ("Lib", "t1")]), ALONE[1]]
+    self.assertEqual([c["name"] for c in cells([row(cs[0]), row(cs[1])], alone=newer) if c["kind"] == "alone"], ["A"])
+
+
+def t_a_list_that_starts_no_game_is_a_reading(self):
+    c = cells()[0]
+    self.assertNotIn(c["key"], [x["key"] for x in cells([row(c, ended="NO NEW GAME: NullReferenceException")])])
+
+    class Dead:
+        def log(self):
+            return "/nowhere"
+
+        def sc(self, *_a):
+            return {"success": True}
+
+        def call(self, tool, **_k):
+            if tool == "jawa/drain_log":
+                self.n = getattr(self, "n", 0) + 1
+                return {"success": True, "messages": [{"type": "Error", "text": "Exception from asynchronous event: null", "repeats": 1}] if self.n > 1 and self.bad else []}
+            return {"status": "entry"} if tool == "rimworld/get_game_info" else {"success": False}
+    g, r = Dead(), {}
+    g.bad = True
+    Y.play(g, "RM_A", days=10, row=r)
+    self.assertTrue(r["ended"].startswith("NO NEW GAME: Exception from asynchronous"))
+    self.assertEqual(len(r["messages"]), 1)
+    g, r = Dead(), {}
+    g.bad = False                                   # no exception of the list: the machine's fault, and a row that can be tried again
+    self.assertRaises(G.Fault, Y.play, g, "RM_A", days=10, row=r)
+    self.assertEqual(r["messages"], [])
+
+
+def t_a_fault_is_proved_twice(self):
+    cs = cells()
+    one = row(cs[0], [error("boom"), error("from the lib"), error("mine", ours=True)])
+    base = row([c for c in cs if c["kind"] == "without" and c["name"] == "A"][0], [error("from the lib")])
+    again = [c for c in cells([one, base]) if c["kind"] == "again"]
+    self.assertEqual([c["name"] for c in again], ["A"])
+    self.assertEqual(P.proved(ALONE[0], P.done([one, base])), [])
+    two = row(again[0], [error("boom"), error("once only")])
+    self.assertEqual([x[0] for x in P.proved(ALONE[0], P.done([one, base, two]))], ["boom"])
+    load = row(cs[0], [error("a def has no class", days=["start"])])
+    self.assertEqual([c for c in cells([load]) if c["kind"] == "again"], [])
+    self.assertEqual([x[0] for x in P.proved(ALONE[0], P.done([load]))], ["a def has no class"])
+
+
+def t_the_mods_behind_a_shared_fault_are_found(self):
+    units = ["m%02d" % i for i in range(23)]
+    for guilty in ({"m03", "m17"}, {"m08"}, {"m00", "m11", "m22"}):
+        seen, steps = {}, 0
+        while True:
+            state, s = P.ddmin_next(units, seen.get)
+            if state == "found":
+                break
+            seen[s] = guilty <= s
+            steps += 1
+            self.assertLess(steps, 120)
+        self.assertEqual(set(s), guilty)
+
+
+def t_a_new_fault_of_the_whole_list_asks_for_a_part(self):
+    c = [c for c in cells() if c["kind"] == "together"][0]
+    known = row(cells()[0], [error("alone too")])
+    got = [x for x in cells([known, row(c, [error("alone too"), error("only together", days=[2])], trees=["A@t1", "B@t1"])]) if x["kind"] == "part"]
+    self.assertEqual([(x["target"], x["days"]) for x in got], [("only together", 3)])
+
+
+def t_the_games_own_list_names_the_double_owners(self):
+    with tempfile.TemporaryDirectory() as d:
+        for n in "AB":
+            put(d, "%s/Assemblies/Asm%s.dll" % (n, n), "")
+            put(d, "%s.cs/x.cs" % n, "")
+        put(d, "A.cs/x.cs", '[HarmonyPatch(typeof(Pawn), "Kill")] class P { static bool Prefix() { return false; } }')
+        put(d, "B.cs/x.cs", '[HarmonyPatch(typeof(Plant), "Print")] class Q { static void Postfix() { } }')      # its class never applies it
+        by = [{"kind": "prefix", "assembly": "AsmA", "patch": "P.Prefix", "priority": 400}, {"kind": "postfix", "assembly": "AsmB", "patch": "Q.Dyn", "priority": 400},
+              {"kind": "postfix", "assembly": "VEF", "patch": "V.P", "priority": 400}]
+        with unittest.mock.patch.object(O, "twins", lambda _f: []):
+            found, _ = O.look({n: os.path.join(d, n) for n in "AB"}, {n: os.path.join(d, n + ".cs") for n in "AB"}, {"A": "A", "B": "B"},
+                              [{"type": "Verse.Pawn", "method": "Kill", "by": by}])
+        self.assertEqual([(r["what"], sorted(r["by"]), r["weight"]) for r in found], [("Pawn.Kill", ["A", "B"], 4)])
+        self.assertEqual(O.pairs(found, {"A": "A", "B": "B"}), [(4, "A", "B", ["Pawn.Kill"])])
+
+
+def t_the_log_file_gives_every_message(self):
+    text = ("=== Waylith log ===\n2026-12-28 05:10:07.450 ERROR [Verse] Boom 12\n[Ref 1]\n   at A.B.C()\n    at Verse.Log.Error(String text) [0x71]\n"
+            "2026-12-28 05:10:07.510  INFO [Verse] fine\n    at X.Y() [0x0]\n2026-12-28 05:10:07.600  WARN [Verse] careful\n    at X.Y() [0x0]\n")
+    self.assertEqual([(k, t.split("\n")[0]) for k, t, _n, _s in Y.file_messages(text)], [("Error", "Boom 12"), ("Warning", "careful")])
+    self.assertIn("A.B.C", Y.file_messages(text)[0][3])
+
+
+def t_a_tick_that_the_bridge_drives_is_the_mods(self):
+    foot = "\n  at JawaBench.Advance.Step ()\n  at RimBridgeServer.X.Y ()"
+    self.assertTrue(Y.of_the_bridge("  at Verse.GenSpawn.Spawn ()" + foot))
+    self.assertFalse(Y.of_the_bridge("  at Verse.Pawn.Tick ()\n  at Verse.TickManager.DoSingleTick ()" + foot))
+    self.assertFalse(Y.of_the_bridge("  at MyMod.Comp.PostSpawnSetup ()" + foot))
+
+
+def t_no_play_passes_ten_days(self):
+    self.assertRaises(ValueError, Y.play, None, "RM_A", days=11)
+    self.assertLess((Y.MAX_DAYS - 1) * Y.DAY + Y.LAST + 3000, 10 * Y.DAY)
+    self.assertLessEqual(max(c["days"] for c in cells(pairs=[(9, "A", "B", ["x"])])), Y.MAX_DAYS)
+
+
+def t_a_waiting_run_gets_the_game(self):
+    calm = {"advance": lambda _g, n: {"executed": n, "state": "done", "stepMs": 1, "maxFrameMs": 1}, "heap": lambda _g: {"usedMB": 1},
+            "pawns": lambda _g: {"colonists": 5, "all": 5, "downed": 0, "jobs": []}, "fresh": lambda _g: None, "site": lambda *_a: {}, "settle": lambda _g: {}}
+
+    class Quiet:
+        def log(self):
+            return "/nowhere"
+
+        def sc(self, *_a):
+            return {}
+
+        def call(self, *_a, **_k):
+            return {"success": True, "messages": []}
+    with contextlib.ExitStack() as st:
+        for n, f in calm.items():
+            st.enter_context(unittest.mock.patch.object(Y, n, f))
+        asked = iter([False, True])
+        r = Y.play(Quiet(), "RM_A", days=10, say=lambda _x: None, stop=lambda: next(asked))
+    self.assertEqual((r["days"], r["ended"][:19]), (2.0, "GIVEN BACK on day 2"))
+    self.assertFalse(P.whole(r))
+
+
+def t_a_held_game_is_never_taken(self):
+    state = {"NomadH3": "HELD", "NomadH4": "FREE", "NomadH5": "FREE", "NomadH6": "FREE"}
+    lock = types.SimpleNamespace(check_game=lambda n: n, query=lambda n: {"state": state[n]}, lock_path=lambda n: n)
+    wait = types.SimpleNamespace(live_tickets=lambda p: ["someone"] if p == "NomadH4" else [])
+    with unittest.mock.patch.dict(sys.modules, game_lock=lock, game_wait=wait), unittest.mock.patch.object(F, "running", lambda n: n == "NomadH5"):
+        self.assertEqual(F.free(F.NOMAD), ["NomadH6"])
+    for n in F.NOMAD + F.GUARDIAN:
+        self.assertIn("H", n)                       # headless games only: never ArchBig, ArchSmall or a game with a picture
+
+
+def t_his_laptop_comes_first(self):
+    text = "{ 3.1 %s 4.0 }\n/dev/disk3s5 926 864 %d 97%% 7 3 2%% /System/Volumes/Data\n  \"HIDIdleTime\" = %d\n"
+    away, here = 4000 * 10**9, 5 * 10**9
+    self.assertIsNone(F.room(F.read_nomad(text % ("5.2", 36, away)), 3))
+    self.assertIn("load", F.room(F.read_nomad(text % ("10.0", 36, away)), 0))
+    self.assertIn("GB free", F.room(F.read_nomad(text % ("5.2", 15, away)), 0))
+    self.assertIsNone(F.room(F.read_nomad(text % ("5.2", 36, here)), 0))
+    self.assertIn("he uses", F.room(F.read_nomad(text % ("5.2", 36, here)), 1))
+
+
+def t_a_look_that_failed_says_so(self):
+    dead = types.SimpleNamespace(returncode=255, stdout="", stderr="no route")
+    self.assertIn("COULD NOT LOOK", F.room(F.nomad(run=lambda *_a, **_k: dead), 0))
+    self.assertIn("COULD NOT LOOK", F.room(F.read_nomad("nonsense"), 0))
+    self.assertIn("COULD NOT LOOK", F.fetch(run=lambda *_a, **_k: dead))
+    with unittest.mock.patch.object(F, "off", lambda: "COULD NOT LOOK at the control store: x"), contextlib.redirect_stdout(io.StringIO()) as said:
+        self.assertEqual(F.tick(), 1)
+    self.assertIn("no lane starts", said.getvalue())
+
+
+def t_the_off_switch_stops_the_tick(self):
+    class Unreadable(Exception):
+        pass
+    asked = []
+    control = types.SimpleNamespace(Unreadable=Unreadable, blocked=lambda spec: asked.append(spec) or "off by the Conductor")
+    with unittest.mock.patch.dict(sys.modules, control=control), contextlib.redirect_stdout(io.StringIO()) as said:
+        self.assertEqual(F.tick(), 0)
+    self.assertEqual((asked, said.getvalue()), ([{"family": "idle_play"}], "no lane starts: off by the Conductor\n"))
+
+
+def t_both_machines_play_different_cells(self):
+    cs = cells(pairs=[(9, "A", "B", ["x"])])
+    sent = {}
+
+    def ran(argv, input=None, **_k):
+        sent["cells"] = json.loads(input)
+        return types.SimpleNamespace(returncode=sent["rc"], stdout="said", stderr="")
+    switch = types.SimpleNamespace(switched=lambda _h: None)
+    with tempfile.TemporaryDirectory() as d, unittest.mock.patch.dict(os.environ, IDLE_PLAY_HOME=d), \
+            unittest.mock.patch.dict(sys.modules, host_work_switch=switch), contextlib.redirect_stdout(io.StringIO()):
+        sent["rc"] = F.TAKEN_NOT
+        self.assertEqual(F.guardian_part(cs, run=ran, now=1000.0), 0)
+        self.assertEqual(len(F.free_cells(cs, now=1001.0)), len(cs))
+        sent["rc"] = 0
+        F.guardian_part(cs, run=ran, now=1000.0)
+        keys = {c["key"] for c in sent["cells"]}
+        self.assertNotIn("together", {c["kind"] for c in sent["cells"]})
+        self.assertFalse(keys & {c["key"] for c in F.free_cells(cs, now=1001.0)})
+        self.assertEqual(len(F.free_cells(cs, now=1000.0 + F.GIVEN_S + 1)), len(cs))
+
+
+def t_the_game_goes_back_as_it_was(self):
+    with tempfile.TemporaryDirectory() as d:
+        g = G.Game.__new__(G.Game)
+        g.name, g.mods, g.room, g.cfg = "T", os.path.join(d, "Mods"), os.path.join(d, "room"), os.path.join(d, "Config", "ModsConfig.xml")
+        before = "<ModsConfigData><activeMods>\n<li>ludeon.rimworld</li></activeMods></ModsConfigData>"
+        put(d, "Config/ModsConfig.xml", before)
+        put(d, "Mods/Demo/About/About.xml", ABOUT % ("x.demo", "another run's"))
+        put(d, "Mods/123/About/About.xml", ABOUT % ("x.lib", "steam"))
+        put(d, "src/Demo/About/About.xml", ABOUT % ("x.demo", "ours"))
+        put(d, "src/Lib/About/About.xml", ABOUT % ("x.lib", "ours"))
+        g.put_mods({"Demo": (os.path.join(d, "src", "Demo"), "t1"), "Lib": (os.path.join(d, "src", "Lib"), "t1")})
+        g.put_list(["ludeon.rimworld", "x.demo"])
+        g.put_list(["ludeon.rimworld", "x.lib"])
+        self.assertEqual((sorted(os.listdir(g.mods)), g.active()), (["Demo", "Lib"], ["ludeon.rimworld", "x.lib"]))
+        g.restore()
+        with open(g.cfg) as fh:
+            self.assertEqual(fh.read(), before)
+        self.assertEqual(sorted(os.listdir(g.mods)), ["123", "Demo"])
+        with open(os.path.join(g.mods, "Demo", "About", "About.xml")) as fh:
+            self.assertIn("another run's", fh.read())
+
+
+def t_a_page_is_in_the_form_of_a_fix_pass(self):
+    c = cells()[0]
+    r1, r2 = row(c, [error("boom #1. (x)", count=40)]), row(c, [error("boom #1. (x)", count=3)])
+    text = F.page("A", "A 1.0", [("boom #1. (x)", r1["messages"][0], [r1, r2])])
+    self.assertRegex(text, r"(?m)^## F1\. boom")
+    self.assertIn("40 times", text)
+    self.assertIn(c["key"], text)
+
+
+def t_the_table_reads_a_row_of_any_end(self):
+    self.assertEqual(F.flat(row(cells()[0], ended="FAULT: x"))["ended"], "FAULT: x")
+    self.assertEqual(set(F.flat(row(cells()[0]))), set(F.COLUMNS))
+
+
+def main():
+    bad = 0
+    for f in (t_a_build_is_a_commit,
+              t_together_plays_the_newest_copy,
+              t_the_load_order_keeps_what_the_mods_ask,
+              t_biomes_stands_after_its_parts,
+              t_the_next_missing_cell_plays,
+              t_a_list_that_starts_no_game_is_a_reading,
+              t_a_fault_is_proved_twice,
+              t_the_mods_behind_a_shared_fault_are_found,
+              t_a_new_fault_of_the_whole_list_asks_for_a_part,
+              t_the_games_own_list_names_the_double_owners,
+              t_the_log_file_gives_every_message,
+              t_a_tick_that_the_bridge_drives_is_the_mods,
+              t_no_play_passes_ten_days,
+              t_a_waiting_run_gets_the_game,
+              t_a_held_game_is_never_taken,
+              t_his_laptop_comes_first,
+              t_a_look_that_failed_says_so,
+              t_the_off_switch_stops_the_tick,
+              t_both_machines_play_different_cells,
+              t_the_game_goes_back_as_it_was,
+              t_a_page_is_in_the_form_of_a_fix_pass,
+              t_the_table_reads_a_row_of_any_end,):
+        c = unittest.TestCase()
+        try:
+            f(c)
+            print("PASS " + f.__name__)
+        except Exception:  # noqa: BLE001 - one red test does not hide the others
+            bad += 1
+            print("FAIL " + f.__name__ + "\n" + traceback.format_exc())
+        finally:
+            c.doCleanups()
+    print("%d failed" % bad)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
