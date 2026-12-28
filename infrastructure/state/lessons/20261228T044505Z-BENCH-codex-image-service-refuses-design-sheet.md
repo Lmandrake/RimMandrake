@@ -1,0 +1,1 @@
+The Codex image service refuses a design sheet of a Jawa that says 'child-sized' beside 'hung', 'cord round the neck', 'cut up' or 'sewn': write 'short, one metre tall', 'strapped on', 'fixed onto the robe'. A sheet named 'sewn into the robe' was refused three times in three wordings on 2026-12-27; plan a paste-up or words for that subject.

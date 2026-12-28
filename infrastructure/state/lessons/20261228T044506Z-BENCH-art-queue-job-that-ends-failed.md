@@ -1,0 +1,1 @@
+An art queue job that ends 'failed: worker_reported_ok_but_invalid' still leaves its picture in artpipe/_artsrc/<id>/<id>.png; for a mockup sheet with no in-game subject, fetch and look at that picture before ordering again.
