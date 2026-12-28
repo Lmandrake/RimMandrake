@@ -5,8 +5,13 @@ W = os.path.dirname(os.path.abspath(__file__)) + '/final/Textures/RimMandrake/Fl
 def arr(p): return np.asarray(Image.open(p).convert('RGBA')).astype(np.float32).copy()
 def blue(a): r, g, b = a[..., 0], a[..., 1], a[..., 2]; return (a[..., 3] > 200) & (b - r > 38) & (b >= g) & (g > r)
 def stat(a, m): return np.median(a[m][:, :3], 0)
-P = arr(T + 'Pump/Modern/RM_LiquidPump.png'); want = stat(P, blue(P)); print('pump blue', want)
 if __name__ == '__main__':
+    pump = arr(T + 'Pump/Modern/RM_LiquidPump.png')
+    pump_blue = blue(pump)
+    if not pump_blue.any():
+        raise SystemExit('The Modern pump reference has no blue paint sample')
+    want = stat(pump, pump_blue)
+    print('pump blue', want)
     for f in sorted(glob.glob(W + 'Machines/Modern/*.png') + glob.glob(W + 'GasPipes/Modern/*.png')):
         if '_Fire' in f: continue
         a = arr(f); m = blue(a)
@@ -20,7 +25,11 @@ if __name__ == '__main__':
                 ys, xs = np.where(g); t = (X - xs.min() / H) / (np.ptp(xs) / H) * .5 + (Y - ys.min() / H) / (np.ptp(ys) / H) * .5; glass(g, 44 + 96 * np.clip(t, 0, 1) ** 1.6)
             jar = (X > .705) & (X < .975) & (Y > .57) & (Y < .88) & ((a[..., 3] > 0) | ((X > .74) & (X < .93) & (Y > .66) & (Y < .82))) & ~((a[..., 0] - a[..., 2] > 25) & (a[..., 3] > 150)); jar &= np.abs(X - .84) < .135; glass(jar, 104.)
             print('lens', round(float(g.mean()), 3))
-        have = stat(a, m); soft = np.clip((a[..., 2] - a[..., 0] - 14) / 34, 0, 1) * (a[..., 2] >= a[..., 1]) * (a[..., 1] >= a[..., 0] - 4)
-        k = want / have; new = np.clip(a[..., :3] * k, 0, 255)
-        if 'Propane' not in f or True: a[..., :3] = a[..., :3] * (1 - soft[..., None]) + new * soft[..., None]
-        Image.fromarray(a.round().clip(0, 255).astype(np.uint8), 'RGBA').save(f); print(os.path.basename(f), have.round(), k.round(2))
+        if m.any():
+            have = stat(a, m)
+            soft = np.clip((a[..., 2] - a[..., 0] - 14) / 34, 0, 1) * (a[..., 2] >= a[..., 1]) * (a[..., 1] >= a[..., 0] - 4)
+            k = want / have
+            new = np.clip(a[..., :3] * k, 0, 255)
+            a[..., :3] = a[..., :3] * (1 - soft[..., None]) + new * soft[..., None]
+            print(os.path.basename(f), have.round(), k.round(2))
+        Image.fromarray(a.round().clip(0, 255).astype(np.uint8), 'RGBA').save(f)

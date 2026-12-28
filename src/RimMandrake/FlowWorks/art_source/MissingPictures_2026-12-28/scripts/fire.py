@@ -34,4 +34,5 @@ for l in S:
 im = Image.new('RGBA', (4 * 420, 840), (118, 100, 76, 255))
 for i, l in enumerate(S):
     c = Image.open(F + l + '/RM_FueledStill.png').convert('RGBA'); f = Image.open(F + l + '/RM_FueledStill_Fire.png'); im.alpha_composite(c.resize((410, 410)), (i * 420, 0)); c.alpha_composite(f); im.alpha_composite(c.resize((410, 410)), (i * 420, 420))
+os.makedirs(W + '/judge', exist_ok=True)
 im.convert('RGB').save(W + '/judge/G1.png')

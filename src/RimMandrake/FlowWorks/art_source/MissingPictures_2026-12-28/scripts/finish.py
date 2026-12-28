@@ -5,9 +5,13 @@ W = os.path.dirname(os.path.abspath(__file__)); A = '/mnt/d/ClaudeWork/rimmandra
 L = ['Scrapper', 'Industrial', 'Modern', 'Futuristic']
 def src(i):
     f = glob.glob(f'{A}fwpic_{i}/fwpic_{i}_source_*.png'); return f[0] if f else None
-def pick(i):          # the newest redraw that exists
-    for r in ('_r6', '_r5', '_r4', '_r3', '_r2', ''):
-        if src(i + r): return i + r
+def pick(i, latest=6):          # the newest redraw that exists
+    for revision in range(latest, 1, -1):
+        candidate = f'{i}_r{revision}'
+        if src(candidate):
+            return candidate
+    if src(i):
+        return i
 def fit(im, w, h, fill=0.98, premul=True):
     im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 12 else 0).getbbox())
     k = min(w * fill / im.width, h * fill / im.height); n = (max(1, round(im.width * k)), max(1, round(im.height * k)))
@@ -71,8 +75,12 @@ if __name__ == '__main__':
     for i, place, (w, h), c, mode in JOBS:
         p = pick(i)
         if not p: continue
-        im = Image.open(src(p)).convert('RGBA')
-        if i == 'ResidueSkin_b': im = Image.open(src('ResidueSkin_c_r2')).convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT).rotate(65, expand=True, resample=Image.BICUBIC)   # no drips that run one way
+        override = src('ResidueSkin_c_r2') if i == 'ResidueSkin_b' else None
+        im = Image.open(override or src(p)).convert('RGBA')
+        if override:
+            # Avoid drips that run one way.
+            p = 'ResidueSkin_c_r2'
+            im = im.transpose(Image.FLIP_LEFT_RIGHT).rotate(65, expand=True, resample=Image.BICUBIC)
         if mode == 'grey': im = grey(im, 205)
         if mode == 'upright': im = upright(im)
         if mode == 'amber': im = amber(im)

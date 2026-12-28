@@ -5,7 +5,7 @@ import finish as Z
 W = Z.W + '/final/Textures/'; T = os.path.expanduser('~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/')
 def one(files, form):
     s = Image.open(T + form + '.png').convert('RGBA'); b = [v / s.width for v in s.getbbox()]
-    p = Image.open(W + files[0]).convert('RGBA'); w = p.width; q = p.getbbox(); k = min(1.04 * (b[3] - b[1]) * w / (q[3] - q[1]), 1.04 * (b[2] - b[0]) * w / (q[2] - q[0]), 1)
+    p = Image.open(W + files[0]).convert('RGBA'); w = p.width; q = p.getbbox(); k = min(1.04 * (b[3] - b[1]) * w / (q[3] - q[1]), 1.04 * (b[2] - b[0]) * w / (q[2] - q[0]))
     cx = (b[0] + b[2]) / 2 * w; foot = b[3] * w
     for f in files:
         i = Image.open(W + f).convert('RGBA'); n = max(1, round(w * k)); j = i.convert('RGBa').resize((n, n), Image.LANCZOS).convert('RGBA'); o = Image.new('RGBA', (w, w))

@@ -11,17 +11,34 @@ for a in sys.argv[4:]:
         p, c = a.split('@'); it.append((lab or 'IN GAME: ' + os.path.basename(p), Image.open((p if p[0] == '/' else T + p) + '.png').convert('RGBA'), float(c)))
     else: print('no', a)
 rows = -(-len(it) // cols); G = (118, 100, 76)
-def bar(px): return max([px * i[2] * i[1].height / max(i[1].size) if i[1].height < i[1].width else px * i[2] * (i[1].height / i[1].width if i[2] < 1.6 and i[1].height > i[1].width else 1) for i in it])
-im = Image.new('RGB', (cols * cell, rows * (cell + 20) + 900), G); d = ImageDraw.Draw(im); y = 0
+width = cols * cell
+y = rows * (cell + 20)
+headings, thumbnails = [], []
+for px, title in ((64, 'AT PLAY SIZE, 64 pixels a square, same order'), (32, 'FAR ZOOM, 32 pixels a square')):
+    headings.append((y, title))
+    y += 24
+    x, row_height = 6, 0
+    for _, sprite, cells in it:
+        w = max(1, int(cells * px))
+        h = max(1, int(cells * px * sprite.height / sprite.width))
+        if x > 6 and x + w > width:
+            x = 6
+            y += row_height + 6
+            row_height = 0
+        thumbnails.append((sprite, (w, h), (x, y)))
+        x += w + 12
+        row_height = max(row_height, h)
+    y += row_height + 8
+width = max([width] + [x + w for _, (w, _), (x, _) in thumbnails])
+im = Image.new('RGB', (width, y), G)
+d = ImageDraw.Draw(im)
 for n, (l, s, c) in enumerate(it):
     x, y = n % cols * cell, n // cols * (cell + 20); d.rectangle((x, y, x + cell, y + 19), fill=(25, 25, 25)); d.text((x + 4, y + 2), l[:int(cell / 8.6)], font=F, fill=(255, 255, 255))
     b = s.crop(s.getbbox()); k = min((cell - 10) / b.width, (cell - 10) / b.height); b = b.resize((int(b.width * k), int(b.height * k)), Image.LANCZOS); im.paste(b, (x + (cell - b.width) // 2, y + 20 + (cell - b.height) // 2), b)
-y = rows * (cell + 20)
-for px, t in ((64, 'AT PLAY SIZE, 64 pixels a square, same order'), (32, 'FAR ZOOM, 32 pixels a square')):
-    d.rectangle((0, y, im.width, y + 19), fill=(25, 25, 25)); d.text((4, y + 2), t, font=F, fill=(255, 230, 120)); y += 24; x = 6; hh = 0
-    for l, s, c in it:
-        w = c * px; h = w * s.height / s.width; b = s.resize((max(1, int(w)), max(1, int(h))), Image.BOX)
-        if x + w > im.width: x = 6; y += hh + 6; hh = 0
-        im.paste(b, (int(x), int(y)), b); x += w + 12; hh = max(hh, h)
-    y += int(hh) + 8
-im.crop((0, 0, im.width, int(y))).save(out)
+for y, title in headings:
+    d.rectangle((0, y, im.width, y + 19), fill=(25, 25, 25))
+    d.text((4, y + 2), title, font=F, fill=(255, 230, 120))
+for sprite, size, position in thumbnails:
+    preview = sprite.resize(size, Image.BOX)
+    im.paste(preview, position, preview)
+im.save(out)

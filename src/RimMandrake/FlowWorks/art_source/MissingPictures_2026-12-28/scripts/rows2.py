@@ -15,7 +15,7 @@ for l in R.LOOKS:
         b = R.Image.new('RGBA', (1536, 1024), (150, 146, 138, 255)); R.put(b, R.load(src(f'IceMelter_{l}')), (30, 40, 880, 944)); R.put(b, R.load(R.M + f'RM_IceMelter_{side}'), (960, 40, 540, 944))
         b.paste((95, 92, 86, 255), (930, 0, 938, 1024)); f = f'{R.W}/boards/IceMelter_{l}_{side}.png'; b.convert('RGB').save(f)
         R.row(f'IceMelter_{l}_{side}', "The attached image is a board. On its LEFT stands a new ice melter bench seen from its front. On its RIGHT stands an old bench of another make that only shows how a bench lies when it is turned. Draw the bench on the LEFT, the same bench in every part, material and colour, "
-              f"turned so that we see {how}. The same dark, cold heating bars and the same blocks of ice lie in the bath. Everything is switched off, dry and still, with no steam and no light. " + R.CAM + 'Draw only one bench.', (192, 448) if side == 'east' else (448, 192), 3.5, 14, f, 'RM_IceMelter')
+              f"turned so that we see {how}. The same dark, cold heating bars and the same blocks of ice lie in the bath. Everything is switched off, dry and still, with no steam and no light. " + R.CAM + 'Draw only one bench.', (192, 448) if side == 'east' else (448, 192), 1.5 if side == 'east' else 3.5, 14, f, 'RM_IceMelter')
 B = " In this style nothing is lashed: every strut, bracket and joint is bolted metal in the maker's own finish, and the arching pipe is one clean pipe with bolted collars."
 what = "a wood-fired still: a round pot boiler on a firebox, a thick pipe that arches from the boiler's top over to a coil, and the coil going down into an open catch keg. The firebox grate is dark and cold, with grey ash behind the bars."
 for l in R.NEW:

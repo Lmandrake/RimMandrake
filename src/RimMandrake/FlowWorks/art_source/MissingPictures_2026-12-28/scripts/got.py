@@ -6,6 +6,8 @@ out,cell,cols=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
 F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
 ids=[os.path.basename(f)[:-5] for f in sorted(glob.glob('/mnt/d/ClaudeWork/rimmandrake/artpipe/done/fwpic_*.json')) if not f.endswith('manifest.json')]
 ids=[i for i in ids if any(k in i for k in sys.argv[4:])]
+if not ids:
+    raise SystemExit('No finished jobs match: ' + ', '.join(sys.argv[4:]))
 L=['Scrapper','Industrial','Modern','Futuristic']
 ids.sort(key=lambda i:(i.rsplit('_',1)[0],L.index(i.rsplit('_',1)[1]) if i.rsplit('_',1)[1] in L else i))
 rows=-(-len(ids)//cols); im=Image.new('RGB',(cols*cell,rows*(cell+18)),(121,104,80)); d=ImageDraw.Draw(im)

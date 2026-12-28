@@ -9,4 +9,6 @@ for r,(n,(k,c)) in enumerate(C.items()):
         for v in 'abc':
             a=np.asarray(Image.open(f'{W}{k}/{k}_{v}.png').convert('RGBA')).astype(float).copy(); a[...,:3]*=np.array(c)/255
             b=Image.fromarray(a.round().astype('uint8'),'RGBA').resize((s,s),Image.BOX); im.paste(b,(x,r*152+(150-s)//2),b); x+=s+6
-im.save(os.path.dirname(os.path.abspath(__file__))+'/judge/D2.png')
+judge = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'judge')
+os.makedirs(judge, exist_ok=True)
+im.save(os.path.join(judge, 'D2.png'))

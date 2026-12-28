@@ -58,7 +58,7 @@ def machine(id, target, form, what, looks, size, ds, prio, over=None, same='Draw
         f = form.get(l) if isinstance(form, dict) else form
         ref = board(f'{id}_{l}', f, l)
         lead = (BOARD + same) if f else (BOARD_F + 'Draw a NEW machine by the same maker, in the same materials, paint and finish. ')
-        row(f'{id}_{l}', lead + f'The machine: {what} The wanted style: {LOOK[l]}. ' + CAM + 'Draw only this one machine.', size, ds, prio, ref, target, over)
+        row(f'{id}_{l}', lead + f'The machine: {what} The wanted style: {LOOK[l]}. ' + CAM + 'Draw only this one machine.', size, ds, prio, ref, target, oversize=over)
 
 NEW = LOOKS[1:]
 # the stills
@@ -92,7 +92,7 @@ machine('IceMelter', 'RM_IceMelter', M + 'RM_IceMelter_south', "an ice melter be
 for g, how in (('Kludged', "It has been made to run again by a poor and clever crew: every hole is covered by a bolted scrap plate, the broken pipe is joined with clamps and wound cloth, the fallen sheet metal is gone, the timber props are lashed tight, the motor turns under a dented cover. Still rusty and worn, but whole."),
                ('Repaired', "It has been refurbished with care: all pipes whole and clean with cream-white and red paint, new bolts, the motor in clean dark grey with a whole cover, a red hand wheel, a straight sound timber and steel bed. Light wear only.")):
     row(f'PumpingStation_{g}', "The attached picture shows a big wrecked pumping station. Draw the SAME machine, with every pipe, wheel, valve, motor and beam in the same place, at the same size and from the same camera, in a later state. " + how +
-        " The object stands alone, whole, centred, on a fully transparent background. Bold chunky shapes. Draw only this one machine.", 768, 3, 12, board(f'PumpingStation_{g}', None, 'Scrapper', [M + 'RM_PumpingStation_Wrecked']*1), f'RM_PumpingStation_{g}', 'the other grades of the same machine ship 768')
+        " The object stands alone, whole, centred, on a fully transparent background. Bold chunky shapes. Draw only this one machine.", 768, 3, 12, board(f'PumpingStation_{g}', None, 'Scrapper', [M + 'RM_PumpingStation_Wrecked']*1), f'RM_PumpingStation_{g}', oversize='the other grades of the same machine ship 768')
 # bank stake, modern (his word: modern is never bright red)
 row('BankStake_Modern', "The attached board shows four posts of one kind in four styles. Draw the third post anew, in a present-day style: a smooth round post of galvanised grey steel with one sky-blue painted band and clamp, a plain square lamp head on top with a grey-blue metal cap and pale cream glass, standing in the same small mound of brown earth. Same height, same width, same place of the lamp as on the board. "
     + CAM + 'Draw only one post.', 256, 0.8, 16, board('BankStake_Modern', None, 'Modern', [f'{R}Rivers/{l}/RM_BankStake' for l in LOOKS]), 'RM_BankStake')
