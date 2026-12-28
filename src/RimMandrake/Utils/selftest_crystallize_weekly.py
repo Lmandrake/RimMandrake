@@ -12,6 +12,7 @@ import shutil
 import sys
 import tempfile
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -67,14 +68,16 @@ def t_a_final_report_is_the_stand_alone_status_line():
     put("2026W43", "# Crystallize 2026-W43\n\nStatus: FINAL\n")
     put("2026W47", "# Crystallize 2026-W47\n\nStatus: FINAL\n")
     put("2026W48", "# Crystallize 2026-W48\n\nStatus: DRAFT (write `Status: FINAL` last)\n")
+    put("2026W49", "Status:\nFINAL\n")
     put("notaweek", "Status: FINAL\n")
     rs = CW.reports(CON)
-    check([r[0] for r in rs] == ["2026W43", "2026W47", "2026W48"], "reports sorted by week, a bad folder name skipped")
-    check([r[2] for r in rs] == [True, True, False], "a DRAFT that quotes the FINAL line is not FINAL")
+    check([r[0] for r in rs] == ["2026W43", "2026W47", "2026W48", "2026W49"], "reports sorted by week, a bad folder name skipped")
+    check([r[2] for r in rs] == [True, True, False, False], "a quoted or split FINAL marker is not FINAL")
     check(CW.newest_final(CON)[0] == "2026W47", "newest FINAL")
     check(CW.newest_final(CON, before="2026W47")[0] == "2026W43", "newest FINAL before a week")
     check(quiet(CW.main, ["report", "2026W47"])[0] == 0, "report 2026W47 holds")
     check(quiet(CW.main, ["report", "2026W48"])[0] == 1, "report 2026W48 (DRAFT) fails")
+    check(quiet(CW.main, ["report", "2026W49"])[0] == 1, "report 2026W49 (split marker) fails")
 
 
 def t_a_week_with_a_final_report_launches_nothing():
@@ -124,6 +127,9 @@ def t_fresh_needs_the_timer_and_a_report_of_this_or_last_week():
     check(quiet(CW.fresh, dec2, ON)[0] == 0, "W49 with W48 FINAL: holds")
     fresh_dir()
     check(quiet(CW.fresh, nov25, ON)[0] == 1, "no report at all: fails")
+    put("2027W01", "Status: FINAL\n")
+    dec28 = DT.datetime(2026, 12, 28, 12)
+    check(quiet(CW.fresh, dec28, ON)[0] == 1, "W53 with only next year's W01 FINAL: fails")
 
 
 def t_an_unreadable_timer_is_could_not_look():
@@ -167,6 +173,18 @@ def t_the_tick_takes_the_other_machines_reports_first():
     check(CW.newest_final(CON, before="2026W52")[0] == "2026W51", "pull: the last pass is the one that ran on the other machine")
     down = CW.pull_reports(CON, runner=lambda *a, **k: type("R", (), {"returncode": 255, "stdout": b"", "stderr": b"no route"})())
     check(down.startswith("could not look") and "no route" in down, "pull: an unreachable machine reads could not look (%s)" % down)
+    def pull_current_week(conductor):
+        put("2026W52", "Status: FINAL\n")
+        return "took 2026W52"
+
+    with patch.object(CW, "pull_reports", side_effect=pull_current_week), \
+            patch.object(CW, "item_state", return_value="proposed"), \
+            patch.object(CW, "run", return_value=(1, "unexpected command")) as runner:
+        rc, o = quiet(CW.tick, True, DT.datetime(2026, 12, 22, 6))
+        rec = json.loads(o.strip().splitlines()[-1])
+        check(rc == 0 and rec["act"] == "none" and not runner.called,
+              "tick: a pulled FINAL report for an open item prevents launch")
+
     real, CW.pull_reports = CW.pull_reports, lambda c: "could not look: no route"
     CW.item_state = lambda iid: "done"
     try:
@@ -209,11 +227,23 @@ def t_the_tick_writes_the_concepts_card_line_once_a_week():
     quiet(CW.tick, True, DT.datetime(2026, 12, 15, 6))
     text = open(log).read() if os.path.exists(log) else ""
     check(text.count("PRE-DESIGN CONCEPTS: card due") == 2, "the next week writes the line again")
+    with patch.object(CW, "run", return_value=(1, "filing refused")) as runner:
+        rc, out = quiet(CW.tick, True, DT.datetime(2026, 12, 22, 6))
+    text = open(log).read()
+    lines_after_refusal = text.count("PRE-DESIGN CONCEPTS: card due")
+    rec = json.loads(out.strip().splitlines()[-1])
+    with open(reading) as f:
+        sweep = json.load(f)
+    check(rc == 1 and runner.call_count == 1 and runner.call_args.args[0][2] == "file",
+          "a refused filing still fails the tick")
+    check(lines_after_refusal == 3 and sweep.get("at", "").startswith("2026-12-22")
+          and rec.get("concepts") == sweep.get("act"),
+          "a refused filing still writes the card line and both readings")
     CW.CONCEPTS_STORE = os.path.join(TMP, "no_such_store")
-    put("2026W52", "# x\nStatus: FINAL\n")
-    rc, out = quiet(CW.tick, True, DT.datetime(2026, 12, 22, 6))
+    put("2026W53", "# x\nStatus: FINAL\n")
+    rc, out = quiet(CW.tick, True, DT.datetime(2026, 12, 28, 6))
     text = open(log).read() if os.path.exists(log) else ""
-    check(rc == 0 and text.count("PRE-DESIGN CONCEPTS: card due") == 2, "an unreadable store writes no line, the tick goes on")
+    check(rc == 0 and text.count("PRE-DESIGN CONCEPTS: card due") == lines_after_refusal, "an unreadable store writes no line, the tick goes on")
     check(json.load(open(reading)).get("act") == "could not look", "an unreadable store's reading says could not look")
 
 

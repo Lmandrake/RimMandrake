@@ -489,6 +489,10 @@ def t_a_listing_is_touched_only_by_a_path_it_gains_or_loses(tmp):
     old_root, P.RM_ROOT = P.RM_ROOT, os.path.join(tmp, "rmroot")
     try:
         DR.keep(os.path.join(P.RM_ROOT, P.DOOR_READS), "t.py", rec, blobs)
+        rrec = os.path.join(tmp, "rrec")
+        with open(rrec, "w", encoding="utf-8") as f:
+            f.write("R a.txt\n")
+        DR.keep(os.path.join(P.RM_ROOT, P.DOOR_READS), "reader.py", rrec, blobs)
         for what, edit, changed, want in (
                 ("an edit of a.txt", lambda: write(r, "a.txt", "y\n"), ["a.txt"], []),
                 ("a new file", lambda: write(r, "new.txt", "n\n"), ["new.txt"], ["t.py"]),
@@ -503,16 +507,14 @@ def t_a_listing_is_touched_only_by_a_path_it_gains_or_loses(tmp):
                 sel = P.narrow_by_reads(r, [{"test": "t.py"}], changed, (base, None), cfg)
             check([c["test"] for c in sel] == want, "%s: the door, %s -> runs %s (%s)"
                   % (name, what, [c["test"] for c in sel], buf.getvalue().strip()[-160:]))
+            if changed == ["b.txt"]:
+                with contextlib.redirect_stdout(buf):
+                    sel = P.narrow_by_reads(r, [{"test": "reader.py"}], changed, (base, None), cfg)
+                check([c["test"] for c in sel] == ["reader.py"],
+                      "%s: the door runs a test that read only the old name of a rename" % name)
             g("reset", "-q", "--hard", base, cwd=r)
     finally:
         P.RM_ROOT = old_root
-    # git diff --name-only names only a rename's new path: a test that read the old one runs on the deleted half
-    rrec = os.path.join(tmp, "rrec")
-    with open(rrec, "w", encoding="utf-8") as f:
-        f.write("R a.txt\n")
-    DR.keep(store, "reader.py", rrec, blobs)
-    ans, why = DR.relation(store, "reader.py", {"b.txt"}, blobs, listed={"a.txt", "b.txt"})
-    check(ans == "touched", "%s: a test that read a.txt, a rename of a.txt to b.txt -> %s (%s)" % (name, ans, why))
     # a git child that this tree's folder starts but `--git-dir`/`--work-tree` or a clone's source aim at another repo
     # lists nothing here (2026-12-04: the publish selftests' fixture doors ran `git --git-dir <fixture> --work-tree
     # <fixture> ls-files -v` from the repo's folder, and their records listed the whole tree: 4 tests, each selected

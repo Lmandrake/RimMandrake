@@ -45,7 +45,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 RIMFLOW = os.path.join(ROOT, "src", "RimMandrake", "rimflow")
 TIMER = "rm-crystallize.timer"
 ITEM_PREFIX = "RIMMANDRAKE_RUN_WEEKLY_CRYSTALLIZE_"
-FINAL_RX = re.compile(r"^Status:\s*FINAL\b", re.M)
+FINAL_RX = re.compile(r"^Status: FINAL\b", re.M)
 TERMINAL = ("done", "dropped", "superseded")
 sys.path.insert(0, HERE)
 import time_budget  # noqa: E402
@@ -223,6 +223,7 @@ def tick(apply, now=None):
     act, why = decide(week, final, state, launched)
     rec = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "week": week, "item": iid, "state": state,
            "act": act, "why": why, "apply": apply, "ok": True, "out": "", "pulled": pulled}
+    rec["concepts"] = concepts_card(conductor, apply, now)
     if act != "none" and apply:
         prev = newest_final(conductor, before=week)
         out = []
@@ -251,7 +252,6 @@ def tick(apply, now=None):
         out.append(fulltext.fit(o, 600, tail=True))
         m = re.search(r"^DETACHED (\S+)", o, re.M)
         rec.update(ok=rc == 0, rc=rc, out="\n".join(out), brief=bpath, unit=m.group(1) if m else None)
-    rec["concepts"] = concepts_card(conductor, apply, now)
     if apply:
         record(rdir, rec)
     print(json.dumps(rec))
@@ -288,11 +288,12 @@ def fresh(now=None, timer=timer_on):
         print("COULD NOT LOOK: " + ttext)
         return 2
     nf = newest_final(conductor)
-    due = monday(week_of(today)) - DT.timedelta(days=7)
-    ok_report = nf is not None and monday(nf[0]) >= due
+    current = monday(week_of(today))
+    due = current - DT.timedelta(days=7)
+    ok_report = nf is not None and due <= monday(nf[0]) <= current
     rtext = ("newest FINAL report %s (%s)" % (nf[0], nf[1]) if nf else "no FINAL report in %s" % conductor)
-    print("%s: %s; %s; needs a FINAL report of %s or later" % ("HOLDS" if on and ok_report else "FAILS", ttext, rtext,
-                                                                week_of(due)))
+    print("%s: %s; %s; needs a FINAL report of %s or %s" % ("HOLDS" if on and ok_report else "FAILS", ttext, rtext,
+                                                                week_of(due), week_of(current)))
     return 0 if on and ok_report else 1
 
 
