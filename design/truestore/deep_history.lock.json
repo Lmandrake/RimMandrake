@@ -81,6 +81,28 @@
    }
   },
   {
+   "statement": "The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out \"early in the Infinite Empire's expansion... to seed the worlds\", and the ship is of that fleet. Later the builders \"slammed an asteroid into this world\": it made the basin of the Scald and raised its mountains, \"as a precursor before their megaprojects began\". Last came manufacturing on the scale of a planet, \"part of the war the Infinite Empire was fighting in this area of space near their end\". [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They were often called \"masters\" and \"makers\", and the modern Empire \"pales in comparison\" with them (2026-12-28). [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt\" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]",
    "sources": {
     "HIST:13-15": {
@@ -222,6 +244,17 @@
    }
   },
   {
+   "statement": "Its coming stopped the builders. The War Mind put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). `biome_the_forge.md` has the place. [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The red slime is not the original. It is \"a mutated descendent of the Assailant\". [CONTAGION:28]",
    "sources": {
     "CONTAGION:28": {
@@ -233,7 +266,7 @@
    }
   },
   {
-   "statement": "No jar, vessel or vault of the original is left: \"there are no jars of the original left here, or the world would be doomed right now.\" The one place that still holds the originals is the War Lab, frozen: \"The War Lab is that jar writ large later in the story, not from here.\" [CONTAGION:28] [WORDS:51] [CANON:1622-1632]",
+   "statement": "No jar, vessel or vault of the original is left: \"there are no jars of the original left here, or the world would be doomed right now.\" The one place that still holds the originals is the War Lab, frozen: \"The War Lab is that jar writ large later in the story, not from here.\" [CONTAGION:28] [WORDS:55] [CANON:1622-1632]",
    "sources": {
     "CONTAGION:28": {
      "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
@@ -241,7 +274,7 @@
       "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\""
      ]
     },
-    "WORDS:51": {
+    "WORDS:55": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "Is anything of the flesh alive? \"The War Lab is that jar writ large later in the story, not from here. There can still be dangers aplenty in the Warscar, but they are not the Assailant enemies, or we would all be doomed. Even the fleshy abberations may be present, but those are pathetic remnants of the old Assailants, just as the Rakatan survivor children who emerge from statis in the ancient dangers are but pale reflections of their ancestors.\""
@@ -373,9 +406,9 @@
    }
   },
   {
-   "statement": "Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]",
+   "statement": "Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:67]",
    "sources": {
-    "WORDS:63": {
+    "WORDS:67": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "- Sunlight on the remnants: \"Kills in about a minute\", also for one that climbs out of an ancient danger elsewhere on the day side."
@@ -384,9 +417,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:503-514]",
+   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:504-515]",
    "sources": {
-    "FOURTH:503-514": {
+    "FOURTH:504-515": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "- **What is measured** is the strength of Direct Sun on the body: the same reading that the Contagion's builder",
@@ -1548,7 +1581,7 @@
    }
   },
   {
-   "statement": "Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, \"Its metal and the emitters\"). [LEGACY:14] [WORDS:82]",
+   "statement": "Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, \"Its metal and the emitters\"). [LEGACY:14] [WORDS:86]",
    "sources": {
     "LEGACY:14": {
      "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
@@ -1556,7 +1589,7 @@
       "| 3 | **Orichalc** (\"smart metal\", \"smartsteel\" in older texts) | The Cathedral's substance, and the metal of their war machines; the Utinni is of similar metal. It assembled and healed itself only inside the field of special emitters; with no emitter it is only metal (owner, 2026-12-25). With it: the magnetic dynamos. | ✅ RULED (nature, name, emitters); the emitters are not designed | `design/truestore/the_ship.md` §Its metal and the emitters; `biomes/the_rust_cathedral.md` §the metal; `RUST_CATHEDRAL_MECHANICS_1` |"
      ]
     },
-    "WORDS:82": {
+    "WORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""

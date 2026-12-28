@@ -22,21 +22,52 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The sandos belongs to the Twilight Sea, not to the Scald (2026-10-05). [HISWORDS:1526]
 - A walker comes up at the deep-water edge of the beach, stays for a while, and leaves unless somebody harasses it (2026-11-01). [HISWORDS:2330]
 - The creatures of the Scald are immune to its burning water (2026-09-25). [HISWORDS:1209]
-The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathedral.md`.
+- The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathedral.md`. [DESIGN:312-313]
 
 - PROPOSED (the design of 2026-11-18): the floor is a pasture where the boil gentles to mere heat: mats coat it, walkers mow it, dung feeds it, silver things dart and sails ride, one economy wholly under water. The beach is the kettle's lid, cyan glow under white steam; every few days the steam lifts and the wrecks in the shallows show. [DESIGN:55-57] [DESIGN:61-63]
+- Its water can never be drunk, by any person, tool or story; only its distilled breath can. [DESIGN:66-68]
+- The Scald stays boiling: nobody drains, cools or tames it. [SHEET:137-140]
+- It is the first stage of the planet's distillery: "fouled heart, clean breath". Its constant boiling sends clean steam up, and the peaks of its border mountains turn that steam into pure water for the land around. [SHEET:71-75]
+- PROPOSED (the same sheet): two faiths hold the shore and read the same water as opposite proofs. For one, the heat is a forge that tempers; for the other, the water is an embrace. [SHEET:155-163]
+- A person who stands unprotected in the steam dies in under two days, by stages that can be read on the body; a roof stops it, and the ship is a roof (his card of 2026-09-25). Deep water burns harder than shallow water. [STEAM:465] [STEAM:486]
+- A parked ship's rooms slowly heat. Its doors never seal, and nothing ever blocks its launch (his card of 2026-10-02). [AGENDA:213]
+- The mountains above it hold the Spire, and the needle can sometimes be seen from the water; see `the_story.md`. [DESIGN:316-318]
 - "The scald is a crater ocean": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]
+- "The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began" (2026-12-28). [HISWORDS:4093]
+
+## What lives here
+
+- The Mighty Vu'uul is a domed giant like a sea urchin, very alien, that walks slowly on a hundred short thick legs and lives off extremes of heat. It never attacks anybody. [DIVE:377-382] [DESIGN:132-136]
+- The herd makes the pigment: as the walkers pass over the floor they leave the bacterial mats from which deepfire comes, and Ullium, the glowing swirl, feeds on what they shed. [DIVE:378-380]
+- A crew gathers behind a grazing herd. A walker that moves tramples whoever is too close, and the player is warned first (his card of 2026-10-09). [DESIGN:166-168]
+- The Askirath are "big leggy things like brittlestars gone wild. They think they're defending the Walker." They leave a person alone who leaves the ring round the herd. [DIVE:383-384] [DESIGN:268-270]
+- The Feen live in the chimney fields: wide fields of cloudy boiling water, rich in life and ore, and hot enough to threaten even a protected crew. [DIVE:383] [DIVE:388-389]
+- The saal, a clear bell with a sail, rides the lines of bubbles. It harms nobody, and all the sails of the map gather over a vent before that vent discharges. The creature and the catch have the one name, saal (2026-10-02). [DESIGN:144-145] [DESIGN:161-165] [AGENDA:216]
+- The small life, each also a catch: the eesh, a mirror-skinned sliver that swims in the boiling column as one cloud; the doss, a hunch-backed shrimp, pink from birth; the shulla, a white-hot dart; the muddal, the walkers' small cousin; the thuum, an eel in the colours of the mats; the karrash, a crab that "looks like a piece of the vent walked off"; the ekkel, a tumbling knot of silver threads; and the bladderboil, a golden gas sac that swells as a vent roars. [AGENDA:42-50]
+- Every plant here lives by a different trick against the boil. Crowncarpet, the rainbow mat, is the pasture. Simmerlace is a lace of living mirrors, and its shed knots become ekkel. Kettlewick boils itself and sweats one clean drop. The vekkfan is a coral fan as tall as a man that pumps its own cooler water. The thurlsponge hoards metal. [FLORA:71-136] [FLORA:223-227]
+- Glasskelle builds clear glass spires round the vents. Pulsebeads bloom for minutes between two pulses of a geyser. Foamgorse wears a sleeve of its own bubbles, where young saal hide. The seepcandle's wax skin always melts and always grows. Threshreed, a copper reed, stands only on the moving line where simmer becomes boil, so it shows a crew that line. [FLORA:138-221]
+- Nothing here hunts people. The guardians defend the herd and the swarms defend the chimneys. [DESIGN:302-306]
 
 ## What a crew takes away
 
 - The signature is the herd. [VISIT:45]
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]
 - PROPOSED (the design): steel from the thurlsponge; wrecks cooked clean; a catch that comes up cooked; and small keepsakes (kettlewick collars, glass spires, karrash shell, ekkel knots). [DESIGN:341-346]
+- Ore lies on the floor as nodules that a crew simply gathers: gold, silver, uranium, and chimney iron, which smelts to steel and to nothing else (2026-09-25). [DIVE:390-394] [DIVE:414]
+- Mother-of-Scaldpearl grows along the chimneys and is worth a great deal, for sale, beauty and jewellery. Crystals of magnetite and uraninite, seep salt and pyrinth lie there too. [DIVE:391-394] [DIVE:423]
+- The thurlsponge yields real steel (his card of 2026-09-26). It grows thick on wrecks, so a thick coat shows a crew where metal lies. [FLORA:348-349] [FLORA:122-136]
+- The Rakatan wreck lies in one place of this sea only, unknown until the first visit, and then it is a named landmark. It holds a great turret that can be fitted to the ship, batteries, a weakened shield emitter and a sealed archive. [DIVE:396-399] [DIVE:419-421]
+- Other wreckage lies scattered on every Scald floor, and nameless ancient machines lie there and never wake as enemies. Machines with the Rakata's mark lie only near the wreck. [DIVE:399-402] [DIVE:415-418]
+- The Return Gallery is a ruin on the floor: old capped pipe ends of the Rust Cathedral's cooling. One of the five that still run "still pulls warm water home". [DESIGN:276-278] [AGENDA:214]
+- A scald wrap, the hooded cloak against the steam, is stiffened with walker plate. OPEN: how a crew comes by the plate, now that nobody hunts the walkers by diving. [DESIGN:347-348]
+- PROPOSED (the design): two seats of the Deepwater Compact stand on the shore, and two of the Wildsteam in the jungle groves beside it. What either sells is OPEN. [DESIGN:235-238] [DESIGN:307-311]
 
 ## What he switched off, and what stays
 
 - Off since 2026-12-22: the Margin Bath rite (people can still bathe). [OFF:93]
 - Stays: steam devils; the condenser and distilled water; thurlsponge over wrecks. [OFF:96]
+- Never here, by his cards: gem clusters, gas seeps, brine pools (they belong to the Grey Sea), any cold plant, a navigation core in the wreck. [DIVE:376] [DIVE:391-394] [DIVE:420-421] [FLORA:350-351]
+- The mee and the faa left the Scald: "Put them in the twilight sea instead." (2026-10-02) [AGENDA:217]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -61,3 +92,8 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 | ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
 | SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| SHEET | `old-designs:design/Jawa/worldbuilding/biomes/the_scald.md` |
+| AGENDA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` |
+| FLORA | `old-designs:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md` |
+| DIVE | `old-designs:design/RimMandrake/sea_dive_maps_spec.md` |
+| STEAM | `design/RimMandrake/scald_steam_and_hazards_spec.md` |

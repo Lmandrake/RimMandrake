@@ -331,10 +331,10 @@
    }
   },
   {
-   "statement": "The anvil of the Forge is another thing: a name for the workbench of the war-sun god (`biome_the_forge.md`). [FORGE:53-54]",
+   "statement": "The anvil of the Forge is another thing: a belief of the Jawa about their war-sun god. No anvil stands there (`biome_the_forge.md`). [FORGE:53-54]",
    "sources": {
     "FORGE:53-54": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "For this crew there are two more things. The sheet says whose mountain it is to them: *\"the Jawa sacred geography",
       "sees Sh'kaar's forge — the war-sun's anvil.\"* They are parking a stolen ship on their own god's workbench. And the"
@@ -442,6 +442,18 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"typed:fa3376d3:816\", \"at\": \"2026-11-30T15:11:37.986Z\", \"kind\": \"typed\", \"words\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference and let's make sure it's up to modern snuff.\", \"subjects\": [\"fire_smoke_and_ash\", \"weather_and_moving_sand\", \"the_world\", \"the_ship\"], \"about\": \"fire made vicious by wind, and the planet's winds and storm-wall\", \"passages\": {\"fire_smoke_and_ash\": [\"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction.\"], \"weather_and_moving_sand\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"], \"the_world\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim.\"], \"the_ship\": [\"The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Of the storm front that stands at the terminator he said: \"the turbulence is real\". The aurora over the night side is \"maximized in brightness and color\" (2026-09-02). [HISWORDS:615-616]",
+   "sources": {
+    "HISWORDS:615-616": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:344.1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Beautiful, and use the Aurora graphic effect but maximized in brightness and color. It should be awesome!\", \"subjects\": [\"weather_and_moving_sand\", \"art_and_look\"], \"about\": \"The nightside aurora at greatest brightness and colour\", \"context\": \"The aurora over the night side.\"}",
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:345.1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like this! … the turbulence is real\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"The standing storm front stays; its turbulence is real\", \"context\": \"The standing storm front at the terminator.\"}"
      ]
     }
    }
@@ -588,6 +600,45 @@
       "grow freakishly fast when a crew spills water on them or irrigates them in",
       "sufficient light. At the terminator, weak light can hold growth back even with",
       "water. Nightside biochemistry is different and nothing grows fast there."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent's sheet for the shores of the terminator): a white salt pan by a sea that slowly dies, with its old shorelines as terraces and old saltworks stranded far inland; tall dark blades of plant, each alone, with shadows that never move; and thin fog that condenses a cupful of drink at a time. [SHORES:47-62] [SHORES:173-180]",
+   "sources": {
+    "SHORES:47-62": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/terminator_sea.md",
+     "text": [
+      "A white salt pan under a permanent horizontal wind, with a dying sea on one side and",
+      "a single black sail standing on it, throwing a shadow that runs to the horizon.",
+      "",
+      "The star sits on the rim of the world and does not move, so the light comes in flat",
+      "and reddish from one bearing forever. Anything that stands up out of the ground casts",
+      "a shadow a kilometre long — and there is so little standing up that you can count the",
+      "shadows. One blade of dark tissue here. Nothing for twenty minutes' walk. Another",
+      "one. Each is enormous, each is alone, and the ground between them is salt crust that",
+      "crunches and shows your footprints for years.",
+      "",
+      "The wind never stops, and its average never changes direction. It comes off the nightside, cold",
+      "and dry, crosses the water, and goes on dayward, and it takes a little more of the",
+      "sea with it every year. You can see where the sea used to be: **terraces**, ring after",
+      "ring of stranded shoreline stepping down toward water that has retreated from all of",
+      "them. Salt works built on a beach sit two hours' walk inland now, with nothing between",
+      "them and the water but their own older selves."
+     ]
+    },
+    "SHORES:173-180": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/terminator_sea.md",
+     "text": [
+      "- **Fog is the only drink on Ash'karr, and there is not much of it.** Cold night air",
+      "  over warmer water makes thin advection fog on the nightward shore — real, but",
+      "  intermittent and shallow, and nowhere near enough to grow anything on. What it is",
+      "  enough for is **condensation on a surface**: the blades run it down grooved faces",
+      "  to their roots, animals lick it off them, and people string nets. ⇒ 🔑 The seas are",
+      "  not drinkable and never will be; **fog condensate is what there is to drink**,",
+      "  and it arrives a cupful at a time. That is exactly why canon puts 33",
+      "  Homestead Defense League sites on this margin — *stores water, has no source.*"
      ]
     }
    }
@@ -853,7 +904,7 @@
    "statement": "The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: \"I would prefer not to have yet another biome but just inject such things with inhabited as needed.\" He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]",
    "sources": {
     "FALL:12-16": {
-     "file": "design/Jawa/worldbuilding/biomes/fall_line.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/fall_line.md",
      "text": [
       "🔴 **NOT A NEW BIOME** (owner, 2026-09-05: *\"I would prefer not to have yet another",
       "biome but just inject such things with inhabited as needed.\"*). The Fall Line is a",
@@ -863,10 +914,55 @@
      ]
     },
     "FALLLABEL:3-4": {
-     "file": "design/Jawa/worldbuilding/fall_line_major_region_label.md",
+     "file": "old-designs:design/Jawa/worldbuilding/fall_line_major_region_label.md",
      "text": [
       "Owner directive, 2026-09-20, verbatim: *\"Definite put fall line as a major world",
       "region with beautiful clear label on worldmap.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wrecks still fall on the Fall Line, so its salvage is the one wealth of the planet that renews itself. [FALL:96-98]",
+   "sources": {
+    "FALL:96-98": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/fall_line.md",
+     "text": [
+      "- The wreckage is **fresh and renewable**. Salvage taken is replaced. This is the one",
+      "  non-depleting resource on the planet.",
+      "- **It is still falling.** Debris strike is an ambient hazard, not a scripted event."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The creatures of the Fall Line are not animals of a biome. They arrive with wreckage and events: \"there are simply events and subregions where you can meet them\" (2026-09-20). [FALL:189-193]",
+   "sources": {
+    "FALL:189-193": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/fall_line.md",
+     "text": [
+      "Verbatim: *\"These falling injections should not be listed as 'sometimes appears'",
+      "in the deep desert but rather arrive with injected content from inhabited from",
+      "wreckage or, alternatively, if we pursue the generator option to produce the",
+      "same. They are not part of 'the biome' there are simply events and subregions",
+      "where you can meet them.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its ferals are \"Droids and normally sentient races gone feral by hideous survival after crashing\" (2026-09-05). They have no faction, are very wily, and flee rather than attack. A captured person becomes a slave whose mind stays damaged; a captured droid is restored by a memory wipe, which angers no neutral droid. [FALL:157-163]",
+   "sources": {
+    "FALL:157-163": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/fall_line.md",
+     "text": [
+      "> *\"Not just droids. Droids and normally sentient races gone feral by hideous",
+      "> survival after crashing. Can be captured and turned into slaves (races) or",
+      "> memwiped (droids) to restore. But they should be very wily and prone to flee",
+      "> rather than attack. No faction affiliation. Wiping them does not incur neutral",
+      "> droid hatred. Races have permanent mental problems that remain as a slave that",
+      "> make them much less valuable. Possible in v2 there could be a mental treatment to",
+      "> heal their broken mind from the more advanced settlements (helix and deep water).\"*"
      ]
     }
    }
@@ -1045,6 +1141,30 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CONDITION_GATED_RITUALS_MOD_1\",\"text\":\"Rituals card 09:22 PDT: mod is RimUtinni tier (mandrake.rut.*), darkness only, no eclipse; discoverable dark rite found in the Abyss deep dark (candidate Dark Vigil, owner to confirm). Clicks: anywhere dark, slot-free variants plus new rites, break = fail + Sh'kaar. Concept doc 6 and item updated.\",\"ownerSaid\":\"There are no eclipses on this planet. This mod is going to be specific to the utinni scenario. Just make a discoverable rite here in the deep dark that they can perform later. That’s the discoverable tech, or one of them anyway.\",\"ts\":\"2026-10-01T17:06:49Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three more kinds of violent weather, with his yes of 2026-09-02, not in the game yet: storms of glass sand; seasons of static, which add battery power and make droids eccentric faster; and spore blooms, which poison wild animals and so give much free meat, and from which shelter indoors helps a lot. [HISWORDS:620-622]",
+   "sources": {
+    "HISWORDS:620-622": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:18.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Love this! Violent weather for the win.\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"he loves the violent weather\", \"context\": \"He was speaking of the glass-sand storms.\"}",
+      "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:29.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"...this should add battery power while doing all the other things you said. Accelerates the rate at which droids become... eccentric.\", \"subjects\": [\"weather_and_moving_sand\", \"droids\"], \"about\": \"it adds battery power and makes droids eccentric faster\", \"context\": \"He was speaking of the seasons of static in the weather.\"}",
+      "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:43.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes! Awesome. Also poisons wildlife providing a lot of free meat. Hiding indoors helps a lot.\", \"subjects\": [\"weather_and_moving_sand\", \"creatures\"], \"about\": \"it poisons wildlife for free meat; hiding indoors helps\", \"context\": \"He was speaking of the spore blooms in the weather.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:1974]",
+   "sources": {
+    "HISWORDS:1974": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/weather_sensing_descope_2026-10-19.md:5.w1\", \"at\": \"2026-10-19T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would like to defer the concept of weather sensing technology, planetary map observation of weather systems, and that entire line of inquiry, technology, and development. Downscope this. Please assess what we already have in the game and give me question cards on what to descope at this time.\", \"subjects\": [\"weather_and_moving_sand\", \"technology_and_arms\"], \"about\": \"weather sensing technology and weather on the planet map are deferred\", \"replaced_by\": [{\"id\": \"ledger:OWNER:1792411973071001651:byCard\", \"part\": \"that weather sensing only waits; the instrument mast is deleted and the higher tiers are cut for good\"}]}"
      ]
     }
    }

@@ -194,15 +194,19 @@
    }
   },
   {
-   "statement": "OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were \"The SHIP was terraforming\". His words of 2026-12-24 are \"factory ship\" (8:06 PM) and \"ancient colonizer ships\" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]",
+   "statement": "Its first life: it is older than the asteroid that made the Scald and older than the great factories. It was \"part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds\" (2026-12-28). `deep_history.md` has the order of the works. [HISWORDS:4093]",
    "sources": {
-    "TERRA:37-38": {
-     "file": "infrastructure/state/items/closed/TERRAMANUFACTURE_CANON_1.md",
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "Owner, verbatim: **\"The SHIP was terraforming. The RACE was evolving the planet",
-      "towards terramanufacturing. This is consistent.\"** So `divine_satiation_engine.md`"
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
-    },
+    }
+   }
+  },
+  {
+   "statement": "He also called it a \"factory ship\" and one of the \"ancient colonizer ships\" (2026-12-24). No words of his say that this ship made this world, so no page and no build says it. [OWNER:13403] [SAID:1636]",
+   "sources": {
     "OWNER:13403": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
@@ -597,7 +601,7 @@
    }
   },
   {
-   "statement": "Refurbishment needs Ancient Components, \"a truly scarce and valuable resource\", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:82]",
+   "statement": "Refurbishment needs Ancient Components, \"a truly scarce and valuable resource\", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:86]",
    "sources": {
     "OWNER:10283": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -605,7 +609,7 @@
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST\",\"text\":\"His words of 2026-09-15 on Wrecked Machines, copied from infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md, where the seat of that day kept them word for word; the ledger of that date holds no event with them; recorded now so the WreckedMachines design can cite them.\",\"role_unit\":\"rm-role-designer-1795748853\",\"ownerSaid\":\"introduce the concept that refurbishment requires Ancient Components, a truly scarce and valuable resource as well as the tech to do so (from the ship). At first manual refurbishing is all that's possible, but eventually the ship's auto-repair systems will turn back on that slowly repair ship structure and refurbish ever-larger machines onboard automatically.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-27T03:17:56Z\",\"tsn\":1795749476635482102}"
      ]
     },
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -917,9 +921,9 @@
    }
   },
   {
-   "statement": "\"The Utinni ship is made of similar metal\" to the builders' dead war machines on the Warscar. The metal is orichalc, the ancient bronze-gold metal of the Rakata; severely corroded, it is \"Ancient Orichalc\". [WARWORDS:82] [SAID:1467] [SAID:1927]",
+   "statement": "\"The Utinni ship is made of similar metal\" to the builders' dead war machines on the Warscar. The metal is orichalc, the ancient bronze-gold metal of the Rakata; severely corroded, it is \"Ancient Orichalc\". [WARWORDS:86] [SAID:1467] [SAID:1927]",
    "sources": {
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -940,9 +944,9 @@
    }
   },
   {
-   "statement": "The metal acts and heals only inside the field of special emitters: \"I had intended the metal to require special field emitters that caused its smart behavior and healing\". With no emitter, nothing made of it mends. [WARWORDS:82]",
+   "statement": "The metal acts and heals only inside the field of special emitters: \"I had intended the metal to require special field emitters that caused its smart behavior and healing\". With no emitter, nothing made of it mends. [WARWORDS:86]",
    "sources": {
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
@@ -994,9 +998,9 @@
    }
   },
   {
-   "statement": "The emitters are \"part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time\". [WARWORDS:82]",
+   "statement": "The emitters are \"part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time\". [WARWORDS:86]",
    "sources": {
-    "WARWORDS:82": {
+    "WARWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""

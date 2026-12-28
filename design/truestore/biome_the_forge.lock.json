@@ -13,7 +13,7 @@
    "statement": "The user's line for it: \"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence.\" [DESIGN:37-38]",
    "sources": {
     "DESIGN:37-38": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "> *\"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your",
       "> presence.\"*"
@@ -39,6 +39,72 @@
      "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
      "text": [
       "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The builders were stopped \"simply, by the coming of the Assailant bioweapon\". The War Mind in the Spire put the factory in standby, because all effort went to the fight, \"and there it remains\" (2026-12-28). `deep_history.md` has the war. [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lava pools are part of how it works: they were \"great reservoirs of materials ready for processing\", in the way of Star Wars: \"VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal\" (2026-12-28). [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational\" (2026-12-28). [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates\" (2026-12-28). [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The burning gas is tibanna. The machines make it into tanks, and it leaks to the surface in a few places. Some of the floaters depend on it for their life cycle (2026-12-28). [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Tibanna is \"mostly a world oddity\": it is not a place to refuel and not ammunition. A crew can suck it aboard into tanks and sell it \"for certain... profit!\" (2026-12-28). `trade_fuel_and_water.md` has the trade. [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
     }
    }
@@ -152,7 +218,7 @@
    }
   },
   {
-   "statement": "One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, \"with no word said\" (2026-12-23). His card called the shapes casting patterns in a foundry of the gods; his words of 2026-12-28 take the foundry away, and the hint stays. [HISWORDS:3672] [FANSWERS:28]",
+   "statement": "One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, \"with no word said\" (2026-12-23). [HISWORDS:3672] [FANSWERS:28]",
    "sources": {
     "HISWORDS:3672": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -196,7 +262,7 @@
    "statement": "Its steam geysers are the densest on the planet, and no green gas vent stands here. `geysers_and_vents.md` has the rule. [DESIGN:227-229] [OWNER:11034]",
    "sources": {
     "DESIGN:227-229": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "**Power is the thing this mountain gives free.** When he struck the vent machines on 2026-09-29 he kept the plain",
       "version: *\"lets just keep vent-based power as an option (already present in game).\"* The game's own geothermal",
@@ -249,10 +315,44 @@
    "statement": "Zersium, the ore that turns steel into durasteel, is a rare ore with one home biome, and that home is the Forge. [DESIGN:289-290]",
    "sources": {
     "DESIGN:289-290": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "  durasteel on the ship's alloy forge. By his cards of 2026-10-09 it is a rare local ore with one home biome, and",
       "  that biome is this one: *\"I like the forge makes that mineral.\"* It is built in the campaign tier. A live read"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the rain wakes the life of the ground. Flash plants open and grow in it. The dhokkur, a plated giant that looks like an outcrop, unfolds and drinks it. Julmox, a grazing herd, sit sealed through the dry time, and knuckle-sized dhuvvox uncurl from the ash. [DESIGN:117-123]",
+   "sources": {
+    "DESIGN:117-123": {
+     "file": "old-designs:design/concepts/TheForge/design.md",
+     "text": [
+      "   seconds between fall and flash\"*: the flash plants open and grow at a rate they never otherwise reach.",
+      "4. **The mountain wakes.** *\"Half the outcrops on the skirts are stone. The other half are waiting for rain.\"* An",
+      "   outcrop that has been in view since landing unfolds and stands up. It is a dhokkur, a plated giant that drinks",
+      "   the rain and sleeps as stone the rest of the time. *\"It is not angry. It has never needed to be.\"* Julmox,",
+      "   *\"a row of dull kettles on the skirts\"* until now, fan out to crop the wet growth: *\"Pasture is wherever it last",
+      "   rained.\"* Knuckle-sized dhuvvox uncurl from nodules in the ash that anyone would take for slag. *\"The old hands",
+      "   tell time by them. When the dhuvvox run, you reap; when they still, you are already late for shelter.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): bulloos, small and great, float in the columns of vapour and feed on them, and the jossur rides the updrafts above and hunts. A slug eats metal, and the ummisk, a colony of tubes, lives at the lip of the lava on a cushion of its own steam. [DESIGN:102-108]",
+   "sources": {
+    "DESIGN:102-108": {
+     "file": "old-designs:design/concepts/TheForge/design.md",
+     "text": [
+      "- **The herds.** Bulloos, small and great, float in the vapor columns and feed on the vapor itself. Fleet fliers",
+      "  dart in to eat and out again. A jossur rides the updrafts above them and hunts: *\"The columns are pasture, and",
+      "  every pasture gets its wolf.\"*",
+      "- **On the ground,** few and tough: the dhoggur, a placid ash-forager, in his words of 2026-10-16 *\"a bizarre",
+      "  creature that constantly snuffles and digs at the ashy minerals freshly deposited by volcanic sputter. Very tough",
+      "  heat resistant hide\"*; a slug that eats metal; and along the lava's lip, the ummisk, a colony of tubes riding a",
+      "  cushion of its own steam."
      ]
     }
    }
@@ -272,7 +372,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28]",
    "sources": {
     "DESIGN:30-33": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "One mountain. Red seams and open lava below, ash skirts around, tall dark towers above, and over all of it, floating",
       "in the columns of vapor, herds. *\"The mountain rains on itself in scalding bursts.\"* On a world where every joule",
@@ -281,7 +381,7 @@
      ]
     },
     "DESIGN:41-43": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "learn.** The whole place turns on one cycle, built and measured in source: two or three days of still heat; a hiss;",
       "gas that burns off every exposed plant; hours of boiling rain; and then the lava itself crusts over, gardens of",
@@ -289,7 +389,7 @@
      ]
     },
     "DESIGN:53-54": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "For this crew there are two more things. The sheet says whose mountain it is to them: *\"the Jawa sacred geography",
       "sees Sh'kaar's forge — the war-sun's anvil.\"* They are parking a stolen ship on their own god's workbench. And the"
@@ -321,16 +421,20 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:117-122]",
+   "statement": "PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; tibanna, the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:117-120] [NEWDEEP:122]",
    "sources": {
-    "NEWDEEP:117-122": {
+    "NEWDEEP:117-120": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
      "text": [
       "| **Floatstone** (yours) | pale clumps on the crust of every live pan, in the days of the gardens | cut it and carry it off before the melt (as built) | light walls, the door, the hull (as built) |",
       "| **Zersium** (https://starwars.fandom.com/wiki/Zersium: an ore \"essential in the production of durasteel\") | blue beads in the white scale of drains and basin, on every map | chip it while the drain is dry | durasteel, as the campaign has it today. You ruled the Forge its home |",
       "| **Doonium** (https://starwars.fandom.com/wiki/Doonium: a heavy metal for warship hulls, among the hardest, dear because the Empire wants it; https://starwars.fandom.com/wiki/Meleenium: laid down by hot vents) | blue-grey sinkers in the crust at **the fall**, where the melt enters a pan; most in a great pan | dig them out in the days of the crust. The fall melts first: the richest place has the least time | the strongest plate that a crew can make, for hull and guns; no emitter mends it. It sells high, to the wrong people |",
-      "| **Cortosis** (https://starwars.fandom.com/wiki/Cortosis: soaks up blaster fire and the heat of a blast; \"porous and brittle\" in its natural state) | a brown crust round each live burner, on the gloss | pick it between two gas washes; a blast or a rough hand leaves dust | woven into armour: sheds bolts, fire and the heat of this mountain; breaks under a club |",
-      "| **The gas** (question 2: is it tibanna? https://starwars.fandom.com/wiki/Tibanna: fuel, and the charge of every blaster) | it is the burning gas of the clock | cap one burner with a built collector. That burner burns no more: a lane of gloss becomes safe ground | fuel and blaster gas |",
+      "| **Cortosis** (https://starwars.fandom.com/wiki/Cortosis: soaks up blaster fire and the heat of a blast; \"porous and brittle\" in its natural state) | a brown crust round each live burner, on the gloss | pick it between two gas washes; a blast or a rough hand leaves dust | woven into armour: sheds bolts, fire and the heat of this mountain; breaks under a club |"
+     ]
+    },
+    "NEWDEEP:122": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+     "text": [
       "| **Orichalc**, one of the most prized (yours) | **bright**: a plate growing in a loom, inside the ring of an emitter that still runs. **Ancient**: every fallen arm | take the plate, and another grows in some weeks. Or take the Power Cube: the richer prize, once, and that loom is dead for ever | bright plate is hull of the makers that needs no restoring. To make it morph on command needs an emitter that obeys: none here does, and the ship's own are `../ShipRestoration/EMITTERS.md`. Fallen arms: scrap by the hold-full |"
      ]
     }
@@ -340,7 +444,7 @@
    "statement": "PROPOSED (the design): dhokkur hide, which shields from heat; tame julmox; firevine wood; and salvage from the broken works. [DESIGN:284-287]",
    "sources": {
     "DESIGN:284-287": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "- **Dhokkur hide,** from the one giant, if the crew dares: heat-shielding.",
       "- **Julmox,** tame, as a herd that knows how to sit out a rain.",
@@ -385,7 +489,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-28, which replaces the casting floor of 2026-12-23): the Forge is a machine that was making itself, and it was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:21-25] [NEWDEEP:80-85]",
+   "statement": "PROPOSED (the deep pass of 2026-12-28): the machine was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:21-25] [NEWDEEP:80-85]",
    "sources": {
     "NEWDEEP:21-25": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
@@ -508,6 +612,23 @@
    }
   },
   {
+   "statement": "OPEN: what the \"internal security capabilities\" of his words of 2026-12-28 are, and whether any of them works inside the tower, which has no guards. [HISWORDS:4093] [OWNER:13386]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+     ]
+    },
+    "OWNER:13386": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Helix are on the Forge, outside the tower: \"already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) [LAB:95] [HISWORDS:4041]",
    "sources": {
     "LAB:95": {
@@ -583,7 +704,7 @@
    }
   },
   {
-   "statement": "The part won from the tower is that magnetic spire. Older cards called it a magnetic engine. It has three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389] [FANSWERS:30]",
+   "statement": "The part won from the tower is that magnetic spire. It has three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389] [FANSWERS:30]",
    "sources": {
     "OWNER:13389": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -690,6 +811,17 @@
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2026-12-24T06:28:16Z\", \"eid\": \"S20261224T062816Z-1483\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T062816Z-1483\", \"session\": \"9844f1fe-1a24-4450-a86c-2f92573aa7be\", \"source\": \"typed\", \"words\": \"The part should be distinctly odd for a ship. Something important for a planetary scale factory. Something oversized in the extreme and yet interesting. Like something that produces a massive magnetic field or huge amounts of heat to enable magma processing or something or that nature. The adaptation to the ship would need to be creative and unusual and a real modification of the ship. And it would come with strong religious implications to each of the Nine.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The same part is \"TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time.\" It is won because \"It's just the only functional thing sitting around right now\" (2026-12-28). [HISWORDS:4093]",
+   "sources": {
+    "HISWORDS:4093": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
     }
    }

@@ -238,7 +238,7 @@
    "statement": "A still older rule, of 2026-08-15, put helixien on volcanic and deep-desert ground. It is dead. [FORGE:440]",
    "sources": {
     "FORGE:440": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "> **REPLACED 2026-12-01** (OR-08, “Junker sites only”). His 2026-08-15 fuel list said *\"helixien gas (volcanic/deep-desert tiles)\"*."
      ]
@@ -288,7 +288,7 @@
    "statement": "The Forge has the densest geysers on the planet, and power from one is an option there as in the ordinary game. [FORGE:227-229] [FSHEET:111-112]",
    "sources": {
     "FORGE:227-229": {
-     "file": "design/concepts/TheForge/design.md",
+     "file": "old-designs:design/concepts/TheForge/design.md",
      "text": [
       "**Power is the thing this mountain gives free.** When he struck the vent machines on 2026-09-29 he kept the plain",
       "version: *\"lets just keep vent-based power as an option (already present in game).\"* The game's own geothermal",
@@ -296,7 +296,7 @@
      ]
     },
     "FSHEET:111-112": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md",
      "text": [
       "- The geysers are densest here and thin with distance (the vapor law's",
       "  epicenter)."
@@ -378,7 +378,7 @@
      ]
     },
     "CSHEET:192-193": {
-     "file": "/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md",
      "text": [
       "- ⛔ **No volcanism, lava, magma, steam or geysers.** The vents are CHEMICAL — no",
       "  heat source of any kind, nothing seismic (R13)."

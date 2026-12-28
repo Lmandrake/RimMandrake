@@ -18,6 +18,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/05_the_clan.md"
    ]
+  },
+  {
+   "at": "2026-12-28T22:49:45Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Peoples/CREW.md"
+   ]
   }
  ],
  "statements": [
@@ -132,7 +138,7 @@
    }
   },
   {
-   "statement": "The rule is built, in the campaign's Doctrine mod. A prisoner who is no Jawa cannot be recruited. A person whom a quest hands over, or who is bought, comes as a slave. A stranger who wants to stay is taken as a slave or sent on. A freed slave walks away. The man in black is a Jawa. The switch is \"Only Jawas are crew\" in Mod Settings, and it ships on. (built 2026-12-28) [GATE:14-16] [CREW:22-34]",
+   "statement": "The rule is built, in the campaign's Doctrine mod. A prisoner who is no Jawa cannot be recruited. A person whom a quest hands over, or who is bought, comes as a slave. A stranger who wants to stay is taken as a slave or sent on. A freed slave walks away. The man in black is a Jawa. The switch is \"Only Jawas are crew\" in Mod Settings, and it ships on. (built 2026-12-28) [GATE:14-16] [CREW:22-35]",
    "sources": {
     "GATE:14-16": {
      "file": "src/RimUtinni/Doctrine/Source/DoctrineCore/CrewGatePatches.cs",
@@ -142,7 +148,7 @@
       "    /// base game's words true: no \"recruit\" for a prisoner, no letter that says \"joins\" about a slave."
      ]
     },
-    "CREW:22-34": {
+    "CREW:22-35": {
      "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
      "text": [
       "**What the player meets `[agent]`:**",
@@ -157,15 +163,16 @@
       "**For the builder.** One gate, at the place where a person becomes a free member of the player's faction, and not",
       "one patch for each event. The base game already sends a freed slave away unless the slave's home is the player's",
       "faction `[read in the 1.7 source: GenGuest.SlaveRelease]`. The gate is a switch in the campaign's settings, default on.",
-      "What a child born aboard to a slave of another people becomes is not decided here."
+      "A child born aboard to a slave of another people is also a slave, never crew, and the clan means to sell on soon",
+      "(his words of Dec 28, 2026, in `ANSWERS.md`)."
      ]
     }
    }
   },
   {
-   "statement": "PROPOSED (not built: the Tribes who come for a held Tusken, and the ordeal): HanSolo `concepts/Peoples/CREW.md`. [CREW:36-81]",
+   "statement": "PROPOSED (not built: the Tribes who come for a held Tusken, and the ordeal): HanSolo `concepts/Peoples/CREW.md`. [CREW:37-82]",
    "sources": {
-    "CREW:36-81": {
+    "CREW:37-82": {
      "file": "/home/mandrake/hansolo/concepts/Peoples/CREW.md",
      "text": [
       "## 2. A Tusken held as a slave",

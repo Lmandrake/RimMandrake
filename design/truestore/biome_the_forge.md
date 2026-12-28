@@ -7,6 +7,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The user's line for it: "Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence." [DESIGN:37-38]
 - What it is (his card of 2026-12-28, which beats every older line): "This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around". [FANSWERS:28]
 - No giant forged anything here, and no smithy stands here. The giant tools that lie about are "vast machines and manipulators the size of buildings and hills" (2026-12-28). [FANSWERS:28]
+- The builders were stopped "simply, by the coming of the Assailant bioweapon". The War Mind in the Spire put the factory in standby, because all effort went to the fight, "and there it remains" (2026-12-28). `deep_history.md` has the war. [HISWORDS:4093]
+- The lava pools are part of how it works: they were "great reservoirs of materials ready for processing", in the way of Star Wars: "VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal" (2026-12-28). [HISWORDS:4093]
+- "The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational" (2026-12-28). [HISWORDS:4093]
+- "Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates" (2026-12-28). [HISWORDS:4093]
+- The burning gas is tibanna. The machines make it into tanks, and it leaks to the surface in a few places. Some of the floaters depend on it for their life cycle (2026-12-28). [HISWORDS:4093]
+- Tibanna is "mostly a world oddity": it is not a place to refuel and not ammunition. A crew can suck it aboard into tanks and sell it "for certain... profit!" (2026-12-28). `trade_fuel_and_water.md` has the trade. [HISWORDS:4093]
 - It is a biome of fire and water. The open lava is horrible, hot and deadly. Now and then a wash of superheated gas bursts out and sets much of the map alight. Then torrential rain pours down and floods it, with huge plumes of steam, and the lava vents turn for a time into basalt shingle and chunks of pumice. [WORDS:9-12]
 - In the end glowing cracks form in the rock cover, and it all melts back into lava and destroys what stood on it. [WORDS:13-14]
 - Floatstone is an ultra-light pumice like spun glass whirled into tangles: a very strong, light building stone that does not burn, is valuable, and makes walls like blocks of swirled spun sugar. [WORDS:15-17]
@@ -16,7 +22,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Walls stop the front of the steam. A roof alone gives little shelter from steam that moves sideways. [WORDS:22-23]
 - The boiling rain is "survivable once... never instant death from one burst" (2026-09-12). [HISWORDS:853]
 - The old works shape ordinary journeys across the land. [WORDS:21]
-- One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, "with no word said" (2026-12-23). His card called the shapes casting patterns in a foundry of the gods; his words of 2026-12-28 take the foundry away, and the hint stays. [HISWORDS:3672] [FANSWERS:28]
+- One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, "with no word said" (2026-12-23). [HISWORDS:3672] [FANSWERS:28]
 - To land the ship on lava is the worst case: severe damage at once. [WORDS:24-25]
 - Power from a vent is an option here, as in the ordinary game. [WORDS:26-27]
 - Its steam geysers are the densest on the planet, and no green gas vent stands here. `geysers_and_vents.md` has the rule. [DESIGN:227-229] [OWNER:11034]
@@ -24,13 +30,15 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A dhoggur can die when it shrinks again. That stays: "it is the price of the swell" (2026-10-16). [HISWORDS:1794]
 - The dhoggur is "totally docile and placid while foraging". When an attack or a colonist hurts it, and not rain or fire, it swells to three times its size, very aggressive and spewing fire, for a third of a day. It cannot do it again for a day after the swell ends (2026-10-16). [HISWORDS:1787]
 - Zersium, the ore that turns steel into durasteel, is a rare ore with one home biome, and that home is the Forge. [DESIGN:289-290]
+- PROPOSED (the design of 2026-11-18): the rain wakes the life of the ground. Flash plants open and grow in it. The dhokkur, a plated giant that looks like an outcrop, unfolds and drinks it. Julmox, a grazing herd, sit sealed through the dry time, and knuckle-sized dhuvvox uncurl from the ash. [DESIGN:117-123]
+- PROPOSED (the same design): bulloos, small and great, float in the columns of vapour and feed on them, and the jossur rides the updrafts above and hunts. A slug eats metal, and the ummisk, a colony of tubes, lives at the lip of the lava on a cushion of its own steam. [DESIGN:102-108]
 - Asteroids may also hold zersium, or another mineral in its place: "It's ok if it's both" (2026-10-09). [HISWORDS:1598]
 - PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28]
 
 ## What a crew takes away
 
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]
-- PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:117-122]
+- PROPOSED (the design of 2026-12-28): the plant still makes six stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; tibanna, the burning gas; and orichalc, bright in a loom whose emitter still runs and ancient in every fallen arm. [NEWDEEP:117-120] [NEWDEEP:122]
 - PROPOSED (the design): dhokkur hide, which shields from heat; tame julmox; firevine wood; and salvage from the broken works. [DESIGN:284-287]
 
 ## What he switched off, and what stays
@@ -41,7 +49,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## Proposed: a machine that was building itself
 
-- PROPOSED (the deep pass of 2026-12-28, which replaces the casting floor of 2026-12-23): the Forge is a machine that was making itself, and it was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:21-25] [NEWDEEP:80-85]
+- PROPOSED (the deep pass of 2026-12-28): the machine was stopped at its first doubling. So every map shows the same thing twice: a refinery line that still runs through its weekly batch, and beside it the same line only begun, with a machine as big as a hill between them. The ship lands on the unfinished half, on a pan that was finished and never filled. [NEWDEEP:21-25] [NEWDEEP:80-85]
 - PROPOSED (the same pass): the "lava" is melt, mantle rock that the plant has stripped of its metals and filled with gas; floatstone is what it sets into. The week of the mountain is one batch of that plant. [NEWDEEP:103-105]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
@@ -53,12 +61,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A ring of dead red creep lies at the foot of the mountain. Nothing in it lives or spreads. [CARDC:3]
 - The Tall Tower of the Forge is the Spire: one building with two names. Who may enter, what stands in it and what is won there is in `the_story.md`, "The tower". [GANSWERS:5]
 - The tower has no guards, and no old guard machine. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]
+- OPEN: what the "internal security capabilities" of his words of 2026-12-28 are, and whether any of them works inside the tower, which has no guards. [HISWORDS:4093] [OWNER:13386]
 - The Helix are on the Forge, outside the tower: "already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players." (2026-12-26) [LAB:95] [HISWORDS:4041]
 - When the Helix win the key of the War Lab in the tower, they carry it to their camp on this mountain, "and the crew must rob or fight them for the key" (his card of 2026-12-27; the words are the card's). [HISWORDS:4061]
 - PROPOSED (the deep pass of 2026-12-28; OPEN until he rules): the camp of the Helix stands under the raised arm of a builder that stopped, behind two screens of floatstone that overlap, with its strongroom in a bay of the machine. The Helix study a loom that still grows orichalc. [LAB:95] [NEWDEEP:202-210]
 - The tower has one door. A clan that refuses Archon, or that the Rust Cathedral does not trust, does not win the magnetic spire (his card of 2026-12-26). [GANSWERS:20]
 - The tower holds two things: "the entry codes for the War Lab (key) as well as a magnetic spire intended for interstellar communication and that can be conneceted to your ship as a most unusual magnetic weapon". The interstellar engine is not here: it "is in the War Lab" (2026-12-28). [FANSWERS:30]
-- The part won from the tower is that magnetic spire. Older cards called it a magnetic engine. It has three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389] [FANSWERS:30]
+- The part won from the tower is that magnetic spire. It has three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389] [FANSWERS:30]
 - OPEN: what the mountain does after the magnetic spire is taken. He was asked on 2026-12-28 and did not answer it. [FANSWERS:30] [FANSWERS:33]
 - What a pulse leaves, on this map or at a far base: "Droids stop, grids burn out". Droids and small machines fall still, whole, and can be carried home; power lines and big machines are ruined (his card of 2026-12-26). [GANSWERS:22] [HISWORDS:4043]
 - The pulse on the crew's own map: "Ship safe, droids and camp not". "the old hull protects what is inside it. Droids and machines left outside go dark." (His card of 2026-12-27; the words are the card's.) [HISWORDS:4064]
@@ -66,6 +75,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - That part is also the mast of the ship's broken tip: "They are the same." With it raised, the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
 - "Every use lets the empire know exactly where you are": this is the price of each use of the magnetic spire's powers. [GANSWERS:7]
 - The part is distinctly odd for a ship: something made for a factory the size of a planet, oversized in the extreme. Fitting it is a real change to the ship, with strong religious meaning for each of the Nine. [SAID:1363]
+- The same part is "TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time." It is won because "It's just the only functional thing sitting around right now" (2026-12-28). [HISWORDS:4093]
 - Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower: a military mind, which holds the key of the War Lab and which the crew must confront: it judges them while the fire climbs (his words and card of 2026-12-26; `the_road_to_the_war_lab.md`). [SAID:1359] [LAB:34] [LAB:68]
 
 ## Keys
@@ -73,7 +83,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
-| DESIGN | `design/concepts/TheForge/design.md` |
+| DESIGN | `old-designs:design/concepts/TheForge/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TheForge/WORDS.md` |

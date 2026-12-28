@@ -32,7 +32,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - It is a named region and not a biome: on the export of the world map most of it is the Stillsand. The Rust Cathedral and the Scorch also lie inside its circle, as regions of their own. [LYING:24] [DEFINITION:206-208]
 - PROPOSED (an agent's wind study of 2026-12-22): it is the windiest place on the planet, and its worst spot has a severe, mostly dry thunderstorm on 50 of the 60 days of a year. [STORMS:34] [STORMS:89-91]
 - OPEN (nobody has said it, neither he nor an agent, in any file read): who set off the detonation, when and at what; whether the flat top is its work; whether glass, a crater or radiation is left there today. His words give radiation to the Wastes. [RULES:158]
-- The anvil of the Forge is another thing: a name for the workbench of the war-sun god (`biome_the_forge.md`). [FORGE:53-54]
+- The anvil of the Forge is another thing: a belief of the Jawa about their war-sun god. No anvil stands there (`biome_the_forge.md`). [FORGE:53-54]
 
 ## The wind
 
@@ -43,6 +43,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]
 - The Stormwall is "ever-present" and "hovers between the two atmospheric regimes in dry violent vortical battle with itself". The biomes of the terminator have terrifying storms of their own, different from those of the day side (his words of 2026-12-28; the storms are being designed). [STORMWALL:3]
 - The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). [HISWORDS:3041]
+- Of the storm front that stands at the terminator he said: "the turbulence is real". The aurora over the night side is "maximized in brightness and color" (2026-09-02). [HISWORDS:615-616]
 - PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:283-285]
 
 ## Water
@@ -57,6 +58,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Most desert water is salt or fouled. [WORLD:94]
 - A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:97-98]
 - Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]
+- PROPOSED (an agent's sheet for the shores of the terminator): a white salt pan by a sea that slowly dies, with its old shorelines as terraces and old saltworks stranded far inland; tall dark blades of plant, each alone, with shadows that never move; and thin fog that condenses a cupful of drink at a time. [SHORES:47-62] [SHORES:173-180]
 - Water in bottles as the currency, with silver made rare, is his idea and is not in the game now. [WORLD:97-98]
 - Growth follows water and light, by his rulings of 2026-10-16. A plant of the dry biomes grows at a tenth of the ordinary rate on dry ground and at ten times while water is there. It grows quickly, may fruit, makes many sprouts, and may rupture, about one time in three. [EGROW:11] [EGROW:13] [EGROW:22] [EGROW:30]
 - A plant of the wet biomes grows at four times at home, always: less swiftly, with much fruit, and then it withers with a few sprouts. [EGROW:13] [EGROW:20]
@@ -83,6 +85,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]
 - The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:3770]
 - The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: "I would prefer not to have yet another biome but just inject such things with inhabited as needed." He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]
+- Wrecks still fall on the Fall Line, so its salvage is the one wealth of the planet that renews itself. [FALL:96-98]
+- The creatures of the Fall Line are not animals of a biome. They arrive with wreckage and events: "there are simply events and subregions where you can meet them" (2026-09-20). [FALL:189-193]
+- Its ferals are "Droids and normally sentient races gone feral by hideous survival after crashing" (2026-09-05). They have no faction, are very wily, and flee rather than attack. A captured person becomes a slave whose mind stays damaged; a captured droid is restored by a memory wipe, which angers no neutral droid. [FALL:157-163]
 
 ## The start
 
@@ -104,6 +109,8 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - Fences catch blown sand for a while, and walls for longer, until the pile is high enough to blow over the top. A double wall holds back more: thickness stands for height. Paving over sand shuts off that source. A person can always walk on sand; it is only slow. [SAID:923] [SAID:959]
 - Fire is of several kinds, by what burns: big roaring flames on chemfuel, bright and frightening; brushfire on grass; a blaze on sound wood; reluctant flame on living things. They differ in brightness, colour, duration, size and heat. [SAID:1001] [SAID:1003]
 - There are no eclipses. [OWNER:148]
+- Three more kinds of violent weather, with his yes of 2026-09-02, not in the game yet: storms of glass sand; seasons of static, which add battery power and make droids eccentric faster; and spore blooms, which poison wild animals and so give much free meat, and from which shelter indoors helps a lot. [HISWORDS:620-622]
+- Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:1974]
 
 ## Keys
 
@@ -112,7 +119,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | RULES | `design/RimMandrake/biome_rulings.md` |
 | LYING | `design/Jawa/worldbuilding/REGIONS_THAT_LIE.md` |
 | STORMS | `design/specs/2026-12-22-planet-wind-model/README.md` |
-| FORGE | `design/concepts/TheForge/design.md` |
+| FORGE | `old-designs:design/concepts/TheForge/design.md` |
 | STORMWALL | `/home/mandrake/hansolo/concepts/Stormwall/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | WORLD | `design/Jawa/reconciled_lore/02_world.md` |
@@ -129,8 +136,9 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | CARDE | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261224T045943Z_owner_card_wind.md` |
 | CARDF | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T230709Z_owner_card_monolith.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
-| FALL | `design/Jawa/worldbuilding/biomes/fall_line.md` |
-| FALLLABEL | `design/Jawa/worldbuilding/fall_line_major_region_label.md` |
+| FALL | `old-designs:design/Jawa/worldbuilding/biomes/fall_line.md` |
+| SHORES | `old-designs:design/Jawa/worldbuilding/biomes/terminator_sea.md` |
+| FALLLABEL | `old-designs:design/Jawa/worldbuilding/fall_line_major_region_label.md` |
 | EGROW | `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
 | DIGMUD | `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md` |
 | ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |

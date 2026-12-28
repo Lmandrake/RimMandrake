@@ -35,7 +35,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - It attacks with stormtroopers and attack droids together, and now and then a Sith with a lightsaber. [FWORDS:20-21]
 - It pays no ransom: it retrieves or erases. [FACTIONS:40]
 - Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]
-- In the Tibanna plot the Empire comes to hold the tibanna harvest over everyone, and watches their ammunition run out. [FWORDS:76-78]
+- In the Tibanna plot the Empire comes to hold the tibanna harvest over everyone. [FWORDS:76-78]
+- Blasters need no ammunition in this game, and he is "not excited about making players run out of cartridges for their blasters" (2026-12-28). OPEN: what the Empire's hold on tibanna then costs anyone. [HISWORDS:4093]
 
 ## The Hutt Cartel
 

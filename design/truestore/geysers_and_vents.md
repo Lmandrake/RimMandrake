@@ -87,12 +87,12 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | REVIEW | `design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md` |
 | WORLD | `design/Jawa/reconciled_lore/02_world.md` |
 | NODEAD | `src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Vents.xml` |
-| FORGE | `design/concepts/TheForge/design.md` |
-| FSHEET | `/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md` |
+| FORGE | `old-designs:design/concepts/TheForge/design.md` |
+| FSHEET | `old-designs:/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md` |
 | SCALD | `design/concepts/TerminalBiomes/TheScald_design.md` |
 | WEEP | `/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
 | RUST | `/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md` |
-| CSHEET | `/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md` |
+| CSHEET | `old-designs:/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md` |
 | ASHEET | `/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md` |
 | ICE | `/home/mandrake/hansolo/concepts/SleepingIce/inspiration/sleeping_ice.md` |
 | GREY | `design/Jawa/worldbuilding/biomes/the_grey_deep.md` |

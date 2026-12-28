@@ -1,11 +1,13 @@
 # Deep history: the Rakata, the Assailant, and what still runs
 
-What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
 
 ## One people, two names
 
 - The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says "Rakata"; a Jawa, a Hutt or an Imperial clerk says "the Forsaken". All written text of the game follows this. [HIST:5-8]
 - "They were terraformers and mega builders." The ship is their technology. [HIST:13-15] [OWNER:13403]
+- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Last came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". [HISWORDS:4093]
+- They were often called "masters" and "makers", and the modern Empire "pales in comparison" with them (2026-12-28). [HISWORDS:4093]
 - "Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
 - "The Rakatan culture literally ate each other as ritualized dominance displays over their enemies." They were "NOT an honor-bound loving empire" (2026-12-26). [HISWORDS:4018]
@@ -19,8 +21,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## The Assailant
 
 - The Assailant was "a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral)". It was never a weapon, a tool or a stock of the Rakata. [CONTAGION:28]
+- Its coming stopped the builders. The War Mind put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). `biome_the_forge.md` has the place. [HISWORDS:4093]
 - The red slime is not the original. It is "a mutated descendent of the Assailant". [CONTAGION:28]
-- No jar, vessel or vault of the original is left: "there are no jars of the original left here, or the world would be doomed right now." The one place that still holds the originals is the War Lab, frozen: "The War Lab is that jar writ large later in the story, not from here." [CONTAGION:28] [WORDS:51] [CANON:1622-1632]
+- No jar, vessel or vault of the original is left: "there are no jars of the original left here, or the world would be doomed right now." The one place that still holds the originals is the War Lab, frozen: "The War Lab is that jar writ large later in the story, not from here." [CONTAGION:28] [WORDS:55] [CANON:1622-1632]
 - What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]
 - Because the enemy's works rotted, the ancient salvage that can be found is Rakatan. [HIST:31-32]
 - The Assailant never becomes sympathetic. The point is that something could do this to the Rakata. [HIST:35-36]
@@ -30,8 +33,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The flesh creatures that the Anomaly expansion brings are, in our game, weakened, pathetic versions of the Assailant, met in the ancient dangers. [SAID:1663]
 - Those flesh creatures were war children of the Rakata. They went into stasis too slowly, and the weapon had already reached their bodies. In the casket the body became a weakened, twisted mutant, which attacks whoever opens the danger. [SAID:1667]
 - The mutants do not survive long in the hostile sands of this world. [SAID:1667]
-- Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]
-- PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:503-514]
+- Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:67]
+- PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:504-515]
 - The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]
 - The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]
 - The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]
@@ -120,7 +123,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Whatever the ancients made is named once, in one register. A claim that "the ancients made it" which is not in the register is either new and must be added with its ruling, or is wrong. [LEGACY:3-8] [LEGACY:20-23]
 - Quickgrass: an engineered forage crop gone feral, on which the fire of the Pyrelands is built (`biome_pyrelands.md`). [LEGACY:12]
 - Scaria: a madness that they wrote into the wildlife. Half the animals of the Scarlands carry it, and the Cathedral's strays die mad with it. [LEGACY:13]
-- Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, "Its metal and the emitters"). [LEGACY:14] [WORDS:82]
+- Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, "Its metal and the emitters"). [LEGACY:14] [WORDS:86]
 - The dark tower of the Scald, which is the Spire and the Forge's Tall Tower: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]
 - Terramanufacture: the planet was to be one factory, with the dynamo at the point under the sun, the Cathedral as what is left of it, and the unplanned war lab at the point farthest from the sun. [LEGACY:17]
 - The spiders of the Webwork are not their work: they are the wyyyschokk of Kashyyyk, somehow on Ash'karr. [LEGACY:16]

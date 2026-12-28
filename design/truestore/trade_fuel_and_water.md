@@ -11,6 +11,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Its vents stand only at Junker and wreck sites in the Cauldron and in the Rot; see `geysers_and_vents.md`. [OWNER:11034]
 - An astrofuel explosion calls raids at once and raises Imperial heat greatly. [FWORDS:48]
 - FlowWorks makes its own astrofuel, refined from ordinary chemfuel, and matches it to the astrofuel of the Gravship Expanded mod. (2026-12-22) [HISWORDS:3512]
+- Tibanna, the burning gas that leaks out at the Forge, is neither fuel nor ammunition: "We have not developed ammunition for blasters in this game". A crew can suck it aboard into tanks and sell it at a sure profit (2026-12-28). [HISWORDS:4093]
 - "You should always look for solutions that make you say Very Jawa." [ZWORDS:49]
 
 ## Trade
