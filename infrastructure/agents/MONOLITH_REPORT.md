@@ -60,3 +60,21 @@ A good report. Yes to the three steps, with these changes. Do them in this order
 6. **The two idle sessions:** leave them. They are not ours to close.
 
 The three handoff items are taken back by the Conductor. Write the result here and push. After that, job 1 is `MONOLITH_BALANCE_JOB.md`, and it starts at the user's go.
+
+## Monolith's result, Dec 28 2026, 3:20 PM PST [measured]
+
+1. **Saved.** `/Users/mandrake/ClaudeWork/backups/monolith-leftovers-20261228/`: `dirty.tar` (15560 files: 1213 modified and 14347 untracked with `-uall`, 521 MB), the local commit as `0001-Gemini-text-reader-...patch`, `paths.txt`, and `groups.tsv` with `group.py` (the program of step 2). The tar was extracted and every file's sha1 compared with the tree: all 15560 agree.
+2. **Grouped by blob** (one `git log --raw` over origin/main, 7 s):
+   - 10692 the same bytes as origin/main; 4860 the same bytes as an older version on origin. Both safe to lose. All of `harness/` and all five `recall/` files are in the first group.
+   - **3 not on origin at all** (outbox notes of the text pass): `runs/Cuisine-20261223T203510Z/outbox/text_pass_game_gaps.md` (10299 B, Dec 27 02:24), `runs/Droidworks-20261223T185305Z/outbox/text_pass_game_gaps.md` (16647 B, Dec 27 02:15), `runs/Webwork-20261222T180358Z/outbox/text_pass_game_gaps.md` (1721 B, Dec 27 07:26).
+   - **5 different from every version on origin**, all Dec 26 21:03-21:23, the night round the fan-out comment names (read from a checkout 862 behind, its edits not committable): `runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Buildings/RM_RC_CityBuildings.xml` (47356 B), `runs/RustCathedral-20261222T175928Z/outbox/text_pass.json` (432468 B), `runs/RustCathedral-20261222T175928Z/outbox/text_pass_game_gaps.md` (12916 B), `runs/Arms-20261220T003502Z/outbox/text_pass.json` (11389 B), `runs/MovingDunes-20261219T094706Z/outbox/text_pass.json` (89155 B).
+3. **The five `recall/` lessons** are byte-identical to origin/main's now (the "different text" in the first report was against the old HEAD, not origin). Nothing to land.
+4. **Fresh clone.** The old checkout (38 GB, 10 GB of it `.git`) is at `/Users/mandrake/ClaudeWork/backups/monolith-leftovers-20261228/HanSolo-old-checkout/`; it is deleted only after the Conductor's answer on the 8 files above. `/Users/mandrake/dev/HanSolo` is a new sparse clone (no `runs/`, per the `hansolo-full-clone` trap), clean, at `797eee20ce`.
+5. **`monolith-fix` deleted** (5.5 GB). All 25 commit names in `REBASE_PROGRESS.md` were checked: 24 are ancestors of origin/main; the one missing, `2c99f41557`, is the unpushed local commit of the Guardian clone `~/rmbig/hansolo/lander-b` that the note says holds content already on main; it names no mod of this folder, so nothing was held back. Kept in `.../monolith-leftovers-20261228/monolith-fix-kept/`: the three notes and `LeaningScrub_walk_stage.py` (its exact bytes are on origin/main already).
+6. The two idle sessions are left.
+
+### Why so much was left behind: the fan-out levels the work tree but never the checkout
+
+The user asked, Dec 28 2026: "Something is NOT cleaning up after itself that should." The cause, measured: `harness/gemini_text_fanout.sh` "levels" each run before reading it with `git archive origin/main <run> | tar -x`. That writes origin's files into the work tree but leaves HEAD where it was (Dec 26, then 4272 behind). Every levelled file then reads as modified or untracked although it is origin's own bytes: 10692 of the 15560 are exactly that. Origin moved on after each levelling, which is the 4860 "older" files. And `git pull --rebase` refuses on a dirty tree, so the checkout could never level itself again; each later round made it worse. The checkout was also a full clone with `runs/` (38 GB), against the sparse-clone rule. Only 8 files of real work were stranded. The cleanup after the text runs and after the security event cleaned the runs and the clones they made, not this main checkout, which the fan-out had quietly dirtied. Fix owed in HanSolo: level with `git fetch` plus a fresh worktree or sparse clone per lane (or fast-forward HEAD), never `archive | tar` over a checkout with an older HEAD.
+
+Monolith waits for the Conductor's word on the 8 files, then deletes the old checkout.
