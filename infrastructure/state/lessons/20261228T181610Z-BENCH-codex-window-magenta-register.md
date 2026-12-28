@@ -1,0 +1,2 @@
+When Codex edits a grid of our machine sprites to add a window, order the pane as one flat magenta (255 0 255) and key the pane out: the cut is clean. Codex moves each machine by up to 36 px in its cell, so register every returned machine to the old sprite before you save it, or the pipes no longer meet the neighbours (seen on the lever and glass art, 2026-12-28).
+home: skills/generating-rimworld-sprites

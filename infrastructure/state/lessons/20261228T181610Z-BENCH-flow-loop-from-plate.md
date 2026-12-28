@@ -1,0 +1,2 @@
+A flowing-liquid loop from a painted plate: join the plate only along the flow direction, scroll it whole plate lengths in one loop, and bend it with a noise that is itself periodic; a plate joined on all four sides shows cuts. Judge the loop by naming from the full list of liquids without labels, close and at 40 px: a tinted plate fails there at once (lever and glass art, 2026-12-28).
+home: skills/generating-rimworld-sprites
