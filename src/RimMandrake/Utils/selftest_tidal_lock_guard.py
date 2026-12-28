@@ -74,7 +74,7 @@ def wiring():
 KERNEL_CASE = "tidal lock preset guard: restores only a locked save with no preset on Worldbuilder"
 
 
-UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"   # run_selftests.py's own phrase
+from unmeasured_exit import UNMEASURED_PHRASE  # noqa: E402  the runner reads the same one
 BUILD_BROKE = re.compile(r"\berror (CS|MSB)\d+|Build FAILED")
 # What the machine says when the exe never got to run. Read only on the LAST line (stderr follows stdout there), so an
 # interop retry that succeeded earlier cannot hide a real crash after it.
@@ -492,8 +492,7 @@ def kernel_routing():
         caught = wrong(source.replace(old, new, 1)) if real else []
         check(bool(caught), "kernel routing mutant caught: %s" % name)
     # The strings the verdict waits for are written by other files; a reworded one would re-arm the alarm.
-    marks = (('UNMEASURED_PHRASE = "%s"' % UNMEASURED_PHRASE, "run_selftests.py", "the runner's unmeasured phrase"),
-             ("env/build failure", "selftest_winstage.py", "the stage's env line"),
+    marks = (("env/build failure", "selftest_winstage.py", "the stage's env line"),
              ('INTEROP_LAUNCH_FAILED = "UtilAcceptVsock"', "winbuild.py", "WSL's launch mark"))
     for mark, where, what in marks:
         check(mark in read(HERE, where), "kernel routing: %s still reads as ENV_MARKS expects, in %s" % (what, where))
