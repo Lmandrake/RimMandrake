@@ -452,16 +452,28 @@ def t_then_a_higher_model_fresh_from_the_note():
 def t_then_the_conductor_raise_first():
     before = log_text()
     rec = make_run(model="claude-fable-5-2", effort="high")
-    p, res = go(rec, STUCK, extra_notes=[PROG])
+    filings = []
+    real_run = subprocess.run
+
+    def record_filing(argv, *args, **kwargs):
+        if "file" in argv or "file-set" in argv:
+            filings.append(argv)
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        return real_run(argv, *args, **kwargs)
+
+    with patch.object(subprocess, "run", side_effect=record_filing):
+        p, res = go(rec, STUCK, extra_notes=[PROG])
+        again = LOC.raise_first(DH.read_record(rec["unit"]), p, T0 + 900)
     new = log_text()[len(before):]
     check("a stuck Fable run launches nothing", not LAUNCHES and p.get("act") == "raise", (p, LAUNCHES))
     check("one RAISE FIRST line in the Conductor log, with the note", "RAISE FIRST" in new and STUCK in new
           and rec["item"] in new, new)
-    again = LOC.raise_first(DH.read_record(rec["unit"]), p, T0 + 900)
-    check("a second pass writes no second line", log_text().count(rec["item"] + " ") <= new.count(rec["item"] + " ")
-          and again.get("act") == "none", (again, log_text()[len(before):]))
-    p, res = go(make_run(model="fable", effort="xhigh"), STUCK)
+    check("a second pass writes no second line", new.count("RAISE FIRST: " + rec["item"] + " ") == 1
+          and again.get("act") == "none", (again, new))
+    with patch.object(subprocess, "run", side_effect=record_filing):
+        p, res = go(make_run(model="fable", effort="xhigh"), STUCK)
     check("a Fable run at any effort goes to the Conductor", p.get("act") == "raise", p)
+    check("raising stuck Fable work and retrying files no ticket", not filings, filings)
 
 
 def t_a_window_launch_reads_the_store_once():

@@ -193,13 +193,25 @@ def t_few_old_progress_names_are_restatted():
     pc = {}
     OW.newest_progress_mtime(qd, pc, now)
     stats = []
-    _stat = os.stat
-    os.stat = lambda p, *a, **k: (stats.append(p), _stat(p, *a, **k))[1]
+    from unittest.mock import patch
+
     (qd / "jnew.json").write_text("{}")
-    OW.newest_progress_mtime(qd, pc, now)
-    os.stat = _stat
-    check("few-old-progress-names-are-restatted: a pass stats the new name and at most PROGRESS_RESTAT old ones",
-          any(str(s).endswith("jnew.json") for s in stats) and len(stats) <= min(OW.PROGRESS_RESTAT + 1, 1000), len(stats))
+    with patch.object(os, "stat", side_effect=lambda p, *a, **k: (stats.append(p), _stat(p, *a, **k))[1]):
+        newest = OW.newest_progress_mtime(qd, pc, now)
+        check("few-old-progress-names-are-restatted: a pass stats the new name and at most PROGRESS_RESTAT old ones",
+              any(str(s).endswith("jnew.json") for s in stats) and len(stats) <= min(OW.PROGRESS_RESTAT + 1, 1000), len(stats))
+        rewritten = qd / "j0000.json"
+        rewritten.write_text('{"progress": 1}')
+        updated = int(newest) + 2
+        os.utime(rewritten, (updated, updated))
+        round_passes = (2001 + OW.PROGRESS_RESTAT - 1) // OW.PROGRESS_RESTAT
+        counts = []
+        for _ in range(round_passes):
+            stats.clear()
+            newest = OW.newest_progress_mtime(qd, pc, now)
+            counts.append(len(stats))
+        check("few-old-progress-names-are-restatted: a rewrite is seen within one bounded round",
+              newest == updated and all(n <= OW.PROGRESS_RESTAT for n in counts), (newest, updated, counts))
 
 
 def t_codex_skips_day_folders_past_the_lookback():

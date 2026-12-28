@@ -456,7 +456,7 @@ def t_a_protected_line_can_keep_a_named_window_alive():
     d = AP.decide(p, F("steven", alone18, runs=[]))
     check(n + ": decide holds the line as soft drain with keep_window (not stop)",
           d["do"] == "soft" and d.get("drain") is True and d.get("account_end") is True
-          and d.get("keep_window") == "fable-conductor", d)
+          and d.get("under") is True and d.get("keep_window") == "fable-conductor", d)
     m = fake("steven", runs=[])
     try:
         nums = AP.legacy_view(p, {"now": NOW, "rows": alone18})

@@ -472,7 +472,24 @@ def t_it_raises_no_alarm():
 def t_the_beat_relays_host_ends():
     """The beat relays each other host's run ends (run_host.relay_ends, tested in selftest_run_host); --dry skips
     relay_ends, a host never relays to itself, and a host that raises is said, never stops the beat."""
+    import contextlib
+    import io
+    from unittest.mock import patch
     import run_host
+
+    with patch.object(DH, "all_records", return_value=[]) as records, \
+            patch.object(run_host, "relay_ends", return_value=(1, "fixture ended")) as relay, \
+            patch.dict(os.environ, RM_HOST="archmagi"):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = RA.main(["beat"])
+        check("the beat command relays ends after looking at the records",
+              rc == 0 and records.call_count == 1 and relay.call_count == 1 and "fixture ended" in out.getvalue())
+        relay.reset_mock()
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = RA.main(["beat", "--dry"])
+        check("the dry beat command looks without relaying ends",
+              rc == 0 and records.call_count == 2 and not relay.called)
+
     calls = []
     check("the host itself relays nothing to itself",
           RA.relay_host_ends(runner=lambda *a, **k: calls.append(a), me="stevedesktop") == "" and not calls, calls)

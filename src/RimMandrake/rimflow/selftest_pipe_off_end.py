@@ -81,17 +81,22 @@ def t_a_true_end_lifts_the_off():
              now=NOW - 60)
     C.switch("item:B_ITEM", True, "until A closes", extra={"end": {"kind": "closed", "item": "A_ITEM"}}, now=NOW - 60)
     C.switch("family:art", True, "no end given", now=NOW - 60)
-    dry = E().sweep(apply=False, now=NOW, items=items(A_ITEM="done"))
-    assert not any(x.get("lifted") for x in dry) and len(C.switches(now=NOW)) == 3, dry
+    for state in ("dropped", "superseded"):
+        C.switch("item:WAIT_" + state.upper(), True, "until the predecessor closes",
+                 extra={"end": {"kind": "closed", "item": state.upper()}}, now=NOW - 60)
+    predecessors = items(A_ITEM="done", DROPPED="dropped", SUPERSEDED="superseded")
+    expected_lifts = ["item:B_ITEM", "item:WAIT_DROPPED", "item:WAIT_SUPERSEDED", "mod:GSS"]
+    dry = E().sweep(apply=False, now=NOW, items=predecessors)
+    assert not any(x.get("lifted") for x in dry) and len(C.switches(now=NOW)) == 5, dry
     assert not C._q("SELECT * FROM acts WHERE kind='on'"), "apply=False wrote an on act"
-    out = E().sweep(apply=True, now=NOW, items=items(A_ITEM="done"))
+    out = E().sweep(apply=True, now=NOW, items=predecessors)
     lifted = sorted(r["scope"] for r in out if r.get("lifted"))
-    assert lifted == ["item:B_ITEM", "mod:GSS"], out
+    assert lifted == expected_lifts, out
     assert sorted(s["scope"] for s in C.switches(now=NOW)) == ["family:art"], [dict(s) for s in C.switches(now=NOW)]
     r = [x for x in out if x["scope"] == "mod:GSS"][0]
     assert "undo: pipe off" in r["undo"] and "--end" in r["undo"], r
     acts = {a["scope"]: a for a in C._q("SELECT * FROM acts WHERE kind='on'")}
-    assert sorted(acts) == ["item:B_ITEM", "mod:GSS"], acts
+    assert sorted(acts) == expected_lifts, acts
     assert all("program lift" in a["why"] and a["per_ruling"] == E().RULING for a in acts.values()), acts
     assert "true: exit 0" in acts["mod:GSS"]["why"], acts["mod:GSS"]
     assert "true: A_ITEM is done" in acts["item:B_ITEM"]["why"], acts["item:B_ITEM"]

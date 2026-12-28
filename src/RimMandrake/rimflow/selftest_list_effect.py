@@ -205,7 +205,9 @@ def t_a_cmd_check_that_names_this_machine_over_ssh_runs_here():
         chk(lambda: v == "holds" and out == os.path.expanduser("~"), "it runs from the home folder, as ssh does (%s)" % out)
         chk(lambda: "REAL-SSH mandrake@stevedesktop-wsl" in L.run("cmd:ssh mandrake@stevedesktop-wsl hostname", r)[1],
             "a check that asks the other machine still goes over ssh")
-        chk(lambda: L.run("cmd:ssh mandrake@archmagi-wsl", r)[0] == "unmeasured", "an ssh with no command never holds")
+        v, out = L.run("cmd:ssh mandrake@archmagi-wsl", r)
+        chk(lambda: v == "unmeasured" and "REAL-SSH mandrake@archmagi-wsl" in out,
+            "an ssh with no command reaches ssh and reads unmeasured")
     with patch.dict(os.environ, {"PATH": d + ":" + os.environ["PATH"], "RM_LIVE_HOSTNAME": "SteveDesktop"}):
         chk(lambda: "REAL-SSH mandrake@archmagi-wsl" in L.run("cmd:ssh mandrake@archmagi-wsl hostname", r)[1],
             "off Archmagi, the same check goes over ssh")
