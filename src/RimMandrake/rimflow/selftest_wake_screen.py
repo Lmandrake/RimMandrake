@@ -21,6 +21,8 @@ sys.path.insert(0, HERE)
 os.environ["RM_CONDUCTOR_LEDGER_DIR"] = tempfile.mkdtemp(prefix="wake-no-ledger-")   # no test reads the live ledger
 import conductor_record as CR  # noqa: E402
 import wake_screen as WS  # noqa: E402
+# no test reads the live job watcher: a real quiet wait adds a solo line and cuts a fixture that fills its share
+WS.JOB_WATCH = os.path.join(tempfile.mkdtemp(prefix="wake-no-job-watch-"), "reading.json")
 
 FAILS = []
 
