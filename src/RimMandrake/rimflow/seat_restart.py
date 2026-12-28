@@ -402,7 +402,8 @@ def peer_names(sch=None):
 
 def _is_human_input(rec, peers):
     """Real input (_is_input) that a person typed or delivered — never the Dispatcher's ring, a task notification, a
-    [RimFlow] prompt, a `claude -p`/scheduled prompt, or a cross-session message from a seat named in peers."""
+    [RimFlow] prompt, a `claude -p`/scheduled prompt, or a cross-session message from a seat named in peers or from a
+    launched run (said.from_launched_run)."""
     if not _is_input(rec):
         return False
     o = rec.get("origin") if isinstance(rec.get("origin"), dict) else {}
@@ -410,6 +411,9 @@ def _is_human_input(rec, peers):
     if o.get("kind") == "peer" or rec.get("turnOrigin") == "peer":
         m = _FROM_NAME.search(text)
         name = o.get("name") or (m.group(1) if m else None)
+        import said                     # here: said imports this module
+        if said.from_launched_run(text):
+            return False
         # login_watch's poke of a stranded window (login_watch.POKE_SENDER) is the Dispatcher, not a person
         return not (name and SM.name_matches(name, list(peers or []) + [MACHINE_PEER]))
     if o.get("kind") in MACHINE_ORIGINS or rec.get("promptSource") in MACHINE_SOURCES \

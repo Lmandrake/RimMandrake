@@ -202,6 +202,35 @@ def t_homeless_message_printed_whole():
     check("BEFORE_WAKE" not in s, "homeless-message-printed-whole: a message before the previous wake is not read", s)
 
 
+def t_a_launched_run_is_not_him():
+    """2026-12-28 12:01 AM PST: all 10 messages of the no-home list were cross-session messages of launched runs."""
+    def peer(t, name, body):
+        wrap = '<cross-session-message from="uds:/x.sock" from-name="%s" from-mode="bypass">\n%s\n' \
+               '</cross-session-message>' % (name, body)
+        return {"type": "attachment", "timestamp": iso(t), "uuid": "p%d" % int(t),
+                "attachment": {"type": "queued_command", "commandMode": "prompt", "prompt": wrap,
+                               "origin": {"kind": "peer", "name": name}}}
+    runs = ["DETACHED BENCH RIMMANDRAKE_X", "ROLE Operations rm-role-operations-1", "SOLO: Ignition review"]
+    recs = [u(T0, "hello")]
+    recs += [peer(T0 + 60 * i, n, "RUN%d the game on the second machine is free for your own work now" % i)
+             for i, n in enumerate(runs, 1)]
+    recs += [peer(T0 + 300, "OWNER", "OWNERWORDS the game is up and you may drive it tonight"),
+             peer(T0 + 360, "HESTIA", "HESTIAWORDS he says to move the walk to tomorrow morning please")]
+    c = clone("runs", owner=[said(T0 + 1, "ITEM_Z", "hello")])
+    w = wake(c, old_tx=transcript(c, "old-runs", recs))
+    s = "\n".join(w._homeless())
+    check(not any("RUN%d" % i in s for i in (1, 2, 3)),
+          "a-launched-run-is-not-him: DETACHED, ROLE and SOLO: messages are not listed as his", s)
+    check("OWNERWORDS" in s and "HESTIAWORDS" in s,
+          "a-launched-run-is-not-him: a message named OWNER and a HESTIA relay are still listed", s)
+    old_row = peer(T0 - 600, runs[0], "CARRIEDRUN words that an earlier wake carried as his")["attachment"]["prompt"]
+    WW.write_carry("BENCH", {"rows": [{"key": "aaaaaaaa", "ts": T0 - 600, "window": "w", "text": old_row}],
+                             "released": {}}, w.root)
+    s = "\n".join(w._homeless())
+    check("CARRIEDRUN" not in s and not any(r["key"] == "aaaaaaaa" for r in w._carry_next["rows"]),
+          "a-launched-run-is-not-him: a row an earlier wake carried leaves the list", s)
+
+
 def t_four_answers_apart():
     c = clone("four", owner=[said(T0 + 60, "ITEM", "words")])
     tx = transcript(c, "old-four", [u(T0, "hello")])
@@ -354,6 +383,7 @@ def main(argv=None):
     t_every_word_since_the_wake()
     t_each_unheld_mod_with_his_newest_words()
     t_homeless_message_printed_whole()
+    t_a_launched_run_is_not_him()
     t_four_answers_apart()
     t_since_is_the_previous_wake()
     t_sections_once_per_window()

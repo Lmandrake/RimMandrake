@@ -672,6 +672,7 @@ class Wake(object):
         if not paths and not transcript_error:
             transcript_error = "no transcript of a %s window was written since then, so none was read" % (
                 self.cfg.get("session_name"))
+        import said
         msgs, blind = typed_since(paths, self.since)
         out = ["UNMEASURED transcript: %s" % b for b in blind]
         if paths and len(blind) == len(paths) and all(b.endswith(": unreadable") for b in blind):
@@ -706,7 +707,7 @@ class Wake(object):
                 rows.append({"key": key, "ts": m["ts"], "window": m["window"], "text": m["text"], "extra": m["extra"],
                              "bad": bad, "first_seen": self.now, "carried": False})
         for r in carry["rows"]:           # a message of an earlier wake: tested again against the whole ledger
-            if r["key"] in now_keys:
+            if r["key"] in now_keys or said.from_launched_run(r.get("text")):   # carried before the rule saw it
                 continue
             if held_by_said(held, r.get("ts") or self.since, norm(r.get("text") or "")):
                 continue

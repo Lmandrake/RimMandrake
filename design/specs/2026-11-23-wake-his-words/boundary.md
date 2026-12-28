@@ -75,6 +75,9 @@ writes any line here. Every line comes from records that already exist.
 - **homeless-message-printed-whole.** "HIS TYPED MESSAGES WITH NO HOME" prints, whole, each typed message since the
   previous wake that has no owner-said home. A message with a home, a typo fix included, is not printed. A message from
   before the previous wake is not read.
+- **a-launched-run-is-not-him.** A cross-session message whose sender is a launched run (`said.from_launched_run`: a
+  detached run, a role run, a HanSolo run) is not listed, and a row of an earlier wake that holds one leaves the list. A
+  message named OWNER and a HESTIA relay are listed.
 - **four-answers-apart.** Each section keeps its answers apart. An unreadable transcript is UNMEASURED with its path
   and cause, never `looked: none`. A missing OWNER shard is UNMEASURED by name. Nothing found is `looked: none`. A
   section whose code raises prints FAILED with the cause, and the other sections still print.

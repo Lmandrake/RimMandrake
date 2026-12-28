@@ -1296,6 +1296,38 @@ def test_v2_only_a_human_prompt_counts_as_new_input():
           "V2 tx_summary with no peers argument still ignores the Conductor")
 
 
+def test_v2_a_launched_run_is_not_his_input():
+    """A detached run, a role run and a HanSolo run send a window messages; nobody typed one, so none may cancel a
+    restart or count as his input. A message named OWNER is his, and HESTIA relays his words."""
+    names = ["CONDUCTOR", "AGENT BENCH"]
+    start = "2026-10-29T04:20:00Z"
+    end = {"type": "assistant", "timestamp": "2026-10-29T04:20:05Z", "message": {"stop_reason": "end_turn"}}
+    human = _u(start, "do the thing", origin={"kind": "human"}, promptSource="typed")
+
+    def wrap(name):
+        return ('<cross-session-message from="uds:/x.sock" from-name="%s" from-mode="bypass">\ngo\n'
+                '</cross-session-message>' % name)
+
+    def queued(name):
+        return {"type": "attachment", "timestamp": "2026-10-29T04:30:00Z",
+                "attachment": {"type": "queued_command", "commandMode": "prompt", "prompt": wrap(name),
+                               "origin": {"kind": "peer", "name": name}}}
+    for i, (name, his) in enumerate([("DETACHED BENCH RIMMANDRAKE_X", False),
+                                     ("ROLE Operations rm-role-operations-1", False),
+                                     ("SOLO: Ignition review", False), ("OWNER", True), ("HESTIA", True)]):
+        p = _tx_file("run%d" % i, [human, end, queued(name), end])
+        s = SR.tx_summary(p, peers=names)
+        check(s["last_user_at"] == D.S.parse_ts("2026-10-29T04:30:00Z" if his else start),
+              "V2 %s: a queued message %s his input (last_user_at %s)"
+              % (name, "is" if his else "is not", SR._iso(s["last_user_at"] or 0)))
+        got = len(SR.cursor_scan(p, 0, peers=names)["human"])
+        check(got == (2 if his else 1), "V2 %s: the cancel cursor holds %d of his inputs" % (name, got))
+        check(SR.is_his_prompt(wrap(name), names) is his, "V2 %s: the hook's prompt reads his=%s" % (name, his))
+        e = _tx_file("enq%d" % i, [{"type": "queue-operation", "operation": "enqueue", "content": wrap(name),
+                                    "timestamp": "2026-10-29T04:30:00Z"}])
+        check(len(SR.undelivered(e, peers=names)) == int(his), "V2 %s: undelivered counts it his=%s" % (name, his))
+
+
 def test_v2_no_ring_while_a_restart_is_pending():
     """A ring into a window whose restart is pending would start a new ticket in it (then busy -> failed). Rings wait
     while the restart is pending, but only for a bounded time, so a held restart cannot starve the seat."""
