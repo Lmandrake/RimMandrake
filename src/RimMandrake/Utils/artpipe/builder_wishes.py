@@ -72,7 +72,8 @@ KINDS = {       # how each kind stands in the picture; the wording is that of th
               "directions, detail spread evenly with every part of the square alike, even flat light, muted, matte, painterly.",
     "strip": "A strip that runs from the left edge of the picture to the right edge at the same height on both sides, so that "
              "copies side by side join into one line. Seen from above, matte painterly shading, on a fully transparent background.",
-    "icon": "Simple bold shape with slight painterly shading, readable at 24 pixels, centred, on a fully transparent background."}
+    "icon": "One simple bold shape, readable at 24 pixels, centred, on a fully transparent background. Where its words ask for a flat shape, "
+            "every part of it is one even colour with clean hard edges, like a cut paper shape."}
 CHANGE = ("Edit the attached picture. Keep the same object, silhouette, size, place in the frame, camera, colours and painted "
           "style exactly as they are, and change only this: ")
 
@@ -266,7 +267,8 @@ It was asked for as: %s
 PASS it when a player would see the thing that was asked for and nothing looks broken. REDO it only for one of these:
 - it does not show what was asked, or a named part of it is missing;
 - at 32 pixels a cell it is mud: no clear shape, or a body that sinks into the ground;
-- a backdrop, a drop shadow, a halo, scenery, letters, or a part cut off by the picture's edge (a strip and a ground do meet the edge);
+- a backdrop, a drop shadow, a halo, scenery, letters, a character of a real script, or a part
+  cut off by the picture's edge (a strip and a ground do meet the edge);
 - a drawn black outline, or a toy or cartoon look (an interface icon may be bold and flat);
 - views that differ in size, colours or parts; a north view that shows a face; a south view that is a tilted side view;
 - on a ground: a seam, a line or one mark that shows as a grid when four copies lie together;
