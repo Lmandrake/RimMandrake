@@ -1,0 +1,1 @@
+A test whose launch is a fake cannot show what the real launch does with the clone, session or cap that it is handed: give the real detached_helper.launch a fake runner (selftest_crash_resume.py, the-real-launch-takes-the-clone). Twenty green checks hid a launch that swapped the crashed run's clone for an empty one.

@@ -1,0 +1,1 @@
+After a machine crash, a process number in a state file belongs to another process: a liveness check asks whether the file was written in this boot, or what command the process runs. HanSolo start_run.sh refused a dead run with 'a loop is already alive' (Dec 28, 2026).
