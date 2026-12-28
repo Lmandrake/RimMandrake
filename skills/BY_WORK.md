@@ -65,8 +65,8 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 
 ## Menus, windows and Mod Settings pages
 - `skills/rimworld-menus/SKILL.md`: what makes a menu beautiful and quick here, how the game's drawing calls behave, short
-  code that compiles, and the reviewer's check list. Name it in every brief that builds, changes or reviews a window, a
-  main tab, a settings page or an offer. The house look and its mock pictures:
+  code that compiles, and the reviewer's check list. Name the skill in every brief that builds, changes or reviews a
+  window, a main tab or a settings page. The house look and its mock pictures:
   `~/hansolo/concepts/MenuCraft/DESIGN.md`.
 
 ## Game content by kind
