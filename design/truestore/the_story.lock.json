@@ -51,7 +51,7 @@
    ]
   },
   {
-   "at": "2026-12-28T23:18:05Z",
+   "at": "2026-12-28T23:26:54Z",
    "changed": [
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md"
    ]
@@ -551,7 +551,7 @@
    "statement": "An egg of the Webwork spider hatches in one place only: as a staged event of the Hutt quest, in which the clan can leave an egg with a debtor. What hatches is young: deadly to a sleeper, beatable by someone armed, so the plan can fail. (His cards of 2026-09-24, for this line and the next.) [EGGS:306-310] [EGGS:317-319]",
    "sources": {
     "EGGS:306-310": {
-     "file": "design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
      "text": [
       "2. **Hatch mechanism: staged quest event (§3 option B).** The egg item never hatches anywhere;",
       "   the quest spawns the spider. No `CompHatcher`, no second egg def.",
@@ -561,7 +561,7 @@
      ]
     },
     "EGGS:317-319": {
-     "file": "design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
      "text": [
       "7. **Quest-only planting stands for THIS design, and the free-form colony-weapon version is",
       "   FILED as future work** — `WEBWORK_EGG_WEAPON_VERSION_1`, which must carry mechanism A's costs",
@@ -574,7 +574,7 @@
    "statement": "An egg that nobody finds costs no goodwill at all with the victim's people. The black market for eggs is the Hutt Cartel's, and the Wildsteam do not see what is sold there. [EGGS:303-305] [EGGS:311-316]",
    "sources": {
     "EGGS:303-305": {
-     "file": "design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
      "text": [
       "1. **Fronting: the Hutt Cartel.** The black market is mechanically a Cartel channel (Blackstar",
       "   cannot trade or ask — `permanentEnemy true` stands by R12); Blackstar appears in quest",
@@ -582,7 +582,7 @@
      ]
     },
     "EGGS:311-316": {
-     "file": "design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
      "text": [
       "4. **Wildsteam are BLIND to black-market sales.** No trade surveillance; the sale is private.",
       "   They only react to eggs they see (the bounty route).",
@@ -731,7 +731,7 @@
    }
   },
   {
-   "statement": "The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; the war mind of the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key; it wants the key so that nobody else can open the lab. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69] [LAB:88]",
+   "statement": "The whole road, with the date of each word, is in `the_road_to_the_war_lab.md`. The order is fixed: Archon trusts the clan, and presses it to destroy the War Lab; a clan that agrees gets the access codes of the Spire; a military mind in the Spire holds the key of the War Lab, and judges the crew while the fire climbs. Archon never held that key; it wants the key so that nobody else can open the lab. The road has three ends: Archon's bomb destroys the lab, or the crew takes the star drive and the enemy is loose, or it leaves by the gate. [CARDS:257] [LAB:34] [LAB:68-69] [LAB:88]",
    "sources": {
     "CARDS:257": {
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
@@ -845,18 +845,12 @@
    }
   },
   {
-   "statement": "The Spire is the Tall Tower of the Forge, and the Spire is the Forge: one works, seen high above and below. The next section has it whole. [GANSWERS:5] [HISWORDS:4096]",
+   "statement": "The Spire is the Tall Tower of the Forge. The next section has it whole. [GANSWERS:5]",
    "sources": {
     "GANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
       "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
-     ]
-    },
-    "HISWORDS:4096": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
      ]
     }
    }
@@ -868,17 +862,6 @@
      "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 5 (where the Assailant first struck), typed:** *\"It's the same location. It landed, secretly, and unfortunately immediately sent out some scouts that infected other regions. The Rakata thought they came and contained it immediately, built the war lab over it, and eventually excavated a huge site around the impact crater in their efforts to study, control, and contain it. But before that could ever succeed or fail it became clear the original scouts were replicating all over the planet and the war was on. Eventually containment breach in the War Lab triggered emergency statis systems that froze them there, and they waited out armageddon in suspended animation. Eventually the Chill propane liquid body filled in over the War Lab and forgot their story from the world... until now.\"* ⇒ the flesh complex and the war lab are ONE impact site (the excavated crater around the lab); the Umbra placement of the flesh complex in `dungeons_arc_spec.md` §2.1 now contradicts this and is owed a correction."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The War Lab has a war mind of its own, \"different yet again\" from the war mind of the Spire, and it \"is literally frozen and sleeping at the moment\" (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4098]",
-   "sources": {
-    "HISWORDS:4098": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"S20261228T223343Z-0d0c\", \"at\": \"2026-12-28T22:33:43Z\", \"kind\": \"typed\", \"words\": \"(there is another war mind in the War Lab of course... different yet again... let's not get confused on that. But that one is literally frozen and sleeping at the moment)\", \"subjects\": [\"deep_history\", \"the_road_to_the_war_lab\", \"the_story\", \"biome_the_chill\"], \"about\": \"another war mind, a different one, lies frozen and asleep in the War Lab\"}"
      ]
     }
    }
@@ -1144,17 +1127,6 @@
    }
   },
   {
-   "statement": "The Spire is the Forge: \"the megastructure that stands high over the Forge itself\", with the Forge as \"the vast megastructure below it\". Nobody ever goes down below the surface: \"One could in principle, but not here, not now.\" (2026-12-28) [HISWORDS:4096]",
-   "sources": {
-    "HISWORDS:4096": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
-     ]
-    }
-   }
-  },
-  {
    "statement": "There is one tower, and it has two names: \"The tower in the forge is the same as the spire. Same thing.\" The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald is this building too. The Ashfall Research Base of the Helix is not inside it: they are on the Forge, outside (2026-12-26). [GANSWERS:5] [LEGENDS:75-76] [LAB:95]",
    "sources": {
     "GANSWERS:5": {
@@ -1257,24 +1229,7 @@
    }
   },
   {
-   "statement": "The war mind of the Spire runs the tower. It put the factory of the Forge in standby when the Assailant came. It is another mind than Archon, and another than the frozen war mind of the War Lab. [HISWORDS:4093] [HISWORDS:4098]",
-   "sources": {
-    "HISWORDS:4093": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
-     ]
-    },
-    "HISWORDS:4098": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"S20261228T223343Z-0d0c\", \"at\": \"2026-12-28T22:33:43Z\", \"kind\": \"typed\", \"words\": \"(there is another war mind in the War Lab of course... different yet again... let's not get confused on that. But that one is literally frozen and sleeping at the moment)\", \"subjects\": [\"deep_history\", \"the_road_to_the_war_lab\", \"the_story\", \"biome_the_chill\"], \"about\": \"another war mind, a different one, lies frozen and asleep in the War Lab\"}"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "\"A different intellect\" than Archon runs the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]",
+   "statement": "A mind of its own can run the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]",
    "sources": {
     "SAID:1359": {
      "file": "infrastructure/state/said/said.jsonl",
@@ -1285,7 +1240,7 @@
    }
   },
   {
-   "statement": "The Helix are not in it. \"They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) Inside, \"They race for the military mind\", the war mind of the Spire, which judges them too if they reach it first (his card of 2026-12-27). [LAB:95] [LAB:108] [HISWORDS:4041]",
+   "statement": "The Helix are not in it. \"They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) Inside, \"They race for the military mind\", which judges them too if they reach it first (his card of 2026-12-27). [LAB:95] [LAB:108] [HISWORDS:4041]",
    "sources": {
     "LAB:95": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
@@ -1329,25 +1284,8 @@
    }
   },
   {
-   "statement": "No guard stands outside: \"that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access.\" (2026-12-28) [HISWORDS:4095]",
+   "statement": "It has no guards, and no old guard machine stands there. The clock is the danger, and then the Helix who come in after the crew. [OWNER:13386] [LAB:95]",
    "sources": {
-    "HISWORDS:4095": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Inside, almost all that could fight was drained long ago for the war, \"So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye.\" (2026-12-28) The clock is the danger too, and then the Helix who come in after the crew. [HISWORDS:4095] [OWNER:13386] [LAB:95]",
-   "sources": {
-    "HISWORDS:4095": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
-     ]
-    },
     "OWNER:13386": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
@@ -1358,45 +1296,6 @@
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked what else in the Spire is dangerous beside the clock (the options were the clock and the Helix, old guard machines as well, and only the clock): \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\""
-     ]
-    }
-   }
-  },
-  {
-   "statement": "OPEN: how the inside becomes a dungeon. His first idea: the war mind of the Spire \"at first is not \"connected\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok\", and its presence \"is a bit of a surprise to the player\". The Conductor is settling it with him. [HISWORDS:4095]",
-   "sources": {
-    "HISWORDS:4095": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "OPEN: what Archon tells the crew before it goes in. If the war mind of the Spire is to surprise the player, Archon cannot name it when it asks for the key. [HISWORDS:4095] [LAB:34]",
-   "sources": {
-    "HISWORDS:4095": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
-     ]
-    },
-    "LAB:34": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
-     "text": [
-      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
-     ]
-    }
-   }
-  },
-  {
-   "statement": "That the great factory under the Spire could wake is \"A fear, never an event\". It drives the crew, the Helix and the Empire, and no act in the campaign wakes it. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4097]",
-   "sources": {
-    "HISWORDS:4097": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#4\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"A fear, never an event (Recommended)\", \"question\": \"You said the War Mind put the factory in standby, and that the deep machinery may still work. Can anyone wake it during the campaign?\", \"picked\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"]], \"options\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"], [\"It stirs once\", \"Why: one moment proves that it is alive, such as one hill-sized machine finishing one movement. You get a sight nobody forgets. You pay: special art and code for one scene.\"], [\"The crew can wake it\", \"Why: it becomes a choice with the largest stakes on the planet. You get a new way for the campaign to turn. You pay: a whole new story branch to design and balance against the present endings.\"], [\"An enemy tries to wake it\", \"Why: the Empire or the Helix want an endless factory, and the crew can stop them. You get a mission with a clear villain. You pay: a new late quest, and that faction's plans must change.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\", \"deep_history\"], \"about\": \"everybody fears that the factory could wake, and it never does\"}"
      ]
     }
    }
@@ -1419,7 +1318,7 @@
    }
   },
   {
-   "statement": "The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew \"must confront the military-mind that remains there with the access key\", which is the war mind of the Spire (his words of 2026-12-26, in place of the older machine that does not care who holds them). It judges them, and a truth, a lie or a claim of rank can each win. [ARCS:96-98] [LAB:34] [LAB:68]",
+   "statement": "The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew \"must confront the military-mind that remains there with the access key\" (his words of 2026-12-26, in place of the older machine that does not care who holds them). It judges them, and a truth, a lie or a claim of rank can each win. [ARCS:96-98] [LAB:34] [LAB:68]",
    "sources": {
     "ARCS:96-98": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -1502,19 +1401,18 @@
    }
   },
   {
-   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:14-15]",
+   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-7]",
    "sources": {
-    "MERGE:1": {
+    "MERGE:1-7": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
      "text": [
-      "# The Spire is the Forge's Tall Tower: what the design and the code must change"
-     ]
-    },
-    "MERGE:14-15": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
-     "text": [
-      "Two designs were made for this one building: `../TheForge/TOWER_DUNGEON.md` and part one of `SECOND_PASS.md` here.",
-      "This page says what is settled, how the two insides become one, and what the code must change. It beats both designs where they differ."
+      "# The Spire is the Forge's Tall Tower: what the design and the code must change",
+      "",
+      "> **Changed by his words of the evening of 2026-12-26** (`ANSWERS.md`, `DESTROY_THE_WARLAB.md`): Archon gives the crew access codes to the Spire when they agree to destroy the War Lab; the key of the War Lab is held by the **military mind** that remains in the Spire, and the crew must confront it; a casket with an original is **refused by the ship at a distance**. The military mind **judges** the crew while the fire climbs (a truth, a lie or a claim of rank can each win). Archon's bomb **destroys the lab completely**; whoever takes the star drive lets the enemy out. Those pages beat this one.",
+      "",
+      "> **Changed again by his words of 11:56 PM of the same evening** (`ANSWERS.md`): **no Helix is in the Spire.** They are \"already on the Forge studying the machines and  trying to enter the Spire ... they do come in after the players.\" Every",
+      "> line below that puts their study, their staff or their rooms inside the tower is out. (One part of that is out since 2026-12-28: a few old turrets do still track inside.) There is **one door**: a clan that refuses Archon wins neither the key nor the engine.",
+      ""
      ]
     }
    }

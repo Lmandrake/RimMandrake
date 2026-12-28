@@ -6,6 +6,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - The clan starts the campaign with six founders. [OWNER:13244]
 - They are Nekko Vok, Captain, the oldest; Tobb Nkik, Keeper of the Articles; Griz Utinn, the Hands, who builds; Yeku, First-Hatched, the youngest and the only good shot; Sekki Vosh, the Long Pot, who cooks; and Wim Ateeka, the Twice-Kin, the medic. [START:154] [START:170] [START:181] [START:192] [START:204] [START:233]
+- PROPOSED: the sheet of the six gives each one an age, skills, traits, a past and a voice. Nekko is 47, Tobb 38, Griz 34, Wim 31, Sekki 29 and Yeku 19. Nekko does not dig, Griz does not talk to outsiders, and Tobb and Wim do not fight. [START:147-319]
 - Every Jawa is male / androgynous. His words of 2026-12-24: "We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok." The rules for the eggs, the free mating and the love stand as this page gives them. All of this is our own invention: never cite Star Wars canon for it. [SAID:1551]
 - A Jawa is small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]
 - Jawa lay eggs. An egg is ruined above 32 °C, and an adult is comfortable to 46 °C, so the clan cannot raise young in the open desert. Eggs need a burrow, a crawler hold or a cooled chamber. [CLAN:17-21]

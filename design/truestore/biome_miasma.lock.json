@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"A stinking, beautiful nursery where the sea dumps everything. Rot is power, and every surge brings orphans.\" [DESIGN:32-33]",
    "sources": {
     "DESIGN:32-33": {
-     "file": "design/concepts/Miasma/design.md",
+     "file": "old-designs:design/concepts/Miasma/design.md",
      "text": [
       "> *\"A stinking, beautiful nursery where the sea dumps everything. Rot is power, and every surge brings orphans.\"*",
       "> (owner, by card, 2026-10-20)"
@@ -18,7 +18,7 @@
    "statement": "\"Out of darkness, possibility. Out of muck and stink, rebirth... maybe.\" [DESIGN:35-36]",
    "sources": {
     "DESIGN:35-36": {
-     "file": "design/concepts/Miasma/design.md",
+     "file": "old-designs:design/concepts/Miasma/design.md",
      "text": [
       "> *\"Out of darkness, possibility. Out of muck and stink, rebirth... maybe. It's being worked out.\"*",
       "> (owner, `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) header)"
@@ -107,10 +107,10 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): a salt-crusted forest of mangal trees on stilt roots stands in brackish channels between a dying sea and the rivers that feed it, under a green-gold haze of its own breath. It has never rained here. The sea's whole cast has crowded into this fringe to breed, so the water boils with young; the mud is the planet's compost heap at fever heat, and the air makes people sick. Something vast lives in the shallows, and its children wash up at the crew's feet. [DESIGN:38-43] [DESIGN:52-53]",
+   "statement": "PROPOSED (the design of 2026-11-18): a salt-crusted forest of mangal trees on stilt roots stands in brackish channels between a dying sea and the rivers that feed it, under a green-gold haze of its own breath. It has never rained here, and it never does. The sea's whole cast has crowded into this fringe to breed, so the water boils with young; the mud is the planet's compost heap at fever heat, and the air makes people sick. Something vast lives in the shallows, and its children wash up at the crew's feet. [DESIGN:38-43] [DESIGN:52-53]",
    "sources": {
     "DESIGN:38-43": {
-     "file": "design/concepts/Miasma/design.md",
+     "file": "old-designs:design/concepts/Miasma/design.md",
      "text": [
       "A salt-crusted forest of mangal trees on stilt-roots, standing in brackish channels between a dying sea and the",
       "rivers that feed it, *\"under a green-gold haze of its own breath.\"* It has never once rained here. *\"Everything",
@@ -121,10 +121,506 @@
      ]
     },
     "DESIGN:52-53": {
-     "file": "design/concepts/Miasma/design.md",
+     "file": "old-designs:design/concepts/Miasma/design.md",
      "text": [
       "know what a salvage beach is. What they do not know is mud, brine, fever, a food chain that clicks, or the size of",
       "the thing in the shallows whose children keep washing up at their feet with a price on them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The haze never lifts, and it dims the light but does not make the place dark. [DESIGN:38-43] [DESIGN:72-75]",
+   "sources": {
+    "DESIGN:38-43": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "A salt-crusted forest of mangal trees on stilt-roots, standing in brackish channels between a dying sea and the",
+      "rivers that feed it, *\"under a green-gold haze of its own breath.\"* It has never once rained here. *\"Everything",
+      "ends up here: the water, the sins it carries, and the life running from the salt.\"* The sea is being pickled in",
+      "its own basin and its whole roster has crowded into this fringe to breed, so the water boils with young. *\"The",
+      "record density is not abundance. It is refugee crowding.\"* The ground *\"crawls with little armoured scuttlers that",
+      "everything eats.\"* The mud is *\"the planet's compost heap at fever heat\"*, and the air makes people sick."
+     ]
+    },
+    "DESIGN:72-75": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "**What cover this place gives, and which kind (same card: canopy, steam and fog slow the search by one step).**",
+      "- **From orbit: partial cover, two ways over.** A closed mangal canopy, and under it a haze that *\"never lifts\"*.",
+      "  Canopy and haze are one step each, and by his card of 2026-11-19 they add up: the search runs two steps slower",
+      "  here. It is never paused: this is a dim place, not a dark one."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the closed canopy and the haze each hide a landed ship one step from orbit, and the two add up. A searcher that is already on the ground is slowed by the mud and the channels. [DESIGN:72-79]",
+   "sources": {
+    "DESIGN:72-79": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "**What cover this place gives, and which kind (same card: canopy, steam and fog slow the search by one step).**",
+      "- **From orbit: partial cover, two ways over.** A closed mangal canopy, and under it a haze that *\"never lifts\"*.",
+      "  Canopy and haze are one step each, and by his card of 2026-11-19 they add up: the search runs two steps slower",
+      "  here. It is never paused: this is a dim place, not a dark one.",
+      "- **On the ground:** the haze softens everything and the root-maze breaks every sight line. A probe has to see",
+      "  the ship or the crew to count, and here it has to find them first. The ground is also the slowest to cross on",
+      "  the day side (the sheet keeps the donor's figure for how hard it is to move here and explains it as *\"the",
+      "  root-maze and the muck\"*), for the Empire as for the crew."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every map runs from a fresh end to a brine end, and ground, trees, animals and sickness sort along that line. [DESIGN:86-88] [CARDA:2-3]",
+   "sources": {
+    "DESIGN:86-88": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "the three it lands on matters for the rest of the stop, and the map says which is which: every map has a fresh",
+      "end and a brine end, and trees, animals, sickness and the colour of the muck all sort along the line between",
+      "them. Two trees bracket the line. The ilbareen lives only at the fresh end, and where brine has ever reached it"
+     ]
+    },
+    "CARDA:2-3": {
+     "file": "/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T023616Z_owner_card_answer.md",
+     "text": [
+      "Question (your Q2): only 12 of the 93 tiles touch a sea; what happens on the 81 inland tiles?",
+      "Picked: **Surge everywhere.** \"Every Miasma map has a brine lagoon at one end, too small for the world map, and it surges. This is how it is built now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the fresh end has the fertile mud. The middle has the worst air, because everything settles there. The brine end has the cleanest air, the firmest ground and the salt. [DESIGN:93-96]",
+   "sources": {
+    "DESIGN:93-96": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "**Where to park is a three-way trade.** The fresh end has the fertile mud and the crops. The middle of the line",
+      "has the worst air: the kit sorts the haze's load along the gradient, heaviest *\"where everything settles,",
+      "mid-gradient\"* (the built exposure reads salinity). The brine end has the cleanest air, the firmest ground, the",
+      "mother's water if there is one, and the salt."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): wet mud is fertile and slow to cross, the salt crust is firm and grows nothing, and the roots are the only true ground. [DESIGN:114-115]",
+   "sources": {
+    "DESIGN:114-115": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The mud is slow, the roots are the ground.** *\"The trees drink what nothing else can; the roots are the only",
+      "  ground.\"* Fresh mud is fertile and miserable to cross; salt crust is firm and dead."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the air carries the failed experiments of the mud, so people fall ill here more often than elsewhere. Time outdoors in the haze builds a mild illness that clears under a roof. [DESIGN:125-128]",
+   "sources": {
+    "DESIGN:125-128": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The air is a wager, and the ship is the roof.** The haze carries the mud's failed experiments: *\"the 15-day",
+      "  clock and the hope are the same process.\"* Sooner or later somebody is ill. Separately, time spent outdoors in",
+      "  the haze builds a mild exposure that clears under a roof (built). A crew that sleeps and works aboard pays less",
+      "  of it than a colony in the open would."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a humming gold cloud of insects goes through the forest and is the green-gold breath of the place seen close up. No tree needs it. [DESIGN:192-194]",
+   "sources": {
+    "DESIGN:192-194": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "10. **The swarm.** *On screen:* a humming gold cloud comes through the camp, *\"the green-gold breath the biome is",
+      "    named for, seen close up\"*; the day after, a Jawa is in bed. (As built the cloud is an animal and the fever is",
+      "    the biome's own clock: the two are not yet linked, and the old rule that the trees need the swarm was removed.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody ever says whose plagues these are. [CHOICES:403]",
+   "sources": {
+    "CHOICES:403": {
+     "file": "old-designs:design/concepts/Miasma/rewrite_choices.md",
+     "text": [
+      "| \"The war's leavings\" as the only allowed name for the plagues' origin | kit spec ban table | kept (dropped list already bars authorship) | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sea comes in by surges, not by a tide: there is no moon and no clock. Storms far away pile the sea against the shore, days apart and never on a plan, and a long breath from seaward warns of it. [DESIGN:136-140]",
+   "sources": {
+    "DESIGN:136-140": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The surge.** *\"No moon, no clockwork tide.\"* When storms far off pile the sea against the shore it comes up",
+      "  the channels, days apart and never on schedule, announced by *\"a long exhale from seaward.\"* Brine wets ground",
+      "  that was fresh. The salt line *\"moves miles per surge.\"* Then it draws back, never quite to the old line. The",
+      "  warning is long enough to get the crew back aboard; it is not long enough to move anything that was put in the",
+      "  wrong place."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the water draws back, but never quite to its old line. [DESIGN:136-140]",
+   "sources": {
+    "DESIGN:136-140": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The surge.** *\"No moon, no clockwork tide.\"* When storms far off pile the sea against the shore it comes up",
+      "  the channels, days apart and never on schedule, announced by *\"a long exhale from seaward.\"* Brine wets ground",
+      "  that was fresh. The salt line *\"moves miles per surge.\"* Then it draws back, never quite to the old line. The",
+      "  warning is long enough to get the crew back aboard; it is not long enough to move anything that was put in the",
+      "  wrong place."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): each surge leaves new goods among the roots, dead crops where the brine lay on bare ground, and sometimes young of the sea in pools that shrink. [DESIGN:141-146]",
+   "sources": {
+    "DESIGN:141-146": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **What the surge leaves, all at once.** New flotsam in the roots. Crops on unfloored ground the brine reached,",
+      "  dead. A tree that only lives in fresh water, the ilbareen, standing dead and white where the brine got to: the",
+      "  gauge that shows how far it came. And sometimes, in pools the water left behind, young of the sea that cannot",
+      "  get back. And often, in the days after, a karrimeth mass: thousands of thumb-sized shells flowing through the",
+      "  camp as one clicking body, *\"the surge's aftermath made visible\"*, a nuisance that *\"strips forage and fills the",
+      "  traps.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): in the days after a surge the ground can flow: a karrimeth mass, thousands of shells as small as a thumb, goes through a camp as one clicking body and strips what can be eaten. [DESIGN:144-146]",
+   "sources": {
+    "DESIGN:144-146": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "  get back. And often, in the days after, a karrimeth mass: thousands of thumb-sized shells flowing through the",
+      "  camp as one clicking body, *\"the surge's aftermath made visible\"*, a nuisance that *\"strips forage and fills the",
+      "  traps.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are no salt gates here, and nobody fights over the brine (2026-09-23). [CHOICES:462]",
+   "sources": {
+    "CHOICES:462": {
+     "file": "old-designs:design/concepts/Miasma/rewrite_choices.md",
+     "text": [
+      "| DECLINED, 2026-09-23: salt gates and contested brine. Of five proposals he chose the warden mother \"only, all the way\"; \"That is not licence to build salt gates\" | fauna roster §6b, items (befriending) | lost (declined by him); in the dropped list | Not a ship idea. The other three proposals are not on disk. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A canal from FlowWorks that connects to the sea lets the young and the mother swim along it (2026-09-23). [CHOICES:422]",
+   "sources": {
+    "CHOICES:422": {
+     "file": "old-designs:design/concepts/Miasma/rewrite_choices.md",
+     "text": [
+      "| Rescue by engineering: cut a channel so the water reaches the young, \"the gentler of the two rescue routes, and the more expensive\" | fauna roster §6b, cleanse (definition) | kept as merely active shared machinery (`FlowWorks`) | A crew with days can dig a short ditch. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Young that nobody harms often tame themselves. They love a person, but they can live only in water. [HISWORDS:121-122]",
+   "sources": {
+    "HISWORDS:121-122": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:281.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"frequently self-tame if there are no hostilities against them\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"the young often tame themselves when no one harms them\", \"context\": \"He was speaking of the young of the giant of the Miasma.\"}",
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:282.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"They love you but can only survive in the water\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"the young love you but live only in water\", \"context\": \"He was speaking of the young of the giant of the Miasma.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a stranded young cries, and a crew can find it by the cry. One that has been too long in its pool is changed: its gills go leathery and its fins spread into feet that do not quite work. [DESIGN:147-152]",
+   "sources": {
+    "DESIGN:147-152": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The orphans are an event, not a duty.** His words of 2026-11-10: *\"the colony doesn't HAVE to rescue them,",
+      "  this was supposed to just be an event, not the center of the whole biome.\"* A stranded young cries, and the cry",
+      "  can be located. Some have been in the pool too long and are changed by it: *\"gills going leathery, fins splaying",
+      "  into feet that don't quite work.\"* A crew member can carry one to connected water. Or pen it wet and sell it to",
+      "  the next ordinary trader, for a great deal. Or leave it. The pools shrink, and a",
+      "  bozzuga, the ambush frog of the fresh roots, eats stranded young as readily as scuttlers."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): an ordinary trader pays a great deal for a young that was kept wet. [DESIGN:147-152]",
+   "sources": {
+    "DESIGN:147-152": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The orphans are an event, not a duty.** His words of 2026-11-10: *\"the colony doesn't HAVE to rescue them,",
+      "  this was supposed to just be an event, not the center of the whole biome.\"* A stranded young cries, and the cry",
+      "  can be located. Some have been in the pool too long and are changed by it: *\"gills going leathery, fins splaying",
+      "  into feet that don't quite work.\"* A crew member can carry one to connected water. Or pen it wet and sell it to",
+      "  the next ordinary trader, for a great deal. Or leave it. The pools shrink, and a",
+      "  bozzuga, the ambush frog of the fresh roots, eats stranded young as readily as scuttlers."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great mother is a not-so-gentle giant who can be befriended when her young call out and are stuck. [HISWORDS:119]",
+   "sources": {
+    "HISWORDS:119": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:261.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"A not-so-gentle giant who can be befriended when its young call out for it and get stuck\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"a not-so-gentle giant is befriended through its stuck young\", \"context\": \"He was speaking of the giant of the Miasma.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): she is a warden mother, an enormous barnacled elder of the sea that came back to guard the young. She cannot get onto dry land. She is old, and it shows from the first sight of her. [DESIGN:153-160]",
+   "sources": {
+    "DESIGN:153-160": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **Sometimes there is a mother.** Not on every map: *\"only sometimes. And babies can be swept in without the",
+      "  mother present as well.\"* Where there is one she is a **warden mother**: *\"a not-so-gentle giant\"* in the",
+      "  shallows, an enormous barnacled sea elder, lethal within reach, who *\"cannot get on dry land\"*: *\"the sea's",
+      "  memory dying in its lifeboat.\"* She is visibly old from the first sight of her, and her inspect line says so",
+      "  outright (*\"a player who is surprised by her death means this was built wrong\"*). She can hear a",
+      "  stranded young and see it *\"and will never cross the few metres of dry ground between. A colony can.\"* Carry",
+      "  her young back and she stops counting the crew as prey. Sell one and her nursery remembers for good. Harvest",
+      "  inside her reach and tolerance ends on the spot. (As built she is not yet held to water on every step: her"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a crew that carries her young back is no longer prey to her. A harvest inside her reach ends that at once. [DESIGN:153-160]",
+   "sources": {
+    "DESIGN:153-160": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **Sometimes there is a mother.** Not on every map: *\"only sometimes. And babies can be swept in without the",
+      "  mother present as well.\"* Where there is one she is a **warden mother**: *\"a not-so-gentle giant\"* in the",
+      "  shallows, an enormous barnacled sea elder, lethal within reach, who *\"cannot get on dry land\"*: *\"the sea's",
+      "  memory dying in its lifeboat.\"* She is visibly old from the first sight of her, and her inspect line says so",
+      "  outright (*\"a player who is surprised by her death means this was built wrong\"*). She can hear a",
+      "  stranded young and see it *\"and will never cross the few metres of dry ground between. A colony can.\"* Carry",
+      "  her young back and she stops counting the crew as prey. Sell one and her nursery remembers for good. Harvest",
+      "  inside her reach and tolerance ends on the spot. (As built she is not yet held to water on every step: her"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): her protection is a place: with a back to her channel a camp has one side that nobody crosses, and a few steps inland it has nothing. [DESIGN:163-165]",
+   "sources": {
+    "DESIGN:163-165": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **Her protection is a place.** *\"A colony with its back to open water is nearly unraidable from that side. A",
+      "  colony four tiles inland gets nothing.\"* A ship set down with its back to her channel has one side nobody",
+      "  crosses. A ship parked inland has a neighbour."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody raises a young into a leviathan: \"The game isn't that long to watch it grow.\" [HISWORDS:1136]",
+   "sources": {
+    "HISWORDS:1136": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:442.2\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The game isn't that long to watch it grow.\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"the game is not long enough to watch a leviathan grow\", \"context\": \"He was refusing the idea to raise the young of the Miasma into a leviathan.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): she is the only giant of the place. [CHOICES:466]",
+   "sources": {
+    "CHOICES:466": {
+     "file": "old-designs:design/concepts/Miasma/rewrite_choices.md",
+     "text": [
+      "| The evicted overgrown colossus: \"a random giant dilutes them\" | roster json | kept (no second giant) | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rainbow blooms never lie: none of them is a trap, a mimic or a poison. [DESIGN:45-47]",
+   "sources": {
+    "DESIGN:45-47": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "And through all of it, flowers. *\"These plants should all be strangely beautiful but also a little sick looking.\"*",
+      "(owner, 2026-09-23). The rainbow blooms are the one thing here that is exactly what it seems: *\"VERY beautiful and",
+      "hopeful\"*, *\"never a trap, never a mimic, never toxic.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The five plants that catch prey eat scuttlers only. They never touch a person or a tame animal. [FLORA:53]",
+   "sources": {
+    "FLORA:53": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md",
+     "text": [
+      "| **What the carnivores may eat** | decision taken by question card | 🔴 **The scuttlers, never a colonist and never a tame animal.** Real pitchers and sundews eat insects and are harmless to people; this is the faithful reading. ⇒ Each predator is a **regulator of the arthropod floor**, which is why this sitting's other half matters to this one |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the trees drink river and sea alike and sweat salt from their leaves; thessamor, on its cage of stilt roots, makes the maze that people walk through. [FLORA:130]",
+   "sources": {
+    "FLORA:130": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md",
+     "text": [
+      "| 1 | `RM_Thessamor` | thessamor | **tripod prop-root cage under a broad low crown** | The trunk never touches the water — it begins a full metre up, carried on a splayed cage of prop-roots you can see straight through. Below the tide-mark the bark is wet black and polished; above it, grey-green and furred with a **white salt rime it has sweated out**, which flakes when touched. The crown is broad and low and permanently dripping. | anywhere brackish | **9** | 🔑 **The biome's structural unit and its most important object.** The stilt-root maze *is* this species — so the terrain, the architecture and the nursery cage of every horror the Grey Sea still holds are all one plant. Replaces `AB_MangroveTree`. | **OWED** — the largest canvas here |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the ilbareen lives only in fresh water. Where brine has reached it, it stands dead and white for years and shows how far the sea came. The brelloch, in its own salt, is the last thing alive before the salt. [DESIGN:88-90]",
+   "sources": {
+    "DESIGN:88-90": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "them. Two trees bracket the line. The ilbareen lives only at the fresh end, and where brine has ever reached it",
+      "stands dead and white for years: *\"a flagpole, and a graveyard of them.\"* The brelloch, squat and armoured in its",
+      "own salt, is *\"the last living thing before the salt wins.\"* (As built the surge kills ilbareen where it reaches;"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the aphreen looks inflamed and is perfectly healthy. Whoever learns that has learned to read the place. [DESIGN:121-124]",
+   "sources": {
+    "DESIGN:121-124": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The flowers are honest.** A crew that has learned on every other stop not to touch the pretty thing can touch",
+      "  these. The commonest plant in the delta, the aphreen, has every growing tip flushed red and furred as if",
+      "  inflamed: *\"it looks diseased and it is perfectly healthy, and a player who learns that about aphreen has",
+      "  learned how to read this biome.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): thrannock hangs between two trees like a net that someone left; when it is freshly full of rags and shell, the water was here lately. [DESIGN:109-113]",
+   "sources": {
+    "DESIGN:109-113": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The root-lines are the yard.** What the rivers carry and the sea throws back lodges in the roots: timber,",
+      "  brined wreck frames and tanks, loose goods. The crew combs it. This is the work they came for. The yard has a",
+      "  plant: thrannock, a root-mass strung between two trees like *\"a net someone left\"*, hung with *\"rags, shell,",
+      "  splintered wood, salt-bleached plastic.\"* *\"A freshly loaded thrannock means the water came up recently.\"* The",
+      "  near roots hold a little wood and cloth; the metal, the wrecks and the crying are farther out."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): every ismerrow has its own colours, and no two are alike. The pallasheen grows only on good loam and shows where it is. [FLORA:62] [FLORA:113]",
+   "sources": {
+    "FLORA:62": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md",
+     "text": [
+      "| 2 | Coleus collage — nine varieties, no two alike | ⭐ a species whose **every individual is a different colour scheme** | **ismerrow** |"
+     ]
+    },
+    "FLORA:113": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md",
+     "text": [
+      "| **quennath** — drinks its host, not the sea | **ismerrow** — no two alike | **velluric** — the trap is underwater | **pallasheen** — grows only on loam |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The braskeen floats and shuts on its prey. [HISWORDS:1792] [FLORA:185]",
+   "sources": {
+    "HISWORDS:1792": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792167856965096856:ownerSaid\", \"at\": \"2026-10-16T16:24:16Z\", \"kind\": \"ledger\", \"words\": \"Braskeen is awesome.\", \"subjects\": [\"biome_miasma\", \"art_and_look\"], \"about\": \"the braskeen is awesome\", \"ticket\": \"BRASKEEN_REDRAW_VARIATIONS_ON_E\"}"
+     ]
+    },
+    "FLORA:185": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md",
+     "text": [
+      "| 14 | `RM_Braskeen` | braskeen | **floating whorl of paired hinged blades** | A flat whorl lying on the surface, each arm ending in a pair of hinged blades held slightly open, fringed with stiff interlocking teeth. **The blades visibly close** when something touches them, and stay shut for a day with the catch showing between the teeth. Blade interiors are a raw wet pink. | waterwheel plant / snap-trap — a hinged closure | 1 | ⭐ 🔑 **The only plant on the page with motion**, which §9 explicitly asks for (*\"constant small life\"*). A channel of braskeen snapping shut one after another as scuttlers cross is the biome's best ambient moment. | **OWED** — needs open and closed states |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): scuttlers cover the mud in numbers that nobody counts, and every animal of the place lives on them. [DESIGN:98-101]",
+   "sources": {
+    "DESIGN:98-101": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "The ramp opens on a sound nobody aboard has heard before: *\"the wet click-and-chitter of the arthropod floor,",
+      "swarm-hum, channel-slap.\"* The mud is moving. It is scuttlers, *\"in uncountable numbers... faintly comic; the",
+      "entire food pyramid stands on their backs.\"* The commonest, the karravel, is a coin-flat disc whose legs never",
+      "show, and in numbers *\"the ground appears to be sliding.\"* Something flowerlike closes on one."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bozzuga is the giant frog that waits in ambush. It eats stranded young as readily as scuttlers. [HISWORDS:792] [DESIGN:147-152]",
+   "sources": {
+    "HISWORDS:792": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/MIASMA_AMBUSH_FROG_REMAKE_1.md:6.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"non-SW: keep the giant-ambush-frog body plan, new name + alienized art\", \"subjects\": [\"creatures\", \"biome_miasma\", \"art_and_look\"], \"about\": \"keep the giant ambush frog, with new name and alien art\", \"context\": \"The option he chose for the frog of the Miasma, which came from another mod.\"}"
+     ]
+    },
+    "DESIGN:147-152": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The orphans are an event, not a duty.** His words of 2026-11-10: *\"the colony doesn't HAVE to rescue them,",
+      "  this was supposed to just be an event, not the center of the whole biome.\"* A stranded young cries, and the cry",
+      "  can be located. Some have been in the pool too long and are changed by it: *\"gills going leathery, fins splaying",
+      "  into feet that don't quite work.\"* A crew member can carry one to connected water. Or pen it wet and sell it to",
+      "  the next ordinary trader, for a great deal. Or leave it. The pools shrink, and a",
+      "  bozzuga, the ambush frog of the fresh roots, eats stranded young as readily as scuttlers."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the lastvine is an animal and not a plant, and the duskfire throws burning fluid, so nobody fights it near something that can burn. [DESIGN:201-205]",
+   "sources": {
+    "DESIGN:201-205": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "*0.2.0 adds:* the survivor who gets up from the fever changed; the beauty oil pressed from the ugliest mud on the planet; the lastvine (*\"It is not a plant.\"*) that",
+      "spits acid, the duskfire that spits fire (*\"never fight one near anything you want to keep\"*) and the fermatalis,",
+      "*\"usually drunk on it\"*, which ferments whatever it breathes on and takes to a crew *\"especially if you bring a",
+      "drink\"*; the bed that takes a corpse and gives back bones and a named skull. With the campaign's cast: the hell's",
+      "lantern, a muffalo-sized worm whose pods *\"glow a sickly orange\"* in the dusk under the roots."
      ]
     }
    }
@@ -144,12 +640,105 @@
    "statement": "PROPOSED (the design): silver for a stranded young, and what that cost; scuttler meat, clean delta loam, salt and silt; thessamor wood; liliana silk; sarrash cloth; sharpshrimp chitin. [DESIGN:252-255]",
    "sources": {
     "DESIGN:252-255": {
-     "file": "design/concepts/Miasma/design.md",
+     "file": "old-designs:design/concepts/Miasma/design.md",
      "text": [
       "- **Silver for a stranded young,** and what it cost.",
       "- **Scuttler meat, delta loam** (clean, fertile soil from the sickest ground), **delta salt, delta silt.**",
       "- **Thessamor wood** from the mangals; **liliana silk** (his moth of 2026-10-08, which *\"never stops\"* spinning)",
       "  and eggs; **sarrash cloth**; **sharpshrimp chitin**."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The perfume oil of the place is an expensive oil that restores beauty. Artists use it as a glaze, and the vain use it as a balm. [HISWORDS:192]",
+   "sources": {
+    "HISWORDS:192": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/MIASMA_ATTAR_STILL_1.md:6.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"an expensive oil that restores beauty… Artists use it as a glaze… the vain use it as a balm\", \"subjects\": [\"biome_miasma\", \"trade_fuel_and_water\"], \"about\": \"an expensive oil that restores beauty, a glaze and a balm\", \"context\": \"His pick for what the Miasma gives, in place of the medicine.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The silk moth is named Liliana. [HISWORDS:1564]",
+   "sources": {
+    "HISWORDS:1564": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:122.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"RimMandrake tier, not SW. … Rename it Liliana.\", \"subjects\": [\"creatures\", \"biome_miasma\"], \"about\": \"the silk moth is ours and is named Liliana\", \"context\": \"He was speaking of the wingless silk moth called aaroxis dendoria.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): nothing here is a fuel. A crew can only render plants into it slowly, as anywhere. [DESIGN:262-267]",
+   "sources": {
+    "DESIGN:262-267": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "**Fuel: the emergency-slow kind, in the one place it is never short of feedstock; and a coast where it can be",
+      "bought.** (Owner's ruling of 2026-11-18.) Nothing in any Miasma source is a fuel. Rendering biomass is as slow",
+      "here as anywhere, but there is no end of biomass. Fuel",
+      "proper is bought: Bitterleaf, the Wildsteam seat on this coast, runs stills (*\"stills running attar, liquor, and",
+      "hope\"*), and the flotsam crews trade. Both are campaign layer, and whether Bitterleaf's stills sell fuel is",
+      "`UNSETTLED`. Bitterleaf is a sea-facing island with no road, so \"on this coast\" means a flight, not a walk."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the haze wears a ship that has no screen. A screen against small matter keeps the hull clean and the small animals off, so the ship stands in a ring of bare mud. [DESIGN:280-287]",
+   "sources": {
+    "DESIGN:280-287": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "2. **The haze (his ruling, one flag short of built).** His note on the particulate screen: *\"Light kinetic",
+      "   deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well",
+      "   as repels small animals.\"* The Miasma's air is vapor and bio contamination by its own description (*\"thick with",
+      "   the Working's breath\"*). As built the frame looks for pollution or a weather with a sand rate, and the haze has",
+      "   neither, so today the frame does not see it. Counting the haze is one flag on one weather, not a new system.",
+      "   *Answer:* the particulate screen. And because that screen *\"repels small animals\"*, a screened ship in this",
+      "   biome stands in a ring of mud with no scuttlers on it and no swarm over it. The haze counts: an unscreened ship",
+      "   wears slowly for the whole stop (`Answered on 2026-11-19` 1, by his ruling)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Bitterleaf is a Wildsteam settlement on an island of the Miasma in the Grey Sea, with no road to it. It is a kind of prison colony, where they try to reform violent offenders. [HISWORDS:1016]",
+   "sources": {
+    "HISWORDS:1016": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:561.1\", \"at\": \"2026-09-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Island exception, AND it's kind of a prison colony where they try to reform violent offenders\", \"subjects\": [\"factions\", \"biome_miasma\"], \"about\": \"the island seat is a prison colony for violent offenders\", \"context\": \"He was speaking of Bitterleaf, a settlement on a Miasma island in the Grey Sea with no land route.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): Wildsteam pilgrims come here when all hope is lost, and they die or go home with hope. The Deepwater vigil watches the sea die from posts at the mouths of the rivers. [DESIGN:229-232]",
+   "sources": {
+    "DESIGN:229-232": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **The Wildsteam** hold a seat on this coast, Bitterleaf, and make pilgrimage here: *\"come here when all hope is",
+      "  lost, and you either die or return with hope found.\"* *\"A Wildsteam pilgrim in the muck is on the worst day of",
+      "  their life, on purpose.\"* **The Deepwater vigil** watches the sea die from posts at",
+      "  the mouths. Both are campaign layer; whether either would fight the Empire is `UNSETTLED`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): other crews, Jawa crews among them, comb the same roots for flotsam. [DESIGN:227-228]",
+   "sources": {
+    "DESIGN:227-228": {
+     "file": "old-designs:design/concepts/Miasma/design.md",
+     "text": [
+      "- **Other flotsam crews,** Jawa among them, work these root-lines in the campaign's world. They are rivals for",
+      "  the same yard and the nearest thing to neighbours; the biome mod places none of them."
      ]
     }
    }

@@ -18,6 +18,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - No tile gives everything. The pieces add up only if the clan keeps moving. [CAMPAIGN:31-32]
 - Each biome must be worth a visit for something that the player can get, see or do nowhere else. [OWNER:8919]
 - The play is mostly "recovery, refiting, repair, and occasionally hacking together something", with rare materials that come by trade and salvage, not by mining. (2026-10-09) [HISWORDS:1582]
+- To take a wreck apart is a craft of its own. "Big, nasty, complex pieces of tech or systems" come home, and rooms of the ship are filled with "salvage pieces awaiting sorting, stripping, processing" that the clan works down. To give up on a piece and smelt it is "unholy (literally)". Droids and tools help, at a messy, round scavenger's nest and not at a bench; only rare finds are appraised (2026-10-03). [SCAV:11-22]
 - A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]
 
 ## The pillars
@@ -38,23 +39,25 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## The three pressures that keep the clan moving
 
 - The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]
-- After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:127]
-- Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:131]
-- One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:128-130]
-- Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:131]
+- After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:128]
+- PROPOSED (built, not judged by him): above the strike team the ladder has three more steps. A cordon of ion weapons aims at the ship itself and stops its engine for hours, never for good; then comes a breach by two raids of different kinds at once; and last a bombardment from orbit, which only a move answers. [LADDER:105-108]
+- Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:132]
+- One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:129-131]
+- Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:132]
 - The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]
 - Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]
+- What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). DELEGATED (a card of the same day): the desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time. [HWGAME:1918] [VISIB:446-449]
 
 ## How it ships and how it ends
 
-- The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:92-93]
+- The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:91-92]
 - Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]
 - There is no work to keep old saves alive ("No savegame preservation work", 2026-11-16) and no multiplayer support (2026-11-01). [HISWORDS:2704]
 - Every mod has rich Mod Settings that switch its features on and off. The housekeeping of the save file has no switch and is always on. (2026-09-11 and 2026-11-14) [HISWORDS:824]
 - "The Utinni scenario cannot be played without the full Star Wars layer." (2026-12-24) [HISWORDS:3727]
 - No beast of the base game lives in the Utinni scenario: "We should be cutting them. No vanilla beasts in Utinni scenario. We make our own." (2026-09-24) [HISWORDS:1189]
 - The many small mods combine into about sixteen big ones. Generic mods stay free of Star Wars names, and all biomes ship as one mod, Baroque Biomes. (2026-12-22; plan accepted 2026-12-23) [HISWORDS:3530]
-- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1087-1088]
+- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:923-924]
 - The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]
 - The game is open-ended until the clan takes one of the ways to win. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]
 - There are many ways to win and many ways off the planet. `ways_to_win.md` lists them all; the flight through the gate is one, and it ends the game with an ending screen. None of them is in the game now. [GANSWERS:5] [GANSWERS:9]
@@ -84,3 +87,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| SCAV | `old-designs:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md` |
+| LADDER | `old-designs:design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` |
+| HWGAME | `design/truestore/his_words/the_game.md` |
+| VISIB | `old-designs:design/Jawa/worldbuilding/colony_visibility_stat.md` |

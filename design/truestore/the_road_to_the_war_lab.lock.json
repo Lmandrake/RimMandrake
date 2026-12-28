@@ -823,7 +823,7 @@
    "statement": "If the player never opens it, \"there may be automated ways for it to occur too. Either way, no one will miss it\" (2026-09-12). [LAKES:249-252]",
    "sources": {
     "LAKES:249-252": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "  - **The trigger.** \"There will be multiple ways for the player to cause it. And",
       "    if they fail to do so, there may be automated ways for it to occur too.",

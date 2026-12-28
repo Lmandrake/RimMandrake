@@ -1,9 +1,0 @@
-{
-  "fixes": [
-    {
-      "id": "G1.1",
-      "changed": "Updated B2’s visual sort control to use T43’s saved living-gardener identity and far-overhead presentation and to confirm floor paths are unchanged beneath the gardener.",
-      "where": "bars.json bars/B2 sees.control"
-    }
-  ]
-}

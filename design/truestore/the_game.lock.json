@@ -186,6 +186,28 @@
    }
   },
   {
+   "statement": "To take a wreck apart is a craft of its own. \"Big, nasty, complex pieces of tech or systems\" come home, and rooms of the ship are filled with \"salvage pieces awaiting sorting, stripping, processing\" that the clan works down. To give up on a piece and smelt it is \"unholy (literally)\". Droids and tools help, at a messy, round scavenger's nest and not at a bench; only rare finds are appraised (2026-10-03). [SCAV:11-22]",
+   "sources": {
+    "SCAV:11-22": {
+     "file": "old-designs:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md",
+     "text": [
+      "1. **The FULL scavenging process.** *\"rooms filled with 'salvage pieces awaiting sorting, stripping,",
+      "   processing' back in the ship. SUPER Jawa. I really didn't like how vanilla rimworld just popped out",
+      "   components or metal or 'chunks' that you lugged back... Big, nasty, complex pieces of tech or systems",
+      "   brought back that you work on/work down. Or you give up on them and just smelt them, but that's",
+      "   unholy (literally).\"*",
+      "2. **Leaning to a new Salvaging skill** that replaces every recycle/disassembly skill use, because",
+      "   *\"taking things apart is NOT the same thing as building them\"*, but *\"careful not to let this turn",
+      "   into a total conversion... planning first... then make the decision together.\"*",
+      "3. **Appraisal for rare finds only.**",
+      "4. **Tools help, droids help, and a whole scavenger setup at the ship**: a messy, rounder",
+      "   \"scavenger's nest\", not a rectangular bench. Incompatibility with other recycle/repair mods declared",
+      "   *\"immediately and loudly in code\"*."
+     ]
+    }
+   }
+  },
+  {
    "statement": "A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]",
    "sources": {
     "OWNER:13246": {
@@ -359,9 +381,9 @@
    }
   },
   {
-   "statement": "After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:127]",
+   "statement": "After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:128]",
    "sources": {
-    "BIOMES:127": {
+    "BIOMES:128": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- After each landing, the Empire searches for the ship from orbit up a ladder (probe droid, scouts, strike team) across five visibility levels."
@@ -370,7 +392,21 @@
    }
   },
   {
-   "statement": "Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:131]",
+   "statement": "PROPOSED (built, not judged by him): above the strike team the ladder has three more steps. A cordon of ion weapons aims at the ship itself and stops its engine for hours, never for good; then comes a breach by two raids of different kinds at once; and last a bombardment from orbit, which only a move answers. [LADDER:105-108]",
+   "sources": {
+    "LADDER:105-108": {
+     "file": "old-designs:design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md",
+     "text": [
+      "| 3 | **Strike** | the first real raid: stormtroopers + attack droids (\"ruling-2 loadout\"), `EdgeDropGroups` + `ImmediateAttackSmart`, points = storyteller × Visibility curve | not REPELLED (per the Aftermath classifier) | beat it in a fight, or leave before it lands (a 12 h warning) | Letter on the probe's/spotter's success, *\"Strike team inbound — 12 h\"* |",
+      "| 4 | **Cordon** | **the ship is the target.** Imperial **ion emplacement** siege (lore: ion emplacements are Imperial anti-ship tech): `Siege` strategy with an ion mortar, aimed at the gravship's footprint. Ion = EMP, so it disables the grav engine **temporarily**, never destroys it | the emplacement stands for 2 days | assault the siege camp, **or launch before the first ion volley** (warning gap ~1 day). ⛔ Never trap: the ion lockout lasts hours, never days, so the escape stays open | Letter *\"They are building a cordon\"*. The emplacement is visible on landing |",
+      "| 5 | **Breach** | heavy assault: `ImmediateAttackBreaching` with breacher kinds, plus a second group by `CenterDrop`. **Two raid kinds at once** | not REPELLED | win a hard fight, or leave | Letter, 6 h warning |",
+      "| 6 | **Bombardment** | **orbital strike.** Vanilla `Bombardment` targeted on the gravship's area, then the existing endless waves as the terminal state. This is the only rung where \"more troopers\" is allowed, because by now it is punishment for staying | — (terminal) | **leave.** A 1-day telegraph with a target circle drawn on the map | Letter *\"Star Destroyer in orbit\"*, 1 day out, and the target area is marked |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:132]",
    "sources": {
     "CAMPAIGN:55-57": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
@@ -380,7 +416,7 @@
       "  safety* [owner 2026-08-14] — and substitute their own dangers and scarcities"
      ]
     },
-    "BIOMES:131": {
+    "BIOMES:132": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Nothing pauses the search permanently; no biome is a free hideout. Cover reflects what is on the tile at that moment: a blast, Burn, Unveiling or lit ship removes dark or cover while it lasts."
@@ -389,9 +425,9 @@
    }
   },
   {
-   "statement": "One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:128-130]",
+   "statement": "One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:129-131]",
    "sources": {
-    "BIOMES:128-130": {
+    "BIOMES:129-131": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- One step of cover adds one level and makes each search wait about 1.4 times longer.",
@@ -402,9 +438,9 @@
    }
   },
   {
-   "statement": "Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:131]",
+   "statement": "Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:132]",
    "sources": {
-    "BIOMES:131": {
+    "BIOMES:132": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Nothing pauses the search permanently; no biome is a free hideout. Cover reflects what is on the tile at that moment: a blast, Burn, Unveiling or lit ship removes dark or cover while it lasts."
@@ -436,7 +472,27 @@
    }
   },
   {
-   "statement": "The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:92-93]",
+   "statement": "What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). DELEGATED (a card of the same day): the desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time. [HWGAME:1918] [VISIB:446-449]",
+   "sources": {
+    "HWGAME:1918": {
+     "file": "design/truestore/his_words/the_game.md",
+     "text": [
+      "> THREAT-SCOPED patching. The global-vs-threat-scoped fork is closed: the Postfix replaces threat points for HOSTILE events only. Quest budgets, herd sizing and friendly arrivals stay on vanilla wealth scaling."
+     ]
+    },
+    "VISIB:446-449": {
+     "file": "old-designs:design/Jawa/worldbuilding/colony_visibility_stat.md",
+     "text": [
+      "**Tile memory RULED (owner card, 2026-08-31): the desert remembers, decaying**",
+      "— a returned-to tile restores a decayed fraction of its old Visibility",
+      "(halved per season away, TUNE). Old camps become a strategic resource; never",
+      "free, never forever."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:91-92]",
    "sources": {
     "CAMPAIGN:3": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
@@ -444,7 +500,7 @@
       "**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at"
      ]
     },
-    "RULINGS:92-93": {
+    "RULINGS:91-92": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Treat all five RimWorld DLCs (Royalty, Ideology, Biotech, Anomaly, Odyssey) as hard prerequisites of design, shipping, and testing, equal to the base game.",
@@ -527,9 +583,9 @@
    }
   },
   {
-   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1087-1088]",
+   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:923-924]",
    "sources": {
-    "RULINGS:1087-1088": {
+    "RULINGS:923-924": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Permanently ban automated or programmatic worldgen and any player-facing worldgen, seed sweep, variant generator, or setting that could roll an alternative planet. Close such requests as dropped, never deferred to v2.",

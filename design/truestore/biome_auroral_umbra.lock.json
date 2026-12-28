@@ -80,7 +80,7 @@
    "statement": "It lies at the point of the planet farthest from the sun. The field that the sun drapes round the planet collapses over that point, so the aurora here is the strongest and brightest on the planet, and radiation is curiously high. The aurora works on minds and on bodies, and it makes surges in electrical circuits. [SHEET:85-91]",
    "sources": {
     "SHEET:85-91": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "🔴 **The substellar point is the planet's north magnetic pole** — unusual, and it speaks to",
       "planet-level engineering (§8). Consequences: the day face takes the sun's radiation with",
@@ -108,7 +108,7 @@
    "statement": "The aurora's chemistry in this air makes the dark stuff that fills the Abyss: the Dark is ash of the aurora, blown toward the terminator. [SHEET:93-95]",
    "sources": {
     "SHEET:93-95": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "🔴 **Umbra is the crags' tholin factory** (owner-ratified cross-flow): auroral and particle",
       "chemistry in a hydrocarbon atmosphere manufactures the fractal organics that fill the",
@@ -121,7 +121,7 @@
    "statement": "In clear aurora, the common state, nothing blocks sight: the curtains and the stars give the light, and ranged fire works. The sky is the most beautiful on the planet. [SHEET:146-147]",
    "sources": {
     "SHEET:146-147": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "- **Aurora-clear** — the common state. 🔴 **No visibility blockage** (owner): starlight",
       "  and curtain-light; ranged fire works; the sky is the most beautiful on the planet."
@@ -133,7 +133,7 @@
    "statement": "Roads cross it. [SHEET:185]",
    "sources": {
     "SHEET:185": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "10. 🔴 **Roads are allowed in the Umbra** (owner, 2026-10-20, by card: \"Roads hidden on 34 Umbra tiles and 9 Gelatinous Slime tiles because the biome specs ban roads\" -> \"Allow roads on both\"; also \"For now just replicate where we had roads before\") — the hand-made world record has road links there. `RUT_Umbra` sets `allowRoads=true`."
      ]
@@ -144,14 +144,14 @@
    "statement": "Its life is the most alien on the planet outside the seas. It is built on hydrocarbons or on ammonia and it loves the cold; no creature here is an icy copy of an animal of the day side. [SHEET:122-123] [SHEET:167-168]",
    "sources": {
     "SHEET:122-123": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "**The most alien life in the cast, save the oceans** (owner's ruling). The admission test:",
       "hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analog."
      ]
     },
     "SHEET:167-168": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "1. 🔴 **No icy dayside analogs** — a def that is an ice-reskin of a dayside animal",
       "   resident here is a violation (move it terminator-ward or cut)."
@@ -169,7 +169,7 @@
      ]
     },
     "SHEET:125-128": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "- ⭐ **The Burners, ascendant** (owner: \"yet more powerful here and almost required\"): the",
       "  blue-fire halo is not a sprint trick here, it is **locomotion** — such is the cold that",
@@ -206,7 +206,7 @@
      ]
     },
     "SHEET:169-170": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "2. 🔴 **No kyber here** — crystal flora defs carrying kyber/lightsaber properties are a",
       "   violation; that content belongs to the caverns."
@@ -218,7 +218,7 @@
    "statement": "Nothing native lives through the crossing to the day side. [SHEET:162]",
    "sources": {
     "SHEET:162": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "- Nothing native survives the crossing dayside (R-H10)."
      ]
@@ -229,7 +229,7 @@
    "statement": "PROPOSED (the sheet): on the Ammonia Flats, a part of this land, ammonia is liquid, and there life is built on ammonia. [SHEET:78-81]",
    "sources": {
     "SHEET:78-81": {
-     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
      "text": [
       "- **Ammonia Flats — the polar solvent returns.** Ammonia is liquid across this biome's",
       "  whole range and it is *polar* — the classic water-analog. The Flats — 692 tiles of this",

@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"A ceiling of cathedral living glass, where every creature is bedecked in reverent light. Shame most of them are so big, hungry, and quick.\" [DESIGN:37-38]",
    "sources": {
     "DESIGN:37-38": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "> *\"A ceiling of cathedral living glass, where every creature is bedecked in reverent light. Shame most of them are",
       "> so big, hungry, and quick.\"* (owner, 2026-10-20)"
@@ -142,7 +142,7 @@
    "statement": "The light well moves on, and the floor and the rim show it about a day ahead: the rim thickens and dulls, the column narrows and cools off its gold, the shoals thin out. A new well opens elsewhere, so the sea always has light, just not where it was. Nobody owns a well. [DESIGN:145-149]",
    "sources": {
     "DESIGN:145-149": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The light leaves.** His words, 2026-09-26: *\"the light can move around slowly over a week.\"* A well's rim",
       "  thickens and dulls overhead, the column narrows and cools off gold, the shoals thin out, and then that ground is",
@@ -157,7 +157,7 @@
    "statement": "A new well never opens on ground that the river covers, nor on the ship. [DESIGN:165-166]",
    "sources": {
     "DESIGN:165-166": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Wells do not open in the river's reach.** A new column never stands on ground the current or the surge covers,",
       "  nor on the hull. The light must not lead the crew into the water."
@@ -176,7 +176,7 @@
      ]
     },
     "DESIGN:117-130": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The river that looks dry.** *\"You see the floor is a river because the litter on it is travelling.\"* Lit stakes",
       "  stand every few paces along both banks: *\"people who have lived here for generations do not leave a river",
@@ -200,7 +200,7 @@
    "statement": "Once in a while the undersurge comes: the river climbs over its stakes for about a day and takes what was left on the inner bank. The combs on the banks blaze, the fans line up and the eels leave hours before. [DESIGN:157-160]",
    "sources": {
     "DESIGN:157-160": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The undersurge.** *\"The dry rivers breathe.\"* Hours ahead the bank combs blaze blue-white, the fans snap into",
       "  line, the eels are gone upstream and the litter on the bed runs faster. Then the current climbs past the stakes",
@@ -220,7 +220,7 @@
      ]
     },
     "DESIGN:184-188": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "  translucent blue-green sheets catching the beams, right up until the day you need to leave.\"* Flakes settle on the",
       "  hull all the time. Now and then the lid lets go of a whole pane: a shadow the shape of a window grows on the",
@@ -235,7 +235,7 @@
    "statement": "A deck that is laden with panes holds back a launch only until the crew clears it; it never strands a ship. [DESIGN:189-196]",
    "sources": {
     "DESIGN:189-196": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- *What it costs.* A launch waits until the deck is cleared, one job per pane. *\"The sky knows where it is parked.\"*",
       "- *What answers it.* Hands. Clearing is ordinary work the crew can always do, and each cleared pane is harvest:",
@@ -265,7 +265,7 @@
    "statement": "Nobody raids here: the Deepwater do not raid, and there is no hostile faction on this floor. [DESIGN:295-296] [SHEET:131-132]",
    "sources": {
     "DESIGN:295-296": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Nobody raids.** *\"no hostile faction or raid-analog of any kind\"* (the danger pass's own limit). *\"The Deepwater",
       "  do not raid\"*, and their holdings *\"never become a war camp.\"*"
@@ -284,7 +284,7 @@
    "statement": "OPEN: whether the ship's heavy field stops a falling pane, and whether a crew that comes back finds the same floor. [DESIGN:190-194] [DESIGN:526-528]",
    "sources": {
     "DESIGN:190-194": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- *What answers it.* Hands. Clearing is ordinary work the crew can always do, and each cleared pane is harvest:",
       "  *\"the sea pays you for evicting it.\"* Moving the ship away from a dying well slows the fall. `UNSETTLED`: whether",
@@ -294,7 +294,7 @@
      ]
     },
     "DESIGN:526-528": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Whether a returning ship finds the same floor, and whether its wells aged while it was away.** The intent is",
       "  recorded as *\"one floor per sea, kept forever, discardable on purpose\"*; the cleanse's review found nobody had",
@@ -307,7 +307,7 @@
    "statement": "The beach is a white salt pan in a wind that never stops, with single black blade plants that throw long shadows. Nothing schools or herds there, and nothing there hides a ship from orbit. [DESIGN:346-355] [SHEET:125-126]",
    "sources": {
     "DESIGN:346-355": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "*\"A white salt pan under a permanent horizontal wind, with a dying sea on one side and a single black sail standing",
       "on it, throwing a shadow that runs to the horizon.\"* The shore sheet's law is the opposite of the floor's: solitary,",
@@ -368,7 +368,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is the last ordinary sea on the planet, under a lid that is one organism from shore to shore, a living stained-glass ceiling, a sky and not a surface. Kelp towers stand in each shaft of gold, and everything alive carries its own lamp. Rivers that look dry run along the bottom, channels of heavier water. The banks are the wealth, the columns are the light, and the dark between belongs to the hunters. This sea kills with biology: with its own abundance. [DESIGN:42-45] [DESIGN:49-56] [DESIGN:60-62]",
    "sources": {
     "DESIGN:42-45": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "The last ordinary sea on the planet, under a lid. The lid is **the waveglass** (his name, typed 2026-09-26: *\"love",
       "what you made but just call it waveglass\"*): one organism from shore to shore, seen from far below as *\"a living",
@@ -377,7 +377,7 @@
      ]
     },
     "DESIGN:49-56": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "the sea floor.\"* Kelp towers stand in each one. Silver shoals turn in the gold. Everything alive carries its own",
       "lamp: *\"Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making",
@@ -390,7 +390,7 @@
      ]
     },
     "DESIGN:60-62": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "A design pass named how this sea hurts people, and the line holds: *\"The Grey kills you with chemistry and the Scald",
       "with physics; the Twilight kills you with biology — with the abundance itself.\"* Nothing here is hostile the way a",
@@ -421,7 +421,7 @@
      ]
     },
     "DESIGN:161-164": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The gardener goes over.** The lid's keeper is the lanternwhale, the largest living thing in the seas: *\"It does",
       "  not notice you. That is the whole of its character, until you make it.\"* The floor dims, the *\"far slow calls\"*",
@@ -442,7 +442,7 @@
      ]
     },
     "DESIGN:137-139": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The dark between the wells.** Soot-black strings that only grow where nothing has been bright for a long",
       "  time, and one long patient shape. The loohn *\"waits far more than it hunts\"*,",
@@ -455,7 +455,7 @@
    "statement": "Two silver shoals share the sea by light: the niim is the lit shoal of the wells and the noolim the dark shoal between them (his card of 2026-09-26). [DROP:1054-1055]",
    "sources": {
     "DROP:1054-1055": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "- **Q3 — Niim and noolim.** ✅ RULED 2026-09-26 (card): TWO, split by light — niim the",
       "  lit shoal of the shafts, noolim the dark shoal of the between; disentangle their"
@@ -467,7 +467,7 @@
    "statement": "The lunoowa looks like a torn scrap of the lid until it swims away. The hollu is a piece of the lid in its last stage of life, a drifting bell. The dancing skresh are gold-amber bells that turn together and sting mildly. The oobo hangs in the kelp crowns and hunts by letting go. The liiru is a ribbon of light, and a long thin meal. [DESIGN:456-458] [DESIGN:241-242] [DESIGN:250-253] [DESIGN:272-274]",
    "sources": {
     "DESIGN:456-458": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- The animals: both shoals split by light, the loohn, the pickers and the mimic, the grazers, the kelp crab and",
       "  squid, the channel eel, the bells, the dancers, the drop-hunter, the ribbon, the lanternwhale, the gripping terror",
@@ -475,14 +475,14 @@
      ]
     },
     "DESIGN:241-242": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "4. **The piece of sky that leaves.** *On screen:* a Jawa bends to pick up a torn scrap of fallen lid and the scrap",
       "   swims off. The lunoowa is *\"indistinguishable from a torn piece of roof until it moves.\"*"
      ]
     },
     "DESIGN:250-253": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "8. **The dancers.** *On screen:* a pack of gold-amber bells turning together under the brightest pane, *\"as if to",
       "   music nobody else can hear.\"* A Jawa walks into them. *\"The frills sting, mildly.\"*",
@@ -491,7 +491,7 @@
      ]
     },
     "DESIGN:272-274": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "16. *(Beach)* **The first fishing.** *On screen:* desert Jawa with a line in a sea, in a wind that never stops, on",
       "    an empty white pan, pulling up something that is still lit. The liiru is *\"a long thin excellent meal and a",
@@ -504,7 +504,7 @@
    "statement": "The pallu floats in the light columns and sinks when they close. The nuudal graze the rain of detritus like cattle. The weloon feeds on fallen panes. The aluun grows as gold-lit shells on the kelp, where the tikkarr, a long-legged crab, climbs and the kellu, a squid with black ink, hides. The murrol is a channel eel so slow that it is picked up by hand. [DESIGN:456-458] [DESIGN:133-135] [PASS:276-277]",
    "sources": {
     "DESIGN:456-458": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- The animals: both shoals split by light, the loohn, the pickers and the mimic, the grazers, the kelp crab and",
       "  squid, the channel eel, the bells, the dancers, the drop-hunter, the ribbon, the lanternwhale, the gripping terror",
@@ -512,7 +512,7 @@
      ]
     },
     "DESIGN:133-135": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "  the beds are gathered. The channel eel is *\"so slow that bank-harvesters pick them up by hand.\"* The fat grazers",
       "  move *\"through the fall like cattle through a snowfall.\"*",
@@ -532,7 +532,7 @@
    "statement": "The bulloo, a small drifter filled with gas, weeps a gel that can be refined into a little fuel. It is rare here. [DESIGN:218-221]",
    "sources": {
     "DESIGN:218-221": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- *The trickle.* One animal on this sea's roster is a small gas-filled drifter described in source as *\"slowly",
       "  weeping a thick gel that can be refined into fuel\"* (the bulloo, which is the Forge's animal and also lives here).",
@@ -603,7 +603,7 @@
    "statement": "The hoolimbre is the lamp-bladder weed, and the noothelm grows a single golden bulb. Almslight is a low lit turf; lit turf is the safe road. The weircomb grows on the river banks and blazes blue-white hours before a surge. The hushcoral's small gold lights go out near a false lamp. [DESIGN:452-458] [DESIGN:135-139] [DESIGN:157-158] [PASS:192-194] [PASS:245-268]",
    "sources": {
     "DESIGN:452-458": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "  gilt, the light-pipe runner. (built; the afterglow, the wilt and the well-driven placement are behind a switch",
       "  the cleanse wanted off)",
@@ -615,7 +615,7 @@
      ]
     },
     "DESIGN:135-139": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Light you can carry.** The lamp-bladder weed hangs in *\"a hanging curtain of soft lamps\"*. A cut bladder glows",
       "  for days and then rots: *\"the torch you chase the light with.\"*",
@@ -625,7 +625,7 @@
      ]
     },
     "DESIGN:157-158": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The undersurge.** *\"The dry rivers breathe.\"* Hours ahead the bank combs blaze blue-white, the fans snap into",
       "  line, the eels are gone upstream and the litter on the bed runs faster. Then the current climbs past the stakes"
@@ -674,7 +674,7 @@
    "statement": "The murkspindle, soot-black strings, grows only where nothing has been bright for a long time, and a stand that turns brown shows that a well is about to open there. The gloamurn, a dark sponge, drinks a well's light for a week and gives it back when the well has gone; the Deepwater call that lit ground the afterglow. [DESIGN:150-154] [PASS:549-550]",
    "sources": {
     "DESIGN:150-154": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **The floor forecasts it.** A stand of the soot-black strings browning means a well is about to open there. The",
       "  gold haze in a column thinning means it is closing; when it closes the haze settles as *gilt*, and *\"for a few",
@@ -811,7 +811,7 @@
    "statement": "PROPOSED (the design): pane; timber, fibre and food from the kelp; meat and catch in quantity; cores of ledger coral. Not salvage. [DESIGN:332-336] [DESIGN:342]",
    "sources": {
     "DESIGN:332-336": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Pane,** off the deck and off the floor.",
       "- **Timber, fibre and food from the kelp:** *\"food, fiber, and the wet lattice-timber\"*, on a world with almost no",
@@ -821,7 +821,7 @@
      ]
     },
     "DESIGN:342": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Not salvage.** That is the joke of the stop."
      ]
@@ -832,14 +832,14 @@
    "statement": "There is nothing to mine here. A wreck on this floor was stripped long ago, carries the mark of the Compact and is worth nothing. [DESIGN:140-141] [DESIGN:243-245]",
    "sources": {
     "DESIGN:140-141": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "- **Nothing to dig.** *\"A player who wants to mine the Twilight finds nothing.\"* The stripped hull is",
       "  *\"worth 0 silver and it is the most eloquent object on the floor.\"*"
      ]
     },
     "DESIGN:243-245": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "5. **Somebody got here first.** *On screen:* the whole crew converging on a wrecked hull in the dark, and standing",
       "   around it. A painted Compact mark, shells growing on the ribs, *\"nothing inside.\"* *Why it is funny:* they are",
@@ -852,7 +852,7 @@
    "statement": "Fuel here is only the slow way, rendered from plants and animals; nobody on the floor sells it. [DESIGN:213-226]",
    "sources": {
     "DESIGN:213-226": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "**Fuel: the emergency route only, with a trickle.** His ruling: *\"Every biome has a fuel source, but for most its",
       "the hideously slow route of rendering biomass into chemfuel. Uselessly slow, only for emergencies.\"*",
@@ -899,7 +899,7 @@
    "statement": "Its creatures carry luminous balls, bladders or patches of glowing organisms, so the place is dim and well populated by local light, beside the moving patches from the shafts of gold. [DROP:98]",
    "sources": {
     "DROP:98": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor. I don't know what the \"mold mats\" are and I'm not sure we need them. We definitely want kelp analogs and many other kinds of seaweed, but each should be made wild and alien-looking. Colors should be lustrous green and blue-green. It's a pretty ocean. Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light. The underwater rivers are just channel-patterns in the terrain, like riverbeds on the surface. Propose at least twelve interesting analogs to real-world seaweed, the more alien the better. There should be a lot of little creatures clinging around all those plants, a lot of fish analogs. Fishing here should be prolific and unlimited, and draw from these same populations in terms of type, name, and appearance. The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome. Now, we need some really great unique contents here to keep up with the Scald and Grey. What could be down here? I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about. There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).\""
      ]
@@ -921,7 +921,7 @@
    "statement": "Its seaweeds are many, each wild and alien to look at. Many little creatures cling to the plants, and there are many fish. Fishing here is \"prolific and unlimited\", and the catch is of the same kinds, names and looks as what lives on the floor. [DROP:98]",
    "sources": {
     "DROP:98": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor. I don't know what the \"mold mats\" are and I'm not sure we need them. We definitely want kelp analogs and many other kinds of seaweed, but each should be made wild and alien-looking. Colors should be lustrous green and blue-green. It's a pretty ocean. Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light. The underwater rivers are just channel-patterns in the terrain, like riverbeds on the surface. Propose at least twelve interesting analogs to real-world seaweed, the more alien the better. There should be a lot of little creatures clinging around all those plants, a lot of fish analogs. Fishing here should be prolific and unlimited, and draw from these same populations in terms of type, name, and appearance. The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome. Now, we need some really great unique contents here to keep up with the Scald and Grey. What could be down here? I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about. There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).\""
      ]
@@ -932,7 +932,7 @@
    "statement": "The only weather on the sea floor is a change of light: how clear the water is, and clouds or large creatures above. [DROP:98]",
    "sources": {
     "DROP:98": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor. I don't know what the \"mold mats\" are and I'm not sure we need them. We definitely want kelp analogs and many other kinds of seaweed, but each should be made wild and alien-looking. Colors should be lustrous green and blue-green. It's a pretty ocean. Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light. The underwater rivers are just channel-patterns in the terrain, like riverbeds on the surface. Propose at least twelve interesting analogs to real-world seaweed, the more alien the better. There should be a lot of little creatures clinging around all those plants, a lot of fish analogs. Fishing here should be prolific and unlimited, and draw from these same populations in terms of type, name, and appearance. The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome. Now, we need some really great unique contents here to keep up with the Scald and Grey. What could be down here? I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about. There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).\""
      ]
@@ -954,7 +954,7 @@
    "statement": "When the shadow of the great whale passes there are eerie booming sounds and little light, and the animals take fright. Then it rains detritus, parasites and things like barnacles \"with glowing bits in them like gems\", and the whole sea goes into overdrive to eat them. [DROP:1274]",
    "sources": {
     "DROP:1274": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"I love the shadow of the whale-analog leads to eerie booming sounds and little light... animals freak out... and then it starts raining detritus, parasites, barnacle analogs with glowing bits in them like gems. and the whole ecosystem goes into overdrive and starts eating them at great speed.\""
      ]
@@ -965,7 +965,7 @@
    "statement": "The Deepwater have settled this sea and cleaned up most of the scavenge and the open mineral wealth, so what is special here is in the plants and animals more than in minerals. [DROP:98]",
    "sources": {
     "DROP:98": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor. I don't know what the \"mold mats\" are and I'm not sure we need them. We definitely want kelp analogs and many other kinds of seaweed, but each should be made wild and alien-looking. Colors should be lustrous green and blue-green. It's a pretty ocean. Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light. The underwater rivers are just channel-patterns in the terrain, like riverbeds on the surface. Propose at least twelve interesting analogs to real-world seaweed, the more alien the better. There should be a lot of little creatures clinging around all those plants, a lot of fish analogs. Fishing here should be prolific and unlimited, and draw from these same populations in terms of type, name, and appearance. The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome. Now, we need some really great unique contents here to keep up with the Scald and Grey. What could be down here? I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about. There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).\""
      ]
@@ -976,13 +976,13 @@
    "statement": "A crew can farm down here: in ordinary growing zones on the sea floor, or in floating cube and sphere cages on a chain, which use up no floor. Luminous vines can be laid out as decoration once grown and cut: an underwater plant stays alive after it is picked. [DROP:1136] [DROP:1142]",
    "sources": {
     "DROP:1136": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"I love the idea that there is a rich opportunity to farm down here. Underwater plants in either on traditional grow zones on the sea floor or even tethered like floating cube cages or sphere cages with a chain leading down to its tether on the surface. Show case technology for the Deepwater faction. Unique plants and capabilities. Huge variety for starwars cuisine mod. The idea that you can grow sphere colonies of microorganisms bright enough to be like sunlight to grow plants is very cool. Luminous vines the players can lay around to decorate after they're grown and harvested. underwater plants have the unusual property of staying alive after you \"pick\" them, so you can then decorate with a living plant easily. I love the shadow of the whale-analog leads to eerie booming sounds and little light... animals freak out... and then it starts raining detritus, parasites, barnacle analogs with glowing bits in them like gems. and the whole ecosystem goes into overdrive and starts eating them at great speed. I love that the floating farming doesn't use up surface space because it floats above you.\""
      ]
     },
     "DROP:1142": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"I love that the floating farming doesn't use up surface space because it floats above you.\""
      ]
@@ -993,13 +993,13 @@
    "statement": "The rivers on the floor are channels in the ground, like riverbeds on land, and they still carry a person who steps in. [DROP:98] [DROP:170]",
    "sources": {
     "DROP:98": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor. I don't know what the \"mold mats\" are and I'm not sure we need them. We definitely want kelp analogs and many other kinds of seaweed, but each should be made wild and alien-looking. Colors should be lustrous green and blue-green. It's a pretty ocean. Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light. The underwater rivers are just channel-patterns in the terrain, like riverbeds on the surface. Propose at least twelve interesting analogs to real-world seaweed, the more alien the better. There should be a lot of little creatures clinging around all those plants, a lot of fish analogs. Fishing here should be prolific and unlimited, and draw from these same populations in terms of type, name, and appearance. The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome. Now, we need some really great unique contents here to keep up with the Scald and Grey. What could be down here? I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about. There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).\""
      ]
     },
     "DROP:170": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "### 2.2 RULED: the underwater rivers STILL CARRY YOU — ban 3 stays live as a real mechanism"
      ]
@@ -1010,7 +1010,7 @@
    "statement": "Fishing is done from the shore: \"you don't fish at the bottom of the ocean\". On the floor the fish are hunted and the beds are gathered. [RIVERPASS:245]",
    "sources": {
     "RIVERPASS:245": {
-     "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md",
      "text": [
       "   owner-typed 2026-09-26, *\"you don't fish at the bottom of the ocean\"* — fishing"
      ]
@@ -1021,7 +1021,7 @@
    "statement": "A lamp draws no attack here, where everything is lit; that belongs to the dark floors of the Grey Sea and the Scald. [GDANGER:166-168]",
    "sources": {
     "GDANGER:166-168": {
-     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md",
      "text": [
       "cut it there and sent it here — typed, 2026-09-26: *\"Actually attacking light makes",
       "more sense in the Grey and Scald (dark on the bottom) than it does on the beautiful",

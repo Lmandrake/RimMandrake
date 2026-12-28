@@ -104,7 +104,7 @@
 - Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life.
 - Every race carries `RM_HydrocarbonLife` and butchers to an inedible product; items carry no `<ingestible>`, food parent or food category; corpses fail `CanEverEat`.
 - Player use is fuel, materials and trade goods, never food. Water ice and melt water are water, not hydrocarbon life.
-- **Checked by:** chain `chill_hydrocarbon_inedible` in `src/RimMandrake/TerminalBiomes/validation.py` (design: `design/concepts/TerminalBiomes/TheChill_design.md` §What forces the crew out).
+- Enforced by: the chain `chill_hydrocarbon_inedible` in `src/RimMandrake/TerminalBiomes/validation.py`, which also reads `design/concepts/TerminalBiomes/TheChill_design.md`.
 
 ## Each biome makes its own map
 

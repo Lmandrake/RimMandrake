@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"So quiet that you know you're in terrible danger. It makes treasure, it eats all, and it's coming for you.\" [DESIGN:46-47]",
    "sources": {
     "DESIGN:46-47": {
-     "file": "design/concepts/Webwork/design.md",
+     "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "> *\"So quiet that you know you're in terrible danger. It makes treasure, it eats all, and it's coming for you.\"*",
       "> (owner, typed, 2026-10-20: the experience line)"
@@ -117,8 +117,20 @@
    }
   },
   {
-   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. They come only where there is shade, the webs give thrixweave, the siege dies after a day, and the webs stay until somebody cuts them. [WORDS:23-24] [OFF:42] [HISWORDS:2113]",
+   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. They come only where there is shade. Cutting the webs gives thrixweave. A colonist whom they wrap in a cocoon dies after a day if nobody cuts the cocoon open. The webs stay until somebody cuts or burns them. [SIEGE:11-17] [WORDS:23-24] [OFF:42] [HISWORDS:2113]",
    "sources": {
+    "SIEGE:11-17": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "**His answers to this spec's questions (by question card, 2026-10-22):** *spider siege questions →",
+      "shaded only / yields thrixweave / dies after a day / stays until cut.*",
+      "1. Only **shaded** neighbour maps are besieged. No desert map is ever besieged, so the spiders never",
+      "   need to bring shade of their own.",
+      "2. Cutting siege silk **yields thrixweave**, capped per siege so a siege is not a silk farm (§4).",
+      "3. A cocooned colonist **dies after a day** unless cut out.",
+      "4. Siege silk **stays until the player cuts or burns it**. It never dries or falls."
+     ]
+    },
     "WORDS:23-24": {
      "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
      "text": [
@@ -144,7 +156,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): it is a jungle with no river, because the plants drank it; a sealed canopy, and under it a dim green gloom threaded with white silk. It is a plantation, and every living thing in it is stock in the owners' ledger. The owners are helpless in direct sunlight, so a clearing is the fortress: here the hungry sun protects. But the sun also cooks: the clearing that keeps the owners out is where the crew overheats, and the cool canopy is never safe. [DESIGN:41-44] [DESIGN:56-60] [DESIGN:62-65]",
    "sources": {
     "DESIGN:41-44": {
-     "file": "design/concepts/Webwork/design.md",
+     "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "A jungle with no river on the map, because the plants *\"drank their entire river\"*: *\"the water is inside.\"* Above",
       "it a sealed canopy; under it a dim green gloom threaded with white silk, laid *\"through the entire ecosystem\"* by",
@@ -153,7 +165,7 @@
      ]
     },
     "DESIGN:56-60": {
-     "file": "design/concepts/Webwork/design.md",
+     "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "One law runs the whole place: *\"the entire biome is a single organism of shadow.\"* The owners are as big as an",
       "elephant on *\"too many sharp legs\"* and they are **helpless in direct sunlight**. *\"Direct sunlight is lethal to",
@@ -163,7 +175,7 @@
      ]
     },
     "DESIGN:62-65": {
-     "file": "design/concepts/Webwork/design.md",
+     "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "The sun protects and it also cooks. This is an extreme-heat biome (the old sheet measured 38.6, 49.2 and 58.2 °C",
       "at its tenth, middle and ninetieth tile, under an overhead sun), and the bedazzle review drew the consequence:",
@@ -174,10 +186,541 @@
    }
   },
   {
+   "statement": "There is one race of owner and one kind of it: no castes, no guilds and no siege kind (his card of 2026-09-23). [DESIGN:483] [SIEGE:25]",
+   "sources": {
+    "DESIGN:483": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- Castes or guilds of the owner (one race, one kind, by card 2026-09-23)."
+     ]
+    },
+    "SIEGE:25": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "- No living giant; one biome per animal; the ollathrix is one race, one kind. The siege adds"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The spider is the ollathrix and its silk is thrixweave. In the campaign the same animal looks like the wyyyschokk of Star Wars, and its silk is called Shokkweave (his cards of 2026-09-23 and 2026-09-24). [DESIGN:27-31] [NEST:385]",
+   "sources": {
+    "DESIGN:27-31": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "**Names.** The owner species is the **ollathrix**, an invented spider of ours (his pick, 2026-09-23). When the",
+      "campaign layer is active it wears the canon Wyyyschokk's skin and its silk is called Shokkweave (the older",
+      "bestiary animal `RSW_Wyyyschokk` gets a new label, so only one creature carries the name; `Answered on 2026-11-19`",
+      "6); in the free biome",
+      "the silk is **thrixweave**. This document uses the free names. One ollathrix, three ollathrix. Everything here was"
+     ]
+    },
+    "NEST:385": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md",
+     "text": [
+      "6. **The skin patch lives RSW** — `mandrake.rsw.shokk`, tier-correct for a Star Wars creature's"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wyyyschokk has a blue-grey body, a yellow-orange cross on the abdomen, spiky bristles, blue-black legs and clustered black eyes. [HISWORDS:867]",
+   "sources": {
+    "HISWORDS:867": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimStarWars/canon_references/wyyyschokk/description.md:44.1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"blue-grey body, yellow-orange abdomen cross, spiky bristle tufts, blue-black legs, clustered black eyes\", \"subjects\": [\"creatures\", \"art_and_look\"], \"about\": \"the wyyyschokk is blue-grey with a yellow-orange cross and bristle tufts\", \"context\": \"He was speaking of the wyyyschokk, a giant spider.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sun cripples a spider and never kills it. A spider caught in the sun crawls for shade. [DESIGN:167-175] [CHOICES:511-512]",
+   "sources": {
+    "DESIGN:167-175": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **Sunlight is the wall.** The ollathrix is crippled in direct sun and will not choose a path across it, not",
+      "  even in a rage. Shade is theirs: canopy, roofs, the ship's own shadow, an overcast sky. Lamps do not count; the",
+      "  owner's words of 2026-09-11: *\"There is no night here, and no light a player can make has the effect of this",
+      "  planet's terrible sun.\"* By his card the same day the sun cripples and never downs: a caught spider crawls for",
+      "  shade and is not a free kill. What the wall does not stop: spit from a shaded edge within range, a spider",
+      "  already inside, fire, and the heat. The margin is the dangerous place: keeping it open means working among the",
+      "  cables in it, every touch marks the worker, and the owners come to the nearest shade, *\"which is exactly where",
+      "  the workers stand.\"* The cleanse's reviewer put the whole refuge on one comparison: spit range against the width",
+      "  of the cleared margin. A ship's clearing has to be wider than a spit."
+     ]
+    },
+    "CHOICES:511-512": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| Every way an owner chooses to move must refuse the sun: hunting, marked pursuit, idling, a manhunter rage, a nest's assault. \"A crippled manhunter slowly walks through the supposed moat\" is the failure | cleanse review, bars, ambiguities | kept as the rule behind promise 3 | The design's promise named rage; this names the rest. | |",
+      "| An owner caught in the sun may cross it only to reach shade; with no shade to reach it \"holds with readable scald\" | cleanse definition | kept | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is a nest on every map (his card of 2026-09-24). A living nest lays eggs again while an owner lives. [NEST:374-375] [DESIGN:216-222]",
+   "sources": {
+    "NEST:374-375": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md",
+     "text": [
+      "3. **A nest on EVERY Webwork map** (one cluster per map). §3d carries the consequence.",
+      "4. **A living nest re-lays, every 20–30 days.** §4a carries the consequence."
+     ]
+    },
+    "DESIGN:216-222": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The nest.** One on every map, by his card of 2026-09-24: woven *\"from great masses of young trees and the",
+      "  rotting hides of victims\"*, ringed with rust-red blooms that grow only on hide-rot, silk in its walls, clutches",
+      "  inside, guardians waking when it is touched. A living nest lays again in twenty to thirty days. Its parts: the",
+      "  clutches, each *\"a pale mass of leathery eggs packed in silk\"*; the silk walls; the hide mass, *\"the only warm",
+      "  colour in the biome\"* (*\"a nest is where the missing went\"*); and the mother beside the clutch, *\"the one place",
+      "  a guaranteed Ollathrix sits — every other one on the map is a roll.\"* Wounding a guardian is its own alarm:",
+      "  the nest's defenders turn out to attack whoever did it and stand down only after a quiet spell."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody tames the owner, trades with it or bargains with it. There is no safe place under dense canopy, and no time of grace for a crew on foot (his card of 2026-10-22). [DESIGN:481] [DESIGN:493]",
+   "sources": {
+    "DESIGN:481": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- A tamed, traded or negotiated owner; truce language; silk from an abdomen; a safe cell under dense canopy;"
+     ]
+    },
+    "DESIGN:493": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- An attack-free grace period on foot (rejected by his card of 2026-10-22)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the quiet means that the place has an owner. Most of the animals have been eaten, and few new ones come in. [DESIGN:49-54]",
+   "sources": {
+    "DESIGN:49-54": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "It is the Greentide turned inside out. The Greentide is loud and lawless; here *\"the quiet is not peace, it is",
+      "ownership.\"* *\"The Greentide's silence-before-the-predator is the Webwork's permanent state.\"* There is no truce",
+      "to be had: *\"you are not a fellow drinker, you are prey in someone's ledger.\"* (His \"it eats all\" has two",
+      "readings in the sources, the canopy swallowing clearings and the owners having eaten the wildlife; both are true",
+      "here, and the 2026-11-17 cleanse took the second.) *\"Most of the animals have been eaten, and few will enter. Those who do frequently discover a shadow,",
+      "seconds before it lands upon them, and know nothing more.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the ollathrix is bone-white with a pale ring of eyes, and it hunts by feel. It hates droids and destroys them first. [DESIGN:71-73] [DESIGN:154-157]",
+   "sources": {
+    "DESIGN:71-73": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "And this is the one place on the planet where the things the crew values most are a liability. The sheet: *\"They",
+      "HATE droids and preferentially destroy them. The why stays unexplained — it is scarier as a fact of the place ...",
+      "the one terrain where a droid force is a liability.\"* Jawa are droid people."
+     ]
+    },
+    "DESIGN:154-157": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "At the edge of the gap the ship tore, where the sun reaches the ground, something stops. It is as big as an",
+      "elephant, it is all legs, and it does not come into the light. It is *\"bone-white to dead-silk cream\"*: *\"a white",
+      "spider in a green gloom is the 'green and white hellscape' made animal.\"* It has *\"one pale ring of small",
+      "colourless eyes around a raised head-boss\"* and *\"reads blind\"*, because it hunts by feel. It stays where it is."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the canopy is one step of cover, and it is the shade that the spiders hunt in. An overcast sky, a roof and a ship's own shadow are shade too. [DESIGN:94-100] [DESIGN:167-175]",
+   "sources": {
+    "DESIGN:94-100": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "**Cover from orbit (his ruling of 2026-11-18: partial cover, by biome): the canopy, one step, and it is the worst",
+      "bargain on the planet.** The sealed canopy that hides a ship from above is the shade the owners hunt in. A ship in",
+      "a sunlit clearing is safe from them and plain to the sky, and it stands in the heat. A ship tucked under the",
+      "canopy's edge has its step of cover, is cool, and has parked inside the web. Where to land is the whole decision,",
+      "and neither answer is free. The canopy is one plant's work: the dulloth, whose leaves are *\"the size of doors\"*,",
+      "in his art note *\"like lilly pads grown straight up out of the ground above you to the scale of a tree.\"* *\"From",
+      "below it is a ceiling; from above, a sealed floor of dark green.\"* That floor is what the ship comes down through."
+     ]
+    },
+    "DESIGN:167-175": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **Sunlight is the wall.** The ollathrix is crippled in direct sun and will not choose a path across it, not",
+      "  even in a rage. Shade is theirs: canopy, roofs, the ship's own shadow, an overcast sky. Lamps do not count; the",
+      "  owner's words of 2026-09-11: *\"There is no night here, and no light a player can make has the effect of this",
+      "  planet's terrible sun.\"* By his card the same day the sun cripples and never downs: a caught spider crawls for",
+      "  shade and is not a free kill. What the wall does not stop: spit from a shaded edge within range, a spider",
+      "  already inside, fire, and the heat. The margin is the dangerous place: keeping it open means working among the",
+      "  cables in it, every touch marks the worker, and the owners come to the nearest shade, *\"which is exactly where",
+      "  the workers stand.\"* The cleanse's reviewer put the whole refuge on one comparison: spit range against the width",
+      "  of the cleared margin. A ship's clearing has to be wider than a spit."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): every touch on the web is felt through all of it. Thick cables slow a walker, and the fine strands are the ones that a careless walker touches. [DESIGN:140-143] [DESIGN:179-180]",
+   "sources": {
+    "DESIGN:140-143": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "A foot party would hear *\"drip, silk-creak, and the listener's own steps\"*: *\"the quietest green place on the",
+      "planet.\"* The ship gets none of that. It comes down through the canopy or into a gap in it, and the web feels it:",
+      "*\"touching it anywhere is being felt everywhere nearby.\"* A fresh contact thrums along the cables.",
+      ""
+     ]
+    },
+    "DESIGN:179-180": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The web is a floor plan and an alarm.** Thick cables slow a walker. Fine strands cross the easy ways",
+      "  through and are the ones a careless walker touches. Silk carpet marks where the owners live. Cutting any of it is felt."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the spider spits silk from its mouth, not from its abdomen, and it can spit from a shaded edge into a clearing. The spit does not wound: it binds. A bound person is helpless for days unless somebody treats him, and the spider comes back. [DESIGN:181-183] [CHOICES:505-506] [SIEGE:28]",
+   "sources": {
+    "DESIGN:181-183": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **Being caught.** The ollathrix spits from the mouth at range, and what it spits does not wound: it binds. A",
+      "  bound crew member is nearly helpless *\"for days unless attended medically. Not damage — helplessness. The spider",
+      "  comes back.\"* What comes back has mandibles that *\"crush a human head in a single bite.\"*"
+     ]
+    },
+    "CHOICES:505-506": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| The margin loop: keeping the sunlit margin open means working among the cables in it; each contact marks the worker; the owners come to the nearest shaded edge, \"which is exactly where the workers stand\"; spit from that edge binds them; bound workers stop cutting; the canopy returns | cleanse review | kept; a new line under the first day | \"Spit range from the edge compared with the width of the cleared margin decides whether [the] refuge can be maintained at all.\" A ship's clearing has to be wider than a spit. | |",
+      "| A clearing does not stop \"ranged spit from a reachable shaded edge\", an owner already inside it, fire or hot air | cleanse definition | kept; the design's \"sunlight is the wall\" now says what the wall does not stop | | |"
+     ]
+    },
+    "SIEGE:28": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "  siege has no parley, no tribute, no truce text); web comes from the mouth, never an abdomen."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a clearing must be cut, burned and kept open, because the jungle grows back over it. Fire is how a crew builds here. The scrub at the margin, brennoth, burns hot and clean. [DESIGN:109] [DESIGN:176-178] [DESIGN:238]",
+   "sources": {
+    "DESIGN:109": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "its margin scrub, the brennoth, *\"looks like kindling because it is.\"* Fuel can be **bought** from the Wildsteam,"
+     ]
+    },
+    "DESIGN:176-178": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The clearing has to be made and kept.** *\"Cut the canopy, burn a ring, keep it burned.\"* The margin scrub",
+      "  burns hot and clean. *\"Fire is architecture, not just weaponry.\"* The threats to a clearing are *\"regrowth ...",
+      "  overcast skies, and an untrimmed margin\"*: *\"the moat maintains itself only as long as you do.\"*"
+     ]
+    },
+    "DESIGN:238": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The green comes back.** The thicket *\"churns against itself\"*; a clearing nobody tends closes. Every day of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): near shade the spiders spin silk over the hull and the doors of a landed ship. [DESIGN:125-133]",
+   "sources": {
+    "DESIGN:125-133": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "*At the canopy's edge, the silk.* It is spun in. The built siege work already has living spiders spinning silk",
+      "toward a target from shaded cells, and **wrapping doors**: a wrapped door will not open until the wrap is cut or",
+      "burned off. On a Webwork map that work is aimed at the ship. Every hour the hull sits within reach of shade, there",
+      "is more silk on it, across its ramp and over its doors, and silk laid across open ground is shade for the next",
+      "spider. The answers are hands-on and the sheet names them: **blades and fire** (*\"only fire provides the kind of",
+      "protection and offense needed to drive them back\"*), and **sunlight**: a hull standing in a kept clearing cannot",
+      "be reached at all. *This half is the first pass's proposal.* The spinning and door-wrapping run today only in the",
+      "siege incident on a neighbouring tile; pointing them at a landed ship on the home map is a build, and no source",
+      "asks for it. (A third, stranger wear is in the sources and was not chosen in October: roots that thread the ship's"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): to hurt a guardian brings out the whole nest. [CHOICES:510]",
+   "sources": {
+    "CHOICES:510": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| A harmed guardian sends the nest to attack the colony, and stands down only after a quiet spell | cleanse review | kept; added to the nest line | Touching a nest is not the only trigger: wounding a guardian is. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): cut web is never spun again: trees that grow back bring back shade, not silk. [DESIGN:203-208]",
+   "sources": {
+    "DESIGN:203-208": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The silk is the treasure.** Thrixweave is the finest cloth there is and by ruling it comes from nowhere else:",
+      "  *\"the ONLY way to obtain it in the game.\"* It is cut from the web itself, *\"which rings the line you cut\"*;",
+      "  taken in small amounts from a kill; and taken from a nest. Burning a web, fighting on it or letting the beetles",
+      "  chew it yields nothing: only deliberate, risky cutting pays, and by his ruling of 2026-09-11 a cut has *\"a small",
+      "  chance of SPAWNING\"* a spider *\"to get you\"* (built; the cleanse moves it off, this design keeps it because the",
+      "  words are his). Cut web is never rebuilt: *\"regrowing trees restore shade, not silk.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the web catches an Imperial probe that comes for the crew, and eats it. [DESIGN:280-284]",
+   "sources": {
+    "DESIGN:280-284": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The probe is a droid.** The first thing the Empire sends is exactly what the owners hate most. An Imperial",
+      "  probe counts as a droid the web eats (delegated call of 2026-11-19, `Answered on 2026-11-19` 2): a probe that",
+      "  goes under the canopy does not report. The later search steps still come. It is the single strongest thing this",
+      "  biome does for a crew. (`UNMEASURED`: whether the built droid preference recognises an Imperial probe today; one",
+      "  check, and a fix if it does not.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): about half of the place gets no rain and is jungle all the same. Its sicknesses are malaria, sleeping sickness and plague, and there are no fish. [CHOICES:498] [CHOICES:535] [FLORA:94]",
+   "sources": {
+    "CHOICES:498": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| No fish: \"a fishable cell anywhere in this biome would falsify the sheet's central image\" | roster json | kept, quoted | | |"
+     ]
+    },
+    "CHOICES:535": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| The jungle's diseases and weather by name: malaria, sleeping sickness, plague; fog, rain, dry and wet thunderstorms. \"A heavy disease load in the canopy air\" | mod build item, sheet §0 | kept; disease added to what forces a crew out | The design had no disease in it. | |"
+     ]
+    },
+    "FLORA:94": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md",
+     "text": [
+      "Half the biome gets zero rain and is jungle anyway (sheet §0). These three rows are how."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The spiders live on no other biome's map. The siege of a home is the one way in which they leave the Webwork (his card of 2026-12-22). [OFF:41-42]",
+   "sources": {
+    "OFF:41-42": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** herding beetles through webs (beetles still make gaps on their own); falling silk spoils aim; dulloth shade-cloth lesson; reading the giant bones; the skeleton that collapses; the Felled Noon rite; silk gutters that carry water; learning the lance from a gutter junction (the lance needs another way to be learned); the Webwork's spiders on other biomes' maps.",
+      "- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The siege comes only to a home with shade, never to an open desert. It takes no tribute and there is no parley. [SIEGE:13] [SIEGE:27-28]",
+   "sources": {
+    "SIEGE:13": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "1. Only **shaded** neighbour maps are besieged. No desert map is ever besieged, so the spiders never"
+     ]
+    },
+    "SIEGE:27-28": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "- Hard bans (`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) §6): never tamed or negotiated (a",
+      "  siege has no parley, no tribute, no truce text); web comes from the mouth, never an abdomen."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the siege page of 2026-10-22): the spiders wrap doors as well as people. Fire is the main answer to them, and open sunlit ground is the moat of the home. [SIEGE:130] [SIEGE:140-142]",
+   "sources": {
+    "SIEGE:130": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "| **wrapped door** (`RM_Webwork_SiegeDoorWrap`, a silk wrap on the door's cell) | the door opens for no one while the wrap is on it (one Harmony postfix on `Building_Door.PawnCanOpen`, reading only \"is a wrap on this cell\") | cut it (vanilla Deconstruct, 4 s PROVISIONAL); fire |"
+     ]
+    },
+    "SIEGE:140-142": {
+     "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
+     "text": [
+      "**Counterplay summary for the player:** fire is the main answer, as canon says. Light is the moat:",
+      "a cleared, sunlit margin is ground they will not spin on, so a base in the open is besieged only at",
+      "its tree line. Cut cocoons open fast; cut wraps off doors."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three animals of the older cast, the jewel beetle, the kreetle and the shyrack, do not live here (his cards of 2026-09-24). [NEST:387-391] [NEST:401-402]",
+   "sources": {
+    "NEST:387-391": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md",
+     "text": [
+      "7. **All three donor fauna rows are CUT from this biome**: the Wyyyschokk donor row (replaced by",
+      "   the Ollathrix) and the multi-homers `RSW_Kreetle` and `Shyrack` (their other homes stand;",
+      "   one animal, one biome). This biome's own sitting — ruled here, executed by the roster/build",
+      "   items, nowhere else. ⚠️ `RSW_JewelBeetle` (fauna roster §7's fourth disposition row) was NOT",
+      "   on this card and stays PROPOSED."
+     ]
+    },
+    "NEST:401-402": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md",
+     "text": [
+      "10. **`RSW_JewelBeetle` is CUT from this biome** — superseded by `RM_Quarrok`; the def goes to the",
+      "    homeless reserve unless another sitting seats it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): quarrok are great beetles that chew through the web and leave it blind where they have been. Vennick are mites that run the silk and eat eggs, so a trail of them leads to a nest. [DESIGN:209-213]",
+   "sources": {
+    "DESIGN:209-213": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The beetles.** Quarrok are great insects that *\"hate them instinctively\"* and chew through web anchors,",
+      "  *\"neutral, unbothered\"*. Where they have been, the web is cut and blind.",
+      "- **The mites.** Vennick are fist-sized, run the silk, and eat eggs. They are harmless, *\"which makes a mite trail",
+      "  a living treasure map to a nest.\"* *\"Never alone: vennick read as a current, not as animals.\"* The roster's",
+      "  summary of the two: *\"the player's two instruments against the owner are both animals used well.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a cravvet that stands on a stain means a fresh kill, a skennet runs one sprint, and the sivvern is the only thing in the sky. [DESIGN:214-215]",
+   "sources": {
+    "DESIGN:214-215": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The evidence.** A cravvet *\"parked on a stain means a fresh kill site.\"* A skennet is *\"built for one sprint",
+      "  it will eventually lose.\"* The sivvern is *\"the only thing in the sky.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the great cable trees are the kollavane, and the vessark strangles them. The dulloth holds leaves as broad as doors flat and edge to edge, and that is the ceiling. The tavrosk gives a liquor that burns as fuel: a slow way to it and a good to trade, not a rich one. [FLORA:84-87] [DESIGN:102-108]",
+   "sources": {
+    "FLORA:84-87": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md",
+     "text": [
+      "| 1 | `RM_Kollavane` | kollavane | **braided column of many young trunks grown as one** | Not one tree but a standing braid of dozens — pale green whips fused into a dark trunk, new shoots erupting from the base while the crown's older wood dies black. It is visibly *several ages at once*. | 🔑 **The thicket's body and its unit of churn.** THE canopy tree; the young whip-masses are what the nest is woven from (sitting record §3a); its churn-dead wood is the biome's only timber — you never fell a living one, you salvage what the braid discarded. | churn engine (`EXPLOSIVE_PLANT_GROWTH_1`, self-consuming mode) | **OWED** — the biggest canvas here |",
+      "| 2 | `RM_Vessark` | vessark | **thick coiling cable wrapped visibly AROUND other rows** | A muscular grey-green cable as thick as a leg, coiled around kollavane braids and around its own kind, bark scarred where it constricts. Never freestanding — it is always *on* something. | **The churn made legible.** The strangler the thicket fights; where vessark wins, a braid dies and a gap opens; where it loses, a path closes. It is why \"paths are temporary\" reads on screen. | churn engine | **OWED** |",
+      "| 3 | `RM_Tavrosk` | tavrosk | **swollen bottle-bole under a thin ragged crown** | A squat tree that is mostly trunk — a glossy, distended bole streaked with dried amber runs where old taps wept, under a mean little crown. It looks *kept*, like a barrel someone owns. | ⭐ **The still-tree.** Its sweet volatile sap is the Wildsteam's liquor-fuel line (sheet §7): one tapped item that is drink, trade good and still-burner fuel. Tap the jungle's trees to burn the jungle's owner. | tap/harvest recipe; fuel-item wiring rides the Wildsteam kit | **OWED** |",
+      "| 4 | `RM_Dulloth` | dulloth | **flat black-green leaf-panes held horizontally, edge to edge** | Broad rigid leaves the size of doors, held flat and level, meeting neighbouring dulloth pane-to-pane with almost no gap. From below it is a ceiling; from above, a sealed floor of dark green. | 🔴 **The canopy sealer — the reason the gloom is total.** It is the *mechanism* of \"dim green gloom under total canopy\" (sheet §9), and cutting dulloth is how a clearing is made: the light-moat begins with felling these. ⛔ It never generates a *safe* covered cell (ban 6). | none beyond growth; the light-moat interacts by its removal | **OWED** |"
+     ]
+    },
+    "DESIGN:102-108": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "**Fuel (his rulings of 2026-11-18 and 2026-11-19).** The slow route and buying. The sheet names a candidate",
+      "richer source, the still-tree: *\"The still-burners — the Wildsteam's belching flame weapons, fueled by liquors and oils tapped from the trees and",
+      "fermented in their stills: one fuel item that is also a drink and a trade good.\"* The tree is built (the tavrosk,",
+      "*\"a squat tree that is mostly trunk ... it looks kept, like a barrel someone owns\"*); tapping it and fermenting",
+      "the sap is built as far as the drink (the tree is harvested for tavrosk liquor today); burning that liquor as",
+      "fuel is not, and is the small build for 0.2.0. His fuel answer of 2026-11-19 did not make the Webwork one of the",
+      "richer sources, so the liquor is slow-route stuff and a trade good, and the \"richer\" reading waits with that build. The emergency route has good feedstock too: this is a jungle, and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): brimlock holds water that a crew can drink, and to cut it brings the jungle back faster there. Fellome is food. [DESIGN:187-189] [DESIGN:197] [CHOICES:471]",
+   "sources": {
+    "DESIGN:187-189": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **Water.** There is none on the ground. The brimlock is *\"a leaning trunk swollen into a drum-tight bladder\"*",
+      "  that *\"audibly sloshes when struck. Cut one and water runs out.\"* The roster adds a price: the spill *\"draws",
+      "  churn regrowth to the cut\"*, so drinking closes the clearing (whether that pulse is built is `UNMEASURED`)."
+     ]
+    },
+    "DESIGN:197": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **Food.** Fellome pods hang in strings along the web-lines where the pollen-dusted owners pass: good calories,"
+     ]
+    },
+    "CHOICES:471": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| Cutting a brimlock for water \"draws churn regrowth to the cut\" | flora roster | kept; added to the water line | Drinking closes your clearing. Whether the pulse is built is `UNMEASURED`. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): ruddreth grows only on rotting hides, in a rust-red ring, so it marks the nest. Grennick is a turf that spreads. [FLORA:125-127]",
+   "sources": {
+    "FLORA:125-127": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md",
+     "text": [
+      "| 13 | `RM_Ruddreth` | ruddreth | **low rust-red rosette on visibly foul ground** | A squat rosette of rust-red blooms — the only warm colour in the biome — growing in a ring on darkened, grease-stained ground. It is never anywhere clean. | 🔑 **The nest-bloom** (sitting record §3a): it grows only on hide-rot, so a ring of ruddreth is a nest read at a distance, before you see a single silk Thing. Information, like the Fever Wood's corvath — ⛔ not edible, not valuable. | placement keyed to nest-cluster Things (`RM_Webwork_HideMass`) | **OWED** |",
+      "| 14 | `RM_Fellome` | fellome | **hanging strings of plump bone-white pods** | Strings of fat pale pods hanging from a modest scrambling vine, heaviest along the web-lines where the pollen-dusted owners pass. The pods are dusty with sticky pollen. | **The plantation's gleanings — forageability 1.0 made honest.** The spiders sow as they hunt (sheet §4c), and fellome is the accidental crop: good calories, everywhere, free. ⇒ Foraging the Webwork is gleaning someone's fields, on their silk, under their sense. | none; density biased toward web-line cells | **OWED** |",
+      "| 15 | `RM_Grennick` | grennick | **low advancing turf with one hard, visible EDGE** | A dense dark turf whose leading edge is abrupt — a clean line of new green over burned or open ground, visibly further along every time you look. Behind the line, threllick and the thicket follow. | 🔴 **The creep made visible.** The margin's advancing front (sheet §8) as a plant: `RM_MapComponent_FrontCreep` is already shipped and live-verified, and grennick is its groundcover — the thing that regrows into an untrimmed light-moat (sheet §7b: the moat maintains itself only as long as you do). | front-creep MapComponent (shipped); grows on the advancing margin | **OWED** |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a giant's skeleton wrapped in silk is scenery, and a crew can shelter in it. [DESIGN:458] [DESIGN:500]",
+   "sources": {
+    "DESIGN:458": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- The giant the spiders ate: a wrapped skeleton bigger than a building, scenery and shelter, safe to stand and build"
+     ]
+    },
+    "DESIGN:500": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "  (the bones stay as scenery and shelter); the Felled Noon rite; silk gutters that carry water; learning the lance from"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sometimes a giant from a neighbouring biome comes in, and giant spiders attack it \"in a titanic battle\" (his card of 2026-10-22). [OPENQ:121]",
+   "sources": {
+    "OPENQ:121": {
+     "file": "old-designs:design/RimMandrake/webworks_open_questions_2026-10-22.md",
+     "text": [
+      "**ANSWERED 2026-10-22 by question card, write-in:** *\"Use a neighboring giant but also spawn some giant spiders to attack it in a titanic battle.\"* = option 2 plus a battle. OPEN DETAIL (not yet asked): which spiders (the ollathrix is ruled one race/one size; \"giant spiders\" may mean a pack of ollathrix, or a new spider) — resolve when building."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Webwork is the only source of thrixweave (his card of 2026-10-22). The rare traders who resell it ask a steep price. [DESIGN:328-329] [HISWORDS:2112]",
    "sources": {
     "DESIGN:328-329": {
-     "file": "design/concepts/Webwork/design.md",
+     "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "- **Thrixweave.** Nothing else on the planet makes it, and by his card of 2026-10-22 the rare traders who resell it",
       "  do so *\"at a steep price\"*."
@@ -206,7 +749,7 @@
    "statement": "PROPOSED (the design): eggs, very valuable if sold before they spoil; mandibles and fangs; tavrosk liquor; and the knowledge that sunlight is a wall. [DESIGN:330-338]",
    "sources": {
     "DESIGN:330-338": {
-     "file": "design/concepts/Webwork/design.md",
+     "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "- **Eggs,** if they are sold before they spoil. In the free biome they are simply very valuable; the campaign adds",
       "  who buys them.",
@@ -228,6 +771,159 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md:376.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Totally add the black market trader (likely hutt / bounty hunter faction related) and some quests that have opyionalnimmoral solutions to adsassinate someone by planting an egg in their room to hatch in the night.\", \"subjects\": [\"biome_webwork\", \"factions\", \"creatures\"], \"about\": \"black-market spider eggs, and quests to kill with an egg\", \"context\": \"He was speaking of the eggs of the Webwork's giant spiders.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the campaign the Hutt Cartel runs the black market for the eggs, and Blackstar stands only in the story of it (his cards of 2026-09-24). [EGGS:303-305]",
+   "sources": {
+    "EGGS:303-305": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "text": [
+      "1. **Fronting: the Hutt Cartel.** The black market is mechanically a Cartel channel (Blackstar",
+      "   cannot trade or ask — `permanentEnemy true` stands by R12); Blackstar appears in quest",
+      "   fiction only."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Wildsteam pay a bounty for the eggs, to have them destroyed. They pay openly, and less than the black market. They do not learn of a sale on the black market. [HISWORDS:1152] [EGGS:311-312] [CHOICES:539]",
+   "sources": {
+    "HISWORDS:1152": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:CampaignQuests/WORDS:89.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"the Wildsteam pay an egg BOUNTY — they pay to destroy eggs, the same shape as the mandible bounty. A second, lower-paying legal outlet beside the smugglers' jackpot.\", \"subjects\": [\"factions\", \"trade_fuel_and_water\"], \"about\": \"the Wildsteam pay a bounty to destroy eggs\", \"context\": \"He decided this on a question card about the thrixweave spider eggs; the follow-up said that virtue pays less.\"}"
+     ]
+    },
+    "EGGS:311-312": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "text": [
+      "4. **Wildsteam are BLIND to black-market sales.** No trade surveillance; the sale is private.",
+      "   They only react to eggs they see (the bounty route)."
+     ]
+    },
+    "CHOICES:539": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| \"The Wildsteam pay less, openly, and like you for it; the Cartel pays more, quietly, and owns you a little.\" | egg market draft | kept in the campaign layer, quoted | | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An egg that a crew takes never hatches. An egg hatches only in the quest that plants one, and what comes out is a young spider. Only the crew's own people know who did it. [NEST:292] [EGGS:306-316]",
+   "sources": {
+    "NEST:292": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md",
+     "text": [
+      "| category | `Items` (an animal-product-class item), **not** `AnimalProductRaw` with `CompHatcher` | 🔴 **it must NOT hatch.** A hatching egg is a tamed Ollathrix by the back door (ban 1: no tamed, traded or negotiated). No `CompHatcher`, no `CompTemperatureRuinable` hatch path — it is inert cargo |"
+     ]
+    },
+    "EGGS:306-316": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md",
+     "text": [
+      "2. **Hatch mechanism: staged quest event (§3 option B).** The egg item never hatches anywhere;",
+      "   the quest spawns the spider. No `CompHatcher`, no second egg def.",
+      "3. **What hatches: JUVENILE.** The one `RM_Ollathrix` kind at a juvenile life-stage age —",
+      "   dangerous to a sleeper, beatable by the armed, so the assassination can fail honestly.",
+      "   ⛔ No new PawnKindDef (§0 ruling 2).",
+      "4. **Wildsteam are BLIND to black-market sales.** No trade surveillance; the sale is private.",
+      "   They only react to eggs they see (the bounty route).",
+      "5. **Tradeability patch ACCEPTED.** The campaign patches the egg's `tradeability` → `All` so the",
+      "   one black-market kind can stock it, leak-checked at build against every live TraderKindDef.",
+      "6. **Total deniability CONFIRMED.** An undiscovered egg assassination costs zero goodwill with",
+      "   the target's faction; only your own ideoligion ever knows."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the web feels an egg that somebody carries. Eggs that are set down in a ship are quiet, and off the Webwork nothing feels them. They spoil after some days, so the carrier is in a race to a buyer. [DESIGN:227-232] [CHOICES:403-406]",
+   "sources": {
+    "DESIGN:227-232": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The eggs.** *\"The smuggler's jackpot, priced in risk.\"* An egg in a crew member's hands marks them to every",
+      "  web they pass. Set on a shelf aboard, it is quiet. *\"Drop the eggs and the web loses you within a day; keep them",
+      "  and it never does.\"* Off the Webwork nothing hears them at all: *\"the mark is not a curse; it is a signal only",
+      "  web can hear.\"* The eggs spoil in about fifteen days (*\"a countdown to a buyer — it is smuggling, not",
+      "  hoarding\"*), and they never hatch: *\"a hatching egg is a tamed Ollathrix by the back door.\"* With no campaign",
+      "  loaded the buyer is any orbital trader: *\"sell them to the sky.\"*"
+     ]
+    },
+    "CHOICES:403-406": {
+     "file": "old-designs:design/concepts/Webwork/rewrite_choices.md",
+     "text": [
+      "| Stored eggs are quiet and a carried egg is heard only by web: \"The mark is not a curse; it is a signal only web can hear.\" A caravan carrying eggs \"is felt on every Webwork map it enters\" | sitting record §4c | kept, quoted; the design now says eggs in the hold are safe everywhere, and in hands only off the Webwork | It is the ship's version of the smuggler's price. | |",
+      "| \"Drop the eggs and the web loses you within a day; keep them and it never does.\" | sitting record §4c | kept, quoted | | |",
+      "| The free biome's sale route: \"sell them to the sky\" (orbital traders buy at full value) | sitting record §4b | kept, quoted | The first pass said only that the campaign adds who buys. | |",
+      "| The egg rots in about fifteen days: \"a countdown to a buyer — it is smuggling, not hoarding\" | sitting record §4a | kept, quoted | Fifteen days is inside a stop's clock and decides the next landing. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): only a deliberate cut pays silk, and a kill or a nest gives a little more. Web that is burnt or that the beetles chew gives none. A cut has a small chance to bring a spider out at the cutter. [DESIGN:203-208]",
+   "sources": {
+    "DESIGN:203-208": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **The silk is the treasure.** Thrixweave is the finest cloth there is and by ruling it comes from nowhere else:",
+      "  *\"the ONLY way to obtain it in the game.\"* It is cut from the web itself, *\"which rings the line you cut\"*;",
+      "  taken in small amounts from a kill; and taken from a nest. Burning a web, fighting on it or letting the beetles",
+      "  chew it yields nothing: only deliberate, risky cutting pays, and by his ruling of 2026-09-11 a cut has *\"a small",
+      "  chance of SPAWNING\"* a spider *\"to get you\"* (built; the cleanse moves it off, this design keeps it because the",
+      "  words are his). Cut web is never rebuilt: *\"regrowing trees restore shade, not silk.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): there are three ways to a nest: follow the mites, burn a corridor of light, which draws every spider to the fire, or walk a gap that the beetles have chewed. [DESIGN:223-226]",
+   "sources": {
+    "DESIGN:223-226": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- **Three ways in.** Follow the mites, free and slow, and *\"arrive felt\"*. Burn a corridor, which is unfelt and is",
+      "  also *\"a light-moat pointing at the nest, so every Ollathrix on the map converges on the fire.\"* Or walk a gap the",
+      "  beetles have already chewed. What comes out, in order of worth: eggs, wall",
+      "  silk, the mother's mandibles and fangs, and the dead's gear, *\"the consolation take\"* (later)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a crew learns the traction lance at a research bench, and its rigging can be thrixweave. The study of the Sump's draw-joints teaches it too. [DESIGN:456-457]",
+   "sources": {
+    "DESIGN:456-457": {
+     "file": "old-designs:design/concepts/Webwork/design.md",
+     "text": [
+      "- The traction lance, its rigging in cloth, devilstrand or thrixweave. Learned at a research bench like any project;",
+      "  studying the Sump's draw-joints also teaches it. (built; passed live 2026-11-06)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fangs are worn as pendants that show bravery among the Wildsteam, Blackstar and the Deep Tribe. To others they are a trade good. [HISWORDS:872]",
+   "sources": {
+    "HISWORDS:872": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/WYYYSCHOKK_FANG_PENDANT_1.md:3.w1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"add this awesome concept to the game for the Wildsteam/Blackstar/Deep Tribe factions, as they all have a concept of respected hunting: Wyyyschokk fangs on a tribal pendant showing the bravery of the person. These should have social consequences for being worn by implying the person is quite brave (with those factions), and be a trade good elsewhere on planet regardless.\", \"subjects\": [\"factions\", \"faces_hair_and_clothes\", \"trade_fuel_and_water\", \"creatures\", \"biome_webwork\"], \"about\": \"Wyyyschokk fang pendants show bravery to the hunting factions\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Wildsteam sometimes sell very small amounts of the silk, and the Hutts do so more rarely. [HISWORDS:1549]",
+   "sources": {
+    "HISWORDS:1549": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791355097931631194:ownerSaid\", \"at\": \"2026-10-07T06:38:17Z\", \"kind\": \"ledger\", \"words\": \"I actually don't mind very small amounts of Shokkweave appearing in the stock of the Wildsteam faction, and even more rare ones in the Hutt's. That's ok.\", \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"very little Shokkweave may be sold by Wildsteam and Hutts\", \"ticket\": \"SHOKKWEAVE_SOLE_SOURCE_1\"}"
      ]
     }
    }

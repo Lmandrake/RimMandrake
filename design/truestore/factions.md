@@ -17,6 +17,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]
 - Feuds between factions show on the clan's own ground: the player sees the feud at the door, and helping one side cools its enemy. The result is shown before the player acts. [FACTIONS:208-210] [FANSWERS:13]
 - Two peoples who hate each other always fight when they meet on the clan's land, guests too: "Yes, always". "Costs: you can lose guests and goods to a quarrel that is not yours." He passed over "Words first, then maybe shots" (his card of 2026-12-27; the words are the card's). [HISWORDS:4051]
+- PROPOSED, who stands how to whom: the Empire is hostile to the Wildsteam, the Deepwater, the Hive and the Free Droids, each for a wrong that it did them. The Hutts and the Blackstar are hostile to the Wildsteam. The Tribes are hostile to the Homestead and to the Hutts. The Moot and the Junkers are enemies. The Wildsteam and the Free Droids are friends, because both hate slavery. The Helix depends on the water of the Deepwater. The Moot pays the Hutts to be left alone. [BIGROSTER:179-193] [BIGROSTER:2639-2647]
 - No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]
 - Where the ship stands at a settlement depends on what the place thinks of the clan and on the plans of the Jawa: far off, so that the landing party is vulnerable on the way, or beside it, or inside the walls. Some settlements have big weapons that could hurt the ship or take it. "It has to be that the place supports all options depending on how they think of you and the plans of the Jawa." (2026-12-24) [HISWORDS:3755]
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
@@ -24,6 +25,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Each faction has its faith. The Empire: the Rising Order. The Hutts: the Reckoning of Debts. The Homestead: the Covenant of Free Wells. The Tribes: the Sun-Debt. The Free Droids: the Continuity Protocol. The Wildsteam: the Green Oath. The Deepwater Compact: the Balance. The Hive: Meckgin. The Helix: the Ascendant Genome. The Blackstar: the Contract. The Trade Moot: The Salvation, shared with the clan. The Junkers: the Weight, which has no doctrine, only the ladder. The Forgotten Arsenal has none. [FACTIONS:17-29]
 - Twelve casts of named people are written, one for each faction with settlements: who works at a place, with traits, a past and a hook. The places of a cast are not all on the painted world. [FACTIONS:10]
 - Six peoples get their depth first, by his card of 2026-12-23: the Hutts, the moisture farmers, the Junkers, the Tusken, the clan's Jawa kin and the Empire. [FANSWERS:10]
+- The trust of a people can earn the clan a protected place off the ship to keep its things: "the faction-aligned semi-permanent base opportunity that you can use to stick your stuff other than on the ship" (2026-09-04). The droids give the use of a metal cathedral guarded by droid enforcers, and urns kept there please the gods. The moisture farmers give a secret canyon base with a small outpost outside it as its guard. The Deepwater and the Hive have theirs below and in `the_story.md`. [BASES:8-21]
+- Each faction has one leader, by his table of 2026-08-13. The Hutts: Lord Gorga the Immense. The Empire: Emperor Palpatine. The Homestead: High Marshal Taren Voss, a human. The Tribes: War Chief Torr'gan. The Free Droids: First Speaker R-41 Rell. The Wildsteam: Elder Rroowaak, a Wookiee. The Deepwater: High Warden Neris Cal, a Mon Calamari. The Hive: Archduke Korrik the Shaper. The Helix: the Director. The Blackstar: Captain Jaxen Marr, a Mandalorian. The Trade Moot: First Bargainer Kiknik the Wealthy. The Junkers: Scraplord Tarn Vox the Brutal. The machines are no polity and have no leader. [ROSTER:114-130]
+- PROPOSED (an older reading, which he has not corrected): what each people should feel like after three meetings is written, one paragraph for each. The Moot, for one, still drives the same sandcrawler round that it has driven for two hundred years, and makes the clan feel superior and homesick at once; a Junker's warcasket is that Junker's biography, each plate cut off a body; a Blackstar hunter who was shamed comes back alone, better armed, for the one who did it. [ROSTER:374-456]
 - PROPOSED (the Factions design of 2026-12-23; he has not corrected its pages): each people has one act that only it does. The Tusken take the clan's water and leave. The Hutts send a polite person first, then collectors who carry off goods up to a sum and stop. The Junkers come second, after somebody else's battle, for the wreck and the bodies. The farmers give a cup of water that they cannot spare. The Moot shouts at the clan to go away while others look, and sells at family price when nobody does. [FVISION:17-22]
 
 ## The Galactic Empire
@@ -33,10 +37,12 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Its escalation is not only more troopers: it is more kinds of raid, rising fast until the clan moves. It always starts with probes that can be evaded. [FWORDS:74-75]
 - The magnetic spire's field gives the clan away to the Empire: "Every use lets the empire know exactly where you are." (2026-12-24) [HISWORDS:3794]
 - It attacks with stormtroopers and attack droids together, and now and then a Sith with a lightsaber. [FWORDS:20-21]
+- A Sith of the Empire is a rare elite, called an inquisitor, in its raids and among the guards of its bases; none comes in a caravan or as a visitor. A lone Sith may also lurk in a hidden lair in the Abyss, which a rare rumour points to. A Sith never joins the clan and cannot make a Jawa into a Sith, and the clan cannot build what stands in the lair, only raid it. (2026-10-09) [HISWORDS:1596] [SITH:13-32]
 - It pays no ransom: it retrieves or erases. [FACTIONS:40]
 - Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]
 - Blasters need no ammunition in this game, and he is "not excited about making players run out of cartridges for their blasters" (2026-12-28). [HISWORDS:4093]
 - OPEN: the Tibanna plot of 2026-09-07, in which the Empire holds the harvest over everyone and watches "their ammunition slowly run out". Its reason is gone with his words of 2026-12-28, so nothing of it is built until he rules. `OPEN_CONFLICTS.md` has the case. [HISWORDS:703] [HISWORDS:4093]
+- PROPOSED (the old plot, without its threat to ammunition): the Empire guards and meters the gas at the Forge and sells it at its own price, and the Hutt Cartel runs the black market. A crew can sell gas that was not metered, take a metered convoy, or break the meter, which ends the hold and brings the Empire's full pursuit; if nobody acts, the Empire's hold becomes complete. To arm the locals buys them time and never a victory. [TIBANNA:57-62] [TIBANNA:97] [TIBANNA:135-143] [TIBANNA:180-187]
 
 ## The Hutt Cartel
 
@@ -52,6 +58,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Another man's debt is for sale too: a clan that pays it to the Hutts holds it, and "now he owes you" (his card of 2026-12-27; `the_story.md`, "The eggs"). [HISWORDS:4080]
 - The creed of the Hutts: "A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property." And: "The one thing they hate most: someone who owes them nothing or holds nothing over them." (2026-12-25) [HISWORDS:3867]
 - The Kiln was once the most powerful Hutt settlement on the planet. It crossed the wrong syndicate, and a great thermal detonator in a cargo took out the whole area, to this day. [FWORDS:91-93]
+- The syndicate that destroyed the Kiln was the Pyke Syndicate (his ruling of 2026-08-23). The Hutts had squeezed the spice trade. PROPOSED around it: the Pykes were staff, not raiders, and cleared the shipment themselves; the Cartel still employs them and does not speak of it; and since then no lord sits where one blast could reach two of them. [BIGROSTER:548-589]
+- A Hutt is always a lord and belongs only to the Cartel. The clan meets one at the head of a caravan, at the defence of a base that the clan attacks, or in distress in a quest (2026-08-11). [BIGROSTER:2797-2813]
 - Slave pits in Hutt lands buy any slave, any beast knocked out, and prisoners, as fodder for the arenas. [XWORDS:33] [XWORDS:36]
 
 ## The Homestead Defense League
@@ -85,6 +93,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The other fled into the cold dark of the night side. They make fuel and sell it to the Junkers through long pipes that they must keep running, and it feels to them like having a master again. [FWORDS:151-154]
 - A restraining bolt is slavery to them: every bolt the clan uses, on any droid, costs their goodwill. Wiping a memory is worse to them than killing. [FWORDS:146-147] [FACTIONS:92-93]
 - They do not raid the clan unless it is in their territory and already their enemy. [FWORDS:26]
+- They settle by distance from living peoples, above all from the Empire: the Rust Cathedral and its plateau, volcanic ground, far ruins and old industrial sites, and a few hidden seats on the dark side (2026-08-24). [BIGROSTER:1201]
 - They began hostile, because Jawa enslave and sell droids; the theft of the ship from the Hutts made them neutral. [FWORDS:148-149]
 - The building of droids is theirs to give: the clan earns it from them as a reward. [FWORDS:155-156]
 
@@ -115,8 +124,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]
 - Refused by the woken Rakata in the battle for the ship, they threaten to turn to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." The Rakatans open fire on them for it, and the alliance is over (2026-12-26; `deep_history.md`, "The Reclamation"). [FACTIONS:150-153] [RECL:7]
-- Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]
+- Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192] The machines read them as no enemy. The Cathedral can take this from them if it chooses to show itself, and it can give the same to the clan's Jawas (2026-09-12). [HWFAC:2161]
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
+- PROPOSED: a lesser line that the Helix bred to labour does its work, and the Helix despises it. Some of them run and reach the clan thirsty and sick; the Helix comes to take them back, and that is the only attack it makes. [BIGROSTER:1833-1840]
 - They are on the Forge, "studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players" (2026-12-26). Inside they race the crew to the war mind of the Spire (his word was "the military mind"), because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]
 - PROPOSED: at that base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. The older pages put it inside the Spire. [FACTIONS:156-161]
 - If the clan protected them in the battle for the ship, they leave it with living war children, for their experiments (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]
@@ -131,11 +141,13 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - One outfit, never a word for all pirates: professionals under a Code, hostile when someone paid them and never otherwise. [FACTIONS:165-170]
 - They exchange prisoners and take no money for them. To capture a Mandalorian bounty hunter and then free him is the way to their regard. [FACTIONS:169-170] [FWORDS:200]
 - They have jump packs. [FWORDS:201]
+- PROPOSED: a hunting party brings only the water that it carries. A clan that draws back into dry country makes the hunter break off or gamble. A Trandoshan hunter who was shamed loses all the points of the Scorekeeper, and can win them back only by killing the one who did it. [BIGROSTER:1941-1949] [BIGROSTER:2041-2045]
 
 ## The Jawa Trade Moot
 
 - The player's own people at the scale of a nation. Its Jawa are kin: to enslave one is the clan's own taboo. The Moot ransoms generously and remembers. [FACTIONS:173-175]
 - On the ship the Moot is torn in public: "Look, you're kin, but WTF are you doing in that huge ship attracting Empire and Hutt hatred?! Stay away please... unless it's safe right now?" In secret it finds ways to trade with the ship all the same. [FACTIONS:176-179]
+- PROPOSED: the Moot is friendly and never an ally, for three reasons that its talk shows: the clan is kin; the clan strips wrecks that the crawlers have claimed for generations; and the Hutts punish whoever is seen beside the clan. It teaches old skills that the clan forgot when it took up great machines. [BIGROSTER:2149-2171] [BIGROSTER:2248-2259]
 - When the clan's work on the urns is known, the Moot becomes the network that finds urns. [FACTIONS:181-185]
 - The Moot loves droids of every kind and buys and sells them. [FWORDS:27]
 - A trader of the Moot lives in the wall of the towns of nine peoples, behind a low door and a short crawl, in a nest. The townspeople know it and ignore it. The towns of the Tusken, the Empire and the Hive have none. (his card of 2026-12-24) [HISWORDS:3804]
@@ -146,6 +158,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - They weld their own people into warcaskets, a small spaceship as a person: slow in thought, slow in motion, very dangerous, with bursting flame, toxic spew, razor saws and coarse laughter. [FWORDS:216-219]
 - Two kinds wear the caskets. Passive scavengers were sealed in against their will after hard times, mostly for good. Elite hostiles are honoured, a little mad, and eager to fight. Both travel in their trade caravans. [FWORDS:230-232]
 - Only Junkers have caskets. A Jawa could wear only a scavenged one. [FACTIONS:200-201] [FWORDS:221]
+- He wants a bench at which a dead warcasket and a living person go in, and a new warcasket and a corpse come out (2026-08-12). [HISWORDS:304]
+- PROPOSED: the Junkers are the lowest step into the service of the Hutts. The strongest are bought out of the warrens and get better armour, better food and a name, so a Junker who lived through a fight with the clan can come back in the colours of the Cartel. [BIGROSTER:2288-2301]
 - They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]
 - They do not know that the Rust Cathedral is alive. [FWORDS:228-229]
 
@@ -190,6 +204,25 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The Hutts fence the technology of the others and may have black-market things of their own. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. The Tusken hold the better of two heat cloths, and no powered suit: "Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule." The Wildsteam hold "The wet-bulb kit — sealed suit, dry-air blower, boiler/steam-works, blower-door domes." (cards of 2026-09-26) [TECH:10-17] [HISWORDS:1246]
 - His method: connect each local technology to a faction that is its source, beside the chance to see it in the land, and ask what technology each people needs in order to live where it lives. [TECH:17-19]
 - Price is the gate, and likely the only road to Imperial goods, which are marked up. Drugs, chemfuel and infrastructure come from the Empire or the Junkers, by how advanced they are. [TECH:21-22]
+- Anything can be bought from the Hutts at a price, a Junker technology too: "the fence carries everything" (card of 2026-09-26). [TECHCARDS:408]
+- The Free Droids crack hydrogen out of foul water: "it works on disgusting water, so it's not the 'enemy of all.' They're not cracking THAT much water." Weapons that shut down machines (EMP) are common to all, "because they WERE common"; the Deepwater alone have the traps and the turrets of that kind. (2026-09-26) [HISWORDS:1239] [HISWORDS:1236] [TECHCARDS:403]
+- The Trade Moot sells the Jawa techniques, the crawler still and the sand-proofing, to the clan: "this IS how you treat kin if you're a Jawa" (2026-09-26). [HISWORDS:1237] [TECHCARDS:406]
+- Fire itself belongs to everyone: "the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs". Only that industrial fire is the Junkers'. The pumping rig for tar is theirs too, but tar dug by hand is free to all. To cut a person out of a warcasket is common knowledge. (2026-09-26) [HISWORDS:1238] [TECHCARDS:407-410]
+- The Hutts hold spice. The Blackstar hold only the drugs of combat. The Empire's true hyperspace is its last secret to steal, in orbit, never a thing of the middle of the game. (cards of 2026-09-26) [TECHCARDS:400] [TECHCARDS:411-412]
+- PROPOSED: an Imperial plan is a thing in a place, a data core or a safe, that is never sold and never dropped in a raid; a crew must go into a seat or the spaceport of the Empire and carry it out. To win clean water out of waste would be the Homestead's; he said only that it "sounds more like something the Moisture Farmers would have". [TECHCARDS:350-362] [HISWORDS:1240] [TECHCARDS:416-422]
+
+## The people who live in the places
+
+- The people of a place are persons and no crowd: "I want ALL of the people documented deeply... it matters." "But are there really little people in the world? Remember we're playing Jawa..." Several hundred of them are written by hand. [HISWORDS:16-17] [HISWORDS:37]
+- They are "theatrically interesting": heartbreaking, hilarious, bizarre, and some utterly boring. One or two in a place are really strange, "while the rest are just the bizarre background that Star Wars usually has". The feel is the traditional Star Wars film, "not the dark gritty Andor-type stuff". [HISWORDS:18]
+- Each person fits the people it lives among: the Hutt world is "a pretty terrible, cutthroat place"; the moisture farmers are "libertarian and generally pretty decent". [HISWORDS:370]
+- "those who die when you aren't watching are simply... forgotten." No page and no message counts them. [HISWORDS:371]
+- A person whom the clan sells to a place stays there and lives on there. [HISWORDS:372]
+- The food stocks of a place stand open to view: "Very realistic." [HISWORDS:373]
+- A person seldom changes from one faction to another, and always for a reason with a story: enslavement, escape from an owner, a lost battle. [HISWORDS:36]
+- PROPOSED: people live in a place and do not leave it by themselves. They flee when they are threatened, when their food is gone (and then they first raid the stores of the clan), or when the ship comes down on them and they are too weak; an enemy fights and an ally stays. Those who fled turn up in another place of their people, or as beggars at the ramp, or for hire, and they remember. [PLACES:84-101] [PLACES:123-139] [PLACES:231-256] [PLACES:795-810]
+- PROPOSED: a place changes only by what the clan does, and nothing there moves on while nobody visits. The game never counts guilt or judges the clan for it. [PLACES:201-206] [PLACES:259-262]
+- PROPOSED: a place trades through one person; when that person is dead or gone, the place does not trade. An emptied place never fills again with its old people; an enemy of theirs may move in. [PLACES:761-790] [PLACES:821-839]
 - A long courtship of a faction is not always on the critical path: "you don't HAVE to have bowcasters, let the player go after it if they really want it. Only the critical path should be normalized. Side-questing is a good thing." [TECH:24-26]
 
 ## Keys
@@ -218,3 +251,10 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | PEOPLES | `/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md` |
 | CREW | `/home/mandrake/hansolo/concepts/Peoples/CREW.md` |
+| TIBANNA | `old-designs:design/Jawa/tibanna_embargo_plot_spec.md` |
+| BASES | `old-designs:design/Jawa/faction_semipermanent_bases_seed.md` |
+| SITH | `old-designs:design/RimMandrake/sith_line_design.md` |
+| BIGROSTER | `old-designs:design/Jawa/worldbuilding/faction_roster_v2.md` |
+| TECHCARDS | `old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md` |
+| PLACES | `old-designs:design/Jawa/bridge/INHABITED_DESIGN.md` |
+| HWFAC | `design/truestore/his_words/factions.md` |

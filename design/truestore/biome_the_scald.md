@@ -84,7 +84,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/TerminalBiomes/TheScald_design.md` |
+| DESIGN | `old-designs:design/concepts/TerminalBiomes/TheScald_design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |

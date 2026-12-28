@@ -75,13 +75,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| DESIGN | `design/concepts/TerminalBiomes/GreySea_design.md` |
+| DESIGN | `old-designs:design/concepts/TerminalBiomes/GreySea_design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | GREYDIGEST | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Grey.md` |
-| GDROP | `design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md` |
-| GDANGER | `design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` |
+| GDROP | `old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md` |
+| GDANGER | `old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` |
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

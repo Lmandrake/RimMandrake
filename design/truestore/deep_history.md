@@ -75,6 +75,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The fall took nearly a generation of fighting and losing. [HIST:102]
 - The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:102-108]
+- PROPOSED: the enemy took some Rakata alive and shaped their flesh. The patients in the old vaults that carry archite genes are these. [HIST:108-109]
 - They wake believing that the war is still on, because nobody told them it ended. [HIST:110-111]
 - They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:111-115]
 - PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:116-118]

@@ -89,13 +89,13 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | NODEAD | `src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Vents.xml` |
 | FORGE | `old-designs:design/concepts/TheForge/design.md` |
 | FSHEET | `old-designs:/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md` |
-| SCALD | `design/concepts/TerminalBiomes/TheScald_design.md` |
+| SCALD | `old-designs:design/concepts/TerminalBiomes/TheScald_design.md` |
 | WEEP | `old-designs:/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
 | RUST | `old-designs:/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md` |
 | CSHEET | `old-designs:/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md` |
 | ASHEET | `old-designs:/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md` |
 | ICE | `old-designs:/home/mandrake/hansolo/concepts/SleepingIce/inspiration/sleeping_ice.md` |
-| GREY | `design/Jawa/worldbuilding/biomes/the_grey_deep.md` |
+| GREY | `old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md` |
 | GREEN | `old-designs:design/concepts/Greentide/design.md` |
 | SUMP | `old-designs:design/concepts/TheSump/design.md` |
 | SUMPOLD | `old-designs:design/concepts/TheSump/rewrite_choices.md` |

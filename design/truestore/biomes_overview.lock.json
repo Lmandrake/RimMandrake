@@ -12,7 +12,7 @@
      ]
     },
     "DEEPS:14-19": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "an **underground layer**: a cave map reached through a mouth on any nightside map at −40 °C or colder. *\"Not a",
       "worldmap biome (owner: 'that was a mistake')\"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot fly to this",
@@ -404,7 +404,7 @@
    "statement": "His seed for the sea floors (2026-08-31): a place entered in vacuum suits as space is, \"Dark and foggy for a whole new reason\", with alien plants and animals and attack from above as real and constant as drop pods. The crew is immersed in a conducting fluid, so electrical attacks over an area are very powerful; most weapons malfunction and new ones work; movement is slow; air is needed; and some peoples are wholly at home there, never the Jawa. It is to be taken seriously, never cartoonish. [DEPTHS:4-7] [DEPTHS:10-18]",
    "sources": {
     "DEPTHS:4-7": {
-     "file": "design/Jawa/worldbuilding/depths_concept.md",
+     "file": "old-designs:design/Jawa/worldbuilding/depths_concept.md",
      "text": [
       "_Owner's seed, verbatim anchor: \"a mod that goes underwater using vacsuits",
       "just like space does only for water. Dark and foggy for a whole new reason.",
@@ -413,7 +413,7 @@
      ]
     },
     "DEPTHS:10-18": {
-     "file": "design/Jawa/worldbuilding/depths_concept.md",
+     "file": "old-designs:design/Jawa/worldbuilding/depths_concept.md",
      "text": [
       "_Owner's second seed, 2026-08-31, verbatim anchor: \"New resources, the concept",
       "of being immersed in a massive conductive fluid (electrical area attacks are",
@@ -432,7 +432,7 @@
    "statement": "What each sea gives to a line or a net, by his brief of 2026-09-24: the Grey Sea, timorous, sickly creatures of extreme salt, often with crusty bits and shell; the Twilight Sea, glowing bits and somewhat elegant shapes; the Chill, crystalline life. Each sea holds at least seven varied catches: some fish, some eels, some crustaceans, \"Some alien who knows what\". [CATCH:8]",
    "sources": {
     "CATCH:8": {
-     "file": "design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md",
+     "file": "old-designs:design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md",
      "text": [
       "> \"Let's do them now. Grey sea should be timorous, sickly, extrkophile, or alien saline creatures often with crusty bits and shell. Twilight sea tends towards glowing bits and somewhat elegant designs. Propane lake has some documented crystalline life already mentioned. If not, make some. Scald has some defined. Please flesh all of these out to make each of them hold at least seven varied and interesting catches that make sense. Some fish. Some eels. Some crustaceans. Some alien who knows what. Revisit all fishing tables of the seas at this time.\""
      ]
@@ -492,7 +492,7 @@
    "statement": "PROPOSED (the design of the Twilight Sea): a person whom the river took lies in its sink alive and marked, and gets worse until somebody carries them out. A roof over the sink saves nobody. [TWILIGHT:122-126]",
    "sources": {
     "TWILIGHT:122-126": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md",
      "text": [
       "  no stun... the current itself only takes you somewhere.\"*",
       "- **The sink.** Where every channel ends: *\"alive, cold, half-buried in silt, in the dark — in the loohn's parish,",

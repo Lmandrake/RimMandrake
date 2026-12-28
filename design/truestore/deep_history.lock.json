@@ -773,6 +773,18 @@
    }
   },
   {
+   "statement": "PROPOSED: the enemy took some Rakata alive and shaped their flesh. The patients in the old vaults that carry archite genes are these. [HIST:108-109]",
+   "sources": {
+    "HIST:108-109": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "technology that births such things** (trauma from the flesh-weapon; the VQE",
+      "\"patients\" carrying archite genes are Rakata the enemy TOOK and flesh-shaped)."
+     ]
+    }
+   }
+  },
+  {
    "statement": "They wake believing that the war is still on, because nobody told them it ended. [HIST:110-111]",
    "sources": {
     "HIST:110-111": {

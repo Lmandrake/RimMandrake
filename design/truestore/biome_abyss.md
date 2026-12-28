@@ -76,7 +76,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Abyss/WORDS.md` |
-| UMBRA | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
+| UMBRA | `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Abyss/DEEP_PASS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/Abyss/ANSWERS.md` |

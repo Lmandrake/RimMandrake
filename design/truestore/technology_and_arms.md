@@ -13,6 +13,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]
 - Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]
 - One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: "Never can reforge yourself, smelting destroys it (converts into other lesser ores)". (2026-10-09) [HISWORDS:1587]
+- That metal is beskar, and the rare person is the Armorer, who works at a base in orbit that the clan reaches in its ship. Two ways lead to the Armorer: to capture a Mandalorian bounty hunter and then free him, which is the preferred way, or later a quest "to help them break out a mandalorian from a small prison run by the empire", which "raises your heat a lot" (2026-10-09). [BESKAR:13-17]
+- The Armorer gives back the same metal as gear of the clan's choice and keeps one part in five. The clan can return at any time. Beskar that the clan smelts itself becomes steel and slag. To harm the Armorer or the base loses it for good, and Blackstar hunts the clan. (his cards of 2026-10-09) [BESKAR:18-21]
 - The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]
 - The land takes part: sand fouls, heat is a weapon, storms are ionic. [ARMS:23-24]
 - Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
@@ -45,6 +47,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## Weapons
 
 - Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]
+- Against a warcasket and other thick mass, the answer is a vibro weapon, or "sheer massive damage from enormous creatures". Slugthrowers are for shields and plasma, not for thick mass (2026-08-12). [HISWORDS:304]
 - "Each gun keeps its own strength": "there is always a better gun to find". The blasters are not made equal, and not sorted into three classes. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4053]
 - Famous named guns, such as the rifle of the droid HK-47, are "Trophies, not weapons": "collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners." Nobody fires them. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4054]
 - Of the guns from outside Star Wars "Only the Junkers' guns" stay. Charge rifles, laser guns and the giant minigun go, not even kept as ancient relics, "so some enemies need new weapons". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4055]
@@ -160,3 +163,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | YAYOFULL | `design/RimMandrake/mod_deepdive_yayo_full.md` |
 | RETIRED | `infrastructure/state/facts/retired_mods.json` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| BESKAR | `old-designs:design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md` |

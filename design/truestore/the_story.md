@@ -162,7 +162,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | MAP | `world/ASHKARR_WORLDMAP_tiles.csv` |
 | QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |
 | QQ | `/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md` |
-| EGGS | `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` |
+| EGGS | `old-designs:design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` |
 | CONCEAL | `old-designs:design/Jawa/cathedral_concealment_arc_spec.md` |
 | WORM | `/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

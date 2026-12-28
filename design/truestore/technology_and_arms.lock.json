@@ -132,6 +132,35 @@
    }
   },
   {
+   "statement": "That metal is beskar, and the rare person is the Armorer, who works at a base in orbit that the clan reaches in its ship. Two ways lead to the Armorer: to capture a Mandalorian bounty hunter and then free him, which is the preferred way, or later a quest \"to help them break out a mandalorian from a small prison run by the empire\", which \"raises your heat a lot\" (2026-10-09). [BESKAR:13-17]",
+   "sources": {
+    "BESKAR:13-17": {
+     "file": "old-designs:design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md",
+     "text": [
+      "- Owner, typed 2026-10-09: *\"Capturing then freeing a mandalorian bounty hunter is the preferred way.",
+      "  Alternative path later is to receive a quest to help them break out a mandalorian from a small prison run by",
+      "  the empire. Cool quest destination and very direct. I like this quest. Raises your heat a lot.\"*",
+      "- Decisions taken by question card 2026-10-09:",
+      "  - The Armorer works at a **base in orbit**, reached **by gravship**."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Armorer gives back the same metal as gear of the clan's choice and keeps one part in five. The clan can return at any time. Beskar that the clan smelts itself becomes steel and slag. To harm the Armorer or the base loses it for good, and Blackstar hunts the clan. (his cards of 2026-10-09) [BESKAR:18-21]",
+   "sources": {
+    "BESKAR:18-21": {
+     "file": "old-designs:design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md",
+     "text": [
+      "  - A reforge returns **the same beskar mass as gear of your choice**; she **keeps 1 in 5** as tribute.",
+      "  - **Smelting beskar yourself yields steel + slag.**",
+      "  - **You can return any time.**",
+      "  - **Harming her or her base loses the base for good AND Blackstar hunts you at max heat.**"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]",
    "sources": {
     "ARMS:22-23": {
@@ -509,6 +538,17 @@
      "text": [
       "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
       "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52. Since 2026-12-27 each gun keeps its own strength, so no band binds a blaster [owner card]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Against a warcasket and other thick mass, the answer is a vibro weapon, or \"sheer massive damage from enormous creatures\". Slugthrowers are for shields and plasma, not for thick mass (2026-08-12). [HISWORDS:304]",
+   "sources": {
+    "HISWORDS:304": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:windows:1786510495416\", \"at\": \"2026-08-12T04:54:55Z\", \"kind\": \"typed\", \"words\": \"I don't think slugthrowers would work well against warcaskets. They aren't great against thick mass either, they're good for shields/plasma. Vibroblades are where it's at, and sheer massive damage from enormous creatures. Agreed that a Jawa could only wear a scavenged suit, and even then that's a hilarious image and too cool to say no to. Record all that. I would love salvage to be possible somehow, I don't even know if warcaskets support that. It may need to be a new \\\"recipe\\\" at a Jawa workstation to take a dead warcasket + live pawn and fuse them into a new warcasket + a corpse. That's ... deeply Jawa. Record all that.\", \"subjects\": [\"technology_and_arms\", \"jawa_clan\"], \"about\": \"what beats a warcasket, and Jawas fusing suit and wearer\"}"
      ]
     }
    }

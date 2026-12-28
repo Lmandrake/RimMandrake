@@ -234,6 +234,45 @@
    }
   },
   {
+   "statement": "PROPOSED, who stands how to whom: the Empire is hostile to the Wildsteam, the Deepwater, the Hive and the Free Droids, each for a wrong that it did them. The Hutts and the Blackstar are hostile to the Wildsteam. The Tribes are hostile to the Homestead and to the Hutts. The Moot and the Junkers are enemies. The Wildsteam and the Free Droids are friends, because both hate slavery. The Helix depends on the water of the Deepwater. The Moot pays the Hutts to be left alone. [BIGROSTER:179-193] [BIGROSTER:2639-2647]",
+   "sources": {
+    "BIGROSTER:179-193": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "| Pair | Stance | Basis |",
+      "|---|---|---|",
+      "| Imperial ↔ Wildsteam Clan | Hostile (hardcoded) | Empire repealed anti-slavery law, reclassified Wookiees as non-sentient, used them as forced labour |",
+      "| Imperial ↔ Deepwater Compact | Hostile | Mon Calamari also targeted for Imperial enslavement |",
+      "| Imperial ↔ Geonosian Hive | Hostile | Geonosians enslaved by the Empire to build the Death Star |",
+      "| Imperial ↔ Free Droid Enclaves | Hostile | Enclave founders were abandoned by the Empire post-Clone Wars |",
+      "| Hutt Cartel ↔ Wildsteam Clan | Hostile | Trandoshan Scorekeeper doctrine: Wookiee kills are the highest-value target |",
+      "| Blackstar Company ↔ Wildsteam Clan | Hostile | Same |",
+      "| Tusken Clans ↔ Homestead Defense League | Hostile (hardcoded) | Tuskens hold water as sacred and moisture farming as sacrilege |",
+      "| Tusken Clans ↔ Hutt Cartel | Hostile | Pyke spice convoys cross Tusken territory |",
+      "| Geonosian Hive ↔ Free Droid Enclaves | 🔴 **FORMALLY ALLIED, with trade** — superseded 2026-08-17, owner (was \"Cold / no trade\") | Both fled the same collapsed company site and both ended up on the substellar plateau; the hive has no interest in enslaving droids, so they trade and otherwise ignore each other. See FACTION_SPEC.md |",
+      "| Hutt Cartel ↔ Free Droid Enclaves | Transactional | The Droid Gotra historically served as Hutt muscle |",
+      "| Wildsteam Clan ↔ Free Droid Enclaves | Positive | Shared absolute anti-slavery precept |",
+      "| Ascendant Helix ↔ Deepwater Compact | Positive (trade dependency) | Helix buys bulk water for growth vats and biosculpters |",
+      "| Deepwater Compact ↔ all others | Neutral-positive by doctrine | Enforced neutrality backed by a water monopoly |"
+     ]
+    },
+    "BIGROSTER:2639-2647": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "| Pair | Stance | Basis |",
+      "|---|---|---|",
+      "| **Jawa Trade Moot ↔ Junkers** | **Hostile (hardcoded)** | The Long Circuit versus The Weight; claim-jumping is the Junkers' entire method |",
+      "| **Jawa Trade Moot ↔ Hutt Cartel** | Appeasing / tributary | Small, pays, tolerated. The fear that caps player goodwill |",
+      "| **Jawa Trade Moot ↔ player** | Friendly, **never allied** — the cap is fiction in v1 (there is no goodwill field); as `[v2]` it is **+74**, because Ally fires at ≥75 | Kinship, salvage rivalry, and Cartel retaliation — see faction 11 |",
+      "| **Jawa Trade Moot ↔ Tusken Clans** | Cold, non-hostile | Both desert-native and water-poor; they avoid each other's circuits |",
+      "| **Junkers ↔ Hutt Cartel** | Transactional (talent pipeline) | Cartel buys the strongest Junkers out of the warrens; elite Gamorreans become bodyguards |",
+      "| **Junkers ↔ everyone else** | Hostile, not permanent | Hostile on sight and no standing trade — but goodwill CAN be bought back with scrap tribute. Pillar 5 holds: the Galactic Empire is the only permanent enemy |",
+      "| **Junkers ↔ Free Droid Enclaves** | **Hostile (severe)** | Junkers strip droids for parts while active — the Enclaves' founding atrocity |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]",
    "sources": {
     "FWORDS:20-27": {
@@ -336,6 +375,150 @@
    }
   },
   {
+   "statement": "The trust of a people can earn the clan a protected place off the ship to keep its things: \"the faction-aligned semi-permanent base opportunity that you can use to stick your stuff other than on the ship\" (2026-09-04). The droids give the use of a metal cathedral guarded by droid enforcers, and urns kept there please the gods. The moisture farmers give a secret canyon base with a small outpost outside it as its guard. The Deepwater and the Hive have theirs below and in `the_story.md`. [BASES:8-21]",
+   "sources": {
+    "BASES:8-21": {
+     "file": "old-designs:design/Jawa/faction_semipermanent_bases_seed.md",
+     "text": [
+      "**The owner's concept**: each major faction questline can earn the player a",
+      "**semi-permanent base opportunity** — a protected place to keep things that",
+      "is not the ship. \"That's a neat metric: the faction-aligned semi-permanent",
+      "base opportunity that you can use to stick your stuff other than on the",
+      "ship.\"",
+      "",
+      "His three worked examples, verbatim in substance:",
+      "",
+      "| faction trust earned | the place | the protection | Antiquities hook |",
+      "|---|---|---|---|",
+      "| **Rust Cathedral / droids** | use of a metal cathedral where players can leave things | **droid enforcers** guard it | leaving urns there makes the gods much happier (a sanctum, not a warehouse); the shard-reconstruction compute partnership (§8.1 of the Antiquities doc) lives here too |",
+      "| **Moisture Farmers** | a secret canyon base, with a small outpost outside to protect it | the outpost garrison | — |",
+      "| **Deepwater faction** | an underwater base opportunity | **trained deep-sea creatures** | — |",
+      "| **Geonosian Foundry Hive** (RULED 2026-09-04, the Alliance arc — canon_reintegration_plan.md C1) | the Hive builds the player a powerful protected base, in trade for ship/urn technology | the Hive itself — tunnels, bio spitters, numbers | **TRAGIC AND TEMPORARY BY DESIGN**: it seems almost too good to be true, begins to work, and then the Empire catches wind and utterly destroys their settlements. \"Geonosians just don't understand politics at all.\" |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each faction has one leader, by his table of 2026-08-13. The Hutts: Lord Gorga the Immense. The Empire: Emperor Palpatine. The Homestead: High Marshal Taren Voss, a human. The Tribes: War Chief Torr'gan. The Free Droids: First Speaker R-41 Rell. The Wildsteam: Elder Rroowaak, a Wookiee. The Deepwater: High Warden Neris Cal, a Mon Calamari. The Hive: Archduke Korrik the Shaper. The Helix: the Director. The Blackstar: Captain Jaxen Marr, a Mandalorian. The Trade Moot: First Bargainer Kiknik the Wealthy. The Junkers: Scraplord Tarn Vox the Brutal. The machines are no polity and have no leader. [ROSTER:114-130]",
+   "sources": {
+    "ROSTER:114-130": {
+     "file": "design/Jawa/worldbuilding/faction_world_spec.md",
+     "text": [
+      "**This is the string the game shows and the string the player says out loud.**",
+      "",
+      "| faction | title | full style | species |",
+      "|---|---|---|---|",
+      "| **Hutt Cartel** | **Lord** | **Lord Gorga the Immense** | Hutt |",
+      "| **The Galactic Empire** | **Emperor** | **Emperor Palpatine** | — |",
+      "| **Homestead Defense League** | **High Marshal** | **High Marshal Taren Voss** | Human |",
+      "| **Deep Desert Tribes** | **War Chief** | **War Chief Torr'gan** | Tusken |",
+      "| **Free Droid Enclaves** | **First Speaker** | **First Speaker R-41 Rell** | droid |",
+      "| **Wildsteam Clan** | **Elder** | **Elder Rroowaak** | Wookiee |",
+      "| **Deepwater Compact** | **High Warden** | **High Warden Neris Cal** | Mon Calamari |",
+      "| **Geonosian Foundry Hive** | **Archduke** | **Archduke Korrik the Shaper** | Geonosian |",
+      "| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Arkanian (owner card 2026-12-27; Kaminoan before) |",
+      "| **Blackstar Company** | **Captain** | **Captain Jaxen Marr** | Mandalorian |",
+      "| **Jawa Trade Moot** | **First Bargainer** | **First Bargainer Kiknik the Wealthy** | Jawa |",
+      "| **the Junkers** | **Scraplord** | **Scraplord Tarn Vox the Brutal** | — |",
+      "| **the Forgotten Arsenal** | — | *none — it is not a polity* | — |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an older reading, which he has not corrected): what each people should feel like after three meetings is written, one paragraph for each. The Moot, for one, still drives the same sandcrawler round that it has driven for two hundred years, and makes the clan feel superior and homesick at once; a Junker's warcasket is that Junker's biography, each plate cut off a body; a Blackstar hunter who was shamed comes back alone, better armed, for the one who did it. [ROSTER:374-456]",
+   "sources": {
+    "ROSTER:374-456": {
+     "file": "design/Jawa/worldbuilding/faction_world_spec.md",
+     "text": [
+      "## 7. Who they are — the player-facing read",
+      "",
+      "**One paragraph each. This is the impression the faction should leave after three",
+      "encounters, not its history.**",
+      "",
+      "**1 · Hutt Cartel.** Oily, transactional, amused by your desperation.",
+      "They own the water you need and will sell it at a price that insults you, and",
+      "they are also the only door out — your gravship was being scrapped in one of",
+      "their yards, and *they never knew it could still fly*. Comedy-adjacent, with",
+      "teeth. The best market on the planet is also the one most likely to sell your",
+      "position.",
+      "",
+      "**2 · The Galactic Empire.** Not hateful — **procedural**. You are a",
+      "logistics problem they are closing out. Their doctrine holds that the galaxy",
+      "tends toward entropy and only one ordered, human, obedient hierarchy holds the",
+      "chaos back; every alien and every independent act is disorder to be corrected.",
+      "They are the only permanent enemy, they can be anywhere because they truck their",
+      "own water, and their reach is a ladder of orbital towers.",
+      "",
+      "**3 · Homestead Defense League.** Farmers who wrung a living out of dead sand",
+      "and never forgot how close they came to dying of thirst. Decent, tired, armed",
+      "badly. Their faith carries guilt: they believe survival was bought at someone's",
+      "expense — claims jumped, wells that ran dry while a neighbour's held. **They",
+      "never raid you unprovoked.** Anger them and it is personal.",
+      "",
+      "**4 · Deep Desert Tribes.** Water is sacred and moisture farming is sacrilege.",
+      "They arrive fast, hit hard, and are gone before you can organise — not because",
+      "they cannot range further, but because their way of war says they should not.",
+      "Near-monocultural, absolutely certain, and the only faction whose hostility is",
+      "theological.",
+      "",
+      "**5 · Free Droid Enclaves.** Battle droids abandoned after the war and left to",
+      "rust, who woke up and decided they belonged to themselves. They settle on water",
+      "and crack it for fuel — an attacker arrives thirsty at a source they cannot",
+      "drink. **They call restraint bolts slavery, which makes your entire economy",
+      "their central atrocity.** They will still talk to you. That is worse.",
+      "",
+      "**6 · Wildsteam Clan.** A forest people on the wrong planet, hard-sited to the",
+      "handful of cool upland springs, holding a covenant that treats every living thing",
+      "around them as kin. Devastating at home and near-useless anywhere else, because",
+      "they are the thirstiest fighters alive. **Free one from captivity and they never",
+      "leave.**",
+      "",
+      "**7 · Deepwater Compact.** They hold the water and they sell it to everyone —",
+      "including the Empire that is hunting you. Their neutrality is not politeness, it",
+      "is a monopoly with teeth. Their warriors physically cannot come after you; they",
+      "have never needed to. **Raiding an Imperial water convoy costs you their",
+      "goodwill, and that is the central dilemma of the campaign.**",
+      "",
+      "**8 · Geonosian Foundry Hive.** A hive that makes droids in ancient factories",
+      "under the rock. Drones take their moisture from food, droids need none, and",
+      "between them the Foundry is **the only power on the planet that can sustain a",
+      "siege in deep desert**. Their reach is the longest on the map. Their queen never",
+      "moves.",
+      "",
+      "**9 · Ascendant Helix.** They believe the body is a rough draft",
+      "and the species is a project — and they despise their own manufactured underclass",
+      "most of all. **The planet's freakish spliced wildlife is theirs**: escaped",
+      "experiments, still roaming, still breeding. They do not raid. They *retrieve*.",
+      "",
+      "**10 · Blackstar Company.** Not a faction so much as **one dangerous person",
+      "with a name who is coming for you.** A hunting party carries no supply train, so",
+      "every hunt is a water duel — retreat into dry country and the hunter must break",
+      "off or gamble. Shame one and he comes back alone, better equipped, for the",
+      "specific pawn who beat him.",
+      "",
+      "**11 · The Jawa Trade Moot.** Jawa who never left — the same sandcrawler running the same",
+      "circuit for two hundred years. Visiting them should make you feel **superior and",
+      "homesick at once**: this is the life your expedition lost. Salvage is inheritance,",
+      "not property, and cutting another clan's circuit is closer to blasphemy than to",
+      "theft. They will help you. **They will not be seen helping you** — the Hutts are",
+      "watching.",
+      "",
+      "**12 · the Junkers.** The bottom of the heap, armed and holding a",
+      "grudge. Where the Jawa Trade Moot scavenge by inherited right, Junkers scavenge by",
+      "arriving second and killing whoever arrived first. There is no doctrine, only the",
+      "ladder: a Junker's warcasket is his biography, and every plate was cut off a",
+      "body. **They can be bought. That is not the same as being trusted.**",
+      "",
+      "**Player · the Jawa Gravship Expedition.** Comedic, greedy, communal, resourceful",
+      "— and running. Your advantage on a thirst world is that **your labour force does",
+      "not drink**, which makes every droid you bolt an act of water security rather",
+      "than technology. The Enclaves call that slavery. The design does not resolve it"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the Factions design of 2026-12-23; he has not corrected its pages): each people has one act that only it does. The Tusken take the clan's water and leave. The Hutts send a polite person first, then collectors who carry off goods up to a sum and stop. The Junkers come second, after somebody else's battle, for the wreck and the bodies. The farmers give a cup of water that they cannot spare. The Moot shouts at the clan to go away while others look, and sells at family price when nobody does. [FVISION:17-22]",
    "sources": {
     "FVISION:17-22": {
@@ -420,6 +603,42 @@
    }
   },
   {
+   "statement": "A Sith of the Empire is a rare elite, called an inquisitor, in its raids and among the guards of its bases; none comes in a caravan or as a visitor. A lone Sith may also lurk in a hidden lair in the Abyss, which a rare rumour points to. A Sith never joins the clan and cannot make a Jawa into a Sith, and the clan cannot build what stands in the lair, only raid it. (2026-10-09) [HISWORDS:1596] [SITH:13-32]",
+   "sources": {
+    "HISWORDS:1596": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/sith_line_design.md:11.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Redesign into a sith line among the empire as well as lurking in the Crags biome rarely. But none of the buildings are buildable by the player nor can they convert others to their line.\", \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"a Sith line in the Empire, rare in Crags, never player's\"}"
+     ]
+    },
+    "SITH:13-32": {
+     "file": "old-designs:design/RimMandrake/sith_line_design.md",
+     "text": [
+      "- Decided by question card 2026-10-09 (ledger note on the item):",
+      "  - \"Crags\" = **`RM_Abyss`** (`src/RimMandrake/Abyss`, folded at runtime into `mandrake.rm.biomes`).",
+      "  - **This is a reskin of the vampire.** Hemogen, bloodfeed and deathrest machinery stays and is retold as",
+      "    dark-side life-drain and meditation trance. Only text, art and gene names change. **No new mechanics.**",
+      "  - **Never recruitable.** A Sith is always an enemy, and a Sith prisoner never joins.",
+      "  - **Abyss:** a RARE hidden lair site holding one lone Sith and their structures, which the player cannot",
+      "    build. The player raids it for loot.",
+      "  - **Empire:** a rare elite (inquisitor type) in Empire raids and visiting parties.",
+      "- Decision taken by question card 2026-10-09, five follow-ups:",
+      "  1. **The Anzati get their own copies** of the blood and trance genes and of the casket, so neither the Sith",
+      "     renames nor the unbuildable rule touches them (§1.5).",
+      "  2. **Sith genes can be extracted and implanted** as the player's own gene tech, with no extraction block.",
+      "     Conversion stays blocked: Sith have no reimplant ability, and the absorb-xenogerm backstop stays.",
+      "  3. **The inquisitor appears in Empire raids and base defenders only.** It has no caravan or visitor role.",
+      "  4. **The in-game name is \"Sith adept\".**",
+      "  5. **A lair is found by a rare rumour quest.**",
+      "- **Constraint:** the `Sanguophage` XenotypeDef can't be deleted. `XenotypeDefOf.Sanguophage` is a",
+      "  `[MayRequireBiotech]` DefOf binding, and Biotech is always active",
+      "  (`infrastructure/state/items/closed/VANILLA_XENOTYPE_REMOVAL_ASSESSMENT_1.md` §2). **So the Sith line IS",
+      "  the `Sanguophage` def, relabelled.** No new XenotypeDef."
+     ]
+    }
+   }
+  },
+  {
    "statement": "It pays no ransom: it retrieves or erases. [FACTIONS:40]",
    "sources": {
     "FACTIONS:40": {
@@ -445,7 +664,20 @@
    }
   },
   {
-   "statement": "Blasters need no ammunition in this game, and he is \"not excited about making players run out of cartridges for their blasters\" (2026-12-28). [HISWORDS:4093]",
+   "statement": "In the Tibanna plot the Empire comes to hold the tibanna harvest over everyone. [FWORDS:76-78]",
+   "sources": {
+    "FWORDS:76-78": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-07: \"it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their",
+      "  ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to",
+      "  speak back\" (ledger, `TIBANNA_EMBARGO_PLOT_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Blasters need no ammunition in this game, and he is \"not excited about making players run out of cartridges for their blasters\" (2026-12-28). OPEN: what the Empire's hold on tibanna then costs anyone. [HISWORDS:4093]",
    "sources": {
     "HISWORDS:4093": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -456,18 +688,50 @@
    }
   },
   {
-   "statement": "OPEN: the Tibanna plot of 2026-09-07, in which the Empire holds the harvest over everyone and watches \"their ammunition slowly run out\". Its reason is gone with his words of 2026-12-28, so nothing of it is built until he rules. `OPEN_CONFLICTS.md` has the case. [HISWORDS:703] [HISWORDS:4093]",
+   "statement": "PROPOSED (the old plot, without its threat to ammunition): the Empire guards and meters the gas at the Forge and sells it at its own price, and the Hutt Cartel runs the black market. A crew can sell gas that was not metered, take a metered convoy, or break the meter, which ends the hold and brings the Empire's full pursuit; if nobody acts, the Empire's hold becomes complete. To arm the locals buys them time and never a victory. [TIBANNA:57-62] [TIBANNA:97] [TIBANNA:135-143] [TIBANNA:180-187]",
    "sources": {
-    "HISWORDS:703": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "TIBANNA:57-62": {
+     "file": "old-designs:design/Jawa/tibanna_embargo_plot_spec.md",
      "text": [
-      "{\"id\": \"ledger:events:2026-09-07T07:31:47Z@5495:ownerSaid\", \"at\": \"2026-09-07T07:31:47Z\", \"kind\": \"ledger\", \"words\": \"it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to speak back\", \"subjects\": [\"factions\", \"biome_the_forge\", \"technology_and_arms\", \"the_story\"], \"about\": \"the Empire holds the tibanna harvest while the resistance lacks ammunition\", \"ticket\": \"TIBANNA_EMBARGO_PLOT_1\", \"replaced_by\": [{\"id\": \"S20261228T221154Z-b29a\", \"part\": \"that blasters need tibanna as ammunition: they need none, and the gas is an oddity that sells\"}]}"
+      "station's meter. **Metered gas** is bought at the Empire's price from",
+      "Imperial-approved traders — expensive, rationed, and Heat-free. **Unmetered gas** is",
+      "everything else: black-market purchases, poached beldon harvests, hijacked",
+      "shipments. Possession of unmetered gas is contraband; moving it is the crime the",
+      "pursuit spine punishes.",
+      ""
      ]
     },
-    "HISWORDS:4093": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "TIBANNA:97": {
+     "file": "old-designs:design/Jawa/tibanna_embargo_plot_spec.md",
      "text": [
-      "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
+      "- **Hutt mirror (kyber spec §4, reused):** the Cartel runs the tibanna black market."
+     ]
+    },
+    "TIBANNA:135-143": {
+     "file": "old-designs:design/Jawa/tibanna_embargo_plot_spec.md",
+     "text": [
+      "5. **The Shipment** (repeatable, rare): a metered convoy crosses the fixed world —",
+      "   a site quest from the vetted-template lane (kyber spec §6.2 pattern). Hitting it",
+      "   is the single largest gas haul and the single largest Heat spike.",
+      "6. **The Gun-Runner** (once, clock-gated): a resistance contact asks the player to",
+      "   deliver unmetered gas to a drying faction — the tibanna twin of the kyber",
+      "   donation (kyber spec §6), *paid* rather than donated, substantial Heat, and the",
+      "   same shape: caravan, rendezvous site, window, standard ambush roll. 🔴 The kyber",
+      "   non-outcome's register holds here at planetary scale: arming the local resistance",
+      "   buys them time, never victory — no uprising, no Rebellion, no liberation event."
+     ]
+    },
+    "TIBANNA:180-187": {
+     "file": "old-designs:design/Jawa/tibanna_embargo_plot_spec.md",
+     "text": [
+      "- **CARD T2 — RULED 2026-09-12: (a)+(c), the two ends of one clock.** The",
+      "  player can BREAK THE METER (assault/heist chain on the station; monopoly",
+      "  ends, gas floods, Heat maxes, Act III early — the garrison must be",
+      "  beatable), and if the player never intervenes THE EMPIRE WINS THE CLOCK",
+      "  (the drought completes; resistance factions go quiet via stock/kit",
+      "  floors; the world is more Imperial). Bleed-the-meter (b) exists only as",
+      "  the Hutt lane's ongoing pressure valve, never as the resolution. Beldon",
+      "  taming: brutal-but-possible (forge kit card 3, same sitting)."
      ]
     }
    }
@@ -683,6 +947,85 @@
       "- 2026-08-23: \"'The Kiln' was an old Hutt settlement, the most powerful on the planet, but they messed with the wrong crime",
       "  syndicate and ended up with a massive Thermal Detonator released in a cargo shipment, taking out the entire area to",
       "  this day.\" (`design/Jawa/worldbuilding/faction_roster_v2.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The syndicate that destroyed the Kiln was the Pyke Syndicate (his ruling of 2026-08-23). The Hutts had squeezed the spice trade. PROPOSED around it: the Pykes were staff, not raiders, and cleared the shipment themselves; the Cartel still employs them and does not speak of it; and since then no lord sits where one blast could reach two of them. [BIGROSTER:548-589]",
+   "sources": {
+    "BIGROSTER:548-589": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "🔑 **This is the answer to \"decentralised\".** The Mechanical identity above opens by calling the",
+      "Cartel *a wealthy, decentralised criminal faction* — that is not a Hutt preference, it is a scar.",
+      "After the Kiln no lord would ever again put every Hutt on the planet inside one blast radius, and the",
+      "present shape of the faction is the shape of that refusal: **eight oasis palaces, one lord each, far",
+      "enough apart that no single shipment can reach two of them** (`HUTT_LORDS_AND_POSTS_1`), and eleven",
+      "deep-desert posts that are services rather than seats. A Hutt who proposes a capital is proposing the",
+      "Kiln again, and is told so.",
+      "",
+      "⭐ **The irony the Cartel has never fixed, and it is playable.** They were killed by their own cargo",
+      "manifest and they *still* run the densest freight network on the planet — High caravan frequency,",
+      "reskinned MiningCo landing shuttles, a bulk-goods economy. A Hutt compound will search a beggar to",
+      "the skin and wave a sealed crate through, because the alternative is admitting the Kiln could happen",
+      "twice. 💡 *Suggestion, not a mandate:* this is a ready-made hook for a smuggling or sabotage quest",
+      "against a Cartel holding, and a reason a player-run caravan gets less scrutiny than it should.",
+      "",
+      "## 🔴 IT WAS THE PYKE SYNDICATE — canon, owner's ruling 2026-08-23",
+      "",
+      "**The Hutts squeezed the spice.** They leaned on the Syndicate the way they lean on everyone who",
+      "draws water near them — a bigger cut, then the refining itself — and the Syndicate answered the only",
+      "way a supplier can answer a monopolist: through the supply. The consignment was cleared by Cartel",
+      "factors, on a Cartel manifest, into the Cartel's own seat.",
+      "",
+      "🔑 **This is not an outside syndicate, and that is the whole point.** Pykes were not raiders at the",
+      "gate — **they were staff.** The species table below puts them at **7% of the Hutt Cartel, \"Paid —",
+      "spice handlers, negotiators, officers\"**, and the allegiance table has `Pyke | Hutt, Geonosian`,",
+      "the only species on the planet drawing from two masters. They handled the freight, they negotiated",
+      "the terms, and they held officer rank. ⇒ **Nobody had to smuggle anything into the Kiln.** The",
+      "people who put it there were the people whose job was to clear it, and the manifest was correct.",
+      "",
+      "🔴 **And the Cartel still employs them. Today. At 7%.** That is the fact that makes this worth",
+      "having in canon, and it is not an oversight in the roster — it is the Cartel's character. The Pykes",
+      "refine and move the spice; a Hutt who purges them is a Hutt who has cut his own revenue off at the",
+      "root to buy a feeling. So the Cartel swallowed it, kept paying, and rebuilt as eight seats instead",
+      "of one — **the structure is the revenge they could afford.** Every Hutt palace on Ash'karr is run by",
+      "a lord who knows exactly who killed the Kiln and signs their wages every month.",
+      "",
+      "⚠️ **How it is spoken about.** The Cartel does not deny it and does not discuss it. A Hutt asked",
+      "directly gives the ledger answer — *the Syndicate delivers, the Syndicate is paid* — and changes the",
+      "subject. A **Pyke** asked directly does not deny it either, which is worse, and is the single most",
+      "useful thing a player can learn in a Cartel compound.",
+      "",
+      "💡 *Hooks this opens, suggestions rather than mandates:* a Cartel lord who wants the Pyke officers in"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Hutt is always a lord and belongs only to the Cartel. The clan meets one at the head of a caravan, at the defence of a base that the clan attacks, or in distress in a quest (2026-08-11). [BIGROSTER:2797-2813]",
+   "sources": {
+    "BIGROSTER:2797-2813": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "### The ruling",
+      "",
+      "- **The Hutts get their own planetary faction, and are ALWAYS its lords.** They",
+      "  are never rank-and-file. A Hutt on the map is a boss.",
+      "- **They appear ONLY in the Cartel.** Hutts never join, garrison or travel with",
+      "  another faction. No exceptions.",
+      "- **Never in an assault raid or ambush.** The only ways a player meets one:",
+      "  - leading a **caravan** (trade), or",
+      "  - **defending a base** the player has chosen to attack, or",
+      "  - **calling for help in a quest** — a Hutt in distress is a legitimate hook.",
+      "- **MiningCo are contract mercenaries in Cartel employ, nothing more.** This",
+      "  refines the earlier \"MiningCo reflavoured as Hutt Cartel\" decision: MiningCo",
+      "  is not the Cartel, it is *hired by* the Cartel. The Hutts are the principals.",
+      "- **Role, per the lore docs:** master traders, bosses, and they especially enjoy",
+      "  **torture and enslavement**.",
+      "- **They should genuinely appear in the world**, generated by the campaign's own",
+      "  rules — not merely dev-spawnable."
      ]
     }
    }
@@ -1025,6 +1368,17 @@
    }
   },
   {
+   "statement": "They settle by distance from living peoples, above all from the Empire: the Rust Cathedral and its plateau, volcanic ground, far ruins and old industrial sites, and a few hidden seats on the dark side (2026-08-24). [BIGROSTER:1201]",
+   "sources": {
+    "BIGROSTER:1201": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "| Settlement distribution | 🔴 **Owner, 2026-08-24: the binding rule is DISTANCE FROM ORGANICS — above all from the Empire.** Within that: the **Rust Cathedral**, holy to them and whose pollution and heat they are immune to, and its plateau; **volcanic terrain**, which suits them well; **remote ruins and abandoned industrial sites**; and **a few quiet, hidden seats on the dark side**. ~~Water tiles~~ — they drink nothing, and the old \"contaminated sources\" line was never on the map |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "They began hostile, because Jawa enslave and sell droids; the theft of the ship from the Hutts made them neutral. [FWORDS:148-149]",
    "sources": {
     "FWORDS:148-149": {
@@ -1276,12 +1630,18 @@
    }
   },
   {
-   "statement": "Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]",
+   "statement": "Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192] The machines read them as no enemy. The Cathedral can take this from them if it chooses to show itself, and it can give the same to the clan's Jawas (2026-09-12). [HWFAC:2161]",
    "sources": {
     "FWORDS:192": {
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
       "- 2026-09-12: \"But it also DID work... they can walk past the Mechanoids with impudence (or so it seems).\""
+     ]
+    },
+    "HWFAC:2161": {
+     "file": "design/truestore/his_words/factions.md",
+     "text": [
+      "> The Helix use their pseudo-genetic makeup to appear as non-hostiles to the Mechanoids (but this can be overrided by the Cathedral if it chooses to reveal itself). The Cathedral can also grant this to the player jawas if it chooses."
      ]
     }
    }
@@ -1300,7 +1660,25 @@
    }
   },
   {
-   "statement": "They are on the Forge, \"studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players\" (2026-12-26). Inside they race the crew to the war mind of the Spire (his word was \"the military mind\"), because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]",
+   "statement": "PROPOSED: a lesser line that the Helix bred to labour does its work, and the Helix despises it. Some of them run and reach the clan thirsty and sick; the Helix comes to take them back, and that is the only attack it makes. [BIGROSTER:1833-1840]",
+   "sources": {
+    "BIGROSTER:1833-1840": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "### The labour-line",
+      "",
+      "Arkanian geneticists engineered a lesser lineage to serve their pureblood masters — bred as living experiments and labourers, never recognised as true Arkanians, shunned, short-lived, and periodically purged. In this roster that lineage is represented by **Brute stock (Neanderthal)**, reflavoured faction-side as the Helix's labour-line. It is deliberately the same base used for heavy labour in the Hutt and Geonosian factions, because it is the same idea: a body bred to work.",
+      "",
+      "This makes the faction's Supremacist and preferred-xenotype precepts **internally aimed**: the Helix despises its own workforce. Two mechanics follow:",
+      "",
+      "- **Escaped labour-line pawns** generate as recruitable refugee incidents at the player's colony, arriving dehydrated and in poor health.",
+      "- **Retrieval raids** are the Helix's only offensive pawn group — sent to reclaim escaped property. This gives a neutral, hard-to-raid faction a personal reason to attack the player."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are on the Forge, \"studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players\" (2026-12-26). Inside they race the crew to the military mind, because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]",
    "sources": {
     "HISWORDS:4041": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1482,6 +1860,35 @@
    }
   },
   {
+   "statement": "PROPOSED: a hunting party brings only the water that it carries. A clan that draws back into dry country makes the hunter break off or gamble. A Trandoshan hunter who was shamed loses all the points of the Scorekeeper, and can win them back only by killing the one who did it. [BIGROSTER:1941-1949] [BIGROSTER:2041-2045]",
+   "sources": {
+    "BIGROSTER:1941-1949": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "## Water doctrine — **Allow (water clock)**",
+      "",
+      "A 3–10 pawn hunting party carries no logistics tail. It brings what it brings.",
+      "",
+      "- **A hunter pursuing a colonist arrives with a finite water supply.** If the player withdraws into dry tiles, the hunter must break off — or gamble and press on.",
+      "- This converts every hunt from a fight into a resource duel, which is the faction's core gameplay.",
+      "- Dry-capable members can push much further than water-hungry ones. Group",
+      "  composition tells the player how long they have.",
+      ""
+     ]
+    },
+    "BIGROSTER:2041-2045": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "### The Scorekeeper mechanic",
+      "",
+      "Trandoshans worship the Scorekeeper and earn Jagannath points per kill. Being shamed or captured on a hunt **zeroes those points**, recoverable only by killing whoever did it.",
+      "",
+      "A Trandoshan who is captured and released, or who breaks off a hunt because of thirst, has been shamed. He returns — **alone, better equipped, targeting the specific pawn who beat him.** A recurring named antagonist for almost no implementation cost."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The player's own people at the scale of a nation. Its Jawa are kin: to enslave one is the clan's own taboo. The Moot ransoms generously and remembers. [FACTIONS:173-175]",
    "sources": {
     "FACTIONS:173-175": {
@@ -1504,6 +1911,56 @@
       "Stay away please... unless it's safe right now?\" — and then, secretly, the",
       "Moot finds ways to trade with the ship anyway: kinship among the Jawa IS",
       "respected and protected, so long as it doesn't cost them publicly and bring"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the Moot is friendly and never an ally, for three reasons that its talk shows: the clan is kin; the clan strips wrecks that the crawlers have claimed for generations; and the Hutts punish whoever is seen beside the clan. It teaches old skills that the clan forgot when it took up great machines. [BIGROSTER:2149-2171] [BIGROSTER:2248-2259]",
+   "sources": {
+    "BIGROSTER:2149-2171": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "## Why only friendly — the three-part ceiling",
+      "",
+      "Goodwill rises easily to a cap and then stops. Three named reasons, all of which",
+      "should be legible in dialogue and quest text rather than stated as a number:",
+      "",
+      "1. **Kinship** — shared ancestry, shared language, shared law. This is what makes",
+      "   them friendly at all, and it is why they will trade at prices no one else",
+      "   offers.",
+      "2. **Rivalry** — the expedition's ship lets it strip wrecks the clans have",
+      "   claimed for generations. Every salvage site the player takes is one a",
+      "   Jawa Trade Moot crawler was working toward. Kin do not forgive this; they invoice",
+      "   for it.",
+      "3. **Fear of the Hutts** — the decisive one. The Cartel tolerates the Jawa Trade Moot",
+      "   because they are small and pay. A clan seen *allied* with a gravship crew that",
+      "   the Cartel is hunting becomes a target. **They will help, and they will not be",
+      "   seen helping.**",
+      "",
+      "Mechanically **`[v2]`** — there is no goodwill field to cap in v1, so the ceiling",
+      "lives in dialogue and quest text alone. Any player action that raises Cartel",
+      "hostility should *read* as lowering Jawa Trade Moot standing — the single most",
+      "characterful relation in the roster, and the one that makes the Hutts feel like",
+      "weather rather than an enemy. The cap becomes a real number only if CHECK C24",
+      "proves Faction Customizer persists."
+     ]
+    },
+    "BIGROSTER:2248-2259": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "## What the player learns here",
+      "",
+      "The mechanical payoff, and the reason this faction earns a slot:",
+      "",
+      "- **Pre-ship technique.** Quest chains teach recipes the expedition forgot when it",
+      "  started scavenging hypertech: crawler stills, sand-proofing, animal handling,",
+      "  low-tech ion work. These are *keys*, in the Axis 18a sense — they gate",
+      "  capability without becoming upkeep.",
+      "- **Salvage etiquette.** Trading with the Jawa Trade Moot should teach the claim system",
+      "  before the player breaks it and pays for it.",
+      "- **A face for the loss.** Every ship subsystem the player repairs makes the",
+      "  Jawa Trade Moot look smaller. That should feel like something."
      ]
     }
    }
@@ -1599,6 +2056,41 @@
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
       "- 2026-08-11: \"a Jawa could only wear a scavenged suit, and even then that's a hilarious image and too cool to say no to.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He wants a bench at which a dead warcasket and a living person go in, and a new warcasket and a corpse come out (2026-08-12). [HISWORDS:304]",
+   "sources": {
+    "HISWORDS:304": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:windows:1786510495416\", \"at\": \"2026-08-12T04:54:55Z\", \"kind\": \"typed\", \"words\": \"I don't think slugthrowers would work well against warcaskets. They aren't great against thick mass either, they're good for shields/plasma. Vibroblades are where it's at, and sheer massive damage from enormous creatures. Agreed that a Jawa could only wear a scavenged suit, and even then that's a hilarious image and too cool to say no to. Record all that. I would love salvage to be possible somehow, I don't even know if warcaskets support that. It may need to be a new \\\"recipe\\\" at a Jawa workstation to take a dead warcasket + live pawn and fuse them into a new warcasket + a corpse. That's ... deeply Jawa. Record all that.\", \"subjects\": [\"technology_and_arms\", \"jawa_clan\"], \"about\": \"what beats a warcasket, and Jawas fusing suit and wearer\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the Junkers are the lowest step into the service of the Hutts. The strongest are bought out of the warrens and get better armour, better food and a name, so a Junker who lived through a fight with the clan can come back in the colours of the Cartel. [BIGROSTER:2288-2301]",
+   "sources": {
+    "BIGROSTER:2288-2301": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "## The elevation pipeline — the idea that makes them more than a raid",
+      "",
+      "Junkers are not a dead end. They are the **Hutt Cartel's talent intake at the",
+      "bottom.** The strongest, most reliable Junker is bought out of the warrens and",
+      "elevated into Cartel service — better armour, better food, a name.",
+      "",
+      "- **Gamorrean breeding colonies** sit inside the warrens. Most Gamorreans live and",
+      "  die there as labour. The elite are taken as **Hutt bodyguards** and become some",
+      "  of the most dangerous pawns in the roster.",
+      "- The player therefore meets the same species at **two wildly different power",
+      "  tiers** depending on whose banner it is under, which is the cheapest and",
+      "  strongest way to make the Cartel feel like an institution rather than a colour.",
+      "- **Narrative consequence:** a Junker who survives enough player encounters should",
+      "  eventually reappear in Cartel colours. This is worth scripting even crudely."
      ]
     }
    }
@@ -2038,6 +2530,411 @@
      "text": [
       "> \"Yes, price is the gate, and likely the only route to marked-up imperial goods. For the drugs,",
       "> chemfuel, infrastructure that's a mix between Imperial and Junker depending on how advanced it is.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Anything can be bought from the Hutts at a price, a Junker technology too: \"the fence carries everything\" (card of 2026-09-26). [TECHCARDS:408]",
+   "sources": {
+    "TECHCARDS:408": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| Q11 | Does the fence carry Junker prints? | 🔴 **YES — the fence carries everything** — reverses the doc's position. One rule: anything is buyable from the Hutts at a price. *(card)* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Free Droids crack hydrogen out of foul water: \"it works on disgusting water, so it's not the 'enemy of all.' They're not cracking THAT much water.\" Weapons that shut down machines (EMP) are common to all, \"because they WERE common\"; the Deepwater alone have the traps and the turrets of that kind. (2026-09-26) [HISWORDS:1239] [HISWORDS:1236] [TECHCARDS:403]",
+   "sources": {
+    "HISWORDS:1239": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T17:08:02Z@78:ownerSaid\", \"at\": \"2026-09-26T17:08:02Z\", \"kind\": \"ledger\", \"words\": \"and it works on disgusting water, so it's not the \\\"enemy of all.\\\" They're not cracking THAT much water.\", \"subjects\": [\"trade_fuel_and_water\", \"technology_and_arms\"], \"about\": \"cracking water uses little and disgusting water, so nobody is offended\", \"context\": \"The ticket decides which faction holds which technology print.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    },
+    "HISWORDS:1236": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T16:57:18Z@75:ownerSaid\", \"at\": \"2026-09-26T16:57:18Z\", \"kind\": \"ledger\", \"words\": \"We have to do (3) because they WERE common. The Empire certainly already has them too.\", \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"option three because they were common; the Empire has them too\", \"context\": \"The ticket decides which faction holds which technology print; the item is not named here.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    },
+    "TECHCARDS:403": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| Q6 | EMP | 🔴 **ALL EMP STAYS COMMON** — reverses the doc's position. Owner, typed: *\"We have to do (3) because they WERE common. The Empire certainly already has them too.\"* Deepwater keeps only the **traps and turrets**. Do not lock EMP weapons. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Trade Moot sells the Jawa techniques, the crawler still and the sand-proofing, to the clan: \"this IS how you treat kin if you're a Jawa\" (2026-09-26). [HISWORDS:1237] [TECHCARDS:406]",
+   "sources": {
+    "HISWORDS:1237": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T17:07:59Z@76:ownerSaid\", \"at\": \"2026-09-26T17:07:59Z\", \"kind\": \"ledger\", \"words\": \"It's (2) because this IS how you treat kin if you're a Jawa\", \"subjects\": [\"jawa_clan\", \"technology_and_arms\"], \"about\": \"this is how a Jawa treats kin\", \"context\": \"The ticket decides which faction holds which technology print; the option itself is not recorded here.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    },
+    "TECHCARDS:406": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| Q9 | Crawler stills / sand-proofing | 🔴 **TECHPRINT FROM THE MOOT'S TRADERS** — reverses the doc's position. Owner, typed: *\"It's (2) because this IS how you treat kin if you're a Jawa.\"* ⇒ selling to kin at kin prices IS the kinship beat; it does not cheapen it. 🔑 Generalises: **Jawa kinship expresses itself through trade, not through withholding trade.** |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fire itself belongs to everyone: \"the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs\". Only that industrial fire is the Junkers'. The pumping rig for tar is theirs too, but tar dug by hand is free to all. To cut a person out of a warcasket is common knowledge. (2026-09-26) [HISWORDS:1238] [TECHCARDS:407-410]",
+   "sources": {
+    "HISWORDS:1238": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T17:08:00Z@77:ownerSaid\", \"at\": \"2026-09-26T17:08:00Z\", \"kind\": \"ledger\", \"words\": \"but the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs\", \"subjects\": [\"biome_pyrelands\", \"factions\", \"fire_smoke_and_ash\"], \"about\": \"the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    },
+    "TECHCARDS:407-410": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| Q10 | Warcasket removal | **Common.** Freeing a welded pawn is a mercy and is not gated behind allying with the welders. *(card)* |",
+      "| Q11 | Does the fence carry Junker prints? | 🔴 **YES — the fence carries everything** — reverses the doc's position. One rule: anything is buyable from the Hutts at a price. *(card)* |",
+      "| Q12 | Big flame | **Junkers hold ALL incendiary tech** — wider than the doc proposed — **but with a floor.** Owner, typed: *\"but the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs.\"* ⇒ **primitive fire-lighting stays free to everyone**; what the Junkers hold is the *industrial* tier — flamethrowers, heavy projectors, manufactured firebombs. 🔴 A build that gates \"can this pawn light a fire\" behind the Junkers has got this wrong. |",
+      "| Q13 | Sump gas / tar | **Junker-held pumping rig; hand tar-digging stays free in the biome.** *(card)* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutts hold spice. The Blackstar hold only the drugs of combat. The Empire's true hyperspace is its last secret to steal, in orbit, never a thing of the middle of the game. (cards of 2026-09-26) [TECHCARDS:400] [TECHCARDS:411-412]",
+   "sources": {
+    "TECHCARDS:400": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| Q3 | Hyperspace | **The last theft, in orbit, after the Hutt route.** Not a mid-game print; it closes the campaign. *(card)* |"
+     ]
+    },
+    "TECHCARDS:411-412": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| Q14 | Spice | **Re-point the implant prerequisite so the Hutts hold spice.** `KOTOR_Research_AdvImplants` should not depend on `KOTOR_Research_Spice`. *(card)* |",
+      "| Q15 | Blackstar | **Combat stims only.** ⚠️ Their `Pirate` vessel carries **no `categoryTag`**, so one must be added before they can hold anything at all. *(card)* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: an Imperial plan is a thing in a place, a data core or a safe, that is never sold and never dropped in a raid; a crew must go into a seat or the spaceport of the Empire and carry it out. To win clean water out of waste would be the Homestead's; he said only that it \"sounds more like something the Moisture Farmers would have\". [TECHCARDS:350-362] [HISWORDS:1240] [TECHCARDS:416-422]",
+   "sources": {
+    "TECHCARDS:350-362": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "### 5.1 The proposal: stolen plans — PROPOSED, needs his ruling",
+      "",
+      "**Shape.** A *plan* is a techprint that is never in any stock and never in raid loot. It exists",
+      "only inside an Imperial installation, as a **thing on the map** — a data-core, a safe, a",
+      "fabrication bay's controller — that the player must reach, take and carry out. Three concrete",
+      "choices, each a yes/no:",
+      "",
+      "| choice | position | why |",
+      "|---|---|---|",
+      "| **What a plan unlocks** | the *industrial-material* recipes only: advanced components, ultra-components, durasteel-grade materials, hypertech fabrication — \"industrial materials to manufacture in your factories\" | his words; and it keeps the plan class small (≈4–6 subjects) so each theft is an event, not a grind |",
+      "| **Where a plan lives** | as a **map-spawned item inside Imperial settlements and the large spaceport**, never in orbit-only holdings | the 3 surface seats and the spaceport are raidable; the 7–8 orbital holdings are not world tiles. A plan that lives only in orbit is a plan the player cannot steal until the endgame — which is the right place for **hyperspace**, and the wrong place for everything else |",
+      "| **How a plan is delivered** | the vanilla techprint item, carried out and applied at a research bench, with `heldByFactionCategoryTags` = `Empire` and the row's `techprintCount` set so **no other route can complete it** | the pure-XML mechanism stands (item file §4). The one thing it does not do is *place* the print on the map deterministically — that is a settlement-generation or quest step, and it is the one piece that may need a QuestScriptDef (`rimworld-quests` skill) rather than a `StockGenerator` |",
+      ""
+     ]
+    },
+    "HISWORDS:1240": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T17:08:03Z@79:ownerSaid\", \"at\": \"2026-09-26T17:08:03Z\", \"kind\": \"ledger\", \"words\": \"Not sure what this DOES exactly, but it sounds more like something the Moisture Farmers would have\", \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"one technology fits the Moisture Farmers\", \"context\": \"The ticket decides which faction holds which technology print; the technology is not named here.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
+     ]
+    },
+    "TECHCARDS:416-422": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "**Q8 fallout — where does closed-loop water recycling land?** He ruled it off the Helix",
+      "and pointed at the moisture farmers, but did not rule it onto them, and said plainly he",
+      "was not sure what the mechanic does. BENCH's reading, **not his ruling**: it is",
+      "water-reclaimed-from-waste, the same family as water-from-air, and the Homestead already",
+      "holds that print under Q4 — so folding it in is the consistent call and adds no new",
+      "holder. ⇒ **Proposed: Homestead, same print family. He can veto.** Do not build it as a",
+      "separate Helix or standalone holding."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The people of a place are persons and no crowd: \"I want ALL of the people documented deeply... it matters.\" \"But are there really little people in the world? Remember we're playing Jawa...\" Several hundred of them are written by hand. [HISWORDS:16-17] [HISWORDS:37]",
+   "sources": {
+    "HISWORDS:16-17": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:21.0\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"I want ALL of the people documented deeply... it matters.\", \"subjects\": [\"factions\", \"voice_of_the_texts\"], \"about\": \"all the people are documented deeply\", \"context\": \"Said of the people of the towns.\"}",
+      "{\"id\": \"concept:Inhabited/WORDS:21.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"But are there really little people in the world? Remember we're playing Jawa...\", \"subjects\": [\"factions\", \"jawa_clan\"], \"about\": \"are there really little people, when we play Jawas\", \"context\": \"Said of the people of the towns.\"}"
+     ]
+    },
+    "HISWORDS:37": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/bridge/INHABITED_DESIGN.md:334.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"we should have a pool of several hundred hand-authored standouts. Why not? It's easy to do at design time. And given we know our racial factions very well, we can do a tremendous job.\", \"subjects\": [\"factions\"], \"about\": \"several hundred hand-written standout characters, not twenty or thirty\", \"context\": \"He was speaking of the named residents of the Inhabited mod.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are \"theatrically interesting\": heartbreaking, hilarious, bizarre, and some utterly boring. One or two in a place are really strange, \"while the rest are just the bizarre background that Star Wars usually has\". The feel is the traditional Star Wars film, \"not the dark gritty Andor-type stuff\". [HISWORDS:18]",
+   "sources": {
+    "HISWORDS:18": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:22.0\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"There should be heartbreaking cases, hilarious examples, bizarre characters, utterly boring dweebs... they should not just be 'real people' with complexity, but **theatrically interesting**. One or two of them should be REALLY strange and interesting, while the rest are just the bizarre background that Star Wars usually has. We're recreating the **traditional Star Wars movie feel**, not the dark gritty Andor-type stuff. This isn't a WW2 recreation, it's a living breathing impossibly sci-fi world with **contradictory ethics living side by side in a way that seems utterly ridiculous and yet entrancing**.\", \"subjects\": [\"factions\", \"voice_of_the_texts\"], \"about\": \"people are theatrically interesting, like the traditional Star Wars films\", \"context\": \"Said of the people of the towns.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each person fits the people it lives among: the Hutt world is \"a pretty terrible, cutthroat place\"; the moisture farmers are \"libertarian and generally pretty decent\". [HISWORDS:370]",
+   "sources": {
+    "HISWORDS:370": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Factions/WORDS:15.w1\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Do consider the different faction personalities. Folks in the Hutt org should make sense in a pretty terrible, cutthroat place. The moisture farmers are libertarian and generally pretty decent. Things like that.\", \"subjects\": [\"factions\", \"voice_of_the_texts\"], \"about\": \"each faction's people have its personality: cutthroat Hutts, decent farmers\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"those who die when you aren't watching are simply... forgotten.\" No page and no message counts them. [HISWORDS:371]",
+   "sources": {
+    "HISWORDS:371": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:24.0\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"those who die when you aren't watching are simply... forgotten. Lost. Very Star Wars actually. They are 'eaten and forgotten.'\", \"subjects\": [\"factions\", \"the_story\"], \"about\": \"people who die while you are away are forgotten\", \"context\": \"Said of the dead among the people of the towns.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A person whom the clan sells to a place stays there and lives on there. [HISWORDS:372]",
+   "sources": {
+    "HISWORDS:372": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:25.0\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"if you sell them your pawn, your pawn stays there.\", \"subjects\": [\"factions\"], \"about\": \"a person you sell to a town stays there\", \"context\": \"Said of selling a person to a town.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The food stocks of a place stand open to view: \"Very realistic.\" [HISWORDS:373]",
+   "sources": {
+    "HISWORDS:373": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:26.0\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like that their food stocks are exposed. Very realistic.\", \"subjects\": [\"factions\", \"trade_fuel_and_water\"], \"about\": \"a town's food stocks stand exposed\", \"context\": \"Said of the stores of a town.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A person seldom changes from one faction to another, and always for a reason with a story: enslavement, escape from an owner, a lost battle. [HISWORDS:36]",
+   "sources": {
+    "HISWORDS:36": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/bridge/INHABITED_DESIGN.md:267.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Drift between factions should be possible but rare and have a story... a reason. Enslavement. Escape from their old owner. A lost battle.\", \"subjects\": [\"factions\"], \"about\": \"people change faction rarely, and always with a story\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: people live in a place and do not leave it by themselves. They flee when they are threatened, when their food is gone (and then they first raid the stores of the clan), or when the ship comes down on them and they are too weak; an enemy fights and an ally stays. Those who fled turn up in another place of their people, or as beggars at the ramp, or for hire, and they remember. [PLACES:84-101] [PLACES:123-139] [PLACES:231-256] [PLACES:795-810]",
+   "sources": {
+    "PLACES:84-101": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "## 1.2 FATE — flight is caused, never scheduled",
+      "",
+      "⛔ **The `LordJob_TradeWithColony` visitor arc is NOT the template.** It is one FATE among",
+      "several, and the rarest. Residents are the rule.",
+      "",
+      "| FATE | cause |",
+      "|---|---|",
+      "| ⭐ **Resident** | nothing ends them. **The default and the great majority** |",
+      "| **Flee — threatened** | the player menaced them. 🔴 **Goodwill drops with it** |",
+      "| **Flee — arrival** | ⭐ a gravship coming out of the sky is enough. Hostile casts may break on sight. *The ship is a presence in the world, not transport* |",
+      "| **Flee — starved out** | the larder empties, they raid the player's stores, **then** they go |",
+      "| **Transient** | a genuine caravan passing through. The rare case |",
+      "",
+      "🔴 **Flight costs goodwill and there is no cheap apology.** Read off the assembly",
+      "2026-08-19: `FactionRelation.cs:28` hostile at `goodwill <= -75`; `:33` ally at `>= 75`;",
+      "`:38` **hostility ENDS only at 0**, so a faction driven hostile must be gifted back 75",
+      "points. Frightening a crew off their own refinery is not something a present fixes.",
+      ""
+     ]
+    },
+    "PLACES:123-139": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "## 2.1 A place must be able to feed its cast",
+      "",
+      "🔴 **NPCs cannot farm. Three independent shipped walls**, none of them worth fighting:",
+      "1. `JobGiver_Work.PawnCanUseWorkGiver` requires `nonColonistsCanDo`; exactly **7**",
+      "   WorkGiverDefs carry it and **all seven are construction or repair**.",
+      "2. `WorkGiver_GrowerHarvest.ShouldSkip` opens `if (pawn.GetLord() != null) return true;` —",
+      "   **any lorded pawn skips harvest, even a colonist.**",
+      "3. `WorkGiver_Grower` sources cells from player-only zone data.",
+      "",
+      "⇒ **Sustenance is PRESENT, not produced** — and the owner ruled it must be **visible,",
+      "stealable and destroyable**: *\"I like that their food stocks are exposed. Very realistic.\"*",
+      "A refinery has a mess and a paste vat, a farmstead a granary, a Tusken camp a herd.",
+      "",
+      "⭐ **This converts the limitation into content.** Burn the granary and the cast does not",
+      "starve to death in front of the player — **they leave**. That is FATE:flee firing for a",
+      "cause the player created, with no new code.",
+      ""
+     ]
+    },
+    "PLACES:231-256": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "# 4. The displaced pool — how people come back",
+      "",
+      "People who lose their place are **not destroyed**. They enter a per-faction pool of the",
+      "placeless. **Any cast being instantiated draws from that pool BEFORE generating anyone new.**",
+      "",
+      "```",
+      "you raid Kessek Refinery",
+      "   -> 9 flee   -> Hutt displaced pool",
+      "   -> 3 die    -> gone. eaten and forgotten.",
+      "",
+      "two months later, you land at Vurr Station",
+      "   -> cast needs 11",
+      "   -> 6 drawn from the pool   <- the refinery survivors",
+      "   -> 5 generated fresh",
+      "   one of them remembers you. RimWorld already knows what you did to him.",
+      "```",
+      "",
+      "🔑 **This does not violate \"frozen until visited.\"** Redistribution happens at cast",
+      "**instantiation** — when a map generates — never on a background tick.",
+      "",
+      "## 4.1 Three consumers, not one",
+      "",
+      "1. **New casts** — the recurring-character effect above.",
+      "2. ⭐ **Beggars and refugees at the player's own colony.** `GiveQuest_Beggars` (\"beggars",
+      "   arrive\") ships in this build. Draw its pawns from the pool and **the beggars at your gate",
+      "   are the people whose livelihood you burned down last month.**"
+     ]
+    },
+    "PLACES:795-810": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "## 7.2 What a gravship's arrival triggers — one ratio, three faction states",
+      "",
+      "**The test is the cast's own combat strength against the arriving party's**, both summed",
+      "from `PawnKindDef.combatPower` — the same number RimWorld already uses to size every raid.",
+      "",
+      "```",
+      "defenceRatio = Σ combatPower(cast) / Σ combatPower(landing party)",
+      "```",
+      "",
+      "| the cast's faction | on arrival |",
+      "|---|---|",
+      "| **hostile** (`goodwill <= -75`) | ⛔ **never flees. It fights.** A gravship landing on an enemy site is an assault, and treating it as a scare would waste the best confrontation in the design |",
+      "| **neutral** | flees iff `defenceRatio < 0.5` — *outmatched, and they know it* |",
+      "| **ally** (`goodwill >= 75`) | never flees |",
+      "",
+      "⭐ **`isFighter` is the second lever and it is already on every kind.** A cast that is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: a place changes only by what the clan does, and nothing there moves on while nobody visits. The game never counts guilt or judges the clan for it. [PLACES:201-206] [PLACES:259-262]",
+   "sources": {
+    "PLACES:201-206": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "## 3.4 Time — frozen until visited",
+      "",
+      "A roster changes **only through the player's actions**. No background ageing, no drift, no",
+      "offscreen deaths to a dice roll. Every change in the world is legibly the player's doing,",
+      "which is what a hand-made frozen planet should feel like.",
+      ""
+     ]
+    },
+    "PLACES:259-262": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "",
+      "🔴 **THE DESIGN HAS NO MORALITY SYSTEM AND MUST NEVER GROW ONE.** No karma, no reputation",
+      "number, no \"the world disapproves\" popup. The consequence is delivered entirely by",
+      "RimWorld's existing name, backstory and memory systems, plus the player's own recognition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: a place trades through one person; when that person is dead or gone, the place does not trade. An emptied place never fills again with its old people; an enemy of theirs may move in. [PLACES:761-790] [PLACES:821-839]",
+   "sources": {
+    "PLACES:761-790": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "## 7.1 Trade is a PERSON, not a place",
+      "",
+      "⛔ **Do not give `WorldObject_Inhabited` a trade dialog.** You trade with the quartermaster,",
+      "not with the refinery — which is both the right fiction and the shipped mechanism.",
+      "",
+      "**One cast member is the trader.** The route is `IncidentWorker_VisitorGroup.cs:96-97`,",
+      "copied exactly:",
+      "",
+      "```csharp",
+      "TraderKindDef k = faction.def.visitorTraderKinds.RandomElementByWeight(t => t.CalculatedCommonality);",
+      "pawn.trader.traderKind = k;",
+      "```",
+      "",
+      "⚠️ **`pawn.trader` only exists if the pawn's `PawnKindDef.trader` is true** —",
+      "`PawnComponentsUtility.cs:247` is where the tracker is created. So the designated cast",
+      "member needs a kind with `trader: true`, or the tracker must be added explicitly. **A pawn",
+      "without the tracker silently cannot be traded with and nothing logs.**",
+      "",
+      "⇒ The player walks up and trades. `JobDriver_TradeWithPawn` is shipped, needs no UI, and",
+      "works on any pawn with a tracker.",
+      "",
+      "🔑 **The consequences fall out for free, and they are the reason to do it this way:**",
+      "- **Kill the trader and the place stops trading** until the cast is re-instantiated. That",
+      "  is a real decision the player can make and understand.",
+      "- **The trader can flee** with the rest, into the displaced pool (§4), and turn up as",
+      "  someone else's quartermaster two months later.",
+      "- A cast with no eligible member simply does not trade. ⛔ **Do not fall back to",
+      "  generating one** — a place that has nothing to sell should say so by having nobody to",
+      "  sell it.",
+      ""
+     ]
+    },
+    "PLACES:821-839": {
+     "file": "old-designs:design/Jawa/bridge/INHABITED_DESIGN.md",
+     "text": [
+      "## 7.3 Squatting — yes, but never by the people you drove out",
+      "",
+      "A place whose cast leaves becomes `Abandoned`. It becomes `Squatted` under three conditions,",
+      "all of them already tracked:",
+      "",
+      "1. **A different faction's displaced pool has enough members** for the place's cast size.",
+      "2. **That faction is hostile to the original owner.** Squatters are people who lost their",
+      "   own place, taking someone else's.",
+      "3. **Evaluated at cast instantiation only** — when the player next generates a map there.",
+      "   ⛔ Never on a tick. This is §3.4's rule and squatting does not get an exception.",
+      "",
+      "🔴 **The original faction may NEVER re-occupy its own abandoned place.** If the Hutts you",
+      "drove out of Kessek Refinery could drift back into it, the raid would be erased, and §3.4",
+      "promises that *\"every change in the world is legibly the player's doing.\"* A place the",
+      "player emptied stays empty until **somebody else** takes it — which is a consequence, not",
+      "an undo.",
+      "",
+      "⇒ Squatters keep their own faction; the place's ownership changes with them. The reason is",
+      "carried on the pool entry exactly as §4.2 requires, and reads: *lost their own place.*"
      ]
     }
    }

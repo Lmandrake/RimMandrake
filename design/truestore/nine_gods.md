@@ -39,6 +39,28 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:934]
 - "The gods judge, the Narrator remembers": the nine judge what the clan adds to the ship, each by his own taste. He picked it on 2026-12-24, 3:14 PM PST; the restart of the ship's design may change it (`the_ship.md`, "Whose will it is"). [WILL:12]
 - PROPOSED (halted 2026-12-24, 8:06 PM PST; `the_ship.md`, "Whose will it is"): all nine fear the return of the ship's old core. [WILL:13]
+- The way to manage the gods is against each other, "just like negotiating trades in a complex environment", never head-on. When one is angry, another may hold him off, and gives the clan a warning look. (2026-08-30) [REVIEW:27] [INTERCEDE:4-6]
+- PROPOSED: which god pleads for the clan with which angry god, and what he argues. Rekko never pleads with Ozzik. [INTERCEDE:77-91]
+
+## Favour and anger
+
+- A god's anger is love withdrawn. He denies the Jawa the thing that he loves, and never grants its opposite, "because that just makes the world be more ugly to them". (2026-09-02) [MODES:31] [MODES:117-133]
+- The mood of a god is weather, never a number. No panel shows it; the crew feel it in signs aboard and in what the Narrator says, the god in front loudest. (2026-08-30 and 2026-08-31) [REVIEW:22] [BUILDSPEC:234-236]
+- "Angering the gods should not be avoidable if we do it right, just manageable", and what they do is never dull: "unfun must never be the consequence of anything." A warning that goes unheeded is always answered. (2026-09-02) [MODES:27] [MODES:33]
+- An angry god brings a situation that the clan can survive, never the scripted death of a named Jawa. (2026-08-30) [BUILDSPEC:231-233]
+- A god who is courted too hard is as much trouble as an angry one: the Jawa must balance the gods, "not tip them into wild abandon". (2026-09-02) [MODES:27]
+- At either extreme the world seems to change into another reality that fascinates the crew and then makes them long for the normal one. The game tells them as they leave normal reality and as they return, and there is only one such reality at a time. (2026-08-31 and 2026-09-02) [MODES:5-8] [MODES:29-30]
+- PROPOSED: the eighteen such realities, two for each god. He loved Mob'Unloo's, in which too many traders come, and called Ta'Baa's, in which the crew walk in their sleep, "Terrifying". [MODES:111-382] [MODES:32-33]
+- A god who stays in front too long grows decadent, and a starved rival then challenges him. The court never fully sleeps, even when the clan stays long in one place. (2026-08-30 and 2026-08-31) [REVIEW:28] [BUILDSPEC:237-239]
+- The gods act with full force only on the ship's own map. A caravan or an outpost gets only word of them. (2026-08-30) [REVIEW:16]
+- Small daily acts move a god weakly and add up; a rare great act moves him much at once. (2026-08-09) [GODS:619-621]
+- PROPOSED: the list of acts and of events, and which gods each one pleases or angers. [GODS:629-735]
+- Every skill belongs to at least one god. To sow offends both Ta'Baa, for it takes root, and Oomo, for crops drink scarce water: that is why the Jawa do not farm (`jawa_clan.md`). (2026-08-08) [GODS:898-915]
+- The clan can also please a god on purpose, at a real price: Zizzik by a battery left out in the weather or a prisoner let go. (2026-08-30) [REVIEW:25]
+- PROPOSED: the devotions of each god, act by act. [DEVOTIONS:18-200]
+- A thing built on the land and then walked away from is an offering "far more potent than 'leave some gold on the ground and call it a day.'" (2026-08-30) [INTERCEDE:101-103] [REVIEW:27]
+- Each god has one small daily gesture of the Jawa, done without thought. Four of them show in the crew's habits: Zizzik's decoy, Ta'Baa's packed bag, the pause at Sh'kaar's line of shade, and the setting down of a thing for Mob'Unloo. (2026-08-30) [GODS:873-896]
+- Rarely, three gods argue over one hard choice before the clan. Each answer pleases one god and slights another, and none is the right one. PROPOSED: the twelve choices. [REVIEW:20] [DILEMMA:1-31]
 
 ## Rites and the Council
 
@@ -116,3 +138,9 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | WARLAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | SHRINE | `/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| REVIEW | `old-designs:design/Jawa/salvation_engine_review.md` |
+| INTERCEDE | `old-designs:design/Jawa/god_intercession_spec.md` |
+| MODES | `old-designs:design/Jawa/proposals/god_modes_deep_design.md` |
+| BUILDSPEC | `old-designs:design/Jawa/salvation_engine_build_spec.md` |
+| DEVOTIONS | `old-designs:design/Jawa/devotional_sacrifice_catalog.md` |
+| DILEMMA | `design/Jawa/divine_dilemma_events.md` |

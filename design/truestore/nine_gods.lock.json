@@ -507,6 +507,945 @@
    }
   },
   {
+   "statement": "The way to manage the gods is against each other, \"just like negotiating trades in a complex environment\", never head-on. When one is angry, another may hold him off, and gives the clan a warning look. (2026-08-30) [REVIEW:27] [INTERCEDE:4-6]",
+   "sources": {
+    "REVIEW:27": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F13 Ozzik's trap | **All three valves, and the deeper law: INTERCESSION.** The right way to manage the gods is *against each other*, never head-on — \"X is angered, but Y intervenes while giving you a warning look.\" Social negotiation in a complex environment; head-on you lose or grow oppressed. Plus the **disposable shrine-as-offering**: build a structure on the local map and *walk away from it* — an offering valued by summed work-hours (better than silver-equivalent, though that's also interesting), footprint, and the baked-in room stats. Far more potent than leaving gold on the ground. |"
+     ]
+    },
+    "INTERCEDE:4-6": {
+     "file": "old-designs:design/Jawa/god_intercession_spec.md",
+     "text": [
+      "_Owner ruling F13 (`salvation_engine_review.md`): \"you must socially manage them",
+      "against each other, just like negotiating trades in a complex environment.",
+      "Don't manage them head-on: you will lose or grow oppressed.\" This spec makes"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: which god pleads for the clan with which angry god, and what he argues. Rekko never pleads with Ozzik. [INTERCEDE:77-91]",
+   "sources": {
+    "INTERCEDE:77-91": {
+     "file": "old-designs:design/Jawa/god_intercession_spec.md",
+     "text": [
+      "_Derived strictly from each god's canon block (\"how he regards the others\").",
+      "Format: offended god → who may shield the clan from him, and the argument the",
+      "intercessor makes; then who never will._",
+      "",
+      "| Offended | May intercede | The argument he makes | Never — and why |",
+      "|---|---|---|---|",
+      "| **① Ishko** | Ta'Baa; Oomo | \"They are already gone — the seen camp is an empty camp\" (movement moots exposure); \"the family shelters its own\" | Sh'kaar (hates him; wants the clan seen) |",
+      "| **② Ohm** | Rekko; Ozzik | \"The broken are mourned, not abandoned — give them time to mend it\"; \"grander machines are coming — be patient, All-Current\" (the ion accord) | Oomo (the chamber-war: eggs vs droids) |",
+      "| **③ Oomo** | Mob'Unloo; Rekko | \"Book the refused waters as waters *owed* — the ledger holds what the heart dropped\"; \"need excuses, grief pays\" (his mercy-for-necessity generalized) | Ishko, Ta'Baa (both want the family small — they will not plead for its increase) |",
+      "| **④ Mob'Unloo** | Oomo; Rekko | \"The bond is worth more than its price — let this one stand unpaid\"; \"the thing found a better home; call the loss a gift\" (the theft alliance, inverted) | none structural — but he *charges* whoever intercedes (a debt transferred, not forgiven) |",
+      "| **⑤ Rekko** | Ta'Baa; Mob'Unloo | \"They could not carry it — flight excuses the scrapping\" (the pillar-brothers); \"the salvage was realized as value, not murdered\" | Ozzik (the sharpest war — see below) |",
+      "| **⑥ Ta'Baa** | Ishko; Oomo | \"They stay because the dark is deep — hidden is not rooted\" (the one reconciliation posture); \"the brood must sit before it can fly — eggs do not travel\" | Ozzik (despises his explosives; wants the rooted grandeur Ta'Baa flees) |",
+      "| **⑦ Zizzik** | Ohm; Rekko | \"The right spark holds this wire\" (the mirror — the engine room is Ohm's ward, where the name is never spoken); \"the twice-mended does not break twice\" | Ta'Baa (fears him above all — will not stand in that doorway) |",
+      "| **⑧ Sh'kaar** | Ishko; Ta'Baa | \"The dark against the sun\" — the canonical evasion; \"run — the sun cannot chase\" (two of canon's three moves against him, made mechanical; the third, *abandon the plan*, is not an intercession — it is Ozzik's grief, accepted) | Zizzik (the two hungry clocks feed together) |",
+      "| **⑨ Ozzik** | Ishko; Mob'Unloo | \"The pride is covered — what is not seen cannot be envied\" (the Ozzik−Ishko gap arithmetic, F13-C, spoken as theology); \"glory converts to goods; sell the triumph before it draws fire\" | **Rekko — NEVER.** Restore-vs-transcend is the sharpest internal war; his refusal is an authored signature moment: *\"The scarred hand does not rise. Rekko watches the Shamed one reach for them, and turns back to his heap.\"* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A god's anger is love withdrawn. He denies the Jawa the thing that he loves, and never grants its opposite, \"because that just makes the world be more ugly to them\". (2026-09-02) [MODES:31] [MODES:117-133]",
+   "sources": {
+    "MODES:31": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "| eighteen-mode-roster | v2→**v1** | Gotta do it. This is a major design action that's deeply inportant. And critically: god punishment MUST NOT be the opposite of what they love, because that just makes the world be more ugly to them. Instead it must be denying the Jawa the thing the god loves, not granting its opposite. Anger as withdrawl of love. |"
+     ]
+    },
+    "MODES:117-133": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "### 🔴 5.0 THE LAW OF WRATH — anger is withdrawal, not inversion (owner, 2026-09-02)",
+      "",
+      "Verbatim: *\"god punishment MUST NOT be the opposite of what they love, because",
+      "that just makes the world be more ugly to them. Instead it must be denying the",
+      "Jawa the thing the god loves, not granting its opposite. Anger as withdrawal",
+      "of love.\"*",
+      "",
+      "This is the governing constraint on every angry-lock below. Three clauses,",
+      "ruled in a bench session 2026-09-02:",
+      "",
+      "1. **An angry mode WITHHOLDS the god's gift; it never grants the gift's ugly",
+      "   opposite.** Ishko angry does not flood the map with light (that is",
+      "   exposure, Sh'kaar's domain) — his darkness simply *stops hiding you*. Ohm",
+      "   angry does not sabotage the machines (that is malfunction, Zizzik's domain)",
+      "   — the ship simply *goes cold and inert*, the help withdrawn.",
+      "2. **The world NOTICES the absence — the gap itself bites, but nothing",
+      "   actively punishes.** No malus is the god striking you; the crops starve"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mood of a god is weather, never a number. No panel shows it; the crew feel it in signs aboard and in what the Narrator says, the god in front loudest. (2026-08-30 and 2026-08-31) [REVIEW:22] [BUILDSPEC:234-236]",
+   "sources": {
+    "REVIEW:22": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F8 Mood | **Weather, never a number** — gestures + Narrator adjectives, front god loudest. |"
+     ]
+    },
+    "BUILDSPEC:234-236": {
+     "file": "old-designs:design/Jawa/salvation_engine_build_spec.md",
+     "text": [
+      "2. ~~Diegesis~~ ✅ **RULED (owner card, 2026-08-31): FELT ONLY** — no panel,",
+      "   no numbers, ever; the instrument panel is diegetic (Narrator, lights,",
+      "   hologram room)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Angering the gods should not be avoidable if we do it right, just manageable\", and what they do is never dull: \"unfun must never be the consequence of anything.\" A warning that goes unheeded is always answered. (2026-09-02) [MODES:27] [MODES:33]",
+   "sources": {
+    "MODES:27": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "| entry-thresholds | v1 | ABSOLUTELY! A warning gone unheeded MUST be responded to. Or an over-exuberant god radiating happiness, if courted too hard, again tips into unbalanced shock and disruption. Jawa must socially balance the gods, not tip them into wild abandon... or else. (But every stage should still be fun for the player, not just punative. That is a prerequisite. This should be modeled strongly after human psychology. Staying \"too happy for too long\" has its downsides too, making meaning hard to find, chasing endless dopamine highs... things like that, radiated out into the world.) |"
+     ]
+    },
+    "MODES:33": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "| long-walk | v1 | Terrifying. Yet as they sleepwalk, perhaps they are also lead toward a reward buried in the sand, if they have the favor of a different god as well. See how the curse can also be fun? We must always strive to do both: consequences in game, but unfun must never be the consequence of anything. Interesting, stimulating must remain the goal. Especially since angering the gods should not be avoidable if we do it right, just manageable. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An angry god brings a situation that the clan can survive, never the scripted death of a named Jawa. (2026-08-30) [BUILDSPEC:231-233]",
+   "sources": {
+    "BUILDSPEC:231-233": {
+     "file": "old-designs:design/Jawa/salvation_engine_build_spec.md",
+     "text": [
+      "1. ~~Severity ceiling~~ ✅ **RULED (door ruling, 2026-08-30): survivable",
+      "   events only** — an L curse delivers a situation, lethal if mishandled,",
+      "   never a scripted named-colonist death."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A god who is courted too hard is as much trouble as an angry one: the Jawa must balance the gods, \"not tip them into wild abandon\". (2026-09-02) [MODES:27]",
+   "sources": {
+    "MODES:27": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "| entry-thresholds | v1 | ABSOLUTELY! A warning gone unheeded MUST be responded to. Or an over-exuberant god radiating happiness, if courted too hard, again tips into unbalanced shock and disruption. Jawa must socially balance the gods, not tip them into wild abandon... or else. (But every stage should still be fun for the player, not just punative. That is a prerequisite. This should be modeled strongly after human psychology. Staying \"too happy for too long\" has its downsides too, making meaning hard to find, chasing endless dopamine highs... things like that, radiated out into the world.) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "At either extreme the world seems to change into another reality that fascinates the crew and then makes them long for the normal one. The game tells them as they leave normal reality and as they return, and there is only one such reality at a time. (2026-08-31 and 2026-09-02) [MODES:5-8] [MODES:29-30]",
+   "sources": {
+    "MODES:5-8": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "> *\"Think about many events that could happen if a god becomes too angry or too",
+      "> pleased: the world seems to switch into a 'different mode' that make the",
+      "> players fascinated, excited, but eventually yearn to get back to normalcy.\"*",
+      "> — owner's spark, 2026-08-31"
+     ]
+    },
+    "MODES:29-30": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "| exit-stacking-scars | v1 | Again, I have no idea what you mean here, too coded of language. More than one god should absolutely be able to get to exuberance, but yes these \"alternative realities\" that are entered could happen one at a time to keep it simple for the player, that makes sense. |",
+      "| announcement-layer | v1 | Yes, this is excellent, to affirm to the player \"leaving normal reality\" and \"returning to reality.\" It should be mapped to perception/psychological facts in the game too that are mappable through the UI. For example, \"the very sky seems angry and red\" (and thus it now is, yet is that just perception?) or \"every drop of water tastes foul and bitter\" (and thus it now is, and all the water indeed seems foul... but is it really?) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the eighteen such realities, two for each god. He loved Mob'Unloo's, in which too many traders come, and called Ta'Baa's, in which the crew walk in their sleep, \"Terrifying\". [MODES:111-382] [MODES:32-33]",
+   "sources": {
+    "MODES:111-382": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "## 5. The eighteen modes",
+      "",
+      "Fields: **Look** · **Rules** (2–3, behavioral not stat) · **Opportunity** ·",
+      "**Cost/Yearning** · **Exit** · **Mechanics** (`GameConditionDef` + C# need) ·",
+      "**Scar**.",
+      "",
+      "### 🔴 5.0 THE LAW OF WRATH — anger is withdrawal, not inversion (owner, 2026-09-02)",
+      "",
+      "Verbatim: *\"god punishment MUST NOT be the opposite of what they love, because",
+      "that just makes the world be more ugly to them. Instead it must be denying the",
+      "Jawa the thing the god loves, not granting its opposite. Anger as withdrawal",
+      "of love.\"*",
+      "",
+      "This is the governing constraint on every angry-lock below. Three clauses,",
+      "ruled in a bench session 2026-09-02:",
+      "",
+      "1. **An angry mode WITHHOLDS the god's gift; it never grants the gift's ugly",
+      "   opposite.** Ishko angry does not flood the map with light (that is",
+      "   exposure, Sh'kaar's domain) — his darkness simply *stops hiding you*. Ohm",
+      "   angry does not sabotage the machines (that is malfunction, Zizzik's domain)",
+      "   — the ship simply *goes cold and inert*, the help withdrawn.",
+      "2. **The world NOTICES the absence — the gap itself bites, but nothing",
+      "   actively punishes.** No malus is the god striking you; the crops starve",
+      "   because Oomo's water no longer blesses, the ship freezes because Ohm's",
+      "   warmth withdrew. Consequence, never assault. (Owner card: \"the world",
+      "   notices the absence.\")",
+      "3. **The hungry gods (Zizzik, Sh'kaar) INVERT the law, and this is already in",
+      "   `divine_satiation_engine.md`:** their love is our misfortune, so to anger",
+      "   them is to make them *go silent / slumber*. But slumber is itself a rising",
+      "   pressure — *\"kept sleeping too long, when he finally wakes he will be",
+      "   HUNGRY and eager... explosive when he inevitably awakens. It is not safe to",
+      "   keep him slumbering for eternity.\"* Same for both. So a hungry god's \"angry",
+      "   mode\" is a deepening quiet with a wake-clock underneath it, not a beating.",
+      "",
+      "**Audit result (2026-09-02):** ⑨-A Ozzik, ③-A Oomo and ⑥-A Ta'Baa already",
+      "obeyed the law and are unchanged. ①-A Ishko, ②-A Ohm, ④-A Mob'Unloo and ⑤-A",
+      "Rekko granted the ugly opposite and are REWRITTEN below to withhold instead.",
+      "The hungry-god modes (⑦, ⑧) are reframed as slumber-with-wake-pressure.",
+      "",
+      "### ①-P Ishko — \"The Unseen Reign\" (pleased-lock)",
+      "Look: exterior light caps at dusk-level, permanently blue-grey noon. Rules:",
+      "no light source above a fixed low radius outdoors; sight radius cut equally",
+      "for player and enemy; ranged accuracy outdoors drops for everyone.",
+      "Opportunity: guaranteed unseen passage through hostile territory for the",
+      "mode's span. Cost/Yearning: solar and crop growth quietly starve; the same",
+      "blindness hides threats closing on you too. Exit: an enemy killed from cover,",
+      "visibly. Mechanics: `GameConditionDef` overriding `SkyManager` glow curves +",
+      "Harmony patch on outdoor ranged accuracy. Scar: one room permanently reads",
+      "\"shadowed\" (stealth-pawn mood only).",
+      "",
+      "### ①-A Ishko — \"The Unmasking\" (angry-lock)",
+      "Look: no shadow anywhere, flat shelterless glare. Rules: sneak/stealth jobs",
+      "disabled outright; colony position broadcast to every regional hostile,",
+      "continuously; raid arrivals go openly telegraphed instead of ambush. Opportunity: the honest pitched battle the religion normally forbids becomes",
+      "correct play — you're already unmasked. Cost/Yearning: raid frequency and",
+      "quality rise; caravans can't run safely. Exit: kill from cover successfully,",
+      "here, proving the dark still works. Mechanics: `GameConditionDef` forcing",
+      "map-wide visibility true; Harmony patch disabling sneak/ambush JobGivers and",
+      "the raid arrival-mode selector. Scar: the tile marked Sh'kaar-adjacent in",
+      "sacred-sites (F16), permanently a little more exposed.",
+      "",
+      "### ②-P Ohm — \"The Waking Choir\" (pleased-lock)",
+      "Look: every powered light stays lit all night, low constant hum. Rules:",
+      "workbenches run unassigned \"ghost jobs\" overnight, choosing their own",
+      "project; machines refuse manual power-off; turrets/doors occasionally act on",
+      "their own (usually helpfully). Opportunity: genuine free passive production —",
+      "the best economic gift in the set. Cost/Yearning: rising power draw and heat",
+      "(visible glow draws Sh'kaar, offends Ishko); \"the ship doesn't need us.\"",
+      "Exit: bring one more droid online in his name. Mechanics: `GameConditionDef`",
+      "+ a small autonomous-bench ThinkNode (new; closest pattern: Anomaly's",
+      "mechanoid-hive logic); Harmony patch blocking manual power toggles. Scar: one",
+      "workbench keeps the ghost-job behavior forever, rarely, free.",
+      "",
+      "### ②-A Ohm — \"The Body Wakes\" (angry-lock, sustained)",
+      "Look: the hull thrums like a held chord continuously. Rules: manual overrides",
+      "fail a real fraction of the time; one system malfunctions daily, announced",
+      "each morning; power quietly favors Ohm's own altar/lights over player",
+      "priority. Opportunity: the ship occasionally defends itself unbidden —",
+      "autonomous turret fire or a door sealing against a raid before you react.",
+      "Cost/Yearning: fuel/power drain toward his purposes; daily unpredictability",
+      "compounds risk. Exit: a droid brought online — his hands returned. Mechanics:",
+      "promotes the shipped L-curse into a `GameConditionDef` that re-fires the",
+      "daily-malfunction roll instead of resolving once; small `GameComponent` to",
+      "pick/announce it. Scar: one permanently misrouted power junction (flavor",
+      "only).",
+      "",
+      "### ③-P Oomo — \"The Green Hour\" (pleased-lock)",
+      "Look: condensation everywhere; humid air even in desert light. Rules:",
+      "wild food plants spring up overnight in the wet ground around the ship; romantic advances auto-succeed; courtship",
+      "jobs preempt work queues. Opportunity: free population growth. Cost/",
+      "Yearning: the boom outpaces housing and food-per-mouth math — the gift",
+      "becomes its own logistics crisis. Exit: a feast held explicitly to \"close the",
+      "tide.\" Mechanics: `GameConditionDef` spawning wild food plants near the",
+      "ship each night; Harmony patch on romance-interaction success roll. Scar: one",
+      "Jawa born during the mode carries a minor permanent flavor trait.",
+      "",
+      "### ③-A Oomo — \"The Long Drought\" (angry-lock)",
+      "Look: full cisterns, light still reads bone-dry. Rules: half of the stored water",
+      "sours each night unless underground/shielded; no dew, no rain; romantic advances refused colony-wide. Opportunity: points at a",
+      "literal fix — a Sacred Site oasis (F16) becomes reachable specifically now, a",
+      "pilgrimage that ends the drought early. Cost/Yearning: morale stall, no",
+      "population growth. Exit: the pilgrimage, or patient endurance to duration",
+      "cap. Mechanics: `GameConditionDef` souring stored water nightly; reads",
+      "the pre-authored sacred-sites tile pass, no new tile generation. Scar: the",
+      "found oasis is permanently promoted to a Sacred Site.",
+      "",
+      "### ④-P Mob'Unloo — \"The Open Market\" (pleased-lock) — *the owner's spark, realized*",
+      "Look: trader icons converge on the colony from every direction on the world",
+      "map. Rules: every faction's traders reroute in at drastically increased",
+      "frequency, each come to buy what the clan has most of; storage overflow forces",
+      "goods into the open (silos physically burst — excess spoils/sits exposed).",
+      "Opportunity: a transformative trade windfall for the mode's span. Cost/",
+      "Yearning: raid math scales visibly off displayed wealth — raids follow the",
+      "wealth; the glow of prosperity is a beacon. Exit: deliberately turn away a",
+      "caravan, publicly — \"closing the scale.\" Mechanics: `GameConditionDef`",
+      "multiplying trader-visit weight via `IncidentWorker_TraderCaravanArrival`;",
+      "stack-capacity override forcing overflow onto open ground; existing F12/F18",
+      "visibility-wealth hook reads the spike natively — no new threat math. Scar:",
+      "one caravan keeps the colony on its route for good.",
+      "",
+      "### ④-A Mob'Unloo — \"The Collectors\" (angry-lock)",
+      "Look: every price display reads in red. Rules: every faction ever traded with",
+      "sends a collection caravan over the mode's span; any item carrying an",
+      "unpaid/stolen claim (`ownership_settlement_spec.md`) is actively contested by",
+      "repossession attempts; trade prices collapse near-zero. Opportunity: collect",
+      "a debt of your own FROM another faction — feeds the ledger from outside,",
+      "ends the mode early, flips it into leverage. Cost/Yearning: constant",
+      "negotiation drain, goodwill losses. Exit: the outside debt collected, or a",
+      "genuine tithe-profit offered. Mechanics: `GameConditionDef` scheduling",
+      "repeated `IncidentWorker` visits keyed to faction-relation history; reads",
+      "`RM_Property`'s existing claim vector, no new ownership tracking. Scar: one",
+      "faction relation carries a permanent small \"settled\" bonus if collected.",
+      "",
+      "### ⑤-P Rekko — \"The Second Life\" (pleased-lock)",
+      "Look: every surface reads faintly mended rather than broken. Rules: nothing",
+      "deteriorates for the duration; deliberate scrap/smelt above ruined condition",
+      "fails outright — the material \"won't give up its form\"; most mornings a thing",
+      "the clan once sold, lost or left behind comes home. Opportunity: a free",
+      "preservation pass across the whole colony, and the lost things back. Cost/Yearning: the scrap-for-",
+      "resources economy stops working entirely. Exit: a wreck restored, its",
+      "salvage put back into use, not stored. Mechanics: `GameConditionDef` zeroing",
+      "the deterioration `StatPart` map-wide, blocking smelt/deconstruct",
+      "designators on repairable things. Scar: one item permanently flagged",
+      "\"unbreakable-in-spirit\" (flavor only).",
+      "",
+      "### ⑤-A Rekko — \"The Long Reclamation\" (angry-lock)",
+      "Look: metal-on-stone scraping from the scrap-zone at night, unlocatable.",
+      "Rules: unused/unworn items have a nightly chance to relocate off the map",
+      "(reclaimed); damaged buildings deteriorate faster; idle stockpiles are",
+      "targeted first. Opportunity: nearby derelicts go temporarily dormant/",
+      "defenseless during the mode — a salvage bonanza while his attention is on",
+      "punishing your hoard. Cost/Yearning: forces active use-it-or-lose-it",
+      "discipline, stockpiling stops working. Exit: one great derelict woken and",
+      "repaired, not left. Mechanics: `GameConditionDef` triggering a nightly",
+      "item-despawn check on unused stock; the dormant-derelict flag is read by the",
+      "Space Tower dungeon content already installed. Scar: one repaired derelict",
+      "becomes a small permanent local-map landmark line.",
+      "",
+      "### ⑥-P Ta'Baa — \"Fair Winds\" (pleased-lock)",
+      "Look: sky reads perpetually clear and close, constant wind sound. Rules:",
+      "no raid and no storm comes while the ship makes ready to leave; idle pawns auto-start wanderlust",
+      "behaviors instead of true idle/joy; rooted rest doesn't fully restore mood.",
+      "Opportunity: safe chainable relocation — multiple \"somewhere better\" sites",
+      "revealed in sequence for as long as it runs. Cost/Yearning: the colony can",
+      "never consolidate; defenses never mature; the crew audibly wants to just",
+      "stay. Exit: land and hold one site through a full rite without launching.",
+      "Mechanics: `GameConditionDef` holding raids and storms off while a launch is",
+      "being readied; small ThinkNode nudging idle pawns to wander-flavored jobs. Scar:",
+      "the next site landed on gets a permanent small \"chosen at last\" mood bonus.",
+      "",
+      "### ⑥-A Ta'Baa — \"The Long Walk\" (angry-lock) — *the owner's spark, realized*",
+      "Look: a low departure-whistle in the corridors at night, doors drift toward",
+      "the berth. Rules: nightly, one unrestrained pawn's job is overridden — a",
+      "compelled walk toward the map edge; interception requires an active chase",
+      "(no normal orders mid-walk); an uncaught sleepwalker risks exposure/",
+      "heatstroke and, past a duration, can be lost. Opportunity: tailing a",
+      "sleepwalker rewards discovery — they walk toward something real (a cache, a",
+      "Sacred Site), divinely guided, not random. Cost/Yearning: colony-wide sleep",
+      "deprivation, real risk of losing a pawn if unattended. Exit: a caravan sent",
+      "out and brought fully back — motion offered freely instead of stolen.",
+      "Mechanics: `GameConditionDef` + nightly `JobGiver_Sleepwalk` forcing a",
+      "wander-to-edge job (pattern: Anomaly's Unnatural Darkness forced-behavior",
+      "injection); needs a \"sleepwalker found something\" resolution hook. Scar:",
+      "whatever was found becomes a permanent credited discovery — or, rarely, \"the",
+      "walk that found nothing,\" its own kind of scar.",
+      "",
+      "### ⑦-P Zizzik — \"The Kind Chaos\" (pleased-lock) — *the owner's spark, realized*",
+      "Look: sparks fly harmlessly off machinery; lit fire burns a slightly wrong,",
+      "low colour. Rules: fire cannot start by accident anywhere for the duration;",
+      "any fire lit *deliberately* never self-extinguishes — burns until put out or",
+      "fuel runs out, spreading if unchecked; enemies set alight burn markedly",
+      "longer. Opportunity: total safety for industrial fire — refineries,",
+      "crematoria, incendiary traps run flat-out with zero accident risk, and",
+      "deliberate fire combat becomes devastating. Cost/Yearning: a forgotten",
+      "deliberately-lit flame becomes a slow-building hazard days later; dry desert",
+      "wind raises the stakes as the mode runs long. Exit: a burnt offering — one",
+      "working thing deliberately destroyed. Mechanics: `GameConditionDef` zeroing",
+      "the accidental-fire `IncidentWorker` weight; patches deliberate-fire",
+      "extinguish logic to never self-douse. Scar: one hearth/forge permanently",
+      "flagged as never having gone cold since.",
+      "",
+      "### ⑦-A Zizzik — \"The Long Circuit\" (angry-lock, sustained)",
+      "Look: total silence where the rattle used to be, stretched across days.",
+      "Rules: every mechanical/electrical device carries a real, escalating daily",
+      "malfunction chance — a rolling background generator, not one cascade;",
+      "automated systems can't be fully trusted; mental breaks resolve strangely — a",
+      "chance the break accidentally helps. Opportunity: inspiration chance sharply",
+      "elevated colony-wide — a \"surf the chaos\" window. Cost/Yearning: rising",
+      "equipment attrition; the fascination curdles into distrust of your own",
+      "machines. Exit: the controlled-waking rite (F11) spent deliberately,",
+      "converting remaining Strain into one shaped disaster instead of grinding on.",
+      "Mechanics: promotes the shipped bank system into a `GameConditionDef` that",
+      "re-rolls instead of firing once — reuses F11's machinery wholesale. Scar: the",
+      "reign's most dramatic accidental-good outcome is recorded as a named,",
+      "retold incident.",
+      "",
+      "### ⑧-P Sh'kaar — \"The Long Noon\" (pleased-lock, hunger-inverted)",
+      "Look: flat white light at all hours, no true shade anywhere. Rules:",
+      "every enemy band breaks and runs once it has bled; animal/brute",
+      "aggression fires on a predictable schedule instead of randomly; all",
+      "stealth/ambush tooling disabled — Ishko's tricks don't work here.",
+      "Opportunity: guaranteed, telegraphed fights make the mode an arena — prepared",
+      "combat for gear and trophy farming. Cost/Yearning: attrition without rest,",
+      "compounding doom-unease — being *fed* is bad for you even when it feels like",
+      "a gift, per his inverted sign. Exit: a death that isn't yours, delivered",
+      "deliberately (his existing calming lever, now closing a mode). Mechanics:",
+      "`GameConditionDef` lowering the losses at which a raid flees, scheduling",
+      "aggression on a fixed cadence, disabling the stealth JobGivers from ①. Scar:",
+      "one battle becomes a named permanent Narrator callback.",
+      "",
+      "### ⑧-A Sh'kaar — \"The Cold Vigil\" (angry-lock, hunger-inverted)",
+      "Look: an unnatural hush — even wind and machinery read quieter. Rules:",
+      "any conflict, even minor, triggers an outsized panic/rout (gone soft from",
+      "disuse); fragile high-risk work (surgery, birth, delicate construction) goes",
+      "wrong a little less often. Opportunity: the safest",
+      "window in the design — correct time for every risky project sitting on the",
+      "shelf. Cost/Yearning: complacency and defensive atrophy build the whole time;",
+      "he always wakes eventually, worse for how soft the clan went. Exit: duration",
+      "cap only — the one mode designed to be waited out, since ending it early",
+      "defeats its point. Mechanics: `GameConditionDef` raising the chance of a",
+      "panicked flight and easing the odds of a surgery or birth going wrong; no",
+      "forced AI. Scar: the fragile project completed during the vigil is recorded",
+      "by name.",
+      "",
+      "### ⑨-P Ozzik — \"The Grand Court\" (pleased-lock)",
+      "Look: polished surfaces, banners and trophies catching every light. Rules:",
+      "pawns gain a recurring display/brag compulsion, generating rank friction;",
+      "crafters auto-reroll toward legendary attempts over practical orders; envoys",
+      "arrive constantly requesting audiences. Opportunity: a genuine growth spurt —",
+      "guaranteed creative inspirations and alliance opportunities on",
+      "demand. Cost/Yearning: the pride is visibly watched the whole time (his",
+      "exposure bias made continuous); internal rank squabbles rise. Exit: a public",
+      "triumph broadcast and answered — his existing \"Glory\" resolution, sustained",
+      "until claimed. Mechanics: `GameConditionDef` firing creative inspirations,",
+      "scheduling envoy incidents at increased frequency; reads the existing",
+      "Ozzik−Ishko exposure arithmetic (F13), no second exposure track. Scar: one",
+      "masterwork permanently displayed and named in colony flavor text.",
+      "",
+      "### ⑨-A Ozzik — \"The Shamed Court\" (angry-lock)",
+      "Look: the colony reads muted, polished things covered rather than shown.",
+      "Rules: mood carries a shame-malus tied to displaying anything above",
+      "a set quality; diplomatic doors close entirely; research/great-work",
+      "production stalls under the pall. Opportunity: the correct window for the",
+      "Unburdening (F13) — performed here it costs less and vents more, the mode",
+      "itself signalling \"give it away now.\" Cost/Yearning: stalled production and",
+      "morale drag, compounding if ignored. Exit: the Unburdening performed, or a",
+      "Rakatan-era work restored in his name (his existing grief-valve). Mechanics:",
+      "`GameConditionDef` applying the shame mood debuff, flooring diplomatic-event",
+      "frequency at zero; reads the existing Unburdening rite. Scar: the item/work",
+      "given away or restored is permanently recorded — future Narrator text can",
+      "cite it by name.",
+      ""
+     ]
+    },
+    "MODES:32-33": {
+     "file": "old-designs:design/Jawa/proposals/god_modes_deep_design.md",
+     "text": [
+      "| open-market | v1 | Love it. Too many traders can be seen to be too much in so many ways. Too many traders. Too many raids. Too much wealth. Too many \"guests\" showing up that really want to steal your stuff. Too many \"offers\" of alliance showing up that are really demands you come and trade with others or else suffer lowered faction... and you can only choose one of the three required presences. Things like that. Unwanted attention. And all those merchants keep shitting all over, dirtying your living spaces, even eating your food or losing control of their animals in your ship. Good god, make it stop! |",
+      "| long-walk | v1 | Terrifying. Yet as they sleepwalk, perhaps they are also lead toward a reward buried in the sand, if they have the favor of a different god as well. See how the curse can also be fun? We must always strive to do both: consequences in game, but unfun must never be the consequence of anything. Interesting, stimulating must remain the goal. Especially since angering the gods should not be avoidable if we do it right, just manageable. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A god who stays in front too long grows decadent, and a starved rival then challenges him. The court never fully sleeps, even when the clan stays long in one place. (2026-08-30 and 2026-08-31) [REVIEW:28] [BUILDSPEC:237-239]",
+   "sources": {
+    "REVIEW:28": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F14 Reign-parking | **Watchers + decadence, with a correction:** the religion *pressures* toward roaming but does not demand it — Jawa settlements exist on the map; settling is difficult, costly, and requires managing the gods against each other to keep sane and healthy. Travel is merely *easier*. **The PLAYER's forced movement comes from the Empire chasing the ship, not from the theology.** |"
+     ]
+    },
+    "BUILDSPEC:237-239": {
+     "file": "old-designs:design/Jawa/salvation_engine_build_spec.md",
+     "text": [
+      "3. ~~Reign pacing~~ ✅ **RULED (owner card, 2026-08-31): a maximum reign",
+      "   length FORCES a jealous-watchers challenge** — the court never fully",
+      "   sleeps, even on a long settle. Length TUNE."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gods act with full force only on the ship's own map. A caravan or an outpost gets only word of them. (2026-08-30) [REVIEW:16]",
+   "sources": {
+    "REVIEW:16": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F2 Reality-leak | **Attenuate by distance** — full effects on the ship's map; letters only for caravans/outposts. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Small daily acts move a god weakly and add up; a rare great act moves him much at once. (2026-08-09) [GODS:619-621]",
+   "sources": {
+    "GODS:619-621": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "G to tune. **Magnitude principle (user, 2026-08-09): common everyday acts/events are a WEAK influence",
+      "that accumulates (a slow drip that adds up), while rare/high-impact acts/events are a LARGE, sudden",
+      "modification — the size of the swing tracks the rarity and weight of the act, not just its category.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the list of acts and of events, and which gods each one pleases or angers. [GODS:629-735]",
+   "sources": {
+    "GODS:629-735": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "### A. Things the player DOES (deliberate acts)",
+      "",
+      "**Salvage, repair & building**",
+      "- **Repair a damaged building/ship part** (not a skill — a designation) → `↑Rekko` (large — his core sacrament), `↑Ohm` (small, the machine rewoken). **Ozzik is neutral to repair and maintenance** (mending is neither ambition nor its abandonment — it simply doesn't move him).",
+      "- **Deconstruct/scrap something still repairable** → `↓Rekko` (large — \"murder\"), `▲Zizzik` small (waste/entropy pleases him). The classic costly-lever: resources now, Rekko's wrath later.",
+      "- **Restore a derelict ship wing / rewake an ORIGINAL system to function** → `↑Rekko` (large — restoring the sacred original is his holy path), `↑Ohm` (the Body wakes further). **Ozzik-neutral, and this is the key distinction: restoring what was always there is Rekko's humble work and does NOT feed the pride-meter** — only building genuinely NEW high-tech beyond the original spec does (next row). This resolves the Rekko⇄Ozzik axis cleanly: restore ≠ transcend.",
+      "- **Construct a NEW high-tech building** (research bench, fabricator, droid bay) → `↑Ozzik` (large, ambition), `↑Ohm` if machine, **but `▲Sh'kaar`+`▲Zizzik` via the trap coupling**; `↓Rekko` if it's manufacture-not-salvage.",
+      "- **Build with humble/salvaged materials** → `↑Rekko`, neutral-to-Ozzik. The pious way to grow.",
+      "",
+      "**Machines & droids**",
+      "- **Bring a droid online** → `↑Ohm` (large — hands restored), **`↓Oomo` (large — metal where eggs should be, §③)**, `↑Ozzik` (tech-pride), `▲` coupling. The single sharpest inter-god clash in the game.",
+      "- **Lose/scrap a droid** → `↓Ohm` (grief), `↑Oomo` small (the chamber freed for life), `↓Ozzik`.",
+      "- **Bold, commanding use of machinery** (overclocking, risky powered ops) → `↑Ohm` (he rewards daring), `▲Zizzik` chance (daring invites the wrong spark).",
+      "- **Timid/idle machine handling; letting powered kit sit unused** → `↓Ohm` (small, contempt for timidity).",
+      "",
+      "**Water, food & the body (Oomo)**",
+      "- **Sex / lovin'** (any pairing, incl. slaves/visitors per §4.3b) → `↑Oomo` (the passing of waters), `↑Mob'Unloo` if it's a newly *accepted* advance (a bond struck). **A socially INAPPROPRIATE hookup** (cheating, a jealousy-provoking pairing) → additionally `▲Zizzik` (the wrong spark in the heart, lovers set against each other — he feasts on it).",
+      "- **A romantic advance is REJECTED** → `↓Oomo` (waters offered and refused, §③) **+ `↓Mob'Unloo`** (a bond offered and declined — a deal that fell through, a contract unmade).",
+      "- **A Jawa gives birth / lays an egg** → `↑Oomo` (large — the sanctuary vision realized), `↑Mob'Unloo` small (a new soul on the ledger).",
+      "- **Colony runs OUT of food** → `↓Oomo` (large — the body drying out), `↓` general morale feeds `▲Zizzik` via breakdowns.",
+      "- **Waste/spill water; over-topping tanks wastefully** → `↓Oomo` (large), and topping tanks specifically `▲Sh'kaar` (his old grudge, §8).",
+      "- **Ration/drink sparingly, bless the cup** → `↑Oomo` (small, steady).",
+      "- **Cook a meal, especially fine/lavish/gourmet food** → `↑Oomo` (the body nourished, the family fed well), `↑Mob'Unloo` (small — fine foodstuffs are savored trade goods, value made delicious).",
+      "- **Sit the ship on a well-watered tile** → `↑Oomo` ambient; **dry desert tile** → `↓Oomo` weak-but-constant. **Dark-obscured tile** → `↑Ishko` ambient (see events too).",
+      "",
+      "**Plants & taming (the two \"double\" cases)**",
+      "- **Farm/sow crops (settled agriculture)** → **doubly impious: `↓Ta'Baa`** (rooting) **+ `↓Oomo`** (thirsty tended fields) — the §2.0c grid's reason \"Jawa don't farm.\"",
+      "- **Harvest wild plants on a raided map WITHOUT farming** (strip the tile and go) → **`↑Ta'Baa`** (take and leave, don't root!) — same skill, *opposite* verdict from farming. `↑Mob'Unloo` faintly (resources gathered = value). A key nuance: it's *rooting*, not *plants*, that offends.",
+      "- **Tame an animal (patience)** → `↑Ishko` (the still hand the beast trusts, §①), small `↑Oomo` (a life kept).",
+      "- **Slaughter/butcher a tamed animal** → `↓Ishko` slightly (impatience/violence over the patient bond); neutral otherwise (pragmatic).",
+      "- **Hunt a wild animal** → `↑Ishko` (significant — the patient unseen stalk and the shot from cover are his), `↑Oomo` (weak — game provides for the family). **Hunting in bright open daylight** additionally `▲Sh'kaar` (exposure). The blessed way to feed the clan without farming.",
+      "",
+      "**Trade, debt & bonds (Mob'Unloo)**",
+      "- **A trade caravan ARRIVES** (see also events) — the *opportunity*; completing business is what scores.",
+      "- **Complete a high-volume trade** → `↑Mob'Unloo` (large — the sacred exchange honored), `↑Ozzik` small (commerce as statecraft).",
+      "- **Accept a gift with no counter-gift / stiff a debt** → `↓Mob'Unloo` (large — the cardinal sin).",
+      "- **Settle/repay a debt; balance a dead one's ledger (ghost laid to rest)** → `↑Mob'Unloo`.",
+      "- **Steal successfully and get away clean** → `↑Mob'Unloo` (large — the ultimate trade, something for nothing, the perfect deal) **+ `↑Rekko`** (giving a neglected thing a better home, §⑤), **then needs `↑Ishko` after** (the stolen thing drags its old owners' reasons behind it — hide and be ready to flee, §⑤/§⑥). The convergence act: two gods love it for opposite reasons.",
+      "- **Steal and get CAUGHT** → `↓Mob'Unloo` (large — being caught is unskillful barter, trade so clumsy it became naked betrayal, a craftsman's shame) **+ `▲Zizzik`** (the plan came apart — his signature). He condemns being *bad* at it, not the theft.",
+      "- **Convert a pawn to The Salvation** → `↑Mob'Unloo` (a soul struck onto the ledger, a contract of belief), `↑Oomo` (a new member the household gains) **+ `↓Ishko` (weak — nervous)** (a convert is a new mouth that knows the clan's secrets = a small exposure risk).",
+      "- **Marriage** → `↑Mob'Unloo` (the great contract) **+ `↑Ozzik`** (marriage is one of his instruments — alliance by blood) + `↑Oomo` (promised waters).",
+      "- **A dalliance with an OUTSIDER (visitor/trader/other faction)** → `↑Oomo` (waters passed), `↑Mob'Unloo` (a bond across the ledger) — **but if it seeds a diplomatic tie, `↑Ozzik`** (statecraft); a *jealousy blow-up* afterward → see internal-fight below.",
+      "",
+      "**Slavery, outposts, alliances, betrayal (the Ozzik cluster)**",
+      "- **Capture a prisoner** → `↑Ozzik` (the will to dominate — his appetite), `↑Mob'Unloo` (a body now owed/owned); `↓Ishko` faint (a captive is a mouth that can talk = exposure risk).",
+      "- **Enslave a prisoner / buy a slave off the block** → `↑Ozzik` (large — enslavement is his), `↑Mob'Unloo` (chattel on the ledger). **But Ozzik \"always fails to enslave in the end\"** — high slave-holding raises his pride-meter → `▲Sh'kaar/Zizzik` (a rebellion waiting).",
+      "- **Emancipate a slave into the clan** → `↑Oomo`/`↑Mob'Unloo` (a soul brought in, a bond honored), `↓Ozzik` (mercy is not dominion) — the pious counter to enslavement.",
+      "- **Rescue/buy out a masterless JAWA slave specifically** → `↑Oomo` (large — the standing imperative, §4.3b: a Jawa under a non-Jawa master is kin torn from the family; leaving him is blasphemy), `↑Mob'Unloo` (the bond bought back). Sharper and holier than freeing a generic slave — this one Oomo *demands*.",
+      "- **Found an outpost** → `↑Ozzik` (large — expansion), `↓Ta'Baa` (rooting, even remotely!) — an Ozzik-vs-Ta'Baa flashpoint the win-paths lean on.",
+      "- **Forge a diplomatic alliance** → `↑Ozzik` (large — \"the game of Empire,\" his statecraft face, feared as much as tech), `↑Mob'Unloo` (weak — a standing account, a bond on the books); **but `↓Ishko` (med — an alliance is entanglement, visibility, obligations that pull you into the open)** and **`↓Ta'Baa` (weak — bonds are a kind of rooting, a tie that resists flight)**. Coupling applies: a proud web of allies is exposure. The humble bloc distrusts alliances even as the ambitious one courts them.",
+      "- **Betray an ally / break a pact** → `↑Ozzik` (betrayal is explicitly his), `▲Zizzik` (treachery is his too — the ⑦⇄⑨ near-rhyme made mechanical), `↓Mob'Unloo` (a debt dishonored).",
+      "",
+      "**Combat & defense doctrine**",
+      "- **Win by attrition — close doors, let the enemy break on the walls and leave** → `↑Ishko` (large — his ideal defense, §①), `↓Sh'kaar` (denied his exposure).",
+      "- **Win by open, aggressive sally in daylight** → `▲Sh'kaar` (his kind of war), `↓Ishko`, `↑Ozzik` faint (martial pride).",
+      "- **Fight ANY violent battle at all** → `▲Sh'kaar` climbs the **battle-escalation meter** (§3⑧) — a rising Sh'kaar *thins the enemy's nerve* but breeds dominance-quarrels, more beast/brute attacks, doom-unease, and faster-arriving enemies. The way to keep him low is **Ishko's stillness — don't fight.**",
+      "- **Stage a prisoner death-match (gladiatorial)** → **calms a woken Sh'kaar** (feed him a death that isn't yours; escalation meter drops, doom-unease eases — the §3⑧ costly lever), but `▲Zizzik` (catastrophe fed) and `↓Oomo` faint (life spilled). A dark reprieve bought with atrocity — §19.5-clean (mood/threat relief only, never loot).",
+      "- **Fire a RANGED weapon (any distance weapon)** → `↑Ishko` (small — killing at a remove, the shot from cover, is his kind of violence), `▲Sh'kaar` (small — still fighting, still exposure). The Jawa's blessed way to fight: hurt them before they reach you.",
+      "- **Fight in MELEE (any close weapon)** → `↓Ishko` (med — dragged out of cover into the open, hands-on and seen), `▲Sh'kaar` (large — close, exposed, brutal is his purest war; feeds the escalation meter hard). Melee is the impious way to fight.",
+      "- **Use EXPLOSIVES** → `↓Ozzik` (large — \"the ultimate folly,\" destroys what could be taken), `▲Sh'kaar` (flame/light), `↓Oomo` (small — the fire, the body scorched); and `↑Ta'Baa` when used as an escape-door (traps/luring, the §⑥ way). The three-to-four-way that best shows one act splitting the pantheon.",
+      "- **Use ION / disabling weapons** → `↑Ozzik` (his favored arms — disable and acquire, §weapons doctrine).",
+      "- **Fight/move under cover of darkness** → `↑Ishko`; **light a flare/lamp in the field** → `▲Sh'kaar` + `↓Ishko` (the taboo).",
+      "",
+      "**Movement & rooting (Ta'Baa)**",
+      "- **LAUNCH the gravship** → `↑Ta'Baa` (large — the holiest act, §⑥; the launch-with-full-cargo is his single most sacred moment, ecstatic-and-sacrilegious), `↑Ishko` if it's a flee-back-into-the-dark rather than a bold sortie. **A launch snatched free as enemies are about to board** = the maximum, the joyous impossibility.",
+      "- **Send/return a raiding caravan (strike, then flee home to the dark)** → `↑Ta'Baa` + `↑Ishko` together — the raid-and-return posture that reconciles the pantheon's central feud (§2.0d centre-of-gravity). The one movement both gods bless.",
+      "- **Sit rooted on one tile too long / entrench, grow comfortable and wealthy** → `↓Ta'Baa` (the rooted-erosion clock climbs, §2/§3⑥), `↑Ishko` faint (stillness). His slow, compounding displeasure — the drip that forces the next launch.",
+      "",
+      "**Ritual & faith acts** (mechanics in §5–5c) — hold an owed rite → resets skip-decay + gives the biased-positive participation roll; **skip/neglect it** → `↓ALL except Ishko` (§5b).",
+      "",
+      "### B. Things that BEFALL the player (events, not initiated)",
+      "",
+      "- **Gravship landing on a new tile** → triggers a rite (§5b); ambient tile read applies (`↑Ishko` if dark, `↑/↓Oomo` by water, `↓Ta'Baa` begins its root-clock again).",
+      "- **A raid/siege arrives** → the *test*; **surviving by hiding/attrition** `↑Ishko`, **by open slaughter** `▲Sh'kaar`; heavy losses `↓` morale → `▲Zizzik`. A raid that arrives *because* you grew loud is Ozzik's bill (§8). **Any violent fight also climbs Sh'kaar's escalation meter (§3⑧)** — the more war, the more he wakes and the faster the next threat finds you (a self-feeding spiral only stillness breaks).",
+      "- **Manhunter pack / predator attack** → the *arrival* feeds `▲Zizzik` (the wrong spark, nature turned on you) and `▲Sh'kaar` (teeth in the dark, the inevitable finding you); but **surviving it by hiding/outlasting** `↑Ishko` (the dark's teeth are his — the turtle that never cracked). In the dark-fleshbeast terrain this is the ambient dread that keeps the clan home — and Ishko's reward for staying still.",
+      "- **A colonist has a MENTAL BREAK** (berserk/daze/binge) → `▲Zizzik` (large — the wrong spark in a mind, §⑦), `↓Oomo` if a food/water binge wastes stores.",
+      "- **A violent internal social fight / jealousy brawl** → `▲Zizzik` (discord/betrayal-in-miniature), `↓Mob'Unloo` (a bond damaged); if it draws blood in the open, faint `▲Sh'kaar`. (Jealousy is deliberately left ON, §4.3b — this is where it feeds the pantheon.)",
+      "- **A machine/turret/ship system MALFUNCTIONS or breaks down** → `▲Zizzik` (his signature), `↓Ohm` (his body failing) — the Ohm⇄Zizzik see-saw firing live.",
+      "- **Solar flare / eclipse / weather** → **eclipse `↑Ishko`** (blessed dark) **+ `↓Sh'kaar`** (the sun hidden = his humiliation); **solar flare `▲Zizzik`** (machines die — he crows) **+ `▲Sh'kaar`** (killing light); **sandstorm/red-fog** `↑Ishko` (concealment).",
+      "- **Disease / plague sweeps the colony** → `▲Zizzik` (the body malfunctioning, his signature). **A disease outbreak can itself be a low-Oomo consequence** — a slighted Oomo lets sickness in, and his own wet tiles breed it (§③): the god of the body's waters governs both health and rot. **But TENDING the sick is sacred to Oomo** → `↑Oomo` (caring for the body's waters earns his favor; the nurse's work is devotional). So a plague both *punishes* neglect of Oomo and *offers* a way to court him.",
+      "- **Insect infestation erupts** → `▲Zizzik` (his trademark — one of the calamities a woken Zizzik throws, §⑦). Then the *response* forks: **harvesting the insect meat/jelly and gathering that food** → `↑Oomo` (the family provided for — Jawa don't mind eating insect meat), while **blasting through the hive violently (explosives/open battle)** → `▲Sh'kaar` (awakening the Searer, §⑧). Endure-and-harvest is pious; burn-it-out feeds the hungry clock.",
+      "- **A wanderer/refugee joins; a slave-block caravan offers Jawa** → `↑Mob'Unloo` (a soul to the ledger), `↑Oomo` (more life); buying kin back is a standing imperative (§4.3b).",
+      "- **A trade caravan / orbital trader arrives** → `↑Mob'Unloo` opportunity (scores on completion, above); if it's the beast-monger, ties to §Livestock.",
+      "- **A quest is offered (CQF/vanilla)** → often Ozzik-flavored if it dangles tech/allies/dominion; the *offer* tempts, the *taking* scores per the action rows above.",
+      "- **A colonist DIES** → contextual, agent-judged (§6): martyr covering a launch `↑Ta'Baa`+`↑Ishko`; died unseen/rather-than-taken `↑Ishko` (death-as-concealment, §①); died in open light `▲Sh'kaar`; a debt died-unsettled `↓Mob'Unloo` (→ a new ghost, §7); recklessness/betrayal `▲Zizzik`.",
+      "- **A birth** → `↑Oomo` (large), `↑Mob'Unloo` (small) — the sanctuary vision made real; the pious answer to Ohm's droids.",
+      "- **A god demands a rite / a ghost manifests** → Narrator/haunting delivery (§4c/§7), a read-out of the fronting god's standing rather than a scored act.",
+      "",
+      "_**Design note:** every \"large\" mark above is a good candidate to become a **Council speaking-line** (§5c) when that god is already near an extreme — the audit is thus doubling as the trigger table for who shows up to argue. And every `▲` (inverted-god feeding) is where the anti-exponential pillar is quietly billing the player._",
+      "",
+      "---",
+      "",
+      "## 9. Implementation shape & fragility",
+      "",
+      "- **Safe core (build first):** the vector, all event-driven deltas, the fickle-Mood random walk, the",
+      "  ritual scoring, and ALL voice narration — pure read/compute/text. No live mutation.",
+      "- **Fragile edge (mechanism-2b, build second):** the extreme-band injected events (the dramatic",
+      "  blessings/curses) + any behavior nudges. User wants these delivered **with plentiful narrative",
+      "  build-up** — so the pattern is: the agent *foreshadows* an approaching extreme via the voice over",
+      "  several beats (tension), THEN fires the event. Build-up is free (narration); only the payoff event is",
+      "  fragile.",
+      "- **Safe fallback if live events prove brittle:** keep vector + Mood + narration + build-up; let",
+      "  consequences ride on vanilla ritual-outcome memories + authored letters rather than injected events.",
+      "  Loses some punch, keeps the whole barometer.",
+      "",
+      "---",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every skill belongs to at least one god. To sow offends both Ta'Baa, for it takes root, and Oomo, for crops drink scarce water: that is why the Jawa do not farm (`jawa_clan.md`). (2026-08-08) [GODS:898-915]",
+   "sources": {
+    "GODS:898-915": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "### 2.0c Skill-resonance grid (CANONIZED 2026-08-08) — every RimWorld skill maps to a god",
+      "",
+      "_Audit principle (user): each of the 12 vanilla skills should resonate with at least one god; any orphaned skill flags a gap to fill. Running the grid is what surfaced the need for Ozzik. This grid is also the engine's cleanest ambient signal source — \"skill X was exercised / a related act occurred\" feeds the named god (see `divine_satiation_engine.md` §3)._",
+      "",
+      "| Skill | God(s) | Logic |",
+      "|---|---|---|",
+      "| **Shooting** | Ishko (+, from cover/dark) / Sh'kaar (+, open firefight) | The ambush shot is Ishko's; the open daylight firefight is Sh'kaar's. One skill, two postures. |",
+      "| **Melee** | Sh'kaar (+) / Ishko (−) | Close, exposed, brutal = Sh'kaar. Offends Ishko (forced out of cover). |",
+      "| **Construction** | Ishko (+, doors to outlast) / Rekko (+, rebuild) / **Ozzik (+, high-tech builds)** | Walls & closed doors = Ishko's turtle; rebuilding damaged = Rekko; grand/high-tech construction = Ozzik (the higher the tech, the more he loves it — and the more fragile you grow). |",
+      "| **Mining** | Ishko / Tunneler (+) | The dark enclosed burrow, unseen. |",
+      "| **Cooking** | Oomo (+, the body nourished) / Mob'Unloo (+, fine food = value savored) | The measured ration and water in the pot are Oomo's; lavish/gourmet fare is also Mob'Unloo's (worth made delicious). |",
+      "| **Plants** | **Ta'Baa (−) + Oomo (−)** — *doubly impious* | Sowing = taking root (offends Ta'Baa) AND crops drink scarce water (offends Oomo). **This is the theology that explains \"Jawa rarely farm\" — only the most lucrative species are worth the double sin.** Not a gap: a deliberate double-displeasure. |",
+      "| **Animals** | Ishko (+) | The **patience to tame** — the still hand the beast learns to trust. |",
+      "| **Crafting** | Rekko (+, from salvage) / Mob'Unloo (+, goods to trade) | Making from scrap = Rekko; making to sell = Mob'Unloo. |",
+      "| **Artistic** | **Ozzik (+)** | The orphan skill resolved: art is pride, memory, the monument — Ozzik's exactly. (Weak secondary: Mob'Unloo, art-as-trade-value.) |",
+      "| **Medical** | Oomo (+, tending the sick) / Rekko (+, flesh rewoken) / Ohm (+, bionics) | Caring for a fouled body's waters is Oomo's sacred nursing-work; mending a broken body = second-hand flesh (Rekko); prosthetics = machine-in-flesh (Ohm). |",
+      "| **Social** | Mob'Unloo (+, haggle/bond) / **Ozzik (+, diplomacy/alliances/betrayal)** | Haggling & bonds = Mob'Unloo; statecraft, alliance-building, and betrayal = Ozzik. |",
+      "| **Intellectual** | Ohm (+, research/machine-advance) / **Ozzik (+, mathematics/research-as-ambition)** | Research pleases Ohm (bold machine-advance) AND Ozzik (the pride of knowing) — a shared input, one of the few. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan can also please a god on purpose, at a real price: Zizzik by a battery left out in the weather or a prisoner let go. (2026-08-30) [REVIEW:25]",
+   "sources": {
+    "REVIEW:25": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F11 Zizzik's bank | **Visible + spendable, PLUS a fun devotional channel for competent play:** rites, intentionally letting people go, a battery left out in the weather to short as an offering — sacrifice-as-play, to be expanded. Competence must have its own pious outlet, not just deny him. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the devotions of each god, act by act. [DEVOTIONS:18-200]",
+   "sources": {
+    "DEVOTIONS:18-200": {
+     "file": "old-designs:design/Jawa/devotional_sacrifice_catalog.md",
+     "text": [
+      "## ⑦ Zizzik the Spark-Maker — first and richest (the owner's exemplars kept)",
+      "",
+      "_The competent colony starves him, and starving him only BANKS the wake. These",
+      "are the ways a well-run clan pays the entropy tax on its own schedule._",
+      "",
+      "- **The Weathered Cell** — ACT: haul a CHARGED battery outdoors, unroof it,",
+      "  forbid it, and wait for weather; the short is the offering (the owner's",
+      "  exemplar). · COST: the battery and every Wd in it. · BUYS: shrinks the",
+      "  slumber bank a notch; small satiation feed; the wake, when it comes, is",
+      "  gentler. · SIGN: the arc flashes twice more than physics needs, and the",
+      "  rattle-you-can-never-locate falls silent for a day.",
+      "- **The Open Latch** — ACT: arrange a prisoner's \"escape\" — door left unlocked,",
+      "  guard schedule cleared (the owner's exemplar: intentionally letting someone",
+      "  go). A plan deliberately allowed to come apart. · COST: the recruit or",
+      "  ransom that walks away; he may return armed. · BUYS: bank shrink (a",
+      "  betrayal witnessed and savored); brief Mood lift. · SIGN: every door on the",
+      "  ship clicks its latch once, in sequence, stern to bow.",
+      "- **The Honored Break** — ACT: when a minor mental break fires, declare it",
+      "  honored — no arrest, no draft, no suppression; the break runs its full",
+      "  course (rite-toggle on the break event). · COST: the tantrum's damage, the",
+      "  binge's stores, the lost day. · BUYS: bank shrink scaled to what the break",
+      "  cost you; taboo-proof during his reign. · SIGN: the wrecked room's lamp",
+      "  flickers in his palette as the pawn comes to.",
+      "- **Zizzik's Nine Faults** — ACT: the burnt offering formalized, as a found",
+      "  rite (Lantern Deeps): break a machine the clan has JUST FOUND, never yet run,",
+      "  nine faults in sequence, until it burns out (matrix demand M, available",
+      "  whenever a fresh find stands on the map). · COST: the find, forever, and",
+      "  Rekko's favour (what Zizzik gains, Rekko loses). · BUYS: the largest single",
+      "  bank payment available outside a full rite. · SIGN: nine bulbs fail in",
+      "  sequence; the smoke curls against the ventilation draft. Full design:",
+      "  `design/Jawa/nine_faults_permanent_rite_2026-10-01.md`.",
+      "",
+      "## ① Ishko the Unmaskable",
+      "",
+      "- **The Deep Berth** — ACT: bury EVERY corpse the map produces, raider and kin",
+      "  alike, in real graves within a day (burial designation; no burning, no",
+      "  rot). · COST: labor, graves, the corpses' leather and loot-time. · BUYS:",
+      "  steady satiation drip; detection-clock kindness. · SIGN: grave dirt settles",
+      "  overnight as if patted down by a hand no one saw.",
+      "- **The Hour of Stillness** — ACT: colony-wide stand-down — all pawns",
+      "  scheduled to rest or meditate, outdoor lights doused, one full hour, no",
+      "  work (matrix demand M as a devotion at will). · COST: an hour of every",
+      "  hand. · BUYS: satiation; a nudge down on visibility. · SIGN: a pair of",
+      "  orange eyes glimpsed in an unlit doorway, gone when looked at.",
+      "- **The Passed Cup** — ACT: let a hostile patrol or caravan cross the map",
+      "  UNENGAGED — no shot, no trap sprung, watched from dark cover the whole",
+      "  way. · COST: their loot, their gear, the safe kill forgone. · BUYS: large",
+      "  satiation (a threat that passes undetected is his sacrament); Sh'kaar's",
+      "  meter untouched — the fight that never happened. · SIGN: the Narrator",
+      "  counts their steps aloud, softly, until they are gone.",
+      "",
+      "## ② Ohm the All-Current",
+      "",
+      "- **The Idle Made Whole** — ACT: repair a machine you will never use — the",
+      "  ruin's dead autodoor at the map edge, the wreck's stripped console —",
+      "  repaired, powered if possible, and left. · COST: components and a",
+      "  builder's day spent on nothing useful. · BUYS: satiation (mercy shown to",
+      "  machines with no profit in it is the purest current). · SIGN: the repaired",
+      "  thing's light blinks once at dusk, aimed at no one.",
+      "- **The Choir Hour** — ACT: gather every droid, fully charged, idle in the",
+      "  shrine-heart for one hour — no tasks, power flowing, the hum shared",
+      "  (matrix demand L made a devotion). · COST: an hour of droid labor and the",
+      "  charge burned. · BUYS: satiation; his Mood steadies for days. · SIGN: the",
+      "  droids' idle chirps fall into unison for three beats.",
+      "- **The Day of Current** — ACT: one full day with every machine powered and",
+      "  no circuit browned out — declared in advance, held. · COST: fuel/Wd run",
+      "  hot all day; no austerity switching. · BUYS: satiation drip; breakdown",
+      "  luck kind while it holds. · SIGN: the ship's running lights ride a shade",
+      "  brighter than their setting.",
+      "",
+      "## ③ Oomo the Unspilled",
+      "",
+      "- **The Nursed Stranger** — ACT: take in a sick or wounded OUTSIDER (visitor,",
+      "  downed raider, refugee) and tend him to full health — meds, bed, the",
+      "  nurse's hours — then let him go. · COST: medicine, bed-space, the risk and",
+      "  the ransom forgone. · BUYS: large satiation (tending a fouled body's",
+      "  waters is his sacred work, doubled when nothing is owed you for it). ·",
+      "  SIGN: condensation beads on the water tanks though the air is dry.",
+      "- **The Open Table** — ACT: a feast where EVERY mouth on the map eats fine or",
+      "  lavish — colonists, slaves, prisoners, guests, no paste anywhere (matrix",
+      "  demand M, widened). · COST: the pantry, gutted. · BUYS: satiation; his",
+      "  curse-tier steps down one band if any is active. · SIGN: every bowl is",
+      "  found licked clean, even the ones no one finished.",
+      "- **The Overpaid Kin** — ACT: ransom a Jawa slave and pay MORE than asked —",
+      "  deliberately, publicly. · COST: the premium in silver; `↓Mob'Unloo` small",
+      "  (a bad deal on purpose — feed one god, bruise another). · BUYS: large",
+      "  satiation; the rescue imperative honored beyond duty. · SIGN: the freed",
+      "  kin's first drink aboard never seems to empty the cup.",
+      "",
+      "## ④ Mob'Unloo the Ever-Owed",
+      "",
+      "- **The Named Debt** — ACT: the rite names an old wrong the clan did a",
+      "  faction — then silver goes to them as PAYMENT, not gift (goodwill",
+      "  purchase, reframed and priced by the rite first; an unnamed gift remains",
+      "  his taboo). · COST: the silver. · BUYS: satiation; a haunting eases if the",
+      "  debt was a dead man's. · SIGN: a coin-chime rides the comms static at the",
+      "  moment it lands.",
+      "- **The God's Account** — ACT: seal a stockpile in his name — trade goods",
+      "  locked, never sold, never used, growing only (forbidden stockpile zone,",
+      "  audited at each rite). · COST: standing capital frozen out of every deal",
+      "  you'll ever want it for. · BUYS: satiation drip scaled to the account's",
+      "  worth; the Ledger Closes curse cannot touch a clan that banks with him. ·",
+      "  SIGN: the tally he keeps is heard, faintly, being written.",
+      "- **The Collected Grudge** — ACT: avenge a theft-from-us — raid or ransom the",
+      "  thief faction until equivalent value returns. · COST: the sortie's risk,",
+      "  Sh'kaar's meter fed by any fight it takes. · BUYS: large satiation (an",
+      "  unavenged theft is the wound that never closes). · SIGN: the recovered",
+      "  goods weigh in a fraction over what was lost.",
+      "",
+      "## ⑤ Rekko of the Second Hand",
+      "",
+      "- **The Woken Sleeper** — ACT: haul one ruined find to FULL repair and then",
+      "  install or wear it — give it a home, not a shelf (matrix tithe, at",
+      "  will). · COST: materials and hours on a thing you didn't need. · BUYS:",
+      "  satiation; a thing the clan once lost is a little likelier to come home. ·",
+      "  SIGN: the woken thing hums for a breath before anyone switches it on.",
+      "- **The Mourning** — ACT: when scrapping is truly unavoidable, hold the small",
+      "  rite FIRST — the machine's funeral; only then deconstruct. · COST: the",
+      "  gathered hour; the scrap yields no faster. · BUYS: converts the scrap's",
+      "  `↓Rekko` to neutral — permitted grief instead of murder. · SIGN: the",
+      "  deconstruction sparks fall slow, like ash.",
+      "- **The Second Skin** — ACT: a pawn wears salvaged, tattered apparel as",
+      "  standing devotion despite the mood hit. · COST: that pawn's mood, every",
+      "  day. · BUYS: small steady satiation; the pawn is his — Rekko's boons find",
+      "  that pawn first. · SIGN: the tatters never quite finish falling apart.",
+      "",
+      "## ⑥ Ta'Baa the Unrooted",
+      "",
+      "- **The Left Behind** — ACT: at launch, deliberately leave one WORKING machine",
+      "  on the old map, off the ship — marked to be left, named at the launch-rite,",
+      "  abandoned. · COST: the machine, forever, and Ohm's favour (Ta'Baa gains what",
+      "  Ohm loses, sized by the machine's value, whatever the machine; Rekko is",
+      "  unaffected, since it is salvage made for another). · BUYS: the launch spike",
+      "  enlarged; the next rooted-clock runs slower (you have proven you can let",
+      "  go). Full design: `design/Jawa/nine_faults_permanent_rite_2026-10-01.md` §3. · SIGN: from the climbing",
+      "  ship, the left thing glints once, like a wave.",
+      "- **The Rehearsal** — ACT: a fuel-burning liftoff-and-return with no",
+      "  destination — the engines proven, the clan drilled. · COST: the fuel,",
+      "  wholly. · BUYS: satiation; mental breaks come a little less often for a while (hope is",
+      "  his gift and readiness is hope made solid). · SIGN: the landing kicks up dust in the",
+      "  shape of the dune-line receding.",
+      "- **The Far Walker** — ACT: send one pawn on a long caravan loop that trades",
+      "  nothing and fetches nothing — out, around, home. The road kept alive. ·",
+      "  COST: the pawn's absence and rations. · BUYS: satiation drip while the",
+      "  walker walks; rooted-clock pauses for the duration. · SIGN: the walker",
+      "  returns with sand in his boots from a dune no map shows.",
+      "",
+      "## ⑧ Sh'kaar the All-Searing — _the only calming verbs are deaths not your own_",
+      "",
+      "- **The Kindled War** — ACT: cause a battle you do not join — lure manhunters",
+      "  into a raider camp, mortar-bait two enemies together, wake the hive under",
+      "  their feet. · COST: shells, bait, the risk of it turning home. · BUYS: the",
+      "  escalation meter drops per death he watches; his gaze feasts elsewhere. ·",
+      "  SIGN: the heat-shimmer on the horizon bends toward the far killing.",
+      "- **The Released** — ACT: a prisoner released into the open desert, unarmed,",
+      "  at noon (matrix calming verb, formalized as rite). His fate is the sun's. ·",
+      "  COST: recruit or ransom forgone; `↓Oomo` faint (a life poured out). ·",
+      "  BUYS: meter relief without a fight; doom-unease eases. · SIGN: the glare",
+      "  off the sand goes amber for the walking figure, and only for him.",
+      "- **The Feast of the Unowned** — ACT: the prisoner death-match (matrix lever;",
+      "  cataloged, never softened). · COST: the prisoners; `▲Zizzik` small;",
+      "  `↓Oomo` faint. The clan's hands stay clean and are not clean. · BUYS: the",
+      "  largest meter drop short of true war; a reprieve bought with atrocity. ·",
+      "  SIGN: the arena lights burn white through the bout and will not dim until",
+      "  dawn.",
+      "",
+      "## ⑨ Ozzik the Shamed",
+      "",
+      "- **The Unburdening** — ACT: the potlatch (F13 ruling) — wealth given away or",
+      "  ritually destroyed before witnesses; the pride-meter vented on purpose. ·",
+      "  COST: the wealth itself; `↓Mob'Unloo` (he hates every coin of it). ·",
+      "  BUYS: pride-meter vents; the Sh'kaar/Zizzik exposure bias eases. · SIGN:",
+      "  the tarnished crown, wherever his icon stands, sheds one flake of rust.",
+      "- **The Named Grief** — ACT: display one relic of the fallen age (Rakatan or",
+      "  ancient work, restored per the grief-valve) and hold remembrance before",
+      "  it. · COST: the hall it demands, the gathered hour. · BUYS: grief-side",
+      "  satiation with NO pride spike; the grief-pall eases when the clan lives",
+      "  small. · SIGN: for a breath, every pawn present stands straighter, and no",
+      "  one saw them do it.",
+      "- **The Dedication** — ACT: finish a great work IN ANOTHER GOD'S NAME —",
+      "  declared at start, sealed at completion (F13 ruling; capped once per",
+      "  reign). · COST: Ozzik's full credit forgone; a sliver of his insult",
+      "  banked. · BUYS: the satiation routes to the dedicatee; the pride-meter"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A thing built on the land and then walked away from is an offering \"far more potent than 'leave some gold on the ground and call it a day.'\" (2026-08-30) [INTERCEDE:101-103] [REVIEW:27]",
+   "sources": {
+    "INTERCEDE:101-103": {
+     "file": "old-designs:design/Jawa/god_intercession_spec.md",
+     "text": [
+      "_Owner, F13: \"building a structure in the local map that you then walk away",
+      "from offers an artistic offering far more potent than 'leave some gold on the",
+      "ground and call it a day.'\" The shrine-as-offering-itself._"
+     ]
+    },
+    "REVIEW:27": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F13 Ozzik's trap | **All three valves, and the deeper law: INTERCESSION.** The right way to manage the gods is *against each other*, never head-on — \"X is angered, but Y intervenes while giving you a warning look.\" Social negotiation in a complex environment; head-on you lose or grow oppressed. Plus the **disposable shrine-as-offering**: build a structure on the local map and *walk away from it* — an offering valued by summed work-hours (better than silver-equivalent, though that's also interesting), footprint, and the baked-in room stats. Far more potent than leaving gold on the ground. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each god has one small daily gesture of the Jawa, done without thought. Four of them show in the crew's habits: Zizzik's decoy, Ta'Baa's packed bag, the pause at Sh'kaar's line of shade, and the setting down of a thing for Mob'Unloo. (2026-08-30) [GODS:873-896]",
+   "sources": {
+    "GODS:873-896": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "### 2.0b-ii Folk practice — the nine daily gestures (F1, ruled 2026-08-30)",
+      "",
+      "_A religion is visible in habit before it is visible in crisis. One gesture per god, performed without",
+      "thought, costing nothing, meaning everything. Lore for the Narrator to reference; **✅ RULED (door",
+      "ruling, 2026-08-30): FOUR promote to micro-mechanics — Zizzik's decoy, Ta'Baa's leaving-bag,",
+      "Sh'kaar's shade-line pause, Mob'Unloo's set-it-down (built last; it touches item-transfer jobs).",
+      "Mechanics: `folk_gesture_mechanics.md`.**_",
+      "",
+      "- **① Ishko** — a Jawa touches the doorframe before stepping out: *ask the dark before you leave it.*",
+      "- **② Ohm** — the first touch of any machine each day is a knuckle-tap on the housing, so the current",
+      "  knows a friendly hand is coming.",
+      "- **③ Oomo** — the first sip of any cup is held in the mouth a moment: waters are greeted before they",
+      "  are taken.",
+      "- **④ Mob'Unloo** — nothing is ever handed directly; a thing is set down and the other takes it up, for",
+      "  every transfer is a transaction and a hand-to-hand gift confuses the ledger.",
+      "- **⑤ Rekko** — no tool is left lying face-down; a Jawa rights it in passing, for the discarded are",
+      "  only sleeping.",
+      "- **⑥ Ta'Baa** — every Jawa keeps a packed leaving-bag by the bunk, never unpacked, never mentioned.",
+      "- **⑦ Zizzik** — one broken thing is kept unrepaired in every room: the decoy, so the wrong spark has",
+      "  somewhere harmless to land.",
+      "- **⑧ Sh'kaar** — no Jawa steps from shade into sunlight without pausing at the line; you do not enter",
+      "  his country carelessly.",
+      "- **⑨ Ozzik** — every fine work carries one small deliberate flaw, scratched in by its maker, so the",
+      "  crown never quite fits."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rarely, three gods argue over one hard choice before the clan. Each answer pleases one god and slights another, and none is the right one. PROPOSED: the twelve choices. [REVIEW:20] [DILEMMA:1-31]",
+   "sources": {
+    "REVIEW:20": {
+     "file": "old-designs:design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F6 Dilemma events | **10–15 authored** three-cornered choice-letters. |"
+     ]
+    },
+    "DILEMMA:1-31": {
+     "file": "design/Jawa/divine_dilemma_events.md",
+     "text": [
+      "<!-- status: draft — BENCH proposal for owner ruling, 2026-08-30. Item: DIVINE_DILEMMA_EVENTS_1 -->",
+      "# Divine Dilemma Events — twelve three-cornered arguments (F6)",
+      "",
+      "_Authored choice-letters where three gods argue the options out loud and the player",
+      "picks a theology, not an answer. Ruling basis: `salvation_engine_review.md` F5/F6",
+      "(the 3×3 as crew-lore; 10–15 authored dilemmas). Every option is genuinely",
+      "playable — charged differently, never punished; no option is \"correct.\" Deltas use",
+      "§8b notation (`↑`/`↓` satiation, `▲` = a hungry god fed, S/M/L magnitude). All",
+      "consequences are §19.5-legal: events, mood, eligibility, clocks, visibility —",
+      "never a material parachute. Money that changes hands (ransoms, sales) is ordinary",
+      "trade through the normal gate, not a divine gift._",
+      "",
+      "## Frequency & dedup rules",
+      "",
+      "- **Rare.** At most one dilemma per ~10 in-game days, and at most one per reign.",
+      "- **Never the same dilemma twice in a campaign.** Fired = spent.",
+      "- **Never while any god's L curse is active**, and never in the first 3 days on a",
+      "  new tile (the landing judgement gets the floor first).",
+      "- **Discovery gate (F4):** a dilemma prefers gods already unveiled. One veiled god",
+      "  may argue as an *unnamed voice* (\"something in the dark disagrees…\"); choosing",
+      "  his option triggers his first manifestation (hand-off to",
+      "  `first_contact_chains.md`).",
+      "- **Silence is a move (§5c):** when a fourth god has standing near an extreme, the",
+      "  letter notes his watching silence — no mechanical effect, pure dread.",
+      "- The letter form is the Narrator compèring (V.1): he stages the scene in the",
+      "  third person, never saying \"you\", and *reports* each god's argument (\"Ishko would",
+      "  have the stranger never see the ship\"). He never speaks as them. The quoted lines",
+      "  below are the matter of each argument: a god's own words are \"very rare\" and come",
+      "  only at a highly built Shrine (the user, 2026-12-24, 9:59 PM PST).",
+      "",
+      "---"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A rite is an open floor, and each god decides alone whether he takes part. Pleased gods do so often, angry gods rarely, neutral gods never. [SWORDS:87-88]",
    "sources": {
     "SWORDS:87-88": {

@@ -49,7 +49,7 @@
    "statement": "PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]",
    "sources": {
     "DESIGN:14-19": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "an **underground layer**: a cave map reached through a mouth on any nightside map at −40 °C or colder. *\"Not a",
       "worldmap biome (owner: 'that was a mistake')\"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot fly to this",
@@ -65,7 +65,7 @@
    "statement": "The user's line for it: \"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent.\" [DESIGN:43-44]",
    "sources": {
     "DESIGN:43-44": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "> *\"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you",
       "> realize they are both alive and intelligent.\"* (owner, typed, `biome_experiences_2026-10-20.md`)"
@@ -168,14 +168,14 @@
    "statement": "The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:56-57] [DESIGN:59-62]",
    "sources": {
     "DESIGN:56-57": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "Junkers *\"occasionally try and usually fail to get far enough\"*, and today nobody mines here *\"except maybe a very",
       "rare Junker with a death wish\"* (owner). The crew is that Junker, and its ship cannot come down to help."
      ]
     },
     "DESIGN:59-62": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "They are not the first well-equipped party, and not all the dead are miners. His ruling of 2026-09-11 lays the",
       "dead down across *\"empires rising and falling\"*: *\"a Helix expedition vessel could easily have explored it, and",
@@ -201,7 +201,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]",
    "sources": {
     "DESIGN:38-41": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "Under the coldest mountains on the planet the crust is thick and slow, and slow cold crystal grows big. The voids it",
       "grew in are the Deeps: enclosed, still, humming, lethally cold (his word of 2026-12-23), lit from inside by **lanternstone**, the",
@@ -210,13 +210,13 @@
      ]
     },
     "DESIGN:46": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "> *\"Nobody reaches this place without excellent technology; that is why the caverns are full of it, walking.\"*"
      ]
     },
     "DESIGN:52-53": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "**Seen by the crew, this is the best scrapyard the crew has ever heard of, and it is occupied.** Every corpse down",
       "here was superbly equipped: exo-suits, droids, power cells, cutting gear. A crew that has spent its life stripping"
@@ -228,7 +228,7 @@
    "statement": "PROPOSED (the design): there are two kinds of mouth. One is a natural break, a geode open to the aurora, the only light for miles, that glows from below. The other is a shaft head inside the wreck of a mining works. [DESIGN:106-109]",
    "sources": {
     "DESIGN:106-109": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "The ship lands on the host biome, in the dark, on ice or blue sand at forty below. From the air a natural mouth is the only",
       "light for miles: *\"a geode open to the aurora, glowing from below.\"* The other kind of mouth is a shaft head inside",
@@ -242,7 +242,7 @@
    "statement": "The cave is a saved place. The dug face, the stores and the suit that knows the crew are there on the next descent, and each mouth has its own cave. [DESIGN:186-188]",
    "sources": {
     "DESIGN:186-188": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **It is the same cave every time.** The Deep is a saved place. The excavated face, the shell the crew shot, the",
       "  stores left at the shaft bottom and the suit that knows them are all there on the next descent, and the next",
@@ -255,7 +255,7 @@
    "statement": "The air of the cave is still and good to breathe. Breathing gear is only for places full of vapor (his note of 2026-09-02); the sealed suit is for the cold. [DESIGN:141-143]",
    "sources": {
     "DESIGN:141-143": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **What goes down is all there is.** No power line and no supply chain reaches the bottom except the cable; light,",
       "  food, tools and medicine are what the party carried. Air is not on the list: his note of 2026-09-02 keeps",
@@ -268,7 +268,7 @@
    "statement": "The Lantern is a living colony of crystal, and its light is the one light of the place that calls no hunter. A Lantern that is harvested is only ordinary lanternstone, a trade good, and an ordinary light. [DESIGN:133-136]",
    "sources": {
     "DESIGN:133-136": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **One light is free.** A standing **Lantern**, a living, sentient colony of nonbiological mineral crystals, is *\"the only safe light that does not",
       "  draw the others.\"* Work lit only by a Lantern draws nothing. Harvest it and it is ordinary lanternstone, a trade",
@@ -282,7 +282,7 @@
    "statement": "Near a crystal with a mind a dead droid stands up, scrapes at the rock without mining it, and turns to a light that it can see. [DESIGN:144-146]",
    "sources": {
     "DESIGN:144-146": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **Some of them walk.** Near an aware crystal a dead chassis stands, worries at the rock without mining it, and",
       "  turns to face a light it can actually see. Its inspect names the rooted crystal that moves it; the crystal's",
@@ -295,7 +295,7 @@
    "statement": "The best gallery of lanternstone belongs to the crystals. It is marked, and it warns before it acts. Whoever robs it wakes a finite number of dead shells, which go for the robber, stay with the gallery and never close the way out. [DESIGN:165-170]",
    "sources": {
     "DESIGN:165-170": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The riches answer back.** The best lanternstone in the cave is a marked gallery the crystals keep. Selecting",
       "  it, or designating mining in it, shows the mark and says what taking it will do. Taking it anyway, or hurting a",
@@ -311,7 +311,7 @@
    "statement": "The friendly suit has a name, Orun-Ghal. A crew member studies it on visits, and on a later descent it comes over, stops, and gives a blue pulse of greeting. It knows the whole crew, not only the one who studied it. [DESIGN:171-178] [DESIGN:290-291]",
    "sources": {
     "DESIGN:171-178": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **One of them is company.** **Orun-Ghal** is a huge dead mining exoframe, the miner's skeleton still inside,",
       "  walked by the crystals. *\"It might not just mine as when animated it is controlled by the sentient crystals.",
@@ -324,7 +324,7 @@
      ]
     },
     "DESIGN:290-291": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **A place that remembers them.** The acquaintance with Orun-Ghal belongs to the crew, not to the one who studied,",
       "  and survives the stop."
@@ -336,7 +336,7 @@
    "statement": "Nobody trades here and nobody visits. Living droids avoid the Deeps at all costs. [DESIGN:252-255]",
    "sources": {
     "DESIGN:252-255": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **Nobody trades here and nobody visits.** Living droids *\"avoid the Deeps at all costs.\"* The only other people",
       "  who ever come are the dead ones. (Later, by his legends entry, something does leave: *\"Now and then one walks out.",
@@ -382,7 +382,7 @@
      ]
     },
     "DESIGN:451-453": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- The blinker's flash (removed 2026-11-02 under his \"I cut, you veto\" card); the earlier local glowbulb, grabber,",
       "  shatterjaw and chiller (the census records them gone; the second reader could not find the ruling that retired",
@@ -412,7 +412,7 @@
      ]
     },
     "DESIGN:179-183": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The sun under the mountain.** Some Deeps hold one **galuush**: *\"a sun hung under the mountain\"*, a roof-pinned",
       "  bladder four cells across that lights its whole chamber blue-gold. (The proposal has the cave's animals gathered",
@@ -433,7 +433,7 @@
      ]
     },
     "DESIGN:184-185": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The floating herd.** Drifters graze the voids, harmless to a blade, and each one bursts into flame if it is",
       "  killed by fire or spark. A crew that hunts by lamp and blaster is hunting with explosives."
@@ -451,7 +451,7 @@
      ]
     },
     "DESIGN:155-156": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The cow gives fuel.** Candlers graze the fungus in small groups, each with a swollen yellow sac along its back.",
       "  They can be milked for cold wax, which *\"burns like chemfuel and needs no refinery.\"*"
@@ -565,7 +565,7 @@
    "statement": "The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. Prenna lace is the one cloth. Nothing here gives wood: \"stop giving wood\" (his card of 2026-10-17). [DESIGN:147-150]",
    "sources": {
     "DESIGN:147-150": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The larder and the loom.** Puffer tendrils are the cave's one table food as built (they go on twitching in the",
       "  bowl for hours, *\"the squirming bowl that is not alive\"*; the puffer itself *\"has no more mind than a heart",
@@ -596,7 +596,7 @@
    "statement": "PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]",
    "sources": {
     "DESIGN:284-286": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **Fuel:** cold wax by the crate, kept below freezing all the way home, and the galuush's harvest if the crew",
       "  dared. Also what a killed drinker had drained, a small fluid to sell (built).",
@@ -604,7 +604,7 @@
      ]
     },
     "DESIGN:290-291": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **A place that remembers them.** The acquaintance with Orun-Ghal belongs to the crew, not to the one who studied,",
       "  and survives the stop."
@@ -627,7 +627,7 @@
    "statement": "The Deeps are not one of the few rich sources of fuel: wax and fuel animals give fuel at the slow rate (his answer of 2026-11-19). [DESIGN:295-299]",
    "sources": {
     "DESIGN:295-299": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "**Fuel: the slow route, and buying.** (Owner's ruling of 2026-11-18: most biomes only render biomass, *\"a few",
       "biomes have richer sources.\"*) His fuel answer of 2026-11-19 names the few, and the Deeps are not one of them. The",
@@ -642,7 +642,7 @@
    "statement": "The ship waits on the ice beside the mouth. It has the cover of the darkness there, one step, and nothing from the cave, so a stop lasts about six weeks at the outside (his card of 2026-11-19). [DESIGN:489-492] [DESIGN:92-94]",
    "sources": {
     "DESIGN:489-492": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "2. **Is the host's dark enough to pause the search here, as built?** *His card of 2026-11-19 (cover):* no pause",
       "   anywhere; full dark is one step. The cold night-side hosts get one step on the shared partial-cover list, and a",
@@ -651,7 +651,7 @@
      ]
     },
     "DESIGN:92-94": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The ship** gets the host's cover, which is darkness, and nothing from the Deep. A probe has to come close to",
       "  see anything in the dark (built: in `EmpireLadderMath.Sees` a target on unlit ground is seen only from a few",
@@ -664,7 +664,7 @@
    "statement": "The people below are under a mountain: nobody can see, strike or bombard them. DELEGATED: the Empire does not come down the shaft. [DESIGN:95-97] [DESIGN:476-477]",
    "sources": {
     "DESIGN:95-97": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **The crew** gets a mountain. Everyone below is under stable rock in a separate map: no probe, spotter or",
       "  bombardment reaches them, and nothing the Empire sends counts a sighting on a crew it cannot see. The Deep hides",
@@ -672,7 +672,7 @@
      ]
     },
     "DESIGN:476-477": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "1. **Does the Empire ever come down the shaft?** No in 0.1.0 (the design's default). A lone probe that drifts down the",
       "   mouth with its searchlight on is a proposal for 0.2.0. *Delegated call.*"
@@ -684,7 +684,7 @@
    "statement": "People who are left below when the ship must fly are not lost. The ship can land there again for them. [DESIGN:242-244]",
    "sources": {
     "DESIGN:242-244": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- **Leaving people behind is possible, and readable.** The Deep is persistent. A party still below when the ship",
       "  must fly is not deleted; they are in a cave with food, and the tile remembers. Coming back for them is a",
@@ -697,7 +697,7 @@
    "statement": "While the cable of the ship's keel hoist hangs down the shaft, the ship cannot launch. Without the hoist a crew carries everything out by hand. [DESIGN:111-116]",
    "sources": {
     "DESIGN:111-116": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "The ship stands on the host's map **beside the mouth, not on it**, and comes no nearer to the Deeps. A ship that carries the **keel hoist**",
       "(built: `src/RimMandrake/KeelHoist/`, a gravship part) can hang its cable down the shaft, send cargo and downed",
@@ -713,7 +713,7 @@
    "statement": "The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the same generator as the heavy shield against fire, and it holds one of them at a time. [DESIGN:235-238] [DESIGN:309-318]",
    "sources": {
     "DESIGN:235-238": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "  find. A crew working the shaft head under floodlights is not.",
       "- **The ship is set against the cold, not against them.** One shield generator holds one field at a time (his",
@@ -722,7 +722,7 @@
      ]
     },
     "DESIGN:309-318": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "**What wears on the ship.** (Owner's ruling of 2026-11-18: in 0.1.0, from what the sources already say: *\"Heat or",
       "cold. Different kinds of shields or armor. It's in there.\"*) The Deep itself never touches the hull: the review's",
@@ -765,14 +765,14 @@
    "statement": "Refused, and not to come back: the Lantern Deeps as a biome of the world map; animals studded with crystal (\"I'd rather have crystals AS creatures\"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458]",
    "sources": {
     "DESIGN:449-450": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- The Lantern Deeps as a world-map biome (*\"that was a mistake\"*).",
       "- Crystal-studded animals (*\"a bit hokey... I'd rather have crystals AS creatures\"*) and the rat."
      ]
     },
     "DESIGN:456-458": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- Dulcis here (*\"It makes no sense that the rot has something growing in the lantern deeps as well\"*).",
       "- Any Force route through kyber or mindstone; any Deep under a host warmer than the rule; regenerating Deeps.",
@@ -785,7 +785,7 @@
    "statement": "Orun-Ghal does not mine for the crew. [DESIGN:454-455]",
    "sources": {
     "DESIGN:454-455": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- Orun-Ghal as a contracted miner whose route the player paints (the first pitch; his answer: *\"it might not just",
       "  mine\"*). A legend of the Kindled and one of the True Children (both cut by him, 2026-09-11)."
@@ -931,7 +931,7 @@
    "statement": "OPEN: something giant deeper down that makes the crew find another route (his answer of 2026-11-10). No creature is chosen. [DESIGN:437]",
    "sources": {
     "DESIGN:437": {
-     "file": "design/concepts/LanternDeeps/design.md",
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
      "text": [
       "- A deeper giant that forces a longer or more dangerous route (his answer of 2026-11-10; no candidate chosen)."
      ]

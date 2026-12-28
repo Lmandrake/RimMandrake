@@ -97,8 +97,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
-| CFLORA | `design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md` |
-| CAST | `design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md` |
+| CFLORA | `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md` |
+| CAST | `old-designs:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md` |
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | CHOICES | `old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md` |

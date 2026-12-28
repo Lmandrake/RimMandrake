@@ -76,7 +76,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 ## Great events that are no way to win
 
-- The Reclamation, the destruction of the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]
+- The Reclamation, the destruction of the War Lab and the crater of the lake are climaxes. The game goes on after each of them. PROPOSED: the end of the Empire's hold on tibanna is one more (`factions.md`, "The Galactic Empire"). [CAMPAIGN:92-94]
 - A crew that destroys the War Lab with Archon's bomb has no star drive: they "blow it up cleanly and stay trapped", or leave by the gate, "the strange portal in the asteroids". The bomb may also be planted by hand inside the lab, with a race out that "isn't guaranteed" (2026-12-26). [LAB:69] [LAB:91]
 - OPEN: whether "stay trapped" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]
 - To help the Rebellion wins nothing here: "they lost, that's it". [QWORDS:45-46]
