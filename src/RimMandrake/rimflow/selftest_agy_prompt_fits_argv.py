@@ -6,12 +6,17 @@ long` and the job read void with no work done: FlowWorks's fix brief for 123 wal
 prompt of any size, and the model still gets every byte of it (in a file the argument names).
 PASS reading: no argv string at or over agy_transport.ARG_PROMPT_MAX bytes, and the file that the short argument names
 holds the brief byte for byte. FAIL reading: a 170 KB prompt reaches argv whole, or the file lacks part of it."""
+import io
+import json
 import os
+import shlex
+import tarfile
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import types
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import agy_transport as AT  # noqa: E402
@@ -88,6 +93,83 @@ with tempfile.TemporaryDirectory() as tmp:
         expected = ("job %s clone %s\n" % (job, clone) + BIG).encode("utf-8")
         check("run_gemini_job: the named file holds the whole brief with {job} and {clone} filled",
               bool(p) and Path(p).read_bytes() == expected)
+
+    import fresh_read_gemini as FG
+    import code_review_calibration as CAL
+    import job_title as JT
+    import picture_judge as PJ
+
+    packet = {"requested": ["code.py"], "files": {"code.py": "pass"}}
+    store = Path(tmp, "rooms")
+    verdict = json.dumps({"code.py": {"decision": "PASS"}})
+    reply = json.dumps({"conversation_id": "fixture", "status": "SUCCESS", "response": verdict})
+
+    def check_transport(label, argv, payload, expected):
+        # On SSH the whole command is itself an argv string on the local machine.
+        args = shlex.split(argv[-1]) if argv[0] == "ssh" else argv
+        check(label + ": argv fits", max(longest(argv), longest(args)) < AT.ARG_PROMPT_MAX, longest(argv))
+        check(label + ": whole brief delivered", payload == expected)
+
+    def local_payload(argv):
+        if "--print" in argv:
+            prompt = argv[argv.index("--print") + 1]
+        else:
+            prompt = next((arg.removeprefix("--print=") for arg in argv if arg.startswith("--print=")), "")
+        path = named_file(prompt)
+        return Path(path).read_bytes() if path else None
+
+    def read_runner(argv, **kw):
+        local = argv[0] != "ssh"
+        raw = Path(kw["cwd"], FG.PACKET_FILE).read_text() if local else kw.get("input", "{}")
+        body = json.loads(raw)
+        expected = JT.titled(BIG + "\n" + FG.READ_RULE, FG.beside.READ_TITLE, JT.files_detail(packet["requested"]))
+        check_transport("local reader" if local else "SSH reader", argv, body.get("brief"), expected)
+        check("reader spill keeps the blind packet", body.get("packet") == packet)
+        return subprocess.CompletedProcess(argv, 0, reply, "")
+
+    def repair_runner(argv, **kw):
+        local = argv[0] != "ssh"
+        payload = local_payload(argv) if local else (kw.get("input") or "").encode()
+        check_transport("local repair" if local else "SSH repair", argv, payload, BIG.encode())
+        return subprocess.CompletedProcess(argv, 0, reply, "")
+
+    picture = Path(tmp, "fixture.png")
+    picture.write_bytes(b"fixture picture")
+    expected_picture = JT.titled(PJ.whole_prompt(BIG, PJ.room_names([picture])), "Picture check, judging",
+                                JT.files_detail(PJ.room_names([picture]))).encode()
+
+    def picture_runner(argv, **kw):
+        local = argv[0] != "ssh"
+        if local:
+            payload = local_payload(argv)
+        else:
+            with tarfile.open(fileobj=io.BytesIO(kw["input"])) as archive:
+                payload = archive.extractfile(PJ.PROMPT_FILE).read()
+        check_transport("local picture judge" if local else "SSH picture judge", argv, payload, expected_picture)
+        return subprocess.CompletedProcess(argv, 0, reply, "")
+
+    record = {"commit": "a" * 40, "session": "fixture"}
+    with patch.object(FG, "agy_host", return_value="fixture"), \
+            patch.object(FG.beside, "repair_prompt", return_value=BIG), \
+            patch.object(FG.beside, "repair_findings", return_value={}), \
+            patch.object(FG.beside, "check_stops", return_value=None), \
+            patch.object(FG.beside, "git", return_value="fixture"), \
+            patch.object(FG.beside, "finish_repair"), \
+            patch.object(FG, "split_remote", return_value=(reply, "", "0", "")):
+        for exe in ("/fixture/agy", None):
+            with patch.object(FG, "local_agy", return_value=exe), patch.object(AT, "local_agy", return_value=exe):
+                FG.read_with_gemini(store, packet, brief=BIG, model="gemini-x", runner=read_runner)
+                FG.repair_with_gemini(Path(clone), store, [record], runner=repair_runner)
+                PJ.ask_gemini(BIG, [picture], name="fixture", model="gemini-x", runner=picture_runner)
+
+    def calibration_runner(argv, **kw):
+        expected = JT.titled(BIG, "Code review calibration", "sort code review claims against boundary page")
+        check_transport("calibration", argv, local_payload(argv), expected.encode())
+        return subprocess.CompletedProcess(argv, 0, "answer", "")
+
+    with patch.object(CAL, "inlined_prompt", return_value=BIG):
+        CAL._call_provider("gemini", {}, None, model="gemini-x", runner=calibration_runner,
+                           can_use=lambda provider: (0, "fixture"))
 
 print("selftest_agy_prompt_fits_argv: %s" % ("FAIL: " + ", ".join(fails) if fails else "all green"))
 sys.exit(1 if fails else 0)

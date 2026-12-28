@@ -43,7 +43,9 @@ class Patch:
             setattr(self.obj, k, v)
 
 
-BASE = ["ludeon.rimworld", *SL.DLC, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, SL.CHERRY, *SL.every_list_mods.EVERY, "our.mod"]
+EXPANSIONS = ("ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech",
+              "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey")
+BASE = ["ludeon.rimworld", *EXPANSIONS, "ray1203.simplecamerasetting", SL.CHARACTER_EDITOR, SL.CHERRY, *SL.every_list_mods.EVERY, "our.mod"]
 INST = {"other.mod": {"name": "Other Mod"}, "lite.mod": {"name": "Lite"}, "rare.mod": {"name": "Rare"}, "fold.mod": {"name": "Folded"}}
 FULL = {"other.mod", "lite.mod", SL.BIOMES}
 
@@ -109,7 +111,7 @@ def t_a_folded_mod_is_held_by_baroque_biomes():
 
 
 def t_every_list_holds_all_five_expansions():
-    for d in SL.DLC:
+    for d in EXPANSIONS:
         f, o = j({}, [x for x in BASE if x != d])
         check(len(f) == 1 and d in f[0], "every-list-holds-all-five-expansions: %s" % d)
 

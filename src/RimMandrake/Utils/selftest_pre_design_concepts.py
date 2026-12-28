@@ -160,12 +160,20 @@ def t_a_moved_record_is_not_a_concept():
     r = P.read_store(STORE)
     t, d = tmp_root()
     try:
-        open(os.path.join(d, "moved_2000-01-01.md"), "w", encoding="utf-8").write(
-            "# Tickets moved\n\nA table with no concept fields.\n")
+        due_cmd = [PROG, "due", "--store", d]
+        rc, before = run(due_cmd)
+        assert rc == 0, before
+        with open(os.path.join(d, "moved_2000-01-01.md"), "w", encoding="utf-8") as log:
+            log.write("# Tickets moved\n\nA table with no concept fields.\n")
         rc, out = run([PROG, "check", "--store", d])
         assert rc == 0, "check refuses a moved_ record: rc=%d %s" % (rc, out[-300:])
         r2 = P.read_store(d)
         assert r2["count"] == r["count"] and r2["names"] == r["names"], (r2["count"], r["count"], r2["names"])
+        # A record shaped like a concept would sort first if due included moved records.
+        with open(os.path.join(d, "moved_2000-01-01.md"), "w", encoding="utf-8") as log:
+            log.write(concept("Moved log marker", "2000-01-01"))
+        rc, after = run(due_cmd)
+        assert rc == 0 and after == before, (rc, before, after)
     finally:
         shutil.rmtree(t)
 

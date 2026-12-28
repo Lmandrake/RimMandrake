@@ -134,11 +134,173 @@ def run_tip(clone, *, budget_s, workers=3):
                      alarm_fn=lambda *a, **k: None, ticket_fn=lambda *a, **k: True)
 
 
+def seed_record(durations):
+    checks = [{"test": name, "s": seconds, "rc": 0} for name, seconds in durations.items()]
+    write(os.path.join(ROOT, TB.TIP_RECORD_REL), json.dumps({"checks": checks, "new_reds": list(durations)}) + "\n")
+
+
+def drains_50_cut_checks_in_600s_budget():
+    fresh_root()
+    names = ["check_%02d.py" % i for i in range(50)]
+    bodies = {n: "print('ok')\n" for n in names}
+    clone, first, tip = make_fixture("fifty_cut", bodies)
+    VP.write(first, ROOT)
+    seed_record({n: 1.0 for n in names})
+    write_state({
+        "tip": tip,
+        "base": first,
+        "finished": False,
+        "done": [],
+        "green_at": [],
+        "deadline_cut": list(names),
+    })
+
+    reading, out = run_tip(clone, budget_s=600, workers=3)      # budget: fixture
+    state = read_state()
+    assert len(reading["ran"]) == 50, "expected all 50 checks to run, got %d (left=%d): %s" % (
+        len(reading["ran"]), reading["left"], out[-400:])
+    assert len(reading["green"]) == 50, "expected 50 green checks, got %d" % len(reading["green"])
+    assert reading["left"] == 0, "expected 0 left, got %d" % reading["left"]
+    assert reading["moved"] is True and VP.sha(ROOT) == tip, "expected pointer to move to %s, got %s (moved=%s)" % (
+        tip[:12], VP.sha(ROOT), reading["moved"])
+    assert state.get("deadline_cut") == [], "expected deadline_cut empty after draining, got %s" % state.get("deadline_cut")
+
+
+def only_started_and_cut_check_joins_deadline_cut_and_retries_alone():
+    fresh_root()
+    started_dir = os.path.join(TMP, "started_marks")
+    os.makedirs(started_dir, exist_ok=True)
+    bodies = {
+        "check_a_slow.py": (
+            "import os, time\n"
+            "open(%r, 'w').close()\n"
+            "time.sleep(3.5)\n"
+            "print('ok slow')\n"
+        ) % os.path.join(started_dir, "check_a_slow.py"),
+    }
+    fast_names = ["check_b_fast_%d.py" % i for i in range(1, 5)]
+    for n in fast_names:
+        bodies[n] = (
+            "open(%r, 'w').close()\n"
+            "print('ok fast')\n"
+        ) % os.path.join(started_dir, n)
+    clone, first, tip = make_fixture("cut_and_retry", bodies)
+    VP.write(first, ROOT)
+    # Seed 0.2 s median so TB.fit admits all 5 checks into the 2.0 s budget, with check_a_slow.py ordered first.
+    seed_record({n: 0.2 for n in bodies})
+
+    # Run 1: check_a_slow.py starts and is cut by the 2.0 s deadline; check_b_fast_1..4 never start (deferred).
+    r1, out1 = run_tip(clone, budget_s=2.0, workers=1)          # budget: fixture
+    st1 = read_state()
+    assert not r1["moved"] and VP.sha(ROOT) == first, "pointer must stay after cut run: %s" % out1[-400:]
+    assert os.path.exists(os.path.join(started_dir, "check_a_slow.py")), "check_a_slow.py should have started"
+    for n in fast_names:
+        assert not os.path.exists(os.path.join(started_dir, n)), "%s should not have started (deferred)" % n
+    assert st1.get("deadline_cut") == ["check_a_slow.py"], (
+        "only the started-and-cut check may join deadline_cut, got %s" % st1.get("deadline_cut"))
+
+    # Run 2: budget is still 2.0 s, shorter than check_a_slow.py's 3.5 s runtime.
+    # check_a_slow.py still gets its lone full attempt with no deadline and finishes green;
+    # because it consumed the whole 2.0 s budget, no second check starts past the budget.
+    r2, out2 = run_tip(clone, budget_s=2.0, workers=1)          # budget: fixture
+    st2 = read_state()
+    assert r2["ran"] == ["check_a_slow.py"] and r2["green"] == ["check_a_slow.py"], (
+        "expected lone full attempt of check_a_slow.py to finish green: %s %s" % (r2, out2[-400:]))
+    assert not r2["moved"] and VP.sha(ROOT) == first, "pointer stays while 4 fast checks remain"
+    assert r2["left"] == 4, "expected 4 remaining checks after exhausted lone attempt, got %d" % r2["left"]
+    assert st2.get("deadline_cut") == [], "expected deadline_cut cleared after lone attempt, got %s" % st2.get("deadline_cut")
+    for n in fast_names:
+        assert not os.path.exists(os.path.join(started_dir, n)), "%s must not run past budget after lone attempt" % n
+
+    # Run 3: deadline_cut is empty; all 4 remaining fast checks run and the pointer moves.
+    r3, out3 = run_tip(clone, budget_s=20.0, workers=1)         # budget: fixture
+    assert sorted(r3["green"]) == sorted(fast_names), "expected 4 fast checks green: %s" % r3
+    assert r3["moved"] is True and VP.sha(ROOT) == tip, "expected pointer to move on run 3: %s %s" % (r3, out3[-400:])
+
+
+def lone_attempt_within_budget_then_fits_remaining_checks():
+    fresh_root()
+    bodies = {"check_a_cut.py": "print('ok cut')\n"}
+    for i in range(1, 5):
+        bodies["check_b_open_%d.py" % i] = "print('ok open')\n"
+    clone, first, tip = make_fixture("lone_then_fit", bodies)
+    VP.write(first, ROOT)
+    seed_record({n: 1.0 for n in bodies})
+    write_state({
+        "tip": tip,
+        "base": first,
+        "finished": False,
+        "done": [],
+        "green_at": [],
+        "deadline_cut": ["check_a_cut.py"],
+    })
+
+    calls = []
+    real_run = TC._run
+
+    def spy_run(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
+        calls.append(([c["test"] for c in checks], deadline is None, max_workers))
+        return real_run(tree, checks, what, timeout_s, deadline, estimate=estimate, max_workers=max_workers)
+
+    with mock.patch.object(TC, "_run", side_effect=spy_run):
+        r, out = run_tip(clone, budget_s=60.0, workers=3)       # budget: fixture
+    assert len(calls) == 2, "expected 2 _run phases (lone attempt then budgeted fit), got %s" % calls
+    assert calls[0] == (["check_a_cut.py"], True, 1), "phase 1 must run cut check alone with no deadline: %s" % (calls[0],)
+    assert sorted(calls[1][0]) == ["check_b_open_%d.py" % i for i in range(1, 5)] and calls[1][1] is False and calls[1][2] == 3, (
+        "phase 2 must fit remaining checks inside budget on verifier workers: %s" % (calls[1],))
+    assert len(r["ran"]) == 5 and len(r["green"]) == 5 and r["moved"] is True and VP.sha(ROOT) == tip, (
+        "expected all 5 checks green and pointer moved in one run: %s %s" % (r, out[-400:]))
+
+
+
+def lone_attempt_leaves_oversized_check_pending():
+    fresh_root()
+    cut, pending = "check_a_cut.py", "check_b_pending.py"
+    clone, first, tip = make_fixture("remaining_budget", {cut: "print('ok')\n", pending: "print('ok')\n"})
+    VP.write(first, ROOT)
+    seed_record({cut: 1.0, pending: 8.0})
+    write_state({
+        "tip": tip,
+        "base": first,
+        "finished": False,
+        "done": [],
+        "green_at": [],
+        "deadline_cut": [cut],
+    })
+
+    elapsed = 0.0
+    real_run = TC._run
+    start = time.monotonic()
+
+    def run_and_advance(*args, **kwargs):
+        nonlocal elapsed
+        result = real_run(*args, **kwargs)
+        elapsed = 6.0
+        return result
+
+    # Advance only the tip-check clock after the lone attempt. The fixture subprocesses use real time.
+    with mock.patch.object(TC, "time", wraps=time) as clock, \
+            mock.patch.object(TC, "_run", side_effect=run_and_advance):
+        clock.monotonic.side_effect = lambda: start + elapsed
+        reading, out = run_tip(clone, budget_s=10.0, workers=1)  # budget: fixture
+
+    assert reading["ran"] == [cut] and reading["green"] == [cut] and reading["left"] == 1, (
+        "8 s check must stay pending with 4 s left: %s %s" % (reading, out[-400:]))
+    assert not reading["moved"] and VP.sha(ROOT) == first, "pointer must stay while the oversized check is pending"
+
+
 SCENARIOS = [
-    ]
+    drains_50_cut_checks_in_600s_budget,
+    only_started_and_cut_check_joins_deadline_cut_and_retries_alone,
+    lone_attempt_within_budget_then_fits_remaining_checks,
+    lone_attempt_leaves_oversized_check_pending,
+]
 
 
 def main():
+    if not SCENARIOS:
+        print("RESULT: FAIL (no scenarios registered)")
+        return 1
     failed = 0
     for fn in SCENARIOS:
         try:

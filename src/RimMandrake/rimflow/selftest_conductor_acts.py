@@ -77,6 +77,9 @@ def t_mindful_names_loss_and_undo():
         check(not ok, "%r is refused without lost: and undo:" % act)
         ok, _ = CA.check(act, "x y z w; lost: it; undo: redo", env=WINDOW)
         check(not ok, "%r is refused with one-word lost: and undo:" % act)
+        for lost, undo in (("staged look", "stage it again"), ("staged look ends", "stage again")):
+            ok, _ = CA.check(act, WHY + " lost: " + lost + "; undo: " + undo, env=WINDOW)
+            check(not ok, "%r refuses lost/undo when either field has just two words (%s / %s)" % (act, lost, undo))
         ok, txt = CA.check(act, MINDFUL_WHY, env=WINDOW)
         check(ok, "%r passes with lost: and undo: (%s)" % (act, txt))
     ok, _ = CA.cli_gate("take the bridge hold he left, the sitting ended an hour ago", env=WINDOW)

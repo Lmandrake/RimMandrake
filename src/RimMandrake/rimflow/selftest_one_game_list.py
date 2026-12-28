@@ -8,7 +8,11 @@ Steve3 (2026-12-13) was typed into 14 programs by hand and three were missed: th
 Each test loops over the registry's own list, so the next game needs one line in GAMES and no change here.
 Run: python3 src/RimMandrake/rimflow/selftest_one_game_list.py
 """
+import contextlib
+import io
+import json
 import os
+from unittest.mock import patch
 import re
 import sys
 
@@ -45,7 +49,6 @@ def t_the_watchers_read_every_game():
     import ops_watch as OW
     keys = tuple(k for _n, k, _l in GAMES)
     check(tuple(OW.STEVE_HOLD_GAMES) == keys, "ops_watch.STEVE_HOLD_GAMES is the registry's list", OW.STEVE_HOLD_GAMES)
-    import json
     rows = [{"game": l, "waiting": []} for _n, _k, l in GAMES]
     late = {"game": GAMES[-1][2], "waiting": [{"since": "2026-12-22T10:00:00Z", "purpose": "last game's waiter"}]}
     now = OW.epoch("2026-12-22T12:00:00Z")
@@ -60,6 +63,22 @@ def t_a_run_brief_names_every_game_of_its_machine():
     text = game_instance.brief("d", mach="stevedesktop")
     check(all(n in text for n, _k, _l in GAMES) and "drives **Steve4**" in text,
           "game_instance.brief names each Guardian game, and Steve4 as the run's own: %s" % text[:300])
+
+
+def t_detached_query_all_reports_every_guardian_game():
+    import game_lock
+
+    def reading(letter, **kwargs):
+        return {"game": letter, "state": "HELD", "code": game_lock.EX_HELD, "line": "game %s is held" % letter}
+
+    with patch.dict(os.environ, RM_HOST=M, RM_ROLE_UNIT="rm-detached-bench-fixture"), \
+            patch.object(game_lock, "query", side_effect=reading), \
+            patch.object(game_lock, "query_headless", return_value=[]), \
+            contextlib.redirect_stdout(io.StringIO()) as out:
+        rc = game_lock.main(["query", "all", "--json"])
+    rows = json.loads(out.getvalue())["games"]
+    check(rc == 0 and [r["game"] for r in rows] == [letter for _, _, letter in GAMES],
+          "query all in a detached Guardian shell reports every game's hold", rows)
 
 
 def main():

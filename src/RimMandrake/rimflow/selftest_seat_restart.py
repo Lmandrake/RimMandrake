@@ -2583,7 +2583,8 @@ def t_hard_limit_defers_on_a_helper_notice():
     a = tick(sch, st, p, T0 + 4, "busy", "user", T0 + 4)
     check(bstate(st) == "pending" and not {"restart_cancel", "restart_kill"}.intersection(dos(a)),
           "HN the enqueue alone leaves the hard restart pending (%s)" % dos(a))
-    append(p, note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
+    append(p, {"type": "queue-operation", "operation": "dequeue", "timestamp": SR._iso(T0 + 5)},
+           note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
     a = tick(sch, st, p, T0 + 10, "busy", "assistant_tool", T0 + 8)
     check("restart_cancel" not in dos(a) and bstate(st) == "pending",
           "HN a helper's notice turn does not cancel the hard-limit restart (%s %s)" % (bstate(st), dos(a)))
@@ -2591,10 +2592,26 @@ def t_hard_limit_defers_on_a_helper_notice():
     a = tick(sch, st, p, T0 + 50, "busy", "assistant_tool", T0 + 45)
     check("restart_cancel" not in dos(a) and "restart_kill" not in dos(a) and bstate(st) == "pending",
           "HN a notice delivered mid-turn (attachment) neither cancels nor kills the running turn (%s %s)" % (bstate(st), dos(a)))
-    append(p, _ha(SR._iso(T0 + 60)))
+    ended = _ha(SR._iso(T0 + 60))
+    ended["message"]["usage"]["input_tokens"] = 250_000
+    append(p, ended)
     a = tick(sch, st, p, T0 + 100, "idle", "assistant_end", T0 + 60)
     check("restart_kill" in dos(a),
           "HN the restart goes at the end of the notice's turn (%s %s)" % (bstate(st), dos(a)))
+    kills = []
+    fx = {"session_file": lambda pid: bsess(pid=pid), "start": lambda pid: 77,
+          "write_killed": lambda seat, rec: None,
+          "kill": lambda pid, start=None: kills.append((pid, start)) or "SIGTERM",
+          "recheck": lambda seat, schedule, rs, sf: SR.recheck_at_kill(
+              seat, schedule, rs, sf, paused=lambda: None, work=lambda seat, since: [])}
+    action = next((act for act in a if act["do"] == "restart_kill"), None)
+    with patch.object(SR, "time", wraps=time) as clock, \
+            patch.object(SR, "bridge_reading", return_value={"state": "MEASURED", "holders": []}), \
+            patch.object(SR, "conductor_holds", return_value=[]):
+        clock.time.return_value = T0 + 100
+        result = SR.execute(action, sch, st, True, T0 + 100, fx) if action else "no kill action"
+    check(kills == [(4242, 77)] and bstate(st) == "killed",
+          "HN the kill-time recheck and final fence allow the ended notice turn (%s)" % result)
     # his typed input after the bind still cancels
     p, sch, st = arm()
     append(p, note_user(SR._iso(T0 + 5)), _hu(SR._iso(T0 + 7), "wait, one more thing"), tool(SR._iso(T0 + 8)))

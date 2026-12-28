@@ -79,6 +79,8 @@ else:
     rows, extra = [{"id": "M20e_shock_cells_die_with_wire", "status": mode, "cls": "MOD"}], {}
 with open(out, "w", encoding="utf-8") as f:        # as validation_aerial does: a missing folder is its crash
     f.write("{truncated" if mode == "truncated" else json.dumps(dict({"rows": rows}, **extra)))
+if mode == "FAIL":
+    sys.exit(1)
 '''
 
 
@@ -112,7 +114,9 @@ if proof:
     rc, out = scene("PASS")
     check("2 a PASS row in a folder that did not exist reads exit 0", rc == 0, "rc=%s %s" % (rc, out[-200:]))
     rc, out = scene("FAIL")
-    check("2 a FAIL row reads exit 1", rc == 1, "rc=%s %s" % (rc, out[-200:]))
+    check("2 a FAIL row survives validator exit 1 and is reported",
+          rc == 1 and any(ROW in line and "'status': 'FAIL'" in line for line in out.splitlines()),
+          "rc=%s %s" % (rc, out[-200:]))
     for mode, label in (("UNMEASURED", "an UNMEASURED row"), ("aborted", "a dead probe channel (15:04Z, no map)"),
                         ("other_rows", "a run without the row"), ("crash", "a script that wrote nothing"),
                         ("truncated", "a half-written JSON")):

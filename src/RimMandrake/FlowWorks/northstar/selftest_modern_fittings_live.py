@@ -14,6 +14,7 @@ import re
 import shutil
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -178,9 +179,9 @@ for tex, cand in M.CANDIDATES.items():
 ovl_tex = sorted(os.path.relpath(os.path.join(r, f), os.path.join(OVL, "Textures")).replace(os.sep, "/")
                  for r, _, fs in os.walk(os.path.join(OVL, "Textures")) for f in fs)
 check("overlay carries only the three candidates", ovl_tex == sorted(M.TEX + t + ".png" for t in M.CANDIDATES), ovl_tex)
-about = open(os.path.join(OVL, "About", "About.xml"), encoding="utf-8").read() if os.path.isfile(os.path.join(OVL, "About", "About.xml")) else ""
-check("overlay About: packageId %s, loadAfter FlowWorks" % M.OVERLAY, "<packageId>%s</packageId>" % M.OVERLAY in about
-      and re.search(r"<loadAfter>.*<li>%s</li>.*</loadAfter>" % re.escape(M.FLOWWORKS), about, re.S) is not None)
+about = ET.parse(os.path.join(OVL, "About", "About.xml")).getroot()
+check("overlay About: packageId %s, loadAfter FlowWorks" % M.OVERLAY, about.findtext("packageId") == M.OVERLAY
+      and M.FLOWWORKS in {entry.text for entry in about.findall("loadAfter/li")})
 proofs = os.path.join(M.REPO, "infrastructure", "state", "live_proofs", M.ITEM + ".txt")
 lm = [l for l in open(proofs, encoding="utf-8").read().splitlines() if l.startswith("live-mods:")]
 check("live_proofs live-mods loads the overlay", bool(lm) and "ModernFittingsCandidates" in lm[0], lm)
