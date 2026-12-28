@@ -28,7 +28,7 @@ def level(st, now):
     return {"measured": True, "behind": 0, "behind_min": 0.0, "level_pac": "now", "n": st["seen"]}
 
 
-def t_one_fault_never_costs_the_others(d):
+def t_upkeep_one_fault_never_costs_the_others(d):
     ran = []
     acts = [("clone_sync", boom), ("temporary_stops_lifted", lambda now: (ran.append("stops") or ["mod:X (act 1)"], None)),
             ("pipe_offs_lifted", lambda now: (None, "store locked")), ("pauses_ended", lambda now: (ran.append("pauses") or [], None))]
@@ -50,12 +50,12 @@ def t_the_clone_clock_is_kept_between_passes(d):
     check(rd["clone"]["n"] == 1 and "state" in rd["faults"], "a torn state is said, and the clock starts again")
 
 
-def t_a_blind_clone_is_unmeasured(d):
+def t_upkeep_a_blind_clone_is_unmeasured(d):
     rd = U.run("/x", [], lambda st, now: boom(now), now=1.0, d=d)
     check(rd["clone"]["measured"] is False and "disk gone" in rd["faults"]["clone"], "a clone that cannot be read is unmeasured, never level")
 
 
-def t_the_live_acts_are_the_ticks(d):
+def t_upkeep_does_the_live_acts(d):
     """The names that the metronome's phase must do; the two ticks they came from are retired."""
     names = [n for n, _ in U.live_acts("/x")]
     check(names == ["clone_sync", "temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games"], "the live acts: %s" % names)
@@ -64,7 +64,7 @@ def t_the_live_acts_are_the_ticks(d):
     check("src/RimMandrake/rimflow/upkeep.py" in argv and argv[-1] == "run", "the metronome's chores phase runs them: %s" % argv)
 
 
-def t_guardian_games(d):
+def t_upkeep_stops_an_idle_or_swollen_game(d):
     asked = []
 
     def ssh(cmd):
@@ -81,9 +81,17 @@ def t_guardian_games(d):
           "a look that failed is a fault with its cause, never an empty list of games")
 
 
+def t_a_held_timer_stays_off(d):
+    """timers_guard.keep_held; the whole selftest of the guard is selftest_timers_guard.py."""
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import selftest_timers_guard as G
+    G.keeps_held_timers_off()
+    check(not G.FAILS, "a held timer that something started is put off again: %s" % G.FAILS)
+
+
 def main():
-    for t in (t_one_fault_never_costs_the_others, t_the_clone_clock_is_kept_between_passes, t_a_blind_clone_is_unmeasured,
-              t_the_live_acts_are_the_ticks, t_guardian_games):
+    for t in (t_upkeep_one_fault_never_costs_the_others, t_the_clone_clock_is_kept_between_passes, t_upkeep_a_blind_clone_is_unmeasured,
+              t_upkeep_does_the_live_acts, t_upkeep_stops_an_idle_or_swollen_game, t_a_held_timer_stays_off):
         with tempfile.TemporaryDirectory(prefix="selftest_upkeep_") as d:
             t(d)
     print("%d failure(s)" % len(FAILS))
