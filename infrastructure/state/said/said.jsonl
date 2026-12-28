@@ -2672,3 +2672,4 @@
 {"at": "2026-12-28T21:50:38Z", "by": "BENCH", "eid": "S20261228T215001Z-f965-a", "ev": "answered", "key": "S20261228T215001Z-f965", "why": ""}
 {"at": "2026-12-28T21:51:38Z", "by": "BENCH", "eid": "S20261228T214920Z-7270-a", "ev": "answered", "key": "S20261228T214920Z-7270", "why": ""}
 {"at": "2026-12-28T21:51:44Z", "by": "BENCH", "eid": "S20261228T215031Z-3b22-a", "ev": "answered", "key": "S20261228T215031Z-3b22", "why": ""}
+{"at": "2026-12-28T21:54:19Z", "by": "BENCH", "eid": "S20261228T214806Z-858a-b-a39eb8", "ev": "bind", "key": "S20261228T214806Z-858a", "to": ["item:RIMMANDRAKE_RETIRE_EVERY_SUPERSEDED_DESIGN_PAGE_INTO_THE_GIT"]}
