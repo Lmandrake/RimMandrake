@@ -2341,13 +2341,15 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if isinstance(mw, dict) and mw.get("unreadable"):
             put("blind", "could not look whether it is mod work: %s; nothing launches it" % mw["unreadable"])
             continue
-        if isinstance(mw, dict) and mw.get("mod") and it.get("walk_wait"):
+        # a mod's alarm item that read clear goes on to its close below; the close starts nothing on the mod
+        mod_clear = isinstance(mw, dict) and mw.get("mod") and mod_alarm_closes(it)
+        if isinstance(mw, dict) and mw.get("mod") and it.get("walk_wait") and not mod_clear:
             # the visit goes first (visit_first.py): an off-path ticket of a mod with an owed visit waits for the walk
             put("walk_wait", it["walk_wait"])
             if run.get("live") or run.get("bundle"):
                 row["live_run"] = True
             continue
-        if isinstance(mw, dict) and mw.get("mod"):
+        if isinstance(mw, dict) and mw.get("mod") and not mod_clear:
             put("mod_work", "waits for the Maturation Pipeline run of %s (%s); the Workshop Pipeline does not work it"
                 % (mw["mod"], mw.get("why") or "it is that mod's work"))
             if run.get("live") or run.get("bundle"):
@@ -2411,8 +2413,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             else:
                 put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
             continue
-        if it.get("alarm") and it.get("ring_clear") and not it.get("effect") and not close_handoff:
-            # an alarm item with no check of its own: its alarm's clear reading is its check, so the lane closes it
+        if mod_clear or (it.get("alarm") and it.get("ring_clear") and not it.get("effect") and not close_handoff):
+            # a mod's alarm item (mod_clear), or one with no check of its own: its alarm's clear reading is its check, so the lane closes it
             # past any route left from an earlier ring (RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS:
             # OPS_RED_OVERDUE_CHASE_AEUZ_LOAN had no row, OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV read routed)
             _alarm_clear_close(it, s, row, run, done, runs_blind, claimed, facts, put, stop)
@@ -4603,14 +4605,15 @@ def listed(effect, acc, shape_due, route, lane_cause, walk_wait, take=False, ala
 def runs_check(d, paused, cnl):
     """-> True when gather reads the gate facts of ticket facts `d` and runs its check: a row that may launch (a check,
     due for intake, or a judge route, whose launch passes every gate too, the owner's hold and the chain depth included).
-    No check runs where the lane may not act, with one exception: a review ticket that only his code review pause
-    switches off, which the Codex lane reads under the pause (codex_lane.review_pause; item
+    No check runs where the lane may not act, with two exceptions: a mod's alarm item that read clear, which the lane
+    closes when its check holds (mod_alarm_closes), and a review ticket that only his code review pause switches off,
+    which the Codex lane reads under the pause (codex_lane.review_pause; item
     RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: on 2026-12-01 23 such tickets read no verdict and the
     Codex lane sent nothing)."""
     mwd = d.get("mod_work") or {}
     if (not (d.get("effect") or d.get("shape_due") or d.get("judge") or d.get("kind_bundle")
              or d.get("provider") == "codex") or paused or cnl
-            or mwd.get("mod") or mwd.get("unreadable")):
+            or (mwd.get("mod") and not d.get("ring_clear")) or mwd.get("unreadable")):
         return False
     if d.get("off"):
         import codex_lane as CL
@@ -4936,7 +4939,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         d["mod"] = (d.get("mod_work") or {}).get("mod")
         work = work_of(open_[iid], d.get("mod_work"), intake=d.get("shape_due"))
         d["group"] = work["group"]
-        d["off"], cnl = _off(iid, d["mod"], work, pauses=pauses)
+        # a mod's own switch stops new starts on it: the close of its cleared alarm item starts nothing (mod_alarm_closes)
+        d["off"], cnl = _off(iid, None if d.get("ring_clear") else d["mod"], work, pauses=pauses)
         if cnl:
             d["off_unreadable"] = cnl
         if (d.get("kind_bundle") or d.get("provider") == "codex") and not (paused or cnl or d.get("off")):
@@ -5598,8 +5602,16 @@ def settled_ring_waits(facts):
     return None
 
 
+def mod_alarm_closes(it):
+    """-> True when the lane closes a mod's alarm item past the mod's walk and its own pipeline: the alarm read clear
+    since its newest ring, and the item has no outcome check or its check holds. Any other reading leaves the item
+    the mod's (SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_KFMH read walk_wait after its clear, 2026-12-27)."""
+    return bool(it.get("alarm") and it.get("ring_clear") and (not it.get("effect") or it.get("verdict") == "holds"))
+
+
 def _alarm_clear_close(it, s, row, run, done, runs_blind, claimed, facts, put, stop):
-    """Decide the row of a no-check alarm item whose alarm read clear since its newest ring: a run
+    """Decide the row of an alarm item whose alarm read clear since its newest ring, for an item with no check or a
+    mod's item (mod_alarm_closes). No branch launches a run: a run
     that holds it owns its close; a run that cannot be seen holds it too; a true-reading close of this ring that
     `rimflow close` refused is told to the Conductor once and never sent again unchanged; else one close
     `--ring-class true-reading` (boundary 2026-11-29-true-reading-ring, the-lane-closes-a-no-check-alarm-once-it-reads-clear)."""
@@ -5618,8 +5630,9 @@ def _alarm_clear_close(it, s, row, run, done, runs_blind, claimed, facts, put, s
              "was at fault")
         return
     row["ring_class"] = "true-reading"
-    put("close", "the item has no outcome check and its alarm read clear since its newest ring (%s): the ring read "
-        "real state truly, so the lane closes it --ring-class true-reading" % _one(it.get("clear_note"), 200))
+    put("close", "%s and its alarm read clear since its newest ring (%s): the ring read real state truly, so the lane "
+        "closes it --ring-class true-reading" % ("its outcome check holds" if it.get("effect") else
+                                                 "the item has no outcome check", _one(it.get("clear_note"), 200)))
 
 
 def _has_lane_stop(s):

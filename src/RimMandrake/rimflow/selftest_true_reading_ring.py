@@ -429,6 +429,12 @@ def t_the_lane_closes_a_no_check_alarm_once_it_reads_clear():
     _acceptance_group("the-lane-closes-a-no-check-alarm-once-it-reads-clear")
 
 
+def t_cleared_alarm_closes_past_a_walk_wait():
+    """RIMMANDRAKE_CLOSE_CLEARED_ALARM_ITEM_THAT_READS_WALK_WAIT: SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_KFMH, homed on a
+    mod at his_walk, stayed open after ops_watch read it clear."""
+    _acceptance_group("cleared-alarm-closes-past-a-walk-wait")
+
+
 def t_a_sweep_ring_clears_on_the_sweeps_kept():
     """RIMMANDRAKE_FIND_WHY_CLEARED_ALARM_ITEMS_STAY_READY_FOR_DAYS: LIVE_RESTORE_RM_POOL_ROOM, rung by the live sweep,
     waited for an ops_watch note that never comes for a sweep ring, and read stopped after the sweep wrote kept."""

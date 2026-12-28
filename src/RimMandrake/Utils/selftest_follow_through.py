@@ -195,6 +195,25 @@ def t_talk_stream_is_none_when_it_cannot_be_read_and_drops_machine_text():
     chk(n == [] and c is None, "read, nothing typed in the week: [], not None")
 
 
+def t_talk_needs_drops_a_launched_run_message():
+    """talk-needs-drops-a-launched-run-message: 7 of the 637 talk needs of the week ending 2026-12-27 were messages that
+    a launched run sent to the Conductor window."""
+    def msg(name, body):
+        return '<cross-session-message from="uds:/x" from-name="%s" from-mode="bypass">\n%s\n</cross-session-message>' % (
+            name, body)
+    d = tempfile.mkdtemp(dir=X["top"])
+    p = _transcript(d, [(NOW - 5 * DAY, msg("DETACHED BENCH RIMMANDRAKE_LIVING_WATER_THE_FOUNTAIN", "The line is closed.")),
+                        (NOW - 4 * DAY, msg("ROLE Operations rm-role-operations-1", "The alarm is clear.")),
+                        (NOW - 3 * DAY, msg("SOLO: MovingDunes review", "The review is done.")),
+                        (NOW - 2 * DAY, msg("HESTIA", "He says: paint the pump blue.")),
+                        (NOW - 1 * DAY, "ROLE runs should say less, please")])
+    n, c, notes = F().talk_needs(NOW - 7 * DAY, NOW, cfg={"session_name": "CONDUCTOR"}, now_paths=[p])
+    chk(c is None and len(n) == 2 and "paint the pump blue" in n[0]["text"] and n[1]["text"].startswith("ROLE runs"),
+        "messages of launched runs are no needs; HESTIA's relay and his own typing stay (%s)"
+        % [x["text"][:60] for x in n or []])
+    chk(any(s.startswith("3 messages") and "launched run" in s for s in notes), "the dropped ones are counted in a note")
+
+
 def t_beside_numbers_read_the_ledger_and_say_unmeasured_when_blind():
     w = World(It("OLD", kind="owed", created=iso(NOW - 3 * DAY)),
               It("YOUNG", kind="owed", created=iso(NOW - 2 * 3600)),
@@ -500,6 +519,7 @@ def main():
                   t_the_week_is_seven_days_before_the_date_pacific,
                   t_pipe_stream_is_the_first_left_open_per_item_in_the_week,
                   t_talk_stream_is_none_when_it_cannot_be_read_and_drops_machine_text,
+                  t_talk_needs_drops_a_launched_run_message,
                   t_beside_numbers_read_the_ledger_and_say_unmeasured_when_blind,
                   t_sample_write_never_overwrites_verdicts,
                   t_judged_holds_only_when_every_need_has_a_verdict_evidence_and_the_page_has_rates,

@@ -43,6 +43,8 @@ MUTANTS = [
     ("a mention of LEFT OPEN counts", 'if not LEFT_OPEN_RX.match(text)', 'if "LEFT OPEN:" not in text.upper()'),
     ("machine text is kept as his typing", 'sent = [m for m in msgs if machine.match((m["text"] or "").strip())]',
      'sent = []'),
+    ("a launched run's message is kept as his typing", 'runs = [m for m in msgs if said.from_launched_run(m["text"])]',
+     'runs = []'),
     ("every open debt reads ripe", '        if now - ripe > RIPE_S:', '        if True:'),
     ("a wait looked at since still counts", 'if not any(_t(e) > tw for e in evs):', 'if True:'),
     ("judged skips the evidence line", 'or not str(x.get("evidence") or "").strip()]', ']'),

@@ -338,6 +338,18 @@ def is_conductor_window(env=None):
     return (env.get("AGENT_SEAT") or "").strip().upper() == SEAT and not (env.get("RM_ROLE_UNIT") or "").strip()
 
 
+# the session names of launched runs: a detached run, a role run, a HanSolo run
+RUN_NAMES = ("DETACHED ", "ROLE ", "SOLO:")
+
+
+def from_launched_run(text):
+    """-> True when `text` is a cross-session message whose sender is a launched run, so nobody typed it. HESTIA's
+    messages are not: they relay his words. The one rule for the said record and the follow-through audit."""
+    import seat_restart as SR
+    m = SR._FROM_NAME.match((text or "").strip())
+    return bool(m and m.group(1).startswith(RUN_NAMES))
+
+
 def his_words(text, peers=None):
     """-> (the words to record, or None, and why not). Machine text and restart prompts record nothing; a
     <pasted_content> block is replaced by a marker with its size; a message of only pasted text records nothing.
@@ -353,11 +365,11 @@ def his_words(text, peers=None):
         return None, "a relaunch prompt"
     if t.startswith(SR.MACHINE_MARKERS + MACHINE_HEADS) or SR.RING_MARK in t[:200]:  # cut-ok: a search window
         return None, "machine text"
+    if from_launched_run(t):     # 24 such messages were filed as his by 2026-12-27
+        return None, "a message from a launched run"
     if t.startswith("<cross-session-message"):
         m = SR._FROM_NAME.search(t)
         name = m.group(1) if m else None
-        if (name or "").startswith(("DETACHED ", "ROLE ", "SOLO:")):  # a launched run; 24 such messages were filed as his by 2026-12-27
-            return None, "a message from a launched run"
         import session_match as SM
         if peers is None:
             peers = _peers()

@@ -182,6 +182,74 @@ def t_an_alarm_item_with_no_live_line_closes_once():
           % (closes[0]["live"] if closes else "no close"))
 
 
+MOD_WORK = {"mod": "Ignition", "why": "its home is mod:Ignition", "unreadable": None}
+WALK_WAIT = "waits for the walk of Ignition 0.1.0: it decides no bar of the locked version"
+
+
+def t_cleared_alarm_closes_past_a_walk_wait():
+    """SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_KFMH (home Ignition, at his_walk): ops_watch read it clear
+    2026-12-27T12:28Z and the row still read walk_wait; its plain close was refused for the guard on every list_effect
+    beat."""
+    name = "cleared-alarm-closes-past-a-walk-wait"
+    walk = {"mod_work": MOD_WORK, "walk_wait": WALK_WAIT}
+    rung = [FILED, PASS1, CLOSED, W_BROKEN]
+    cmd = "cmd:python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py"
+    for label, evs, effect, extra, want in (
+            ("no check, at the walk", rung + [CLEARED], None, walk, "closed_by_check"),
+            ("no check, plain mod work", rung + [CLEARED], None, {"mod_work": MOD_WORK}, "closed_by_check"),
+            ("its check holds (KFMH)", rung + [CLEARED], cmd, walk, "closed_by_check"),
+            ("no clear reading", rung, None, walk, "walk_wait"),
+            ("no clear reading, plain mod work", rung, None, {"mod_work": MOD_WORK}, "mod_work"),
+            ("its check fails", rung + [CLEARED], cmd, dict(walk, verdict="fails", out="FAIL"), "walk_wait"),
+            ("its check could not be read", rung + [CLEARED], cmd, dict(walk, verdict="unmeasured"), "walk_wait"),
+            ("the lane is off", rung + [CLEARED], None, dict(walk, off="OFF (family:list_dispatch)"), "off")):
+        tick, closes, needs, launched = runner(evs, effect=effect, extra=extra)
+        r = tick({"items": {}}, T0)
+        closed = want == "closed_by_check"
+        check(r["decision"] == want and [c["ring_class"] for c in closes] == (["true-reading"] if closed else [])
+              and not needs and not launched,
+              "%s: %s -> %s (%s: %s)" % (name, label, want, r["decision"], str(r.get("why"))[:160]))
+    refused = {"items": {ID: {"close_refused": {"why": "close refused: something else", "at": T0 - 60,
+                                                "ring_class": "true-reading", "ring_n": 1}}}}
+    tick, closes, needs, launched = runner(rung + [CLEARED], effect=cmd, extra=walk)
+    r = tick(refused, T0)
+    check(r["decision"] == "stopped" and not closes and len(needs) == 1 and not launched,
+          "%s: a refused true-reading close of a mod's item starts no run and tells the Conductor once (%s)"
+          % (name, r["decision"]))
+
+
+def t_gather_reads_a_cleared_mod_alarm_past_its_mods_stop():
+    """mod:Ignition carried a stop on every new start (2026-12-19) while KFMH read clear: a close starts nothing, so
+    gather reads the item's switches without its mod's, and runs its check. A ring not yet clear keeps both as before."""
+    import visit_first as VF
+    cmd = "cmd:python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py"
+    for evs, clear in (([FILED, W_BROKEN, CLEARED], True), ([FILED, W_BROKEN], False)):
+        x = build_item(*evs)
+        x.effect = cmd
+        w = model.World()
+        w.items[ID] = x
+        ran = []
+
+        def run_many(cmds, *a, **k):
+            ran.extend(cmds)
+            return {c: ("holds", "PASS") for c in cmds}, {}
+        with mock.patch.object(LE, "_world", lambda observe=None: w), mock.patch.object(
+                model, "read", lambda *a, **k: []), mock.patch("mod_work.reading", lambda *a, **k: dict(MOD_WORK)), \
+                mock.patch.object(VF.Waits, "of", lambda self, mod, iid: WALK_WAIT), mock.patch.multiple(
+                LD, _off=lambda iid, mod, *a, **k: ("OFF (mod:%s)" % mod, None) if mod else (None, None),
+                safe_bundle_inbox=lambda now: {}, safe_close_inbox=lambda now: ({}, {}), filing_handoffs=lambda i: {},
+                _runs_kept=lambda *a, **k: ({}, None), load_now=lambda: mock.Mock(ok=True, value=1.0),
+                host_facts=lambda *a: {}, old_facts=lambda *a, **k: {}, _paused=lambda now: None, _mods=lambda: [],
+                pause_reading=lambda *a: {"on": False, "held": 0},
+                game_pause_reading=lambda *a: {"on": False, "held": 0}):
+            facts = LD.gather({"items": {}}, now=T0, root=TMP, run_many=run_many)
+        d = facts["items"][ID]
+        rows, launches = LD.decide(dict(CFG), {"items": {}}, facts, T0)
+        got = (bool(d.get("off")), ran, rows[0]["decision"], rows[0].get("ring_class"), launches)
+        want = (False, [cmd], "close", "true-reading", []) if clear else (True, [], "walk_wait", None, [])
+        check(got == want, "gather, ring clear %s: %s (want %s)" % (clear, got, want))
+
+
 def t_a_refused_true_reading_close_is_not_sent_again():
     """A true-reading close that `rimflow close` refused for this ring is told to the Conductor once, never resent."""
     evs = [FILED, PASS1, CLOSED, W_BROKEN, CLEARED]
@@ -334,6 +402,8 @@ PROMISES = {
         "t_no_check_alarm_with_no_clear_reading_gives_no_close", "t_a_live_run_on_a_cleared_no_check_alarm_owns_its_close",
         "t_an_alarm_item_with_no_live_line_closes_once", "t_a_refused_true_reading_close_is_not_sent_again",
         "t_end_to_end_real_cli_closes_a_spawned_alarm_and_reads_a_sweep_ring"),
+    "cleared-alarm-closes-past-a-walk-wait": (
+        "t_cleared_alarm_closes_past_a_walk_wait", "t_gather_reads_a_cleared_mod_alarm_past_its_mods_stop"),
     "a-sweep-ring-clears-on-the-sweeps-kept": (
         "t_the_sweeps_kept_clears_a_sweep_ring", "t_kept_does_not_clear_an_episode_that_ops_watch_rang",
         "t_end_to_end_real_cli_closes_a_spawned_alarm_and_reads_a_sweep_ring"),

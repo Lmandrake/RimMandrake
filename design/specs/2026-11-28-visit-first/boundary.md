@@ -126,7 +126,8 @@ read-only.
 - **a-bundle-restart-waits-for-the-visit.** `work_bundle.loc_plan` restarts a mod bundle in the window only while an
   on-path member is open, and then targets an on-path member first; with only off-path members open it does not
   restart, and its reason says that they wait for the walk (lines 1 and 2).
-- **a-waiting-ticket-says-why.** `list_dispatch` gives such a ticket the decision `walk_wait`, a state of its own, with
+- **a-waiting-ticket-says-why.** `list_dispatch` gives such a ticket (all but an alarm item that read clear, which it closes:
+  2026-11-29-true-reading-ring, cleared-alarm-closes-past-a-walk-wait) the decision `walk_wait`, a state of its own, with
   the words "waits for the walk of <Mod> <version>: it decides no bar of the locked version" and the on-path command;
   the page assigns it to its mod through `maturation_nonmod.page_class`. A historical `walk_wait` row for a
   ticket now in the non-mod block is placed by its current stage (`OLD_MOD_ROWS`), such as `waiting` (line 4).

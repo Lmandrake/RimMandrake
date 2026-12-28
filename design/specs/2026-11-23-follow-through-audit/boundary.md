@@ -81,6 +81,9 @@ what was asked in a week reached its result without his hand. Each promise below
   read, or when the machine-text rule cannot be read. It returns `([], None, notes)` when transcripts were read and he
   typed nothing. Machine text (the probe's `MACHINE` rule in `probe_his_words.py`: a wake prompt, a `/command`) is not
   a need, and its count is a note.
+- **talk-needs-drops-a-launched-run-message.** A cross-session message whose sender is a launched run (`said.from_launched_run`,
+  the rule of the said record: a name that starts `DETACHED `, `ROLE ` or `SOLO:`) is not a need, and its count is a note
+  of its own. A message from HESTIA stays a need, because HESTIA relays his words.
 - **beside-numbers-read-the-ledger-and-say-unmeasured-when-blind.** `beside(world, events, now, …)` returns the Conductor
   debts ripe over a day and still open, the waits past their date with no event since, and the typed messages of the
   last three days with no home (`wake_words.home_of`, the wake's rule). Each is a count with its rows, or `UNMEASURED`

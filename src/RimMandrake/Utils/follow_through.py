@@ -255,9 +255,10 @@ def talk_needs(lo, hi, cfg=None, now_paths=None):
     if cause:
         return None, cause, []
     try:
+        import said
         machine = machine_rx()
     except Exception as e:                                   # noqa: BLE001 - could not look, said by name
-        return None, "the machine-text rule %s cannot be read (%s: %s)" % (PROBE, type(e).__name__, e), []
+        return None, "the machine-text rules (%s, said.py) cannot be read (%s: %s)" % (PROBE, type(e).__name__, e), []
     try:
         paths = now_paths if now_paths is not None else WW.window_transcripts(cfg, lo)
     except WW.Unmeasured as e:
@@ -272,10 +273,14 @@ def talk_needs(lo, hi, cfg=None, now_paths=None):
     if untimed:
         notes.append("%d typed messages carry no time and are not placed in the week" % len(untimed))
     sent = [m for m in msgs if machine.match((m["text"] or "").strip())]
-    sent_ids = set(id(m) for m in sent)
+    runs = [m for m in msgs if said.from_launched_run(m["text"])]
+    sent_ids = set(id(m) for m in sent + runs)
     if sent:
         notes.append("%d messages are machine text (a wake prompt, a /command), not his typing, and are left out"
                      % len(sent))
+    if runs:
+        notes.append("%d messages came from a launched run (a detached, role or HanSolo run), not his typing, and are "
+                     "left out" % len(runs))
     needs = [{"id": "talk:%s:%d" % (m["window"], int(m["ts"])), "ts": m["ts"], "when": pac(m["ts"]),
               "window": m["window"], "text": m["text"]}
              for m in msgs if m["ts"] is not None and lo <= m["ts"] < hi and id(m) not in sent_ids]

@@ -1,4 +1,4 @@
-# BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.6.0
+# BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.7.0
 
 Code: `src/RimMandrake/rimflow/model.py` (`guard_owed`, `ring_unclear`, `_take_back_true_rings`, `as_true_reading`, the
 `ringClass` field of `close`, `SWEEP_RING`, and the `ring_clear`, `ring_clear_note`, `ring_kept`, `ring_other`,
@@ -6,7 +6,7 @@ Code: `src/RimMandrake/rimflow/model.py` (`guard_owed`, `ring_unclear`, `_take_b
 `src/RimMandrake/rimflow/cli.py` (`close --ring-class`, `_true_reading_gate`, `live --by`), the live sweep's tag on
 its readings (`src/RimMandrake/Utils/deadman_check.py`, `live_filer`), and the ticket lane's close of an alarm item:
 `src/RimMandrake/rimflow/list_dispatch.py` (`alarm_facts`, `ALARM_REFUSAL`, `ALARM_CLEAR_TELL_S`, `ALARM_ONCE_LINE`,
-`_alarm_clear_close`, the `alarm_clear` row of `listed`, the `alarm_clear_wait` branch of `_decide` and the ring class
+`_alarm_clear_close`, `mod_alarm_closes`, the `alarm_clear` row of `listed`, the `alarm_clear_wait` branch of `_decide` and the ring class
 and clear-reading evidence in `execute`) and `src/RimMandrake/rimflow/list_effect.py` (`close_item`'s `ring_class`
 and `live`).
 Item: `RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX`, written 2026-11-29. The close gate counted every ring of an
@@ -39,6 +39,10 @@ reading, and the live sweep names itself on its readings (`live --by sweep`), so
 Version 0.6.0, written 2026-12-21: `OPS_MATURATION_MOD_PAUSED_FYEB_TQUY` was settled by its reading, so no guard gate
 refused a plain close, and its outcome check (a selftest of the alarm's line) held while the alarm rang. `list_effect`
 and `list_dispatch` closed it 22 times in 4 h, and ops_watch rang it again each time. Both now wait for the clear reading.
+Version 0.7.0, item `RIMMANDRAKE_CLOSE_CLEARED_ALARM_ITEM_THAT_READS_WALK_WAIT`, written 2026-12-27:
+`SELFTEST_FIX_FLOWWORKS_PIT_DRAW_CENSUS_KFMH` (home Ignition, at his_walk) read clear at 12:28Z and stayed open. The plain
+close of `list_effect` was refused for the guard on each beat, and `list_dispatch`, which sends the true-reading close,
+read the item `walk_wait` first. Past that row the stop on `mod:Ignition` (every new start) would have held it too.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_true_reading_ring.py`. The fold half folds
 events into a `model.World`; the cli half writes a temp ledger through the real cli.
 This page covers only the ring class; the rest of `model.py` and `cli.py` has its own pages.
@@ -112,6 +116,12 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   `ALARM_ONCE_LINE` when the item holds none. A live run or a live claim on it owns its close; a run that cannot be seen
   holds it too. A true-reading close of the same ring that `rimflow close` refused is not sent again: the row reads
   `stopped` and tells the Conductor once. An alarm item whose ring has no clear reading gets no close.
+- **cleared-alarm-closes-past-a-walk-wait.** An open alarm item homed on a mod whose alarm read clear since its newest
+  ring, and that has no outcome check or whose check holds, is closed by the lane `--ring-class true-reading`, past the
+  mod's walk (`walk_wait`), the mod's own pipeline (`mod_work`) and a stop on the mod (a stop holds new starts, and the
+  close starts nothing). The lane's own switches still hold it (its family, the item, the pause). The lane launches no
+  run on it: a refused true-reading close reads `stopped` and tells the Conductor once. With no clear reading, or a check
+  that fails or could not be read, the item stays the mod's.
 - **a-sweep-ring-clears-on-the-sweeps-kept.** The live sweep writes `--by sweep` on each reading. When every ring of an
   outage came from the live sweep, the sweep's `kept` since the newest ring is the clear reading the lane reads
   (`alarm_facts`), and the lane's close carries it as evidence. A ring from another writer in the same outage, not yet
