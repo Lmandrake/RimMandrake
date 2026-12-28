@@ -34,6 +34,17 @@ The jobs, in this order:
    evidence. He decides each one. Look at the open ledger items whose name starts `RIMMANDRAKE_PROPOSE_` and at the
    lessons whose home is a user-level tool or skill.
 
+6. The dumb thing scan, on Archmagi and Guardian. Start from what ran, never from the code: a program that did not run in the last 7 days is not read.
+   - Cost: sum `CPU_USAGE_NSEC`, `IO_METRIC_READ_BYTES` and `IO_METRIC_WRITE_BYTES` for each unit from `journalctl --user --since "7 days ago" -o json`. Read the code of the ten
+     most expensive units only. Look for work done again when nothing changed, and for whole copies where a difference will do.
+   - Time lost: detached runs and HanSolo runs (`~/hansolo/runs/*/metrics/`, `D:\ClaudeWork\rimmandrake\dispatcher\detached\`), the Conductor log and the lessons of the week. Look for a step that took
+     far longer than its own usual time, a run that hung, and a thing restarted for the same cause.
+   - A fault counts only when it happened twice or more in the week. One event is written nowhere.
+   - A fault with an obvious fix: fix it in this pass, test first, and measure the cost before and after. Make it cheaper by doing less. Build no new service, timer, page or store.
+   - A fault that needs a choice: at most five, in the report section `## Dumb things`, each in two lines: what it cost this week, and the choice. The Conductor brings them to the user.
+   - Two scans in a row that save less than they cost: say so in the report, and the Conductor deletes this job.
+   Enforcement: none, what is dumb is a judgement; the measured cost before and after is the proof of each fix.
+
 The weekly Crystallize pass improves the agents and carries the skill proposals. Crystallize is the consolidation
 pass (the `crystallize` skill of MandrakeWorkflows). For this project it has two jobs:
 - Crystallize improves the agents and the skills. The weekly pass does this work; the daily improvement pass was
