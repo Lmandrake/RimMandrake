@@ -288,6 +288,8 @@ PROGRAM_VERBS = {
 # a start call, in a file not named here, is a fault of the census.
 # "<file>" names a whole file; "<file>::<function>" names one function of a starter's file.
 NOT_STARTERS = {
+    "rimflow/upkeep.py": "it starts the drain of the hand launches that the Conductor already gave (each one runs through "
+                         "`detached_helper.py launch` again, with that launch's checks) and ticket_close.py, which starts no run",
     "Utils/door_cgroup.py::_scope_argv": "it wraps one publish door check in a transient memory scope for its caller "
                                           "(./publish, the tip verifier): a bound on a check already started, no new job",
     "Utils/clone_mem_probe.py": "a probe that a person runs: it starts a transient unit only to measure a clone's memory",

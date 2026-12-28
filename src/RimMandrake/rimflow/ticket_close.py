@@ -120,7 +120,7 @@ def one_pass(apply, world, run_checks, holders, close, tell, now, d):
         if not apply:
             row["decision"] = "would_close"
             continue
-        rc, said = close(iid, ("outcome check holds: %s | output: %s" % (eff, " ".join(str(out).split())[:400] or "(none)"))
+        rc, said = close(iid, ("outcome check holds: %s | output: %s" % (eff, " ".join(str(out).split())[:400] or "(none)"))  # cut-ok: the head of the output; the check prints it whole
                          if eff else "its alarm read clear: %s" % why, "ticket_close: %s" % why, True, **extra)
         if rc in (0, 4):        # 4: written, and its landing waits (list_effect.WRITTEN_NOT_LANDED)
             row["decision"] = "closed"
@@ -155,7 +155,7 @@ def lines(rd):
     n = {}
     for r in rd["tickets"].values():
         n[r["decision"]] = n.get(r["decision"], 0) + 1
-    return ["%-60s %-11s %s" % (i, r["decision"], " ".join(("%s %s" % (r["why"], r.get("out") or "")).split())[:160])  # cut-ok
+    return ["%-60s %-11s %s" % (i, r["decision"], " ".join(("%s %s" % (r["why"], r.get("out") or "")).split())[:160])  # cut-ok: a status line
             for i, r in sorted(rd["tickets"].items())] + ["%d tickets: %s" % (len(rd["tickets"]), ", ".join(
                 "%s %d" % kv for kv in sorted(n.items())) or "none has a check or a clear alarm")]
 

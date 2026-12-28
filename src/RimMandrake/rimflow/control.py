@@ -4193,6 +4193,8 @@ NOT_PIPELINE = {
     "rimflow/control.py": "the primitive itself, its escalation timer and its killed-run bookkeeping unit",
 }
 BOOKKEEPING = {
+    "rimflow/upkeep.py:start_unit": "starts hand_queue.py's drain (each launch in it goes through the launch point) and "
+                                    "ticket_close.py (starts no model)",
     "rimflow/detached_helper.py:return_argv": "a finished run's clone-return step (starts no model)",
     "rimflow/role_launch.py:stoppost_handoff": "a finished run's wrap-up step, an ExecStopPost (starts no model)",
     "rimflow/role_clones.py:make_in_background": "makes a missing role clone (`role_clones.py ensure`, a scratch "
