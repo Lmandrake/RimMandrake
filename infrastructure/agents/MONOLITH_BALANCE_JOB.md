@@ -4,6 +4,17 @@ The user, Dec 28 2026, 2:50 PM PST: "ALL that work on weapon normalization, armo
 
 **Who does it.** One Fable mind designs the whole. Helpers of other models only read, compute, simulate and draw. If no account on Monolith gives Fable, write that in `MONOLITH_REPORT.md` and stop: another model does not take its place.
 
+## What he added at 2:51 and 2:52 PM PST
+"The question: do we know enough about all of our beastie to do a  good first pass at a full game normalization for all these things together? As we add more beasts, it becomes easier once we have just ONE stable version to extend."
+
+"The normalization pass should be willing to do some deep lore research too, in terms of canon: we can't possibly match all that's been said, because it often contradicts. But if a heavy blaster rifle is commonly thought to be able to blast through a door (just an example) we better make sure it CAN. And there's overall expectations as well. Blasters ren't bullet guns. They should be much more dangerous. That means battle is fierce, swift, and armor is hugely important. Things like that."
+
+So:
+- **This is version 1.0 of the law, made to be extended.** Hand over a program beside the tables: it takes a new beast, gun, armour or turret (size, material of the hide, how it kills, people) and prints its row and its place in the graphs, and it says when the new thing breaks a pattern. A later addition never needs this pass again.
+- **Every beast is in it.** Give each a hide of a named material, on purpose: "bare" is an answer that somebody chose, not a gap. Read its description and picture for that. Mark a row as a guess when the concept does not say.
+- **Canon as expectation.** First write `WHAT_PEOPLE_EXPECT.md`: what a person who knows the films, shows and games expects of each weapon, armour, beast and droid, with the source page of each line, and how sure it is (seen on screen, common belief, one book). Where sources contradict, take the common belief and say so. Then make each expectation a check that passes or fails against the numbers. Examples: a heavy blaster rifle goes through an ordinary door; a trooper's plate and a Mandalorian's beskar are far apart; a bowcaster throws a man back. Doors, walls and cover are in the pass, because guns meet them.
+- **Blasters are much more dangerous than bullets.** Battle is fierce and swift, and armour matters hugely. Measure it: how long a fight between two equal bands lasts, how many bolts a bare person, a trooper and a plated one take, and how much sooner the side without armour loses. A death must be one that the player could have prevented, by cover, armour or choice of the fight.
+
 ## Start here, in this order
 1. `concepts/Arms/ANSWERS.md` in HanSolo: his seven answers of Dec 27. They win over every other page.
 2. `design/truestore/technology_and_arms.md` (Weapons, Explosions) and `design/truestore/factions.md` (who holds which gun and turret).
