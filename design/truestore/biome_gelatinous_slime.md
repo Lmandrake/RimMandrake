@@ -6,6 +6,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The user's line for it: "Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are." [DESIGN:41-42]
 - It descends, mutated, from the Assailant: a bioweapon sent against the Rakata, which destroyed them and stopped the building of the great machine and its mind Archon, now the Rust Cathedral. It is no weapon of the Rakata, and no jars of the original are left here, "or the world would be doomed right now" (2026-12-26). [HISWORDS:3966]
+- It is a "living, flowing genetic database", which "is more accurate than archive anyway" (2026-09-07). [FREEZE:212-213]
 - The signature is the contact film: the ship lands on the body, and flesh that touches it converts in about a week. [DESIGN:463-464]
 - PROPOSED (the design): the film goes from a sheen, to a green tint that makes a person slow and clumsy, to a heavy and painless calm, to dissolution; the belongings remain. An early film goes by itself off the slime and a late one does not. It shows as film, tint and drip only: never eyes, buds or new limbs, which are the Contagion's. [DESIGN:119-124]
 - PROPOSED (the design): a roof does not stop the contact; a built floor does, and the ship's deck is one. [DESIGN:117-118] The slime does nothing to a ship by itself. [DESIGN:289-293]
@@ -89,3 +90,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | GENES | `old-designs:design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md` |
 | QDEEP | `/home/mandrake/hansolo/concepts/GelatinousSlime/QUESTIONS_DEEP.md` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |

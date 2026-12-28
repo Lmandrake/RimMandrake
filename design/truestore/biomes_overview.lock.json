@@ -32,7 +32,7 @@
    }
   },
   {
-   "statement": "A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:50]",
+   "statement": "A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:51]",
    "sources": {
     "BIOMES:32": {
      "file": "design/RimMandrake/biome_rulings.md",
@@ -40,7 +40,7 @@
       "- **A sea IS its floor:** give each sea one row in a table of biomes with the sea floor's minerals in that row. `RM_SeabedFloor_*` defs are internal plumbing, not biomes."
      ]
     },
-    "BIOMES:50": {
+    "BIOMES:51": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- All four seas carry `fishTypes` and a real floor roster; count them on the shipping `RM_` defs, not the `RUT_` twins."
@@ -111,9 +111,9 @@
    }
   },
   {
-   "statement": "Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:134]",
+   "statement": "Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:135]",
    "sources": {
-    "BIOMES:134": {
+    "BIOMES:135": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- See every design through the Jawa ship on the run (overriding priority)."
@@ -122,9 +122,9 @@
    }
   },
   {
-   "statement": "Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: \"we no longer care about version\" (2026-12-21). [BIOMES:135] [HISWORDS:3332]",
+   "statement": "Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: \"we no longer care about version\" (2026-12-21). [BIOMES:136] [HISWORDS:3332]",
    "sources": {
-    "BIOMES:135": {
+    "BIOMES:136": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
@@ -139,9 +139,9 @@
    }
   },
   {
-   "statement": "Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:110]",
+   "statement": "Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:111]",
    "sources": {
-    "BIOMES:110": {
+    "BIOMES:111": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Give each biome its own hand-built map-maker rather than a shared landform kit with per-biome weights."
@@ -183,9 +183,9 @@
    }
   },
   {
-   "statement": "Each biome names its own natural stones. [BIOMES:117]",
+   "statement": "Each biome names its own natural stones. [BIOMES:118]",
    "sources": {
-    "BIOMES:117": {
+    "BIOMES:118": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Each biome's design names its natural stones via `forceRockTypes`, or `extraRockTypes` for a rock setting `building.biomeSpecific` (`design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). Every new rock def of ours sets `building.biomeSpecific` or is listed in `forceRockTypes` so it does not leak into random planet draws."
@@ -238,6 +238,69 @@
    }
   },
   {
+   "statement": "The biomes never lie as rings around the point under the sun: no bullseye world. The distance from that point sets the energy that a place has, its temperature (a thing of its own, 2026-09-05) sets which life is possible, and a local thing (water, a vent, height, an impact, a wreck field) sets what the place is. [GRAMMAR:35-46] [HISWORDS:200]",
+   "sources": {
+    "GRAMMAR:35-46": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md",
+     "text": [
+      "2. 🔴 **Concentric biome rings about the substellar point are FORBIDDEN.** A",
+      "   bullseye planet is explicitly ruled out.",
+      "",
+      "Those two are in tension: the physics wants rings, the aesthetics forbid them. That",
+      "tension IS the design engine:",
+      "",
+      "> **θ sets the ENERGY BUDGET. TEMPERATURE sets what METABOLISM is possible.",
+      "> A local ANOMALY sets the IDENTITY.**",
+      "> Rings never form because the anomalies are scattered.",
+      "",
+      "**Three axes, not two (owner, 2026-09-05):** temperature is *similar to θ but",
+      "independent of it* — altitude, wind, water and venting all decouple the two. It is"
+     ]
+    },
+    "HISWORDS:200": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/WORLDMAP_DESERT_BAND_REPAIR_1.md:93.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"please don't just revert it to a bullseye world. Maintain longitude-based differences as much as possible.\", \"subjects\": [\"the_world\"], \"about\": \"no bullseye world; keep the differences by longitude\", \"context\": \"He was speaking of the repair of the desert bands on the world map.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "RULED (2026-09-05): where life is lush. On the day side only along rivers and coasts, a thin green line and never a region. The twilight belt is solitary, not lush. The night side is dense in its own way, with very alien life and not with green plants. [GRAMMAR:107-116]",
+   "sources": {
+    "GRAMMAR:107-116": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md",
+     "text": [
+      "- 🔴 **THE LUSH RULE, three-part** (owner, 2026-09-05 — corrected; an earlier",
+      "  \"lush = water-high biomes\" phrasing was WRONG and is struck):",
+      "  1. **Dayside: lush exists ONLY along rivers and coasts.** It is a THIN LINE on",
+      "     the map, never a region — a green edge against the vast empty dune. Away from",
+      "     water there is nothing.",
+      "  2. **The terminator is NOT lush. It is SOLITARY.** Its character is sparse,",
+      "     lonely and singular; never write it as an abundant green belt.",
+      "  3. **The nightside has a DIFFERENT definition of lush** — dense, but built of",
+      "     very alien life forms rather than green plants. A future nightside-lush biome",
+      "     is the owner's stated intent."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "RULED (2026-09-18): the dry lands of the day side are one ladder. The Stillsand is absence: it is far from all water. The Long Shade lives by shade: its hills cast shadows and the sun is high enough for them to matter. The Leaning Scrub is where the shade economy ends: the land is flat and the sun is so low that nothing must hide from it. [GRAMMAR:186-190]",
+   "sources": {
+    "GRAMMAR:186-190": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md",
+     "text": [
+      "**Deep desert** = absence (distance from water). **Desert** = the shade economy, because the",
+      "terrain is hilly enough to cast shadows and the sun is high enough to make them matter.",
+      "**Arid shrubland** = where the shade economy *ends* — the terrain flattens again and the sun",
+      "drops to 16% of overhead, so nothing has to hide any more. **RULED 2026-09-18** (owner card,",
+      "worldmap docs pass: \"Ratify the hinge\") — this IS the dryland-ladder hinge; the sheets were"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Natives of a biome drink the water of their own land: \"natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period\" (2026-11-01). [HISWORDS:2328]",
    "sources": {
     "HISWORDS:2328": {
@@ -249,9 +312,23 @@
    }
   },
   {
-   "statement": "Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:63]",
+   "statement": "The truce at a water between hunter and hunted holds where the animals can see each other come and can keep their distance. In closed water (a slot canyon, a walled crack, a roofed pool) there is no truce (2026-09-07). [FREEZE:158-161]",
    "sources": {
-    "WARWORDS:63": {
+    "FREEZE:158-161": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "**Ruled:** the truce's mechanism is **distance you can see coming**. It holds on",
+      "open water where animals can watch each other and keep their spacing. In",
+      "enclosed water — slot canyons, walled cracks, roofed pools — there is no",
+      "distance to keep, so the truce **cannot** hold."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:67]",
+   "sources": {
+    "WARWORDS:67": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "- Sunlight on the remnants: \"Kills in about a minute\", also for one that climbs out of an ancient danger elsewhere on the day side."
@@ -260,9 +337,9 @@
    }
   },
   {
-   "statement": "No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]",
+   "statement": "No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:85-86]",
    "sources": {
-    "BIOMES:84-85": {
+    "BIOMES:85-86": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Block Royalty's random anima-tree generation on every biome.",
@@ -272,9 +349,9 @@
    }
   },
   {
-   "statement": "No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]",
+   "statement": "No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:79]",
    "sources": {
-    "BIOMES:78": {
+    "BIOMES:79": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Build no per-biome ritual, ritual special or unique biome tech in any biome version. They wait for a full design pass over all biomes, and they may not be used at all."
@@ -283,9 +360,9 @@
    }
   },
   {
-   "statement": "A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]",
+   "statement": "A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:145]",
    "sources": {
-    "BIOMES:144": {
+    "BIOMES:145": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
@@ -294,9 +371,9 @@
    }
   },
   {
-   "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:158-160]",
+   "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]",
    "sources": {
-    "RULINGS:158-160": {
+    "RULINGS:160-162": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\"",
@@ -307,9 +384,9 @@
    }
   },
   {
-   "statement": "**The Warscar: an army that died violently.** The classic pollution of the game: toxins, poisonous byproducts, deliberate poison and spent fuel, with a touch of bioweapons mostly neutered by the poisons. [RULINGS:158]",
+   "statement": "**The Warscar: an army that died violently.** The classic pollution of the game: toxins, poisonous byproducts, deliberate poison and spent fuel, with a touch of bioweapons mostly neutered by the poisons. [RULINGS:160]",
    "sources": {
-    "RULINGS:158": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
@@ -318,9 +395,9 @@
    }
   },
   {
-   "statement": "**The Rust Cathedral: the effluent of a working megastructure of nanotech.** Very different, and much less toxic. [RULINGS:158]",
+   "statement": "**The Rust Cathedral: the effluent of a working megastructure of nanotech.** Very different, and much less toxic. [RULINGS:160]",
    "sources": {
-    "RULINGS:158": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
@@ -329,9 +406,9 @@
    }
   },
   {
-   "statement": "**The Cauldron: a natural boiling pot.** Lighter and traditional metals, acid and exotic organic molecules, driven by steep heat gradients, lightning and gas from unknown processes deep below. [RULINGS:158]",
+   "statement": "**The Cauldron: a natural boiling pot.** Lighter and traditional metals, acid and exotic organic molecules, driven by steep heat gradients, lightning and gas from unknown processes deep below. [RULINGS:160]",
    "sources": {
-    "RULINGS:158": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""

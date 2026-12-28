@@ -730,6 +730,28 @@
    }
   },
   {
+   "statement": "A language model may enrich what the gods, the people and the rumours say, and may judge whether the world reacts, but each text also has a written form: \"The game must still be playable and fun without the LLM, just not as rich, nuanced, or reactive.\" A load of a save may open with a short recap in the voice of the Narrator. (2026-09-02) [HISWORDS:597] [LLMDESIGN:42-47]",
+   "sources": {
+    "HISWORDS:597": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:44.0\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like it for now. Can start prescripted but if the LLM is available, it gets enriched. That's the general metric I'm thinking about: baseline prescripted stuff with LLM enrichment when available.\", \"subjects\": [\"voice_of_the_texts\", \"factions\"], \"about\": \"town talk is written first, enriched by a language model\", \"context\": \"His note on talk in towns.\"}"
+     ]
+    },
+    "LLMDESIGN:42-47": {
+     "file": "old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md",
+     "text": [
+      "| inhabited-rumor-dialogue | v1 | I like it for now. Can start prescripted but if the LLM is available, it gets enriched. That's the general metric I'm thinking about: baseline prescripted stuff with LLM enrichment when available. |",
+      "| rumor-prompt-injection-guard | v1 | Note sure what this means? |",
+      "| previously-on-recap | v1 | That is awesome! Loads are infrequent and that's a very kind thing to do for the player. Can be in the narrator's voice again. |",
+      "| salvage-with-history | v2→**v1** | This is a very neat idea, but it begs the question: Why is the game telling me about this one item so much? Whatever it says needs to be poignant and self-clarifying. Perhaps it is the item's \"story\" that is told in its appearance and where it was found, and thus it becomes a \"keepsake\" that is special to the one who found it (cue wistful soundtrack). |",
+      "| adaptive-quest-consequences | v2→**v1** | I really like this. Essentially narrative context post-facto after major events, successes, failures, etc. I do intend to give the LLM the ability to arbitrate whether the game reacts as opposed to merely talking. Is it appropriate to modify goodwill now? Would it be poignant and appropriate to have a weather effect right now? Things like that. |",
+      "| silent-fallback-law | v1 | Yes, always. The game must still be playable and fun without the LLM, just not as rich, nuanced, or reactive. |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "People of every craft make offers: \"experts make offers. Crafters offer to craft you things that would be better than what people have.\" An offer comes from skill, materials and need, not from orders; an expert can be wrong but never lies. (2026-12-24 and 2026-12-25) [HISWORDS:3787]",
    "sources": {
     "HISWORDS:3787": {

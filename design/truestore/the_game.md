@@ -71,6 +71,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - In the first week the clan eats what it looted from the yard before the launch, what it hunts or trades where it lands, and local fruit that it scavenges. It does not sow. [CARDA:3]
 - No design is put off to a "version 2": "There is no "version 2" necessarily... Go as far as you can now." [SHIPSTORYANSWERS:6]
+- A language model may enrich what the gods, the people and the rumours say, and may judge whether the world reacts, but each text also has a written form: "The game must still be playable and fun without the LLM, just not as rich, nuanced, or reactive." A load of a save may open with a short recap in the voice of the Narrator. (2026-09-02) [HISWORDS:597] [LLMDESIGN:42-47]
 - People of every craft make offers: "experts make offers. Crafters offer to craft you things that would be better than what people have." An offer comes from skill, materials and need, not from orders; an expert can be wrong but never lies. (2026-12-24 and 2026-12-25) [HISWORDS:3787]
 
 ## Keys
@@ -92,3 +93,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | LADDER | `old-designs:design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` |
 | VISIB | `old-designs:design/Jawa/worldbuilding/colony_visibility_stat.md` |
 | ATLAS | `old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md` |
+| LLMDESIGN | `old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md` |

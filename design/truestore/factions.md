@@ -82,6 +82,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A crew that picks scorchfruit during one of their events is warned, then driven off; that is a defence of the fruit, not a raid. An open attack on them brings raids in return. [FWORDS:130-132]
 - When they come, they line up and start a wall of fire toward the camp, hostile or not. A crew that puts the fire out becomes their enemy; a crew that shares the harvest and lets it burn is tolerated. [FWORDS:139-141]
 - Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]
+- Their faith demands that they swear off the old ways of high technology and of water mastery (2026-09-07). [FREEZE:329-331]
 - Only Star Wars peoples are among them. [FWORDS:133-134]
 - Their weapons are almost entirely gaffi sticks and cycler rifles, with a few scavenged blasters and ion weapons, which are rare. [PWORDS:16]
 - They can give the ship a Great Thing, the Great Shade. "Tuskens will also come to trade with "one so mighty" but the quest to obtain it is difficult indeed." (Card of 2026-12-26) [SHIPANSWERS:37]
@@ -167,6 +168,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - PROPOSED: the Junkers are the lowest step into the service of the Hutts. The strongest are bought out of the warrens and get better armour, better food and a name, so a Junker who lived through a fight with the clan can come back in the colours of the Cartel. [BIGROSTER:2288-2301]
 - They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]
 - They do not know that the Rust Cathedral is alive. [FWORDS:228-229]
+- They are hostile on sight and can be bribed. They are no permanent enemy (his ruling of 2026-08-13). [BIGROSTER:2323-2324]
 
 ## Who owns which guns
 
@@ -250,9 +252,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | TUSKEN | `design/RimStarWars/canon_references/tusken_raider/description.md` |
 | FVISION | `/home/mandrake/hansolo/concepts/Factions/VISION.md` |
 | PWORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
-| TECH | `design/Jawa/worldbuilding/faction_tech_alignment.md` |
-| UNWANTED | `design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` |
-| ROSTER | `design/Jawa/worldbuilding/faction_world_spec.md` |
+| TECH | `old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md` |
+| UNWANTED | `old-designs:design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` |
+| ROSTER | `old-designs:design/Jawa/worldbuilding/faction_world_spec.md` |
 | LADDER | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |
@@ -270,3 +272,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | TEMPLES | `old-designs:design/RimMandrake/temple_ruins_several_faiths_2026-11-01.md` |
 | EMPIREGAP | `old-designs:design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md` |
 | RACES | `design/Jawa/worldbuilding/review/race_faction_assignment.prefill.json` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |

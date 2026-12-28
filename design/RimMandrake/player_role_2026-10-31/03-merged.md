@@ -1,6 +1,6 @@
 # Player role: merged design
 
-Merge step of a Deep-Design-3x2 run, 2026-10-31. Item `PLAYER_ROLE_DESIGN_EMPTY_CHAIR_AT_TABLE`. Complete run: pass 1 (`01-design.md`), GPT blind (`02a-gpt-blind.md`), GPT critique (`02-gpt.md`), re-measure (`02m-remeasure.md`). The optional second Opus pass was not run; the decision is cheap to reverse.
+Merge step of a Deep-Design-3x2 run, 2026-10-31. Item `PLAYER_ROLE_DESIGN_EMPTY_CHAIR_AT_TABLE`. It merges four passes, which git tag `old-designs` holds: pass 1, GPT blind, GPT critique, re-measure. The optional second Opus pass was not run; the decision is cheap to reverse.
 
 Mandrake asked: "Is this even feasible? How would an agent decide if something was confusing, dull, unreadable, or broken as felt? ... three competing deep designs".
 

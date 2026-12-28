@@ -99,9 +99,9 @@ name.
 `apparel: Apparel_Parka, Apparel_Tuque`
 `skills: Construction 15`
 childhood: fled a clan feud and will not say which clan.
-adult: best pipe-fitter on the tower. Works nights. Cold-blooded.
+adult: best pipe-fitter on the tower. Works the last shift. Cold-blooded.
 > Wrapped in three stolen thermal layers and shaking by the fourth hour, because he is
-> cold-blooded and they gave him the night gang as a joke six years ago. He is better than
+> cold-blooded and they gave him the last gang as a joke six years ago. He is better than
 > all of them. He has never asked to be moved.
 
 **Ossuk Rell** · Muun · m · 52
@@ -121,7 +121,7 @@ adult: keeps a perfect book on a tower beneath him, and runs the little oil shop
 childhood: dock brat. Learned manifests before letters.
 adult: the only loadmaster permitted to tell a Hutt factor he is wrong.
 > A gimpy walk from a crate that came down in '48 and a voice like a rasp on tin. She drinks
-> the night gang under the table twice a season and reminds them of it for the other
+> the last gang under the table twice a season and reminds them of it for the other
 > fifty-one weeks. Two promotions lost to her mouth and she'd lose a third tomorrow.
 
 **Gand** · Gand · m · 60ish
@@ -163,10 +163,10 @@ adult: gate scanner. Takes forty credits to look at a manifest for slightly less
 `traits: GreatMemory, Ascetic, NaturalMood(Pessimist)`
 `apparel: Apparel_ClothMask`
 childhood: born to a house that is owed a debt by another house.
-adult: sorter, day gang, wears a scent-damper and says it is for headaches.
-> It is not for headaches. She has known exactly who the night-shift fitter is since her
+adult: sorter, first-watch gang, wears a scent-damper and says it is for headaches.
+> It is not for headaches. She has known exactly who the last-shift fitter is since her
 > third week and has said nothing for two years. She eats alone, in sight of the gate road,
-> at the hour the night gang walk up.
+> at the hour the last gang walk up.
 
 ---
 

@@ -85,6 +85,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design): the slime constantly buds the Unfinished, each half-made in its own way. Most are a nuisance, some roll a monster, and they live for days and leave only a stain. [DESIGN:148-151]
 - PROPOSED (the old design): the Coalescence is the giant of the place: one organism that rises in stages in a long Bloom, takes in the Unfinished, and dies in any Burn. [REWRITE:155-157]
 - The flesh plants do not grow old: they rupture (his card of 2026-10-17: "Contagion rupture is their burst"), and a Bloody Mess or a zhool can come out. [DESIGN:157-159] [DESIGN:199-200]
+- A plant that ruptures there puts out red slimes, creatures of eyes, more little sprouts around it and a cloud of red gas. The cloud gives extra mutations to anyone who is not fully protected against vacuum (2026-09-21). [PLANTGROWTH:178-182]
 - PROPOSED (the design): the zhool is a veined bell of gas whose red haze turns ordinary plants into flesh plants. The blistered bulloo is a clean gas bag that blew in and caught what lives here. [DESIGN:154-156]
 - PROPOSED (the design), the dangers: the Bloodlurk waits still at the edge of the red water; the Danglemaw drops a jaw from the trees; the Gorekite is a hunting tent of skin whose shadow warns; the eyestinger strikes with an eye on its tail; the meltgut is a slug as large as a house, and its last meals show through its belly. [DESIGN:126-127] [DESIGN:173-174] [DESIGN:177-178] [DESIGN:189-193]
 - PROPOSED (the design), the strange ones: fleshsops walk out in a line and take the fire meant for the pool; loose skinflaps dry on the ship; the sloshbelly is a tick full of red water that others puncture to drink; the ogleknot is a knot of eyes on stilts. The Unblinking is one lidded eye in the wet sand. [DESIGN:179-180] [DESIGN:183-184] [DESIGN:187-188] [DESIGN:194-198]
@@ -120,3 +121,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/Contagion/DEEP_PASS.md` |
 | ECO | `/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md` |
 | VARIETY | `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md` |
+| PLANTGROWTH | `old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md` |

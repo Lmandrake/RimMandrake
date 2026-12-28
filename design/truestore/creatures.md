@@ -17,6 +17,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - Star Wars is known for huge beasts and alien plants and animals, and this game has them. [YWORDS:110-111]
 - A Star Wars name means that the creature is that creature. A name of our own may change. [YWORDS:119-120]
+- A beast of our own has a coined name in the sound of Star Wars, never the name of a real Star Wars creature. The names differ in length, some of one syllable and some of three, because "Too many two syllable names sound all the same." Every slime has one long single name, "like ahhhz or zoh". Only the beasts of the Contagion stand apart: their names are bizarre descriptions of one or two words. [HISWORDS:1050] [HISWORDS:1173] [HISWORDS:1158] [HISWORDS:1317]
 - Creatures are strange, not animals of Earth: a hideous thing is hideous and nothing like a rat of Earth, and a creature that should be itself is not a frog. [OWNER:10620] [YWORDS:85-86]
 - A hybrid is a hybrid of our own creatures from other biomes, never of Earth's animals. [OWNER:198]
 - Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:123]
@@ -75,6 +76,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: at night it carries an egg to a sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: "Works for the hive".) [HISWORDS:3641]
 - The dianoga is not farmed; it is imprisoned. [CWORDS:68]
 - The rancor, the acklay and the roggwart are fodder for the Hutt arenas. The blurrg is the moisture farmers' tame beast, the corellian hound is everyone's dog, and the behemoth is a huge pack animal of traders. [FWORDS:66-68]
+- The beasts that traders bring are Star Wars herd animals, and also beasts that fly or that bear the heat well (2026-09-10). [HISWORDS:785-786]
 - The working animals (the mod Utility Creatures) are powerful beasts, new species of ours; the first two are a digger and a feller of trees. Left alone they are mostly peaceful, but now and then they work whatever is near, wanted or not, so the player pens them with thought. Each nature also runs the other way: the feller leaves a sapling, the digger fills a pit. A trained one takes one command, one drag over an area, and does the rough job much faster than a colonist. A command that cannot be done is refused at once with the reason; an interrupted one is given up. (His cards of 2026-11-28 and 2026-12-05.) [HISWORDS:3163]
 - Some farm animals do the work of a machine. The onnik has a kiln in its belly and gives a ceramic that makes beautiful bricks and art. The drassik eats scrap and gives steel, plasteel or slag from three glands. (2026-09-02) [LIVESTOCK:29] [LIVESTOCK:35-36]
 - The moornak is an ominous shadow that follows unhappy people. It takes in their grief and calms a mental break, but the sight of it unsettles everyone, so nobody goes mad and nobody is ever happy. It is hard to be rid of: its death frees about thirty days of suffering, and nothing tells the player so beforehand. (2026-09-02) [LIVESTOCK:38] [HISWORDS:555]
@@ -113,7 +115,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | BESTIARYANSWERS | `/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md` |
 | WATCHERSANSWERS | `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` |
-| RECOG | `design/Jawa/worldbuilding/creature_recognizability_rule.md` |
+| RECOG | `old-designs:design/Jawa/worldbuilding/creature_recognizability_rule.md` |
 | STILLCAST | `old-designs:design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` |
 | BELOW | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md` |
 | KILL | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Kill.md` |

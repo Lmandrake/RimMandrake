@@ -156,14 +156,14 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | SHIPANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | RCWALK | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md` |
-| ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
+| ORIGIN | `old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
 | RAKATA | `design/RimStarWars/canon_references/rakata/description.md` |
 | WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
 | CARBON | `design/Jawa/carbonite_trophy_mod.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | SACRED | `design/concepts/SacredRepair/design.md` |
-| MASS | `design/Jawa/worldbuilding/creature_normalization_doctrine.md` |
-| BEASTS | `design/Jawa/worldbuilding/beast_normalization_spec.md` |
+| MASS | `old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md` |
+| BEASTS | `old-designs:design/Jawa/worldbuilding/beast_normalization_spec.md` |
 | PARADIGM | `design/RimMandrake/balance_paradigm.md` |
 | SIZES | `src/RimStarWars/StarWarsPatches/Patches/BodySizeIsReal.xml` |
 | BALANCE | `/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md` |

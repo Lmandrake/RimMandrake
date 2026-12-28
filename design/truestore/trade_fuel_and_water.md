@@ -6,7 +6,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:100-104]
 - Every biome has a fuel source, but in most it is the hideously slow rendering of biomass into chemfuel: for emergencies only. A few biomes have richer sources. Fuel can also be bought, and buying it is the reason the clan must trade all the time. [ZWORDS:46-49]
-- The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:139]
+- The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:140]
 - Helixien gas (green gas; Sumpgas in the campaign) is found and finite only: no plant to extract it can be built. [WORLD:121-123]
 - Its vents stand only at Junker and wreck sites in the Cauldron and in the Rot; see `geysers_and_vents.md`. [OWNER:11034]
 - An astrofuel explosion calls raids at once and raises Imperial heat greatly. [FWORDS:48]
@@ -35,6 +35,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A buyer refuses stolen goods if he recognises them. [ZWORDS:95]
 - An owner learns of a theft because people see: one of his who sees the thing in the clan's hands, on a shelf or for sale tells it at home. What nobody saw costs nothing, and no meter shows it. [ZWORDS:80-81]
 - A thief who is caught in a town is held, unless a fine is paid. [ZWORDS:57-58]
+- A stolen thing does not stay stolen for ever: the claim on it fades with time, and the more recognisable the thing, the slower. A steel bar is clean in days; a named astromech never is. Goods taken in battle carry the claim of their first owner and fade in the same way. (his sitting of 2026-08-31) [OWNERSHIP:20-25] [OWNERSHIP:37-39]
+- Peoples differ in how well they learn of a theft: the Hutts best, the Empire and the Deepwater well, the Tusken almost not at all. (his sitting of 2026-08-31) [OWNERSHIP:40-48]
+- Inside the clan each Jawa owns its own things. The clan together owns only what keeps it alive: the ship, its systems, the food and the water. Guests own what they carry, and strangers can pilfer from the clan as the clan does from them. (his sitting of 2026-08-31) [OWNERSHIP:31-36] [OWNERSHIP:49-52]
 
 ## Water as goods
 
@@ -59,12 +62,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A meal for a guest is a very big boon or a very big bane, and the menu helps the player see what would suit. A dinner for a Hutt is the great case: one guest, one table, one huge result. [CWORDS:41-43] [CWORDS:24-25]
 - Seizing a squealing creature from a bowl and eating it alive gives a big lift of mood and honours a Hutt above all. [CWORDS:61-62]
 - A feast for the nine gods earns knowledge, communion with the gods and calmer gods, and can open another layer of the ship's trust. Many dishes serve each god. [CWORDS:44-47]
+- The Feastboss is one famous cook with a title that is won by a triumph and lost by a disaster (2026-09-02). It asks for one person who tends the strange animals, cooks the courses and performs for the guests. It comes after the dinner for a Hutt. [HISWORDS:585] [CUISINEOLD:449-467]
+- A salvaged thing may carry a story, told by its look and by the place where it was found. Such a thing becomes a keepsake, "special to the one who found it". (2026-09-02) [LLMDESIGN:45]
 - Recipes are found, starting from plain things: anyone can roast a thing on a stick and eat it. [CWORDS:53-54] [CWORDS:85-86]
 - Food is kept by many means, not by canning: salt, tar, sand, cold, carbonite. Different foods need different means, some of which also give the best tastes, and that is a reason to visit the salt flats, the tar pits or the dunes. [CWORDS:56-60] [CWORDS:81] [CWORDS:89-90]
 - Cold Storage, the mod that keeps food, begins with stasis and seals, and "should also have the famous canon carbonite storage." The powered cooling units live in it, so it works without Cuisine. (2026-12-10) [HISWORDS:3192]
 - Some food-making works much better in the right biome or the right place on the planet, and only ticks along elsewhere. [CWORDS:48-50]
 - Ingredients are sought among all venomous creatures, all eggs, some hides, blood, fruits, leaves, sap and oils; and tar; and slime. [CWORDS:66-67]
-- Life of the hydrocarbon biomes can never be eaten: "it would be like drinking propane." [CWORDS:71-73] [BIOMES:103]
+- Life of the hydrocarbon biomes can never be eaten: "it would be like drinking propane." [CWORDS:71-73] [BIOMES:104]
 
 ## Keys
 
@@ -78,3 +83,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| OWNERSHIP | `old-designs:design/Jawa/ownership_settlement_spec.md` |
+| CUISINEOLD | `old-designs:design/Jawa/proposals/high_cuisine_deep_design.md` |
+| LLMDESIGN | `old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md` |

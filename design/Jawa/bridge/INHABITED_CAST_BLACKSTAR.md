@@ -7,7 +7,7 @@ them. It names one person, one price, one ending, and everyone not written into 
 away untouched. We do not pillage — pillage is confessing you could not find the one you
 came for."* Memes: `VME_Bushido` · `VME_Anonymity` · `Individualist` · `Guilty`._
 
-🔴 **`permanentEnemy` is KEPT — the player will only ever meet these people in a fight**, so
+🔴 **They are hostile when someone paid them and never otherwise.** The player mostly meets them in a fight, so
 every one of them is written to land in the two seconds before or during violence.
 ⚠️ **They are not jolly.** The comedy is structural — procurement applied to murder — and
 several are meant to frighten. Nobody here thinks any of it is funny.
@@ -21,7 +21,7 @@ exam-wounded, the Togorian is the female engineer rather than the wandering male
 the cross-cast discipline a fan-out normally cannot do for itself.
 ⭐ **Vidd Anselm is the owner's own example, delivered** — *fast, lean, impossibly stupid* —
 and made worse in exactly the right way: he cannot read, will not say so, draws the mark's
-face on his forearm each morning from memory, and it **drifts**.
+face on his forearm each time he wakes, from memory, and it **drifts**.
 ⭐ **The claims office is the best structural invention in the project so far.** Blackstar is
 the only faction on this world that **pays its victims**, and it is not mercy, it is a
 liability. That one idea turns a pirate reskin into a society.
@@ -73,7 +73,7 @@ adult: fourteen years of contract numbers. Ink cuffs, a rubber thimble, the flat
 `traits: Gourmand, Brawler, NaturalMood(Depressive)`
 `skills: Melee 17, Shooting 2`
 childhood: a cold world, a first kill at eleven, and a rule that says a hunter eats what he takes and nothing else.
-adult: takes only night contracts, and only *alive and by hand* — which doubles the fee and is not negotiable.
+adult: takes only contracts on a sleeping mark, and only *alive and by hand* — which doubles the fee and is not negotiable.
 > Two and a half metres of matted fur under a cooling shroud that fails twice a shift, fangs yellowed, permanently and visibly miserable in the heat of a world he will not leave. He is the most expensive hunter on the roster because his honour is a line item, and he eats the fee's worth of meat in a week, and he has never once been talked into a rifle.
 
 **Vidd Anselm** · human · m · 29
@@ -82,7 +82,7 @@ adult: takes only night contracts, and only *alive and by hand* — which double
 `skills: Shooting 6, Intellectual 0`
 childhood: docks, gangs, and a cheerfulness nobody has ever managed to dent.
 adult: three contracts signed. He has read none of them.
-> He is fast, he is lean, and he is impossibly stupid — the sort of stupid that gets other people killed while he is still smiling. He cannot read, will not say so, and instead draws the mark's face on his own forearm every morning from memory. It drifts. By the fourth day it is a different man, and he shoots the first thing that moves in the doorway, and twice that has been the client.
+> He is fast, he is lean, and he is impossibly stupid — the sort of stupid that gets other people killed while he is still smiling. He cannot read, will not say so, and instead draws the mark's face on his own forearm every time he wakes, from memory. It drifts. By the fourth day it is a different man, and he shoots the first thing that moves in the doorway, and twice that has been the client.
 
 **Teska Vaunt, Grand Sworn** · human · f · 44
 `traits: Ascetic, BodyMastery, Abrasive`
@@ -137,7 +137,7 @@ adult: **when the Company breaches a term, the client is owed a punishment. He t
 `skills: Shooting 20`
 childhood: a marksman father who counted her shots and charged her for the misses.
 adult: nineteen contracts. Nineteen rounds fired. One barrel, one bag, one blanket.
-> Thin, grey, eats standing, and she announces before every job — flatly, to the whole crew, so that nobody can claim afterwards that they did not know — that she will not fire on anyone who is not in the writ. Not for cover. Not for them. She has watched a boarding crew get cut apart across her sightline while the named man walked into her crosshair, and she took him, and she has never lost a night over it.
+> Thin, grey, eats standing, and she announces before every job — flatly, to the whole crew, so that nobody can claim afterwards that they did not know — that she will not fire on anyone who is not in the writ. Not for cover. Not for them. She has watched a boarding crew get cut apart across her sightline while the named man walked into her crosshair, and she took him, and she has never lost an hour's sleep over it.
 
 **Nekk Arda** · Falleen · m · 31
 `traits: DrugDesire(ChemicalFascination), TooSmart, Delicate`

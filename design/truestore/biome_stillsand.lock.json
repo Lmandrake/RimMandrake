@@ -480,6 +480,35 @@
    }
   },
   {
+   "statement": "The ikee, the walking eye that Yeku keeps, lives wild here, small as grit and rare: an omen, never a herd. It lives near the water of the Weeping Stones too, and never on the night side. [IKEE:113-124] [IKEEROSTER:604-605]",
+   "sources": {
+    "IKEE:113-124": {
+     "file": "old-designs:design/Jawa/worldbuilding/fauna_placement.md",
+     "text": [
+      "Placement follows the shipped `ComfyTemperatureRange` **0–60 °C**, which decides this for",
+      "us: the ikee belongs to the **hot, dry side** and 🔴 **must NOT be placed on the frozen",
+      "nightside** — its comfortable minimum is 0 °C.",
+      "",
+      "| where | commonality | why |",
+      "|---|---|---|",
+      "| `Wasteland` — the salt pans and deep waste | the main population | 7.8% of the planet, hot and empty. An eye that finds buried metal belongs where things are buried |",
+      "| `ExtremeDesert` — the dune sea | sparse | it survives there; little else does |",
+      "| `ZBiome_DesertOasis` | uncommon | where a scavenger would actually encounter one, near water and traffic |",
+      "",
+      "⛔ **Not** on the nightside, not in `Ocean`/`Lake`, and not in the wet biomes.",
+      "⚠️ Keep it genuinely uncommon. The ikee reads as an omen; a herd of them reads as vermin."
+     ]
+    },
+    "IKEEROSTER:604-605": {
+     "file": "design/Jawa/worldbuilding/biomes/rosters/dune_sea_deep_desert.json",
+     "text": [
+      "      \"def\": \"RM_Ikee\",",
+      "      \"law\": \"the ikee (port of AA_Eyeling); subsurface-plausible micro-fauna (prep §1.2). RULED 2026-09-27 (STILLSAND_DESIGN_SITTING_1 Q8): SHRUNK back to grain ~0.15 bodySize — the port had quietly tripled the roster's approved 0.13; ->RM_Ikee with the Q1 tier move\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "An egg here is a canteen: a hard shell full of water. The eggs of the drazzik look the same, and hatch when someone comes near. [FILLOUT:201] [DRAZZIK:299]",
    "sources": {
     "FILLOUT:201": {

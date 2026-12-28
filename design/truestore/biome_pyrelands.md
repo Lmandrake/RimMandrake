@@ -47,6 +47,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The theme of the place: the Rakatans changed living things, and that does not make the technology bad; it is what you do with it. [SHEET:78-82]
 - Some believe that it has burned for twenty-five thousand years, since ages before the war; in truth little is known. [SHEET:13-15]
 - The ash, churned by violent floods, becomes the tar. [SHEET:91-92]
+- That tar is not made in the Pyrelands: the high wind carries the ash out, and it is churned into tar where there is water, downstream and in the wetter uplands (2026-09-07). [FREEZE:547-550]
 - The Pyrelands and the Propane Lakes are opposite poles of one design: here the fire is the danger, there the fuel is. [SHEET:93-94]
 - Never true here: a permanent settlement in the path of the burn (only the moving camps of the Tribes stand there); a plant that fire cannot touch (the sealed pod of the scorch-fruit is the one exception); raw scorch-fruit that keeps. [SHEET:138-149]
 - The Tribes worship no sun; they worship the repayment. The sun poured its theft into the grass, and when the grass burns the debt is paid back to the land. The flame harvest is the collection. [SHEET:202-206]
@@ -66,3 +67,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CARDA | `/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md` |
 | FBARS | `/home/mandrake/hansolo/concepts/Factions/BARS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |

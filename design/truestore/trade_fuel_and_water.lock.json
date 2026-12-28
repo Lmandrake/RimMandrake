@@ -32,9 +32,9 @@
    }
   },
   {
-   "statement": "The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:139]",
+   "statement": "The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:140]",
    "sources": {
-    "BIOMES:139": {
+    "BIOMES:140": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
@@ -330,6 +330,74 @@
    }
   },
   {
+   "statement": "A stolen thing does not stay stolen for ever: the claim on it fades with time, and the more recognisable the thing, the slower. A steel bar is clean in days; a named astromech never is. Goods taken in battle carry the claim of their first owner and fade in the same way. (his sitting of 2026-08-31) [OWNERSHIP:20-25] [OWNERSHIP:37-39]",
+   "sources": {
+    "OWNERSHIP:20-25": {
+     "file": "old-designs:design/Jawa/ownership_settlement_spec.md",
+     "text": [
+      "2. **Claims are a decaying vector.** Every Thing's perceived ownership is a",
+      "   set of claims `(claimant, strength 0–1, basis, timestamp)`. Strength",
+      "   decays from the timestamp at a rate set by a per-Thing RECOGNIZABILITY",
+      "   score (uniqueness, serials, quality/art, market value, named things,",
+      "   droids). A steel bar's stolen-claim dies in days; a named astromech's",
+      "   never does."
+     ]
+    },
+    "OWNERSHIP:37-39": {
+     "file": "old-designs:design/Jawa/ownership_settlement_spec.md",
+     "text": [
+      "5. **Battle loot keeps its origin claim** at ~1.0, decaying by",
+      "   recognizability — fencing fresh Imperial rifles to Imperial-aligned buyers",
+      "   is a risk; old ones are just rifles."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Peoples differ in how well they learn of a theft: the Hutts best, the Empire and the Deepwater well, the Tusken almost not at all. (his sitting of 2026-08-31) [OWNERSHIP:40-48]",
+   "sources": {
+    "OWNERSHIP:40-48": {
+     "file": "old-designs:design/Jawa/ownership_settlement_spec.md",
+     "text": [
+      "6. **Perception is fully hidden.** No meter, no indicator, ever. Witnesses",
+      "   (pawns, fixed cameras as district props, an ambient per-faction",
+      "   surveillance chance — flying patrols, orbital eyes) hold knowledge as",
+      "   PEOPLE first; it propagates upward (gossip → district boss → faction",
+      "   record) at the faction's security-profile rate. Hutts excellent, Empire",
+      "   and Deepwater high, Tuskens ~nil. Consequences read the FACTION RECORD,",
+      "   never the event: prices cool, guards shadow, a fence recognizes a serial,",
+      "   a bounty, a recovery invoice, a raid. A crime nobody filed costs nothing.",
+      "   The player learns only by reading the world — dread is the mechanic."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Inside the clan each Jawa owns its own things. The clan together owns only what keeps it alive: the ship, its systems, the food and the water. Guests own what they carry, and strangers can pilfer from the clan as the clan does from them. (his sitting of 2026-08-31) [OWNERSHIP:31-36] [OWNERSHIP:49-52]",
+   "sources": {
+    "OWNERSHIP:31-36": {
+     "file": "old-designs:design/Jawa/ownership_settlement_spec.md",
+     "text": [
+      "4. **Resolution follows narrative proximity** (owner's insight): the claimant",
+      "   of record is the most-resolved party the story has rendered — a faction",
+      "   blob at distance, a named cast pawn in their shop, an individual Jawa at",
+      "   home. **The player colony is NOT a faction: each colonist is their own",
+      "   claimant.** The Clan claimant holds only the survival spine — the Utinni,",
+      "   its systems, food and water. Everything else is someone's."
+     ]
+    },
+    "OWNERSHIP:49-52": {
+     "file": "old-designs:design/Jawa/ownership_settlement_spec.md",
+     "text": [
+      "7. **Scope is fully symmetric.** Settlements, territory-tagged wild maps, AND",
+      "   the colony: guests perceive-own their kit, NPCs can pilfer the player,",
+      "   \"using my stuff\" fires the same TakingEvent → witnessed by the owner →",
+      "   social fight per Jawa heat tuning."
+     ]
+    }
+   }
+  },
+  {
    "statement": "In the fiction water is the master resource. Thirst is real, and the ship carries stored water and makes none. [WORLD:100-102]",
    "sources": {
     "WORLD:100-102": {
@@ -560,6 +628,52 @@
    }
   },
   {
+   "statement": "The Feastboss is one famous cook with a title that is won by a triumph and lost by a disaster (2026-09-02). It asks for one person who tends the strange animals, cooks the courses and performs for the guests. It comes after the dinner for a Hutt. [HISWORDS:585] [CUISINEOLD:449-467]",
+   "sources": {
+    "HISWORDS:585": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Cuisine/WORDS:51.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The Feastboss. Cool role. Explore with me how we might do this. There is a feasting ideologion concept currently in play, but I don't remember being particularly impressed by it. But studying it might be useful.\", \"subjects\": [\"trade_fuel_and_water\", \"jawa_clan\"], \"about\": \"the Feastboss is a cool role to explore\", \"context\": \"He was answering the idea of the cook as a performer.\"}"
+     ]
+    },
+    "CUISINEOLD:449-467": {
+     "file": "old-designs:design/Jawa/proposals/high_cuisine_deep_design.md",
+     "text": [
+      "**What it is.** A permanent, titled ideoligion role — one Feastboss at a time,",
+      "like the Moral Guide — but the title is **earned by cooking, never appointed**.",
+      "✅ **RULED: won by a triumph, lost by a disaster.** A pawn who lands a",
+      "genuinely ambitious feast claims the title; a public catastrophic failure (or",
+      "death) loses it. The title tracks live reputation, not a menu assignment — the",
+      "clan has a named impresario it rallies around, and watches fall.",
+      "",
+      "**The three-in-one binding — the counterweight, and the best part.** ✅",
+      "**RULED: the Feastboss must personally be all three of these people at once,**",
+      "skill-gated, with *\"special dishes that open the role\"* as the gate:",
+      "",
+      "1. **The exotic-animal tender.** The hazard-pantry and live-ingredient",
+      "   creatures (§4, and the ruled live-ingredient tanks) are tended by the",
+      "   Feastboss's own hand — the squirming, dangerous, wondrous bestiary is",
+      "   *their* husbandry burden, not a separate animal-hauler's.",
+      "2. **The cook.** They prepare the courses themselves — no delegating the",
+      "   knife.",
+      "3. **The impresario.** They read the room, reach for the dangerous gods, and",
+      "   perform."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A salvaged thing may carry a story, told by its look and by the place where it was found. Such a thing becomes a keepsake, \"special to the one who found it\". (2026-09-02) [LLMDESIGN:45]",
+   "sources": {
+    "LLMDESIGN:45": {
+     "file": "old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md",
+     "text": [
+      "| salvage-with-history | v2→**v1** | This is a very neat idea, but it begs the question: Why is the game telling me about this one item so much? Whatever it says needs to be poignant and self-clarifying. Perhaps it is the item's \"story\" that is told in its appearance and where it was found, and thus it becomes a \"keepsake\" that is special to the one who found it (cue wistful soundtrack). |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Recipes are found, starting from plain things: anyone can roast a thing on a stick and eat it. [CWORDS:53-54] [CWORDS:85-86]",
    "sources": {
     "CWORDS:53-54": {
@@ -643,7 +757,7 @@
    }
   },
   {
-   "statement": "Life of the hydrocarbon biomes can never be eaten: \"it would be like drinking propane.\" [CWORDS:71-73] [BIOMES:103]",
+   "statement": "Life of the hydrocarbon biomes can never be eaten: \"it would be like drinking propane.\" [CWORDS:71-73] [BIOMES:104]",
    "sources": {
     "CWORDS:71-73": {
      "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
@@ -653,7 +767,7 @@
       "  would be like drinking propane.\""
      ]
     },
-    "BIOMES:103": {
+    "BIOMES:104": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life."

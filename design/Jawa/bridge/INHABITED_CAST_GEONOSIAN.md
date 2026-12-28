@@ -3,10 +3,10 @@
 
 _Authored 2026-08-20. Written against `INHABITED_CAST_HUTT.md` (format),
 `INHABITED_SPECIES_TEXTURE.md` (species work-rules) and the 2026-08-17 ruling in
-`FACTION_SPEC.md` on the hive's two outposts._
+`design/truestore/factions.md` on the hive's two sites._
 
 **Faith: `Meckgin`** — duty and caste as cosmology; work unfinished is the beginning of the
-end of the world. Per `INHABITED_DESIGN.md` §5.9, that is the moral climate this cast must
+end of the world. Per `design/truestore/factions.md`, that is the moral climate this cast must
 show: ⭐ **people who cannot stop, and are not unhappy about it.**
 
 > *Two outposts, one hive, one queen who would not leave. Every one of these is legally
@@ -21,8 +21,7 @@ recognise again, not people you would admire the writing of. The tone note held 
 faction most at risk of collapsing into grim industrial misery came back **funny**, and the
 horror in it (the press, the seam, the plate) is unremarked rather than pointed at.
 
-✅ **§5.9 satisfied without having been briefed on it.** The commission predates that rule,
-and the cast embodies Meckgin anyway: a clerk filing to a dead company, a boy maintaining a
+✅ **The cast shows the faith without having been briefed on it.** It embodies Meckgin anyway: a clerk filing to a dead company, a boy maintaining a
 reception dock for employers who will never come, a picador keeping a post whose beasts died
 thirty years ago.
 
@@ -102,7 +101,7 @@ adult: reattaches limbs badly, lovingly, and with total confidence.
 **Vekka of No Hive** · Geonosian (drone) · f · 40
 `traits: NaturalMood(Depressive), GreatMemory, Delicate`
 childhood: on a world the Empire sterilised. She is the only one who got off it.
-adult: taken in here, given work, given quarters. Works the night gang alone by choice.
+adult: taken in here, given work, given quarters. Works the last gang alone by choice.
 > She can smell that this queen is the wrong queen. Not hostile — *wrong*, the way a note is wrong — and she has lived inside that wrongness for eleven years and functions perfectly and sleeps four hours. Ask her about her own hive and she will tell you the name of every drone in it, in order, for as long as you let her.
 
 **The Thing in Seam Nine** · Geonosian (drone) · m · 44
@@ -157,7 +156,7 @@ adult: the hive's only confirmed voice of the god. She has heard nothing.
 `traits: TorturedArtist, VoidFascination, Masochist`
 `skills: Artistic 19`
 childhood: apprenticed to the crucible; never left the heat.
-adult: casts the god's face in cooling slag, at night, at the pour lip.
+adult: casts the god's face in cooling slag, when the gangs are asleep, at the pour lip.
 > She has made two thousand of them and destroyed two thousand of them, always within the hour, always by hand, always into the crucible she just took them from. Her forearms are a map of every one. When you finally see a finished one you will understand why she keeps going and also why she cannot stop breaking them.
 
 **Communicant Zzir** · Geonosian (drone) · m · 31
@@ -171,7 +170,7 @@ adult: replaced his own mandibles, twice, with alloy cut from the ruin.
 `traits: Ascetic, BodyMastery, CreepyBreathing`
 childhood: normal appetite, normal weight, normal everything.
 adult: has not eaten in four years. Lives beside the fungus vats and breathes.
-> Translucent, weightless, luminous where the plateau sun goes through the plate, and *unnaturally* well — she outworks men twice her mass and her heart rate does not move. She smells her meals now. She stands in the vat mist at dawn with her spiracles wide open making a sound like slow paper tearing, and it takes eleven minutes.
+> Translucent, weightless, luminous where the plateau sun goes through the plate, and *unnaturally* well — she outworks men twice her mass and her heart rate does not move. She smells her meals now. She stands in the vat mist before the first gang with her spiracles wide open making a sound like slow paper tearing, and it takes eleven minutes.
 
 **Antenna-keeper Rhud** · Geonosian (drone) · m · 45
 `traits: Ascetic, SlowLearner, NaturalMood(Pessimist)`

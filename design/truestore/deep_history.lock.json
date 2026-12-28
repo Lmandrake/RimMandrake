@@ -599,9 +599,9 @@
    }
   },
   {
-   "statement": "In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:242-246]",
+   "statement": "In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:240-244]",
    "sources": {
-    "DUNGEONS:242-246": {
+    "DUNGEONS:240-244": {
      "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
      "text": [
       "**Guardian register split** (owner ruling point 3): Anomaly fleshmass/entity",
@@ -1413,7 +1413,7 @@
    "statement": "The machines of the Arsenal are the Forgotten Sentinels. That is the name of record; \"Forgotten Sentries\" and \"Forsaken Sentinels\" are only how people in the world say it. [ORIGIN:258-264]",
    "sources": {
     "ORIGIN:258-264": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "- **N3 — \"Forgotten Sentinels\" is official canon.** Owner-verbatim: *\"While",
       "  (1) should be the official canon, all of them should easily map to the same",
@@ -1430,7 +1430,7 @@
    "statement": "Three kinds of made being exist, in his words: \"Droids are parts-based mechanical body + mechanical mind. Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts fused with a crystal mind.\" The third would be a mechanical body of parts with a crystal mind wired in by hand: \"New life form.\" [ORIGIN:245-249]",
    "sources": {
     "ORIGIN:245-249": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  Owner-verbatim: *\"Droids are parts-based mechanical body + mechanical mind.",
       "  Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts",
@@ -1445,7 +1445,7 @@
    "statement": "So the mechanoids and the Rust Cathedral are \"a very different form of AI, not so artificial after all\", and the crystal minds of the Lantern Deeps are their \"wild cousins\". [ORIGIN:8-11]",
    "sources": {
     "ORIGIN:8-11": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "from the mindstone *\"is not really a droid any more — a new race,\"* and that",
       "**\"explains what the mechanoids and the Rust Cathedral are: a very different",
@@ -1459,7 +1459,7 @@
    "statement": "The crystal that thinks is the mindstone. A droid head made with it is a new kind of person, the Kindled. None has ever been made, and no lore or rumour speaks of one: the first making happens in play. A wipe or a data spike fails on a mindstone head. [ORIGIN:255-257] [ORIGIN:269-271] [ORIGIN:285-286]",
    "sources": {
     "ORIGIN:255-257": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "- **N1 — KEEP \"mindstone.\"** Def token `RUT_Mindstone`.",
       "- **N2 — the race is THE KINDLED.** Def token `RUT_Kindled`. (Per-speaker",
@@ -1467,7 +1467,7 @@
      ]
     },
     "ORIGIN:269-271": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "- **Wipe/spike immunity (§2b) — RATIFIED.** Wipes and spikes fail with text",
       "  on a mindstone head; the mineral mind cannot be erased. The §2b invention",
@@ -1475,7 +1475,7 @@
      ]
     },
     "ORIGIN:285-286": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "- **The Kindled: never made** (see §2b knowledge scoping) — no lore, no",
       "  rumor; first making is an in-play event."
@@ -1487,7 +1487,7 @@
    "statement": "The old factory still runs at a trickle on its last orders: \"the slow trickle shows that there ARE still automated mining facilities working, automated supply lines slowly delivering, automated manufacturing.\" Most was found and destroyed; it survives by sleeping, is slowly winding down, and can likely only slow the decay. The trickle restocks hidden reserves, never the surface. [ORIGIN:224-232] [ORIGIN:276-278]",
    "sources": {
     "ORIGIN:224-232": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  *\"the slow trickle shows that there ARE still automated mining facilities",
       "  working, automated supply lines slowly delivering, automated manufacturing.",
@@ -1501,7 +1501,7 @@
      ]
     },
     "ORIGIN:276-278": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "- **C1+C4 surface reading corrected.** The trickle restocks the hidden",
       "  reserve — secret caches (ancient-danger-like), the Cathedral's few store",
@@ -1514,7 +1514,7 @@
    "statement": "Sentinels on the surface are few. They are units that the Cathedral has lost and cannot recall, and nobody replaces them: they repair themselves and slowly devolve. A stray may hide in plain sight as harmless old junk and be fully working. [ORIGIN:278-284]",
    "sources": {
     "ORIGIN:278-284": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  vaults and supply lines — NEVER the surface. Surface Sentinels are SPARSE",
       "  (battle-signs and battlements ubiquitous, standing warriors uncommon), are",
@@ -1531,7 +1531,7 @@
    "statement": "The crystals are among the scarcest things that the Cathedral needs to build more Sentinels, and more of itself. The crystal minds have little sense of time, so what they remember is the voracious hunger of the factory when it ran. [ORIGIN:235-239]",
    "sources": {
     "ORIGIN:235-239": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  threat IS the restore. Owner-verbatim: *\"the crystal entities have little",
       "  concept of time, so their memory is of the voracious hunger that WAS when",
@@ -1546,7 +1546,7 @@
    "statement": "Nobody in the world, the Junkers included, knows that the Cathedral is alive or that it wants the crystals: that is learned only late in the game. [ORIGIN:287-289]",
    "sources": {
     "ORIGIN:287-289": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "- **Knowledge gate (hard).** Nobody in-world — the Junkers included — knows",
       "  the Cathedral is alive or wants the crystals; that is late-game lore only.",
@@ -1559,7 +1559,7 @@
    "statement": "The wild minds of the Deeps speak only through electronics: a droid, the speakers of a dead suit, a comms console carried down. They ask for help against \"the insane enslaved one\", which is their word for the Cathedral. Their danger is that somebody hands it back the sentry factory in the Deeps and lights the dark line that grows its minds. PROPOSED (the design): the crew may do that or refuse; a Cathedral that has its \"true children\" again might love its free droids less. [ORIGIN:149-157] [ORIGIN:194-198] [ORIGIN:233-235]",
    "sources": {
     "ORIGIN:149-157": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  fallback text first and the Oracle (`claude -p` transport) only upgrades it.",
       "  No free text ever names a def, spawns a thing or moves a number.",
@@ -1573,7 +1573,7 @@
      ]
     },
     "ORIGIN:194-198": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  gratitude in the only currencies it has (gravtech boons per",
       "  `03_deep_history.md`, standing, missions); **\"restore its 'true children'",
@@ -1583,7 +1583,7 @@
      ]
     },
     "ORIGIN:233-235": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  Cathedral's \"not running under its hand\" line — both frozen sheets stand.",
       "- **C2 — ADOPTED: intent, not act.** No active crystal-mind mining today; the",

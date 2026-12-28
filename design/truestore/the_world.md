@@ -39,6 +39,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Gusts and storms change the wind for a while, and then the average returns (his words of 2026-12-24). [OWNER:13391] [DEFINITION:130] [DEFINITION:144-145]
 - What the wind builds slowly follows the average: the walk of the dunes, long tails of sand, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire, smoke, scent. [DEFINITION:145-147]
 - So shadows point up the average wind, away from the sun. [DEFINITION:143]
+- The ice of the deep night is dirty because the high return wind sheds the dust of the day side there as it sinks. The dust settles out; it is no snowfall and no weather (2026-09-07). [FREEZE:566-570]
 - At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]
 - The Stormwall is "ever-present" and "hovers between the two atmospheric regimes in dry violent vortical battle with itself". The biomes of the terminator have terrifying storms of their own, different from those of the day side (his words of 2026-12-28; the storms are being designed). [STORMWALL:3]
 - The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). [HISWORDS:3041]
@@ -63,6 +64,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Growth follows water and light, by his rulings of 2026-10-16. A plant of the dry biomes grows at a tenth of the ordinary rate on dry ground and at ten times while water is there. It grows quickly, may fruit, makes many sprouts, and may rupture, about one time in three. [EGROW:11] [EGROW:13] [EGROW:22] [EGROW:30]
 - A plant of the wet biomes grows at four times at home, always: less swiftly, with much fruit, and then it withers with a few sprouts. [EGROW:13] [EGROW:20]
 - A player may set such a burst off on purpose and use it as a weapon, but it is "VERY hard to weaponize and trigger properly." Players who try are supported (2026-09-21). [HISWORDS:1085]
+- When a plant only spreads fast, its sprouts keep to open dirt, fields and stockpiles. When it bursts, sprouts come up anywhere around it, on floors and in doorways too (2026-09-20 and 2026-09-21). [PLANTGROWTH:113-115] [PLANTGROWTH:128-133]
 - Water counts for as long as it is there: "It's continuous." Nobody irrigates a field on this world: "You share some water, they grow, you leave it there. A rare flood or rainstorm is transformative and crisis-driving." [EGROW:30] [EGROW:22]
 - Plants grow like this only while there is light, and on this world that is always or never true for a place. [EGROW:36]
 - The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
@@ -113,6 +115,9 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - Fire is of several kinds, by what burns: big roaring flames on chemfuel, bright and frightening; brushfire on grass; a blaze on sound wood; reluctant flame on living things. They differ in brightness, colour, duration, size and heat. [SAID:1001] [SAID:1003]
 - There are no eclipses. [OWNER:148]
 - Three more kinds of violent weather, with his yes of 2026-09-02, not in the game yet: storms of glass sand; seasons of static, which add battery power and make droids eccentric faster; and spore blooms, which poison wild animals and so give much free meat, and from which shelter indoors helps a lot. [HISWORDS:620-622]
+- There are many ways under the ground, not caves alone: "Animals make burrows deep into the rock. Lava tubes (active or ancient) in the volcanic mountains. Weird cryotubes on the night side." Air is needed only where vapour fills the place. (2026-09-02) [CAVERNS:30-31]
+- A small dungeon can lie under toxic water, and pumping the water out opens it. The same works on a water source with a beast in it: pump it dry, then take the eggs and the treasure from the lair. Nobody can drain the deep water of a settlement. (2026-09-02) [CAVERNS:32]
+- Unsafe ground underground is a danger and also a tool. The Geonosians build so that their sonic weapons may not bring it down, and an attacker who does it wrong buries himself. (2026-09-02) [CAVERNS:39]
 - Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:1974]
 - The places that the world adds to a tile are of two kinds (2026-08-31). A marker on the planet map shows the first kind, and the tile keeps what the marker promises. The second kind is a surprise by biome and region, and the text of the landing tells of it. [ROSTER:6-9] [ROSTER:42-54]
 - The rooms of such a place are realistic (his review of 2026-09-05). The site is cleared before it is built, each room has a real floor, furniture never stands in a grid but where a grid is true to life, each room holds the small things of a lived-in room, and a store has aisles to walk in. [ROOMS:4-7] [ROOMS:13-17]
@@ -151,3 +156,6 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | ROSTER | `old-designs:design/Jawa/worldbuilding/structure_injection_roster.md` |
 | ROOMS | `old-designs:design/Jawa/worldbuilding/structure_procedural_spec.md` |
+| PLANTGROWTH | `old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| CAVERNS | `old-designs:design/Jawa/proposals/underground_caverns_deep_design.md` |

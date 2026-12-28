@@ -85,12 +85,12 @@ adult: cannot learn the challenge-and-response. They changed the password to his
 `traits: AnnoyingVoice, NaturalMood(Sanguine), Gourmand`
 childhood: a talker from the start, in a family that found it charming for about nine years.
 adult: measured on one number — conversions to The Rising Order among the local population.
-> There are eleven farmers within reach of Ashgarrison and he has converted all eleven four times each, and files them each quarter as new, and the quarterly figure is *excellent*. He arrives with cake he has baked himself, he stays three hours, he is nasal and unstoppable and completely sincere. The farmers have worked out that agreeing gets him gone by dusk, and he has never worked out that they have worked it out.
+> There are eleven farmers within reach of Ashgarrison and he has converted all eleven four times each, and files them each quarter as new, and the quarterly figure is *excellent*. He arrives with cake he has baked himself, he stays three hours, he is nasal and unstoppable and completely sincere. The farmers have worked out that agreeing gets him gone by the next meal, and he has never worked out that they have worked it out.
 
 **Schoolmistress Perrin Aleth** · human · f · 46
 `traits: TooSmart, Abrasive`
 childhood: two grades ahead of her age everywhere she was posted, and disliked for it everywhere she was posted.
-adult: twelve dependent children, one room, catechism in the morning and long division after.
+adult: twelve dependent children, one room, catechism first and long division after.
 > It is a genuinely excellent little school on the worst posting in the sector and she will fight anyone who suggests otherwise, up to and including the Commander, whose grammar she has corrected in front of his own men on two occasions. She considers herself the moral authority of Ashgarrison and is not entirely wrong, which is the unbearable part. Every child she has taught has enlisted. She is proud of that. She keeps the notices.
 
 ---
@@ -128,7 +128,7 @@ adult: keeps the Annexe's one functioning air-cooler running. Rank: corporal.
 `apparel: Apparel_Shadecone`
 `skills: Intellectual 17`
 childhood: a world with no sun at all. She was an adult before she saw a shadow.
-adult: audits the whole plateau by lamplight, at night, behind a full visor.
+adult: audits the whole plateau by lamplight, indoors, behind a full visor.
 > She is posted to the brightest place on the planet and the light out there is physically agonising to her, which is why she works the dark hours and why she can read a ledger by one lamp faster than three clerks can by day. She requested this posting. She says openly that it was for the hardship pay. Nobody believes her, and it is true, and being disbelieved about it has curdled into something she takes out on junior staff.
 
 **Paymaster Corvo Tarrid** · human · m · 57
@@ -147,7 +147,7 @@ adult: administers the oath. Has spoken *Palpatine* aloud four hundred and ten t
 `traits: TorturedArtist, Abrasive, GreatMemory`
 childhood: conservatory, two years, on somebody else's money that ran out.
 adult: the Sunspire garrison band. Establishment nine. Current strength: three.
-> Dawn formation still gets the full march, because he plays the recording over the parade speakers and conducts it — the entire thing, every entry, both repeats, with absolute commitment, in front of forty men. Nobody has ever laughed. He rehearses the recording. He has notes on the recording. When the third trombonist rotates out next season he will conduct a recording of a recording and it will be exactly as good.
+> First formation still gets the full march, because he plays the recording over the parade speakers and conducts it — the entire thing, every entry, both repeats, with absolute commitment, in front of forty men. Nobody has ever laughed. He rehearses the recording. He has notes on the recording. When the third trombonist rotates out next season he will conduct a recording of a recording and it will be exactly as good.
 
 **Inquisitor Vaunt** · Sith · m · unknown
 `traits: Psychopath, VoidFascination, Abrasive`
@@ -172,14 +172,14 @@ adult: eleven years on the condensers. Every litre on the plateau comes off her 
 `traits: Ascetic, AnnoyingVoice, GreatMemory`
 childhood: nothing, and she says so with a briskness that closes the subject.
 adult: hands out the water. Scrupulously fair, universally loathed, has never taken a drop over.
-> The ration itself takes ninety seconds. The **queue** takes two hours, and she has made it into something — a shouted roll-call, a fixed order, responses, a hush at the front — and she will hold four hundred people in the sun to redo a section that answered raggedly. She has never noticed that she has built a liturgy, and neither has anyone else, and they all stand in it every single morning.
+> The ration itself takes ninety seconds. The **queue** takes two hours, and she has made it into something — a shouted roll-call, a fixed order, responses, a hush at the front — and she will hold four hundred people in the sun to redo a section that answered raggedly. She has never noticed that she has built a liturgy, and neither has anyone else, and they all stand in it every single shift.
 
 **Fitter Kobbo Vunt** · Ugnaught · m · 74
 `traits: Abrasive, Ascetic, GreatMemory`
 `skills: Construction 18`
 childhood: won the right to his trade at twenty, tusks against a cousin, in the proper way.
 adult: nineteen years keeping Imperial machinery alive by doing the opposite of the manual.
-> The duty engineer writes *unit malfunction* on the fault sheet, which to an Ugnaught is a direct accusation against his hands — so Vunt has begun fixing the faults *before* the sheet can be raised, at any hour, on no sleep, for four years. Four feet of exhausted fury who bows silently when you greet him and throws a spanner at you if you say good morning. The plant runs beautifully. He is killing himself over a wording on a form.
+> The duty engineer writes *unit malfunction* on the fault sheet, which to an Ugnaught is a direct accusation against his hands — so Vunt has begun fixing the faults *before* the sheet can be raised, at any hour, on no sleep, for four years. Four feet of exhausted fury who bows silently when you greet him and throws a spanner at you if you wish him a good shift. The plant runs beautifully. He is killing himself over a wording on a form.
 
 **Sentry Ollo Damek** · human · m · 26
 `traits: Kind, GreatMemory, SlowLearner`
@@ -192,8 +192,8 @@ adult: six years on the sea wall, watching Deepwater Compact boats he is not to 
 `item: WakeUp`
 `skills: Intellectual 16`
 childhood: sky-mad at six, and it was the only thing anyone ever noticed about her.
-adult: eleven years of night watch. Nineteen contacts. Every one of them a bird.
-> She stares at an empty sky for eleven hours a night on stimulant tabs she signs out under someone else's name, and she has a theory about the twentieth contact that she has written up, four times, and never sent. She is the best sensor operator on the plateau and she is fraying at the edges in a way the medical officer has clocked and Command has not. **She will see the gravship. She will not be believed the first time.**
+adult: eleven years of the long watch. Nineteen contacts. Every one of them a bird.
+> She stares at an empty sky for eleven hours a shift on stimulant tabs she signs out under someone else's name, and she has a theory about the twentieth contact that she has written up, four times, and never sent. She is the best sensor operator on the plateau and she is fraying at the edges in a way the medical officer has clocked and Command has not. **She will see the gravship. She will not be believed the first time.**
 
 **Ration-pack Inspector Feyn Doro** · human · f · 30
 `traits: Gourmand, Delicate, NaturalMood(Depressive)`
@@ -205,7 +205,7 @@ adult: opens and eats twelve field ration packs a day. By regulation. For four y
 `traits: Kind, AnnoyingVoice, Delicate`
 childhood: youngest of six, and the only one who talked to the farm machinery.
 adult: maintains the plant's four security droids. Logs them incorrectly, every time.
-> The maintenance log requires *Unit 4* and he writes *Bess*. Eleven correction notices and one formal written warning, and he keeps doing it, and it is the only insubordination in an otherwise flawless file, and when asked to explain he genuinely cannot. He talks to them through the whole service. They are property, they are not free droids, they do not answer, and he says good morning to all four before he says it to anyone else.
+> The maintenance log requires *Unit 4* and he writes *Bess*. Eleven correction notices and one formal written warning, and he keeps doing it, and it is the only insubordination in an otherwise flawless file, and when asked to explain he genuinely cannot. He talks to them through the whole service. They are property, they are not free droids, they do not answer, and he wishes all four a good shift before he says it to anyone else.
 
 ---
 

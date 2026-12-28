@@ -4,8 +4,8 @@
 _Research pass 2026-08-19. Source: Wookieepedia wikitext via the Fandom API. **(C)** current
 canon, **(L)** Legends — nearly all working-life detail lives in Legends._
 
-**What this file is for.** `INHABITED_DESIGN.md` rule 4 says *one line of friction can
-encode an entire social order*. This file is where those lines come from. Every entry below
+**What this file is for.** *One line of friction can encode an entire social
+order* (`design/truestore/factions.md`, "The people who live in the places"). This file is where those lines come from. Every entry below
 is chosen because it changes how a member of that species **does a job, takes a break,
 talks to a foreman, or gets paid** — not because it is interesting trivia.
 
@@ -219,7 +219,7 @@ and run a codependent circle with farmers who dislike them and have no better su
 
 ## What good looks like — calibration, from canon background figures
 
-Not to be copied. Read for the SHAPE, per `INHABITED_DESIGN.md` §5.6.
+Not to be copied. Read for the SHAPE.
 
 | shape | example |
 |---|---|

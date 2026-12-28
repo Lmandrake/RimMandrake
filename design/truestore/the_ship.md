@@ -156,6 +156,9 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]
 - Laser weapons are the ship's own: "custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files." [LASERS:6-9]
 - The ship's light shield handles "wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals", and it protects the crew inside its bubble too. "Slow pressing things move through all shields", so no shield "holds out water". (2026-09-02; card of 2026-11-20) [HISWORDS:605]
+- One shield does several works, by the modules in it. Tuned against heat it throws the heat from outside back with a mirror sheen, but keeps the inner heat in, so the ship slowly warms. Tuned against cold it glows red and orange and "slowly decreases the temperature within the ship". (2026-09-02) [HISWORDS:609] [HISWORDS:613] [SHIELDS:40-44]
+- The heavy shield looks solid. It "Resists impactors, blaster fire, and large animal assault", costs much power when it is struck, and can overheat or even explode when it is forced down. When any shield begins to fail, the ship foresees it and calls the crew back in time to leave. (2026-09-02) [SHIELDS:45-46]
+- Holograms aboard the ship can deceive boarders: "I super like this when the Jawa turn their newfound technological prowess to their normal pursuits." (2026-09-02) [TRIAGE:28-39]
 - An ancient Rakatan hyperdrive "that will fit the Utinni" lies in the War Lab. [OWNER:410]
 - When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
 - The ship sounds like "huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds", in layers that can change one by one. Under threat comes a "huge, metallic boom" like "a city sized bell"; another deep metallic sound warns of a launch. (2026-09-18) [HISWORDS:1018]
@@ -204,3 +207,5 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | REINT | `design/Jawa/canon_reintegration_plan.md` |
 | MINDS | `old-designs:design/Jawa/waking_mind_ai_deep_dive.md` |
+| SHIELDS | `old-designs:design/Jawa/proposals/ship_shields_deep_design.md` |
+| TRIAGE | `old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md` |

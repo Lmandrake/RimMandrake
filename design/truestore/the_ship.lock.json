@@ -1844,6 +1844,67 @@
    }
   },
   {
+   "statement": "One shield does several works, by the modules in it. Tuned against heat it throws the heat from outside back with a mirror sheen, but keeps the inner heat in, so the ship slowly warms. Tuned against cold it glows red and orange and \"slowly decreases the temperature within the ship\". (2026-09-02) [HISWORDS:609] [HISWORDS:613] [SHIELDS:40-44]",
+   "sources": {
+    "HISWORDS:609": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/TerminalBiomes/TheChill_design.md:260.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The opposite of the thermal rejection shield: thermal absorptivity. Pulls in heat in both directions and allows the shields to start glowing with red-orange black body radiation, holding severe cold at bay. But slowly decreases the temperature within the ship... still better than the extreme cold of the night-side atmosphere.\", \"subjects\": [\"the_ship\", \"technology_and_arms\", \"biome_the_chill\"], \"about\": \"a shield that absorbs heat glows red-orange against severe cold\"}"
+     ]
+    },
+    "HISWORDS:613": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Webwork/design.md:116.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"would reflect all external heat outward with a mild mirror sheen to the shield, but also reflect all internal heat inward, so the temperature slowly climbs anyway.\", \"subjects\": [\"the_ship\", \"biome_webwork\", \"technology_and_arms\"], \"about\": \"a mirror shield reflects heat outward, but inner heat slowly climbs\", \"context\": \"He was speaking of the thermal veil, a shield of the ship.\"}"
+     ]
+    },
+    "SHIELDS:40-44": {
+     "file": "old-designs:design/Jawa/proposals/ship_shields_deep_design.md",
+     "text": [
+      "| thermal-veil | v1 | There are already shield mods for this we should leverage deeply. Find them and make them compatible with our mod stack. But thermal shields could be much cheaper than kinetic shields. Perhaps shields must be tuned as to what they can resist right now, and thermal shielding research allows you to tune to heat rejection. It would reflect all external heat outward with a mild mirror sheen to the shield, but also reflect all internal heat inward, so the temperature slowly climbs anyway... but not nearly as badly as it would in an active fire/volcano. Just use power for fuel, no need to invent a new fuel consumption here. Power does the trick. All shields are modulated plasma fields configured to interact with local matter in unique ways. |",
+      "| cryo-envelope | v2→**v1** | The opposite of the thermal rejection shield: thermal absorptivity. Pulls in heat in both directions and allows the shields to start glowing with red-orange black body radiation, holding severe cold at bay. But slowly decreases the temperature within the ship... still better than the extreme cold of the night-side atmosphere. |",
+      "| particulate-screen | v1 | Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals. |",
+      "| ~~spore-membrane~~ | ⛔ **CUT** (was dream) | spores aren't magical, just particulates. |",
+      "| loadout-tradeoff | v1 | I think they should be the same shields, you're just installing modules to increase their switching capacity/configuration. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The heavy shield looks solid. It \"Resists impactors, blaster fire, and large animal assault\", costs much power when it is struck, and can overheat or even explode when it is forced down. When any shield begins to fail, the ship foresees it and calls the crew back in time to leave. (2026-09-02) [SHIELDS:45-46]",
+   "sources": {
+    "SHIELDS:45-46": {
+     "file": "old-designs:design/Jawa/proposals/ship_shields_deep_design.md",
+     "text": [
+      "| bubble-not-wall | v1 | Heavy shielding forms a solid-seeming shield, most true to form for Star Wars. Resists impactors, blaster fire, and large animal assault. Very energy intensive when struck and prone to overheating or even explosion when forcibly collapsed. (there are mods to draw from here, look them up and download them for study). |",
+      "| shield-collapse-evacuate | v2→**v1** | This is sensible. Shields that are slowly failing due to an environmental stressor can predict and alert to let the crew return and leave. Slow pressing things move through all shields is long-standing canon, including the crew. This is why nothing \"holds out water,\" it just doesn't work that way. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Holograms aboard the ship can deceive boarders: \"I super like this when the Jawa turn their newfound technological prowess to their normal pursuits.\" (2026-09-02) [TRIAGE:28-39]",
+   "sources": {
+    "TRIAGE:28-39": {
+     "file": "old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md",
+     "text": [
+      "## 🔴 RULED — owner sitting, saved 2026-09-02 (review sheet, 7 rows)",
+      "",
+      "Verdicts and the owner's notes, verbatim (frozen source: `design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`; untouched rows keep their prefill — cut is the only destructive verdict):",
+      "",
+      "| row | ruling | owner's note (verbatim) |",
+      "|---|---|---|",
+      "| junk-provenance | v1 | The more unique an item is, the more it can be remembered. Ownership should fade for all things, and the more generic the items the faster it decays. As you say, players only know of other ownership when they steal. Finding something in the desert carries the unknown threat that someone else thinks it's theirs... unless you're within their territory. Then they probably do. If they saw you. Did they see you? Who knows. |",
+      "| krayt-leviathans | dream→**v1** | Keep the giant Krayt dragon just as it is, but create a NEW massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment. Feel free to borrow from the giant worm mod to build another version for the Krayt. |",
+      "| underworld-reputation | v2→**v1** | This is required for the Hutt dealings, so no reason you can't enter into this state with others. The hutt's just aim at it aggressively, offer it. |",
+      "| cantina-social | v2→**v1** | Yet the bad leads can't just be disappointments. Something has to come of it. Maybe it allows you to righteously return and embarass the perpetrator, or flip the tables on them, or sell the false rumor to another later. The fun must continue! |",
+      "| holo-deception | v2→**v1** | I super like this when the Jawa turn their newfound technological prowess to their normal pursuits. Deceptive holograms aboard the ship to evade boarders. |",
+      "| imperial-bureaucracy | v2→**v1** | Wait, this is GREAT! The Jawa don't enter the settlements with their massive ship, they walk in from afar... so yes! There can be Imperial guards standing by monitoring the situation, and all of the verbs you just offered should be possible interactions. The locals might even cheer your resistance if you do, or just laugh. No such thing as binary \"angry/content\" town moods, make it interesting! |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "An ancient Rakatan hyperdrive \"that will fit the Utinni\" lies in the War Lab. [OWNER:410]",
    "sources": {
     "OWNER:410": {

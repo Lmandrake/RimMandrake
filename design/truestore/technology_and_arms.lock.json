@@ -424,7 +424,7 @@
    "statement": "Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. \"A whale sincerely never notices a human with a dagger. Never.\" (His ruling of 2026-09-05. It also had health follow mass; his answer of 2026-12-27 set that aside, next line.) [MASS:20-24]",
    "sources": {
     "MASS:20-24": {
-     "file": "design/Jawa/worldbuilding/creature_normalization_doctrine.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md",
      "text": [
       "3. **Damage/armour/health DO follow mass — intelligently.** (Health: replaced on 2026-12-27, it rises faster than mass. See \"health\" in the table.)",
       "   > \"An acid attack from a huge creature might not scale with body size but",
@@ -450,7 +450,7 @@
    "statement": "He corrected the part about armour the same day: how well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. \"Whale skin is way thicker with blubber than a cow but it's not that much thicker\". A rhino as large as a whale would be impervious. [MASS:58-63]",
    "sources": {
     "MASS:58-63": {
-     "file": "design/Jawa/worldbuilding/creature_normalization_doctrine.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md",
      "text": [
       "### 🔴 Armour is a material property, not a size property (owner correction)",
       "",
@@ -466,7 +466,7 @@
    "statement": "The best single blow of a beast does about 12 to 15 times its body size in damage, for every beast of body size 1 and up: one hit of a bull downs a person with no armour. Beasts are no more eager to attack for it. (His cards of 2026-08-31 and 2026-09-11.) [BEASTS:52-60] [BEASTS:128-134]",
    "sources": {
     "BEASTS:52-60": {
-     "file": "design/Jawa/worldbuilding/beast_normalization_spec.md",
+     "file": "old-designs:design/Jawa/worldbuilding/beast_normalization_spec.md",
      "text": [
       "**Law 3 — casual lethality, with counterplay** (arm-3 curve, adopted as",
       "draft): for bs ≥ 1, **best-hit damage goes linear: ≈ 12–15 × bodySize**",
@@ -480,7 +480,7 @@
      ]
     },
     "BEASTS:128-134": {
-     "file": "design/Jawa/worldbuilding/beast_normalization_spec.md",
+     "file": "old-designs:design/Jawa/worldbuilding/beast_normalization_spec.md",
      "text": [
       "## 2e. Law 3 scope extension + Law 6 products (✅ RULED, same sitting 2026-09-11)",
       "",
@@ -497,7 +497,7 @@
    "statement": "Twenty-eight beasts leave that band on purpose, as his later pass on lore decided. [BEASTS:134-137]",
    "sources": {
     "BEASTS:134-137": {
-     "file": "design/Jawa/worldbuilding/beast_normalization_spec.md",
+     "file": "old-designs:design/Jawa/worldbuilding/beast_normalization_spec.md",
      "text": [
       "  list now; per-beast diversification is a later art+lore round",
       "  (FAUNA_LORE_DIVERSIFICATION_1, done 2026-11-02: 28 ruled divergences in",
@@ -1516,7 +1516,7 @@
    "statement": "OPEN (older lore beside his newest words): the Sentinels in the open \"repair themselves and slowly devolve\", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]",
    "sources": {
     "ORIGIN:278-284": {
-     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
      "text": [
       "  vaults and supply lines — NEVER the surface. Surface Sentinels are SPARSE",
       "  (battle-signs and battlements ubiquitous, standing warriors uncommon), are",

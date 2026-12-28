@@ -39,6 +39,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design of 2026-11-18): an ordinary trader pays a great deal for a young that was kept wet. [DESIGN:147-152]
 - The great mother is a not-so-gentle giant who can be befriended when her young call out and are stuck. [HISWORDS:119]
 - PROPOSED (the design of 2026-11-18): she is a warden mother, an enormous barnacled elder of the sea that came back to guard the young. She cannot get onto dry land. She is old, and it shows from the first sight of her. [DESIGN:153-160]
+- The giants of the Miasma and of the Grey Sea are one kind (2026-09-07): born in the mangrove nurseries of the Miasma, they live as adults in the Grey Sea and come back to the Miasma to die. The elders that are too broken by brine to go out again are the mothers that guard the next young. [FREEZE:249-253]
 - PROPOSED (the design of 2026-11-18): a crew that carries her young back is no longer prey to her. A harvest inside her reach ends that at once. [DESIGN:153-160]
 - PROPOSED (the design of 2026-11-18): her protection is a place: with a back to her channel a camp has one side that nobody crosses, and a few steps inland it has nothing. [DESIGN:163-165]
 - Nobody raises a young into a leviathan: "The game isn't that long to watch it grow." [HISWORDS:1136]
@@ -110,3 +111,4 @@ His line says "Rot is power", and the power from rotting food is off. The line s
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | CHOICES | `old-designs:design/concepts/Miasma/rewrite_choices.md` |
 | FLORA | `old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |

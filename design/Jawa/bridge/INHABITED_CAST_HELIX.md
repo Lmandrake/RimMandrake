@@ -81,8 +81,8 @@ adult: the control. Weighed, bled and measured every Firstday for eighteen years
 **Recorder Ollun Bex** · human · m · 68
 `traits: GreatMemory, Ascetic, NaturalMood(Sanguine)`
 childhood: apprenticed to the record at nine, which he still describes as luck.
-adult: keeps the list of the discontinued and reads it aloud at dawn, as the taboo requires.
-> A beautiful voice, an empty hall, and a list a hundred and forty years long that now runs him past noon — every name, every day, without a stumble, and he is *delighted* with the tradition. He has never missed a morning. He has also never once suggested it be shortened, and he is the only man alive who could.
+adult: keeps the list of the discontinued and reads it aloud at the first bell, as the taboo requires.
+> A beautiful voice, an empty hall, and a list a hundred and forty years long that now runs him past noon — every name, every day, without a stumble, and he is *delighted* with the tradition. He has never missed a reading. He has also never once suggested it be shortened, and he is the only man alive who could.
 
 ---
 

@@ -3,7 +3,7 @@
 
 _Authored 2026-08-20. **Faith: `the Green Oath`** — `Structure_Animist` · `NaturePrimacy` ·
 `TreeConnection` · `Collectivist` · `AnimalPersonhood`. **Taboo: cutting a living tree.**
-Climate per §5.9: ⭐ the only faction that plants — write the smugness, then everyone it costs._
+Climate: ⭐ the only faction that plants — write the smugness, then everyone it costs._
 
 > *Everyone else on this planet eats what somebody else dropped. These people eat what they
 > grew, and they will not let you forget it, and the growing is done with a blade in the
@@ -38,8 +38,8 @@ adult: forty years refusing to sell a single grain of anything to anybody.
 **Bekka Sunn** · Cathar · f · 27
 `traits: Masochist, Brawler, NaturalMood(Sanguine)`
 childhood: put on the web-line at nine because she was the only child who did not scream.
-adult: cuts feralisk silk off the crop rows at night, alone, by choice.
-> She comes back at dawn shaking with venom, grinning, fur matted flat, and announces the night's bite count to the breakfast shed like a score. She is on four hundred and something. She has twice gone out on a rest day and lied about where she was going.
+adult: cuts feralisk silk off the crop rows while the farm sleeps, alone, by choice.
+> She comes back at breakfast shaking with venom, grinning, fur matted flat, and announces the bite count to the whole shed like a score. She is on four hundred and something. She has twice gone out on a rest day and lied about where she was going.
 
 **Vaal Oom-Tikaa** · Ithorian · m · 88
 `traits: GreatMemory, Abrasive, Ascetic`
@@ -96,7 +96,7 @@ adult: works the Greenmouth ferry. Nineteen years, four crossings an hour.
 `skills: Melee 16, Plants 13`
 childhood: his world was cleared while he was offworld buying rope. He has the receipt.
 adult: took the Oath at thirty, which meant taking the arithmetic with it.
-> Two metres of purple-grey muscle who plants two trees for every life he has ended and keeps the tally nailed to the station wall where anyone can read it. He is four hundred and six behind. He is polite, he is quiet, he plants every morning before light, and he knows perfectly well he will die owing.
+> Two metres of purple-grey muscle who plants two trees for every life he has ended and keeps the tally nailed to the station wall where anyone can read it. He is four hundred and six behind. He is polite, he is quiet, he plants before every meal, and he knows perfectly well he will die owing.
 
 **Nnu Pell** · Ithorian · f · 44
 `traits: Ascetic, GreatMemory, Delicate`
@@ -180,7 +180,7 @@ adult: teaches the terrace children their letters, their plants and their rites.
 `traits: Jealous, Abrasive, NaturalMood(Depressive)`
 childhood: an outsider's child, always the last one served, and he counted.
 adult: caught siphoning the spring into a private plot in the ninth year of a drought.
-> The judgement was that his plot be watered by the clan, forever, at their expense, and tended if he falls ill, and he must accept it. That was six years ago. Every single morning somebody cheerfully waters his vines in front of him, and he stands there and takes it, and it is destroying him, and there is no appeal because nobody is being unkind.
+> The judgement was that his plot be watered by the clan, forever, at their expense, and tended if he falls ill, and he must accept it. That was six years ago. Every single day somebody cheerfully waters his vines in front of him, and he stands there and takes it, and it is destroying him, and there is no appeal because nobody is being unkind.
 
 **Rrogh** · Wookiee · m · 96
 `traits: Brawler, Kind, NaturalMood(Pessimist)`

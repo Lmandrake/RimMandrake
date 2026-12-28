@@ -401,6 +401,21 @@
    }
   },
   {
+   "statement": "The ice of the deep night is dirty because the high return wind sheds the dust of the day side there as it sinks. The dust settles out; it is no snowfall and no weather (2026-09-07). [FREEZE:566-570]",
+   "sources": {
+    "FREEZE:566-570": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "**Ruled:** the returning high-altitude flow carries dust and ice crystals from",
+      "the Stormwall and **sheds them as it sinks over the antisolar point.** That is",
+      "settling out, not snowfall — so `nightside_ice.md`'s no-precipitation ban stands",
+      "**untouched**, and the ice's dirtiness is explained: it is carrying the",
+      "dayside's dust."
+     ]
+    }
+   }
+  },
+  {
    "statement": "At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]",
    "sources": {
     "DEFINITION:148-150": {
@@ -709,6 +724,41 @@
      "file": "design/RimMandrake/explosive_growth_rulings_2026-10-16.md",
      "text": [
       "| C1 wet jungles at home | card: **×4, always** | wet-biome natives run ×4 at home; \"less swiftly\" than dry natives on fresh water (×10) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A player may set such a burst off on purpose and use it as a weapon, but it is \"VERY hard to weaponize and trigger properly.\" Players who try are supported (2026-09-21). [HISWORDS:1085]",
+   "sources": {
+    "HISWORDS:1085": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:203.w1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Support (2) but this would be VERY hard to weaponize and trigger properly. Support players who try.\", \"subjects\": [\"the_game\", \"biomes_overview\"], \"about\": \"growth as a weapon is very hard, but supported\", \"context\": \"He was speaking of players who trigger explosive plant growth as a weapon.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When a plant only spreads fast, its sprouts keep to open dirt, fields and stockpiles. When it bursts, sprouts come up anywhere around it, on floors and in doorways too (2026-09-20 and 2026-09-21). [PLANTGROWTH:113-115] [PLANTGROWTH:128-133]",
+   "sources": {
+    "PLANTGROWTH:113-115": {
+     "file": "old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md",
+     "text": [
+      "- 🔴 **The Churn RESPECTS built ground** (owner, 2026-09-21). Sprouts take fields,",
+      "  stockpiles and open dirt; they do not come up on floors or inside buildings. ⇒ **Only the",
+      "  Burst violates your walls, and that is what makes the Burst the great moment.**"
+     ]
+    },
+    "PLANTGROWTH:128-133": {
+     "file": "old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md",
+     "text": [
+      "- **THREATENS**: minor blunt/cut damage and knockdown in the burst radius (lethality",
+      "  ceiling is §7.1); **the sown ring does not respect zones** — sprouts come up in fields, on",
+      "  floors and in doorways, and on this planet they grow the moment they exist.",
+      "  🔴 **RULED 2026-09-20**, chosen over a pop that sows nothing and over a zone-respecting",
+      "  middle. That indifference is the mechanic — growth is pressure, not scenery.",
+      ""
      ]
     }
    }
@@ -1188,6 +1238,40 @@
       "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:18.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Love this! Violent weather for the win.\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"he loves the violent weather\", \"context\": \"He was speaking of the glass-sand storms.\"}",
       "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:29.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"...this should add battery power while doing all the other things you said. Accelerates the rate at which droids become... eccentric.\", \"subjects\": [\"weather_and_moving_sand\", \"droids\"], \"about\": \"it adds battery power and makes droids eccentric faster\", \"context\": \"He was speaking of the seasons of static in the weather.\"}",
       "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:43.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes! Awesome. Also poisons wildlife providing a lot of free meat. Hiding indoors helps a lot.\", \"subjects\": [\"weather_and_moving_sand\", \"creatures\"], \"about\": \"it poisons wildlife for free meat; hiding indoors helps\", \"context\": \"He was speaking of the spore blooms in the weather.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are many ways under the ground, not caves alone: \"Animals make burrows deep into the rock. Lava tubes (active or ancient) in the volcanic mountains. Weird cryotubes on the night side.\" Air is needed only where vapour fills the place. (2026-09-02) [CAVERNS:30-31]",
+   "sources": {
+    "CAVERNS:30-31": {
+     "file": "old-designs:design/Jawa/proposals/underground_caverns_deep_design.md",
+     "text": [
+      "| expedition-loadout | v1 | Air should only be needed when going into vapor-filled areas, or special mask filters. |",
+      "| entrances | v1 | Oh, I think there should be more than that. Animals make burrows deep into the rock. Lava tubes (active or ancient) in the volcanic mountains. Weird cryotubes on the night side. There can be lots of these. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A small dungeon can lie under toxic water, and pumping the water out opens it. The same works on a water source with a beast in it: pump it dry, then take the eggs and the treasure from the lair. Nobody can drain the deep water of a settlement. (2026-09-02) [CAVERNS:32]",
+   "sources": {
+    "CAVERNS:32": {
+     "file": "old-designs:design/Jawa/proposals/underground_caverns_deep_design.md",
+     "text": [
+      "| dry-cistern-crosslink | v2→**v1** | A settlement's aquifer should be very significant, not something the ship can drain. So cut the settlement acquifer idea. But I like your idea for a smaller dungeon that is currently flooded with toxic water, and pumping it out reveals the dungeon. That's pretty good. Could even have this be fairly routine for the lone beast-laden water source: pump out the water, then go in to collect its eggs and other treasures from its lair. That's a neat mechanic. Poisoning a settlement's acquifer should be a High Crime, making ALL the settlements turn against you. Something unthinkable and eventually reload-worthy. Unless they like to be hated I guess. The gods would have a massive reaction to this too. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Unsafe ground underground is a danger and also a tool. The Geonosians build so that their sonic weapons may not bring it down, and an attacker who does it wrong buries himself. (2026-09-02) [CAVERNS:39]",
+   "sources": {
+    "CAVERNS:39": {
+     "file": "old-designs:design/Jawa/proposals/underground_caverns_deep_design.md",
+     "text": [
+      "| collapse-hazard-tool | v2→**v1** | This is a good mechanic, especially as engineered by the Genosians where their sonic weapons might not trigger it. Attacking them hurts yourself if you do it wrong. And natural caverns that grumble and moan are great tension. Regions of instability should have animated bits of dust trailing down to warn the player, as well as some piled sand accumulating below. |"
      ]
     }
    }

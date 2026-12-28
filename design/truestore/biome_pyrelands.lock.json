@@ -500,6 +500,20 @@
    }
   },
   {
+   "statement": "That tar is not made in the Pyrelands: the high wind carries the ash out, and it is churned into tar where there is water, downstream and in the wetter uplands (2026-09-07). [FREEZE:547-550]",
+   "sources": {
+    "FREEZE:547-550": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "**Ruled:** tar is **not made in the Pyrelands**. Ash is carried out of the burn",
+      "province — [R4]'s outward-radial high-altitude return is the route — and churned",
+      "into tar **where there IS water**: downstream, and in the wetter uplands.",
+      ""
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Pyrelands and the Propane Lakes are opposite poles of one design: here the fire is the danger, there the fuel is. [SHEET:93-94]",
    "sources": {
     "SHEET:93-94": {

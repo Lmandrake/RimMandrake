@@ -33,6 +33,18 @@
    }
   },
   {
+   "statement": "It is a \"living, flowing genetic database\", which \"is more accurate than archive anyway\" (2026-09-07). [FREEZE:212-213]",
+   "sources": {
+    "FREEZE:212-213": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "  into the future\"*",
+      "- the Slime → **not \"archive\" at all**: *\"living, flowing genetic database\"* —"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The signature is the contact film: the ship lands on the body, and flesh that touches it converts in about a week. [DESIGN:463-464]",
    "sources": {
     "DESIGN:463-464": {

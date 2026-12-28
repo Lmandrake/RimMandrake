@@ -10,11 +10,11 @@ _Authored 2026-08-21. **Faith: `the Balance`**, read from the shipped def at
 
 Memes `Structure_Ideological · AM_WaterPrimacy · VME_Pacifist · Individualist · VME_Trader`.
 `raidsForbidden` — wardens dehydrate away from water and **never** reach the player as a
-raid. `leaderTitle` **High Warden**. Five settlements, teal on the map.
+raid. `leaderTitle` **High Warden**. Six settlements, teal on the map.
 
 ### 🔎 DECIDE's pass
 
-✅ **The brief was *people for whom excess is the sin* (`INHABITED_DESIGN.md` §5.9), and the
+✅ **The brief was *people for whom excess is the sin* (`design/truestore/factions.md`), and the
 faith does something none of the other eleven do: it makes NEUTRALITY the virtue, which
 means every good person here is complicit in something.** They sold the water that put out
 the fire and they sold the water that cooled the guns. That is the register, and the cast
@@ -32,14 +32,14 @@ that; it is the most distinctive thing they have.
 **(3)** ⚠️ Selkath claws are *"socially unacceptable and illegal to use in a fight"* in
 their own lore. On a faction whose first law is **no violence inside the walls**, a Selkath
 is a person carrying a weapon they were born with and may never use. One of them is here.
-⚠️ **The homogenisation risk (§5.5) is `Ascetic`.** It is the obvious trait for every one of
+⚠️ **The homogenisation risk is `Ascetic`.** It is the obvious trait for every one of
 these people and it is used **five** times out of twenty-five, deliberately. The faith is
 about excess being a sin; the interesting characters are the ones who sin.
 ⛔ **Nobody in this cast is a pacifist by temperament.** Three of them are dangerous. The
 Balance is a *law*, not a personality, and a faction of gentle people would make it cost
 nothing.
 
-Traits checked against §5.7b — no conflicting pairs.
+Traits checked — no conflicting pairs.
 
 ---
 
@@ -90,7 +90,7 @@ adult: harbourmaster. Every tanker that fills at this jetty goes through him.
 `skills: Melee 15, Social 13`
 childhood: taught at six what her claws were and what would happen if she ever used them.
 adult: warden of the inner quays. Has broken up eleven fights and never touched anyone.
-> She is the most dangerous person in the Hold and the only one who has never been in a fight, and those two facts are the same fact — she comes between people with her hands open and low where everyone can see them, because a Selkath who closes a fist has already lost the argument in front of witnesses. She practises the opening, alone, most mornings. She is forty-four and has never once been sure she would not.
+> She is the most dangerous person in the Hold and the only one who has never been in a fight, and those two facts are the same fact — she comes between people with her hands open and low where everyone can see them, because a Selkath who closes a fist has already lost the argument in front of witnesses. She practises the opening, alone, before most shifts. She is forty-four and has never once been sure she would not.
 
 **Perrik Osso-Vane** · human · m · 29
 `traits: Jealous, TooSmart, Delicate`
@@ -105,7 +105,7 @@ adult: second clerk of the ledger. Wants the first chair and is not subtle.
 `skills: Cooking 18`
 childhood: the Hold's kitchens, from nine.
 adult: cooks the Accord dinner. Has cooked forty of them.
-> ⭐ In a faith whose one sin is excess he is a glutton, openly, and it is tolerated because the Accord dinner is the only night of the year the Compact eats past its measure and he is the reason it is worth doing — the argument, made loudly and annually, is that a people who never once exceed have not chosen anything. Osso Reeth has never publicly agreed with him. He has also never missed a dinner.
+> ⭐ In a faith whose one sin is excess he is a glutton, openly, and it is tolerated because the Accord dinner is the only meal of the year the Compact eats past its measure and he is the reason it is worth doing — the argument, made loudly and annually, is that a people who never once exceed have not chosen anything. Osso Reeth has never publicly agreed with him. He has also never missed a dinner.
 
 **Ilma Sook** · Nautolan · f · 33
 `traits: Kind, SlowLearner, NaturalMood(Sanguine)`

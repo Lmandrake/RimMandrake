@@ -411,6 +411,21 @@
    }
   },
   {
+   "statement": "The giants of the Miasma and of the Grey Sea are one kind (2026-09-07): born in the mangrove nurseries of the Miasma, they live as adults in the Grey Sea and come back to the Miasma to die. The elders that are too broken by brine to go out again are the mothers that guard the next young. [FREEZE:249-253]",
+   "sources": {
+    "FREEZE:249-253": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "**Ruled:** wardens **breed and are born in the Miasma's mangal nurseries**,",
+      "spend their **adult lives in the Grey Deep as the brine adults**, and **return to",
+      "the Miasma to die** — the elders too brine-broken to go back out become the",
+      "**warden mothers** guarding the next crèche.",
+      ""
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): a crew that carries her young back is no longer prey to her. A harvest inside her reach ends that at once. [DESIGN:153-160]",
    "sources": {
     "DESIGN:153-160": {

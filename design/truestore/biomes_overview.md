@@ -5,7 +5,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## How many, and what counts as one
 
 - The painted planet holds 27 biomes; one of them is the Auroral Umbra, the land of unending aurora. The Lantern Deeps are not among the 27: they are a cave under a cold night-side biome, and the ship cannot fly to them. [BIOMES:30] [DEEPS:14-19] [LWORDS:8-9]
-- A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:50]
+- A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:51]
 - All biomes ship as one mod, Baroque Biomes: "All as one" (2026-12-22). The player can switch each biome on or off. [BIOMES:11] [HISWORDS:3531]
 - The planet shows only our own biome names, never those of the base game: "I want only our names everywhere, alwys" (2026-10-25). [HISWORDS:2296]
 
@@ -14,31 +14,35 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Every biome is worth a visit for something that only it has. [VISIT:3-4]
 - Small shy Watchers live in the biomes: a charm that also warns the player. In some disturbing biomes (maybe the Rot, the Contagion, the Warscar) they are unsettling; in hostile, difficult land (maybe the Long Shade, the Stillsand) the player can earn their trust (2026-12-22). [HISWORDS:3506]
 - Likely every biome except the Pyrelands needs a deep pass for a realistic ecosystem. That comes after we see what the pass does for the Contagion (2026-12-25). [HISWORDS:3865]
-- Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:134]
-- Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: "we no longer care about version" (2026-12-21). [BIOMES:135] [HISWORDS:3332]
-- Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:110]
+- Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:135]
+- Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: "we no longer care about version" (2026-12-21). [BIOMES:136] [HISWORDS:3332]
+- Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:111]
 - Every test map of a biome has Huge Things from now on: "It's fundamental to Baroque Biomes" (2026-12-25). Every map also gets the zoomed-out view of the canopy that shows the really big plants, "even when it's sparse" (2026-12-25). [HISWORDS:3860]
 - Every biome uses FlowWorks for real depth where it makes the land better, above all where a map is bland and bare: "Craters can actually be holes now, not just crater-images on the ground" (2026-12-25). [HISWORDS:3940]
 - A biome is a map generator, "not a single place dungeon": "It has to be able to produce many different interesting maps to explore on command" (2026-12-26). Use mutators as much as possible for this; what a mutator cannot do, Inhabited puts on the map (2026-12-23). [HISWORDS:3987]
-- Each biome names its own natural stones. [BIOMES:117]
+- Each biome names its own natural stones. [BIOMES:118]
 - Minerals are sparse and differ by biome, so that certain biomes must be visited for certain resources. Each mineral has a home biome and a minor second one; some biomes stay without; rocky biomes hold about 10 steel deposits on a map (2026-10-28). [HISWORDS:2309]
 - Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]
 - A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
 - Plants spawn only in their own biomes. A player can learn to plant them in other biomes, or move them there, if the conditions are right (2026-12-05). [HISWORDS:3149]
+- The biomes never lie as rings around the point under the sun: no bullseye world. The distance from that point sets the energy that a place has, its temperature (a thing of its own, 2026-09-05) sets which life is possible, and a local thing (water, a vent, height, an impact, a wreck field) sets what the place is. [GRAMMAR:35-46] [HISWORDS:200]
+- RULED (2026-09-05): where life is lush. On the day side only along rivers and coasts, a thin green line and never a region. The twilight belt is solitary, not lush. The night side is dense in its own way, with very alien life and not with green plants. [GRAMMAR:107-116]
+- RULED (2026-09-18): the dry lands of the day side are one ladder. The Stillsand is absence: it is far from all water. The Long Shade lives by shade: its hills cast shadows and the sun is high enough for them to matter. The Leaning Scrub is where the shade economy ends: the land is flat and the sun is so low that nothing must hide from it. [GRAMMAR:186-190]
 - Natives of a biome drink the water of their own land: "natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period" (2026-11-01). [HISWORDS:2328]
-- Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:63]
-- No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]
-- No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
-- A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]
+- The truce at a water between hunter and hunted holds where the animals can see each other come and can keep their distance. In closed water (a slot canyon, a walled crack, a roofed pool) there is no truce (2026-09-07). [FREEZE:158-161]
+- Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:67]
+- No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:85-86]
+- No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:79]
+- A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:145]
 
 ## The four poisoned places, and what divides them
 
 His ruling of 2026-12-28. No place borrows the mark of another.
 
-- **The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:158-160]
-- **The Warscar: an army that died violently.** The classic pollution of the game: toxins, poisonous byproducts, deliberate poison and spent fuel, with a touch of bioweapons mostly neutered by the poisons. [RULINGS:158]
-- **The Rust Cathedral: the effluent of a working megastructure of nanotech.** Very different, and much less toxic. [RULINGS:158]
-- **The Cauldron: a natural boiling pot.** Lighter and traditional metals, acid and exotic organic molecules, driven by steep heat gradients, lightning and gas from unknown processes deep below. [RULINGS:158]
+- **The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]
+- **The Warscar: an army that died violently.** The classic pollution of the game: toxins, poisonous byproducts, deliberate poison and spent fuel, with a touch of bioweapons mostly neutered by the poisons. [RULINGS:160]
+- **The Rust Cathedral: the effluent of a working megastructure of nanotech.** Very different, and much less toxic. [RULINGS:160]
+- **The Cauldron: a natural boiling pot.** Lighter and traditional metals, acid and exotic organic molecules, driven by steep heat gradients, lightning and gas from unknown processes deep below. [RULINGS:160]
 
 ## The seas
 
@@ -81,3 +85,5 @@ His ruling of 2026-12-28. No place borrows the mark of another.
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| GRAMMAR | `old-designs:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md` |

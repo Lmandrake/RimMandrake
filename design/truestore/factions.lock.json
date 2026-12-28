@@ -558,7 +558,7 @@
    "statement": "Each faction has one leader, by his table of 2026-08-13. The Hutts: Lord Gorga the Immense. The Empire: Emperor Palpatine. The Homestead: High Marshal Taren Voss, a human. The Tribes: War Chief Torr'gan. The Free Droids: First Speaker R-41 Rell. The Wildsteam: Elder Rroowaak, a Wookiee. The Deepwater: High Warden Neris Cal, a Mon Calamari. The Hive: Archduke Korrik the Shaper. The Helix: the Director. The Blackstar: Captain Jaxen Marr, a Mandalorian. The Trade Moot: First Bargainer Kiknik the Wealthy. The Junkers: Scraplord Tarn Vox the Brutal. The machines are no polity and have no leader. [ROSTER:114-130]",
    "sources": {
     "ROSTER:114-130": {
-     "file": "design/Jawa/worldbuilding/faction_world_spec.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_world_spec.md",
      "text": [
       "**This is the string the game shows and the string the player says out loud.**",
       "",
@@ -585,7 +585,7 @@
    "statement": "PROPOSED (an older reading, which he has not corrected): what each people should feel like after three meetings is written, one paragraph for each. The Moot, for one, still drives the same sandcrawler round that it has driven for two hundred years, and makes the clan feel superior and homesick at once; a Junker's warcasket is that Junker's biography, each plate cut off a body; a Blackstar hunter who was shamed comes back alone, better armed, for the one who did it. [ROSTER:374-456]",
    "sources": {
     "ROSTER:374-456": {
-     "file": "design/Jawa/worldbuilding/faction_world_spec.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_world_spec.md",
      "text": [
       "## 7. Who they are — the player-facing read",
       "",
@@ -1347,6 +1347,19 @@
    }
   },
   {
+   "statement": "Their faith demands that they swear off the old ways of high technology and of water mastery (2026-09-07). [FREEZE:329-331]",
+   "sources": {
+    "FREEZE:329-331": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "  and water mastery.** That is a standing fact about the Deep Tribes, not a",
+      "  Pyrelands detail.",
+      ""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Only Star Wars peoples are among them. [FWORDS:133-134]",
    "sources": {
     "FWORDS:133-134": {
@@ -1905,7 +1918,7 @@
    "statement": "The Director's name is an open case: Ko Saiyan in the faction files, Ynnu Sorne-Ehr in the cast of named people (`OPEN_CONFLICTS.md`, \"The name of the Director of the Helix\"). [ROSTER:126]",
    "sources": {
     "ROSTER:126": {
-     "file": "design/Jawa/worldbuilding/faction_world_spec.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_world_spec.md",
      "text": [
       "| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Arkanian (owner card 2026-12-27; Kaminoan before) |"
      ]
@@ -1916,7 +1929,7 @@
    "statement": "What they sell to a clan in their favour is changes to the body, a ladder of eight steps called the Ascendant Ladder: growth vats, xenogermination, fertility procedures, biosculpting, the neural supercharger, gene processing, archogenetics, bioregeneration. [TECH:188] [LADDER:98-104]",
    "sources": {
     "TECH:188": {
-     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
      "text": [
       "| **The gene ladder** — growth vats, xenogermination, gene processing, biosculpting, archogenetics, bioregeneration, neural supercharger, fertility procedures | manifest today: 8 rows held by `Helix`; *\"the Ascendant Genome\"*; *\"complete gene extraction and implantation\"* (`faction_roster_v2.md` §9) | SOURCED — one of \"those four\". v3's argument stands: pricing the temptation in *who you had to befriend* beats pricing it in points |"
      ]
@@ -2273,6 +2286,18 @@
    }
   },
   {
+   "statement": "They are hostile on sight and can be bribed. They are no permanent enemy (his ruling of 2026-08-13). [BIGROSTER:2323-2324]",
+   "sources": {
+    "BIGROSTER:2323-2324": {
+     "file": "old-designs:design/Jawa/worldbuilding/faction_roster_v2.md",
+     "text": [
+      "| ~~Starting goodwill~~ | ~~**−90**~~ **CUT FROM V1** — `FactionDef` has no goodwill field. Hostile on sight and bribable, **not** permanent. |",
+      "| Permanent enemy | **No** — owner's ruling 2026-08-13; hostile-but-bribable |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Ion emplacements are the Empire's. Tesla and railgun are the Helix's. Big flamers and the dedicated turrets are the Junkers'. Gravitic pieces belong to Rakatan ruins and vaults. Bio spitters are the Hive's, the ballista the Tribes', the uranium slug the Homestead's, beam and incinerator complexes the Hutts'. The anticraft caster is the ship's. [FACTIONS:222-227]",
    "sources": {
     "FACTIONS:222-227": {
@@ -2604,14 +2629,14 @@
    "statement": "The Celestial Rogues are banned too, by his card of 2026-10-20, and their people are cut from the orbital quests and wreck sites of the base game. [UNWANTED:230-231] [UNWANTED:243-244]",
    "sources": {
     "UNWANTED:230-231": {
-     "file": "design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md",
+     "file": "old-designs:design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md",
      "text": [
       "Banned by the owner's card, 2026-10-20: *\"Celestial Rogues is another faction you may not want. Ban it too?\"* ->",
       "**\"Ban Celestial Rogues\"**. Same recipe as the Space Exchange, because the same engine path keeps it alive:"
      ]
     },
     "UNWANTED:243-244": {
-     "file": "design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md",
+     "file": "old-designs:design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md",
      "text": [
       "- **Its pawns are cut from Odyssey content too** — owner by card, 2026-10-20: *\"Odyssey orbital fugitive quest and",
       "  salvager wreck sites still spawn Celestial Rogues pawns; keep?\"* -> **\"Cut them\"**. Hidden and defeated do not gate"
@@ -2623,7 +2648,7 @@
    "statement": "The Free Droid Enclaves hold the building of droids; the Junkers warcaskets, and flame and sump gas technology; the Hive sonic and hive technology; the Helix genetics. The Homestead holds the technology to repair and make vaporators. The Deepwater hold rebreathers. The Empire holds true vacuum suits, drop pods, smaller shuttles and true hyperspace. [TECH:10-17]",
    "sources": {
     "TECH:10-17": {
-     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
      "text": [
       "> \"Those four make sense, plus Homestead has the unique vaporator tech for repairing and creating",
       "> them. Wildsteam may have some unique tech related to their jungle home. Hutts fencing them makes",
@@ -2641,7 +2666,7 @@
    "statement": "The Hutts fence the technology of the others and may have black-market things of their own. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. The Tusken hold the better of two heat cloths, and no powered suit: \"Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule.\" The Wildsteam hold \"The wet-bulb kit — sealed suit, dry-air blower, boiler/steam-works, blower-door domes.\" (cards of 2026-09-26) [TECH:10-17] [HISWORDS:1246]",
    "sources": {
     "TECH:10-17": {
-     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
      "text": [
       "> \"Those four make sense, plus Homestead has the unique vaporator tech for repairing and creating",
       "> them. Wildsteam may have some unique tech related to their jungle home. Hutts fencing them makes",
@@ -2665,7 +2690,7 @@
    "statement": "His method: connect each local technology to a faction that is its source, beside the chance to see it in the land, and ask what technology each people needs in order to live where it lives. [TECH:17-19]",
    "sources": {
     "TECH:17-19": {
-     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
      "text": [
       "> holds rebreathers. See what I'm doing? I'm looking through the 'local tech' and connecting them",
       "> together with faction sources in addition to the chance observation in the environment, plus",
@@ -2678,7 +2703,7 @@
    "statement": "Price is the gate, and likely the only road to Imperial goods, which are marked up. Drugs, chemfuel and infrastructure come from the Empire or the Junkers, by how advanced they are. [TECH:21-22]",
    "sources": {
     "TECH:21-22": {
-     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
      "text": [
       "> \"Yes, price is the gate, and likely the only route to marked-up imperial goods. For the drugs,",
       "> chemfuel, infrastructure that's a mix between Imperial and Junker depending on how advanced it is.\""
@@ -3185,7 +3210,7 @@
    "statement": "A long courtship of a faction is not always on the critical path: \"you don't HAVE to have bowcasters, let the player go after it if they really want it. Only the critical path should be normalized. Side-questing is a good thing.\" [TECH:24-26]",
    "sources": {
     "TECH:24-26": {
-     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
      "text": [
       "> \"long-courting isn't all critical path: you don't HAVE to have bowcasters, let the player go",
       "> after it if they really want it. Only the critical path should be normalized. Side-questing is a",

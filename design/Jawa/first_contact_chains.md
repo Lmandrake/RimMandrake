@@ -1,4 +1,4 @@
-<!-- status: draft — BENCH proposal for owner ruling, 2026-08-30. Item: FIRST_CONTACT_CHAINS_1 -->
+<!-- status: live — PROPOSED by an agent, 2026-08-30; built in src/RimUtinni/Rites. Item: FIRST_CONTACT_CHAINS_1 -->
 # First Contact — the nine unveilings
 
 _Rulings F4 + F15 (`salvation_engine_review.md`): all nine meters start VEILED.
@@ -46,8 +46,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   had a past, and now it has only pieces. Below the heaps of this old vessel —
   once a maker of worlds, though none aboard remember it — a scarred hand
   closes. Rekko of the Second Hand has taken notice of them."*
-- **DELIGHT.** The first offense is written, not charged. Instead: next
-  morning one thing from the scrap heap is found **working**, set upright beside
+- **DELIGHT.** The first offense is written, not charged. Instead: the next
+  day one thing from the scrap heap is found **working**, set upright beside
   the path (his matrix S-boon as a one-off gift), and the Narrator points at a
   gleam in the wastes — a salvage spot marked on the map. *"He shows them what
   the discarded are worth. He will not show them twice for free."*
@@ -60,14 +60,14 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
 
 ## ② Ta'Baa the Unrooted — second, because his clock runs while you do nothing
 
-- **SHOCK.** The fourth or fifth night rooted on the landing tile, with no
+- **SHOCK.** The fourth or fifth day rooted on the landing tile, with no
   order given and no fuel line open, the gravship's engines **ignite for three
   seconds** — a full-throated cough that lights the dunes and wakes every
-  sleeper — then die. Frost of the night sizzles off the nozzles. No fault is
-  found in the morning.
+  sleeper — then die. The sand ticks as it cools under the nozzles. No fault is
+  found.
 - **CURIOSITY.** *"The strange little creatures have been here five days. The
   ship counted every one of them. Somewhere in its long life it learned that a
-  thing which stops moving is already being buried — and tonight, dreaming, it
+  thing which stops moving is already being buried — and just now, dreaming, it
   tried to leave without them."*
 - **DELIGHT.** For one full day the wind turns and blows toward open country
   — a one-off Tailwind; a herd passes along it, wanderlust singing. On the
@@ -83,18 +83,18 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
 
 ## ③ Oomo the Unspilled — third, because the clan couples early and often
 
-- **SHOCK.** The first night two Jawa share a bunk, every tap, cistern and
+- **SHOCK.** The first time two Jawa share a bunk, every tap, cistern and
   recycler aboard begins to **thrum in time** — a deep slow pulse like a heart
   underwater — and condensation beads on the temple walls until the sacred
-  chamber glistens. The ship sweats. It lasts until dawn.
-- **CURIOSITY.** *"Waters passed between two of them tonight, both robes on a
+  chamber glistens. The ship sweats. It lasts until they wake.
+- **CURIOSITY.** *"Waters passed between two of them, both robes on a
   single hook, and not one drop was lost. The vessel has carried ten thousand
   cradles in its time — someone might ask it, someday, what it once seeded — and
   it remembers what a colony is FOR. Oomo the Unspilled counts every mouthful,
   every egg, every shared bed. He has begun counting theirs."*
-- **DELIGHT.** Overnight one sickness aboard breaks — a one-off Body's
+- **DELIGHT.** While they sleep one sickness aboard breaks — a one-off Body's
   Tide; the sick sleep easy; the next meal cooked tastes like a feast (mood,
-  not material). With no one sick, dew beads the hull until morning. The household is being *tended*.
+  not material). With no one sick, dew beads the hull until they wake. The household is being *tended*.
 - **REALIZATION.** *"The ship counts every mouth and every bed."*
 - **STRATEGY.** The player cooks real meals (paste is drought), builds proper
   bunkrooms, tends the sick promptly, starts thinking of the colony as a
@@ -114,7 +114,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   dune, a rock, a nothing. Those inside, holding their breath, do not yet know
   what they are living in: a thing built to be unseen between the stars. A pair
   of orange eyes has watched them from the dark since the day they landed.
-  Tonight the eyes are pleased."*
+  Just now the eyes are pleased."*
 - **DELIGHT.** His blessing is an absence, pointed at: days later the Narrator
   reports **the raid that did not come** — a threat passed by without ever
   rolling against you. Dread and gratitude in one letter.
@@ -174,10 +174,10 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
 - **CURIOSITY.** *"Perhaps the one holding the wrench felt it reach. Current has
   run in these walls since before their clan had a name for lightning, and it is
   LONELY. Once, ten thousand hands moved at its word. Ohm the All-Current has
-  counted what they woke tonight: one. He would like to discuss the other nine
+  counted what they woke just now: one. He would like to discuss the other nine
   thousand nine hundred and ninety-nine."*
-- **DELIGHT.** The rewoken machine runs a flawless day — and next morning, one
-  *other* broken machine aboard is found quietly repaired in the night (his
+- **DELIGHT.** The rewoken machine runs a flawless day — and the day after, one
+  *other* broken machine aboard is found quietly repaired while all slept (his
   matrix M-boon as a one-off calling card).
 - **REALIZATION.** *"The machines aboard are somebody's hands — and he wants
   more of them."*

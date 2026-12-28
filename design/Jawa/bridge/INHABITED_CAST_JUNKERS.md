@@ -10,9 +10,8 @@ wasted in the warrens. Not the plate. Not the meat."*_
 failure I feared (generic post-apocalyptic raiders) and came back with **a trade**: a
 claim-code, a saint, a licensed flaw-breaker, a weights-and-measures office for bribes, and
 eleven cutting torches tuned to a chord.
-⭐ **It read the actual `ideoName` and found a defect in `INHABITED_DESIGN.md` §5.9**, which
-had taken *"no doctrine, only the ladder"* off `FACTION_SPEC.md:47`'s table as the faith
-name. It is not — it is the characterisation. **The def says `the Weight`.** Table corrected.
+⭐ **Their faith is called `the Weight`.** *"No doctrine, only the ladder"* describes how they
+live. It is not the name of the faith.
 ⭐ **The contradiction is load-bearing on that faith, not decoration:** Prah Sook is the
 kindest man on the Strip *and* butchers the dead, because the Weight says nothing is wasted.
 Rute Baan is scrupulously honest *about bribes*. Vagh Oro asks after your knee before he
@@ -43,7 +42,7 @@ is kept in longhand.
 `skills: Intellectual 14`
 childhood: a metre tall, in a species that is old at forty. Read the claim-code at nine.
 adult: owns more of Grave Nine than the Scraplord and has stripped almost none of it.
-> The smallest man on the field, four metres up on strapped stilts every dawn, screaming his claim across the scatter in a voice like a drill going into tin. He worked out that the code says *shadow*, not hand, and he has never once worked out that a claim you cannot strip is a debt — he holds eleven of them and is genuinely thrilled about it.
+> The smallest man on the field, four metres up on strapped stilts at every first bell, screaming his claim across the scatter in a voice like a drill going into tin. He worked out that the code says *shadow*, not hand, and he has never once worked out that a claim you cannot strip is a debt — he holds eleven of them and is genuinely thrilled about it.
 
 **Ossa Grell** · Snivvian · f · 44
 `traits: GreatMemory, Abrasive, TorturedArtist`
@@ -70,8 +69,8 @@ adult: counts fasteners off the line. Still sends a tithe to an address that is 
 `traits: VoidFascination, Ascetic, Delicate`
 <!-- CAST_ROSTER_DEAD_MASK_1, 2026-08-23: the `apparel: guy762_KelDorMask` line that was here named a def from guy762.StarWarsXenotypes, a mod switched off and consolidated into mandrake.starwarsraces (C36). It resolved to nothing, logged a red cross-reference error every load, and this character wore no mask in play. Renaming it to RimMandrake_KelDorMask does NOT work - that def is ParentName="ResourceBase", not apparel. In this stack a Kel Dor mask is a GENE, RimMandrake_HeadAttachment_keldormask, and cast_to_xml.py cannot express a gene: it parses weapon/apparel/item/skills and nothing else. Giving these two the gene is CAST_MASK_AS_GENE_1. -->
 childhood: two hundred years of family in the upper atmosphere. He came down in a hull.
-adult: cutter, day shift. Climbs the standing spine every single night.
-> He cannot breathe your air and never forgets it — the mask, the goggles, the ninety-second margin if either cracks. Every night he free-climbs sixty metres of unsecured wreck to sit on the highest plate on the field and look straight up, and he has been told what a fall would do to him, and he goes up anyway, and he is the gentlest man in the camp about everything else.
+adult: cutter, day shift. Climbs the standing spine every single rest.
+> He cannot breathe your air and never forgets it — the mask, the goggles, the ninety-second margin if either cracks. Every rest he free-climbs sixty metres of unsecured wreck to sit on the highest plate on the field and look straight up, and he has been told what a fall would do to him, and he goes up anyway, and he is the gentlest man in the camp about everything else.
 
 **Illiwa Suum** · Nautolan · f · 33
 `traits: Kind, NaturalMood(Depressive), Delicate`
@@ -97,7 +96,7 @@ adult: the Scraplord's collector. Has never been beaten and expects another eigh
 `skills: Mining 15`
 childhood: won her trade at twenty, tusks against a cousin, in the proper way.
 adult: six years down the same shaft, working it beautifully.
-> Four feet of ferocious pride in a shaft that everybody else in camp knows is a sewage tender. Telling an Ugnaught her work is worthless is an insult you do not survive socially, so nobody has, for six years, and the lie has grown into a full camp custom with its own polite noises. She comes up every evening filthy and satisfied and tells you what she found.
+> Four feet of ferocious pride in a shaft that everybody else in camp knows is a sewage tender. Telling an Ugnaught her work is worthless is an insult you do not survive socially, so nobody has, for six years, and the lie has grown into a full camp custom with its own polite noises. She comes up at the end of every shift filthy and satisfied and tells you what she found.
 
 ---
 
@@ -203,7 +202,7 @@ adult: sells fasteners. Sorted by thread, then by length, then by alloy.
 `item: Beer`
 childhood: tusks, a bad temper, and a barge crew that took him because he could lift.
 adult: **the man the Bolt missed.** The saint. The relic on the post is his.
-> They wheel him out at the turn of the season and he is furious about it, because he remembers that morning with total clarity and it was not a miracle — he was drunk, he was asleep in the wrong bay, and the bolt went past his ear because he was lying down. He has said this in public for seventy years. It has been folded into the liturgy as the saint's humility. Leave a bottle in sight and you lose him for three days.
+> They wheel him out at the turn of the season and he is furious about it, because he remembers that day with total clarity and it was not a miracle — he was drunk, he was asleep in the wrong bay, and the bolt went past his ear because he was lying down. He has said this in public for seventy years. It has been folded into the liturgy as the saint's humility. Leave a bottle in sight and you lose him for three days.
 
 **Ziri Nask** · Twi'lek · f · 17
 `traits: FastLearner, Abrasive, Beauty(Pretty)`

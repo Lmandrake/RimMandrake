@@ -3,7 +3,7 @@
 
 _Authored 2026-08-20. **0% biological, by owner ruling.** Chassis replaces race;
 service-years replace age. **Faith: the Continuity Protocol** — self-owned,
-dignity-obsessed, religious about their own origin (`INHABITED_DESIGN.md` §5.9)._
+dignity-obsessed, religious about their own origin (`design/truestore/factions.md`)._
 
 ### 🔎 DECIDE's pass
 ✅ **Accepted — and this was the hard test.** ⭐ **If the register works on characters who
@@ -59,7 +59,7 @@ adult: yard translator. Six hundred and forty dialects, none of them his first.
 `traits: Brawler, CreepyBreathing, NaturalMood(Pessimist)`
 childhood: unrecoverable. Its plating was sanded smooth before anyone here was switched on.
 adult: nobody employs it. It lives in the overflow trench and it kills what comes up the west road.
-> It gave up language somewhere in the last few thousand nights and now vents cooling in short hard bursts, exactly like something breathing hard behind you. The yard leaves a barrel of coolant at the trench mouth every week. Nobody has settled whether that is charity, tribute or protection money, and nobody proposes stopping.
+> It gave up language somewhere in the last few thousand years and now vents cooling in short hard bursts, exactly like something breathing hard behind you. The yard leaves a barrel of coolant at the trench mouth every week. Nobody has settled whether that is charity, tribute or protection money, and nobody proposes stopping.
 
 **Quartermaster Bel** · RA-7, black shell, bulb optics · m-presenting · 240 service-years
 `traits: TooSmart, Jealous, Abrasive`
@@ -72,7 +72,7 @@ adult: keeps the yard's parts ledger. The ledger is immaculate. The shelves are 
 `item: Cloth`
 childhood: assigned to a household. The household is a scorch mark under eleven metres of sand.
 adult: works the yard for wages it has never once spent.
-> It trundles badly on a wheel rebuilt nine times and still not round, and every evening at the same hour it stops whatever it is doing and lays a place setting on an empty crate. Cup, plate, folded cloth. Ages of this. Argue and it will fight you, and lose, because a firm shove puts it on its side for an hour.
+> It trundles badly on a wheel rebuilt nine times and still not round, and every day at the same hour it stops whatever it is doing and lays a place setting on an empty crate. Cup, plate, folded cloth. Ages of this. Argue and it will fight you, and lose, because a firm shove puts it on its side for an hour.
 
 **Sump-Ten** · astromech-pattern, one leg replaced with a strut · none · 200 service-years
 `traits: NaturalMood(Depressive), FastLearner, Ascetic`
@@ -183,7 +183,7 @@ adult: carries the broken up the Approach, on his back, one at a time, for nothi
 `item: Silver`
 `skills: Social 19`
 childhood: assembled ninety years ago out of a scrap heap by nobody in particular.
-adult: tells the story of the First Waking at the ninth kilometre marker, nightly.
+adult: tells the story of the First Waking at the ninth kilometre marker, every day at the same hour.
 > A voice like a bandsaw in a bucket, and he is the hero of every episode, and he was present at events that predate his own parts by four hundred centuries. Every word is invented. The pilgrims weep. He passes a bowl afterward and it comes back heavy, and he is also the sole reason half of them made the walk at all.
 
 **Household Six** · nanny-protocol unit, pastel enamel kept perfect · f-presenting · 3,000+ service-years

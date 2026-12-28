@@ -49,6 +49,7 @@ The user approved the look of the sand swimmers and their attacks whole, on 2026
 - Blood on the sand wakes the zuurrik, a swarm of filaments. It strips the stain and the bodies beside it to clean bone, so a battlefield does not wait to be looted. [ZUURRIK:27]
 - The gaanok, "taller than a wall and thin as famine", walks behind a party at the party's own pace. It never attacks. It waits for the one who falls, and drinks. [FILLOUT:266]
 - The soorrak is a sail-winged giant that flies and nests high in the rock, where nothing on foot can walk. [FILLOUT:27]
+- The ikee, the walking eye that Yeku keeps, lives wild here, small as grit and rare: an omen, never a herd. It lives near the water of the Weeping Stones too, and never on the night side. [IKEE:113-124] [IKEEROSTER:604-605]
 - An egg here is a canteen: a hard shell full of water. The eggs of the drazzik look the same, and hatch when someone comes near. [FILLOUT:201] [DRAZZIK:299]
 - The duumma, a fat burrower that carries water, stands still and ticks like an empty husk when a hunter is near. [FILLOUT:509]
 - The oommok, the mirror giant, moves at the pace of a shadow on a sundial, and small animals live in the shade that walks with it. [OOMMOK:83]
@@ -101,3 +102,5 @@ The user approved the look of the sand swimmers and their attacks whole, on 2026
 | CARDB | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T200500Z_owner_card_answers.md` |
 | CARDC | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T201400Z_owner_card_answers.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| IKEE | `old-designs:design/Jawa/worldbuilding/fauna_placement.md` |
+| IKEEROSTER | `design/Jawa/worldbuilding/biomes/rosters/dune_sea_deep_desert.json` |

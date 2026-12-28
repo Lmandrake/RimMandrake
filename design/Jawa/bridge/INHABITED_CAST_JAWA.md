@@ -2,7 +2,7 @@
 # `Inhabited` — cast 03: the Jawa Trade Moot
 
 _Authored 2026-08-20. **Faith: The Salvation — shared with the player.** Moral climate per
-`INHABITED_DESIGN.md` §5.9: communal, clannish, sharp trade, ⭐ thieving as a virtue. Every Jawa is male / androgynous (the user's ruling, 2026-12-24; our own invention)._
+`design/truestore/jawa_clan.md`: communal, clannish, sharp trade, ⭐ thieving as a virtue. Every Jawa is male / androgynous (the user's ruling, 2026-12-24; our own invention)._
 
 **Age is in HEMS.** The robe is given when a child first walks and let down as it grows;
 five or six hems is an adult, nine is a very old Jawa indeed. Years in parentheses for the
@@ -132,7 +132,7 @@ adult: buys engine parts at Dune's Throat and does not haggle, ever.
 `traits: GreatMemory, Gourmand, NaturalMood(Sanguine)`
 childhood: unremarkable and he skips it.
 adult: sixty years of dining out on a single afternoon.
-> He stole a landspeeder off an Imperial supply officer and put it into a sink-pit inside the hour, and he has told that story every night since, in a tent he does not own, and the meet feeds him for it. It has grown about four minutes longer per decade. It now runs the better part of an hour. It is, infuriatingly, still a good story.
+> He stole a landspeeder off an Imperial supply officer and put it into a sink-pit inside the hour, and he has told that story every day since, in a tent he does not own, and the meet feeds him for it. It has grown about four minutes longer per decade. It now runs the better part of an hour. It is, infuriatingly, still a good story.
 
 **Ekk Nnn** · Jawa · m · six hems (35)
 `traits: CreepyBreathing, Abrasive, GreatMemory`
@@ -149,13 +149,13 @@ adult: the meet's finest appraiser of drive systems. Has not used a word in nine
 `traits: VoidFascination, GreatMemory, Ascetic`
 childhood: given to the House at two hems. Has never been more than a kilometre from this rock.
 adult: sixty years overseeing four sandcrawlers he has never once seen.
-> He knows his crawlers by the smell of the Jawa who come off them, and he is never wrong about which one is dying. His chamber is lined floor to ceiling with the vocabulators of nine hundred dead droids, and he plays them one at a time, all night, every night, and calls it listening to the Salvation. Chiefs return from a season away and he tells *them* what they did.
+> He knows his crawlers by the smell of the Jawa who come off them, and he is never wrong about which one is dying. His chamber is lined floor to ceiling with the vocabulators of nine hundred dead droids, and he plays them one at a time, through every sleep, and calls it listening to the Salvation. Chiefs return from a season away and he tells *them* what they did.
 
 **Tekki Nkik** · Jawa · m · seven hems (61)
 `traits: Ascetic, Kind, GreatMemory`
 childhood: dug the pit for a machine he loved and never left the work.
 adult: performs the Interment of Scrap for every machine four clans cannot save.
-> A hole in the rock a kilometre deep, forty years of filling it, and he gives a broken hand-lamp the full rite at three in the morning if three in the morning is when it died. He can name every unit down there. He has no patience whatsoever for living people, tells them so, and has never been contradicted.
+> A hole in the rock a kilometre deep, forty years of filling it, and he gives a broken hand-lamp the full rite in the middle of a sleep if the middle of a sleep is when it died. He can name every unit down there. He has no patience whatsoever for living people, tells them so, and has never been contradicted.
 
 **Ubbi Sur** · Jawa · m · four hems (17)
 `traits: FastLearner, Brawler, Abrasive`
@@ -169,7 +169,7 @@ adult: not yet. He has strong feelings about that.
 `skills: Cooking 17`
 childhood: a crawler with ninety-one souls aboard.
 adult: eleven years in the Still House kitchen, since it burned.
-> He cooks for ninety-one people every single night, out of stores the House cannot spare, and the House lets him, and eats what it can, and buries the rest at dawn. He is not sad and will not be treated as sad — he is brisk, loud, faintly contemptuous of your knife technique, and if you stand in his kitchen looking sympathetic he will put a bowl of roots in your hands and tell you to chop.
+> He cooks for ninety-one people every single day, out of stores the House cannot spare, and the House lets him, and eats what it can, and buries the rest before they wake. He is not sad and will not be treated as sad — he is brisk, loud, faintly contemptuous of your knife technique, and if you stand in his kitchen looking sympathetic he will put a bowl of roots in your hands and tell you to chop.
 
 **Hobb Tann** · Jawa · m · seven hems (58)
 `traits: Abrasive, GreatMemory, SlowLearner`
