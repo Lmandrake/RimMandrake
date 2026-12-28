@@ -2,6 +2,8 @@
 
 **Job 1, and the only one now: `infrastructure/agents/MONOLITH_BALANCE_JOB.md`.** Start it when the user says go in the window on Monolith. At 2:47 PM PST on Dec 28 he said "I asked Monolith to stop for now", and at 2:50 PM "I would love Monolith to grind on this" of that job.
 
+**Before job 1: the old leftovers in your checkouts.** The user asked you at about 2:54 PM PST on Dec 28 to summarize what lay there from before today, for the Conductor to decide on. Commit that summary as `infrastructure/agents/MONOLITH_REPORT.md`. For each group of files give: the path, the count and size, the newest date, which run or job made it, whether origin/main holds the same or a newer copy (compare the bytes), and your proposal: keep and land, archive, or delete. **Delete, reset, stash or clean nothing of it until the Conductor's answer stands in that same file:** some of it may be the only copy.
+
 **The list of chunks below is on hold.** Take none of it until he or the Conductor says so on this page. Push work that is already made to a branch.
 
 ## How we talk
