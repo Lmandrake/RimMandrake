@@ -1228,6 +1228,27 @@ def main(argv) -> int:
                     rc = f"crashed: {type(e).__name__}: {e}"
             check(f"[kick] malformed heartbeat ({label}) kicks instead of crashing", rc == 0 and calls, (rc, calls))
 
+        # [vm] a fresh heartbeat over a dead VictoriaMetrics must fail the unit once the oldest held batch is past
+        # VM_DOWN_S: 2026-12-27 VM crashed on every start and this check answered ok each time
+        sp = os.path.join(st, "vm_spool")
+        shutil.rmtree(sp, ignore_errors=True)
+        os.makedirs(sp)
+        for label, err, held, want in (("up, nothing held", None, None, 0), ("down 1 min", "URLError: refused", 60, 0),
+                                       ("down 20 min", "URLError: refused", 1200, 1),
+                                       ("back, still replaying", None, 1200, 0)):
+            for fn in os.listdir(sp):
+                os.remove(os.path.join(sp, fn))
+            if held:
+                for back in (held, 5):
+                    ns = time.time_ns() - back * 10**9
+                    open(os.path.join(sp, f"spool_{ns:020d}_1_000000.jsonl"), "w").close()
+            with open(os.path.join(st, "heartbeat.json"), "w") as f:
+                json.dump({"at": time.time(), "vm_error": err}, f)
+            with patch.object(health, "cfg", lambda: c):
+                rc = health.main(["--kick"])
+            check(f"[vm] health with VictoriaMetrics {label}: exit {want}", rc == want, rc)
+        shutil.rmtree(sp, ignore_errors=True)
+
         # [supervise] `telemetry down` (supervise.main(["stop"])) must stop the real telemetryd PID from
         # heartbeat.json (not the dead Store python launcher stub PID in pids.json), must not kill an unrelated
         # recycled PID for a dead non-code service, and must still stop services when state/DISABLED is set.

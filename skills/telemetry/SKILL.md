@@ -113,7 +113,8 @@ producers                                  Windows, E:\telemetry  (survives wsl 
   either Archmagi game's.
 - `rm_proc_*` and `rm_game_process_up` count any RimWorld process on Archmagi.
 - Page: `design/specs/2026-11-23-telemetry-any-game/boundary.md`.
-- No program carries an alarm out of telemetry. To see an open alarm, run `telemetry health`.
+- One alarm leaves telemetry: `rm-telemetry-health.service` fails when VictoriaMetrics is down for more than 10 minutes, and
+  ops_watch reads the failed unit. To see any other open alarm, run `telemetry health`.
 - The daemon, the stores, Grafana and the CLI run on the Windows side **with no window** (`references/traps.md`, "Visible windows").
 - WSL does three things only. WSL exports its own sources, copies the other machines' game records, and
   `rm-telemetry-health.timer` watches the heartbeat.
