@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Acceptance test for RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END.
 
-Runs the real job_result.py CLI and the real end steps (whole_jobs.record_end,
-detached_helper.write_end_record) against temporary fixtures (temp ledger,
+Runs the real job_result.py CLI and detached_helper.write_end_record against temporary fixtures (temp ledger,
 temp hand-off journal, temp Conductor log, temp job folders). Never touches
 live state.
 """
@@ -205,6 +204,41 @@ def not_read_keeps_its_cause():
         check(legacy.get("class") == "not-read", f"not_read_keeps_its_cause: COULD NOT LOOK must share not-read class: {legacy!r}")
 
 
+def detached_end_fixture(root, **overrides):
+    import handoff_record as HR
+
+    journal = root / "handoffs.jsonl"
+    writers = root / HR.WRITERS_FILE
+    writers.write_text(json.dumps({
+        "writers": {"detached_helper": {"state": "live", "since": "2026-12-01T00:00:00Z",
+                                        "why": "test", "by": "selftest"}},
+        "last": {},
+    }), encoding="utf-8")
+    raw = dict(writer="detached_helper", ticket="none", about="run:rm-detached-bench-fixture",
+               kind="run ended: success", outcome="done", reason="-", at="2026-12-07T18:30:00Z",
+               next_act="Read the run result.", evidence="run:rm-detached-bench-fixture",
+               text="The fixture run ended.")
+    raw.update(overrides)
+    return raw, journal, writers
+
+
+def prose_result_still_writes_detached_end():
+    import detached_helper as DH
+    import handoff_record as HR
+    import job_result as JR
+
+    with tempfile.TemporaryDirectory(prefix="accept_job_result_end_") as tmp:
+        raw, journal, writers = detached_end_fixture(Path(tmp))
+        with patch.dict(os.environ, RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers)):
+            record, step = DH.write_end_record(raw, NOW, result_text="The run left a prose report.")
+        events = HR.read_events(str(journal))
+        check(record is not None and len(events) == 1, f"prose result must write one detached end record: {step}")
+        evidence = events[0].get("evidence", "") if events else ""
+        fields = evidence.partition(JR.EVIDENCE_PREFIX)[2]
+        check(bool(fields) and json.loads(fields)["STATUS"] == "COULD NOT LOOK",
+              f"prose result must retain the unread status in evidence: {evidence!r}")
+
+
 def main():
     for fn in (
         complete_result_passes,
@@ -214,6 +248,7 @@ def main():
         coined_status_value_is_named,
         pronoun_without_subject_is_named,
         not_read_keeps_its_cause,
+        prose_result_still_writes_detached_end,
     ):
         try:
             fn()

@@ -179,10 +179,48 @@ def wait_reason_checked_at_writer_never_refused_at_reader():
               f"rimflow wait must note binding-language faults with repair: {combined!r}")
 
 
+def result_files_report_language_fault_and_stay_readable():
+    with tempfile.TemporaryDirectory(prefix="accept_records_result_") as tmp:
+        for name in ("RESULT.md", "DONE.md"):
+            lines = ["SUMMARY: It should wait for the belt." if line.startswith("SUMMARY:") else line
+                     for line in VALID_DONE_LINES]
+            path = Path(tmp) / name
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            checked = run_cli(TOOL, "check", str(path))
+            output = checked.stdout + checked.stderr
+            check(checked.returncode == 1 and "SUMMARY" in output and "pronoun" in output.lower(),
+                  f"{name}: writer must name the summary language fault: {output!r}")
+            read = run_cli(TOOL, "read", str(path))
+            fields = json.loads(read.stdout) if read.returncode == 0 else {}
+            check(fields.get("SUMMARY") == "It should wait for the belt.",
+                  f"{name}: reader must keep the summary: {read.stdout}{read.stderr}")
+
+
+def detached_end_reports_language_fault_and_stays_readable():
+    import detached_helper as DH
+    import handoff_record as HR
+    import job_result as JR
+    from selftest_accept_job_result import detached_end_fixture
+
+    with tempfile.TemporaryDirectory(prefix="accept_records_end_") as tmp:
+        raw, journal, writers = detached_end_fixture(Path(tmp), next_act="It should wait for the belt.")
+        faults = JR.check_end_record(raw)
+        check(any("next_act" in fault and "pronoun" in fault.lower() for fault in faults),
+              f"end writer check must name the next_act language fault: {faults!r}")
+        with patch.dict(os.environ, RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers)):
+            record, step = DH.write_end_record(raw, NOW)
+        events = HR.read_events(str(journal))
+        check(record is not None and len(events) == 1, f"language fault must leave a readable end record: {step}")
+        notes = events[0].get("notes", []) if events else []
+        check(any("next_act" in note and "[should]" in note for note in notes), f"end record must retain the language fault: {notes!r}")
+
+
 def main():
     for fn in (
         handoff_record_checked_at_writer_never_refused_at_reader,
         wait_reason_checked_at_writer_never_refused_at_reader,
+        result_files_report_language_fault_and_stay_readable,
+        detached_end_reports_language_fault_and_stays_readable,
     ):
         try:
             fn()

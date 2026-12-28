@@ -129,6 +129,15 @@ def t_a_promise_without_a_test_is_dirty():
     eq("does-a-third-thing" in line and "t_does_a_third_thing" in line, True, "missing test: detail names it")
 
 
+def t_a_defined_but_uncalled_test_is_dirty():
+    r = root("uncalled", {"design/specs/p/boundary.md": "tests/t_p.py"})
+    write(r, "tests/t_p.py", (TESTS_OK % 0).replace("    t_does_another_thing()\n", ""))
+    rc, rows = check("src/pkg/one.py")
+    eq((rc, state(rows, "src/pkg/one.py")), (1, "DIRTY"), "an uncalled test does not cover its promise")
+    line = rows.get("src/pkg/one.py", ("", ""))[1]
+    eq("does-another-thing" in line and "t_does_another_thing" in line, True, "uncalled test: detail names it")
+
+
 def t_a_red_tests_file_is_dirty():
     root("red", {"design/specs/p/boundary.md": "tests/t_p.py"}, tests_rc=1)
     rc, rows = check("src/pkg/one.py")
@@ -396,6 +405,7 @@ def t_a_flag_changes_no_page_state():
 def main():
     t_clean_needs_a_page_and_passing_tests()
     t_a_promise_without_a_test_is_dirty()
+    t_a_defined_but_uncalled_test_is_dirty()
     t_a_red_tests_file_is_dirty()
     t_tests_output_held_bounded()
     t_no_page_is_its_own_answer()

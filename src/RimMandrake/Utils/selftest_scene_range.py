@@ -1777,7 +1777,7 @@ class RangeTests(unittest.TestCase):
                 (tools / name).write_text('//', encoding='utf-8')
             defs = {}
             for folder, pid in (('Example', 'mandrake.rm.example'), ('Needed', 'mandrake.rm.needed'),
-                                ('Other', 'mandrake.rm.other')):
+                                ('SceneOnly', 'mandrake.rm.sceneonly'), ('Other', 'mandrake.rm.other')):
                 about = root / 'src' / 'RimMandrake' / folder / 'About'
                 about.mkdir(parents=True)
                 (about / 'About.xml').write_text('<ModMetaData><packageId>%s</packageId></ModMetaData>' % pid, encoding='utf-8')
@@ -1792,7 +1792,8 @@ class RangeTests(unittest.TestCase):
                 dict(mod='Example', tier='no_such_tier', also={'mandrake.rm.needed': 'a dependency'})), encoding='utf-8')
             module = root / 'src' / 'RimMandrake' / 'Example' / 'range_scenes.py'
             module.write_text('#', encoding='utf-8')
-            spec_ = dict(scenes=[dict(module='src/RimMandrake/Example/range_scenes.py')])
+            spec_ = dict(scenes=[dict(module='src/RimMandrake/Example/range_scenes.py',
+                                     needs_mods=['mandrake.rm.sceneonly'])])
             with patch.object(range_live, 'HERE', utils), patch('scene.scene_imports', return_value=([], [], [])):
                 first = range_live.input_hash(root, 'Example', spec_)
                 for path in (utils / 'range_maps.py', utils / 'range_map_driver.py',
@@ -1804,9 +1805,12 @@ class RangeTests(unittest.TestCase):
                         path.write_text(original, encoding='utf-8')
                 defs['Other'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
                 self.assertEqual(range_live.input_hash(root, 'Example', spec_), first)
+                defs['SceneOnly'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
+                scene_edit = range_live.input_hash(root, 'Example', spec_)
+                self.assertNotEqual(scene_edit, first, 'needs_mods XML must change the fingerprint')
                 defs['Needed'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
                 second = range_live.input_hash(root, 'Example', spec_)
-                self.assertNotEqual(second, first)
+                self.assertNotEqual(second, scene_edit)
                 defs['Example'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
                 self.assertNotEqual(range_live.input_hash(root, 'Example', spec_), second)
 

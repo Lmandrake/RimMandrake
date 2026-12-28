@@ -65,11 +65,14 @@ def t_record_refuses_without_decision_or_reason():
 def t_long_field_is_kept_whole_and_cut_where_shown():
     p = tmp_records()
     tail = "NEXT FOR THE FRESH WINDOW: launch the worker"
-    rec = CR.add("x" * 5000 + tail, "y", path=p)
+    decision = "0123456789" * 500 + tail
+    rec = CR.add(decision, "y", path=p)
     # harm guarded: on 2026-12-12 the cut at write dropped a window's next-steps list from the only store
     check(rec["decision"].endswith(tail) and CR.read(p)[0][0]["decision"].endswith(tail),
           "record: the store keeps a long field whole")
     shown = CR.newest(1, p)
+    prefix = shown.partition(": ")[2].partition(" [cut at")[0]
+    check(prefix == decision[:CR.FIELD_N], "record: the list retains exactly FIELD_N characters")
     check(len(shown) < 1000 and "[cut at" in shown and "--full" in shown and tail not in shown,
           "record: the list cuts a long field and names the command of the whole text")
     check(tail in CR.newest(1, p, full=True), "record: list --full shows the whole field")

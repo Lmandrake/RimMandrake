@@ -164,7 +164,8 @@ def clean():
 def t_a_crashed_run_is_resumed_in_its_own_session_and_clone():
     name = "a-crashed-run-is-resumed-in-its-own-session-and-clone"
     clean()
-    unit, sid = crashed("one", direct="the one line", why_chosen="a hand's choice", game_mods=["Kept"], despite_off="once")
+    unit, sid = crashed("one", direct="the one line", why_chosen="a hand's choice", game_mods=["Kept"], despite_off="once",
+                        despite_load=True)
     clone = DH.read_record(unit, STATE)["clone"]
     write(os.path.join(clone, "half_done.txt"), "unpublished work")
     L = Launcher()
@@ -180,7 +181,7 @@ def t_a_crashed_run_is_resumed_in_its_own_session_and_clone():
           ("opus", 37.0, "none", "BENCH"), c)
     e = c.get("extra") or {}
     check(name + ": it stays a direct line with its effort and mods", e.get("direct") == "the one line"
-          and e.get("effort") == "high" and e.get("game_mods") == ["Kept"] and "despite_off" not in e, e)
+          and e.get("effort") == "high" and e.get("game_mods") == ["Kept"] and "despite_off" not in e and "despite_load" not in e, e)
     check(name + ": its environment, less the account that was picked", c["env"] == {"RM_KEPT": "yes"}, c["env"])
     check(name + ": the launch finds the clone held by no run", all(r.get("returned") for r in c["old"]), c["old"])
     b = c["brief"].lower()

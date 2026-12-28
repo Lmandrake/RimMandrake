@@ -197,6 +197,9 @@ def t_a_missing_clone_is_made_in_its_own_unit_and_the_launch_waits():
         f.write("OK earlier\nFAILED scratch_clone failed (exit 1): disk full\n")
     calls.clear()
     ok3, out3, _ = RL.launch(r, "u3", "m", TMP, "/bin/claude", runner=started)
+    retry_maker = calls[0] if len(calls) == 1 else []
+    retried = (retry_maker[:1] == ["systemd-run"] and RC.maker_unit("Designer") in retry_maker
+               and retry_maker[-2:] == ["ensure", "Designer"])
     os.remove(RC.maker_log("Designer"))
     ok4, out4, _ = RL.launch(r, "u4", "m", TMP, "/bin/claude", runner=nobus)
     os.makedirs(RC.clone_of("Designer"))
@@ -205,7 +208,7 @@ def t_a_missing_clone_is_made_in_its_own_unit_and_the_launch_waits():
     no_unit5 = not calls
     os.rmdir(RC.clone_of("Designer"))
     check(first and not ok2 and out2.startswith(RC.MAKING) and not ok3 and not out3.startswith(RC.MAKING)
-          and "disk full" in out3 and len(calls) == 0 and not ok4 and "bus" in out4 and not out4.startswith(RC.MAKING)
+          and "disk full" in out3 and retried and not ok4 and "bus" in out4 and not out4.startswith(RC.MAKING)
           and not ok5 and no_unit5 and "not a git clone" in out5,
           "a-missing-clone-is-made-in-its-own-unit-and-the-launch-waits",
           "made: %s | running: %s | last FAILED: %s | no bus: %s | not a clone: %s" % (

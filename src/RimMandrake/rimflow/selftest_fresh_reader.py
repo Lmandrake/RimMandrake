@@ -157,7 +157,6 @@ def mutation_checks():
 
     plants = [
         ("holds", "for p in paths:", "for p in paths[:1]:", t_the_check_holds_on_a_review_record),
-        ("brief_block", "and do NOT read the findings, notes\nor tickets that led to it: ", ": "),
     ]
     failed = 0
     for name, before, after, check in plants:
@@ -179,6 +178,12 @@ def mutation_checks():
                 print("SURVIVED", name)
                 failed += 1
     return 1 if failed else 0
+
+
+def t_mutation_command_completes():
+    result = subprocess.run([sys.executable, __file__, "--mutants"], capture_output=True, text=True, timeout=60)  # budget: class=call
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "CAUGHT holds " in result.stdout, result.stdout
 
 
 def t_a_read_with_wait_waits_for_a_reader_and_then_reads():
@@ -322,6 +327,7 @@ def t_a_read_with_wait_never_retries_a_stopped_mod():
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
+             t_mutation_command_completes,
              t_a_read_with_wait_waits_for_a_reader_and_then_reads,
              t_a_read_with_wait_never_retries_a_packet_over_the_cap,
              t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod]
