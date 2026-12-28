@@ -93,6 +93,13 @@ def t_the_account_reader_refuses_under_the_door():
               "account_live.read of another machine under the door's flag raises")
         ans = AL.read(run=lambda argv, timeout: (0, '{"ok": true, "live": "fixture"}'))
         check(AL.name_of(ans) == "fixture", "a switcher the test brings passes: %r" % (ans,))
+    import tempfile
+    with tempfile.TemporaryDirectory() as directory, door(), patch.dict(os.environ, {"RM_CLAUDE_ACCOUNT": ""}):
+        switcher = Path(directory) / "switcher"
+        switcher.write_text("#!/bin/sh\nprintf '%s\\n' '{\"ok\": true, \"live\": \"explicit-fixture\"}'\n", encoding="utf-8")
+        switcher.chmod(0o700)
+        answer = AL.read(exe_path=str(switcher))
+        check(AL.name_of(answer) == "explicit-fixture", "an explicit fixture executable passes: %r" % answer)
     with door(), patch.dict(os.environ, {"RM_CLAUDE_ACCOUNT": "/nonexistent/fake-switcher"}):
         check(refused(AL.read) is None, "a fake switcher named by RM_CLAUDE_ACCOUNT passes")
 

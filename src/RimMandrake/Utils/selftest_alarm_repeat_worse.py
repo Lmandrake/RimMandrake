@@ -104,6 +104,11 @@ def test_step_on_a_rising_alarm():
     for i in range(10):
         st = OW.run_alarms({b.key: M(0)}, RULES, b.t + 1800 + i, b.filed, b.filer, None)
     ok(b.aid not in st, "clearing forgets told: the next crossing starts over")
+    b.sent = []
+    b.t += 2700
+    cur = b.read(M(45))
+    ok(len(b.sent) == 1 and not b.sent[0].get("note_only") and cur.get("told", {}).get("v") == 45
+       and "worse_n" not in cur, "after a clear, 45 min files anew with a fresh 45 min baseline")
 
 
 def test_downward_step():

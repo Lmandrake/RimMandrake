@@ -241,14 +241,27 @@ class SavedRange(unittest.TestCase):
         from types import SimpleNamespace
         class Session:
             def run(self,**kw):
-                tree,ticks=c.compile_until(kw['until']);guard=c.compile_until(c.value('static:'+N.P.EDGE,'Active.HuntGuardOkay')==False)[0]
-                self.tree=tree;self.kw=kw
-                self_test.assertIn(guard,tree['any']);self_test.assertEqual(kw['limit'],6000);self_test.assertEqual(kw['speed'],'Normal')
+                self.tree=c.compile_until(kw['until'])[0]
+                self_test.assertEqual(kw['limit'],6000);self_test.assertEqual(kw['speed'],'Normal')
                 return SimpleNamespace(why='hit',tick_from=10,tick=11,trace='native_fixture_trace')
         self_test=self;session=Session();port=N.NativePort(session,[10,10,96,96])
-        for mode in ('attempt','attack','pass','arrival','ripple','clock'):
-            result=port.hunt_until(mode,dict(hunt_attempts=0,hunt_attacks=0,hunt_passes=0,ripple_passes=0),actor='original_actor',prey='original_prey',limit=6000,target_tick=12)
-            self.assertEqual(result['mode'],mode);self.assertEqual(result['tick'],11)
+        root='static:'+N.P.EDGE
+        guard=c.value(root,'Active.HuntGuardOkay')==False
+        counters=dict(hunt_attempts=2,hunt_attacks=3,hunt_passes=5,ripple_passes=7)
+        attempt=c.value(root,'Active.HuntAttempts')>2
+        expected={
+            'attempt':attempt,
+            'attack':(c.value(root,'Active.HuntAttacks')>3)|(c.value('thing:original_actor','CurJobDef.defName')!='PredatorHunt'),
+            'pass':(c.value(root,'Active.HuntPasses')>5)|attempt,
+            'arrival':(c.value('thing:original_prey','pather.Moving')==False)|attempt,
+            'ripple':(c.value(root,'Active.RipplePasses')>7)|attempt,
+            'clock':c.game.tick>=12,
+        }
+        for mode, condition in expected.items():
+            with self.subTest(mode=mode):
+                result=port.hunt_until(mode,counters,actor='original_actor',prey='original_prey',limit=6000,target_tick=12)
+                self.assertEqual(session.tree,c.compile_until(condition|guard)[0])
+                self.assertEqual(result['mode'],mode);self.assertEqual(result['tick'],11)
 
 def t_composition_readings():
     t=SavedRange();t.test_merge_keeps_every_independent_fault_and_missing_evidence();t.test_fire_native_parts_cannot_hide_behind_whole_family_pass();t.test_actual_plan_has_no_unbound_family_bar();t.test_missing_reading_never_becomes_an_acceptance();t.test_loaded_subparts_preserve_unmeasured_and_faults_independently();t.test_payload_floors_and_raw_native_readings_survive_bar_binding()

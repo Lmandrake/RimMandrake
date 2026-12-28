@@ -101,6 +101,9 @@ def t_could_not_look_is_said():
         got = RW.render([r])
         check(st(r) == "could_not_look" and r["result"] in got and "COULD NOT LOOK (" in got and "EMPTY" not in got,
               "could-not-look-is-said: %s reads could not look, with its path" % what)
+    for record, cause in ((rec(missing=True), os.strerror(2)), (rec(raw='{"result": "a'), "Unterminated string")):
+        got = RW.render([record])
+        check(cause in got, "could-not-look-is-said: the rendered wake names the cause (%s)" % cause)
     r = rec(raw="", state="killed: success (killed TERM)", err="signal: terminated by x")
     check("terminated by x" in RW.render([r]), "could-not-look-is-said: the stderr text is there when no result is")
     check("its stderr: none (no file" in RW.render([rec(raw="")]) and "its stderr: empty" in RW.render([rec(raw="", err="")]),

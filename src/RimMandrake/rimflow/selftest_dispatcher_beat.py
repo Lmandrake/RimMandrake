@@ -160,7 +160,8 @@ def test_tick_fenced_and_beat_end():
 
     def decide(sch, st, o, now, apply, out=None):
         rid = "r%d" % next(seq)
-        st["seats"].setdefault("A", {})["ring"] = {"ring_id": rid}
+        st["seats"].setdefault("A", {})["ring"] = {"ring_id": rid, "at": now}
+        st["wakes"] = [{"seat": "A", "at": now}, {"seat": "BENCH", "at": now}]
         out.extend([dict(alarms(1)[0], kind="k_" + rid), ring_act("A", rid)])    # a new kind: never rate-limited
         return out
     D.decide = decide
@@ -171,8 +172,9 @@ def test_tick_fenced_and_beat_end():
     def at_end():
         return time.time() + D.BEAT_ACT_RESERVE_S + 0.2
     try:
+        fenced_at = time.time()
         try:
-            D.tick(sch, True, obs=o, now=time.time(), fx=fx, still_owner=lambda w: False)
+            D.tick(sch, True, obs=o, now=fenced_at, fx=fx, still_owner=lambda w: False)
             check(False, "tick with a dead generation must raise Fenced")
         except D.Fenced:
             pass
@@ -182,6 +184,9 @@ def test_tick_fenced_and_beat_end():
         check(not any(x.get("kind") == "tick:raised" for x in j), "a fenced tick is not a raised tick")
         st = D.load_state(root)
         check(not st.get("alarm_carry"), "a fenced tick carries no alarm to the next")
+        check("ring" not in st.get("seats", {}).get("A", {}), "a fenced tick gives back its unsent ring")
+        check(st.get("wakes") == [{"seat": "BENCH", "at": fenced_at}],
+              "a fenced tick gives back only its unsent ring's wake reservation")
         acts = D.tick(sch, True, obs=o, now=time.time(), fx=fx, beat_end=at_end())
         ran = [a["do"] for a in acts if "result" in a]
         check(ran == ["alarm"] and [a["do"] for a in acts][-1] == "deferred",

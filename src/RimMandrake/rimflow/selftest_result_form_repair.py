@@ -236,7 +236,10 @@ def t_the_step_with_no_transcript_resumes_nothing_and_says_it():
     with open(os.environ["RM_CONDUCTOR_LOG"]) as f:
         said = f.read()
     check(x["act"] == "refused" and not calls and "NOT resumed" in said and "transcript" in said,
-          "no transcript: no launch, the refusal on the record and the Conductor's line (%s)" % x)
+          "no transcript: no launch and the refusal on the Conductor's line (%s)" % x)
+    saved = DH.read_record(unit)["form_repair"].get("refused") or {}
+    check("no transcript" in saved.get("why", ""),
+          "no transcript: the refusal cause persists on the run record (%s)" % saved)
 
 
 def t_the_step_unit_goes_through_control_in_its_own_family():

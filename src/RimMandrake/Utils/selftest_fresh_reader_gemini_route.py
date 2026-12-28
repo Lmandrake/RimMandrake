@@ -100,6 +100,12 @@ class Fixture(unittest.TestCase):
 
 
 class RouteCases(Fixture):
+    def setUp(self):
+        super().setUp()
+        env = patch.dict(os.environ, {"FRESH_READER_GEMINI_MODEL": "gemini-4-neon-high"})
+        env.start()
+        self.addCleanup(env.stop)
+
     def test_with_codex_spent_the_read_takes_the_gemini_route_and_seals_a_result(self):
         out, asked, ran = self.read(closed={"codex": CODEX_SPENT})
         self.assertEqual(out, 0)

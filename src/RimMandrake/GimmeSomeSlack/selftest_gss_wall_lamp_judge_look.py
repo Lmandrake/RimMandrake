@@ -159,7 +159,7 @@ def main():
 
     # 5. master off: every wall lamp the look shows draws vanilla in the state master_off
     off = (contract.get("states") or {}).get("master_off")
-    shown_lamps = [c for c in lamps if shown(c, contract, caps, reads, "WallLamp", LOOK_MEMBERS)]
+    shown_lamps = [c for c in lamps if any(inside(c, contract["captures"][name]) for name in caps)]
     if off is None or "master_off" not in states:
         fails.append("5. the contract names no state master_off")
     else:

@@ -6,6 +6,7 @@ Beat 1749 (2026-11-05, the first real sense beat) met 13 pending alarm filings a
 Real ops_watch.real_filer against a fake ledger_publish module whose spawn takes 0.4 s. Expect: with no deadline every alarm
 is filed; with a deadline near, the late ones come back FILING_DEFERRED, the publish still runs, and run_alarms counts
 no try and logs no file_failed for a deferred one, leaving it PENDING for the next pass."""
+import json
 import os
 import sys
 import tempfile
@@ -80,10 +81,32 @@ os.environ["METRONOME_DEADLINE"] = "not a number"
 ok(OW.beat_deadline() is None, "an unreadable METRONOME_DEADLINE is no deadline")
 os.environ.pop("METRONOME_DEADLINE", None)
 
-# 4. run_alarms (source read): a deferred filing stays PENDING with no try counted and no file_failed logged
-src = Path(OW.__file__).read_text()
-ok("if filer and err == FILING_DEFERRED:" in src and 'cur["deferred_n"]' in src and '"file_deferred"' in src,
-   "run_alarms counts no try for FILING_DEFERRED, keeps last_try and the last error, logs file_deferred")
+# 4. A deferred filing leaves the previous real attempt and error intact.
+rules = OW.load_rules()
+key = "steve.seats_absent_min"
+target = next(t for t in rules["targets"] if t["key"] == key)
+rules = dict(rules, targets=[dict(target, value=30)])
+point = {key: OW.M(45, "min")}
+now = 1793050000
+aid = "STEVE_SEATS:" + key
+before = OW.run_alarms(point, rules, now, set(),
+                       lambda pending, _: {a["name"]: "fixture refusal" for a in pending})[aid]
+offered = []
+
+def defer(pending, _):
+    offered.extend(a["aid"] for a in pending)
+    return {a["name"]: OW.FILING_DEFERRED for a in pending}
+
+log = TMP / "ops" / "alarms_log.jsonl"
+offset = log.stat().st_size
+after = OW.run_alarms(point, rules, now + 3600, set(), defer)[aid]
+with log.open("rb") as stream:
+    stream.seek(offset)
+    events = [json.loads(line)["event"] for line in stream]
+ok(offered == [aid] and before.get("error") == "fixture refusal" and after["state"] == "PENDING"
+   and all(after.get(k) == before.get(k) for k in ("tries", "last_try", "error")),
+   "a deferred retry stays pending and preserves the previous attempt and error")
+ok("file_deferred" in events and "file_failed" not in events, "a deferred retry is logged as deferred only")
 
 # 5. a busy ingest.lock inside a beat is a deferral, not a failed try
 import fcntl  # noqa: E402
