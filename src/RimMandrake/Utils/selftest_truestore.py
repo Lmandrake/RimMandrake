@@ -601,7 +601,7 @@ def main():
                t_one_log_line_for_a_changed_source, t_a_page_that_cannot_be_read_is_told,
                t_a_source_in_another_repo_is_read_at_its_origin_main,
                t_a_ruled_line_whose_source_holds_no_words_of_his_is_red,
-               t_a_landing_that_changes_a_cited_line_warns, t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
+               t_a_key_may_name_a_retired_file, t_a_landing_that_changes_a_cited_line_warns, t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
                t_one_command_prints_both_counts,
                t_a_long_unbroken_text_costs_no_minutes, t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told,
                  t_a_jawa_job_names_the_jawa_page,
