@@ -47,6 +47,13 @@ if os.path.exists(away):
 if [o for o in opts if o.startswith("HostName=")] and os.path.exists(os.path.join(box, "other_host")):
     sys.stderr.write("Host key verification failed.\n"); sys.exit(255)
 env = dict(os.environ, PATH=os.path.join(box, "bin") + ":" + os.environ["PATH"], RW=os.path.join(box, "rw"), BOX=box)
+# Measure the trace payload at the SSH boundary, including any bytes the reader discards.
+if "/save/JawaBench/tps" in cmd and "tail -c" in cmd:
+    result = subprocess.run(["sh", "-c", cmd], env=env, stdout=subprocess.PIPE)
+    with open(os.path.join(box, "trace_transfers.log"), "a") as f:
+        f.write(json.dumps(result.stdout.decode("utf-8")) + "\n")
+    sys.stdout.buffer.write(result.stdout)
+    sys.exit(result.returncode)
 p = subprocess.Popen(["sh", "-c", cmd], env=env, start_new_session=True)
 def end(*_a):
     try: os.killpg(p.pid, signal.SIGKILL)
@@ -775,11 +782,16 @@ def t_a_scene_run_reads_its_trace_from_nomad():
     take = lambda: [r["seq"] for r in W.read_trace("/rw/save/JawaBench/tps", "w1", "r1")]      # noqa: E731
     got = take()
     check(got == [1, 2], "the rows of the run are read, and no other session's", got)
+    transfers = os.path.join(BOX, "trace_transfers.log")
+    write(transfers, "")
     with open(os.path.join(far, "tps_1_w1_1.jsonl"), "a", encoding="utf-8") as f:
         f.write(row % (3, "tick"))
     write(os.path.join(far, "tps_1_w1_2.jsonl"), row % (4, "close"))
     got = take()
     check(got == [1, 2, 3, 4], "a trace that grew, and its next file, are read by the next look", got)
+    chunks = [json.loads(line) for line in read(transfers).splitlines()]
+    check(sorted(chunks) == sorted([row % (3, "tick"), row % (4, "close")]),
+          "the next look transfers only the new trace bytes", chunks)
     write(os.path.join(far, "tps_1_w1_2.jsonl"), "")
     got = take()
     check(got == [1, 2, 3], "a file that became shorter is read again from its start", got)
