@@ -262,6 +262,30 @@ def t_a_ruled_line_whose_source_holds_no_words_of_his_is_red():
         "the ship's page is held to the rule")
 
 
+def t_a_key_may_name_a_retired_file():
+    import publish as P
+    root = tree()
+    git(root, "init", "-q")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "base")
+    git(root, "tag", "old-designs")
+    base, path = git(root, "rev-parse", "HEAD"), os.path.join(root, JAWA)
+    chk(quiet(TP.main, ["retire", "design/lore.md", "--root", root])[0] == 0, "retire changes the key")
+    git(root, "rm", "-q", "design/lore.md")
+    git(root, "commit", "-qam", "retired")
+    head = git(root, "rev-parse", "HEAD")
+    chk(not TP.findings(path, root)[0], "the page stays green when its source left the live tree")
+    P.PROSE_RANGE[:] = [base, head, head]
+    try:
+        chk(quiet(P.truestore_after, root)[1] == "", "the landing that retires the file warns of nothing")
+    finally:
+        P.PROSE_RANGE[:] = []
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    write(root, JAWA, text.replace("old-designs:design/lore.md", "old-designs:design/never.md"))
+    chk(TP.findings(path, root)[0], "a file that is not at the tag is red")
+
+
 def t_a_landing_that_changes_a_cited_line_warns():
     import publish as P
     root = tree()
