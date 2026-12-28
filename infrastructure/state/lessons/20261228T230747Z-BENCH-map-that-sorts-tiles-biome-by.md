@@ -1,0 +1,1 @@
+A map that sorts the tiles of a biome by one number (heat alone) calls places by the wrong story: the storm map called the Blight and the Cinders salt. Check each part of a split against the region names before you draw it.
