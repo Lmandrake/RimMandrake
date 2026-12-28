@@ -101,7 +101,19 @@ class Launcher:
         return 0, "DETACHED %s\nclone x" % new
 
 
+FINISHED = []       # the runs whose finish the sweep ran
+
+
+def finish_dead(unit):
+    FINISHED.append(unit)
+    r = DH.read_record(unit, STATE)
+    r.update(status="finished", result="killed: unknown (- -)", ended=T_STOP + 86400)       # days later: the finish's time
+    DH.write_record(r, STATE)
+    return 0, "finish exit 0"
+
+
 def sweep(launcher, now, **kw):
+    kw.setdefault("crash", {"finish": finish_dead})
     return SR.sweep(now=now, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO, projects=PROJECTS,
                     launch_fn=launcher, runner=systemctl, cutoff=T_STOP - 86400, **kw)
 
@@ -185,8 +197,8 @@ def main():
     # base: the scan sees the dead runs as owed
     owed = SR.scan(now=T_STOP + 310, root=STATE, plan_dir=PLAN_DIR, acct_log=ACCT_LOG, repo=REPO, projects=PROJECTS,
                    runner=systemctl, cutoff=T_STOP - 86400)
-    owe_units = {x["unit"] for x in owed if x["act"] in ("resume", "park")}
-    check("scan: the killed runs are owed a resume", {a, a2, b, h} <= owe_units, sorted(owe_units))
+    owe_units = {x["unit"] for x in owed if x["act"] in ("resume", "park", "finish")}      # h: its finish never ran
+    check("scan: the killed runs are owed a resume", {a, a2, b, h} <= owe_units, str(sorted(owe_units)))
 
     L = Launcher()
     acts = sweep(L, T_STOP + 310)
@@ -223,7 +235,8 @@ def main():
     check("A: a pool clone is synced afresh (no clone handed in)", ca.get("clone") is None, str(ca.get("clone")))
     check("D: a run relaunched by hand is not relaunched", "ITEM_D" not in launched)
     check("D: marked resumed_by the later run", (DH.read_record(d, STATE) or {}).get("resumed_by") == d_new)
-    check("H: dead unit, finish never ran -> resumed", "ITEM_H" in launched)
+    check("H: dead unit, finish never ran -> finished first; it waits for its return step", h in FINISHED
+          and by.get(h, {}).get("act") == "wait" and "return step" in by[h]["why"], str(by.get(h)))
     for u, why in ((g_mat, "maturation-owned"), (g_closed, "closed item"), (g_off, "kill not on a stop"),
                    (g_old, "stop before the cutoff")):
         it = (DH.read_record(u, STATE) or {}).get("item")
@@ -297,6 +310,7 @@ def main():
     check("a-refused-resume-is-tried-again: once the hold clears a successful launch is the successor",
           len(took) == 1 and took[0]["act"] == "resumed" and DH.read_record(rf, STATE).get("resumed_by") == took[0]["new"],
           str(took))
+    dead_and_done()
     review_cases()
 
     wiring()
@@ -464,6 +478,31 @@ def review_cases():
     sweep(L, back + 10)
     check("OLD: a parked run launched 11 d before headroom returns is resumed", parked and items(L).count("ITEM_OLD4") == 1,
           "parked=%s calls=%s" % (parked, items(L)))
+
+
+def dead_and_done():
+    """SteveDesktop, 2026-12-21 to 2026-12-28: one run that an account switch killed, whose finish never ran, was refused
+    144 times (`its finish step never ran`), and its item was done all that time."""
+    at = T_STOP - 3600
+    unit = rec("nofin", "ITEM_NOFIN", at + 90, status="running", resume_session="66666666-aaaa-bbbb-cccc-000000000006")
+    write(os.path.join(PROJECTS, "-x", "66666666-aaaa-bbbb-cccc-000000000006.jsonl"), '{"type":"user"}\n')
+    done = rec("isdone", "ITEM_ISDONE", at + 91, ended=T_STOP - 2, result="killed: exit-code (exited 143)",
+               returned=T_STOP + 20, resume_session="66666666-aaaa-bbbb-cccc-000000000006")
+    set_plan([plan_line("switch", T_STOP, acted=True, to="system"), plan_line("normal", T_STOP + 300)], notice_at=T_STOP + 300)
+    L = Launcher()
+    del FINISHED[:]
+    out = {x["unit"]: x for x in sweep(L, T_STOP + 310, crash={"finish": finish_dead, "closed": lambda i: i == "ITEM_ISDONE"})}
+    r = DH.read_record(unit, STATE)
+    check("dead: an account stop's run whose finish never ran is finished first", FINISHED == [unit] and not L.calls,
+          str((FINISHED, L.calls))[:300])
+    check("dead: its record keeps the time of the stop as its end, not the time of the late finish", r["ended"] == T_STOP,
+          str(r["ended"]))
+    DH.write_record(dict(r, returned=T_STOP + 400, bundle="/bundles/nofin"), STATE)
+    sweep(L, T_STOP + 610, crash={"finish": finish_dead, "closed": lambda i: i == "ITEM_ISDONE"})
+    check("dead: once its clone is given back it is resumed, once", FINISHED == [unit]
+          and [c["item"] for c in L.calls] == ["ITEM_NOFIN"] and "/bundles/nofin" in L.calls[0]["brief"], str(L.calls)[:300])
+    check("done: a run whose item the ledger reads closed is not tried", (out.get(done) or {}).get("act") == "skip",
+          str(out.get(done)))
 
 
 def wiring():

@@ -398,7 +398,7 @@ def crash_world(repo, crash=None):
     import left_open_continue as LOC
     import machine_line as ML
 
-    def closed(item):       # a direct line has no item file: the ledger alone says that it is closed
+    def closed(item):       # a direct line and an ops alarm have no item file: the ledger alone says that it is closed
         import model
         entry = model.replay_clone(os.path.join(repo, "infrastructure", "state", "ledger", "events.jsonl")).items.get(item)
         return entry is not None and entry.state in model.TERMINAL
@@ -535,8 +535,6 @@ def classify(rec, stops, siblings, ctx, now):
     if crash:
         if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
             return {**base, "act": "skip", "why": "its work bundle decides (work_bundle.py)"}
-        if world["closed"](item):
-            return {**base, "act": "skip", "why": "%s is closed" % item}
         gate, no = world["gate"](rec, item)
         if no:
             return {**base, "act": "skip" if gate == "voided" else "wait", "why": no}
@@ -557,6 +555,8 @@ def classify(rec, stops, siblings, ctx, now):
         due = (rec.get("resume_refused_at") or 0) + REFUSED_WAIT_S
         if now < due:
             return {**base, "act": "wait", "why": "%s; the next try from %s" % (why, local(due))}
+    if world["closed"](item):
+        return {**base, "act": "skip", "why": "%s is closed" % item}
     brief = None
     if not sid:
         try:
@@ -574,7 +574,7 @@ def classify(rec, stops, siblings, ctx, now):
         if rec.get("parked"):
             return {**base, "act": "parked", "why": ctx["headroom"][1]}
         return {**base, "act": "park", "why": ctx["headroom"][1]}
-    if crash and st != "finished":
+    if st != "finished":        # a launch is refused while a dead run holds the clone
         return {**base, "act": "finish", "why": "its finish never ran: it is finished as killed, then resumed"}
     return {**base, "act": "resume", "session": sid, "brief": brief,
             "why": ("the same session %s" % sid) if sid else "its saved brief (no transcript)"}
@@ -644,7 +644,7 @@ def note(rec, x, now):
                      "(the paths it had removed). Restore what is still wanted." % rec["bundle"])
     elif x.get("clone"):
         pass
-    elif rec.get("status") in ("running", "launching") or (crash and not rec.get("returned")):
+    elif rec.get("status") in ("running", "launching") or not rec.get("returned"):
         lines.append("Its return step never ran: its old clone may still stand at %s with unpublished work in it."
                      % rec.get("clone"))
     else:
@@ -752,14 +752,18 @@ def refused(rec, x, text, now, root):
     return {**x, "act": "refused_launch", "why": str(text)}
 
 
-def finish_crashed(rec, x, world, now, root):
-    """Run the finish that died with the machine. -> None when the record is finished, else the refused row."""
-    clear_dead_locks(rec.get("clone") or "/nonexistent", x["stop"]["boot"])
+def finish_first(rec, x, world, now, root):
+    """Run the finish that never ran. -> None when the record is finished, else the refused row."""
+    if x["stop"]["kind"] == "crash":
+        clear_dead_locks(rec.get("clone") or "/nonexistent", x["stop"]["boot"])
     try:
         _, text = world["finish"](rec["unit"])
     except Exception as e:  # noqa: BLE001  the sweep goes on to the other runs
         text = "%s: %s" % (type(e).__name__, e)
     rec = DH.read_record(rec["unit"], root) or rec
+    if rec.get("status") == "finished" and x["stop"]["kind"] != "crash":
+        rec["ended"] = x["stop"]["ts"]      # it died at the stop; the time of this late finish is on no stop (on_stop)
+        DH.write_record(rec, root)
     return None if rec.get("status") == "finished" else refused(rec, x, "its finish did not finish it (%s)" % text, now, root)
 
 
@@ -788,7 +792,7 @@ def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects
             fresh = scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff, only=x["unit"], crash=crash)
             rec = DH.read_record(x["unit"], root)
             if rec and fresh and fresh[0]["act"] == "finish":
-                failed = finish_crashed(rec, fresh[0], crash_world(repo, crash), now, root)
+                failed = finish_first(rec, fresh[0], crash_world(repo, crash), now, root)
                 now = clock()
                 fresh = [failed] if failed else scan(now, root, plan_dir, acct_log, repo, projects, runner, cutoff,
                                                      only=x["unit"], crash=crash)

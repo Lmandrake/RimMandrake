@@ -1,7 +1,7 @@
 # BOUNDARY: a detached run that a crash of its machine killed is resumed by itself, Design Version 0.1.0
 
 Code: the crash part of `src/RimMandrake/rimflow/stop_resume.py` (`crash_stop`, `crash_world`, `crash_clone`,
-`finish_crashed`, `queue_wait`, `load_wait`); `boot_facts`, `restart_kill`, `own_part` and the restart line of `finish` in
+`finish_first`, `queue_wait`, `load_wait`); `boot_facts`, `restart_kill`, `own_part` and the restart line of `finish` in
 `src/RimMandrake/rimflow/detached_helper.py`. Line `RIMMANDRAKE_RIMMANDRAKE_START_CRASHED_RUNS_AGAIN_AFTER_A`. Each
 promise has a test of its name in `src/RimMandrake/rimflow/selftest_crash_resume.py`.
 
@@ -17,6 +17,10 @@ No timer of its own: the account plan's pass kicks `stop_resume.py` every 5 minu
 - **a-run-record.** A detached run's record of this machine, as `detached_helper` writes it.
 - **the-boots.** `btime` of `/proc/stat` and `journalctl --list-boots -o json` (`detached_helper.boot_facts`).
 - **the-transcripts.** The run's own and its subagents' transcripts in the project folder of its clone.
+
+Two parts serve each stop, an account stop too, with their tests in `src/RimMandrake/rimflow/selftest_stop_resume.py`
+(`dead_and_done`): `finish_first`, and the ledger's own word that the item is closed. On SteveDesktop one run was refused
+144 times from 2026-12-21, because its finish never ran and its item, an ops alarm with no item file, was done.
 
 ## DOES NOT SURVIVE (not promised)
 
