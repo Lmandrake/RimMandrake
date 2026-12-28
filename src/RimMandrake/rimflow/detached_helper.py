@@ -4459,7 +4459,7 @@ def hand_order_pass(args, env=None):
     """-> (refusal or None, extra fields for the run's record). --ordered-fix WHY is the Conductor window's (or the
     owner's) order of a fix on a mod that a control off or the one-mod rule keeps from starting: the record carries
     {why, by} and control admits the run past the control off of its own mods by an ordered_fix act; the gates inside
-    the run (./tweak, the fresh reader) read the same order from the run's admitted spec (control.gate_order). A
+    the run (the fresh reader) read the same order from the run's admitted spec (control.gate_order). A
     launched run (RM_ROLE_UNIT), a seat that is not the Conductor's or the owner's, and a program's launch
     (--by-program) are refused with the flag. Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD. Pure but
     for env."""
@@ -4481,7 +4481,7 @@ def hand_order_pass(args, env=None):
 def launch_order(args, reader=None, env=None):
     """-> {"launch_order": {why, by}} for the run's record, or {}. A hand launch from the Conductor window (or the
     owner's) with no --ordered-fix IS the Conductor's order of the run's own fix: the record carries it, with the line's
-    one-line job or the item's title as WHY, so ./tweak and the fresh reader inside the run pass a `pipe off <Mod>` of
+    one-line job or the item's title as WHY, so the fresh reader inside the run pass a `pipe off <Mod>` of
     the brief's mods (control.gate_order). Admission, the start check and a later off never read it, and it never
     passes a stop that carries his words or his hold. A program's launch (--by-program) and any other seat or launched
     run get none. Two runs the Conductor launched on 2026-12-15 (Pyrelands, LeaningScrub) ended FRESH READ: NOT RUN
@@ -4531,7 +4531,7 @@ def brief_mods(brief):
 def brief_off_note(args, brief, env=None, holds=None):
     """-> (note or None, the brief's mods). A hand launch from the Conductor window (or the owner's) whose brief names
     files of a mod that `pipe off <Mod>` holds, with no --ordered-fix, is told at launch that its launch order
-    (launch_order) passes that off in the run's ./tweak and fresh read, and that an off with his words does not (three
+    (launch_order) passes that off in the run's fresh read, and that an off with his words does not (three
     workers on 2026-12-14 landed a fix and could not run their own fresh read). A mod he holds is named too:
     no order passes his hold. The launch goes on either way. A hold store that cannot be read is said, never read as
     "no off". A program's launch and a launched run get no note. `holds`: a test's stand-in for mod_owner_hold.load.
@@ -4548,7 +4548,7 @@ def brief_off_note(args, brief, env=None, holds=None):
         if not mods:
             return None, mods
         return ("NOTE: the brief names files of %s; whether a pipe off holds them could not be read (%s). If one does, "
-                "the run's ./tweak and fresh read will be refused without --ordered-fix \"<why>\"" % (
+                "the run's fresh read will be refused without --ordered-fix \"<why>\"" % (
                     ", ".join(mods), e)), mods
     # a switched-off mod the brief names in prose ("Gimme Some Slack walk fault") is one of its mods too: the order must cover
     # it, or the run's gates refuse its fresh read (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE)
@@ -4562,12 +4562,12 @@ def brief_off_note(args, brief, env=None, holds=None):
     if (getattr(args, "ordered_fix", None) or "").strip() and not offs and all_offs:
         lines.append(
             "WARNING: this order covers no switched-off mod: the brief names none of %s by its folder "
-            "(src/<Tier>/<Mod>/) or its name, so the run's ./tweak and fresh read of such a mod will be refused. Name "
+            "(src/<Tier>/<Mod>/) or its name, so the run's fresh read of such a mod will be refused. Name "
             "the mod in the brief and launch again" % ", ".join(all_offs))
     if offs and not (getattr(args, "ordered_fix", None) or "").strip():
         # the hand launch carries its own launch order (launch_order): the run's gates pass these offs by it
         lines.append(
-            "NOTE: the brief names files of %s, switched off: %s. This launch is the order: the run's ./tweak and its "
+            "NOTE: the brief names files of %s, switched off: %s. This launch is the order: the run's "
             "fresh read of those files pass that off by it (an off with his words and his hold still refuse; for "
             "such an off, read the fix from the Conductor window: fresh_reader.py read --ordered \"<why>\" --fix "
             "<sha> <paths>)" % (
@@ -4994,7 +4994,7 @@ def _main(argv=None):
     a.add_argument("--ordered-fix", metavar="WHY",
                    help="the owner ordered this fix on a mod that `pipe off <Mod>` or the one-mod rule keeps from "
                         "starting: WHY launches it past the control off of its own mods (the Conductor window or the "
-                        "owner only); control records who ordered it and why as an ordered_fix act, and ./tweak and the "
+                        "owner only); control records who ordered it and why as an ordered_fix act, and the "
                         "fresh reader inside the run pass the same off by it. His owner hold and every narrow off still "
                         "refuse it")
     a.add_argument("--next-act-owner", metavar="NAME",

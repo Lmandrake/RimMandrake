@@ -529,15 +529,15 @@ def away_cases(f, seen, now):
     return out
 
 
-def account_cases(accounts, burn, now):
+def account_cases(accounts, now):
+    """accounts: the burn state of the account plan (`./acct burn-mode`); `on` means that its reset would erase points."""
     out = []
     for name, a in sorted(accounts.items()):
-        if a.get("expiring_status") != "MEASURED" or a.get("expiring_unused_pts") is None:
-            continue
-        if 0 < a["hours_to_reset"] <= burn["window_h"] and a["expiring_unused_pts"] >= burn["min_at_risk_pts"]:
-            out.append({"kind": "ACCOUNT", "run": name, "key": "ACCOUNT %s %s" % (name, pacific(round(a["reset"] / 3600) * 3600)),
+        if a["state"] == "on":
+            reset = epoch(a["ends"])
+            out.append({"kind": "ACCOUNT", "run": name, "key": "ACCOUNT %s %s" % (name, pacific(round(reset / 3600) * 3600)),
                         "since": now, "act": "TOLD", "text": "account %s resets %s, and about %d points of its week would end unused. "
-                        "Give it work that fits it" % (name, pacific(a["reset"]), a["expiring_unused_pts"])})
+                        "Give it work that fits it" % (name, pacific(reset), a["at_risk_pts"])})
     return out
 
 
@@ -645,12 +645,7 @@ def real_fx(runner=subprocess.run, act=True):
                 "%s starts it again; %s" % (back[0], why if why.startswith("paused: ") else "no reason was recorded") if back else "nothing will start it again"}
 
     def accounts():
-        import account_plan
-        plan, why = account_plan.load_plan()
-        if plan is None:
-            raise OSError("account plan: %s" % why)
-        d = json.loads(run_cmd([os.path.join(REPO, "acct"), "demand", "--json"], runner))
-        return d["accounts"], plan["numbers"]["burn_mode"]
+        return json.loads(run_cmd([os.path.join(REPO, "acct"), "burn-mode"], runner))["accounts"]
 
     def queue():
         long_wait()
@@ -765,7 +760,7 @@ def tick(now, fx, root=ROOT, dry=False):
     look("the runs of Guardian", lambda: fx["far"](now))
     look("the art queue", lambda: art_cases(fx["art"](), seen, now))
     look("the drawing on Guardian", lambda: away_cases(fx["away"](), seen, now))
-    look("the accounts", lambda: account_cases(*fx["accounts"](), now))
+    look("the accounts", lambda: account_cases(fx["accounts"](), now))
     look("the game queue", lambda: queue_cases(fx["queue"](), now))
     look("the next steps", lambda: fx["steps"](now))
     look("the shared records", lambda: torn_cases(fx["torn"](), seen, now))

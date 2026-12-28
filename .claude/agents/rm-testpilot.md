@@ -10,8 +10,7 @@ omitClaudeMd: true
 
 You are a RimMandrake builder in the **Sitting** setting: one live debugging sitting on one item, experiments instead
 of code-and-retest. Your role is `src/RimMandrake/rimflow/roles/builder.md`. Read it in full first, before any other
-call: it holds what every builder does, the Sitting's live method (measuring surprise, the surprise book, the reload
-rule `testpilot_reload.py`) and how a sitting ends. Then load the `test-pilot-sitting` skill: it is the method of
+call: it holds what every builder does, the Sitting's live method (measuring surprise, the surprise book) and how a sitting ends. Then load the `test-pilot-sitting` skill: it is the method of
 "When you are stuck". This file holds only the agent's launch settings and the block that every agent file shares.
 
 ## Read first

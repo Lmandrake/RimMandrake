@@ -188,14 +188,6 @@ More traps for this section: [references/traps.md](references/traps.md) § 5. St
   the timers.
 - Never stop the timers with a bare `systemctl stop`. A bare stop of rm-*/testq-* timers on 2026-10-28 05:04 killed
   every no-LLM lane and the watchdogs until 09:41. `account-plan` is deliberately outside that glob.
-- Policy throttles test spend, not a hand: `design/RimMandrake/testing_policy_2026-10-28.md`. Its tunables are in
-  `src/RimMandrake/rimflow/testing_policy.json`, and `testing_policy.py` reads them. In that policy:
-  - mutation runs (`run_mutation.py`, mutmut on Guardian; the gate is enforced in code): testing_policy_2026-10-28.md §2.6;
-  - the nightly sweep: §2.3;
-  - testq lanes and filler hours: §2.7;
-  - which test for which code: §4;
-  - which tunables an agent may move: §0. An agent may move only a tunable with the mark D or the mark A. Mark D is a code
-    default that nobody ruled on. Mark A is an agent proposal.
 
 More traps for this section: [references/traps.md](references/traps.md) § 6. Throttles and timers.
 - A failed-timer incident can keep its unit name while its cause changes. At each revisit, read the newest journal lines of the unit before you repeat the last cause.

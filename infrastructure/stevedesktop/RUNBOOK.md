@@ -271,7 +271,6 @@ The agent then gets PASS on every door.
     `tmux send-keys` to answer it. The Server must never run in `~`: Claude does not save trust for a home directory,
     so it stops at a `[y/N]` prompt on every launch, alive and unconnected. `ops_watch` alarms
     (`steve.seats_absent_min` > 10, ledger item `OPS_STEVE_SEATS_RESTORE_*` and the Conductor log).
-    Steve's test queue lives on Archmagi: `testq.py pause` from a bench clone, never from Steve's runner clone.
     Measured 2026-10-31, three `Restart-Computer` runs: both seats connected at 101 to 120 s from the command, the
     Runner answering a prompt at 107 to 125 s. A power cut is not measured: nothing here can cut Steve's power remotely.
     After power returns the path is the same only if the BIOS restores on AC, which is also unmeasured.
@@ -296,7 +295,6 @@ Everything free, nothing signed in. Files: `kit/wt_settings.json` (Terminal sett
 | JetBrainsMono Nerd Font | winget `DEVCOM.JetBrainsMonoNerdFont` | installed; pick it per profile if wanted |
 | Already present | Git for Windows, 7-Zip, Tailscale, Chrome Remote Desktop, WSL git/gh/tmux/htop/jq/curl/rsync/python3/node | verified, not reinstalled |
 | WSL extras | `apt-get install ripgrep tree ncdu pipx fd-find bat` as root | |
-| testq contract deps | `cd ~/rm/runner && python3 -m pip install --target ~/rm/pydeps -r src/RimMandrake/contracts/requirements.lock` (pydantic for `worker.py`'s `TestqResult` check; WSL python is PEP 668 managed; the daily self-upgrade reinstalls when the lock moves) | installed 2026-11-04 (2.13.5) |
 | Windows python live-proof deps | `python.exe -m pip install --user numpy lxml` from the WSL (Pillow was already there; lxml 6.1.3 added 2026-11-23). Live proofs run under Windows python, because the bridge binds Windows loopback; the HugeThings mask module needs both | installed 2026-11-23 (numpy 2.5.5, Pillow 13.0.0) for user sjlewis |
 | Desktop shortcuts (all users) | `Terminal - Ubuntu`, `Terminal - SteveDesktop status` (runs `status.ps1`: uptime, disks, IPs, services, Steam, Tailscale, WSL), `Terminal - Archmagi (SSH)` | `kit/shortcuts.ps1`; recreated 2026-11-03 after Defender removed them |
 | Desktop: `Claude - SteveDesktop test centre` | all-users desktop; `kit/shortcuts.ps1` | Terminal -> WSL -> `claude_session.sh centre`: `~/rm/runner`, bounded claude, `--name`, `--remote-control "SteveDesktop-Owner"`, opening prompt (read this RUNBOOK + the orchestration design) |
@@ -322,25 +320,13 @@ packages (VS Code, gh, Sysinternals) install fine straight over SSH. `winget sou
 ## What work Guardian takes: the host work switch
 
 - One switch can say that Guardian's Claude work is pipeline improvements only: `src/RimMandrake/rimflow/host_work_switch.json`.
-  With no switch set, Guardian takes the same work as Archmagi, as far as its hardware and config allow. While
-  the switch is set, a scripted in-game test job (no model call) of a live mod still runs on Steve1 and Steve2 (owner, by card 2026-11-25
-  11:02 PM PST: "(1) as well as pipeline updates/upgrades.").
+  With no switch set, Guardian takes the same work as Archmagi, as far as its hardware and config allow.
   - Show it with `python3 src/RimMandrake/rimflow/host_work_switch.py show`.
   - Set it with `... set Guardian --said "<his words>" --publish`.
   - Lift it with `... lift Guardian --said "<his words>" --publish`. The Conductor window can also lift it, with
     `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "..."`.
-- A live mod is a mod that `./pipe show` reads ON and that is in the pipeline's advancing list, and not on the owner's hold.
-  `pipeline_admit.live_mod` is the one reader.
-- While the switch is set, these refuse work:
-  - Claude work that builds or fixes a mod: mod bundles and the list launcher's host room, a `game:` home included.
-  - A test job of a mod that is not live (held, OFF, not in the pipeline, or a state that could not be read): testq
-    submit, the idle filler and the fault-window rerun. A job of a live mod passes, whatever its purpose (commission,
-    fix, guard, stage-6 checks).
-  - Each refusal names its repair: the Archmagi lane, or `--proofs`.
-  - The steward reads the switch as SWITCHED only when every mod of the filler's list is refused. SWITCHED is settled
-    and never a fault.
-- The switch has no expiry. Do not stop the filler with `testq/fill.stop` to carry an order of the owner. That file
-  aged into a fault, got an expiry and was removed on 2026-11-25.
+- While the switch is set, idle play starts no game here (`src/RimMandrake/Utils/idle_play/fill.py` reads it).
+- The switch has no expiry: it stays until the user or the Conductor lifts it.
 
 ## Test centre: running a modcheck there (proved 2026-10-25)
 
@@ -350,104 +336,64 @@ game is ours to play with." The runner owns RimWorld's ModsConfig, Prefs and Sav
 machine; nothing here protects another player's state.
 
 **A crashed load resets the list.** `Prefs.template.xml` keeps `resetModsConfigOnCrash` True, so RimWorld writes Core+DLC
-over ModsConfig. The worker runs `modset_builder.py --repair-reset` before each job and after each attempt that is not
-DONE: with a swap on record, the before-copy goes back and the job's result note says `REPAIRED`. A note reading
-`REFUSING --repair-reset` means the before-copy is gone or changed, and that one still needs a hand restore.
+over ModsConfig. `modset_builder.py --repair-reset` puts the before-copy back when a swap is on record. An answer
+`REFUSING --repair-reset` means the before-copy is gone or changed, and that one needs a hand restore.
 
-First remote run GREEN: `JawaIonWeapons --chains def_wiring`, driven from Archmagi
-(STEVEDESKTOP_MODCHECK_PROVE_FIRST_REMOTE_RUN). First measured run, 2026-10-25 23:28Z:
-`--sync FlowWorks` then `--chains flow_doors,canal_spikes`, 9/9 PASS; sync 39 s, cold load 54 s
-(MINIMAL list, 26 mods), run 34 s. The pieces, all in this folder:
+The pieces, all in this folder:
 
 - `testcentre_env.sh`: sourced from line 2 of `~/.bashrc` in the WSL. Points game_paths at
   `D:\SteamLibrary` and at the game's normal userdata folder (`sjlewis`'s LocalLow).
 - `rw_game.sh status|up [--wait]|down|init`: `up` starts Steam if it is not running (`-silent`),
   then the game, in session 1 (the desktop), with no special arguments. `init` renews the test
   companion profile and sets Prefs runInBackground.
-- `sync_test_mods.py [--apply]`: from Archmagi, copies the MINIMAL list's Workshop mods and the
-  JawaBench companion. Copying, not subscribing, because a Workshop subscription needs the Steam UI.
-  The companion is this clone's own build (`python3 src/RimMandrake/bridgetools/build.py --gm` first),
-  sent only when FRESH, into the worker inbox `/mnt/d/RimTest/testq/companion/`. Each testq job's
-  deploy phase compares the game's companion with the job's sources (the source hash build.py embeds,
-  `bridgetools/companion_identity.py`). A FRESH copy in the inbox is installed with the game down.
-  With no FRESH copy, the job ends INVALID/DEPLOY and the note names the DLL, so rows never run on a
-  stale companion. Nobody does this by hand any more: `src/RimMandrake/Utils/testq/companion_stage.py run`,
-  in testq-tick.service before `tick` and `fill`, builds in the dispatch clone and stages at every change
-  to the companion's sources; its reading is `QHOME/companion_stage.json`, and the filler holds while it
-  is not `staged`. `companion_stage.py status` gives the live answer.
-- `remote_modcheck.sh [--sync] [--deploy M1,M2] [--no-run] <Mod> [modcheck args]`: from Archmagi.
-  **The one command for code updates is `--sync`:** the runner pulls origin/main, plans a deploy of
-  `<Mod>` and every `--deploy` mod, and only if anything drifted stops the game and applies it.
-  Then init, `up --wait`, the run, and the sheet is copied back. Prints `PHASE sync|load|run N s`.
 - `sps.sh`: PowerShell over Windows OpenSSH. Short scripts go as `-EncodedCommand`. Scripts over
   8000 encoded characters (cmd.exe caps a command line at 8191) are copied over scp and run with
   `-File`; the script deletes itself.
 - `kit/automation.ps1`: the idempotent "nobody at the keyboard" fixes, run elevated over SSH
   (see the audit below).
 
-**A game no job uses is stopped; a job composes its list first (since 2026-11-25).** The testq tick sends a game's own
-`rw_game.sh down` after 30 min with no running or pending job (`src/RimMandrake/Utils/testq/idle_stop.py`; `down` refuses
-while a holder drives the game), and the next job's load starts it again. Before each modcheck job the worker runs
-`modcheck compose <Mod>`, so the game starts on the job's list instead of restarting after a stale load.
-
-**Steve2 takes lane jobs beside Steve1 (since 2026-11-23).** The testq tick drives Steve2 while
-`D:\ClaudeWork\rimmandrake\testq\steve2.on` exists and `steve2.stop` does not (create `steve2.stop` to stop new jobs on
-Steve2; its running job still finishes). On RimWorld 1.7 both games write sjlewis's one `Logs` folder, and a second
+**Each game has its own folders (Steve2 since 2026-11-23).** On RimWorld 1.7 both games write sjlewis's one `Logs` folder, and a second
 game's start truncates the first game's live log (measured 2026-12-04,
 `design/specs/2026-12-03-rimworld-1-7-move/probes/jbt17/README.md`). So `Logs` is a junction: each start points it at
 the starting game's own folder (`...\RimWorld by Ludeon Studios\Logs.a` for Steve1, `instances\b\Logs` for Steve2)
 until its log opens, then back at `Logs.a` (`src/RimMandrake/Utils/log_route.py status`;
 `design/specs/2026-12-04-one-log-per-game/boundary.md`). Read Steve1's log in `Logs.a`, never through the junction.
 Steve2 has its own install (`D:\ClaudeWork\rimmandrake\instances\b\game`, from
-`game_instance.py install b`), its own runner clone `~/rm/runner_b` and its own worker home `/mnt/d/RimTest/testq.b`; it
-reads its staged companion from Steve1's inbox. The machine's pause (`paused.json`) and fault windows cover both games;
-Steve2's own red canary pauses Steve2 only (`testq.py resume --lane stevedesktop.b`). Reading: `steve_games.json` (each
-tick; `free_beside_work` names a game that sits idle while a ready job waits), `steve_both_busy.json` (written
-only while both games run a job) and `steve_no_free_game_beside_work.json` (written by each tick with no free game
-beside a waiting job: its age is the item's live promise; a dry queue, `fill.stop` or a pause does not age it). Page:
-`design/specs/2026-11-23-steve-two-games-lane/boundary.md`. `sync_test_mods.py` (Workshop mods) writes Steve1's folders
-only: run `game_instance.py install b --refresh` in `~/rm/runner_b` after a third-party mod update.
+`game_instance.py install b`), its own runner clone `~/rm/runner_b`.
+Run `game_instance.py install b --refresh` in `~/rm/runner_b` after a third-party mod update.
 
-**Steve3 takes lane jobs the same way (since 2026-12-13).** Its switch is `testq\steve3.on` (and `steve3.stop`), its
-install `D:\ClaudeWork\rimmandrake\instances\c\game` (`game_instance.py prepare c`), its runner clone `~/rmbig/runner_c`,
-its worker home `/mnt/d/RimTest/testq.c`, its bridge port 5176, its log `instances\c\Logs`. After a third-party mod update run `game_instance.py install c --refresh` in
-`~/rmbig/runner_c` too.
+**Steve3 (since 2026-12-13):** install `D:\ClaudeWork\rimmandrake\instances\c\game` (`game_instance.py prepare c`), runner clone
+`~/rmbig/runner_c`, bridge port 5176, log `instances\c\Logs`. After a third-party mod update run
+`game_instance.py install c --refresh` in `~/rmbig/runner_c` too.
 
-**Steve4 takes lane jobs the same way (since 2026-12-22).** Its switch is `testq\steve4.on` (and `steve4.stop`), its
-install `D:\ClaudeWork\rimmandrake\instances\d\game` (`game_instance.py prepare d`), its runner clone `~/rmbig/runner_d`,
-its worker home `/mnt/d/RimTest/testq.d`, its bridge port 5177, its log `instances\d\Logs`. The readings that gave it
-room: `design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md`. After a third-party mod update run
+**Steve4 (since 2026-12-22):** install `D:\ClaudeWork\rimmandrake\instances\d\game` (`game_instance.py prepare d`), runner clone
+`~/rmbig/runner_d`, bridge port 5177, log `instances\d\Logs`. The readings that gave it room:
+`design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md`. After a third-party mod update run
 `game_instance.py install d --refresh` in `~/rmbig/runner_d` too.
 
 **SteveH1 and SteveH2 draw no pictures (since 2026-12-23).** They are RimWorld 1.7 started with the engine's own switch
 `-Headless`: no window, no graphics device, no sound; the game, its saves, its log and its bridge work. Installs
 `instances\h\game` and `instances\i\game` (`game_instance.py prepare SteveH1`, about 8 minutes of the hard disk), ports 5181 and
-5182, logs `instances\h\Logs` and `instances\i\Logs`. They take no lane job and no plain `--any` claim (`wait --any --list headless` offers them): a run names them
+5182, logs `instances\h\Logs` and `instances\i\Logs`. They take no plain `--any` claim (`wait --any --list headless` offers them): a run names them
 (`game_lock.py claim SteveH1 --for "..."`, then `RM_GAME_INSTANCE=h rw_game.sh up --wait`). `game_names.HEADLESS` holds
 them, apart from `GAMES`. The companion must be a build of 2026-12-23 or later, which gives a screen size to the game
 (without it FlowWorks floods the log) and paces an idle game: `bridgetools/build.py --gm --apply --instance SteveH1`.
 Page: `design/specs/2026-12-23-more-test-games/boundary.md`; readings: `README.md` beside it.
 
-**The next game is one line of `game_names.GAMES`.** Every reader takes the games, the lane's switch file, runner clone,
-worker home and log from that list (`src/RimMandrake/rimflow/selftest_one_game_list.py` checks each reader). What the list
-cannot do is the setup on Guardian: `game_instance.py prepare <letter>` in a clone that has the line, the runner clone, the
-unit of `family_clean/` (`install.sh`), and last `testq\steve<n>.on`. HanSolo's frozen toolbox snapshots
+**The next game is one line of `game_names.GAMES`.** Every reader takes the games, the runner clone and the log from that list.
+What the list cannot do is the setup on Guardian: `game_instance.py prepare <letter>` in a clone that has the line, the runner
+clone, and the unit of `family_clean/` (`install.sh`). HanSolo's frozen toolbox snapshots
 (`~/hansolo_tools/rm-*`) hold their own copy of the list. The install copy reads and writes `D:`, the disk the other
 games load from: measure a running game's load before you copy at normal disk priority.
-
-**A game that grows past 16 GB is reported, and ended only when nobody holds it (since 2026-12-22).** The testq tick asks
-`game_instance.py sizes --over 16 --stop-free` every 5 minutes and writes `testq\steve_game_sizes.json`; a held game over the
-size raises the alarm `OPS_STEVE_GAME_SWOLLEN_RESTART`, and its holder restarts it between two jobs. Page:
-`design/specs/2026-11-25-steve-idle-game-stop/boundary.md`.
 
 Switch lists with `modlist_swap.py --minimal|--restore --apply` on the runner (game down).
 The runner is not a seat, so record the printed `rimflow verify` line from a seat clone.
 - **WSL interop reached over Tailscale SSH starts Windows processes in session 1, the logged-in desktop,** so the game is launched from there (`rw_game.sh`). That SSH session has no Windows dirs on PATH: call `powershell.exe`/`taskkill.exe` by full `/mnt/c` path or source `testcentre_env.sh`.
-- **Recovering a dead test colony means re-queuing its work in the same step.** After all pawns die, a Guardian lane sat unnoticed for hours and its four FlowWorks tests were not re-run for 10-15 h. A canary RED 'no live colonist' means the long-running colony died on a still-Playing map and `runner.py` will not start a new quicktest: run `rw_game.sh down` on the runner first, then `testq.py resume`; resuming without stopping the game reloads the same dead colony and re-pauses.
+- **Recovering a dead test colony means re-queuing its work in the same step.** A canary RED 'no live colonist' means the long-running colony died on a still-Playing map and `runner.py` will not start a new quicktest: run `rw_game.sh down` on the runner first; a new run without stopping the game reloads the same dead colony.
 - **A composed ModsConfig may name only mods whose folder is on THAT host.** RimWorld drops a folderless id silently and the runner's exact load check then calls the run `stale_load` (`compose_test_list` once added `ray1203.simplecamerasetting` unconditionally and Guardian lacked it). Probe the host (`zoom_guard.zoom_installed`) before naming a donor.
 - **A deploy closure that adds a tier member must also add that member's own hard `modDependencies`.** RimWorld still loads a mod whose dependency folder is absent, so defs referencing the missing mod's types fail to load and the launch gate refuses every job on the kept game (UtinniPatches without WeatherSuite).
 - **Guardian holds only 100 mods, 56 of them on the 316-mod full list,** so an exact-tier job there can never approach the full list: a tier that resolves on Archmagi at 61 mods resolves there at 23 with 33 missing. Read `resolve_tier` on Steve before planning a tier bisect.
-- **A test-site save missing on a machine makes `rimworld/load_game` do nothing and `proof_all` poll its 420 s budget with no error.** The testq tick copies every save that `test_site_saves.json` registers to Guardian when the registry changes (`testq.site_stage_step`, reading `D:\ClaudeWork\rimmandrake\testq\site_saves_stage.json`; by hand: `sync_test_mods.py --sites --apply`). A site save that is not registered is not copied.
+- **A test-site save missing on a machine makes `rimworld/load_game` do nothing and `proof_all` poll its 420 s budget with no error.** Copy the saves that `test_site_saves.json` registers to the machine by hand (`scp`) before the proof.
 - **On a two-RimWorld machine, `-screen-fullscreen 0` does not hold unless the instance's `Prefs.xml` has `screenWidth` and `screenHeight`** (B ran fullscreen at 3840x1600 without them). PowerShell `Set-Content` wrote no file in that instance folder and raised no error: use `[IO.File]::WriteAllText` and confirm the file exists. A working bridge is no proof of Steam on Guardian, since the bridge has a local copy in Mods: count SteamWorkshop sources from `rimworld/list_mods`.
 
 ## Full-automation audit (2026-10-25)
@@ -461,7 +407,6 @@ physical access to it, so you need to be able to do anything needed for testing.
 | Sign-in | Autologon (`sjlewis`) | none needed |
 | Game launch | needs the desktop session: WSL interop lands in session 1; OpenSSH is session 0 | `rw_game.sh` launches through WSL interop |
 | Steam | AutoLoginUser + RememberPassword; Run key `steam.exe -silent` | `rw_game.sh up` starts it if absent |
-| Code update + deploy | was manual on the runner | `remote_modcheck.sh --sync` |
 | Crash dialogs | WER UI would block on a crash | `DontShowUI=1` (machine + user), `automation.ps1` |
 | Screensaver | Ribbons after 60 min | off (registry + applied live) |
 | Post-update "finish setting up" screen | possible after a feature update | `ScoobeSystemSettingEnabled=0`, suggestion content off |
@@ -490,21 +435,7 @@ Claude `/login` (phone). An RDP connection would take the console session that t
 - Git identity: `sh ~/dev/Machinist/tools/install-git-identity.sh`.
 - Claude logins belong to the claude-remote-control account switcher; never edit them by hand.
 - **A full WSL disk on Guardian (ENOSPC on the volume holding `/tmp/claude-1001`) silently stops every Claude Bash call and subagent there; nothing runs, not even `df`.** When agents on that machine seem dead, check `df -h / /tmp` first.
-- **A live process is not a live seat.** Steve's Server ran alive at a `[y/N]` trust prompt, unconnected, and `pgrep` also matched a leftover tmux client: test the seat's own screen (`tmux capture-pane`). `testq pause` must run where the queue lives (Archmagi); run on Steve it paused a phantom queue and reported success.
-
-## Mutation testing (agents, 2026-10-28; owner: "Authorized get those new tests running now at the same time.")
-
-Agents run mutmut on idle CPU here; nothing for you to click. Its own clone `~/mutation/RimMandrake` and pinned
-venv `~/mutation/venv` (`infrastructure/stevedesktop/mutation_requirements.txt`); never `~/rm/runner`. Workers are
-`systemd-run --user` units in `mutation.slice` (Nice 19, idle I/O, CPU cap: 600% = 6 of 18 cores by default).
-Setup: `bash infrastructure/stevedesktop/mutation/install_mutation.sh`. Driver:
-`~/mutation/venv/bin/python ~/mutation/RimMandrake/src/RimMandrake/Utils/mutation/run_mutation.py
-launch|status|collect|nightly` (docstring). Stop everything: `systemctl --user stop 'mutation-*'`.
-The nightly timer is installed **disabled**; enable with
-`systemctl --user enable --now mutation-nightly.timer` (02:30 local; it skips while a run is still going and
-mutates only targets changed since their own last complete run). Results land in `~/mutation/results/<run>/`;
-Archmagi copies them back with
-`rsync -a stevedesktop-wsl:mutation/results/ /mnt/d/ClaudeWork/rimmandrake/mutation/steve/`.
+- **A live process is not a live seat.** Steve's Server ran alive at a `[y/N]` trust prompt, unconnected, and `pgrep` also matched a leftover tmux client: test the seat's own screen (`tmux capture-pane`).
 
 ## Before you leave Monday: checklist
 
@@ -539,7 +470,7 @@ Archmagi copies them back with
 | **A self-upgrade breaks something** | Daily `git pull --ff-only` never forces. apt runs `--force-confold`. Everything logs (`/var/log/runner-selfupgrade.log`, `C:\SteveDesktop\selfupgrade.log`) | `winget upgrade --all` may restart Tailscale or CRD for a few seconds. A bad Claude Code release: rerun `claude update` or pin it over SSH |
 
 | **No more security updates** | Bootstrap records `display_version` and `build` in the report. Agents keep the machine off untrusted inbound paths: SSH from LAN + Tailscale only, CRD dials out | Windows 10 left support on 2025-10-14. Consumer Extended Security Updates were published to run to 2026-10-13, which is before this week. So unless the machine is on a paid commercial ESU, Windows Update brings little or nothing now (Microsoft's published dates; not measured on this machine). That means fewer surprise reboots but no new patches. The machine must be on 22H2 (`display_version` 22H2, build 19045) for WSL to update |
-- **A power-loss reboot can leave the runner clone `~/rm/runner` with empty git objects and zero-length tracked files,** so every testq job is REFUSED SYNC and the lane pauses. Fix: `find .git/objects -type f -empty -delete`, `git fetch`, fsck, restore dirty files path-wise (`git diff --name-only -z | xargs -0 git checkout --`; the house hook refuses `reset --hard` even over ssh), `git pull --ff-only`, then `testq.py resume`. Rerun `findings_fold.py run` before `flow.untriaged_findings` drops.
+- **A power-loss reboot can leave the runner clone `~/rm/runner` with empty git objects and zero-length tracked files,** so every sync of that clone is refused. Fix: `find .git/objects -type f -empty -delete`, `git fetch`, fsck, restore dirty files path-wise (`git diff --name-only -z | xargs -0 git checkout --`; the house hook refuses `reset --hard` even over ssh), `git pull --ff-only`.
 
 ## ~/rm and ~/rmbig live on their own disks on the NVMe (2026-11-25; ~/rmbig 2026-12-12)
 
@@ -670,15 +601,14 @@ The Conductor log gets a `GUARDIAN` line from `steve_reading.py` on Archmagi aft
   microphone may be silent.
 - **Why:** Guardian's register fault (the upper halves of the AVX registers are lost, `infrastructure/state/facts/steve_fault_diagnosis.md`)
   needs this driver. The owner said on 2026-11-21 that Guardian is otherwise unused, so its sound is unused.
-- **How a silent return is seen:** Windows Update or ASUS Armoury Crate may put the driver back. The lane's preflight
-  (`preflight.py`, check `audio_driver`) refuses every job while the driver is loaded or re-enabled, and the refusal names the cure. The
-  fault monitor (`rm-steve-fault.timer`, every 2 min) writes `D:\ClaudeWork\rimmandrake\testq\steve_audio_driver.json` (OFF, LOADED,
-  ENABLED or UNMEASURED), and `fault_monitor.py check` fails on LOADED or ENABLED.
+- **How a silent return is seen:** Windows Update or ASUS Armoury Crate may put the driver back. `rw_game.sh up` reads the driver
+  at each start (`faulty_driver`) and refuses to start a game while the driver is loaded or re-enabled; the refusal names the cure.
 - **To turn it off again** (admin PowerShell on Steve, `ssh stevedesktop`):
   `reg add HKLM\SYSTEM\CurrentControlSet\Services\AVoluteSS3Vad /v Start /t REG_DWORD /d 4 /f`, then reboot.
 - **To turn it back on** (the one command, then a reboot):
   `reg add HKLM\SYSTEM\CurrentControlSet\Services\AVoluteSS3Vad /v Start /t REG_DWORD /d 3 /f`.
-  The register fault then returns. Also add `export TESTQ_PREFLIGHT_AUDIO_DRIVER=0` to `testcentre_env.sh`, or the lane refuses every job.
+  The register fault then returns. Also take the `faulty_driver` line out of `up` in
+  `rw_game.sh`, or no game starts.
 
 ## The RimWorld source search (rimsage16, rimsage17)
 

@@ -161,7 +161,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Before you trust an offline copy that you reason from (a def dump, a save read, a script's model), prove that the copy agrees with the live game.
 - At the first error storm, stop and read the FIRST exception in Player.log, not the loudest.
 - A repaired check counts only when it is seen to FAIL on a planted fault and PASS on the real build. Write both readings beside the row.
-- Never leave a broken game running. Repair it live, or take it down by the reload rule.
+- Never leave a broken game running. Repair it live, or take it down.
 - **MEASURING SURPRISE.** Use both the bridge and the screen. Take the latitude to gather context.
 - LOOK at these times:
   - at the start, once the game is yours and your state file exists. Arm the monitor then: `jawa/vitals action=arm`;

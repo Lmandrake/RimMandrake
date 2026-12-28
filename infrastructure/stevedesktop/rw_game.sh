@@ -148,6 +148,26 @@ wait_for_pid() {
     done
 }
 
+# faulty_driver: 0 (and a line with the cure) when the ASUS Sonic Studio audio driver is loaded or will load at the next
+# boot; 1 when it is off or absent. With it Guardian loses the upper halves of its AVX registers and a game computes wrong
+# numbers (infrastructure/state/facts/steve_fault_diagnosis.md). A state that could not be read is said and stops nothing.
+WIN32=/mnt/c/Windows/System32
+faulty_driver() {
+    local d=AVoluteSS3Vad reg start
+    reg=$("$WIN32/reg.exe" query "HKLM\\SYSTEM\\CurrentControlSet\\Services\\$d" /v Start 2>&1 | tr -d '\r')
+    start=$(echo "$reg" | awk '$1 == "Start" && $2 == "REG_DWORD" { print $3 }')
+    if [ -z "$start" ]; then
+        case "$reg" in *"unable to find"*) ;; *) echo "audio driver $d: NOT READ (reg.exe gave no Start value)" ;; esac
+        return 1
+    fi
+    if [ "$start" = 0x4 ]; then
+        case "$("$WIN32/sc.exe" query "$d" 2>/dev/null)" in *RUNNING*) ;; *) return 1 ;; esac
+    fi
+    echo "REFUSED: the audio driver $d is loaded or re-enabled (Start=$start), and this machine's register fault returns with it." \
+         "Cure, in an admin PowerShell (ssh stevedesktop): reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\$d /v Start /t REG_DWORD /d 4 /f; then reboot"
+    return 0
+}
+
 up() {
     local pid; pid=$(pid_of) || { echo "REFUSED: the game list could not be read; not starting a game on a guess"; return 2; }
     if [ -n "$pid" ]; then echo "already running (pid $pid)"; status; return 0; fi
@@ -157,6 +177,7 @@ up() {
     # Refuse Session 0 or elevated/Administrator launches before touching Steam, audio routing, or RimWorld
     # (design/specs/2026-12-13-desktop-session-launch-guard/boundary.md).
     python3 "$GI" session-check "${NAMED:-a}" || return $?
+    if faulty_driver; then return 3; fi
     steam_up || return 2
     local armed=1
     if [ -n "$NAMED" ]; then
@@ -283,7 +304,7 @@ down() {
 }
 
 # One driver per game (BRIDGE_LOCK_WIDEN_ONE_PER_HOST): up/down/init take this machine's host guard for their own
-# run, or inherit it from a holder (the testq worker, `rimflow bridge take --host stevedesktop`). A window or job
+# run, or inherit it from a holder (a detached run, `rimflow bridge take --host stevedesktop`). A window or job
 # already driving the game refuses them with exit 75. RW_GAME_GUARDED stops the re-exec looping.
 GUARD="$HERE/../../src/RimMandrake/rimflow/host_guard.py"
 case "${1:-status}" in

@@ -2332,7 +2332,7 @@ def t_a_conductor_launch_passes_all_off_by_its_own_act():
 
 def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
     """Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD: the owner ordered a two-line FlowWorks guard
-    landed while `pipe off FlowWorks` (act ct_000395) stood, and the launcher, ./tweak and the fresh reader each refused
+    landed while `pipe off FlowWorks` (act ct_000395) stood, and the launcher and the fresh reader each refused
     it (2026-12-05). A launch spec that carries the Conductor's ordered_fix passes the control-layer off of its own mods,
     of `all` and of its family, and the one-mod rule, at admission and at the start check, by one act of kind
     ordered_fix that names who ordered it, why and what it passed. Inside that run a gate reads the order from the run's
@@ -2484,7 +2484,7 @@ def t_a_conductor_launch_is_its_own_order():
           "planted: an auto order never passes an off with his words")
     check(C.ordered_fix_passes(his, dict(sp, ordered_fix=lo)), "an explicit order is unchanged")
     # line RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E: an order that names no mod (a direct line whose
-    # brief names no repo path) covers the mods of the files that the fresh reader reads (own_fix), never ./tweak's
+    # brief names no repo path) covers the mods of the files that the fresh reader reads (own_fix)
     bare = {"why": "Conductor launch: shorten every heat call", "by": "conductor"}
     with _as(None):
         C.admit(spec("rm-detached-bench-pathless-1", family="detached", launch_order=bare))
@@ -2494,7 +2494,7 @@ def t_a_conductor_launch_is_its_own_order():
         g = C.gate_order(c, ["Pyrelands"], env=env1, own_fix=True)
         check(g and g.get("auto") and g["mods"] == ["Pyrelands"],
               "the fresh read of its own fix is covered by a launch order that names no mod", g)
-        check(C.gate_order(c, ["Pyrelands"], env=env1) is None, "planted: ./tweak (no own_fix) stays uncovered")
+        check(C.gate_order(c, ["Pyrelands"], env=env1) is None, "planted: a gate with no own_fix stays uncovered")
         check(C.gate_order(c, ["Graffiti"], env={"RM_ROLE_UNIT": "rm-detached-bench-launch-order-1"}, own_fix=True)
               is None, "planted: an order that names a mod covers only that mod, own fix or not")
         check(C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": "rm-detached-bench-none-9"}, own_fix=True) is None,

@@ -63,7 +63,7 @@ So never spend a load on one question. Never spend a load to learn a thing that 
 A **proof** (a `live-proof` command) never swaps the list or restarts the game itself:
 
 - The `live-proof` runner refuses `modlist_swap`, `modcheck run` and `deploy … --apply`.
-- A proof declares the smallest tier that holds its mod (`live-tier: <tier>`). testq runs the proof on that list.
+- A proof runs on the smallest list that holds its mod (`small_list.json`).
 - The rules are in `skills/live-debugging-proof-harness/references/lightspeed-authoring.md` §2, §6.
 
 ```

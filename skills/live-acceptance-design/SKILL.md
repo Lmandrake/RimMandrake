@@ -145,9 +145,8 @@ Telemetry does not yet record a pass's phases, its faults' clock times or a sett
 - **Repair every fault of a pass in one batch**, each repair test first (red on the parent, green after). Then one
   publish, one deploy, and the next pass. Repair the class of a fault, not its instance: a family that comes back after
   its fix (generated cast, state lost at a reload) was repaired as an instance.
-- **Bring the gate's records current inside the batch.** Rehearsal 49's six fixes waited about 70 minutes on a stale
-  `build_state.md` that the gate refused and on fresh reads before the redeploy. Read `report_cards.py live-gate <Mod>`
-  right after the publish, and start the fresh code reads (`fresh_reader.py`) in a scratch clone beside the next pass, not before it.
+- **Start the fresh code reads (`fresh_reader.py`) in a scratch clone beside the next pass, not before it.** Rehearsal
+  49's six fixes waited about 70 minutes, a part of it on fresh reads before the redeploy.
 
 ## Call in a person who knows the game
 
@@ -201,8 +200,8 @@ pause, because the run goes on.
 
 ## ALWAYS, in the order of a pass
 
-1. **Run the cheap offline checks before you take a game** (table §Cheap checks). The live gate
-   (`python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>`) refuses while the offline stage check is red.
+1. **Run the cheap offline checks before you take a game** (table §Cheap checks), and take none while the
+   offline stage check is red.
 2. **Use a fixed cast, never a random one.** The scene library's fixed cast (`src/RimMandrake/Utils/scene_cast.py`)
    gives each humanlike two backstories that disable no work, age 30 and no work-disabling trait. Heal every cast pawn
    and every staged animal at stage: generated hediffs (old gunshots, frail, bad back, cataracts) are not covered by the
@@ -226,18 +225,15 @@ pause, because the run goes on.
    of scripts (repair, build, deploy, list swap, launch, rehearse), and never release it for a short gap. Write notes,
    bridge takes and summary lines from a separate scratch clone, never from the run clone. Make no publish from the run
    clone, and start no fresh code reader in it (`fresh_reader.py` commits its repair into the clone it runs in), while a
-   pass runs, and from the start of the rehearsal that the visit uses until the visit's rows are written
-   (`maturation.py live-row`). The repair batch publishes between passes, after one pass ends and before the next
+   pass runs, and from the start of the rehearsal that the visit uses until the visit's rows are written.
+   The repair batch publishes between passes, after one pass ends and before the next
    starts. Make the scratch clone with `python3 src/RimMandrake/Utils/scratch_clone.py clone <purpose>`, never
    as a worktree.
 9. **Check what the game runs before you write a row.** `scene.py` refuses a missing mod or a wrong build by itself
    (MOD_NOT_LOADED, WRONG_BUILD), and `range_live.py` refuses a loaded list that differs from the configured one. A
-   modcheck chain or a hand script checks nothing: read the list
-   (`python3 src/RimMandrake/Utils/testq/tier_load.py check --tier <tier>`) and the build
-   (`python3 src/RimMandrake/rimflow/build_match.py loaded`) yourself. After a hand-swapped list, run
-   `maturation.py game-repair <Mod> --game <Game> --kind visit`. Before a rerun batch after a change to shared scene
-   code, deploy (`maturation.py game-repair`) and take a fresh build identity (`build_match.py identity`), or the reruns
-   do not count.
+   modcheck chain or a hand script checks nothing: read the loaded list and the loaded builds yourself through the
+   bridge (`jawa/running_mods` with `loadedOf=ours`). Before a rerun batch after a change to shared scene code, deploy
+   first (`deploy_custom_mods.py --mod <Mod> --apply`), or the reruns read the old build.
 10. **Write a first-pass FAIL row of a visit as UNRESOLVED until it is diagnosed.** The Stage 6 reader counts a MOD FAILURE row against
     the check under any later PASS.
 11. **Write one line per fault in the visit's `SUMMARY.md`:** the attempt, its class (MOD, SITE, HARNESS) and family,
@@ -262,8 +258,7 @@ pause, because the run goes on.
   (a cut armor was never worn) or passes live and then never ships. `stage_check.py` refuses both.
 - Never rerun live rows only because a record, hash or stamp voided them. First compare what the game returned.
 - Never land a fix to a shared scene wrapper in the middle of a visit unbudgeted. Such a fix reruns every check that
-  the wrapper reaches. Read `maturation.py next <Mod>` after a trial build to see which rows the fix voids. Repair in
-  the chain's own functions, and put the shared fix in `polish.md` until the visit is decided. A fix outside every
+  the wrapper reaches. Repair in the chain's own functions, and put the shared fix in `polish.md` until the visit is decided. A fix outside every
   locked bar goes to the next-version list.
 - Never send a judge to a range whose staging has not rehearsed clean.
 - Never run a scene that writes a mod setting before scenes that must run clean in the same game process: settings
@@ -285,9 +280,8 @@ batch.
 | `python3 src/RimMandrake/Utils/northstar_driver/lint_calls.py <scene files>`, and the mod's `northstar/selftest_bridge_args.py` where it has one | 0.1 s | calls that the real bridge refuses; FlowWorks visit 1 spent 13 live runs reading UNMEASURED on such calls |
 | the mod's offline selftests, the range adapter's selftest included | seconds | scene and bar lists that differ from the live plan, staging geometry (a conduit under a turbine is wiped at the next load) |
 | the count of cases that a selftest ran | none: read its `Ran N` line | a runner that counts cases and runs none (`selftest_saved_range.py` printed 24 and ran 0) |
-| `python3 src/RimMandrake/<Mod>/selftest_phase_producers_current.py` (where the mod has one) | 0.1 s, 149 cases | stale producer hashes in `judge_look_scenes.json`; 16 of 17 were stale and poisoned rehearsal 52. Regenerate with `saved_family_frames.py --merge-existing --phase-matrix` after any producer edit |
 | `python3 src/RimMandrake/Utils/range_live.py check <Mod>` | 22 s | a stale range fingerprint before you spend a visit on it |
-| `python3 src/RimMandrake/Utils/testq/tier_load.py check --tier <tier>` | not measured; one bridge read | a game left on another list (a FlowWorks row on a 28-mod list decided nothing) |
+| a bridge read of the loaded list (`jawa/running_mods` with `loadedOf=ours`) | not measured; one bridge read | a game left on another list (a FlowWorks row on a 28-mod list decided nothing) |
 | `python3 src/RimMandrake/rimflow/game_lock.py query <Game> --json` | under 1 s | a game kept for another visit; your hold read as true |
 | one planted fault per new check, seen red before the counted row | one extra run of one scene | a proof that computes from constants or defs and cannot go red (5 FlowWorks proofs) |
 | one screenshot before blaming a scene | seconds | a game that ticks but no longer renders; a capture of bare ground because the walk save was not loaded |

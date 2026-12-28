@@ -50,7 +50,7 @@ actions.** Those two acts have destroyed a colony and a 568-mod game respectivel
 Whoever drives a game claims the lock of that game first, and releases the lock the instant it stops. A driver is, for
 example:
 
-- a testq lane (proofs that run with no LLM);
+- a script (proofs that run with no LLM);
 - a Test Pilot;
 - the user live look;
 - an Opus evaluation (L3 is level 3 of the validation ladder, `infrastructure/VALIDATION_LADDER.md`).

@@ -1,8 +1,6 @@
-# Writing a proof that Lightspeed can run (no LLM)
+# Writing a proof that a script can run (no LLM)
 
 Read this before writing a `live-proof` line, a mod's proof script, or a validation row.
-Lightspeed is the testq lane (`src/RimMandrake/Utils/testq/testq.py`, worker
-`infrastructure/stevedesktop/worker.py`) that runs proofs with no model in the loop.
 93% of test units (4,844 of 5,225) need no LLM (census 2026-11-05,
 `design/RimMandrake/lightspeed_2026-11-06.md`). A proof only lands in that 93% if it is
 written for it. Each rule below says why and where it comes from.
@@ -11,8 +9,7 @@ written for it. Each rule below says why and where it comes from.
 
 ## 1. The verdict is data, not prose
 
-- **Exit 0 = PASS, 1 = FAIL, 2 = UNMEASURED.** The reason: `worker.py run_proofs` reads
-  exit 0 as PASS, 1 as FAIL and anything else as UNMEASURED. A proof that exits 1
+- **Exit 0 = PASS, 1 = FAIL, 2 = UNMEASURED.** The reason: a proof that exits 1
   because the site was dirty or the bridge dropped files a FAIL against a healthy mod.
   Known defect: `proof_all.py` returns 1 for both FAIL and UNMEASURED. It should return
   2 when nothing FAILed. That fix is owed. Do not copy its exit code.
@@ -23,10 +20,7 @@ written for it. Each rule below says why and where it comes from.
   cells of the pit`). The reason: a bare `UNMEASURED` tells the next reader nothing to
   fix, and the reason is how repeats are grouped. Keep paths, numbers and times out of
   the leading words, so that two runs stopped by the same thing read as one cause.
-- **ROWS_JSON results.** PLANNED (item LIGHTSPEED_WIRE_GSS_FIRST_NO_LLM_PATH). The worker
-  contract (print `ROWS_JSON <path>`, and the worker maps the rows) is not built.
-  Today: write your rows to a JSON file anyway and print the plain row table. The exit
-  code alone carries the verdict.
+- **Write your rows to a JSON file and print the plain row table.** The exit code alone carries the verdict.
 - **No verdict from judgement.** If a row needs eyes (art, "looks right"), it is class C.
   Say so in the criterion, and do not fake a numeric bar for it.
 
@@ -37,7 +31,7 @@ Format (`src/RimMandrake/rimflow/proof_lines.py`: `PROOF_LINE`, `SITE_LINE`):
 `live-mods:`, `live-deploy:`, `live-tier [A1]: <tier>` and `live-site <CID>: <cmd>`.
 The criteria go in `<ID>.criteria` as `A2 L1: what is observed`.
 `rimflow file` and `close` print a warning for each of the following, and go on (`cli.prooflint`, through
-`proof_lint.py` `lint_item()` and `refused_proof()`). `rimflow lint --proofs <ID>` exits 1 on them. Two rows are seen
+`proof_lint.py` `lint_item()` and `refused_proof()`). Two rows are seen
 less: a cut criterion shows only once the item is `implemented`, and no rimflow verb checks a `live-site` line
 (`refused_site` has no caller but `preflight`). Write none of them:
 
@@ -113,10 +107,8 @@ airborne state, track and speed, not animation smoothness. Read `Pawn_FlightTrac
 
 ## 6. Prefer the minimal list
 
-Declare the smallest tier that holds the mod (`live-tier: <tier>`, run on Guardian
-through testq). Fall back to `live-mods:` only when no tier fits. The reason: an
-exact-tier job is what Lightspeed can batch, a 13-mod list loads in 22 s, and the
-the user's full list takes ~25 min (`rimworld-load-round`). The proof must not swap the
+Run the proof on the mod's `small_list.json`. The reason: a 13-mod list loads in 22 s, and the
+user's full list takes ~25 min (`rimworld-load-round`). The proof must not swap the
 list itself (§2).
 - **The `--minimal` modlist (26 mods) does NOT include `mandrake.rm.gimmesomeslack`:** `validation_aerial.py` on it fails `A_probe_channel` 'No loaded type RimMandrake.GimmeSomeSlack.Aerial...'. GSS live proofs need `modset_builder.py --tier gimmesomeslack` (10 mods); a brief saying 'minimal list' for GSS is wrong.
 
@@ -137,6 +129,3 @@ done). The function pauses, draws each pawn at its real cell, and spends no tick
 
 ## Derive the needed live mods from the proof, not from the failure
 Missing live-mods names are mostly invisible after the fact: 7 of 20 hand-repaired items (folded biome proofs, HEAVY_TEXTURES, HORRORS) never showed a mod-absence row, because envcause routes them `proof_or_site` ('MISSING', 'proof crashed', 'modcheck wrote no results'), and `mods_of(sha)` derives nothing for proof-only builds or folded sources. Derive the needs statically from the proof before the slot (script path plus folded map, fixture save header, `--mod` args, types and defNames), not from the build diff or failure text.
-
-## Live proofs that gate on an exact tier
-**A live proof that gates on an EXACT modset tier (`trial_site.py` gate, `test_site_tier_gate`) must carry a `live-tier: <tier>` line in its `live_proofs` file.** Without it the round runs it on whatever list is up, reads WRONG GAME UNMEASURED, and the supervisor routes it as an unfixable `proof_or_site` env cause. Exact tiers run on Guardian via testq.

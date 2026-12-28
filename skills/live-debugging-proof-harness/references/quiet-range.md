@@ -13,8 +13,7 @@ Telemetry does not yet record the phases of a rehearsal (`skills/telemetry/SKILL
 ## The commands, the save and the load
 
 Use the mod's small list on the named game. Run rehearsal only after the build
-and offline cards complete, the live plan lands and `report_cards.py live-gate MOD`
-reads OPEN. Game permission does not require a prior rehearsal; a production
+and offline cards complete and the live plan lands. Game permission does not require a prior rehearsal; a production
 visit still requires the current COMPLETE saved range.
 
 ```bash
@@ -30,7 +29,7 @@ python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENA
   list and Def census. A saved range is eligible for reuse only on the named game
   that recorded it. Rehearsal rebuilds stale bays and can reuse a registered empty
   base with a valid record, an available save and enough map space.
-- After live-gate authorization and complete current saved-range proof, `visit`
+- After complete current saved-range proof, `visit`
   loads the rehearsed `RM_Range_<Mod>` save and replays the saved stages. Use the rehearsal command
   returned for a stale range.
 - Each load drops the Game-scoped pins. The driver rearms them and runs a null
@@ -82,8 +81,7 @@ Disturbances are `fire`, `smoke`, `wind`, `weather`, `time`, `temperature`,
 separate bays with firebreaks. For interferer names see `skills/rimbridge/SKILL.md`
 § Map authoring.
 
-Finish the build and offline tests, complete the Offline build and Blind challenge
-cards, and land the live plan. Require `report_cards.py live-gate <Mod>` to read OPEN.
+Finish the build and offline tests, and land the live plan.
 Then run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
 on a free game running the mod's small list. The shared program calls the
 module's `stage(session, bay)` for new bays. Return JSON-serializable staged
@@ -161,19 +159,16 @@ A failed null run is a SITE fault. The rehearsal lists every fault with its clas
 poisons what follows (the game or a range map gone, the save not made or not loaded) stops it (c7e479e279). The census checks for
 fire, hostiles, downed pawns, new things, errors and weather changes.
 Let the census see those conditions before any clearing.
-`report_cards.py live-gate <Mod>` authorizes rehearsal after the build, offline
-cards and landed plan. A production visit and a PASS `maturation.py live-row`
-additionally require the current saved range with a timed attempt of every planned scene; a row of selected scenes
+A production visit requires the current saved range with a timed attempt of every planned scene; a row of selected scenes
 reads only those scenes' gates (a44ed666ff). UNRUN never satisfies that saved-range requirement. Record authorized
 non-pass runs even when their rehearsal leaves the range incomplete.
 
 Run a visit with
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
-The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
+The visit requires the current saved range, then loads and replays the saved stages. A
 visit with `--scene` reads only the selected scenes' code stamps and the null readings that touch them. Every scene
 must still have its timed attempt in the rehearsal record (a44ed666ff;
 `old-pipeline:design/specs/2026-12-12-range-check-acceptance/boundary.md`). Use standalone
 scene commands in the live plan as recipes and context for individual collectors.
 Use the visit's separate bar readings and captures in the existing live judgement
-process. Give the fresh judge the evidence and the bar through `judge_beside.py`
-and record each run with `maturation.py live-row`.
+process. Give the fresh judge the evidence and the bar through `judge_beside.py`.
