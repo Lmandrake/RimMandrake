@@ -35,8 +35,8 @@ The jobs, in this order:
    lessons whose home is a user-level tool or skill.
 
 6. The dumb thing scan, on Archmagi and Guardian. Start from what ran, never from the code: a program that did not run in the last 7 days is not read.
-   - Cost: sum `CPU_USAGE_NSEC`, `IO_METRIC_READ_BYTES` and `IO_METRIC_WRITE_BYTES` for each unit from `journalctl --user --since "7 days ago" -o json`. Read the code of the ten
-     most expensive units only. Look for work done again when nothing changed, and for whole copies where a difference will do.
+   - Cost: sum `CPU_USAGE_NSEC` for each unit from `journalctl --user --since "7 days ago" -o json`. The journal holds no read or write bytes: IO accounting is off on both
+     machines, so an absent field is `could not look`, never 0. Say how many days the journal of each machine covers. Read the code of the ten most expensive units only. Look for work done again when nothing changed, and for whole copies where a difference will do.
    - Time lost: detached runs and HanSolo runs (`~/hansolo/runs/*/metrics/`, `D:\ClaudeWork\rimmandrake\dispatcher\detached\`), the Conductor log and the lessons of the week. Look for a step that took
      far longer than its own usual time, a run that hung, and a thing restarted for the same cause.
    - A fault counts only when it happened twice or more in the week. One event is written nowhere.

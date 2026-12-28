@@ -120,14 +120,16 @@ def t_records_what_a_test_reads(tmp):
     st = os.path.join(tmp, "staterec")
     with open(st, "w", encoding="utf-8") as f:
         for argv in (["systemctl", "--user", "show", "-p", "ActiveState", "--value", "rm-x.service"],
-                     ["systemctl", "--user", "is-active", "rm-x.timer"], ["journalctl", "--user", "-u", "rm-x", "-n", "5"]):
+                     ["systemctl", "--user", "is-active", "rm-x.timer"], ["journalctl", "--user", "-u", "rm-x", "-n", "5"],
+                     ["/home/x/.config/waypoint/waypoint", "machine"]):
             f.write("C %s\n" % json.dumps({"cwd": ".", "argv": argv}))
     st_unknown = DR.parse(st)["unknown"]
-    check(not st_unknown, "records-what-a-test-reads: systemctl show/is-active and journalctl read no file of the tree (%s)"
+    check(not st_unknown, "records-what-a-test-reads: systemctl show/is-active, journalctl and `waypoint machine` read no file of the tree (%s)"
           % st_unknown)
     for argv in (["systemctl", "--user", "start", "rm-x.service"], ["systemctl", "--user", "link", "./rm-x.service"],
                  ["systemctl", "--user", "show", "./rm-x.service"], ["journalctl", "--file", "logs/x.journal"], ["journalctl", "-D", "logs"],
-                 ["journalctl", "--directory=logs"], ["journalctl", "--root", "img"], ["journalctl", "--image=x.raw"]):
+                 ["journalctl", "--directory=logs"], ["journalctl", "--root", "img"], ["journalctl", "--image=x.raw"],
+                 ["waypoint", "list"], ["waypoint"], ["waypoint", "machine", "data/a.txt"]):
         one = os.path.join(tmp, "onerec")
         with open(one, "w", encoding="utf-8") as f:
             f.write("C %s\n" % json.dumps({"cwd": ".", "argv": argv}))

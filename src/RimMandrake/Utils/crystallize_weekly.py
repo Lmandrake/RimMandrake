@@ -10,6 +10,7 @@ design/specs/2026-11-25-weekly-crystallize-run/boundary.md.
                                            good launch, file the week's item (RIMMANDRAKE_RUN_WEEKLY_CRYSTALLIZE_<YYYY>W<WW>)
                                            if it is not on the ledger, and launch it as a detached opus helper with the
                                            brief crystallize_weekly_brief.md. Plan only without --apply. Writes READING.
+                                           It first takes the reports that a pass left on the other machine (pull_reports).
     crystallize_weekly.py report WEEK      exit 0 when <conductor>/crystallize_WEEK/CYCLE_REPORT.md holds `Status: FINAL`
                                            (the week item's outcome check), else 1
     crystallize_weekly.py fresh            exit 0 when rm-crystallize.timer is enabled and active AND the newest FINAL
@@ -24,11 +25,13 @@ week it appends "PRE-DESIGN CONCEPTS: card due" and the due concepts to <conduct
 import argparse
 import datetime as DT
 import glob
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -48,6 +51,7 @@ sys.path.insert(0, HERE)
 import time_budget  # noqa: E402
 sys.path.insert(0, RIMFLOW)
 import fulltext  # noqa: E402
+import host_guard  # noqa: E402  how the other machine is reached (SSH_TARGETS)
 import pre_design_concepts as PDC  # noqa: E402  the weekly card line of the Pre-Design Concepts store
 
 CONCEPTS_STORE = PDC.STORE      # the store the weekly card line reads (tests point it elsewhere)
@@ -103,6 +107,45 @@ def reports(conductor):
             continue
         out.append((week, p, final))
     return sorted(out, key=lambda r: monday(r[0]))
+
+
+REPORT_NAME = re.compile(r"(?:\./)?(crystallize_\d{4}W\d{2})/CYCLE_REPORT\.md")
+PULL_CMD = ('cd "$(python3 ~/dev/Lodestar/bin/lib/agent_storage.py rimmandrake)/conductor" && '
+            "tar -cf - crystallize_*/CYCLE_REPORT.md")
+
+
+def pull_reports(conductor, runner=subprocess.run):
+    """Take the reports that a pass left on another machine (the launch goes to the machine with room, the report stays
+    there). A missing or unfinished report here is written; a FINAL one here stays. -> a line for the reading; a machine
+    that cannot be read is `could not look: ...`, and the tick goes on with the reports it has."""
+    said = []
+    for machine, target in sorted(host_guard.SSH_TARGETS.items()):
+        try:
+            r = runner(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", target, PULL_CMD], capture_output=True,
+                       stdin=subprocess.DEVNULL, timeout=LAUNCH_TIMEOUT_S)
+            if r.returncode:
+                said.append("could not look: %s: %s" % (machine, (r.stderr or b"").decode("utf-8", "replace").strip()))
+                continue
+            took = []
+            with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
+                for m in t:
+                    ok = REPORT_NAME.fullmatch(m.name)
+                    if not ok or not m.isfile():
+                        continue
+                    dst = os.path.join(conductor, ok.group(1), "CYCLE_REPORT.md")
+                    if os.path.exists(dst):
+                        with open(dst, encoding="utf-8", errors="replace") as f:
+                            if FINAL_RX.search(f.read()):
+                                continue
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    with open(dst + ".tmp", "wb") as f:
+                        f.write(t.extractfile(m).read())
+                    os.replace(dst + ".tmp", dst)
+                    took.append(ok.group(1))
+            said.append("%s: took %s" % (machine, ", ".join(took) or "nothing new"))
+        except (OSError, subprocess.TimeoutExpired, tarfile.TarError) as e:
+            said.append("could not look: %s: %s" % (machine, e))
+    return "; ".join(said) or "no other machine"
 
 
 def newest_final(conductor, before=None):
@@ -172,13 +215,14 @@ def tick(apply, now=None):
     rdir = reading_dir(conductor)
     week = week_of(now.date())
     iid = item_id(week)
+    pulled = pull_reports(conductor) if apply else "a plan pulls nothing"
     final = any(w == week and fin for w, _, fin in reports(conductor))
     state = item_state(iid)
     launched = any(h.get("week") == week and h.get("act") in ("launch", "file+launch") and h.get("ok")
                    for h in history(rdir))
     act, why = decide(week, final, state, launched)
     rec = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "week": week, "item": iid, "state": state,
-           "act": act, "why": why, "apply": apply, "ok": True, "out": ""}
+           "act": act, "why": why, "apply": apply, "ok": True, "out": "", "pulled": pulled}
     if act != "none" and apply:
         prev = newest_final(conductor, before=week)
         out = []

@@ -25,7 +25,7 @@ done. Each tick writes the reading `<agent storage>/rimmandrake/crystallize_week
 
 - **a-pass-that-dies-after-a-good-launch.** The detached run's own `finish` and `left_open_continue.py` carry it. The
   tick does not launch the week again; the repair item's check (`fresh`) goes red the week after.
-- **another-machine.** The reports and the timer are on Archmagi. On another machine `fresh` reads no timer and fails.
+- **another-machine.** The timer is on Archmagi. On another machine `fresh` reads no timer and fails.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -41,6 +41,10 @@ done. Each tick writes the reading `<agent storage>/rimmandrake/crystallize_week
 - **fresh-needs-the-timer-and-a-report-of-this-or-last-week.** `fresh` exits 0 only when the timer is enabled and
   active and the newest FINAL report is of this ISO week or the week before.
 - **an-unreadable-timer-is-could-not-look.** When systemctl gives nothing, `fresh` exits 2, never 0.
+- **the-tick-takes-the-other-machines-reports-first.** The launch goes to the machine with room, and the pass writes its
+  report there. An applied tick first copies each `crystallize_<week>/CYCLE_REPORT.md` of the machines in
+  `host_guard.SSH_TARGETS` that is missing or not FINAL here; a FINAL report here stays, and no other file is written. The
+  reading's `pulled` says what came, or `could not look` with the cause; the tick goes on.
 - **the-tick-writes-the-concepts-card-line-once-a-week.** An applied tick appends `PRE-DESIGN CONCEPTS: card due` and
   the due concepts to `<conductor>/log.md` once per ISO week, and writes the reading
   `<agent storage>/rimmandrake/pre_design_concepts/last_sweep.json` on every applied tick. A plan writes no line. A

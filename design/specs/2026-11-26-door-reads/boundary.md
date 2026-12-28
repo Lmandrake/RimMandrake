@@ -51,14 +51,14 @@ most pipeline files, so the time falls less than the count.
   open or import, in any thread (a hooked child's too, and `git show <rev>:<path>`), and the folders that they list. A
   child that reads only the machine's state adds nothing: `systemctl` with a query verb (`show`, `status`, `is-active`,
   `is-enabled`, `is-failed`, `list-units`, `list-timers`, `list-unit-files`) and `journalctl`, each with no argument
-  that is a path (a `/`, or `--file`, `-D`, `--directory`, `--root`, `--image`). Without `RM_DOOR_READS` the hook does
-  nothing.
+  that is a path (a `/`, or `--file`, `-D`, `--directory`, `--root`, `--image`). `waypoint machine` adds nothing too
+  (Lodestar's `machine.py` asks it for this machine's name). Without `RM_DOOR_READS` the hook does nothing.
 - **a-read-the-hook-cannot-see-is-unknown.** A Python child that drops or skips the hook, a git child that reads the
   tree as a whole (`status`, `clone`, `ls-files -s`, `ls-files --others`), and any other child aimed at the tree make
   the record answer "unknown", and so does a git child that takes its paths on its input (`cat-file --batch`,
   `hash-object --stdin-paths`), names the whole tree after `--` (nothing, or `.`), or takes a magic pathspec
   (`:(exclude)a.txt` reads every path but one). So does a `systemctl` with any other verb (`start` runs a unit, `link`
-  reads a unit file) or a path argument. A git child in a subfolder reads its `-- paths`
+  reads a unit file) or a path argument, and a `waypoint` with any other argument. A git child in a subfolder reads its `-- paths`
   under that subfolder.
 - **an-untouched-test-is-left-out.** With a record that decides, a change touches the test when it edits the test, a
   file that the test read, or a folder that the test listed. A file in a folder that is new inside a listed folder
@@ -132,3 +132,10 @@ most pipeline files, so the time falls less than the count.
   show only `systemctl --user show -p ActiveState --value <unit>`). The new checks of `records-what-a-test-reads` and
   `a-read-the-hook-cannot-see-is-unknown` red on the parent (the three query lines answered "a systemctl child aimed
   at the tree"), green on the fix; three planted faults each red (`evidence/plants_state_children.txt`).
+- 2026-12-28, RIMMANDRAKE_RUN_WEEKLY_CRYSTALLIZE_2026W53: `waypoint machine`. On Archmagi 37 of the 170 newest records with
+  an unseen read held "a waypoint child aimed at the tree" (Lodestar's `machine.py`, inherited folder), so those tests ran on
+  every pipeline landing: 30 of the tip check's 94 check-hours of the week. For `selftest_seat_restart.py` (577 runs, 6.9 h) it
+  was the only unseen read, and 15 of 284 landings touched a file that the test reads. Under the hook `waypoint machine`
+  records no read of the tree. The new line of `records-what-a-test-reads` red on the parent, green on the fix; a planted
+  fault (every `waypoint` call reads as state) turns `a-read-the-hook-cannot-see-is-unknown` red. A kept record answers
+  "unknown" until its test is green once under the fix.

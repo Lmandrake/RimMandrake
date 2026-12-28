@@ -17,7 +17,7 @@ an old-style release frees it.
                          [--with-owner "<his words>"]   (also on run: his sitting passes the pipe hold)
                          [--despite-old-companion WHY]  (also on run, wait, --any: take a game whose companion is old)
     game_lock.py claim   --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>"   the first free game
-                         of the five that can run the caller's list, on either machine; says which
+                         of the six that can run the caller's list, on either machine; says which
     game_lock.py wait    <Game>|--any --for "<what>" [--list ..] [--machine ..]   queue first come first served; returns
                          once a game is free and claimed for the caller; no time limit (page 2026-12-14-queued-game-wait).
                          A wait that ends with no game says NOT YOURS last and keeps its place for the same job's next wait
@@ -93,7 +93,7 @@ GAME_A = "a"                            # today's game: Steam's install, his
 GEN_ENV = "RM_HOST_GUARD_GEN"           # a holder's children drive under its take (host_guard.export_take)
 GAME_ENV = "RM_HOST_GUARD_GAME"         # ... of THIS game: generations are counted per game's lock, so two games can
                                         # share a number; `mine` requires the game too when it is given
-REMOTE_GAMES = game_names.keys_on("stevedesktop")   # bridge keys of Steve1-3: through their test lane, never read here
+REMOTE_GAMES = game_names.keys_on("stevedesktop")   # bridge keys of Steve1-4: through their test lane, never read here
 # budget: danger=a lock read in mid write is empty for milliseconds; ends no work: the reading says: could not look
 WRITING_WAIT_S = 1.0                    # danger: a lock read mid-write is empty for milliseconds (driver_lock
                                         # WRITING_GRACE_S); past this the answer is "could not look", never a guess
@@ -1158,7 +1158,7 @@ def main(argv=None):
         s.add_argument("--seat", default=None, help="the seat shown on the lock (default: RIMFLOW_SEAT, else BENCH)")
         s.add_argument("--force", default=None, help="break a live or unreadable lock; the reason is recorded")
         if name in ("claim", "wait"):
-            s.add_argument("--any", action="store_true", help="the first free game of the five that can run the list")
+            s.add_argument("--any", action="store_true", help="the first free game of the six that can run the list")
             s.add_argument("--list", dest="list_kind", choices=("full", "tier", "headless"), default="tier",
                            help="the caller's mod list: full is ArchBig only; tier (default) any game with pictures, ArchBig "
                                 "last; headless is a game of this machine that draws no pictures")

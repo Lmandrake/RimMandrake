@@ -46,7 +46,10 @@ SYSTEMCTL_QUERY = frozenset(("show", "status", "is-active", "is-enabled", "is-fa
 
 
 def _reads_state_only(exe, argv):
-    """True when the child `exe argv` reads the machine's state and no file of the tree (SYSTEMCTL_QUERY, journalctl)."""
+    """True when the child `exe argv` reads the machine's state and no file of the tree (SYSTEMCTL_QUERY, journalctl,
+    `waypoint machine`: Lodestar's machine.py asks it for this machine's name, whatever folder the test runs in)."""
+    if exe == "waypoint":
+        return [str(a) for a in argv[1:]] == ["machine"]
     if exe not in ("systemctl", "journalctl") or any("/" in str(a) or str(a).startswith(PATH_OPTS) for a in argv[1:]):
         return False
     if exe == "journalctl":
