@@ -404,11 +404,20 @@ def days_of(g, biome, days, log, row, folders=(), raid=4, show=6, save=8, temp=1
     return row
 
 
+def save_size(g, name):
+    """-> bytes, None when nobody can say. The bridge opens every save of the folder to list them, and 126 of them took it over 2 minutes
+    (SteveH1, 2026-12-27); so the disk is asked first, and the bridge only for a game whose saves stand on the laptop."""
+    p = os.path.join(g.data, "Saves", name + ".rws")
+    if not g.far:
+        return os.path.getsize(p) if os.path.isfile(p) else None
+    return next((x.get("sizeBytes") for x in g.call("rimworld/list_saves", _timeout=LONG_S).get("saves") or [] if x.get("name") == name), None)
+
+
 def save_load(g, log, day):
     before = pawns(g)
     name = "idle_play"
     ok(g.call("rimworld/save_game", _timeout=LONG_S, saveName=name), "the game did not save")
-    size = next((x.get("sizeBytes") for x in g.call("rimworld/list_saves").get("saves") or [] if x.get("name") == name), None)
+    size = save_size(g, name)
     log.look(str(day) + " save")
     t = time.time()
     ok(g.call("rimworld/load_game_ready", _timeout=LONG_S, saveName=name, readiness="playable", timeoutMs=LONG_MS, pauseIfNeeded=True,

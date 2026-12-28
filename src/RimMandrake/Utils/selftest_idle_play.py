@@ -161,7 +161,8 @@ def t_biomes_stands_after_its_parts(self):
 
 def t_the_next_missing_cell_plays(self):
     cs = cells(pairs=[(9, "A", "B", ["x"])])
-    self.assertEqual([c["kind"] for c in cs], ["alone", "alone", "together", "together", "together", "without", "without", "pair"])
+    self.assertEqual([c["kind"] for c in cs], ["without", "without", "alone", "alone", "together", "together", "together", "pair"])
+    cs = [c for c in cs if c["kind"] == "alone"]
     self.assertEqual((cs[0]["biome"], cs[1]["biome"]), ("RM_A", P.PLAIN))
     self.assertNotIn(cs[0]["key"], [c["key"] for c in cells([row(cs[0])])])
     fault = row(cs[0], ended="FAULT: the bridge")
@@ -226,9 +227,9 @@ def t_a_list_that_starts_no_game_is_a_reading(self):
 
 
 def t_a_fault_is_proved_twice(self):
-    cs = cells()
+    cs = [c for c in cells() if c["kind"] == "alone"]
     one = row(cs[0], [error("boom"), error("from the lib"), error("mine", ours=True)])
-    base = row([c for c in cs if c["kind"] == "without" and c["name"] == "A"][0], [error("from the lib")])
+    base = row([c for c in cells() if c["kind"] == "without" and c["name"] == "A"][0], [error("from the lib")])
     again = [c for c in cells([one, base]) if c["kind"] == "again"]
     self.assertEqual([c["name"] for c in again], ["A"])
     self.assertEqual(P.proved(ALONE[0], P.done([one, base])), [])
@@ -238,7 +239,8 @@ def t_a_fault_is_proved_twice(self):
     self.assertEqual([x[0] for x in P.proved(ALONE[0], P.done([one, base, two]))], ["boom"])
     load = row(cs[0], [error("a def has no class", days=["start"])])
     self.assertEqual([c for c in cells([load]) if c["kind"] == "again"], [])
-    self.assertEqual([x[0] for x in P.proved(ALONE[0], P.done([load]))], ["a def has no class"])
+    self.assertEqual(P.proved(ALONE[0], P.done([load])), [])       # nobody has seen the list without the mod yet
+    self.assertEqual([x[0] for x in P.proved(ALONE[0], P.done([load, base]))], ["a def has no class"])
 
 
 def t_the_mods_behind_a_shared_fault_are_found(self):
@@ -257,7 +259,7 @@ def t_the_mods_behind_a_shared_fault_are_found(self):
 
 def t_a_new_fault_of_the_whole_list_asks_for_a_part(self):
     c = [c for c in cells() if c["kind"] == "together"][0]
-    known = row(cells()[0], [error("alone too")])
+    known = row([c for c in cells() if c["kind"] == "alone"][0], [error("alone too")])
     got = [x for x in cells([known, row(c, [error("alone too"), error("only together", days=[2])], trees=["A@t1", "B@t1"])]) if x["kind"] == "part"]
     self.assertEqual([(x["target"], x["days"]) for x in got], [("only together", 3)])
 
@@ -445,6 +447,24 @@ def t_a_page_is_in_the_form_of_a_fix_pass(self):
     self.assertRegex(text, r"(?m)^## F1\. boom")
     self.assertIn("40 times", text)
     self.assertIn(c["key"], text)
+    # one bad patch gives many red lines at the start: one finding
+    r1 = row(c, [error("no gun #", ("start",)), error("no hat", ("start",)), error("boom", count=2)])
+    text = F.page("A", "A 1.0", [(m["sig"], m, [r1]) for m in r1["messages"]])
+    self.assertRegex(text, r"(?m)^## F1\. 2 red lines while the list loads, the first: no gun $")
+    self.assertRegex(text, r"(?m)^## F2\. boom$")
+    self.assertRegex(text, r"(?m)^  - `no hat`$")
+
+
+def t_the_size_of_a_save_is_asked_of_the_disk(self):
+    with tempfile.TemporaryDirectory() as d:
+        put(d, "Saves/idle_play.rws", "12345")
+
+        class Here:
+            data, far = d, False
+
+            def call(self, *_a, **_k):
+                raise AssertionError("the bridge reads every save of the folder")
+        self.assertEqual((Y.save_size(Here(), "idle_play"), Y.save_size(Here(), "none")), (5, None))
 
 
 def t_a_page_reaches_its_run(self):
@@ -496,6 +516,7 @@ def main():
               t_stop_failure_blocks_mod_changes,
               t_a_page_is_in_the_form_of_a_fix_pass,
               t_a_page_reaches_its_run,
+              t_the_size_of_a_save_is_asked_of_the_disk,
               t_the_table_reads_a_row_of_any_end,):
         c = unittest.TestCase()
         try:

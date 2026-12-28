@@ -20,9 +20,9 @@ run them on small repositories and records. A play itself needs a live headless 
 
 | kind of cell | list | days |
 |---|---|---|
+| without | each list of `alone` without its mod, before all others, on the temperate forest | 3 |
 | alone | one finished mod with what it needs, on each home biome of its own (at most three), else the temperate forest | 10 |
 | again | the same, once more, when the first play showed an error that is not a loading error | 10 |
-| without | the same list without the mod, on the temperate forest | 3 |
 | together | all finished mods, on `RM_Stillsand`, `RM_Greentide` and `RM_TheRot` | 10 |
 | pair | two mods that own one thing twice, the heaviest pair first | 5 |
 | part | a part of the whole list, halved again and again, for an error that no mod shows alone | up to the day of the error |
@@ -44,7 +44,7 @@ run them on small repositories and records. A play itself needs a live headless 
   Biomes holds too: an empty mod with its id stands after its parts.
 - **the-next-missing-cell-plays.** Each cell plays until it has one whole play, at most two tries. A play that was given back is no try.
 - **a-fault-is-proved-twice.** A page of findings holds an error only when two plays of the same build show it, or the error comes while the
-  list loads. An error that the list shows without the mod is never on it.
+  list loads. An error that the list shows without the mod is never on it, and no page is written before that list has played.
 - **a-page-reaches-its-run.** The page of a finished build lies in `outbox/findings/<Mod>.md` and in the inbox of the run that made it. A run has
   at most one unread page, and the same faults of the same build come once.
 - **a-list-that-starts-no-game-is-a-reading.** A new game that fails is started again, up to eight times, because a fault may

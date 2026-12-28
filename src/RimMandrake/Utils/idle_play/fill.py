@@ -513,17 +513,23 @@ def page(name, label, found):
     """One page of findings of one mod, in the form that a fix pass counts (`~/hansolo/harness/fix_batch.py`: `## F1. ...`)."""
     out = ["# Long idle plays: %s" % name, "", "Build: %s. Each fault below came in two plays of this build, or it comes at every start with it, and it does "
            "not come on the same list without the mod. No picture was looked at." % label, ""]
-    for i, (_sig, m, at) in enumerate(found, 1):
+    start, play = [f for f in found if P.loading(f[1])], [f for f in found if not P.loading(f[1])]
+    if start:
+        # One bad patch gives twenty of these lines, so the lines of the start are one finding.
+        first = " ".join(start[0][1]["text"].split())
+        out += ["## F1. %d red lines while the list loads, the first: %s" % (len(start), first[:140].replace("#", "")), "",
+                "- When: at every start of the mod's own list (`fill.py play <game> %s`)." % start[0][2][0]["key"], "- Lines:", ""]
+        out += ["  - `%s`" % " ".join(m["text"].split())[:400].replace("`", "'") for _s, m, _at in start] + [""]
+    for i, (_sig, m, at) in enumerate(play, 2 if start else 1):
         r0 = at[0]
         n = max(P.faults(r)[_sig]["count"] for r in at)
         days = [d for d in m["days"] if d != "start"]
         out += ["## F%d. %s" % (i, " ".join(m["text"].split())[:180].replace("#", "")), "",
-                ("- When: while the list loads, at every start." if P.loading(m) else
-                 "- When: %d times in one play of %s days, first on day %s; seen in %d plays." % (n, r0.get("days"), days[0] if days else "?", len(at))),
+                "- When: %d times in one play of %s days, first on day %s; seen in %d plays." % (n, r0.get("days"), days[0] if days else "?", len(at)),
                 "- Scene: %s, map 200 x 200, 5 colonists in a stone house, a raid of 350 points on day 4, one of each of the mod's things on day 6, save and load "
                 "on day 8 (`fill.py play <game> %s`)." % (r0["biome"], r0["key"])]
         out += ["- Nearest methods: %s" % ", ".join("`%s`" % f for f in m["frames"][:4])] if m.get("frames") else []
-        out += ["", "```", m["text"][:900] if P.loading(m) else (m.get("stack") or m["text"])[:1800], "```", ""]
+        out += ["", "```", (m.get("stack") or m["text"])[:1800], "```", ""]
     return "\n".join(out)
 
 
@@ -531,7 +537,7 @@ def deliver(run, text):
     """The page goes into the run's own inbox, where its next fix pass reads it: one unread page a run, and never the same faults of the
     same build twice."""
     def told(t):
-        return sorted(re.sub(r"^## F\d+", "##", x) for x in t.splitlines() if x.startswith(("Build: ", "## F")))
+        return sorted(re.sub(r"^## F\d+", "##", x) for x in t.splitlines() if x.startswith(("Build: ", "## F", "  - `")))
     box = os.path.join(B.HANSOLO, "runs", run, "inbox")
     if not os.path.isdir(os.path.dirname(box)):
         return False

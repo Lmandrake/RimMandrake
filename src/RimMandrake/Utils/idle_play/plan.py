@@ -72,12 +72,13 @@ def own_faults(plays, without, kinds=("Error",)):
 
 def proved(a, by):
     """a: one row of `alone` -> [(signature, message, [rows that show it])] of the errors that two plays of this very build show; an
-    error of the loading list comes at every start, so one play shows it. The most harmful first."""
+    error of the loading list comes at every start, so one play shows it. Nothing is proved before the list without the mod has played.
+    The most harmful first."""
     base = by.get(cell("without", a["name"], [], a["without"], PLAIN, days=3)["key"], [])
     plays = [r for b in a["biomes"] or [PLAIN] for k in ("alone", "again") for r in by.get(cell(k, a["name"], a["units"], a["trees"], b)["key"], [])]
     plays = [r for r in plays if whole(r)]
     out = []
-    for s, m in own_faults(plays, base).items():
+    for s, m in own_faults(plays, base).items() if any(whole(r) for r in base) else ():
         at = [r for r in plays if s in faults(r)]
         if len(at) > 1 or loading(m):
             out.append((s, m, at))
@@ -132,6 +133,12 @@ def cells(units, alone, pairs, rows, trees_of, together=TOGETHER):
     def add(c):
         if open_cell(c, by):
             out.append(c)
+    seen = set()
+    for a in alone:
+        c = cell("without", a["name"], [], a["without"], PLAIN, days=3, why="the same list without the mod")
+        if c["key"] not in seen:
+            seen.add(c["key"])
+            add(c)
     for a in alone:
         for b in a["biomes"] or [PLAIN]:
             add(cell("alone", a["name"], a["units"], a["trees"], b, why="each mod alone first"))
@@ -144,12 +151,6 @@ def cells(units, alone, pairs, rows, trees_of, together=TOGETHER):
     all_trees = sorted("%s@%s" % t for t in trees_of(units))
     for b in together:
         add(cell("together", "all", units, trees_of(units), b, why="all finished mods on one list"))
-    seen = set()
-    for a in alone:
-        c = cell("without", a["name"], [], a["without"], PLAIN, days=3, why="the same list without the mod")
-        if c["key"] not in seen:
-            seen.add(c["key"])
-            add(c)
     for w, a, b, what in pairs:
         add(cell("pair", "%s + %s" % (a, b), [a, b], trees_of([a, b]), PLAIN, days=5, why="both own: %s" % "; ".join(what[:4]), weight=w))
     for sig, m, biome, row in new_together(rows, all_trees):
