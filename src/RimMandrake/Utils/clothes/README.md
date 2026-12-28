@@ -42,8 +42,8 @@ What the first set taught:
 - What the chin of other men hides shows on the painted Hulk: the far rim of a collar stands behind his neck (`show_neck`; `throat` in `looks.py` for a collar whose inside is
   neither empty nor dark), and a low neckline goes up to his neck in the side view (`raise_neckline`). A hood (`hood` in `looks.py`) stays with the head.
 - A collar does not become wider with the shoulders (`hulk`, `NECK`), or it stands round his neck like a hoop. After the fit by the measure of the body small strips of his
-  skin stay bare: `to_the_hem`, `cover_shoulders`, `cover_sides` and `reach_front` close them; `straps`, `ring`, `lining`, `back_collar` and `vest` in `looks.py` name the garments
-  that need one step more. `selftest_clothes_regressions.py` measures all of it.
+  skin stay bare: `to_the_hem`, `cover_shoulders`, `cover_sides`, `reach_front` and `close_nape` close them;
+  `straps`, `band`, `longer`, `ring`, `lining`, `back_collar` and `vest` in `looks.py` name the garments that need one step more. `selftest_clothes_regressions.py` measures all of it.
 - The check of the art queue refuses a worn sheet that is 3 % wider than its guide. That rule is for buildings: `orders.py state` brings the
   picture all the same, and it is used.
 - The game never draws trousers, so there is no picture of trousers to repaint.

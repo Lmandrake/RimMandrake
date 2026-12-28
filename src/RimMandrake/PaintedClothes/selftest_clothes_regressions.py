@@ -107,7 +107,7 @@ class ClothesRegressions(unittest.TestCase):
 
     def test_clothes_reach_the_edges_of_the_painted_hulk(self):
         """What covers the average man to the end of his trunk covers the painted Hulk to its end; sleeved clothes and vests leave no skin beside his shoulders and none at his chest from the side;
-        the shoulder pieces of the vest go up to the edge of his shoulders."""
+        the shoulder pieces of the vest and a band over the shoulder go up to its edge, and no neckline leaves his nape bare."""
         import numpy as np
         from looks import LOOKS
         from own_cuts import body_mask, frame
@@ -122,6 +122,9 @@ class ClothesRegressions(unittest.TestCase):
                 hulk, man = (np.asarray(Image.open(root / f).convert("RGBA"))[..., 3] > 128 for f in (f"OnPaintedBodies/{path}_Hulk_{facing}.png", f"{path}_Male_{facing}.png"))
                 body, y0, h = frame("Hulk", facing, True, "skin")[:3]; rows = slice(int(y0 + .2 * h), int(y0 + .75 * h)); skin = body & ~hulk
                 if last(man) >= last(body_mask("Male", facing)) - 6 and last(hulk) < last(body) - 6: wrong.append((name, facing, "hem", int(last(body) - last(hulk))))
+                edge = body.copy(); edge[:int(y0)] = False; low = lambda c: float(np.median([np.argmax(hulk[int(y0):, x]) + int(y0) - np.argmax(edge[:, x]) for x in range(c - 8, c + 9)]))
+                if facing == "north" and (look.get("sleeves") or look.get("vest") or look.get("straps")) and low(254) > 10: wrong.append((name, facing, "nape", int(low(254))))
+                if facing == "east" and look.get("band") and low(262) > 12: wrong.append((name, facing, "band", int(low(262))))
                 if not (look.get("sleeves") or look.get("vest")): continue
                 front = np.array([np.argmax(hulk[y, ::-1]) - np.argmax(body[y, ::-1]) for y in range(rows.start, rows.stop)]); back = np.array([np.argmax(hulk[y]) - np.argmax(body[y]) for y in range(rows.start, rows.stop)])
                 for side, bare in (("right", front),) + ((("left", back),) if facing != "east" else ()):
