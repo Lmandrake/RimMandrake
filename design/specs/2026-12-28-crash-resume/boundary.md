@@ -42,7 +42,8 @@ Two parts serve each stop, an account stop too, with their tests in `src/RimMand
   first. The git lock files that the dead processes left in the clone are removed before that, because git refuses each
   commit while one stands. A finish that fails starts nothing, is said, and counts as a refused try.
 - **a-run-that-was-stopped-or-ended-is-never-resumed.** A run that wrote its result, that `pipe stop --kill` or another
-  hand killed, that was launched in this boot, that is voided, or whose line or item is closed.
+  hand killed, that was launched in this boot, that is voided, or whose line or item is closed. The closed
+  item is kept on the record, so the ledger is not replayed at each pass.
 - **a-run-a-hand-resumed-is-never-started-again.** A later run of the same session, also under another item's name, or a
   launch of it in the hand queue.
 - **a-crash-resume-obeys-the-load-line-and-the-hand-queue.** It waits while the machine is at its load line
@@ -51,12 +52,16 @@ Two parts serve each stop, an account stop too, with their tests in `src/RimMand
   to the other machine holds nothing here.
 - **a-run-long-silent-before-the-crash-is-not-resumed.** The run's last sign of life lies at most `CRASH_QUIET_S` before
   the end of the boot that held it. With no journal, this boot's time stands for that end. An unreadable boot time starts
-  nothing and is said.
+  nothing and is said. A sign that is newer than the journal's last entry belongs to that same boot: a crash loses the newest lines
+  (1 crash of 5, simulated over 26 transcripts).
 - **no-headroom-parks-and-a-second-boot-does-not-lose-the-run.** With no account headroom the run is parked, as after an
   account stop, and a boot in between does not lose it.
 - **a-clone-that-is-gone-or-broken-gets-a-fresh-one.** The session goes on in a fresh clone. The note names the bundle, or
   the old clone where that still stands. A process at work in the clone makes the resume wait. A clone that a hand gave
   with `--clone` is used again and is never owned.
+- **the-real-launch-takes-the-clone-that-the-resume-hands-it.** `detached_helper.launch` itself starts one unit in the
+  crashed run's clone, also when an earlier run's return kept that clone. Red on the first version: the launch took an empty
+  clone while the note said that the work was there.
 - **a-refused-resume-leaves-the-record-as-it-was.** The old record keeps its clone, the refusal is kept in its own words,
   and later passes try again (`MAX_TRIES`, `REFUSED_WAIT_S`).
 - **finish-keeps-the-session-and-says-who-resumes.** The finish of a killed run keeps the session that its launch named, so

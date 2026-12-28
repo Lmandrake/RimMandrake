@@ -39,7 +39,12 @@ NOW = BOOT + 300
 PLAN_DIR = os.path.join(TMP, "plan")
 PROJECTS = os.path.join(TMP, "projects")
 DH.PROJECTS = PROJECTS
-REPO = os.path.join(TMP, "repo")
+REPO = SR.REPO = os.path.join(TMP, "repo")
+os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "control.db")       # the real launch asks control for its start
+os.environ["RM_CONTROL_TICK_UNIT"], os.environ["RM_CONTROL_MODS"] = "", "Graffiti"
+os.environ["RM_CONTROL_CONCEPTS"] = os.path.join(TMP, "concepts")
+for _k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_PICKED_ACCOUNT", "RM_ATTEMPT_ID"):
+    os.environ.pop(_k, None)
 FAILS = []
 N = [0]
 
@@ -263,7 +268,10 @@ def t_a_run_that_was_stopped_or_ended_is_never_resumed():
     clean()
     unit, _ = crashed("shut")
     out = sweep(L, closed=lambda item: True)
-    check(name + ": a run whose line or item is closed", not L.calls and out[0]["act"] == "skip", out)
+    check(name + ": a run whose line or item is closed", not L.calls and out[0]["act"] == "closed", out)
+    asked = []
+    out = sweep(L, now=NOW + 300, closed=lambda item: asked.append(item) or True)
+    check(name + ": the closed line is read once, not at each pass (6 s of ledger replay)", not asked and not out, (asked, out))
 
 
 def t_a_run_a_hand_resumed_is_never_started_again():
@@ -298,6 +306,19 @@ def t_a_crash_resume_obeys_the_load_line_and_the_hand_queue():
     out = sweep(L, queue=lambda: [{"id": "e7", "item": "ITEM_ELSE", "key": "ITEM_ELSE", "argv": ["launch", "--host=" + away]}])
     check(name + ": with room it starts, past a launch pinned to the other machine", len(L.calls) == 1, out)
     clean()
+    crashed("blindfig")
+    L, real = Launcher(), SR.load_figures
+
+    def unreadable():
+        raise RuntimeError("the store is locked")
+    SR.load_figures = unreadable
+    try:
+        out = sweep(L)
+    finally:
+        SR.load_figures = real
+    check(name + ": settings that cannot be read hold this run only, and are said", not L.calls and out[0]["act"] == "wait"
+          and "the store is locked" in out[0]["why"], out)
+    clean()
     for i in range(4):
         crashed("many%d" % i)
     L = Launcher()
@@ -313,6 +334,16 @@ def t_a_run_long_silent_before_the_crash_is_not_resumed():
     L = Launcher()
     out = sweep(L)
     check(name, not L.calls and out[0]["act"] == "skip" and "sign of life" in out[0]["why"], out)
+    clean()     # the transcript is newer than the journal's last entry (1 crash of 5), and the machine was down for 4 h
+    down = ((END - 100000 - 14400, END - 14400),)
+    unit, _ = crashed("newer", at=END - 50000, last=END - 14400 + 30)
+    out = sweep(L, boot=boots(older=down))
+    check(name + ": a sign after the last journal entry belongs to the boot that crashed", len(L.calls) == 1, out)
+    L = Launcher()
+    clean()
+    crashed("early", ended=BOOT - 40000)
+    out = sweep(L, cutoff=BOOT - 30000, boot=boots(older=(), why="no previous boot"))
+    check(name + ": an old end is no crash to look for, journal or not", not out, out)
     clean()
     crashed("old")
     out = sweep(L, cutoff=BOOT + 10)
@@ -381,6 +412,49 @@ def t_a_clone_that_is_gone_or_broken_gets_a_fresh_one():
           and L.calls[0]["clone"] is None and "/bundles/x" in L.calls[0]["brief"], L.calls)
 
 
+def t_the_real_launch_takes_the_clone_that_the_resume_hands_it():
+    name = "the-real-launch-takes-the-clone-that-the-resume-hands-it"
+    taken = []
+
+    def take(item, runner=None, name=None, **kw):
+        d = os.path.join(DH.pool_root(), "clones", name or item + ".det")
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "claude_bounded.sh"), "#!/bin/sh\n")
+        taken.append(d)
+        return d, "made " + d
+    real, DH.take_clone = DH.take_clone, take
+    try:
+        for what, how, prior in (("its own pool clone", "made ", False), ("a clone that a hand gave", "given ", False),
+                                 ("a given clone that an earlier run's return kept", "given ", True)):
+            clean()
+            unit, sid = crashed("real")
+            rec = DH.read_record(unit, STATE)
+            clone, item = rec["clone"], rec["item"]
+            DH.write_record(dict(rec, clone_how=how + clone), STATE)
+            write(os.path.join(clone, "half_done.txt"), "unpublished")
+            if prior:
+                DH.write_record({"unit": "rm-detached-bench-prior-1", "seat": "BENCH", "item": item, "clone": clone,
+                                 "clone_how": "made " + clone, "status": "finished", "result": "success (exited 0)",
+                                 "at": rec["at"] - 9000, "ended": rec["at"] - 5000, "budget_usd": 5.0, "out": "/none",
+                                 "err": "/none", "return_steps": ["KEPT: a process is working in it"]}, STATE)
+            calls = []
+
+            def runner(argv, **kw):
+                calls.append(list(argv))
+                return subprocess.CompletedProcess(argv, 0, json.dumps({"event": "file", "id": item})
+                                                   if argv[:2] == ["git", "grep"] else
+                                                   "inactive" if argv[:1] == ["systemctl"] else "", "")
+            out = sweep(lambda seat, it, brief, *a, **kw: DH.launch(seat, it, brief, *a, runner=runner, known={item}, **kw))
+            new = DH.read_record(out[0].get("new") or "none", STATE) or {}
+            starts = [c for c in calls if c[0].endswith("systemd-run")]
+            check(name + ": " + what, out[0]["act"] == "resumed" and new.get("clone") == clone and not taken
+                  and os.path.isfile(os.path.join(clone, "half_done.txt")), (out, new.get("clone"), taken))
+            check(name + ": %s: one unit, the session, the cap and the owner" % what, len(starts) == 1
+                  and new.get("resume_session") == sid and new.get("budget_usd") == 37.0
+                  and DH.owns_clone(new) == (how == "made "), (len(starts), new))
+    finally:
+        DH.take_clone = real
+
+
 def t_a_refused_resume_leaves_the_record_as_it_was():
     name = "a-refused-resume-leaves-the-record-as-it-was"
     clean()
@@ -429,6 +503,10 @@ def t_finish_keeps_the_session_and_says_who_resumes():
     write(os.path.join(STATE, "maturation", "state.json"), json.dumps({"mods": {"M": {"ingame_auto": [{"unit": unit}]}}}))
     got = SR.crash_line(rec, boots()())
     check(name + ": a run in the tick's books is the tick's", not got[0] and "tick retries it" in got[1], got)
+    os.remove(os.path.join(STATE, "maturation", "state.json"))
+    for what, w in (("closed", {"closed": lambda item: True}), ("voided", {"gate": lambda r, i: ("voided", "the run is voided")})):
+        got = SR.crash_line(rec, boots()(), world=fakes(**w))
+        check(name + ": a %s run is not promised" % what, not got[0] and what in got[1], got)
 
 
 def t_left_open_continue_starts_no_run_that_a_restart_killed():
@@ -449,12 +527,16 @@ def t_boot_facts_lists_the_earlier_boots():
 
 
 def main():
+    import control as C
+    os.makedirs(os.environ["RM_CONTROL_CONCEPTS"], exist_ok=True)
+    C.init()
     for f in (t_a_crashed_run_is_resumed_in_its_own_session_and_clone, t_a_crashed_run_is_resumed_once_for_each_boot,
               t_a_run_whose_finish_never_ran_is_finished_as_killed_first, t_a_run_that_was_stopped_or_ended_is_never_resumed,
               t_a_run_a_hand_resumed_is_never_started_again, t_a_crash_resume_obeys_the_load_line_and_the_hand_queue,
               t_a_run_long_silent_before_the_crash_is_not_resumed,
               t_no_headroom_parks_and_a_second_boot_does_not_lose_the_run,
               t_a_clone_that_is_gone_or_broken_gets_a_fresh_one, t_a_refused_resume_leaves_the_record_as_it_was,
+              t_the_real_launch_takes_the_clone_that_the_resume_hands_it,
               t_finish_keeps_the_session_and_says_who_resumes, t_left_open_continue_starts_no_run_that_a_restart_killed,
               t_boot_facts_lists_the_earlier_boots):
         try:

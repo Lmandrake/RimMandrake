@@ -503,7 +503,7 @@ def dead_and_done():
     sweep(L, T_STOP + 610, crash={"finish": finish_dead, "closed": lambda i: i == "ITEM_ISDONE"})
     check("dead: once its clone is given back it is resumed, once", FINISHED == [unit]
           and [c["item"] for c in L.calls] == ["ITEM_NOFIN"] and "/bundles/nofin" in L.calls[0]["brief"], str(L.calls)[:300])
-    check("done: a run whose item the ledger reads closed is not tried", (out.get(done) or {}).get("act") == "skip",
+    check("done: a run whose item the ledger reads closed is not tried", (out.get(done) or {}).get("act") == "closed",
           str(out.get(done)))
 
 

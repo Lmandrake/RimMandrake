@@ -68,7 +68,7 @@ SESSION_START_S = 300
 # a run resumed then is killed again by it
 NO_HEADROOM = ("soft", "stop", "stopped", "grace")
 DECISIONS = ("normal", "soft", "switch", "stop", "stopped", "start", "hold", "poll", "passive", "grace")
-ACTIONABLE = ("resume", "park", "mark", "refuse", "say_refused", "finish")
+ACTIONABLE = ("resume", "park", "mark", "refuse", "say_refused", "finish", "closed")
 SWEEP_UNIT = "rm-stop-resume"
 # A run that a crash killed was alive when its machine went down: its transcript was written this short before the end
 # of that boot. Danger: a record left `running` for days is revived. Evidence: the two runs of 2026-12-27 were silent 12
@@ -357,13 +357,15 @@ def crash_stop(rec, boot, projects=None, cutoff=CRASH_CUTOFF):
     if not why and str(rec.get("result") or "").startswith("killed"):
         why = rec.get("restart_kill")
     if not why:
-        return None, ("could not look for a crash: %s" % unread) if unread else ""
+        old = isinstance(rec.get("ended"), (int, float)) and rec["ended"] < cutoff
+        return None, ("could not look for a crash: %s" % unread) if unread and not old else ""
     now_boot = boot.get("boot")
     if not isinstance(now_boot, (int, float)):
         return None, "could not look for a crash: %s" % (boot.get("why") or "the boot time could not be read")
     last = last_sign(rec, now_boot, projects)
-    ends = sorted(e for _, e in boot.get("boots") or [] if e < now_boot)
-    end = next((e for e in ends if e >= last - 1), now_boot)
+    # the boot is found by its start: a crash loses the journal's newest lines, so a transcript can be newer than its end
+    held = [e for first, e in sorted(boot.get("boots") or []) if first <= last and e < now_boot]
+    end = max(held[-1], last) if held else now_boot
     if end < cutoff:
         return None, ""
     if end - last > CRASH_QUIET_S:
@@ -373,14 +375,18 @@ def crash_stop(rec, boot, projects=None, cutoff=CRASH_CUTOFF):
     return {"ts": end, "kind": "crash", "what": why, "boot": now_boot}, ""
 
 
-def crash_line(rec, boot, projects=None):
+def crash_line(rec, boot, projects=None, world=None):
     """What detached_helper.finish says of a run that a machine restart killed. -> (stop_resume resumes it, the line)."""
     if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
         return False, ""        # work_bundle.py decides, and says so itself
-    if rec["unit"] in tick_book_units():
+    if rec["unit"] in maturation_units(REPO):
         return False, "The Maturation tick retries it (named in its books)"
     stop, why = crash_stop(rec, boot, projects)
     if stop:
+        world = world or crash_world(REPO)
+        gate, no = world["gate"](rec, rec["item"])
+        why = no if gate == "voided" else "%s is closed" % rec["item"] if world["closed"](rec["item"]) else ""
+    if stop and not why:
         return True, ("stop_resume.py resumes it by itself, once, in its own session and clone with its first model, "
                       "at a pass of the account plan when the machine has room. Do not relaunch it by hand")
     return False, "It is not resumed by itself: %s" % (why or "the crash came before stop_resume.py read crashes")
@@ -437,7 +443,10 @@ def load_wait(world, recs, now, since):
     line = None if "could_not_look" in r else world["line"](r.get("cores"))[0]
     if line is None:
         return None
-    per, lag = load_figures()
+    try:
+        per, lag = load_figures()
+    except Exception as e:  # noqa: BLE001  the other runs of the sweep go on
+        return "the lane's load settings could not be read (%s: %s)" % (type(e).__name__, e)
     recent = sum(1 for x in recs if (x.get("at") or 0) >= max(since, now - lag) and
                  x.get("status") not in ("launch_failed", "refused") and not x.get("host"))
     load = max(r["load1"], r["load5"])
@@ -492,7 +501,7 @@ def classify(rec, stops, siblings, ctx, now):
     """-> None (nothing to do with it) or {unit, item, act, why, stop?}."""
     unit, item = rec["unit"], rec["item"]
     base = {"unit": unit, "item": item}
-    if rec.get("resumed_by") or rec.get("resume_gave_up") or rec.get("resume_refused"):
+    if rec.get("resumed_by") or rec.get("resume_gave_up") or rec.get("resume_refused") or rec.get("resume_closed"):
         return None
     st = rec.get("status")
     if st == "finished" and not DH.stop_resume_may_carry(rec.get("result")):
@@ -555,8 +564,8 @@ def classify(rec, stops, siblings, ctx, now):
         due = (rec.get("resume_refused_at") or 0) + REFUSED_WAIT_S
         if now < due:
             return {**base, "act": "wait", "why": "%s; the next try from %s" % (why, local(due))}
-    if world["closed"](item):
-        return {**base, "act": "skip", "why": "%s is closed" % item}
+    if world["closed"](item):       # kept on the record: the reading replays the ledger, about 6 s at each pass
+        return {**base, "act": "closed", "why": "%s is closed" % item}
     brief = None
     if not sid:
         try:
@@ -803,6 +812,9 @@ def sweep(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects
             act = x["act"]
             if act == "mark":
                 rec["resumed_by"] = x["by"]
+                DH.write_record(rec, root)
+            elif act == "closed":
+                rec["resume_closed"] = {"at": now, "why": x["why"]}
                 DH.write_record(rec, root)
             elif act == "park":
                 rec["parked"] = {"at": now, "why": x["why"]}

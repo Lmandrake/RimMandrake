@@ -2831,7 +2831,7 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
                      "this launch took a pool clone for %s instead, as a launch without --clone does." % (clone, item))
         clone = None
     dest = clone or clone_dest(item + ".det", clone_full(item, env))
-    if resume[0]:
+    if resume[0] and not (clone and (extra or {}).get("crash_resume_of")):      # a crashed run's work stands in its clone
         fresh = resume_fresh_clone(item, dest, runner, now)
         if fresh:       # the clone a finished run still holds may vanish under a resume: the resume takes its own
             dest, clone = fresh, None
