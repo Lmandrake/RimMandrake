@@ -15,7 +15,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - **The Anvil**, the flat plateau under the point where the sun stands overhead, was the place of a nuclear detonation (his words of 2026-12-28). [RULINGS:158]
 - The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
-- Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]
+- Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:74-75]
 - A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof is a lid raised on 3 m walls: a low sun shines in under its open side, its shade falls on the ground beside it, and a wall on the sun side gives the shade back; the heat follows the shade (his cards of 2026-12-27). A parasol shades its carrier at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [LIGHT:11-14] [LIGHT:22] [BIOMES:147]
 - Mountains cast shadows "much larger than short walls would", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:2974]
 - Drawn shadows follow the fixed sun, for every solid, tent and parasol; the base game's shadows by the clock are switched off: "Fix all of it now" (his card of 2026-12-15). [HISWORDS:3253]
