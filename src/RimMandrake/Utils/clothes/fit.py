@@ -273,12 +273,14 @@ def fit_own(slug, v, out, path):
             for faces in (False, True):
                 if faces and body_mask(body, facing, True) is None: continue
                 pair = (first, facing), (body, facing, faces); at = stiff(look["stiff"], *pair) if look.get("stiff") else between(*pair, SHOULDERS.get(look["cut"], ""))
-                up = None
+                up, col = None, None
                 if faces and body == "Hulk" and facing == "east" and SHOULDERS.get(look["cut"]) == "shirt":                 # the edge of his shoulder is seen: the plate lies on it
                     y0, h = frame(body, facing, True, "shirt")[1:3]; Y, X = np.mgrid[0:S, 0:S].astype(float); up = dict(work_frame=36, scrap_shoulders=22)[look["cut"]] * np.clip(1 - (Y - y0 - .3 * h) / (.35 * h), 0, 1); at = [N.map_coordinates(q, (Y + up, X), order=1, mode="nearest") for q in at]
+                    if look["cut"] == "work_frame": col = X - 30 * np.clip((X - 235) / 95, 0, 1) * np.clip((y0 + .75 * h - Y) / (.3 * h), 0, 1); at = [N.map_coordinates(q, (Y, col), order=1, mode="nearest") for q in at]      # its strap goes round his chest
                 q = p if (body, faces) == (first, False) else np.dstack([N.map_coordinates(p[..., k], at, order=1, mode="constant") for k in range(4)])
                 t, bm = shape(look["cut"], body, facing, faces), torso(body, facing, faces)
                 if up is not None: t = N.map_coordinates(t.astype(np.float32), (Y + up, X), order=1) > .5
+                if col is not None: t = N.map_coordinates(t.astype(np.float32), (Y, col), order=1) > .5
                 if not look.get("net") and not look.get("stiff"): q = cover(q, t, bm)
                 im, mask = finish(q, look, facing, usual)
                 if not look.get("net"): im = solid(im, bm)
@@ -397,10 +399,10 @@ def hulk(facing, hood=False, collar=True, close=.92):
         k = np.clip((Y0 + .6 * H - np.arange(S)) / (.35 * H), 0, 1)[:, None]; k = k * k * (3 - 2 * k); dx = np.arange(S)[None] - Mid[:, None]
         return y, x + k * np.sign(dx) * np.interp(np.abs(dx), d, near - plain)
     (_, y0, h, mid, half), (_, Y0, H, Mid, Half) = frame(*first, False, "skin"), frame(*second, "skin"); Y, X = np.mgrid[0:S, 0:S].astype(float); chin, low = y0 - 20, Y0 + .25 * H
-    k = np.clip((Y - chin) / (low - chin), 0, 1); k = k * k * (3 - 2 * k); rows = np.interp(Y, [0, chin, low], [0, chin, y0 + .25 * h]); at = np.clip(low, 0, S - 1).astype(int); wide = 1 + k * (Half[at] / half[int(y0 + .25 * h)] - 1)
+    k = np.clip((Y - chin) / (low - chin), 0, 1); k = k * k * (3 - 2 * k); far = Y0 + .55 * H; rows = np.interp(Y, [0, y0 + 25, far], [0, y0 + 25, y0 + .55 * h]); at = np.clip(low, 0, S - 1).astype(int); wide = 1 + k * (Half[at] / half[int(y0 + .25 * h)] - 1)
     top, end, edge = mid[int(y0)], mid[int(y0 + .25 * h)], half[int(y0 + .25 * h)]; dx = X - (Mid[at] + (1 - k) * (top - Mid[at])); d = np.abs(dx)
     d = np.where(d < edge * wide, d / wide, edge + d - edge * wide)                                          # beside the body one to one, as `between` has it
-    return np.where(Y < low, rows, y), np.where(Y < low, top + k * (end - top) + np.sign(dx) * d, x)
+    return np.where(Y < far, rows, y), np.where(Y < low, top + k * (end - top) + np.sign(dx) * d, x)
 
 
 NECK = 62       # half the width of a collar round the neck of the painted Hulk
@@ -568,6 +570,7 @@ def painted_people(slug, out, g=None):
                 if facing != "east" and look.get("collar", True) and not look.get("hood") and not look.get("straps"): sy, sx = again(cover_shoulders(now(), facing), X); sy, sx = again(Y, cover_sides(now(), facing))
                 if facing == "east" and (look.get("sleeves") or look.get("vest")) or facing == "east" and look.get("stuff") in ("plate", "fabric and shell") or facing == "north" and look.get("low_back"):
                     rows, cut = raise_neckline(now(), facing); sy, sx = again(rows, X)
+                    if facing == "east" and look.get("bow"): sy, sx = again(lift_straps(now(), facing), X)
                     if facing == "east": columns, beyond = reach_front(now()); sy, sx = again(Y, columns); cut = cut | beyond
                 if facing == "east" and look.get("ring"):                                     # a neck ring that stands before his neck comes back to it, the back stays
                     t = trunk("east"); low = t[1][t[3]] + 25; back = t[2] - 40; pull = look["ring"] * np.clip((X - back) / (t[3] + 60 - back), 0, 1) * np.clip((low + 60 - Y) / 60, 0, 1); sy, sx = again(Y, X + pull); cut = N.map_coordinates(np.broadcast_to(cut, (S, S)).astype(float), (Y, X + pull), order=0, mode="nearest") > .5

@@ -122,6 +122,9 @@ class ClothesRegressions(unittest.TestCase):
                 hulk, man = (np.asarray(Image.open(root / f).convert("RGBA"))[..., 3] > 128 for f in (f"OnPaintedBodies/{path}_Hulk_{facing}.png", f"{path}_Male_{facing}.png"))
                 body, y0, h = frame("Hulk", facing, True, "skin")[:3]; rows = slice(int(y0 + .2 * h), int(y0 + .75 * h)); skin = body & ~hulk
                 if last(man) >= last(body_mask("Male", facing)) - 6 and last(hulk) < last(body) - 6: wrong.append((name, facing, "hem", int(last(body) - last(hulk))))
+                if look.get("hood") and facing == "south":                      # the slit for the eyes stays at the eyes
+                    slit = [np.asarray(Image.open(root / f).convert("RGB")).astype(float)[100:260, 250:262].mean((1, 2)) for f in (f"{path}_Male_south.png", f"OnPaintedBodies/{path}_Hulk_south.png")]; rows = [int(np.median(np.where(q < 130)[0])) for q in slit]
+                    if abs(rows[0] - rows[1]) > 4: wrong.append((name, facing, "slit", rows[1] - rows[0]))
                 edge = body.copy(); edge[:int(y0)] = False; low = lambda c: float(np.median([np.argmax(hulk[int(y0):, x]) + int(y0) - np.argmax(edge[:, x]) for x in range(c - 8, c + 9)]))
                 if facing == "north" and (look.get("sleeves") or look.get("vest") or look.get("straps")) and low(254) > 10: wrong.append((name, facing, "nape", int(low(254))))
                 if facing == "east" and look.get("band") and low(262) > 12: wrong.append((name, facing, "band", int(low(262))))
