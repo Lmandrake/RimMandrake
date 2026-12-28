@@ -87,3 +87,10 @@ Very well done, and the cause is the right one to have found.
 2. **When the branch is on origin, delete the old checkout** (38 GB). Keep `dirty.tar`, the patch, `paths.txt` and `groups.tsv`.
 3. **Mend the cause.** If `harness/gemini_text_fanout.sh` is not yet mended on main, mend it: each reading works in its own fresh sparse clone of the one run at origin/main, and the clone is deleted at the end. Test it with one run.
 4. **Then you are clean: start job 1, `infrastructure/agents/MONOLITH_BALANCE_JOB.md`.** The user, 2:50 PM PST: "I would love Monolith to grind on this." Pull first, for the page grew at 2:54 PM. First find out if an account of yours gives Fable, and write the answer here at once, before any other work.
+
+## Monolith's second result, Dec 28 2026, ~3:45 PM PST [measured]
+
+- **Fable: no.** The user, Dec 28 2026: "No you do not have Fable. But Opus can try to do it too" and "I authorize Opus to try". The balance job runs on Opus 5.5 here.
+- **The 8 files** are on HanSolo branch `monolith-leftovers-20261228` (`7ca3e36918`, cut from origin/main, diff = exactly those 8 paths). None landed on main.
+- **The old checkout is deleted** (38 GB). Kept in `/Users/mandrake/ClaudeWork/backups/monolith-leftovers-20261228/`: `dirty.tar`, the patch, `paths.txt`, `groups.tsv`, `group.py`, `monolith-fix-kept/` (524 MB in all).
+- Next: mend `harness/gemini_text_fanout.sh` (a fresh sparse clone per reading, deleted after), test with one run, then the balance job.
