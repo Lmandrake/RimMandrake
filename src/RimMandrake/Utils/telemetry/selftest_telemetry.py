@@ -536,13 +536,14 @@ def main(argv) -> int:
         check("[freshness] bridge rows advance the bridge source's freshness",
               abs((T.stats["bridge"]["last_row_ts"] or 0) - (tb + 60)) < 1, T.stats["bridge"])
         hb_ = int(time.time() // 10) * 10    # a bucket the wall clock is still inside: idle passes must not split it
-        w(bc, [{"ev": "start", "cid": "h1", "tool": "jawa/h", "t": iso(hb_ + 1)},
-               {"ev": "end", "cid": "h1", "ms": 3, "success": True, "t": iso(hb_ + 1)}])
-        T.pass_source(S["bridge"])
-        T.pass_source(S["bridge"])
-        w(bc, [{"ev": "start", "cid": "h2", "tool": "jawa/h", "t": iso(hb_ + 4)},
-               {"ev": "end", "cid": "h2", "ms": 5, "success": True, "t": iso(hb_ + 4)}])
-        T.pass_source(S["bridge"])
+        with patch.object(ingest.time, "time", return_value=hb_ + 5):
+            w(bc, [{"ev": "start", "cid": "h1", "tool": "jawa/h", "t": iso(hb_ + 1)},
+                   {"ev": "end", "cid": "h1", "ms": 3, "success": True, "t": iso(hb_ + 1)}])
+            T.pass_source(S["bridge"])
+            T.pass_source(S["bridge"])
+            w(bc, [{"ev": "start", "cid": "h2", "tool": "jawa/h", "t": iso(hb_ + 4)},
+                   {"ev": "end", "cid": "h2", "ms": 5, "success": True, "t": iso(hb_ + 4)}])
+            T.pass_source(S["bridge"])
         ingest.flush_bridge_buckets(ingest.Emit(con, sink, latest), force=True)
         sink.flush()
         hp = [x["values"] for x in vm.of("rm_bridge_calls") if x["metric"]["tool"] == "jawa/h"]
@@ -1244,10 +1245,22 @@ def main(argv) -> int:
                     open(os.path.join(sp, f"spool_{ns:020d}_1_000000.jsonl"), "w").close()
             with open(os.path.join(st, "heartbeat.json"), "w") as f:
                 json.dump({"at": time.time(), "vm_error": err}, f)
-            with patch.object(health, "cfg", lambda: c):
+            with patch.object(health, "cfg", lambda: c), patch.dict(os.environ, {"XDG_STATE_HOME": tmp}):
                 rc = health.main(["--kick"])
             check(f"[vm] health with VictoriaMetrics {label}: exit {want}", rc == want, rc)
         shutil.rmtree(sp, ignore_errors=True)
+
+        # A failed spool must not hide a sustained outage from the WSL watchdog.
+        with patch.object(health, "cfg", lambda: c), patch.dict(os.environ, {"XDG_STATE_HOME": tmp}), \
+                patch.object(health.time, "time") as clock:
+            for at, err, want in ((1000, "spool full", 0), (1120, "spool full", 0),
+                                  (1720, "spool full", 1), (1840, None, 0),
+                                  (1960, "spool full again", 0)):
+                clock.return_value = at
+                with open(os.path.join(st, "heartbeat.json"), "w") as f:
+                    json.dump({"at": at, "vm_error": err}, f)
+                rc = health.main([])
+                check(f"[vm] watchdog without a spool at {at}: exit {want}", rc == want, rc)
 
         # [supervise] `telemetry down` (supervise.main(["stop"])) must stop the real telemetryd PID from
         # heartbeat.json (not the dead Store python launcher stub PID in pids.json), must not kill an unrelated

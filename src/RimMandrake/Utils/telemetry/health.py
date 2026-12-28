@@ -18,7 +18,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tcommon import cfg, read_json  # noqa: E402
+from tcommon import cfg, read_json, write_json_atomic  # noqa: E402
 
 STALE_S = 180
 # Danger: VictoriaMetrics crashes on every start and nobody hears (2026-12-27 7:21 PM PST, a crash each minute, this
@@ -34,14 +34,27 @@ def schtasks() -> str:
 
 
 def vm_down_s(state: str, hb: dict) -> float:
-    """Seconds since the oldest batch that telemetryd still holds for a VictoriaMetrics that refuses it; 0 when it is up."""
+    """Age of a reported VM outage, including when the Windows spool cannot be written."""
+    state_home = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
+    # Keep this on the WSL side so a full Windows volume cannot hide the outage.
+    marker = os.path.join(state_home, "rimmandrake", "telemetry-vm-error-since.json")
     if not hb.get("vm_error"):
+        try:
+            os.unlink(marker)
+        except FileNotFoundError:
+            pass
         return 0.0
-    try:        # store._spool names a batch spool_<time_ns>_<pid>_<seq>.jsonl
+
+    now = time.time()
+    since = read_json(marker)
+    if not isinstance(since, (int, float)) or not 0 < since <= now:
+        since = now
+        write_json_atomic(marker, since)
+    try:  # store._spool names a batch spool_<time_ns>_<pid>_<seq>.jsonl
         held = [int(f.split("_")[1]) for f in os.listdir(os.path.join(state, "vm_spool")) if f.startswith("spool_")]
     except (OSError, ValueError, IndexError):
-        return 0.0
-    return max(0.0, time.time() - min(held) / 1e9) if held else 0.0
+        held = []
+    return now - min(since, min(held) / 1e9) if held else now - since
 
 
 def main(argv=None) -> int:
@@ -59,7 +72,7 @@ def main(argv=None) -> int:
     if agev is not None and agev < STALE_S:
         down = vm_down_s(st, hb)
         if down > VM_DOWN_S:
-            print(f"VictoriaMetrics DOWN for {down / 60:.0f} min, telemetryd holds its points: {hb.get('vm_error')}; "
+            print(f"VictoriaMetrics DOWN for {down / 60:.0f} min, telemetryd reports: {hb.get('vm_error')}; "
                   f"read {os.path.join(os.path.dirname(st), 'logs', 'victoriametrics.log')}")
             return 1
         print(f"telemetryd heartbeat {agev:.0f}s old: ok (vm_error={hb.get('vm_error')})")
