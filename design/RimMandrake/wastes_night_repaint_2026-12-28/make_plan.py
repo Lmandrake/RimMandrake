@@ -234,7 +234,15 @@ def report(w, new, ex):
 
 def check():
     """RED when tiles.csv breaks a promise of the plan page, or no longer fits the save."""
-    w = World(); bad = []; rows = list(csv.DictReader(open(os.path.join(HERE, 'tiles.csv')))); new = {int(r['tile']): r['biome'] for r in rows}
+    w = World()
+    with open(os.path.join(HERE, 'tiles.csv'), newline='') as f:
+        rows = list(csv.DictReader(f))
+    new = {int(r['tile']): r['biome'] for r in rows}
+    invalid = sorted(t for t in new if not 0 <= t < w.n)
+    if invalid:
+        print('RED: tile IDs outside the save:', ', '.join(map(str, invalid)))
+        sys.exit(1)
+    bad = []
     want = lambda ok, say: None if ok else bad.append(say)
     dark = {t for t in range(w.n) if w.biome[t] == WASTES and w.arc[t] > TERMINATOR}
     want(len(rows) == len(new), 'a tile stands twice in the list')
