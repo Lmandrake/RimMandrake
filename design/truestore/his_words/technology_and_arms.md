@@ -264,132 +264,132 @@ Read this list, then each text that concerns your job, at its line.
 - line 2490: 2026-09-10: the Forgotten Sentinels defend, never raid, pursue or explain
 - line 2498: 2026-09-09: retire mods that change animal and plant numbers
 - line 2504: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition (REPLACED)
-- line 2512: 2026-09-06: hyperweave is renamed Shokkweave and comes only from the silk (REPLACED)
-- line 2520: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
-- line 2528: 2026-09-04: Jedi apparel exists in the game but need not be craftable
-- line 2536: 2026-09-04: bloodflame, catacombs and Jedi apparel go back into the research tree (REPLACED)
-- line 2544: 2026-09-04: the oil cage is for the Hutts too, and odd names
-- line 2550: 2026-09-04: our own shields at the scale of buildings, now
-- line 2558: 2026-09-04: big flame weapons are unlocked with the Junkers
-- line 2564: 2026-09-04: the highest technology belongs to the Rakata themselves
-- line 2572: 2026-09-04: our own shield for whole buildings now
-- line 2580: 2026-09-04: technology without a function can serve our plot
-- line 2586: 2026-09-03: the memory core of the ship reveals the containment buildings
-- line 2594: 2026-09-03: who may build droids, and why nobody teaches lightsabers (REPLACED)
-- line 2602: 2026-09-03: warcaskets belong to the Junkers alone and are earned from them
-- line 2608: 2026-09-03: redraft what was thrown out without the non-canon weirdness
-- line 2616: 2026-09-03: tech prints are earned from the Junkers themselves
-- line 2624: 2026-09-03: technology trees of single peoples: Junker warcaskets, Geonosian sonic weapons
-- line 2630: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
-- line 2636: 2026-09-03: which research goes, and how the trees are regrouped
-- line 2642: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
-- line 2650: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
-- line 2656: 2026-09-02: the heat shield mirrors heat outward, yet the temperature slowly climbs
-- line 2664: 2026-09-02: the heavy shield resists impactors, blaster fire and large animals
-- line 2672: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
-- line 2678: 2026-09-02: what the light shield of the ship keeps out
-- line 2684: 2026-09-02: slow things pass through all shields, so none holds out water
-- line 2690: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
-- line 2696: 2026-09-01: only in key places like dungeons, never random or by timeclock
-- line 2704: 2026-09-01: only the Rust Cathedral grants the strongest gravity technology
-- line 2710: 2026-08-31: bring the Wrecked Machines back
-- line 2716: 2026-08-31: sonic weapons stay few now and grow later
-- line 2722: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
-- line 2728: 2026-08-31: the wrecked machines come back and work again
-- line 2736: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
-- line 2744: 2026-08-31: Jawa steal enemy traps, sandbags, fences and turrets
-- line 2752: 2026-08-30: going underwater in vacsuits, just like space
-- line 2758: 2026-08-30: port the Sith weapons anyway
-- line 2766: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
-- line 2774: 2026-08-30: the Jawa profit from the traps of others
-- line 2782: 2026-08-30: the shape of the Jawa trap plan is accepted
-- line 2790: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
-- line 2796: 2026-08-30: lightsabers and the Force are peripheral to this story
-- line 2802: 2026-08-29: restructure the technology of the whole game
-- line 2808: 2026-08-29: ship systems come online, and weapons are grouped by kind
-- line 2814: 2026-08-29: the cartoonish bug turrets need new art
-- line 2820: 2026-08-29: a disconnected anticraft caster on the starting ship
-- line 2826: 2026-08-29: the official turrets, whose damage grows with their size
-- line 2832: 2026-08-29: Other stun weapons follow our squared rule of body size
-- line 2840: 2026-08-29: look into the other weapons that stun, ion and sonic
-- line 2846: 2026-08-29: ion stun is harder on big bodies, likely by size squared
-- line 2852: 2026-08-29: archotech turrets may do four times the expected damage
-- line 2860: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
-- line 2868: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
-- line 2876: 2026-08-29: everything feels like bringing it in to the shop, not magic
-- line 2882: 2026-08-23: which peoples may carry giant weapons
-- line 2890: 2026-08-23: gear is required at the extremes of heat and cold
-- line 2896: 2026-08-23: cut nothing, leave all twelve
-- line 2904: 2026-08-22: the cheap weapons are bows and knives, never fists
-- line 2910: 2026-08-22: retag all weapons and armor so that the game uses them
-- line 2916: 2026-08-22: the archite power ladder of the Ancients stays in version 1
-- line 2924: 2026-08-22: the vanilla guns stay gone for the Star Wars flavor
-- line 2930: 2026-08-22: vanilla mercenaries carry a surviving blaster
-- line 2938: 2026-08-21: the mining laser needs no new art
-- line 2946: 2026-08-20: the Geonosian answer to lightsabers is only fiction
-- line 2954: 2026-08-20: no Force powers in version one
-- line 2960: 2026-08-15: we keep the mechanoids
-- line 2966: 2026-08-15: the lightsabre position bug waits for version 2
-- line 2974: 2026-08-12: keep the vehicle mods only if enemies raid us with them
-- line 2982: 2026-08-12: rare ores are found on the map and left behind
-- line 2990: 2026-08-12: power density explodes, not the fact it is a machine
-- line 2996: 2026-08-11: blue everywhere, and a stun axe also does real damage
-- line 3004: 2026-08-11: Jawa ion weapons make pale blue stunning electricity
-- line 3010: 2026-08-11: what beats a warcasket, and Jawas fusing suit and wearer
-- line 3016: 2026-08-11: warcaskets give the Junkers scary power out of Imperial trash
-- line 3024: 2026-08-11: the lightsaber hovers away from its user and trashes a warcasket
-- line 3030: 2026-08-11: define directly what traders sell, instead of enforcing tech levels
-- line 3036: 2026-08-11: whether to have warcaskets, and a storyteller in waves
-- line 3042: 2026-08-11: ion weapons down people without harm; Jawas faint too easily
-- line 3050: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
-- line 3060: 2026-08-11: Jawas start with makeshift weapons and earn better ones
-- line 3068: 2026-08-11: the ion blaster's sound and look are not impressive
-- line 3076: 2026-08-11: ship blasters are huge sniper shots; rockets stay slow
-- line 3082: 2026-08-11: leather carries the traits of the creature it came from
-- line 3088: 2026-08-11: only truly thick armour withstands a lightsabre
-- line 3094: 2026-08-11: no lightsaber variety now; vibro weapons scale with size
-- line 3100: 2026-08-11: strange leathers; powered armour stops blows, but fears heat
-- line 3106: 2026-08-11: cortosis stops heat, and is very rare; how armour spreads
-- line 3112: 2026-08-11: genes from the lore, and ship weapons for bases and vehicles
-- line 3118: 2026-08-10: missiles are slow and devastating, meant for vehicles and beasts
-- line 3124: 2026-08-10: missiles are not very Star Wars (REPLACED)
-- line 3132: 2026-08-10: Jawas make traps from worn gear; fewer vanilla rifles
-- line 3140: 2026-08-10: Jawas repair fiendishly in a culture that replaces everything
-- line 3148: 2026-08-10: a destroyed lightsabre goes off in a spectacular way
-- line 3154: 2026-08-10: shields stop bolts but not slow weapons; machines blow up
-- line 3166: 2026-08-10: primitive weapons, explosives, the Force, lightning and shields
-- line 3172: 2026-08-10: lightsabers cut metal slowly; thick armour holds against them
-- line 3178: 2026-08-10: animals range from tiny to truly vast and terrifying
-- line 3188: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
-- line 3198: 2026-08-08: only the mining laser, no laser drill
-- line 3206: 2026-08-08: no laser fence
-- line 3214: 2026-08-08: the Jawa ion weapon: weak, in character, cunning and terrain
-- line 3220: 2026-08-08: the ion blaster is buildable at the start only if industrial
-- line 3228: 2026-08-08: a new amalgam ion weapon for this run
-- line 3236: 2026-08-08: start with an ion weapon in hand and its technology
-- line 3244: 2026-08-06: ship and factory technology comes through quests and trade, not research
-- line 3250: 2026-08-06: make our own carbonite, much cooler than the Outer Rim one
-- line 3258: 2026-08-02: no mass production of drones even when we could
-- line 3266: date not recorded: get a handle on ion damage, against vehicles too
-- line 3274: date not recorded: a shield that takes in heat and holds severe cold off
-- line 3282: date not recorded: Works on dead bodies only if retrieved within a few hours
-- line 3290: date not recorded: slow pressing things pass all shields, so none holds out water
-- line 3296: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
-- line 3306: date not recorded: the mechanoid and insect factions keep their names for now
-- line 3314: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
-- line 3324: date not recorded: salvage is a big, nasty, complex piece of tech
-- line 3332: date not recorded: full restoration of ancient machines is the only true path
-- line 3340: date not recorded: Rakatan batteries lose capacity over millennia, yet still work
-- line 3348: date not recorded: broken and mashed wagons lie along the desert roads
-- line 3356: date not recorded: traps have no range and may be twice as powerful
-- line 3364: date not recorded: the highest research asks traded items and prototypes as costs
-- line 3372: date not recorded: he does not mind not upgrading weapons himself
-- line 3380: date not recorded: the clan needs no Force mod at all
-- line 3388: date not recorded: a cut race says nothing against its gear; rename things
-- line 3396: date not recorded: working shield generators of the Warscar are salvage
-- line 3404: date not recorded: droids, mechanoids and the new crystal minds are three things
-- line 3412: date not recorded: parasols, shade tents and shield generators cast real shade
-- line 3420: date not recorded: a thrown piece of slime is a terrible bomb
+- line 2514: 2026-09-06: hyperweave is renamed Shokkweave and comes only from the silk (REPLACED)
+- line 2522: 2026-09-06: not all biomes should hold mechanoids and ancient dangers
+- line 2530: 2026-09-04: Jedi apparel exists in the game but need not be craftable
+- line 2538: 2026-09-04: bloodflame, catacombs and Jedi apparel go back into the research tree (REPLACED)
+- line 2546: 2026-09-04: the oil cage is for the Hutts too, and odd names
+- line 2552: 2026-09-04: our own shields at the scale of buildings, now
+- line 2560: 2026-09-04: big flame weapons are unlocked with the Junkers
+- line 2566: 2026-09-04: the highest technology belongs to the Rakata themselves
+- line 2574: 2026-09-04: our own shield for whole buildings now
+- line 2582: 2026-09-04: technology without a function can serve our plot
+- line 2588: 2026-09-03: the memory core of the ship reveals the containment buildings
+- line 2596: 2026-09-03: who may build droids, and why nobody teaches lightsabers (REPLACED)
+- line 2604: 2026-09-03: warcaskets belong to the Junkers alone and are earned from them
+- line 2610: 2026-09-03: redraft what was thrown out without the non-canon weirdness
+- line 2618: 2026-09-03: tech prints are earned from the Junkers themselves
+- line 2626: 2026-09-03: technology trees of single peoples: Junker warcaskets, Geonosian sonic weapons
+- line 2632: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 2638: 2026-09-03: which research goes, and how the trees are regrouped
+- line 2644: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+- line 2652: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
+- line 2658: 2026-09-02: the heat shield mirrors heat outward, yet the temperature slowly climbs
+- line 2666: 2026-09-02: the heavy shield resists impactors, blaster fire and large animals
+- line 2674: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
+- line 2680: 2026-09-02: what the light shield of the ship keeps out
+- line 2686: 2026-09-02: slow things pass through all shields, so none holds out water
+- line 2692: 2026-09-01: only the Rust Cathedral grants the ultra-powerful gravity weapons
+- line 2698: 2026-09-01: only in key places like dungeons, never random or by timeclock
+- line 2706: 2026-09-01: only the Rust Cathedral grants the strongest gravity technology
+- line 2712: 2026-08-31: bring the Wrecked Machines back
+- line 2718: 2026-08-31: sonic weapons stay few now and grow later
+- line 2724: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 2730: 2026-08-31: the wrecked machines come back and work again
+- line 2738: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
+- line 2746: 2026-08-31: Jawa steal enemy traps, sandbags, fences and turrets
+- line 2754: 2026-08-30: going underwater in vacsuits, just like space
+- line 2760: 2026-08-30: port the Sith weapons anyway
+- line 2768: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
+- line 2776: 2026-08-30: the Jawa profit from the traps of others
+- line 2784: 2026-08-30: the shape of the Jawa trap plan is accepted
+- line 2792: 2026-08-30: Jawas love traps, droids lay them, and things go wrong
+- line 2798: 2026-08-30: lightsabers and the Force are peripheral to this story
+- line 2804: 2026-08-29: restructure the technology of the whole game
+- line 2810: 2026-08-29: ship systems come online, and weapons are grouped by kind
+- line 2816: 2026-08-29: the cartoonish bug turrets need new art
+- line 2822: 2026-08-29: a disconnected anticraft caster on the starting ship
+- line 2828: 2026-08-29: the official turrets, whose damage grows with their size
+- line 2834: 2026-08-29: Other stun weapons follow our squared rule of body size
+- line 2842: 2026-08-29: look into the other weapons that stun, ion and sonic
+- line 2848: 2026-08-29: ion stun is harder on big bodies, likely by size squared
+- line 2854: 2026-08-29: archotech turrets may do four times the expected damage
+- line 2862: 2026-08-29: the auto charge blaster turret is tech reclaimed by Free Droids
+- line 2870: 2026-08-29: a wrecked droid always leaves parts; Forgotten Arsenal machines do not
+- line 2878: 2026-08-29: everything feels like bringing it in to the shop, not magic
+- line 2884: 2026-08-23: which peoples may carry giant weapons
+- line 2892: 2026-08-23: gear is required at the extremes of heat and cold
+- line 2898: 2026-08-23: cut nothing, leave all twelve
+- line 2906: 2026-08-22: the cheap weapons are bows and knives, never fists
+- line 2912: 2026-08-22: retag all weapons and armor so that the game uses them
+- line 2918: 2026-08-22: the archite power ladder of the Ancients stays in version 1
+- line 2926: 2026-08-22: the vanilla guns stay gone for the Star Wars flavor
+- line 2932: 2026-08-22: vanilla mercenaries carry a surviving blaster
+- line 2940: 2026-08-21: the mining laser needs no new art
+- line 2948: 2026-08-20: the Geonosian answer to lightsabers is only fiction
+- line 2956: 2026-08-20: no Force powers in version one
+- line 2962: 2026-08-15: we keep the mechanoids
+- line 2968: 2026-08-15: the lightsabre position bug waits for version 2
+- line 2976: 2026-08-12: keep the vehicle mods only if enemies raid us with them
+- line 2984: 2026-08-12: rare ores are found on the map and left behind
+- line 2992: 2026-08-12: power density explodes, not the fact it is a machine
+- line 2998: 2026-08-11: blue everywhere, and a stun axe also does real damage
+- line 3006: 2026-08-11: Jawa ion weapons make pale blue stunning electricity
+- line 3012: 2026-08-11: what beats a warcasket, and Jawas fusing suit and wearer
+- line 3018: 2026-08-11: warcaskets give the Junkers scary power out of Imperial trash
+- line 3026: 2026-08-11: the lightsaber hovers away from its user and trashes a warcasket
+- line 3032: 2026-08-11: define directly what traders sell, instead of enforcing tech levels
+- line 3038: 2026-08-11: whether to have warcaskets, and a storyteller in waves
+- line 3044: 2026-08-11: ion weapons down people without harm; Jawas faint too easily
+- line 3052: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
+- line 3062: 2026-08-11: Jawas start with makeshift weapons and earn better ones
+- line 3070: 2026-08-11: the ion blaster's sound and look are not impressive
+- line 3078: 2026-08-11: ship blasters are huge sniper shots; rockets stay slow
+- line 3084: 2026-08-11: leather carries the traits of the creature it came from
+- line 3090: 2026-08-11: only truly thick armour withstands a lightsabre
+- line 3096: 2026-08-11: no lightsaber variety now; vibro weapons scale with size
+- line 3102: 2026-08-11: strange leathers; powered armour stops blows, but fears heat
+- line 3108: 2026-08-11: cortosis stops heat, and is very rare; how armour spreads
+- line 3114: 2026-08-11: genes from the lore, and ship weapons for bases and vehicles
+- line 3120: 2026-08-10: missiles are slow and devastating, meant for vehicles and beasts
+- line 3126: 2026-08-10: missiles are not very Star Wars (REPLACED)
+- line 3134: 2026-08-10: Jawas make traps from worn gear; fewer vanilla rifles
+- line 3142: 2026-08-10: Jawas repair fiendishly in a culture that replaces everything
+- line 3150: 2026-08-10: a destroyed lightsabre goes off in a spectacular way
+- line 3156: 2026-08-10: shields stop bolts but not slow weapons; machines blow up
+- line 3168: 2026-08-10: primitive weapons, explosives, the Force, lightning and shields
+- line 3174: 2026-08-10: lightsabers cut metal slowly; thick armour holds against them
+- line 3180: 2026-08-10: animals range from tiny to truly vast and terrifying
+- line 3190: 2026-08-10: weapons feel dangerous, beasts scale with size, droids are delicate
+- line 3200: 2026-08-08: only the mining laser, no laser drill
+- line 3208: 2026-08-08: no laser fence
+- line 3216: 2026-08-08: the Jawa ion weapon: weak, in character, cunning and terrain
+- line 3222: 2026-08-08: the ion blaster is buildable at the start only if industrial
+- line 3230: 2026-08-08: a new amalgam ion weapon for this run
+- line 3238: 2026-08-08: start with an ion weapon in hand and its technology
+- line 3246: 2026-08-06: ship and factory technology comes through quests and trade, not research
+- line 3252: 2026-08-06: make our own carbonite, much cooler than the Outer Rim one
+- line 3260: 2026-08-02: no mass production of drones even when we could
+- line 3268: date not recorded: get a handle on ion damage, against vehicles too
+- line 3276: date not recorded: a shield that takes in heat and holds severe cold off
+- line 3284: date not recorded: Works on dead bodies only if retrieved within a few hours
+- line 3292: date not recorded: slow pressing things pass all shields, so none holds out water
+- line 3298: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
+- line 3308: date not recorded: the mechanoid and insect factions keep their names for now
+- line 3316: date not recorded: weather forecasting: two tiers, a warning and the main map (REPLACED)
+- line 3326: date not recorded: salvage is a big, nasty, complex piece of tech
+- line 3334: date not recorded: full restoration of ancient machines is the only true path
+- line 3342: date not recorded: Rakatan batteries lose capacity over millennia, yet still work
+- line 3350: date not recorded: broken and mashed wagons lie along the desert roads
+- line 3358: date not recorded: traps have no range and may be twice as powerful
+- line 3366: date not recorded: the highest research asks traded items and prototypes as costs
+- line 3374: date not recorded: he does not mind not upgrading weapons himself
+- line 3382: date not recorded: the clan needs no Force mod at all
+- line 3390: date not recorded: a cut race says nothing against its gear; rename things
+- line 3398: date not recorded: working shield generators of the Warscar are salvage
+- line 3406: date not recorded: droids, mechanoids and the new crystal minds are three things
+- line 3414: date not recorded: parasols, shade tents and shield generators cast real shade
+- line 3422: date not recorded: a thrown piece of slime is a terrible bomb
 
 ### 2026-12-27: one lightsaber that cuts life, great hides stop it, deadly to an untrained hand
 
@@ -2504,6 +2504,8 @@ as a design page recorded it, 2026-09-09, 1:00 PM PST, `doc:infrastructure/state
 ### 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
 
 **REPLACED (that blasters need tibanna as ammunition: they need none, and the gas is an oddity that sells)** by his words of 2026-12-28, 2:11 PM PST, "the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire".
+
+**REPLACED (the Empire holds the tibanna harvest while everyone's ammunition runs out)** by his words of 2026-12-28, 3:27 PM PST, "yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)".
 
 > it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to speak back
 

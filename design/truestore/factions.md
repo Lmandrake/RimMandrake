@@ -41,8 +41,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - It pays no ransom: it retrieves or erases. [FACTIONS:40]
 - Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]
 - Blasters need no ammunition in this game, and he is "not excited about making players run out of cartridges for their blasters" (2026-12-28). [HISWORDS:4093]
-- OPEN: the Tibanna plot of 2026-09-07, in which the Empire holds the harvest over everyone and watches "their ammunition slowly run out". Its reason is gone with his words of 2026-12-28, so nothing of it is built until he rules. `OPEN_CONFLICTS.md` has the case. [HISWORDS:703] [HISWORDS:4093]
-- PROPOSED (the old plot, without its threat to ammunition): the Empire guards and meters the gas at the Forge and sells it at its own price, and the Hutt Cartel runs the black market. A crew can sell gas that was not metered, take a metered convoy, or break the meter, which ends the hold and brings the Empire's full pursuit; if nobody acts, the Empire's hold becomes complete. To arm the locals buys them time and never a victory. [TIBANNA:57-62] [TIBANNA:97] [TIBANNA:135-143] [TIBANNA:180-187]
+- The Empire wants the gas of the Forge, tibanna, "because it helps them equip their troops" (2026-12-28, 3:27 PM PST). [HISWORDS:4099]
+- The Tibanna plot of 2026-09-07 is dropped: the Empire holds no harvest over anyone, no ammunition runs out, and no gas station, meter, drought or embargo clock is built (his "Yes" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal to drop it). [HISWORDS:4099] [HISWORDS:4093]
 
 ## The Hutt Cartel
 
@@ -251,7 +251,6 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | PEOPLES | `/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md` |
 | CREW | `/home/mandrake/hansolo/concepts/Peoples/CREW.md` |
-| TIBANNA | `old-designs:design/Jawa/tibanna_embargo_plot_spec.md` |
 | BASES | `old-designs:design/Jawa/faction_semipermanent_bases_seed.md` |
 | SITH | `old-designs:design/RimMandrake/sith_line_design.md` |
 | BIGROSTER | `old-designs:design/Jawa/worldbuilding/faction_roster_v2.md` |

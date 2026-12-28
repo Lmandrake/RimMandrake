@@ -1,382 +1,389 @@
 # His own words: The thirteen factions
 
-371 messages and card answers of the user, letter for letter, the newest first. `../factions.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+372 messages and card answers of the user, letter for letter, the newest first. `../factions.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 381: 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
-- line 389: 2026-12-28: only Jawas are crew; a Wookiee is only ever a slave
-- line 399: 2026-12-28: a Tusken is taken as a slave and never crew; the ordeal is not for a Jawa
-- line 409: 2026-12-27: a clan that pays a man's debt to the Hutts holds that debt
-- line 419: 2026-12-27: the free droids' wall of a thousand heads, a few lit with names and voices
-- line 429: 2026-12-27: the Helix who win the key carry it to their camp on the Forge
-- line 439: 2026-12-27: of the guns from outside Star Wars only the Junkers' stay
-- line 449: 2026-12-27: raiders who were paid leave under a truce that the clan can break by order
-- line 459: 2026-12-27: two peoples who hate each other always fight when they meet on the clan's land
-- line 469: 2026-12-27: the Director of the Helix is an Arkanian
-- line 479: 2026-12-27: inside the Spire the Helix race the crew to the military mind
-- line 489: 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
-- line 499: 2026-12-26: the Helix are on the Forge, not yet in the Spire, and enter it after the players
-- line 509: 2026-12-26: the carbon freezing chamber was a Hutt's
-- line 519: 2026-12-26: the retreating Helix take living war children as captives, if the clan protected the Helix
-- line 529: 2026-12-26: Archon turns its forces on the loosed enemy, warns the planet, the Empire fights too; Archon never trusts the Utinni again
-- line 539: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
-- line 549: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
-- line 559: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
-- line 569: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
-- line 579: 2026-12-26: how the world answers a settlement that the crew wiped out
-- line 589: 2026-12-25: the Rakatan face will be extremely challenging and important
-- line 595: 2026-12-25: the original Star Wars races already had parts that could be customised
-- line 601: 2026-12-25: each alien must look distinct from others of its species
-- line 607: 2026-12-25: each race's head needs separate parts to customise a character
-- line 613: 2026-12-25: the Ugnaught is shown with a beard that does not match
-- line 619: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
-- line 627: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
-- line 633: 2026-12-25: voices A, B and C corrected, with model lines for each
-- line 641: 2026-12-24: woken war children return to take the Utinni; the Helix help
-- line 647: 2026-12-24: a Jawa trader lives in the walls of all nine peoples' towns
-- line 657: 2026-12-24: every use of the ship's engine field alerts the Empire
-- line 667: 2026-12-24: the Tusken War Chief lives in the big tent in full sun
-- line 677: 2026-12-24: all 95 settlements get their own people's style of house
-- line 687: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
-- line 697: 2026-12-24: runaway Hutt slaves live in the Rot, as settlers, not a faction
-- line 709: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
-- line 719: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
-- line 729: 2026-12-24: loves building with bodies in the Rot, but who lives there?
-- line 739: 2026-12-24: where the ship stands depends on the town and your plans
-- line 749: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
-- line 759: 2026-12-23: your kyber answer is believed until the lie is found out
-- line 769: 2026-12-23: the last droid line battle is fought where the line stands
-- line 779: 2026-12-23: traders refuse recognised stolen goods; a sack of steel sells anywhere
-- line 789: 2026-12-23: take too much from the farmers and they stop giving
-- line 799: 2026-12-23: one great desert ordeal earns adoption by the Tusken
-- line 809: 2026-12-23: if you take the Hutt town, another Hutt moves in
-- line 817: 2026-12-23: that Junkers eat people is only ever a rumour
-- line 825: 2026-12-23: the visiting free droid asks your droids, not you
-- line 833: 2026-12-23: the neighbours and the Empire get deep first
-- line 841: 2026-12-23: the farmers believe you until you are found out
-- line 849: 2026-12-23: the four shops of the Hutt town
-- line 857: 2026-12-23: Junkers eating people is only ever a rumour
-- line 867: 2026-12-23: Blackstar never breaks a contract for more pay, only delays
-- line 877: 2026-12-23: the Hutts sell pieces of your debt; you can buy back
-- line 887: 2026-12-23: Sleeping Ice: only the Empire sees the ship's heat
-- line 897: 2026-12-23: Sump: raiders find an unlit camp after a day
-- line 907: 2026-12-23: your Jawa kin never attack you
-- line 917: 2026-12-23: a visiting free droid asks your droids how you treat them
-- line 927: 2026-12-23: a captured colonist: a very high price, or a rescue
-- line 937: 2026-12-23: trading with an enemy is no offence; selling them weapons is
-- line 943: 2026-12-23: factions feud in sight, and your choice between them counts
-- line 953: 2026-12-23: up to three recurring people per faction, earned through play
-- line 963: 2026-12-23: the neighbours and the Empire are made deep first
-- line 973: 2026-12-23: give the Empire the ship: they keep it, you live on
-- line 983: 2026-12-23: every attacker has a price, even the Empire and bounty hunters
-- line 993: 2026-12-23: Hutt town shops: no-questions counter, strange creatures, pawned machines, water
-- line 1009: 2026-12-23: take the Hutt town and another Hutt moves in
-- line 1019: 2026-12-22: Cuisine: you choose the diner; the effect also depends on race
-- line 1029: 2026-12-22: Cuisine builds dinner for a Hutt second
-- line 1039: 2026-12-22: a caught thief goes down the hole, unless a fine is paid
-- line 1049: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
-- line 1061: 2026-12-22: the Hutt town admits you: you owe them, coin is good
-- line 1071: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
-- line 1081: 2026-12-22: one page for each of thirteen factions, from the lore already written
-- line 1091: 2026-12-22: Inhabited starts with one whole settlement
-- line 1101: 2026-12-22: Inhabited: custom buildings, scripted people, up to full settlements with quests
-- line 1111: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
-- line 1119: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
-- line 1129: 2026-12-22: thinking people animate the buildings we add to a map
-- line 1137: 2026-12-22: a dinner for a Hutt comes after the pantry
-- line 1145: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
-- line 1155: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
-- line 1171: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
-- line 1183: 2026-12-22: Cracked Lands: no price shift after a bloom, no Hutt toll gate
-- line 1195: 2026-12-21: the Tusken Raiders' art needs a lot of help
-- line 1201: 2026-12-20: Tusken Raiders were to show as hostile but not attacking
-- line 1209: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
-- line 1219: 2026-12-20: the Tusken crew, and the Star Wars version whenever possible
-- line 1227: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
-- line 1237: 2026-12-18: the Tribes get their Pyrelands side first
-- line 1245: 2026-12-18: the Tusken's face is the mask; never unmasked
-- line 1253: 2026-12-18: gaffi and cycler, with rare scavenged blasters and ion weapons
-- line 1261: 2026-12-18: the Tribes stay hostile under a sacred truce
-- line 1269: 2026-12-18: the Tribes' settlements come from the canonical planet
-- line 1277: 2026-12-18: the Tribes look and sound like canon Tusken
-- line 1285: 2026-12-18: the Deep Desert Tribes raid, but are calmer in the Pyrelands
-- line 1293: 2026-12-05: the redraw of the alien species heads goes on again
-- line 1303: 2026-12-04: the redraw of the alien heads and the Togruta's taller montrals stays paused (REPLACED)
-- line 1315: 2026-12-02: strange alien heads with aligned facial animation could be stunning
-- line 1321: 2026-12-01: no Impids in the Desert Tribes, only Star Wars races
-- line 1327: 2026-12-01: when the Empire breaks into the War Lab, the crew can enter
-- line 1337: 2026-12-01: nobody walls out the fire in the Pyrelands, not even the Empire
-- line 1347: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
-- line 1355: 2026-11-26: the Deep Desert Tribes sleep until faction work starts much later (REPLACED)
-- line 1365: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
-- line 1377: 2026-11-21: raiders at a 4 m prison pit try a ladder too short
-- line 1387: 2026-11-19: each cover slows the Empire's search one step, and covers add up
-- line 1397: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
-- line 1405: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome (REPLACED)
-- line 1417: 2026-11-18: each biome is asked how it helps to resist the Empire
-- line 1425: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
-- line 1437: 2026-11-14: a raider's mark left standing brings a sooner or bigger raid
-- line 1447: 2026-11-14: graffiti also includes raiders' threats and marks for future attacks
-- line 1457: 2026-11-13: the Deep Desert Tribes are their own mod, versioned later
-- line 1467: 2026-11-13: a full season on the Pyre: it wants to burn
-- line 1475: 2026-11-11: each faction claims a titan carcass its own way, visibly
-- line 1485: 2026-11-11: people fenced off a titan's remains act by their faction
-- line 1493: 2026-11-10: the colony may negotiate with the clan to keep the crawler
-- line 1503: 2026-11-07: race personality traits come later; then revisit graffiti temperaments
-- line 1511: 2026-11-07: each faction paints its own symbols, Aurebesh scrawl and defacings
-- line 1517: 2026-11-07: nearly anyone but the Empire might paint a starbird
-- line 1523: 2026-11-05: the drafted Deep Tribes north star is right as written
-- line 1529: 2026-11-05: the rite party is the face of the Tribes
-- line 1535: 2026-11-05: the peaceful group at the fire picks fruit and carries it off
-- line 1541: 2026-11-05: in their rite the tribes defend their own scar, no goodwill lost
-- line 1547: 2026-11-05: tribes warn, then defend their scorchfruit; they do not see everything
-- line 1555: 2026-10-31: Raiders fill only shallow pits, so deep pits are a real defence
-- line 1561: 2026-10-31: At a trench, melee raiders dig and gunners cover them
-- line 1567: 2026-10-25: Raiders fill trenches as slowly as colonists
-- line 1573: 2026-10-25: Sappers bring shovels and ladders, sieges use mortars
-- line 1579: 2026-10-25: The Horror Wastes biome is gone, the raiding horrors go on
-- line 1585: 2026-10-23: who can climb ladders; raiders chop wood for them; a prison ladder left down is an open door
-- line 1591: 2026-10-23: both sides build, use, move and take each other's ladders; digging in is slow
-- line 1597: 2026-10-20: the ownerless Tallmere Combs farmer camps are removed from the world
-- line 1603: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
-- line 1609: 2026-10-20: the Celestial Rogues faction is banned
-- line 1615: 2026-10-20: body size affects carrying capacity, food and melee
-- line 1623: 2026-10-20: no Tallmere Combs, Sacrilege Hunters or Space Exchange among the factions
-- line 1629: 2026-10-18: climbing walls is about twenty times slower; which factions carry climbing gear
-- line 1637: 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
-- line 1643: 2026-10-18: raiders go around a trench, and breach when there is no way
-- line 1649: 2026-10-18: guardrails have a real need; raiders use jump packs, ladders and mortars at trenches
-- line 1655: 2026-10-17: sanguophages drink stored blood, which counts fully as hemogen
-- line 1661: 2026-10-15: the vaporator people trade first and can be angered
-- line 1667: 2026-10-15: scavengers, and new vapor farming people
-- line 1675: 2026-10-15: ruins plus living camps in the Leaning Scrub
-- line 1681: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
-- line 1687: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
-- line 1693: 2026-10-12: the sekkulaath's damage stays in its region, permanently
-- line 1701: 2026-10-11: power theft costs 2 goodwill a day, noticed within 12 cells
-- line 1707: 2026-10-10: caught power theft slowly drains goodwill
-- line 1715: 2026-10-10: blowing up the lake early reveals the War Lab, draws Empire
-- line 1721: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
-- line 1729: 2026-10-09: a Sith line in the Empire, rare in Crags, never player's
-- line 1735: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
-- line 1741: 2026-10-09: only a rare person can reforge it, reached through Blackstar
-- line 1749: 2026-10-06: mostly found in ruins, rarely on raiders who stole it
-- line 1757: 2026-10-06: very little Shokkweave may be sold by Wildsteam and Hutts
-- line 1763: 2026-10-06: kinetic blast weapons: Junkers, Hutt Cartel, Blackstar Bounty Hunters
-- line 1771: 2026-10-03: the Hive's secret is stolen by the Jawa, hardly bartered
-- line 1779: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
-- line 1787: 2026-10-02: the Worn Bit is a major pain to repair, then rewards
-- line 1793: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
-- line 1803: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
-- line 1813: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
-- line 1823: 2026-10-01: the gravship should land in a settlement without counting as attack
-- line 1829: 2026-10-01: the ship's winch can lift slaves from the pit
-- line 1837: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
-- line 1849: 2026-09-30: the Helix buys strange scans of the Contagion's beasts
-- line 1855: 2026-09-30: probe droids still come to the Abyss and must be avoided
-- line 1863: 2026-09-27: raids escalate by kind, first with probes that can be evaded
-- line 1871: 2026-09-27: keep the light plants and the lore of their commerce, no mechanic
-- line 1879: 2026-09-27: the Empire can bomb open the War Lab and be overrun
-- line 1887: 2026-09-27: a Junker drill makes an approach shaft to the War Lab
-- line 1895: 2026-09-27: the Helix offers an oxygen bomb, an air fuel bomb
-- line 1903: 2026-09-27: the Compact does not sell light
-- line 1909: 2026-09-26: showcase technology for the Deepwater faction
-- line 1917: 2026-09-26: there could be Deepwater faction houses here with the fitting races (REPLACED)
-- line 1927: 2026-09-26: wealth lies in plants and animals; the Deepwater faction took the scavenge
-- line 1935: 2026-09-26: stolen imperial plans give industrial materials for your factories
-- line 1943: 2026-09-26: the Empire may hold plans that one must steal
-- line 1951: 2026-09-26: Hutt trade: price is the gate to marked-up Imperial goods
-- line 1959: 2026-09-26: the Junkers were thought to hold sump gas technology
-- line 1965: 2026-09-26: the Wildsteam may have technology of their jungle home
-- line 1971: 2026-09-26: the Hutts fence technology prints and may have unique black market items
-- line 1977: 2026-09-26: the Wildsteam's wet-bulb kit: sealed suit, dry air, steam works
-- line 1985: 2026-09-26: two cloth tiers against heat, no powered suit for Tusken
-- line 1993: 2026-09-26: each people holds the suit tech that it needs to survive
-- line 1999: 2026-09-26: one technology fits the Moisture Farmers
-- line 2007: 2026-09-26: the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs
-- line 2013: 2026-09-26: option three because they were common; the Empire has them too
-- line 2021: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
-- line 2027: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
-- line 2035: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
-- line 2043: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
-- line 2049: 2026-09-24: the Wildsteam pay a bounty to destroy eggs
-- line 2057: 2026-09-23: black-market spider eggs, and quests to kill with an egg
-- line 2065: 2026-09-23: pilgrims go from tree to tree to learn their songs
-- line 2073: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
-- line 2081: 2026-09-20: cheap stolen goods may bring the owner's wrath or even raids
-- line 2089: 2026-09-18: the island seat is a prison colony for violent offenders
-- line 2097: 2026-09-17: aquatic species get real water breathing
-- line 2105: 2026-09-17: desert tribes who light fires to harvest, as a scenario event
-- line 2111: 2026-09-17: species abilities that canon does not support need a review
-- line 2117: 2026-09-16: Deep Tribes come to light the fire and harvest scorch fruit (REPLACED)
-- line 2125: 2026-09-15: submissive and beautiful genes leave the Twi'lek species
-- line 2133: 2026-09-15: cosmetic genes need his permission because they may break animated faces
-- line 2139: 2026-09-15: a canon library of our Star Wars races guides how they look
-- line 2145: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
-- line 2151: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
-- line 2159: 2026-09-12: the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it
-- line 2165: 2026-09-12: they walk past the Mechanoids with impudence, or so it seems
-- line 2173: 2026-09-12: the Cathedral falls to the Empire; Hutts sell a sad escape
-- line 2179: 2026-09-11: the kyber mines are very old, with few later expeditions
-- line 2187: 2026-09-11: enemies hurl brain worm eggs at the ship by catapult
-- line 2195: 2026-09-10: base game insects and Black Hive stay infestation factions
-- line 2201: 2026-09-10: only the bug factions control bugs, so infestations do not break
-- line 2209: 2026-09-10: the Cathedral has power but slowly declines, so it waits
-- line 2217: 2026-09-10: the bearded troll is a half-sentient guardian of the Wildsteam
-- line 2225: 2026-09-10: nexu are combat pets of the Wildsteam
-- line 2233: 2026-09-10: the corellian hound is the dog of every people
-- line 2241: 2026-09-10: the animus vox is sold as a pet by the Helix
-- line 2249: 2026-09-10: the blurrg lives in Moisture Farmers territory and is domesticated
-- line 2257: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
-- line 2263: 2026-09-08: own desert-wrap art is made and given to our races
-- line 2271: 2026-09-07: the fire people of the Pyrelands are not farmers
-- line 2279: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition (REPLACED)
-- line 2287: 2026-09-06: shift the settlements again so that all is reasonably harmonious
-- line 2295: 2026-09-06: make several plausible moisture farms, needed many times over
-- line 2301: 2026-09-06: droid heads are only imported; nobody here makes them
-- line 2307: 2026-09-06: no rogue droid faction; how each people uses droids
-- line 2315: 2026-09-05: expand the maps of the faction settlements, with our own
-- line 2321: 2026-09-04: the oil cage is for the Hutts too, and odd names
-- line 2327: 2026-09-04: big flame weapons are unlocked with the Junkers
-- line 2333: 2026-09-04: the Empire destroys the Geonosian settlements, who misread politics
-- line 2341: 2026-09-04: each faction can earn you a semi-permanent base for your stuff
-- line 2347: 2026-09-04: kin Jawa want the hunted ship to stay away
-- line 2355: 2026-09-04: the Ascendant Helix learns from what destroyed the Rakata
-- line 2363: 2026-09-03: who may build droids, and why nobody teaches lightsabers (REPLACED)
-- line 2371: 2026-09-03: warcaskets belong to the Junkers alone and are earned from them
-- line 2377: 2026-09-03: tech prints are earned from the Junkers themselves
-- line 2385: 2026-09-03: technology trees of single peoples: Junker warcaskets, Geonosian sonic weapons
-- line 2391: 2026-09-02: the tar also holds grenades and bombs put there with malice
-- line 2399: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
-- line 2405: 2026-09-02: a guest eats a live creature and it honours the Hutt
-- line 2413: 2026-09-02: town talk is written first, enriched by a language model
-- line 2421: 2026-09-02: ownership fades, faster for generic things
-- line 2429: 2026-09-02: debts and favours work with anyone, the Hutts push them
-- line 2437: 2026-09-02: a bad rumour must still lead to something fun
-- line 2445: 2026-09-02: Jawas walk into a town; guards watch and locals react (REPLACED)
-- line 2455: 2026-09-02: poisoning a town's aquifer turns every settlement against you
-- line 2461: 2026-09-02: dry towns send messages offering high barter for water
-- line 2467: 2026-09-02: how a people treats its water defines its towns
-- line 2473: 2026-09-02: pits defend difficult ground for deep desert tribes
-- line 2479: 2026-09-02: tribes raise a wall of fire; put it out and they turn
-- line 2487: 2026-09-02: a meal for guests is a very big boon or bane
-- line 2495: 2026-09-01: the Tellurox is Helix-made livestock and follows the Helix
-- line 2503: 2026-08-31: a strong hauler droid steals whole buildings
-- line 2509: 2026-08-31: ownership and theft that people notice is superb
-- line 2517: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
-- line 2523: 2026-08-30: how visible the colony is matters only to hostile eyes
-- line 2531: 2026-08-30: bigger territories that bleed more along roads than open desert
-- line 2539: 2026-08-30: droids who fled into the night side burn strange materials
-- line 2545: 2026-08-30: Junkers are a fuel nation of welded-in, flaming industrial brutes
-- line 2553: 2026-08-30: free droids of the Cathedral and the nightside, fuel for Junkers (REPLACED)
-- line 2563: 2026-08-30: the tribes live on sand because it does not burn
-- line 2571: 2026-08-30: the desert tribes are water priests and also reapers of fire
-- line 2579: 2026-08-30: three fuel roles for the Junkers
-- line 2587: 2026-08-30: seven roles for the droids of the Free Droid Enclave
-- line 2593: 2026-08-30: four fire roles for the Deep Desert people
-- line 2601: 2026-08-29: polluted ground and fouled water at the free droids stay
-- line 2609: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
-- line 2615: 2026-08-29: data spikes are consumables, one kind for each faction's droids
-- line 2621: 2026-08-29: data spikes are used up close and made per faction
-- line 2629: 2026-08-29: who thinks a droid wipe is murder
-- line 2637: 2026-08-29: backstories and forced traits for the Rakata
-- line 2643: 2026-08-29: only canon peoples arrive, and ancient sleepers are Rakata
-- line 2651: 2026-08-28: fighters of all twelve factions are willing to fight
-- line 2659: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
-- line 2667: 2026-08-28: the pursuit comes about every five to eight days
-- line 2675: 2026-08-28: our Star Wars Empire is the re-skinned base game Empire
-- line 2681: 2026-08-24: the Helix sits where the bioweapon is
-- line 2687: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
-- line 2693: 2026-08-24: the deep desert tribes dwell in the sands, far from all
-- line 2701: 2026-08-24: you can raid the well without besieging the town
-- line 2707: 2026-08-24: the Deep Desert Tribes do not build roads
-- line 2715: 2026-08-23: no fake body sizes for the Star Wars peoples
-- line 2721: 2026-08-23: which peoples may carry giant weapons
-- line 2729: 2026-08-23: the Empire has only three seats on the ground
-- line 2737: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
-- line 2743: 2026-08-23: gear is required at the extremes of heat and cold
-- line 2749: 2026-08-23: ancient sleepers and slaves as Rakata
-- line 2757: 2026-08-23: the peoples adapt fully to the heat and cold
-- line 2765: 2026-08-23: fertility across species does not matter
-- line 2771: 2026-08-23: droid raids work again, and only pure Star Wars peoples
-- line 2777: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
-- line 2783: 2026-08-22: Hutt settlements at an oasis are palaces named after their lord
-- line 2789: 2026-08-22: the lesser Hutt posts give service and are not palaces
-- line 2797: 2026-08-22: nine faiths get a full paragraph each
-- line 2805: 2026-08-22: vanilla mercenaries carry a surviving blaster
-- line 2813: 2026-08-22: the species is called Human again
-- line 2821: 2026-08-22: field the unused roles where they make sense in the lore
-- line 2827: 2026-08-21: the Cerean hair matters are closed
-- line 2833: 2026-08-21: give characters special skills or gear only for a story reason
-- line 2841: 2026-08-21: improve the other faction icons with similar light tricks
-- line 2849: 2026-08-21: the thirteen faction map icons are exceptional and accepted
-- line 2857: 2026-08-20: the Miraluka are gone completely
-- line 2863: 2026-08-20: the Geonosian answer to lightsabers is only fiction
-- line 2871: 2026-08-20: the Miraluka are gone for every version
-- line 2877: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
-- line 2885: 2026-08-20: a town's food stocks stand exposed
-- line 2893: 2026-08-20: a person you sell to a town stays there
-- line 2901: 2026-08-20: people who die while you are away are forgotten
-- line 2909: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
-- line 2915: 2026-08-20: the mechanoids are the Forgotten Arsenal of the Rakata
-- line 2921: 2026-08-19: the free droids were hostile and are now neutral to the clan
-- line 2929: 2026-08-19: two texts of one faction's belief are exceptional and agree
-- line 2937: 2026-08-18: Junkers live past the terminator and in the old mining fields
-- line 2945: 2026-08-15: version 1 ships with the species we have now, unchanged
-- line 2953: 2026-08-15: Gand, Selkath and Chagrian have missing art
-- line 2959: 2026-08-15: all the races look good enough for version 1 (REPLACED)
-- line 2967: 2026-08-15: the Yoder Force Gremlin should have no hair, a version 2 fix
-- line 2975: 2026-08-15: the Ortolan works and is in now, not version 2
-- line 2981: 2026-08-15: Herglic, Anzati, Muun, Sith and Togorian wait for version 2 (REPLACED)
-- line 2989: 2026-08-15: take unsupported genes out of our xenotypes for now
-- line 2995: 2026-08-14: belief rules are decoration; the text is what matters
-- line 3003: 2026-08-13: each restraining bolt costs goodwill with the free droids
-- line 3009: 2026-08-12: keep the vehicle mods only if enemies raid us with them
-- line 3017: 2026-08-12: a boring new map becomes amazing and fascinating to explore
-- line 3025: 2026-08-11: the races look pretty good, with more Jawaese wanted
-- line 3031: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
-- line 3037: 2026-08-11: Hutt eyes should be twice as large
-- line 3043: 2026-08-11: warcaskets give the Junkers scary power out of Imperial trash
-- line 3051: 2026-08-11: the Gamorreans do not look great, and the Hutts have eyelashes
-- line 3057: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
-- line 3067: 2026-08-11: try slit eyes without animation
-- line 3075: 2026-08-11: Jawa eyes must glow, brighter at the centre
-- line 3083: 2026-08-11: the Hutts do not look good yet
-- line 3091: 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
-- line 3099: 2026-08-11: Gamorreans need big jowls; their body shapes are cool
-- line 3105: 2026-08-11: no blue cowboy hats; the Gand and the Hutts
-- line 3113: 2026-08-11: which alien races look right, and the Gand's wrong eyes
-- line 3121: 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
-- line 3131: 2026-08-11: genes from the lore, and ship weapons for bases and vehicles
-- line 3137: 2026-08-11: more genes, to change the alien races heavily
-- line 3145: 2026-08-11: the Hutts are lords of their own Cartel only
-- line 3151: 2026-08-10: a Hutt race must be in the game
-- line 3157: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
-- line 3165: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
-- line 3177: 2026-08-06: factions fight each other on the player's map
-- line 3183: 2026-08-06: hits against the Empire make the clan legally hot
-- line 3191: date not recorded: Faction territory spreads more along roads than open desert
-- line 3199: date not recorded: the peoples are pure Star Wars, others are cut
-- line 3205: date not recorded: A Rebel desert trooper sounds awesome
-- line 3211: date not recorded: The Rebellion lost here and cannot be helped
-- line 3219: date not recorded: only a rare Junker with a death wish mines the Deeps
-- line 3227: date not recorded: the pursuit in the Abyss drops to walking pace and short knives
-- line 3235: date not recorded: the mechanoid and insect factions keep their names for now
-- line 3243: date not recorded: the Deepwater faction may have settlements beneath the waves
-- line 3249: date not recorded: the Empire is the base game Empire, patched
-- line 3257: date not recorded: a cut race says nothing against its gear; rename things
-- line 3265: date not recorded: several hundred hand-written standout characters, not twenty or thirty
-- line 3273: date not recorded: people change faction rarely, and always with a story
-- line 3279: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
-- line 3287: date not recorded: the Junkers do not know that the Cathedral is alive
-- line 3295: date not recorded: people are theatrically interesting, like the traditional Star Wars films
-- line 3303: date not recorded: are there really little people, when we play Jawas
-- line 3311: date not recorded: all the people are documented deeply
-- line 3319: date not recorded: bring back custom raids in proportion to settlements
-- line 3327: date not recorded: selling kyber is extremely illegal to the Empire
+- line 382: 2026-12-28: yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)
+- line 388: 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
+- line 396: 2026-12-28: only Jawas are crew; a Wookiee is only ever a slave
+- line 406: 2026-12-28: a Tusken is taken as a slave and never crew; the ordeal is not for a Jawa
+- line 416: 2026-12-27: a clan that pays a man's debt to the Hutts holds that debt
+- line 426: 2026-12-27: the free droids' wall of a thousand heads, a few lit with names and voices
+- line 436: 2026-12-27: the Helix who win the key carry it to their camp on the Forge
+- line 446: 2026-12-27: of the guns from outside Star Wars only the Junkers' stay
+- line 456: 2026-12-27: raiders who were paid leave under a truce that the clan can break by order
+- line 466: 2026-12-27: two peoples who hate each other always fight when they meet on the clan's land
+- line 476: 2026-12-27: the Director of the Helix is an Arkanian
+- line 486: 2026-12-27: inside the Spire the Helix race the crew to the military mind
+- line 496: 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
+- line 506: 2026-12-26: the Helix are on the Forge, not yet in the Spire, and enter it after the players
+- line 516: 2026-12-26: the carbon freezing chamber was a Hutt's
+- line 526: 2026-12-26: the retreating Helix take living war children as captives, if the clan protected the Helix
+- line 536: 2026-12-26: Archon turns its forces on the loosed enemy, warns the planet, the Empire fights too; Archon never trusts the Utinni again
+- line 546: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
+- line 556: 2026-12-26: a maker is not invulnerable but ridiculously strong; Empire, Assailant and Rakata compared
+- line 566: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
+- line 576: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
+- line 586: 2026-12-26: how the world answers a settlement that the crew wiped out
+- line 596: 2026-12-25: the Rakatan face will be extremely challenging and important
+- line 602: 2026-12-25: the original Star Wars races already had parts that could be customised
+- line 608: 2026-12-25: each alien must look distinct from others of its species
+- line 614: 2026-12-25: each race's head needs separate parts to customise a character
+- line 620: 2026-12-25: the Ugnaught is shown with a beard that does not match
+- line 626: 2026-12-25: the bodies look bizarre beside the new heads: styles do not match
+- line 634: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
+- line 640: 2026-12-25: voices A, B and C corrected, with model lines for each
+- line 648: 2026-12-24: woken war children return to take the Utinni; the Helix help
+- line 654: 2026-12-24: a Jawa trader lives in the walls of all nine peoples' towns
+- line 664: 2026-12-24: every use of the ship's engine field alerts the Empire
+- line 674: 2026-12-24: the Tusken War Chief lives in the big tent in full sun
+- line 684: 2026-12-24: all 95 settlements get their own people's style of house
+- line 694: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
+- line 704: 2026-12-24: runaway Hutt slaves live in the Rot, as settlers, not a faction
+- line 716: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
+- line 726: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 736: 2026-12-24: loves building with bodies in the Rot, but who lives there?
+- line 746: 2026-12-24: where the ship stands depends on the town and your plans
+- line 756: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
+- line 766: 2026-12-23: your kyber answer is believed until the lie is found out
+- line 776: 2026-12-23: the last droid line battle is fought where the line stands
+- line 786: 2026-12-23: traders refuse recognised stolen goods; a sack of steel sells anywhere
+- line 796: 2026-12-23: take too much from the farmers and they stop giving
+- line 806: 2026-12-23: one great desert ordeal earns adoption by the Tusken
+- line 816: 2026-12-23: if you take the Hutt town, another Hutt moves in
+- line 824: 2026-12-23: that Junkers eat people is only ever a rumour
+- line 832: 2026-12-23: the visiting free droid asks your droids, not you
+- line 840: 2026-12-23: the neighbours and the Empire get deep first
+- line 848: 2026-12-23: the farmers believe you until you are found out
+- line 856: 2026-12-23: the four shops of the Hutt town
+- line 864: 2026-12-23: Junkers eating people is only ever a rumour
+- line 874: 2026-12-23: Blackstar never breaks a contract for more pay, only delays
+- line 884: 2026-12-23: the Hutts sell pieces of your debt; you can buy back
+- line 894: 2026-12-23: Sleeping Ice: only the Empire sees the ship's heat
+- line 904: 2026-12-23: Sump: raiders find an unlit camp after a day
+- line 914: 2026-12-23: your Jawa kin never attack you
+- line 924: 2026-12-23: a visiting free droid asks your droids how you treat them
+- line 934: 2026-12-23: a captured colonist: a very high price, or a rescue
+- line 944: 2026-12-23: trading with an enemy is no offence; selling them weapons is
+- line 950: 2026-12-23: factions feud in sight, and your choice between them counts
+- line 960: 2026-12-23: up to three recurring people per faction, earned through play
+- line 970: 2026-12-23: the neighbours and the Empire are made deep first
+- line 980: 2026-12-23: give the Empire the ship: they keep it, you live on
+- line 990: 2026-12-23: every attacker has a price, even the Empire and bounty hunters
+- line 1000: 2026-12-23: Hutt town shops: no-questions counter, strange creatures, pawned machines, water
+- line 1016: 2026-12-23: take the Hutt town and another Hutt moves in
+- line 1026: 2026-12-22: Cuisine: you choose the diner; the effect also depends on race
+- line 1036: 2026-12-22: Cuisine builds dinner for a Hutt second
+- line 1046: 2026-12-22: a caught thief goes down the hole, unless a fine is paid
+- line 1056: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
+- line 1068: 2026-12-22: the Hutt town admits you: you owe them, coin is good
+- line 1078: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
+- line 1088: 2026-12-22: one page for each of thirteen factions, from the lore already written
+- line 1098: 2026-12-22: Inhabited starts with one whole settlement
+- line 1108: 2026-12-22: Inhabited: custom buildings, scripted people, up to full settlements with quests
+- line 1118: 2026-12-22: Droidworks needs most love; own faces for all, deep factions, exciting Cuisine
+- line 1126: 2026-12-22: Greentide: hot, miserable home of wet-heat aliens; cooling tech is abundant
+- line 1136: 2026-12-22: thinking people animate the buildings we add to a map
+- line 1144: 2026-12-22: a dinner for a Hutt comes after the pantry
+- line 1152: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
+- line 1162: 2026-12-22: Twilight Sea: no lamplight eater, current riding, grown sun lamp or town
+- line 1178: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 1190: 2026-12-22: Cracked Lands: no price shift after a bloom, no Hutt toll gate
+- line 1202: 2026-12-21: the Tusken Raiders' art needs a lot of help
+- line 1208: 2026-12-20: Tusken Raiders were to show as hostile but not attacking
+- line 1216: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
+- line 1226: 2026-12-20: the Tusken crew, and the Star Wars version whenever possible
+- line 1234: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 1244: 2026-12-18: the Tribes get their Pyrelands side first
+- line 1252: 2026-12-18: the Tusken's face is the mask; never unmasked
+- line 1260: 2026-12-18: gaffi and cycler, with rare scavenged blasters and ion weapons
+- line 1268: 2026-12-18: the Tribes stay hostile under a sacred truce
+- line 1276: 2026-12-18: the Tribes' settlements come from the canonical planet
+- line 1284: 2026-12-18: the Tribes look and sound like canon Tusken
+- line 1292: 2026-12-18: the Deep Desert Tribes raid, but are calmer in the Pyrelands
+- line 1300: 2026-12-05: the redraw of the alien species heads goes on again
+- line 1310: 2026-12-04: the redraw of the alien heads and the Togruta's taller montrals stays paused (REPLACED)
+- line 1322: 2026-12-02: strange alien heads with aligned facial animation could be stunning
+- line 1328: 2026-12-01: no Impids in the Desert Tribes, only Star Wars races
+- line 1334: 2026-12-01: when the Empire breaks into the War Lab, the crew can enter
+- line 1344: 2026-12-01: nobody walls out the fire in the Pyrelands, not even the Empire
+- line 1354: 2026-12-01: broken pole wires, live-wire shocks, shocking defenses, conductive liquids, and no Impids
+- line 1362: 2026-11-26: the Deep Desert Tribes sleep until faction work starts much later (REPLACED)
+- line 1372: 2026-11-24: jump packs stay: raiders and Mandalorians have them, Jawas may use found ones
+- line 1384: 2026-11-21: raiders at a 4 m prison pit try a ladder too short
+- line 1394: 2026-11-19: each cover slows the Empire's search one step, and covers add up
+- line 1404: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
+- line 1412: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome (REPLACED)
+- line 1424: 2026-11-18: each biome is asked how it helps to resist the Empire
+- line 1432: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
+- line 1444: 2026-11-14: a raider's mark left standing brings a sooner or bigger raid
+- line 1454: 2026-11-14: graffiti also includes raiders' threats and marks for future attacks
+- line 1464: 2026-11-13: the Deep Desert Tribes are their own mod, versioned later
+- line 1474: 2026-11-13: a full season on the Pyre: it wants to burn
+- line 1482: 2026-11-11: each faction claims a titan carcass its own way, visibly
+- line 1492: 2026-11-11: people fenced off a titan's remains act by their faction
+- line 1500: 2026-11-10: the colony may negotiate with the clan to keep the crawler
+- line 1510: 2026-11-07: race personality traits come later; then revisit graffiti temperaments
+- line 1518: 2026-11-07: each faction paints its own symbols, Aurebesh scrawl and defacings
+- line 1524: 2026-11-07: nearly anyone but the Empire might paint a starbird
+- line 1530: 2026-11-05: the drafted Deep Tribes north star is right as written
+- line 1536: 2026-11-05: the rite party is the face of the Tribes
+- line 1542: 2026-11-05: the peaceful group at the fire picks fruit and carries it off
+- line 1548: 2026-11-05: in their rite the tribes defend their own scar, no goodwill lost
+- line 1554: 2026-11-05: tribes warn, then defend their scorchfruit; they do not see everything
+- line 1562: 2026-10-31: Raiders fill only shallow pits, so deep pits are a real defence
+- line 1568: 2026-10-31: At a trench, melee raiders dig and gunners cover them
+- line 1574: 2026-10-25: Raiders fill trenches as slowly as colonists
+- line 1580: 2026-10-25: Sappers bring shovels and ladders, sieges use mortars
+- line 1586: 2026-10-25: The Horror Wastes biome is gone, the raiding horrors go on
+- line 1592: 2026-10-23: who can climb ladders; raiders chop wood for them; a prison ladder left down is an open door
+- line 1598: 2026-10-23: both sides build, use, move and take each other's ladders; digging in is slow
+- line 1604: 2026-10-20: the ownerless Tallmere Combs farmer camps are removed from the world
+- line 1610: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
+- line 1616: 2026-10-20: the Celestial Rogues faction is banned
+- line 1622: 2026-10-20: body size affects carrying capacity, food and melee
+- line 1630: 2026-10-20: no Tallmere Combs, Sacrilege Hunters or Space Exchange among the factions
+- line 1636: 2026-10-18: climbing walls is about twenty times slower; which factions carry climbing gear
+- line 1644: 2026-10-18: Nelvaanians lose the slow-witted gene; Gand and Chadra-Fan are explained in the description
+- line 1650: 2026-10-18: raiders go around a trench, and breach when there is no way
+- line 1656: 2026-10-18: guardrails have a real need; raiders use jump packs, ladders and mortars at trenches
+- line 1662: 2026-10-17: sanguophages drink stored blood, which counts fully as hemogen
+- line 1668: 2026-10-15: the vaporator people trade first and can be angered
+- line 1674: 2026-10-15: scavengers, and new vapor farming people
+- line 1682: 2026-10-15: ruins plus living camps in the Leaning Scrub
+- line 1688: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
+- line 1694: 2026-10-15: a burning fuel moat is tremendous; astrofuel explodes and draws raids
+- line 1700: 2026-10-12: the sekkulaath's damage stays in its region, permanently
+- line 1708: 2026-10-11: power theft costs 2 goodwill a day, noticed within 12 cells
+- line 1714: 2026-10-10: caught power theft slowly drains goodwill
+- line 1722: 2026-10-10: blowing up the lake early reveals the War Lab, draws Empire
+- line 1728: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
+- line 1736: 2026-10-09: a Sith line in the Empire, rare in Crags, never player's
+- line 1742: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
+- line 1748: 2026-10-09: only a rare person can reforge it, reached through Blackstar
+- line 1756: 2026-10-06: mostly found in ruins, rarely on raiders who stole it
+- line 1764: 2026-10-06: very little Shokkweave may be sold by Wildsteam and Hutts
+- line 1770: 2026-10-06: kinetic blast weapons: Junkers, Hutt Cartel, Blackstar Bounty Hunters
+- line 1778: 2026-10-03: the Hive's secret is stolen by the Jawa, hardly bartered
+- line 1786: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
+- line 1794: 2026-10-02: the Worn Bit is a major pain to repair, then rewards
+- line 1800: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
+- line 1810: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
+- line 1820: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
+- line 1830: 2026-10-01: the gravship should land in a settlement without counting as attack
+- line 1836: 2026-10-01: the ship's winch can lift slaves from the pit
+- line 1844: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+- line 1856: 2026-09-30: the Helix buys strange scans of the Contagion's beasts
+- line 1862: 2026-09-30: probe droids still come to the Abyss and must be avoided
+- line 1870: 2026-09-27: raids escalate by kind, first with probes that can be evaded
+- line 1878: 2026-09-27: keep the light plants and the lore of their commerce, no mechanic
+- line 1886: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 1894: 2026-09-27: a Junker drill makes an approach shaft to the War Lab
+- line 1902: 2026-09-27: the Helix offers an oxygen bomb, an air fuel bomb
+- line 1910: 2026-09-27: the Compact does not sell light
+- line 1916: 2026-09-26: showcase technology for the Deepwater faction
+- line 1924: 2026-09-26: there could be Deepwater faction houses here with the fitting races (REPLACED)
+- line 1934: 2026-09-26: wealth lies in plants and animals; the Deepwater faction took the scavenge
+- line 1942: 2026-09-26: stolen imperial plans give industrial materials for your factories
+- line 1950: 2026-09-26: the Empire may hold plans that one must steal
+- line 1958: 2026-09-26: Hutt trade: price is the gate to marked-up Imperial goods
+- line 1966: 2026-09-26: the Junkers were thought to hold sump gas technology
+- line 1972: 2026-09-26: the Wildsteam may have technology of their jungle home
+- line 1978: 2026-09-26: the Hutts fence technology prints and may have unique black market items
+- line 1984: 2026-09-26: the Wildsteam's wet-bulb kit: sealed suit, dry air, steam works
+- line 1992: 2026-09-26: two cloth tiers against heat, no powered suit for Tusken
+- line 2000: 2026-09-26: each people holds the suit tech that it needs to survive
+- line 2006: 2026-09-26: one technology fits the Moisture Farmers
+- line 2014: 2026-09-26: the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs
+- line 2020: 2026-09-26: option three because they were common; the Empire has them too
+- line 2028: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
+- line 2034: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 2042: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
+- line 2050: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
+- line 2056: 2026-09-24: the Wildsteam pay a bounty to destroy eggs
+- line 2064: 2026-09-23: black-market spider eggs, and quests to kill with an egg
+- line 2072: 2026-09-23: pilgrims go from tree to tree to learn their songs
+- line 2080: 2026-09-23: a great tree dies as an ultra-violent, crushing catastrophe
+- line 2088: 2026-09-20: cheap stolen goods may bring the owner's wrath or even raids
+- line 2096: 2026-09-18: the island seat is a prison colony for violent offenders
+- line 2104: 2026-09-17: aquatic species get real water breathing
+- line 2112: 2026-09-17: desert tribes who light fires to harvest, as a scenario event
+- line 2118: 2026-09-17: species abilities that canon does not support need a review
+- line 2124: 2026-09-16: Deep Tribes come to light the fire and harvest scorch fruit (REPLACED)
+- line 2132: 2026-09-15: submissive and beautiful genes leave the Twi'lek species
+- line 2140: 2026-09-15: cosmetic genes need his permission because they may break animated faces
+- line 2146: 2026-09-15: a canon library of our Star Wars races guides how they look
+- line 2152: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
+- line 2158: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+- line 2166: 2026-09-12: the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it
+- line 2172: 2026-09-12: they walk past the Mechanoids with impudence, or so it seems
+- line 2180: 2026-09-12: the Cathedral falls to the Empire; Hutts sell a sad escape
+- line 2186: 2026-09-11: the kyber mines are very old, with few later expeditions
+- line 2194: 2026-09-11: enemies hurl brain worm eggs at the ship by catapult
+- line 2202: 2026-09-10: base game insects and Black Hive stay infestation factions
+- line 2208: 2026-09-10: only the bug factions control bugs, so infestations do not break
+- line 2216: 2026-09-10: the Cathedral has power but slowly declines, so it waits
+- line 2224: 2026-09-10: the bearded troll is a half-sentient guardian of the Wildsteam
+- line 2232: 2026-09-10: nexu are combat pets of the Wildsteam
+- line 2240: 2026-09-10: the corellian hound is the dog of every people
+- line 2248: 2026-09-10: the animus vox is sold as a pet by the Helix
+- line 2256: 2026-09-10: the blurrg lives in Moisture Farmers territory and is domesticated
+- line 2264: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 2270: 2026-09-08: own desert-wrap art is made and given to our races
+- line 2278: 2026-09-07: the fire people of the Pyrelands are not farmers
+- line 2286: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition (REPLACED)
+- line 2296: 2026-09-06: shift the settlements again so that all is reasonably harmonious
+- line 2304: 2026-09-06: make several plausible moisture farms, needed many times over
+- line 2310: 2026-09-06: droid heads are only imported; nobody here makes them
+- line 2316: 2026-09-06: no rogue droid faction; how each people uses droids
+- line 2324: 2026-09-05: expand the maps of the faction settlements, with our own
+- line 2330: 2026-09-04: the oil cage is for the Hutts too, and odd names
+- line 2336: 2026-09-04: big flame weapons are unlocked with the Junkers
+- line 2342: 2026-09-04: the Empire destroys the Geonosian settlements, who misread politics
+- line 2350: 2026-09-04: each faction can earn you a semi-permanent base for your stuff
+- line 2356: 2026-09-04: kin Jawa want the hunted ship to stay away
+- line 2364: 2026-09-04: the Ascendant Helix learns from what destroyed the Rakata
+- line 2372: 2026-09-03: who may build droids, and why nobody teaches lightsabers (REPLACED)
+- line 2380: 2026-09-03: warcaskets belong to the Junkers alone and are earned from them
+- line 2386: 2026-09-03: tech prints are earned from the Junkers themselves
+- line 2394: 2026-09-03: technology trees of single peoples: Junker warcaskets, Geonosian sonic weapons
+- line 2400: 2026-09-02: the tar also holds grenades and bombs put there with malice
+- line 2408: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
+- line 2414: 2026-09-02: a guest eats a live creature and it honours the Hutt
+- line 2422: 2026-09-02: town talk is written first, enriched by a language model
+- line 2430: 2026-09-02: ownership fades, faster for generic things
+- line 2438: 2026-09-02: debts and favours work with anyone, the Hutts push them
+- line 2446: 2026-09-02: a bad rumour must still lead to something fun
+- line 2454: 2026-09-02: Jawas walk into a town; guards watch and locals react (REPLACED)
+- line 2464: 2026-09-02: poisoning a town's aquifer turns every settlement against you
+- line 2470: 2026-09-02: dry towns send messages offering high barter for water
+- line 2476: 2026-09-02: how a people treats its water defines its towns
+- line 2482: 2026-09-02: pits defend difficult ground for deep desert tribes
+- line 2488: 2026-09-02: tribes raise a wall of fire; put it out and they turn
+- line 2496: 2026-09-02: a meal for guests is a very big boon or bane
+- line 2504: 2026-09-01: the Tellurox is Helix-made livestock and follows the Helix
+- line 2512: 2026-08-31: a strong hauler droid steals whole buildings
+- line 2518: 2026-08-31: ownership and theft that people notice is superb
+- line 2526: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 2532: 2026-08-30: how visible the colony is matters only to hostile eyes
+- line 2540: 2026-08-30: bigger territories that bleed more along roads than open desert
+- line 2548: 2026-08-30: droids who fled into the night side burn strange materials
+- line 2554: 2026-08-30: Junkers are a fuel nation of welded-in, flaming industrial brutes
+- line 2562: 2026-08-30: free droids of the Cathedral and the nightside, fuel for Junkers (REPLACED)
+- line 2572: 2026-08-30: the tribes live on sand because it does not burn
+- line 2580: 2026-08-30: the desert tribes are water priests and also reapers of fire
+- line 2588: 2026-08-30: three fuel roles for the Junkers
+- line 2596: 2026-08-30: seven roles for the droids of the Free Droid Enclave
+- line 2602: 2026-08-30: four fire roles for the Deep Desert people
+- line 2610: 2026-08-29: polluted ground and fouled water at the free droids stay
+- line 2618: 2026-08-29: backgrounds, childhoods and traits become robust Star Wars ones
+- line 2624: 2026-08-29: data spikes are consumables, one kind for each faction's droids
+- line 2630: 2026-08-29: data spikes are used up close and made per faction
+- line 2638: 2026-08-29: who thinks a droid wipe is murder
+- line 2646: 2026-08-29: backstories and forced traits for the Rakata
+- line 2652: 2026-08-29: only canon peoples arrive, and ancient sleepers are Rakata
+- line 2660: 2026-08-28: fighters of all twelve factions are willing to fight
+- line 2668: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
+- line 2676: 2026-08-28: the pursuit comes about every five to eight days
+- line 2684: 2026-08-28: our Star Wars Empire is the re-skinned base game Empire
+- line 2690: 2026-08-24: the Helix sits where the bioweapon is
+- line 2696: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
+- line 2702: 2026-08-24: the deep desert tribes dwell in the sands, far from all
+- line 2710: 2026-08-24: you can raid the well without besieging the town
+- line 2716: 2026-08-24: the Deep Desert Tribes do not build roads
+- line 2724: 2026-08-23: no fake body sizes for the Star Wars peoples
+- line 2730: 2026-08-23: which peoples may carry giant weapons
+- line 2738: 2026-08-23: the Empire has only three seats on the ground
+- line 2746: 2026-08-23: the Kiln was a Hutt settlement destroyed by a detonator
+- line 2752: 2026-08-23: gear is required at the extremes of heat and cold
+- line 2758: 2026-08-23: ancient sleepers and slaves as Rakata
+- line 2766: 2026-08-23: the peoples adapt fully to the heat and cold
+- line 2774: 2026-08-23: fertility across species does not matter
+- line 2780: 2026-08-23: droid raids work again, and only pure Star Wars peoples
+- line 2786: 2026-08-23: temperature tolerances of peoples, animals and plants fit the world
+- line 2792: 2026-08-22: Hutt settlements at an oasis are palaces named after their lord
+- line 2798: 2026-08-22: the lesser Hutt posts give service and are not palaces
+- line 2806: 2026-08-22: nine faiths get a full paragraph each
+- line 2814: 2026-08-22: vanilla mercenaries carry a surviving blaster
+- line 2822: 2026-08-22: the species is called Human again
+- line 2830: 2026-08-22: field the unused roles where they make sense in the lore
+- line 2836: 2026-08-21: the Cerean hair matters are closed
+- line 2842: 2026-08-21: give characters special skills or gear only for a story reason
+- line 2850: 2026-08-21: improve the other faction icons with similar light tricks
+- line 2858: 2026-08-21: the thirteen faction map icons are exceptional and accepted
+- line 2866: 2026-08-20: the Miraluka are gone completely
+- line 2872: 2026-08-20: the Geonosian answer to lightsabers is only fiction
+- line 2880: 2026-08-20: the Miraluka are gone for every version
+- line 2886: 2026-08-20: one Hutt woman with a gimpy walk and razor voice
+- line 2894: 2026-08-20: a town's food stocks stand exposed
+- line 2902: 2026-08-20: a person you sell to a town stays there
+- line 2910: 2026-08-20: people who die while you are away are forgotten
+- line 2918: 2026-08-20: each faction's people have its personality: cutthroat Hutts, decent farmers
+- line 2924: 2026-08-20: the mechanoids are the Forgotten Arsenal of the Rakata
+- line 2930: 2026-08-19: the free droids were hostile and are now neutral to the clan
+- line 2938: 2026-08-19: two texts of one faction's belief are exceptional and agree
+- line 2946: 2026-08-18: Junkers live past the terminator and in the old mining fields
+- line 2954: 2026-08-15: version 1 ships with the species we have now, unchanged
+- line 2962: 2026-08-15: Gand, Selkath and Chagrian have missing art
+- line 2968: 2026-08-15: all the races look good enough for version 1 (REPLACED)
+- line 2976: 2026-08-15: the Yoder Force Gremlin should have no hair, a version 2 fix
+- line 2984: 2026-08-15: the Ortolan works and is in now, not version 2
+- line 2990: 2026-08-15: Herglic, Anzati, Muun, Sith and Togorian wait for version 2 (REPLACED)
+- line 2998: 2026-08-15: take unsupported genes out of our xenotypes for now
+- line 3004: 2026-08-14: belief rules are decoration; the text is what matters
+- line 3012: 2026-08-13: each restraining bolt costs goodwill with the free droids
+- line 3018: 2026-08-12: keep the vehicle mods only if enemies raid us with them
+- line 3026: 2026-08-12: a boring new map becomes amazing and fascinating to explore
+- line 3034: 2026-08-11: the races look pretty good, with more Jawaese wanted
+- line 3040: 2026-08-11: Jawa eyes need more gradient, and Hutts still have eyelashes
+- line 3046: 2026-08-11: Hutt eyes should be twice as large
+- line 3052: 2026-08-11: warcaskets give the Junkers scary power out of Imperial trash
+- line 3060: 2026-08-11: the Gamorreans do not look great, and the Hutts have eyelashes
+- line 3066: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+- line 3076: 2026-08-11: try slit eyes without animation
+- line 3084: 2026-08-11: Jawa eyes must glow, brighter at the centre
+- line 3092: 2026-08-11: the Hutts do not look good yet
+- line 3100: 2026-08-11: Hutts have slit cat eyes, never huge glowing ones
+- line 3108: 2026-08-11: Gamorreans need big jowls; their body shapes are cool
+- line 3114: 2026-08-11: no blue cowboy hats; the Gand and the Hutts
+- line 3122: 2026-08-11: which alien races look right, and the Gand's wrong eyes
+- line 3130: 2026-08-11: what spawns on Jawas and Hutts looks ridiculous on them
+- line 3140: 2026-08-11: genes from the lore, and ship weapons for bases and vehicles
+- line 3146: 2026-08-11: more genes, to change the alien races heavily
+- line 3154: 2026-08-11: the Hutts are lords of their own Cartel only
+- line 3160: 2026-08-10: a Hutt race must be in the game
+- line 3166: 2026-08-10: Jawas, Bith and Mon Calamari must show their own heads
+- line 3174: 2026-08-10: Jawas, Gungans and Tusken must not look like short humans
+- line 3186: 2026-08-06: factions fight each other on the player's map
+- line 3192: 2026-08-06: hits against the Empire make the clan legally hot
+- line 3200: date not recorded: Faction territory spreads more along roads than open desert
+- line 3208: date not recorded: the peoples are pure Star Wars, others are cut
+- line 3214: date not recorded: A Rebel desert trooper sounds awesome
+- line 3220: date not recorded: The Rebellion lost here and cannot be helped
+- line 3228: date not recorded: only a rare Junker with a death wish mines the Deeps
+- line 3236: date not recorded: the pursuit in the Abyss drops to walking pace and short knives
+- line 3244: date not recorded: the mechanoid and insect factions keep their names for now
+- line 3252: date not recorded: the Deepwater faction may have settlements beneath the waves
+- line 3258: date not recorded: the Empire is the base game Empire, patched
+- line 3266: date not recorded: a cut race says nothing against its gear; rename things
+- line 3274: date not recorded: several hundred hand-written standout characters, not twenty or thirty
+- line 3282: date not recorded: people change faction rarely, and always with a story
+- line 3288: date not recorded: contradictory ethics side by side, ridiculous yet entrancing
+- line 3296: date not recorded: the Junkers do not know that the Cathedral is alive
+- line 3304: date not recorded: people are theatrically interesting, like the traditional Star Wars films
+- line 3312: date not recorded: are there really little people, when we play Jawas
+- line 3320: date not recorded: all the people are documented deeply
+- line 3328: date not recorded: bring back custom raids in proportion to settlements
+- line 3336: date not recorded: selling kyber is extremely illegal to the Empire
+
+### 2026-12-28: yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)
+
+> Yes. Save that the empire wants things because it helps them equip their troops.
+
+typed, 2026-12-28, 3:27 PM PST, `S20261228T232732Z-0a3a`; also in `the_story.md`, `biome_the_forge.md`, `the_road_to_the_war_lab.md`, `trade_fuel_and_water.md`
 
 ### 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
 
@@ -2279,6 +2286,8 @@ as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbui
 ### 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition
 
 **REPLACED (that blasters need tibanna as ammunition: they need none, and the gas is an oddity that sells)** by his words of 2026-12-28, 2:11 PM PST, "the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire".
+
+**REPLACED (the Empire holds the tibanna harvest while everyone's ammunition runs out)** by his words of 2026-12-28, 3:27 PM PST, "yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)".
 
 > it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to speak back
 

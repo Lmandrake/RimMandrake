@@ -1363,8 +1363,14 @@
    }
   },
   {
-   "statement": "OPEN: how the inside becomes a dungeon. His first idea: the war mind of the Spire \"at first is not \"connected\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok\", and its presence \"is a bit of a surprise to the player\". The Conductor is settling it with him. [HISWORDS:4095]",
+   "statement": "How the inside is a dungeon, in five steps (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). One: the emptied house. Racks shaped for war machines stand bare, for everything went to the war; the few turrets that are left run on their own, and the crew may smash them freely. [HISWORDS:4099] [HISWORDS:4095]",
    "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
+     ]
+    },
     "HISWORDS:4095": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
@@ -1374,18 +1380,62 @@
    }
   },
   {
-   "statement": "OPEN: what Archon tells the crew before it goes in. If the war mind of the Spire is to surprise the player, Archon cannot name it when it asks for the key. [HISWORDS:4095] [LAB:34]",
+   "statement": "Two: the crew wakes the mind itself. The gates seal and heal behind the crew, so the way is up, and each floor needs its power back before the climb goes on. The crew believes that it repairs a lift; it connects the war mind of the Spire floor by floor. [HISWORDS:4099]",
    "sources": {
-    "HISWORDS:4095": {
+    "HISWORDS:4099": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three: the surprise. On the last floor every turret that is left stops firing and turns to look. Then the war mind of the Spire speaks. It holds a record of all that the crew broke. [HISWORDS:4099]",
+   "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Four: the judgement. A truth, a lie or a claim of rank can each win the key, and how the crew climbed shapes what the mind believes. [HISWORDS:4099] [LAB:68]",
+   "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
      ]
     },
-    "LAB:34": {
+    "LAB:68": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
-      "- Asked how much the player does when Archon surrounds the crew in its hall: \"Yes, the point is not just to reveal, but to press them to Destroy the War Lab. Reference that lore now please, the various ways the War Lab must be destroyed. the offer from Archon to allow them to do so, and if they agree, give them the access codes to allow them to enter the Spire... where they must confront the military-mind that remains there with the access key needed for the War Lab itself. Archon was to provide a bomb that would make a huge crater where the Chill used to rest, revealing the entrance to the War Lab sealed under all that ice (and destroying the beautiful ecosystem beneath it, tragically). It was going to ask them to scout the bottom of the Chill first before revealing the bomb, though. [We had not decided if it has the bomb to give, or instead describes where to obtain the bomb. The player would then have the option of dropping that Bomb on any settlement and truly wiping them from the world, severely altering the course of the game. There were also other ways of igniting the Chill such as taking the core of the dead Sarlacc's radioactive guts and dropping THAT on the Chill too. Research these old discussions and incorporate into the Truestore please.]\""
+      "- Asked what it means to confront the military mind in the Spire. Picked: it judges them while the fire climbs. No guards. A truth, a lie or a claim of rank can each win."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Five: the Helix come in behind the crew. The turrets that were spared now obey the war mind of the Spire, and its judgement decides whose side they take. [HISWORDS:4099]",
+   "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Archon does not tell the crew about the war mind of the Spire. It says: \"I have never been able to see inside. Something there does not answer me.\" The crew expects a dead vault (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). [HISWORDS:4099]",
+   "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
      ]
     }
    }

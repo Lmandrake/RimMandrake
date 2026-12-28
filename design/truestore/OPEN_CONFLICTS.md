@@ -17,7 +17,6 @@ The cases stand in rank: those that change what a player sees come first. Each r
 | 9 | The name of the Director of the Helix | which name and which person leads the Helix | picked by the run that recorded his cards, 2026-12-27 |
 | 10 | Does a crew that shelters in a sarlacc come out changed | whether a night in the shelter costs a Jawa something for life | picked by the run that recorded his cards, 2026-12-27 |
 | 11 | Does HK-47's rifle keep its name | the name on one trophy | picked by the run that recorded his cards, 2026-12-27 |
-| 12 | Does the Empire still hold the tibanna over everyone | a whole side plot of the campaign: a gas station to break, or a drought that the Empire wins | picked by the run that recorded his lore of the Forge, 2026-12-28; the Conductor has it |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -37,7 +36,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 ## Can the planet revolt
 
 - **One side.** His ruling of 2026-08-06, as an agent wrote it down: on the road of the grand coalition the clan leads "a planetary revolt" that drives the Empire off the surface (`design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md`, "PATH 3").
-- **The other side.** The plot of the Tibanna embargo says that arming the resistance "buys them time, never victory — no uprising, no Rebellion, no liberation event" (`design/Jawa/tibanna_embargo_plot_spec.md`, section 6), and his words on the kyber trade say of the Rebellion: "Still no way to help it here: they lost, that's it."
+- **The other side.** The plot of the Tibanna embargo says that arming the resistance "buys them time, never victory — no uprising, no Rebellion, no liberation event" (`design/Jawa/tibanna_embargo_plot_spec.md` at the git tag `old-designs`, section 6; that plot is dropped since 2026-12-28), and his words on the kyber trade say of the Rebellion: "Still no way to help it here: they lost, that's it."
 - **Pick** (picked on 2026-12-24 by the run that merged the towers). Both hold, of different things. The Rebellion is lost, and neither of the two side plots starts a revolt. The revolt of the coalition is the end of a long road of its own, made of the clan's own allies. `ways_to_win.md` states it.
 
 ## How far the Shrine is built before a god speaks for himself
@@ -68,13 +67,6 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** His card of 12:32 AM PST the same night made the named guns trophies, and the card of 2:03 AM named "HK-47's rifle, which you just made a trophy" in an option that he passed over.
 - **Pick** (picked by the run that recorded his cards, 2026-12-27). The card of 2:03 AM speaks of droids. The rifle keeps its name as a trophy, and no droid is called HK-47.
 - **The question for him.** May a trophy on the wall carry a famous old name, or do the names from the old games go from things too?
-
-## Does the Empire still hold the tibanna over everyone
-
-- **One side.** His words of 2026-09-07: "it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to speak back" (`design/truestore/his_words/words.jsonl`, ledger:events:2026-09-07T07:31:47Z@5495:ownerSaid). His cards of 2026-09-12 gave the plot two ends, and made the beldon herds the only source of the gas (`design/Jawa/tibanna_embargo_plot_spec.md`).
-- **The other side.** His words of 2026-12-28: "We have not developed ammunition for blasters in this game... I'm not excited about making players run out of cartridges for their blasters... So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!" The gas is "artificially produced into tanks and leaked in a few places to the surface" at the Forge (S20261228T221154Z-b29a).
-- **Pick** (picked by the run that recorded his lore of the Forge, 2026-12-28). The newest words hold. No blaster runs out, the Forge makes the gas, and it sells. The embargo has lost its reason, so neither the station nor the drought is built. The Empire may still tax or seize the gas as a costly good.
-- **The question for him.** Is the plot of the Empire's gas station out, or does the Empire hold the gas for another reason than guns, such as its price?
 
 ## Do the ship's guns spoil the drive inside the Rot's giant
 
@@ -168,4 +160,6 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - The Forge's mountain was one live volcano on `biome_the_forge.md` and `geysers_and_vents.md`, and the heap of rock dug out of the makers' well in the deep pass of 2026-12-28. His card of that day, 2:32 PM PST: "Impact ring, then drilled". The pages now say that the asteroid that made the Scald raised it, and that the makers bored into it.
 - `biome_the_forge.md` held open what the mountain does once the magnetic spire is taken. His words of 2026-12-28: the part is "TINY compared to anything the mountain/refinery cares about", and that the factory wakes is "A fear, never an event". Nothing changes there.
 - "The war mind" and "the military mind" stood on seven pages with no place. His words of 2026-12-28: "there is another war mind in the War Lab of course... different yet again... let's not get confused on that." `deep_history.md` has the table of the three minds, and each page now names the place of the mind.
-- `technology_and_arms.md` did not say what a blaster fires. His words of 2026-12-28 on ammunition and tibanna now stand there. The plot that rested on ammunition is a case above.
+- `technology_and_arms.md` did not say what a blaster fires. His words of 2026-12-28 on ammunition and tibanna now stand there. The plot that rested on ammunition is dropped (the line below).
+- "Does the Empire still hold the tibanna over everyone" was an open case: his words of 2026-09-07 ("watching their ammunition slowly run out") stood against his words of 2026-12-28 (no blaster uses ammunition). His "Yes" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal settles it: the plot is dropped, and the Empire wants the gas of the Forge "because it helps them equip their troops". `factions.md` and `biome_the_forge.md` state it, and `design/Jawa/tibanna_embargo_plot_spec.md` left the tree.
+- `the_story.md` and `biome_the_forge.md` held open how the inside of the Spire becomes a dungeon and what Archon tells the crew. The same "Yes" settles both: the five steps of the inside, and Archon's "I have never been able to see inside. Something there does not answer me." `the_story.md`, "The tower", states them.

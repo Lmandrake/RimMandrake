@@ -173,6 +173,17 @@
    }
   },
   {
+   "statement": "The Empire wants the gas of the Forge \"because it helps them equip their troops\" (2026-12-28, 3:27 PM PST). The old plot, in which the Empire holds the gas while everyone's ammunition runs out, is dropped. [HISWORDS:4099]",
+   "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "It is a biome of fire and water. The open lava is horrible, hot and deadly. Now and then a wash of superheated gas bursts out and sets much of the map alight. Then torrential rain pours down and floods it, with huge plumes of steam, and the lava vents turn for a time into basalt shingle and chunks of pumice. [WORDS:9-12]",
    "sources": {
     "WORDS:9-12": {
@@ -688,8 +699,14 @@
    }
   },
   {
-   "statement": "OPEN: how the inside of the Spire plays as a dungeon: \"I still don't yet know how we turn this into a dungeon itself\". His first idea is that its war mind \"at first is not \"connected\" to these earlier threats\", so that a crew may destroy them, and that the war mind is \"a bit of a surprise to the player\". The Conductor is settling it with him. [HISWORDS:4095]",
+   "statement": "How the inside of the Spire plays as a dungeon is ruled in five steps: the emptied house, the crew that wakes the war mind of the Spire by giving each floor its power back, the turrets that turn to look, the judgement, and the Helix behind (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). `the_story.md`, \"The tower\", has each step. [HISWORDS:4099] [HISWORDS:4095]",
    "sources": {
+    "HISWORDS:4099": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
+     ]
+    },
     "HISWORDS:4095": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [

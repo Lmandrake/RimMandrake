@@ -119,7 +119,7 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/story_sitting_cards_2026-10-10.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
 | `design/Jawa/sw_ownership_survey.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
 | `design/Jawa/text_lore_load_report.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/tibanna_embargo_plot_spec.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
+| `design/Jawa/tibanna_embargo_plot_spec.md` | dropped on 2026-12-28 (his "Yes" to drop the plot); the file left the tree and stands at the tag `old-designs` | its 10 dated ruling lines were read, not the whole file |
 | `design/Jawa/trap_renaissance_spec.md` | in the pages already | its 9 dated ruling lines were read, not the whole file |
 | `design/Jawa/waking_mind_ai_deep_dive.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/world_rename_proposals.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
