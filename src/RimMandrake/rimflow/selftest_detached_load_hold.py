@@ -127,6 +127,9 @@ def t_under_the_line_a_hand_launch_starts():
     check(rc == 0 and len(calls) == 1 and "NOTE: the hand launch" not in text and "HELD" not in text
           and not (calls[0].get("extra") or {}).get("despite_load"),
           "under: a hand launch under the line starts with no note (rc %s, %r)" % (rc, text[:160]))
+    rc, text, calls = cli([], reading(LINE - 1, LINE - 1, l15=LINE + 6))
+    check(rc == 0 and len(calls) == 1 and "HELD:" not in text,
+          "under: the 15 minute average alone does not hold a hand launch (rc %s, %r)" % (rc, text[:160]))
     real_reader, real_launch = DH.LOAD_READER, DH.launch
     DH.LOAD_READER, DH.launch = None, (lambda *a, **k: (0, "stub"))
     try:

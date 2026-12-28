@@ -139,7 +139,10 @@ def t_could_not_look_is_said():
 
     def lost_flag():
         r = got(parsers={"rimflow": fake(lose=("note", "--text"))})
-        return any("--text" in c and "note" in c for c in r["could_not_look"]) and "--text" not in words(r["text"], "note")
+        return (any("--text" in c and "note" in c for c in r["could_not_look"])
+                and any("could not look" in line and "note --text" in line and "cli.py note --help" in line
+                        for line in r["text"].splitlines())
+                and "--text" not in words(r["text"], "note"))
     chk(lost_flag, "could-not-look-is-said: a wanted flag the parser lost is named, and is not in the line")
 
     def every_tool():

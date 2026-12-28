@@ -12,7 +12,10 @@ the full run. An orphaned `shows=` (a typo) still refuses every run.
 
 No game, queue or git write: fakes stand in.
 """
-import argparse
+from contextlib import ExitStack, nullcontext
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
 import os
 import subprocess
 import sys
@@ -99,8 +102,48 @@ def t_live_flowworks_preview():
        (r.returncode, r.stdout[-300:]))
 
 
+def t_completed_targeted_run_preserves_full_status():
+    import drivers
+    import gate
+    import rimdrive
+    import status
+
+    suite = _suite()
+    with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+        ledger = Path(tmp) / "status.json"
+        stack.enter_context(patch.object(status, "LOG_PATH", str(ledger)))
+        stack.enter_context(patch.object(status, "LOCK_PATH", str(ledger) + ".lock"))
+        stack.enter_context(patch.object(status, "mod_hash", return_value="fixture"))
+        status.save({"FlowWorks": {"status": "RED", "run_id": "prior-full-run"}})
+        before = ledger.read_bytes()
+        for name, result in {
+            "keep_modlist": True,
+            "prepare_live_list": ([], None),
+            "find_mod_dir": tmp,
+            "load_validation": suite,
+            "northstar_for": ("walk.md", {"state": "VALIDATED"}),
+            "visual_floor": UNCOVERED,
+            "ensure_playing_map": None,
+            "mod_package_id": "fixture.flowworks",
+            "keep_want": [],
+            "verify_loaded_list": [],
+            "ensure_test_profile": None,
+            "run_suite": {"chains": [], "all_green": True, "findings": []},
+            "write_sheet": "fixture",
+            "emit_verify": {},
+        }.items():
+            stack.enter_context(patch.object(runner, name, return_value=result))
+        stack.enter_context(patch.object(drivers, "run", return_value=[]))
+        stack.enter_context(patch.object(gate, "mode", return_value=gate.OFF))
+        stack.enter_context(patch.object(rimdrive, "Session", return_value=nullcontext()))
+        result = runner.run([("FlowWorks", "FIXTURE")], targets={"FlowWorks": {"chains": ["c0"]}})
+        ok(result["FlowWorks"]["all_green"] and result["FlowWorks"]["targeted"]["chains"] == ["c0"],
+           "targeted run completes with a green selection")
+        ok(ledger.read_bytes() == before, "completed targeted run preserves the full-suite status")
+
+
 def main():
-    for t in (t_refusal, t_run_suite, t_live_flowworks_preview):
+    for t in (t_refusal, t_run_suite, t_completed_targeted_run_preserves_full_status, t_live_flowworks_preview):
         t()
     print("selftest_floor_targeted: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0

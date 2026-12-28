@@ -5,7 +5,9 @@ dropped or superseded files a successor instead of failing "a retired item holds
 Real ops_watch.real_filer against a fake ledger_publish module (a fake clone) that refuses `live` on a retired name as the
 ledger does. Expect: the successor is spawned and raised, the filer reports the rename, run_alarms keeps the alarm
 OPEN on the successor, and the next repeat reopens the successor (not the retired item)."""
+import json
 import os
+from unittest.mock import patch
 import sys
 import tempfile
 from pathlib import Path
@@ -43,19 +45,31 @@ def ok(c, w):
         FAILS.append(w)
 
 
-conf = dict(OW.alarm_conf(OW.load_rules()))
-conf["clone"] = str(TMP / "clone")
+rules = dict(OW.load_rules())
+rules["alarm"] = dict(OW.alarm_conf(rules), clone=str(TMP / "clone"))
+rules["targets"] = [{"tag": "X", "key": "k", "op": ">", "value": 0, "alarm": True}]
 OW.alarm_receiver_problem = lambda c, tag=None: None
-(TMP / "data").mkdir(exist_ok=True)
 OW.qhome = lambda: TMP
-todo = [{"aid": "X:k", "name": "SCRATCH_DIRT_MEASURE_AT_END", "title": "t", "reopen": True, "expedite": None}]
-res = OW.real_filer(todo, conf)
-new = (res.get("_renamed") or {}).get("SCRATCH_DIRT_MEASURE_AT_END")
-ok(bool(new) and new.startswith("SCRATCH_DIRT_MEASURE_AT_END_"), "retired fixed item: a successor name is filed (%s)" % new)
-ok(res.get(new) is None, "the successor filed without error")
-ok(todo[0]["name"] == new, "the todo row now names the successor, so run_alarms stores it")
-todo2 = [{"aid": "X:k", "name": new, "title": "t", "reopen": True, "expedite": None}]
-res2 = OW.real_filer(todo2, conf)
-ok(res2.get(new) is None and not res2.get("_renamed"), "next repeat reopens the successor, no further rename")
+ing = OW.ledger_publisher(rules["alarm"]["clone"])
+retired = "SCRATCH_DIRT_MEASURE_AT_END"
+aid = "X:k"
+path = TMP / "ops" / "alarms.json"
+now = 1793764000
+path.write_text(json.dumps({aid: {"state": "PENDING", "name": retired, "title": "t", "reopen": True}}))
+points = {"k": OW.M(1, "fixture")}
+with patch.object(OW, "ledger_publisher", return_value=ing):
+    OW.run_alarms(points, rules, now, {retired}, OW.real_filer, open_ids=set())
+    state = json.loads(path.read_text())[aid]
+    new = state.get("item") or ""
+    ok(state["state"] == "OPEN" and new.startswith(retired + "_") and state["name"] == new,
+       "repeat persists an open alarm on its successor")
+    calls = ing.CALLS
+    spawned = [a[a.index("--name") + 1] for a in calls if a[0] == "spawn"]
+    ok(spawned == [new] and [a[1] for a in calls if a[0] == "raise"] == [new],
+       "the successor was spawned and raised")
+    ing.CALLS.clear()
+    OW.run_alarms(points, rules, now + 900, {retired, new}, OW.real_filer, open_ids=set())
+    ok([a[:2] for a in ing.CALLS] == [("live", new), ("raise", new)],
+       "the next repeat reopens and raises the persisted successor")
 print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)

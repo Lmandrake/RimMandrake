@@ -129,7 +129,9 @@ if proof:
     rc, out = scene("PASS")
     check("2 a PASS row in a folder that did not exist reads exit 0", rc == 0, "rc=%s %s" % (rc, out[-200:]))
     rc, out = scene("FAIL")
-    check("2 a FAIL row reads exit 1", rc == 1, "rc=%s %s" % (rc, out[-200:]))
+    check("2 a measured FAIL row prints its verdict and exits 1",
+          rc == 1 and any(line.startswith(ROW + ": FAIL MOD ") for line in out.splitlines()),
+          "rc=%s %s" % (rc, out[-200:]))
     for mode, label in (("UNMEASURED", "an UNMEASURED row"), ("aborted", "a dead probe channel (15:01Z, no map)"),
                         ("other_rows", "a run without the row"), ("scene_failed", "a scene that never built"),
                         ("crash", "a script that wrote nothing"), ("truncated", "a half-written JSON"),
@@ -180,6 +182,8 @@ if not os.environ.get("BINDING_FILE") and not os.environ.get("VERDICT_FILE"):
     }
     verdicts = {
         "an unmeasured run exits 1": swap(verdict_src, "    return 2\n", "    return 1\n"),
+        "a FAIL row crashes with exit 1": swap(
+            verdict_src, '    print("%s: %s %s %s"', '    if status == "FAIL": raise ValueError("planted FAIL crash")\n    print("%s: %s %s %s"'),
         "a FAIL row exits 0": swap(verdict_src, 'return 0 if status == "PASS" else 1', "return 0"),
         "another row's verdict": swap(verdict_src, 'ROW = "%s"' % ROW, 'ROW = "M20a_x"'),
         "any status passes": swap(verdict_src, 'if status not in ("PASS", "FAIL"):', "if False:"),

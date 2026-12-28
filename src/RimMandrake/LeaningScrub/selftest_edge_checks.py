@@ -101,9 +101,10 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
 
     def test_registered_scenes(self):
         scenes=json.loads((C.ROOT/'design/concepts/LeaningScrub/scenes.json').read_text())['scenes']
-        for scene in scenes:
-            if scene['id'] in ('sc_shedding','sc_shokka','sc_shirrel_flight'):
-                self.assertEqual(scene['entry_point'],'src/RimMandrake/LeaningScrub/validation_edges.py::scene_'+scene['id'][3:])
+        entries = {scene['id']: scene['entry_point'] for scene in scenes}
+        for name in ('shedding', 'shokka', 'shirrel_flight'):
+            self.assertEqual(entries.get('sc_' + name),
+                             'src/RimMandrake/LeaningScrub/validation_edges.py::scene_' + name)
         maker=(C.ROOT/'design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py').read_text()
         self.assertIn('T_EDGE_CHECKS',maker)
         self.assertIn('check_edge_evidence.py',maker)

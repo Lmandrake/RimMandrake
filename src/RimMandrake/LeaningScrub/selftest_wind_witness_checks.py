@@ -99,6 +99,17 @@ class Tests(unittest.TestCase):
                 r=A.evaluate(path)
             self.assertEqual(r['outcome'],'UNMEASURED',r)
 
+    def test_distinct_clips_cannot_overlap_in_one_recording(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, p = packet(Path(tmp))
+            first, second = p['clips'][:2]
+            second.update(start_frame=first['end_frame'] - 1, end_frame=second['end_frame'] - 1)
+            path.write_text(json.dumps(p))
+            with patch.object(A, 'sealed', return_value=True):
+                reading = A.evaluate(path)
+            self.assertEqual(reading['outcome'], 'UNMEASURED', reading)
+            self.assertIn('same recording interval reused', reading['why'])
+
     def test_audio_identical_quiet_controls_are_valid(self):
         with tempfile.TemporaryDirectory() as tmp:
             path,p=packet(Path(tmp))

@@ -12,6 +12,10 @@ class Startup(unittest.TestCase):
  def test_native_constructor_stamp_refuses_write_alias_wrong_mode_and_build(self):
   stamp=dict(schema=1,source='native_dripping_startup',complete=True,failure=None,current_writes=0,startup=dict(process=44,engine_startup=True,writes_before=0,master=True,regrow=True,assembly_mvid='native',defs=[dict(id='RM_DrippingVenomvine',after=.3,requested=.3)]))
   self.assertEqual(S.startup_faults(stamp,True,44,'native'),[])
+  disabled = copy.deepcopy(stamp)
+  disabled['startup']['regrow'] = False
+  disabled['startup']['defs'][0]['after'] = 0
+  self.assertEqual(S.startup_faults(disabled, False, 44, 'native'), [])
   for mutate in (lambda p:p['startup'].update(engine_startup=False),lambda p:p.update(current_writes=1),lambda p:p['startup'].update(writes_before=1),lambda p:p['startup'].update(process=43),lambda p:p['startup'].update(regrow=False),lambda p:p['startup'].update(master=False),lambda p:p['startup'].update(assembly_mvid='changed'),lambda p:p['startup']['defs'][0].update(after=0)):
    bad=copy.deepcopy(stamp);mutate(bad);self.assertTrue(S.startup_faults(bad,True,44,'native'))
 

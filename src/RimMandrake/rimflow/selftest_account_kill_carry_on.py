@@ -259,12 +259,23 @@ def t_an_end_killed_after_its_result_is_a_success():
     """DirectSun visit 2's driver ...1797232618 (Archmagi, 10:16 AM PST): it obeyed the stop order, wrote LEFT OPEN:
     STOPPED, ended its turn with a complete success result, and the switch then stopped its claude process (exit 143).
     Its finish read `exit-code (exited 143)`, planned nothing, and three programs passed it by."""
-    unit = record("dsobedient", DS_ITEM)
+    for i, (service, code, status) in enumerate((
+        ("exit-code", "exited", "143"),
+        ("exit-code", "exited", "137"),
+        ("signal", "killed", "USR1"),
+        ("core-dump", "dumped", "ABRT"),
+    )):
+        check_successful_signal_end(i, dict(SERVICE_RESULT=service, EXIT_CODE=code, EXIT_STATUS=status))
+
+
+def check_successful_signal_end(index, env):
+    signal = "%s %s" % (env["EXIT_CODE"], env["EXIT_STATUS"])
+    unit = record("dsobedient%d" % index, DS_ITEM)
     rec = DH.read_record(unit, STATE)
     write(rec["out"], json.dumps(DS_RESULT))
-    st = DH.outcome(rec, KILL_ENV)[0]
+    st = DH.outcome(rec, env)[0]
     check("an-end-killed-after-its-result-is-a-success: outcome reads success, the exit kept (red: exit-code (exited "
-          "143))", st.startswith("success (") and "143" in st, st)
+          "143))", st == "success (%s)" % signal, st)
     calls, plans = [], []
     note = {"id": DS_ITEM, "event": "note", "ts": DH.iso(T_SWITCH - 60), "role_unit": unit,
             "text": "LEFT OPEN: STOPPED (write-now, account end): rehearsal 13 not complete; resume at it"}
@@ -280,7 +291,7 @@ def t_an_end_killed_after_its_result_is_a_success():
         return plans[-1], "continue: planned %s" % plans[-1].get("act")
     LOC.at_finish = at_finish
     try:
-        DH.finish(unit, now=T_SWITCH - 10, env=KILL_ENV, runner=runner,
+        DH.finish(unit, now=T_SWITCH - 10, env=env, runner=runner,
                   item_reader=lambda c, i: {"state": "claimed", "notes": [note]}, waker=lambda *a: None,
                   continuer=lambda r, p: "continue kicked", plan_gates={"boot": not_a_restart})
     finally:
@@ -290,7 +301,7 @@ def t_an_end_killed_after_its_result_is_a_success():
           str(fin.get("result")).startswith("success (") and len(plans) == 1
           and plans[0].get("act") == "continue" and plans[0].get("target") == DS_ITEM, (fin.get("result"), plans))
     check("an-end-killed-after-its-result-is-a-success: the finished record retains the signal",
-          fin.get("signal_after_result") == "exited 143", fin.get("signal_after_result"))
+          fin.get("signal_after_result") == signal, fin.get("signal_after_result"))
     check("an-end-killed-after-its-result-is-a-success: stop_resume never carries it (it wrote its result)",
           not DH.stop_resume_may_carry(fin.get("result"), DS_RESULT), fin.get("result"))
     empty = record("dsplainkill", "ITEM_PLAIN_KILL")

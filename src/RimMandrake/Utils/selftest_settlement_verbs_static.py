@@ -60,6 +60,25 @@ def verdict_faults():
     return ["verdict(%s, %s) = %s, want %s" % (c, t, P.verdict(c, t)[0], w) for c, t, w in cases if P.verdict(c, t)[0] != w]
 
 
+def binding_faults(text):
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+    import proof_lint
+    import proof_lines
+
+    lines = proof_lines.proof_lines(text)
+    rules = proof_lint.live_rules({})
+    faults = []
+    for clause in CLAUSES:
+        line = lines.get(clause)
+        if not line:
+            faults.append(f"missing live-proof {clause}")
+            continue
+        why = proof_lint.refused_proof(rules, "SETTLEMENT_VERBS_WAVE_1", text, line)
+        if why:
+            faults.append(f"{clause} refused by live proof lint: {why}")
+    return faults
+
+
 def compile_gaps(src):
     csproj = open(os.path.join(src, "RM_Property.csproj"), encoding="utf-8").read()
     listed = {m.replace("\\", "/") for m in re.findall(r'<Compile Include="([^"]+)"', csproj)}
@@ -101,6 +120,12 @@ def main():
     bad = []
     g, lf, df = compile_gaps(SRC), label_faults(SRC), dll_faults(DLL)
     vd = verdict_faults()
+    with open(LIVE, encoding="utf-8") as binding:
+        text = binding.read()
+    bad += binding_faults(text)
+    missing = re.sub(r"(?m)^live-proof A4:.*$", "", text)
+    if "missing live-proof A4" not in binding_faults(missing):
+        bad.append("planted missing live-proof A4 not caught")
     for name, got in (("compile list", g), ("labels", lf), ("dll", df), ("verdict", vd)):
         print("%-12s %s" % (name, "ok" if not got else "FAIL " + "; ".join(got)))
         bad += got
@@ -124,6 +149,8 @@ def main():
         open(fake, "wb").write(b"MZ nothing here")
         if not dll_faults(fake):
             bad.append("planted bare DLL not caught")
+    for fault in bad:
+        print(fault)
     print("planted breaks %s" % ("caught" if not any(b.startswith("planted") for b in bad) else "MISSED"))
     print("PASS" if not bad else "FAIL")
     return 0 if not bad else 1
