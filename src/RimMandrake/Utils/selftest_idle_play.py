@@ -483,6 +483,26 @@ def t_a_page_reaches_its_run(self):
         self.assertFalse(F.deliver("A-1", "Build: older"))     # it was read
 
 
+def t_a_page_is_written_to_outbox_and_inbox(self):
+    planned = {c["kind"]: c for c in cells(alone=ALONE[:1], units=("A",)) if c["name"] == "A"}
+    alone = planned["alone"]
+    again = P.cell("again", alone["name"], ALONE[0]["units"], ALONE[0]["trees"], alone["biome"])
+    played = [row(planned["without"]), row(alone, [error("boom")]), row(again, [error("boom")])]
+    lists = types.SimpleNamespace(alone=lambda: ALONE[:1],
+                                  inv={"runs": {"A": {"run": "A-1", "folders": {"A": b("A")}}}})
+    with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(B, "HANSOLO", d), \
+            unittest.mock.patch.dict(os.environ, IDLE_PLAY_HOME=os.path.join(d, "idle")):
+        inbox = os.path.join(d, "runs", "A-1", "inbox")
+        os.makedirs(inbox)
+        F.pages(lists, played)
+        with open(os.path.join(d, "idle", "outbox", "findings", "A.md"), encoding="utf-8") as fh:
+            outbox_page = fh.read()
+        delivered, = os.listdir(inbox)
+        with open(os.path.join(inbox, delivered), encoding="utf-8") as fh:
+            self.assertEqual(outbox_page, fh.read())
+        self.assertIn("## F1. boom", outbox_page)
+
+
 def t_the_table_reads_a_row_of_any_end(self):
     self.assertEqual(F.flat(row(cells()[0], ended="FAULT: x"))["ended"], "FAULT: x")
     self.assertEqual(set(F.flat(row(cells()[0]))), set(F.COLUMNS))
@@ -516,6 +536,7 @@ def main():
               t_stop_failure_blocks_mod_changes,
               t_a_page_is_in_the_form_of_a_fix_pass,
               t_a_page_reaches_its_run,
+              t_a_page_is_written_to_outbox_and_inbox,
               t_the_size_of_a_save_is_asked_of_the_disk,
               t_the_table_reads_a_row_of_any_end,):
         c = unittest.TestCase()
