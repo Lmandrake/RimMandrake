@@ -19,6 +19,7 @@ import argparse
 from collections import Counter
 import csv
 import fcntl
+import glob
 import json
 import os
 import re
@@ -44,6 +45,7 @@ GIVE = 14                            # cells for one lane of Guardian: more than
 NOMAD = ("NomadH3", "NomadH4", "NomadH5", "NomadH6")     # H1 and H2 stay for the runs that wait: the brief's own games
 # budget: danger=a hung ssh or systemd call holds the tick, and no lane starts any more; longest=49 s (the list of cells and the ask at Guardian together, 2026-12-27)
 CALL_S = 600
+PAGE = "findings_idle_play.md"        # the tag of the page in a run's inbox, after its time
 LANE_MIN = 100                       # what a lane asks of the lock; it ends by itself before
 GIVEN_S = 3 * 3600                    # a cell given to a lane on Guardian comes back when its row has not come in three hours
 NOMAD_LOAD5, NOMAD_FREE_GB = 10.0, 15.0                  # his work laptop: its 10 processors, and room on its disk
@@ -525,8 +527,31 @@ def page(name, label, found):
     return "\n".join(out)
 
 
+def deliver(run, text):
+    """The page goes into the run's own inbox, where its next fix pass reads it: one unread page a run, and never the same faults of the
+    same build twice."""
+    def told(t):
+        return sorted(re.sub(r"^## F\d+", "##", x) for x in t.splitlines() if x.startswith(("Build: ", "## F")))
+    box = os.path.join(B.HANSOLO, "runs", run, "inbox")
+    if not os.path.isdir(os.path.dirname(box)):
+        return False
+    old = [p for d in (box, os.path.join(box, "read")) for p in sorted(glob.glob(os.path.join(d, "*_" + PAGE)))]
+    for p in old:
+        with open(p, encoding="utf-8") as fh:
+            if told(fh.read()) == told(text):
+                return False
+    os.makedirs(box, exist_ok=True)
+    with open(os.path.join(box, "%s_%s" % (time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()), PAGE)), "w", encoding="utf-8") as fh:
+        fh.write(text)
+    for p in old:
+        if os.path.dirname(p) == box:
+            os.remove(p)
+    return True
+
+
 def pages(lists, all_rows):
-    """outbox/findings/<Mod>.md for each finished build with a proved fault; the page of a mod with none goes away."""
+    """outbox/findings/<Mod>.md for each finished build with a proved fault, and the same page to its run; the page of a mod with none goes
+    away."""
     to = os.path.join(home(), "outbox", "findings")
     os.makedirs(to, exist_ok=True)
     by, out = P.done(all_rows), []
@@ -535,8 +560,10 @@ def pages(lists, all_rows):
         path = os.path.join(to, a["name"] + ".md")
         if found:
             own = lists.inv["runs"][a["name"]]["folders"]
+            text = page(a["name"], "; ".join(B.label(b) for b in own.values()), found)
             with open(path, "w", encoding="utf-8") as fh:
-                fh.write(page(a["name"], "; ".join(B.label(b) for b in own.values()), found))
+                fh.write(text)
+            deliver(lists.inv["runs"][a["name"]]["run"], text)
             out.append(path)
         elif os.path.exists(path):
             os.remove(path)

@@ -45,6 +45,8 @@ run them on small repositories and records. A play itself needs a live headless 
 - **the-next-missing-cell-plays.** Each cell plays until it has one whole play, at most two tries. A play that was given back is no try.
 - **a-fault-is-proved-twice.** A page of findings holds an error only when two plays of the same build show it, or the error comes while the
   list loads. An error that the list shows without the mod is never on it.
+- **a-page-reaches-its-run.** The page of a finished build lies in `outbox/findings/<Mod>.md` and in the inbox of the run that made it. A run has
+  at most one unread page, and the same faults of the same build come once.
 - **a-list-that-starts-no-game-is-a-reading.** A new game that fails is started again, up to eight times, because a fault may
   hang on what the first people drew; the row keeps the exceptions of the failed starts, and each counts as a fault. When all eight fail,
   the row says `NO NEW GAME` with the exception. That is no fault of the machine, and the cell is not played again.

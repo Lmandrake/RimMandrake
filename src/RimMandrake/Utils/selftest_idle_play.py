@@ -447,6 +447,22 @@ def t_a_page_is_in_the_form_of_a_fix_pass(self):
     self.assertIn(c["key"], text)
 
 
+def t_a_page_reaches_its_run(self):
+    r1 = row(cells()[0], [error("boom #1. (x)", count=40)])
+    text = F.page("A", "A 1.0", [("boom #1. (x)", r1["messages"][0], [r1])])
+    with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(B, "HANSOLO", d):
+        box = os.path.join(d, "runs", "A-1", "inbox")
+        self.assertFalse(F.deliver("A-1", text))            # a run whose folder is gone gets none
+        put(d, "runs/A-1/inbox/read/20260101T000000Z_findings_idle_play.md", "Build: older")
+        put(d, "runs/A-1/inbox/20260102T000000Z_findings_idle_play.md", "last week's page")
+        put(d, "runs/A-1/inbox/20260102T000000Z_findings_review_001.md", "a review")
+        self.assertTrue(F.deliver("A-1", text))
+        self.assertFalse(F.deliver("A-1", text.replace("40 times", "41 times")))
+        left = sorted(x for x in os.listdir(box) if x.endswith(".md"))
+        self.assertEqual([x.partition("_")[2] for x in left], ["findings_review_001.md", "findings_idle_play.md"])
+        self.assertFalse(F.deliver("A-1", "Build: older"))     # it was read
+
+
 def t_the_table_reads_a_row_of_any_end(self):
     self.assertEqual(F.flat(row(cells()[0], ended="FAULT: x"))["ended"], "FAULT: x")
     self.assertEqual(set(F.flat(row(cells()[0]))), set(F.COLUMNS))
@@ -479,6 +495,7 @@ def main():
               t_the_game_goes_back_as_it_was,
               t_stop_failure_blocks_mod_changes,
               t_a_page_is_in_the_form_of_a_fix_pass,
+              t_a_page_reaches_its_run,
               t_the_table_reads_a_row_of_any_end,):
         c = unittest.TestCase()
         try:
