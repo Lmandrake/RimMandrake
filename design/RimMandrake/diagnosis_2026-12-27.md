@@ -413,7 +413,40 @@ of today's "dumb things" repair landed inside that day, so tomorrow's figures wi
 **The decision above the table.** Most rows wait on one sentence from you: "the Maturation Pipeline does not come back
 as it was." Until you say it, the correct act under your Dec 19 order is to keep it all, and we pay for it daily.
 
+### What was retired on December 28, 2026, with the cost before and after
+
+Landed as commit cc34d1915da4 on December 28, 8:50 AM PST; the last clones were removed at 10:15 AM. "Before" is the 24 hours to 6:40 PM on
+December 27. "After" is 80 minutes of December 28 (8:56 AM to 10:16 AM PST) multiplied up to a day. That time held about ten
+landings of code, so the two checks of landings read high in it (an ESTIMATE until a whole day has passed).
+All other figures are MEASURED. Retired unit files and saved work stand in `D:\ClaudeWork\rimmandrake\retired_units_20261228\` on each machine.
+
+| Thing | Before | After | What was done | Undo |
+|---|---|---|---|---|
+| All timers on Archmagi together | 54.5 processor-hours a day | 32.6 (ESTIMATE) | the rows below | the rows below |
+| Our timers on Archmagi | 76 timers of all kinds | 53 of all kinds | 24 timers retired | copy the `.timer` and `.service` back to `~/.config/systemd/user`, then `systemctl --user daemon-reload` and `systemctl --user enable --now <name>.timer`; the code comes back with the revert in the next row |
+| Files, Python files and test files on main | 97,560; 7,690; 3,159 | 95,580; 6,864; 2,659 | 493,280 lines deleted and 6,476 added in 2,582 files | `git revert cc34d1915da4`; to read only: `./old-pipeline show PATH` |
+| `rm-maturation-dispatch.timer` | 5.9 h | 0 | retired; the clone level, the ends of stops and the helper budget moved to programs that already run | `git revert cc34d1915da4` |
+| `rm-maturation-page.timer` | 2.3 h | 0 | retired | the same |
+| Quiet scan, outside reviewer, its lander | 0.4 h | 0 | retired | the same |
+| `testq-tick.timer` and its watchers | 9.6 h | 0 | retired; no HanSolo landing and no direct worker used the lane | the same |
+| Workshop timers: list dispatch, list effect, red dispatch, bundle monitor, router page | 1.0 h | 0 | retired | the same |
+| Six process models and their tests | 24 files in `src/RimMandrake/Utils/sim` | 9 files | retired; the account sweep stays | the same |
+| `rm-tip-check.timer` | 10.1 h | 12.4 h (ESTIMATE, high) | kept; commits that change only `infrastructure/state/` start no test (1 s and 24 s in two readings) | none needed |
+| `rm-door-reads-refresh.timer` | 9.0 h on Archmagi, 10.8 h on Guardian | 10.3 h and 30.6 h (ESTIMATE, high) | left alone; the Conductor reads its cost on December 28, 4 PM | none needed |
+| `rm-public-monitors.timer` | 3.2 h | 1.8 h (ESTIMATE) | kept, because the user reads the public pages | none needed |
+| Daily findings judge | tokens, UNMEASURED | 0 | retired | the same as the first retired timer |
+| Weekly crystallize pass | tokens, UNMEASURED | unchanged | kept: the pass of December 28 landed at least nine commits from its own reading | none needed |
+| Weekly follow-through reader | tokens, UNMEASURED | unchanged | kept: one reader a week; who acts on its page is UNMEASURED | none needed |
+| `~/rm/roles` on Archmagi | 53 GB | 26 GB | Designer, DesignerCodex, the Operations-loop-reading tree and a leftover of December 11 removed; Conductor, Operations and artpiped are in use | `python3 src/RimMandrake/rimflow/role_clones.py ensure Designer`; unlanded commits: `git fetch <folder above>/Designer_backup_branches.bundle` |
+| `~/rm/treecheck-kept` on Archmagi | 65 GB | 66 GB | kept: the landing checks used every tree within the last three days | none needed |
+| Mutation-test clones on Guardian (`~/mutation`) | about 11 GB | 6 MB of results | removed; no program runs them | clone again |
+| 152 bridge tools that no run called | reading time | unchanged | left alone, by the brief | none needed |
+| Ledger lines as single commits | about half of all commits | unchanged | left alone: these commits no longer start tests | none needed |
+| Dead stops in `./pipe show` | 18 | 1 temporary stop, 2 standing holds | 17 stops of retired targets lifted | `./pipe off <target> --why "..."` |
+| Tickets about the retired parts | about 67 open | 0 | dropped with the reason | `rimflow` keeps each one's text |
+
 ---
+
 
 ## 8. What still plagues us
 
