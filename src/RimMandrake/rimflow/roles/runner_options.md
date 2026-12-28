@@ -1,6 +1,6 @@
 # Runner selection
 - Claude is the default runner.
-- To run the Designer on Codex, use `role_launch.py run-now --role Designer --runner codex --concept <dir> --by <seat> --why <reason> --apply`. Set `RIMMANDRAKE_ROOT` to this clone and `WORKFLOWS_ROOT` to MandrakeWorkflows. The setup is in MandrakeWorkflows, `tools/RUNNERS.md`.
+- The Designer role is off, on Codex too: `role_schedule.roles_enabled` holds it false, and its pipeline is retired (`CLAUDE.md` §The Maturation Pipeline is retired). For a Codex run through the MandrakeWorkflows runner, set `RIMMANDRAKE_ROOT` to this clone and `WORKFLOWS_ROOT` to MandrakeWorkflows. The setup is in MandrakeWorkflows, `tools/RUNNERS.md`.
 - The model comes from `codex_model` or `CODEX_MODEL`, then from the CLI config.
 - The effort comes from `codex_effort` or `CODEX_EFFORT`. The default is high.
 - `codex_sandbox` / `CODEX_SANDBOX` defaults to workspace-write in code. On Archmagi, every agent gets `CODEX_SANDBOX=danger-full-access` from the environment. This setting widens only the sandbox. It lifts no other check.

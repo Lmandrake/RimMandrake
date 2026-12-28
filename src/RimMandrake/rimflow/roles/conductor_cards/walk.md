@@ -1,12 +1,13 @@
 # Card: a walk with him, a showing or an early look
 
-Read before a walk, staged look or early look.
+Read before a walk, staged look or early look. The Maturation Pipeline is retired: a HanSolo build's walk follows
+`hansolo.md` §Games and walks. Nothing writes that pipeline's page, starts its look (`family:walk_look`) or stages a
+walk by itself.
 Walk rules: `design/RimMandrake/maturation_context.md` §One walk may cover several mods, `CLAUDE.md` §Mod
 development runs on small lists and §There are several live games.
 
 ## Before the walk
-- Show only an item whose latest note says READY TO SHOW. Read its line under "Ready for his review" on the Maturation
-  Pipeline page (`src/RimMandrake/Utils/maturation_nonmod.py`). Load the save the note names. The stations,
+- Show only an item whose latest note says READY TO SHOW. Load the save the note names. The stations,
   captures and blind verdict are in `D:\ClaudeWork\rimmandrake\showings\<ITEM>\`.
 - Read the item's successors and the user's later notes. When one replaces the look, build it first. Never show an
   old build.
@@ -23,9 +24,9 @@ development runs on small lists and §There are several live games.
   the faults, or look again at the same captures: `python3 src/RimMandrake/rimflow/walk_look.py judge <capture folder>`.
   Page: `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`.
 - Offer a mod's walk only when this arrival's look record reads READY on the build of now
-  (`design/concepts/<Mod>/version/walk_brief/walk_look_arrival_<N>.json`; `maturation.py next <Mod>` names it). The
-  tick stages the walk on a free game and a fresh judge looks before the mod reaches `his_walk`, and again at
-  `his_walk` when no READY look stands; NOT READY faults go to the mod's builder. Never offer the walk to move it on.
+  (`design/concepts/<Mod>/version/walk_brief/walk_look_arrival_<N>.json`; `maturation.py next <Mod>` names it). Never
+  offer the walk to move it on.
+  Enforcement: none, no program stages or judges a walk by itself since the retirement.
 
 ## During the walk
 - The user can be your hands: "spawn me one and I'll read it back" saves a quicktest and reload.
@@ -48,8 +49,8 @@ development runs on small lists and §There are several live games.
 - Each unfinished act: `rimflow direct open "<act>"`.
 
 ## A look while he is away
-Save the staged look as a keeper save named in the item's note. Give the game back to the tick at
-once. Never park the game, hold the bridge or stop a visit for the look. When the user sits down, restage it.
+Save the staged look as a keeper save named in the item's note. Release the game at once. Never park the game, hold the bridge or stop a visit for the look. When the user sits down, restage it.
+Enforcement: none, no program sees a look staged for later.
 
 ## The early look
 - When the user is present and the page shows "early look ready", offer a short look at the unfinished build.

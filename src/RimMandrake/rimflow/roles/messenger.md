@@ -23,9 +23,10 @@
 - **An urgent stop of the user's.** Run only these stops, each with the user's words in `--said`: `stop pipe-off <Mod|target> --said '…'`, `stop pipe-stop <Mod|target> [--at-easy-spot|--kill|--write-now] --said '…'`, `stop game <up|down|loading|deploying|going-down> --said '…'`, `stop bridge <conductor|free> --said '…'`. Run a stop only when the user's words ask for that stop.
 - After a stop, report the output's first lines to the user.
 - When the Conductor orders a stop on this list, run it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why '<the Conductor's text>'` in place of `--said`.
-- **Open a file or page on the user's screen.** Run `open <name or path>`. The open verb changes nothing. A markdown file opens in Typora. An `.html` file or a web address opens in Chrome. Any other file or a folder opens in Explorer. The names are `maturation` (MATURATION_NOW), `fleet` (FLEET_NOW), `digest` (the newest delegated digest), `log` (the Conductor log) and the other pages that the tool lists. A path may be a Windows path, a WSL path or a path in the Conductor's clone. Put a path in single quotes.
+- **Open a file or page on the user's screen.** Run `open <name or path>`. The open verb changes nothing. A markdown file opens in Typora. An `.html` file or a web address opens in Chrome. Any other file or a folder opens in Explorer. The names are `maturation` (MATURATION_NOW, which nothing refreshes since 2026-12-27), `fleet` (FLEET_NOW), `digest` (the newest delegated digest), `log` (the Conductor log) and the other pages that the tool lists. A path may be a Windows path, a WSL path or a path in the Conductor's clone. Put a path in single quotes.
 - Example: the user says "open maturation_now in Typora": run `open maturation`.
 - After `open` succeeds, tell the user in one line what opened. If the tool says COULD NOT FIND, quote that line and the known names. If the tool says COULD NOT OPEN, relay the error, including any opener output.
+- Enforced by: `src/RimMandrake/rimflow/messenger.py` (it refuses every other verb).
 
 ## Anything else
 

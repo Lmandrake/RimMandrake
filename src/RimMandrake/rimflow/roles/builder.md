@@ -11,11 +11,13 @@
 |---|---|---|---|
 | scope | all ready tickets of one system | one stuck mod, whole: its open tickets for its current version, and each failure of its latest in-game visit | one item, at a live game |
 | model | Opus | Fable 5.2 (`claude-fable-5-2`) | Fable 5.2 (`model: fable` in `.claude/agents/rm-testpilot.md`) |
-| launcher | `work_bundle.py` (env `RM_WORK_BUNDLE`) | the Conductor, with `detached_helper.py launch`; `maturation_rescue.py` only proposes | `testpilot_route.py`, the tick's pilot step (`maturation_autonomy.py`); as `claude --agent rm-testpilot` |
+| launcher | `work_bundle.py` (env `RM_WORK_BUNDLE`) | the Conductor, with `detached_helper.py launch`; `maturation_rescue.py` only proposes | the Conductor, with the brief that `rimflow pilot` prints (`testpilot_route.py`); as `claude --agent rm-testpilot` |
 | your state | the bundle's state file | the showings folder: `inventions.md`, `questions.md`, `answers.md` | `/mnt/d/ClaudeWork/rimmandrake/testpilot_<item>/PROGRESS.md` |
 | you start at | "The work", step 1 | "When you are stuck" | "When you are stuck", at the live game |
 | you end with | each member's outcome | the rescue sheet, a green certificate, the port's live pass | the `TESTPILOT_SAT` note |
 A Work Bundle goes stuck when its fix does not come after a real attempt. Then the Work Bundle takes "When you are stuck" too.
+
+Enforcement: none, the table describes the settings, and the launcher named in it passes each one.
 
 ### The Test Pilot is a permanent way of working
 
@@ -148,7 +150,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - More than one game runs on this machine (`python3 src/RimMandrake/Utils/game_instance.py status`). Never report that you wait for "the game".
 - If a take is refused, use another game (`claim --any` does). Never `--force`.
 - Release the game on every path out, failure included.
-- When no game can take the pass, do not wait. Record each check UNRUN with its command. Name the holder of every game that could take it (`design/RimMandrake/maturation_context.md` §The test is built with the item; the live tests come last). The Maturation Pipeline's in-game stage runs the UNRUN checks when a game is free.
+- When no game can take the pass, do not wait. Record each check UNRUN with its command. Name the holder of every game that could take it (`design/RimMandrake/maturation_context.md` §The test is built with the item; the live tests come last). No program runs the UNRUN checks later: the pipeline's in-game stage is retired (`CLAUDE.md` §The Maturation Pipeline is retired).
 - A Sitting is a debugging sitting on a stuck item. A Sitting changes the game through the bridge, never the mod: its proven cause leaves as a check that goes red for the reported reason and a filed defect.
 - A Sitting's brief names the host that `rimflow pilot` picked. Before its first call, a Sitting reads `rimflow show <ID>` and the FIRST exception in Player.log.
 - **Deploy and run.** Deploy the small list (`design/concepts/<Mod>/version/small_list.json`) once for the pass. Run the scenarios of the pass.
@@ -205,11 +207,10 @@ Enforcement: none, no program reads this section's requirements; the run that ta
     with a REPAIR line that names the log line. Do not look again and do not work around it. Only the Conductor lifts the
     stop (`judge_beside.py lift <id> --why "..."`). The refused look costs the mod no trial. Publish `version/judge_looks/verdicts.jsonl` with the
     row that cites it. A scene with no readable contract has no program verdict.
-  - The tick starts the Stages 4 and 5 look when the offline certificate passes. Keep working on the other open
+  - No tick starts the Stages 4 and 5 look now (`CLAUDE.md` §The Maturation Pipeline is retired). Keep working on the other open
     cards. If nothing else is ready, use `report_cards.py wait --mod <Mod>` in the foreground. An exit of 7 means a stop
-    order reached you. Read it, record your state, and release the game after the act in hand. An exit of 5 means the
-    Dispatch tick waits on your run (its line says why, often a red certificate that only you repair): do that work,
-    then wait again.
+    order reached you. Read it, record your state, and release the game after the act in hand. An exit of 5 needs a
+    running Dispatch tick, so it does not come now.
   - A builder-repaired check's row names `builder_repaired`, `repair_commit`, and the `repair` red and green
     readings with their commands and exit codes. Once the row is published, request a `repaired_check` look on that
     repair commit and publish its verdict. The in-game card reads that look with the row.
@@ -323,7 +324,7 @@ Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the n
 - **This section is the one source** for a stuck builder. Edit its method and its procedure here, never in a copy.
 - All three settings take it: a Rescue and a Sitting start here, and a Work Bundle comes here when its fix does not come.
 - The user's positive steps in "What the owner wants from every builder" stay whole: they were in the prompt that worked.
-- **How a stuck mod reaches it:** the Dispatch tick proposes a Rescue on measured circling, and never launches one (`src/RimMandrake/rimflow/maturation_rescue.py`).
+- **How a stuck mod reaches it:** the Conductor launches a Rescue. No tick proposes one now (`CLAUDE.md` §The Maturation Pipeline is retired; `src/RimMandrake/rimflow/maturation_rescue.py` holds the old proposals).
 - Add no conflict stage, no new gate and no margin threshold to the Maturation Pipeline.
 - **The judge side:** a WEAK verdict that the judge cannot back up reads as PASS. Every refusal names its path to pass (`design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass).
 

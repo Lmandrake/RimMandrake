@@ -28,11 +28,11 @@ For other kinds of work, read `skills/BY_WORK.md`.
 - **You analyse.** Never gather again what the watch already holds.
 - Every run, read `D:\ClaudeWork\rimmandrake\ops_watch\digest.md` first. The digest is one screen: headline, open alarms, open flags, and per KPI now / mark / Δ24h / Δ7d.
 - Open a series file only to answer a question that the digest raises.
-- **Steve-lane unsticking is yours, and its first move has no AI.** The Steve lane is the test queue (`testq`) on Guardian. The filler feeds jobs to the Steve lane. A filler brake stops the filler after failed jobs.
+- **The Steve lane is retired: its timers stopped on 2026-12-27 (`src/RimMandrake/Utils/removed_readings.py`), so its brake needs no act.** The lines on the brake below tell how it worked. The Steve lane was the test queue (`testq`) on Guardian. The filler fed jobs to the Steve lane. A filler brake stopped the filler after failed jobs.
 - Every filing pass of `ops_watch` runs `src/RimMandrake/Utils/testq/brake_release.py`. If every job of a filler brake has a recorded non-fault cause, `brake_release.py` gives that brake one canary job.
 - The result of `brake_release.py` is in `D:\ClaudeWork\rimmandrake\testq\brake_release.json`. Its state is `none`, `wait`, `released`, `refused` or `escalate`.
 - A deliberate cancel never counts toward the brake. The recorded causes are a cancel, and a window in `testq\lane_windows.jsonl` that a killed job overlaps. A window is a resumed `testq.py pause --hours`, a `testq.py maintenance --since --until` for a maintenance reboot or a known crash, or an ssh outage.
-- Any other cause escalates. `steve.incident_unclaimed_min` alarms past 30 min. That reading, from `ops_watch.py`, is the age of the oldest open steward incident item that no seat holds.
+- Any other cause escalates.
 - **Live promises.** A live promise is the `--live` line of a closed operational item. The line names what must stay alive. `rm-deadman.timer` makes the sweep every 15 min, with no AI. `live_sweep.json` beside the digest holds the last sweep.
 - A dead promise reopens its own item. For a promise with no item, the fixed id is `LIVE_RESTORE_<NAME>`. A repeat outage counts on that item.
 - At two outages, `rimflow show` prints NEEDS FOLD. Then build the fold yourself, in this run: the check, hook, rule or live line that stops a third outage. File it only with the test-2 evidence (`CLAUDE.md` §Touching code has a cost). Raise it ahead of new work (`rimflow raise`). The rule is in skill `using-rimflow`, "Done means running".
@@ -167,7 +167,8 @@ How the caps bind in the code (`role_launch.py`):
 - The ops_memory build stalls from WSL. The cause is the VictoriaMetrics read (`telemetry/store.py _get`: urlopen to 127.0.0.1, then the curl.exe fallback), not the build. Candidate fixes: go straight to curl.exe when the local VM is unreachable, or use a short urlopen connect timeout.
 - **A held red is cured only by the instrument's own reading.** A build-cop group is the red nightly tests of one root cause, and `ops_watch` files the group as one item. `ops_watch.red_groups` reruns only NEW nightly-red groups. `known_reds` counts a deleted test as no red, so a `NIGHTLY_RED_OVERDUE` alarm whose reds were deleted clears by itself. Check `status.json` before you build anything.
 - **When redefining a measured point, grep its key across rules and readers, not just its alarm.** A reader names the unit that it was written against. A point with another unit has changed its meaning.
-- **`flow.untriaged_findings` reads the published fold table** (`findings_fold.no_outcome` on `D:\ClaudeWork\rimmandrake\findings_fold\findings_fold.md`). The reading counts each finding with no outcome in that table, past one judge cycle. The table changes only when `findings_fold.py run` writes it (the last step of `testq-tick`). So a fix to the fold clears the alarm only after the next tick writes the table again. `findings_fold.py run --out <tmp>` shows what the fixed code would write.
+- **`flow.untriaged_findings` reads the published fold table** (`findings_fold.no_outcome` on `D:\ClaudeWork\rimmandrake\findings_fold\findings_fold.md`). The reading counts each finding with no outcome in that table, past one judge cycle. The table changes only when `findings_fold.py run` writes it (until 2026-12-27 the last step of `testq-tick`, which is stopped; no timer runs it now). So a fix to the fold clears the alarm only after a run of it writes the table again. `findings_fold.py run --out <tmp>` shows what the fixed code would write.
+- Enforced by: `src/RimMandrake/Utils/findings_fold.py` (the fold table). Enforcement of the other steps: none, no program reads them.
 - **Hole-check a series before claiming 'stayed under X for N hours'.** `series_held.py` checks holes. It exits 2 (UNMEASURED) on a gap over `--max-gap-min`. Read the holes, not only the max.
 - **Before building on an OPS/NIGHTLY alarm item, check `git log` for siblings with the same stem.** If the fix is on main already, the item needs only proof.
 
@@ -212,7 +213,8 @@ How the caps bind in the code (`role_launch.py`):
 - Count the quota plan a success only when no account ran dry early and no account's quota was left unused at its reset.
 - The forecast flags a projected surplus as loudly as a projected shortfall. It proposes to pull work forward.
 - Prepare for a surplus before it comes. Keep quality work queued ahead of a surplus, so that no low-value work is ever needed to use quota.
-- The backup plan for a surplus is the clean/dirty code review. It counts as value. That review is the standing scan of quiet files: `src/RimMandrake/rimflow/quiet_scan.py`, on `rm-quiet-scan.timer`. It is not a sweep that writes promise pages for untouched code.
+- The backup plan for a surplus is the clean/dirty code review. It counts as value. That review is the standing scan of quiet files: `src/RimMandrake/rimflow/quiet_scan.py`. The user turned that scan off on 2026-12-17 until he says on (`./pipe show`, `family:quiet_scan`). It is not a sweep that writes promise pages for untouched code.
+- Enforcement: none, no program reads this section.
 
 ## Start from what the seats already learned
 

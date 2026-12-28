@@ -51,7 +51,8 @@
 - The restart request binds the time of the user's goodbye, a transcript byte cursor and the path of the transcript. The Dispatcher reads everything after the cursor in full and ignores timestamps. The Dispatcher reads again right before the kill.
 - A fresh window runs `seat_restart.py wake --seat CONDUCTOR --gen <restart id>` first. A window opened without a token runs the same command with no `--gen`.
 - The wake command lists, whole, everything that the user sent the old window after the goodbye. It lists that text again until a window has answered.
-- When the request prints REFUSED, read the blocker and the smallest fix that the refusal names. The request names these causes: a shard that it could not publish, or a shard that git cannot read, with no helper alive; or a new message from the user after the goodbye. For a new message, answer that message. For what to do next, read the restart card, §His goodbye.
+- When the request prints REFUSED, read the blocker and the smallest fix that the refusal names. The request names these causes: a shard that it could not publish, or a shard that git cannot read, with no helper alive; or a new message from the user after the goodbye. For a new message, answer that message. For what to do next, read `src/RimMandrake/rimflow/roles/conductor_cards/restart.md` §His goodbye.
+- Enforced by: `src/RimMandrake/rimflow/seat_restart.py` (the request and the wake). Enforcement of the other steps: none, no program reads them.
 
 ## Held or refused: the shard publishes itself, and the hold is seen
 

@@ -1,6 +1,6 @@
 # HanSolo operations (the Conductor's manual)
 
-Read at every wake. HanSolo builds the mods; the Maturation Pipeline is stopped (`./pipe show`). Add what a sitting
+Read at every wake. HanSolo builds the mods; the Maturation Pipeline is retired (`CLAUDE.md`). Add what a sitting
 teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer here (limit: 5000 characters,
 `src/RimMandrake/rimflow/selftest_conductor_cards.py`).
 
@@ -62,7 +62,7 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
   Enforcement: none, the message is the Conductor's own text.
 - Tools feed and water walk and test crews (`provision.py`); a hunger test opts out. Enforced by:
   `src/RimMandrake/Utils/selftest_provision.py`.
-- The user walks on ArchBig (C:) and ArchSmall (D:) only; walks come over from Steve1-3 by `walk_port.py`.
+- The user walks on ArchBig (C:) and ArchSmall (D:) only; walks come over from Steve1-4 by `walk_port.py`.
 - A review holds its game for hours. Free it by the run's inbox or `stop_run.sh`; never take a live lock.
 - Before he sits down: order walks for the fewest mod-list changes; the first is loaded and in front.
 - His feedback on a game goes to the builder's inbox, word for word, with his screenshot.

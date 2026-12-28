@@ -26,13 +26,15 @@ Each talk ends in one or more of these. Write each where it lives:
 - an idea nobody has designed: one file in `design/pre_design_concepts/` (`design/pre_design_concepts/README.md`);
 - a ruling: the ledger, and the files it changes;
 - a change to a mod that exists: its next-version list, or its current version if the change is Convergent;
-- commissioned work: a new mod at intake, or a next-version scope. The Designer then does the formal pass
-  (`src/RimMandrake/rimflow/roles/designer.md`). A brainstorm or a small decision needs no Designer pass.
+- commissioned work: a new mod at intake, or a next-version scope. No Designer role runs now: the
+  mod's concept goes to a HanSolo run (`hansolo.md` §The cycle).
+  Enforcement: none, the talk's result is a design decision.
 - code: you write the design; an Opus or Sonnet worker writes, tests and lands the code (`brief.md`). A Fable worker
   only for design or a very hard problem (`infrastructure/agents/Agent_Policy.md`).
 
 ## The scope of a next Design Version
-The Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Bring the options to
+The proposal is `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`; no Designer role runs to
+write it. Bring the options to
 the user as design questions, with their gains and costs. The user picks the next version's scope; this is not an
 automated decision. Record the user's answer in `scope_answer` in VERSION.json.
 Enforcement: none, the scope pick is a design decision in the conversation.

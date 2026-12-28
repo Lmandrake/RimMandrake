@@ -1,6 +1,6 @@
 # Card: commanding the pipeline
 
-Read this card before you use `./pipe`, lift a hold, open a fast add, set goals, decide a cut or act on the pipeline
+Read this card before you use `./pipe`, lift a hold, set goals, decide a cut or act on the pipeline
 by hand, and when a gate refuses your act. The rules: `design/RimMandrake/maturation_context.md` §No mod runs
 forward on a broken pipeline, `CLAUDE.md` §There are several live games and
 `design/RimMandrake/standing_rulings.md` §One control store and `pipe`.
@@ -16,14 +16,14 @@ One store holds the controls. Each launch reads it when it starts, so an act bin
 - `./pipe bundle <ID> <ID>... --why "..."`: two or more hand tickets of one home go as one work bundle.
 - The code review pause: `python3 src/RimMandrake/rimflow/list_dispatch.py pause off|on --why "..."` (land it with
   `./publish`).
-- A fast add: `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<his words>" --design-file <F>`.
+- The Maturation Pipeline is retired (`CLAUDE.md` §The Maturation Pipeline is retired): open no fast add and start no
+  mod in it. Enforced by: `src/RimMandrake/rimflow/control.py`
 - A required fix of a real failure in a mod that is off or not advancing is yours to land. Never card the user for it.
   Launch it with `--ordered-fix "<why>"` (by hand: `./tweak --ordered`, `fresh_reader.py read --ordered`). The stop
   stays.
 - Your lift of a hold: `python3 src/RimMandrake/rimflow/mod_owner_hold.py lift <Mod> --per-ruling
   RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE --why "..."`. This window only. A lifted mod still waits for
   its readiness list to read READY.
-- What starts next: `python3 src/RimMandrake/rimflow/maturation_dispatch.py next --within 30m`.
 
 ## A ban he states
 When the user states a ban or a limitation, record it as a Temporary Stop in the same turn: `./pipe off <target...>

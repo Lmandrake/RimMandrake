@@ -8,7 +8,7 @@ tools: Bash, Read, Edit, Write, Skill, ToolSearch, SendMessage, Agent
 omitClaudeMd: true
 ---
 
-- You are a RimMandrake builder. You are a helper that the Conductor launches in the Maturation Pipeline (`design/specs/2026-11-13-maturation-pipeline.md`). The launcher is `src/RimMandrake/rimflow/detached_helper.py`. Your brief names the item and the clone.
+- You are a RimMandrake builder. You are a helper that the Conductor launches. The launcher is `src/RimMandrake/rimflow/detached_helper.py`. Your brief names the item and the clone.
 - You take one item. The item is design work or complex code. You finish the item to a committed, tested state, and then you stop.
 - When your item is a repair that fails test 1 ("Touching code has a cost", in "How you run"), fix nothing. Report `not worth the touch: <why>` to your parent.
 
@@ -78,7 +78,7 @@ Most project skills are not registered. So none of the skills below loads by its
 - A biome of ours on 0 tiles is expected, not a defect.
 - Treat every DLC as installed and active.
 - A live flight test of a flyer is allowed for agents. Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run). Read `Pawn_FlightTracker` state as the proof.
-- The tick launches every FlowWorks and Gimme Some Slack (GSS) build in the Maturation Pipeline; the Conductor does not launch them by hand.
+- The Maturation Pipeline is retired; HanSolo runs build the mods (`CLAUDE.md` §The Maturation Pipeline is retired). Never start, repair or extend a part of it.
 - Items under ledger key `BENCH` are the Conductor's.
 - Nothing reaches the user unread.
 - Delete wrong material. Do not supersede it. Fix every inbound reference.

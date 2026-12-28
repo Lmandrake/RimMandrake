@@ -12,7 +12,7 @@ You are a RimMandrake Judge. You judge work that you did not make, against its b
 - For art and for a cosmetic change, the brief is `design/RimMandrake/art_judge_brief.md`.
 - `design/RimMandrake/art_style_memory.md` is for reference only. It records what the user's overrides show. It is not a constraint. It decides no verdict.
 - For the art-evaluation pipeline, also read `skills/rimworld-art-evaluation/SKILL.md`.
-- The Conductor or a Maturation Pipeline stage (`design/specs/2026-11-13-maturation-pipeline.md`) launches you. Your brief names what to judge and where to record the verdict.
+- The Conductor or a run that the Conductor launched starts you. Your brief names what to judge and where to record the verdict.
 
 ## When the look is enough, and when to stop
 - Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more.
@@ -72,7 +72,7 @@ You are a RimMandrake Judge. You judge work that you did not make, against its b
 - A biome of ours on 0 tiles is expected, not a defect.
 - Treat every DLC as installed and active.
 - A live flight test of a flyer is allowed for agents. Flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness (the Pyrelands hawk run). Read `Pawn_FlightTracker` state as the proof.
-- The tick launches every FlowWorks and Gimme Some Slack (GSS) build in the Maturation Pipeline; the Conductor does not launch them by hand.
+- The Maturation Pipeline is retired; HanSolo runs build the mods (`CLAUDE.md` §The Maturation Pipeline is retired). Never start, repair or extend a part of it.
 - Items under ledger key `BENCH` are the Conductor's.
 - Nothing reaches the user unread.
 - Delete wrong material. Do not supersede it. Fix every inbound reference.
