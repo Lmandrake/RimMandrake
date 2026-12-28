@@ -1,47 +1,69 @@
 # His own words: The Cauldron
 
-36 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+38 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 46: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
-- line 56: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
-- line 66: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
-- line 76: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
-- line 86: 2026-12-22: Cauldron: recolour the plants, keep the trees
-- line 96: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
-- line 108: 2026-12-22: Cauldron: no flowers that show a vent's mood
-- line 118: 2026-12-22: Cauldron: the water filter factory goes
-- line 128: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
-- line 140: 2026-12-06: both repaired Cauldron soils are approved
-- line 146: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
-- line 156: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
-- line 164: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
-- line 172: 2026-10-25: Only our own biome names everywhere, always
-- line 180: 2026-10-20: the Cauldron gets its own dark soil art
-- line 186: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
-- line 194: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
-- line 200: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
-- line 206: 2026-10-15: vent gas is a new gas type that burns
-- line 212: 2026-10-15: everything except the Seismometer, he dislikes that idea
-- line 220: 2026-10-15: the Cauldron falters about an hour before it blooms
-- line 228: 2026-10-15: drifting gas clouds plus the gas system of the base game
-- line 236: 2026-10-09: acid air wears ships, people and raiders; right materials protect
-- line 244: 2026-09-29: more colour in the palette and more plants
-- line 252: 2026-09-28: rename all to the Cauldron, down to the defs
-- line 260: 2026-09-28: Too many exploding giant beasts
-- line 268: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
-- line 274: 2026-09-26: the suush floats, feeds on the air and detonates when shot
-- line 282: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
-- line 290: 2026-09-07: the poison forest vents by chemistry, not by heat
-- line 298: date not recorded: trees infused with metal are slow to harvest
-- line 304: date not recorded: Oomo dislikes the Cauldron but will go
-- line 312: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
-- line 322: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
-- line 330: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
-- line 338: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
+- line 48: 2026-12-28: heavy metals belong to the Wastes: see his answer on radiation
+- line 58: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+- line 68: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
+- line 78: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+- line 88: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+- line 98: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
+- line 108: 2026-12-22: Cauldron: recolour the plants, keep the trees
+- line 118: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+- line 130: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 140: 2026-12-22: Cauldron: the water filter factory goes
+- line 150: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 162: 2026-12-06: both repaired Cauldron soils are approved
+- line 168: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
+- line 178: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
+- line 186: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
+- line 194: 2026-10-25: Only our own biome names everywhere, always
+- line 202: 2026-10-20: the Cauldron gets its own dark soil art
+- line 208: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
+- line 216: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 222: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
+- line 228: 2026-10-15: vent gas is a new gas type that burns
+- line 234: 2026-10-15: everything except the Seismometer, he dislikes that idea
+- line 242: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 250: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 258: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 266: 2026-09-29: more colour in the palette and more plants
+- line 274: 2026-09-28: rename all to the Cauldron, down to the defs
+- line 282: 2026-09-28: Too many exploding giant beasts
+- line 290: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
+- line 296: 2026-09-26: the suush floats, feeds on the air and detonates when shot
+- line 304: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+- line 312: 2026-09-07: the poison forest vents by chemistry, not by heat
+- line 320: date not recorded: trees infused with metal are slow to harvest
+- line 326: date not recorded: Oomo dislikes the Cauldron but will go
+- line 334: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
+- line 344: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
+- line 352: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
+- line 360: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
+
+### 2026-12-28: heavy metals belong to the Wastes: see his answer on radiation
+
+Asked: HEAVY METALS. You ruled that heavy-metal poisoning never fades and needs advanced medicine to purge. That rule was written for the Cauldron, the dark acid forest where trees sweat metal. You now say heavy metals are not its focus. Who should own that poisoning?
+
+The options that he saw: (1) The Wastes own it; (2) Both, in different ways; (3) The Cauldron keeps it
+
+> see previous statement
+
+a card answer, 2026-12-28, 1:45 PM PST, `toolu_017bAB6Nwo5jhyGibKJXLaA1#2`
+
+### 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+
+Asked: RADIATION. Two places on the planet carry the old war's radiation in your notes: the Warscar, the ruined battlefield round the Rust Cathedral, and the Wastes, the salt lands where rivers go to die. Two places with the same poison feel alike. Which place should own weapons fallout?
+
+The options that he saw: (1) Warscar, a trace in the Wastes [Why: the weapons were fired there. You get: the Warscar is the radioactive place, and in the Wastes only dumped casks and a few buried war sites are hot. You pay: some radiation already built in the Wastes gets turned down. My pick: each place gets its own fear.]; (2) Only the Warscar [Why: the cleanest line. You get: no radiation at all in the Wastes. You pay: the leaking waste casks and the dead sarlacc full of toxic waste lose their radioactive side, which you asked for.]; (3) Both equally [Why: keeps your words of September, radiation and pollution together. You get: nothing to rebuild. You pay: the two places stay hard to tell apart, which is today's problem.]
+
+> I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic "Rimworld pollution mechanics." toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.
+
+a card answer, 2026-12-28, 1:45 PM PST, `toolu_017bAB6Nwo5jhyGibKJXLaA1#1`; also in `biome_wastes.md`, `biome_warscar.md`, `biome_rust_cathedral.md`
 
 ### 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
 

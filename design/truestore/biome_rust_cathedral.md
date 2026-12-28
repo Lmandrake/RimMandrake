@@ -5,6 +5,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper." [DESIGN:41-42]
+- **What comes out of it:** "the effluent of a functional megastructure nanotech machine, very different and much less toxic" than the Wastes, the Warscar or the Cauldron. It is strange before it is poisonous. [RULINGS:158]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]
 - It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]
 - It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]
@@ -91,6 +93,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| RULINGS | `design/RimMandrake/biome_rulings.md` |
 | LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | VOICE | `/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md` |
 | DESIGN | `design/concepts/RustCathedral/design.md` |

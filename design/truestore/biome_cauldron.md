@@ -5,6 +5,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and life twists under the load… including you." [DESIGN:37-38]
+- **What it is:** "a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below": "a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more". [RULINGS:158]
+- **What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. [RULINGS:158] [RULINGS:169]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - No plant here is green; four of them still flare green in dewfall. The trees keep their own dark and brown trunks and the gold tree (his card of 2026-12-22). [HISWORDS:3467]
 - Dry thunderstorms are welcome: "There is a roiling perpetual storm cloud in the sky there." (2026-10-18) [HISWORDS:1939]
 - Its pools are poison in the terminator band; older pages call it the poison forest. [RULES:33]
@@ -49,6 +52,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| RULINGS | `design/RimMandrake/biome_rulings.md` |
 | DESIGN | `design/concepts/Cauldron/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |

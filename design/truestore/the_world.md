@@ -13,6 +13,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## Heat, cold and the sun
 
+- **The Anvil**, the flat plateau under the point where the sun stands overhead, was the place of a nuclear detonation (his words of 2026-12-28). [RULINGS:158]
 - The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
 - Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]
 - A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof is a lid raised on 3 m walls: a low sun shines in under its open side, its shade falls on the ground beside it, and a wall on the sun side gives the shade back; the heat follows the shade (his cards of 2026-12-27). A parasol shades its carrier at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [LIGHT:11-14] [LIGHT:22] [BIOMES:147]
@@ -32,11 +33,13 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - What the wind builds slowly follows the average: the walk of the dunes, long tails of sand, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire, smoke, scent. [DEFINITION:145-147]
 - So shadows point up the average wind, away from the sun. [DEFINITION:143]
 - At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]
+- The Stormwall is "ever-present" and "hovers between the two atmospheric regimes in dry violent vortical battle with itself". The biomes of the terminator have terrifying storms of their own, different from those of the day side (his words of 2026-12-28; the storms are being designed). [STORMWALL:3]
 - The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). [HISWORDS:3041]
 - PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:283-285]
 
 ## Water
 
+- **The planet's weather story:** "the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid". The old megabuilders "had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself". [RULINGS:159]
 - Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
 - It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
@@ -98,6 +101,8 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 | key | file |
 |---|---|
+| RULINGS | `design/RimMandrake/biome_rulings.md` |
+| STORMWALL | `/home/mandrake/hansolo/concepts/Stormwall/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | WORLD | `design/Jawa/reconciled_lore/02_world.md` |
 | DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |

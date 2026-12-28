@@ -1,41 +1,74 @@
 # His own words: The Wastes
 
-30 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+33 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 40: 2026-12-23: Wastes: the cinderwire storm may come anywhere
-- line 50: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
-- line 60: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
-- line 68: 2026-12-22: Wastes: no glow halo that comes with counter clicks
-- line 78: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
-- line 84: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
-- line 92: 2026-11-10: a waste contract's liability ends at its stated term
-- line 98: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
-- line 104: 2026-11-10: the look of the land roughly tells safer ground from worse
-- line 112: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
-- line 118: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 124: 2026-10-16: three more realistic versions, twice as large
-- line 132: 2026-10-16: very realistic, in vivid odd glowing colors
-- line 140: 2026-10-12: four working names of the Wastes stay
-- line 148: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
-- line 156: 2026-10-10: the name Isi Isi
-- line 164: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 172: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
-- line 178: 2026-10-09: the kroffa was never a Star Wars creature
-- line 186: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 194: 2026-09-30: four ideas for the Wastes are refused
-- line 202: 2026-09-30: the Middenshell can make something 20 wide
-- line 210: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
-- line 218: 2026-09-29: the Gripper steals and always carries something
-- line 224: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
-- line 232: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
-- line 238: 2026-09-28: ugly warty animals tough enough to live on waste
-- line 244: 2026-09-28: the warcasket is a primitive tank around a person
-- line 252: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
-- line 260: date not recorded: a creature with a shell of waste, twenty cells wide
+- line 43: 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
+- line 53: 2026-12-28: the Wastes are made by drying; the dark ones become icier; the water moves back to the night side
+- line 63: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+- line 73: 2026-12-23: Wastes: the cinderwire storm may come anywhere
+- line 83: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
+- line 93: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
+- line 101: 2026-12-22: Wastes: no glow halo that comes with counter clicks
+- line 111: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
+- line 117: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
+- line 125: 2026-11-10: a waste contract's liability ends at its stated term
+- line 131: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
+- line 137: 2026-11-10: the look of the land roughly tells safer ground from worse
+- line 145: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
+- line 151: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 157: 2026-10-16: three more realistic versions, twice as large
+- line 165: 2026-10-16: very realistic, in vivid odd glowing colors
+- line 173: 2026-10-12: four working names of the Wastes stay
+- line 181: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 189: 2026-10-10: the name Isi Isi
+- line 197: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 205: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
+- line 211: 2026-10-09: the kroffa was never a Star Wars creature
+- line 219: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 227: 2026-09-30: four ideas for the Wastes are refused
+- line 235: 2026-09-30: the Middenshell can make something 20 wide
+- line 243: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
+- line 251: 2026-09-29: the Gripper steals and always carries something
+- line 257: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+- line 265: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
+- line 271: 2026-09-28: ugly warty animals tough enough to live on waste
+- line 277: 2026-09-28: the warcasket is a primitive tank around a person
+- line 285: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+- line 293: date not recorded: a creature with a shell of waste, twenty cells wide
+
+### 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
+
+Asked: THE WASTES' GREAT STORM. The storm map gives the Wastes a radioactive dust wall. If radiation belongs to the Warscar, that storm needs a new home or a new load. A dust wall is a towering front of blowing powder that blinds and buries. What should the dust walls carry?
+
+The options that he saw: (1) Toxic salt here, fallout there; (2) Keep it radioactive in the Wastes; (3) Salt here, none in the Warscar
+
+> The Wastes now hold the radiation again, thus dust storms become terrifying radioactive dust storms. And those, in the ultra-dry winds through friction and natural radiation, become charged and produce devastating lightning. Truly terrifying and alien. The lightning should be eerie blue-white, like Cherenkov radiation, and seem to "linger" in their flash on the screen too long like they're after-images fading from your own vision. Those not getting inside suffer radiation burns. Rad-storms!
+
+a card answer, 2026-12-28, 1:45 PM PST, `toolu_017bAB6Nwo5jhyGibKJXLaA1#4`
+
+### 2026-12-28: the Wastes are made by drying; the dark ones become icier; the water moves back to the night side
+
+Asked: WHERE THE WASTES LIE. Today 557 map tiles of the Wastes are sunlit and 1,296 are dark. An agent added 745 of the dark ones on September 9 without asking you, only because they were too cold for desert. The planet gets its final paint at the end, so changing this is cheap now. Where should the Wastes be?
+
+The options that he saw: (1) Sunlit and at the sunset edge; (2) Only in the sunlight; (3) Undo September 9 only
+
+> The Wastes are created by a Drying Process. That's the whole story. On the dayside this is easy: where water flows and doesn't leave, not even into the ground, it evaporates and is pulled by the stripping wind toward the subsolar point. On the night side, it would only be the wastes if there were a similar drying process. There would be little to no ice and dessicated rock, but at a much cooler temperature. It could be an ecosystem where the ice had sublimated away to rock, but we're not really looking to make a whole new ecosystem right now. We should probably replace the night side ones with cooler icier climes. The planetary weather story by the way is that the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid... the old megabuilders had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself.
+
+a card answer, 2026-12-28, 1:45 PM PST, `toolu_017bAB6Nwo5jhyGibKJXLaA1#3`; also in `the_world.md`
+
+### 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+
+Asked: RADIATION. Two places on the planet carry the old war's radiation in your notes: the Warscar, the ruined battlefield round the Rust Cathedral, and the Wastes, the salt lands where rivers go to die. Two places with the same poison feel alike. Which place should own weapons fallout?
+
+The options that he saw: (1) Warscar, a trace in the Wastes [Why: the weapons were fired there. You get: the Warscar is the radioactive place, and in the Wastes only dumped casks and a few buried war sites are hot. You pay: some radiation already built in the Wastes gets turned down. My pick: each place gets its own fear.]; (2) Only the Warscar [Why: the cleanest line. You get: no radiation at all in the Wastes. You pay: the leaking waste casks and the dead sarlacc full of toxic waste lose their radioactive side, which you asked for.]; (3) Both equally [Why: keeps your words of September, radiation and pollution together. You get: nothing to rebuild. You pay: the two places stay hard to tell apart, which is today's problem.]
+
+> I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic "Rimworld pollution mechanics." toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.
+
+a card answer, 2026-12-28, 1:45 PM PST, `toolu_017bAB6Nwo5jhyGibKJXLaA1#1`; also in `biome_warscar.md`, `biome_rust_cathedral.md`, `biome_cauldron.md`
 
 ### 2026-12-23: Wastes: the cinderwire storm may come anywhere
 

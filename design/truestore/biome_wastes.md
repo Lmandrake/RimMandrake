@@ -5,14 +5,19 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Where rivers come to die and nothing ever leaves: salt, ash and fallout pile up forever. The land is the monster, and the creatures are its victims." [DESIGN:38-39]
+- **What makes the Wastes: drying, and nothing else.** "The Wastes are created by a Drying Process. That's the whole story." Water flows in, never leaves, not even into the ground, evaporates, and "is pulled by the stripping wind toward the subsolar point". A place with no drying process is not the Wastes. [RULINGS:159]
+- **What its poison is:** "salts both mundane, exotic, heavy, and radioactive". "Natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem" here, "through dust, rare rain". The heavy metals and the radiation of the planet belong to the Wastes. [RULINGS:158]
+- **Where it does not lie:** the dark side. Its dark tiles are to become "cooler icier climes" at the last paint of the world, and no new ecosystem is made for them. The map of today still shows them. [RULINGS:159]
+- **Its great storm is the rad-storm:** a terrifying radioactive dust storm. In the ultra-dry wind, friction and natural radiation charge the dust, and it gives devastating lightning, "eerie blue-white, like Cherenkov radiation", which seems to "linger" too long, like an after-image that fades from your own eyes. Whoever does not get inside suffers radiation burns. The radioactive dust storm and the electric storm (the cinderwire) are this one storm. [RULINGS:160] [RULINGS:172]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1073]
 - Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2491]
 - Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]
 - The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:1799]
 - The kroffa and the frethik are our own animals and not Star Wars ones: "Never was." (2026-10-09) [HISWORDS:1590]
-- The poison of the land is radiation and pollution together, and it rides mostly on the pollution of the Biotech expansion. [WORDS:8] [HISWORDS:1325]
+- The poison of the land rides mostly on the pollution of the Biotech expansion: "radiation AND pollution". [WORDS:8] [HISWORDS:1325]
 - The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2493]
-- No rain and no snow fall here. [WORDS:10]
+- No snow falls here, and rain only as "rare rain": one of the ways by which the poisons came. OPEN: whether a player ever sees rain here. [RULINGS:158]
 - The wind of the Wastes is the wind of the planet: it blows toward the point under the sun on average, with gusts, and storms that turn it for a time. `the_world.md`, "The wind", has the rule. [OWNER:13391]
 - The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]
 - The gripper is a beast that steals: it is always carrying something. [WORDS:25]
@@ -24,7 +29,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]
 - A giant passes through, as one should in every biome: "It's Star Wars." [WORDS:12]
 - Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]
-- PROPOSED (the design of 2026-11-18): the Wastes is where the planet drains to and nothing drains from: basins where dying rivers dry to salt and brine, the dark shoulder where soot falls and is never washed away, and the poisons of the old war. It is one biome in three forms by where it lies: warm salt-white basins, the margin, and the cold dark scour. The land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]
+- PROPOSED (the design of 2026-11-18): basins where dying rivers dry to salt and brine; the land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]
 
 ## What a crew takes away
 
@@ -40,7 +45,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - An ash storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]
-- The cinderwire storm may come by itself anywhere in the Wastes. [WASTESANSWERS:4]
+- The cinderwire, now the lightning of the rad-storm, may come by itself anywhere in the Wastes. [WASTESANSWERS:4]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
 
@@ -52,6 +57,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| RULINGS | `design/RimMandrake/biome_rulings.md` |
 | DESIGN | `design/concepts/Wastes/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |

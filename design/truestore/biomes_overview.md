@@ -31,6 +31,15 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
 - A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]
 
+## The four poisoned places, and what divides them
+
+His ruling of 2026-12-28. No place borrows the mark of another.
+
+- **The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:158-160]
+- **The Warscar: an army that died violently.** The classic pollution of the game: toxins, poisonous byproducts, deliberate poison and spent fuel, with a touch of bioweapons mostly neutered by the poisons. [RULINGS:158]
+- **The Rust Cathedral: the effluent of a working megastructure of nanotech.** Very different, and much less toxic. [RULINGS:158]
+- **The Cauldron: a natural boiling pot.** Lighter and traditional metals, acid and exotic organic molecules, driven by steep heat gradients, lightning and gas from unknown processes deep below. [RULINGS:158]
+
 ## The seas
 
 - A crew is either on a sea's floor or on its beach. There is no place "on the surface" of a sea. [SEAS:13]
@@ -56,6 +65,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| RULINGS | `design/RimMandrake/biome_rulings.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |

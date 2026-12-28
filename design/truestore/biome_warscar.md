@@ -5,12 +5,15 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Poisoned forever, mad beasts, silent guns. Everyone calls it cursed, and everyone who scavenges here learns why." [DESIGN:49-50]
+- **What its poison is:** the classic pollution of the game: "toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons". [RULINGS:158]
+- **What its poison is not:** radiation and heavy metals are the mark of the Wastes and not of the Warscar. [RULINGS:158] [RULINGS:167]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
 - Warscar is the last stand that defended the Rust Cathedral. What remains there still serves the Cathedral's mind and its Rakatan masters. [HISTORY:205-206]
 - The mechanoids are "the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech", so they are distinct from the droids of today (2026-12-23). [HISWORDS:3605]
 - When the ship lands, the old guns in sight turn to it once, and then go back to the old front, "because they would recognize" the Utinni as "one of us" (2026-12-22). [HISWORDS:3511]
 - It is a biome of many tiles on the world map, not one place. Whatever is made for it must hold on every tile. [SAID:1659]
 - The enemy here is known: the Assailants, a bioweapon that attacked the planet from the night side to the day side, took over all flesh, and made battle flesh as powerful as the mechanoids of the Rakatan defenders. It took their embankments and everything else. [SAID:1659]
-- The reason to come is the story of radiation that seeps in, and of fabulous technology too. [WORDS:9-10]
+- The reason to come is the story of the war and "fabulous technology". [WORDS:9-10]
 - The colour of its pools is not life: it is reaction and acid. [WORDS:11]
 - The signature is the mark: the curse that everyone who scavenges here learns. It builds with the time spent here. [DESIGN:523-524]
 - What the curse is: "a real cost tempting the crew back, unsettling discoveries, and the battlefield defeating confidence" (2026-11-10). [HISWORDS:2488]
@@ -96,6 +99,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
+| RULINGS | `design/RimMandrake/biome_rulings.md` |
 | DESIGN | `design/concepts/Warscar/design.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
