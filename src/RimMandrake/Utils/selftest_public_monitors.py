@@ -299,9 +299,11 @@ def test_solo_reads_a_finished_run_once(tmp):
     h.mkdir()
     state.mkdir()
     (h / "now.py").write_text(
-        "import json,os,sys\n"
+        "import json,os,sys,time\n"
         "def run_tools(r): return 'tools'\n"
-        "def gather_games(r,unm): return {'locks':{'archbig':{'code':75,'line':open('lock.txt').read()}}}\n"
+        "def gather_games(r,unm):\n"
+        "  time.time=lambda: float(os.environ['SELFTEST_SOLO_LOCK_TIME'])\n"
+        "  return {'locks':{'archbig':{'code':75,'line':open('lock.txt').read()}}}\n"
         "if __name__=='__main__':\n"
         "  name=os.path.basename(sys.argv[-1])\n"
         "  open('reads.txt','a').write(name+('' if os.environ.get('HANSOLO_NOW_NO_PID') else '+askedWindows')+'\\n')\n"
@@ -323,7 +325,8 @@ def test_solo_reads_a_finished_run_once(tmp):
         return sorted(got)
 
     def solo(now):
-        return PM.gather_solo(now, str(state))["rows"]
+        with patch.dict(os.environ, {"SELFTEST_SOLO_LOCK_TIME": str(now)}):
+            return PM.gather_solo(now, str(state))["rows"]
     try:
         add("Live", at=9, state="running", pid=child.pid)
         add("Done1", at=2, state="stopped", pid=99999999)
@@ -331,17 +334,23 @@ def test_solo_reads_a_finished_run_once(tmp):
         add("WalkOwed", at=3, state="stopped", pid=99999999)
         with patch.dict(os.environ, {"HANSOLO_HOME": str(tmp), "RM_PUBLIC_MONITORS_SOLO_REMOTES": ""}):
             add("WalkGame", at=4, state="stopped", pid=99999999)
-            solo(1797619990.0)
+            before = 1797619990.0 - 3600
+            solo(before)
             reads()
             (tmp / "lock.txt").write_text("HELD by A since 18:14 PST (6 min)")
-            rows = solo(1797619991.0)
+            rows = solo(before + 1)
             got = reads()
             check("WalkGame" not in got and "WalkOwed" in got and [r["walk"] for r in rows if r["run"] == "WalkGame"] == ["needed"],
                   "a run that owes a walk is kept while its game's lock stands; one with no lock reading is read: %r" % got)
             (tmp / "lock.txt").write_text("HELD by B since 19:02 PST (0 min)")
-            solo(1797619992.0)
+            solo(before + 2)
             got = reads()
             check("WalkGame" in got and "Done1" not in got, "its game's lock changed hands, so it is read again: %r" % got)
+            solo(before + 3600)
+            got = reads()
+            check("WalkGame" in got and "Done1" not in got,
+                  "a new hour refreshes an owed walk with an unchanged lock, while an ordinary finished run stays cached: %r"
+                  % got)
             shutil.rmtree(tmp / "runs" / "WalkGame")
             (state / "solo_cache.json").unlink()
             first = solo(1797620000.0)
