@@ -38,6 +38,7 @@ imports it.
 | `hansolo-full-clone`: a full checkout of the HanSolo repo is about 11 GB (10.6 GB tracked under `runs/`) | 7 clones on 2026-12-22, root under its alarm line | hook |
 | `pool-hand-clone`: a `git clone` straight into a clone pool root skips the pool's cap (only `scratch_clone.py` makes a pool clone) | 4 HanSolo clones on 2026-12-24: 16 of 16 places full, 3 launches refused, pool read 17 | hook |
 | `find-disk-root`: `find /` with no `-xdev` and no `-maxdepth` of 3 or less, here or as the command of an `ssh`, walks every drive and starves the machine | 5 searches of 11 to 73 min on stevedesktop, 2026-12-23, load 44 to 90; 2 of 113 min there, 2026-12-24, one `-maxdepth 9` over ssh | hook |
+| `store-grep`: a recursive search of a whole transcript store (or the whole home) by a many-threaded search (the Claude shell's own `grep`, `ugrep`, `rg`) holds 14 threads in disk wait | 2 searches on stevedesktop, 2026-12-27, one 19 minutes: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93% | hook |
 | `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
 | `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |
 | `case-twin-paths`: two tracked paths differ only by case; NTFS folds them in the build stage | 2 (tool_traps.md; 1 lesson) | lint |
@@ -94,6 +95,11 @@ distinct commands, 2026-12-20):
 - `tail-mnt` 0 and `taskkill-im` 0 in that window.
 - Two false sources found by the replay and fixed before landing: heredoc bodies read as commands, and WSL-side
   interop variables (`WSL_INTEROP`) held to the WSLENV rule.
+
+`store-grep` was measured before it was built, 2026-12-27: the Claude shell's `grep -r` ran 14 threads, the same with
+`-J1` ran 1. It passes a folder under a store, `-J1`, `-j1`, `/usr/bin/grep`, and `grep` behind `timeout`, `xargs`,
+`command` or `ssh` (GNU grep, one thread). It does not read a search inside a script or a heredoc, the built-in search
+tool, or a Codex or Gemini shell.
 
 ## Faults fixed in the same run
 

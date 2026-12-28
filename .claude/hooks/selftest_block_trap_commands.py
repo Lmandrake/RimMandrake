@@ -19,6 +19,7 @@ ROUTES = {
     "hansolo-full-clone": "git clone --sparse",
     "find-disk-root": "-xdev",
     "pool-hand-clone": "~/rm/scratch/",
+    "store-grep": "-J1",
 }
 # The pool root under this machine's home, handed to the hook as RM_POOL_ROOT (scratch_clone.pool_root reads it): the
 # test's ~ and $HOME then name the pool on every machine, not only where the home is /home/mandrake.
@@ -58,8 +59,25 @@ RED = [
     ("pool-hand-clone", "cd ~/rm/runs && cd clones && H=x && { [ -d $H ] || git clone -q --sparse url $H; }"),
     ("pool-hand-clone", "cd " + POOL + " && git clone -q --sparse git@github.com:o/Repo.git > /tmp/log 2>&1"),
     ("pool-hand-clone", "git -C " + POOL + " clone --sparse url mine"),
+    ("store-grep", "echo --- guardian; grep -rl \"e9d5128f11e\" ~/.codex*/sessions ~/.gemini 2>/dev/null | head"),
+    ("store-grep", "grep -rlE 'order7_guard|x' /home/mandrake/.claude/projects /home/mandrake/rm"),
+    ("store-grep", "cd /x && if grep -r -q pat $HOME/.claude; then echo y; fi"),
+    ("store-grep", "n=$(grep -Rc pat \"$HOME/.codex/sessions\" | wc -l)"),
+    ("store-grep", "grep -r pat ~"),
+    ("store-grep", "timeout 60 rg -l pat ~/.codex_art2_w1/sessions"),
+    ("store-grep", "ssh u@host 'cd /x; rg pat ~/.claude/projects/'"),
 ]
 GREEN = [
+    "grep -rl pat ~/.claude/projects/-home-mandrake-rm-bench ~/.codex/sessions/2026/12/27",
+    "grep -J1 -rl pat ~/.claude/projects",
+    "rg -j1 pat ~/.codex/sessions",
+    "/usr/bin/grep -rl pat ~/.claude/projects",
+    "command grep -rl pat ~/.claude/projects",
+    "timeout 60 grep -rl pat ~/.claude/projects",
+    "ssh u@host 'grep -rl pat ~/.claude/projects'",
+    "grep -l pat ~/.claude/projects/*/a.jsonl",
+    "grep -rn '~/.codex/sessions' src/",
+    "echo 'grep -r x ~/.claude/projects'",
     "pgrep -A -f my_probe.py",
     "pgrep -Af my_probe.py && echo up",
     "pgrep rimworld",

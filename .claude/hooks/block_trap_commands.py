@@ -23,6 +23,10 @@ Refuses (exit 2, reason on stderr):
                   drive, /mnt ones too. On 2026-12-23 five such searches ran 11 to 73 minutes on stevedesktop at load 44
                   to 90, and the account probe there starved. On 2026-12-24 `find / -maxdepth 9` sent over ssh and one
                   plain `find /` ran 113 minutes there with no reader left: the disk stall read 22% with them, 1% without.
+  store-grep      a recursive search of a whole transcript store (~/.claude, ~/.claude/projects, ~/.codex*[/sessions])
+                  or of the whole home by a search that runs many threads: `grep` typed as the command word (the Claude
+                  shell's ugrep, 14 threads), `ugrep`, `rg`. On 2026-12-27 two of them (one 19 minutes) held 26 threads
+                  in disk wait on stevedesktop: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93%.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -54,6 +58,8 @@ ROUTE = {
                        "src/RimMandrake/Utils/scratch_clone.py clone); only scratch_clone.py puts a clone in the pool",
     "find-disk-root": "name the folder the file can be in (find ~/rm /mnt/d/<folder> ...), or bound it: -xdev (stays "
                       "off /mnt drives) or -maxdepth 3 or less",
+    "store-grep": "name one project or date folder under the store, or search with one thread: grep -J1 -r ... "
+                  "(rg -j1 ...)",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
@@ -61,6 +67,13 @@ CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth"
                "--shallow-since", "--shallow-exclude", "--server-option"}
 # ssh options whose value is the next word, so that value is never read as the host.
 SSH_VALUE = set("-B -b -c -D -E -e -F -I -i -J -L -l -m -O -o -P -p -Q -R -S -W -w".split())
+# A whole transcript store, or the whole home that holds them all; a folder under a store does not match.
+STORE = re.compile(r"(?:~|\$HOME|\$\{HOME\}|/home/[^/]+)(?:/(?:\.claude(?:/projects)?|\.codex[^/]*(?:/sessions)?))?"
+                   r"(?:/\*{0,2})?")
+ONE_THREAD = re.compile(r"(?:^| )(?:-[Jj] ?1|--(?:jobs|threads)[= ]1)(?: |$)")
+# Shell words that keep the command word the shell's own: after any other wrapper (timeout, xargs, command) the
+# program on disk runs, and GNU grep has one thread.
+SHELL_WORDS = {"if", "while", "until", "then", "do", "else", "elif", "!", "time", "{"}
 ROOT_DEPTH_MAX = 3      # /mnt/<drive>/<folder>: a list of the drives' top folders, never a walk of a drive
 NO_FULL_CHECKOUT = {"--sparse", "--no-checkout", "-n", "--bare", "--mirror"}
 
@@ -226,9 +239,9 @@ def pool_hand_clone(command, cwd=None):
     return False
 
 
-def ssh_commands(command):
-    """The remote command of each `ssh host <command>` in the text. The whole text is read as shell words first: a `;` or a
-    `|` inside the quoted remote command must not split it."""
+def quoted_segments(command):
+    """The words of each command segment, the whole text read as shell words first: a `;` or a `|` inside a quoted word
+    (a remote command, a search pattern) does not split it. Text that does not parse gives no segment."""
     lex = shlex.shlex(trap_lint.strip_heredocs(command), posix=True, punctuation_chars=";|&()\n")
     lex.whitespace, lex.whitespace_split, lex.commenters = " \t\r", True, ""
     try:
@@ -240,7 +253,17 @@ def ssh_commands(command):
         if word.strip(";|&()\n"):
             seg.append(word)
             continue
-        args, seg = trap_lint.head_words(seg), []
+        if seg:
+            out.append(seg)
+        seg = []
+    return out
+
+
+def ssh_commands(command):
+    """The remote command of each `ssh host <command>` in the text."""
+    out = []
+    for seg in quoted_segments(command):
+        args = trap_lint.head_words(seg)
         if not args or os.path.basename(args[0]) != "ssh":
             continue
         args = args[1:]
@@ -281,6 +304,34 @@ def find_disk_root(command):
     return False
 
 
+def store_grep(command, remote=False):
+    """True for a many-threaded recursive search of a whole transcript store. `remote`: the text runs under `ssh`, whose
+    shell has no `grep` function."""
+    if any(store_grep(inner, True) for inner in ssh_commands(command)):
+        return True
+    for seg in quoted_segments(command):
+        i = 0
+        while i < len(seg) and (ASSIGN.match(seg[i]) or seg[i] in SHELL_WORDS):
+            i += 1
+        shell_grep = not remote and seg[i:i + 1] == ["grep"]
+        words = seg[i:] if shell_grep else trap_lint.head_words(seg)
+        name = os.path.basename(words[0]) if words else ""
+        if not shell_grep and name not in ("rg", "ugrep", "ug"):
+            continue
+        args = words[1:]
+        short = "".join(a[1:] for a in args if re.fullmatch(r"-[A-Za-z][A-Za-z0-9]*", a))
+        if name != "rg" and not ({"r", "R"} & set(short) or {"--recursive", "--dereference-recursive"} & set(args)):
+            continue
+        if ONE_THREAD.search(" ".join(args)):
+            continue
+        plain = [a for a in args if not a.startswith("-")]
+        if not {"-e", "-f", "--regexp", "--file"} & set(args):
+            plain = plain[1:]                                   # the first plain word is the pattern
+        if any(STORE.fullmatch(a) for a in plain):
+            return True
+    return False
+
+
 def problems(command, cwd=None):
     if not command or OK_MARK in command:
         return []
@@ -296,6 +347,8 @@ def problems(command, cwd=None):
         out.append("pool-hand-clone")
     if find_disk_root(command):
         out.append("find-disk-root")
+    if store_grep(command):
+        out.append("store-grep")
     return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
 
 
