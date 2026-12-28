@@ -9,6 +9,7 @@ The copy is loaded under the module's own name before the check runs, and its __
     python3 src/RimMandrake/Utils/follow_through_mutants.py      exit 0: control green, every mutant red
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -93,7 +94,7 @@ def run_checks(copy):
             out[os.path.basename(c)] = "broke"
             continue
         text = r.stdout + r.stderr
-        if r.returncode == 0 and ("ALL PASS" in text or "PASS 15/15" in text):
+        if r.returncode == 0 and re.search(r"ALL PASS|PASS (\d+)/\1\b", text):
             out[os.path.basename(c)] = "green"
         elif r.returncode != 0 and ("FAIL " in text):
             out[os.path.basename(c)] = "red"
